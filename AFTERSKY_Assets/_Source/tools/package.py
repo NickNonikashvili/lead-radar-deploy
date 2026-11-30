@@ -57,8 +57,10 @@ def _opt(path):
 
 
 def optimise_pngs():
+    suffixes = ("_Color.png", "_Normal.png", "_Roughness.png", "_Metalness.png")
     files = [p for p in glob.glob(os.path.join(ROOT, "**", "*.png"), recursive=True)
-             if os.path.relpath(p, ROOT).split(os.sep)[0] not in SKIP_TOP]
+             if os.path.relpath(p, ROOT).split(os.sep)[0] not in SKIP_TOP | {"UI", "Animations"}
+             and p.endswith(suffixes)]
     with ProcessPoolExecutor(4) as ex:
         saved = sum(ex.map(_opt, files, chunksize=16))
     print(f"optimised {len(files)} textures, saved {saved / 1e6:.1f} MB")
