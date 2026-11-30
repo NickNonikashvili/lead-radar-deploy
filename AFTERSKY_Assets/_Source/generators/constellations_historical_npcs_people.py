@@ -487,7 +487,9 @@ def the_cantor():
 
 BUILDERS = [("Two_Hands_Ozzie", two_hands_ozzie), ("Lamplighter_Male", lamplighter_male),
             ("Lamplighter_Female", lamplighter_female), ("Noodle_Stall_Cook", noodle_stall_cook),
-            ("The_Collector", the_collector), ("Wren", wren), ("The_Cantor", the_cantor)]
+            ("The_Collector", the_collector), ("Wren", wren)]
+# the_cantor() is kept but not run: the Cantor is exported as a world boss by monsters_b3.py ("The_Cantor").
+# Add ("The_Cantor", the_cantor) back here only if the lead wants a separate non-combat NPC version.
 
 if __name__ == "__main__":
     K.run_batch(BUILDERS)
