@@ -1,11 +1,24 @@
 # AFTERSKY 3D Asset Pack for Roblox Studio
 
-The near-realistic 3D models listed in the AFTERSKY Game Design Document v2: weapons, armour, cloaks,
-jewellery, loot, monsters, bosses, NPCs, mission props, constellation star maps, and modular environment
-kits for every region. Every model was built in Blender and ships with baked PBR textures for Roblox's
-`SurfaceAppearance`.
+Everything needed to build AFTERSKY (Game Design Document v2) in Roblox Studio: **1,053 near-realistic 3D
+models**, a complete **HUD and menu UI**, and **1,770 animations**. Every model was built in Blender and ships
+with baked PBR textures for Roblox's `SurfaceAppearance`.
 
-<!--COUNTS-->
+| Folder | What's inside | Count |
+|---|---|---|
+| `Weapons/` | Swords, katanas, greatswords/axes/hammers, daggers, spears, scythes, gauntlets (L/R), bows, guns, staffs/lanterns/tomes, shields | 117 |
+| `Wearables/` | Hats, helmets and masks; chest armour; cloaks; gloves and boots (L/R pairs) | 88 |
+| `Accessories/` | Rings, amulets, relics | 32 |
+| `Items/` | Starstones (8 gems × 6 qualities), crafting materials, boss trophies, Star Dust and currency, consumables | 125 |
+| `Monsters/` | Every monster and region boss, Depth Lords, world bosses (Myth Engines, Starfall Behemoth, the Cantor), factions. All rigged | 69 |
+| `NPCs/` | Two-Hands Ozzie, Lamplighters, noodle cook, the Collector, Wren. All rigged | 6 |
+| `Environment/` | Graveyard of Trucks, Kindle, Old Babel, Underway, Rootwild, Drowned Coast, Glasslands, Frostbound Reach, The Wound, Skyfall Isles, Endless Descent, Starfall Rifts, the broken moon, **Skyscrapers** (modular kits, full skyline towers, the Leaning Tower) and **Landmarks** (every mission building) | 330 |
+| `Missions/` | Props and unique figures for all 57 constellation missions (Historical, Fable, God Tier, ???) | 229 |
+| `Constellations/` | Living Sky star maps for all 57 constellations | 57 |
+| `UI/` | HUD and menu mockups, a 203-image UI kit, working Luau UI (`AFTERSKY_UI.rbxmx`). See `UI/README.md` | |
+| `Animations/` | 782 R15 player animations (movement, parkour, combat, 14 weapon movesets, 10 classes, all 57 constellations) as data and Luau (`AFTERSKY_Animations.rbxmx`), plus 988 creature, boss and NPC clips (FBX). See `Animations/README.md` | 1,770 |
+
+The quickest way to browse everything is `_ContactSheets/`: one picture per category.
 
 ## What's in each asset folder
 
@@ -79,3 +92,31 @@ items are white-gold with starlight. There is no blood or gore anywhere, to stay
 - To regenerate: install Blender 4.0, then run
   `blender -b --factory-startup --python _Source/generators/<file>.py`. Set `AK_OUT` to choose
   the output folder.
+
+## UI (HUD and menus)
+Drag `UI/AFTERSKY_UI.rbxmx` into **StarterPlayer > StarterPlayerScripts** and press Play. A demo runs on sample data:
+- HUD: health, stamina and posture, level and XP, Star Dust carried and banked, and the hotbar (1–4, Z X C V, F) with cooldowns.
+- Menu bar: Inventory, Stats, Skill Tree, Constellations, Titles, Journal, Star Shop, Forge and Settings.
+- Control hints switch between keyboard, gamepad and touch automatically; Settings has a toggle, on by default.
+- Mobile: touch controls.
+
+To ship, replace the mock `DataProvider` with your server calls. `UI/README.md` has the controls map and every data hook.
+
+## Animations
+- **Player (R15):** drag `Animations/AFTERSKY_Animations.rbxmx` into ReplicatedStorage. There are two ways to use it:
+  - `DataAnimator` plays any animation straight from data in a live game, with no publishing.
+  - `InstallAnimations` builds KeyframeSequences that you load in the Animation Editor and publish.
+- **Creatures, bosses and NPCs:** in the Animation Editor, use *Import → From FBX Animation* on the imported rig with
+  `Animations/Creatures/<category>/<Asset>/<Asset>_<Action>.fbx`. Hit and event timings are in `<Asset>_Events.json` and
+  `CreatureAnimEvents.lua`.
+- The design spec and style guide are in `Animations/Spec/`: the overall design, the index of all animations, classes,
+  each constellation grade, and creatures. Filmstrip previews of every animation are in `Animations/Previews/`.
+
+## Tested vs. not yet tested
+- Every FBX was re-imported in Blender to check scale, textures and rigs.
+- All Luau (UI and animation runtime) passes a syntax check and was run headless against a stand-in for the Roblox API.
+- **None of it has been run inside Roblox Studio yet.** Expect a short first pass in Studio:
+  - import scale: use Stud
+  - facing: rotate the model 180° if it faces backwards
+  - UI spacing
+  - easing direction on published animations (see `Animations/README.md`)
