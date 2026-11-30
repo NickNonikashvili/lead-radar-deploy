@@ -363,6 +363,9 @@ def rubble(cx, cy, cz, rad, n, color="lmk_limestone", seed=0, size=(0.5, 1.6), f
                                                                           cz + s * flatness * 0.35),
                          rot=(rnd.uniform(-25, 25), rnd.uniform(-25, 25), rnd.uniform(0, 180)), color=color, seed=seed * 31 + i,
                          cuts=1))
+        zmin = min(v.co.z for v in out[-1].data.vertices)
+        if zmin < cz - 0.05:
+            move(out[-1], loc=(0, 0, cz - 0.05 - zmin))
     return [merge(out, "rubble")]
 
 

@@ -1,0 +1,28 @@
+{
+  "name": "Musashi_Late_Arrival", "length": 0.9, "loop": false, "priority": "Action", "mask": "upper", 
+  "weapon": "katana", "style": "Historical",
+  "markers": [{"t": 0.42, "name": "Release"}, {"t": 0.42, "name": "SFX_Tock"}, {"t": 0.42, "name": "VFX_Hourglass"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0.0, 6.0, 0.0]}, "Head": {"r": [-3.0, -4.5, -0.2]}, "RightUpperArm": {"r": [72.8, 26.0, -19.8]}, "RightLowerArm": {"r": [16.7, 0.0, 0.0]},
+      "RightHand": {"r": [-63.1, -25.4, -40.7]}, "LeftUpperArm": {"r": [48.6, -31.1, 12.6]}, "LeftLowerArm": {"r": [30.8, 0.0, 0.0]}, "LeftHand": {"r": [-73.3, 16.9, 48.5]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4.0, 4.0, 0.0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-15.0, -2.9, -0.8]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-10.0, 27.6, 19.1]}, "RightLowerArm": {"r": [30.9, 0.0, 0.0]}, "RightHand": {"r": [-87.2, -11.6, -170.2]}, "LeftUpperArm": {"r": [-13.1, -27.0, -20.1]},
+      "LeftLowerArm": {"r": [33.9, 0.0, 0.0]}, "LeftHand": {"r": [-87.4, 12.1, 167.8]}}},
+    {"t": 0.68, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2.0, 4.0, 0.0]}}},
+    {"t": 0.71, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-0.5, -3.0, 0.0]}}},
+    {"t": 0.74, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-10.0, 27.6, 19.1]}, "RightLowerArm": {"r": [30.9, 0.0, 0.0]}, "RightHand": {"r": [-87.2, -11.6, -170.2]}, "LeftUpperArm": {"r": [-13.1, -27.0, -20.1]},
+      "LeftLowerArm": {"r": [33.9, 0.0, 0.0]}, "LeftHand": {"r": [-87.4, 12.1, 167.8]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0.0, 6.0, 0.0]}, "Head": {"r": [-3.0, -4.5, -0.2]}, "RightUpperArm": {"r": [72.8, 26.0, -19.8]}, "RightLowerArm": {"r": [16.7, 0.0, 0.0]},
+      "RightHand": {"r": [-63.1, -25.4, -40.7]}, "LeftUpperArm": {"r": [48.6, -31.1, 12.6]}, "LeftLowerArm": {"r": [30.8, 0.0, 0.0]}, "LeftHand": {"r": [-73.3, 16.9, 48.5]}}}
+  ],
+  "notes": "Activation (upper-body, usable while walking). He lets both blades sink to his sides, tips down, and exhales; the chin lowers then lifts. For 5 s his next attack becomes Late_Arrival_Strike. Timing: windup 0-0.42s, active 0.42-0.42s, recovery 0.42-0.90s. Tell: The lowered, tip-down blades plus an amber hourglass glint on his long sword stay visible for the whole 5 s buff: opponents can see the delayed attack is loaded. VFX: VFX_Hourglass: small amber hourglass rune on the long-sword guard, held until the buff is spent. SFX: Slow exhale; a single low wooden 'tock'."
+}
