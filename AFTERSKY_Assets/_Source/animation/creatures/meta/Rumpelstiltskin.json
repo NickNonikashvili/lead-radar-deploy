@@ -1,0 +1,227 @@
+{
+ "name": "Rumpelstiltskin",
+ "folder": "Missions/Fable/Rumpelstiltskin/Rumpelstiltskin",
+ "category": "Missions/Fable/Rumpelstiltskin",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.71,
+  1.72,
+  4.06
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin.png",
+ "summary": "Rumpelstiltskin final trial: a small Forgotten man mid-dance.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.867,
+   "frames": 86,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with sudden Hollowed head/shoulder twitches.",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.733,
+   "frames": 22,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.36,
+     "frame": 11,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Bouncy skipping hop.",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.6,
+   "frames": 48,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.829
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.883,
+     "frame": 26,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.018,
+     "frame": 31,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Chambers the right knee (0.83s telegraph) and snaps a front kick.",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.833,
+   "frames": 55,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.024
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.071,
+     "frame": 32,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.231,
+     "frame": 37,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (1.02s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.633,
+   "frames": 79,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.642
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.792,
+     "frame": 54,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.819,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.819,
+     "frame": 55,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.927,
+     "frame": 58,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Name Stamp: Stamps so hard he splits the floor (the tale's ending). Lifts the right leg high and hangs there (1.64s telegraph), then stamps. Ground shockwave ring.",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 0.944,
+     "frame": 28,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.944,
+     "frame": 28,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.013,
+     "frame": 90,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.467,
+   "frames": 14,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.034,
+     "frame": 31,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.799,
+     "frame": 54,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Rumpelstiltskin/Rumpelstiltskin/Rumpelstiltskin_Death.fbx"
+  }
+ ]
+}

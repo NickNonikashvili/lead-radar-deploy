@@ -1,0 +1,162 @@
+{
+ "Idle": {
+  "length": 4.4,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 2.433,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 1.218,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 2.733,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.178
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.249,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.334,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.334,
+    "name": "VFX_Impact"
+   },
+   {
+    "t": 1.417,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 2.3,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.149
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.196,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.405,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 3.7,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.986
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 2.142,
+    "name": "HitStart"
+   },
+   {
+    "t": 2.189,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.189,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 2.396,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 4.633,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 1.447,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.447,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 4.617,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.7,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.767,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.585,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.585,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.756,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

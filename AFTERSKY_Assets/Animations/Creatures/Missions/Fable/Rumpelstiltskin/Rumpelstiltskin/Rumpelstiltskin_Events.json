@@ -1,0 +1,150 @@
+{
+ "Idle": {
+  "length": 2.867,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.733,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.36,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 1.6,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.829
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.883,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.018,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 1.833,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.024
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.071,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.231,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 2.633,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.642
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.792,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.819,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.819,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 1.927,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 3.0,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 0.944,
+    "name": "CameraShake"
+   },
+   {
+    "t": 0.944,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 3.013,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.467,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 1.8,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.034,
+    "name": "DeathGround"
+   },
+   {
+    "t": 1.799,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}
