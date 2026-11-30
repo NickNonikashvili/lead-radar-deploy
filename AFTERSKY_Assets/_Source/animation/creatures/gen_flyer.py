@@ -462,9 +462,9 @@ def act(F, kind):
     ts = fts(F)
     if kind == "layegg":
         keys = [(0, {"body": (0, 0, 0), "legs": 0.0, "knee": 0.0, "flap": 0.0, "spread": 0.0, "neckR": (0, 0, 0), "tailR": (0, 0, 0)}),
-                (0.8 * ts, {"body": (0, -0.12, 0), "knee": 25.0, "legs": 15.0, "flap": 15.0, "spread": 20.0, "neckR": (15, 0, 0), "tailR": (20, 0, 0)}, 'io'),
-                (1.6 * ts, {"body": (0, -0.14, 0), "flap": 25.0}, 'io'),
-                (2.2 * ts, {"body": (0, 0.02, 0), "knee": 0.0, "legs": 0.0, "flap": 0.0, "spread": 0.0, "neckR": (-10, 0, 0), "tailR": (0, 0, 0)}, 'out'),
+                (0.8 * ts, {"body": (0, -0.12, 0), "knee": 30.0, "legs": 15.0, "flap": 30.0, "spread": 45.0, "neckR": (20, 0, 0), "tailR": (30, 0, 0), "torsoR": (-10, 0, 0)}, 'io'),
+                (1.6 * ts, {"body": (0, -0.14, 0), "flap": 40.0}, 'io'),
+                (2.2 * ts, {"body": (0, 0.02, 0), "knee": 0.0, "legs": 0.0, "flap": 0.0, "spread": 0.0, "neckR": (-10, 0, 0), "tailR": (0, 0, 0), "torsoR": (0, 0, 0)}, 'out'),
                 (3.0 * ts, {"neckR": (0, 0, 0)}, 'io')]
         return fin(F, "Act", keys, [(1.6 * ts, "EggLaid")], None, "Squats, ruffles its wings and lays a golden egg (spawn it at EggLaid).")
     if kind == "flare":

@@ -1,0 +1,19 @@
+{
+ "Idle": {
+  "length": 4.4,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 3.433,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.566,
+    "name": "SFX_Wake"
+   }
+  ]
+ }
+}

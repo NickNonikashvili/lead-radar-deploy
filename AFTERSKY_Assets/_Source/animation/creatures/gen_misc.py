@@ -907,7 +907,7 @@ def build_hut(rig, spec):
     S.extra_fn = solve
     ts = dts(S)
     T = 4.0 * ts
-    acts = [loop(S, "Idle", T, lambda t: {"Body@p": (0.05 * math.sin(2 * math.pi * t / T), 0.04 * math.sin(4 * math.pi * t / T), 0),
+    acts = [loop(S, "Idle", T, lambda t: {"Body@p": (0.05 * s * math.sin(2 * math.pi * t / T), 0.04 * s * math.sin(4 * math.pi * t / T), 0),
                                          "Body": (1.5 * math.sin(4 * math.pi * t / T), 4 * math.sin(2 * math.pi * t / T), 2 * math.sin(2 * math.pi * t / T)),
                                          "legR": (0, 0.25 * max(0, math.sin(2 * math.pi * t / T * 2)) ** 8, 0)},
                  "Idle: the hut shifts its weight from leg to leg, settling and creaking; now and then a foot scratches.")]
@@ -916,14 +916,14 @@ def build_hut(rig, spec):
     def mv(t):
         d = H.gait_feet(t, TM, 1.3, 0.55, 0.6)
         p = 2 * math.pi * t / TM
-        d["Body@p"] = (0.12 * math.sin(p), -0.18 * math.cos(4 * math.pi * t / TM) - 0.15, 0)
+        d["Body@p"] = (0.12 * s * math.sin(p), (-0.18 * math.cos(4 * math.pi * t / TM) - 0.15) * s, 0)
         d["Body"] = (-3 + 2 * math.cos(4 * math.pi * t / TM), 6 * math.cos(p), 5 * math.sin(p))
         return d
     acts.append(loop(S, "Move", TM, mv, "Chicken walk: high-stepping clawed strides, the whole hut bobbing and rolling.", [(0.0, "Footstep"), (TM / 2, "Footstep"), (0.0, "CameraShake")], "Movement"))
     keys = [(0, {"Body@p": (0, 0, 0), "Body": (0, 0, 0), "legR": (0, 0, 0), "legL": (0, 0, 0)}),
-            (1.5 * ts, {"Body@p": (0, -1.6, 0.0), "Body": (-4, 0, 0), "legR": (0, 0, -0.2), "legL": (0, 0, -0.2)}, 'io'),
-            (2.0 * ts, {"Body@p": (0, -1.7, 0)}, 'io'),
-            (4.0 * ts, {"Body@p": (0, -1.7, 0)}, 'io'),
+            (1.5 * ts, {"Body@p": (0, -1.45 * s, 0.0), "Body": (-4, 0, 0), "legR": (0, 0, -0.2), "legL": (0, 0, -0.2)}, 'io'),
+            (2.0 * ts, {"Body@p": (0, -1.55 * s, 0)}, 'io'),
+            (4.0 * ts, {"Body@p": (0, -1.55 * s, 0)}, 'io'),
             (5.4 * ts, {"Body@p": (0, 0, 0), "Body": (0, 0, 0), "legR": (0, 0, 0), "legL": (0, 0, 0)}, 'io')]
     acts.append(fin(S, "Act", keys, [(0.0, "TurnStart"), (2.0 * ts, "Kneeled"), (4.0 * ts, "Rising")], None,
                     "'Turn your front to me': (rotate the model to face the player in script during TurnStart..Kneeled) the hut folds its legs and "
