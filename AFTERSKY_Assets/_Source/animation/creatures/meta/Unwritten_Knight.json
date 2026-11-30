@@ -1,0 +1,130 @@
+{
+ "name": "Unwritten_Knight",
+ "folder": "Monsters/The_Wound/Unwritten_Knight",
+ "category": "Monsters/The_Wound",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  4.64,
+  4.53,
+  8.01
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/The_Wound/Unwritten_Knight.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.6,
+   "frames": 108,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Unwritten_Knight/Unwritten_Knight_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.133,
+   "frames": 34,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.563,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Unwritten_Knight/Unwritten_Knight_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.464
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.529,
+     "frame": 16,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.609,
+     "frame": 18,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 0.677,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead two-handed smash: rises up and back with a step (0.46s telegraph), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Unwritten_Knight/Unwritten_Knight_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Unwritten_Knight/Unwritten_Knight_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.267,
+   "frames": 68,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.294,
+     "frame": 39,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.251,
+     "frame": 68,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/The_Wound/Unwritten_Knight/Unwritten_Knight_Death.fbx"
+  }
+ ]
+}
