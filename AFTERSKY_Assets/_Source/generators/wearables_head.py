@@ -168,8 +168,6 @@ def bucket_helm():
             p.append(rivet(q, n, 0.032, "iron"))
     p.append(strap_on(S, [(0.0, 0.12), (0.0, 0.48)], 0.12, 0.035, "iron", samples=8, off=0.0))      # nasal below slit
     p.append(cyl(0.1, 0.06, loc=(0, 0, 5.47), color="iron", segs=12))
-    for zz in (4.67, 4.79):
-        pts = [tuple(S.at(u, interp([0, 1], [0.0, 0.0], 0) + 0.0, 0.0)[0]) for u in ()]
     for zz in (4.675, 4.785):
         pts = []
         for i in range(11):
@@ -638,10 +636,6 @@ def sunglass_eye_visor():
             ang = math.radians(-50 + k * 25)
             ray = blade([(0, -0.04), (0.34 - abs(k - 2) * 0.05, 0.0), (0, 0.04)], 0.02, spine=0.0, flat=0.6,
                         color="gold" if k % 2 == 0 else "wr_lapis")
-            move(ray, rot=(0, 0, 0))
-            x, y, z = frame(n, (0, 0, 1))
-            dirv = (x * math.cos(ang) + (-n.cross(V((0, 0, 1))).normalized() * s) * 0 + V((0, 0, 0)))
-            d = (V((0, 0, 1)) * math.sin(ang) + (y if s > 0 else -y) * 0 + V((0, s * 0.0, 0)))
             back = V((0, 1, 0)) * math.cos(ang) + V((0, 0, 1)) * math.sin(ang)
             M_x = back.normalized()
             M_z = n

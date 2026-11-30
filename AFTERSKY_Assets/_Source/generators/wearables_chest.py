@@ -322,9 +322,6 @@ def mirage_silk_robe():
     band_l = [(0.08, 0.25), (0.02, 0.5), (0.94, 0.78), (0.85, 0.95), (0.75, 0.99)]
     p.append(strap_on(S, band_l, 0.18, 0.02, "wr_silk_rose", samples=30, off=0.0))
     p.append(strap_on(S, path, 0.22, 0.03, "wr_silk_rose", samples=30, off=0.02))
-    for side in (-0.1, 0.1):
-        P_, N_ = uv_line(S, path, 30, 0.045)
-        pass
     pp, nn = uv_line(S, path, 30, 0.05)
     p.append(tube([tuple(q) for q in pp], 0.015, color="gold", segs=5))
     # wide sash with knot and hanging ends, coin fringe

@@ -438,7 +438,7 @@ def wax_feather_cloak():
             u = (k + 0.5) / n_f
             q, nrm = on(fn, u, v, 0.02 + 0.012 * (rows - j), 0.04)
             L = 0.5 + 0.12 * j / rows
-            fe = blade([(0, -0.012), (L * 0.75, -0.09), (L, 0.0), (L * 0.75, 0.08), (0, 0.012)], 0.025, spine=0.0, flat=0.55,
+            fe = blade([(0, -0.02), (L * 0.35, -0.12), (L * 0.8, -0.1), (L, 0.0), (L * 0.8, 0.09), (L * 0.35, 0.11), (0, 0.02)], 0.02, spine=0.0, flat=0.8,
                        color="wr_wax_feather" if (k + j) % 4 else "feather_white")
             move(fe, rot=(0, 0, 0))
             down = (V(fn(u, min(v + 0.05, 1.0))) - V(fn(u, v))).normalized()

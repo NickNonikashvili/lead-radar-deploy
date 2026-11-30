@@ -284,7 +284,7 @@ def station_wall_tiled():
     p.append(bx((0.15, 0.3, 4.0), loc=(-0.1, 9.5, 12.0), color="rust", b=0))                        # rust weep
     ex(p, "Underway_Station_Wall_Tiled", "Station back wall module 24 L x 16 H studs (1.2 thick), faces -X: dark kick "
        "tiles, cream subway tiles with a green band, missing tiles, two blank poster frames, vent grille.",
-       roblox="Anchored station module. Place along x=12 behind Underway_Platform_Straight.")
+       roblox="Anchored station module. Place along x=12 behind Underway_Platform_Straight.", view=(-1.2, -1.0, 0.5))
 
 
 # =====================================================================================================
@@ -463,7 +463,7 @@ def turnstile():
         p.append(nob(tube([(hub[0] - 0.2, hub[1], hub[2]), tuple(end)], radius=0.07, color="steel_light", segs=6)))
     p.append(ash_drift((0.3, 1.2, 3.15), (0.8, 1.6, 0.08), seed=60))
     ex(p, "Underway_Turnstile", "Tripod ticket turnstile cabinet 1.5 x 4 x 3.3 studs, arms on the -X side. Place in a "
-       "row every 3.2 studs to form gate lanes.", roblox="Anchored. Arms can be split and rotated as a turn gate.")
+       "row every 3.2 studs to form gate lanes.", roblox="Anchored. Arms can be split and rotated as a turn gate.", view=(-1.0, -1.3, 0.6))
 
 
 def ticket_machine():
