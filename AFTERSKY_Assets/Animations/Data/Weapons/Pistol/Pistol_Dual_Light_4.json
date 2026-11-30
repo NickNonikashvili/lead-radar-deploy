@@ -1,0 +1,57 @@
+{
+  "name": "Pistol_Dual_Light_4", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "dual_pistol", "style": "Weapon",
+  "markers": [{"t": 0.12, "name": "Release"}, {"t": 0.12, "name": "HitStart"}, {"t": 0.12, "name": "VFX_MuzzleFlash"}, {"t": 0.12, "name": "SFX_GunShot"}, {"t": 0.14, "name": "HitEnd"}, {"t": 0.348, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]},
+      "Head": {"r": [0.8, 0, 0]},
+      "RightUpperArm": {"r": [10.9, -3.2, 5.4]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [-69.5, 6, -22.7]},
+      "LeftUpperArm": {"r": [10.9, 3.4, -5.4]},
+      "LeftLowerArm": {"r": [30.1, 0, 0]},
+      "LeftHand": {"r": [-69.6, -6.1, 22.4]}}},
+    {"t": 0.07, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]}}},
+    {"t": 0.09, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [93.3, 32.8, 4.6]},
+      "RightLowerArm": {"r": [0.1, 0, 0]},
+      "RightHand": {"r": [-86.8, 10.3, 50]},
+      "LeftUpperArm": {"r": [93.5, -31.3, -4.6]},
+      "LeftLowerArm": {"r": [0.2, 0, 0]},
+      "LeftHand": {"r": [-87.1, -10.4, -50]}}},
+    {"t": 0.108, "ease": "Linear", "pose": {
+      "Head": {"r": [0.8, 0, 0]}}},
+    {"t": 0.12, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]},
+      "Head": {"r": [0.8, 0, 0]},
+      "RightUpperArm": {"r": [93.3, 32.8, 4.6]},
+      "RightLowerArm": {"r": [0.1, 0, 0]},
+      "RightHand": {"r": [-86.8, 10.3, 50]},
+      "LeftUpperArm": {"r": [93.5, -31.3, -4.6]},
+      "LeftLowerArm": {"r": [0.2, 0, 0]},
+      "LeftHand": {"r": [-87.1, -10.4, -50]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [4, 0, 0]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [104.6, 8.4, 8.1]},
+      "RightLowerArm": {"r": [1.6, 0, 0]},
+      "RightHand": {"r": [-71.3, 6.6, 16.6]},
+      "LeftUpperArm": {"r": [104.6, -7.9, -8.2]},
+      "LeftLowerArm": {"r": [1.7, 0, 0]},
+      "LeftHand": {"r": [-71.4, -6.8, -16.3]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-1.7, 0, 0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]},
+      "Head": {"r": [0.8, 0, 0]},
+      "RightUpperArm": {"r": [10.9, -3.2, 5.4]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [-69.5, 6, -22.7]},
+      "LeftUpperArm": {"r": [10.9, 3.4, -5.4]},
+      "LeftLowerArm": {"r": [30.1, 0, 0]},
+      "LeftHand": {"r": [-69.6, -6.1, 22.4]}}}
+  ],
+  "notes": "Crossed-arms double shot to end the chain."
+}

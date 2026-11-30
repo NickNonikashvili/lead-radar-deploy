@@ -1,6 +1,6 @@
 {
   "name": "Jump_Air", "length": 0.8, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

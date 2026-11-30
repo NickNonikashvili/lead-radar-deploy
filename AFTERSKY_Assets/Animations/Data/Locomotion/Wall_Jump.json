@@ -1,6 +1,6 @@
 {
   "name": "Wall_Jump", "length": 0.45, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.1, "name": "Release"}, {"t": 0.1, "name": "SFX_WallKick"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

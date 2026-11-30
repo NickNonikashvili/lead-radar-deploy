@@ -128,7 +128,7 @@ TIMING = {  # (wind, hit, follow, end)
 
 
 class WeaponSet:
-    def __init__(self, folder, prefix, prop, speed="medium", style="Historical", stance=None, guard_R=None,
+    def __init__(self, folder, prefix, prop, speed="medium", style="Weapon", stance=None, guard_R=None,
                  guard_L=None, la=None, two_hand=None, lunge=0.35, notes="", wrist=True, hand="R"):
         self.group = "Weapons/" + folder
         self.prefix, self.prop, self.speed, self.style = prefix, prop, speed, style
@@ -252,7 +252,7 @@ class WeaponSet:
         return a
 
     def stance_idle(self, notes="", length=2.0, sway=(2.0, 0, 0), R=None, L=None, la=None):
-        a = self.anim("Idle", length, loop=True, priority="Action", mask="upper",
+        a = self.anim("Stance_Idle", length, loop=True, priority="Action", mask="upper",
                       notes=notes or "Weapon stance overlay (upper body). Plays over locomotion; attacks replace it.")
         kw = {}
         if R is not None:
@@ -314,19 +314,19 @@ class WeaponSet:
         return a
 
     def draw(self, sheath_R, notes="", name="Draw", length=0.5, show=0.16, other=None):
-        a = self.anim(name, length, mask="upper", notes=notes or "Draw the weapon (upper body). WeaponShow: "
-                      "parent the weapon to the hand at this marker.")
+        a = self.anim(name, length, mask="upper", notes=notes or "Draw the weapon (upper body). PropAttach: "
+                      "parent the weapon to the hand at this marker (hidden before it).")
         kw = {}
         if other:
             kw.update(other)
         a.k(0, pose(upper=True, ra=(0, 0, 5, 10), la=(0, 0, -5, 10)), "Cubic", "Out")
         a.k(show, self.P(upper=True, R=sheath_R, two_hand=False, **kw), "Cubic", "InOut")
         a.k(length, self.P(upper=True))
-        a.m(show, "WeaponShow").m(show, "SFX_Draw")
+        a.m(0, "PropDetach").m(show, "PropAttach").m(show, "SFX_Draw")
         return a
 
     def sheathe(self, sheath_R, notes="", name="Sheathe", length=0.6, hide=0.42, other=None):
-        a = self.anim(name, length, mask="upper", notes=notes or "Put the weapon away. WeaponHide: unparent / "
+        a = self.anim(name, length, mask="upper", notes=notes or "Put the weapon away. PropDetach: unparent / "
                       "move the weapon to its holster at this marker.")
         kw = {}
         if other:
@@ -334,5 +334,5 @@ class WeaponSet:
         a.k(0, self.P(upper=True), "Cubic", "InOut")
         a.k(hide, self.P(upper=True, R=sheath_R, two_hand=False, **kw), "Cubic", "InOut")
         a.k(length, pose(upper=True, ra=(0, 0, 5, 10), la=(0, 0, -5, 10)))
-        a.m(hide, "WeaponHide").m(hide, "SFX_Sheathe")
+        a.m(hide, "PropDetach").m(hide, "SFX_Sheathe")
         return a

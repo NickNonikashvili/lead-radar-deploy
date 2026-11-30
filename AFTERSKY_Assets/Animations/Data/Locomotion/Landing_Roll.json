@@ -1,6 +1,6 @@
 {
   "name": "Landing_Roll", "length": 0.7, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Land"}, {"t": 0.11, "name": "SFX_Roll"}, {"t": 0.5, "name": "Footstep"}, {"t": 0.5, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {
@@ -131,6 +131,8 @@
       "LeftUpperArm": {"r": [85, 0, 10]},
       "LeftLowerArm": {"r": [110, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.435, "ease": "Linear", "pose": {
+      "Head": {"r": [139.4, 0, 0]}}},
     {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [-385, 0, 0], "p": [0, -0.95, 0]},
       "RightUpperLeg": {"r": [84.9, 0, 5]},

@@ -1,6 +1,6 @@
 {
   "name": "Idle_LowHealth", "length": 2.4, "loop": true, "priority": "Idle", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "SFX_BreathIn"}, {"t": 1.2, "name": "SFX_BreathIn"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

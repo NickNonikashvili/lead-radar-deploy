@@ -1,6 +1,6 @@
 {
   "name": "Stagger_Front", "length": 0.5, "loop": false, "priority": "Action3", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 0.25, "name": "Footstep"}, {"t": 0.4, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

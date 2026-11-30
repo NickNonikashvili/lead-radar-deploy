@@ -1,6 +1,6 @@
 {
   "name": "Break_Free", "length": 0.6, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "IFrameStart"}, {"t": 0.18, "name": "Release"}, {"t": 0.18, "name": "VFX_BreakFreeBurst"}, {"t": 0.18, "name": "SFX_BreakFree"}, {"t": 0.4, "name": "IFrameEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

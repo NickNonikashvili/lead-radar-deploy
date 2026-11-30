@@ -1,0 +1,237 @@
+{
+ "name": "The_Star_Eater",
+ "folder": "Monsters/Skyfall_Isles/The_Star_Eater",
+ "category": "Monsters/Skyfall_Isles",
+ "cls": "whale",
+ "role": "boss",
+ "size": [
+  77.82,
+  84.55,
+  36.52
+ ],
+ "bones": 12,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Skyfall_Isles/The_Star_Eater.png",
+ "summary": "Skyfall boss: a sky-whale that swallows falling stars.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 11.633,
+   "frames": 349,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Drifting idle: slow breathing roll, fins paddling, tail flukes rising and falling.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 9.7,
+   "frames": 291,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_WhaleSong"
+    }
+   ],
+   "notes": "Sky-swim: vertical undulation through the body to the flukes, fins sculling.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.633,
+   "frames": 109,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.05
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.2,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.3,
+     "frame": 39,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.4,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Maw snap: the great jaw drops open as it noses in (1.05s telegraph), then slams shut.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.333,
+   "frames": 130,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.297
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.481,
+     "frame": 44,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.631,
+     "frame": 49,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.631,
+     "frame": 49,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.731,
+     "frame": 52,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Fluke slam: arches and raises the tail flukes high (1.30s telegraph), then brings them crashing down.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 9.233,
+   "frames": 277,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.853
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.853,
+     "frame": 56,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.853,
+     "frame": 56,
+     "name": "VFX_Inhale"
+    },
+    {
+     "t": 5.736,
+     "frame": 172,
+     "name": "HitEnd"
+    },
+    {
+     "t": 6.222,
+     "frame": 187,
+     "name": "CameraShake"
+    }
+   ],
+   "notes": "Swallow the Sky: lifts its head and opens the maw wide (1.85s telegraph), inhaling falling stars and players for 3.9s (pull-in between HitStart and HitEnd), then clamps shut.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 8.933,
+   "frames": 268,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.33,
+     "frame": 70,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.33,
+     "frame": 70,
+     "name": "SFX_WhaleSong"
+    },
+    {
+     "t": 8.931,
+     "frame": 268,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: arches its whole length and sings, jaw open, flukes raised.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.967,
+   "frames": 29,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 7.767,
+   "frames": 233,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.165,
+     "frame": 35,
+     "name": "SFX_WhaleSong"
+    },
+    {
+     "t": 7.766,
+     "frame": 233,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a final arching cry, then it rolls slowly belly-up and sinks; the swallowed stars spill out (VFX).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/The_Star_Eater/The_Star_Eater_Death.fbx"
+  }
+ ]
+}

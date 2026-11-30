@@ -1,0 +1,116 @@
+{
+  "name": "Pistol_Plunge", "length": 0.9, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "pistol", "style": "Weapon",
+  "markers": [{"t": 0.16, "name": "Release"}, {"t": 0.16, "name": "HitStart"}, {"t": 0.16, "name": "SFX_GunShot"}, {"t": 0.18, "name": "HitEnd"}, {"t": 0.25, "name": "ChargeHold"}, {"t": 0.46, "name": "Land"}, {"t": 0.46, "name": "Impact"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [65.1, 0, 0]},
+      "RightLowerLeg": {"r": [-113, 0, 0]},
+      "RightFoot": {"r": [38, 0, 0]},
+      "LeftUpperLeg": {"r": [25.7, 0, 0]},
+      "LeftLowerLeg": {"r": [-103.7, 0, 0]},
+      "LeftFoot": {"r": [53, 0, 0]},
+      "UpperTorso": {"r": [-2, 8, 0]},
+      "Head": {"r": [0.8, -6, 0]},
+      "RightUpperArm": {"r": [80.8, -18.5, -1.7]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-95.4, -16, -15]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.125, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [65.1, 0, 0]},
+      "RightLowerLeg": {"r": [-113, 0, 0]},
+      "RightFoot": {"r": [38, 0, 0]},
+      "LeftUpperLeg": {"r": [25.7, 0, 0]},
+      "LeftLowerLeg": {"r": [-103.7, 0, 0]},
+      "LeftFoot": {"r": [53, 0, 0]}}},
+    {"t": 0.14, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, 8, 0]}}},
+    {"t": 0.16, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [44.2, -2.9, -2]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-95.3, -5.6, -6.6]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.175, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [65.1, 0, 0]},
+      "RightLowerLeg": {"r": [-113, 0, 0]},
+      "RightFoot": {"r": [38, 0, 0]},
+      "LeftUpperLeg": {"r": [25.7, 0, 0]},
+      "LeftLowerLeg": {"r": [-103.7, 0, 0]},
+      "LeftFoot": {"r": [53, 0, 0]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [8, 8, 0]}}},
+    {"t": 0.19, "ease": "Linear", "pose": {
+      "Head": {"r": [0.8, -6, 0]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [40.2, 0, -3.9]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-95, -7.7, -7.4]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-3.3, -6, 0]}}},
+    {"t": 0.365, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [65.1, 0, 0]},
+      "RightLowerLeg": {"r": [-113, 0, 0]},
+      "RightFoot": {"r": [38, 0, 0]},
+      "LeftUpperLeg": {"r": [25.7, 0, 0]},
+      "LeftLowerLeg": {"r": [-103.7, 0, 0]},
+      "LeftFoot": {"r": [53, 0, 0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 8, 0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [59.5, 3.7, -4.7]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-95.2, -5.2, -0.6]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0.8, -6, 0]}}},
+    {"t": 0.445, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-20, 0, 0], "p": [0, -1, 0]},
+      "RightUpperLeg": {"r": [94.2, 0, 19.6]},
+      "RightLowerLeg": {"r": [-122.5, 0, 0]},
+      "RightFoot": {"r": [49.3, 18.8, -5.5]},
+      "LeftUpperLeg": {"r": [20.3, 0, -14.9]},
+      "LeftLowerLeg": {"r": [-144.7, 0, 0]},
+      "LeftFoot": {"r": [110.3, -8.6, 12.3]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-15, 0, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [41.5, 2.1, 3.5]},
+      "RightLowerArm": {"r": [35.1, 0, 0]},
+      "RightHand": {"r": [-72.3, 0.5, -2.2]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [14.4, 0, 0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, -6, 0], "p": [0, -0.24, 0]},
+      "RightUpperLeg": {"r": [20.2, 0, 5.7]},
+      "RightLowerLeg": {"r": [-59.8, 0, 0]},
+      "RightFoot": {"r": [39.9, 4.4, -5.4]},
+      "LeftUpperLeg": {"r": [32.4, 0, -3]},
+      "LeftLowerLeg": {"r": [-59.6, 0, 0]},
+      "LeftFoot": {"r": [27.1, 0.8, 2.6]},
+      "UpperTorso": {"r": [-2, -4, 0]},
+      "Head": {"r": [0.8, 7.5, 0]},
+      "RightUpperArm": {"r": [13.1, -1.1, 3.3]},
+      "RightLowerArm": {"r": [25.6, 0, 0]},
+      "RightHand": {"r": [-67.5, 11.7, -27.9]},
+      "LeftUpperArm": {"r": [10, 0, -8]},
+      "LeftLowerArm": {"r": [25, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Plunge: dive firing straight down, hold the dive (ChargeHold) and land in a crouch."
+}

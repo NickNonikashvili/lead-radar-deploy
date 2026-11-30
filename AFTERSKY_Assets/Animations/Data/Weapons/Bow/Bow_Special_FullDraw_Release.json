@@ -1,0 +1,39 @@
+{
+  "name": "Bow_Special_FullDraw_Release", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "bow", "style": "Weapon",
+  "markers": [{"t": 0.02, "name": "Release"}, {"t": 0.02, "name": "HitStart"}, {"t": 0.02, "name": "SFX_BowRelease"}, {"t": 0.04, "name": "HitEnd"}, {"t": 0.3, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]},
+      "Head": {"r": [0.8, 36, 0]},
+      "RightUpperArm": {"r": [129.2, 0.1, -77.1]},
+      "RightLowerArm": {"r": [1.4, 0, 0]},
+      "RightHand": {"r": [-3.7, -6.1, -26.4]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.04, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]}}},
+    {"t": 0.06, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [153.5, 0.3, -75.7]},
+      "RightLowerArm": {"r": [5.3, 0, 0]},
+      "RightHand": {"r": [-3.9, -3.6, -20.5]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.09, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [0.8, 36, 0]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-14.4, -4.2, -0.6]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, -14, 0]},
+      "Head": {"r": [0.8, 10.5, 0]},
+      "RightUpperArm": {"r": [-38.4, -4.8, 10.1]},
+      "RightLowerArm": {"r": [51, 0, 0]},
+      "RightHand": {"r": [33, -12.4, -23.7]},
+      "LeftUpperArm": {"r": [2.7, 3.6, -14.2]},
+      "LeftLowerArm": {"r": [38.8, 0, 0]},
+      "LeftHand": {"r": [-31.7, -6.6, 12.9]}}}
+  ],
+  "notes": "Weapon special (part 2): release from the full-draw hold. Release at 0.02 s - instant on button-up."
+}

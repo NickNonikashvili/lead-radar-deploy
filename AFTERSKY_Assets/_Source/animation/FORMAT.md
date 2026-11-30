@@ -53,13 +53,15 @@ authored as **JSON keyframe files**. Tools in `_Source/animation/` then:
   - `SFX_<name>`
   - `PropDetach` / `PropAttach`: the held prop leaves the hand (thrown spear, dropped weapon) and returns.
     The preview hides the prop between them; game code spawns the projectile on `PropDetach`.
-  - `ModelSwap`: a transformation swaps to another model (wolf form, fly form) at this time.
+  - `ModelSwap`: a transformation swaps to another model (wolf form, fly form) at this time. (`VFX_Transform` is accepted as an alias.)
   - `Teleport`: a blink or teleport arrival; game code moves the character here.
 - `ease` / `dir` (per key, optional): Roblox `EasingStyle` (`Linear`, `Constant`, `Cubic`, `Elastic`, `Bounce`)
   and `EasingDirection` (`In`, `Out`, `InOut`). The ease describes the motion *into the next key*.
 - `pose`: joint name → `{"r": [x, y, z] degrees, "p": [x, y, z] studs}`.
   - Both are optional. `r` defaults to `[0,0,0]` (rest) and `p` to `[0,0,0]`.
   - A joint missing from a key is interpolated between the keys that do contain it.
+  - Before its first key and after its last key, a joint holds that keyed value, in Roblox too. Pin the hands and arms back to
+    rest on the first and last key unless the hold is intended.
   - A joint that appears in no key stays at rest (and is not animated in Roblox).
 - `notes`: intent, VFX, SFX and camera notes. These go into the spec doc.
 - `style` values: `Core`, `Weapon`, `Class`, `Historical`, `Fable`, `God Tier`, `???`.

@@ -1,6 +1,6 @@
 {
   "name": "Crouch_Walk", "length": 1.2, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Footstep"}, {"t": 0.6, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

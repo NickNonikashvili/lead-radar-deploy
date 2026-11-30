@@ -1,6 +1,6 @@
 {
   "name": "Swim_Stroke", "length": 1.2, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "VFX_Splash"}, {"t": 0.6, "name": "VFX_Splash"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {

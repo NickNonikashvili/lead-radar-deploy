@@ -92,8 +92,8 @@ def katana():
     a.k(0.75, w.P(lt=(-4, -4, 0), lt_p=(0, -0.55, 0), ut=(-6, -16, 0), step=0.5, two_hand=False,
                   R=R((0.5, -0.6, -0.6), 0.95, (0.4, -0.7, -0.6)), L=R((-0.6, -0.7, 0.3), 0.8)), "Cubic", "InOut")
     a.k(1.1, w.P(**hilt))
-    a.m(0.3, "SFX_Draw").m(0.31, "HitStart").m(0.31, "WeaponShow").m(0.42, "HitEnd").m(0.31, "VFX_IaiFlash")
-    a.m(0.75, "SFX_Chiburi").m(1.05, "WeaponHide").m(0.9, "CancelWindow")
+    a.m(0, "PropDetach").m(0.3, "SFX_Draw").m(0.31, "HitStart").m(0.31, "PropAttach").m(0.42, "HitEnd").m(0.31, "VFX_IaiFlash")
+    a.m(0.75, "SFX_Chiburi").m(1.05, "PropDetach").m(0.9, "CancelWindow")
     a.save()
     return w
 
@@ -223,14 +223,13 @@ def dagger():
     w.sheathe(sheathR, "Spin and sheathe both daggers at the hips.", length=0.5, hide=0.32, other={"L": sheathL}).save()
     a = w.anim("Special_Throw", 0.5, projectile=True, damaging=True, notes="Weapon special - throwing knife: "
                "a flick from the right hand (Thousand Needles uses this at a faster speed). Projectile spawns at "
-               "Release; the dagger re-appears in hand at WeaponShow.")
+               "Release; the dagger re-appears in hand at PropAttach.")
     a.k(0, w.guard(), "Cubic", "Out")
     a.k(0.12, w.P(lt=(-4, -10, 0), ut=(2, -20, 0), R=R((0.5, 0.75, 0.45), 0.8, (0.2, 0.5, 0.8))), "Cubic", "In")
     a.k(0.18, w.P(lt=(-10, 14, 0), ut=(-10, 20, 0), step=0.2, R=R((-0.1, 0.0, -1), 1.0, (0, 0.1, -1))), "Cubic", "Out")
     a.k(0.3, w.P(lt=(-12, 16, 0), ut=(-12, 22, 0), step=0.2, R=R((-0.3, -0.5, -0.8), 0.95, (0, -0.4, -1))), "Cubic", "InOut")
     a.k(0.5, w.guard())
-    a.m(0.12, "SFX_Swing").m(0.17, "Release").m(0.17, "WeaponHide").m(0.17, "HitStart").m(0.2, "HitEnd")
-    a.m(0.45, "WeaponShow")
+    a.m(0.12, "SFX_Swing").m(0.17, "PropDetach").m(0.17, "HitStart").m(0.2, "HitEnd").m(0.45, "PropAttach")
     a.save()
     return w
 
@@ -264,8 +263,8 @@ def spear():
     w.draw(back, "Pull the spear off the back and spin it into guard.", length=0.6, show=0.2).save()
     w.sheathe(back, "Spin and seat the spear on the back.", length=0.65, hide=0.45).save()
     a = w.anim("Special_Throw", 0.8, projectile=True, damaging=True, notes="Weapon special - javelin throw "
-               "(Ranger thrown spears): spear raised over the shoulder, step and hurl. Projectile at Release; "
-               "the spear returns/is re-equipped at WeaponShow.")
+               "(Ranger thrown spears): spear raised over the shoulder, step and hurl. Projectile spawns at "
+               "PropDetach; the spear returns/is re-equipped at PropAttach.")
     a.k(0, w.guard(), "Cubic", "Out")
     a.k(0.32, w.P(lt=(0, -45, 0), lt_p=(0, -0.4, 0), ut=(6, -30, 0), two_hand=False,
                   R=R((0.4, 0.7, 0.6), 0.85, (0, 0.2, -1)), la=(90, 0, -10, 10)), "Cubic", "In")
@@ -274,8 +273,8 @@ def spear():
     a.k(0.6, w.P(lt=(-12, 24, 0), lt_p=(0, -0.5, 0), ut=(-14, 28, 0), two_hand=False, step=0.5,
                  R=R((-0.4, -0.6, -0.7), 0.95, (0, -0.5, -1)), la=(-20, 0, -30, 20)), "Cubic", "InOut")
     a.k(0.8, w.guard())
-    a.m(0.192, "FeintWindowEnd").m(0.38, "SFX_Throw").m(0.4, "Release").m(0.4, "WeaponHide").m(0.4, "HitStart")
-    a.m(0.44, "HitEnd").m(0.75, "WeaponShow")
+    a.m(0.192, "FeintWindowEnd").m(0.38, "SFX_Throw").m(0.4, "PropDetach").m(0.4, "HitStart")
+    a.m(0.44, "HitEnd").m(0.75, "PropAttach")
     a.save()
     return w
 
@@ -411,15 +410,14 @@ def fist():
     a.k(0.22, w.P(upper=True, R=R((-0.6, -0.3, -0.75), 0.4, wrist=False), L=R((0.6, -0.3, -0.75), 0.4, wrist=False)),
         "Cubic", "InOut")
     a.k(0.5, w.P(upper=True))
-    a.m(0.22, "WeaponShow").m(0.22, "SFX_KnuckleCrack")
+    a.m(0.22, "SFX_KnuckleCrack")
     a.save()
     a = w.anim("Sheathe", 0.6, mask="upper", notes="Drop the guard: fist-in-palm salute, hands down.")
     a.k(0, w.P(upper=True), "Cubic", "InOut")
     a.k(0.35, w.P(upper=True, ut=(-10, 0, 0), R=R((-0.5, -0.2, -0.85), 0.45, wrist=False),
                   L=R((0.5, -0.2, -0.85), 0.45, wrist=False)), "Cubic", "InOut")
     a.k(0.6, pose(upper=True, ra=(0, 0, 5, 10), la=(0, 0, -5, 10)))
-    a.m(0.42, "WeaponHide")
-    a.save()
+        a.save()
     a = w.anim("Special_Counter", 0.9, damaging=True, notes="Weapon special - counter palm (Monk; Grandmaster's "
                "Turning the Tide extends it): a 0.18 s catch window (ParryStart-ParryEnd). If struck, code jumps "
                "to 0.32 (the palm strike) - otherwise the stance relaxes. HitStart/HitEnd are the counter palm.")
@@ -498,7 +496,10 @@ def staff():
 
 # ========================================================================================= SWORD+SHIELD
 def sword_shield():
-    shield_up = R((0.35, -0.25, -0.9), 0.62, None, (50, 0, 30, 100, (0, 0, 0)), wrist=False)
+    def SH(grip, seed=(70, -35, 50, 60, (0, 0, 0))):
+        """Shield arm: forearm across the chest so the plate on its outside faces forward."""
+        return dict(grip=V(*grip), aim=(0, 1, 0), edge=(-1, 0, 0), wrist=False, seed=seed)
+    shield_up = SH((-0.15, 0.4, -0.8))
     w = WeaponSet("SwordShield", "SwordShield", "sword_shield", "medium",
                   stance=dict(lt=(-4, -14, 0), lt_p=(0, -0.36, 0), ut=(-4, 4, 0),
                               feet={"R": (0.6, 0.4, 0, -15), "L": (-0.55, -0.45)}, front="L"),
@@ -522,7 +523,7 @@ def sword_shield():
     sheath = R((-0.75, -0.75, -0.2), 0.85, (-0.3, -0.5, 0.8))
     w.draw(sheath, "Draw the sword while bringing the shield up.").save()
     w.sheathe(sheath, "Sheathe the sword; shield drops to the side.").save()
-    block = R((0.15, 0.2, -1.0), 0.6, None, (80, 0, 30, 100, (0, 0, 0)), wrist=False)
+    block = SH((-0.1, 0.95, -0.8), (78, -22, 57, 51, (0, 0, 0)))
     a = w.anim("Block", 1.6, loop=True, mask="upper", notes="Shield block (Knight; Plate-Born drains 25% less "
                "posture). Shield raised to the face, sword tucked. Use instead of Combat/Block_Idle.")
     b0 = w.P(upper=True, L=block, ut=(-8, -10, 0), R=R((0.4, -0.5, 0.75), 0.7, (0, 0.6, -1)))
@@ -532,12 +533,11 @@ def sword_shield():
                "shove the shield forward with the shoulder behind it; 0.6 s stun on hit, posture damage. "
                "Beats block (counts as a guard-break).")
     a.k(0, w.guard(), "Cubic", "Out")
-    a.k(0.16, w.P(lt=(-6, -35, 0), lt_p=(0, -0.5, 0), ut=(-4, -15, 0), L=R((0.5, -0.35, -0.5), 0.45, wrist=False)),
-        "Cubic", "In")
-    a.k(0.26, w.P(lt=(-12, -5, 0), lt_p=(0, -0.6, 0), ut=(-10, -5, 0), step=0.55,
-                  L=R((0.25, -0.05, -1), 0.9, wrist=False)), "Cubic", "Out")
-    a.k(0.42, w.P(lt=(-12, -8, 0), lt_p=(0, -0.58, 0), ut=(-10, -6, 0), step=0.55,
-                  L=R((0.25, -0.1, -1), 0.85, wrist=False)), "Cubic", "InOut")
+    a.k(0.16, w.P(lt=(-6, -35, 0), lt_p=(0, -0.5, 0), ut=(-4, -15, 0), L=SH((-0.4, 0.2, -0.35))), "Cubic", "In")
+    a.k(0.26, w.P(lt=(-12, -5, 0), lt_p=(0, -0.6, 0), ut=(-10, -5, 0), step=0.55, L=SH((0.05, 0.1, -1.35))),
+        "Cubic", "Out")
+    a.k(0.42, w.P(lt=(-12, -8, 0), lt_p=(0, -0.58, 0), ut=(-10, -6, 0), step=0.55, L=SH((0.0, 0.1, -1.25))),
+        "Cubic", "InOut")
     a.k(0.7, w.guard())
     a.m(0.15, "SFX_Swing").m(0.2, "HitStart").m(0.32, "HitEnd").m(0.26, "Impact").m(0.26, "SFX_ShieldBash")
     a.m(0.58, "CancelWindow")

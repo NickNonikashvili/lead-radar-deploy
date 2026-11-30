@@ -1,6 +1,6 @@
 {
   "name": "Land_Hard", "length": 0.85, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Land"}, {"t": 0.06, "name": "Impact"}, {"t": 0.06, "name": "VFX_DustRing"}, {"t": 0.06, "name": "SFX_HeavyLand"}, {"t": 0.55, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

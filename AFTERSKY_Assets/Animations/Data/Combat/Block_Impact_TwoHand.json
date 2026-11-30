@@ -1,6 +1,6 @@
 {
   "name": "Block_Impact_TwoHand", "length": 0.4, "loop": false, "priority": "Action2", "mask": "upper",
-  "weapon": "greatsword", "style": "Historical",
+  "weapon": "greatsword", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 0, "name": "SFX_BlockClang"}, {"t": 0, "name": "VFX_BlockSparks"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

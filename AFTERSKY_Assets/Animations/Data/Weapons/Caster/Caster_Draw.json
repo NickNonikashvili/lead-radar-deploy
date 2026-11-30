@@ -1,0 +1,37 @@
+{
+  "name": "Caster_Draw", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "lantern", "style": "Weapon",
+  "markers": [{"t": 0, "name": "PropDetach"}, {"t": 0.16, "name": "PropAttach"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-35, 9.3, -14.2]},
+      "LeftLowerArm": {"r": [65.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0.8, -7.5, 0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]},
+      "Head": {"r": [0.8, -7.5, 0]},
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Unclip the lantern from the left hip and raise it."
+}

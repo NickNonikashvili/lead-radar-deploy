@@ -1,0 +1,72 @@
+{
+  "name": "Bow_Heavy", "length": 1, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "bow", "style": "Weapon",
+  "markers": [{"t": 0.288, "name": "SFX_BowDraw"}, {"t": 0.288, "name": "FeintWindowEnd"}, {"t": 0.55, "name": "Release"}, {"t": 0.55, "name": "SFX_BowRelease"}, {"t": 0.55, "name": "HitStart"}, {"t": 0.57, "name": "HitEnd"}, {"t": 0.82, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, -14, 0]},
+      "Head": {"r": [0.8, 10.5, 0]},
+      "RightUpperArm": {"r": [-38.4, -4.8, 10.1]},
+      "RightLowerArm": {"r": [51, 0, 0]},
+      "RightHand": {"r": [33, -12.4, -23.7]},
+      "LeftUpperArm": {"r": [2.7, 3.6, -14.2]},
+      "LeftLowerArm": {"r": [38.8, 0, 0]},
+      "LeftHand": {"r": [-31.7, -6.6, 12.9]}}},
+    {"t": 0.268, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]}}},
+    {"t": 0.288, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [85.9, -3.7, -75.3]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [0.9, 0.6, -0.8]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.318, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0.8, 36, 0]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [129.2, 0.1, -77.1]},
+      "RightLowerArm": {"r": [1.4, 0, 0]},
+      "RightHand": {"r": [-3.7, -6.1, -26.4]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [0.8, 36, 0]}}},
+    {"t": 0.53, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]}}},
+    {"t": 0.55, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [140.7, 0.4, -77.1]},
+      "RightLowerArm": {"r": [2.1, 0, 0]},
+      "RightHand": {"r": [-4.2, -6.6, -29.2]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.58, "ease": "Linear", "pose": {
+      "Head": {"r": [0.8, 36, 0]}}},
+    {"t": 0.59, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, -48, 0]}}},
+    {"t": 0.61, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [153.5, 0.3, -75.7]},
+      "RightLowerArm": {"r": [5.3, 0, 0]},
+      "RightHand": {"r": [-3.9, -3.6, -20.5]},
+      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
+      "LeftLowerArm": {"r": [0.9, 0, 0]},
+      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+    {"t": 0.64, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [0.8, 36, 0]}}},
+    {"t": 0.805, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-14.4, -4.2, -0.6]}}},
+    {"t": 1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, -14, 0]},
+      "Head": {"r": [0.8, 10.5, 0]},
+      "RightUpperArm": {"r": [-38.4, -4.8, 10.1]},
+      "RightLowerArm": {"r": [51, 0, 0]},
+      "RightHand": {"r": [33, -12.4, -23.7]},
+      "LeftUpperArm": {"r": [2.7, 3.6, -14.2]},
+      "LeftLowerArm": {"r": [38.8, 0, 0]},
+      "LeftHand": {"r": [-31.7, -6.6, 12.9]}}}
+  ],
+  "notes": "Aimed full-draw shot. Telegraph 0.48 s; feint = lower the bow before FeintWindowEnd (60% of the draw). Steady Aim / One Shot apply."
+}

@@ -1,0 +1,273 @@
+{
+ "name": "The_Crater_Heart",
+ "folder": "Monsters/The_Wound/The_Crater_Heart",
+ "category": "Monsters/The_Wound",
+ "cls": "heart",
+ "role": "boss",
+ "size": [
+  27.64,
+  26.63,
+  26.33
+ ],
+ "bones": 8,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/The_Wound/The_Crater_Heart.png",
+ "summary": "Wound boss: the still-beating core of the first fallen star.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.6,
+   "frames": 108,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.1,
+     "frame": 3,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 1.3,
+     "frame": 39,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 2.5,
+     "frame": 75,
+     "name": "SFX_Beat"
+    }
+   ],
+   "notes": "Heartbeat: a lub-dub every 1.2 s (core jolts up and twists), arteries breathe, the orbit ring turns once per loop. Roblox bones cannot scale, so add a Size/Transparency pulse on the core's _Glow in script at each SFX_Beat.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.05,
+     "frame": 2,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 0.65,
+     "frame": 20,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 1.25,
+     "frame": 38,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 1.85,
+     "frame": 56,
+     "name": "SFX_Beat"
+    }
+   ],
+   "notes": "Agitated loop (the Heart is anchored and never travels; use this as its 'combat idle'): racing heartbeat, ring spinning fast.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.969
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.019,
+     "frame": 31,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.419,
+     "frame": 43,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Artery Lash: the arteries curl back and tremble (0.97s telegraph), then whip outward in all four directions (ring hitbox).",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.6,
+   "frames": 78,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.197
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.197,
+     "frame": 36,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.197,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.197,
+     "frame": 36,
+     "name": "Release"
+    },
+    {
+     "t": 1.197,
+     "frame": 36,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.497,
+     "frame": 45,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pulse Wave: the beat quickens (1.20s telegraph), then one enormous beat sends an expanding shockwave ring.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.8,
+   "frames": 144,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.393
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 2.393,
+     "frame": 72,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.393,
+     "frame": 72,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.393,
+     "frame": 72,
+     "name": "Release"
+    },
+    {
+     "t": 2.993,
+     "frame": 90,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Starburst: the heartbeat accelerates to a roar and the orbit ring spins up while the core rises (2.39s telegraph, the longest in the Wound), then it bursts: white-gold star fire across the whole crater.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.0,
+   "frames": 120,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.1,
+     "frame": 33,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.1,
+     "frame": 33,
+     "name": "SFX_Beat"
+    },
+    {
+     "t": 4.0,
+     "frame": 120,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: still, then the first great beat; the ring starts to turn and the arteries rise.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Core flinches; arteries jerk.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.5,
+   "frames": 135,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 3.5,
+     "frame": 105,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.5,
+     "frame": 135,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: the beat slows and stops, the arteries droop, the ring grinds to a halt and the core sinks into its cradle.",
+   "file": "Animations/Creatures/Monsters/The_Wound/The_Crater_Heart/The_Crater_Heart_Death.fbx"
+  }
+ ]
+}

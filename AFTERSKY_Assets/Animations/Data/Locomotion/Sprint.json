@@ -1,6 +1,6 @@
 {
   "name": "Sprint", "length": 0.56, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Footstep"}, {"t": 0.28, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
@@ -28,6 +28,8 @@
       "LeftUpperLeg": {"r": [-48.2, 0, -6]},
       "LeftLowerLeg": {"r": [-151.6, 0, 0]},
       "LeftFoot": {"r": [-173.2, 1.6, 5.2]}}},
+    {"t": 0.075, "ease": "Linear", "pose": {
+      "LeftUpperLeg": {"r": [29.2, 0, -3]}}},
     {"t": 0.111, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [-17, 0, 0], "p": [0, -0.14, 0]},
       "RightUpperLeg": {"r": [36.3, 0, 0]},
@@ -71,6 +73,8 @@
       "RightUpperLeg": {"r": [-48.2, 0, 6]},
       "RightLowerLeg": {"r": [-151.6, 0, 0]},
       "RightFoot": {"r": [-173.2, -1.6, -5.2]}}},
+    {"t": 0.355, "ease": "Linear", "pose": {
+      "RightUpperLeg": {"r": [29.2, 0, 3]}}},
     {"t": 0.391, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [-17, 0, 0], "p": [0, -0.14, 0]},
       "LeftUpperLeg": {"r": [36.3, 0, 0]},

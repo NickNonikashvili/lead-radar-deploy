@@ -1,6 +1,6 @@
 {
   "name": "Shimmy_R", "length": 0.8, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.2, "name": "SFX_Grip"}, {"t": 0.6, "name": "SFX_Grip"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

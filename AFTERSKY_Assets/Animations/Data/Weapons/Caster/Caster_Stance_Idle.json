@@ -1,0 +1,37 @@
+{
+  "name": "Caster_Stance_Idle", "length": 2.4, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "lantern", "style": "Weapon",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]},
+      "Head": {"r": [0.8, -7.5, 0]},
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [1, 13, 0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-1.9, 10.9, 4.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.23, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0.8, -7.5, 0]}}},
+    {"t": 2.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]},
+      "Head": {"r": [0.8, -7.5, 0]},
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Star lantern / tome caster (Starcaller, Chronicler): lantern held forward-low in the left hand, right hand open over it, a slow floaty sway (Fable)."
+}

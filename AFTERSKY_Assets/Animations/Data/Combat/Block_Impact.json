@@ -1,14 +1,14 @@
 {
   "name": "Block_Impact", "length": 0.35, "loop": false, "priority": "Action2", "mask": "upper",
-  "weapon": "sword", "style": "Historical",
+  "weapon": "sword", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 0, "name": "SFX_BlockClang"}, {"t": 0, "name": "VFX_BlockSparks"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-6, -14, 0]},
       "Head": {"r": [4.1, 1.5, 0]},
-      "RightUpperArm": {"r": [72.4, 47.6, -13.7]},
-      "RightLowerArm": {"r": [84.7, 0, 0]},
-      "RightHand": {"r": [-80.5, 15.6, -45.1]},
+      "RightUpperArm": {"r": [69.8, 37.2, -20.2]},
+      "RightLowerArm": {"r": [83.9, 0, 0]},
+      "RightHand": {"r": [-88, 26, -39.7]},
       "LeftUpperArm": {"r": [70, 0, -10]},
       "LeftLowerArm": {"r": [110, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -26,9 +26,9 @@
     {"t": 0.35, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-6, -14, 0]},
       "Head": {"r": [4.1, 1.5, 0]},
-      "RightUpperArm": {"r": [72.4, 47.6, -13.7]},
-      "RightLowerArm": {"r": [84.7, 0, 0]},
-      "RightHand": {"r": [-80.5, 15.6, -45.1]},
+      "RightUpperArm": {"r": [69.8, 37.2, -20.2]},
+      "RightLowerArm": {"r": [83.9, 0, 0]},
+      "RightHand": {"r": [-88, 26, -39.7]},
       "LeftUpperArm": {"r": [70, 0, -10]},
       "LeftLowerArm": {"r": [110, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}}

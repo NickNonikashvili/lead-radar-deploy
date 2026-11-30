@@ -1,6 +1,6 @@
 {
   "name": "Mantle", "length": 0.75, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.22, "name": "SFX_Grip"}, {"t": 0.45, "name": "Footstep"}, {"t": 0.7, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

@@ -1,6 +1,6 @@
 {
   "name": "Launch", "length": 0.8, "loop": false, "priority": "Action3", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 0.4, "name": "RecoverWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

@@ -1,6 +1,6 @@
 {
   "name": "Run", "length": 0.7, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Footstep"}, {"t": 0.35, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

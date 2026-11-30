@@ -1,0 +1,68 @@
+{
+ "Idle": {
+  "length": 4.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 5.0,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.6
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.6,
+    "name": "SFX_Creak"
+   },
+   {
+    "t": 1.0,
+    "name": "Release"
+   },
+   {
+    "t": 2.0,
+    "name": "ReloadStart"
+   },
+   {
+    "t": 5.0,
+    "name": "Loaded"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.6,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.5,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 2.0,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.5,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

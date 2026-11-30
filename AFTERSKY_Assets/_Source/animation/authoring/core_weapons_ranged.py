@@ -52,7 +52,7 @@ def bow():
         base.pop("ra")
         return w.P(upper=upper, **base)
 
-    a = w.anim("Idle", 2.0, loop=True, priority="Action", mask="upper", notes="Bow at rest: held low in the "
+    a = w.anim("Stance_Idle", 2.0, loop=True, priority="Action", mask="upper", notes="Bow at rest: held low in the "
                "left hand, string hand loose by the quiver. Breathing sway.")
     i0 = w.P(upper=True)
     a.k(0, i0).k(1.0, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
@@ -118,13 +118,13 @@ def bow():
     a.k(0, pose(upper=True, **REST), "Cubic", "Out")
     a.k(0.18, w.P(upper=True, L=back, R=None, ra=(10, 0, 10, 30)), "Cubic", "InOut")
     a.k(0.5, w.P(upper=True))
-    a.m(0.18, "WeaponShow").m(0.18, "SFX_Draw")
+    a.m(0, "PropDetach").m(0.18, "PropAttach").m(0.18, "SFX_Draw")
     a.save()
     a = w.anim("Sheathe", 0.55, mask="upper", notes="Bow onto the back.")
     a.k(0, w.P(upper=True), "Cubic", "InOut")
     a.k(0.38, w.P(upper=True, L=back, R=None, ra=(10, 0, 10, 30)), "Cubic", "InOut")
     a.k(0.55, pose(upper=True, **REST))
-    a.m(0.38, "WeaponHide")
+    a.m(0.38, "PropDetach")
     a.save()
     a = w.anim("Special_FullDraw_Hold", 1.0, loop=True, mask="upper", notes="Weapon special (part 1): hold at "
                "full draw indefinitely (stamina drain). Tiny tremble. Play Special_FullDraw_Release on button-up.")
@@ -188,7 +188,7 @@ def crossbow():
     w = long_gun("Crossbow", "Crossbow", "crossbow", -1.3, "")
     aim_hl, hip_hl = (0.3, 0.45, -0.45), (0.35, -0.35, -0.6)
     aimed, shot = gun_shots(w, aim_hl, hip_hl, recoil=8, kind="crossbow")
-    a = w.anim("Idle", 2.0, loop=True, mask="upper", notes="Crossbow at low ready, stock under the right arm.")
+    a = w.anim("Stance_Idle", 2.0, loop=True, mask="upper", notes="Crossbow at low ready, stock under the right arm.")
     i0 = w.P(upper=True)
     a.k(0, i0).k(1.0, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
     shot("Light_1", 0.1, 0.13, 0.5, hip=True, notes="Hip shot from low ready - fast, inaccurate.").save()
@@ -260,7 +260,7 @@ def musket():
     w = long_gun("Musket", "Musket", "musket", -1.4, "")
     aim_hl, hip_hl = (0.35, 0.5, -0.4), (0.35, -0.4, -0.55)
     aimed, shot = gun_shots(w, aim_hl, hip_hl, recoil=16, kind="gun")
-    a = w.anim("Idle", 2.0, loop=True, mask="upper", notes="Scrap musket / blunderbuss at port arms.")
+    a = w.anim("Stance_Idle", 2.0, loop=True, mask="upper", notes="Scrap musket / blunderbuss at port arms.")
     i0 = w.P(upper=True)
     a.k(0, i0).k(1.0, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
     shot("Light_1", 0.1, 0.14, 0.55, hip=True, rec=20, notes="Blunderbuss hip blast: wide cone, short range, "
@@ -370,7 +370,7 @@ def pistol():
         a.m(t_rel, "SFX_GunShot")
         return a
 
-    a = w.anim("Idle", 1.6, loop=True, mask="upper", notes="Revolver at low ready by the right thigh.")
+    a = w.anim("Stance_Idle", 1.6, loop=True, mask="upper", notes="Revolver at low ready by the right thigh.")
     i0 = w.P(upper=True)
     a.k(0, i0).k(0.8, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
     specs = [("Light_1", 0.08, 0.1, 0.4, dict(), "Hip snap shot - the fastest shot in the game."),
@@ -438,7 +438,7 @@ def pistol():
     a.k(0.1, w.P(upper=True, R=holster), "Cubic", "In")
     a.k(0.22, aimP("R"), "Cubic", "Out")
     a.k(0.35, w.P(upper=True))
-    a.m(0.1, "WeaponShow").m(0.1, "SFX_Draw")
+    a.m(0, "PropDetach").m(0.1, "PropAttach").m(0.1, "SFX_Draw")
     a.save()
     a = w.anim("Sheathe", 0.6, mask="upper", notes="Trigger-guard spin, then holster.")
     a.k(0, w.P(upper=True), "Cubic", "InOut")
@@ -446,7 +446,7 @@ def pistol():
     a.k(0.32, w.P(upper=True, R=RS((0.3, -0.45, -1), 0.8, (0, -0.6, 1))), "Cubic", "InOut")
     a.k(0.45, w.P(upper=True, R=holster), "Cubic", "InOut")
     a.k(0.6, pose(upper=True, **REST))
-    a.m(0.45, "WeaponHide").m(0.25, "SFX_Spin")
+    a.m(0.45, "PropDetach").m(0.25, "SFX_Spin")
     a.save()
     a = w.anim("Special_Reload", 1.1, mask="upper", notes="Weapon special - revolver reload: flip the cylinder, "
                "eject, thumb in six rounds, snap shut. AmmoLoaded at 0.95. Speed scales with Fast Hands.")
@@ -470,7 +470,7 @@ def pistol():
                    stance=dict(lt=(0, 0, 0), lt_p=(0, -0.26, 0), ut=(-2, 0, 0),
                                feet={"R": (0.62, 0.1), "L": (-0.6, -0.1)}, front="L"),
                    guard_R=low, guard_L=lowL)
-    a = dw.anim("Idle", 1.6, loop=True, mask="upper", notes="Dual revolvers at low ready.")
+    a = dw.anim("Stance_Idle", 1.6, loop=True, mask="upper", notes="Dual revolvers at low ready.")
     i0 = dw.P(upper=True)
     a.k(0, i0).k(0.8, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
 
@@ -517,12 +517,12 @@ def pistol():
 # ============================================================================================= CASTER
 def caster():
     lantern = RS((0.15, -0.85, -0.6), 0.85, None, (35, 0, -10, 40, (0, 0, 0)), wrist=False)
-    w = WeaponSet("Caster", "Caster", "lantern", "medium", style="Fable",
+    w = WeaponSet("Caster", "Caster", "lantern", "medium", style="Weapon",
                   stance=dict(lt=(0, 6, 0), lt_p=(0, -0.24, 0), ut=(-2, 4, 0),
                               feet={"R": (0.62, -0.25), "L": (-0.55, 0.3)}, front="R"),
                   guard_R=RS((-0.25, -0.75, -0.6), 0.7, None, (40, 0, 10, 70, (0, 0, 0)), wrist=False),
                   guard_L=lantern)
-    a = w.anim("Idle", 2.4, loop=True, mask="upper", notes="Star lantern / tome caster (Starcaller, Chronicler): "
+    a = w.anim("Stance_Idle", 2.4, loop=True, mask="upper", notes="Star lantern / tome caster (Starcaller, Chronicler): "
                "lantern held forward-low in the left hand, right hand open over it, a slow floaty sway (Fable).")
     i0 = w.P(upper=True)
     a.k(0, i0).k(1.2, add(add(i0, "UpperTorso", r=(3, 3, 0)), "RightUpperArm", r=(6, 0, 4))).close_loop().save()
@@ -603,13 +603,13 @@ def caster():
     a.k(0, pose(upper=True, **REST), "Cubic", "Out")
     a.k(0.16, w.P(upper=True, **belt), "Cubic", "InOut")
     a.k(0.5, w.P(upper=True))
-    a.m(0.16, "WeaponShow")
+    a.m(0, "PropDetach").m(0.16, "PropAttach")
     a.save()
     a = w.anim("Sheathe", 0.55, mask="upper", notes="Clip the lantern back on the hip.")
     a.k(0, w.P(upper=True), "Cubic", "InOut")
     a.k(0.38, w.P(upper=True, **belt), "Cubic", "InOut")
     a.k(0.55, pose(upper=True, **REST))
-    a.m(0.38, "WeaponHide")
+    a.m(0.38, "PropDetach")
     a.save()
     a = w.anim("Special_Tome_Write", 1.8, mask="upper", projectile=True, damaging=True, notes="Weapon special - "
                "Chronicler tome: open the tome on the left forearm, write a word in the air with quick quill "

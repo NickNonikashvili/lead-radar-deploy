@@ -1,6 +1,6 @@
 {
   "name": "Knockdown_Roll_L", "length": 0.6, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "IFrameStart"}, {"t": 0.15, "name": "SFX_Roll"}, {"t": 0.3, "name": "IFrameEnd"}, {"t": 0.45, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

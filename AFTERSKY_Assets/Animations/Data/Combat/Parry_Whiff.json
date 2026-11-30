@@ -1,6 +1,6 @@
 {
   "name": "Parry_Whiff", "length": 0.55, "loop": false, "priority": "Action", "mask": "full",
-  "weapon": "sword", "style": "Historical",
+  "weapon": "sword", "style": "Core",
   "markers": [{"t": 0.45, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
@@ -13,9 +13,9 @@
       "LeftFoot": {"r": [53.2, -12, 8.2]},
       "UpperTorso": {"r": [-8, 10, 0]},
       "Head": {"r": [5, -24, 0]},
-      "RightUpperArm": {"r": [40.4, 19.6, -11.5]},
-      "RightLowerArm": {"r": [115.5, 0, 0]},
-      "RightHand": {"r": [-80.4, 4.1, -45]},
+      "RightUpperArm": {"r": [44.6, 24.5, -17.9]},
+      "RightLowerArm": {"r": [120, 0, 0]},
+      "RightHand": {"r": [-95.3, 2.5, -7.1]},
       "LeftUpperArm": {"r": [25, 0, -35]},
       "LeftLowerArm": {"r": [40, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -30,9 +30,9 @@
     {"t": 0.1, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-14, 25, 0]}}},
     {"t": 0.12, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [74.8, 31.8, -42.3]},
-      "RightLowerArm": {"r": [79.6, 0, 0]},
-      "RightHand": {"r": [-80.8, 11.4, -45.2]},
+      "RightUpperArm": {"r": [77.8, 30.2, -42.7]},
+      "RightLowerArm": {"r": [78.5, 0, 0]},
+      "RightHand": {"r": [-95.7, 11.9, -50.2]},
       "LeftUpperArm": {"r": [-10, 0, -50]},
       "LeftLowerArm": {"r": [20, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -49,9 +49,9 @@
     {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-10, 15, 0]}}},
     {"t": 0.32, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [61.6, 39.9, -31.6]},
-      "RightLowerArm": {"r": [82.5, 0, 0]},
-      "RightHand": {"r": [-80.4, 14.7, -45.2]},
+      "RightUpperArm": {"r": [63.6, 38.3, -32.6]},
+      "RightLowerArm": {"r": [83.2, 0, 0]},
+      "RightHand": {"r": [-95.3, 14.7, -50.1]},
       "LeftUpperArm": {"r": [0, 0, -40]},
       "LeftLowerArm": {"r": [25, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -67,9 +67,9 @@
       "LeftFoot": {"r": [47.8, -6.4, 6.1]},
       "UpperTorso": {"r": [-4, -8, 0]},
       "Head": {"r": [3.3, -3, 0]},
-      "RightUpperArm": {"r": [14.6, 15.3, -9.5]},
-      "RightLowerArm": {"r": [90.4, 0, 0]},
-      "RightHand": {"r": [-58.6, -4.9, -45]},
+      "RightUpperArm": {"r": [14.9, 14.6, -9.3]},
+      "RightLowerArm": {"r": [89.1, 0, 0]},
+      "RightHand": {"r": [-57.7, -4.5, -50]},
       "LeftUpperArm": {"r": [35, 0, -18]},
       "LeftLowerArm": {"r": [70, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}}

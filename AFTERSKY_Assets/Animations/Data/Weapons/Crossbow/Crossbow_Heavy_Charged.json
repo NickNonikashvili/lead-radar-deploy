@@ -1,0 +1,59 @@
+{
+  "name": "Crossbow_Heavy_Charged", "length": 1.5, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "crossbow", "style": "Weapon",
+  "markers": [{"t": 0.3, "name": "ChargeHold"}, {"t": 0.55, "name": "FeintWindowEnd"}, {"t": 0.9, "name": "ChargeFull"}, {"t": 0.92, "name": "Release"}, {"t": 0.92, "name": "HitStart"}, {"t": 0.92, "name": "SFX_CrossbowShot"}, {"t": 0.94, "name": "HitEnd"}, {"t": 1.25, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-5, -22, 0]},
+      "Head": {"r": [2.1, 16.5, 0]},
+      "RightUpperArm": {"r": [-26.4, 39.4, -42.4]},
+      "RightLowerArm": {"r": [107.2, 0, 0]},
+      "RightHand": {"r": [-95.1, 2.4, -37.5]},
+      "LeftUpperArm": {"r": [35.4, -20.1, 40.7]},
+      "LeftLowerArm": {"r": [45.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4, -26, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-22.6, 57.4, -71.9]},
+      "RightLowerArm": {"r": [126.4, 0, 0]},
+      "RightHand": {"r": [-92.1, 14.4, -50]},
+      "LeftUpperArm": {"r": [69.5, -7.1, 57.4]},
+      "LeftLowerArm": {"r": [39.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-6, 14, 0]}}},
+    {"t": 0.88, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4, -26, 0]}}},
+    {"t": 0.9, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-22.6, 57.4, -71.9]},
+      "RightLowerArm": {"r": [126.4, 0, 0]},
+      "RightHand": {"r": [-92.1, 14.4, -50]},
+      "LeftUpperArm": {"r": [69.5, -7.1, 57.4]},
+      "LeftLowerArm": {"r": [39.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.93, "ease": "Linear", "pose": {
+      "Head": {"r": [-6, 14, 0]}}},
+    {"t": 0.94, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [8, -26, 0]}}},
+    {"t": 0.96, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-20.4, 54.5, -67.1]},
+      "RightLowerArm": {"r": [126.5, 0, 0]},
+      "RightHand": {"r": [-92.5, 18.5, -46.9]},
+      "LeftUpperArm": {"r": [72.9, -4.9, 58.2]},
+      "LeftLowerArm": {"r": [38.2, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.99, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [0, 14, 0]}}},
+    {"t": 1.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-5, -22, 0]},
+      "Head": {"r": [2.1, 16.5, 0]},
+      "RightUpperArm": {"r": [-29.4, 37.3, -43.9]},
+      "RightLowerArm": {"r": [107.3, 0, 0]},
+      "RightHand": {"r": [-95.1, 5.8, -38]},
+      "LeftUpperArm": {"r": [35.8, -19.7, 41]},
+      "LeftLowerArm": {"r": [44.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Charged piercing bolt: aim and hold (ChargeHold) while the string creaks; ChargeFull at 0.9; Release on button-up."
+}

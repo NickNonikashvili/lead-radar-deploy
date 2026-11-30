@@ -1,6 +1,6 @@
 {
   "name": "Grab", "length": 0.65, "loop": false, "priority": "Action", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.18, "name": "GrabStart"}, {"t": 0.18, "name": "SFX_GrabWhoosh"}, {"t": 0.3, "name": "GrabEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

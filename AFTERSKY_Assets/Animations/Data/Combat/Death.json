@@ -1,6 +1,6 @@
 {
   "name": "Death", "length": 1.6, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 1.1, "name": "SFX_BodyFall"}, {"t": 1.1, "name": "Land"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

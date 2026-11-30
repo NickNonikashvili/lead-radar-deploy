@@ -1,6 +1,6 @@
 {
   "name": "Knockdown_Stay_Down", "length": 2.4, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 2.4, "name": "RecoverWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

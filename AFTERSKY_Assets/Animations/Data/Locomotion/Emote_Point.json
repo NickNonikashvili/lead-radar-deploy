@@ -1,6 +1,6 @@
 {
   "name": "Emote_Point", "length": 1.6, "loop": false, "priority": "Action", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

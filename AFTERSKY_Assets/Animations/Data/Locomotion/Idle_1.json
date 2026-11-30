@@ -1,6 +1,6 @@
 {
   "name": "Idle_1", "length": 3.2, "loop": true, "priority": "Idle", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

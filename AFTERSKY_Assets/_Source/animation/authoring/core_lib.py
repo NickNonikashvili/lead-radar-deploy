@@ -89,8 +89,10 @@ MARKERS = {"HitStart", "HitEnd", "ParryStart", "ParryEnd", "IFrameStart", "IFram
            "Footstep", "FeintWindowEnd",
            # AFTERSKY core extensions (documented in Spec/AFTERSKY_Animation_Design.md)
            "ChargeHold", "ChargeFull", "BlockStart", "BlockEnd", "GrabStart", "GrabEnd", "SuperArmorStart",
-           "SuperArmorEnd", "CancelWindow", "RecoverWindow", "Impact", "Land", "WeaponShow", "WeaponHide",
-           "AmmoLoaded", "InteractComplete", "Throw", "Exposed", "ExposedEnd"}
+           "SuperArmorEnd", "CancelWindow", "RecoverWindow", "Impact", "Land",
+           "AmmoLoaded", "InteractComplete", "Throw", "Exposed", "ExposedEnd",
+           # FORMAT.md additions
+           "PropDetach", "PropAttach", "ModelSwap", "Teleport"}
 
 
 def rx(a):
@@ -375,8 +377,9 @@ def pose(lt=(0, 0, 0), lt_p=(0, 0, 0), ut=(0, 0, 0), head=None, head_add=(0, 0, 
         off = two_hand if two_hand not in (None, False) else TWO_HAND.get(weapon, 0.5)
         Ru, tu = utW
         c = np.array((0.0, 0.4, 0.0)) + np.asarray(R["hl"], float)
-        av = np.asarray(R["al"], float)
-        av = av / np.linalg.norm(av)
+        aw = np.asarray(R["al"], float)          # weapon axis: CHARACTER frame (where it points in the world)
+        aw = aw / np.linalg.norm(aw)
+        av = Ru.T @ aw                            # ...expressed in the chest frame for the reach clamp
         comfort = np.array((0.0, 0.35, -0.75))
         shR, shL = PIV["RightUpperArm"], PIV["LeftUpperArm"]
         for _ in range(40):
@@ -570,7 +573,7 @@ ALL_ANIMS = []
 
 class Anim:
     def __init__(self, group, name, length, loop=False, priority="Action", mask="full", weapon="none",
-                 style="Historical", notes="", overlap=True, grounded=True, airborne=False, damaging=None,
+                 style="Core", notes="", overlap=True, grounded=True, airborne=False, damaging=None,
                  projectile=False, dodge=False, lead=None):
         self.group, self.name, self.length, self.loop = group, name, float(length), loop
         self.priority, self.mask, self.weapon, self.style, self.notes = priority, mask, weapon, style, notes
@@ -730,7 +733,7 @@ class Anim:
                     w.append(f"{a} >= {b}")
         if self.damaging and "HitStart" not in names:
             w.append("damaging anim without HitStart")
-        if self.projectile and "Release" not in names:
+        if self.projectile and "Release" not in names and "PropDetach" not in names:
             w.append("projectile anim without Release")
         if self.dodge and "IFrameStart" not in names:
             w.append("dodge without IFrameStart")

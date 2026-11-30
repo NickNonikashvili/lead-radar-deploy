@@ -1,6 +1,6 @@
 {
   "name": "Wall_Splat", "length": 0.5, "loop": false, "priority": "Action3", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Impact"}, {"t": 0, "name": "VFX_WallCrack"}, {"t": 0, "name": "SFX_WallSplat"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

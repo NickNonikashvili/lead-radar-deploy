@@ -1,0 +1,252 @@
+{
+ "name": "The_Tow_King",
+ "folder": "Monsters/Graveyard_of_Trucks/The_Tow_King",
+ "category": "Monsters/Graveyard_of_Trucks",
+ "cls": "towking",
+ "role": "boss",
+ "size": [
+  21.34,
+  32.12,
+  20.2
+ ],
+ "bones": 19,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King.png",
+ "summary": "Graveyard boss: tow truck rebuilt into a crawling scrap giant.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: engine shudder, cab-head scanning with its headlights, bumper-jaw clacking, tow hook swinging.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.867,
+   "frames": 86,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.439,
+     "frame": 43,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Crawl: the hydraulic arms reach and drag alternately while the rear wheels grind round; the cab-head lurches.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.933,
+   "frames": 88,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.159
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.285,
+     "frame": 39,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.365,
+     "frame": 41,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.365,
+     "frame": 41,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.515,
+     "frame": 45,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Scrap hammer: hauls the right hydraulic arm high, holds, then hammers it down (shockwave).",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.767,
+   "frames": 83,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.165
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.274,
+     "frame": 38,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.424,
+     "frame": 43,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Bumper bite: rears the cab back, bumper-jaw dropping open (1.17s telegraph), then lunges and crunches it shut.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 6.267,
+   "frames": 188,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.665
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "VFX_BeaconFlash"
+    },
+    {
+     "t": 2.097,
+     "frame": 63,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.097,
+     "frame": 63,
+     "name": "Release"
+    },
+    {
+     "t": 3.536,
+     "frame": 106,
+     "name": "GrabHold"
+    },
+    {
+     "t": 4.975,
+     "frame": 149,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Tow Hook: the beacon flashes and the crane boom cranks up and back (1.66s telegraph), then whips forward and down to fling the hook (Release): a grabbed player is reeled in until HitEnd.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.467,
+   "frames": 164,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.439,
+     "frame": 43,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.439,
+     "frame": 43,
+     "name": "SFX_Horn"
+    },
+    {
+     "t": 5.469,
+     "frame": 164,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: digs in the outriggers and rears the cab up, arms spread, bumper-jaw open, blaring its horn.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.733,
+   "frames": 22,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Chassis jolts; cab-head snaps aside.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.333,
+   "frames": 130,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.303,
+     "frame": 69,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.303,
+     "frame": 69,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.318,
+     "frame": 130,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: rears in a last horn-blast, then the arms splay, the chassis drops and the boom crashes down; lights die (fade _Glow).",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/The_Tow_King/The_Tow_King_Death.fbx"
+  }
+ ]
+}

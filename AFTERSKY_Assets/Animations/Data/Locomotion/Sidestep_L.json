@@ -1,6 +1,6 @@
 {
   "name": "Sidestep_L", "length": 0.25, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.03, "name": "IFrameStart"}, {"t": 0.04, "name": "SFX_Whoosh"}, {"t": 0.15, "name": "IFrameEnd"}, {"t": 0.19, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

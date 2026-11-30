@@ -1,0 +1,190 @@
+{
+ "Idle": {
+  "length": 8.333,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 6.667,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Choir"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 3.467,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.241
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.396,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.476,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.476,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 1.596,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 4.567,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.224
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.374,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.374,
+    "name": "Release"
+   },
+   {
+    "t": 3.222,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 8.3,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   4.295
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Voice1"
+   },
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.499,
+    "name": "SFX_Voice2"
+   },
+   {
+    "t": 0.999,
+    "name": "SFX_Voice3"
+   },
+   {
+    "t": 1.498,
+    "name": "SFX_Voice4"
+   },
+   {
+    "t": 1.998,
+    "name": "SFX_Voice5"
+   },
+   {
+    "t": 2.497,
+    "name": "SFX_Voice6"
+   },
+   {
+    "t": 2.996,
+    "name": "SFX_Voice7"
+   },
+   {
+    "t": 3.496,
+    "name": "SFX_Voice8"
+   },
+   {
+    "t": 4.295,
+    "name": "CameraShake"
+   },
+   {
+    "t": 4.295,
+    "name": "HitStart"
+   },
+   {
+    "t": 4.295,
+    "name": "Release"
+   },
+   {
+    "t": 6.293,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 6.333,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 1.665,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.665,
+    "name": "SFX_Choir"
+   },
+   {
+    "t": 6.325,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 1.0,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 6.333,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 5.66,
+    "name": "DeathGround"
+   },
+   {
+    "t": 6.325,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

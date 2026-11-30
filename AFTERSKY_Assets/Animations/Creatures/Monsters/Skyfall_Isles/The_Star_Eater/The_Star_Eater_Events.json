@@ -1,0 +1,158 @@
+{
+ "Idle": {
+  "length": 11.633,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 9.7,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_WhaleSong"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 3.633,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.05
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.2,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.3,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.4,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 4.333,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.297
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.481,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.631,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.631,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 1.731,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 9.233,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.853
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.853,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.853,
+    "name": "VFX_Inhale"
+   },
+   {
+    "t": 5.736,
+    "name": "HitEnd"
+   },
+   {
+    "t": 6.222,
+    "name": "CameraShake"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 8.933,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 2.33,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.33,
+    "name": "SFX_WhaleSong"
+   },
+   {
+    "t": 8.931,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.967,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 7.767,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.165,
+    "name": "SFX_WhaleSong"
+   },
+   {
+    "t": 7.766,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

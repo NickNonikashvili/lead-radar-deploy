@@ -1,0 +1,124 @@
+{
+ "name": "Myth_Engine_Drone",
+ "folder": "Monsters/The_Wound/Myth_Engine_Drone",
+ "category": "Monsters/The_Wound",
+ "cls": "drone",
+ "role": "monster",
+ "size": [
+  5.18,
+  3.1,
+  4.04
+ ],
+ "bones": 5,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/The_Wound/Myth_Engine_Drone.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.0,
+   "frames": 60,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hover: fans spinning (24 rev/s), body bobbing and trimming, gun turret scanning.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Myth_Engine_Drone/Myth_Engine_Drone_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.0,
+   "frames": 60,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Fly: pitched nose-down into the move, fans spinning.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Myth_Engine_Drone/Myth_Engine_Drone_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.733,
+   "frames": 52,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.437
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "VFX_AimLight"
+    },
+    {
+     "t": 0.487,
+     "frame": 15,
+     "name": "Release1"
+    },
+    {
+     "t": 0.687,
+     "frame": 21,
+     "name": "Release2"
+    },
+    {
+     "t": 0.887,
+     "frame": 27,
+     "name": "Release3"
+    }
+   ],
+   "notes": "Burst fire: tips the gun down at the target with the amber eye flaring (0.44s telegraph), then three recoiling shots.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Myth_Engine_Drone/Myth_Engine_Drone_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Knocked off-trim.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Myth_Engine_Drone/Myth_Engine_Drone_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.9,
+   "frames": 57,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.6,
+     "frame": 48,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.9,
+     "frame": 57,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: sparks, spins out of control and crashes.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Myth_Engine_Drone/Myth_Engine_Drone_Death.fbx"
+  }
+ ]
+}

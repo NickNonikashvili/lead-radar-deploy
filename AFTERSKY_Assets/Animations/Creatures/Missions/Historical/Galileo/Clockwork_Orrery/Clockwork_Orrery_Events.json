@@ -1,0 +1,23 @@
+{
+ "Idle": {
+  "length": 30.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 6.0,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "PhaseShift"
+   },
+   {
+    "t": 6.0,
+    "name": "PhaseEnd"
+   }
+  ]
+ }
+}

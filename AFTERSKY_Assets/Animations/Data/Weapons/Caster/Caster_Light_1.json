@@ -1,0 +1,59 @@
+{
+  "name": "Caster_Light_1", "length": 0.55, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "lantern", "style": "Weapon",
+  "markers": [{"t": 0.14, "name": "VFX_CastGather"}, {"t": 0.2, "name": "Release"}, {"t": 0.2, "name": "HitStart"}, {"t": 0.2, "name": "SFX_Cast"}, {"t": 0.22, "name": "HitEnd"}, {"t": 0.34, "name": "ComboWindow"}, {"t": 0.41, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]},
+      "Head": {"r": [0.8, -7.5, 0]},
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [4, -40, 0]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [78.3, -38.9, 104.3]},
+      "RightLowerArm": {"r": [107.1, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-4.6, 7.8, -10.1]},
+      "LeftLowerArm": {"r": [64.9, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-1.7, 30, 0]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-6, 24, 0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [91.2, -18.3, 8.7]},
+      "RightLowerArm": {"r": [25.4, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [5.6, -22.2, 13.5]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.23, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.5, -18, 0]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, 26.4, 0]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [82.2, -18.3, 6.1]},
+      "RightLowerArm": {"r": [39.1, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [7.6, -23.5, 15.3]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.37, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [3.3, -19.8, 0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 10, 0]},
+      "Head": {"r": [0.8, -7.5, 0]},
+      "RightUpperArm": {"r": [-7.9, 10.9, 0.8]},
+      "RightLowerArm": {"r": [92.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
+      "LeftLowerArm": {"r": [65, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Palm thrust: a star-mote flies from the right palm. 0.14 s gather."
+}

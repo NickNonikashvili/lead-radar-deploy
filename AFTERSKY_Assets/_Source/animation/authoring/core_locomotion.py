@@ -380,7 +380,7 @@ def build():
                         "LeftUpperLeg": (-6, 0, -3), "LeftLowerLeg": (-72, 0, 0), "LeftFoot": (-25, 0, 0)}))
     a.close_loop().save()
 
-    a = Anim(G, "Glide", 1.2, loop=True, priority="Movement", airborne=True, style="Fable", notes="Glide (Wax-"
+    a = Anim(G, "Glide", 1.2, loop=True, priority="Movement", airborne=True, notes="Glide (Wax-"
              "Feather Cloak / Icarus / Moth-Wing Cape). Body flat, arms spread as wings, legs trail; slow banking "
              "wobble. Wind pushes gliders: add LowerTorso Z bank from code if needed.")
     g0 = pose(lt=(-68, 0, 0), ut=(14, 0, 0), head=(48, 0, 0), ra=(-6, -8, 88, 6), la=(-6, 8, -88, 6),

@@ -1,0 +1,31 @@
+{
+ "Idle": {
+  "length": 6.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 4.5,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.0,
+    "name": "SFX_Click"
+   },
+   {
+    "t": 2.0,
+    "name": "SFX_Click"
+   },
+   {
+    "t": 3.0,
+    "name": "Aligned"
+   },
+   {
+    "t": 3.0,
+    "name": "SFX_Click"
+   }
+  ]
+ }
+}

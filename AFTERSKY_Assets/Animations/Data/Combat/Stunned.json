@@ -1,6 +1,6 @@
 {
   "name": "Stunned", "length": 1, "loop": true, "priority": "Action3", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "VFX_StunStars"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {

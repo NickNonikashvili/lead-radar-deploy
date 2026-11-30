@@ -1,0 +1,66 @@
+{
+ "Idle": {
+  "length": 2.367,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 1.6,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Attack1": {
+  "length": 1.567,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.588
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.661,
+    "name": "HitStart"
+   },
+   {
+    "t": 0.809,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.4,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 1.733,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 0.953,
+    "name": "DeathGround"
+   },
+   {
+    "t": 1.747,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

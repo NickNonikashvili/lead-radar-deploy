@@ -1,0 +1,120 @@
+{
+ "name": "Cable_Serpent",
+ "folder": "Monsters/Old_Babel/Cable_Serpent",
+ "category": "Monsters/Old_Babel",
+ "cls": "serpent",
+ "role": "monster",
+ "size": [
+  5.61,
+  10.28,
+  5.66
+ ],
+ "bones": 13,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Old_Babel/Cable_Serpent.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.933,
+   "frames": 118,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: slow breathing undulation along the body, head sways, tongue/jaw flicks.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Cable_Serpent/Cable_Serpent_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.567,
+   "frames": 47,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Slither"
+    }
+   ],
+   "notes": "Slither: lateral S-wave travelling head-to-tail, head held steady.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Cable_Serpent/Cable_Serpent_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.467,
+   "frames": 44,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.448
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.537,
+     "frame": 16,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.666,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Strike: rears the front third into an S-coil and opens the jaws (0.45s telegraph), then lunges forward and snaps.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Cable_Serpent/Cable_Serpent_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Recoils: the body kinks away, head snaps back.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Cable_Serpent/Cable_Serpent_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.376,
+     "frame": 41,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.555,
+     "frame": 77,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: rears in a last spasm, convulses, then the coils go slack and the head drops.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Cable_Serpent/Cable_Serpent_Death.fbx"
+  }
+ ]
+}

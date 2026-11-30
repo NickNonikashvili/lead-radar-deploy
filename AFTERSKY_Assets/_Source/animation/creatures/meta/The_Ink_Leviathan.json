@@ -1,0 +1,227 @@
+{
+ "name": "The_Ink_Leviathan",
+ "folder": "Monsters/Endless_Descent/The_Ink_Leviathan",
+ "category": "Monsters/Endless_Descent",
+ "cls": "serpent",
+ "role": "boss",
+ "size": [
+  20.68,
+  61.93,
+  27.27
+ ],
+ "bones": 9,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan.png",
+ "summary": "Depth Lord: 60-stud ink serpent swimming through air.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 6.3,
+   "frames": 189,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: slow breathing undulation along the body, head sways, tongue/jaw flicks, hovering bob.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.533,
+   "frames": 76,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Slither"
+    }
+   ],
+   "notes": "Swim through the air: lateral S-wave travelling head-to-tail, head held steady.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.972
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.086,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.262,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Strike: rears the front third into an S-coil and opens the jaws (0.97s telegraph), then lunges forward and snaps.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.033,
+   "frames": 91,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.201
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.283,
+     "frame": 38,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.514,
+     "frame": 45,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Tail whip: lifts and cocks the tail (1.20s telegraph), then lashes it across in a travelling wave.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.6,
+   "frames": 168,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    3.133
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.716,
+     "frame": 51,
+     "name": "VFX_Shadow"
+    },
+    {
+     "t": 3.299,
+     "frame": 99,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.379,
+     "frame": 101,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.499,
+     "frame": 105,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Ink Tide: Rears over the floor and plunges through it in a wave of ink. Ink Tide: rises tall over the target, jaws gaping, casting its shadow (3.13s telegraph), then plunges down mouth-first and snaps shut.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.667,
+   "frames": 170,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.654,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.654,
+     "frame": 50,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 5.67,
+     "frame": 170,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: coils low, then rears tall with jaws wide and screams, body shivering.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.867,
+   "frames": 26,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Recoils: the body kinks away, head snaps back.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.1,
+   "frames": 123,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.205,
+     "frame": 66,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.205,
+     "frame": 66,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.095,
+     "frame": 123,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: rears in a last spasm, convulses, then the coils go slack and the head drops as it falls from the air.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Ink_Leviathan/The_Ink_Leviathan_Death.fbx"
+  }
+ ]
+}

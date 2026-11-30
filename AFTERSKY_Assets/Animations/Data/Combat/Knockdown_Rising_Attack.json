@@ -1,6 +1,6 @@
 {
   "name": "Knockdown_Rising_Attack", "length": 0.8, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "IFrameStart"}, {"t": 0.24, "name": "IFrameEnd"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.26, "name": "SFX_Sweep"}, {"t": 0.4, "name": "HitEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {

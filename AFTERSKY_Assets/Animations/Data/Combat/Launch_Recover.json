@@ -1,6 +1,6 @@
 {
   "name": "Launch_Recover", "length": 0.35, "loop": false, "priority": "Action4", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.02, "name": "IFrameStart"}, {"t": 0.02, "name": "SFX_Whoosh"}, {"t": 0.14, "name": "IFrameEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

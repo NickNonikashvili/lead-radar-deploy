@@ -1,6 +1,6 @@
 {
   "name": "Wall_Run_R", "length": 0.5, "loop": true, "priority": "Movement", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0, "name": "Footstep"}, {"t": 0.25, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {

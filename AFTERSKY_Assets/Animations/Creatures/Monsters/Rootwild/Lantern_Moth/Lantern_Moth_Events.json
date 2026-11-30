@@ -1,0 +1,74 @@
+{
+ "Idle": {
+  "length": 3.5,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 2.7,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Attack1": {
+  "length": 1.633,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.45
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.225,
+    "name": "VFX_Glow"
+   },
+   {
+    "t": 0.645,
+    "name": "HitStart"
+   },
+   {
+    "t": 0.645,
+    "name": "Release"
+   },
+   {
+    "t": 1.045,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.5,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.2,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.201,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.201,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

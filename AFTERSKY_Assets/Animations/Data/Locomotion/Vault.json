@@ -1,6 +1,6 @@
 {
   "name": "Vault", "length": 0.6, "loop": false, "priority": "Action2", "mask": "full",
-  "weapon": "none", "style": "Historical",
+  "weapon": "none", "style": "Core",
   "markers": [{"t": 0.14, "name": "SFX_HandPlant"}, {"t": 0.45, "name": "Footstep"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {

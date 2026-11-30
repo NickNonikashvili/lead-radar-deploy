@@ -1,0 +1,51 @@
+{
+ "name": "Clockwork_Orrery",
+ "folder": "Missions/Historical/Galileo/Clockwork_Orrery",
+ "category": "Missions/Historical/Galileo",
+ "cls": "orrery",
+ "role": "figure",
+ "size": [
+  35.6,
+  35.6,
+  13.4
+ ],
+ "bones": 7,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Galileo/Clockwork_Orrery.png",
+ "summary": "Final-trial arena centrepiece: orbiting worlds.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 30.0,
+   "frames": 900,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Orbit loop: six worlds turn round the sun at 5:4:3:2:2:1 revolutions per 30 s (seamless).",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Clockwork_Orrery/Clockwork_Orrery_Idle.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 6.0,
+   "frames": 180,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "PhaseShift"
+    },
+    {
+     "t": 6.0,
+     "frame": 180,
+     "name": "PhaseEnd"
+    }
+   ],
+   "notes": "Phase shift: the orbits accelerate sharply for 6 s (arena hazard), then return to the idle rate.",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Clockwork_Orrery/Clockwork_Orrery_Act.fbx"
+  }
+ ]
+}
