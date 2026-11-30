@@ -100,7 +100,7 @@ def fortune_tea():
     for z in (0.03, 0.39):
         p.append(strap_ring(0.2, 0.03, 0.008, "gold", loc=(0, 0, z), segs=24))
     p.append(revolve([(0.17, 0.4), (0.2, 0.4), (0.2, 0.43), (0.17, 0.43)], TEA_TIN, segs=24))
-    p.append(heap(0.17, 0.05, TEA_LEAF, seed=3, loc=(0, 0, 0.38)))
+    p.append(heap(0.17, 0.05, TEA_LEAF, seed=3, loc=(0, 0, 0.38), subdiv=2))
     lid = [cyl(0.21, 0.06, color=TEA_TIN, segs=24), strap_ring(0.21, 0.02, 0.008, "gold", segs=24),
            cyl(0.05, 0.03, loc=(0, 0, 0.04), color="gold", segs=12)]
     for o in lid:
@@ -113,7 +113,7 @@ def fortune_tea():
     slip = box((0.12, 0.006, 0.06), loc=(0.31, 0.17, 0.2), rot=(0, 10, 30), color="paper")
     p.append(slip)
     rnd = random.Random(4)
-    for k in range(7):
+    for k in range(4):
         p.append(leaf(0.05, 0.02, TEA_LEAF, loc=(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.35, -0.15), 0.004),
                       rot=(0, 0, rnd.uniform(0, 360)), curl=40))
     export(p, "Fortune_Tea", CAT, note("+25% Star Dust and drops for 30 minutes",

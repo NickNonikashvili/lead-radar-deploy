@@ -61,6 +61,20 @@ D("mb_harpy_feather_lt", "feather", "9a9aa2")
 D("mb_snowpack", "snow", "dfe6ea")
 D("mb_bluestone", "stone", "6a737a")
 D("mb_driftstone", "stone", "8a8478")
+D("mb_char_cloth", "fabric", "2b2826", weave=0.03)
+D("mb_wyrm_scale", "chitin", "3a332e")
+D("mb_wyrm_belly", "bone", "6f6253")
+D("mb_knight_steel", "metal", "4a4f55", rough=0.4)
+D("mb_ink_gloss", "ink", "0a0810")
+D("mb_heart_rock", "stone", "3a3330")
+D("mb_star_crystal", "glass", "e9dfc0", rough=0.05)
+D("mb_ray_belly", "skin", "b9b6ae")
+D("mb_sentinel_stone", "stone", "9a958a")
+D("mb_sentinel_metal", "metal", "b8a77a", rough=0.35, tarnish=0.4)
+D("mb_harpy_skin", "skin", "8a8590")
+D("mb_hair_storm", "fur", "3c3f48")
+D("mb_whale_dark", "skin", "3f4650")
+D("mb_barnacle", "stone", "8a8476")
 
 
 def V(*a):
@@ -761,11 +775,11 @@ def hood(center, size, color, depth=1.0, peak=0.25, seed=0):
         sc = 1.0
         if z > 0.6:
             y += peak * (z - 0.6) * 1.5               # pointed back-peak
-        v.co = Vector((x * 0.62, (y * 0.66 + 0.1) * depth, z * 0.66 + 0.02)) * size
+        v.co = Vector((x * 0.45, (y * 0.5 + 0.07) * depth, z * 0.53 + 0.02)) * size
     # cut the face opening: delete verts in front
     bm = bmesh.new()
     bm.from_mesh(me)
-    kill = [v for v in bm.verts if v.co.y < -0.22 * size and abs(v.co.x) < 0.42 * size and -0.5 * size < v.co.z < 0.38 * size]
+    kill = [v for v in bm.verts if v.co.y < -0.2 * size and abs(v.co.x) < 0.3 * size and -0.45 * size < v.co.z < 0.3 * size]
     bmesh.ops.delete(bm, geom=kill, context='VERTS')
     bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.05 * size)
     bm.to_mesh(me)

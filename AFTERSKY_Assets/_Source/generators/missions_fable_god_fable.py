@@ -69,10 +69,11 @@ def The_Hare():
     P = lambda x, y, z: V(x, y, z) * s
     rump, mid, chest, neck, nend = P(0, 1.0, 1.45), P(0, 0.1, 1.62), P(0, -0.7, 1.78), P(0, -1.05, 2.25), P(0, -1.2, 2.6)
     tail = P(0, 1.85, 1.65)
-    body = skin_body([tuple(rump), tuple(mid), tuple(chest), tuple(neck), tuple(nend), tuple(tail)],
-                     [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5)],
-                     [(0.95 * s, 1.0 * s), (0.8 * s, 0.85 * s), (0.68 * s, 0.78 * s), (0.42 * s, 0.45 * s),
-                      (0.3 * s, 0.32 * s), (0.25 * s, 0.25 * s)], color=col, subdiv=2, lumpy=0.03, name="hare")
+    body = skin_body([tuple(rump), tuple(mid), tuple(chest), tuple(neck), tuple(nend)],
+                     [(0, 1), (1, 2), (2, 3), (3, 4)],
+                     [(0.8 * s, 0.85 * s), (0.75 * s, 0.8 * s), (0.62 * s, 0.72 * s), (0.4 * s, 0.42 * s),
+                      (0.3 * s, 0.32 * s)], color=col, subdiv=2, lumpy=0.03, name="hare")
+    F.add(sphere(0.85 * s, loc=tuple(rump + P(0, 0.15, 0.05)), color=col, segs=16, rings=12, scale=(0.95, 1.05, 1.0)))
     F.add(body)
     F.add(sphere(0.38 * s, loc=tuple(tail + P(0, 0.12, 0.1)), color="msn_paper_old", segs=10, rings=8))
     for side, nm in ((1, "L"), (-1, "R")):
@@ -2202,11 +2203,11 @@ def Broken_Round_Table():
     p.append(a)
     p.append(torus(R - 0.6, 0.06, loc=(0, 0, 3.31), color="msn_gold_old", seg=40, seg2=4, arc=170, rot=(0, 0, 5)))
     halfB = brk + [(math.cos(a2) * R, math.sin(a2) * R) for a2 in [math.radians(-5 - i * 170 / 16) for i in range(17)]]
-    halfB = [(x, y) for (x, y) in brk] + [(math.cos(math.radians(-5 - i * 170 / 16)) * R, math.sin(math.radians(-5 - i * 170 / 16)) * R) for i in range(16, -1, -1)]
+    halfB = [(x, y) for (x, y) in reversed(brk)] + [(math.cos(math.radians(-175 + i * 170 / 16)) * R, math.sin(math.radians(-175 + i * 170 / 16)) * R) for i in range(17)]
     b = slab(halfB, 0.6, color="wood_dark")
     rr = torus(R - 0.6, 0.06, loc=(0, 0, 0.31), color="msn_gold_old", seg=40, seg2=4, arc=170, rot=(0, 0, 185))
     for o in (b, rr):
-        move(o, rot=(-28, 0, 0), loc=(0, -1.2, 1.85))
+        move(o, rot=(-18, 0, 0), loc=(0, -0.6, 2.2))
     p += [b, rr]
     p.append(lathe([(0.0, 0.0), (1.6, 0.0), (1.4, 0.4), (0.9, 0.6), (0.8, 2.2), (1.0, 2.5), (1.1, 2.75), (0.0, 2.75)], color="stone", segs=20))
     for i in range(6):
@@ -3773,12 +3774,12 @@ def Deathless_Chest():
     p.append(box((0.6, 0.25, 0.7), loc=(0, -1.0, 1.15), color="iron", bevel=0.05))
     p.append(torus(0.22, 0.06, loc=(0, -1.12, 0.75), rot=(90, 0, 0), color="iron", seg=12, seg2=4))
     p += chain([(-1.6, -0.95, 0.5), (0.0, -1.3, 1.25), (1.6, -0.95, 0.5)], link=0.3, wire=0.05, color="rust")
-    for k in range(6):                                                  # oak roots gripping it
-        a = k * 1.05
-        st = V(math.cos(a) * 2.6, math.sin(a) * 1.8, 1.6 + 0.3 * (k % 2))
-        p.append(tube([tuple(st), tuple(st * 0.75 + V(0, 0, 0.6)), tuple(V(math.cos(a) * 1.4, math.sin(a) * 0.9, 1.9)), tuple(V(math.cos(a) * 0.6, math.sin(a) * 0.4, 2.3))],
-                      [0.35, 0.28, 0.2, 0.08], color="bark", segs=8, smooth=2))
-        p.append(tube([tuple(st), tuple(st + V(math.cos(a) * 1.2, math.sin(a) * 1.0, -1.6))], [0.35, 0.2], color="bark", segs=8))
+    for k in range(4):                                                  # oak roots gripping it from behind
+        a = 0.5 + k * 0.7
+        st = V(math.cos(a) * 3.0, math.sin(a) * 2.2, 1.2)
+        p.append(tube([tuple(st + V(math.cos(a) * 0.8, math.sin(a) * 0.8, 1.2)), tuple(st), tuple(V(math.cos(a) * 1.7, math.sin(a) * 1.0, 1.7)),
+                       tuple(V(math.cos(a) * 1.1, math.sin(a) * 0.5, 2.05))], [0.32, 0.25, 0.16, 0.06], color="bark", segs=8, smooth=2))
+        p.append(tube([tuple(st), tuple(st + V(math.cos(a) * 1.0, math.sin(a) * 0.8, -1.4))], [0.25, 0.12], color="bark", segs=8))
     p.append(ground_disc(3.3, 0.35, "dirt", seed=7))
     K.export_asset(p, "Deathless_Chest", fcat("The Firebird"), origin="bottom",
                    roblox="Anchored under the oak: the chest (hare, duck, egg inside). Open to release the hare chase.")

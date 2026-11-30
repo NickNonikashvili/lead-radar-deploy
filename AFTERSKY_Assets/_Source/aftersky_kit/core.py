@@ -610,12 +610,24 @@ def _limit_tris(ob, target=TRI_TARGET):
     return t2
 
 
+def _clear_custom_normals(ob):
+    me = ob.data
+    if getattr(me, "has_custom_normals", False):
+        with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob],
+                                       selected_editable_objects=[ob]):
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+
+
 def _triangulate(ob):
+    """Triangulate WITHOUT baking normals: normals come from smooth shading + 38deg auto-smooth afterwards,
+    so flat faces stay flat and hard edges stay crisp (keeping custom normals here rounded every hard edge)."""
+    _clear_custom_normals(ob)
     m = ob.modifiers.new("Tri", 'TRIANGULATE')
     m.quad_method = 'BEAUTY'
     m.ngon_method = 'BEAUTY'
-    m.keep_custom_normals = True
+    m.keep_custom_normals = False
     apply_modifiers(ob)
+    _clear_custom_normals(ob)
     return len(ob.data.polygons)
 
 

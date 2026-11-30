@@ -16,7 +16,7 @@ def rust_machete():
     p = []
     edge = [(0.0, -0.17), (1.6, -0.21), (2.5, -0.17), (2.95, 0.0), (3.0, 0.2), (0.0, 0.15)]
     b = blade(edge, thickness=0.09, spine=0.13, flat=0.45, color="rust", name="blade")
-    K.move(b, rot=(90, -90, 0), loc=(0, 0, 0.62))      # length along +Z, edge toward -Y, flat faces X
+    K.move(b, rot=(0, -90, 0), loc=(0, 0, 0.62))       # length along +Z, edge toward -Y, flats face +-X
     p.append(b)
     p.append(box((0.16, 0.62, 0.1), loc=(0, 0.0, 0.58), color="steel_dark", bevel=0.02))       # guard plate
     p.append(cyl(0.1, 1.05, loc=(0, 0, 0.0), color="wood_dark", segs=12))                    # grip core

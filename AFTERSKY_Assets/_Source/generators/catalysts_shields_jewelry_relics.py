@@ -201,7 +201,7 @@ def ink_vial():
              (0.066, 0.45), (0.066, 0.54), (0.085, 0.56), (0.085, 0.6), (0.06, 0.605), (0.0, 0.605)]
     p.append(lathe(L(glass), segs=32, color="csj_ink_glass", name="vial"))
     p.append(lathe(L([(0.0, 0.03), (0.12, 0.03), (0.155, 0.055), (0.172, 0.14), (0.17, 0.27), (0.165, 0.29),
-                      (0.1, 0.298), (0.0, 0.3)]), segs=32, color="csj_ink_wet", name="ink"))
+                      (0.1, 0.298), (0.0, 0.3)]), segs=32, color="csj_ink_liquid", name="ink"))
     # unwritten ink rising like smoke inside the glass
     for k, ph in enumerate((0.0, 2.1, 4.2)):
         pts = []

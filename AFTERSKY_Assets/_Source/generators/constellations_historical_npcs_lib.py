@@ -45,6 +45,8 @@ D("chn_gold_leaf", "metal", "c99a2e", rough=0.3, tarnish=0.25)
 D("chn_carpet", "fabric", "6a2e2a", weave=0.15, coarse=1.0); D("chn_carpet2", "fabric", "a07a3a", weave=0.15)
 D("chn_flag_red", "fabric", "8a1f1b", weave=0.1)
 D("chn_lily", "paper", "e8e4d8", ink=0.0)
+D("chn_ceramic", "enamel", "cfc6b0"); D("chn_porcelain", "enamel", "e2ddd2")
+D("chn_straw", "fabric", "a8945e", weave=0.2, coarse=1.0); D("chn_robe_red", "fabric", "6b2b26", weave=0.06)
 
 GLOW = {"hist": ("chn_a_hist", "chn_b_hist"), "fable": ("chn_a_fable", "chn_b_fable"),
         "god": ("chn_a_god", "chn_b_god"), "void": ("chn_a_void", "chn_b_void")}

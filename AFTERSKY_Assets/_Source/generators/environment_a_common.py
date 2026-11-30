@@ -633,3 +633,10 @@ def hanging_strip(top, length, width, color, seed=0, sway=0.15, thick=0.02):
     s = sheet(width, length, nx=2, ny=6, thickness=thick, color=color,
               shape=lambda u, v: (sway * v * math.sin(ph + v * 3), 0.1 * v * v * math.cos(ph), 0))
     return xf([s], rot=(0, 0, rnd.uniform(0, 180)), loc=top)[0]
+
+
+def ibeam(x, y, z0, z1, color="enva_frame", w=0.7):
+    h = z1 - z0
+    return [bx((w, 0.12, h), loc=(x, y - w / 2 + 0.06, z0 + h / 2), color=color, b=0.01),
+            bx((w, 0.12, h), loc=(x, y + w / 2 - 0.06, z0 + h / 2), color=color, b=0.01),
+            bx((0.1, w, h), loc=(x, y, z0 + h / 2), color=color, b=0.01)]

@@ -131,7 +131,7 @@ def hollow_choir():
     for c, s, bn in heads:
         c = V(c)
         A(hood(c, s, "mb_deep_cloth", depth=1.15, peak=0.35, seed=rnd.randint(0, 9)), bn)
-        mask = sphere(0.5, segs=18, rings=12, color="bone_dark", scale=(0.62 * s, 0.4 * s, 0.78 * s))
+        mask = sphere(0.5, segs=18, rings=12, color="bone", scale=(0.6 * s, 0.4 * s, 0.76 * s))
         A(move(mask, loc=c + V(0, -0.2 * s, -0.02 * s)), bn)
         # hollow eyes and a round singing mouth: black light with a thin white edge
         for sx in (-1, 1):
@@ -330,10 +330,10 @@ def mirror_legion():
         parts += head_mesh(Jc['head'], 0.95, "mb_mirror", sockets=0.3, ears=False, segs=14, rings=10)
         parts.append(box((0.4, 0.04, 0.04), loc=Jc['head'] + V(0, -0.42, 0.08), color="glow_white"))
         # each copy emerges waist-first out of the giant: rotate to point along d, scale, attach
-        P0 = V(off[0] * u * 0.6, off[1] * u * 0.4, off[2] * 24.0 * 0.95)
+        P0 = V(off[0] * u * 0.75, off[1] * u * 0.45, off[2] * 24.0 * 0.95)
         for o in parts:
             move(o, loc=(0, 0, -2.6))
-            move(o, scale=(sc * 2.4, sc * 2.4, sc * 2.4))
+            move(o, scale=(sc * 4.2, sc * 4.2, sc * 4.2))
             orient(o, nrm(V(d)), P0)
         A(parts, bn)
     # mirror shards growing from the joints; Severance, a long mirror blade
@@ -379,9 +379,6 @@ def nameless():
     A(_void_edge(hem, 0.035 * u), "LowerTorso")
     A(cape(J['upchest'] + V(0, 0.5 * u, 0.3 * u), 2.4 * u, 5.0 * u, "void", sway=0.5, seed=2, jag=0.3 * u, nx=12, ny=16),
       "UpperTorso")
-    for x in (-1.2, 1.2):
-        A(_void_edge([J['upchest'] + V(x * u * 0.5, 0.55 * u, 0.3 * u), J['upchest'] + V(x * u * 0.75, 1.2 * u, -2.0 * u),
-                      J['upchest'] + V(x * u * 0.95, 2.0 * u, -4.6 * u)], 0.025 * u), "UpperTorso")
     for s_, nm in (('L', 'Left'), ('R', 'Right')):
         sx = 1 if s_ == 'L' else -1
         el, wr = J['el' + s_], J['wr' + s_]
@@ -628,8 +625,8 @@ def myth_engine_iron_shepherd():
     # the crook: a tall iron staff curling into a hook, a lantern hanging from it
     grip = J['wrR'] + J['armdirR'] * 0.25 * u
     sd = nrm(V(-0.1, -0.15, 1.0))
-    A(tube([grip - sd * 4.3 * u, grip + sd * 5.5 * u], 0.07 * u, color="mb_deep_iron", segs=10), "RightHand")
-    top = grip + sd * 5.5 * u
+    A(tube([grip - sd * 2.5 * u, grip + sd * 3.4 * u], 0.07 * u, color="mb_deep_iron", segs=10), "RightHand")
+    top = grip + sd * 3.4 * u
     cr = [top + V(0, -math.sin(a) * 0.55 * u, (1 - math.cos(a)) * 0.0 + math.sin(a * 0.5) * 0.6 * u) for a in
           [math.pi * k / 10 for k in range(11)]]
     cr = [top + V(0, -0.55 * u * (1 - math.cos(a)), 0.55 * u * math.sin(a)) for a in [math.pi * 1.15 * k / 10 for k in range(11)]]

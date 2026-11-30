@@ -46,6 +46,7 @@ D("csj_cork", "wood", "a6845a")
 D("csj_jade", "gem", "5e9c7e", rough=0.3)
 D("csj_lead", "metal", "8b8f93", rough=0.72)
 D("csj_blued", "metal", "2c3a58", rough=0.35)
+D("csj_ink_liquid", "enamel", "120e1c")
 D("csj_starshard", "gem", "e9eefc", rough=0.05)
 D("csj_broomcorn", "wood", "b9a263")
 D("csj_broom_tin", "painted", "56694c", rust=0.45)
@@ -688,10 +689,11 @@ def _glass_material(color):
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = 0.04
     b.inputs["Alpha"].default_value = alpha
-    try:
-        b.inputs["Coat Weight"].default_value = 0.6
-    except Exception:
-        pass
+    for key, val in (("Coat Weight", 0.0), ("Specular IOR Level", 0.25)):
+        try:
+            b.inputs[key].default_value = val
+        except Exception:
+            pass
     m.blend_method = 'BLEND'
     try:
         m.shadow_method = 'NONE'
