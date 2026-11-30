@@ -342,9 +342,15 @@ def sheet(width=2.0, height=3.0, nx=12, ny=16, shape=None, thickness=0.06, loc=(
     for j in range(ny):
         for i in range(nx):
             bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
+    ob = _finish(bm, name, color, loc, rot, hard=False)
     if thickness > 0:
-        bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=thickness)
-    return _finish(bm, name, color, loc, rot, hard=False)
+        # Solidify modifier (bmesh.ops.solidify left the shell un-offset -> z-fighting / exploding verts)
+        m = ob.modifiers.new("Solid", 'SOLIDIFY')
+        m.thickness = thickness
+        m.offset = 0.0
+        m.use_even_offset = True
+        apply_modifiers(ob)
+    return ob
 
 
 def wedge(size=(1, 1, 1), loc=(0, 0, 0), rot=(0, 0, 0), color="ash", name="wedge"):
