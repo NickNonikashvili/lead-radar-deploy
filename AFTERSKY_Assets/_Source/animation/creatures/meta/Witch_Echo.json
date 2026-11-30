@@ -203,7 +203,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Hit.fbx"
   },
   {

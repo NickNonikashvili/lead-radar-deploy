@@ -1,0 +1,154 @@
+{
+ "Idle": {
+  "length": 2.767,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.333,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.17,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 1.567,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.81
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.892,
+    "name": "HitStart"
+   },
+   {
+    "t": 0.997,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 2.067,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.0
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.0,
+    "name": "Leap"
+   },
+   {
+    "t": 1.2,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.26,
+    "name": "Land"
+   },
+   {
+    "t": 1.357,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 3.067,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.429
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.429,
+    "name": "DashStart"
+   },
+   {
+    "t": 1.429,
+    "name": "IFrameStart"
+   },
+   {
+    "t": 1.579,
+    "name": "IFrameEnd"
+   },
+   {
+    "t": 2.402,
+    "name": "DashEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 2.6,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 0.486,
+    "name": "SFX_Thump"
+   },
+   {
+    "t": 2.595,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.4,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 1.8,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.014,
+    "name": "DeathGround"
+   },
+   {
+    "t": 1.784,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

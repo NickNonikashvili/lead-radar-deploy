@@ -299,6 +299,9 @@ def build():
                                          "RightFoot": (0, 0, 0), "LeftUpperLeg": (70, 0, 0),
                                          "LeftLowerLeg": (-120, 0, 0), "LeftFoot": (0, 0, 0)}), centre_z=True)
         a.k(0.28, side_ly, "Cubic", "InOut")
+        crouch = pose(lt=(-20, 0, 15 * -sgn), lt_p=(0, -1.0, 0), ut=(-10, 0, 0), ra=(40, 0, 30, 50), la=(40, 0, -30, 50),
+                      feet={"R": (0.65 + 0.3 * sgn, -0.3), "L": (-0.65 + 0.3 * sgn, 0.6, 0, -40)})
+        a.k(0.37, ground_pose(blend(side_ly, crouch, 0.5)), "Cubic", "InOut")
         a.k(0.45, pose(lt=(-20, 0, 15 * -sgn), lt_p=(0, -1.0, 0), ut=(-10, 0, 0), ra=(40, 0, 30, 50),
                        la=(40, 0, -30, 50),
                        feet={"R": (0.65 + 0.3 * sgn, -0.3), "L": (-0.65 + 0.3 * sgn, 0.6, 0, -40)}), "Cubic", "InOut")
@@ -340,6 +343,9 @@ def build():
                                legs={"RightUpperLeg": (70, 0, 10), "RightLowerLeg": (-110, 0, 0), "RightFoot": (0, 0, 0),
                                      "LeftUpperLeg": (40, 0, 0), "LeftLowerLeg": (-60, 0, 0), "LeftFoot": (0, 0, 0)}),
                           centre_z=True), "Cubic", "InOut")
+    kn2 = pose(lt=(-10, 5, 0), lt_p=(0, -1.05, 0), ut=(-15, 0, 0), ra=(45, 0, 10, 60), la=(20, 0, -20, 40),
+               feet={"R": (0.6, -0.5), "L": (-0.55, 0.65, 0, -45)})
+    a.k(1.76, ground_pose(blend(a.phases[-1][1], kn2, 0.5)), "Cubic", "InOut")
     a.k(1.95, pose(lt=(-10, 5, 0), lt_p=(0, -1.05, 0), ut=(-15, 0, 0), ra=(45, 0, 10, 60), la=(20, 0, -20, 40),
                    feet={"R": (0.6, -0.5), "L": (-0.55, 0.65, 0, -45)}), "Cubic", "InOut")
     a.k(2.4, pose(lt=(-4, 0, 0), lt_p=(0, -0.35, 0), ra=(25, 0, 14, 45), la=(25, 0, -14, 45), feet=ST))
@@ -402,6 +408,9 @@ def build():
                              la=(5, 0, -10, 10),
                              legs={"RightUpperLeg": (0, 0, 4), "RightLowerLeg": (-90, 0, 0), "RightFoot": (-40, 0, 0),
                                    "LeftUpperLeg": (-5, 0, -4), "LeftLowerLeg": (-95, 0, 0), "LeftFoot": (-40, 0, 0)}))
+    stand = pose(lt=(4, 10, 0), lt_p=(0, -0.45, 0), ut=(-10, 5, 0), head=(-25, 0, 0), ra=(10, 0, 15, 20),
+                 la=(10, 0, -15, 20), feet={"R": (0.62, -0.35), "L": (-0.58, 0.55, 0, -20)})
+    a.k(0.5, ground_pose(blend(stand, kneel, 0.5)), "Linear")
     a.k(0.7, kneel, "Cubic", "In")
     face = ground_pose(pose(lt=(-88, 12, 0), ut=(-4, 0, 0), head=(15, 60, 0), ra=(-5, 0, 25, 15),
                             la=(-10, 0, -20, 15),

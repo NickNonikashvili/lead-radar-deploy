@@ -171,6 +171,24 @@ w("- Scaling a model in Studio (e.g. the Chained Titan x2): use `Model:ScaleTo()
 w("- Roblox bones cannot scale, so the Crater Heart's 'beat' is a jolt/twist; pulse its `_Glow` Size/Transparency in script on `SFX_Beat`.")
 w("- Glow meshes (`_Glow`) follow their bones; fade them in script at `DeathGround`/`DeathEnd` and pulse them on `VFX_Charge` for big telegraphs.")
 w("")
+w("## Known issues and limits")
+w("")
+for k in [
+    "Procedural, generic-quality motion: readable and weighted, but hand-keyed polish (secondary cloth, fingers, faces) is not included.",
+    "Motions are relative to each model's rest pose. Rigs built in unusual rest poses (Chained Titan climbing, Atlas holding the globe, Rumpelstiltskin mid-dance, "
+    "weapon-forward guards) keep that pose as their neutral; big swings use absolute arm targets so they still read.",
+    "Skinning limits: some parts are rigid to a bone while the surrounding mesh is auto-weighted to the torso. The Hollow Choir's arms are damped to small motions "
+    "(larger rotations tear the hand coils away from the arm tubes). The Star Eater's fins, chest and mid-tail bones, the Sky Ray's Tail2 and the Ice Wraith's WingL2/WingR2 "
+    "have no vertices dominated by them, so those keys have little visible effect.",
+    "Ring-posed serpents (Serpent of Chaos, World Serpent Echo) only rear from the neck end; the coils stretch a little between loops when they rise.",
+    "The Headless Horseman's horse front legs fold elbow-style (joint back) because of the rig's rest bend.",
+    "Roblox bones cannot scale: the Crater Heart's beat is a jolt/twist; pulse its glow in script.",
+    "Event markers are not embedded in the FBX (the format has no KeyframeMarkers): use the tables, `_Events.json` or `CreatureAnimEvents.lua`.",
+    "Animation FBX files contain the armature only. If a Studio build insists on a mesh, regenerate with `AKA_WITH_MESH=1`.",
+    "Flyers and floating spirits animate at model height; altitude, travel and root motion for charges/leaps/dashes are gameplay code.",
+]:
+    w(f"- {k}")
+w("")
 w("## Summary")
 w("")
 w("| Class | Rigs |")

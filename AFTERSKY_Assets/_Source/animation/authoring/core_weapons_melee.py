@@ -121,7 +121,7 @@ def greatsword():
                    R=H((0.35, 0.0, -0.75) if t > 0.2 else (0.45, 0.1, -0.4), (0.8, 0.0, -0.6) if t > 0.2 else aim),
                    feet=spin_feet(yaw)), "Linear" if t > 0.2 else "Cubic", "In")
     a.k(0.95, w.P(lt=(-4, 336, 0), feet=spin_feet(336, (0.6, 0.45), (-0.55, -0.5))))
-    a.m(0.28, "HitStart").m(0.6, "HitEnd").m(0.26, "SFX_HeavySwing").m(0.28, "VFX_Trail").m(0.85, "CancelWindow")
+    a.m(0.2, "HitStart").m(0.6, "HitEnd").m(0.18, "SFX_HeavySwing").m(0.2, "VFX_Trail").m(0.85, "CancelWindow")
     a.save()
     w.strike("Heavy", "overhead", "heavy", notes="Overhead hew with the whole body; 0.55 s telegraph, posture "
              "breaker. Feintable before FeintWindowEnd.").save()
@@ -141,9 +141,9 @@ def greatsword():
     a.save()
     a = w.strike("Heavy_Hammer", "overhead", "heavy", notes="Hammer heavy variant: overhead ground-slam. Impact "
                  "at contact spawns the shockwave (VFX_Shockwave) and camera shake; toppling knockback.",
-                 timing=(0.6, 0.74, 0.92, 1.35))
+                 timing=(0.55, 0.68, 0.9, 1.35))
     a.weapon = "hammer"
-    a.m(0.74, "Impact").m(0.74, "VFX_Shockwave")
+    a.m(0.68, "Impact").m(0.68, "VFX_Shockwave")
     a.save()
     a = w.charged("Heavy_Charged_Hammer", "overhead", notes="Hammer charged slam: hammer hoisted high behind, "
                   "release into a crater slam (Earthquake-lite). Hold at ChargeHold.")
@@ -294,11 +294,11 @@ def scythe():
     a = w.anim("Light_4", 1.0, damaging=True, notes="Finisher: full spin reap (keys every 90 degrees).")
     g = w.guard()
     a.k(0, g, "Cubic", "Out")
-    for t, yaw in ((0.2, -45), (0.33, 45), (0.46, 135), (0.58, 225), (0.68, 300)):
+    for t, yaw in ((0.17, -45), (0.3, 45), (0.43, 135), (0.56, 225), (0.67, 300)):
         a.k(t, w.P(lt=(-6, yaw, 0), lt_p=(0, -0.55, 0), ut=(-6, 10, 0), R=H((0.3, -0.3, -0.75), (0.6, 0, -0.8)),
                    feet=spin_feet(yaw)), "Linear" if t > 0.2 else "Cubic", "In")
     a.k(1.0, w.P(lt=(-4, 340, 0), feet=spin_feet(340, (0.65, 0.45), (-0.5, -0.5))))
-    a.m(0.3, "HitStart").m(0.64, "HitEnd").m(0.28, "SFX_HeavySwing").m(0.3, "VFX_SoulTrail").m(0.88, "CancelWindow")
+    a.m(0.2, "HitStart").m(0.64, "HitEnd").m(0.18, "SFX_HeavySwing").m(0.2, "VFX_SoulTrail").m(0.88, "CancelWindow")
     a.save()
     w.strike("Heavy", "overhead", "heavy", notes="Heavy: the scythe lifted high behind, then a vertical "
              "execution chop. Feintable before FeintWindowEnd.").save()
@@ -457,7 +457,7 @@ def staff():
         a.k(t, w.P(lt=(-6, yaw, 0), lt_p=(0, -0.5, 0), ut=(-4, 15, 0), R=H((0.3, -0.2, -0.75), (0.7, 0.1, -0.7)),
                    feet=spin_feet(yaw)), "Linear" if t > 0.2 else "Cubic", "In")
     a.k(0.85, w.P(lt=(-4, 330, 0), feet=spin_feet(330, (0.65, 0.45), (-0.5, -0.5))))
-    a.m(0.25, "HitStart").m(0.55, "HitEnd").m(0.23, "SFX_Swing").m(0.25, "VFX_Trail").m(0.75, "CancelWindow")
+    a.m(0.2, "HitStart").m(0.55, "HitEnd").m(0.18, "SFX_Swing").m(0.2, "VFX_Trail").m(0.75, "CancelWindow")
     a.save()
     w.strike("Heavy", "overhead", "heavy", notes="Heavy: staff raised high in both hands, crashing overhead "
              "slam. Feintable before FeintWindowEnd.").save()

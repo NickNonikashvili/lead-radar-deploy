@@ -70,6 +70,9 @@ class HumanoidSolver:
         self.tails.sort(key=lambda n: (len(n), n))
         self.wings = [n for n in r.names if n.startswith("Wing")]
         self.extra_fixed = [n for n in r.names if n == "Globe"]
+        # whole-body rotations (falls, spins) pivot on the ground under the hips, not on the Root bone head
+        hl = r.h["LowerTorso"] if "LowerTorso" in r.h else Vector((0, 0, 0))
+        self.pivot = Vector((hl.x, 0.0, hl.z)) - (r.h["Root"] if "Root" in r.h else Vector((0, 0, 0)))
 
     # absolute helpers -------------------------------------------------------------------------
     def AR(self, x, y=0.0, z=0.0):
@@ -95,7 +98,8 @@ class HumanoidSolver:
         P = {}
         g = c.get
         if "Root" in r.h:
-            P["Root"] = (eul(g("bodyR")), fwd(g("body", (0, 0, 0))) * s)
+            Rb = eul(g("bodyR"))
+            P["Root"] = (Rb, fwd(g("body", (0, 0, 0))) * s + (self.pivot - Rb @ self.pivot))
         if "LowerTorso" in r.h:
             P["LowerTorso"] = (eul(g("rootR")), fwd(g("root", (0, 0, 0))) * s)
         if "UpperTorso" in r.h:
@@ -296,10 +300,10 @@ def move(S, gait="walk"):
             d["armL"] = (10 + 8 * math.sin(p), 0, -2)
             d["elbL"] = 25
         if gait == "knuckle":
-            d["armR"] = (35 - 30 * math.cos(p + math.pi), 0, 8)
-            d["armL"] = (35 + 30 * math.cos(p + math.pi), 0, -8)
-            d["elbR"] = 6 + 18 * max(0, math.sin(p))
-            d["elbL"] = 6 + 18 * max(0, -math.sin(p))
+            d["armR"] = (6 - 18 * math.cos(p + math.pi), 0, 6)
+            d["armL"] = (6 + 18 * math.cos(p + math.pi), 0, -6)
+            d["elbR"] = 4 + 22 * max(0, math.sin(p))
+            d["elbL"] = 4 + 22 * max(0, -math.sin(p))
             d["head"] = (22, 0, 0)
         if gait == "hop":
             d["root"] = (0.1 * math.sin(p), 0.15 * abs(math.sin(p)) - 0.12, 0)
@@ -619,7 +623,7 @@ def atk_combo(S, name, power):
     ts, ta, st = timing(S, power)
     t1 = ta + st * 1.2
     gap = 0.35 * ts
-    t2w = t1 + gap + 0.35 * ts
+    t2w = t1 + gap + 0.5 * ts
     t2 = t2w + st
     keys = [
         (0, {"spine": (0, 0, 0), "armR": (0, 0, 0), "dwR": 0.0, "dirR": (0.72, 0.3, 0.62), "elbR": 0, "rootR": (0, 0, 0), "root": (0, 0, 0),
@@ -644,7 +648,7 @@ def atk_combo(S, name, power):
         mk.append((t2, "CameraShake"))
     return _finish(S, name, keys, mk, (0.0, ta),
                    f"Two-hit combo: wide sweep ({ta:.2f}s telegraph) flowing straight into a rising overhead chop "
-                   f"(second telegraph {t2w - t1 - gap:.2f}s after a {gap:.2f}s beat). Two separate hit windows.")
+                   f"(a {gap:.2f}s beat, then a {t2w - t1 - gap:.2f}s second wind-up from TelegraphStart2). Two separate hit windows.")
 
 
 def atk_grab(S, name, power):
@@ -848,7 +852,7 @@ def hit(S, heavy=False):
                     "rootR": (0, 0, 0)}, 'io'),
     ]
     return _finish(S, "Hit", keys, [(0.0, "HitReact")], None,
-                   ("Heavy flinch: barely staggers." if heavy else "Stagger: snaps back from the blow and recovers.") + " Additive-safe (Action priority).")
+                   ("Heavy flinch: barely staggers." if heavy else "Stagger: snaps back from the blow and recovers.") + " Play at Action2 priority over the current clip.")
 
 
 def death(S, style="back"):
@@ -887,13 +891,13 @@ def death(S, style="back"):
              "armL": (0, 0, 0), "elbR": 0, "elbL": 0, "legR": (0, 0, 0), "legL": (0, 0, 0)}),
         (0.18 * ts, {"spine": (18 * sg, 10, 0), "head": (25 * sg, 0, 0), "armR": S.AR(30, 0, 40), "armL": S.AL(20, 0, 35), "root": (0, -0.1, 0.1 * sg),
                      "elbR": S.ER(30), "elbL": S.EL(30)}, 'out'),
-        (t_fall, {"root": (0, -0.9, 0.15 * sg), "spine": (-10 * sg, 4, 0), "head": (-10 * sg, 0, 0), "plant": 1.0, "legR": (0, 0, 0.2), "legL": (0, 0, -0.1),
+        (t_fall, {"bodyR": (0, 0, 0), "body": (0, 0, 0), "root": (0, -0.9, 0.15 * sg), "spine": (-10 * sg, 4, 0), "head": (-10 * sg, 0, 0), "plant": 1.0, "legR": (0, 0, 0.2), "legL": (0, 0, -0.1),
                   "armR": S.AR(10, 0, 20), "armL": S.AL(5, 0, 15)}, 'io'),
         (t_fall + 0.04, {"plant": 0.0}, 'lin'),
-        (t_ground, {"bodyR": (78 * sg, 6, 0), "body": (0, 0.18, 0), "root": (0, -0.6, 0), "spine": (8 * sg, 0, 0), "head": (10 * sg, 0, 8),
+        (t_ground, {"bodyR": (78 * sg, 6, 0), "body": (0, 0.3, 0), "root": (0, -0.6, 0), "spine": (8 * sg, 0, 0), "head": (10 * sg, 0, 8),
                     "armR": S.AR(60, 0, 70), "armL": S.AL(50, 0, 60), "legR": (0, 0.3, 0.6), "legL": (0, 0.1, 0.3), "plant": 0.0}, 'in'),
-        (t_ground + 0.15 * ts, {"bodyR": (84 * sg, 6, 0), "body": (0, 0.22, 0), "head": (16 * sg, 0, 18)}, 'out'),
-        (L, {"bodyR": (86 * sg, 6, 0), "body": (0, 0.2, 0), "head": (14 * sg, 0, 22), "armR": S.AR(70, 0, 80), "armL": S.AL(60, 0, 75)}, 'io'),
+        (t_ground + 0.15 * ts, {"bodyR": (84 * sg, 6, 0), "body": (0, 0.36, 0), "head": (16 * sg, 0, 18)}, 'out'),
+        (L, {"bodyR": (86 * sg, 6, 0), "body": (0, 0.34, 0), "head": (14 * sg, 0, 22), "armR": S.AR(70, 0, 80), "armL": S.AL(60, 0, 75)}, 'io'),
     ]
     mk = [(0.0, "DeathStart"), (t_ground, "DeathGround"), (L, "DeathEnd")]
     if S.rig.height > 12:

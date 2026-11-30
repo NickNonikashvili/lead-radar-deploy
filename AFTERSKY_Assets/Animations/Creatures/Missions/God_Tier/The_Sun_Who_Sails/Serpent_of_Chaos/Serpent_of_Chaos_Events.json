@@ -1,0 +1,158 @@
+{
+ "Idle": {
+  "length": 5.5,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 2.2,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Slither"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 2.333,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.929
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.035,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.195,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 3.433,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.56
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.718,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.778,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.778,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 1.984,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 5.033,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   2.876
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.64,
+    "name": "VFX_Shadow"
+   },
+   {
+    "t": 3.029,
+    "name": "HitStart"
+   },
+   {
+    "t": 3.109,
+    "name": "CameraShake"
+   },
+   {
+    "t": 3.229,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 4.933,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 1.442,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.442,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 4.943,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.767,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 3.567,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.922,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.922,
+    "name": "DeathGround"
+   },
+   {
+    "t": 3.57,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

@@ -213,7 +213,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Hit.fbx"
   },
   {

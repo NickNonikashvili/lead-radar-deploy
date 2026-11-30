@@ -13,11 +13,11 @@
       "LeftFoot": {"r": [35.2, 4.3, 6.9]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 27, 0]},
-      "RightUpperArm": {"r": [-17.8, 42.4, -38.6]},
-      "RightLowerArm": {"r": [78.7, 0, 0]},
-      "RightHand": {"r": [-42.3, 24.9, 50]},
-      "LeftUpperArm": {"r": [39.7, -29.3, 52.7]},
-      "LeftLowerArm": {"r": [57.1, 0, 0]},
+      "RightUpperArm": {"r": [-11.1, 41.2, -24.2]},
+      "RightLowerArm": {"r": [78.1, 0, 0]},
+      "RightHand": {"r": [-41.5, 12.7, -50]},
+      "LeftUpperArm": {"r": [39.6, -29.3, 52.7]},
+      "LeftLowerArm": {"r": [56.9, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.213, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0.5, -30, 0], "p": [0, -0.48, 0]},
@@ -30,11 +30,11 @@
     {"t": 0.228, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [7.2, -13.5, 0]}}},
     {"t": 0.248, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [67.8, 11.5, -51.6]},
-      "RightLowerArm": {"r": [3.5, 0, 0]},
-      "RightHand": {"r": [72.5, 23.6, -49.8]},
-      "LeftUpperArm": {"r": [117.8, -23.2, 76.2]},
-      "LeftLowerArm": {"r": [43.4, 0, 0]},
+      "RightUpperArm": {"r": [65.5, 9.8, -51.4]},
+      "RightLowerArm": {"r": [3.3, 0, 0]},
+      "RightHand": {"r": [73.4, 23.9, -50]},
+      "LeftUpperArm": {"r": [118.3, -22.1, 76.2]},
+      "LeftLowerArm": {"r": [41.5, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.278, "ease": "Cubic", "dir": "InOut", "pose": {
       "Head": {"r": [-3.2, 32.6, 0]}}},
@@ -49,11 +49,11 @@
     {"t": 0.43, "ease": "Cubic", "dir": "In", "pose": {
       "UpperTorso": {"r": [7.2, -13.5, 0]}}},
     {"t": 0.45, "ease": "Cubic", "dir": "In", "pose": {
-      "RightUpperArm": {"r": [67.8, 11.5, -51.6]},
-      "RightLowerArm": {"r": [3.5, 0, 0]},
-      "RightHand": {"r": [72.5, 23.6, -49.8]},
-      "LeftUpperArm": {"r": [117.8, -23.2, 76.2]},
-      "LeftLowerArm": {"r": [43.4, 0, 0]},
+      "RightUpperArm": {"r": [65.5, 9.8, -51.4]},
+      "RightLowerArm": {"r": [3.3, 0, 0]},
+      "RightHand": {"r": [73.4, 23.9, -50]},
+      "LeftUpperArm": {"r": [118.3, -22.1, 76.2]},
+      "LeftLowerArm": {"r": [41.5, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.48, "ease": "Cubic", "dir": "In", "pose": {
       "Head": {"r": [-3.2, 32.6, 0]}}},
@@ -68,11 +68,11 @@
     {"t": 0.56, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-22, 4, 0]}}},
     {"t": 0.58, "ease": "Cubic", "dir": "Out", "pose": {
-      "RightUpperArm": {"r": [-20, -34.4, -72]},
+      "RightUpperArm": {"r": [-27.4, -35.4, -75.2]},
       "RightLowerArm": {"r": [0, 0, 0]},
-      "RightHand": {"r": [-64.6, 61.3, -50.1]},
-      "LeftUpperArm": {"r": [55.7, -15.2, 39.2]},
-      "LeftLowerArm": {"r": [55.9, 0, 0]},
+      "RightHand": {"r": [-71.9, 65.1, -50.2]},
+      "LeftUpperArm": {"r": [56.9, -14.3, 41.3]},
+      "LeftLowerArm": {"r": [53.3, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.61, "ease": "Cubic", "dir": "Out", "pose": {
       "Head": {"r": [15.4, 15.8, 0]}}},
@@ -105,11 +105,11 @@
       "LeftFoot": {"r": [35.2, 4.3, 6.9]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 27, 0]},
-      "RightUpperArm": {"r": [-17.8, 42.4, -38.6]},
-      "RightLowerArm": {"r": [78.7, 0, 0]},
-      "RightHand": {"r": [-42.3, 24.9, 50]},
-      "LeftUpperArm": {"r": [39.7, -29.3, 52.7]},
-      "LeftLowerArm": {"r": [57.1, 0, 0]},
+      "RightUpperArm": {"r": [-11.1, 41.2, -24.2]},
+      "RightLowerArm": {"r": [78.1, 0, 0]},
+      "RightHand": {"r": [-41.5, 12.7, -50]},
+      "LeftUpperArm": {"r": [39.6, -29.3, 52.7]},
+      "LeftLowerArm": {"r": [56.9, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}}
   ],
   "notes": "Heavy: staff raised high in both hands, crashing overhead slam. Feintable before FeintWindowEnd."

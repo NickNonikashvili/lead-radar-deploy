@@ -228,7 +228,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Hit.fbx"
   },
   {

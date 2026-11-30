@@ -13,11 +13,11 @@
       "LeftFoot": {"r": [64.4, 7, -1.9]},
       "UpperTorso": {"r": [-4, -12, 0]},
       "Head": {"r": [2.5, 16.5, 0]},
-      "RightUpperArm": {"r": [-47.5, 27.3, -49.7]},
-      "RightLowerArm": {"r": [107.8, 0, 0]},
-      "RightHand": {"r": [-95.1, 26.4, -37.7]},
-      "LeftUpperArm": {"r": [37, -16.9, 40.8]},
-      "LeftLowerArm": {"r": [40.1, 0, 0]},
+      "RightUpperArm": {"r": [-26.3, 43.6, -40]},
+      "RightLowerArm": {"r": [109.6, 0, 0]},
+      "RightHand": {"r": [-95, -1.1, -33.7]},
+      "LeftUpperArm": {"r": [35.3, -18.9, 39]},
+      "LeftLowerArm": {"r": [44.5, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.115, "ease": "Cubic", "dir": "In", "pose": {
       "LowerTorso": {"r": [6, 0, 0], "p": [0, 0.15, 0]},
@@ -30,11 +30,11 @@
     {"t": 0.13, "ease": "Cubic", "dir": "In", "pose": {
       "UpperTorso": {"r": [8, 0, 0]}}},
     {"t": 0.15, "ease": "Cubic", "dir": "In", "pose": {
-      "RightUpperArm": {"r": [8.4, 30.5, -61.2]},
-      "RightLowerArm": {"r": [79.8, 0, 0]},
-      "RightHand": {"r": [-1.2, 57.8, -39.3]},
-      "LeftUpperArm": {"r": [103.7, 5.5, 72.8]},
-      "LeftLowerArm": {"r": [40.6, 0, 0]},
+      "RightUpperArm": {"r": [18.5, 34.9, -59]},
+      "RightLowerArm": {"r": [79.7, 0, 0]},
+      "RightHand": {"r": [-10.4, 47.8, -30.6]},
+      "LeftUpperArm": {"r": [103.7, 5.7, 73]},
+      "LeftLowerArm": {"r": [40.1, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.18, "ease": "Cubic", "dir": "In", "pose": {
       "Head": {"r": [-5.8, 0, 0]}}},
@@ -49,11 +49,11 @@
     {"t": 0.23, "ease": "Linear", "pose": {
       "UpperTorso": {"r": [-18, 0, 0]}}},
     {"t": 0.25, "ease": "Linear", "pose": {
-      "RightUpperArm": {"r": [129.4, 43.8, -54.6]},
-      "RightLowerArm": {"r": [23.7, 0, 0]},
-      "RightHand": {"r": [59.7, 58.2, -50.1]},
-      "LeftUpperArm": {"r": [17.7, -44.2, 53.1]},
-      "LeftLowerArm": {"r": [61.4, 0, 0]},
+      "RightUpperArm": {"r": [135.3, 44, -57.6]},
+      "RightLowerArm": {"r": [20.6, 0, 0]},
+      "RightHand": {"r": [57.3, 56.7, -50]},
+      "LeftUpperArm": {"r": [18.2, -42.8, 53.2]},
+      "LeftLowerArm": {"r": [59.5, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.28, "ease": "Linear", "pose": {
       "Head": {"r": [12.4, 0, 0]}}},
@@ -68,11 +68,11 @@
     {"t": 0.38, "ease": "Linear", "pose": {
       "UpperTorso": {"r": [-20, 0, 0]}}},
     {"t": 0.4, "ease": "Linear", "pose": {
-      "RightUpperArm": {"r": [143.4, 42, -61.8]},
-      "RightLowerArm": {"r": [13, 0, 0]},
-      "RightHand": {"r": [63.2, 57, -50]},
-      "LeftUpperArm": {"r": [20.3, -37.5, 53.3]},
-      "LeftLowerArm": {"r": [51.8, 0, 0]},
+      "RightUpperArm": {"r": [145.8, 42.2, -63.1]},
+      "RightLowerArm": {"r": [12.3, 0, 0]},
+      "RightHand": {"r": [61.3, 56.3, -50]},
+      "LeftUpperArm": {"r": [20.4, -37.1, 53.3]},
+      "LeftLowerArm": {"r": [51.4, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.425, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [-25, 0, 0], "p": [0, -1.05, 0]},
@@ -87,17 +87,17 @@
     {"t": 0.44, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-25, 0, 0]}}},
     {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [152.2, 44.8, -64.8]},
-      "RightLowerArm": {"r": [22.7, 0, 0]},
-      "RightHand": {"r": [87.1, 70.3, -42]},
-      "LeftUpperArm": {"r": [28.2, -18.3, 50.3]},
-      "LeftLowerArm": {"r": [24.3, 0, 0]},
+      "RightUpperArm": {"r": [153.3, 45, -65.4]},
+      "RightLowerArm": {"r": [22.2, 0, 0]},
+      "RightHand": {"r": [85.4, 70.4, -39.5]},
+      "LeftUpperArm": {"r": [28.3, -18.2, 50.3]},
+      "LeftLowerArm": {"r": [24.2, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.49, "ease": "Cubic", "dir": "InOut", "pose": {
       "Head": {"r": [20.6, 0, 0]}}},
     {"t": 0.68, "ease": "Linear", "pose": {
-      "RightUpperArm": {"r": [66.6, 47.8, -53]},
-      "RightHand": {"r": [-4, 29.8, -29.5]}}},
+      "RightUpperArm": {"r": [67.2, 47.9, -53.3]},
+      "RightHand": {"r": [-4.8, 29.8, -28.2]}}},
     {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [-2, -10, 0], "p": [0, -0.3, 0]},
       "RightUpperLeg": {"r": [25.3, 0, 8.2]},

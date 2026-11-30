@@ -1,0 +1,174 @@
+{
+ "Idle": {
+  "length": 7.767,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 5.067,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.265,
+    "name": "SFX_Grip"
+   },
+   {
+    "t": 3.794,
+    "name": "SFX_Grip"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 3.567,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.401
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.482,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.581,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.581,
+    "name": "VFX_Impact"
+   },
+   {
+    "t": 1.698,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 4.167,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.785
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.964,
+    "name": "HitStart"
+   },
+   {
+    "t": 2.018,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.018,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 2.31,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 4.367,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.855
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.556,
+    "name": "VFX_Charge"
+   },
+   {
+    "t": 2.034,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.034,
+    "name": "HitStart"
+   },
+   {
+    "t": 2.034,
+    "name": "Release"
+   },
+   {
+    "t": 2.618,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 6.533,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 2.043,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.043,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 6.518,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.967,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 3.9,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 2.238,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.238,
+    "name": "DeathGround"
+   },
+   {
+    "t": 3.891,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

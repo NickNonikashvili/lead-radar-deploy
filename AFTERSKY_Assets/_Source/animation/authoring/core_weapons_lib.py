@@ -123,7 +123,7 @@ def scale_cut(cut, yaw=1.0, ext=None):
 TIMING = {  # (wind, hit, follow, end)
     "fast": dict(light=(0.1, 0.17, 0.26, 0.42), heavy=(0.36, 0.47, 0.62, 0.9)),
     "medium": dict(light=(0.14, 0.24, 0.34, 0.56), heavy=(0.45, 0.58, 0.75, 1.05)),
-    "slow": dict(light=(0.2, 0.32, 0.46, 0.78), heavy=(0.55, 0.7, 0.9, 1.3)),
+    "slow": dict(light=(0.16, 0.27, 0.42, 0.74), heavy=(0.54, 0.69, 0.9, 1.3)),
 }
 
 

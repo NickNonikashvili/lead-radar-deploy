@@ -48,6 +48,9 @@ class SerpentSolver:
             self.axes[b] = ax
         self.s = max(0.5, r.height / 5.0)
         self.flying = prof.get("flying", False)
+        # ring-posed serpents (coiled round an arena / biting their own tail): only the neck end may rear,
+        # and coil 'curl' is damped, otherwise the closed ring folds over itself
+        self.ring = prof.get("ring", False)
 
     def pose(self, c, t=0.0):
         r, g = self.rig, c.get
@@ -58,10 +61,14 @@ class SerpentSolver:
         acc_yaw = 0.0
         for b, u, sg in self.items:
             ph = 2 * math.pi * (f * t - wl * u)
-            yaw = sg * (A_w * (0.55 + 0.45 * u) * math.sin(ph)) + curl
-            wf = smooth((u - 0.62) / 0.3)
-            wm = max(0.0, 1 - abs(u - 0.5) / 0.25)
-            wt = smooth((0.38 - u) / 0.3)
+            yaw = sg * (A_w * (0.55 + 0.45 * u) * math.sin(ph)) * (0.4 if self.ring else 1.0) + curl * (0.3 if self.ring else 1.0)
+            if self.ring:
+                wf = smooth((u - 0.74) / 0.2)
+                wm = wt = 0.0
+            else:
+                wf = smooth((u - 0.62) / 0.3)
+                wm = max(0.0, 1 - abs(u - 0.5) / 0.25)
+                wt = smooth((0.38 - u) / 0.3)
             lift = sg * (lf * wf + lm * wm + lt * wt)
             R = rot_axis(UP, yaw) @ rot_axis(self.axes[b], lift)
             P[b] = (R, ZERO)
@@ -297,6 +304,8 @@ ATK2 = {"Serpent_of_Chaos": atk_slam, "World_Serpent_Echo": atk_slam, "Giant_Asp
 def build(rig, spec):
     if spec["name"] in ("The_Ink_Leviathan", "Serpent_of_Chaos"):
         spec = dict(spec, flying=True)
+    if spec["name"] in ("Serpent_of_Chaos", "World_Serpent_Echo"):
+        spec = dict(spec, ring=True)
     S = SerpentSolver(rig, spec)
     role = spec["role"]
     boss = role in ("boss", "world_boss")

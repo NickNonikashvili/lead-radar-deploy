@@ -79,6 +79,15 @@ def process(rec, spec, do_export=True, do_preview=True):
                                        "Attack1" if "Attack1" in acts else "Act" if "Act" in acts else "Idle")
     if pv_name not in acts:
         pv_name = list(acts)[0]
+    review = os.environ.get("AKA_PREVIEW_ACTION")      # review mode: render another action into AKA_PREVIEW_DIR
+    if review and do_preview:
+        for rv in review.split(","):
+            if rv in acts:
+                a = [x for x in actions if x["name"] == rv][0]
+                times = preview_times(a)
+                rig.preview(acts[rv], times, labels_for(a, times), os.path.join(os.environ.get("AKA_PREVIEW_DIR", "/tmp"), f"{name}_{rv}.png"),
+                            f"{name}  {rv}  {a['length']:.2f}s", view_yaw=spec.get("view_yaw", rigspec.view_yaw(spec["cls"])), elev=spec.get("view_elev", 14.0))
+        do_preview = False
     if do_preview:
         a = [x for x in actions if x["name"] == pv_name][0]
         times = preview_times(a)

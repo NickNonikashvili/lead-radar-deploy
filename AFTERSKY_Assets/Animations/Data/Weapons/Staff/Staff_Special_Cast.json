@@ -13,14 +13,14 @@
       "LeftFoot": {"r": [35.2, 4.3, 6.9]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 27, 0]},
-      "RightUpperArm": {"r": [-18.7, 28.8, -30.3]},
-      "RightLowerArm": {"r": [78.3, 0, 0]},
-      "RightHand": {"r": [-42.6, 30, -50]},
-      "LeftUpperArm": {"r": [39.2, -29.7, 52.2]},
-      "LeftLowerArm": {"r": [57.7, 0, 0]},
+      "RightUpperArm": {"r": [-11.1, 41.2, -24.2]},
+      "RightLowerArm": {"r": [78.1, 0, 0]},
+      "RightHand": {"r": [-41.5, 12.7, -50]},
+      "LeftUpperArm": {"r": [39.6, -29.3, 52.7]},
+      "LeftLowerArm": {"r": [56.9, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.15, "ease": "Linear", "pose": {
-      "RightUpperArm": {"r": [124.2, 17.3, 19.9]}}},
+      "RightUpperArm": {"r": [124.6, 22.3, 21.7]}}},
     {"t": 0.265, "ease": "Cubic", "dir": "In", "pose": {
       "LowerTorso": {"r": [0, -40, 0], "p": [0, -0.38, 0]},
       "RightUpperLeg": {"r": [44.8, 0, 18.6]},
@@ -32,8 +32,8 @@
     {"t": 0.28, "ease": "Cubic", "dir": "In", "pose": {
       "UpperTorso": {"r": [6, -20, 0]}}},
     {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
-      "RightUpperArm": {"r": [144.6, 15.7, 27.1]},
-      "RightLowerArm": {"r": [45.9, 0, 0]},
+      "RightUpperArm": {"r": [144, 19.6, 28.2]},
+      "RightLowerArm": {"r": [42.9, 0, 0]},
       "RightHand": {"r": [-95.2, -20.5, 8.2]},
       "LeftUpperArm": {"r": [60, 0, -40]},
       "LeftLowerArm": {"r": [40, 0, 0]},
@@ -51,9 +51,9 @@
     {"t": 0.38, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-6, 15, 0]}}},
     {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
-      "RightUpperArm": {"r": [128.9, -26.5, 20.4]},
-      "RightLowerArm": {"r": [2.3, 0, 0]},
-      "RightHand": {"r": [-87.9, -12.4, -50]},
+      "RightUpperArm": {"r": [128.1, -23.6, 19.9]},
+      "RightLowerArm": {"r": [2.4, 0, 0]},
+      "RightHand": {"r": [-88.5, -12.6, -50]},
       "LeftUpperArm": {"r": [40, 0, -60]},
       "LeftLowerArm": {"r": [20, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -70,16 +70,16 @@
     {"t": 0.58, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-6, 15, 0]}}},
     {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [127.7, -27.9, 21.6]},
-      "RightLowerArm": {"r": [1.1, 0, 0]},
-      "RightHand": {"r": [-88.3, -11.5, -50.1]},
+      "RightUpperArm": {"r": [126.7, -24.9, 20.9]},
+      "RightLowerArm": {"r": [1.2, 0, 0]},
+      "RightHand": {"r": [-88.9, -11.8, -50]},
       "LeftUpperArm": {"r": [40, 0, -60]},
       "LeftLowerArm": {"r": [20, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
       "Head": {"r": [5, -18.8, 0]}}},
     {"t": 0.8, "ease": "Linear", "pose": {
-      "RightUpperArm": {"r": [54.5, 0.5, -4.4]}}},
+      "RightUpperArm": {"r": [57.8, 8.1, -1.6]}}},
     {"t": 1, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [-4, -30, 0], "p": [0, -0.38, 0]},
       "RightUpperLeg": {"r": [40.9, 0, 15.2]},
@@ -90,11 +90,11 @@
       "LeftFoot": {"r": [35.2, 4.3, 6.9]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 27, 0]},
-      "RightUpperArm": {"r": [-18.7, 28.8, -30.3]},
-      "RightLowerArm": {"r": [78.3, 0, 0]},
-      "RightHand": {"r": [-42.6, 30, -50]},
-      "LeftUpperArm": {"r": [39.2, -29.7, 52.2]},
-      "LeftLowerArm": {"r": [57.7, 0, 0]},
+      "RightUpperArm": {"r": [-11.1, 41.2, -24.2]},
+      "RightLowerArm": {"r": [78.1, 0, 0]},
+      "RightHand": {"r": [-41.5, 12.7, -50]},
+      "LeftUpperArm": {"r": [39.6, -29.3, 52.7]},
+      "LeftLowerArm": {"r": [56.9, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}}
   ],
   "notes": "Weapon special - staff cast (Starcaller Starbolt base): sweep the staff up, point the cap at the target, Release fires the power. Telegraph 0.3 s."

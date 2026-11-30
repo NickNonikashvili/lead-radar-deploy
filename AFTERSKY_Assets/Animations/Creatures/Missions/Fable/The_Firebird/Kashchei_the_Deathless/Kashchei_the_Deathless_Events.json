@@ -1,0 +1,150 @@
+{
+ "Idle": {
+  "length": 3.867,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 1.2,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.604,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 1.933,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.894
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.939,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.133,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 2.333,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.105
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.552,
+    "name": "VFX_Charge"
+   },
+   {
+    "t": 1.253,
+    "name": "Release"
+   }
+  ]
+ },
+ "Special": {
+  "length": 3.167,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.699
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.578,
+    "name": "VFX_Charge"
+   },
+   {
+    "t": 1.777,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.777,
+    "name": "Release"
+   },
+   {
+    "t": 1.777,
+    "name": "Summon"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 4.033,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 1.268,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.268,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 4.046,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.6,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.4,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.389,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.416,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

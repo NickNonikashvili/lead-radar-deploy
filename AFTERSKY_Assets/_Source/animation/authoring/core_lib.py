@@ -367,8 +367,9 @@ def pose(lt=(0, 0, 0), lt_p=(0, 0, 0), ut=(0, 0, 0), head=None, head_add=(0, 0, 
     P["UpperTorso"] = {"r": list(ut)}
     if head is None:
         k = stabilise
-        head = (-(lt[0] + ut[0]) * 0.55 * k + head_add[0], -(lt[1] + ut[1]) * k + head_add[1],
-                -(lt[2] + ut[2]) * 0.6 * k + head_add[2])
+        w = lambda a: (a + 180.0) % 360.0 - 180.0   # a full roll (-360) must not count as a pitch
+        sx, sy, sz = w(lt[0] + ut[0]), w(lt[1] + ut[1]), w(lt[2] + ut[2])
+        head = (-sx * 0.55 * k + head_add[0], -sy * k + head_add[1], -sz * 0.6 * k + head_add[2])
     P["Head"] = {"r": list(head)}
     W = fk(P)
     utW = W["UpperTorso"]
@@ -584,6 +585,7 @@ class Anim:
         self.markers = []
         self.lead = dict(LEAD, **(lead or {}))
         self.warnings = []
+        LAST_SEED["R"] = LAST_SEED["L"] = None   # IK continuity restarts per animation (reproducible output)
 
     def k(self, t, P, ease="Cubic", dir="InOut", hold=False):
         """Add a phase. hold=True: no overlap shift for this phase (e.g. a frozen hit-stop frame)."""

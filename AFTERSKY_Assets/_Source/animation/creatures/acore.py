@@ -531,14 +531,19 @@ class Rig:
         cam_d = bpy.data.cameras.new("_cam")
         cam_d.type = 'ORTHO'
         width = n * cell
-        top = zmax + lab_size * 3.4
-        bottom = zmin - lab_size * 4.6
-        height = top - bottom
+        # frame vertically in screen space (the camera looks down by `elev`, so nearer points sit lower on screen)
+        se, ce = math.sin(math.radians(elev)), math.cos(math.radians(elev))
+        yl = ymin - 1.0
+        vs = [y * se + z * ce for y in (ymin, ymax) for z in (zmin, zmax)]
+        vs += [yl * se + (zmin - lab_size * 3.6) * ce, yl * se + (zmax + lab_size * 2.8) * ce]
+        vmin, vmax = min(vs) - lab_size * 0.5, max(vs) + lab_size * 0.5
+        height = vmax - vmin
         cam_d.ortho_scale = max(width, height)
         cam = bpy.data.objects.new("_cam", cam_d)
         coll.objects.link(cam)
-        centre = Vector(((n - 1) * cell / 2, 0, (top + bottom) / 2))
-        d = Vector((0, -math.cos(math.radians(elev)), math.sin(math.radians(elev))))
+        upv = Vector((0, se, ce))
+        centre = Vector(((n - 1) * cell / 2, 0, 0)) + upv * ((vmin + vmax) / 2)
+        d = Vector((0, -ce, se))
         cam.location = centre + d * (cell * 20 + 100)
         cam.rotation_euler = (centre - cam.location).to_track_quat('-Z', 'Y').to_euler()
         cam_d.clip_end = cell * 60 + 400

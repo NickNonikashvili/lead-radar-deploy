@@ -50,6 +50,13 @@ class QuadSolver:
             # 2-bone pillar legs (elephant, mech lion) and all hind legs fold with the joint forward
             bend = (1, 0, 0) if (key[0] == "F" and ft in r.h) else (-1, 0, 0)
             self.legs[pos] = (up, lo, ft if ft in r.h else None, end, bend)
+        if self.legs:
+            ups = [r.h[v[0]] for v in self.legs.values()]
+            self.pivot = Vector((sum(u.x for u in ups) / len(ups), 0.0, sum(u.z for u in ups) / len(ups)))
+        else:
+            self.pivot = Vector((r.h[self.spine].x, 0.0, r.h[self.spine].z))
+        if "Root" in r.h:
+            self.pivot -= r.h["Root"]
         hs = [r.h[v[0]].y for v in self.legs.values()]
         self.L = max(0.4, sum(hs) / len(hs)) if hs else max(0.5, r.height * 0.5)
         if prof.get("scale_mul"):
@@ -60,7 +67,8 @@ class QuadSolver:
         r, L, g = self.rig, self.L, c.get
         P = {}
         if not self.px and "Root" in r.h:
-            P["Root"] = (eul(g("bodyR")), fwd(g("body", (0, 0, 0))) * L)
+            Rb = eul(g("bodyR"))
+            P["Root"] = (Rb, fwd(g("body", (0, 0, 0))) * L + (self.pivot - Rb @ self.pivot))
         P[self.spine] = (eul(g("spineR")), fwd(g("hips", (0, 0, 0))) * L)
         if self.chest:
             P[self.chest] = (eul(g("chestR")), ZERO)
@@ -271,9 +279,9 @@ def atk_gore(Q, name, power):
             (ta * 0.3, {"neckR": (-18, 0, 0), "headR": (-16, 0, 0), "hips": (0, -0.05, -0.05)}, 'io'),
             (ta * 0.55, {"fr": (0, 0.12, 0.1)}, 'io'),
             (ta * 0.75, {"fr": (0, 0.0, -0.2)}, 'out'),
-            (ta, {"neckR": (-24, 0, 0), "headR": (-20, 0, 0), "hips": (0, -0.1, -0.2), "fr": (0, 0, 0), "spineR": (-3, 0, 0)}, 'snap'),
-            (th, {"hips": (0, -0.02, 0.4), "neckR": (12, 0, 0), "headR": (22, 0, -10), "spineR": (5, 0, 0), "fl": (0, 0, 0.3)}, 'out'),
-            (th + 0.2 * ts, {"neckR": (18, 0, 0), "headR": (26, 6, -14)}, 'io'),
+            (ta, {"neckR": (-30, 0, 0), "headR": (-24, 0, 0), "hips": (0, -0.12, -0.22), "fr": (0, 0, 0), "spineR": (-4, 0, 0)}, 'snap'),
+            (th, {"hips": (0, -0.02, 0.45), "neckR": (18, 0, 0), "headR": (28, 0, -12), "spineR": (6, 0, 0), "fl": (0, 0, 0.3)}, 'out'),
+            (th + 0.2 * ts, {"neckR": (24, 0, 0), "headR": (32, 6, -16)}, 'io'),
             (th + 0.9 * ts, z(), 'io')]
     mk = [(0.0, "TelegraphStart"), (ta * 0.75, "SFX_Scrape"), (th - 0.05, "HitStart"), (th + 0.12 * ts, "HitEnd")]
     if Q.rig.height > 12:
@@ -455,7 +463,7 @@ def sp_blow(Q, name, title):
 
 def sp_howl(Q, name, title, special=True):
     ts, ta, st = tim(Q, "special")
-    t1 = 0.8 * ts
+    t1 = (1.2 if special else 0.8) * ts
     hold = 1.6 * ts
     keys = [(0, z()),
             (t1, {"hips": (0, -0.15, -0.08), "spineR": (14, 0, 0), "neckR": (40, 0, 0), "headR": (28, 0, 0), "jaw": 30}, 'io'),
@@ -589,7 +597,7 @@ def death(Q):
     L = 2.2 * ts
     keys = [(0, dict(z(), body=(0, 0, 0), bodyR=(0, 0, 0), plant=1.0)),
             (0.15 * ts, {"neckR": (14, 0, 0), "headR": (16, 10, 0), "jaw": 30}, 'out'),
-            (t1, {"hips": (0, -0.35, 0), "spineR": (-6, 0, 0), "neckR": (-20, 0, 0), "headR": (-10, 0, 0), "jaw": 10,
+            (t1, {"body": (0, 0, 0), "bodyR": (0, 0, 0), "hips": (0, -0.35, 0), "spineR": (-6, 0, 0), "neckR": (-20, 0, 0), "headR": (-10, 0, 0), "jaw": 10,
                   "fl": (0, 0.1, 0.1), "fr": (0, 0.1, 0.1), "bl": (0, 0.1, -0.1), "br": (0, 0.1, -0.1)}, 'io'),
             (t1 + 0.04, {"plant": 0.0}, 'lin'),
             (t2, {"bodyR": (0, 0, 78 * side), "body": (0, 0.0, 0), "hips": (0, -0.25, 0), "neckR": (-6, 0, 0), "headR": (-14, 0, 10),

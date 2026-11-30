@@ -1,0 +1,34 @@
+{
+ "Idle": {
+  "length": 2.833,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.433,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Flap"
+   }
+  ]
+ },
+ "Act": {
+  "length": 2.667,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.531,
+    "name": "SFX_Hoot"
+   },
+   {
+    "t": 2.299,
+    "name": "RiddleAsked"
+   }
+  ]
+ }
+}

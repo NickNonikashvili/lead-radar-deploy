@@ -80,8 +80,8 @@ def bow():
 
     shot("Light_1", 0.16, 0.2, 0.55, notes="Snap shot: half draw, release at 0.2 s. Light arrow, short range.").save()
     shot("Light_2", 0.16, 0.2, 0.55, lean=-4, yaw=-55, notes="Second snap shot, body turned further.").save()
-    shot("Light_3", 0.16, 0.21, 0.56, crouch=0.15, pitch=0.12, notes="Third shot, slightly lofted for drop.").save()
-    shot("Light_4", 0.2, 0.26, 0.65, draw=0.95, combo=False, notes="Chain finisher: fuller, harder draw.").save()
+    shot("Light_3", 0.16, 0.2, 0.56, crouch=0.15, pitch=0.12, notes="Third shot, slightly lofted for drop.").save()
+    shot("Light_4", 0.16, 0.2, 0.62, draw=0.95, combo=False, notes="Chain finisher: fuller, harder draw.").save()
     a = shot("Heavy", 0.48, 0.55, 1.0, draw=1.0, combo=False, notes="Aimed full-draw shot. Telegraph 0.48 s; "
              "feint = lower the bow before FeintWindowEnd (60% of the draw). Steady Aim / One Shot apply.")
     a.m(0.288, "FeintWindowEnd")
@@ -287,7 +287,7 @@ def musket():
     a.k(0.6, w.P())
     a.m(0.17, "HitStart").m(0.3, "HitEnd").m(0.16, "SFX_Swing").m(0.36, "ComboWindow").m(0.48, "CancelWindow")
     a.save()
-    shot("Light_4", 0.18, 0.22, 0.7, combo=False, notes="Shouldered aimed shot to end the chain.").save()
+    shot("Light_4", 0.16, 0.2, 0.7, combo=False, notes="Shouldered aimed shot to end the chain.").save()
     a = w.anim("Heavy", 1.1, projectile=True, damaging=True, notes="Blunderbuss braced blast: plant the feet, "
                "level the bell for 0.45 s (feintable), a cone blast that shoves the shooter back a step.")
     a.k(0, w.P(), "Cubic", "Out")
@@ -379,7 +379,7 @@ def pistol():
     a = w.anim("Stance_Idle", 1.6, loop=True, mask="upper", notes="Revolver at low ready by the right thigh.")
     i0 = w.P(upper=True)
     a.k(0, i0).k(0.8, add(i0, "UpperTorso", r=(2, 0, 0))).close_loop().save()
-    specs = [("Light_1", 0.08, 0.1, 0.4, dict(), "Hip snap shot - the fastest shot in the game."),
+    specs = [("Light_1", 0.1, 0.12, 0.42, dict(), "Hip snap shot - the fastest shot in the game (0.12 s)."),
              ("Light_2", 0.1, 0.12, 0.42, dict(pitch=0.03), "Arm-extended aimed shot."),
              ("Light_4", 0.14, 0.17, 0.55, dict(two=True), "Two-handed steadied shot to end the chain.")]
     for name, tu, tr, L, kw, note in specs:
@@ -553,11 +553,11 @@ def caster():
          "Palm thrust: a star-mote flies from the right palm. 0.14 s gather.", lt_w=(0, -20, 0)).save()
     cast("Light_2", 0.55, 0.14, 0.2, r((-0.8, 0.4, -0.3), 0.7), r((0.3, 0.15, -1), 1.0), r((0.8, 0.1, -0.5), 0.95),
          "Backhand sweep: an arc of light left to right.", lt_w=(0, 20, 0), lt_r=(0, -12, 0)).save()
-    a = cast("Light_3", 0.6, 0.15, 0.22, dict(L=RS((-0.6, 0.0, 0.5), 0.8, wrist=False)),
+    a = cast("Light_3", 0.6, 0.14, 0.2, dict(L=RS((-0.6, 0.0, 0.5), 0.8, wrist=False)),
              dict(L=RS((0.2, 0.1, -1), 1.0, wrist=False)), dict(L=RS((0.25, 0.0, -1), 0.95, wrist=False)),
              "Lantern swing: the lantern itself flings a lamp-light bolt.", lt_w=(0, 25, 0), lt_r=(0, -10, 0))
     a.save()
-    cast("Light_4", 0.7, 0.18, 0.26, dict(R=RS((0.3, -0.1, 0.6), 0.6, wrist=False), L=RS((-0.3, -0.1, 0.6), 0.6, wrist=False)),
+    cast("Light_4", 0.7, 0.14, 0.2, dict(R=RS((0.3, -0.1, 0.6), 0.6, wrist=False), L=RS((-0.3, -0.1, 0.6), 0.6, wrist=False)),
          dict(R=RS((-0.4, 0.05, -1), 1.0, wrist=False), L=RS((0.4, 0.05, -1), 1.0, wrist=False)),
          dict(R=RS((-0.45, 0.0, -1), 0.95, wrist=False), L=RS((0.45, 0.0, -1), 0.95, wrist=False)),
          "Chain finisher: two-handed push, a wider burst.", combo=False, lt_w=(0, 0, 0), lt_r=(0, 0, 0)).save()

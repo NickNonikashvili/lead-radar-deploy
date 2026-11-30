@@ -1,0 +1,14 @@
+{
+ "Idle": {
+  "length": 3.6,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 3.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ }
+}

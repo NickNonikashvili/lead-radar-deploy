@@ -1,0 +1,154 @@
+{
+ "Idle": {
+  "length": 3.5,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 1.1,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.545,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 1.8,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.869
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.912,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.096,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 1.967,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.074
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.117,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.304,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 3.0,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.534
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.46,
+    "name": "VFX_Charge"
+   },
+   {
+    "t": 1.677,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.677,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.677,
+    "name": "Release"
+   },
+   {
+    "t": 2.004,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 3.667,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 1.144,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.144,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 3.65,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.533,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.167,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.253,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.179,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "Idle": {
+  "length": 3.7,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.867,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Flap"
+   }
+  ]
+ },
+ "Act": {
+  "length": 3.9,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.921,
+    "name": "VFX_Flare"
+   }
+  ]
+ }
+}

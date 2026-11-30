@@ -1,0 +1,174 @@
+{
+ "Idle": {
+  "length": 8.633,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 4.7,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 2.346,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 2.833,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.096
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.152,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.43,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Attack2": {
+  "length": 4.133,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   1.742
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.827,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.93,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.93,
+    "name": "VFX_Impact"
+   },
+   {
+    "t": 2.06,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Special": {
+  "length": 7.0,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   4.421
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 1.186,
+    "name": "SFX_Bell1"
+   },
+   {
+    "t": 2.372,
+    "name": "SFX_Bell2"
+   },
+   {
+    "t": 3.558,
+    "name": "SFX_Bell3"
+   },
+   {
+    "t": 4.96,
+    "name": "CameraShake"
+   },
+   {
+    "t": 4.96,
+    "name": "Release"
+   },
+   {
+    "t": 4.96,
+    "name": "Summon"
+   }
+  ]
+ },
+ "Roar": {
+  "length": 7.233,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "IntroStart"
+   },
+   {
+    "t": 2.264,
+    "name": "CameraShake"
+   },
+   {
+    "t": 2.264,
+    "name": "SFX_Roar"
+   },
+   {
+    "t": 7.224,
+    "name": "IntroEnd"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 1.067,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 5.167,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.941,
+    "name": "VFX_Crumble"
+   },
+   {
+    "t": 3.235,
+    "name": "CameraShake"
+   },
+   {
+    "t": 3.235,
+    "name": "DeathGround"
+   },
+   {
+    "t": 5.175,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

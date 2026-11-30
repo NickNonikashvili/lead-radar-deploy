@@ -47,7 +47,7 @@
   ]
  },
  "Attack2": {
-  "length": 3.6,
+  "length": 3.8,
   "loop": false,
   "telegraph": [
    0.0,
@@ -71,11 +71,11 @@
     "name": "TelegraphStart2"
    },
    {
-    "t": 2.253,
+    "t": 2.443,
     "name": "HitStart2"
    },
    {
-    "t": 2.437,
+    "t": 2.627,
     "name": "HitEnd2"
    }
   ]

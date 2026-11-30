@@ -13,11 +13,11 @@
       "LeftFoot": {"r": [33.5, 1, 7.4]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 22.5, 0]},
-      "RightUpperArm": {"r": [79.5, 17.4, -55.2]},
-      "RightLowerArm": {"r": [29.2, 0, 0]},
-      "RightHand": {"r": [-41.2, -2.4, -50]},
-      "LeftUpperArm": {"r": [40.9, -19.8, 57.8]},
-      "LeftLowerArm": {"r": [36.3, 0, 0]},
+      "RightUpperArm": {"r": [50.4, 0.7, -59.8]},
+      "RightLowerArm": {"r": [33, 0, 0]},
+      "RightHand": {"r": [-46.3, 28.2, -28.9]},
+      "LeftUpperArm": {"r": [40.8, -19.6, 57.6]},
+      "LeftLowerArm": {"r": [36, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.265, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0.9, -24, 0], "p": [0, -0.65, 0]},
@@ -30,11 +30,11 @@
     {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [8.2, -14.7, 0]}}},
     {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [115.6, -7.2, -72.9]},
-      "RightLowerArm": {"r": [65, 0, 0]},
-      "RightHand": {"r": [-28.3, 14.2, -50]},
-      "LeftUpperArm": {"r": [109.2, -11.3, 75]},
-      "LeftLowerArm": {"r": [64.8, 0, 0]},
+      "RightUpperArm": {"r": [112.5, -7.9, -75]},
+      "RightLowerArm": {"r": [66, 0, 0]},
+      "RightHand": {"r": [-29.4, 18.4, -50]},
+      "LeftUpperArm": {"r": [109.1, -11, 75]},
+      "LeftLowerArm": {"r": [63.7, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
       "Head": {"r": [-3.8, 29, 0]}}},
@@ -49,11 +49,11 @@
     {"t": 0.88, "ease": "Cubic", "dir": "In", "pose": {
       "UpperTorso": {"r": [8.2, -14.7, 0]}}},
     {"t": 0.9, "ease": "Cubic", "dir": "In", "pose": {
-      "RightUpperArm": {"r": [115.6, -7.2, -72.9]},
-      "RightLowerArm": {"r": [65, 0, 0]},
-      "RightHand": {"r": [-28.3, 14.2, -50]},
-      "LeftUpperArm": {"r": [109.2, -11.3, 75]},
-      "LeftLowerArm": {"r": [64.8, 0, 0]},
+      "RightUpperArm": {"r": [112.5, -7.9, -75]},
+      "RightLowerArm": {"r": [66, 0, 0]},
+      "RightHand": {"r": [-29.4, 18.4, -50]},
+      "LeftUpperArm": {"r": [109.1, -11, 75]},
+      "LeftLowerArm": {"r": [63.7, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 0.93, "ease": "Cubic", "dir": "In", "pose": {
       "Head": {"r": [-3.8, 29, 0]}}},
@@ -68,11 +68,11 @@
     {"t": 1, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-23.6, 5.6, 0]}}},
     {"t": 1.02, "ease": "Cubic", "dir": "Out", "pose": {
-      "RightUpperArm": {"r": [81.7, 16.1, -52.6]},
-      "RightLowerArm": {"r": [27.1, 0, 0]},
-      "RightHand": {"r": [-64, -34.5, -35.9]},
+      "RightUpperArm": {"r": [78.8, 14.3, -52.5]},
+      "RightLowerArm": {"r": [27.3, 0, 0]},
+      "RightHand": {"r": [-62.3, -32.2, -34.6]},
       "LeftUpperArm": {"r": [42.1, -28.3, 59.3]},
-      "LeftLowerArm": {"r": [53.4, 0, 0]},
+      "LeftLowerArm": {"r": [53.3, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
     {"t": 1.05, "ease": "Cubic", "dir": "Out", "pose": {
       "Head": {"r": [16.4, 9.4, 0]}}},
@@ -87,9 +87,9 @@
     {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-31, 8.5, 0]}}},
     {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [65.9, 5.8, -50.4]},
-      "RightLowerArm": {"r": [15.6, 0, 0]},
-      "RightHand": {"r": [-90.6, -47.9, -49.6]},
+      "RightUpperArm": {"r": [63.7, 4.6, -50.4]},
+      "RightLowerArm": {"r": [16.2, 0, 0]},
+      "RightHand": {"r": [-88.2, -47.4, -46.9]},
       "LeftUpperArm": {"r": [43.7, -34.2, 61.4]},
       "LeftLowerArm": {"r": [64.6, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
@@ -105,11 +105,11 @@
       "LeftFoot": {"r": [33.5, 1, 7.4]},
       "UpperTorso": {"r": [-4, -6, 0]},
       "Head": {"r": [3.3, 22.5, 0]},
-      "RightUpperArm": {"r": [79.5, 17.4, -55.2]},
-      "RightLowerArm": {"r": [29.2, 0, 0]},
-      "RightHand": {"r": [-41.2, -2.4, -50]},
-      "LeftUpperArm": {"r": [40.9, -19.8, 57.8]},
-      "LeftLowerArm": {"r": [36.3, 0, 0]},
+      "RightUpperArm": {"r": [50.4, 0.7, -59.8]},
+      "RightLowerArm": {"r": [33, 0, 0]},
+      "RightHand": {"r": [-46.3, 28.2, -28.9]},
+      "LeftUpperArm": {"r": [40.8, -19.6, 57.6]},
+      "LeftLowerArm": {"r": [36, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}}
   ],
   "notes": "Hammer charged slam: hammer hoisted high behind, release into a crater slam (Earthquake-lite). Hold at ChargeHold."

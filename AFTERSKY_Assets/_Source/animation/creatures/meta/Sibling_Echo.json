@@ -96,7 +96,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Stagger: snaps back from the blow and recovers. Additive-safe (Action priority).",
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Hit.fbx"
   },
   {

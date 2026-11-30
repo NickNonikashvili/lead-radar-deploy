@@ -127,3 +127,11 @@ Fra:1 Mem:429.04M (Peak 430.01M) | Time:00:03.08 | Syncing Moonwater_Katana_root
 Fra:1 Mem:429.04M (Peak 430.01M) | Time:00:03.08 | Syncing rim
 Fra:1 Mem:429.04M (Peak 430.01M) | Time:00:03.08 | Syncing cam
 Fra:1 Mem:420.64M (Peak 430.01M) | Time:00:03.32 | Rendering 1 / 49 samples
+Fra:1 Mem:395.62M (Peak 430.01M) | Time:06:40.25 | Rendering 26 / 48 samples
+Fra:1 Mem:395.62M (Peak 430.01M) | Time:10:57.45 | Rendering 48 / 48 samples
+Saved: '/workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/renders/graveyard_rift.png'
+Time: 11:09.36 (Saving: 00:01.09)
+
+RENDERED /workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/blender/../renders/graveyard_rift.png
+
+Blender quit

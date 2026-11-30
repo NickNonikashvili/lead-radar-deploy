@@ -1,0 +1,34 @@
+{
+ "Idle": {
+  "length": 4.233,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 1.333,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.661,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Act": {
+  "length": 5.3,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.852,
+    "name": "LookBack"
+   }
+  ]
+ }
+}

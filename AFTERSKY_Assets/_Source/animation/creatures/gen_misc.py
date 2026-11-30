@@ -1,7 +1,8 @@
 """Special rigs: crabs, rat swarm, mounted horseman, Tow-King, Last Train (loco + carriage), Crater Heart, Hollow Choir,
 gravity wisp, drone, hut on chicken legs, frog, and mission props (rings, harbour claw, trebuchet, scales, orrery).
 
-DirectSolver channels are named after bones:  "<Bone>" = Euler (Roblox convention, char frame) and "<Bone>@p" = (r,u,f) studs.
+DirectSolver channels are named after bones:  "<Bone>" = Euler (Roblox convention, char frame) and "<Bone>@p" = (r,u,f) in
+rig-scaled units (studs x height/5).
 Helpers lift(b, deg) / yawb(b, deg) / spin(b, deg) rotate a bone about axes derived from its own rest direction, so
 arbitrarily oriented parts (coiled legs, crane booms, wheels) move sensibly.
 """
@@ -28,6 +29,7 @@ class DirectSolver:
         self.prof = prof
         self.s = max(0.5, rig.height / 5.0)
         self.extra_fn = None
+        self.damp = {}       # bone -> factor applied to its Euler channel (parts whose skinning tears on big rotations)
 
     def pose(self, c, t=0.0):
         r = self.rig
@@ -36,7 +38,8 @@ class DirectSolver:
             R = I3
             L = ZERO
             if b in c:
-                R = eul(c[b])
+                k = self.damp.get(b)
+                R = eul(c[b] if k is None else tuple(x * k for x in c[b]))
             if b + "@lift" in c:
                 R = rot_axis(lift_axis(r, b), c[b + "@lift"]) @ R
             if b + "@yaw" in c:
@@ -44,7 +47,7 @@ class DirectSolver:
             if b + "@spin" in c:
                 R = rot_axis(r.ydir[b], c[b + "@spin"]) @ R
             if b + "@p" in c:
-                L = fwd(c[b + "@p"])
+                L = fwd(c[b + "@p"]) * self.s       # positions are in rig-scaled units (s = height / 5)
             P[b] = (R, L)
         if self.extra_fn:
             self.extra_fn(P, c, t)
@@ -214,7 +217,7 @@ def build_crab(rig, spec):
     keys = [(0, dict({f"leg_{b}": (0, 0, 0) for (b, *_rest) in S.legs}, **{"Root@p": (0, 0, 0), "Body": (0, 0, 0), "claw_r": 0.0, "claw_l": 0.0, "Eyes": (0, 0, 0), "plant": 1.0})),
             (0.4 * ts, {"claw_r": 30.0, "claw_l": 30.0, "Eyes": (20, 0, 0)}, 'out'),
             (0.45 * ts, {"plant": 0.0}, 'lin'),
-            (1.2 * ts, dict(legs_curl, **{"Root@p": (0, -0.35 * S.rig.height / S.s, 0), "Body": (-6, 0, 10), "claw_r": -25.0, "claw_l": -20.0, "Eyes": (-40, 0, 0), "plant": 0.0}), 'in2'),
+            (1.2 * ts, dict(legs_curl, **{"Root@p": (0, -0.16 * S.rig.height / S.s, 0), "Body": (-6, 0, 10), "claw_r": -8.0, "claw_l": -6.0, "Eyes": (-40, 0, 0), "plant": 0.0}), 'in2'),
             (L, {"Body": (-8, 0, 12)}, 'io')]
     acts.append(fin(S, "Death", keys, [(0.0, "DeathStart"), (1.2 * ts, "DeathGround"), (L, "DeathEnd")] + ([(1.2 * ts, "CameraShake")] if rig.height > 10 else []), None,
                     "Death: claws jerk up, then the legs give out and curl in; the shell slumps to the ground, eyestalks drooping."))
@@ -260,13 +263,13 @@ def build_swarm(rig, spec):
     ks = []
     mk = [(0.0, "TelegraphStart")]
     for i, rt in enumerate(rats):
-        t0 = ta * 0.5 + i * 0.06
+        t0 = ta * 0.9 + i * 0.06
         ks += [(0, {f"{rt}_Spine@p": (0, 0, 0), f"{rt}_Head": (0, 0, 0), f"{rt}_Spine": (0, 0, 0)}),
                (t0, {f"{rt}_Spine@p": (0, 0.02, -0.15), f"{rt}_Head": (20, 0, 0), f"{rt}_Spine": (8, 0, 0)}, 'snap'),
                (t0 + st, {f"{rt}_Spine@p": (0, 0.05, 0.45), f"{rt}_Head": (-15, 0, 0), f"{rt}_Spine": (-8, 0, 0)}, 'out'),
                (t0 + st + 0.6, {f"{rt}_Spine@p": (0, 0, 0), f"{rt}_Head": (0, 0, 0), f"{rt}_Spine": (0, 0, 0)}, 'io')]
-    mk += [(ta * 0.5 + st, "HitStart"), (ta * 0.5 + 5 * 0.06 + st + 0.05, "HitEnd")]
-    acts.append(fin(S, "Attack1", ks, mk, (0.0, ta * 0.5), f"Swarm bite: the pack bunches and rears ({ta * 0.5:.2f}s telegraph), then rats lunge in a rippling wave."))
+    mk += [(ta * 0.9 + st, "HitStart"), (ta * 0.9 + 5 * 0.06 + st + 0.05, "HitEnd")]
+    acts.append(fin(S, "Attack1", ks, mk, (0.0, ta * 0.9), f"Swarm bite: the pack bunches and rears ({ta * 0.9:.2f}s telegraph), then rats lunge in a rippling wave."))
     ks = [(0, {f"{rt}_Spine": (0, 0, 0) for rt in rats}), (0.08, {f"{rt}_Spine": (10, 25 * (1 if i % 2 else -1), 0) for i, rt in enumerate(rats)}, 'out'),
           (0.5, {f"{rt}_Spine": (0, 0, 0) for rt in rats}, 'io')]
     acts.append(fin(S, "Hit", ks, [(0.0, "HitReact")], None, "Pack flinches and scatters a step."))
@@ -728,6 +731,8 @@ def build_heart(rig, spec):
 # ============================================================================================== Hollow Choir
 def build_choir(rig, spec):
     S = DirectSolver(rig, spec)
+    # the arm tubes are skinned to the body while the hand coils are rigid to ArmL/ArmR: keep arm rotations small
+    S.damp = {"ArmLUpper": 0.25, "ArmRUpper": 0.25, "ArmL": 0.3, "ArmR": 0.3}
     heads = sorted([n for n in rig.names if n.startswith("Head")], key=lambda n: int(n[4:]))
     ts = dts(S)
 
@@ -884,7 +889,7 @@ def build_drone(rig, spec):
                     lambda t: {"FanL@spin": 1440.0 * t, "FanR@spin": -1440.0 * t}))
     acts.append(fin(S, "Hit", [(0, {"Body": (0, 0, 0)}), (0.07, {"Body": (10, 10, 15)}, 'out'), (0.5, {"Body": (0, 0, 0)}, 'io')], [(0.0, "HitReact")], None, "Knocked off-trim.",
                     lambda t: {"FanL@spin": 1440.0 * t, "FanR@spin": -1440.0 * t}))
-    acts.append(fin(S, "Death", [(0, {"Root": (0, 0, 0), "Root@p": (0, 0, 0)}), (1.6, {"Root": (-40, 540, 60), "Root@p": (0, -0.75, 0)}, 'in2'), (1.9, {"Root": (-45, 560, 70)}, 'out')],
+    acts.append(fin(S, "Death", [(0, {"Root": (0, 0, 0), "Root@p": (0, 0, 0)}), (1.6, {"Root": (-40, 540, 60), "Root@p": (0, -2.0, 0)}, 'in2'), (1.9, {"Root": (-45, 560, 70)}, 'out')],
                     [(0.0, "DeathStart"), (1.6, "DeathGround"), (1.9, "DeathEnd")], None, "Death: sparks, spins out of control and crashes.",
                     lambda t: {"FanL@spin": 1440.0 * t * max(0.0, 1 - t / 1.6), "FanR@spin": -1440.0 * t * max(0.0, 1 - t / 1.6)}))
     return acts
@@ -907,7 +912,7 @@ def build_hut(rig, spec):
     S.extra_fn = solve
     ts = dts(S)
     T = 4.0 * ts
-    acts = [loop(S, "Idle", T, lambda t: {"Body@p": (0.05 * s * math.sin(2 * math.pi * t / T), 0.04 * s * math.sin(4 * math.pi * t / T), 0),
+    acts = [loop(S, "Idle", T, lambda t: {"Body@p": (0.05 * math.sin(2 * math.pi * t / T), 0.04 * math.sin(4 * math.pi * t / T), 0),
                                          "Body": (1.5 * math.sin(4 * math.pi * t / T), 4 * math.sin(2 * math.pi * t / T), 2 * math.sin(2 * math.pi * t / T)),
                                          "legR": (0, 0.25 * max(0, math.sin(2 * math.pi * t / T * 2)) ** 8, 0)},
                  "Idle: the hut shifts its weight from leg to leg, settling and creaking; now and then a foot scratches.")]
@@ -916,14 +921,14 @@ def build_hut(rig, spec):
     def mv(t):
         d = H.gait_feet(t, TM, 1.3, 0.55, 0.6)
         p = 2 * math.pi * t / TM
-        d["Body@p"] = (0.12 * s * math.sin(p), (-0.18 * math.cos(4 * math.pi * t / TM) - 0.15) * s, 0)
+        d["Body@p"] = (0.12 * math.sin(p), -0.18 * math.cos(4 * math.pi * t / TM) - 0.15, 0)
         d["Body"] = (-3 + 2 * math.cos(4 * math.pi * t / TM), 6 * math.cos(p), 5 * math.sin(p))
         return d
     acts.append(loop(S, "Move", TM, mv, "Chicken walk: high-stepping clawed strides, the whole hut bobbing and rolling.", [(0.0, "Footstep"), (TM / 2, "Footstep"), (0.0, "CameraShake")], "Movement"))
     keys = [(0, {"Body@p": (0, 0, 0), "Body": (0, 0, 0), "legR": (0, 0, 0), "legL": (0, 0, 0)}),
-            (1.5 * ts, {"Body@p": (0, -1.45 * s, 0.0), "Body": (-4, 0, 0), "legR": (0, 0, -0.2), "legL": (0, 0, -0.2)}, 'io'),
-            (2.0 * ts, {"Body@p": (0, -1.55 * s, 0)}, 'io'),
-            (4.0 * ts, {"Body@p": (0, -1.55 * s, 0)}, 'io'),
+            (1.5 * ts, {"Body@p": (0, -1.45, 0.0), "Body": (-4, 0, 0), "legR": (0, 0, -0.2), "legL": (0, 0, -0.2)}, 'io'),
+            (2.0 * ts, {"Body@p": (0, -1.55, 0)}, 'io'),
+            (4.0 * ts, {"Body@p": (0, -1.55, 0)}, 'io'),
             (5.4 * ts, {"Body@p": (0, 0, 0), "Body": (0, 0, 0), "legR": (0, 0, 0), "legL": (0, 0, 0)}, 'io')]
     acts.append(fin(S, "Act", keys, [(0.0, "TurnStart"), (2.0 * ts, "Kneeled"), (4.0 * ts, "Rising")], None,
                     "'Turn your front to me': (rotate the model to face the player in script during TurnStart..Kneeled) the hut folds its legs and "
@@ -940,7 +945,7 @@ def build_frog(rig, spec):
     TM = 0.8
     keys = [(0, {"Root@p": (0, 0, 0), "Body": (0, 0, 0), "LegBL": (0, 0, 0), "LegBR": (0, 0, 0), "LegFL": (0, 0, 0), "LegFR": (0, 0, 0)}),
             (0.12, {"Body": (8, 0, 0), "LegBL": (10, 0, 0), "LegBR": (10, 0, 0)}, 'io'),
-            (0.4, {"Root@p": (0, 0.25, 0.15), "Body": (-10, 0, 0), "LegBL": (-60, 0, 0), "LegBR": (-60, 0, 0), "LegFL": (40, 0, 0), "LegFR": (40, 0, 0)}, 'out'),
+            (0.4, {"Root@p": (0, 0.6, 0.4), "Body": (-10, 0, 0), "LegBL": (-60, 0, 0), "LegBR": (-60, 0, 0), "LegFL": (40, 0, 0), "LegFR": (40, 0, 0)}, 'out'),
             (0.65, {"Root@p": (0, 0, 0), "Body": (4, 0, 0), "LegBL": (0, 0, 0), "LegBR": (0, 0, 0), "LegFL": (0, 0, 0), "LegFR": (0, 0, 0)}, 'in2'),
             (TM, {"Body": (0, 0, 0)}, 'io')]
     a = fin(S, "Move", keys, [(0.0, "HopStart"), (0.65, "Land")], None, "Hop loop: crouch, spring with the hind legs, land.")
@@ -984,9 +989,9 @@ def build_harborclaw(rig, spec):
                                          "Claw": (0, 10 * math.sin(2 * math.pi * t / T), 0)}, "Idle: the boom creaks and the claw sways on its chain.")]
     keys = [(0, {"Boom@yaw": 0.0, "Boom@lift": 0.0, "Chain@p": (0, 0, 0), "Claw": (0, 0, 0), "Chain": (0, 0, 0)}),
             (1.6, {"Boom@yaw": 35.0, "Boom@lift": -8.0}, 'io'),
-            (2.6, {"Chain@p": (0, -6.0, 0)}, 'io'),
+            (2.6, {"Chain@p": (0, -1.3, 0)}, 'io'),
             (2.9, {"Claw": (25, 0, 0)}, 'snap'),
-            (4.0, {"Chain@p": (0, -1.0, 0), "Boom@lift": 6.0}, 'io'),
+            (4.0, {"Chain@p": (0, -0.2, 0), "Boom@lift": 6.0}, 'io'),
             (5.6, {"Boom@yaw": 0.0, "Boom@lift": 0.0, "Chain@p": (0, 0, 0), "Claw": (0, 0, 0)}, 'io')]
     acts.append(fin(S, "Act", keys, [(2.6, "ClawDown"), (2.9, "Grab"), (4.0, "Lifted")], None,
                     "Grab cycle: swings the boom out over the water, pays out the chain, the claw bites (Grab), hauls up and swings back. "

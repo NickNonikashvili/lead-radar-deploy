@@ -84,8 +84,8 @@
   },
   {
    "name": "Attack2",
-   "length": 3.6,
-   "frames": 108,
+   "length": 3.8,
+   "frames": 114,
    "loop": false,
    "priority": "Action",
    "telegraph": [
@@ -114,17 +114,17 @@
      "name": "TelegraphStart2"
     },
     {
-     "t": 2.253,
-     "frame": 68,
+     "t": 2.443,
+     "frame": 73,
      "name": "HitStart2"
     },
     {
-     "t": 2.437,
-     "frame": 73,
+     "t": 2.627,
+     "frame": 79,
      "name": "HitEnd2"
     }
    ],
-   "notes": "Two-hit combo: wide sweep (1.12s telegraph) flowing straight into a rising overhead chop (second telegraph 0.44s after a 0.44s beat). Two separate hit windows.",
+   "notes": "Two-hit combo: wide sweep (1.12s telegraph) flowing straight into a rising overhead chop (a 0.44s beat, then a 0.63s second wind-up from TelegraphStart2). Two separate hit windows.",
    "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Attack2.fbx"
   },
   {
@@ -223,7 +223,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Hit.fbx"
   },
   {

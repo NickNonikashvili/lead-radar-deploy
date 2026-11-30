@@ -198,7 +198,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/John_Henry/Drill_Myth_Engine/Drill_Myth_Engine_Hit.fbx"
   },
   {

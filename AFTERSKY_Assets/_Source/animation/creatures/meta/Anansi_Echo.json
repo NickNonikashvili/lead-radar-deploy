@@ -79,8 +79,8 @@
   },
   {
    "name": "Attack2",
-   "length": 3.167,
-   "frames": 95,
+   "length": 3.333,
+   "frames": 100,
    "loop": false,
    "priority": "Action",
    "telegraph": [
@@ -109,17 +109,17 @@
      "name": "TelegraphStart2"
     },
     {
-     "t": 2.035,
-     "frame": 61,
+     "t": 2.193,
+     "frame": 66,
      "name": "HitStart2"
     },
     {
-     "t": 2.197,
-     "frame": 66,
+     "t": 2.355,
+     "frame": 71,
      "name": "HitEnd2"
     }
    ],
-   "notes": "Two-hit combo: wide sweep (1.06s telegraph) flowing straight into a rising overhead chop (second telegraph 0.37s after a 0.37s beat). Two separate hit windows.",
+   "notes": "Two-hit combo: wide sweep (1.06s telegraph) flowing straight into a rising overhead chop (a 0.37s beat, then a 0.53s second wind-up from TelegraphStart2). Two separate hit windows.",
    "file": "Animations/Creatures/Missions/Fable/Anansi/Anansi_Echo/Anansi_Echo_Attack2.fbx"
   },
   {
@@ -208,7 +208,7 @@
      "name": "HitReact"
     }
    ],
-   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
    "file": "Animations/Creatures/Missions/Fable/Anansi/Anansi_Echo/Anansi_Echo_Hit.fbx"
   },
   {
