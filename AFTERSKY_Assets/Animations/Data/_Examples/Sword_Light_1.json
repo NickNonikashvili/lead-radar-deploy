@@ -1,0 +1,32 @@
+{
+  "name": "Sword_Light_1", "length": 0.55, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.16, "name": "HitStart"}, {"t": 0.28, "name": "HitEnd"}, {"t": 0.40, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"p": [0, -0.15, 0]}, "UpperTorso": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [40, 0, 10]}, "RightLowerArm": {"r": [50, 0, 0]},
+      "LeftUpperArm": {"r": [20, 0, -10]}, "LeftLowerArm": {"r": [40, 0, 0]},
+      "RightUpperLeg": {"r": [10, 0, 0]}, "RightLowerLeg": {"r": [-15, 0, 0]},
+      "LeftUpperLeg": {"r": [-5, 0, 0]}, "LeftLowerLeg": {"r": [-10, 0, 0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"p": [0, -0.2, 0]}, "UpperTorso": {"r": [5, -30, 0]},
+      "RightUpperArm": {"r": [150, 0, 35]}, "RightLowerArm": {"r": [70, 0, 0]},
+      "LeftUpperArm": {"r": [30, 0, -15]}, "LeftLowerArm": {"r": [50, 0, 0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"p": [0, -0.35, 0]}, "UpperTorso": {"r": [-12, 35, 0]},
+      "RightUpperArm": {"r": [55, 0, -25]}, "RightLowerArm": {"r": [15, 0, 0]},
+      "LeftUpperArm": {"r": [-10, 0, -20]}, "LeftLowerArm": {"r": [30, 0, 0]},
+      "RightUpperLeg": {"r": [25, 0, 0]}, "RightLowerLeg": {"r": [-30, 0, 0]},
+      "LeftUpperLeg": {"r": [-20, 0, 0]}, "LeftLowerLeg": {"r": [-15, 0, 0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, 42, 0]}, "RightUpperArm": {"r": [30, 0, -40]}, "RightLowerArm": {"r": [25, 0, 0]}}},
+    {"t": 0.55, "pose": {
+      "LowerTorso": {"p": [0, -0.15, 0]}, "UpperTorso": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [40, 0, 10]}, "RightLowerArm": {"r": [50, 0, 0]},
+      "LeftUpperArm": {"r": [20, 0, -10]}, "LeftLowerArm": {"r": [40, 0, 0]},
+      "RightUpperLeg": {"r": [10, 0, 0]}, "RightLowerLeg": {"r": [-15, 0, 0]},
+      "LeftUpperLeg": {"r": [-5, 0, 0]}, "LeftLowerLeg": {"r": [-10, 0, 0]}}}
+  ],
+  "notes": "Reference example. Right-handed diagonal cut: windup over the right shoulder, cut down-left across the body, small lunge on the right foot."
+}
