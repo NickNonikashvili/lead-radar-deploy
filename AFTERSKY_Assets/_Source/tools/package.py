@@ -97,12 +97,14 @@ def write_manifest(records, orphans):
     with open(os.path.join(ROOT, "ASSET_LIST.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Category", "Name", "Folder", "Triangles", "Size X (studs)", "Size Y", "Size Z", "Rigged",
-                    "Glow meshes (set Neon)", "Textures", "Roblox usage", "Notes"])
+                    "Glow meshes (set Neon)", "Glass meshes (set Glass)", "Textures", "Roblox usage", "Notes"])
         for r in records:
             sx, sy, sz = r["size_studs"]
             w.writerow([r["category"], r["name"], r["folder"], r["triangles"], sx, sy, sz,
                         "yes" if r["rigged"] else "",
                         "; ".join(f"{k} {v}" for k, v in r.get("glow_meshes", {}).items()),
+                        "; ".join(str(x) for x in (r.get("glass_meshes") or [])) if not isinstance(r.get("glass_meshes"), dict)
+                        else "; ".join(f"{k} {v}" for k, v in r["glass_meshes"].items()),
                         len(r["textures"]), r.get("roblox", ""), r.get("notes", "")])
     by_top = {}
     for r in records:

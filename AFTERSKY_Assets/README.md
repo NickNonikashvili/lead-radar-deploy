@@ -39,6 +39,9 @@ Weapons/Swords/Rust_Machete/
 3. **Glow parts.** Meshes named `<Asset>_Glow` are the lights: eyes, lanterns and constellation
    starlight. Set **Material = Neon** and **Color** to the hex value listed in `ASSET_LIST.csv`. Add a
    PointLight if you want them to light their surroundings.
+   **Glass parts.** Meshes named `<Asset>_Glass` (riot shield, lantern glass, vials, watch faces)
+   are see-through. Set **Material = Glass** and the Transparency given in the usage column of
+   `ASSET_LIST.csv` (about 0.3–0.6).
 4. **Weapons (Tools).** Put the MeshPart inside a `Tool` and rename it `Handle`. The pivot is the grip:
    blades and shafts point up along the mesh, guns point forward. Adjust `Tool.Grip` once per weapon
    type, or use a Tool Grip editor plugin.

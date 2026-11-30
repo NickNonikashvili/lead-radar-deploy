@@ -107,7 +107,7 @@ define_glass("csj_clear_glass", "dfeef0", alpha=0.22, transparency=0.65)
 define_glass("csj_polycarb", "d5e3e6", alpha=0.16, transparency=0.7)
 define_glass("csj_lamp_glass", "f2e6cc", alpha=0.26, transparency=0.55)
 define_glass("csj_rose_glass", "e9cfd0", alpha=0.32, transparency=0.5)
-define_glass("csj_ink_glass", "c7d2cf", alpha=0.12, transparency=0.6)
+define_glass("csj_ink_glass", "c7d2cf", alpha=0.05, transparency=0.6)
 
 
 # ------------------------------------------------------------------------------------------
