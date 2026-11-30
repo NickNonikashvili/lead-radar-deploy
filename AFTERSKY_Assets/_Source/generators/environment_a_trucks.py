@@ -66,14 +66,6 @@ def headlamp(loc, r=0.5, depth=0.7, rim="enva_chrome_pit", broken=False):
     return p
 
 
-def side_mirror(x_mount, y, z, sx):
-    p = [nob(tube([(x_mount, y, z - 0.7), (x_mount + sx * 1.0, y - 0.15, z - 0.6)], radius=0.06, color="steel", segs=6)),
-         nob(tube([(x_mount, y, z + 0.7), (x_mount + sx * 1.0, y - 0.15, z + 0.6)], radius=0.06, color="steel", segs=6)),
-         bx((0.85, 0.22, 1.9), loc=(x_mount + sx * 1.3, y - 0.15, z), color="enva_cab_black", b=0.06),
-         bx((0.72, 0.04, 1.72), loc=(x_mount + sx * 1.3, y - 0.03, z), color="mirror", b=0.01)]
-    return p
-
-
 def cab_seat(x, y, z, cover="enva_vinyl", torn=True, recline=-12, seed=0):
     rnd = random.Random(seed)
     p = [bx((1.3, 1.3, 0.6), loc=(x, y, z + 0.3), color="steel_dark", b=0.04),
@@ -88,11 +80,6 @@ def cab_seat(x, y, z, cover="enva_vinyl", torn=True, recline=-12, seed=0):
         p.append(nob(ico(0.4, loc=(x + 0.3, y - 0.4, z + 1.6), color="enva_foam", subdiv=2, scale=(1.2, 0.9, 0.35))))
     xf(back, rot=(recline, 0, 0), loc=(x, y + 0.95, z + 1.3))
     return p + back
-
-
-def ash_on(parts_out, specs):
-    for i, (loc, size, rot) in enumerate(specs):
-        parts_out.append(ash_drift(loc, size, seed=i + 3, rot=rot))
 
 
 # =====================================================================================================
@@ -606,47 +593,6 @@ def cabover_tractor(paint="enva_cab_cream", tilt=0.0, seed=0, axles=2, simple=Fa
 # =====================================================================================================
 # CRUSHED CAR (layered scrap block)
 # =====================================================================================================
-def crushed_car(size=(14.0, 6.5, 4.2), paint="enva_cab_blue", seed=0):
-    """A car flattened by a crusher: crumpled layers (floor pan, door band, squashed seats, roof skin) with
-    pinched glass, a flattened wheel in its arch, bumpers, a lamp, torn flaps. Base on z=0, long axis X."""
-    rnd = random.Random(seed)
-    L, W, H = size
-    p = []
-    layers = [(0.0, 0.2, "enva_frame"), (0.2, 0.32, paint), (0.52, 0.16, "enva_seat_cloth"), (0.68, 0.32, paint)]
-    for i, (z0, f, col) in enumerate(layers):
-        h = H * f
-        b = box((L * rnd.uniform(0.9, 1.0), W * rnd.uniform(0.88, 1.0), h), loc=(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.2, 0.2), H * z0 + h / 2),
-                rot=(rnd.uniform(-2, 2), rnd.uniform(-2, 2), rnd.uniform(-2.5, 2.5)), color=col, bevel=0.0)
-        subdivide(b, cuts=6)
-        add_noise(b, amount=0.32, scale=0.45, seed=seed + i)
-        add_noise(b, amount=0.08, scale=2.2, seed=seed + 10 + i)
-        p.append(nob(b))
-    for sy in (-1, 1):                                          # pinched window strip
-        for i in range(4):
-            x = -L * 0.32 + i * L * 0.2 + rnd.uniform(-0.3, 0.3)
-            p.append(bx((L * 0.16, 0.08, H * 0.1), loc=(x, sy * (W / 2 - 0.05), H * 0.6), rot=(rnd.uniform(-6, 6), 0, 0), color="enva_glass", b=0))
-            p.append(bx((0.25, 0.15, H * 0.16), loc=(x - L * 0.1, sy * (W / 2 - 0.02), H * 0.6), rot=(0, rnd.uniform(-50, 50), 0), color=paint, b=0.02))
-        p.append(bx((0.06, 0.1, H * 0.25), loc=(rnd.uniform(-1, 1), sy * (W / 2 + 0.02), H * 0.36), color="soot", b=0))
-    w1 = wheel((0, 0, 0), r=1.25, w=0.7, side=-1, detail=1, rim="enva_chrome_pit", segs=18)
-    xf(w1, scale=(1, 1, 0.6), loc=(L * 0.3, -W / 2 + 0.05, H * 0.33))
-    w2 = wheel((0, 0, 0), r=1.25, w=0.7, side=-1, detail=0, segs=16)
-    xf(w2, scale=(1, 1, 0.6), loc=(-L * 0.3, -W / 2 + 0.05, H * 0.3))
-    p += w1 + w2
-    p.append(box((0.8, W * 0.95, 0.7), loc=(-L / 2 - 0.2, 0, H * 0.3), rot=(0, 8, 0), color="enva_chrome_pit", bevel=0.12, segments=2))
-    p.append(box((0.6, W * 0.9, 0.6), loc=(L / 2 + 0.15, 0, H * 0.38), rot=(0, -12, 3), color="steel_dark", bevel=0.1, segments=2))
-    for sy in (-1, 1):
-        p.append(bx((0.2, 1.1, 0.45), loc=(-L / 2 - 0.05, sy * (W / 2 - 1.0), H * 0.48), rot=(0, 10, 0), color="enva_glass_grime", b=0.02))
-    p.append(bx((0.1, 1.6, 0.55), loc=(-L / 2 - 0.65, 0, H * 0.3), rot=(0, 8, 0), color="enva_sign_white", b=0.02))
-    for i in range(3):                                          # torn sheet-metal flaps
-        fl = sheet(rnd.uniform(1.2, 2.2), rnd.uniform(0.8, 1.5), nx=4, ny=4, thickness=0.04, color=paint,
-                   shape=lambda u, v, k=i: (0, 0.5 * v * v + 0.2 * math.sin(u * 4 + k), 0))
-        xf([fl], rot=(rnd.uniform(-30, 30), 0, 180 if i % 2 else 0), loc=(rnd.uniform(-L / 3, L / 3), (W / 2 if i % 2 == 0 else -W / 2), H * rnd.uniform(0.55, 0.95)))
-        p.append(fl)
-    p.append(nob(tube([(-L / 2 + 0.5, W / 2 - 0.5, H * 0.15), (-L / 2 - 0.8, W / 2 - 0.2, H * 0.1), (-L / 2 - 1.4, W / 2 + 0.3, H * 0.25)],
-                      radius=0.12, color="rust", segs=6)))
-    return p
-
-
 # =====================================================================================================
 # TRAILERS
 # =====================================================================================================
@@ -848,34 +794,6 @@ def city_bus(paint="enva_bus_cream", band="enva_bus_teal", seed=0, interior=True
 # =====================================================================================================
 # RAIL CARS
 # =====================================================================================================
-def rail_wheelset(y, gauge=4.7, r=1.1):
-    out = [cy(0.18, gauge + 0.8, loc=(0, y, r), rot=(0, 90, 0), color="steel_dark", segs=8, bev=False)]
-    for sx in (-1, 1):
-        out.append(nob(lathe([(0.0, -0.22), (r * 1.12, -0.22), (r * 1.12, -0.12), (r, -0.08), (r * 0.96, 0.2), (0.3, 0.22), (0.0, 0.28)],
-                             loc=(sx * gauge / 2, y, r), rot=(0, sx * 90, 0), color="enva_rail", segs=18)))
-    return out
-
-
-def bogie(yc, wb=5.6, gauge=4.7, r=1.1, color="enva_frame"):
-    p = []
-    for y in (yc - wb / 2, yc + wb / 2):
-        p += rail_wheelset(y, gauge, r)
-    for sx in (-1, 1):
-        x = sx * (gauge / 2 + 0.45)
-        p.append(bx((0.35, wb + 2.0, 1.0), loc=(x, yc, r + 0.25), color=color, b=0.05))
-        for y in (yc - wb / 2, yc + wb / 2):
-            p.append(bx((0.6, 1.0, 0.9), loc=(x, y, r), color=color, b=0.06))
-        for k in (-1, 1):
-            p.append(nob(cyl(0.22, 0.8, loc=(x, yc + k * 0.6, r + 0.95), color="steel", segs=8)))
-    p.append(bx((gauge + 0.6, 1.4, 0.8), loc=(0, yc, r + 1.4), color=color, b=0.05))
-    return p
-
-
-def coupler(y, z, sgn):
-    return [bx((0.7, 1.6, 0.6), loc=(0, y + sgn * 0.8, z), color="steel_dark", b=0.06),
-            bx((1.1, 0.7, 0.9), loc=(0, y + sgn * 1.7, z), color="steel_dark", b=0.08)]
-
-
 def passenger_car(paint="enva_train_maroon", band="enva_bus_cream", seed=0, L=40.0):
     rnd = random.Random(seed)
     p = []
@@ -975,56 +893,6 @@ def boxcar(paint="enva_boxcar", seed=0, L=40.0, door_open=0.6, bogies=(True, Tru
 # =====================================================================================================
 # SHIPPING CONTAINERS
 # =====================================================================================================
-def container(L=20.0, paint="enva_cont_blue", seed=0, doors=(0, 0), ash=True, pitch=0.95, open_side=0):
-    """ISO container (L x 8 x 8.5 studs), doors at +Y. doors = open angles of the two leaves (deg)."""
-    rnd = random.Random(seed)
-    p = []
-    W, H = 8.0, 8.5
-    y0, y1 = -L / 2, L / 2
-    for sx in (-1, 1):
-        if sx == open_side:
-            continue
-        o = corrugated(L - 1.0, H - 1.0, paint, pitch=pitch, depth=0.17, thick=0.05, loc=(sx * (W / 2 - 0.12), 0, H / 2), rot=(0, 0, 90 if sx > 0 else -90))
-        p.append(o)
-    p.append(corrugated(W - 1.0, H - 1.0, paint, pitch=pitch, depth=0.17, loc=(0, y0 + 0.12, H / 2), rot=(0, 0, 0)))
-    p.append(bx((W - 0.2, L - 0.2, 0.15), loc=(0, 0, H - 0.25), color=paint, b=0.02))
-    for i in range(int(L / 1.2)):
-        p.append(bx((W - 0.6, 0.35, 0.06), loc=(0, y0 + 0.8 + i * 1.2, H - 0.15), color=paint, b=0))
-    for sx in (-1, 1):
-        for zz, hh in ((0.35, 0.7), (H - 0.3, 0.6)):
-            p.append(bx((0.4, L - 0.8, hh), loc=(sx * (W / 2 - 0.2), 0, zz), color=paint, b=0.04))
-    for yy in (y0 + 0.2, y1 - 0.2):
-        for zz, hh in ((0.35, 0.7), (H - 0.3, 0.6)):
-            p.append(bx((W - 0.8, 0.4, hh), loc=(0, yy, zz), color=paint, b=0.04))
-    p.append(bx((W - 0.4, L - 0.4, 0.25), loc=(0, 0, 0.35), color="enva_plank_dark", b=0.02))
-    for sx in (-1, 1):
-        for yy in (y0 + 0.2, y1 - 0.2):
-            p.append(bx((0.4, 0.4, H), loc=(sx * (W / 2 - 0.2), yy, H / 2), color=paint, b=0.03))
-            for zz in (0.3, H - 0.3):
-                p.append(bx((0.62, 0.62, 0.55), loc=(sx * (W / 2 - 0.28), yy - math.copysign(0.08, yy), zz), color="steel_dark", b=0.05))
-                p.append(bx((0.32, 0.05, 0.22), loc=(sx * (W / 2 - 0.28), yy + math.copysign(0.24, yy), zz), color="soot", b=0))
-    # doors at +Y (two leaves, 4 locking bars)
-    for k, (sx, ang) in enumerate(((-1, doors[0]), (1, doors[1]))):
-        lf = [bx(((W - 0.8) / 2, 0.12, H - 1.0), loc=(-sx * (W - 0.8) / 4, 0, 0), color=paint, b=0.02)]
-        for kk in range(4):
-            lf.append(bx(((W - 0.8) / 2 - 0.3, 0.1, 0.35), loc=(-sx * (W - 0.8) / 4, 0.08, -3.0 + kk * 2.0), color=paint, b=0.02))
-        for bxp in (0.9, 2.6):
-            xx = -sx * bxp
-            lf.append(nob(cyl(0.07, H - 0.9, loc=(xx, 0.25, 0), color="steel", segs=6)))
-            lf.append(bx((0.12, 0.3, 0.9), loc=(xx + sx * 0.25, 0.32, -0.9), color="steel_dark", b=0.02))
-            for zz in (-(H - 1.0) / 2 + 0.15, (H - 1.0) / 2 - 0.15):
-                lf.append(bx((0.32, 0.3, 0.28), loc=(xx, 0.2, zz), color="steel_dark", b=0.02))
-        for zz in (-3.2, -1.1, 1.1, 3.2):
-            lf.append(bx((0.35, 0.22, 0.3), loc=(-0.1 * sx, 0.12, zz), color="steel_dark", b=0.02))
-        xf(lf, rot=(0, 0, -sx * ang), loc=(sx * (W / 2 - 0.4), y1 - 0.06, H / 2))
-        p += lf
-    if doors[0] or doors[1]:
-        p.append(bx((W - 0.6, 0.05, H - 1.2), loc=(0, y0 + 0.4, H / 2), color="soot", b=0.005))
-    if ash:
-        ash_on(p, [((rnd.uniform(-1, 1), rnd.uniform(-L / 4, L / 4), H - 0.1), (4.0, min(L * 0.4, 8.0), 0.35), rnd.uniform(0, 40))])
-    return p
-
-
 # =====================================================================================================
 # DOMINO helpers
 # =====================================================================================================

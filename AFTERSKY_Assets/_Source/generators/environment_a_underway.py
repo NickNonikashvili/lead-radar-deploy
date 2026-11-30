@@ -6,7 +6,6 @@ Run: xvfb-run -a blender -b --factory-startup --python _Source/generators/enviro
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from environment_a_common import *
-from environment_a_trucks import bogie, coupler
 
 CAT = CAT_UNDER
 R_IN, R_OUT, CZ, ZBED, GAUGE = 8.5, 9.4, 9.4, 2.6, 4.7
