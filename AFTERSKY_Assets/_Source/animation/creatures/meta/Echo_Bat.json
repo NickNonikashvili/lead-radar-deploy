@@ -1,0 +1,125 @@
+{
+ "name": "Echo_Bat",
+ "folder": "Monsters/Underway/Echo_Bat",
+ "category": "Monsters/Underway",
+ "cls": "bat",
+ "role": "monster",
+ "size": [
+  10.0,
+  3.18,
+  3.33
+ ],
+ "bones": 11,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Underway/Echo_Bat.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 0.867,
+   "frames": 26,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hovering idle: steady wingbeats, legs hanging, holding position.",
+   "file": "Animations/Creatures/Monsters/Underway/Echo_Bat/Echo_Bat_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.7,
+   "frames": 21,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats, body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Monsters/Underway/Echo_Bat/Echo_Bat_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.867,
+   "frames": 56,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.444
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.544,
+     "frame": 16,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.544,
+     "frame": 16,
+     "name": "Release"
+    },
+    {
+     "t": 1.201,
+     "frame": 36,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Screech: flares the wings and rears the head (0.44s telegraph), then a sonic cone (0.8s).",
+   "file": "Animations/Creatures/Monsters/Underway/Echo_Bat/Echo_Bat_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.467,
+   "frames": 14,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Monsters/Underway/Echo_Bat/Echo_Bat_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.136,
+     "frame": 34,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.082,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last wing-flare, then it crumples onto its side, wings folding as it falls.",
+   "file": "Animations/Creatures/Monsters/Underway/Echo_Bat/Echo_Bat_Death.fbx"
+  }
+ ]
+}

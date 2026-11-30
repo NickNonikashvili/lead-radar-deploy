@@ -34,21 +34,27 @@ def bow():
                   guard_R=RS((0.1, -1, 0.2), 0.85, seed=(10, 0, 10, 40, (0, 0, 0))),
                   guard_L=RS((-0.15, -1, -0.35), 0.95, edge=(0, 1, 0.1), seed=(15, 0, -8, 15, (0, 0, 0))))
 
-    def drawn(draw, yaw=-48, pitch=0.05, lean=0.0, crouch=0.0, upper=True, airborne=False, release=0.0):
-        """Archer pose: bow arm pointed at the target, string hand `draw` (0..1) of the way to the cheek."""
+    def drawn(draw, yaw=-72, pitch=0.05, lean=0.0, crouch=0.0, upper=True, airborne=False, release=0.0):
+        """Archer pose: body side-on, bow arm pointed at the target, string hand `draw` (0..1) of the way from
+        the bow to the anchor in front of the jaw (R15 shoulders are wide, so the anchor sits forward)."""
         ut = (-2 + lean, yaw, 0)
-        L = RS((0.12, pitch, -1), 1.0, edge=(0, 1, 0.05), seed=(90, 0, -10, 5, (-70, 0, 0)))
-        base = dict(lt=(0, 0, 0), lt_p=(0, -0.22 - crouch, 0), ut=ut, L=L, ra=(30, 0, 10, 80))
+        L = RS((0.14, pitch, -1), 1.0, edge=(0, 1, 0.05), seed=(90, 0, -10, 5, (-70, 0, 0)))
+        head = (pitch * 25 - lean, -yaw * 0.85, 0)
+        base = dict(lt=(0, 0, 0), lt_p=(0, -0.22 - crouch, 0), ut=ut, L=L, ra=(30, 0, 10, 80), head=head)
         if not upper:
             base["lt"], base["ut"] = (0, yaw * 0.5, 0), (-2 + lean, yaw * 0.5, 0)
         if airborne:
             base["feet"] = {"R": (0.5, -0.35, 0.8, -10), "L": (-0.5, 0.3, 0.5, -25)}
             base["lt_p"] = (0, 0.1, 0)
         P0 = w.P(upper=upper, **base)
-        g, a, _ = weapon_frame(fk(P0), "L")
-        back = np.array((0.0, 0.0, 1.0))
-        tgt = g + np.array((0.15, 0.05, 0.0)) + back * (0.5 + 1.55 * draw) + np.array((0.25, 0.25, 0.0)) * release
-        base["R"] = dict(grip=tgt, seed=(80, 0, -40, 130, (0, 0, 0)))
+        W0 = fk(P0)
+        g, a, _ = weapon_frame(W0, "L")
+        Ru, tu = W0["UpperTorso"]
+        anchor = Ru @ np.array((0.25, 1.2, -0.65)) + tu
+        start = g + (anchor - g) * 0.35
+        tgt = start + (anchor - start) * min(draw, 1.0) + (anchor - g) * 0.05 * max(0.0, draw - 1.0) * 4
+        tgt = tgt + Ru @ np.array((0.25, 0.2, 0.35)) * release
+        base["R"] = dict(grip=tgt, seed=(70, -30, -20, 120, (0, 0, 0)))
         base.pop("ra")
         return w.P(upper=upper, **base)
 

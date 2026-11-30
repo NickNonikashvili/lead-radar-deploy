@@ -1,0 +1,232 @@
+{
+ "name": "The_Last_Train_Carriage",
+ "folder": "Monsters/Underway/The_Last_Train_Carriage",
+ "category": "Monsters/Underway",
+ "cls": "carriage",
+ "role": "boss",
+ "size": [
+  9.8,
+  39.2,
+  14.84
+ ],
+ "bones": 4,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Underway/The_Last_Train_Carriage.png",
+ "summary": "Underway boss (rear): the carriage players fight inside and on.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.0,
+   "frames": 90,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: a slow ghostly sway on the bogies.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.2,
+   "frames": 36,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_RailJoint"
+    },
+    {
+     "t": 0.6,
+     "frame": 18,
+     "name": "SFX_RailJoint"
+    }
+   ],
+   "notes": "Running: rocking and rattling over the joints, bogies hunting side to side.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.9,
+   "frames": 87,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.916
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.066,
+     "frame": 32,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.216,
+     "frame": 36,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.916,
+     "frame": 57,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lurch: leans one way, groaning (0.92s telegraph), then throws itself hard to the other side; anyone on the roof slides off, anyone inside is thrown.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.733,
+   "frames": 82,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.132
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.432,
+     "frame": 43,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.832,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.882,
+     "frame": 56,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Buck: dips its tail (1.13s telegraph), then bucks the front up and slams down (launches roof riders).",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.233,
+   "frames": 157,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.617
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.617,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.917,
+     "frame": 118,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.917,
+     "frame": 118,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Derail Shake: rattles harder and harder (1.62s telegraph), shakes violently for 2s, then heaves over to one side.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 2.4,
+   "frames": 72,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 0.4,
+     "frame": 12,
+     "name": "SFX_Groan"
+    },
+    {
+     "t": 2.4,
+     "frame": 72,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: shudders awake, windows flaring (VFX).",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Carriage shudders.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.2,
+   "frames": 96,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.4,
+     "frame": 72,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.4,
+     "frame": 72,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.2,
+     "frame": 96,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: groans and topples off the rails onto its side.",
+   "file": "Animations/Creatures/Monsters/Underway/The_Last_Train_Carriage/The_Last_Train_Carriage_Death.fbx"
+  }
+ ]
+}

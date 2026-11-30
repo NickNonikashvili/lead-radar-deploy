@@ -1,0 +1,120 @@
+{
+ "name": "Tunnel_Rat_Swarm",
+ "folder": "Monsters/Underway/Tunnel_Rat_Swarm",
+ "category": "Monsters/Underway",
+ "cls": "swarm",
+ "role": "monster",
+ "size": [
+  8.92,
+  7.55,
+  1.42
+ ],
+ "bones": 61,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Underway/Tunnel_Rat_Swarm.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: six rats sniffing on their own rhythms, tails flicking.",
+   "file": "Animations/Creatures/Monsters/Underway/Tunnel_Rat_Swarm/Tunnel_Rat_Swarm_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.2,
+   "frames": 36,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Scurry"
+    }
+   ],
+   "notes": "Swarm scurry: every rat scampers on its own phase, weaving around the pack centre.",
+   "file": "Animations/Creatures/Monsters/Underway/Tunnel_Rat_Swarm/Tunnel_Rat_Swarm_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.233,
+   "frames": 37,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.214
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.345,
+     "frame": 10,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.695,
+     "frame": 21,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Swarm bite: the pack bunches and rears (0.21s telegraph), then rats lunge in a rippling wave.",
+   "file": "Animations/Creatures/Monsters/Underway/Tunnel_Rat_Swarm/Tunnel_Rat_Swarm_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Pack flinches and scatters a step.",
+   "file": "Animations/Creatures/Monsters/Underway/Tunnel_Rat_Swarm/Tunnel_Rat_Swarm_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.0,
+   "frames": 60,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.4,
+     "frame": 42,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.0,
+     "frame": 60,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: the rats scatter outward and flip onto their backs.",
+   "file": "Animations/Creatures/Monsters/Underway/Tunnel_Rat_Swarm/Tunnel_Rat_Swarm_Death.fbx"
+  }
+ ]
+}

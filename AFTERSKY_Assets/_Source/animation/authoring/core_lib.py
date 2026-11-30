@@ -388,9 +388,10 @@ def pose(lt=(0, 0, 0), lt_p=(0, 0, 0), ut=(0, 0, 0), head=None, head_add=(0, 0, 
                 break
             c = c + (comfort - c) * 0.12
         gr, gl = c + av * off / 2, c - av * off / 2
-        R = dict(grip=Ru @ gr + tu, aim=Ru @ av, seed=R.get("seed"))
-        L = None
-        two_hand = off   # left hand is solved onto the ACTUAL handle of the solved right hand below
+        R = dict(grip=Ru @ gr + tu, aim=aw, seed=R.get("seed"))
+        if two_hand is not False:
+            L = None
+            two_hand = off   # left hand is solved onto the ACTUAL handle of the solved right hand below
     for side, arm, wr, spec in (("R", ra, rh, R), ("L", la, lh, L)):
         S = "Right" if side == "R" else "Left"
         if spec is not None and "dir" in spec:

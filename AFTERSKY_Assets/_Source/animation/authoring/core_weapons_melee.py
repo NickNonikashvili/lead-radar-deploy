@@ -417,7 +417,8 @@ def fist():
     a.k(0.35, w.P(upper=True, ut=(-10, 0, 0), R=R((-0.5, -0.2, -0.85), 0.45, wrist=False),
                   L=R((0.5, -0.2, -0.85), 0.45, wrist=False)), "Cubic", "InOut")
     a.k(0.6, pose(upper=True, ra=(0, 0, 5, 10), la=(0, 0, -5, 10)))
-        a.save()
+    a.m(0.42, "SFX_Salute")
+    a.save()
     a = w.anim("Special_Counter", 0.9, damaging=True, notes="Weapon special - counter palm (Monk; Grandmaster's "
                "Turning the Tide extends it): a 0.18 s catch window (ParryStart-ParryEnd). If struck, code jumps "
                "to 0.32 (the palm strike) - otherwise the stance relaxes. HitStart/HitEnd are the counter palm.")
