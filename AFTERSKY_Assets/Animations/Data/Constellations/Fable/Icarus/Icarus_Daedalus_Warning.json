@@ -1,0 +1,15 @@
+{
+  "name": "Icarus_Daedalus_Warning", "length": 1.0, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.45, "name": "Release"}, {"t": 0.45, "name": "VFX_PredictedPath"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}, "Head": {"r": [4.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-20.0, 0.0, 30.0]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.0, 0.0, -30.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.317, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-3.0, 0.0, 0.0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [5.0, 12.0, 0.0]}, "RightUpperArm": {"r": [10.0, 0.0, 20.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [111.8, 0.0, 42.9]}, "LeftLowerArm": {"r": [45.0, 0.0, 0.0]}, "LeftHand": {"r": [-20.0, 0.0, 0.0]}}},
+    {"t": 0.417, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [101.3, 0.0, 5.6]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [111.8, 0.0, 42.9]}, "LeftLowerArm": {"r": [45.0, 0.0, 0.0]}, "LeftHand": {"r": [-20.0, 0.0, 0.0]}, "RightHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 0.667, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [98.5, 0.0, 5.6]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}, "Head": {"r": [4.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-20.0, 0.0, 30.0]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.0, 0.0, -30.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Shades his eyes and scans the field, then draws two fingers from his eyes to the target ('I see you'). Tell: Hand-to-brow scan; the target gets a faint silver path line they can see too. VFX: Dotted silver-blue predicted-path line, like a map route in a storybook. SFX: Father's whisper; parchment unrolling."
+}

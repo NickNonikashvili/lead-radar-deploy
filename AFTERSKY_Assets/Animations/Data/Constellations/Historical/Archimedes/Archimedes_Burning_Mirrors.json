@@ -1,0 +1,58 @@
+{
+  "name": "Archimedes_Burning_Mirrors", "length": 1.45, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "staff", "style": "Historical",
+  "markers": [{"t": 0.3, "name": "VFX_Mirror1"}, {"t": 0.5, "name": "VFX_Mirror2"}, {"t": 0.7, "name": "VFX_Mirror3"}, {"t": 0.95, "name": "Release"}, {"t": 0.95, "name": "SFX_Sizzle"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-6.0, 4.0, 0.0]}, "Head": {"r": [4.5, 1.5, 0.3]}, "RightUpperArm": {"r": [-32.5, 33.5, 48.2]},
+      "RightLowerArm": {"r": [91.6, 0.0, 0.0]}, "RightHand": {"r": [27.5, -28.0, 13.8]}, "LeftUpperArm": {"r": [46.4, -31.1, 29.9]}, "LeftLowerArm": {"r": [87.0, 0.0, 0.0]},
+      "LeftHand": {"r": [-15.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 6.0]}, "RightLowerLeg": {"r": [-47.5, 0.0, 0.0]}, "RightFoot": {"r": [35.7, 1.2, -5.9]},
+      "LeftUpperLeg": {"r": [29.0, 0.0, -4.1]}, "LeftLowerLeg": {"r": [-48.1, 0.0, 0.0]}, "LeftFoot": {"r": [19.1, -2.0, 3.6]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [4.0, 17.6, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 6.0]}, "RightLowerLeg": {"r": [-47.5, 0.0, 0.0]},
+      "RightFoot": {"r": [35.7, 1.2, -5.9]}, "LeftUpperLeg": {"r": [29.0, 0.0, -4.1]}, "LeftLowerLeg": {"r": [-48.1, 0.0, 0.0]}, "LeftFoot": {"r": [19.1, -2.0, 3.6]}}},
+    {"t": 0.325, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [20.7, 3.7, 2.7]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [33.1, 43.0, 71.7]}, "RightLowerArm": {"r": [98.8, 0.0, 0.0]}, "RightHand": {"r": [72.5, -151.9, 60.1]}, "LeftUpperArm": {"r": [46.4, -31.1, 29.9]},
+      "LeftLowerArm": {"r": [87.0, 0.0, 0.0]}, "LeftHand": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [4.0, 8.0, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 6.0]}, "RightLowerLeg": {"r": [-47.5, 0.0, 0.0]},
+      "RightFoot": {"r": [35.7, 1.2, -5.9]}, "LeftUpperLeg": {"r": [29.0, 0.0, -4.1]}, "LeftLowerLeg": {"r": [-48.1, 0.0, 0.0]}, "LeftFoot": {"r": [19.1, -2.0, 3.6]}}},
+    {"t": 0.525, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [21.0, -1.5, 0.2]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [28.5, 38.5, 70.1]}, "RightLowerArm": {"r": [105.4, 0.0, 0.0]}, "RightHand": {"r": [56.7, -123.9, 52.3]}, "LeftUpperArm": {"r": [46.4, -31.1, 29.9]},
+      "LeftLowerArm": {"r": [87.0, 0.0, 0.0]}, "LeftHand": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [4.0, -1.6, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 6.0]}, "RightLowerLeg": {"r": [-47.5, 0.0, 0.0]},
+      "RightFoot": {"r": [35.7, 1.2, -5.9]}, "LeftUpperLeg": {"r": [29.0, 0.0, -4.1]}, "LeftLowerLeg": {"r": [-48.1, 0.0, 0.0]}, "LeftFoot": {"r": [19.1, -2.0, 3.6]}}},
+    {"t": 0.725, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [20.7, -6.8, -2.2]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [25.2, 37.7, 67.6]}, "RightLowerArm": {"r": [107.3, 0.0, 0.0]}, "RightHand": {"r": [12.9, -128.4, 10.3]}, "LeftUpperArm": {"r": [46.4, -31.1, 29.9]},
+      "LeftLowerArm": {"r": [87.0, 0.0, 0.0]}, "LeftHand": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.27, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [17.3, 0.0, 6.7]}, "RightLowerLeg": {"r": [-61.9, 0.0, 0.0]},
+      "RightFoot": {"r": [44.7, 2.0, -6.4]}, "LeftUpperLeg": {"r": [35.4, 0.0, -4.6]}, "LeftLowerLeg": {"r": [-62.3, 0.0, 0.0]}, "LeftFoot": {"r": [27.0, -2.7, 3.8]}}},
+    {"t": 0.975, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.5, 4.5, 0.2]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [49.5, 56.9, 26.9]}, "RightLowerArm": {"r": [50.8, 0.0, 0.0]}, "RightHand": {"r": [64.1, -177.1, 6.1]}, "LeftUpperArm": {"r": [37.9, -21.2, 21.8]},
+      "LeftLowerArm": {"r": [88.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.15, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.27, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [17.3, 0.0, 6.7]}, "RightLowerLeg": {"r": [-61.9, 0.0, 0.0]},
+      "RightFoot": {"r": [44.7, 2.0, -6.4]}, "LeftUpperLeg": {"r": [35.4, 0.0, -4.6]}, "LeftLowerLeg": {"r": [-62.3, 0.0, 0.0]}, "LeftFoot": {"r": [27.0, -2.7, 3.8]}}},
+    {"t": 1.175, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 4.5, 0.2]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [49.5, 56.9, 26.9]}, "RightLowerArm": {"r": [50.8, 0.0, 0.0]}, "RightHand": {"r": [64.1, -177.1, 6.1]}, "LeftUpperArm": {"r": [37.9, -21.2, 21.8]},
+      "LeftLowerArm": {"r": [88.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-6.0, 4.0, 0.0]}, "Head": {"r": [4.5, 1.5, 0.3]}, "RightUpperArm": {"r": [-32.5, 33.5, 48.2]},
+      "RightLowerArm": {"r": [91.6, 0.0, 0.0]}, "RightHand": {"r": [27.5, -28.0, 13.8]}, "LeftUpperArm": {"r": [46.4, -31.1, 29.9]}, "LeftLowerArm": {"r": [87.0, 0.0, 0.0]},
+      "LeftHand": {"r": [-15.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 6.0]}, "RightLowerLeg": {"r": [-47.5, 0.0, 0.0]}, "RightFoot": {"r": [35.7, 1.2, -5.9]},
+      "LeftUpperLeg": {"r": [29.0, 0.0, -4.1]}, "LeftLowerLeg": {"r": [-48.1, 0.0, 0.0]}, "LeftFoot": {"r": [19.1, -2.0, 3.6]}}}
+  ],
+  "notes": "Raises the staff and points its tip at three places in the sky in quick succession (left-high, overhead, right-high) as the three mirrors appear, then brings the tip down to aim at the target point: the focused beam starts there. Daylight only (the cast fizzles at night or in a sandstorm). Timing: windup 0-0.95s, active 0.95-1.00s, recovery 1.00-1.45s. Tell: 0.95 s cast with three visible mirrors appearing before the beam; the beam's ramping damage makes moving off the bright spot (or into shade) the answer. VFX: Three bronze-framed mirrors flash in at VFX_Mirror1/2/3; a converging amber sun-beam from Release. SFX: Three glassy chimes, then a rising sizzle."
+}

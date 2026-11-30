@@ -1,0 +1,125 @@
+{
+ "name": "Train_Ghoul",
+ "folder": "Monsters/Underway/Train_Ghoul",
+ "category": "Monsters/Underway",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  3.02,
+  3.46,
+  5.22
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Underway/Train_Ghoul.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.133,
+   "frames": 94,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Underway/Train_Ghoul/Train_Ghoul_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.267,
+   "frames": 38,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.635,
+     "frame": 19,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Knuckle-walk: torso pitched forward, long arms swinging to the ground.",
+   "file": "Animations/Creatures/Monsters/Underway/Train_Ghoul/Train_Ghoul_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.267,
+   "frames": 38,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.447
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.489,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.645,
+     "frame": 19,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears the head back, arms wide (0.45s telegraph), then lunges jaws-first.",
+   "file": "Animations/Creatures/Monsters/Underway/Train_Ghoul/Train_Ghoul_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Monsters/Underway/Train_Ghoul/Train_Ghoul_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.124,
+     "frame": 34,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.954,
+     "frame": 59,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Underway/Train_Ghoul/Train_Ghoul_Death.fbx"
+  }
+ ]
+}

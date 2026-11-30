@@ -1,0 +1,42 @@
+{
+  "name": "Houdini_Straitjacket", "length": 0.85, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.36, "name": "Release"}, {"t": 0.36, "name": "SFX_Whip"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -8.0, 0.0], "p": [0.0, -0.18, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 1.5, -0.2]}, "RightUpperArm": {"r": [41.9, 32.8, -20.8]},
+      "RightLowerArm": {"r": [74.8, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 10.0]}, "LeftUpperArm": {"r": [41.9, -32.8, 20.8]}, "LeftLowerArm": {"r": [74.8, 0.0, 0.0]},
+      "LeftHand": {"r": [-30.0, 0.0, -10.0]}, "RightUpperLeg": {"r": [13.5, 0.0, 8.3]}, "RightLowerLeg": {"r": [-48.7, 0.0, 0.0]}, "RightFoot": {"r": [35.3, 1.9, -8.0]},
+      "LeftUpperLeg": {"r": [29.8, 0.0, -7.4]}, "LeftLowerLeg": {"r": [-47.9, 0.0, 0.0]}, "LeftFoot": {"r": [18.4, -3.6, 6.4]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0.0, -22.0, 0.0], "p": [0.0, -0.23, 0.0]}, "UpperTorso": {"r": [2.0, -30.0, 0.0]}, "RightUpperLeg": {"r": [23.7, 0.0, 10.0]}, "RightLowerLeg": {"r": [-57.4, 0.0, 0.0]},
+      "RightFoot": {"r": [34.1, 4.0, -9.1]}, "LeftUpperLeg": {"r": [27.6, 0.0, -9.6]}, "LeftLowerLeg": {"r": [-57.4, 0.0, 0.0]}, "LeftFoot": {"r": [30.1, -4.4, 8.5]}}},
+    {"t": 0.335, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-5.2, 38.9, 3.1]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [4.7, -40.4, 21.5]}, "RightLowerArm": {"r": [145.6, 0.0, 0.0]}, "RightHand": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [74.9, 3.3, 85.8]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4.0, 0.0, 0.0], "p": [0.0, -0.43, 0.0]}, "UpperTorso": {"r": [-10.0, 16.0, 0.0]}, "RightUpperLeg": {"r": [24.7, 0.0, 9.0]}, "RightLowerLeg": {"r": [-78.6, 0.0, 0.0]},
+      "RightFoot": {"r": [58.1, 3.2, -8.4]}, "LeftUpperLeg": {"r": [51.7, 0.0, -7.4]}, "LeftLowerLeg": {"r": [-77.1, 0.0, 0.0]}, "LeftFoot": {"r": [29.6, -5.4, 5.0]}}},
+    {"t": 0.415, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [8.9, -11.7, 2.6]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [81.2, 7.3, -16.5]}, "RightLowerArm": {"r": [69.0, 0.0, 0.0]}, "RightHand": {"r": [-40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [99.0, 15.1, 38.8]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-40.0, 0.0, 0.0]}}},
+    {"t": 0.58, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, 0.0, 0.0], "p": [0.0, -0.43, 0.0]}, "UpperTorso": {"r": [-10.0, 16.0, 0.0]}, "RightUpperLeg": {"r": [24.7, 0.0, 9.0]}, "RightLowerLeg": {"r": [-78.6, 0.0, 0.0]},
+      "RightFoot": {"r": [58.1, 3.2, -8.4]}, "LeftUpperLeg": {"r": [51.7, 0.0, -7.4]}, "LeftLowerLeg": {"r": [-77.1, 0.0, 0.0]}, "LeftFoot": {"r": [29.6, -5.4, 5.0]}}},
+    {"t": 0.595, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [8.9, -11.7, 2.6]}}},
+    {"t": 0.61, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [81.2, 7.3, -16.5]}, "RightLowerArm": {"r": [69.0, 0.0, 0.0]}, "RightHand": {"r": [-40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [99.0, 15.1, 38.8]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-40.0, 0.0, 0.0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -8.0, 0.0], "p": [0.0, -0.18, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 1.5, -0.2]}, "RightUpperArm": {"r": [41.9, 32.8, -20.8]},
+      "RightLowerArm": {"r": [74.8, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 10.0]}, "LeftUpperArm": {"r": [41.9, -32.8, 20.8]}, "LeftLowerArm": {"r": [74.8, 0.0, 0.0]},
+      "LeftHand": {"r": [-30.0, 0.0, -10.0]}, "RightUpperLeg": {"r": [13.5, 0.0, 8.3]}, "RightLowerLeg": {"r": [-48.7, 0.0, 0.0]}, "RightFoot": {"r": [35.3, 1.9, -8.0]},
+      "LeftUpperLeg": {"r": [29.8, 0.0, -7.4]}, "LeftLowerLeg": {"r": [-47.9, 0.0, 0.0]}, "LeftFoot": {"r": [18.4, -3.6, 6.4]}}}
+  ],
+  "notes": "Gathers a spectral straitjacket off his shoulder with both hands and flings it forward like a matador's cape. The target's arms are bound for 2 s (they can still move). Timing: windup 0-0.36s, active 0.36-0.40s, recovery 0.40-0.85s. Tell: 0.36 s two-handed wind to his right side, then a slow, wide canvas flying at the target: sidestep it or put something between you. VFX: Canvas jacket with bronze buckles flies and wraps; amber buckle glints on the bound target. SFX: Cloth whip, buckles snapping shut."
+}

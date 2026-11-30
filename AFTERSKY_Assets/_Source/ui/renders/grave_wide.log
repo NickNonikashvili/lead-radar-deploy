@@ -1,0 +1,128 @@
+Blender 4.0.2
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Fra:1 Mem:188.15M (Peak 189.22M) | Time:00:00.31 | Syncing Ground
+Fra:1 Mem:188.19M (Peak 189.22M) | Time:00:00.37 | Syncing Domino_Cabovers
+Fra:1 Mem:202.90M (Peak 205.50M) | Time:00:00.48 | Syncing Domino_Cabovers_root
+Fra:1 Mem:202.90M (Peak 205.50M) | Time:00:00.48 | Syncing Domino_Container_Stack
+Fra:1 Mem:217.31M (Peak 220.04M) | Time:00:00.58 | Syncing Domino_Container_Stack_root
+Fra:1 Mem:217.32M (Peak 220.04M) | Time:00:00.58 | Syncing Bus_On_Side
+Fra:1 Mem:231.53M (Peak 233.64M) | Time:00:00.71 | Syncing Bus_On_Side_root
+Fra:1 Mem:231.53M (Peak 233.64M) | Time:00:00.71 | Syncing Truck_Cab_Cabover_Tilted
+Fra:1 Mem:245.11M (Peak 246.60M) | Time:00:00.83 | Syncing Truck_Cab_Cabover_Tilted_root
+Fra:1 Mem:245.11M (Peak 246.60M) | Time:00:00.83 | Syncing Domino_Trailers
+Fra:1 Mem:259.62M (Peak 262.02M) | Time:00:00.94 | Syncing Domino_Trailers_root
+Fra:1 Mem:259.62M (Peak 262.02M) | Time:00:00.94 | Syncing Train_Boxcar_Derailed
+Fra:1 Mem:272.75M (Peak 273.81M) | Time:00:01.03 | Syncing Train_Boxcar_Derailed_root
+Fra:1 Mem:272.76M (Peak 273.81M) | Time:00:01.03 | Syncing Tyre_Heap
+Fra:1 Mem:285.29M (Peak 285.80M) | Time:00:01.11 | Syncing Tyre_Heap_root
+Fra:1 Mem:285.29M (Peak 285.80M) | Time:00:01.11 | Syncing Crushed_Car_Block
+Fra:1 Mem:297.96M (Peak 298.58M) | Time:00:01.20 | Syncing Crushed_Car_Block_root
+Fra:1 Mem:297.97M (Peak 298.58M) | Time:00:01.20 | Syncing Wheel_Axle_Pile
+Fra:1 Mem:310.53M (Peak 311.03M) | Time:00:01.28 | Syncing Wheel_Axle_Pile_root
+Fra:1 Mem:310.53M (Peak 311.03M) | Time:00:01.28 | Syncing Truck_Cab_On_Side
+Fra:1 Mem:324.94M (Peak 327.25M) | Time:00:01.38 | Syncing Truck_Cab_On_Side_root
+Fra:1 Mem:324.94M (Peak 327.25M) | Time:00:01.38 | Syncing Truck_Cab_Sleeper
+Fra:1 Mem:339.73M (Peak 342.40M) | Time:00:01.49 | Syncing Truck_Cab_Sleeper_root
+Fra:1 Mem:339.73M (Peak 342.40M) | Time:00:01.49 | Syncing Truck_Cab_Waking
+Fra:1 Mem:354.58M (Peak 357.31M) | Time:00:01.59 | Syncing Truck_Cab_Waking_root
+Fra:1 Mem:354.58M (Peak 357.31M) | Time:00:01.59 | Syncing Truck_Cab_Waking_Glow
+Fra:1 Mem:354.61M (Peak 357.31M) | Time:00:01.60 | Syncing Domino_Cabovers.001
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Cabovers_root.001
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Cabovers_root.001_inst
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Cabovers.002
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Cabovers_root.001_inst.001
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Cabovers.003
+Fra:1 Mem:369.31M (Peak 371.90M) | Time:00:01.69 | Syncing Domino_Container_Stack.001
+Fra:1 Mem:383.72M (Peak 386.45M) | Time:00:01.78 | Syncing Domino_Container_Stack_root.001
+Fra:1 Mem:383.72M (Peak 386.45M) | Time:00:01.78 | Syncing Domino_Container_Stack_root.001_i
+Fra:1 Mem:383.72M (Peak 386.45M) | Time:00:01.78 | Syncing Domino_Container_Stack.002
+Fra:1 Mem:383.72M (Peak 386.45M) | Time:00:01.78 | Syncing Domino_Container_Stack_root.001_i
+Fra:1 Mem:383.72M (Peak 386.45M) | Time:00:01.78 | Syncing Domino_Container_Stack.003
+Fra:1 Mem:383.73M (Peak 386.45M) | Time:00:01.78 | Syncing Starfall_Rift_Tear
+Fra:1 Mem:391.91M (Peak 391.91M) | Time:00:01.86 | Syncing Starfall_Rift_Tear_root
+Fra:1 Mem:391.91M (Peak 391.91M) | Time:00:01.86 | Syncing Starfall_Rift_Tear_Glow2
+Fra:1 Mem:391.94M (Peak 391.94M) | Time:00:01.86 | Syncing Starfall_Rift_Tear_Glow1
+Fra:1 Mem:391.99M (Peak 391.99M) | Time:00:01.86 | Syncing Starfall_Rift_Debris_Cluster
+Fra:1 Mem:400.16M (Peak 400.16M) | Time:00:01.92 | Syncing Starfall_Rift_Debris_Cluster_root
+Fra:1 Mem:400.16M (Peak 400.16M) | Time:00:01.92 | Syncing Starfall_Rift_Debris_Cluster_Glow
+Fra:1 Mem:400.31M (Peak 400.31M) | Time:00:01.92 | Syncing Starfall_Rift_Debris_Cluster_Glow
+Fra:1 Mem:400.34M (Peak 400.34M) | Time:00:01.92 | Syncing RiftLight
+Fra:1 Mem:400.34M (Peak 400.34M) | Time:00:01.92 | Syncing RiftFill
+Fra:1 Mem:400.34M (Peak 400.34M) | Time:00:01.92 | Syncing Hollowed_Scavenger_Rig
+Fra:1 Mem:400.34M (Peak 400.34M) | Time:00:01.92 | Syncing Hollowed_Scavenger_root
+Fra:1 Mem:400.34M (Peak 400.34M) | Time:00:01.92 | Syncing Hollowed_Scavenger_Glow
+Fra:1 Mem:400.37M (Peak 400.37M) | Time:00:01.92 | Syncing Hollowed_Scavenger
+Fra:1 Mem:406.18M (Peak 409.36M) | Time:00:01.96 | Syncing Hollowed_Husk_A_Rig
+Fra:1 Mem:406.18M (Peak 409.36M) | Time:00:01.96 | Syncing Hollowed_Husk_A_root
+Fra:1 Mem:406.18M (Peak 409.36M) | Time:00:01.96 | Syncing Hollowed_Husk_A_Glow
+Fra:1 Mem:406.23M (Peak 409.36M) | Time:00:01.97 | Syncing Hollowed_Husk_A
+Fra:1 Mem:412.04M (Peak 414.74M) | Time:00:02.01 | Syncing Glass_Crow_Rig
+Fra:1 Mem:412.04M (Peak 414.74M) | Time:00:02.01 | Syncing Glass_Crow_root
+Fra:1 Mem:412.05M (Peak 414.74M) | Time:00:02.01 | Syncing Glass_Crow_Glow
+Fra:1 Mem:412.08M (Peak 414.74M) | Time:00:02.01 | Syncing Glass_Crow
+Fra:1 Mem:425.32M (Peak 426.70M) | Time:00:02.19 | Syncing Barrel_Burn
+Fra:1 Mem:428.45M (Peak 428.45M) | Time:00:02.31 | Syncing Barrel_Burn_root
+Fra:1 Mem:428.46M (Peak 428.46M) | Time:00:02.31 | Syncing Barrel_Burn_Glow1
+Fra:1 Mem:428.51M (Peak 428.51M) | Time:00:02.31 | Syncing Barrel_Burn_Glow2
+Fra:1 Mem:428.52M (Peak 428.52M) | Time:00:02.31 | Syncing pt
+Fra:1 Mem:428.53M (Peak 428.53M) | Time:00:02.31 | Syncing Icosphere
+Fra:1 Mem:428.54M (Peak 428.54M) | Time:00:02.31 | Syncing Icosphere.001
+Fra:1 Mem:428.59M (Peak 428.59M) | Time:00:02.31 | Syncing Icosphere.002
+Fra:1 Mem:428.61M (Peak 428.61M) | Time:00:02.31 | Syncing Icosphere.003
+Fra:1 Mem:428.62M (Peak 428.62M) | Time:00:02.31 | Syncing Icosphere.004
+Fra:1 Mem:428.64M (Peak 428.64M) | Time:00:02.31 | Syncing Icosphere.005
+Fra:1 Mem:428.65M (Peak 428.65M) | Time:00:02.31 | Syncing Icosphere.006
+Fra:1 Mem:428.67M (Peak 428.67M) | Time:00:02.31 | Syncing Icosphere.007
+Fra:1 Mem:428.68M (Peak 428.68M) | Time:00:02.31 | Syncing Icosphere.008
+Fra:1 Mem:428.70M (Peak 428.70M) | Time:00:02.31 | Syncing Icosphere.009
+Fra:1 Mem:428.72M (Peak 428.72M) | Time:00:02.31 | Syncing Icosphere.010
+Fra:1 Mem:428.73M (Peak 428.73M) | Time:00:02.31 | Syncing Icosphere.011
+Fra:1 Mem:428.75M (Peak 428.75M) | Time:00:02.31 | Syncing Icosphere.012
+Fra:1 Mem:428.76M (Peak 428.76M) | Time:00:02.31 | Syncing Icosphere.013
+Fra:1 Mem:428.78M (Peak 428.78M) | Time:00:02.31 | Syncing Icosphere.014
+Fra:1 Mem:428.79M (Peak 428.79M) | Time:00:02.31 | Syncing Icosphere.015
+Fra:1 Mem:428.84M (Peak 428.84M) | Time:00:02.31 | Syncing Icosphere.016
+Fra:1 Mem:428.86M (Peak 428.86M) | Time:00:02.31 | Syncing Icosphere.017
+Fra:1 Mem:428.87M (Peak 428.87M) | Time:00:02.31 | Syncing Icosphere.018
+Fra:1 Mem:428.89M (Peak 428.89M) | Time:00:02.31 | Syncing Icosphere.019
+Fra:1 Mem:428.90M (Peak 428.90M) | Time:00:02.31 | Syncing Icosphere.020
+Fra:1 Mem:428.92M (Peak 428.92M) | Time:00:02.31 | Syncing Icosphere.021
+Fra:1 Mem:428.94M (Peak 428.94M) | Time:00:02.31 | Syncing Icosphere.022
+Fra:1 Mem:428.95M (Peak 428.95M) | Time:00:02.31 | Syncing Icosphere.023
+Fra:1 Mem:428.97M (Peak 428.97M) | Time:00:02.31 | Syncing Icosphere.024
+Fra:1 Mem:428.98M (Peak 428.98M) | Time:00:02.31 | Syncing Icosphere.025
+Fra:1 Mem:429.00M (Peak 429.00M) | Time:00:02.31 | Syncing Icosphere.026
+Fra:1 Mem:429.01M (Peak 429.01M) | Time:00:02.31 | Syncing Icosphere.027
+Fra:1 Mem:429.03M (Peak 429.03M) | Time:00:02.31 | Syncing Icosphere.028
+Fra:1 Mem:429.04M (Peak 429.04M) | Time:00:02.31 | Syncing Icosphere.029
+Fra:1 Mem:429.06M (Peak 429.06M) | Time:00:02.31 | Syncing sun
+Fra:1 Mem:429.06M (Peak 429.06M) | Time:00:02.31 | Syncing Wren_Rig
+Fra:1 Mem:429.06M (Peak 429.06M) | Time:00:02.31 | Syncing Wren_root
+Fra:1 Mem:429.06M (Peak 429.06M) | Time:00:02.31 | Syncing Wren_Glow
+Fra:1 Mem:429.17M (Peak 429.17M) | Time:00:02.31 | Syncing Wren
+Fra:1 Mem:433.03M (Peak 434.81M) | Time:00:02.33 | Syncing Moonwater_Katana
+Fra:1 Mem:436.92M (Peak 437.90M) | Time:00:02.36 | Syncing Moonwater_Katana_root
+Fra:1 Mem:436.92M (Peak 437.90M) | Time:00:02.36 | Syncing rim
+Fra:1 Mem:436.92M (Peak 437.90M) | Time:00:02.36 | Syncing cam
+Fra:1 Mem:428.53M (Peak 437.90M) | Time:00:02.65 | Rendering 1 / 65 samples

@@ -1,0 +1,18 @@
+{
+  "name": "Assassin_Vanish",
+  "length": 0.7,
+  "loop": false,
+  "priority": "Action",
+  "mask": "full",
+  "weapon": "dual_dagger",
+  "style": "Historical",
+  "markers": [{"t": 0.15, "name": "Release"}, {"t": 0.15, "name": "VFX_InkSmoke"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"LowerTorso": {"r": [-14.0, 12.0, 0.0], "p": [0.0, -0.7, 0.0]}, "UpperTorso": {"r": [-12.0, 8.0, 0.0]}, "Head": {"r": [17.3, -13.7, 4.3]}, "RightUpperArm": {"r": [54.5, 27.8, -24.6]}, "RightLowerArm": {"r": [33.2, 0.0, 0.0]}, "RightHand": {"r": [-160.8, 7.0, 39.7]}, "LeftUpperArm": {"r": [50.5, -52.9, 10.6]}, "LeftLowerArm": {"r": [74.9, 0.0, 0.0]}, "LeftHand": {"r": [168.4, -29.8, 138.2]}, "RightUpperLeg": {"r": [86.6, -4.6, 21.3]}, "RightLowerLeg": {"r": [-90.0, 0.0, 0.0]}, "RightFoot": {"r": [18.7, 0.0, 0.7]}, "LeftUpperLeg": {"r": [31.5, 8.5, -16.7]}, "LeftLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "LeftFoot": {"r": [76.2, 0.0, 16.1]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "Out", "pose": {"LowerTorso": {"r": [-16.0, 30.0, 0.0], "p": [0.0, -0.95, 0.0]}, "UpperTorso": {"r": [-12.0, 20.0, 0.0]}, "Head": {"r": [29.0, -58.0, 14.5]}, "RightUpperArm": {"r": [107.0, -2.1, -55.0]}, "RightLowerArm": {"r": [17.6, 0.0, 0.0]}, "RightHand": {"r": [-133.2, -18.0, -40.3]}, "LeftUpperArm": {"r": [43.2, -65.4, -2.7]}, "LeftLowerArm": {"r": [84.1, 0.0, 0.0]}, "LeftHand": {"r": [169.6, -39.7, 151.8]}, "RightUpperLeg": {"r": [95.6, 7.7, 40.5]}, "RightLowerLeg": {"r": [-116.5, 0.0, 0.0]}, "RightFoot": {"r": [33.0, 0.0, -5.1]}, "LeftUpperLeg": {"r": [44.1, -8.9, -7.6]}, "LeftLowerLeg": {"r": [-115.3, 0.0, 0.0]}, "LeftFoot": {"r": [85.5, 0.0, 19.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [-16.0, 12.0, 0.0], "p": [0.0, -0.9, 0.0]}, "UpperTorso": {"r": [-12.0, 8.0, 0.0]}, "Head": {"r": [18.6, -13.6, 4.9]}, "RightUpperArm": {"r": [54.5, 29.0, -23.5]}, "RightLowerArm": {"r": [34.1, 0.0, 0.0]}, "RightHand": {"r": [-160.2, 6.9, 37.9]}, "LeftUpperArm": {"r": [49.8, -53.4, 9.8]}, "LeftLowerArm": {"r": [75.9, 0.0, 0.0]}, "LeftHand": {"r": [170.0, -29.1, 142.8]}, "RightUpperLeg": {"r": [98.9, -0.4, 21.7]}, "RightLowerLeg": {"r": [-104.1, 0.0, 0.0]}, "RightFoot": {"r": [21.7, 0.0, 0.9]}, "LeftUpperLeg": {"r": [34.6, 7.2, -19.5]}, "LeftLowerLeg": {"r": [-110.3, 0.0, 0.0]}, "LeftFoot": {"r": [89.9, 0.0, 19.3]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {"RightUpperLeg": {"r": [92.7, -2.5, 21.6]}, "RightLowerLeg": {"r": [-97.4, 0.0, 0.0]}, "RightFoot": {"r": [20.6, 0.0, 0.8]}, "LeftUpperLeg": {"r": [33.4, 7.8, -18.0]}, "LeftLowerLeg": {"r": [-102.9, 0.0, 0.0]}, "LeftFoot": {"r": [83.0, 0.0, 17.5]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [-14.0, 12.0, 0.0], "p": [0.0, -0.7, 0.0]}, "UpperTorso": {"r": [-12.0, 8.0, 0.0]}, "Head": {"r": [17.3, -13.7, 4.3]}, "RightUpperArm": {"r": [54.5, 27.8, -24.6]}, "RightLowerArm": {"r": [33.2, 0.0, 0.0]}, "RightHand": {"r": [-160.8, 7.0, 39.7]}, "LeftUpperArm": {"r": [50.5, -52.9, 10.6]}, "LeftLowerArm": {"r": [74.9, 0.0, 0.0]}, "LeftHand": {"r": [168.4, -29.8, 138.2]}, "RightUpperLeg": {"r": [86.6, -4.6, 21.3]}, "RightLowerLeg": {"r": [-90.0, 0.0, 0.0]}, "RightFoot": {"r": [18.7, 0.0, 0.7]}, "LeftUpperLeg": {"r": [31.5, 8.5, -16.7]}, "LeftLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "LeftFoot": {"r": [76.2, 0.0, 16.1]}}}
+  ],
+  "notes": "Vanish (Shadow skill): a quick dip and an arm sweep across the face like a cloak swirl; the assassin turns invisible on Release (2 s, +0.3 s per rank). The first attack out of it always crits. VFX: ink smoke puff that curls inward and swallows the silhouette; faint ash outline for allies SFX: soft cloth snap, smoke hiss Camera: none"
+}

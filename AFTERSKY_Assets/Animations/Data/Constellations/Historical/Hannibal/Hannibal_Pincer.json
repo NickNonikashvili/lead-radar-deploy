@@ -1,0 +1,58 @@
+{
+  "name": "Hannibal_Pincer", "length": 1.4, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.0, "name": "VFX_PincerMark"}, {"t": 0.42, "name": "Release"}, {"t": 0.74, "name": "Release"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.42, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [2.5, 7.5, 0.3]}, "RightUpperArm": {"r": [15.7, 43.4, -17.0]},
+      "RightLowerArm": {"r": [65.1, 0.0, 0.0]}, "RightHand": {"r": [-51.3, 25.9, 28.5]}, "LeftUpperArm": {"r": [73.0, -24.3, 55.5]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [78.6, 42.8, -73.5]}, "RightUpperLeg": {"r": [11.0, 0.0, 20.7]}, "RightLowerLeg": {"r": [-65.9, 0.0, 0.0]}, "RightFoot": {"r": [55.6, 3.8, -20.3]},
+      "LeftUpperLeg": {"r": [45.8, 0.0, -18.5]}, "LeftLowerLeg": {"r": [-71.2, 0.0, 0.0]}, "LeftFoot": {"r": [26.9, -13.2, 13.1]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [3.0, -28.0, 0.0], "p": [0.0, -0.47, 0.0]}, "UpperTorso": {"r": [4.0, -26.0, 4.0]}, "RightUpperLeg": {"r": [26.6, 0.0, 29.6]}, "RightLowerLeg": {"r": [-75.7, 0.0, 0.0]},
+      "RightFoot": {"r": [49.8, 13.9, -25.0]}, "LeftUpperLeg": {"r": [33.7, 0.0, -21.4]}, "LeftLowerLeg": {"r": [-77.8, 0.0, 0.0]}, "LeftFoot": {"r": [43.4, -12.5, 18.9]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-7.3, 40.6, 2.3]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [-69.5, 165.3, -45.3]}, "RightLowerArm": {"r": [120.6, 0.0, 0.0]}, "RightHand": {"r": [-35.8, 6.9, 15.0]}, "LeftUpperArm": {"r": [69.3, 22.7, -3.6]},
+      "LeftLowerArm": {"r": [103.4, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4.0, -2.0, 0.0], "p": [0.0, -0.67, 0.0]}, "UpperTorso": {"r": [-10.0, 18.0, 0.0]}, "RightUpperLeg": {"r": [14.8, 0.0, 22.0]}, "RightLowerLeg": {"r": [-87.4, 0.0, 0.0]},
+      "RightFoot": {"r": [77.3, 4.0, -21.8]}, "LeftUpperLeg": {"r": [67.6, 0.0, -20.4]}, "LeftLowerLeg": {"r": [-91.9, 0.0, 0.0]}, "LeftFoot": {"r": [29.8, -18.2, 9.3]}}},
+    {"t": 0.44, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [8.8, -11.7, 2.8]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-64.3, 76.2, -155.8]}, "RightLowerArm": {"r": [19.2, 0.0, 0.0]}, "RightHand": {"r": [35.1, 146.9, -31.1]}, "LeftUpperArm": {"r": [154.5, -6.9, -48.3]},
+      "LeftLowerArm": {"r": [122.5, 0.0, 0.0]}, "LeftHand": {"r": [98.5, -41.4, 109.0]}}},
+    {"t": 0.62, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [2.0, 6.0, 0.0], "p": [0.0, -0.52, 0.0]}, "UpperTorso": {"r": [2.0, 26.0, -4.0]}, "RightUpperLeg": {"r": [-1.6, 0.0, 13.6]}, "RightLowerLeg": {"r": [-69.4, 0.0, 0.0]},
+      "RightFoot": {"r": [69.0, 0.1, -13.8]}, "LeftUpperLeg": {"r": [55.7, 0.0, -13.2]}, "LeftLowerLeg": {"r": [-76.6, 0.0, 0.0]}, "LeftFoot": {"r": [19.6, -11.1, 6.9]}}},
+    {"t": 0.64, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-3.9, -24.2, 0.9]}}},
+    {"t": 0.66, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [-10.3, 36.7, -245.4]}, "RightLowerArm": {"r": [107.5, 0.0, 0.0]}, "RightHand": {"r": [6.4, 152.8, -4.9]}, "LeftUpperArm": {"r": [153.2, -14.9, -56.9]},
+      "LeftLowerArm": {"r": [111.9, 0.0, 0.0]}, "LeftHand": {"r": [63.8, -51.2, 65.3]}}},
+    {"t": 0.74, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4.0, -18.0, 0.0], "p": [0.0, -0.7, 0.0]}, "UpperTorso": {"r": [-10.0, -20.0, 0.0]}, "RightUpperLeg": {"r": [31.1, 0.0, 30.6]}, "RightLowerLeg": {"r": [-93.6, 0.0, 0.0]},
+      "RightFoot": {"r": [69.6, 13.5, -29.0]}, "LeftUpperLeg": {"r": [61.2, 0.0, -31.5]}, "LeftLowerLeg": {"r": [-99.0, 0.0, 0.0]}, "LeftFoot": {"r": [45.8, -26.1, 17.0]}}},
+    {"t": 0.76, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.4, 28.1, -4.4]}}},
+    {"t": 0.78, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-80.6, 37.8, -223.7]}, "RightLowerArm": {"r": [108.6, 0.0, 0.0]}, "RightHand": {"r": [-75.0, 266.8, -69.1]}, "LeftUpperArm": {"r": [105.6, -23.5, -18.2]},
+      "LeftLowerArm": {"r": [82.7, 0.0, 0.0]}, "LeftHand": {"r": [-8.6, -213.4, 2.9]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -18.0, 0.0], "p": [0.0, -0.7, 0.0]}, "UpperTorso": {"r": [-12.0, -14.0, 0.0]}, "RightUpperLeg": {"r": [31.1, 0.0, 30.6]}, "RightLowerLeg": {"r": [-93.6, 0.0, 0.0]},
+      "RightFoot": {"r": [69.6, 13.5, -29.0]}, "LeftUpperLeg": {"r": [61.2, 0.0, -31.5]}, "LeftLowerLeg": {"r": [-99.0, 0.0, 0.0]}, "LeftFoot": {"r": [45.8, -26.1, 17.0]}}},
+    {"t": 0.97, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [9.1, 23.7, -2.5]}}},
+    {"t": 0.99, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-80.6, 37.8, -223.7]}, "RightLowerArm": {"r": [108.6, 0.0, 0.0]}, "RightHand": {"r": [-75.0, 266.8, -69.1]}, "LeftUpperArm": {"r": [105.6, -23.5, -18.2]},
+      "LeftLowerArm": {"r": [82.7, 0.0, 0.0]}, "LeftHand": {"r": [-8.6, -213.4, 2.9]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.42, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [2.5, 7.5, 0.3]}, "RightUpperArm": {"r": [-164.3, 136.6, -197.0]},
+      "RightLowerArm": {"r": [65.1, 0.0, 0.0]}, "RightHand": {"r": [-51.3, 385.9, 28.5]}, "LeftUpperArm": {"r": [73.0, -24.3, 55.5]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [-101.4, -222.8, 106.5]}, "RightUpperLeg": {"r": [11.0, 0.0, 20.7]}, "RightLowerLeg": {"r": [-65.9, 0.0, 0.0]}, "RightFoot": {"r": [55.6, 3.8, -20.3]},
+      "LeftUpperLeg": {"r": [45.8, 0.0, -18.5]}, "LeftLowerLeg": {"r": [-71.2, 0.0, 0.0]}, "LeftFoot": {"r": [26.9, -13.2, 13.1]}}}
+  ],
+  "notes": "Throws two spectral spears in quick succession, right arm then left, each angled outward so they curve back in and converge on one point. The meeting point is marked on the ground from the start. Timing: windup 0-0.42s, active 0.42-0.74s, recovery 0.74-1.40s. Tell: An amber X marks the meeting point from frame 0 (1.0 s before the spears converge). The spears close from both sides: step forward or back, not sideways. VFX: VFX_PincerMark at 0.0; two bronze spear trails curving inward; ash burst at the meeting point. SFX: Two heavy throws, a whistling pair, a crack on convergence."
+}

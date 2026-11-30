@@ -87,6 +87,11 @@ D("lmk_ice", "ice", "c0dbe4")
 D("lmk_ice_deep", "ice", "86a8ba")
 D("lmk_sand_glass", "glass", "a8946c", rough=0.35)
 D("lmk_water", "water", "2c4a52")
+D("lmk_gravel", "sand", "6f6b64")
+D("lmk_tile_white", "enamel", "b8b4a8")
+D("lmk_tile_dark", "enamel", "3c3f3e")
+D("lmk_shopfront", "metal", "4c5053", rough=0.45, rust=0.3)
+D("lmk_signboard", "painted", "6d7470", rust=0.45)
 
 
 # =====================================================================================================
@@ -116,9 +121,13 @@ def boolean(ob, cutters, op="DIFFERENCE"):
     m = ob.modifiers.new("cut", 'BOOLEAN')
     m.operation = op
     m.solver = 'EXACT'
+    m.use_self = True          # joined cutters may overlap each other
     m.object = c
+    n0 = len(ob.data.polygons)
     K.apply_modifiers(ob)
     K.delete(c)
+    if n0 and not len(ob.data.polygons):
+        print(f"[AK] WARNING boolean emptied {ob.name}")
     return ob
 
 
@@ -283,11 +292,12 @@ def moss_on(objs, thresh=0.6, thick=0.08, seed=0, color="lmk_moss", ragged=0.45)
     return out
 
 
-def drift(loc, rx, ry, h, color="snow", seed=0, nt=18, nr=4, rot=0.0):
-    """Low irregular heap (snow drift, sand drift, ash, silt) on z=loc.z, radii rx, ry, height h."""
+def drift(loc, rx, ry, h, color="snow", seed=0, nt=18, nr=4, rot=0.0, exp=1.8):
+    """Low irregular heap (snow drift, sand drift, ash, silt) on z=loc.z, radii rx, ry, height h.
+    exp: profile exponent (1.8 = rounded heap, 4-6 = flat-topped bank with steep sides)."""
     rnd = random.Random(seed)
     ph = [rnd.uniform(0, 6) for _ in range(3)]
-    m = mound(lambda x, y, u: h * (1 - u ** 1.8) * (1 + 0.15 * math.sin(x * 0.7 + ph[0]) * math.cos(y * 0.6 + ph[1])),
+    m = mound(lambda x, y, u: h * (1 - u ** exp) * (1 + 0.15 * math.sin(x * 0.7 + ph[0]) * math.cos(y * 0.6 + ph[1])),
               lambda t: 1.0 + 0.18 * math.sin(3 * t + ph[2]) + 0.1 * math.sin(5 * t + ph[0]), nr=nr, nt=nt, color=color)
     move(m, scale=(rx, ry, 1.0))
     move(m, rot=(0, 0, rot), loc=loc)
@@ -326,6 +336,18 @@ def hanging_kelp(x0, x1, y, z, n=6, seed=0, L=(1.0, 3.0), color="lmk_kelp"):
     rnd = random.Random(seed)
     pts = [(x0 + (x1 - x0) * (i + rnd.uniform(0.1, 0.9)) / n, y, z) for i in range(n)]
     return [merge(hanging_strands(pts, lambda r: r.uniform(*L), r=0.07, color=color, seed=seed, sway=0.3), "kelp")]
+
+
+def patches(x0, x1, y0, y1, z, n, seed=0, size=(0.8, 2.4), color="lmk_moss", thick=0.06):
+    """Irregular flat patches (moss, algae, soot, lichen) lying on a flat surface at height z."""
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        rx, ry = rnd.uniform(*size), rnd.uniform(*size) * 0.75
+        o = [(math.cos(TAU * k / 10) * rx * rnd.uniform(0.7, 1.15), math.sin(TAU * k / 10) * ry * rnd.uniform(0.7, 1.15)) for k in range(10)]
+        out.append(nob(slab(o, thick, loc=(rnd.uniform(x0 + rx, x1 - rx), rnd.uniform(y0 + ry, y1 - ry), z + thick / 2 + 0.01),
+                            rot=(0, 0, rnd.uniform(0, 180)), color=color)))
+    return [merge(out, "patches")]
 
 
 def barnacles(x0, x1, y, z0, z1, n, seed=0, face=-1):
@@ -756,13 +778,22 @@ def dome_shell(R, T, color, e0=0.0, e1=90.0, a0=0.0, a1=360.0, segs=32, n=10, z0
     return revolve(prof, a0, a1, segs=segs, color=color, name=name, loc=(x, y, z0))
 
 
-def vault(span, length, T, color, kind="round", z0=0.0, x=0.0, y=0.0, n=12, axis="Y"):
-    """Barrel vault shell: arch section of width `span` (inner) springing at z0, extruded `length` along axis."""
-    inner = arch_pts(span, span / 2 if kind == "round" else span * 0.75, kind, n)[2:]
+def vault(span, length, T, color, kind="round", z0=0.0, x=0.0, y=0.0, n=12, axis="Y", rise=None):
+    """Barrel vault shell: arch section of inner width `span` springing at z0 (nothing below z0), extruded `length`
+    along axis. kind round | pointed | segmental (rise = crown height for segmental)."""
     if kind == "round":
-        inner = arch_pts(span, span / 2, "round", n)[2:]
-    outer = arch_pts(span + 2 * T, (span / 2 + T) if kind == "round" else (span * 0.75 + T * 1.3), kind, n)[2:]
-    sec = [(px, pz) for (px, pz) in outer] + [(px, pz) for (px, pz) in reversed(inner)]
+        hi, ho = span / 2, span / 2 + T
+    elif kind == "segmental":
+        rr = rise or span * 0.2
+        hi, ho = rr / 0.4 + 1e-3, (rr + T) / 0.4
+    else:
+        hi, ho = span * 0.75, span * 0.75 + T * 1.3
+    inner = arch_pts(span, hi, kind, n)[2:]
+    outer = arch_pts(span + 2 * T, ho, kind, n)[2:]
+    zs = inner[0][1]
+    inner = [(px, pz - zs) for (px, pz) in inner]
+    outer = [(px, max(0.0, pz - zs)) for (px, pz) in outer]
+    sec = list(outer) + list(reversed(inner))
     sections = []
     for yy in (-length / 2, length / 2):
         if axis == "Y":
@@ -770,6 +801,28 @@ def vault(span, length, T, color, kind="round", z0=0.0, x=0.0, y=0.0, n=12, axis
         else:
             sections.append([(x + yy, y + px, z0 + pz) for (px, pz) in sec])
     return loft(sections, color=color, name="vault", hard=True)
+
+
+def vault_inner_z(span, kind="round", rise=None, n=16):
+    """Inner arch outline (x, z) of vault() with the springing at z=0 - for ribs and fittings."""
+    if kind == "round":
+        hi = span / 2
+    elif kind == "segmental":
+        hi = (rise or span * 0.2) / 0.4 + 1e-3
+    else:
+        hi = span * 0.75
+    pts = arch_pts(span, hi, kind, n)
+    zs = pts[2][1]
+    return [(px, pz - zs) if i >= 2 else (px, 0.0) for i, (px, pz) in enumerate(pts)]
+
+
+def extrude_x(profile_yz, L, color, x=0.0, name="prism"):
+    """Prism: polygon [(y, z)] extruded along X (length L centred on x)."""
+    o = slab(profile_yz, L, color=color, name=name)
+    o.data.transform(Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
+    o.data.update()
+    move(o, loc=(x, 0, 0))
+    return o
 
 
 def pinnacle(r, h, color, loc=(0, 0, 0), crockets=True):

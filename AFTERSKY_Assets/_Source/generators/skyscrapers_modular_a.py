@@ -370,14 +370,14 @@ def balcony(o, xc, z0, style, seed, state="ok", wallc="sky_plaster"):
     elif r < 0.8:
         b.append(nob(cyl(0.6, 1.0, loc=(-2.8, -1.0, 1.5), r_top=0.75, color="sky_concrete_old", segs=10)))
         b.append(nob(tube([(-2.8, -1.0, 1.9), (-2.6, -1.3, 3.5), (-2.2, -1.1, 4.4)], radius=[0.1, 0.06, 0.02], color="sky_vine", segs=4)))
-        b.append(leaf_clump((-2.5, -1.2, 4.0), 0.9, seed=seed, color="leaf_dead"))
+        b.append(leaf_clump((-2.5, -1.2, 4.0), 0.9, seed=seed, color="leaf_dead", subdiv=1))
     if rnd.random() < 0.3:
         b.append(nob(lathe([(0.0, 0.0), (0.7, 0.12), (1.0, 0.35)], loc=(3.2, -3.5, 5.0), rot=(75, 0, -20), color="plastic_white", segs=12)))
         b.append(bx((0.1, 0.8, 0.1), loc=(3.2, -3.0, 4.9), color="sky_rail", b=0))
     if state == "hang":                       # slab broke at the wall and hangs on its rebar
         xf(b, rot=(rnd.uniform(35, 65), rnd.uniform(-8, 8), 0))
-        for k in range(5):
-            b.append(EA.rebar((-3.0 + k * 1.5, -0.1, 0.9), (0, -0.3, -1), rnd.uniform(0.6, 1.2), seed=seed + k, color="sky_rebar"))
+        for k in range(3):
+            b.append(EA.rebar((-2.5 + k * 2.5, -0.1, 0.9), (0, -0.3, -1), rnd.uniform(0.6, 1.2), seed=seed + k, color="sky_rebar"))
     xf(b, loc=(xc, 0, z0))
     o += b
 
@@ -399,7 +399,7 @@ def resi_storey(p, z0, dmg=None, level=0.15, seed=0, balconies=True, hang=0.0, w
                          ((2.2, 0.8, 3.0), (xc + 2.5, 0.4, z0 + 2.5))]
                 for (sz, lc) in parts:
                     if not gone_at(sd, dmg, lc[0], lc[1], lc[2]):
-                        o.append(bx(sz, loc=lc, color=wallc, b=0.03))
+                        o.append(bx(sz, loc=lc, color=wallc, b=0))
                 frame4(o, xc - 1.3, z0 + 5.0, 3.4, 8.0, 0.18, 0.3, 0.35, "sky_frame_white")
                 frame4(o, xc + 2.5, z0 + 6.5, 2.2, 5.0, 0.15, 0.3, 0.35, "sky_frame_white")
                 st = pane_states(2, level, rnd)
@@ -407,8 +407,8 @@ def resi_storey(p, z0, dmg=None, level=0.15, seed=0, balconies=True, hang=0.0, w
                 pane_local(o, xc + 2.5, z0 + 6.5, 1.9, 4.7, st[1], "sky_glass", y=0.4, seed=seed * 11 + i)
                 bst = "hang" if rnd.random() < hang else "ok"
                 if gone_at(sd, dmg, xc, -3.0, z0 + 1.0):
-                    o += [EA.rebar((xc - 3 + k * 1.5, -0.2, z0 + 0.8), (0, -1, -0.3), rnd.uniform(0.6, 1.4), seed=seed + k * 3, color="sky_rebar")
-                          for k in range(5)]
+                    o += [EA.rebar((xc - 3 + k * 3, -0.2, z0 + 0.8), (0, -1, -0.3), rnd.uniform(0.6, 1.4), seed=seed + k * 3, color="sky_rebar")
+                          for k in range(3)]
                     continue
                 balcony(o, xc, z0, ["rail", "solid", "enclosed", "rail"][(i + si + int(z0 / 13)) % 4], seed * 13 + i * 7 + si, bst, wallc)
             # party-wall fins between balconies (also climbable)
@@ -450,7 +450,8 @@ def resi_mid_intact():
     for k in range(2):
         floor_plate(p, RW, RD, k * ST, None, seed=60 + k)
         resi_storey(p, k * ST, None, 0.15, seed=60 + k * 10)
-        office_props(p, k * ST + 1.0, seed=61 + k, n_desk=1, area=7)
+        if k == 0:
+            office_props(p, k * ST + 1.0, seed=61 + k, n_desk=1, area=7)
     ex(p, "Sky_Resi_Mid_Intact", "Concrete residential tower, 2 storeys, footprint 32 x 24 (balconies project 3.4 on the N/S "
        "faces), snap height 26. Rendered concrete with rain streaks, rail / solid / glazed-in balconies with AC units, washing "
        "lines, dead pot plants and dishes; end walls with sill ledges, burglar bars and downpipes; party-wall fins.", roblox=RB)
@@ -520,12 +521,12 @@ def resi_base():
             st = rnd.choice(["down", "half", "gone", "half"])
             o.append(bx((6.4, 0.3, 1.0), loc=(xc, -0.2, 9.0), color="sky_shutter", b=0.02))   # shutter box
             if st == "down":
-                o.append(EA.corrugated(6.4, 7.6, "sky_shutter", pitch=0.5, depth=0.08, loc=(xc, 0.0, 4.8)))
+                o.append(EA.corrugated(6.4, 7.6, "sky_shutter", pitch=0.8, depth=0.1, loc=(xc, 0.0, 4.8)))
             elif st == "half":
-                o.append(EA.corrugated(6.4, 3.4, "sky_shutter", pitch=0.5, depth=0.08, loc=(xc, 0.0, 6.9)))
+                o.append(EA.corrugated(6.4, 3.4, "sky_shutter", pitch=0.8, depth=0.1, loc=(xc, 0.0, 6.9)))
                 pane_local(o, xc, 3.6, 6.2, 5.0, rnd.choice(["gone", "shard", "crack"]), "sky_glass_grime", y=0.6, seed=si * 9 + i)
             else:
-                sh = EA.corrugated(6.4, 7.6, "sky_shutter", pitch=0.5, depth=0.08, loc=(0, 0, 0))
+                sh = EA.corrugated(6.4, 7.6, "sky_shutter", pitch=0.8, depth=0.1, loc=(0, 0, 0))
                 K.move(sh, rot=(rnd.uniform(-40, -20), 0, rnd.uniform(-8, 8)), loc=(xc, -2.0, 2.6))
                 o.append(sh)
             if rnd.random() < 0.5:                                    # awning frame with torn canvas
@@ -670,11 +671,12 @@ def deco_storey(p, z0, W, dmg=None, level=0.12, seed=0, sills=True):
                     seed=seed + int(y), bent=0)
 
 
-def deco_interior(p, z0, W, dmg=None, seed=0):
+def deco_interior(p, z0, W, dmg=None, seed=0, props=True):
     core_walls(p, dmg, 0, 1.5, 10, 9, z0 + 1, 12, door=(0, -1), seed=seed, color="sky_concrete_old")
     for (x, y) in ((-W / 4, -W / 4), (W / 4, -W / 4), (-W / 4, W / 4), (W / 4, W / 4)):
         column(p, dmg, x, y, z0 + 1, 12, 1.6, "sky_concrete_old", seed=seed + int(x * y))
-    office_props(p, z0 + 1.0, seed=seed, n_desk=1, area=W / 2 - 5, dmg=dmg)
+    if props:
+        office_props(p, z0 + 1.0, seed=seed, n_desk=1, area=W / 2 - 5, dmg=dmg)
 
 
 def gargoyle(o, x, y, z, ang, color="sky_limestone_plain"):
@@ -805,7 +807,7 @@ def deco_mid_setback():
     floor_plate(p, W0, W0, ST, None, seed=133)
     deco_terrace(p, ST + 1.0, W0, seed=134)
     deco_storey(p, ST, W1, None, 0.2, seed=135)
-    deco_interior(p, ST, W1, None, seed=136)
+    deco_interior(p, ST, W1, None, seed=136, props=False)
     moss_on(p, [(-17, 6, ST + 1.0), (10, -17.5, ST + 1.0), (17, 12, ST + 1.0)], seed=137, size=(3, 2, 0.25))
     p.append(EA.ash_drift((-12, -17, ST + 1.0), (5, 2.5, 0.3), seed=138, color="sky_ash"))
     ex(p, "Sky_Deco_Mid_Setback", "Art-deco setback segment, 2 storeys, snap height 26: lower storey 40 x 40 (snaps on "
@@ -848,7 +850,7 @@ def deco_top(broken=False):
     dmg = Damage([Shear(23.0, gx=0.3, gy=0.0, amp=1.5, seed=seed)]) if broken else None
     floor_plate(p, 32, 32, 0, None, seed=seed)
     deco_storey(p, 0, 32, None, 0.2 if not broken else 0.7, seed=seed + 1)
-    deco_interior(p, 0, 32, None, seed=seed + 2)
+    deco_interior(p, 0, 32, None, seed=seed + 2, props=not broken)
     floor_plate(p, 32, 32, ST, None, seed=seed + 3)
     deco_terrace(p, ST + 1.0, 32, seed=seed + 4, gargoyles=True)
     deco_storey(p, ST, 24, dmg, 0.3 if not broken else 0.8, seed=seed + 5, sills=True)

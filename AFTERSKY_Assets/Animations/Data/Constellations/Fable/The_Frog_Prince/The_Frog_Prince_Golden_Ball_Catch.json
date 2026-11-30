@@ -1,0 +1,13 @@
+{
+  "name": "The_Frog_Prince_Golden_Ball_Catch", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.15, "name": "Release"}, {"t": 0.15, "name": "SFX_Catch"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [15.0, 0.0, 0.0]}, "RightUpperArm": {"r": [26.6, 0.0, 33.9]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [26.6, 0.0, -33.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.087, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [15.0, 0.0, 0.0]}, "RightUpperArm": {"r": [89.3, 29.4, 12.9]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [89.3, -29.4, -12.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.167, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [2.0, 0.0, 0.0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [12.0, 0.0, 0.0]}, "RightUpperArm": {"r": [77.5, 40.0, 0.0]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [77.5, -40.0, 0.0]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [15.0, 0.0, 0.0]}, "RightUpperArm": {"r": [26.6, 0.0, 33.9]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [26.6, 0.0, -33.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: two-handed catch at the chest with a little give, then back to ready. VFX: Sparkle on the catch. SFX: Smack of the catch."
+}

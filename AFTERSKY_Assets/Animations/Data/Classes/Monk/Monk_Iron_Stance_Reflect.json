@@ -1,0 +1,18 @@
+{
+  "name": "Monk_Iron_Stance_Reflect",
+  "length": 0.7,
+  "loop": false,
+  "priority": "Action",
+  "mask": "full",
+  "weapon": "fist",
+  "style": "Historical",
+  "markers": [{"t": 0.06, "name": "Release"}, {"t": 0.06, "name": "VFX_ChiRipple"}, {"t": 0.12, "name": "HitStart"}, {"t": 0.16, "name": "VFX_PalmShock"}, {"t": 0.22, "name": "HitEnd"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.9, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "Head": {"r": [2.6, 0.0, 0.0]}, "RightUpperArm": {"r": [78.6, -4.6, 16.1]}, "RightLowerArm": {"r": [80.0, 0.0, 0.0]}, "RightHand": {"r": [-64.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [78.6, 4.6, -16.1]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [-64.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [44.9, 11.8, 40.4]}, "RightLowerLeg": {"r": [-106.2, 0.0, 0.0]}, "RightFoot": {"r": [49.0, 0.0, -34.7]}, "LeftUpperLeg": {"r": [44.9, -11.8, -40.4]}, "LeftLowerLeg": {"r": [-106.2, 0.0, 0.0]}, "LeftFoot": {"r": [49.0, 0.0, 34.7]}}},
+    {"t": 0.08, "ease": "Cubic", "dir": "In", "pose": {"LowerTorso": {"r": [4.0, 0.0, 0.0], "p": [0.0, -1.05, 0.0]}, "UpperTorso": {"r": [4.0, 0.0, 0.0]}, "Head": {"r": [-5.2, 0.0, 0.0]}, "RightUpperArm": {"r": [22.1, -19.1, 10.7]}, "RightLowerArm": {"r": [120.0, 0.0, 0.0]}, "RightHand": {"r": [-58.3, 0.0, 0.0]}, "LeftUpperArm": {"r": [22.1, 19.1, -10.7]}, "LeftLowerArm": {"r": [120.0, 0.0, 0.0]}, "LeftHand": {"r": [-58.3, 0.0, 0.0]}, "RightUpperLeg": {"r": [40.4, 17.9, 43.5]}, "RightLowerLeg": {"r": [-115.6, 0.0, 0.0]}, "RightFoot": {"r": [54.7, 0.0, -40.3]}, "LeftUpperLeg": {"r": [40.4, -17.9, -43.5]}, "LeftLowerLeg": {"r": [-115.6, 0.0, 0.0]}, "LeftFoot": {"r": [54.7, 0.0, 40.3]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "Out", "pose": {"LowerTorso": {"r": [-8.0, 0.0, 0.0], "p": [0.0, -0.9, 0.0]}, "UpperTorso": {"r": [-8.0, 0.0, 0.0]}, "Head": {"r": [10.4, 0.0, 0.0]}, "RightUpperLeg": {"r": [54.3, 12.3, 39.8]}, "RightLowerLeg": {"r": [-106.0, 0.0, 0.0]}, "RightFoot": {"r": [47.5, 0.0, -34.1]}, "LeftUpperLeg": {"r": [54.3, -12.3, -39.8]}, "LeftLowerLeg": {"r": [-106.0, 0.0, 0.0]}, "LeftFoot": {"r": [47.5, 0.0, 34.1]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {"RightUpperArm": {"r": [111.7, -0.4, -4.0]}, "RightLowerArm": {"r": [8.0, 0.0, 0.0]}, "RightHand": {"r": [-13.7, 0.0, 0.0]}, "LeftUpperArm": {"r": [111.7, 0.4, 4.0]}, "LeftLowerArm": {"r": [8.0, 0.0, 0.0]}, "LeftHand": {"r": [-13.7, 0.0, 0.0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.9, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "Head": {"r": [2.6, 0.0, 0.0]}, "RightUpperArm": {"r": [78.6, -4.6, 16.1]}, "RightLowerArm": {"r": [80.0, 0.0, 0.0]}, "RightHand": {"r": [-64.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [78.6, 4.6, -16.1]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [-64.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [44.9, 11.8, 40.4]}, "RightLowerLeg": {"r": [-106.2, 0.0, 0.0]}, "RightFoot": {"r": [49.0, 0.0, -34.7]}, "LeftUpperLeg": {"r": [44.9, -11.8, -40.4]}, "LeftLowerLeg": {"r": [-106.2, 0.0, 0.0]}, "LeftFoot": {"r": [49.0, 0.0, 34.7]}}}
+  ],
+  "notes": "Iron Stance reflect (also Mountain Does Not Move, Iron Body capstone: 100% reflect + stun): the caught hit sinks the monk an inch into the stance, then both palms snap forward and return the force. VFX: ripple of amber chi across the body, then a palm-shaped shock; capstone adds a stun star burst SFX: gong, palm crack Camera: 2-frame hit-stop"
+}

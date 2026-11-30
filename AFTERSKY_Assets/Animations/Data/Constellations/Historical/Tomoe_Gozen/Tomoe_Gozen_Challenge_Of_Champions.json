@@ -1,0 +1,42 @@
+{
+  "name": "Tomoe_Gozen_Challenge_Of_Champions", "length": 1.35, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.6, "name": "Release"}, {"t": 0.6, "name": "SFX_Challenge"}, {"t": 0.6, "name": "VFX_Ring"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -16.0, 0.0], "p": [0.0, -0.38, 0.0]}, "UpperTorso": {"r": [-4.0, -4.0, 0.0]}, "Head": {"r": [3.1, 15.0, -0.2]}, "RightUpperArm": {"r": [-3.2, 43.3, -0.4]},
+      "RightLowerArm": {"r": [87.1, 0.0, 0.0]}, "RightHand": {"r": [-65.1, -4.6, -9.6]}, "LeftUpperArm": {"r": [77.3, -20.9, 54.0]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [32.8, 71.7, -31.4]}, "RightUpperLeg": {"r": [16.8, 0.0, 19.0]}, "RightLowerLeg": {"r": [-67.0, 0.0, 0.0]}, "RightFoot": {"r": [51.1, 5.4, -18.2]},
+      "LeftUpperLeg": {"r": [42.4, 0.0, -18.2]}, "LeftLowerLeg": {"r": [-67.5, 0.0, 0.0]}, "LeftFoot": {"r": [26.5, -12.1, 13.6]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -16.0, 0.0], "p": [0.0, -0.23, 0.0]}, "UpperTorso": {"r": [6.0, -8.0, 0.0]}, "RightUpperLeg": {"r": [9.3, 0.0, 16.2]}, "RightLowerLeg": {"r": [-47.2, 0.0, 0.0]},
+      "RightFoot": {"r": [38.2, 2.6, -16.0]}, "LeftUpperLeg": {"r": [32.6, 0.0, -15.5]}, "LeftLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "LeftFoot": {"r": [16.1, -8.3, 13.1]}}},
+    {"t": 0.425, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.5, 18.0, -0.6]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [63.9, 27.8, -23.4]}, "RightLowerArm": {"r": [40.5, 0.0, 0.0]}, "RightHand": {"r": [-97.7, -0.7, 10.4]}, "LeftUpperArm": {"r": [88.4, -23.4, 40.7]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [50.2, 113.5, -47.7]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -16.0, 0.0], "p": [0.0, -0.23, 0.0]}, "UpperTorso": {"r": [8.0, -8.0, 0.0]}, "RightUpperLeg": {"r": [9.3, 0.0, 16.2]}, "RightLowerLeg": {"r": [-47.2, 0.0, 0.0]},
+      "RightFoot": {"r": [38.2, 2.6, -16.0]}, "LeftUpperLeg": {"r": [32.6, 0.0, -15.5]}, "LeftLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "LeftFoot": {"r": [16.1, -8.3, 13.1]}}},
+    {"t": 0.625, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.3, 17.9, -1.8]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [63.9, 27.8, -23.4]}, "RightLowerArm": {"r": [40.5, 0.0, 0.0]}, "RightHand": {"r": [-97.7, -0.7, 10.4]}, "LeftUpperArm": {"r": [88.4, -23.4, 40.7]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [50.2, 113.5, -47.7]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -16.0, 0.0], "p": [0.0, -0.23, 0.0]}, "UpperTorso": {"r": [6.0, -8.0, 0.0]}, "RightUpperLeg": {"r": [9.3, 0.0, 16.2]}, "RightLowerLeg": {"r": [-47.2, 0.0, 0.0]},
+      "RightFoot": {"r": [38.2, 2.6, -16.0]}, "LeftUpperLeg": {"r": [32.6, 0.0, -15.5]}, "LeftLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "LeftFoot": {"r": [16.1, -8.3, 13.1]}}},
+    {"t": 0.975, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-0.5, 18.0, -0.6]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [63.9, 27.8, -23.4]}, "RightLowerArm": {"r": [40.5, 0.0, 0.0]}, "RightHand": {"r": [-97.7, -0.7, 10.4]}, "LeftUpperArm": {"r": [88.4, -23.4, 40.7]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [50.2, 113.5, -47.7]}}},
+    {"t": 1.35, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -16.0, 0.0], "p": [0.0, -0.38, 0.0]}, "UpperTorso": {"r": [-4.0, -4.0, 0.0]}, "Head": {"r": [3.1, 15.0, -0.2]}, "RightUpperArm": {"r": [-3.2, 43.3, -0.4]},
+      "RightLowerArm": {"r": [87.1, 0.0, 0.0]}, "RightHand": {"r": [-65.1, -4.6, -9.6]}, "LeftUpperArm": {"r": [77.3, -20.9, 54.0]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [32.8, 71.7, -31.4]}, "RightUpperLeg": {"r": [16.8, 0.0, 19.0]}, "RightLowerLeg": {"r": [-67.0, 0.0, 0.0]}, "RightFoot": {"r": [51.1, 5.4, -18.2]},
+      "LeftUpperLeg": {"r": [42.4, 0.0, -18.2]}, "LeftLowerLeg": {"r": [-67.5, 0.0, 0.0]}, "LeftFoot": {"r": [26.5, -12.1, 13.6]}}}
+  ],
+  "notes": "Straightens to full height, levels the naginata blade at the strongest enemy nearby and calls them out; at Release both are pulled into a 10-stud ring of amber light for 6 s that nobody else can enter. She drops back into chudan. Timing: windup 0-0.60s, active 0.60-0.62s, recovery 0.62-1.35s. Tell: The levelled blade and the shout (0.6 s) target one champion, whose name flashes; the ring is visible. One-on-one she is at her weakest (no crowd bonus): that is your chance. VFX: VFX_Ring: 10-stud amber ring wall rises at Release. SFX: A formal challenge shout; a bell-like ring as the wall rises."
+}

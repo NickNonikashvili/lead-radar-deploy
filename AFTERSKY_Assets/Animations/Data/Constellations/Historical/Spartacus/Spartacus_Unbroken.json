@@ -1,0 +1,35 @@
+{
+  "name": "Spartacus_Unbroken", "length": 0.95, "loop": false, "priority": "Action2", "mask": "upper", 
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.3, "name": "Release"}, {"t": 0.3, "name": "SFX_Snap"}, {"t": 0.3, "name": "VFX_ChainSnap"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8.0, 4.0, 0.0]}, "Head": {"r": [2.0, -3.0, 0.2]}, "RightUpperArm": {"r": [8.0, 31.7, 10.1]}, "RightLowerArm": {"r": [75.5, 0.0, 0.0]},
+      "RightHand": {"r": [-75.7, -36.0, -64.5]}, "LeftUpperArm": {"r": [89.9, -50.9, 29.0]}, "LeftLowerArm": {"r": [70.2, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-14.0, 0.0, 0.0]}}},
+    {"t": 0.235, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-1.5, 0.0, 0.0]}}},
+    {"t": 0.25, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [68.4, 15.0, -42.2]}, "RightLowerArm": {"r": [19.2, 0.0, 0.0]}, "RightHand": {"r": [-41.4, -34.1, -26.3]}, "LeftUpperArm": {"r": [62.5, -18.4, 43.5]},
+      "LeftLowerArm": {"r": [25.2, 0.0, 0.0]}, "LeftHand": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 0.335, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [8.5, 0.0, 0.0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [44.6, -59.2, 5.7]}, "RightLowerArm": {"r": [124.8, 0.0, 0.0]}, "RightHand": {"r": [-101.2, 30.1, 25.5]}, "LeftUpperArm": {"r": [22.1, 64.8, -11.8]},
+      "LeftLowerArm": {"r": [126.1, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 0.615, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [8.5, 0.0, 0.0]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [44.6, -59.2, 5.7]}, "RightLowerArm": {"r": [124.8, 0.0, 0.0]}, "RightHand": {"r": [-101.2, 30.1, 25.5]}, "LeftUpperArm": {"r": [22.1, 64.8, -11.8]},
+      "LeftLowerArm": {"r": [126.1, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8.0, 4.0, 0.0]}, "Head": {"r": [2.0, -3.0, 0.2]}, "RightUpperArm": {"r": [8.0, 31.7, 10.1]}, "RightLowerArm": {"r": [75.5, 0.0, 0.0]},
+      "RightHand": {"r": [-75.7, -36.0, -64.5]}, "LeftUpperArm": {"r": [89.9, -50.9, 29.0]}, "LeftLowerArm": {"r": [70.2, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Plays once when he drops below 25% health. Upper-body overlay: the wrists come together in front of him as if still chained, then he wrenches them apart, the chest arches and he roars. From here he deals more posture damage and shrugs stuns off twice as fast. Timing: windup 0-0.30s, active 0.30-0.30s, recovery 0.30-0.95s. Tell: Unmissable: broken chain links fly off at Release and an amber glow stays on his arms while below 25%. Finish him fast or disengage. VFX: VFX_ChainSnap: chain links burst outward; persistent amber arm-glow (Unbroken state). SFX: Iron snap, then a roar."
+}

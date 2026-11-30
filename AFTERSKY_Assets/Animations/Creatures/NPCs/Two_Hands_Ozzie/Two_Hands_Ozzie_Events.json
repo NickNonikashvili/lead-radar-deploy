@@ -1,0 +1,49 @@
+{
+ "Idle": {
+  "length": 3.2,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Talk": {
+  "length": 3.967,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TalkLoop"
+   }
+  ]
+ },
+ "Walk": {
+  "length": 1.1,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.547,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Work": {
+  "length": 1.233,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.771,
+    "name": "SFX_Anvil"
+   },
+   {
+    "t": 0.771,
+    "name": "VFX_Sparks"
+   }
+  ]
+ }
+}

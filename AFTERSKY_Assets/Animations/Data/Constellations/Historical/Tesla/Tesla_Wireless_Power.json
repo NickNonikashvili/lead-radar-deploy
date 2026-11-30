@@ -1,0 +1,28 @@
+{
+  "name": "Tesla_Wireless_Power", "length": 0.8, "loop": false, "priority": "Action", "mask": "upper", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.3, "name": "Release"}, {"t": 0.3, "name": "SFX_Crackle"}, {"t": 0.3, "name": "VFX_Tether"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 4.0, 0.0]}, "Head": {"r": [-2.2, 4.5, -0.2]}, "RightUpperArm": {"r": [38.3, 32.5, -6.2]}, "RightLowerArm": {"r": [73.6, 0.0, 0.0]},
+      "RightHand": {"r": [-35.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-22.0, -77.4, 15.0]}, "LeftLowerArm": {"r": [52.6, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-4.0, -22.0, 0.0]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [3.2, 16.5, -1.2]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [89.8, 9.7, -34.8]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-60.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [79.6, -5.6, 43.3]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4.0, -22.0, 0.0]}}},
+    {"t": 0.57, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [3.2, 16.5, -1.2]}}},
+    {"t": 0.59, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [89.8, 9.7, -34.8]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-60.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [79.6, -5.6, 43.3]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 4.0, 0.0]}, "Head": {"r": [-2.2, 4.5, -0.2]}, "RightUpperArm": {"r": [38.3, 32.5, -6.2]}, "RightLowerArm": {"r": [73.6, 0.0, 0.0]},
+      "RightHand": {"r": [-35.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-22.0, -77.4, 15.0]}, "LeftLowerArm": {"r": [52.6, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body cast (usable while walking). Turns the right shoulder toward the target, thrusts the open right hand at them with the left hand clamped on the right wrist as a brace, and holds for a beat as the tether locks. Ally = their melee shocks; enemy = slow drain. Timing: windup 0-0.30s, active 0.30-0.34s, recovery 0.34-0.80s. Tell: 0.3 s reach with the palm aimed at one target; the tether is a visible amber cable you can see and walk out of range of. VFX: Amber cable-arc between his palm and the target from Release while the tether lasts. SFX: Crackle and a low hum that follows the tether."
+}

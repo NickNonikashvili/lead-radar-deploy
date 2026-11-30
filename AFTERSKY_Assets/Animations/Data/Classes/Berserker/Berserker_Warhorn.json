@@ -1,0 +1,18 @@
+{
+  "name": "Berserker_Warhorn",
+  "length": 1.4,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "axe",
+  "style": "Historical",
+  "markers": [{"t": 0.3, "name": "Release"}, {"t": 0.3, "name": "SFX_Horn"}, {"t": 0.3, "name": "VFX_HornRings"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-10.0, 8.0, 0.0]}, "Head": {"r": [6.5, -5.6, 1.1]}, "RightUpperArm": {"r": [2.6, 69.9, 18.9]}, "RightLowerArm": {"r": [72.3, 0.0, 0.0]}, "RightHand": {"r": [40.0, 29.5, 74.7]}, "LeftUpperArm": {"r": [17.3, -20.0, -6.2]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-6.0, -10.0, 0.0]}, "Head": {"r": [6.3, 19.9, -1.1]}, "RightUpperArm": {"r": [-18.7, 74.0, 44.0]}, "RightLowerArm": {"r": [76.5, 0.0, 0.0]}, "RightHand": {"r": [47.7, 17.7, 69.0]}, "LeftUpperArm": {"r": [118.6, -23.9, 47.0]}, "LeftLowerArm": {"r": [44.4, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [14.0, -14.0, 0.0]}, "Head": {"r": [12.2, 22.8, -7.2]}, "RightUpperArm": {"r": [-14.8, 66.6, 34.5]}, "RightLowerArm": {"r": [85.5, 0.0, 0.0]}, "RightHand": {"r": [36.2, 0.0, 61.7]}, "LeftUpperArm": {"r": [101.9, 13.0, 58.3]}, "LeftLowerArm": {"r": [23.5, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [14.0, -14.0, 0.0]}, "Head": {"r": [12.2, 22.8, -7.2]}, "RightUpperArm": {"r": [-14.8, 66.6, 34.5]}, "RightLowerArm": {"r": [85.5, 0.0, 0.0]}, "RightHand": {"r": [36.2, 0.0, 61.7]}, "LeftUpperArm": {"r": [101.9, 13.0, 58.3]}, "LeftLowerArm": {"r": [23.5, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-10.0, 8.0, 0.0]}, "Head": {"r": [6.5, -5.6, 1.1]}, "RightUpperArm": {"r": [2.6, 69.9, 18.9]}, "RightLowerArm": {"r": [72.3, 0.0, 0.0]}, "RightHand": {"r": [40.0, 29.5, 74.7]}, "LeftUpperArm": {"r": [17.3, -20.0, -6.2]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Warhorn (Warlord evolution skill): the left hand brings a war horn (spawned VFX prop) to the mouth, the chest fills, the head tips back and the blast fills allies' stamina on Release. VFX: scrap horn appears in the left hand; amber sound-wave rings expand outward SFX: deep warhorn blast Camera: none"
+}

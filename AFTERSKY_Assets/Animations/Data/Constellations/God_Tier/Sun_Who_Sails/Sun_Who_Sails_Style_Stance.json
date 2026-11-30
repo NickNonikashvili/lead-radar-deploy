@@ -1,0 +1,200 @@
+{
+ "name": "Sun_Who_Sails_Style_Stance",
+ "length": 3.6,
+ "loop": true,
+ "priority": "Action2",
+ "mask": "upper",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      4.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      6.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      24.3,
+      -14.9,
+      35.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      37.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      24.3,
+      14.9,
+      -35.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      37.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.8,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      6.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      9.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      28.3,
+      -13.5,
+      40.3
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      40.8,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      28.3,
+      13.5,
+      -40.3
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      40.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.6,
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      4.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      6.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      24.3,
+      -14.9,
+      35.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      37.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      24.3,
+      14.9,
+      -35.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      37.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Upper-body overlay: arms in an open arc that slowly swells with each breath; chin high. TIMING: 3.6 s loop at Action2; fade out under Action-priority powers. Solar Barque (passive) has no animation. VFX: Sun disc halo behind her head; light motes rising from the palms."
+}

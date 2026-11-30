@@ -1,0 +1,59 @@
+{
+  "name": "Fall", "length": 0.6, "loop": true, "priority": "Movement", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [8, 0, 0]},
+      "RightUpperLeg": {"r": [37.8, 0, 0]},
+      "RightLowerLeg": {"r": [-82.1, 0, 0]},
+      "RightFoot": {"r": [36.3, 0, 0]},
+      "LeftUpperLeg": {"r": [9.1, 0, 0]},
+      "LeftLowerLeg": {"r": [-91.3, 0, 0]},
+      "LeftFoot": {"r": [44.2, 0, 0]},
+      "UpperTorso": {"r": [5, 0, 0]},
+      "Head": {"r": [-23.4, 0, 0]},
+      "RightUpperArm": {"r": [150, 0, 58]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [138, 0, -55]},
+      "LeftLowerArm": {"r": [40, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.265, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [6, 0, 0]},
+      "RightUpperLeg": {"r": [33.5, 0, 0]},
+      "RightLowerLeg": {"r": [-82, 0, 0]},
+      "RightFoot": {"r": [32.5, 0, 0]},
+      "LeftUpperLeg": {"r": [21.3, 0, 0]},
+      "LeftLowerLeg": {"r": [-104.1, 0, 0]},
+      "LeftFoot": {"r": [56.8, 0, 0]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3, 0, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [122, 0, 76]},
+      "RightLowerArm": {"r": [50, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [160, 0, -68]},
+      "LeftLowerArm": {"r": [24, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-19.7, 0, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [8, 0, 0]},
+      "RightUpperLeg": {"r": [37.8, 0, 0]},
+      "RightLowerLeg": {"r": [-82.1, 0, 0]},
+      "RightFoot": {"r": [36.3, 0, 0]},
+      "LeftUpperLeg": {"r": [9.1, 0, 0]},
+      "LeftLowerLeg": {"r": [-91.3, 0, 0]},
+      "LeftFoot": {"r": [44.2, 0, 0]},
+      "UpperTorso": {"r": [5, 0, 0]},
+      "Head": {"r": [-23.4, 0, 0]},
+      "RightUpperArm": {"r": [150, 0, 58]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [138, 0, -55]},
+      "LeftLowerArm": {"r": [40, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Falling: arms windmill up and out, legs reach for the ground, head looks down at the landing. Over 60 studs/s add a cloth flap VFX."
+}

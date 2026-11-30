@@ -1,0 +1,17 @@
+{
+  "name": "The_Frog_Prince_Tongue_Lash", "length": 0.95, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.25, "name": "HitStart"}, {"t": 0.4, "name": "HitEnd"}, {"t": 0.45, "name": "Release"}, {"t": 0.45, "name": "SFX_Slurp"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [15.0, 0.0, 0.0]}, "RightUpperArm": {"r": [26.6, 0.0, 33.9]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [26.6, 0.0, -33.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.167, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [25.0, 0.0, 0.0]}, "RightUpperArm": {"r": [18.4, 0.0, 43.5]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [18.4, 0.0, -43.5]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}}},
+    {"t": 0.237, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-25.0, 0.0, 0.0]}}},
+    {"t": 0.27, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [20.0, 0.0, 0.0]}, "RightUpperArm": {"r": [50.2, 0.0, 41.9]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [50.2, 0.0, -41.9]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.417, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-24.0, 0.0, 0.0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [20.0, 0.0, 0.0]}, "RightUpperArm": {"r": [50.2, 0.0, 41.9]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [50.2, 0.0, -41.9]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.567, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [12.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [10.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-51.3, 0.0, 43.1]}, "RightLowerArm": {"r": [100.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-51.3, 0.0, -43.1]}, "LeftLowerArm": {"r": [100.0, 0.0, 0.0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [15.0, 0.0, 0.0]}, "RightUpperArm": {"r": [26.6, 0.0, 33.9]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [26.6, 0.0, -33.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: pulls the head back, then thrusts the head and chest forward as the tongue shoots out; on a hit, yanks back hard with the elbows driving behind. Tell: 0.2 s head-back; the tongue has travel time out to 20 studs. It's a grab-pull, so sidestep it. VFX: Silver-pink ink tongue with a sticky splat at the tip. SFX: Thwap; slurp on the pull."
+}

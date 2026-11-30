@@ -1,0 +1,13 @@
+{
+  "name": "The_Little_Match_Girl_Strike_A_Match", "length": 0.55, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.2, "name": "Release"}, {"t": 0.2, "name": "SFX_Strike"}, {"t": 0.2, "name": "VFX_MatchFlick"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-12.0, 0.0, 0.0]}, "Head": {"r": [-5.0, 0.0, 0.0]}, "RightUpperArm": {"r": [73.3, 45.7, -30.9]}, "RightLowerArm": {"r": [110.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [73.3, -45.7, 30.9]}, "LeftLowerArm": {"r": [110.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.117, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-8.0, 10.0, 0.0]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [-5.0, 0.0, 0.0]}, "RightUpperArm": {"r": [92.0, 37.7, -23.0]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.0, -29.8, 6.9]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}}},
+    {"t": 0.167, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-14.0, -10.0, 0.0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [0.0, 5.0, 0.0]}, "RightUpperArm": {"r": [92.9, 0.0, 11.3]}, "RightLowerArm": {"r": [10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [67.1, -29.8, 7.4]}, "LeftLowerArm": {"r": [70.0, 0.0, 0.0]}, "RightHand": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-12.0, 0.0, 0.0]}, "Head": {"r": [-5.0, 0.0, 0.0]}, "RightUpperArm": {"r": [73.3, 45.7, -30.9]}, "RightLowerArm": {"r": [110.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [73.3, -45.7, 30.9]}, "LeftLowerArm": {"r": [110.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body light poke: the match hand strikes across the matchbox held in the other hand and flicks forward in one motion. Tell: 0.15 s strike: a light. The flame flies straight and fast. VFX: A flicked match-flame with a silver-blue core; ignites on hit (embers, no burns shown). SFX: Scratch-flick."
+}

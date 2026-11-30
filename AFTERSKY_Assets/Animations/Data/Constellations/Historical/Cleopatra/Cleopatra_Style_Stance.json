@@ -1,0 +1,35 @@
+{
+  "name": "Cleopatra_Style_Stance", "length": 3.6, "loop": true, "priority": "Action2", "mask": "upper", 
+  "weapon": "dagger", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.4, -6.1, -2.1]}, "RightUpperArm": {"r": [-68.2, 37.2, 56.0]}, "RightLowerArm": {"r": [83.1, 0.0, 0.0]},
+      "RightHand": {"r": [-163.5, 59.4, 165.4]}, "LeftUpperArm": {"r": [33.5, -31.6, -4.0]}, "LeftLowerArm": {"r": [96.2, 0.0, 0.0]}, "LeftHand": {"r": [-32.0, 0.0, 0.0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 8.0, 5.0]}}},
+    {"t": 0.975, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.2, -6.1, 0.4]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-68.3, 37.3, 56.0]}, "RightLowerArm": {"r": [83.1, 0.0, 0.0]}, "RightHand": {"r": [-162.6, 60.1, 164.5]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]},
+      "LeftLowerArm": {"r": [95.7, 0.0, 0.0]}, "LeftHand": {"r": [-40.0, 0.0, 0.0]}}},
+    {"t": 1.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 8.0, 3.0]}}},
+    {"t": 1.875, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.4, -6.1, -2.1]}}},
+    {"t": 1.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-68.2, 37.2, 56.0]}, "RightLowerArm": {"r": [83.1, 0.0, 0.0]}, "RightHand": {"r": [-163.5, 59.4, 165.4]}, "LeftUpperArm": {"r": [29.5, -31.7, -4.2]},
+      "LeftLowerArm": {"r": [95.0, 0.0, 0.0]}, "LeftHand": {"r": [-48.0, 0.0, 0.0]}}},
+    {"t": 2.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 8.0, 1.0]}}},
+    {"t": 2.775, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.7, -6.0, -4.5]}}},
+    {"t": 2.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-68.2, 37.2, 56.0]}, "RightLowerArm": {"r": [83.1, 0.0, 0.0]}, "RightHand": {"r": [-164.4, 58.8, 166.3]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]},
+      "LeftLowerArm": {"r": [95.7, 0.0, 0.0]}, "LeftHand": {"r": [-40.0, 0.0, 0.0]}}},
+    {"t": 3.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.4, -6.1, -2.1]}, "RightUpperArm": {"r": [-68.2, 37.2, 56.0]}, "RightLowerArm": {"r": [83.1, 0.0, 0.0]},
+      "RightHand": {"r": [-163.5, 59.4, 165.4]}, "LeftUpperArm": {"r": [33.5, -31.6, -4.0]}, "LeftLowerArm": {"r": [96.2, 0.0, 0.0]}, "LeftHand": {"r": [-32.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper overlay: chin up, left palm raised as if granting an audience, dagger low and hidden; a slow sway of the shoulders and a slight tilt of the head. VFX: Gold glints on the jewellery. SFX: Soft jewellery chime."
+}

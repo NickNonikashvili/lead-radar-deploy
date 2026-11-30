@@ -1,0 +1,28 @@
+{
+  "name": "Galileo_Moons_Launch", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.18, "name": "Release"}, {"t": 0.18, "name": "SFX_Tink"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [5.0, 6.0, 0.0]}, "Head": {"r": [0.2, -4.5, -0.1]}, "RightUpperArm": {"r": [52.6, 29.1, -24.0]}, "RightLowerArm": {"r": [59.1, 0.0, 0.0]},
+      "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [54.4, -26.0, 37.0]}, "LeftLowerArm": {"r": [51.8, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [4.0, 12.0, 0.0]}}},
+    {"t": 0.11, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [1.0, -9.0, 0.0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [95.7, 16.6, -9.1]}, "RightLowerArm": {"r": [156.0, 0.0, 0.0]}, "RightHand": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [58.7, -31.1, 35.7]},
+      "LeftLowerArm": {"r": [51.8, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0.0, -8.0, 0.0]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.0, 6.0, -0.2]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [101.8, 28.5, -27.2]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-15.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [58.7, -31.1, 35.7]},
+      "LeftLowerArm": {"r": [51.8, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [5.0, 6.0, 0.0]}, "Head": {"r": [0.2, -4.5, -0.1]}, "RightUpperArm": {"r": [52.6, 29.1, -24.0]}, "RightLowerArm": {"r": [59.1, 0.0, 0.0]},
+      "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [54.4, -26.0, 37.0]}, "LeftLowerArm": {"r": [51.8, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body flick: the right hand cocks back to the shoulder and flicks forward with the index finger pointing; one orbiting moon launches at the target. Timing: windup 0-0.18s, active 0.18-0.20s, recovery 0.20-0.50s. Tell: Short 0.18 s flick (a light), but each launch removes a moon from his orbit: count them. VFX: One moon leaves orbit with an amber trail. SFX: Bright 'tink'."
+}

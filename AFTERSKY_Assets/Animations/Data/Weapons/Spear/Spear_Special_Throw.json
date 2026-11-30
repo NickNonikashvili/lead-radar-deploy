@@ -1,0 +1,97 @@
+{
+  "name": "Spear_Special_Throw", "length": 0.8, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.192, "name": "FeintWindowEnd"}, {"t": 0.38, "name": "SFX_Throw"}, {"t": 0.4, "name": "Release"}, {"t": 0.4, "name": "WeaponHide"}, {"t": 0.4, "name": "HitStart"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.75, "name": "WeaponShow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6, -38, 0], "p": [0, -0.42, 0]},
+      "RightUpperLeg": {"r": [47.9, 0, 17.6]},
+      "RightLowerLeg": {"r": [-96.9, 0, 0]},
+      "RightFoot": {"r": [37.6, 30.8, -7.5]},
+      "LeftUpperLeg": {"r": [47.5, 0, -15.3]},
+      "LeftLowerLeg": {"r": [-82.4, 0, 0]},
+      "LeftFoot": {"r": [38.7, 4.6, 7.6]},
+      "UpperTorso": {"r": [-4, -10, 0]},
+      "Head": {"r": [4.1, 36, 0]},
+      "RightUpperArm": {"r": [81, 35, -75.6]},
+      "RightLowerArm": {"r": [21.1, 0, 0]},
+      "RightHand": {"r": [93.6, -90.2, -10.9]},
+      "LeftUpperArm": {"r": [62.7, 5.1, 50.3]},
+      "LeftLowerArm": {"r": [1.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.285, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0, -45, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [49, 0, 22.7]},
+      "RightLowerLeg": {"r": [-97.4, 0, 0]},
+      "RightFoot": {"r": [31.9, 37.9, -3.3]},
+      "LeftUpperLeg": {"r": [35.9, 0, -10.3]},
+      "LeftLowerLeg": {"r": [-78.2, 0, 0]},
+      "LeftFoot": {"r": [40.1, 11.8, 8.5]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [6, -30, 0]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [121.5, -100.4, -51.5]},
+      "RightLowerArm": {"r": [59.3, 0, 0]},
+      "RightHand": {"r": [95.3, -27.4, 50.1]},
+      "LeftUpperArm": {"r": [90, 0, -10]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-2.5, 56.2, 0]}}},
+    {"t": 0.385, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-10, 20, 0], "p": [0, -0.5, 0]},
+      "RightUpperLeg": {"r": [13.8, 0, 3.8]},
+      "RightLowerLeg": {"r": [-95.5, 0, 0]},
+      "RightFoot": {"r": [71, -6.9, -2.9]},
+      "LeftUpperLeg": {"r": [53, 0, 17.2]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-42.3, 4.1, -9]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-12, 25, 0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [59.2, -100.1, -74.3]},
+      "RightLowerArm": {"r": [31.8, 0, 0]},
+      "RightHand": {"r": [59.1, -90.9, 50]},
+      "LeftUpperArm": {"r": [-20, 0, -30]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [9.1, -33.8, 0]}}},
+    {"t": 0.565, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-12, 24, 0], "p": [0, -0.5, 0]},
+      "RightUpperLeg": {"r": [13.8, 0, 2.6]},
+      "RightLowerLeg": {"r": [-94.9, 0, 0]},
+      "RightFoot": {"r": [72.2, -9.2, -1]},
+      "LeftUpperLeg": {"r": [55, 0, 21.1]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-42.5, 5.5, -10.4]}}},
+    {"t": 0.58, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14, 28, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [52.4, 1.2, 23.4]},
+      "RightLowerArm": {"r": [35, 0, 0]},
+      "RightHand": {"r": [69.2, -90.8, 50]},
+      "LeftUpperArm": {"r": [-20, 0, -30]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [10.7, -39, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6, -38, 0], "p": [0, -0.42, 0]},
+      "RightUpperLeg": {"r": [47.9, 0, 17.6]},
+      "RightLowerLeg": {"r": [-96.9, 0, 0]},
+      "RightFoot": {"r": [37.6, 30.8, -7.5]},
+      "LeftUpperLeg": {"r": [47.5, 0, -15.3]},
+      "LeftLowerLeg": {"r": [-82.4, 0, 0]},
+      "LeftFoot": {"r": [38.7, 4.6, 7.6]},
+      "UpperTorso": {"r": [-4, -10, 0]},
+      "Head": {"r": [4.1, 36, 0]},
+      "RightUpperArm": {"r": [81.3, 53.6, -75.3]},
+      "RightLowerArm": {"r": [60.4, 0, 0]},
+      "RightHand": {"r": [75.5, -90.2, 44.6]},
+      "LeftUpperArm": {"r": [63.4, 6.1, 50.2]},
+      "LeftLowerArm": {"r": [2, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Weapon special - javelin throw (Ranger thrown spears): spear raised over the shoulder, step and hurl. Projectile at Release; the spear returns/is re-equipped at WeaponShow."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Rasputin_Frozen_River_Burst", "length": 1.05, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.0, "name": "SFX_Geyser"}, {"t": 0.0, "name": "VFX_Geyser"}, {"t": 0.18, "name": "HitStart"}, {"t": 0.34, "name": "HitEnd"}, {"t": 0.66, "name": "Footstep"}, {"t": 0.66, "name": "SFX_Land"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-10.0, -6.0, 0.0], "p": [0.0, -1.6, 0.0]}, "UpperTorso": {"r": [-30.0, 0.0, 0.0]}, "Head": {"r": [40.1, 4.2, -1.5]}, "RightUpperArm": {"r": [35.7, 46.7, -22.1]},
+      "RightLowerArm": {"r": [36.0, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [28.6, -33.5, 22.5]}, "LeftLowerArm": {"r": [36.0, 0.0, 0.0]},
+      "LeftHand": {"r": [40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [95.0, 0.0, 10.0]}, "RightLowerLeg": {"r": [-140.0, 0.0, 0.0]}, "RightFoot": {"r": [40.0, 0.0, 0.0]},
+      "LeftUpperLeg": {"r": [95.0, 0.0, -10.0]}, "LeftLowerLeg": {"r": [-140.0, 0.0, 0.0]}, "LeftFoot": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [4.0, -6.0, 0.0], "p": [0.0, 0.9, 0.0]}, "UpperTorso": {"r": [8.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [10.0, 0.0, 4.0]}, "RightLowerLeg": {"r": [-15.0, 0.0, 0.0]},
+      "RightFoot": {"r": [40.0, 0.0, 0.0]}, "LeftUpperLeg": {"r": [-8.0, 0.0, -4.0]}, "LeftLowerLeg": {"r": [-25.0, 0.0, 0.0]}, "LeftFoot": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.255, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [7.0, 4.4, -0.9]}}},
+    {"t": 0.27, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [128.6, -18.7, -34.9]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [60.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [128.6, 18.7, 34.9]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [60.0, 0.0, 0.0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0.0, -6.0, 0.0], "p": [0.0, 1.4, 0.0]}, "UpperTorso": {"r": [8.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [30.0, 0.0, 4.0]}, "RightLowerLeg": {"r": [-45.0, 0.0, 0.0]},
+      "RightFoot": {"r": [20.0, 0.0, 0.0]}, "LeftUpperLeg": {"r": [20.0, 0.0, -4.0]}, "LeftLowerLeg": {"r": [-55.0, 0.0, 0.0]}, "LeftFoot": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.435, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [0.0, 4.5, -0.5]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [128.6, -18.7, -34.9]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [60.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [128.6, 18.7, 34.9]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [60.0, 0.0, 0.0]}}},
+    {"t": 0.66, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-12.0, -6.0, 0.0], "p": [0.0, -1.0, 0.0]}, "UpperTorso": {"r": [-26.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [45.9, 0.0, 27.9]}, "RightLowerLeg": {"r": [-124.1, 0.0, 0.0]},
+      "RightFoot": {"r": [93.3, 15.0, -24.9]}, "LeftUpperLeg": {"r": [86.0, 0.0, -30.1]}, "LeftLowerLeg": {"r": [-123.8, 0.0, 0.0]}, "LeftFoot": {"r": [52.1, -29.0, 7.8]}}},
+    {"t": 0.675, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [32.6, 4.3, -1.2]}}},
+    {"t": 0.69, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [6.1, 50.8, 9.0]}, "RightLowerArm": {"r": [64.4, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [6.1, -50.8, -9.0]},
+      "LeftLowerArm": {"r": [64.4, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -6.0, 0.0], "p": [0.0, -0.25, 0.0]}, "UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "Head": {"r": [19.5, 4.4, -0.8]}, "RightUpperArm": {"r": [77.7, 19.0, -29.9]},
+      "RightLowerArm": {"r": [63.7, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]}, "LeftLowerArm": {"r": [47.3, 0.0, 0.0]},
+      "LeftHand": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [18.2, 0.0, 11.3]}, "RightLowerLeg": {"r": [-55.5, 0.0, 0.0]}, "RightFoot": {"r": [41.5, 2.8, -11.4]},
+      "LeftUpperLeg": {"r": [38.9, 0.0, -11.6]}, "LeftLowerLeg": {"r": [-56.2, 0.0, 0.0]}, "LeftFoot": {"r": [21.8, -6.6, 9.1]}}}
+  ],
+  "notes": "Explodes up out of the ice/water under the target inside a freezing geyser: a rising two-fisted uppercut that launches, an airborne apex, then a heavy landing crouch and a slow straightening. Timing: windup 0-0.18s, active 0.18-0.34s, recovery 0.34-1.05s. Tell: Comes after 0.6 s of cracking/bubbling ice under the target (see Frozen_River_Dive); the burst itself is fast. VFX: VFX_Geyser: freezing water column with frost shards and amber light inside; ice crust left behind. SFX: Roaring geyser, a deep impact, ice tinkling down. Camera: Big shake for the launched target; 3-frame hit-stop."
+}

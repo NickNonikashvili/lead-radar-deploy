@@ -1,0 +1,42 @@
+{
+  "name": "Leonidas_Shield_Wall", "length": 1.05, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "sword_shield", "style": "Historical",
+  "markers": [{"t": 0.05, "name": "SFX_Scrape"}, {"t": 0.5, "name": "Release"}, {"t": 0.5, "name": "SFX_Slam"}, {"t": 0.5, "name": "VFX_WallRise"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -22.0, 0.0], "p": [0.0, -0.45, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "Head": {"r": [-3.4, 16.4, 1.8]}, "RightUpperArm": {"r": [83.2, 27.8, 127.0]},
+      "RightLowerArm": {"r": [140.1, 0.0, 0.0]}, "RightHand": {"r": [-54.6, 34.0, 37.9]}, "LeftUpperArm": {"r": [88.0, -45.3, 49.0]}, "LeftLowerArm": {"r": [32.6, 0.0, 0.0]},
+      "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [27.1, 0.0, 22.8]}, "RightLowerLeg": {"r": [-76.1, 0.0, 0.0]}, "RightFoot": {"r": [50.9, 10.2, -20.5]},
+      "LeftUpperLeg": {"r": [44.5, 0.0, -21.9]}, "LeftLowerLeg": {"r": [-74.6, 0.0, 0.0]}, "LeftFoot": {"r": [32.2, -15.2, 16.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [2.0, -22.0, 0.0], "p": [0.0, -0.4, 0.0]}, "UpperTorso": {"r": [6.0, 6.0, 0.0]}, "RightUpperLeg": {"r": [23.2, 0.0, 22.6]}, "RightLowerLeg": {"r": [-71.4, 0.0, 0.0]},
+      "RightFoot": {"r": [48.0, 9.4, -19.9]}, "LeftUpperLeg": {"r": [39.1, 0.0, -19.7]}, "LeftLowerLeg": {"r": [-68.8, 0.0, 0.0]}, "LeftFoot": {"r": [29.5, -12.8, 15.8]}}},
+    {"t": 0.325, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-1.8, 12.0, -0.9]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [124.0, 15.8, 130.3]}, "RightLowerArm": {"r": [142.9, 0.0, 0.0]}, "RightHand": {"r": [-48.3, 48.8, 38.5]}, "LeftUpperArm": {"r": [105.9, -77.9, -20.6]},
+      "LeftLowerArm": {"r": [74.2, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-8.0, -22.0, 0.0], "p": [0.0, -1.0, 0.0]}, "UpperTorso": {"r": [-18.0, 4.0, 0.0]}, "RightUpperLeg": {"r": [51.7, 0.0, 40.1]}, "RightLowerLeg": {"r": [-119.6, 0.0, 0.0]},
+      "RightFoot": {"r": [82.7, 26.6, -34.0]}, "LeftUpperLeg": {"r": [89.3, 0.0, -51.8]}, "LeftLowerLeg": {"r": [-119.6, 0.0, 0.0]}, "LeftFoot": {"r": [42.6, -51.3, 7.2]}}},
+    {"t": 0.525, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [13.2, 13.7, 0.5]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [103.2, 18.4, 124.1]}, "RightLowerArm": {"r": [160.6, 0.0, 0.0]}, "RightHand": {"r": [-26.3, 37.0, 16.5]}, "LeftUpperArm": {"r": [142.5, -109.5, 62.2]},
+      "LeftLowerArm": {"r": [84.1, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.72, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8.0, -22.0, 0.0], "p": [0.0, -0.95, 0.0]}, "UpperTorso": {"r": [-18.0, 4.0, 0.0]}, "RightUpperLeg": {"r": [50.3, 0.0, 37.0]}, "RightLowerLeg": {"r": [-116.1, 0.0, 0.0]},
+      "RightFoot": {"r": [79.5, 24.0, -31.9]}, "LeftUpperLeg": {"r": [85.3, 0.0, -48.2]}, "LeftLowerLeg": {"r": [-116.3, 0.0, 0.0]}, "LeftFoot": {"r": [44.3, -47.0, 10.3]}}},
+    {"t": 0.745, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [15.3, 13.7, 0.0]}}},
+    {"t": 0.77, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [103.2, 18.4, 124.1]}, "RightLowerArm": {"r": [160.6, 0.0, 0.0]}, "RightHand": {"r": [-26.3, 37.0, 16.5]}, "LeftUpperArm": {"r": [142.5, -109.5, 62.2]},
+      "LeftLowerArm": {"r": [84.1, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -22.0, 0.0], "p": [0.0, -0.45, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "Head": {"r": [-3.4, 16.4, 1.8]}, "RightUpperArm": {"r": [83.2, 27.8, 127.0]},
+      "RightLowerArm": {"r": [140.1, 0.0, 0.0]}, "RightHand": {"r": [-54.6, 34.0, 37.9]}, "LeftUpperArm": {"r": [88.0, -45.3, 49.0]}, "LeftLowerArm": {"r": [32.6, 0.0, 0.0]},
+      "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [27.1, 0.0, 22.8]}, "RightLowerLeg": {"r": [-76.1, 0.0, 0.0]}, "RightFoot": {"r": [50.9, 10.2, -20.5]},
+      "LeftUpperLeg": {"r": [44.5, 0.0, -21.9]}, "LeftLowerLeg": {"r": [-74.6, 0.0, 0.0]}, "LeftFoot": {"r": [32.2, -15.2, 16.0]}}}
+  ],
+  "notes": "Lifts the shield high, steps into it and drives its rim down into the ground in front of him with a deep crouch. At Release the shield becomes a large bronze physics wall facing the way he faced; he straightens behind it (the prop is hidden for 4 s). Timing: windup 0-0.50s, active 0.50-0.56s, recovery 0.56-1.05s. Tell: 0.5 s lift-and-slam with the shield raised above his head; the wall only faces one way, so the read is 'circle behind him' rather than 'dodge'. VFX: Shield flares bronze on the lift; dust-and-ash ring on the slam; the wall rises as a translucent bronze aspis 6 studs wide. SFX: Bronze scrape on the lift, a deep thud and ringing metal on the slam. Camera: Small shake at Release."
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Grapple_Swing", "length": 1.6, "loop": true, "priority": "Movement", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [10, 0, 0]},
+      "RightUpperLeg": {"r": [48, 0, 3]},
+      "RightLowerLeg": {"r": [-14, 0, 0]},
+      "RightFoot": {"r": [-15, 0, 0]},
+      "LeftUpperLeg": {"r": [36, 0, -3]},
+      "LeftLowerLeg": {"r": [-32, 0, 0]},
+      "LeftFoot": {"r": [-20, 0, 0]},
+      "UpperTorso": {"r": [4, 0, 0]},
+      "Head": {"r": [2.2, 0, 0]},
+      "RightUpperArm": {"r": [176, 0, -6]},
+      "RightLowerArm": {"r": [12, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [166, 0, 10]},
+      "LeftLowerArm": {"r": [32, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.765, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-12, 0, 0]},
+      "RightUpperLeg": {"r": [-16, 0, 3]},
+      "RightLowerLeg": {"r": [-55, 0, 0]},
+      "RightFoot": {"r": [-25, 0, 0]},
+      "LeftUpperLeg": {"r": [-6, 0, -3]},
+      "LeftLowerLeg": {"r": [-72, 0, 0]},
+      "LeftFoot": {"r": [-25, 0, 0]}}},
+    {"t": 0.78, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4, 0, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [176, 0, -6]},
+      "RightLowerArm": {"r": [12, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [166, 0, 10]},
+      "LeftLowerArm": {"r": [32, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.83, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [6.6, 0, 0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [10, 0, 0]},
+      "RightUpperLeg": {"r": [48, 0, 3]},
+      "RightLowerLeg": {"r": [-14, 0, 0]},
+      "RightFoot": {"r": [-15, 0, 0]},
+      "LeftUpperLeg": {"r": [36, 0, -3]},
+      "LeftLowerLeg": {"r": [-32, 0, 0]},
+      "LeftFoot": {"r": [-20, 0, 0]},
+      "UpperTorso": {"r": [4, 0, 0]},
+      "Head": {"r": [2.2, 0, 0]},
+      "RightUpperArm": {"r": [176, 0, -6]},
+      "RightLowerArm": {"r": [12, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [166, 0, 10]},
+      "LeftLowerArm": {"r": [32, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Real pendulum swing on the grapple line, both hands on the rope. Sync playback so 0.0 is the bottom of the forward swing; swing momentum carries into attacks."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Starcaller_Star_Map",
+  "length": 1.4,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "lantern",
+  "style": "Fable",
+  "markers": [{"t": 0.18, "name": "Release"}, {"t": 0.18, "name": "VFX_StarChart"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [-2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [2.7, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [11.0, 25.9, -6.2]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [8.0, 0.0, 0.0]}, "Head": {"r": [8.5, 24.1, -6.9]}, "RightUpperArm": {"r": [-2.3, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [151.8, 5.9, -15.6]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [8.0, 0.0, 0.0]}, "Head": {"r": [8.5, -24.1, 6.9]}, "RightUpperArm": {"r": [-2.3, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [151.8, 5.9, -15.6]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [8.0, 0.0, 0.0]}, "Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-2.3, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [151.8, 5.9, -15.6]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [-2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [2.7, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [11.0, 25.9, -6.2]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Star Map (Constellar skill): the star lantern is lifted high and the head turns slowly across the field: for 5 s every enemy's channeled constellation and cooldowns are visible. VFX: the lantern projects a faint silver-blue star chart across the screen; enemies get constellation glyphs SFX: music-box chime Camera: slight fisheye pulse"
+}

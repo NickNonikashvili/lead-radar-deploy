@@ -1,0 +1,42 @@
+{
+  "name": "Cleopatra_Asp", "length": 0.85, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "dagger", "style": "Historical",
+  "markers": [{"t": 0.34, "name": "Release"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [-40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [3.0, 8.0, -3.0], "p": [0.0, -0.24, 0.0]}, "UpperTorso": {"r": [5.0, 30.0, -5.0]}, "RightUpperLeg": {"r": [11.7, 0.0, 4.3]}, "RightLowerLeg": {"r": [-60.6, 0.0, 0.0]},
+      "RightFoot": {"r": [46.0, 0.9, -1.6]}, "LeftUpperLeg": {"r": [33.3, 0.0, 5.5]}, "LeftLowerLeg": {"r": [-50.3, 0.0, 0.0]}, "LeftFoot": {"r": [14.2, 3.1, -1.9]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-6.7, -28.9, 1.9]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [-107.6, -45.1, -71.5]},
+      "LeftLowerArm": {"r": [65.2, 0.0, 0.0]}, "LeftHand": {"r": [27.0, 19.3, -9.8]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-5.0, -24.0, -3.0], "p": [0.0, -0.44, 0.0]}, "UpperTorso": {"r": [-12.0, -24.0, 0.0]}, "RightUpperLeg": {"r": [42.3, 0.0, 6.3]}, "RightLowerLeg": {"r": [-84.4, 0.0, 0.0]},
+      "RightFoot": {"r": [46.8, 4.0, -4.0]}, "LeftUpperLeg": {"r": [44.4, 0.0, -3.4]}, "LeftLowerLeg": {"r": [-82.2, 0.0, 0.0]}, "LeftFoot": {"r": [42.4, -2.0, 3.6]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [12.3, 35.5, -4.0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [-112.9, -184.7, -195.0]},
+      "LeftLowerArm": {"r": [121.4, 0.0, 0.0]}, "LeftHand": {"r": [31.0, 149.3, -51.0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8.0, -28.0, -3.0], "p": [0.0, -0.49, 0.0]}, "UpperTorso": {"r": [-18.0, -32.0, 0.0]}, "RightUpperLeg": {"r": [48.1, 0.0, 3.8]}, "RightLowerLeg": {"r": [-87.5, 0.0, 0.0]},
+      "RightFoot": {"r": [46.5, 2.6, -3.6]}, "LeftUpperLeg": {"r": [48.3, 0.0, -6.6]}, "LeftLowerLeg": {"r": [-88.8, 0.0, 0.0]}, "LeftFoot": {"r": [47.7, -4.2, 4.2]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [25.3, 42.6, -14.2]}}},
+    {"t": 0.52, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [9.9, -182.3, -165.1]},
+      "LeftLowerArm": {"r": [13.5, 0.0, 0.0]}, "LeftHand": {"r": [70.0, 149.9, -57.4]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [-148.6, -148.4, -184.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [140.0, 180.0, -180.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}}
+  ],
+  "notes": "Flicks a live asp underhand from the left hand in a low arc at the target; it clings and poisons, and jumps to a new host if this one dies. Timing: windup 0-0.34s, active 0.34-0.44s, recovery 0.44-0.85s. Tell: Short 0.28 s underhand flick (it is a light), but the asp is slow in the air and visible on the target afterwards. Fire burns it off. VFX: Bronze-green asp with an amber eye-glint; poison drips as ink droplets (no blood). SFX: Hiss on release; hiss and a soft bite on contact."
+}

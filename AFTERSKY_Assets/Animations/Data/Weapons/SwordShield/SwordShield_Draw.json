@@ -1,0 +1,37 @@
+{
+  "name": "SwordShield_Draw", "length": 0.5, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "sword_shield", "style": "Historical",
+  "markers": [{"t": 0.16, "name": "WeaponShow"}, {"t": 0.16, "name": "SFX_Draw"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -10, 0]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [85.7, 48.4, -75.4]},
+      "RightLowerArm": {"r": [28, 0, 0]},
+      "RightHand": {"r": [-95.2, 70.8, -23.5]},
+      "LeftUpperArm": {"r": [20.9, 1.2, 22.5]},
+      "LeftLowerArm": {"r": [104.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 7.5, 0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -10, 0]},
+      "Head": {"r": [2.5, 7.5, 0]},
+      "RightUpperArm": {"r": [32, 5.8, 4.5]},
+      "RightLowerArm": {"r": [101.9, 0, 0]},
+      "RightHand": {"r": [-95.1, 2.2, -2.6]},
+      "LeftUpperArm": {"r": [20.9, 1.2, 22.5]},
+      "LeftLowerArm": {"r": [104.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Draw the sword while bringing the shield up."
+}

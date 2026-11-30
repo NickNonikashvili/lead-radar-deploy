@@ -1,0 +1,263 @@
+{
+ "name": "Lord_Below_Style_Stance",
+ "length": 4.2,
+ "loop": true,
+ "priority": "Action2",
+ "mask": "upper",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      23.8,
+      -8.1,
+      -37.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      22.2,
+      7.4,
+      36.5
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.4,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      1.5,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      -2.0,
+      -7.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      23.8,
+      -8.1,
+      -37.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      22.2,
+      7.4,
+      36.5
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 2.8,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      0.5,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      6.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      23.8,
+      -8.1,
+      -37.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      22.2,
+      7.4,
+      36.5
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 4.2,
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      23.8,
+      -8.1,
+      -37.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      22.2,
+      7.4,
+      36.5
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Upper-body overlay: hands clasped at the belt, almost no breath; only the head turns, slowly, to look. TIMING: 4.2 s loop at Action2; fade out under Action-priority powers. Helm of Darkness (passive) is a pure visibility effect and has no animation. VFX: Violet-black haze pooling at his feet; gem glints in it."
+}

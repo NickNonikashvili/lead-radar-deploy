@@ -1,0 +1,59 @@
+{
+  "name": "Glide", "length": 1.2, "loop": true, "priority": "Movement", "mask": "full",
+  "weapon": "none", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-68, 0, 0]},
+      "RightUpperLeg": {"r": [-6, 0, 4]},
+      "RightLowerLeg": {"r": [-12, 0, 0]},
+      "RightFoot": {"r": [-40, 0, 0]},
+      "LeftUpperLeg": {"r": [-10, 0, -4]},
+      "LeftLowerLeg": {"r": [-22, 0, 0]},
+      "LeftFoot": {"r": [-40, 0, 0]},
+      "UpperTorso": {"r": [14, 0, 0]},
+      "Head": {"r": [48, 0, 0]},
+      "RightUpperArm": {"r": [-6, -8, 88]},
+      "RightLowerArm": {"r": [6, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-6, 8, -88]},
+      "LeftLowerArm": {"r": [6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.565, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-65, 0, 6]},
+      "RightUpperLeg": {"r": [-6, 0, 4]},
+      "RightLowerLeg": {"r": [-12, 0, 0]},
+      "RightFoot": {"r": [-40, 0, 0]},
+      "LeftUpperLeg": {"r": [-10, 0, -4]},
+      "LeftLowerLeg": {"r": [-22, 0, 0]},
+      "LeftFoot": {"r": [-40, 0, 0]}}},
+    {"t": 0.58, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [14, 0, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-6, -8, 96]},
+      "RightLowerArm": {"r": [6, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-6, 8, -84]},
+      "LeftLowerArm": {"r": [6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [48, 0, 0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-68, 0, 0]},
+      "RightUpperLeg": {"r": [-6, 0, 4]},
+      "RightLowerLeg": {"r": [-12, 0, 0]},
+      "RightFoot": {"r": [-40, 0, 0]},
+      "LeftUpperLeg": {"r": [-10, 0, -4]},
+      "LeftLowerLeg": {"r": [-22, 0, 0]},
+      "LeftFoot": {"r": [-40, 0, 0]},
+      "UpperTorso": {"r": [14, 0, 0]},
+      "Head": {"r": [48, 0, 0]},
+      "RightUpperArm": {"r": [-6, -8, 88]},
+      "RightLowerArm": {"r": [6, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-6, 8, -88]},
+      "LeftLowerArm": {"r": [6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Glide (Wax-Feather Cloak / Icarus / Moth-Wing Cape). Body flat, arms spread as wings, legs trail; slow banking wobble. Wind pushes gliders: add LowerTorso Z bank from code if needed."
+}

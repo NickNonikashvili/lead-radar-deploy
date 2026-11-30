@@ -1,0 +1,37 @@
+{
+  "name": "Greatsword_Sheathe", "length": 0.7, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "greatsword", "style": "Historical",
+  "markers": [{"t": 0.48, "name": "WeaponHide"}, {"t": 0.48, "name": "SFX_Sheathe"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]},
+      "Head": {"r": [2.5, 22.5, 0]},
+      "RightUpperArm": {"r": [491.7, 51.8, -75.1]},
+      "RightLowerArm": {"r": [45.7, 0, 0]},
+      "RightHand": {"r": [-76.4, -67.8, -50.1]},
+      "LeftUpperArm": {"r": [36.1, -20.3, 55.4]},
+      "LeftLowerArm": {"r": [33.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [489.6, 11.8, 52.3]},
+      "RightLowerArm": {"r": [85.1, 0, 0]},
+      "RightHand": {"r": [3, -38, 10.1]},
+      "LeftUpperArm": {"r": [0, 0, -4]},
+      "LeftLowerArm": {"r": [8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 22.5, 0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Swing up and seat the blade on the back."
+}

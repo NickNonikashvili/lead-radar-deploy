@@ -1,0 +1,326 @@
+{
+ "name": "Weigher_Of_Hearts_Style_Stance",
+ "length": 4.0,
+ "loop": true,
+ "priority": "Action2",
+ "mask": "upper",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      19.7,
+      -23.2,
+      30.4
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      19.7,
+      23.2,
+      -30.4
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      3.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      5.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      24.2,
+      -26.2,
+      34.3
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      87.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      16.0,
+      19.9,
+      -27.2
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      65.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 2.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      19.7,
+      -23.2,
+      30.4
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      19.7,
+      23.2,
+      -30.4
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      -3.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      -5.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      16.0,
+      -19.9,
+      27.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      65.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      24.2,
+      26.2,
+      -34.3
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      87.4,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 4.0,
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      19.7,
+      -23.2,
+      30.4
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      19.7,
+      23.2,
+      -30.4
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      77.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Upper-body overlay: the arms are a balance that slowly tips left, levels, tips right, levels; the head tilts toward the lower pan. TIMING: 4.0 s loop at Action2; fade out under Action-priority powers. VFX: Faint gold feather drifting above the right palm, a dark heart shape over the left."
+}

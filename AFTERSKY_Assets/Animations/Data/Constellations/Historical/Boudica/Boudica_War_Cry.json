@@ -1,0 +1,42 @@
+{
+  "name": "Boudica_War_Cry", "length": 1.2, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.05, "name": "SFX_Inhale"}, {"t": 0.38, "name": "Release"}, {"t": 0.38, "name": "SFX_WarCry"}, {"t": 0.38, "name": "VFX_RoarCone"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -14.0, 0.0], "p": [0.0, -0.38, 0.0]}, "UpperTorso": {"r": [-8.0, 2.0, 0.0]}, "Head": {"r": [7.0, 9.0, -0.1]}, "RightUpperArm": {"r": [0.4, 35.9, 6.7]},
+      "RightLowerArm": {"r": [78.6, 0.0, 0.0]}, "RightHand": {"r": [-60.1, -19.7, -30.0]}, "LeftUpperArm": {"r": [47.7, -30.9, 20.8]}, "LeftLowerArm": {"r": [55.2, 0.0, 0.0]},
+      "LeftHand": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.1, 0.0, 15.0]}, "RightLowerLeg": {"r": [-67.2, 0.0, 0.0]}, "RightFoot": {"r": [52.4, 3.9, -15.5]},
+      "LeftUpperLeg": {"r": [49.3, 0.0, -15.5]}, "LeftLowerLeg": {"r": [-69.1, 0.0, 0.0]}, "LeftFoot": {"r": [24.7, -11.0, 10.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [1.0, -14.0, 0.0], "p": [0.0, -0.33, 0.0]}, "UpperTorso": {"r": [12.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.9, 0.0, 15.8]}, "RightLowerLeg": {"r": [-62.0, 0.0, 0.0]},
+      "RightFoot": {"r": [49.6, 3.5, -15.2]}, "LeftUpperLeg": {"r": [40.3, 0.0, -13.1]}, "LeftLowerLeg": {"r": [-62.7, 0.0, 0.0]}, "LeftFoot": {"r": [22.3, -8.6, 10.2]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [2.5, 10.3, -2.0]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [-7.9, 9.5, 20.8]}, "RightLowerArm": {"r": [138.8, 0.0, 0.0]}, "RightHand": {"r": [-113.1, -5.6, -75.8]}, "LeftUpperArm": {"r": [-23.8, -16.4, -27.1]},
+      "LeftLowerArm": {"r": [121.8, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-8.0, -14.0, 0.0], "p": [0.0, -0.88, 0.0]}, "UpperTorso": {"r": [-16.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [34.7, 0.0, 26.3]}, "RightLowerLeg": {"r": [-111.1, 0.0, 0.0]},
+      "RightFoot": {"r": [86.6, 11.5, -25.7]}, "LeftUpperLeg": {"r": [80.8, 0.0, -29.2]}, "LeftLowerLeg": {"r": [-112.6, 0.0, 0.0]}, "LeftFoot": {"r": [41.8, -27.9, 7.3]}}},
+    {"t": 0.44, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [28.4, 10.0, -3.3]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-63.4, -4.6, 14.8]}, "RightLowerArm": {"r": [91.6, 0.0, 0.0]}, "RightHand": {"r": [-248.6, -6.0, -191.4]}, "LeftUpperArm": {"r": [-69.6, 21.6, -4.5]},
+      "LeftLowerArm": {"r": [91.0, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8.0, -14.0, 0.0], "p": [0.0, -0.91, 0.0]}, "UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [35.0, 0.0, 27.5]}, "RightLowerLeg": {"r": [-113.3, 0.0, 0.0]},
+      "RightFoot": {"r": [88.7, 12.1, -26.7]}, "LeftUpperLeg": {"r": [82.5, 0.0, -30.2]}, "LeftLowerLeg": {"r": [-114.7, 0.0, 0.0]}, "LeftFoot": {"r": [42.2, -29.2, 6.8]}}},
+    {"t": 0.87, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [24.8, 10.1, -2.9]}}},
+    {"t": 0.89, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-63.4, -4.6, 14.8]}, "RightLowerArm": {"r": [91.6, 0.0, 0.0]}, "RightHand": {"r": [-248.6, -6.0, -191.4]}, "LeftUpperArm": {"r": [-69.6, 21.6, -4.5]},
+      "LeftLowerArm": {"r": [91.0, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -14.0, 0.0], "p": [0.0, -0.38, 0.0]}, "UpperTorso": {"r": [-8.0, 2.0, 0.0]}, "Head": {"r": [7.0, 9.0, -0.1]}, "RightUpperArm": {"r": [0.4, 35.9, 6.7]},
+      "RightLowerArm": {"r": [78.6, 0.0, 0.0]}, "RightHand": {"r": [-240.1, -160.3, -210.0]}, "LeftUpperArm": {"r": [47.7, -30.9, 20.8]}, "LeftLowerArm": {"r": [55.2, 0.0, 0.0]},
+      "LeftHand": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.1, 0.0, 15.0]}, "RightLowerLeg": {"r": [-67.2, 0.0, 0.0]}, "RightFoot": {"r": [52.4, 3.9, -15.5]},
+      "LeftUpperLeg": {"r": [49.3, 0.0, -15.5]}, "LeftLowerLeg": {"r": [-69.1, 0.0, 0.0]}, "LeftFoot": {"r": [24.7, -11.0, 10.0]}}}
+  ],
+  "notes": "Draws a huge breath leaning back with the chest lifted, then throws her weight forward and roars, arms flung back, head driving at the enemies in front. Enemies inside the front cone have their next action delayed by 0.3 s. Timing: windup 0-0.38s, active 0.38-0.85s, recovery 0.85-1.20s. Tell: 0.38 s lean-back inhale with the spear lifted, then a visible cone of ash and amber in front of her. Stepping out of the front cone (or acting before Release) avoids it. VFX: VFX_RoarCone: amber shock cone 60 degrees wide from Release to 0.85 s; ash blown off the ground. SFX: Deep inhale, then a long war cry. Camera: Shake on Release for players inside the cone."
+}

@@ -109,7 +109,7 @@ def aim(side, out=0.0, up=0.0, fwd=0.0, elbow=0, tw=0, hand=None):
     d = [x / l for x in v]
     c = math.asin(_clamp(d[0], -1, 1))
     a = math.atan2(-d[2], -d[1]) if abs(math.cos(c)) > 1e-6 else 0.0
-    m = _mm(_mm(_rx(a), _rz(c)), _ry(-tw * s * D2R))
+    m = _mm(_mm(_rx(a), _rz(c)), _ry(tw * s * D2R))
     r = _euler_xyz(m)
     out_d = {f"{n}UpperArm": _j(r), f"{n}LowerArm": _j([elbow, 0, 0])}
     if hand is not None:
@@ -167,6 +167,55 @@ def legs(y=0.0, rx=0.0, ry=0.0, rz=0.0, w=0.1, rf=0.0, lf=0.0, rl=0.0, ll=0.0, r
     return d
 
 
+def rA(fwd=0, out=0, elbow=0, tw=0, hand=None):
+    return arm("R", fwd, out, elbow, tw, hand)
+
+
+def lA(fwd=0, out=0, elbow=0, tw=0, hand=None):
+    return arm("L", fwd, out, elbow, tw, hand)
+
+
+def bA(fwd=0, out=0, elbow=0, tw=0, hand=None):
+    return P(arm("R", fwd, out, elbow, tw, hand), arm("L", fwd, out, elbow, tw, hand))
+
+
+def rD(out=0.0, up=0.0, fwd=0.0, elbow=0, tw=0, hand=None):
+    return aim("R", out, up, fwd, elbow, tw, hand)
+
+
+def lD(out=0.0, up=0.0, fwd=0.0, elbow=0, tw=0, hand=None):
+    return aim("L", out, up, fwd, elbow, tw, hand)
+
+
+def bD(out=0.0, up=0.0, fwd=0.0, elbow=0, tw=0, hand=None):
+    return P(aim("R", out, up, fwd, elbow, tw, hand), aim("L", out, up, fwd, elbow, tw, hand))
+
+
+# common gestures (calibrated against previews)
+def mouth(side):          # hand cupped at the mouth (shout, whistle, blow, drink)
+    return aim(side, -0.4, -0.2, 0.6, 75, 40, (-10, 0, 0))
+
+
+def brow(side):           # hand shading the eyes
+    return aim(side, -1.0, 0.4, 1.0, 45, 0, (-20, 0, 0))
+
+
+def hiphand(side):        # fist on the hip
+    return aim(side, 0.6, -0.8, -0.4, 90, 60, (0, 0, 0))
+
+
+def chest(side):          # palm on the chest / heart
+    return aim(side, -0.2, -0.6, 0.2, 90, 60, (0, 0, 0))
+
+
+def head_touch(side):     # hand beside the head (ear height: the top of the head is out of reach on R15)
+    return aim(side, 0.2, 0.8, 0.0, 90, 90, (0, 0, 0))
+
+
+def point(side, up=0.1, out=0.1, hand=(-10, 0, 0)):   # straight-arm point at the target
+    return aim(side, out, up, 1.0, 5, 0, hand)
+
+
 def air(y=0.6, rx=0.0, ry=0.0, rz=0.0, r=(40, 5, -70, 20), l=(30, 5, -60, 20)):
     """Airborne root + free legs (hip_fwd, hip_out, knee, foot)."""
     return legs(y=y, rx=rx, ry=ry, rz=rz, rfree=r, lfree=l)
@@ -222,6 +271,40 @@ def mirror(pose):
     return out
 
 
+# ----------------------------------------------------------------------------------------------- FK (checks)
+_PIV = {"LowerTorso": (None, [0, -0.8, 0]), "UpperTorso": ("LowerTorso", [0, -0.6, 0]), "Head": ("UpperTorso", [0, 1.0, 0]),
+        "RightUpperArm": ("UpperTorso", [1.5, 0.75, 0]), "RightLowerArm": ("RightUpperArm", [1.5, -0.15, 0]),
+        "RightHand": ("RightLowerArm", [1.5, -0.95, 0]), "LeftUpperArm": ("UpperTorso", [-1.5, 0.75, 0]),
+        "LeftLowerArm": ("LeftUpperArm", [-1.5, -0.15, 0]), "LeftHand": ("LeftLowerArm", [-1.5, -0.95, 0])}
+
+
+def fk(pose, joint, local):
+    """World position of a point given in the rest frame of `joint` (same maths as preview_anim.py)."""
+    chain = []
+    j = joint
+    while j:
+        chain.append(j)
+        j = _PIV[j][0]
+    R = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    tvec = [0.0, 0.0, 0.0]
+    for j in reversed(chain):
+        piv = _PIV[j][1]
+        v = pose.get(j, {})
+        r = v.get("r", [0, 0, 0])
+        pp = v.get("p", [0, 0, 0])
+        m = _mm(_mm(_rx(r[0] * D2R), _ry(r[1] * D2R)), _rz(r[2] * D2R))
+        # W = W * T(piv) * T(p) * m * T(-piv)
+        off = [piv[i] + pp[i] - _mv(m, piv)[i] for i in range(3)]
+        tvec = [tvec[i] + _mv(R, off)[i] for i in range(3)]
+        R = _mm(R, m)
+    return [round(x, 2) for x in (_mv(R, local)[i] + tvec[i] for i in range(3))]
+
+
+def hand_pos(pose, side="R"):
+    s = 1 if side == "R" else -1
+    return fk(pose, ("Right" if s > 0 else "Left") + "Hand", [1.5 * s, -1.25, 0])
+
+
 # ----------------------------------------------------------------------------------------------- shared poses
 def stand(y=-0.08, **kw):
     return legs(y=y, **kw)
@@ -233,6 +316,25 @@ BASE = P(BASE_UP, stand())
 
 
 # ----------------------------------------------------------------------------------------------- animation
+def _ease_args(args):
+    ease, d = "Cubic", "InOut"
+    for a in args:
+        if a in DIRS:
+            d = a
+        elif a in EASES:
+            ease = a
+    return ease, d
+
+
+def seq(A, *items):
+    """items: (t, pose, *ease_words) where ease words are an EasingStyle and/or an EasingDirection."""
+    for it in items:
+        t, pose, rest = it[0], it[1], it[2:]
+        e, d = _ease_args(rest)
+        A.k(t, pose, e, d)
+    return A
+
+
 class Anim:
     def __init__(self, name, length, mask="full", weapon="none", priority="Action", loop=False, phases=None,
                  desc="", tell="", vfx="", sfx="", cam="", extra="", lead=LEAD, kind="Ability"):
@@ -266,6 +368,17 @@ class Anim:
                 if j not in allowed:
                     continue
                 tracks.setdefault(j, []).append([t, v, e, d])
+        # hands keyed only mid-animation would otherwise hold that value before/after (preview and Roblox alike):
+        # pin them to rest on the first and last key so start/end poses match the shared bases.
+        t0, t1, e0 = keys[0][0], keys[-1][0], keys[0][2:]
+        for j in ("RightHand", "LeftHand"):
+            tr = tracks.get(j)
+            if not tr:
+                continue
+            if tr[0][0] > t0 + 1e-6:
+                tr.insert(0, [t0, {"r": [0.0, 0.0, 0.0]}, e0[0], e0[1]])
+            if tr[-1][0] < t1 - 1e-6:
+                tr.append([t1, {"r": [0.0, 0.0, 0.0]}, "Cubic", "InOut"])
         # overlapping action: torso leads the limbs by ~2 frames on interior keys
         if self.lead and "UpperTorso" in tracks:
             tr = tracks["UpperTorso"]
@@ -369,16 +482,18 @@ def _dump(d):
 
 # ----------------------------------------------------------------------------------------------- registry
 class Constellation:
-    def __init__(self, name, epithet, style, style_anim, passive, abilities, counterplay, weapon_note="",
-                 model_notes="", counter_notes=""):
+    def __init__(self, name, epithet, style, style_anim, abilities, counterplay, weapon_note="",
+                 model_notes="", counter_notes="", weapon="none"):
+        self.weapon = weapon                # default preview prop for this constellation's anims
         self.name = name                    # display name, e.g. "The Big Bad Wolf"
         self.folder = name.replace(" ", "_").replace("'", "")
         self.epithet, self.style, self.style_anim = epithet, style, style_anim
-        self.passive, self.abilities, self.counterplay = passive, abilities, counterplay
+        self.abilities, self.counterplay = abilities, counterplay
         self.weapon_note, self.model_notes, self.counter_notes = weapon_note, model_notes, counter_notes
         self.anims = []                     # list of (source, Anim) where source = "Style", "Passive", "Ability 1"...
 
     def new(self, source, suffix, length, **kw):
+        kw.setdefault("weapon", self.weapon)
         a = Anim(f"{self.folder}_{suffix}", length, **kw)
         self.anims.append((source, a))
         return a

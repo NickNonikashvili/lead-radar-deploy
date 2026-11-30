@@ -1,0 +1,11 @@
+{
+  "name": "The_Tortoise_Style_Stance", "length": 3.2, "loop": true, "priority": "Action2", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "Head": {"r": [10.0, 0.0, 0.0]}, "RightUpperArm": {"r": [59.5, 38.4, 19.0]}, "RightLowerArm": {"r": [95.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [59.5, -38.4, -19.0]}, "LeftLowerArm": {"r": [95.0, 0.0, 0.0]}}},
+    {"t": 1.567, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-10.0, 0.0, 2.0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [7.0, 0.0, -2.0]}, "RightUpperArm": {"r": [65.1, 38.3, 19.5]}, "RightLowerArm": {"r": [88.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [65.1, -38.3, -19.5]}, "LeftLowerArm": {"r": [88.0, 0.0, 0.0]}}},
+    {"t": 3.2, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "Head": {"r": [10.0, 0.0, 0.0]}, "RightUpperArm": {"r": [59.5, 38.4, 19.0]}, "RightLowerArm": {"r": [95.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [59.5, -38.4, -19.0]}, "LeftLowerArm": {"r": [95.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Hunched shell-guard idle overlay: shoulders up around a drawn-in head, forearms across the chest, slow heavy breathing (one breath per loop). VFX: Faint silver-blue hex pattern glints across the back on the inhale. SFX: Slow, deep breath."
+}

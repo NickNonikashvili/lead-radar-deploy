@@ -1,0 +1,47 @@
+{
+  "name": "Hannibal_Fire_And_Vinegar", "length": 1.35, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.1, "name": "VFX_FireShaft"}, {"t": 0.58, "name": "HitStart"}, {"t": 0.64, "name": "SFX_Crack"}, {"t": 0.64, "name": "VFX_Shatter"}, {"t": 0.7, "name": "HitEnd"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.42, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [2.5, 7.5, 0.3]}, "RightUpperArm": {"r": [15.7, 43.4, -17.0]},
+      "RightLowerArm": {"r": [65.1, 0.0, 0.0]}, "RightHand": {"r": [-51.3, 25.9, 28.5]}, "LeftUpperArm": {"r": [73.0, -24.3, 55.5]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [78.6, 42.8, -73.5]}, "RightUpperLeg": {"r": [11.0, 0.0, 20.7]}, "RightLowerLeg": {"r": [-65.9, 0.0, 0.0]}, "RightFoot": {"r": [55.6, 3.8, -20.3]},
+      "LeftUpperLeg": {"r": [45.8, 0.0, -18.5]}, "LeftLowerLeg": {"r": [-71.2, 0.0, 0.0]}, "LeftFoot": {"r": [26.9, -13.2, 13.1]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [4.0, -10.0, 0.0], "p": [0.0, -0.37, 0.0]}, "UpperTorso": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [4.5, 0.0, 20.4]}, "RightLowerLeg": {"r": [-60.1, 0.0, 0.0]},
+      "RightFoot": {"r": [52.2, 2.9, -19.5]}, "LeftUpperLeg": {"r": [38.1, 0.0, -16.6]}, "LeftLowerLeg": {"r": [-65.3, 0.0, 0.0]}, "LeftFoot": {"r": [24.5, -11.0, 13.2]}}},
+    {"t": 0.52, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-18.6, 7.3, 1.6]}}},
+    {"t": 0.54, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [82.1, -4.1, -64.4]}, "RightLowerArm": {"r": [38.6, 0.0, 0.0]}, "RightHand": {"r": [-3.2, 46.8, 2.5]}, "LeftUpperArm": {"r": [86.9, 5.9, 49.6]},
+      "LeftLowerArm": {"r": [10.2, 0.0, 0.0]}, "LeftHand": {"r": [22.7, -43.5, -3.9]}}},
+    {"t": 0.56, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [4.0, -10.0, 0.0], "p": [0.0, -0.35, 0.0]}, "UpperTorso": {"r": [12.0, 0.0, 0.0]}, "Head": {"r": [-22.2, 7.3, 1.8]}, "RightUpperArm": {"r": [82.1, -4.1, -64.4]},
+      "RightLowerArm": {"r": [38.6, 0.0, 0.0]}, "RightHand": {"r": [-3.2, 46.8, 2.5]}, "LeftUpperArm": {"r": [86.9, 5.9, 49.6]}, "LeftLowerArm": {"r": [10.2, 0.0, 0.0]},
+      "LeftHand": {"r": [22.7, -43.5, -3.9]}, "RightUpperLeg": {"r": [3.7, 0.0, 20.0]}, "RightLowerLeg": {"r": [-57.7, 0.0, 0.0]}, "RightFoot": {"r": [50.5, 2.6, -19.2]},
+      "LeftUpperLeg": {"r": [36.9, 0.0, -16.2]}, "LeftLowerLeg": {"r": [-62.9, 0.0, 0.0]}, "LeftFoot": {"r": [23.3, -10.5, 13.1]}}},
+    {"t": 0.66, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6.0, -10.0, 0.0], "p": [0.0, -1.17, 0.0]}, "UpperTorso": {"r": [-28.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [29.6, 0.0, 49.6]}, "RightLowerLeg": {"r": [-123.5, 0.0, 0.0]},
+      "RightFoot": {"r": [107.6, 17.8, -48.2]}, "LeftUpperLeg": {"r": [99.2, 0.0, -50.3]}, "LeftLowerLeg": {"r": [-128.8, 0.0, 0.0]}, "LeftFoot": {"r": [33.7, -50.2, -4.9]}}},
+    {"t": 0.685, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [15.5, 7.5, 0.5]}}},
+    {"t": 0.71, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [89.1, -20.0, -62.0]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [43.1, -124.4, 37.7]}, "LeftUpperArm": {"r": [96.2, -0.4, 70.7]},
+      "LeftLowerArm": {"r": [60.4, 0.0, 0.0]}, "LeftHand": {"r": [-39.3, 121.1, 34.5]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.0, -10.0, 0.0], "p": [0.0, -1.12, 0.0]}, "UpperTorso": {"r": [-28.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [29.5, 0.0, 46.3]}, "RightLowerLeg": {"r": [-120.8, 0.0, 0.0]},
+      "RightFoot": {"r": [103.9, 16.8, -44.8]}, "LeftUpperLeg": {"r": [94.8, 0.0, -46.9]}, "LeftLowerLeg": {"r": [-125.9, 0.0, 0.0]}, "LeftFoot": {"r": [37.5, -46.9, 0.1]}}},
+    {"t": 0.925, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [17.5, 7.5, 0.3]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [89.1, -20.0, -62.0]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [43.1, -124.4, 37.7]}, "LeftUpperArm": {"r": [96.2, -0.4, 70.7]},
+      "LeftLowerArm": {"r": [60.4, 0.0, 0.0]}, "LeftHand": {"r": [-39.3, 121.1, 34.5]}}},
+    {"t": 1.35, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.42, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [2.5, 7.5, 0.3]}, "RightUpperArm": {"r": [15.7, 43.4, -17.0]},
+      "RightLowerArm": {"r": [65.1, 0.0, 0.0]}, "RightHand": {"r": [-51.3, 25.9, 28.5]}, "LeftUpperArm": {"r": [73.0, -24.3, 55.5]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]},
+      "LeftHand": {"r": [-101.4, 137.2, 106.5]}, "RightUpperLeg": {"r": [11.0, 0.0, 20.7]}, "RightLowerLeg": {"r": [-65.9, 0.0, 0.0]}, "RightFoot": {"r": [55.6, 3.8, -20.3]},
+      "LeftUpperLeg": {"r": [45.8, 0.0, -18.5]}, "LeftLowerLeg": {"r": [-71.2, 0.0, 0.0]}, "LeftFoot": {"r": [26.9, -13.2, 13.1]}}}
+  ],
+  "notes": "Raises the glaive two-handed high overhead (the shaft head glowing with fire), then brings the butt end down in a full-body smash on the rock or ice in front of him: it splits with a hiss of vinegar steam and collapses into physics rubble. Timing: windup 0-0.58s, active 0.58-0.70s, recovery 0.70-1.35s. Tell: Slow 0.55 s raise with a fire-lit glaive held high; the target cover glows amber along its cracks for that time. Don't stand behind (or on) that cover. VFX: Fire along the shaft from 0.1 s; cracks glow on the target; steam + ash burst and rubble at HitStart. SFX: Fire roar, then a huge stone crack and a vinegar hiss. Camera: Strong shake at HitStart; 3-frame hit-stop."
+}

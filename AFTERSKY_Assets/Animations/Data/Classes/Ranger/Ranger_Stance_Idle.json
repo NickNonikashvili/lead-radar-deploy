@@ -1,0 +1,16 @@
+{
+  "name": "Ranger_Stance_Idle",
+  "length": 2.8,
+  "loop": true,
+  "priority": "Idle",
+  "mask": "upper",
+  "weapon": "bow",
+  "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, -12.0, 0.0]}, "Head": {"r": [1.3, 8.4, -0.3]}, "RightUpperArm": {"r": [10.7, 12.6, 3.4]}, "RightLowerArm": {"r": [35.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [16.0, 9.5, -11.6]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [0.0, -11.0, 0.0]}, "Head": {"r": [0.0, 7.7, 0.0]}, "RightUpperArm": {"r": [11.4, 12.1, 4.5]}, "RightLowerArm": {"r": [45.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [13.9, 8.6, -10.9]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 2.8, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, -12.0, 0.0]}, "Head": {"r": [1.3, 8.4, -0.3]}, "RightUpperArm": {"r": [10.7, 12.6, 3.4]}, "RightLowerArm": {"r": [35.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [16.0, 9.5, -11.6]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}}
+  ],
+  "notes": "Class style idle (upper body): bladed slightly side-on, bow held low and angled in the left hand, the right hand loose by the hip near the quiver. Calm, slow breathing; the head scans a little. VFX: none SFX: bowstring creak, soft breathing Camera: none"
+}

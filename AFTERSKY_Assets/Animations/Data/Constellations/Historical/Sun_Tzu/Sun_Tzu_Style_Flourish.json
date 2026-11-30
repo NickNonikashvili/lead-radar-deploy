@@ -1,0 +1,42 @@
+{
+  "name": "Sun_Tzu_Style_Flourish", "length": 1.6, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.85, "name": "VFX_InkStroke"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [25.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -12.0, 0.0], "p": [0.0, -0.22, 0.0]}, "UpperTorso": {"r": [-22.0, 6.0, 0.0]}, "RightUpperLeg": {"r": [23.9, 0.0, 5.0]}, "RightLowerLeg": {"r": [-56.2, 0.0, 0.0]},
+      "RightFoot": {"r": [36.3, 1.7, -5.5]}, "LeftUpperLeg": {"r": [35.4, 0.0, -5.5]}, "LeftLowerLeg": {"r": [-57.5, 0.0, 0.0]}, "LeftFoot": {"r": [26.1, -2.9, 3.9]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-22.3, 1.4, 1.5]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-29.0, 20.8, 25.2]}, "RightLowerArm": {"r": [84.8, 0.0, 0.0]}, "RightHand": {"r": [-70.9, -32.7, -45.5]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]},
+      "LeftLowerArm": {"r": [18.3, 0.0, 0.0]}, "LeftHand": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.15, 0.0]}, "UpperTorso": {"r": [2.0, -6.0, 0.0]}, "RightUpperLeg": {"r": [15.6, 0.0, 5.6]}, "RightLowerLeg": {"r": [-46.5, 0.0, 0.0]},
+      "RightFoot": {"r": [30.9, 1.5, -5.4]}, "LeftUpperLeg": {"r": [25.9, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-46.1, 0.0, 0.0]}, "LeftFoot": {"r": [20.2, -1.8, 3.7]}}},
+    {"t": 0.88, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-1.5, 13.5, 0.2]}}},
+    {"t": 0.91, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [94.3, 18.4, -16.0]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-91.5, 5.2, -52.3]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]},
+      "LeftLowerArm": {"r": [18.3, 0.0, 0.0]}, "LeftHand": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.15, 0.0]}, "UpperTorso": {"r": [2.0, -6.0, 0.0]}, "RightUpperLeg": {"r": [15.6, 0.0, 5.6]}, "RightLowerLeg": {"r": [-46.5, 0.0, 0.0]},
+      "RightFoot": {"r": [30.9, 1.5, -5.4]}, "LeftUpperLeg": {"r": [25.9, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-46.1, 0.0, 0.0]}, "LeftFoot": {"r": [20.2, -1.8, 3.7]}}},
+    {"t": 1.23, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-1.5, 13.5, 0.2]}}},
+    {"t": 1.26, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [94.3, 18.4, -16.0]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-91.5, 5.2, -52.3]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]},
+      "LeftLowerArm": {"r": [18.3, 0.0, 0.0]}, "LeftHand": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [25.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}}
+  ],
+  "notes": "A short, formal bow with the blade lowered to his side, then he rises and lifts the jian to point exactly at the opponent's eyes, holds it, and lowers it again. VFX: Amber ink-stroke along the blade as it rises. SFX: Soft steel whisper."
+}

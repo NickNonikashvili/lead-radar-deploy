@@ -1,0 +1,78 @@
+{
+  "name": "Mantle", "length": 0.75, "loop": false, "priority": "Action2", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.22, "name": "SFX_Grip"}, {"t": 0.45, "name": "Footstep"}, {"t": 0.7, "name": "Footstep"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -1, 0]},
+      "RightUpperLeg": {"r": [10, 0, 2]},
+      "RightLowerLeg": {"r": [-18, 0, 0]},
+      "RightFoot": {"r": [-20, 0, 0]},
+      "LeftUpperLeg": {"r": [-4, 0, -2]},
+      "LeftLowerLeg": {"r": [-28, 0, 0]},
+      "LeftFoot": {"r": [-25, 0, 0]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [12, 0, 0]},
+      "RightUpperArm": {"r": [172, 0, 16]},
+      "RightLowerArm": {"r": [18, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [172, 0, -16]},
+      "LeftLowerArm": {"r": [18, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.185, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-25, 0, 0], "p": [0, -0.65, 0]},
+      "RightUpperLeg": {"r": [95, 0, 4]},
+      "RightLowerLeg": {"r": [-115, 0, 0]},
+      "RightFoot": {"r": [10, 0, 0]},
+      "LeftUpperLeg": {"r": [15, 0, -2]},
+      "LeftLowerLeg": {"r": [-60, 0, 0]},
+      "LeftFoot": {"r": [-20, 0, 0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-15, 0, 0]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [55, 0, 30]},
+      "RightLowerArm": {"r": [115, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [55, 0, -30]},
+      "LeftLowerArm": {"r": [115, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.25, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [16.5, 0, 0]}}},
+    {"t": 0.415, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-20, 0, 0], "p": [0, -0.55, 0]},
+      "RightUpperLeg": {"r": [77.6, 0, 2.6]},
+      "RightLowerLeg": {"r": [-83.2, 0, 0]},
+      "RightFoot": {"r": [25.7, 2.2, -1.4]},
+      "LeftUpperLeg": {"r": [12, 0, -7.4]},
+      "LeftLowerLeg": {"r": [-144.8, 0, 0]},
+      "LeftFoot": {"r": [122.9, -2.8, 6.9]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-12, 0, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-8, 0, 22]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-8, 0, -22]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [13.2, 0, 0]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.06, 0]},
+      "RightUpperLeg": {"r": [16.4, 0, 2.8]},
+      "RightLowerLeg": {"r": [-28.8, 0, 0]},
+      "RightFoot": {"r": [12.4, 0.8, -2.7]},
+      "LeftUpperLeg": {"r": [7.5, 0, -2.1]},
+      "LeftLowerLeg": {"r": [-28.6, 0, 0]},
+      "LeftFoot": {"r": [21.1, -0.3, 2.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Climb up from a ledge hang or a high ledge: pull, knee onto the edge, press and stand. Game code lifts the HumanoidRootPart 4-5 studs over 0.15-0.55 s."
+}

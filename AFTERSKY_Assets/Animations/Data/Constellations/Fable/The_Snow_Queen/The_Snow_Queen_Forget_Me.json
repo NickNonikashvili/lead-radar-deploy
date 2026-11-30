@@ -1,0 +1,15 @@
+{
+  "name": "The_Snow_Queen_Forget_Me", "length": 1.1, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.55, "name": "Release"}, {"t": 0.55, "name": "VFX_ForgetShard"}, {"t": 0.55, "name": "SFX_Whisper"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [4.0, 0.0, 0.0]}, "Head": {"r": [8.0, 0.0, -4.0]}, "RightUpperArm": {"r": [40.0, 0.0, 10.0]}, "RightLowerArm": {"r": [80.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.417, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [2.0, 0.0, 0.0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [5.0, 0.0, -4.0]}, "RightUpperArm": {"r": [95.7, 32.9, -39.5]}, "RightLowerArm": {"r": [75.0, 0.0, 0.0]}, "RightHand": {"r": [-10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.517, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-6.0, 0.0, 0.0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [95.7, 0.0, 11.3]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.767, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-4.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [4.0, 0.0, -4.0]}, "RightUpperArm": {"r": [90.0, 0.0, 18.4]}, "RightLowerArm": {"r": [35.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 1.1, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [4.0, 0.0, 0.0]}, "Head": {"r": [8.0, 0.0, -4.0]}, "RightUpperArm": {"r": [40.0, 0.0, 10.0]}, "RightLowerArm": {"r": [80.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [10.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: two fingers to her lips, then opens the hand toward the target and blows a kiss that becomes a slow mirror shard. Tell: 0.45 s blown-kiss wind-up; the shard is slow and glints. Bait it, then use your big ability. VFX: A single heart-shaped mirror shard drifting forward with a frost trail. SFX: Whispered 'forget'."
+}

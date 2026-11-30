@@ -1,0 +1,13 @@
+{
+  "name": "Momotaro_Pheasant", "length": 1.0, "loop": false, "priority": "Action", "mask": "upper", "weapon": "katana", "style": "Fable",
+  "markers": [{"t": 0.5, "name": "Release"}, {"t": 0.5, "name": "VFX_Pheasant"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [2.0, 0.0, 0.0]}, "Head": {"r": [3.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [120.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-70.5, -46.0, -53.3]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.367, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [10.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [120.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [100.2, -8.2, -34.9]}, "LeftLowerArm": {"r": [100.0, 0.0, 0.0]}}},
+    {"t": 0.467, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [5.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [25.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [120.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [153.4, 0.0, -10.1]}, "LeftLowerArm": {"r": [10.0, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [2.0, 0.0, 0.0]}, "Head": {"r": [3.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [120.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-70.5, -46.0, -53.3]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: raises the free forearm as a perch, then flings it up and forward to launch the bird. Tell: Raised perch arm = the Pheasant (dive-pecks over cover from above). Look up. VFX: A paper-cut pheasant with silver-blue tail streamers dives from above. SFX: Pheasant cry; dive whistle."
+}

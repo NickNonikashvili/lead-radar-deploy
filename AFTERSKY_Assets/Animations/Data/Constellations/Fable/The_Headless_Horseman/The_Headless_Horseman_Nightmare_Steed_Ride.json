@@ -1,0 +1,11 @@
+{
+  "name": "The_Headless_Horseman_Nightmare_Steed_Ride", "length": 0.8, "loop": true, "priority": "Action", "mask": "full", "weapon": "sword", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [75.0, 0.0, 30.0]}, "RightLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "RightFoot": {"r": [15.0, 0.0, 0.0]}, "LeftUpperLeg": {"r": [75.0, 0.0, -30.0]}, "LeftLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "LeftFoot": {"r": [15.0, 0.0, 0.0]}, "UpperTorso": {"r": [-8.0, 0.0, 0.0]}, "Head": {"r": [4.0, 0.0, 6.0]}, "RightUpperArm": {"r": [60.0, -20.0, 25.0]}, "RightLowerArm": {"r": [70.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [45.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.367, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [2.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, 0.25, 0.0]}, "RightUpperLeg": {"r": [75.0, 0.0, 30.0]}, "RightLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "RightFoot": {"r": [15.0, 0.0, 0.0]}, "LeftUpperLeg": {"r": [75.0, 0.0, -30.0]}, "LeftLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "LeftFoot": {"r": [15.0, 0.0, 0.0]}, "Head": {"r": [-1.0, 0.0, 6.0]}, "RightUpperArm": {"r": [60.0, -20.0, 25.0]}, "RightLowerArm": {"r": [70.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [45.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [75.0, 0.0, 30.0]}, "RightLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "RightFoot": {"r": [15.0, 0.0, 0.0]}, "LeftUpperLeg": {"r": [75.0, 0.0, -30.0]}, "LeftLowerLeg": {"r": [-95.0, 0.0, 0.0]}, "LeftFoot": {"r": [15.0, 0.0, 0.0]}, "UpperTorso": {"r": [-8.0, 0.0, 0.0]}, "Head": {"r": [4.0, 0.0, 6.0]}, "RightUpperArm": {"r": [60.0, -20.0, 25.0]}, "RightLowerArm": {"r": [70.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [45.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Saddle loop (gallop): legs astride, torso rocking to the stride, sabre held up and back, reins in the free hand. VFX: Ink-smoke hoofprints. SFX: Gallop loop."
+}

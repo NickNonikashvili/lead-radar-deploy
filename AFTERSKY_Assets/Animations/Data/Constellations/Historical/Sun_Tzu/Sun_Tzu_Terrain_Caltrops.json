@@ -1,0 +1,42 @@
+{
+  "name": "Sun_Tzu_Terrain_Caltrops", "length": 0.85, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.36, "name": "Release"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [25.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [3.0, 8.0, 0.0], "p": [0.0, -0.25, 0.0]}, "UpperTorso": {"r": [5.0, 30.0, -5.0]}, "RightUpperLeg": {"r": [8.2, 0.0, 2.3]}, "RightLowerLeg": {"r": [-56.8, 0.0, 0.0]},
+      "RightFoot": {"r": [45.6, 0.5, -2.7]}, "LeftUpperLeg": {"r": [34.9, 0.0, -1.0]}, "LeftLowerLeg": {"r": [-57.3, 0.0, 0.0]}, "LeftFoot": {"r": [19.4, -0.6, 0.4]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-7.1, -28.8, -0.6]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [25.0, 33.2, 0.6]}, "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [-3.9, -195.9, 48.1]},
+      "LeftLowerArm": {"r": [133.5, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 5.2, -9.9]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-5.0, -24.0, 0.0], "p": [0.0, -0.45, 0.0]}, "UpperTorso": {"r": [-12.0, -24.0, 0.0]}, "RightUpperLeg": {"r": [40.2, 0.0, 5.5]}, "RightLowerLeg": {"r": [-82.3, 0.0, 0.0]},
+      "RightFoot": {"r": [46.8, 3.1, -6.5]}, "LeftUpperLeg": {"r": [43.2, 0.0, -10.2]}, "LeftLowerLeg": {"r": [-85.9, 0.0, 0.0]}, "LeftFoot": {"r": [47.7, -6.4, 6.0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [13.6, 35.3, -7.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [25.0, 33.2, 0.6]}, "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [57.3, -349.9, 17.2]},
+      "LeftLowerArm": {"r": [100.0, 0.0, 0.0]}, "LeftHand": {"r": [54.1, 146.9, -43.5]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8.0, -28.0, 0.0], "p": [0.0, -0.5, 0.0]}, "UpperTorso": {"r": [-18.0, -32.0, 0.0]}, "RightUpperLeg": {"r": [46.2, 0.0, 3.3]}, "RightLowerLeg": {"r": [-85.6, 0.0, 0.0]},
+      "RightFoot": {"r": [46.4, 1.8, -6.3]}, "LeftUpperLeg": {"r": [46.8, 0.0, -13.6]}, "LeftLowerLeg": {"r": [-92.0, 0.0, 0.0]}, "LeftFoot": {"r": [53.1, -8.9, 6.8]}}},
+    {"t": 0.52, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [27.0, 42.0, -17.6]}}},
+    {"t": 0.54, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [25.0, 33.2, 0.6]}, "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [88.8, -344.8, 51.3]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [99.4, 148.5, -87.5]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -416.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [205.0, 180.0, -180.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}}
+  ],
+  "notes": "Brings the left hand out from behind his back and scatters a fan of caltrops with a flat sidearm sweep across the ground in front of him. Timing: windup 0-0.36s, active 0.36-0.46s, recovery 0.46-0.85s. Tell: 0.3 s sweep; the caltrops are visible bronze glints on the ground (walk around, or dash over; they slow and chip). VFX: Bronze glints scatter in a 6-stud fan at Release. SFX: Metallic patter."
+}

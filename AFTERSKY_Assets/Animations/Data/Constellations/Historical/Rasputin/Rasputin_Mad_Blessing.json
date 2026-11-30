@@ -1,0 +1,42 @@
+{
+  "name": "Rasputin_Mad_Blessing", "length": 1.25, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.6, "name": "Release"}, {"t": 0.6, "name": "SFX_Swell"}, {"t": 0.6, "name": "VFX_Blessing"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -6.0, 0.0], "p": [0.0, -0.25, 0.0]}, "UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "Head": {"r": [19.5, 4.4, -0.8]}, "RightUpperArm": {"r": [77.7, 19.0, -29.9]},
+      "RightLowerArm": {"r": [63.7, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]}, "LeftLowerArm": {"r": [47.3, 0.0, 0.0]},
+      "LeftHand": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [18.2, 0.0, 11.3]}, "RightLowerLeg": {"r": [-55.5, 0.0, 0.0]}, "RightFoot": {"r": [41.5, 2.8, -11.4]},
+      "LeftUpperLeg": {"r": [38.9, 0.0, -11.6]}, "LeftLowerLeg": {"r": [-56.2, 0.0, 0.0]}, "LeftFoot": {"r": [21.8, -6.6, 9.1]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-10.0, -6.0, 0.0], "p": [0.0, -0.45, 0.0]}, "UpperTorso": {"r": [-20.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [33.1, 0.0, 13.3]}, "RightLowerLeg": {"r": [-78.6, 0.0, 0.0]},
+      "RightFoot": {"r": [55.9, 5.1, -13.3]}, "LeftUpperLeg": {"r": [57.1, 0.0, -15.2]}, "LeftLowerLeg": {"r": [-79.2, 0.0, 0.0]}, "LeftFoot": {"r": [33.0, -11.2, 9.4]}}},
+    {"t": 0.475, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [12.5, 4.5, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [71.2, 21.1, -22.9]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [125.7, -27.1, -15.3]},
+      "LeftLowerArm": {"r": [69.8, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 0.62, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-10.0, -6.0, 0.0], "p": [0.0, -0.5, 0.0]}, "UpperTorso": {"r": [-22.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [34.8, 0.0, 14.2]}, "RightLowerLeg": {"r": [-83.5, 0.0, 0.0]},
+      "RightFoot": {"r": [59.4, 5.8, -13.9]}, "LeftUpperLeg": {"r": [59.6, 0.0, -16.1]}, "LeftLowerLeg": {"r": [-84.1, 0.0, 0.0]}, "LeftFoot": {"r": [35.5, -12.3, 9.5]}}},
+    {"t": 0.645, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [38.1, 4.1, -1.8]}}},
+    {"t": 0.67, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [71.2, 21.1, -22.9]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [125.7, -27.1, -15.3]},
+      "LeftLowerArm": {"r": [69.8, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-10.0, -6.0, 0.0], "p": [0.0, -0.45, 0.0]}, "UpperTorso": {"r": [-20.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [33.1, 0.0, 13.3]}, "RightLowerLeg": {"r": [-78.6, 0.0, 0.0]},
+      "RightFoot": {"r": [55.9, 5.1, -13.3]}, "LeftUpperLeg": {"r": [57.1, 0.0, -15.2]}, "LeftLowerLeg": {"r": [-79.2, 0.0, 0.0]}, "LeftFoot": {"r": [33.0, -11.2, 9.4]}}},
+    {"t": 0.875, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [12.5, 4.5, 0.0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [71.2, 21.1, -22.9]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [125.7, -27.1, -15.3]},
+      "LeftLowerArm": {"r": [69.8, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 1.25, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, -6.0, 0.0], "p": [0.0, -0.25, 0.0]}, "UpperTorso": {"r": [-14.0, 0.0, 0.0]}, "Head": {"r": [19.5, 4.4, -0.8]}, "RightUpperArm": {"r": [77.7, 19.0, -29.9]},
+      "RightLowerArm": {"r": [63.7, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]}, "LeftLowerArm": {"r": [47.3, 0.0, 0.0]},
+      "LeftHand": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [18.2, 0.0, 11.3]}, "RightLowerLeg": {"r": [-55.5, 0.0, 0.0]}, "RightFoot": {"r": [41.5, 2.8, -11.4]},
+      "LeftUpperLeg": {"r": [38.9, 0.0, -11.6]}, "LeftLowerLeg": {"r": [-56.2, 0.0, 0.0]}, "LeftFoot": {"r": [21.8, -6.6, 9.1]}}}
+  ],
+  "notes": "Leans in and lays his right hand on an ally's head while the left hand rises to the sky, mutters, and releases: a big heal, but the ally takes 10% more damage for 5 s. Timing: windup 0-0.60s, active 0.60-0.64s, recovery 0.64-1.25s. Tell: Ally-side: the blessed ally glows amber with a cracked-frost outline for 5 s; focus them while it lasts. VFX: VFX_Blessing: amber light pours from his palm; cracked-frost outline on the ally for 5 s. SFX: Muttered (unintelligible) words; a warm swell and a cold crack."
+}

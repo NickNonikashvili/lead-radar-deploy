@@ -1,0 +1,15 @@
+{
+  "name": "The_Firebird_Feather_Of_Light", "length": 0.8, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.32, "name": "Release"}, {"t": 0.32, "name": "VFX_FeatherOfLight"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [5.0, 0.0, 0.0]}, "Head": {"r": [8.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 40.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -40.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.147, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [5.0, 20.0, 0.0]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [5.0, -10.0, 0.0]}, "RightUpperArm": {"r": [112.2, 20.7, -49.1]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [180.0, 0.0, -84.3]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.217, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [8.0, 10.0, 0.0]}}},
+    {"t": 0.25, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [5.0, -5.0, 0.0]}, "RightUpperArm": {"r": [-161.6, 0.0, 32.3]}, "RightLowerArm": {"r": [110.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -40.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.287, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-10.0, -10.0, 0.0]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [5.0, 5.0, 0.0]}, "RightUpperArm": {"r": [95.7, 0.0, 5.7]}, "RightLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -40.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [5.0, 0.0, 0.0]}, "Head": {"r": [8.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 40.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -40.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [20.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: plucks a feather from the opposite wing and throws it forward like a dart. Tell: 0.25 s pluck; the feather blinds only those facing it, so turn away as it flies. VFX: A glowing gold feather with a silver-blue halo that lights the dark around it. SFX: Pluck; bright chime."
+}

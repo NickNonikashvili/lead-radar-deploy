@@ -1,0 +1,97 @@
+{
+  "name": "Katana_Air_Attack", "length": 0.504, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "katana", "style": "Historical",
+  "markers": [{"t": 0.155, "name": "SFX_Swing"}, {"t": 0.175, "name": "HitStart"}, {"t": 0.175, "name": "VFX_Trail"}, {"t": 0.285, "name": "HitEnd"}, {"t": 0.422, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-2, 8, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [45.5, 0, 1.2]},
+      "RightLowerLeg": {"r": [-59, 0, 0]},
+      "RightFoot": {"r": [15.4, -2.3, -0.6]},
+      "LeftUpperLeg": {"r": [24.6, 0, 0.3]},
+      "LeftLowerLeg": {"r": [-94.3, 0, 0]},
+      "LeftFoot": {"r": [46.6, -2.8, -1.3]},
+      "UpperTorso": {"r": [-4, -4, 0]},
+      "Head": {"r": [2.5, -3, 0]},
+      "RightUpperArm": {"r": [77.6, 2.4, -57.4]},
+      "RightLowerArm": {"r": [3.7, 0, 0]},
+      "RightHand": {"r": [-38.4, -39.7, 23.9]},
+      "LeftUpperArm": {"r": [33.8, -32.2, 56.3]},
+      "LeftLowerArm": {"r": [54.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.105, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [2, 8, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [59.1, 0, 3.2]},
+      "RightLowerLeg": {"r": [-114.8, 0, 0]},
+      "RightFoot": {"r": [43.7, -0.1, -1.9]},
+      "LeftUpperLeg": {"r": [27.6, 0, -3.1]},
+      "LeftLowerLeg": {"r": [-105.3, 0, 0]},
+      "LeftFoot": {"r": [50.8, -5.3, 0.2]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [6, -10, 0]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [142.1, -5.3, -75]},
+      "RightLowerArm": {"r": [52.8, 0, 0]},
+      "RightHand": {"r": [-52.8, 18.8, 41.2]},
+      "LeftUpperArm": {"r": [105.6, -4.4, 75]},
+      "LeftLowerArm": {"r": [49.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-3.3, 1.5, 0]}}},
+    {"t": 0.205, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-12, 12, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [89.7, 0, 12.7]},
+      "RightLowerLeg": {"r": [-100.2, 0, 0]},
+      "RightFoot": {"r": [12.4, 7.7, 1.2]},
+      "LeftUpperLeg": {"r": [45.5, 0, 0.3]},
+      "LeftLowerLeg": {"r": [-104.1, 0, 0]},
+      "LeftFoot": {"r": [45.5, -4.9, 0.2]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-20, 4, 0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [68.3, -0.9, -51.3]},
+      "RightLowerArm": {"r": [9.1, 0, 0]},
+      "RightHand": {"r": [-77, -49.2, -24.8]},
+      "LeftUpperArm": {"r": [43.5, -36.3, 63.1]},
+      "LeftLowerArm": {"r": [67.2, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.27, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [13.2, -12, 0]}}},
+    {"t": 0.305, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-16, 14, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [94.3, 0, 15.8]},
+      "RightLowerLeg": {"r": [-100.8, 0, 0]},
+      "RightFoot": {"r": [12.4, 10.2, 2.5]},
+      "LeftUpperLeg": {"r": [50.6, 0, 2]},
+      "LeftLowerLeg": {"r": [-103.1, 0, 0]},
+      "LeftFoot": {"r": [43.2, -4.5, 0.3]}}},
+    {"t": 0.32, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-26, 6, 0]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [28, -22.6, -53.6]},
+      "RightLowerArm": {"r": [0.1, 0, 0]},
+      "RightHand": {"r": [-95, -55.1, -49.8]},
+      "LeftUpperArm": {"r": [53.3, -30.4, 62.4]},
+      "LeftLowerArm": {"r": [65.8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.37, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [17.3, -15, 0]}}},
+    {"t": 0.504, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-16, 14, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [78.8, 0, 12.3]},
+      "RightLowerLeg": {"r": [-116.6, 0, 0]},
+      "RightFoot": {"r": [43.7, 6.1, -0.7]},
+      "LeftUpperLeg": {"r": [50.6, 0, 2]},
+      "LeftLowerLeg": {"r": [-103.1, 0, 0]},
+      "LeftFoot": {"r": [43.2, -4.5, 0.3]},
+      "UpperTorso": {"r": [-26, 6, 0]},
+      "Head": {"r": [17.3, -15, 0]},
+      "RightUpperArm": {"r": [28, -22.6, -53.6]},
+      "RightLowerArm": {"r": [0.1, 0, 0]},
+      "RightHand": {"r": [-95, -55.1, -49.8]},
+      "LeftUpperArm": {"r": [53.3, -30.4, 62.4]},
+      "LeftLowerArm": {"r": [65.8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Air attack: tucked legs, downward cut. Can be used once per jump."
+}

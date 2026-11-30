@@ -1,0 +1,326 @@
+{
+ "name": "World_Serpent_Style_Stance",
+ "length": 3.2,
+ "loop": true,
+ "priority": "Action2",
+ "mask": "upper",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      10.0,
+      5.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      45.5,
+      49.2,
+      42.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      36.7,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      -28.0,
+      -24.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      47.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      -9.0,
+      -4.5
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.8,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      -6.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      45.5,
+      49.2,
+      42.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      36.7,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      -28.0,
+      -24.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      47.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      0.0,
+      5.4
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.6,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      -10.0,
+      5.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      45.5,
+      49.2,
+      42.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      36.7,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      -28.0,
+      -24.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      47.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      9.0,
+      -4.5
+     ]
+    }
+   }
+  },
+  {
+   "t": 2.4,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      -6.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      45.5,
+      49.2,
+      42.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      36.7,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      -28.0,
+      -24.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      47.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      0.0,
+      5.4
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.2,
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      10.0,
+      5.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      45.5,
+      49.2,
+      42.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      36.7,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      -28.0,
+      -24.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      47.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      -9.0,
+      -4.5
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Upper-body overlay: the spine rolls in a slow figure-eight while the head stays locked on target and the jaw-arms hang open. TIMING: 3.2 s loop at Action2; fade out under Action-priority powers. VFX: Scale shimmer along the forearms."
+}

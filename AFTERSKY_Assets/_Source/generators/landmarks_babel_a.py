@@ -133,8 +133,9 @@ def _nave_vault(collapsed):
     roof = gable_roof(16, 26.0, 6.0, 50, "lmk_slate", overhang=0.6, T=0.5, course=0.8, ridge_cap="lmk_leadroof")
     xf(roof, rot=(0, 0, 90))
     p += roof
-    ribs = [rib(span, hv, "pointed", 0.8, STL, y=7.4, z0=0.0)]
-    inner = arch_pts(span, hv, "pointed", 16)
+    ribs = [tube([(px * 0.97, 7.4, pz - 0.3) for (px, pz) in vault_inner_z(span, "pointed")[2:]], 0.4, color=STL, segs=6, flat=0.8)]
+    inner = vault_inner_z(span, "pointed")
+    hv = max(z for _, z in inner)
     for sgn in (-1, 1):
         pts = []
         for i in range(17):
@@ -164,7 +165,7 @@ def _nave_vault(collapsed):
         bm_cut = jag_circle(1.6, -6.5, 3.0, n=10, amt=0.35, seed=7)
         boolean(roof[0], [cutter_xy([(x, y) for x, y in bm_cut], 10, 30)])
         nm, extra = "Babel_Flooded_Cathedral_Nave_Vault", "Intact pointed rib vault (diagonal + transverse + ridge ribs), slate roof with a few slates gone."
-    p += moss_on([roof[0], roof[1]], thresh=0.55, thick=0.06, seed=3, ragged=0.5)
+    p += moss_on([roof[0], roof[1]], thresh=0.8, thick=0.06, seed=3, ragged=0.35)
     finish(p, nm, W, Dp, H, CATH + "Vault + roof for one 16-stud bay; sits on Nave_Bay at z=22 (haunch walls on the wall tops), "
            "ridge at z=+21.5. " + extra)
 
@@ -441,6 +442,508 @@ def plaza_corner_tower():
            "crenellated open top at z=23.4. The siege engines bombard from these corners. Waterline z=6.", enterable=True)
 
 
+# =====================================================================================================
+# DROWNED STADIUM (Spartacus)
+# =====================================================================================================
+WLS = 8.0
+CON, COND = "lmk_concrete", "lmk_concrete_dk"
+NT, RUN, RISE, Z0 = 12, 2.4, 1.2, 4.0
+
+
+def _tier_profile(y0=-15.0, back=13.8):
+    prof = [(y0, 0.0), (y0, Z0)]
+    for i in range(NT):
+        y1 = y0 + (i + 1) * RUN
+        prof.append((y1, Z0 + i * RISE))
+        if i < NT - 1:
+            prof.append((y1, Z0 + (i + 1) * RISE))
+    prof.append((y0 + NT * RUN, 0.0))
+    return prof
+
+
+def _seat(x, y, z, color, rnd, rz=0.0):
+    out = [box((1.35, 1.0, 0.14), loc=(0, 0, 0.75), color=color), box((1.35, 0.12, 0.95), loc=(0, 0.5, 1.25), rot=(-10, 0, 0), color=color),
+           box((0.2, 0.6, 0.7), loc=(0, 0.1, 0.35), color="lmk_truss")]
+    if rnd.random() < 0.15:     # seat back snapped off
+        out = [out[0], out[2]]
+    for o in out:
+        nob(o)
+    return xf(out, rot=(0, 0, rz), loc=(x, y, z))
+
+
+def stadium_stand():
+    W, Dp, H = 32, 32, 24
+    p = []
+    body = extrude_x(_tier_profile(), 32, CON)
+    cut = [box((5.0, 18.0, 6.0), loc=(0, 7.0, 10.0)),
+           cutter_xy(jag([(10.5, 6.0), (16.5, 6.0), (16.5, 14.0), (12.5, 14.0)], 0.6, seed=3), 13.6, 30)]
+    boolean(body, cut)
+    p.append(body)
+    back = box((32, 2.2, 24), loc=(0, 14.9, 12), color=COND)
+    boolean(back, [box((5.0, 4, 6.0), loc=(0, 14.9, 10.0))] +
+            [cutter_xz([(-2.5, 0), (2.5, 0), (2.5, 3.0), (-2.5, 3.0)], y=14.9, depth=4, loc=(x, 0, 18.6)) for x in (-10, 10)])
+    p.append(back)
+    p.append(box((32, 1.0, 1.4), loc=(0, -15.5, Z0 + 0.7), color=COND))               # pitch-side barrier
+    p += railing(32, 1.1, loc=(0, -15.3, Z0 + 1.4), spacing=1.6, bent=10, seed=2, missing=((3, 7),))
+    for x in (-10.5, 10.5):                                                             # vomitory side walls + rails
+        pass
+    for sx in (-1, 1):
+        p.append(box((0.5, 7.5, 2.2), loc=(sx * 2.75, 2.6, 12.0), color=COND))
+    rnd = random.Random(7)
+    seats, seats2, steps = [], [], []
+    for i in range(NT):
+        y = -15.0 + i * RUN + RUN * 0.55
+        z = Z0 + i * RISE
+        for k in range(17):
+            x = -15.2 + k * 1.9
+            if abs(abs(x) - 9.5) < 1.3:
+                continue
+            if 5 <= i <= 7 and abs(x) < 3.2:
+                continue
+            if i >= 8 and x > 10.0:
+                continue
+            r = rnd.random()
+            if r < 0.22:
+                continue
+            col = "lmk_seat" if (k + i) % 7 else "lmk_seat_red"
+            sp = _seat(x, y, z, col, rnd, rz=rnd.uniform(-6, 6) if r > 0.9 else 0)
+            (seats if col == "lmk_seat" else seats2).extend(sp)
+        for sx in (-1, 1):
+            steps.append(nob(box((2.2, RUN / 2, RISE / 2), loc=(sx * 9.5, -15.0 + i * RUN + RUN * 0.25, z + RISE / 4), color=COND)))
+    p += [merge(seats, "seats"), merge(seats2, "seats2"), merge(steps, "aisle_steps")]
+    for sx in (-1, 1):
+        pts = [(sx * 8.2, -15.0 + i * RUN, Z0 + i * RISE + 2.6) for i in (0, NT - 1)]
+        p.append(tube(pts, 0.07, color="lmk_iron", segs=5))
+        p.append(merge([nob(cyl(0.05, 2.6, loc=(sx * 8.2, -15.0 + i * RUN, Z0 + i * RISE + 1.3), color="lmk_iron", segs=4)) for i in range(0, NT, 3)], "posts"))
+    fallen = [_seat(rnd.uniform(-14, 14), -15.0 + j * RUN + 1.2, Z0 + j * RISE - 0.4, "lmk_seat", rnd, rz=rnd.uniform(0, 360)) for j in (9, 10)]
+    for f in fallen:
+        xf(f, rot=(0, 0, 0))
+    p += rubble_heap(12.8, 9.0, Z0 + 9 * RISE, 2.2, 2.4, 1.0, color=CON, seed=4, n=6)
+    p += rubble(13, 6.0, Z0 + 8 * RISE, 1.6, 4, CON, seed=6)
+    waterline(p, WLS)
+    p += hanging_kelp(-15, 15, -15.9, Z0 + 0.4, n=10, seed=5, L=(0.6, 2.0))
+    p += moss_on([body], thresh=0.85, thick=0.04, seed=6, color="lmk_tide", ragged=0.5)
+    finish(p, "Babel_Drowned_Stadium_Stand", W, Dp, H,
+           "Straight grandstand section: 12 raked concrete tiers (rise 1.2, run 2.4) facing the pitch at -Y, faded plastic "
+           "seats (many gone), aisles at x=+-9.5, a vomitory tunnel through the back wall, broken corner at +X top. Pitch-side "
+           "barrier at y=-15.5, z=4. Waterline z=8 (the lowest four tiers drown). Repeat along X; Stand_Corner joins two "
+           "straight runs; Stadium_Roof rests on the back wall (top z=24, y=13.8..16).", enterable=True)
+
+
+def stadium_stand_corner():
+    W, Dp, H = 32, 32, 24
+    p = []
+    prof = [(y + 16.0, z) for (y, z) in _tier_profile(y0=-15.0)]
+    prof = [(max(r, 0.5), z) for (r, z) in prof]
+    body = revolve(list(reversed(prof)) if False else prof, 0, 90, segs=12, color=CON, loc=(-16, -16, 0))
+    p.append(body)
+    p.append(revolve([(29.8, 0), (32.0, 0), (32.0, 24.0), (29.8, 24.0)], 0, 90, segs=12, color=COND, loc=(-16, -16, 0)))
+    p.append(revolve([(0.6, 0), (1.6, 0), (1.6, Z0 + 1.4), (0.6, Z0 + 1.4)], 0, 90, segs=6, color=COND, loc=(-16, -16, 0)))
+    rnd = random.Random(9)
+    seats, steps = [], []
+    for i in range(NT):
+        r = 1.0 + i * RUN + RUN * 0.55
+        z = Z0 + i * RISE
+        n = max(1, int((math.pi / 2) * r / 1.9))
+        for k in range(n):
+            a = (k + 0.5) / n * 90
+            if abs(a - 45) < 4.5:
+                continue
+            if rnd.random() < 0.25:
+                continue
+            ar = math.radians(a)
+            seats += _seat(-16 + math.cos(ar) * r, -16 + math.sin(ar) * r, z, "lmk_seat", rnd, rz=a - 90 + 180)
+        st = box((2.0, RUN / 2, RISE / 2), loc=(0, 1.0 + i * RUN + RUN * 0.25, z + RISE / 4), color=COND)
+        move(st, rot=(0, 0, -45), loc=(-16, -16, 0))
+        steps.append(nob(st))
+    p += [merge(seats, "seats"), merge(steps, "steps")]
+    p += rubble(-2, -2, Z0 + 6 * RISE, 1.5, 4, CON, seed=3)
+    waterline(p, WLS)
+    finish(p, "Babel_Drowned_Stadium_Stand_Corner", W, Dp, H,
+           "Curved corner stand: the same tier profile as Stadium_Stand swept through 90 deg about the pitch corner at local "
+           "(-16, -16), seats following the arcs, one radial aisle. Its two straight edges (x=-16 side and y=-16 side) meet "
+           "straight Stand sections turned 90 deg apart. Waterline z=8.", enterable=True)
+
+
+def stadium_roof():
+    W, Dp, H = 32, 24, 14
+    p = []
+    tr = []
+    for x in (-14.5, 0.0, 14.5):
+        tr.append(beam((x, 11.0, 0.0), (x, 11.0, 12.0), 0.9, 0.9, color="lmk_truss"))
+        top = [(x, 11.5, 12.0), (x, -11.8, 13.6)]
+        bot = [(x, 11.0, 6.0), (x, -11.8, 12.8)]
+        tr.append(beam(top[0], top[1], 0.5, 0.6, color="lmk_truss"))
+        tr.append(beam(bot[0], bot[1], 0.4, 0.45, color="lmk_truss"))
+        n = 7
+        for i in range(n):
+            t0, t1 = i / n, (i + 1) / n
+            pt = lambda a, b, t: tuple(a[j] + (b[j] - a[j]) * t for j in range(3))
+            tr.append(beam(pt(*bot, t0), pt(*top, t1 if i % 2 == 0 else t0), 0.22, 0.22, color="lmk_truss"))
+            tr.append(beam(pt(*top, t0), pt(*bot, t0), 0.22, 0.22, color="lmk_truss"))
+    p.append(merge(tr, "trusses", nobevel=False))
+    pur = []
+    for i in range(9):
+        t = i / 8
+        y = 11.5 + (-11.8 - 11.5) * t
+        z = 12.0 + 1.6 * t + 0.35
+        pur.append(box((31.4, 0.35, 0.35), loc=(0, y, z), color="lmk_truss"))
+    p.append(merge(pur, "purlins", nobevel=False))
+    rnd = random.Random(3)
+    sheets = []
+    ang = math.degrees(math.atan2(1.6, 23.3))
+    for xi in range(8):
+        for yi in range(3):
+            r = rnd.random()
+            if r < 0.3:
+                continue
+            x = -14 + xi * 4.0
+            y = 7.6 - yi * 7.8
+            z = 12.0 + 1.6 * (11.5 - y) / 23.3 + 0.62
+            sh = EA.corrugated(3.9, 7.8, "lmk_galv" if False else "enva_galv_rusty", pitch=0.8, depth=0.12)
+            if r > 0.9 and yi == 2:
+                move(sh, rot=(-90 + ang + 55, 0, rnd.uniform(-10, 10)), loc=(x, y - 1.0, z - 3.2))
+            else:
+                move(sh, rot=(-90 + ang, 0, 0), loc=(x, y, z))
+            sheets.append(sh)
+    p.append(merge(sheets, "sheets"))
+    p.append(box((32, 0.6, 1.4), loc=(0, -11.7, 13.3), color="lmk_truss"))
+    p.append(box((32, 0.8, 0.6), loc=(0, 11.6, 12.2), color="lmk_truss"))
+    lamps = []
+    for x in (-12, -4, 4, 12):
+        lamps.append(box((1.6, 0.8, 1.0), loc=(x, -11.2, 12.0), rot=(30, 0, 0), color="lmk_truss"))
+        lamps.append(box((1.3, 0.1, 0.7), loc=(x, -11.6, 11.8), rot=(30, 0, 0), color="glass_dark"))
+    p.append(merge(lamps, "gantry_lamps"))
+    for x in (-9, 6):
+        p.append(tube([(x, -6, 12.6), (x + 0.6, -6.3, 9.0), (x + 0.2, -6.5, 6.5)], 0.06, color="rubber", segs=5, smooth=2))
+    finish(p, "Babel_Drowned_Stadium_Roof", W, Dp, H,
+           "Cantilevered stand roof: three steel trusses on back columns (at y=+11), purlins, rusted corrugated sheets with "
+           "gaps and one sheet hanging, a dead floodlight gantry along the front edge. Place on top of Stadium_Stand's back "
+           "wall (roof module y=+11 over stand y=+15, z=24); overhangs the upper tiers.")
+
+
+def stadium_floodlight_mast():
+    W, Dp, H = 8, 8, 40
+    p = [box((4.0, 4.0, 1.6), loc=(0, 0, 0.8), color=COND)]
+    p.append(cyl(1.0, 32.0, loc=(0, 0, 17.6), r_top=0.55, color="lmk_truss", segs=16))
+    p.append(cyl(1.25, 0.6, loc=(0, 0, 1.9), color="lmk_truss", segs=16))
+    lad = [box((0.08, 0.08, 30), loc=(x, 1.15, 17), color="lmk_iron") for x in (-0.3, 0.3)]
+    lad += [box((0.6, 0.06, 0.06), loc=(0, 1.15, 3 + i * 0.9), color="lmk_iron") for i in range(32)]
+    lad += [torus(0.55, 0.04, loc=(0, 1.6, 8 + i * 2.5), rot=(0, 0, 0), arc=200, color="lmk_iron", seg=10, seg2=4) for i in range(10)]
+    p.append(merge([xf([o], rot=(0, 0, 0))[0] for o in lad], "ladder"))
+    p.append(cyl(2.2, 0.3, loc=(0, 0, 32.5), color="lmk_truss", segs=16))
+    p += railing(4.0, 1.0, loc=(0, -2.1, 32.6), spacing=0.8)
+    head = [box((7.2, 0.4, 0.4), loc=(0, 0, z), color="lmk_truss") for z in (0.0, 2.2, 4.4)]
+    head += [box((0.4, 0.4, 4.8), loc=(x, 0, 2.2), color="lmk_truss") for x in (-3.4, 0, 3.4)]
+    rnd = random.Random(5)
+    lamps = []
+    for row in range(2):
+        for col in range(4):
+            if rnd.random() < 0.18:
+                continue
+            x = -2.55 + col * 1.7
+            z = 1.1 + row * 2.2
+            lamps.append(cyl(0.7, 0.9, loc=(x, -0.6, z), rot=(90, 0, 0), color="lmk_truss", segs=12))
+            lamps.append(cyl(0.6, 0.1, loc=(x, -1.1, z), rot=(90, 0, 0), color="glass_dark", segs=12))
+    head.append(merge(lamps, "lamps"))
+    xf(head, rot=(-20, 0, 0), loc=(0, 0.4, 33.6))
+    p += head
+    p.append(tube([(1.0, -0.2, 34.0), (1.6, -0.9, 31.5), (1.4, -1.5, 30.2)], 0.08, color="rubber", segs=5, smooth=2))
+    waterline(p, WLS - 6.4)
+    finish(p, "Babel_Drowned_Stadium_Floodlight_Mast", W, Dp, H,
+           "Tapered steel floodlight mast (40 tall) with caged ladder, service ring at z=32.5 and a tilted head of eight dead "
+           "lamps aimed toward -Y (the pitch). Concrete foot with a low waterline; stand it on a stand corner or in the water.")
+
+
+# =====================================================================================================
+# RUINED MALL ATRIUM (Alexander)
+# =====================================================================================================
+WLM = 3.0
+
+
+def _storefront(z, seed, shutters=(0.6, 0.2)):
+    rnd = random.Random(seed)
+    out = []
+    for ui, (x0, x1) in enumerate(((-12.0, 0.0), (0.0, 12.0))):
+        cx = (x0 + x1) / 2
+        out.append(box((12.0, 0.5, 2.2), loc=(cx, 0.6, z + 10.0), color="lmk_signboard"))         # blank fascia
+        out.append(box((9.0, 0.15, 1.2), loc=(cx, 0.3, z + 10.0), color="lmk_shopfront"))         # where letters were
+        fr = []
+        for k in range(6):
+            fx = x0 + 0.2 + k * (11.6 / 5)
+            fr.append(box((0.22, 0.3, 8.6), loc=(fx, 1.0, z + 4.4), color="lmk_shopfront"))
+        fr.append(box((12, 0.3, 0.25), loc=(cx, 1.0, z + 8.6), color="lmk_shopfront"))
+        fr.append(box((12, 0.3, 0.25), loc=(cx, 1.0, z + 0.2), color="lmk_shopfront"))
+        out.append(merge(fr, "frames", nobevel=True))
+        panes = []
+        for k in range(5):
+            if rnd.random() < 0.6 or k == 2:
+                continue
+            fx = x0 + 0.2 + (k + 0.5) * (11.6 / 5)
+            panes.append(box((2.1, 0.06, 8.2), loc=(fx, 1.0, z + 4.4), color="lmk_glass"))
+        if panes:
+            out.append(merge(panes, "panes"))
+        sh = shutters[ui]
+        if sh > 0:
+            c = EA.corrugated(11.4, 8.4 * sh, "enva_galv_rusty", pitch=0.35, depth=0.08)
+            move(c, loc=(cx, 0.8, z + 8.5 - 8.4 * sh / 2))
+            out.append(c)
+            out.append(box((11.8, 0.9, 0.8), loc=(cx, 0.9, z + 9.0), color="lmk_shopfront"))
+        # shop interior bits
+        out.append(box((3.0, 1.2, 1.8), loc=(cx - 2.0, 5.0, z + 0.9), color="lmk_wood_dk"))
+        shelf = [box((0.15, 1.2, 6.0), loc=(x1 - 0.8, 3.5 + d, z + 3.0), color="lmk_shopfront") for d in (-1.8, 1.8)]
+        shelf += [box((0.3, 3.8, 0.12), loc=(x1 - 0.8, 3.5, z + 1 + j * 1.6), color="lmk_shopfront") for j in range(4)]
+        out.append(merge(shelf, "shelf"))
+    out.append(box((0.4, 6.8, 12.0 if z < 1 else 12.0), loc=(0, 4.6, z + 6.0), color="lmk_plaster"))
+    return out
+
+
+def mall_atrium_gallery():
+    W, Dp, H = 24, 16, 26
+    p = []
+    p.append(box((24, 16, 0.6), loc=(0, 0, 0.3), color=COND))
+    p += flagstones(24, 16, 2.0, "lmk_tile_white", z=0.75, seed=3, missing=0.05, color2="lmk_tile_dark", thick=0.15)
+    mez = box((24, 16, 0.8), loc=(0, 0, 12.8), color=CON)
+    boolean(mez, [cutter_xy(jag([(-9.0, -8.5), (-4.0, -8.5), (-4.6, -5.5), (-8.2, -5.0)], 0.4, seed=4), 11, 14)])
+    p.append(mez)
+    p += flagstones(24, 15.0, 2.0, "lmk_tile_white", z=13.35, seed=4, missing=0.08, thick=0.15)
+    p.append(box((24, 0.6, 1.6), loc=(0, -7.7, 12.0), color="lmk_plaster"))                  # fascia under the walkway edge
+    p.append(box((24, 16, 0.8), loc=(0, 0, 25.6), color=CON))
+    p.append(box((24, 0.6, 1.6), loc=(0, -7.7, 24.8), color="lmk_plaster"))
+    p.append(box((24, 0.6, 25.2), loc=(0, 7.7, 13.0), color="lmk_plaster"))
+    for x in (-6, 6):
+        p.append(cyl(0.75, 24.6, loc=(x, -5.5, 13.2), color="lmk_tile_white", segs=16))
+    p += _storefront(0.75, seed=3, shutters=(0.45, 0.0))
+    p += _storefront(13.35, seed=4, shutters=(0.0, 0.75))
+    bal = []
+    for k in range(13):
+        x = -12 + k * 2.0
+        bal.append(nob(box((0.12, 0.12, 3.4), loc=(x, -7.6, 14.95), color="lmk_shopfront")))
+    p.append(merge(bal, "posts"))
+    rnd = random.Random(6)
+    gl = [box((1.86, 0.06, 2.8), loc=(-11 + k * 2.0, -7.6, 14.8), color="lmk_glass") for k in range(12) if rnd.random() > 0.45 and not -9.2 < -11 + k * 2 < -4]
+    p.append(merge(gl, "glass_bal"))
+    p.append(tube([(-12, -7.6, 16.7), (-9.6, -7.6, 16.7)], 0.09, color="steel_light", segs=6))
+    p.append(tube([(-3.8, -7.6, 16.7), (12, -7.6, 16.7)], 0.09, color="steel_light", segs=6))
+    p.append(tube([(-9.6, -7.6, 16.7), (-8.9, -8.0, 14.2), (-8.6, -8.0, 12.5)], 0.09, color="steel_light", segs=6, smooth=2))
+    p.append(box((3.0, 2.0, 2.2), loc=(8.0, -4.0, 14.45), color="lmk_concrete"))           # planter + dead tree
+    p.append(tube([(8.0, -4.0, 15.4), (8.3, -4.2, 18.0), (7.5, -4.4, 20.0), (7.0, -4.0, 21.0)], [0.25, 0.18, 0.1, 0.04], color="bark_dark", segs=6, smooth=2))
+    p.append(tube([(8.2, -4.1, 17.6), (9.4, -3.6, 19.2)], [0.1, 0.03], color="bark_dark", segs=5))
+    p += [EA.ash_drift((-3.0, -2.0, 13.4), (4.0, 2.6, 0.5), seed=3, color="lmk_ash")]
+    p += [EA.ash_drift((5.0, 3.6, 25.0 - 11.6), (2.4, 1.8, 0.3), seed=5, color="lmk_ash")]
+    p += rubble(-6.6, -6.4, 0.75, 1.4, 5, CON, seed=8)
+    waterline(p, WLM, band=0.9)
+    finish(p, "Babel_Ruined_Mall_Atrium_Gallery", W, Dp, H,
+           "Two-storey mall bay facing the atrium void at -Y: shopfronts (blank fascias, rolled shutters, broken glazing, "
+           "gutted shop interiors 6 deep) on both levels, walkway slab at z=13.35 with a glass balustrade (a chunk of the edge "
+           "has fallen), tiled columns, roof slab at z=26. Ground floor flooded to z=3. Repeat along X; face two runs across a "
+           "24-wide atrium with Atrium_Skylight on top. The Gordian_Cable_Knot pillar stands in the atrium.", enterable=True)
+
+
+def mall_atrium_escalator():
+    W, Dp, H = 8, 28, 13.5
+    p = []
+    zt = 13.35
+    for xi, x in enumerate((-2.0, 2.0)):
+        prof = [(-14, 0.0), (-14, 1.2), (-10.5, 1.2), (10.5, zt), (14, zt), (14, zt - 1.6), (10.0, zt - 1.6), (-10.0, 0.0)]
+        for sx in (-1, 1):
+            sk = extrude_x(prof, 0.3, "lmk_shopfront", x=x + sx * 1.75)
+            p.append(sk)
+            hr = [(-13.2, 3.2), (-10.5, 3.2), (10.5, zt + 3.0), (13.2, zt + 3.0)]
+            p.append(tube([(x + sx * 1.75, yy, zz) for (yy, zz) in hr], 0.12, color="rubber", segs=6))
+            gl = extrude_x([(-13.2, 1.3), (-10.5, 1.3), (10.5, zt + 0.1), (13.2, zt + 0.1), (13.2, zt + 2.9), (10.5, zt + 2.9),
+                            (-10.5, 3.1), (-13.2, 3.1)], 0.06, "lmk_glass", x=x + sx * 1.75)
+            if xi == 1 and sx == 1:
+                boolean(gl, [cutter_xz(jag([(-3, 4), (5, 4), (5, 12), (-3, 12)], 0.5, seed=2), y=0, depth=1, loc=(0, 0, 0))]
+                        if False else [box((2, 9, 8), loc=(x + 1.75, 0, 8))])
+            p.append(gl)
+        body = extrude_x([(-14, 0.0), (-14, 1.0), (-10.5, 1.0), (10.5, zt - 0.2), (14, zt - 0.2), (14, zt - 1.6), (10.0, zt - 1.6), (-10.0, 0.0)],
+                         3.2, "lmk_truss", x=x)
+        if xi == 0:
+            boolean(body, [box((3.6, 7.0, 3.0), loc=(x, 1.0, 7.7), rot=(-28.9, 0, 0))])
+        p.append(body)
+        rnd = random.Random(xi + 3)
+        st = []
+        n = 19
+        for i in range(n):
+            t = (i + 0.5) / n
+            y = -10.5 + 21.0 * t
+            z = 1.2 + (zt - 1.2) * t
+            if xi == 0 and 6 <= i <= 10:
+                continue
+            if rnd.random() < 0.08:
+                continue
+            st.append(box((3.0, 1.0, 0.25), loc=(x, y, z + 0.1), color="steel"))
+            for k in range(6):
+                st.append(nob(box((0.06, 1.0, 0.08), loc=(x - 1.25 + k * 0.5, y, z + 0.26), color="steel_dark")))
+        p.append(merge(st, "steps"))
+        p.append(box((3.2, 2.8, 0.2), loc=(x, -12.4, 1.3), color="steel"))
+        p.append(box((3.2, 2.8, 0.2), loc=(x, 12.4, zt + 0.1), color="steel"))
+    for i, y in enumerate((-3.0, 3.0)):
+        tz = 1.2 + (zt - 1.2) * (y + 10.5) / 21.0
+        p.append(box((3.0, 0.8, 0.2), loc=(-2.0, y, tz - 2.0), rot=(rnd.uniform(-30, 30), 0, 15), color="steel"))
+    waterline(p, WLM, band=0.9)
+    finish(p, "Babel_Ruined_Mall_Atrium_Escalator", W, Dp, 16.5,
+           "Twin escalators rising 13.35 along +Y (ground floor to the Atrium_Gallery walkway level): side skirts, broken glass "
+           "balustrades, rubber handrails, ribbed steps; the left one has lost its middle steps exposing the truss. Bottom landing "
+           "at y=-14, top landing at y=+14 (z=13.35).")
+
+
+def mall_atrium_skylight():
+    W, Dp, H = 24, 32, 8
+    p = []
+    span, rise = 23.2, 7.0
+    for sx in (-1, 1):
+        p.append(box((0.8, 32, 0.8), loc=(sx * 11.6, 0, 0.4), color="lmk_truss"))
+    arc = arch_pts(span, rise / 0.4 + 1e-3, "segmental", 14)[2:]
+    zs = arc[0][1]
+    arc = [(x, z - zs + 0.8) for (x, z) in arc]
+    ribs = []
+    for j in range(9):
+        y = -16 + j * 4.0
+        y = max(-15.75, min(15.75, y))
+        ribs.append(tube([(x, y, z) for (x, z) in arc], 0.22, color="lmk_truss", segs=6, flat=0.6))
+    p.append(merge(ribs, "ribs", nobevel=True))
+    pur = [tube([(x, -16, z), (x, 16, z)], 0.12, color="lmk_truss", segs=5) for (x, z) in arc[1:-1:2]]
+    p.append(merge(pur, "purlins"))
+    rnd = random.Random(8)
+    panes, hang = [], []
+    for j in range(8):
+        y0 = -16 + j * 4.0
+        for k in range(len(arc) - 1):
+            r = rnd.random()
+            if r < 0.55:
+                continue
+            (x1, z1), (x2, z2) = arc[k], arc[k + 1]
+            b = beam((x1, y0 + 2.0, z1 + 0.15), (x2, y0 + 2.0, z2 + 0.15), 3.8, 0.05, color="lmk_glass")
+            if r > 0.94:
+                move(b, loc=(-(x1 + x2) / 2, -(y0 + 2.0), -(z1 + z2) / 2))
+                move(b, rot=(35, 0, 0), loc=((x1 + x2) / 2, y0 + 2.0, max(2.2, (z1 + z2) / 2 - 1.2)))
+            panes.append(b)
+    p.append(merge(panes, "panes"))
+    p.append(tube([(4.0, -2.0, 7.5), (4.4, -2.3, 4.0), (4.1, -2.0, 1.5)], 0.05, color="rubber", segs=4, smooth=2))
+    finish(p, "Babel_Ruined_Mall_Atrium_Skylight", W, Dp, H,
+           "Barrel skylight over the 24-wide atrium: nine segmental steel ribs every 4 studs, purlins, most glass gone, a few "
+           "panes hanging. Edge beams at x=+-11.6 rest on the roof slabs of two facing Atrium_Gallery runs (z=26). Repeat along Y.")
+
+
+# =====================================================================================================
+# ROOFTOP FOX SHRINE + HALL OF MIRRORS (Kitsune)
+# =====================================================================================================
+def _torii(w, h, loc, rot=0.0, lean=0.0):
+    out = []
+    for sx in (-1, 1):
+        out.append(cyl(0.26, h, loc=(sx * w / 2, 0, h / 2), rot=(0, sx * -2.5, 0), color="lmk_lacquer", segs=12))
+        out.append(cyl(0.34, 0.35, loc=(sx * w / 2, 0, 0.17), color="soot", segs=12))
+    out.append(box((w + 0.6, 0.35, 0.35), loc=(0, 0, h * 0.78), color="lmk_lacquer"))           # nuki
+    kas = slab([(-w / 2 - 1.3, 0.25), (-w / 2 - 1.0, -0.15), (w / 2 + 1.0, -0.15), (w / 2 + 1.3, 0.25), (0, 0.05)], 0.55, color="soot")
+    move(kas, rot=(90, 0, 0), loc=(0, 0, h + 0.3))
+    for v in kas.data.vertices:
+        v.co.z += 0.05 * (abs(v.co.x) / (w / 2 + 1.3)) ** 3 * 4
+    out.append(kas)
+    out.append(box((w + 1.2, 0.45, 0.35), loc=(0, 0, h - 0.05), color="lmk_lacquer"))           # shimaki
+    out.append(box((0.35, 0.3, 0.9), loc=(0, 0, h * 0.89), color="lmk_lacquer"))
+    xf(out, rot=(lean, 0, rot), loc=loc)
+    return out
+
+
+def _toro(loc):
+    x, y, z = loc
+    out = [lathe([(0.7, 0), (0.7, 0.3), (0.25, 0.4), (0.22, 2.0), (0.55, 2.1), (0.55, 2.3)], loc=(x, y, z), color="lmk_granite", segs=8),
+           box((0.9, 0.9, 0.8), loc=(x, y, z + 2.7), color="lmk_granite"),
+           cone(0.95, 0.7, loc=(x, y, z + 3.45), rot=(0, 0, 45), color="lmk_granite", segs=4),
+           sphere(0.16, loc=(x, y, z + 3.9), color="lmk_granite", segs=8, rings=5)]
+    boolean(out[1], [box((0.5, 1.2, 0.45), loc=(x, y, z + 2.7)), box((1.2, 0.5, 0.45), loc=(x, y, z + 2.7))])
+    return out
+
+
+def rooftop_fox_shrine():
+    W, Dp, H = 16, 16, 9
+    p = [box((16, 16, 1.0), loc=(0, 0, 0.5), color=COND)]
+    p.append(box((15.8, 15.8, 0.08), loc=(0, 0, 1.04), color="asphalt"))
+    for (L, x, y, rz, gaps) in ((16, 0, -7.7, 0, ((-2, 2),)), (16, 0, 7.7, 0, ()), (15, -7.7, 0, 90, ()), (15, 7.7, 0, 90, ((3, 6),))):
+        segs = [(-L / 2, L / 2)]
+        for (a, b) in gaps:
+            segs = [(segs[0][0], a), (b, segs[0][1])]
+        for (a, b) in segs:
+            o = box((b - a, 0.6, 1.4), loc=((a + b) / 2, 0, 1.7), color=CON)
+            c = box((b - a + 0.1, 0.8, 0.15), loc=((a + b) / 2, 0, 2.45), color=COND)
+            xf([o, c], rot=(0, 0, rz), loc=(x, y, 0))
+            p += [o, c]
+    p.append(box((7.0, 10.0, 0.3), loc=(0, 1.5, 1.2), color="lmk_gravel"))
+    p.append(box((7.4, 10.4, 0.25), loc=(0, 1.5, 1.1), color="lmk_granite"))
+    stones = [nob(cyl(0.6 + 0.1 * (i % 2), 0.18, loc=(0.2 * (-1) ** i, -6.6 + i * 1.6, 1.15), color="lmk_granite", segs=8)) for i in range(4)]
+    p.append(merge(stones, "stepping"))
+    p += _torii(3.4, 4.4, (0, -3.2, 1.35))
+    p += _torii(2.6, 3.6, (0, -0.8, 1.35), lean=-1.5)
+    rope = tube(catenary((-1.6, -3.2, 4.6), (1.6, -3.2, 4.6), 0.35, 10), 0.11, color="lmk_thatch", segs=6)
+    p.append(rope)
+    shide = []
+    for x in (-0.9, 0.0, 0.9):
+        zz = 4.3
+        for k in range(3):
+            shide.append(nob(box((0.25, 0.03, 0.42), loc=(x + (0.12 if k % 2 else -0.12), -3.2, zz - k * 0.38), color="paper")))
+    p.append(merge(shide, "shide"))
+    p += _toro((-2.4, 3.0, 1.35)) + _toro((2.4, 3.0, 1.35))
+    p.append(box((2.6, 2.2, 0.4), loc=(0, 4.8, 1.55), color="lmk_granite"))
+    for (x, y) in ((-5.8, -5.8), (5.6, 5.4), (-5.6, 5.8)):
+        p.append(lathe([(0.6, 0), (0.75, 1.0), (0.8, 1.1), (0.7, 1.1)], loc=(x, y, 1.05), color="lmk_terracotta" if False else "lmk_roof_tile", segs=12))
+        for k in range(4):
+            a = TAU * k / 4 + x
+            p.append(tube([(x, y, 2.0), (x + math.cos(a) * 0.4, y + math.sin(a) * 0.4, 2.8 + k * 0.2), (x + math.cos(a) * 0.9, y + math.sin(a) * 0.9, 3.0 + k * 0.1)],
+                          [0.05, 0.03, 0.01], color="leaf_dead", segs=4, smooth=2))
+    p.append(cyl(0.35, 3.0, loc=(6.4, -6.2, 2.5), color="lmk_truss", segs=10))
+    p.append(cone(0.6, 0.5, loc=(6.4, -6.2, 4.2), color="lmk_truss", segs=10))
+    p += [EA.ash_drift((-6.0, 2.0, 1.05), (1.6, 2.6, 0.35), seed=2, color="lmk_ash"), EA.ash_drift((4.6, -6.4, 1.05), (2.2, 1.0, 0.3), seed=4, color="lmk_ash")]
+    finish(p, "Babel_Rooftop_Fox_Shrine", W, Dp, H,
+           "Rooftop corner of an Old Babel tower turned into a tiny fox shrine: roof slab (top z=1.05) with parapets (gap at -Y "
+           "for the approach), raked gravel bed, stepping stones, two faded vermilion torii with a sacred rope and paper streamers, "
+           "two stone lanterns, dead potted plants, vent stack. Put Missions/Fable/The_Kitsune/Fox_Shrine (with its empty offering "
+           "plate) on the granite pad at (0, 4.8, 1.75). Drop onto any flat tower roof.")
+
+
+def hall_of_mirrors_bay():
+    W, Dp, H = 16, 16, 15
+    p = [box((16, 16, 0.6), loc=(0, 0, 0.3), color=STD)]
+    p += flagstones(14.4, 16, 1.6, "lmk_parquet", z=0.75, seed=5, missing=0.03, thick=0.15)
+    mirrors, frames, cracks = [], [], []
+    for s in (-1, 1):
+        wl = wall(16, 10.4, 1.2, "lmk_plaster", x=0, y=0)
+        cuts = [cutter_xz(arch_pts(4.6, 8.8, "round"), y=s * 0.6, depth=0.9, loc=(yy, 0, 0.9)) for yy in (-4.0, 4.0)]
+        boolean(wl, cuts)
+        parts = [wl]
+        for k, yy in enumerate((-4.0, 4.0)):
+            ol = [(yy + px, 0.9 + pz) for (px, pz) in arch_pts(4.4, 8.6, "round", 12)]
+            mi = slab(ol, 0.08, color="lmk_mirror")
+            move(mi, rot=(90, 0, 0), loc=(0, s * 0.22, 0))
+            parts.append(mi)
+            parts.append(frame_outline(ol[2:] + [ol[0], ol[1], ol[2]], s * 0.62, 0.16, "lmk_gilt"))
+            if (k + (s > 0)) % 2 == 0:
+                cw = crack_web((rnd_x := 0.4, 2.0), 4.0, 7.0, color="enva_crack", rays=9, rings=3, seed=k + s, thick=0.03)
+                xf(cw, loc=(yy, s * 0.3, 4.6))
+                parts += cw
+        for yy in (-8.0 + 0.5, 0.0, 8.0 - 0.5):
+            parts.append(box((1.0, 0.5, 10.2), loc=(yy, s * 0.8, 5.2), color="lmk_plaster"))
+            parts.append(box((1.3, 0.7, 0.6), loc=(yy, s * 0.85, 9.9), color="lmk_gilt"))
+        parts.append(box((16, 0.9, 0.5), loc=(0, s * 0.65, 10.3), color="lmk_gilt"))
+        parts.append(box((16, 0.7, 0.9), loc=(0, s * 0.6, 0.6 + 0.45 + 0.3), color="lmk_wood_dk"))
+        xf(parts, rot=(0, 0, 90), loc=(s * 7.4, 0, 0))
+        p += parts
+    vt = vault(14.8, 16, 0.6, "lmk_plaster", kind="segmental", rise=3.6, z0=10.4)
+    p.append(vt)
+    for s in (-1, 1):
+        p.append(box((1.4, 16, 1.0), loc=(s * 7.4, 0, 10.9), color="lmk_plaster"))
+    p += chandelier(0, 0, 13.8, R=2.4, arms=8, seed=3)
+    p += [EA.ash_drift((3.0, -4.0, 0.8), (2.2, 1.6, 0.3), seed=6, color="dust"), EA.ash_drift((-4.4, 5.0, 0.8), (1.6, 2.6, 0.3), seed=8, color="dust")]
+    sh = [nob(slab([(0, 0), (0.6, 0.1), (0.3, 0.7)], 0.04, loc=(-5.6 + i * 0.4, -3.0 + (i % 3) * 0.5, 0.82), rot=(0, 0, i * 47), color="lmk_mirror")) for i in range(9)]
+    p.append(merge(sh, "shards"))
+    finish(p, "Babel_Hall_of_Mirrors_Bay", W, Dp, H,
+           "One bay of the Old Babel hall of mirrors: parquet floor (z=0.9), four tall arched mirrors in gilt frames (two cracked) "
+           "between pilasters, gilt cornice, low plaster vault, a dead crystal chandelier. Open at both Y ends: repeat every 16 "
+           "along Y for the procession's hall; Missions/Fable/The_Kitsune/Hall_Mirror pieces can stand in front of the walls.",
+           enterable=True)
+
+
 BUILDERS = [
     ("cathedral_west_front", cathedral_west_front),
     ("cathedral_nave_bay", cathedral_nave_bay),
@@ -453,6 +956,15 @@ BUILDERS = [
     ("plaza_paving", plaza_paving),
     ("plaza_rampart_wall", plaza_rampart_wall),
     ("plaza_corner_tower", plaza_corner_tower),
+    ("stadium_stand", stadium_stand),
+    ("stadium_stand_corner", stadium_stand_corner),
+    ("stadium_roof", stadium_roof),
+    ("stadium_floodlight_mast", stadium_floodlight_mast),
+    ("mall_atrium_gallery", mall_atrium_gallery),
+    ("mall_atrium_escalator", mall_atrium_escalator),
+    ("mall_atrium_skylight", mall_atrium_skylight),
+    ("rooftop_fox_shrine", rooftop_fox_shrine),
+    ("hall_of_mirrors_bay", hall_of_mirrors_bay),
 ]
 
 K.run_batch(BUILDERS)

@@ -1,0 +1,42 @@
+{
+  "name": "Leonardo_Giant_Crossbow_Fire", "length": 0.95, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.32, "name": "Release"}, {"t": 0.32, "name": "SFX_Thwack"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "Head": {"r": [-6.6, 4.4, 1.2]}, "RightUpperArm": {"r": [56.3, 23.5, -42.0]},
+      "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [32.5, -36.7, 21.7]}, "LeftLowerArm": {"r": [76.2, 0.0, 0.0]},
+      "LeftHand": {"r": [-10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "RightFoot": {"r": [34.2, 2.2, -8.4]},
+      "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.3, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [4.6, 0.0, 10.5]}, "RightLowerLeg": {"r": [-55.1, 0.0, 0.0]},
+      "RightFoot": {"r": [50.6, 0.8, -10.5]}, "LeftUpperLeg": {"r": [42.8, 0.0, -9.7]}, "LeftLowerLeg": {"r": [-55.6, 0.0, 0.0]}, "LeftFoot": {"r": [13.2, -6.6, 7.1]}}},
+    {"t": 0.165, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.5, 0.0, 0.0]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [81.1, 13.3, -35.2]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [81.1, -13.3, 35.2]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [6.0, 0.0, 0.0], "p": [0.0, -0.55, 0.0]}, "UpperTorso": {"r": [10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [5.1, 0.0, 13.6]}, "RightLowerLeg": {"r": [-81.6, 0.0, 0.0]},
+      "RightFoot": {"r": [70.8, 2.6, -13.3]}, "LeftUpperLeg": {"r": [50.9, 0.0, -12.8]}, "LeftLowerLeg": {"r": [-83.6, 0.0, 0.0]}, "LeftFoot": {"r": [27.3, -10.7, 7.1]}}},
+    {"t": 0.355, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-16.0, 0.0, 0.0]}}},
+    {"t": 0.37, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [46.0, 39.6, -34.0]}, "RightLowerArm": {"r": [28.0, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [46.0, -39.6, 34.0]},
+      "LeftLowerArm": {"r": [28.0, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [10.0, 0.0, 0.0], "p": [0.0, -0.6, 0.0]}, "UpperTorso": {"r": [14.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [1.1, 0.0, 14.2]}, "RightLowerLeg": {"r": [-85.4, 0.0, 0.0]},
+      "RightFoot": {"r": [74.6, 2.7, -13.9]}, "LeftUpperLeg": {"r": [49.1, 0.0, -13.6]}, "LeftLowerLeg": {"r": [-88.4, 0.0, 0.0]}, "LeftFoot": {"r": [30.1, -11.6, 7.1]}}},
+    {"t": 0.515, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-16.0, 0.0, 0.0]}}},
+    {"t": 0.53, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [46.0, 39.6, -34.0]}, "RightLowerArm": {"r": [28.0, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [46.0, -39.6, 34.0]},
+      "LeftLowerArm": {"r": [28.0, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "Head": {"r": [-6.6, 4.4, 1.2]}, "RightUpperArm": {"r": [56.3, 23.5, -42.0]},
+      "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [32.5, -36.7, 21.7]}, "LeftLowerArm": {"r": [76.2, 0.0, 0.0]},
+      "LeftHand": {"r": [-10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "RightFoot": {"r": [34.2, 2.2, -8.4]},
+      "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}}
+  ],
+  "notes": "Operator animation (Leonardo or any ally): grabs the crossbow's trigger lever with both hands and hauls it back and down; the bolt fires at Release and the recoil rocks the operator back. Timing: windup 0-0.32s, active 0.32-0.36s, recovery 0.36-0.95s. Tell: The crossbow swings to aim (visible), a 0.32 s lever pull, then one massive, slow bolt every 3 s: stay off its line or behind cover between shots. VFX: String snap and a bronze shock ring at Release; bolt trail amber. SFX: Lever ratchet, a huge 'thwack' of the string. Camera: Kick on Release for the operator."
+}

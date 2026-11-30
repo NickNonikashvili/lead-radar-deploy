@@ -1,0 +1,59 @@
+{
+  "name": "Jump_Air", "length": 0.8, "loop": true, "priority": "Movement", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [60.7, 0, 0]},
+      "RightLowerLeg": {"r": [-109.3, 0, 0]},
+      "RightFoot": {"r": [36.7, 0, 0]},
+      "LeftUpperLeg": {"r": [22.6, 0, 0]},
+      "LeftLowerLeg": {"r": [-99.2, 0, 0]},
+      "LeftFoot": {"r": [44.6, 0, 0]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [-0.8, 0, 0]},
+      "RightUpperArm": {"r": [125, 0, 35]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [118, 0, -35]},
+      "LeftLowerArm": {"r": [30, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.365, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [58, 0, 0]},
+      "RightLowerLeg": {"r": [-107.2, 0, 0]},
+      "RightFoot": {"r": [37.2, 0, 0]},
+      "LeftUpperLeg": {"r": [29.6, 0, 0]},
+      "LeftLowerLeg": {"r": [-107.5, 0, 0]},
+      "LeftFoot": {"r": [49.9, 0, 0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [132, 0, 42]},
+      "RightLowerArm": {"r": [24, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [124, 0, -40]},
+      "LeftLowerArm": {"r": [34, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0, 0, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2, 0, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [60.7, 0, 0]},
+      "RightLowerLeg": {"r": [-109.3, 0, 0]},
+      "RightFoot": {"r": [36.7, 0, 0]},
+      "LeftUpperLeg": {"r": [22.6, 0, 0]},
+      "LeftLowerLeg": {"r": [-99.2, 0, 0]},
+      "LeftFoot": {"r": [44.6, 0, 0]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [-0.8, 0, 0]},
+      "RightUpperArm": {"r": [125, 0, 35]},
+      "RightLowerArm": {"r": [30, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [118, 0, -35]},
+      "LeftLowerArm": {"r": [30, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Rising part of a jump: asymmetric tuck, arms up and out for balance. Switch to Fall when vertical velocity < 0."
+}

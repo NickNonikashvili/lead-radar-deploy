@@ -1,0 +1,42 @@
+{
+  "name": "Galileo_Moons_Of_Jupiter", "length": 1.1, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.7, "name": "Release"}, {"t": 0.7, "name": "SFX_Chimes"}, {"t": 0.7, "name": "VFX_Moons"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [1.0, -8.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [5.0, 6.0, 0.0]}, "Head": {"r": [-0.5, 1.5, -0.5]}, "RightUpperArm": {"r": [52.6, 29.1, -24.0]},
+      "RightLowerArm": {"r": [59.1, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [54.4, -26.0, 37.0]}, "LeftLowerArm": {"r": [51.8, 0.0, 0.0]},
+      "LeftHand": {"r": [40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 6.5]}, "RightLowerLeg": {"r": [-48.0, 0.0, 0.0]}, "RightFoot": {"r": [35.3, 1.4, -6.2]},
+      "LeftUpperLeg": {"r": [27.2, 0.0, -4.3]}, "LeftLowerLeg": {"r": [-48.4, 0.0, 0.0]}, "LeftFoot": {"r": [20.2, -2.0, 3.9]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [1.0, -8.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 6.5]}, "RightLowerLeg": {"r": [-48.0, 0.0, 0.0]},
+      "RightFoot": {"r": [35.3, 1.4, -6.2]}, "LeftUpperLeg": {"r": [27.2, 0.0, -4.3]}, "LeftLowerLeg": {"r": [-48.4, 0.0, 0.0]}, "LeftFoot": {"r": [20.2, -2.0, 3.9]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-0.8, 6.0, 0.1]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [77.9, 14.3, -40.6]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [77.9, -14.3, 40.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [1.0, -8.0, 0.0], "p": [0.0, -0.27, 0.0]}, "UpperTorso": {"r": [2.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [17.2, 0.0, 7.2]}, "RightLowerLeg": {"r": [-62.3, 0.0, 0.0]},
+      "RightFoot": {"r": [44.2, 2.3, -6.7]}, "LeftUpperLeg": {"r": [33.6, 0.0, -4.8]}, "LeftLowerLeg": {"r": [-62.6, 0.0, 0.0]}, "LeftFoot": {"r": [28.1, -2.7, 4.1]}}},
+    {"t": 0.44, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.8, 6.0, -0.3]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-41.4, -53.4, 8.1]}, "RightLowerArm": {"r": [131.6, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-41.4, 53.4, -8.1]},
+      "LeftLowerArm": {"r": [131.6, 0.0, 0.0]}, "LeftHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [1.0, -8.0, 0.0], "p": [0.0, -0.15, 0.0]}, "UpperTorso": {"r": [8.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [10.5, 0.0, 6.4]}, "RightLowerLeg": {"r": [-44.7, 0.0, 0.0]},
+      "RightFoot": {"r": [33.2, 1.3, -6.1]}, "LeftUpperLeg": {"r": [25.8, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-45.0, 0.0, 0.0]}, "LeftFoot": {"r": [18.3, -1.9, 3.9]}}},
+    {"t": 0.72, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [13.4, 5.7, -2.0]}}},
+    {"t": 0.74, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-172.5, 33.2, -43.3]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-172.5, -33.2, 43.3]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 1.1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [1.0, -8.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [5.0, 6.0, 0.0]}, "Head": {"r": [-0.5, 1.5, -0.5]}, "RightUpperArm": {"r": [-307.4, 29.1, -24.0]},
+      "RightLowerArm": {"r": [59.1, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-305.6, -26.0, 37.0]}, "LeftLowerArm": {"r": [51.8, 0.0, 0.0]},
+      "LeftHand": {"r": [40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 6.5]}, "RightLowerLeg": {"r": [-48.0, 0.0, 0.0]}, "RightFoot": {"r": [35.3, 1.4, -6.2]},
+      "LeftUpperLeg": {"r": [27.2, 0.0, -4.3]}, "LeftLowerLeg": {"r": [-48.4, 0.0, 0.0]}, "LeftFoot": {"r": [20.2, -2.0, 3.9]}}}
+  ],
+  "notes": "Draws an orbit around himself: the hands start together in front, sweep apart and back around his sides, then rise and meet overhead; four small amber moons fall into orbit around him. Timing: windup 0-0.70s, active 0.70-0.72s, recovery 0.72-1.10s. Tell: Four visible moons orbit him for the duration; each blocks one projectile. Bait them out (cheap projectiles) before committing your real shot. VFX: VFX_Moons: four amber moons with faint orbit lines from Release. SFX: Four soft rising chimes."
+}

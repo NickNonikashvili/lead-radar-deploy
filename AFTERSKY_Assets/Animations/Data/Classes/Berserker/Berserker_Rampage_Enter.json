@@ -1,0 +1,18 @@
+{
+  "name": "Berserker_Rampage_Enter",
+  "length": 0.9,
+  "loop": false,
+  "priority": "Action2",
+  "mask": "upper",
+  "weapon": "axe",
+  "style": "Historical",
+  "markers": [{"t": 0.08, "name": "Release"}, {"t": 0.08, "name": "VFX_RampageFlare"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-10.0, 8.0, 0.0]}, "Head": {"r": [6.5, -5.6, 1.1]}, "RightUpperArm": {"r": [2.6, 69.9, 18.9]}, "RightLowerArm": {"r": [72.3, 0.0, 0.0]}, "RightHand": {"r": [40.0, 29.5, 74.7]}, "LeftUpperArm": {"r": [17.3, -20.0, -6.2]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [14.0, 0.0, 0.0]}, "Head": {"r": [6.0, 0.0, 0.0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "Out", "pose": {"RightUpperArm": {"r": [-2.3, 62.0, 16.6]}, "RightLowerArm": {"r": [83.4, 0.0, 0.0]}, "RightHand": {"r": [31.0, 8.3, 65.0]}, "LeftUpperArm": {"r": [76.0, -38.7, -90.0]}, "LeftLowerArm": {"r": [80.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [10.0, 0.0, 0.0]}, "Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-2.5, 63.6, 18.2]}, "RightLowerArm": {"r": [81.8, 0.0, 0.0]}, "RightHand": {"r": [33.7, 11.1, 66.2]}, "LeftUpperArm": {"r": [80.0, -35.0, -90.0]}, "LeftLowerArm": {"r": [95.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-10.0, 8.0, 0.0]}, "Head": {"r": [6.5, -5.6, 1.1]}, "RightUpperArm": {"r": [2.6, 69.9, 18.9]}, "RightLowerArm": {"r": [72.3, 0.0, 0.0]}, "RightHand": {"r": [40.0, 29.5, 74.7]}, "LeftUpperArm": {"r": [17.3, -20.0, -6.2]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Rampage trigger (class passive at 100 Rage), upper-body overlay so it plays while running: a jolt, chest thrown open, a short roar with the free fist pumped. VFX: red-amber rim light flares and embers stream off the shoulders SFX: roar + heartbeat Camera: FOV +3 pulse"
+}

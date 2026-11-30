@@ -1,0 +1,3044 @@
+{
+ "name": "Unknown_Bond",
+ "length": 4.5,
+ "loop": false,
+ "priority": "Action",
+ "mask": "full",
+ "weapon": "none",
+ "style": "???",
+ "markers": [
+  {
+   "t": 0.0,
+   "name": "SFX_WhaleCall"
+  },
+  {
+   "t": 1.2,
+   "name": "VFX_WrenComesApart"
+  },
+  {
+   "t": 3.0,
+   "name": "Release"
+  },
+  {
+   "t": 3.0,
+   "name": "VFX_LightEnters"
+  },
+  {
+   "t": 3.0,
+   "name": "VFX_HUDForgets"
+  },
+  {
+   "t": 3.9,
+   "name": "VFX_NamelessStar"
+  }
+ ],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      -0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      -0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      -0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.095,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.194,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      0.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.406,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      3.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.3,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.509,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      6.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.6,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.587,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      6.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.6,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.726,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      15.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      1.5,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.804,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      17.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      1.7,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.935,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      19.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      1.9,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.053,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      19.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.138,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.2,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.211,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.284,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      11.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      3.0,
+      -0.5,
+      -6.9
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      11.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      3.0,
+      0.5,
+      6.9
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.384,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      19.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      14.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      4.6,
+      -3.7,
+      -7.9
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      14.3,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      4.6,
+      3.7,
+      7.9
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.497,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      18.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      25.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      10.6,
+      -15.0,
+      -11.4
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      25.3,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      10.6,
+      15.0,
+      11.4
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.579,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      16.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      34.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      18.1,
+      -11.1,
+      -13.7
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      34.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      18.1,
+      11.1,
+      13.7
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.704,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      16.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      40.6,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      22.6,
+      -8.3,
+      -15.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      40.6,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      22.6,
+      8.3,
+      15.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.8,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      16.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      41.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      23.0,
+      -8.1,
+      -15.1
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      41.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      23.0,
+      8.1,
+      15.1
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.875,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      19.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.4,
+      1.6,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      41.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -7.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      26.4,
+      -8.2,
+      -15.1
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      14.5,
+      2.4,
+      -0.1
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.01,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.4,
+      -1.6,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      41.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -7.8,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      26.4,
+      8.2,
+      15.1
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      14.5,
+      -2.4,
+      0.1
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.95,
+   "ease": "Constant",
+   "pose": {
+    "Head": {
+     "r": [
+      22.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      40.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -10.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.8,
+      -8.3,
+      -15.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      26.6,
+      0.0,
+      0.0
+     ]
+    },
+    "LowerTorso": {
+     "r": [
+      -20.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.02,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      40.8,
+      0.0,
+      0.0
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -10.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      29.8,
+      8.3,
+      15.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      26.6,
+      0.0,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.0,
+   "ease": "Constant",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      14.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      26.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      6.6,
+      3.4,
+      54.1
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      19.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      6.6,
+      -3.4,
+      -54.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      19.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.6,
+   "ease": "Constant",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      7.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      13.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      5.2,
+      1.4,
+      30.5
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      15.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      5.2,
+      -1.4,
+      -30.5
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      15.4,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.72,
+   "ease": "Constant",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.9,
+   "ease": "Constant",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      14.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      26.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      6.6,
+      3.4,
+      54.1
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      19.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      6.6,
+      -3.4,
+      -54.1
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      19.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 3.94,
+   "ease": "Constant",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 4.5,
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      2.4,
+      -4.8,
+      0.2
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      3.2,
+      -3.2,
+      0.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      2.4,
+      4.8,
+      -0.2
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -5.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      3.2,
+      3.2,
+      0.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      2.8,
+      0.2,
+      6.8
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      2.8,
+      -0.2,
+      -6.8
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      10.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Final mission bond. The figure in the chair comes apart into light; the light crosses the hall and enters the Stray. The Stray never breathes through it: the head lifts in missing frames, the hands open, the body leans toward the light further than anyone could stand and stays there; the light enters and they are upright with nothing in between. One frame of that moment comes back afterwards. TIMING: 4.5 s, Constant frames. Head lifts toward the light in skipped steps 0-1.2 s, hands open 1.8 s, impossible hold leaning 20 degrees toward the light 1.95-3.0 s, the light enters at 3.0 s (upright on one frame), skipped frames to neutral, and the 3.0 s pose comes back for one frame at 3.9 s. VFX: Black light with a thin white edge, like a hole cut in the screen, crossing the hall; on entry the HUD flickers to ??? then back; the UI card 'CONSTELLATION BONDED - ??? - GRADE: ???'. SFX: The horn (long, low, a whale across a dead ocean) under everything; at entry total silence for one beat. CAMERA: Locked-off camera, no shake, no movement at all; cut to dawn in the truck cab after."
+}

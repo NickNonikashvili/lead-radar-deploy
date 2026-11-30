@@ -1,0 +1,17 @@
+{
+  "name": "The_Monkey_King_Hair_Clones", "length": 1.0, "loop": false, "priority": "Action", "mask": "upper", "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0.55, "name": "Release"}, {"t": 0.55, "name": "VFX_HairClones"}, {"t": 0.55, "name": "SFX_Puff"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-8.0, 0.0, 0.0]}, "Head": {"r": [6.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [40.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [70.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.267, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 0.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [-5.0, 10.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [90.0, -76.0, -90.0]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.367, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [149.0, 0.0, -53.9]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 0.517, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-12.0, 0.0, 0.0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [-5.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [95.7, -32.9, 39.5]}, "LeftLowerArm": {"r": [75.0, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 0.617, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-14.0, 0.0, 0.0]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [-2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [90.0, 0.0, 5.7]}, "LeftLowerArm": {"r": [40.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-8.0, 0.0, 0.0]}, "Head": {"r": [6.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 15.0]}, "RightLowerArm": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [40.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [70.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: plucks a tuft from beside his head, yanks it away, brings it to his lips and blows. Tell: The pluck-and-blow is the cast. Afterwards, watch timing: clones swing 0.15 s before he does. VFX: Three hairs spin into silver-blue paper clones that pop into ink smoke when hit. SFX: Pluck, puff."
+}

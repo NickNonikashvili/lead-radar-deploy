@@ -1,0 +1,66 @@
+{
+  "name": "Historical_Bond", "length": 3.4, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.3, "name": "SFX_Rumble"}, {"t": 0.3, "name": "VFX_StarRise"}, {"t": 2.1, "name": "Release"}, {"t": 2.1, "name": "SFX_Chime"}, {"t": 2.1, "name": "VFX_AmberRelight"}, {"t": 2.6, "name": "VFX_Absorb"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.05, 0.0]}, "UpperTorso": {"r": [0.0, 0.0, 0.0]}, "Head": {"r": [-20.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-24.3, 28.2, 22.0]},
+      "RightLowerArm": {"r": [54.1, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-24.3, -28.2, -22.0]}, "LeftLowerArm": {"r": [54.1, 0.0, 0.0]},
+      "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [3.0, 0.0, 4.4]}, "RightLowerLeg": {"r": [-22.6, 0.0, 0.0]}, "RightFoot": {"r": [19.6, 0.2, -4.4]},
+      "LeftUpperLeg": {"r": [16.8, 0.0, -2.7]}, "LeftLowerLeg": {"r": [-23.7, 0.0, 0.0]}, "LeftFoot": {"r": [6.8, -0.8, 2.6]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, 0.0, 0.0], "p": [0.0, -1.05, 0.0]}, "UpperTorso": {"r": [-12.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [-18.4, 0.0, 18.4]}, "RightLowerLeg": {"r": [-113.8, 0.0, 0.0]},
+      "RightFoot": {"r": [97.1, 5.5, -17.6]}, "LeftUpperLeg": {"r": [86.3, 0.0, -21.7]}, "LeftLowerLeg": {"r": [-122.6, 0.0, 0.0]}, "LeftFoot": {"r": [40.9, -21.5, 3.1]}}},
+    {"t": 0.59, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-23.0, 0.0, 0.0]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-18.4, 27.6, 20.9]}, "RightLowerArm": {"r": [63.3, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.25, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4.0, 0.0, 0.0], "p": [0.0, -1.05, 0.0]}, "UpperTorso": {"r": [4.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [-18.4, 0.0, 18.4]}, "RightLowerLeg": {"r": [-113.8, 0.0, 0.0]},
+      "RightFoot": {"r": [97.1, 5.5, -17.6]}, "LeftUpperLeg": {"r": [86.3, 0.0, -21.7]}, "LeftLowerLeg": {"r": [-122.6, 0.0, 0.0]}, "LeftFoot": {"r": [40.9, -21.5, 3.1]}}},
+    {"t": 1.29, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 1.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-18.4, 27.6, 20.9]}, "RightLowerArm": {"r": [63.3, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.95, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.15, 0.0]}, "UpperTorso": {"r": [8.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [12.2, 0.0, 4.9]}, "RightLowerLeg": {"r": [-45.3, 0.0, 0.0]},
+      "RightFoot": {"r": [33.2, 1.0, -4.8]}, "LeftUpperLeg": {"r": [26.6, 0.0, -3.0]}, "LeftLowerLeg": {"r": [-45.9, 0.0, 0.0]}, "LeftFoot": {"r": [19.3, -1.4, 2.7]}}},
+    {"t": 1.99, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [32.0, 0.0, 0.0]}}},
+    {"t": 2.03, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [140.8, 23.2, -7.1]}, "RightLowerArm": {"r": [37.7, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 2.15, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.15, 0.0]}, "UpperTorso": {"r": [9.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [12.2, 0.0, 4.9]}, "RightLowerLeg": {"r": [-45.3, 0.0, 0.0]},
+      "RightFoot": {"r": [33.2, 1.0, -4.8]}, "LeftUpperLeg": {"r": [26.6, 0.0, -3.0]}, "LeftLowerLeg": {"r": [-45.9, 0.0, 0.0]}, "LeftFoot": {"r": [19.3, -1.4, 2.7]}}},
+    {"t": 2.19, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [33.2, 0.0, 0.0]}}},
+    {"t": 2.23, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [140.8, 23.2, -7.1]}, "RightLowerArm": {"r": [37.7, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 2.6, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [13.5, 0.0, 5.0]}, "RightLowerLeg": {"r": [-48.7, 0.0, 0.0]},
+      "RightFoot": {"r": [35.2, 1.2, -4.9]}, "LeftUpperLeg": {"r": [28.1, 0.0, -3.1]}, "LeftLowerLeg": {"r": [-49.2, 0.0, 0.0]}, "LeftFoot": {"r": [21.1, -1.4, 2.7]}}},
+    {"t": 2.64, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 2.68, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [193.5, 81.8, -125.6]}, "RightLowerArm": {"r": [86.7, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 3.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [13.5, 0.0, 5.0]}, "RightLowerLeg": {"r": [-48.7, 0.0, 0.0]},
+      "RightFoot": {"r": [35.2, 1.2, -4.9]}, "LeftUpperLeg": {"r": [28.1, 0.0, -3.1]}, "LeftLowerLeg": {"r": [-49.2, 0.0, 0.0]}, "LeftFoot": {"r": [21.1, -1.4, 2.7]}}},
+    {"t": 3.04, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 3.08, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [193.5, 81.8, -125.6]}, "RightLowerArm": {"r": [86.7, 0.0, 0.0]}, "RightHand": {"r": [40.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [53.1, -28.2, 28.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 3.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.05, 0.0]}, "UpperTorso": {"r": [0.0, 0.0, 0.0]}, "Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [155.7, 151.8, -158.0]},
+      "RightLowerArm": {"r": [54.1, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-24.3, -28.2, -22.0]}, "LeftLowerArm": {"r": [54.1, 0.0, 0.0]},
+      "LeftHand": {"r": [0.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [3.0, 0.0, 4.4]}, "RightLowerLeg": {"r": [-22.6, 0.0, 0.0]}, "RightFoot": {"r": [19.6, 0.2, -4.4]},
+      "LeftUpperLeg": {"r": [16.8, 0.0, -2.7]}, "LeftLowerLeg": {"r": [-23.7, 0.0, 0.0]}, "LeftFoot": {"r": [6.8, -0.8, 2.6]}}}
+  ],
+  "notes": "Bonding a Historical constellation (plays after the final trial, or on purchase from the Star Shop). The player kneels on one knee as the fallen star rises out of the ground in a column of amber light, follows it upward with the head, rises, reaches up as it relights amber in the sky, then closes the fist and brings it to the chest. Timing: windup 0-2.10s, active 2.10-2.20s, recovery 2.20-3.40s. Tell: Not a combat animation (no damage, no i-frames); it can be interrupted by damage like any channel. VFX: VFX_StarRise: amber column out of the ground at 0.3 s; VFX_AmberRelight: the star flares amber and bronze in the sky at 2.1 s; amber motes settle into the chest at 2.6 s (VFX_Absorb). SFX: Low earth rumble at 0.3 s, a soft server-wide chime (SFX_Chime) at 2.1 s, a warm hum at 2.6 s. Camera: Camera tilts up with the star from 1.0 s, holds on the sky around 2.1 s, returns at 2.8 s."
+}

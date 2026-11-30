@@ -1,0 +1,37 @@
+{
+  "name": "Greatsword_Idle", "length": 2, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "greatsword", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]},
+      "Head": {"r": [2.5, 22.5, 0]},
+      "RightUpperArm": {"r": [-2.4, -32.3, -75]},
+      "RightLowerArm": {"r": [11.2, 0, 0]},
+      "RightHand": {"r": [-46.4, 64, -36.1]},
+      "LeftUpperArm": {"r": [35.9, -20.9, 56.6]},
+      "LeftLowerArm": {"r": [33.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.98, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4, -30, 0]}}},
+    {"t": 1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-2.4, -32.3, -75]},
+      "RightLowerArm": {"r": [11.2, 0, 0]},
+      "RightHand": {"r": [-46.4, 64, -36.1]},
+      "LeftUpperArm": {"r": [35.9, -20.9, 56.6]},
+      "LeftLowerArm": {"r": [33.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.03, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.7, 22.5, 0]}}},
+    {"t": 2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]},
+      "Head": {"r": [2.5, 22.5, 0]},
+      "RightUpperArm": {"r": [-2.4, -32.3, -75]},
+      "RightLowerArm": {"r": [11.2, 0, 0]},
+      "RightHand": {"r": [-46.4, 64, -36.1]},
+      "LeftUpperArm": {"r": [35.9, -20.9, 56.6]},
+      "LeftLowerArm": {"r": [33.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Greatsword (also greataxe and hammer) overlay: weapon held diagonally across the body, weight sunk, shoulders heavy."
+}

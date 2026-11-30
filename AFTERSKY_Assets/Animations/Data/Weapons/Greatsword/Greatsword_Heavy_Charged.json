@@ -1,0 +1,116 @@
+{
+  "name": "Greatsword_Heavy_Charged", "length": 1.6, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "greatsword", "style": "Historical",
+  "markers": [{"t": 0.3, "name": "ChargeHold"}, {"t": 0.6, "name": "FeintWindowEnd"}, {"t": 0.9, "name": "ChargeFull"}, {"t": 0.9, "name": "VFX_ChargeFlash"}, {"t": 0.94, "name": "SFX_HeavySwing"}, {"t": 0.95, "name": "HitStart"}, {"t": 0.95, "name": "VFX_Trail"}, {"t": 1.1, "name": "HitEnd"}, {"t": 1.4, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -24, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35, 0, 11.6]},
+      "RightLowerLeg": {"r": [-93.7, 0, 0]},
+      "RightFoot": {"r": [49.5, 17.9, -7.5]},
+      "LeftUpperLeg": {"r": [46.9, 0, -12.4]},
+      "LeftLowerLeg": {"r": [-77.3, 0, 0]},
+      "LeftFoot": {"r": [33.5, 1, 7.4]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 22.5, 0]},
+      "RightUpperArm": {"r": [128.4, 57.6, -75.3]},
+      "RightLowerArm": {"r": [46.3, 0, 0]},
+      "RightHand": {"r": [62.6, -90.4, 49.7]},
+      "LeftUpperArm": {"r": [30.6, -31.5, 51]},
+      "LeftLowerArm": {"r": [53.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.265, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.9, -24, 0], "p": [0, -0.65, 0]},
+      "RightUpperLeg": {"r": [35.5, 0, 20.7]},
+      "RightLowerLeg": {"r": [-115.6, 0, 0]},
+      "RightFoot": {"r": [68.2, 25, -11.1]},
+      "LeftUpperLeg": {"r": [51.9, 0, -13]},
+      "LeftLowerLeg": {"r": [-99.6, 0, 0]},
+      "LeftFoot": {"r": [46.2, -0.9, 8.2]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [8.2, -14.7, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [215.1, 56.7, -50]},
+      "RightLowerArm": {"r": [61.7, 0, 0]},
+      "RightHand": {"r": [61.3, -90.3, 49.8]},
+      "LeftUpperArm": {"r": [103.9, -8.7, 74.9]},
+      "LeftLowerArm": {"r": [60.9, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-3.8, 29, 0]}}},
+    {"t": 0.865, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0.9, -24, 0], "p": [0, -0.72, 0]},
+      "RightUpperLeg": {"r": [36.4, 0, 22.8]},
+      "RightLowerLeg": {"r": [-121, 0, 0]},
+      "RightFoot": {"r": [73.3, 26.8, -12.5]},
+      "LeftUpperLeg": {"r": [54.7, 0, -14.3]},
+      "LeftLowerLeg": {"r": [-105.5, 0, 0]},
+      "LeftFoot": {"r": [49.3, -2.3, 8.4]}}},
+    {"t": 0.88, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [8.2, -14.7, 0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [215.1, 56.7, -50]},
+      "RightLowerArm": {"r": [61.7, 0, 0]},
+      "RightHand": {"r": [61.3, -90.3, 49.8]},
+      "LeftUpperArm": {"r": [103.9, -8.7, 74.9]},
+      "LeftLowerArm": {"r": [60.9, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.93, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-3.8, 29, 0]}}},
+    {"t": 0.985, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-16.2, -18.2, 0], "p": [0, -0.8, 0]},
+      "RightUpperLeg": {"r": [49.7, 0, 11.8]},
+      "RightLowerLeg": {"r": [-123.2, 0, 0]},
+      "RightFoot": {"r": [76.2, 16.4, -11.3]},
+      "LeftUpperLeg": {"r": [97.2, 0, -23.1]},
+      "LeftLowerLeg": {"r": [-76.4, 0, 0]},
+      "LeftFoot": {"r": [-4.4, -16.3, -1.4]}}},
+    {"t": 1, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-23.6, 5.6, 0]}}},
+    {"t": 1.02, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [72.6, 27.5, -54.2]},
+      "RightLowerArm": {"r": [34.5, 0, 0]},
+      "RightHand": {"r": [54, -90.5, 50]},
+      "LeftUpperArm": {"r": [35.3, -47.4, 45]},
+      "LeftLowerArm": {"r": [87.2, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [16.4, 9.4, 0]}}},
+    {"t": 1.165, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-21.2, -15.3, 0], "p": [0, -0.76, 0]},
+      "RightUpperLeg": {"r": [52.8, 0, 8.5]},
+      "RightLowerLeg": {"r": [-119.3, 0, 0]},
+      "RightFoot": {"r": [73.4, 12.5, -9.9]},
+      "LeftUpperLeg": {"r": [99.3, 0, -19.6]},
+      "LeftLowerLeg": {"r": [-69.7, 0, 0]},
+      "LeftFoot": {"r": [-8.3, -14, -1.5]}}},
+    {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-31, 8.5, 0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [15.6, -0.1, -61.1]},
+      "RightLowerArm": {"r": [33.2, 0, 0]},
+      "RightHand": {"r": [59.4, -90.5, 50]},
+      "LeftUpperArm": {"r": [45.4, -40, 47.4]},
+      "LeftLowerArm": {"r": [82.8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.23, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [21.5, 5.1, 0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -24, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35, 0, 11.6]},
+      "RightLowerLeg": {"r": [-93.7, 0, 0]},
+      "RightFoot": {"r": [49.5, 17.9, -7.5]},
+      "LeftUpperLeg": {"r": [46.9, 0, -12.4]},
+      "LeftLowerLeg": {"r": [-77.3, 0, 0]},
+      "LeftFoot": {"r": [33.5, 1, 7.4]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 22.5, 0]},
+      "RightUpperArm": {"r": [128.4, 57.6, -75.3]},
+      "RightLowerArm": {"r": [46.3, 0, 0]},
+      "RightHand": {"r": [62.6, -90.4, 49.7]},
+      "LeftUpperArm": {"r": [30.6, -31.5, 51]},
+      "LeftLowerArm": {"r": [53.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Charged overhead: weapon drawn far back over the shoulder, rear knee loaded. Berserker Juggernaut can't be staggered during it (SuperArmor handled in code)."
+}

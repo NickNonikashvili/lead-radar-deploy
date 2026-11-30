@@ -1,0 +1,135 @@
+{
+ "name": "Thorn_Wolf",
+ "folder": "Monsters/Rootwild/Thorn_Wolf",
+ "category": "Monsters/Rootwild",
+ "cls": "quadruped",
+ "role": "monster",
+ "size": [
+  1.94,
+  7.62,
+  4.42
+ ],
+ "bones": 20,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Rootwild/Thorn_Wolf.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.5,
+   "frames": 105,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Rootwild/Thorn_Wolf/Thorn_Wolf_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.633,
+   "frames": 19,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.32,
+     "frame": 10,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Trot cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Thorn_Wolf/Thorn_Wolf_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.833,
+   "frames": 55,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.454
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.454,
+     "frame": 14,
+     "name": "Leap"
+    },
+    {
+     "t": 0.724,
+     "frame": 22,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.784,
+     "frame": 24,
+     "name": "Land"
+    },
+    {
+     "t": 0.908,
+     "frame": 27,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (0.45s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Thorn_Wolf/Thorn_Wolf_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Thorn_Wolf/Thorn_Wolf_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.267,
+   "frames": 68,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.291,
+     "frame": 39,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.272,
+     "frame": 68,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Thorn_Wolf/Thorn_Wolf_Death.fbx"
+  }
+ ]
+}

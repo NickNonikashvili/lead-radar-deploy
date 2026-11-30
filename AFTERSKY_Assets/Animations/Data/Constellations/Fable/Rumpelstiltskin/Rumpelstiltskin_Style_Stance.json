@@ -1,0 +1,23 @@
+{
+  "name": "Rumpelstiltskin_Style_Stance", "length": 1.6, "loop": true, "priority": "Action2", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [12.0, 0.0, 8.0]}, "RightUpperArm": {"r": [75.7, 43.6, -17.5]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.7, -43.6, 17.5]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.167, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, 8.0]}, "RightUpperArm": {"r": [84.1, 57.7, -24.1]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [84.1, -57.7, 24.1]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.367, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, 8.0]}, "RightUpperArm": {"r": [75.7, 43.6, -17.5]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.7, -43.6, 17.5]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.567, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, 8.0]}, "RightUpperArm": {"r": [84.1, 57.7, -24.1]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [84.1, -57.7, 24.1]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.767, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, -8.0]}, "RightUpperArm": {"r": [75.7, 43.6, -17.5]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.7, -43.6, 17.5]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 0.967, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, -8.0]}, "RightUpperArm": {"r": [84.1, 57.7, -24.1]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [84.1, -57.7, 24.1]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 1.167, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 1.2, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, -8.0]}, "RightUpperArm": {"r": [75.7, 43.6, -17.5]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.7, -43.6, 17.5]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 1.367, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 1.4, "ease": "Linear", "pose": {"Head": {"r": [12.0, 0.0, -8.0]}, "RightUpperArm": {"r": [84.1, 57.7, -24.1]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [84.1, -57.7, 24.1]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}},
+    {"t": 1.6, "ease": "Linear", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}, "Head": {"r": [12.0, 0.0, 8.0]}, "RightUpperArm": {"r": [75.7, 43.6, -17.5]}, "RightLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [75.7, -43.6, 17.5]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Greedy overlay: hunched, rubbing his hands fast in front of the chest, head tilting slyly side to side. VFX: Gold glints between the palms. SFX: Dry-hands rubbing; snicker."
+}

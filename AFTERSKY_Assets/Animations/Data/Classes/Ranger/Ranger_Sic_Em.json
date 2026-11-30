@@ -1,0 +1,18 @@
+{
+  "name": "Ranger_Sic_Em",
+  "length": 0.75,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "bow",
+  "style": "Historical",
+  "markers": [{"t": 0.08, "name": "SFX_Whistle"}, {"t": 0.16, "name": "Release"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-2.0, -12.0, 0.0]}, "Head": {"r": [1.3, 8.4, -0.3]}, "RightUpperArm": {"r": [10.7, 12.6, 3.4]}, "RightLowerArm": {"r": [35.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [16.0, 9.5, -11.6]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 0.08, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [0.0, -6.0, 0.0]}, "Head": {"r": [0.0, 4.2, 0.0]}, "RightUpperArm": {"r": [113.2, 32.6, -47.2]}, "RightLowerArm": {"r": [63.6, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [13.8, 3.8, -9.7]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-4.0, -20.0, 0.0]}, "Head": {"r": [2.7, 14.0, -1.1]}, "RightUpperArm": {"r": [99.2, -3.0, -16.9]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "RightHand": {"r": [-100.7, 2.9, 3.5]}, "LeftUpperArm": {"r": [18.6, 17.0, -14.5]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-4.0, -20.0, 0.0]}, "Head": {"r": [2.7, 14.0, -1.1]}, "RightUpperArm": {"r": [99.2, -3.0, -16.9]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "RightHand": {"r": [-100.7, 2.9, 3.5]}, "LeftUpperArm": {"r": [18.6, 17.0, -14.5]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, -12.0, 0.0]}, "Head": {"r": [1.3, 8.4, -0.3]}, "RightUpperArm": {"r": [10.7, 12.6, 3.4]}, "RightLowerArm": {"r": [35.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [16.0, 9.5, -11.6]}, "LeftLowerArm": {"r": [35.0, 0.0, 0.0]}, "LeftHand": {"r": [-22.6, -71.3, 74.1]}}}
+  ],
+  "notes": "Sic 'Em (Beastbond skill): two fingers to the lips for a sharp whistle, then the right arm snaps out to point at the target; the companion pounces on Release. Upper body so it works on the move. VFX: faint silver-grey ash streak from the beast toward the target SFX: sharp whistle, beast snarl Camera: none"
+}

@@ -1,0 +1,227 @@
+{
+ "name": "Captain_Hoarfrost",
+ "folder": "Monsters/Frostbound_Reach/Captain_Hoarfrost",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  25.87,
+  21.12,
+  27.32
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost.png",
+ "summary": "Frostbound boss: captain of the crashed sky-ship, still at the wheel.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.4,
+   "frames": 162,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.667,
+   "frames": 110,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.836,
+     "frame": 55,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.367,
+   "frames": 71,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.996
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.047,
+     "frame": 31,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.283,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.00s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.23
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.281,
+     "frame": 38,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.534,
+     "frame": 46,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.23s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.3,
+   "frames": 129,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.758
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.758,
+     "frame": 53,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.758,
+     "frame": 53,
+     "name": "VFX_SpinTrail"
+    },
+    {
+     "t": 2.686,
+     "frame": 81,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Hoarfrost Gale: Spins with the sabre out, a ring of freezing gale. Whirlwind: coils with arms/weapon out (1.76s telegraph), then spins 360 degrees; hitbox is a ring around the body.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.667,
+   "frames": 170,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.771,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.771,
+     "frame": 53,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 5.652,
+     "frame": 170,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.833,
+   "frames": 25,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.367,
+   "frames": 101,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.94,
+     "frame": 58,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.94,
+     "frame": 58,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.374,
+     "frame": 101,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Captain_Hoarfrost/Captain_Hoarfrost_Death.fbx"
+  }
+ ]
+}

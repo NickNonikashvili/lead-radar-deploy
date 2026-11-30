@@ -1,0 +1,24 @@
+{
+  "name": "Assassin_Mark_For_Death",
+  "length": 0.6,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "dagger",
+  "style": "Historical",
+  "markers": [{"t": 0.15, "name": "Release"}, {"t": 0.15, "name": "VFX_DeathSigil"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-14.0, 10.0, 0.0]}, "Head": {"r": [9.1, -6.9, 1.8]}, "RightUpperArm": {"r": [24.8, 33.2, -0.3]}, "RightLowerArm": {"r": [67.7, 0.0, 0.0]}, "RightHand": {"r": [178.7, 22.1, -173.2]}, "LeftUpperArm": {"r": [52.2, -44.1, 17.8]}, "LeftLowerArm": {"r": [67.3, 0.0, 0.0]}, "LeftHand": {"r": [161.6, -28.4, 114.6]}}},
+    {"t": 0.011, "ease": "Cubic", "dir": "Out", "pose": {"LeftHand": {"r": [170.8, -104.2, 147.3]}}},
+    {"t": 0.021, "ease": "Linear", "pose": {"RightUpperArm": {"r": [26.6, 53.1, 0.6]}, "RightLowerArm": {"r": [111.5, 0.0, 0.0]}, "RightHand": {"r": [105.0, 125.4, -151.7]}, "LeftUpperArm": {"r": [46.4, -60.1, 11.5]}, "LeftLowerArm": {"r": [81.3, 0.0, 0.0]}, "LeftHand": {"r": [180.0, -180.0, 180.0]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-8.0, 18.0, 0.0]}, "Head": {"r": [5.3, -12.5, 1.9]}, "RightUpperArm": {"r": [71.3, 47.8, -24.6]}, "RightLowerArm": {"r": [119.4, 0.0, 0.0]}, "RightHand": {"r": [98.1, 218.0, -213.2]}, "LeftUpperArm": {"r": [51.2, -48.3, 14.8]}, "LeftLowerArm": {"r": [70.1, 0.0, 0.0]}, "LeftHand": {"r": [153.6, -34.4, 105.7]}}},
+    {"t": 0.148, "ease": "Linear", "pose": {"RightUpperArm": {"r": [61.7, 23.8, 0.0]}, "RightLowerArm": {"r": [109.2, 0.0, 0.0]}, "RightHand": {"r": [53.0, 205.6, -237.1]}, "LeftUpperArm": {"r": [48.0, -56.3, 18.9]}, "LeftLowerArm": {"r": [80.6, 0.0, 0.0]}, "LeftHand": {"r": [180.0, -180.0, 180.0]}}},
+    {"t": 0.154, "ease": "Linear", "pose": {"LeftHand": {"r": [173.3, -97.5, 138.4]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-10.0, -10.0, 0.0]}, "Head": {"r": [6.5, 6.9, -1.3]}, "RightUpperArm": {"r": [102.7, -2.2, -9.8]}, "RightLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [77.1, 180.0, -180.0]}, "LeftUpperArm": {"r": [53.0, -27.8, 27.9]}, "LeftLowerArm": {"r": [54.4, 0.0, 0.0]}, "LeftHand": {"r": [166.6, -15.0, 96.9]}}},
+    {"t": 0.206, "ease": "Cubic", "dir": "Out", "pose": {"LeftHand": {"r": [173.3, -97.5, 138.4]}}},
+    {"t": 0.251, "ease": "Linear", "pose": {"RightUpperArm": {"r": [47.7, 38.9, 15.9]}, "RightLowerArm": {"r": [61.0, 0.0, 0.0]}, "RightHand": {"r": [31.0, 159.5, -297.8]}, "LeftUpperArm": {"r": [49.2, -53.9, 20.0]}, "LeftLowerArm": {"r": [78.2, 0.0, 0.0]}, "LeftHand": {"r": [180.0, -180.0, 180.0]}}},
+    {"t": 0.425, "ease": "Linear", "pose": {"LeftHand": {"r": [170.8, -104.2, 147.3]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-14.0, 10.0, 0.0]}, "Head": {"r": [9.1, -6.9, 1.8]}, "RightUpperArm": {"r": [24.8, 33.2, -0.3]}, "RightLowerArm": {"r": [67.7, 0.0, 0.0]}, "RightHand": {"r": [-1.3, 157.9, -353.2]}, "LeftUpperArm": {"r": [52.2, -44.1, 17.8]}, "LeftLowerArm": {"r": [67.3, 0.0, 0.0]}, "LeftHand": {"r": [161.6, -28.4, 114.6]}}}
+  ],
+  "notes": "Mark for Death (Execution skill): the dagger flips to a forward grip and flicks at the target as if drawing a mark in the air; the next 3 hits on it deal bonus damage. VFX: a small ink sigil (a crossed-out eye) appears over the target on Release SFX: blade flick + whispered tick Camera: none"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Cleopatra_Style_Flourish", "length": 1.4, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "dagger", "style": "Historical",
+  "markers": [{"t": 0.45, "name": "SFX_Chime"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [-40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [4.0, 18.0, 4.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]},
+      "RightFoot": {"r": [33.5, 2.4, -3.8]}, "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.0, 37.0, -0.7]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [-3.2, 27.3, -33.5]},
+      "LeftLowerArm": {"r": [136.7, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [4.0, 18.0, 4.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]},
+      "RightFoot": {"r": [33.5, 2.4, -3.8]}, "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}},
+    {"t": 0.88, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [10.0, 37.0, -0.7]}}},
+    {"t": 0.91, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [-3.2, 27.3, -33.5]},
+      "LeftLowerArm": {"r": [136.7, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [-40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}}
+  ],
+  "notes": "A dismissive flick of the left hand, palm out, as she turns her chin away and looks down her nose, then turns back to face the opponent. VFX: Gold shimmer trailing the hand. SFX: Bracelet chime."
+}

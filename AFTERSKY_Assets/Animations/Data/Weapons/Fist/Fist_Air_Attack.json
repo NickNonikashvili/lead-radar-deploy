@@ -1,0 +1,82 @@
+{
+  "name": "Fist_Air_Attack", "length": 0.45, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "fist", "style": "Historical",
+  "markers": [{"t": 0.11, "name": "SFX_Punch"}, {"t": 0.12, "name": "HitStart"}, {"t": 0.22, "name": "HitEnd"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -22, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [75.8, 0, -14]},
+      "RightLowerLeg": {"r": [-104.7, 0, 0]},
+      "RightFoot": {"r": [22.6, -5, 2]},
+      "LeftUpperLeg": {"r": [20.8, 0, 7.6]},
+      "LeftLowerLeg": {"r": [-99.5, 0, 0]},
+      "LeftFoot": {"r": [58.5, 13.6, -3.4]},
+      "UpperTorso": {"r": [-6, 4, 0]},
+      "Head": {"r": [4.1, 13.5, 0]},
+      "RightUpperArm": {"r": [36.9, 40, -28.7]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [34.8, 2.2, 14.2]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.05, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [149.7, -52.2, -69.2]}}},
+    {"t": 0.065, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0, -40, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [75, 0, -22.9]},
+      "RightLowerLeg": {"r": [-99.4, 0, 0]},
+      "RightFoot": {"r": [13.8, -7.1, 4.6]},
+      "LeftUpperLeg": {"r": [11.4, 0, 18.5]},
+      "LeftLowerLeg": {"r": [-91.8, 0, 0]},
+      "LeftFoot": {"r": [60, 25, -9.3]}}},
+    {"t": 0.08, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-6, 4, 0]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [165.8, -65.4, -75]},
+      "RightLowerArm": {"r": [121.9, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [32.3, 18.9, 7.4]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.13, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [2.5, 27, 0]}}},
+    {"t": 0.135, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15, 10, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [79, 0, 8.6]},
+      "RightLowerLeg": {"r": [-115.1, 0, 0]},
+      "RightFoot": {"r": [41, 4.2, -0.4]},
+      "LeftUpperLeg": {"r": [47.9, 0, 1]},
+      "LeftLowerLeg": {"r": [-103.8, 0, 0]},
+      "LeftFoot": {"r": [45.7, -3.6, 0.3]}}},
+    {"t": 0.135, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [155.1, -56.6, -64.9]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-10, 10, 0]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [80.4, 5.3, 5.7]},
+      "RightLowerArm": {"r": [23.2, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [59, -30.3, 32.3]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.3, -15, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -22, 0], "p": [0, 0.1, 0]},
+      "RightUpperLeg": {"r": [75.8, 0, -14]},
+      "RightLowerLeg": {"r": [-104.7, 0, 0]},
+      "RightFoot": {"r": [22.6, -5, 2]},
+      "LeftUpperLeg": {"r": [20.8, 0, 7.6]},
+      "LeftLowerLeg": {"r": [-99.5, 0, 0]},
+      "LeftFoot": {"r": [58.5, 13.6, -3.4]},
+      "UpperTorso": {"r": [-6, 4, 0]},
+      "Head": {"r": [4.1, 13.5, 0]},
+      "RightUpperArm": {"r": [36.9, 40, -28.7]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [34.8, 2.2, 14.2]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Air: diving straight punch."
+}

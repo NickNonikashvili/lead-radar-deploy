@@ -1,0 +1,35 @@
+{
+  "name": "Joan_Of_Arc_Style_Stance", "length": 3.2, "loop": true, "priority": "Action2", "mask": "upper", 
+  "weapon": "spear", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [0.5, -4.5, 0.0]}, "RightUpperArm": {"r": [16.0, 38.8, -7.6]}, "RightLowerArm": {"r": [67.3, 0.0, 0.0]},
+      "RightHand": {"r": [-48.5, -23.2, -24.0]}, "LeftUpperArm": {"r": [84.8, -17.6, 50.0]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-29.5, 58.1, 25.7]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [3.5, 4.0, 0.0]}}},
+    {"t": 0.86, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-0.6, -3.0, -0.1]}}},
+    {"t": 0.92, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [17.2, 38.7, -8.5]}, "RightLowerArm": {"r": [67.1, 0.0, 0.0]}, "RightHand": {"r": [-52.2, -18.8, -22.5]}, "LeftUpperArm": {"r": [84.2, -18.8, 49.2]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-25.9, 63.2, 23.5]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2.0, 2.0, 0.0]}}},
+    {"t": 1.66, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [0.5, -1.5, 0.0]}}},
+    {"t": 1.72, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [17.7, 38.9, -9.4]}, "RightLowerArm": {"r": [67.5, 0.0, 0.0]}, "RightHand": {"r": [-52.7, -13.5, -17.1]}, "LeftUpperArm": {"r": [83.8, -19.3, 49.1]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-14.9, 66.1, 13.7]}}},
+    {"t": 2.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0.5, 4.0, 0.0]}}},
+    {"t": 2.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.6, -3.0, 0.1]}}},
+    {"t": 2.52, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [16.6, 38.9, -8.4]}, "RightLowerArm": {"r": [67.6, 0.0, 0.0]}, "RightHand": {"r": [-49.4, -17.9, -19.6]}, "LeftUpperArm": {"r": [84.5, -18.1, 49.7]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-20.8, 61.5, 18.4]}}},
+    {"t": 3.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [0.5, -4.5, 0.0]}, "RightUpperArm": {"r": [16.0, 38.8, -7.6]}, "RightLowerArm": {"r": [67.3, 0.0, 0.0]},
+      "RightHand": {"r": [-48.5, -23.2, -24.0]}, "LeftUpperArm": {"r": [84.8, -17.6, 50.0]}, "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-29.5, 58.1, 25.7]}}}
+  ],
+  "notes": "Upper overlay: banner-spear two-handed on a forward diagonal, banner flying high; the tip sways a little with her breath, chin up. VFX: Amber edge-light on the banner cloth; cloth sim does the rest. SFX: Cloth flutter."
+}

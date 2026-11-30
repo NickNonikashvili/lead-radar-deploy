@@ -1,0 +1,21 @@
+{
+  "name": "The_Boy_Who_Cried_Wolf_Shepherds_Sling", "length": 1.0, "loop": false, "priority": "Action", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.5, "name": "Release"}, {"t": 0.5, "name": "VFX_SlingStone"}, {"t": 0.5, "name": "SFX_SlingSnap"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 0.0]}, "Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [5.0, 0.0, 10.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.067, "ease": "Linear", "pose": {"UpperTorso": {"r": [5.0, -20.0, 0.0]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {"Head": {"r": [0.0, 20.0, 0.0]}, "RightUpperArm": {"r": [-180.0, 0.0, 16.7]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [101.3, 0.0, -5.6]}, "LeftLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.187, "ease": "Linear", "pose": {"UpperTorso": {"r": [5.0, -20.0, 0.0]}}},
+    {"t": 0.22, "ease": "Linear", "pose": {"Head": {"r": [0.0, 20.0, 0.0]}, "RightUpperArm": {"r": [-180.0, 0.0, 16.7]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [101.3, 0.0, -5.6]}, "LeftLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 120.0, 0.0]}}},
+    {"t": 0.307, "ease": "Linear", "pose": {"UpperTorso": {"r": [5.0, -20.0, 0.0]}}},
+    {"t": 0.34, "ease": "Linear", "pose": {"Head": {"r": [0.0, 20.0, 0.0]}, "RightUpperArm": {"r": [-180.0, 0.0, 16.7]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [101.3, 0.0, -5.6]}, "LeftLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 240.0, 0.0]}}},
+    {"t": 0.417, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [5.0, -20.0, 0.0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [0.0, 20.0, 0.0]}, "RightUpperArm": {"r": [-180.0, 0.0, 16.7]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [101.3, 0.0, -5.6]}, "LeftLowerArm": {"r": [10.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 360.0, 0.0]}}},
+    {"t": 0.467, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-12.0, 25.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [0.0, -5.0, 0.0]}, "RightUpperArm": {"r": [95.7, 0.0, 5.7]}, "RightLowerArm": {"r": [10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [71.6, 0.0, -32.3]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 360.0, 0.0]}}},
+    {"t": 0.617, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-15.0, 30.0, 0.0]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [0.0, -10.0, 0.0]}, "RightUpperArm": {"r": [63.4, 0.0, -18.5]}, "RightLowerArm": {"r": [15.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-10.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 360.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 0.0]}, "Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [5.0, 0.0, 10.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 360.0, 0.0]}}}
+  ],
+  "notes": "Upper-body: raises the sling overhead and whirls it (wrist keyed every 120 degrees) while the free hand sights the target, then whips the arm forward and down to release. Tell: 0.45 s of overhead whirling with a whirr; the stone flies on a visible high arc and drops. VFX: Silver streak on the stone; dazed headshots get spinning paper stars. SFX: Whirr; snap; stone whistle."
+}

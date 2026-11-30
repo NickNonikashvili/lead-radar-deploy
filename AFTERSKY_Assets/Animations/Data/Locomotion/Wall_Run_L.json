@@ -1,0 +1,97 @@
+{
+  "name": "Wall_Run_L", "length": 0.5, "loop": true, "priority": "Movement", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0, "name": "Footstep"}, {"t": 0.25, "name": "Footstep"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-8, -6, -24], "p": [0, -0.12, 0]},
+      "LeftUpperLeg": {"r": [41.1, 0, 1.1]},
+      "LeftLowerLeg": {"r": [-42.8, 0, 0]},
+      "LeftFoot": {"r": [16.3, 13, 20.5]},
+      "RightUpperLeg": {"r": [-19.1, 0, -19.3]},
+      "RightLowerLeg": {"r": [-118.4, 0, 0]},
+      "RightFoot": {"r": [109.1, -11.4, 42.7]},
+      "UpperTorso": {"r": [-4, 6, 8]},
+      "Head": {"r": [5, 0, 3.2]},
+      "LeftUpperArm": {"r": [25, 0, -75]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [30, 0, 35]},
+      "RightLowerArm": {"r": [70, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]}}},
+    {"t": 0.095, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-9, -4, -24], "p": [0, -0.3, 0]},
+      "LeftUpperLeg": {"r": [39.6, 0, 2.4]},
+      "LeftLowerLeg": {"r": [-67.5, 0, 0]},
+      "LeftFoot": {"r": [34.8, 8.5, 21.3]},
+      "RightUpperLeg": {"r": [-36.4, 0, -53.4]},
+      "RightLowerLeg": {"r": [-125.4, 0, 0]},
+      "RightFoot": {"r": [138.9, 9.4, 75.4]}}},
+    {"t": 0.11, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4, 4, 8]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [25, 0, -75]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [30, 0, 35]},
+      "RightLowerArm": {"r": [70, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]}}},
+    {"t": 0.16, "ease": "Linear", "pose": {
+      "Head": {"r": [5.4, 0, 3.2]}}},
+    {"t": 0.215, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-8, 6, -24], "p": [0, -0.12, 0]},
+      "LeftUpperLeg": {"r": [2, 0, -19]},
+      "LeftLowerLeg": {"r": [-101.3, 0, 0]},
+      "LeftFoot": {"r": [78.1, -25.8, 36.2]},
+      "RightUpperLeg": {"r": [71.8, 0, 4.5]},
+      "RightLowerLeg": {"r": [-87.1, 0, 0]},
+      "RightFoot": {"r": [34.4, 5.6, 21.9]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4, -6, 8]}}},
+    {"t": 0.25, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [25, 0, -75]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20, 0, 35]},
+      "RightLowerArm": {"r": [70, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "Head": {"r": [5, 0, 3.2]}}},
+    {"t": 0.345, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-9, 4, -24], "p": [0, -0.3, 0]},
+      "LeftUpperLeg": {"r": [0.2, 0, -52.2]},
+      "LeftLowerLeg": {"r": [-124.7, 0, 0]},
+      "LeftFoot": {"r": [123.2, -21.5, 75.2]},
+      "RightUpperLeg": {"r": [62.1, 0, 0.7]},
+      "RightLowerLeg": {"r": [-106.2, 0, 0]},
+      "RightFoot": {"r": [53.9, 0.6, 23.9]}}},
+    {"t": 0.36, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4, -4, 8]}}},
+    {"t": 0.38, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [25, 0, -75]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20, 0, 35]},
+      "RightLowerArm": {"r": [70, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]}}},
+    {"t": 0.41, "ease": "Linear", "pose": {
+      "Head": {"r": [5.4, 0, 3.2]}}},
+    {"t": 0.5, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-8, -6, -24], "p": [0, -0.12, 0]},
+      "LeftUpperLeg": {"r": [41.1, 0, 1.1]},
+      "LeftLowerLeg": {"r": [-42.8, 0, 0]},
+      "LeftFoot": {"r": [16.3, 13, 20.5]},
+      "RightUpperLeg": {"r": [-19.1, 0, -19.3]},
+      "RightLowerLeg": {"r": [-118.4, 0, 0]},
+      "RightFoot": {"r": [109.1, -11.4, 42.7]},
+      "UpperTorso": {"r": [-4, 6, 8]},
+      "Head": {"r": [5, 0, 3.2]},
+      "LeftUpperArm": {"r": [25, 0, -75]},
+      "LeftLowerArm": {"r": [20, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [30, 0, 35]},
+      "RightLowerArm": {"r": [70, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Mirror of Wall_Run_R (wall on the LEFT)."
+}

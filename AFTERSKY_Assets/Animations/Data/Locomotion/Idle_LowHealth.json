@@ -1,0 +1,97 @@
+{
+  "name": "Idle_LowHealth", "length": 2.4, "loop": true, "priority": "Idle", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0, "name": "SFX_BreathIn"}, {"t": 1.2, "name": "SFX_BreathIn"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8, 0, 2], "p": [0, -0.32, 0]},
+      "RightUpperLeg": {"r": [47.4, 0, 4.5]},
+      "RightLowerLeg": {"r": [-63.6, 0, 0]},
+      "RightFoot": {"r": [24.2, 2.6, -5.5]},
+      "LeftUpperLeg": {"r": [23.6, 0, -8]},
+      "LeftLowerLeg": {"r": [-67.9, 0, 0]},
+      "LeftFoot": {"r": [52.5, -2.4, 5.7]},
+      "UpperTorso": {"r": [-20, -4, 4]},
+      "Head": {"r": [23.6, 3, -2.7]},
+      "RightUpperArm": {"r": [6, 0, 10]},
+      "RightLowerArm": {"r": [8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [48, 0, 38]},
+      "LeftLowerArm": {"r": [105, 0, 0]},
+      "LeftHand": {"r": [0, 0, 20]}}},
+    {"t": 0.565, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8, 0, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [52.9, 0, 7.7]},
+      "RightLowerLeg": {"r": [-74.6, 0, 0]},
+      "RightFoot": {"r": [29.9, 5.4, -5.4]},
+      "LeftUpperLeg": {"r": [25.5, 0, -5.8]},
+      "LeftLowerLeg": {"r": [-74.9, 0, 0]},
+      "LeftFoot": {"r": [57.5, -1.7, 5.5]}}},
+    {"t": 0.58, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-27, -4, 4]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [6, 0, 10]},
+      "RightLowerArm": {"r": [8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [48, 0, 38]},
+      "LeftLowerArm": {"r": [105, 0, 0]},
+      "LeftHand": {"r": [0, 0, 20]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [26.4, 3, -1.8]}}},
+    {"t": 1.165, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8, 0, -2], "p": [0, -0.33, 0]},
+      "RightUpperLeg": {"r": [50.4, 0, 9.7]},
+      "RightLowerLeg": {"r": [-68.6, 0, 0]},
+      "RightFoot": {"r": [26.6, 6.8, -5.2]},
+      "LeftUpperLeg": {"r": [22.2, 0, -2.7]},
+      "LeftLowerLeg": {"r": [-65, 0, 0]},
+      "LeftFoot": {"r": [50.7, -0.4, 4.6]}}},
+    {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-21, -4, 4]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [6, 0, 10]},
+      "RightLowerArm": {"r": [8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [48, 0, 38]},
+      "LeftLowerArm": {"r": [105, 0, 0]},
+      "LeftHand": {"r": [0, 0, 20]}}},
+    {"t": 1.23, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [24, 3, -0.9]}}},
+    {"t": 1.765, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8, 0, 0], "p": [0, -0.41, 0]},
+      "RightUpperLeg": {"r": [53.5, 0, 7.8]},
+      "RightLowerLeg": {"r": [-75.7, 0, 0]},
+      "RightFoot": {"r": [30.5, 5.5, -5.5]},
+      "LeftUpperLeg": {"r": [25.9, 0, -5.8]},
+      "LeftLowerLeg": {"r": [-76, 0, 0]},
+      "LeftFoot": {"r": [58.2, -1.8, 5.6]}}},
+    {"t": 1.78, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-27, -4, 4]}}},
+    {"t": 1.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [6, 0, 10]},
+      "RightLowerArm": {"r": [8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [48, 0, 38]},
+      "LeftLowerArm": {"r": [105, 0, 0]},
+      "LeftHand": {"r": [0, 0, 20]}}},
+    {"t": 1.83, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [26.4, 3, -1.8]}}},
+    {"t": 2.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-8, 0, 2], "p": [0, -0.32, 0]},
+      "RightUpperLeg": {"r": [47.4, 0, 4.5]},
+      "RightLowerLeg": {"r": [-63.6, 0, 0]},
+      "RightFoot": {"r": [24.2, 2.6, -5.5]},
+      "LeftUpperLeg": {"r": [23.6, 0, -8]},
+      "LeftLowerLeg": {"r": [-67.9, 0, 0]},
+      "LeftFoot": {"r": [52.5, -2.4, 5.7]},
+      "UpperTorso": {"r": [-20, -4, 4]},
+      "Head": {"r": [23.6, 3, -2.7]},
+      "RightUpperArm": {"r": [6, 0, 10]},
+      "RightLowerArm": {"r": [8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [48, 0, 38]},
+      "LeftLowerArm": {"r": [105, 0, 0]},
+      "LeftHand": {"r": [0, 0, 20]}}}
+  ],
+  "notes": "Below 25% health. Hunched, knees soft, left hand clutching the right ribs, heavy breaths twice per loop, slight sway. Head down but eyes forward. SFX: ragged breathing on each 0.6 s inhale."
+}

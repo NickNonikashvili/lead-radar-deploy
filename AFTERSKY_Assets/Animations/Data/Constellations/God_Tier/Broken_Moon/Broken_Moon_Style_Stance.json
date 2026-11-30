@@ -1,0 +1,263 @@
+{
+ "name": "Broken_Moon_Style_Stance",
+ "length": 4.0,
+ "loop": true,
+ "priority": "Action2",
+ "mask": "upper",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      5.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      12.0,
+      0.0,
+      6.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      24.7,
+      -31.0,
+      27.9
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      81.8,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      31.0,
+      -32.7
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      87.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 1.333,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      7.0,
+      6.0,
+      2.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      -6.0,
+      10.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      31.5,
+      -30.8,
+      34.6
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      88.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      27.8,
+      31.0,
+      -31.0
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      85.5,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 2.667,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      6.0,
+      -4.0,
+      -1.0
+     ]
+    },
+    "Head": {
+     "r": [
+      14.0,
+      4.0,
+      2.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      27.8,
+      -31.0,
+      31.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      85.5,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      40.9,
+      28.2,
+      -43.6
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      89.6,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 4.0,
+   "pose": {
+    "UpperTorso": {
+     "r": [
+      5.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      12.0,
+      0.0,
+      6.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      24.7,
+      -31.0,
+      27.9
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      81.8,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      29.6,
+      31.0,
+      -32.7
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      87.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Upper-body overlay: arms drift as if underwater, palms up, face tilted to the sky. TIMING: 4.0 s loop at Action2; fade out under Action-priority powers. VFX: Three small moon shards orbit at shoulder height; dust motes falling upward."
+}

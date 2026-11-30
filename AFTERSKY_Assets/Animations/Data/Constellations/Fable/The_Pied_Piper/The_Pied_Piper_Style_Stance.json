@@ -1,0 +1,23 @@
+{
+  "name": "The_Pied_Piper_Style_Stance", "length": 2.0, "loop": true, "priority": "Action2", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.0, "name": "VFX_BeatPulse"}, {"t": 0.5, "name": "VFX_BeatPulse"}, {"t": 1.0, "name": "VFX_BeatPulse"}, {"t": 1.5, "name": "VFX_BeatPulse"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 3.0]}, "Head": {"r": [0.0, 0.0, -3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.217, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 3.0]}}},
+    {"t": 0.25, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [-8.0, 0.0, -3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 40.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.467, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 0.0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 80.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.717, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, -3.0]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [-8.0, 0.0, 3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 120.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 0.967, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, -3.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [0.0, 0.0, 3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 80.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 1.217, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, -3.0]}}},
+    {"t": 1.25, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [-8.0, 0.0, 3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 40.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 1.467, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 0.0]}}},
+    {"t": 1.5, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 1.717, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 3.0]}}},
+    {"t": 1.75, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [-8.0, 0.0, -3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, -20.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}},
+    {"t": 2.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-2.0, 0.0, 3.0]}, "Head": {"r": [0.0, 0.0, -3.0]}, "RightUpperArm": {"r": [20.0, 0.0, 10.0]}, "RightLowerArm": {"r": [60.0, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [5.0, 0.0, -10.0]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Showman overlay on the 0.5 s beat: twirls the pipe between the fingers, head bobbing on every beat and shoulders swaying every two. VFX: The pipe pulses silver-blue on each beat (Tune). SFX: Faint hummed tune."
+}

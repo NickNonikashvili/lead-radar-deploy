@@ -1,0 +1,58 @@
+{
+  "name": "Leonardo_Style_Flourish", "length": 1.5, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "tome", "style": "Historical",
+  "markers": [{"t": 0.35, "name": "VFX_Page"}, {"t": 1.15, "name": "SFX_Clap"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "Head": {"r": [-6.6, 4.4, 1.2]}, "RightUpperArm": {"r": [56.3, 23.5, -42.0]},
+      "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [32.5, -36.7, 21.7]}, "LeftLowerArm": {"r": [76.2, 0.0, 0.0]},
+      "LeftHand": {"r": [-10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "RightFoot": {"r": [34.2, 2.2, -8.4]},
+      "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [0.0, -4.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]},
+      "RightFoot": {"r": [34.2, 2.2, -8.4]}, "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.375, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-3.7, 13.5, 1.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [56.3, 23.5, -42.0]}, "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [96.8, -6.2, 33.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [0.0, -4.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]},
+      "RightFoot": {"r": [34.2, 2.2, -8.4]}, "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.625, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-5.7, 13.4, 1.5]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [88.8, -1.9, -47.0]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [96.8, -6.2, 33.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [0.0, -4.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]},
+      "RightFoot": {"r": [34.2, 2.2, -8.4]}, "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.775, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-5.7, 13.4, 1.5]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [88.7, -6.2, -44.5]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [96.8, -6.2, 33.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [0.0, -4.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]},
+      "RightFoot": {"r": [34.2, 2.2, -8.4]}, "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 0.925, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-5.7, 13.4, 1.5]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [88.7, -8.9, -47.5]}, "RightLowerArm": {"r": [3.9, 0.0, 0.0]}, "RightHand": {"r": [-20.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [96.8, -6.2, 33.6]},
+      "LeftLowerArm": {"r": [3.9, 0.0, 0.0]}, "LeftHand": {"r": [-70.0, 0.0, 0.0]}}},
+    {"t": 1.15, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]},
+      "RightFoot": {"r": [34.2, 2.2, -8.4]}, "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}},
+    {"t": 1.175, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-2.6, 4.4, 0.9]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [56.3, 23.5, -42.0]}, "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [39.9, -32.9, 34.9]},
+      "LeftLowerArm": {"r": [67.9, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "Head": {"r": [-6.6, 4.4, 1.2]}, "RightUpperArm": {"r": [56.3, 23.5, -42.0]},
+      "RightLowerArm": {"r": [46.5, 0.0, 0.0]}, "RightHand": {"r": [-25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [32.5, -36.7, 21.7]}, "LeftLowerArm": {"r": [76.2, 0.0, 0.0]},
+      "LeftHand": {"r": [-10.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [11.8, 0.0, 9.2]}, "RightLowerLeg": {"r": [-47.8, 0.0, 0.0]}, "RightFoot": {"r": [34.2, 2.2, -8.4]},
+      "LeftUpperLeg": {"r": [22.0, 0.0, -6.0]}, "LeftLowerLeg": {"r": [-49.0, 0.0, 0.0]}, "LeftFoot": {"r": [25.2, -2.4, 6.0]}}}
+  ],
+  "notes": "Snaps the notebook up to show the opponent a page (a mirror-written sketch of them), adds three quick strokes, then snaps it shut. VFX: The page glows amber with a sketch of the opponent at VFX_Page. SFX: Page snap, quick scratching, book clap."
+}

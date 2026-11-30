@@ -1,0 +1,19 @@
+{
+  "name": "Knight_Unbreakable_Wall",
+  "length": 0.6,
+  "loop": false,
+  "priority": "Action2",
+  "mask": "upper",
+  "weapon": "sword_shield",
+  "style": "Historical",
+  "markers": [{"t": 0.07, "name": "VFX_ShieldFlash"}, {"t": 0.12, "name": "Release"}, {"t": 0.12, "name": "VFX_PostureReflect"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-3.0, -14.0, 0.0]}, "Head": {"r": [2.0, 9.8, -0.6]}, "RightUpperArm": {"r": [-19.1, 53.0, 51.3]}, "RightLowerArm": {"r": [79.7, 0.0, 0.0]}, "RightHand": {"r": [-12.7, -54.3, -6.5]}, "LeftUpperArm": {"r": [-56.7, -63.7, -57.0]}, "LeftLowerArm": {"r": [108.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.07, "ease": "Constant", "pose": {"UpperTorso": {"r": [8.0, 4.0, 0.0]}, "Head": {"r": [-5.2, -2.8, -0.4]}, "RightUpperArm": {"r": [-37.8, 33.5, 49.6]}, "RightLowerArm": {"r": [110.8, 0.0, 0.0]}, "RightHand": {"r": [-14.6, -49.5, -6.7]}, "LeftUpperArm": {"r": [-121.4, -80.1, -113.7]}, "LeftLowerArm": {"r": [135.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [8.0, 4.0, 0.0]}, "Head": {"r": [-5.2, -2.8, -0.4]}, "RightUpperArm": {"r": [-37.8, 33.5, 49.6]}, "RightLowerArm": {"r": [110.8, 0.0, 0.0]}, "RightHand": {"r": [-14.6, -49.5, -6.7]}, "LeftUpperArm": {"r": [-121.4, -80.1, -113.7]}, "LeftLowerArm": {"r": [135.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-8.0, -26.0, 0.0]}, "Head": {"r": [5.4, 18.1, -2.8]}}},
+    {"t": 0.26, "ease": "Cubic", "dir": "Out", "pose": {"RightUpperArm": {"r": [-29.5, 56.6, 65.4]}, "RightLowerArm": {"r": [78.1, 0.0, 0.0]}, "RightHand": {"r": [0.0, -54.4, 0.0]}, "LeftUpperArm": {"r": [-47.0, -49.3, -48.3]}, "LeftLowerArm": {"r": [112.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-3.0, -14.0, 0.0]}, "Head": {"r": [2.0, 9.8, -0.6]}, "RightUpperArm": {"r": [-19.1, 53.0, 51.3]}, "RightLowerArm": {"r": [79.7, 0.0, 0.0]}, "RightHand": {"r": [-12.7, -54.3, -6.5]}, "LeftUpperArm": {"r": [-56.7, -63.7, -57.0]}, "LeftLowerArm": {"r": [108.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Unbreakable Wall (Bulwark capstone) proc overlay: the hit that would break posture rocks the shield back, then the knight shoves it forward and the posture damage is reflected. Plays over block/locomotion. VFX: shield face flashes amber, then a bronze shock ring pushes outward (Release = reflect) SFX: deep gong + iron scrape Camera: 2-frame hit-stop on the proc"
+}

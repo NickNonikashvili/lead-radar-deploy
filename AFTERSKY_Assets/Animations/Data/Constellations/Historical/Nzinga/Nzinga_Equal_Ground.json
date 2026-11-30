@@ -1,0 +1,42 @@
+{
+  "name": "Nzinga_Equal_Ground", "length": 0.95, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "axe", "style": "Historical",
+  "markers": [{"t": 0.28, "name": "Footstep"}, {"t": 0.45, "name": "Footstep"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.0, -15.0, 0.0], "p": [0.0, -0.62, 0.0]}, "UpperTorso": {"r": [-12.0, 0.0, 0.0]}, "Head": {"r": [11.6, 11.2, -0.8]}, "RightUpperArm": {"r": [-70.7, 39.3, 51.2]},
+      "RightLowerArm": {"r": [88.9, 0.0, 0.0]}, "RightHand": {"r": [171.7, 31.2, -175.7]}, "LeftUpperArm": {"r": [51.5, -29.6, 22.3]}, "LeftLowerArm": {"r": [41.3, 0.0, 0.0]},
+      "LeftHand": {"r": [-20.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [30.1, 0.0, 23.2]}, "RightLowerLeg": {"r": [-89.2, 0.0, 0.0]}, "RightFoot": {"r": [66.6, 9.3, -22.8]},
+      "LeftUpperLeg": {"r": [65.1, 0.0, -27.2]}, "LeftLowerLeg": {"r": [-88.9, 0.0, 0.0]}, "LeftFoot": {"r": [32.6, -23.2, 13.1]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [4.0, -15.0, 0.0], "p": [0.0, -0.57, 0.0]}, "UpperTorso": {"r": [16.0, 0.0, 6.0]}, "RightUpperLeg": {"r": [18.3, 0.0, 25.8]}, "RightLowerLeg": {"r": [-85.7, 0.0, 0.0]},
+      "RightFoot": {"r": [65.5, 9.4, -23.0]}, "LeftUpperLeg": {"r": [49.5, 0.0, -21.9]}, "LeftLowerLeg": {"r": [-83.8, 0.0, 0.0]}, "LeftFoot": {"r": [32.5, -17.4, 14.5]}}},
+    {"t": 0.115, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-3.6, 11.9, -5.8]}}},
+    {"t": 0.13, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-70.7, 39.3, 51.2]}, "RightLowerArm": {"r": [88.9, 0.0, 0.0]}, "RightHand": {"r": [171.7, 31.2, -175.7]}, "LeftUpperArm": {"r": [5.4, 53.0, 1.0]},
+      "LeftLowerArm": {"r": [152.5, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -15.0, 0.0], "p": [0.0, -0.87, 0.0]}, "UpperTorso": {"r": [8.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [29.2, 0.0, 35.3]}, "RightLowerLeg": {"r": [-109.4, 0.0, 0.0]},
+      "RightFoot": {"r": [84.9, 16.4, -31.8]}, "LeftUpperLeg": {"r": [24.5, 0.0, -19.7]}, "LeftLowerLeg": {"r": [-114.0, 0.0, 0.0]}, "LeftFoot": {"r": [90.7, -8.0, 18.0]}}},
+    {"t": 0.295, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-1.9, 11.2, -0.8]}}},
+    {"t": 0.31, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-70.7, 39.3, 51.2]}, "RightLowerArm": {"r": [88.9, 0.0, 0.0]}, "RightHand": {"r": [171.7, 31.2, -175.7]}, "LeftUpperArm": {"r": [51.5, -29.6, 22.3]},
+      "LeftLowerArm": {"r": [41.3, 0.0, 0.0]}, "LeftHand": {"r": [-20.0, 0.0, 0.0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-12.0, -15.0, 0.0], "p": [0.0, -1.47, 0.0]}, "UpperTorso": {"r": [-26.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [8.6, 0.0, 53.6]}, "RightLowerLeg": {"r": [-119.6, 0.0, 0.0]},
+      "RightFoot": {"r": [121.1, -2.6, -56.7]}, "LeftUpperLeg": {"r": [54.6, 0.0, -77.5]}, "LeftLowerLeg": {"r": [-157.8, 0.0, 0.0]}, "LeftFoot": {"r": [146.8, -41.9, 70.4]}}},
+    {"t": 0.495, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [24.7, 11.1, -1.6]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-70.7, 39.3, 51.2]}, "RightLowerArm": {"r": [88.9, 0.0, 0.0]}, "RightHand": {"r": [171.7, 31.2, -175.7]}, "LeftUpperArm": {"r": [-37.2, -34.1, -25.2]},
+      "LeftLowerArm": {"r": [127.9, 0.0, 0.0]}, "LeftHand": {"r": [-60.0, 0.0, 0.0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.0, -15.0, 0.0], "p": [0.0, -0.62, 0.0]}, "UpperTorso": {"r": [-12.0, 0.0, 0.0]}, "Head": {"r": [11.6, 11.2, -0.8]}, "RightUpperArm": {"r": [-70.7, 39.3, 51.2]},
+      "RightLowerArm": {"r": [88.9, 0.0, 0.0]}, "RightHand": {"r": [171.7, 31.2, -175.7]}, "LeftUpperArm": {"r": [51.5, -29.6, 22.3]}, "LeftLowerArm": {"r": [41.3, 0.0, 0.0]},
+      "LeftHand": {"r": [-20.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [30.1, 0.0, 23.2]}, "RightLowerLeg": {"r": [-89.2, 0.0, 0.0]}, "RightFoot": {"r": [66.6, 9.3, -22.8]},
+      "LeftUpperLeg": {"r": [65.1, 0.0, -27.2]}, "LeftLowerLeg": {"r": [-88.9, 0.0, 0.0]}, "LeftFoot": {"r": [32.6, -23.2, 13.1]}}}
+  ],
+  "notes": "Replaces the knockdown/ragdoll reaction. The hit snaps her torso back and she staggers two steps, catches herself with her left hand an inch off the ground, and rises straight back into stance. Timing: windup 0-0.00s, active 0.00-0.50s, recovery 0.50-0.95s. Tell: Opponents see a stumble, not a ragdoll: no knockdown follow-ups (no ground attacks, no wall-splat combos off a launch). Plan around it. VFX: Ash scuff marks under the feet. SFX: Two scuffing steps, a sharp breath."
+}

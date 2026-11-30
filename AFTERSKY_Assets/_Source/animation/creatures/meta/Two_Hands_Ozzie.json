@@ -1,0 +1,90 @@
+{
+ "name": "Two_Hands_Ozzie",
+ "folder": "NPCs/Two_Hands_Ozzie",
+ "category": "NPCs",
+ "cls": "biped",
+ "role": "npc",
+ "size": [
+  2.17,
+  0.99,
+  5.52
+ ],
+ "bones": 16,
+ "preview_action": "Idle",
+ "preview": "Animations/Previews/Creatures/NPCs/Two_Hands_Ozzie.png",
+ "summary": "Kindle Forge: hammering at the anvil.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.2,
+   "frames": 96,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/NPCs/Two_Hands_Ozzie/Two_Hands_Ozzie_Idle.fbx"
+  },
+  {
+   "name": "Talk",
+   "length": 3.967,
+   "frames": 119,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TalkLoop"
+    }
+   ],
+   "notes": "Conversation loop: alternating right/left hand gestures, nods and small weight shifts.",
+   "file": "Animations/Creatures/NPCs/Two_Hands_Ozzie/Two_Hands_Ozzie_Talk.fbx"
+  },
+  {
+   "name": "Walk",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.547,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/NPCs/Two_Hands_Ozzie/Two_Hands_Ozzie_Walk.fbx"
+  },
+  {
+   "name": "Work",
+   "length": 1.233,
+   "frames": 37,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.771,
+     "frame": 23,
+     "name": "SFX_Anvil"
+    },
+    {
+     "t": 0.771,
+     "frame": 23,
+     "name": "VFX_Sparks"
+    }
+   ],
+   "notes": "Forge loop: raises the hammer and strikes the anvil (anvil top ~waist height, in front of the right hand), left hand steadies the work with tongs.",
+   "file": "Animations/Creatures/NPCs/Two_Hands_Ozzie/Two_Hands_Ozzie_Work.fbx"
+  }
+ ]
+}

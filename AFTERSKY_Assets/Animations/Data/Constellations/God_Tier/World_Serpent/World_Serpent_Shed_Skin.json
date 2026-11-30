@@ -1,0 +1,958 @@
+{
+ "name": "World_Serpent_Shed_Skin",
+ "length": 0.7,
+ "loop": false,
+ "priority": "Action",
+ "mask": "full",
+ "weapon": "none",
+ "style": "God Tier",
+ "markers": [
+  {
+   "t": 0.18,
+   "name": "Release"
+  },
+  {
+   "t": 0.18,
+   "name": "VFX_SkinDecoy"
+  },
+  {
+   "t": 0.18,
+   "name": "SFX_Tear"
+  }
+ ],
+ "keys": [
+  {
+   "t": 0.0,
+   "ease": "Cubic",
+   "dir": "In",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -12.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.45,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      56.9,
+      9.2,
+      11.5
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -75.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      27.8,
+      -6.1,
+      -14.7
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      35.8,
+      -4.8,
+      -14.6
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -78.4,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      52.1,
+      6.2,
+      15.3
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      47.9,
+      48.5,
+      42.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      37.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      28.6,
+      -28.8,
+      -23.9
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      45.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.054,
+   "ease": "Cubic",
+   "dir": "Out",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -11.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.475,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      53.2,
+      6.1,
+      10.4
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -83.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      38.9,
+      -5.3,
+      -11.8
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      41.9,
+      -4.3,
+      -11.8
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -84.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      51.3,
+      5.4,
+      12.3
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -15.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      5.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      91.7,
+      39.6,
+      -29.8
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      30.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      57.9,
+      -33.9,
+      28.3
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      37.7,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.108,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.5,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      47.8,
+      2.9,
+      9.1
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -88.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      49.1,
+      -4.7,
+      -9.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      47.8,
+      -2.9,
+      -9.1
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -88.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      49.1,
+      4.7,
+      9.0
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      -6.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      14.4,
+      -10.6,
+      -72.4
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      15.6,
+      10.9,
+      69.7
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      16.9,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.13,
+   "ease": "Linear",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -9.8,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.505,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      46.5,
+      2.3,
+      8.8
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -88.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      51.1,
+      -4.5,
+      -8.4
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      48.9,
+      -2.6,
+      -8.6
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -88.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      48.5,
+      4.5,
+      8.3
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -21.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      -8.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      9.4,
+      -7.2,
+      -75.2
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      14.9,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      12.2,
+      9.4,
+      74.9
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      14.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.18,
+   "ease": "Linear",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -8.0,
+      25.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.65,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      29.0,
+      1.6,
+      26.5
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -95.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      56.2,
+      -33.5,
+      -26.4
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      62.3,
+      -15.4,
+      -5.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -89.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      42.8,
+      -23.1,
+      20.6
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -6.0,
+      20.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      10.0,
+      -30.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      5.5,
+      4.1,
+      72.9
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      19.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      25.6,
+      -3.4,
+      -57.2
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      20.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.26,
+   "ease": "Cubic",
+   "dir": "Out",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -8.0,
+      25.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.65,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      29.0,
+      1.6,
+      26.5
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -95.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      56.2,
+      -33.5,
+      -26.4
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      62.3,
+      -15.4,
+      -5.0
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -89.2,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      42.8,
+      -23.1,
+      20.6
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -6.0,
+      20.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      10.0,
+      -30.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      5.5,
+      4.1,
+      72.9
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      19.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      25.6,
+      -3.4,
+      -57.2
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      20.3,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.48,
+   "ease": "Cubic",
+   "dir": "InOut",
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -9.6,
+      15.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.57,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      42.1,
+      8.2,
+      21.8
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -91.2,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      46.9,
+      -23.2,
+      -22.0
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      51.4,
+      -12.6,
+      -10.3
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -87.1,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      48.2,
+      -11.3,
+      18.9
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -7.6,
+      12.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      12.4,
+      -18.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      36.2,
+      15.1,
+      61.4
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      26.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      25.5,
+      -11.2,
+      -43.8
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      31.6,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.7,
+   "pose": {
+    "LowerTorso": {
+     "r": [
+      -12.0,
+      0.0,
+      0.0
+     ],
+     "p": [
+      0.0,
+      -0.45,
+      0.0
+     ]
+    },
+    "RightUpperLeg": {
+     "r": [
+      56.9,
+      9.2,
+      11.5
+     ]
+    },
+    "RightLowerLeg": {
+     "r": [
+      -75.4,
+      0.0,
+      0.0
+     ]
+    },
+    "RightFoot": {
+     "r": [
+      27.8,
+      -6.1,
+      -14.7
+     ]
+    },
+    "LeftUpperLeg": {
+     "r": [
+      35.8,
+      -4.8,
+      -14.6
+     ]
+    },
+    "LeftLowerLeg": {
+     "r": [
+      -78.4,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftFoot": {
+     "r": [
+      52.1,
+      6.2,
+      15.3
+     ]
+    },
+    "UpperTorso": {
+     "r": [
+      -10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "r": [
+      16.0,
+      0.0,
+      0.0
+     ]
+    },
+    "RightUpperArm": {
+     "r": [
+      47.9,
+      48.5,
+      42.0
+     ]
+    },
+    "RightLowerArm": {
+     "r": [
+      37.1,
+      0.0,
+      0.0
+     ]
+    },
+    "RightHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftUpperArm": {
+     "r": [
+      28.6,
+      -28.8,
+      -23.9
+     ]
+    },
+    "LeftLowerArm": {
+     "r": [
+      45.8,
+      0.0,
+      0.0
+     ]
+    },
+    "LeftHand": {
+     "r": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "Contracts into a hunch, then tears out of his skin sideways. The skin stays standing in the hunched pose as a decoy; all debuffs are cleansed. TIMING: 0.70 s. Build 0-0.11 s, held telegraph to 0.13 s, snap release at 0.18 s, hit-stop 0.18-0.26 s, recovery to 0.70 s. TELL: The decoy is frozen in the hunched pose from 0.18 s and does not breathe or roll its spine; the real serpent is the one still swaying. VFX: Pale translucent husk left at the start position, white-gold seams. SFX: Dry papery tear."
+}

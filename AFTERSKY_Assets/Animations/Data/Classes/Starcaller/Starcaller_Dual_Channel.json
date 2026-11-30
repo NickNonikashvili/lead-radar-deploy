@@ -1,0 +1,19 @@
+{
+  "name": "Starcaller_Dual_Channel",
+  "length": 1.3,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "lantern",
+  "style": "Fable",
+  "markers": [{"t": 0.32, "name": "Release"}, {"t": 0.32, "name": "VFX_TwinConstellations"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [-2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [2.7, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [11.0, 25.9, -6.2]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [10.0, 0.0, 0.0]}, "Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [80.0, 16.7, 90.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [-46.7, 0.0, 0.0]}, "LeftUpperArm": {"r": [80.0, -16.7, -90.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.29, "ease": "Cubic", "dir": "In", "pose": {"RightUpperArm": {"r": [92.1, 18.6, 11.1]}, "LeftUpperArm": {"r": [92.8, -17.6, -11.5]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [0.0, 0.0, 0.0]}, "Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [104.2, 20.5, -67.7]}, "RightLowerArm": {"r": [17.6, 0.0, 0.0]}, "RightHand": {"r": [-4.0, -20.9, -0.7]}, "LeftUpperArm": {"r": [105.7, -18.6, 67.1]}, "LeftLowerArm": {"r": [17.6, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [0.0, 0.0, 0.0]}, "Head": {"r": [0.0, 0.0, 0.0]}, "RightUpperArm": {"r": [104.2, 20.5, -67.7]}, "RightLowerArm": {"r": [17.6, 0.0, 0.0]}, "RightHand": {"r": [-4.0, -20.9, -0.7]}, "LeftUpperArm": {"r": [105.7, -18.6, 67.1]}, "LeftLowerArm": {"r": [17.6, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.3, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [-2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [2.7, 0.6, 5.7]}, "RightLowerArm": {"r": [20.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [11.0, 25.9, -6.2]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Dual Channel (Constellar skill): the arms open out to both sides (the lantern in one hand, a star in the other), each side lighting with a different constellation, then cross in front of the chest: for 8 s two bonded constellations are channelled at once. VFX: two constellation outlines in different grade colours rise behind each shoulder and lock SFX: two chords resolving into one Camera: none"
+}

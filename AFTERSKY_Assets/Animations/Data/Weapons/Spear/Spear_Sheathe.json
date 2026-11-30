@@ -1,0 +1,39 @@
+{
+  "name": "Spear_Sheathe", "length": 0.65, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0.45, "name": "WeaponHide"}, {"t": 0.45, "name": "SFX_Sheathe"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-7, -48, 0]},
+      "Head": {"r": [2.9, 36, 0]},
+      "RightUpperArm": {"r": [75.3, 51.1, -74.6]},
+      "RightLowerArm": {"r": [59.6, 0, 0]},
+      "RightHand": {"r": [-24.2, -77.1, -50]},
+      "LeftUpperArm": {"r": [64.8, 6.8, 51.1]},
+      "LeftLowerArm": {"r": [4.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-7, -48, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [102.2, -77.6, -75]},
+      "RightLowerArm": {"r": [86.8, 0, 0]},
+      "RightHand": {"r": [16.3, 58.8, -30.2]},
+      "LeftUpperArm": {"r": [0, 0, -4]},
+      "LeftLowerArm": {"r": [8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.9, 36, 0]}}},
+    {"t": 0.55, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [51.1, -38.8, -35]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Spin and seat the spear on the back."
+}

@@ -47,6 +47,32 @@ UPPER_JOINTS = {"UpperTorso", "Head", "RightUpperArm", "RightLowerArm", "RightHa
                 "LeftLowerArm", "LeftHand"}
 LOWER_JOINTS = set(ORDER) - UPPER_JOINTS
 PIV = {j: np.array(v[1], float) for j, v in RIG.items()}
+BOX = {  # joint: (centre, size) -- preview_anim.py boxes, used for floor checks
+    "LowerTorso": ((0, -0.8, 0), (2, 0.4, 1)), "UpperTorso": ((0, 0.2, 0), (2, 1.6, 1)),
+    "Head": ((0, 1.6, 0), (1.15, 1.15, 1.15)),
+    "RightUpperArm": ((1.5, 0.4, 0), (0.9, 1.1, 0.9)), "RightLowerArm": ((1.5, -0.55, 0), (0.85, 0.8, 0.85)),
+    "RightHand": ((1.5, -1.1, 0), (0.8, 0.3, 0.8)), "LeftUpperArm": ((-1.5, 0.4, 0), (0.9, 1.1, 0.9)),
+    "LeftLowerArm": ((-1.5, -0.55, 0), (0.85, 0.8, 0.85)), "LeftHand": ((-1.5, -1.1, 0), (0.8, 0.3, 0.8)),
+    "RightUpperLeg": ((0.5, -1.5, 0), (0.95, 1.0, 0.95)), "RightLowerLeg": ((0.5, -2.375, 0), (0.9, 0.75, 0.9)),
+    "RightFoot": ((0.5, -2.875, -0.15), (0.9, 0.25, 1.2)), "LeftUpperLeg": ((-0.5, -1.5, 0), (0.95, 1.0, 0.95)),
+    "LeftLowerLeg": ((-0.5, -2.375, 0), (0.9, 0.75, 0.9)), "LeftFoot": ((-0.5, -2.875, -0.15), (0.9, 0.25, 1.2)),
+}
+CORNERS = {j: [np.array(c, float) + np.array((sx * s[0], sy * s[1], sz * s[2])) / 2
+               for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)
+               if not ("LowerLeg" in j and sy < 0)] for j, (c, s) in BOX.items()}  # shin: knee end only
+
+
+def lowest(W, who=False):
+    """(lowest y of any body part, lowest y of the feet[, name of the lowest part])."""
+    lo, lf, wj = 99.0, 99.0, None
+    for j, cs in CORNERS.items():
+        R, t = W[j]
+        y = min((R @ c + t)[1] for c in cs)
+        if y < lo:
+            lo, wj = y, j
+        if "Foot" in j:
+            lf = min(lf, y)
+    return (lo, lf, wj) if who else (lo, lf)
 GRIP = {"R": np.array((1.5, -1.2, 0.0)), "L": np.array((-1.5, -1.2, 0.0))}
 FLOOR = -3.0
 ANKLE_Y = -2.75
@@ -173,23 +199,65 @@ def _arm_chain(side, ut_W, sh, el, wr):
 LIMITS = {  # side R; for L, y and z are mirrored
     "sh": ((-80, 215), (-100, 100), (-75, 175)),
     "el": (0, 150),
-    "wr": ((-80, 80), (-90, 90), (-45, 45)),
+    "wr": ((-95, 95), (-90, 90), (-50, 50)),
 }
 
 
 _IK_CACHE = {}
+LAST_SEED = {"R": None, "L": None}   # previous solution per side: continuity between consecutive keys
+
+
+def _alt_euler(r):
+    """The other Euler triple for the same rotation."""
+    return [r[0] + 180.0, 180.0 - r[1], r[2] + 180.0]
+
+
+def _wrap_near(r, ref):
+    out = []
+    for a, b in zip(r, ref):
+        while a - b > 180:
+            a -= 360
+        while a - b < -180:
+            a += 360
+        out.append(a)
+    return out
+
+
+def closest_euler(r, ref):
+    """Pick the Euler representation of rotation r nearest (component-wise) to ref - keeps keys continuous."""
+    c1 = _wrap_near(list(r), ref)
+    c2 = _wrap_near(_alt_euler(r), ref)
+    d1 = sum((a - b) ** 2 for a, b in zip(c1, ref))
+    d2 = sum((a - b) ** 2 for a, b in zip(c2, ref))
+    return c1 if d1 <= d2 else c2
 
 
 def solve_arm(side, ut_W, grip=None, aim=None, seed=None, use_wrist=True, edge=None, w_aim=1.6, reg=0.035):
     """Cached wrapper; returns joint dict plus "_err" (grip position error in studs)."""
+    if seed is None and LAST_SEED.get(side) is not None:
+        seed = LAST_SEED[side]
     key = (side, tuple(np.round(ut_W[0], 4).ravel()), tuple(np.round(ut_W[1], 4)),
            None if grip is None else tuple(np.round(np.asarray(grip, float), 4)),
            None if aim is None else tuple(np.round(np.asarray(aim, float), 4)),
            None if edge is None else tuple(np.round(np.asarray(edge, float), 4)),
            json.dumps(seed, default=float), use_wrist, w_aim, reg)
     if key not in _IK_CACHE:
-        _IK_CACHE[key] = _solve_arm(side, ut_W, grip, aim, seed, use_wrist, edge, w_aim, reg)
-    return json.loads(json.dumps(_IK_CACHE[key]))
+        best = _solve_arm(side, ut_W, grip, aim, seed, use_wrist, edge, w_aim, reg)
+        if best["_err"] > 0.3:
+            m = 1 if side == "R" else -1
+            for sd in ((60, 0, 20 * m, 60, (0, 0, 0)), (120, 0, 30 * m, 40, (0, 0, 0)), (20, 0, -30 * m, 90, (0, 0, 0)),
+                       (160, 0, 10 * m, 30, (0, 0, 0)), (-20, 0, 15 * m, 40, (0, 0, 0))):
+                cand = _solve_arm(side, ut_W, grip, aim, sd, use_wrist, edge, w_aim, reg)
+                if cand["_err"] < best["_err"] - 0.05:
+                    best = cand
+        _IK_CACHE[key] = best
+    out = json.loads(json.dumps(_IK_CACHE[key]))
+    S = "Right" if side == "R" else "Left"
+    if seed is not None:
+        out[S + "UpperArm"]["r"] = closest_euler(out[S + "UpperArm"]["r"], seed[0:3])
+    LAST_SEED[side] = (out[S + "UpperArm"]["r"][0], out[S + "UpperArm"]["r"][1], out[S + "UpperArm"]["r"][2],
+                       out[S + "LowerArm"]["r"][0], tuple(out[S + "Hand"]["r"]))
+    return out
 
 
 def _solve_arm(side, ut_W, grip=None, aim=None, seed=None, use_wrist=True, edge=None, w_aim=1.6, reg=0.035):
@@ -302,8 +370,32 @@ def pose(lt=(0, 0, 0), lt_p=(0, 0, 0), ut=(0, 0, 0), head=None, head_add=(0, 0, 
     P["Head"] = {"r": list(head)}
     W = fk(P)
     utW = W["UpperTorso"]
+    if R is not None and "hl" in R:
+        # two-handed: hands centre `hl` and weapon axis `al` are in the UpperTorso frame (chest-relative)
+        off = two_hand if two_hand not in (None, False) else TWO_HAND.get(weapon, 0.5)
+        Ru, tu = utW
+        c = np.array((0.0, 0.4, 0.0)) + np.asarray(R["hl"], float)
+        av = np.asarray(R["al"], float)
+        av = av / np.linalg.norm(av)
+        comfort = np.array((0.0, 0.35, -0.75))
+        shR, shL = PIV["RightUpperArm"], PIV["LeftUpperArm"]
+        for _ in range(40):
+            gr, gl = c + av * off / 2, c - av * off / 2
+            if max(np.linalg.norm(gr - shR), np.linalg.norm(gl - shL)) <= 1.86:
+                break
+            c = c + (comfort - c) * 0.12
+        gr, gl = c + av * off / 2, c - av * off / 2
+        R = dict(grip=Ru @ gr + tu, aim=Ru @ av, seed=R.get("seed"))
+        L = None
+        two_hand = off   # left hand is solved onto the ACTUAL handle of the solved right hand below
     for side, arm, wr, spec in (("R", ra, rh, R), ("L", la, lh, L)):
         S = "Right" if side == "R" else "Left"
+        if spec is not None and "dir" in spec:
+            # grip = shoulder + unit(dir) * ext * arm reach  (always reachable, intuitive to author)
+            Ru, tu = utW
+            sh = Ru @ PIV[S + "UpperArm"] + tu
+            dv = np.asarray(spec["dir"], float)
+            spec = dict(spec, grip=sh + dv / np.linalg.norm(dv) * spec.get("ext", 0.9) * 1.93)
         if spec is not None:
             sol = solve_arm(side, utW, grip=spec.get("grip"), aim=spec.get("aim"), seed=spec.get("seed"),
                             edge=spec.get("edge"), use_wrist=spec.get("wrist", True))
@@ -337,7 +429,12 @@ def pose(lt=(0, 0, 0), lt_p=(0, 0, 0), ut=(0, 0, 0), head=None, head_add=(0, 0, 
             x, z, lift, pitch, yaw = ft[s]
             if yaw is None:
                 yaw = lt[1] * 0.6
-            P.update(solve_leg(s, lt_R, lt_t, (x, ANKLE_Y + lift, z), foot_yaw=yaw, foot_pitch=pitch))
+            # lift = height of the LOWEST sole point above the floor (toe when pitched down, heel when up)
+            pr = math.radians(pitch)
+            toe = -0.25 * math.cos(pr) + 0.75 * math.sin(pr)
+            heel = -0.25 * math.cos(pr) - 0.45 * math.sin(pr)
+            ay = FLOOR + lift - min(toe, heel)
+            P.update(solve_leg(s, lt_R, lt_t, (x, ay, z), foot_yaw=yaw, foot_pitch=pitch))
         if legs:
             for j, v in legs.items():
                 P[j] = {"r": list(v)}
@@ -528,19 +625,14 @@ class Anim:
                     tt = max(prev_t + 0.012, min(tt, nxt - 0.012))
                     if lead > 0:
                         tt = min(tt, t)
-                tt = round(tt, 3)
+                tt = round(min(tt, self.length), 3)
                 prev_t = tt
-                key = keys.setdefault(tt, {"t": tt, "ease": e, "dir": d, "pose": {}})
-                if key["ease"] != e or key["dir"] != d:
-                    # conflicting easing on a merged key: nudge this group's key
-                    tt2 = round(tt + 0.004, 3)
-                    key = keys.setdefault(tt2, {"t": tt2, "ease": e, "dir": d, "pose": {}})
+                # keys merge only when time AND easing match; different easings at one time stay separate keys
+                key = keys.setdefault((tt, e, d), {"t": tt, "ease": e, "dir": d, "pose": {}})
                 key["pose"].update(per[i])
         out = []
-        for tt in sorted(keys):
-            k = keys[tt]
-            if k["t"] > self.length:
-                k["t"] = self.length
+        for kk in sorted(keys, key=lambda x: (x[0], str(x[1]), str(x[2]))):
+            k = keys[kk]
             e = {"t": k["t"]}
             if k["ease"] and k["ease"] != "Linear":
                 e["ease"] = k["ease"]
@@ -549,7 +641,38 @@ class Anim:
                 e["ease"] = "Linear"
             e["pose"] = k["pose"]
             out.append(e)
-        return out
+        return self.subdivide(out)
+
+    def subdivide(self, keys, limit=150.0):
+        """Insert intermediate keys (Euler-lerp of the authored path, same easing) where one joint turns more
+        than `limit` degrees between keys, so Roblox's quaternion slerp follows the authored path."""
+        tmp = {"keys": keys}
+        extra = []
+        for j, track in tracks(tmp).items():
+            for (t0, r0, p0, e, d), (t1, r1, p1, _, _) in zip(track, track[1:]):
+                ang = rot_angle(euler(r0), euler(r1))
+                if ang <= limit:
+                    continue
+                n = int(ang // 100) + 1
+                for i in range(1, n):
+                    f = i / n
+                    a = _ease(f, e, d)
+                    t = round(t0 + (t1 - t0) * f, 3)
+                    v = {"r": [round(x + (y - x) * a, 1) + 0.0 for x, y in zip(r0, r1)]}
+                    if j == "LowerTorso" and any(p0) or any(p1):
+                        v["p"] = [round(x + (y - x) * a, 2) + 0.0 for x, y in zip(p0, p1)]
+                    extra.append({"t": t, "ease": "Linear", "pose": {j: v}})
+        if not extra:
+            return keys
+        merged = {}
+        for k in keys + extra:
+            kk = (k["t"], k.get("ease"), k.get("dir"))
+            if kk in merged:
+                merged[kk]["pose"].update(k["pose"])
+            else:
+                merged[kk] = {"t": k["t"], "ease": k.get("ease", "Linear"), **({"dir": k["dir"]} if "dir" in k else {}),
+                              "pose": dict(k["pose"])}
+        return [merged[kk] for kk in sorted(merged, key=lambda x: (x[0], str(x[1]), str(x[2])))]
 
     def to_json(self):
         d = {"name": self.name, "length": round(self.length, 3), "loop": bool(self.loop),
@@ -611,28 +734,21 @@ class Anim:
             w.append("projectile anim without Release")
         if self.dodge and "IFrameStart" not in names:
             w.append("dodge without IFrameStart")
-        # feet / floor
-        if d["mask"] == "full":
+        # floor: nothing may sink through it; grounded anims keep a foot (or body) on it
+        if d["mask"] == "full" and not self.airborne:
             n = 24
-            worst_pen, worst_float = 0.0, 0.0
+            worst_pen, worst_float, where = 0.0, 0.0, 0.0
             for i in range(n + 1):
                 t = L * i / n
-                W = fk(pose_at(d, t, tr))
-                lows = []
-                for s in ("Right", "Left"):
-                    R, tt = W[s + "Foot"]
-                    x0 = 0.5 if s == "Right" else -0.5
-                    ys = [(R @ (p + np.array((x0, 0, 0))) + tt)[1] for p in SOLE_PTS]
-                    lows.append(min(ys))
-                lo = min(lows)
-                if lo < FLOOR - 0.25:
-                    worst_pen = max(worst_pen, FLOOR - lo)
-                if self.grounded and not self.airborne and lo > FLOOR + 0.35:
+                lo, lf, wj = lowest(fk(pose_at(d, t, tr)), True)
+                if lo < FLOOR - 0.12 and FLOOR - lo > worst_pen:
+                    worst_pen, where = FLOOR - lo, f"{t:.2f} ({wj})"
+                if self.grounded and not self.airborne and lo > FLOOR + 0.3:
                     worst_float = max(worst_float, lo - FLOOR)
             if worst_pen:
-                w.append(f"foot through floor by {worst_pen:.2f}")
+                w.append(f"body through floor by {worst_pen:.2f} at t={where}")
             if worst_float:
-                w.append(f"both feet off floor by {worst_float:.2f} (grounded anim)")
+                w.append(f"nothing touches the floor (off by {worst_float:.2f}) in a grounded anim")
         return w
 
     def save(self, quiet=False):
@@ -695,3 +811,21 @@ def report():
     bad = [a for a in ALL_ANIMS if a[2]]
     print(f"[core] wrote {len(ALL_ANIMS)} animations, {len(bad)} with warnings")
     return bad
+
+
+def ground_pose(P, clearance=0.0, centre_z=False):
+    """Shift LowerTorso p.y so the lowest body point rests exactly on the floor (+clearance).
+    centre_z: also shift p.z so the body's centre stays over the root (rolls, knockdowns)."""
+    Q = json.loads(json.dumps(strip(P)))
+    lt = Q.setdefault("LowerTorso", {"r": [0, 0, 0]})
+    p = list(lt.get("p", [0, 0, 0]))
+    for _ in range(3):
+        lt["p"] = p
+        W = fk(Q)
+        lo, _ = lowest(W)
+        p[1] += FLOOR + clearance - lo
+        if centre_z:
+            zs = [(W[j][0] @ np.array(BOX[j][0]) + W[j][1])[2] for j in BOX]
+            p[2] -= float(np.mean(zs))
+    lt["p"] = [round(x, 2) + 0.0 for x in p]
+    return Q

@@ -276,7 +276,13 @@ def _k_facade(g, base, p):
     h = _m(g, 'ADD', h, _m(g, 'MULTIPLY', fine, 0.08))
     p = dict(p)
     p["_streakmap"] = (0.9, 0.035, 0.9)
-    col, rough, h = _overlays(g, col, rough, h, base, p, vec, v, 1.0)
+    zs = v
+    if "water_z" in p:                      # waterline level in OBJECT space (stays horizontal on tilted towers)
+        so = g.N.new("ShaderNodeSeparateXYZ")
+        g.link(g.co, so.inputs[0])
+        zs = so.outputs[2]
+        p["water"] = p["water_z"]
+    col, rough, h = _overlays(g, col, rough, h, base, p, vec, zs, 1.0)
     g.bump(h, p.get("bump", 0.9), 0.3)
     g.out_color(col); g.out_rough(rough); g.out_metal(metal)
 
@@ -338,8 +344,8 @@ D("sky_root", "bark", "4f4032")
 D("sky_vine", "bark", "3a3226")
 D("sky_leaf", "plant", "3f5530")
 D("sky_ash", "ash", "6a665f")
-D("sky_fused", "glass", "8c8a6e", rough=0.12)
-D("sky_fused_dark", "glass", "4c5248", rough=0.1)
+D("sky_fused", "glass", "56756c", rough=0.08)
+D("sky_fused_dark", "glass", "2f4440", rough=0.06)
 D("sky_roof", "sky_wall", "5f5d58", streak=0.2, blot=0.3)
 D("sky_tarmac", "asphalt", "38393c")
 # whole-facade presets for skyline towers
@@ -403,7 +409,7 @@ def perim(plan):
 
 
 def shaft(plan, z0, z1, color, nz=1, twist=0.0, tw0=0.0, scale_fn=None, u0=0.0, v0=None, caps=(True, True),
-          name="shaft", jag_top=0.0, seed=0, cap_color=None):
+          name="shaft", jag_top=0.0, seed=0, cap_color=None, jag_bot=0.0):
     """Prism / loft of a closed CCW plan between z0 and z1 with nz rings. twist = degrees per stud above
     z0 (+tw0 at z0); scale_fn(z) -> plan scale. Stores sky_fc = (u along perimeter, rest height, 0).
     jag_top > 0 makes the top ring a jagged break (heights drop by up to jag_top). Caps use cap_color."""
@@ -421,6 +427,9 @@ def shaft(plan, z0, z1, color, nz=1, twist=0.0, tw0=0.0, scale_fn=None, u0=0.0, 
         drops = None
         if k == nz and jag_top > 0:
             drops = [rnd.uniform(0, jag_top) for _ in plan]
+            drops.append(drops[0])
+        if k == 0 and jag_bot > 0:
+            drops = [-rnd.uniform(0, jag_bot) for _ in plan]
             drops.append(drops[0])
         for i, (x, y) in enumerate(P):
             zz = z - (drops[i] if drops else 0.0)
@@ -568,9 +577,9 @@ def root(points, r0, r1, color="sky_root", segs=8, smooth_n=3, seed=0, flat=0.85
     return nob(o)
 
 
-def leaf_clump(loc, r, seed=0, color="sky_leaf"):
+def leaf_clump(loc, r, seed=0, color="sky_leaf", subdiv=2):
     rnd = random.Random(seed)
-    o = ico(r, loc=loc, color=color, subdiv=2, scale=(1.0, rnd.uniform(0.8, 1.1), rnd.uniform(0.55, 0.8)))
+    o = ico(r, loc=loc, color=color, subdiv=subdiv, scale=(1.0, rnd.uniform(0.8, 1.1), rnd.uniform(0.55, 0.8)))
     K.add_noise(o, r * 0.22, scale=1.6 / r, seed=seed)
     return o
 
@@ -964,3 +973,25 @@ def ac_unit(out, x, y, z, rot=0.0, color="sky_ac", fan=True):
     o.append(bx((0.08, 1.0, 0.08), loc=(-0.6, 0.1, -0.7), color="sky_rail", b=0))
     o.append(bx((0.08, 1.0, 0.08), loc=(0.6, 0.1, -0.7), color="sky_rail", b=0))
     out += xf(o, rot=(0, 0, rot), loc=(x, y, z))
+
+
+def ring_sector(r0, r1, z0, z1, a0, a1, color, segs=2, name="ring"):
+    """Solid annular sector between radii r0..r1, heights z0..z1 and angles a0..a1 (degrees)."""
+    full = (a1 - a0) >= 359.99
+    n = segs if full else segs + 1
+    verts, faces = [], []
+    for i in range(n):
+        a = math.radians(a0 + (a1 - a0) * i / segs)
+        c, s = math.cos(a), math.sin(a)
+        verts += [(c * r0, s * r0, z0), (c * r1, s * r1, z0), (c * r1, s * r1, z1), (c * r0, s * r0, z1)]
+    for i in range(n if full else n - 1):
+        j = (i + 1) % n
+        A, B = i * 4, j * 4
+        for k in range(4):
+            k2 = (k + 1) % 4
+            faces.append((A + k, B + k, B + k2, A + k2))
+    if not full:
+        faces.append((0, 1, 2, 3)[::-1])
+        L = (n - 1) * 4
+        faces.append((L, L + 1, L + 2, L + 3))
+    return nob(mesh(verts, faces, color, name=name))

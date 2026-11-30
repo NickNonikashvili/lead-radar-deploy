@@ -1,0 +1,34 @@
+{
+  "name": "Sun_Tzu_Feigned_Retreat", "length": 0.75, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.15, "name": "Release"}, {"t": 0.15, "name": "SFX_Swish"}, {"t": 0.15, "name": "VFX_InkPuff"}, {"t": 0.18, "name": "VFX_FadeOut"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [25.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, 18.0, 0.0], "p": [0.0, -0.32, 0.0]}, "UpperTorso": {"r": [-6.0, 20.0, 0.0]}, "RightUpperLeg": {"r": [10.2, 0.0, 0.1]}, "RightLowerLeg": {"r": [-63.7, 0.0, 0.0]},
+      "RightFoot": {"r": [53.5, 0.0, -0.1]}, "LeftUpperLeg": {"r": [44.0, 0.0, 2.6]}, "LeftLowerLeg": {"r": [-62.3, 0.0, 0.0]}, "LeftFoot": {"r": [18.3, 1.8, -1.8]}}},
+    {"t": 0.165, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.2, -11.4, 0.8]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [25.0, 33.2, 0.6]}, "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]},
+      "LeftLowerArm": {"r": [18.3, 0.0, 0.0]}, "LeftHand": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.0, -12.0, 0.0], "p": [0.0, -0.77, 0.0]}, "UpperTorso": {"r": [-14.0, 6.0, 0.0]}, "RightUpperLeg": {"r": [44.5, 0.0, 9.7]}, "RightLowerLeg": {"r": [-111.4, 0.0, 0.0]},
+      "RightFoot": {"r": [73.2, 6.0, -8.9]}, "LeftUpperLeg": {"r": [62.1, 0.0, -10.9]}, "LeftLowerLeg": {"r": [-112.3, 0.0, 0.0]}, "LeftFoot": {"r": [56.6, -9.1, 4.9]}}},
+    {"t": 0.415, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [10.8, 4.7, 0.9]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [25.0, 33.2, 0.6]}, "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]},
+      "LeftLowerArm": {"r": [18.3, 0.0, 0.0]}, "LeftHand": {"r": [25.0, 0.0, 0.0]}}},
+    {"t": 0.75, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [2.0, 6.0, 0.0]}, "Head": {"r": [-1.5, 4.5, -0.2]}, "RightUpperArm": {"r": [25.0, 33.2, 0.6]},
+      "RightLowerArm": {"r": [60.1, 0.0, 0.0]}, "RightHand": {"r": [-101.9, -13.4, -41.8]}, "LeftUpperArm": {"r": [19.5, -56.8, 57.4]}, "LeftLowerArm": {"r": [18.3, 0.0, 0.0]},
+      "LeftHand": {"r": [25.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [16.9, 0.0, 5.7]}, "RightLowerLeg": {"r": [-49.7, 0.0, 0.0]}, "RightFoot": {"r": [32.9, 1.7, -5.5]},
+      "LeftUpperLeg": {"r": [27.4, 0.0, -4.2]}, "LeftLowerLeg": {"r": [-49.3, 0.0, 0.0]}, "LeftFoot": {"r": [22.0, -1.9, 3.8]}}}
+  ],
+  "notes": "A sudden half-turn as if to flee: at Release a decoy of him sprints away (using Sun_Tzu_Feigned_Retreat_Decoy) while he sinks into a low, quiet crouch and fades out (invisible for 1.5 s; attacking breaks it). Ends back in his calm stance. Timing: windup 0-0.15s, active 0.15-0.40s, recovery 0.40-0.75s. Tell: The half-turn and a puff of ink at Release; the decoy is the obvious runner. The real Sun Tzu is usually still near where the decoy started. VFX: VFX_InkPuff at Release; he fades (dither) from 0.18 to 0.4 s; faint amber shimmer while invisible. SFX: Quick cloth swish; footsteps of the decoy only."
+}

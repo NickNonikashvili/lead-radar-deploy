@@ -1,0 +1,13 @@
+{
+  "name": "Icarus_Style_Stance", "length": 2.4, "loop": true, "priority": "Action2", "mask": "upper", "weapon": "none", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [6.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 35.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -35.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 0.567, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-5.0, 0.0, 0.0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [7.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-28.0, 0.0, 42.0]}, "RightLowerArm": {"r": [22.0, 0.0, 0.0]}, "RightHand": {"r": [15.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-28.0, 0.0, -42.0]}, "LeftLowerArm": {"r": [22.0, 0.0, 0.0]}, "LeftHand": {"r": [15.0, 0.0, 0.0]}}},
+    {"t": 1.167, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-3.0, 0.0, 0.0]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [9.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-25.0, 0.0, 38.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [5.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-25.0, 0.0, -38.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [5.0, 0.0, 0.0]}}},
+    {"t": 2.4, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [6.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 35.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "RightHand": {"r": [10.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-30.0, 0.0, -35.0]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Proud upright overlay: chest lifted, chin up, arms held low behind like folded wings that give a small restless flutter every loop. VFX: Wax drips glint on the wing tips. SFX: Soft feather rustle."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Scythe_Sheathe", "length": 0.7, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "scythe", "style": "Historical",
+  "markers": [{"t": 0.48, "name": "WeaponHide"}, {"t": 0.48, "name": "SFX_Sheathe"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, -26, 0]},
+      "Head": {"r": [3.3, 19.5, 0]},
+      "RightUpperArm": {"r": [35.4, 72.1, -54.2]},
+      "RightLowerArm": {"r": [73.1, 0, 0]},
+      "RightHand": {"r": [-26.8, -28.1, 37.4]},
+      "LeftUpperArm": {"r": [42.1, -23.2, 55.8]},
+      "LeftLowerArm": {"r": [45.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.24, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-7.6, 120, -88.8]}}},
+    {"t": 0.46, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, -26, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-50.5, 168, -123.5]},
+      "RightLowerArm": {"r": [87.9, 0, 0]},
+      "RightHand": {"r": [-12.3, -34.1, 11.3]},
+      "LeftUpperArm": {"r": [0, 0, -4]},
+      "LeftLowerArm": {"r": [8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.51, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [3.3, 19.5, 0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Twirl and hang the scythe on the back."
+}

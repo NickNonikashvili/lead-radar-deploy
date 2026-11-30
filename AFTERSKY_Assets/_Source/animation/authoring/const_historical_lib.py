@@ -148,6 +148,8 @@ class Pose:
     def __init__(self, src=None):
         self.r = dict(src.r) if src else {}
         self.p = dict(src.p) if src else {}
+        self.rargs = dict(src.rargs) if src else dict(y=0.0, rx=0.0, ry=0.0, rz=0.0)
+        self.fargs = dict(src.fargs) if (src and src.fargs) else None
 
     def copy(self):
         return Pose(self)
@@ -195,7 +197,18 @@ class Pose:
     # -- body
     def root(self, y=0.0, rx=0.0, ry=0.0, rz=0.0):
         """Hip height offset (studs, negative = crouch) and whole-body lean/turn (degrees)."""
+        self.rargs = dict(y=y, rx=rx, ry=ry, rz=rz)
         self.set("LowerTorso", r=(rx, ry, rz), p=(0, y, 0))
+        return self
+
+    def reroot(self, dy=0.0, drx=0.0, dry=0.0, drz=0.0, **feet_kw):
+        """Move the hips relative to the current root and re-solve the planted feet (same targets unless
+        overridden). Arms/torso/head are left as they are (re-aim them afterwards if needed)."""
+        a = self.rargs
+        self.root(a["y"] + dy, a["rx"] + drx, a["ry"] + dry, a["rz"] + drz)
+        fa = dict(self.fargs or {})
+        fa.update(feet_kw)
+        self.feet(**fa)
         return self
 
     def torso(self, x=0.0, y=0.0, z=0.0):
@@ -206,6 +219,7 @@ class Pose:
         """Leg IK. r/l = (dx, dz, lift) offsets of each ankle from its rest spot (dz < 0 = forward),
         w = extra half-width of the stance. Feet stay flat (or pitched by r/lpitch) in root space whatever the
         hips do. Joints listed in `free` ('R'/'L') are skipped (set them by hand for kicks and jumps)."""
+        self.fargs = dict(r=r, l=l, w=w, ryaw=ryaw, lyaw=lyaw, rpitch=rpitch, lpitch=lpitch, free=free)
         Rlt, tlt = self.world("LowerTorso")
         root_yaw = self.r.get("LowerTorso", (0, 0, 0))[1]
         for side, sgn, off, yaw, pitch in (("Right", 1, r, ryaw, rpitch), ("Left", -1, l, lyaw, lpitch)):
@@ -243,22 +257,27 @@ class Pose:
         self.set(s + "Foot", r=foot)
         return self
 
-    def arm(self, side, grip, wdir=None, space="chest", pole=None, roll=0.0, hand=None):
+    def arm(self, side, grip, wdir=None, space="chest", pole=None, roll=0.0, hand=None, wspace=None):
         """Arm IK. grip = where the hand's grip point goes; wdir = where the held tool points (None = open hand
         continuing the forearm, or `hand` Euler). space 'chest' = UpperTorso rest space (moves with the torso),
         'root' = HumanoidRootPart space. pole = direction the elbow points (chest space)."""
         sgn = 1 if side == "R" else -1
         s = "Right" if side == "R" else "Left"
         S = PIV[s + "UpperArm"]
+        wspace = wspace or space
+        Rut, tut = self.world("UpperTorso")
         if space == "root":
-            Rut, tut = self.world("UpperTorso")
             grip = mv(tr(Rut), sub(grip, tut))
-            if wdir is not None:
-                wdir = mv(tr(Rut), wdir)
+        if wdir is not None and wspace == "root":
+            wdir = mv(tr(Rut), wdir)
+        auto = pole is None
+        prev = self.R(s + "UpperArm") if (s + "UpperArm") in self.r else None
         pole = unit(pole if pole is not None else (sgn * 0.7, -0.8, 0.8))
         f = unit(sub(grip, S), (0, -1, 0))
         Zh = Yh = Xh = None
-        for _ in range(4):
+        for it in range(5):
+            if auto and prev is not None and it == 2:
+                pole = _best_pole(S, wrist, prev, sgn)
             if wdir is not None:
                 Zh = scl(unit(wdir), -1)
                 Yh = unit(perp(scl(f, -1), Zh), perp((0, 1, 0.01), Zh))
@@ -278,7 +297,19 @@ class Pose:
         self.set(s + "LowerArm", r=(math.degrees(e), 0.0, 0.0))
         if wdir is not None:
             Rp = mm(Rs, _rx(e))
-            self.set(s + "Hand", r=to_euler(mm(tr(Rp), cols(Xh, Yh, Zh))))
+            Rh = mm(tr(Rp), cols(Xh, Yh, Zh))
+            if not roll and (s + "Hand") in self.r:
+                prevh = self.R(s + "Hand")
+                best = None
+                for deg in range(-180, 180, 10):
+                    cr, sr = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+                    Y2 = add(scl(Yh, cr), scl(Xh, sr))
+                    R2 = mm(tr(Rp), cols(cross(Y2, Zh), Y2, Zh))
+                    cost = rot_angle(prevh, R2) + 0.45 * abs(deg)
+                    if best is None or cost < best[0]:
+                        best = (cost, R2)
+                Rh = best[1]
+            self.set(s + "Hand", r=to_euler(Rh))
         else:
             self.set(s + "Hand", r=hand if hand is not None else (0, 0, 0))
         return self
@@ -308,6 +339,23 @@ class Pose:
         return mv(R, (0, 0, -1))
 
 
+def _best_pole(S, W, prev, sgn):
+    """Elbow direction (around the shoulder->wrist axis) whose shoulder rotation is closest to `prev`, with a small
+    penalty for unnatural elbows (pointing up or across the body)."""
+    vh = unit(sub(W, S), (0, -1, 0))
+    a = unit(perp((0, 0, 1), vh), perp((0, -1, 0), vh))
+    b = cross(vh, a)
+    best = None
+    for i in range(24):
+        th = 2 * math.pi * i / 24
+        pole = add(scl(a, math.cos(th)), scl(b, math.sin(th)))
+        Rs = _two_bone(S, W, pole)[0]
+        cost = rot_angle(prev, Rs) + 40 * max(0.0, pole[1] - 0.35) + 40 * max(0.0, -sgn * pole[0] - 0.35)
+        if best is None or cost < best[0]:
+            best = (cost, pole)
+    return best[1]
+
+
 def _two_bone(S, W, pole):
     v = sub(W, S)
     d = max(0.2, min(norm(v), UARM + FARM - 1e-3))
@@ -321,9 +369,9 @@ def _two_bone(S, W, pole):
     Epos = add(S, scl(Edir, UARM))
     Wc = add(S, scl(vh, d))
     Yw = scl(Edir, -1)
-    f = unit(sub(Wc, Epos), vh)
-    fp = perp(f, Yw)
-    Zw = scl(unit(fp), -1) if norm(fp) > 1e-3 else unit(perp(n, Yw))
+    # local +Z = the side the elbow points to, perpendicular to the upper arm inside the arm plane (stable even
+    # when the arm is straight); the forearm bends toward local -Z.
+    Zw = unit(add(scl(vh, -math.sin(b)), scl(n, math.cos(b))))
     Xw = cross(Yw, Zw)
     return cols(Xw, Yw, Zw), e, Epos, Wc
 
@@ -478,6 +526,17 @@ def validate(a):
         first, last = a["keys"][0], a["keys"][-1]
         assert abs(last["t"] - L) < 1e-6, f"{name}: loop must end on a key at length"
         assert first["pose"] == last["pose"], f"{name}: loop last key != first key"
+    if a["mask"] != "upper":
+        for k in a["keys"]:
+            P = Pose()
+            for j, v in k["pose"].items():
+                P.set(j, r=v.get("r"), p=v.get("p"))
+            for side in ("Right", "Left"):
+                if side + "Foot" in k["pose"]:
+                    y = min(P.point(side + "Foot", c)[1] for c in ((0.5 if side == "Right" else -0.5, -3.0, z)
+                                                                    for z in (0.45, -0.75)))
+                    if y < -3.12:
+                        WARNINGS.append(f"{name} t={k['t']}: {side} foot {(-3.0 - y):.2f} below the floor")
     tracks = {}
     for k in a["keys"]:
         for j, v in k["pose"].items():
@@ -544,7 +603,11 @@ def stance(y=-0.3, rx=0.0, ry=0.0, rz=0.0, r=(0, 0.45, 0), l=(0, -0.45, 0), w=0.
 
 
 def two_hand(P, grip, wdir, space="chest", gap=0.7, lead="R", rpole=None, lpole=None, roll=0.0):
-    """Both hands on one shaft: the lead hand at grip, the other `gap` studs further back along the handle."""
+    """Both hands on one shaft: the lead (prop) hand at grip, the other `gap` studs further back along the
+    handle (negative gap = further forward along the shaft, e.g. the front hand on a spear)."""
+    if space == "root":
+        Rut, tut = P.world("UpperTorso")
+        grip, wdir, space = mv(tr(Rut), sub(grip, tut)), mv(tr(Rut), wdir), "chest"
     back = sub(grip, scl(unit(wdir), gap))
     other = "L" if lead == "R" else "R"
     P.arm(lead, grip, wdir, space, rpole if lead == "R" else lpole, roll)
@@ -559,3 +622,50 @@ def upper(P):
         if j in P.r:
             Q.r[j] = P.r[j]
     return Q
+
+
+def _arm_spec(P, side, spec):
+    if isinstance(spec, dict):
+        P.arm(side, **spec)
+    else:
+        P.arm(side, *spec)
+
+
+def seed(P, ref):
+    """Copy ref's arm rotations into P so the next arm IK solves pick the twist/roll closest to ref."""
+    for j in ARMS:
+        if j in ref.r:
+            P.r[j] = ref.r[j]
+    return P
+
+
+def mod(B, dy=0.0, drx=0.0, dry=0.0, drz=0.0, feet=None, ut=None, R=None, L=None, TH=None, head=(-2, 0),
+        stab=0.75, uo=False, legs=None, ref=None):
+    """Copy of base pose B with changes. dy/drx/dry/drz move the hips (feet re-solved, planted), feet= overrides
+    foot targets, ut = UpperTorso rotation, R/L = arm IK args (grip, wdir, space, pole, ...) as tuple or dict,
+    TH = two-handed hold (grip, wdir, space, gap[, lead]), legs = {'R': (hip, knee, foot)} FK overrides,
+    head = gaze (pitch, yaw) or None to keep. uo = upper-only (overlay) head stabilisation."""
+    P = B.copy()
+    if ref is not None:
+        seed(P, ref)
+    if dy or drx or dry or drz or feet:
+        if P.fargs is not None:
+            P.reroot(dy, drx, dry, drz, **(feet or {}))
+        else:
+            a = P.rargs
+            P.root(a["y"] + dy, a["rx"] + drx, a["ry"] + dry, a["rz"] + drz)
+    if ut is not None:
+        P.torso(*ut)
+    if legs:
+        for side, (hip, knee, foot) in legs.items():
+            P.leg(side, hip, knee, foot)
+    if TH is not None:
+        th = list(TH) + [None] * (5 - len(TH))
+        two_hand(P, th[0], th[1], th[2] or "chest", th[3] if th[3] is not None else 0.6, th[4] or "R")
+    if R is not None:
+        _arm_spec(P, "R", R)
+    if L is not None:
+        _arm_spec(P, "L", L)
+    if head is not None:
+        P.head(*head, stab=stab, upper_only=uo)
+    return P

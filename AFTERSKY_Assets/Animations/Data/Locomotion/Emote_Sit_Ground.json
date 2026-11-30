@@ -1,0 +1,59 @@
+{
+  "name": "Emote_Sit_Ground", "length": 3, "loop": true, "priority": "Idle", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [4, 6, 0], "p": [0, -1.42, 0]},
+      "RightUpperLeg": {"r": [109.8, 0, 14.2]},
+      "RightLowerLeg": {"r": [-100.2, 0, 0]},
+      "RightFoot": {"r": [-14.7, 17, 5.5]},
+      "LeftUpperLeg": {"r": [84, 0, -6]},
+      "LeftLowerLeg": {"r": [-6, 0, 0]},
+      "LeftFoot": {"r": [10, 0, 0]},
+      "UpperTorso": {"r": [-6, -4, 0]},
+      "Head": {"r": [0.8, -1.5, 0]},
+      "RightUpperArm": {"r": [55, 0, -5]},
+      "RightLowerArm": {"r": [55, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-20.5, -3.3, -3.5]},
+      "LeftLowerArm": {"r": [0.4, 0, 0]},
+      "LeftHand": {"r": [-0.2, 0, 0.1]}}},
+    {"t": 1.465, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [4, 6, 0], "p": [0, -1.42, 0]},
+      "RightUpperLeg": {"r": [109.8, 0, 14.2]},
+      "RightLowerLeg": {"r": [-100.2, 0, 0]},
+      "RightFoot": {"r": [-14.7, 17, 5.5]},
+      "LeftUpperLeg": {"r": [84, 0, -6]},
+      "LeftLowerLeg": {"r": [-6, 0, 0]},
+      "LeftFoot": {"r": [10, 0, 0]}}},
+    {"t": 1.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-3, -4, 0]}}},
+    {"t": 1.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [53, 0, -5]},
+      "RightLowerArm": {"r": [57, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-21.8, -3, -3.4]},
+      "LeftLowerArm": {"r": [0.4, 0, 0]},
+      "LeftHand": {"r": [-0.2, 0, 0.1]}}},
+    {"t": 1.53, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.6, -1.5, 0]}}},
+    {"t": 3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [4, 6, 0], "p": [0, -1.42, 0]},
+      "RightUpperLeg": {"r": [109.8, 0, 14.2]},
+      "RightLowerLeg": {"r": [-100.2, 0, 0]},
+      "RightFoot": {"r": [-14.7, 17, 5.5]},
+      "LeftUpperLeg": {"r": [84, 0, -6]},
+      "LeftLowerLeg": {"r": [-6, 0, 0]},
+      "LeftFoot": {"r": [10, 0, 0]},
+      "UpperTorso": {"r": [-6, -4, 0]},
+      "Head": {"r": [0.8, -1.5, 0]},
+      "RightUpperArm": {"r": [55, 0, -5]},
+      "RightLowerArm": {"r": [55, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-20.5, -3.3, -3.5]},
+      "LeftLowerArm": {"r": [0.4, 0, 0]},
+      "LeftHand": {"r": [-0.2, 0, 0.1]}}}
+  ],
+  "notes": "Sit on the ground (campfires, Kindle): left leg out, right knee up with the forearm resting on it, leaning back on the left hand."
+}

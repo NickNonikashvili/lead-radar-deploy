@@ -1,0 +1,11 @@
+{
+  "name": "The_Monkey_King_Somersault_Cloud_Ride", "length": 2.0, "loop": true, "priority": "Action", "mask": "full", "weapon": "staff", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.5, 0.0]}, "RightUpperLeg": {"r": [57.2, 0.0, 7.2]}, "RightLowerLeg": {"r": [-75.2, 0.0, 0.0]}, "RightFoot": {"r": [18.0, 0.0, -7.2]}, "LeftUpperLeg": {"r": [5.9, 0.0, -7.2]}, "LeftLowerLeg": {"r": [-75.2, 0.0, 0.0]}, "LeftFoot": {"r": [69.3, 0.0, 7.2]}, "UpperTorso": {"r": [-10.0, 25.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 40.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [116.6, 0.0, -77.4]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}, "Head": {"r": [5.0, -25.0, 0.0]}}},
+    {"t": 0.967, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-6.0, 20.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.35, 0.0]}, "RightUpperLeg": {"r": [48.1, 0.0, 6.2]}, "RightLowerLeg": {"r": [-58.7, 0.0, 0.0]}, "RightFoot": {"r": [10.6, 0.0, -6.2]}, "LeftUpperLeg": {"r": [1.7, 0.0, -6.2]}, "LeftLowerLeg": {"r": [-58.7, 0.0, 0.0]}, "LeftFoot": {"r": [57.0, 0.0, 6.2]}, "RightUpperArm": {"r": [-25.0, 0.0, 45.0]}, "RightLowerArm": {"r": [25.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [146.3, 0.0, -70.2]}, "LeftLowerArm": {"r": [25.0, 0.0, 0.0]}, "Head": {"r": [8.0, -20.0, 0.0]}}},
+    {"t": 2.0, "ease": "Cubic", "dir": "InOut", "pose": {"LowerTorso": {"r": [0.0, 0.0, 0.0], "p": [0.0, -0.5, 0.0]}, "RightUpperLeg": {"r": [57.2, 0.0, 7.2]}, "RightLowerLeg": {"r": [-75.2, 0.0, 0.0]}, "RightFoot": {"r": [18.0, 0.0, -7.2]}, "LeftUpperLeg": {"r": [5.9, 0.0, -7.2]}, "LeftLowerLeg": {"r": [-75.2, 0.0, 0.0]}, "LeftFoot": {"r": [69.3, 0.0, 7.2]}, "UpperTorso": {"r": [-10.0, 25.0, 0.0]}, "RightUpperArm": {"r": [-30.0, 0.0, 40.0]}, "RightLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [116.6, 0.0, -77.4]}, "LeftLowerArm": {"r": [20.0, 0.0, 0.0]}, "Head": {"r": [5.0, -25.0, 0.0]}}}
+  ],
+  "notes": "Flight loop: surfer stance on the cloud, staff trailing behind, free arm out for balance with a gentle bob. VFX: Cloud trail streaming behind. SFX: Wind loop. Camera: Owner: FOV +8."
+}

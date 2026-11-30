@@ -1,0 +1,15 @@
+{
+  "name": "Baba_Yaga_The_Hut_Run", "length": 0.8, "loop": false, "priority": "Action", "mask": "upper", "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0.3, "name": "SFX_Whistle"}, {"t": 0.35, "name": "Release"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-25.0, 0.0, 0.0]}, "Head": {"r": [18.0, 0.0, 0.0]}, "RightUpperArm": {"r": [25.0, 0.0, 15.0]}, "RightLowerArm": {"r": [65.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [20.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 0.267, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-15.0, 0.0, 0.0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "In", "pose": {"Head": {"r": [20.0, 0.0, 0.0]}, "RightUpperArm": {"r": [25.0, 0.0, 15.0]}, "RightLowerArm": {"r": [65.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [95.7, -32.9, 39.5]}, "LeftLowerArm": {"r": [75.0, 0.0, 0.0]}, "LeftHand": {"r": [-10.0, 0.0, 0.0]}}},
+    {"t": 0.317, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-30.0, 10.0, 0.0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "Out", "pose": {"Head": {"r": [20.0, -10.0, 0.0]}, "RightUpperArm": {"r": [75.0, 0.0, 10.0]}, "RightLowerArm": {"r": [0.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.517, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-28.0, 8.0, 0.0]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [18.0, -8.0, 0.0]}, "RightUpperArm": {"r": [70.0, 0.0, 10.0]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-15.0, 0.0, -20.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "RightHand": {"r": [-30.0, 0.0, 0.0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-25.0, 0.0, 0.0]}, "Head": {"r": [18.0, 0.0, 0.0]}, "RightUpperArm": {"r": [25.0, 0.0, 15.0]}, "RightLowerArm": {"r": [65.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [20.0, 0.0, -15.0]}, "LeftLowerArm": {"r": [60.0, 0.0, 0.0]}, "LeftHand": {"r": [40.0, 0.0, 0.0]}, "RightHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper-body command: whistles with the free hand, then stabs the pestle forward at the target. Tell: Whistle plus pestle point: the hut stands up (slowly) and charges where she points. SFX: Sharp whistle."
+}

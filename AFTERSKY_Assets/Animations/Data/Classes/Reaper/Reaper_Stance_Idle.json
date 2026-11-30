@@ -1,0 +1,16 @@
+{
+  "name": "Reaper_Stance_Idle",
+  "length": 3.6,
+  "loop": true,
+  "priority": "Idle",
+  "mask": "upper",
+  "weapon": "scythe",
+  "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [-8.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-57.7, 61.4, 70.7]}, "RightLowerArm": {"r": [90.5, 0.0, 0.0]}, "RightHand": {"r": [24.4, -13.6, 80.7]}, "LeftUpperArm": {"r": [17.2, -1.1, -5.6]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.8, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-5.0, 2.0, 0.0]}, "Head": {"r": [-7.0, 1.9, 0.6]}, "RightUpperArm": {"r": [-54.2, 61.2, 66.0]}, "RightLowerArm": {"r": [90.7, 0.0, 0.0]}, "RightHand": {"r": [23.1, -13.9, 80.4]}, "LeftUpperArm": {"r": [16.2, -3.0, -5.0]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 3.6, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [-8.0, 0.0, 0.0]}, "RightUpperArm": {"r": [-57.7, 61.4, 70.7]}, "RightLowerArm": {"r": [90.5, 0.0, 0.0]}, "RightHand": {"r": [24.4, -13.6, 80.7]}, "LeftUpperArm": {"r": [17.2, -1.1, -5.6]}, "LeftLowerArm": {"r": [30.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Class style idle (upper body): tall but hunched at the neck, head lowered, scythe upright at the right side with the blade curling forward over the head; the left hand hangs with the fingers slightly curled. Very slow breathing; the head turns a few degrees as if listening. VFX: grey ash drifts down from the blade SFX: none; a distant bell every few loops Camera: none"
+}

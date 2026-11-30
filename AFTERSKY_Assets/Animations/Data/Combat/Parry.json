@@ -1,0 +1,78 @@
+{
+  "name": "Parry", "length": 0.3, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.03, "name": "ParryStart"}, {"t": 0.03, "name": "SFX_ParryWhoosh"}, {"t": 0.21, "name": "ParryEnd"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, 12, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [41, 0, 9]},
+      "RightLowerLeg": {"r": [-66.2, 0, 0]},
+      "RightFoot": {"r": [29, 0.6, -6.3]},
+      "LeftUpperLeg": {"r": [21, 0, -5.5]},
+      "LeftLowerLeg": {"r": [-64.3, 0, 0]},
+      "LeftFoot": {"r": [47.8, -6.4, 6.1]},
+      "UpperTorso": {"r": [-4, -8, 0]},
+      "Head": {"r": [3.3, -3, 0]},
+      "RightUpperArm": {"r": [14.6, 15.3, -9.5]},
+      "RightLowerArm": {"r": [90.4, 0, 0]},
+      "RightHand": {"r": [-58.6, -4.9, -45]},
+      "LeftUpperArm": {"r": [35, 0, -18]},
+      "LeftLowerArm": {"r": [70, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.035, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-4, 22, 0], "p": [0, -0.42, 0]},
+      "RightUpperLeg": {"r": [42.6, 0, 12.7]},
+      "RightLowerLeg": {"r": [-81.2, 0, 0]},
+      "RightFoot": {"r": [41.7, -0.7, -8.4]},
+      "LeftUpperLeg": {"r": [30.6, 0, -7.4]},
+      "LeftLowerLeg": {"r": [-78.6, 0, 0]},
+      "LeftFoot": {"r": [53.2, -12, 8.2]}}},
+    {"t": 0.05, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-8, 10, 0]}}},
+    {"t": 0.07, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [40.4, 19.6, -11.5]},
+      "RightLowerArm": {"r": [115.5, 0, 0]},
+      "RightHand": {"r": [-80.4, 4.1, -45]},
+      "LeftUpperArm": {"r": [25, 0, -35]},
+      "LeftLowerArm": {"r": [40, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "Head": {"r": [5, -24, 0]}}},
+    {"t": 0.175, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, 22, 0], "p": [0, -0.42, 0]},
+      "RightUpperLeg": {"r": [42.6, 0, 12.7]},
+      "RightLowerLeg": {"r": [-81.2, 0, 0]},
+      "RightFoot": {"r": [41.7, -0.7, -8.4]},
+      "LeftUpperLeg": {"r": [30.6, 0, -7.4]},
+      "LeftLowerLeg": {"r": [-78.6, 0, 0]},
+      "LeftFoot": {"r": [53.2, -12, 8.2]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, 10, 0]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [44.4, 19.6, -15.5]},
+      "RightLowerArm": {"r": [115.5, 0, 0]},
+      "RightHand": {"r": [-80.4, 4.1, -45]},
+      "LeftUpperArm": {"r": [25, 0, -35]},
+      "LeftLowerArm": {"r": [40, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [5, -24, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, 22, 0], "p": [0, -0.42, 0]},
+      "RightUpperLeg": {"r": [42.6, 0, 12.7]},
+      "RightLowerLeg": {"r": [-81.2, 0, 0]},
+      "RightFoot": {"r": [41.7, -0.7, -8.4]},
+      "LeftUpperLeg": {"r": [30.6, 0, -7.4]},
+      "LeftLowerLeg": {"r": [-78.6, 0, 0]},
+      "LeftFoot": {"r": [53.2, -12, 8.2]},
+      "UpperTorso": {"r": [-6, 14, 0]},
+      "Head": {"r": [5, -24, 0]},
+      "RightUpperArm": {"r": [40.4, 19.6, -11.5]},
+      "RightLowerArm": {"r": [115.5, 0, 0]},
+      "RightHand": {"r": [-80.4, 4.1, -45]},
+      "LeftUpperArm": {"r": [25, 0, -35]},
+      "LeftLowerArm": {"r": [40, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Parry attempt. The 0.18 s window opens at ParryStart (0.03) and closes at ParryEnd (0.21). Swordmaster Perfect Form (+0.04 s) and Sword Saint (+0.06 s) extend the window in code from ParryStart; the animation does not change. If struck inside the window -> Parry_Success, otherwise chain into Parry_Whiff at 0.21."
+}

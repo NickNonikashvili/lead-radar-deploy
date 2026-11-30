@@ -1,0 +1,59 @@
+{
+  "name": "Feint_Cancel", "length": 0.3, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0, "name": "SFX_Feint"}, {"t": 0.12, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-2, -18, 0], "p": [0, -0.38, 0]},
+      "RightUpperLeg": {"r": [50.7, 0, -1.6]},
+      "RightLowerLeg": {"r": [-65.9, 0, 0]},
+      "RightFoot": {"r": [17.1, 6, 0.4]},
+      "LeftUpperLeg": {"r": [7.6, 0, 2.4]},
+      "LeftLowerLeg": {"r": [-66, 0, 0]},
+      "LeftFoot": {"r": [60.7, 7.4, -3]},
+      "UpperTorso": {"r": [6, -30, 0]},
+      "Head": {"r": [-1.7, 36, 0]},
+      "RightUpperArm": {"r": [94.3, 17.5, 1.9]},
+      "RightLowerArm": {"r": [69.2, 0, 0]},
+      "RightHand": {"r": [61.2, -48.7, -43.8]},
+      "LeftUpperArm": {"r": [40, 0, -30]},
+      "LeftLowerArm": {"r": [60, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.085, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, 12, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [41, 0, 9]},
+      "RightLowerLeg": {"r": [-66.2, 0, 0]},
+      "RightFoot": {"r": [29, 0.6, -6.3]},
+      "LeftUpperLeg": {"r": [21, 0, -5.5]},
+      "LeftLowerLeg": {"r": [-64.3, 0, 0]},
+      "LeftFoot": {"r": [47.8, -6.4, 6.1]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -4, 0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [7.5, 15.2, -6.4]},
+      "RightLowerArm": {"r": [100.4, 0, 0]},
+      "RightHand": {"r": [-59.4, -7.1, -45]},
+      "LeftUpperArm": {"r": [35, 0, -18]},
+      "LeftLowerArm": {"r": [70, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [4.1, -6, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, 12, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [41, 0, 9]},
+      "RightLowerLeg": {"r": [-66.2, 0, 0]},
+      "RightFoot": {"r": [29, 0.6, -6.3]},
+      "LeftUpperLeg": {"r": [21, 0, -5.5]},
+      "LeftLowerLeg": {"r": [-64.3, 0, 0]},
+      "LeftFoot": {"r": [47.8, -6.4, 6.1]},
+      "UpperTorso": {"r": [-4, -8, 0]},
+      "Head": {"r": [3.3, -3, 0]},
+      "RightUpperArm": {"r": [14.6, 15.3, -9.5]},
+      "RightLowerArm": {"r": [90.4, 0, 0]},
+      "RightHand": {"r": [-58.6, -4.9, -45]},
+      "LeftUpperArm": {"r": [35, 0, -18]},
+      "LeftLowerArm": {"r": [70, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Cancel a heavy during the first 60% of its windup (before FeintWindowEnd). Snaps from the raised windup back to guard; costs stamina. Generic version; weapon sets can reuse it (cross-fade 0.06)."
+}

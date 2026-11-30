@@ -1,0 +1,42 @@
+{
+  "name": "Cleopatra_Royal_Barge", "length": 1.3, "loop": false, "priority": "Action", "mask": "full", 
+  "weapon": "dagger", "style": "Historical",
+  "markers": [{"t": 0.5, "name": "Release"}, {"t": 0.5, "name": "SFX_Gong"}, {"t": 0.5, "name": "VFX_Barge"}, {"t": 0.92, "name": "Footstep"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [-40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.21, 0.0]}, "UpperTorso": {"r": [6.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [22.5, 0.0, 7.5]}, "RightLowerLeg": {"r": [-60.2, 0.0, 0.0]},
+      "RightFoot": {"r": [37.8, 2.9, -3.9]}, "LeftUpperLeg": {"r": [30.2, 0.0, 1.5]}, "LeftLowerLeg": {"r": [-50.7, 0.0, 0.0]}, "LeftFoot": {"r": [20.5, 0.8, 1.7]}}},
+    {"t": 0.525, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [5.2, 9.2, 0.7]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [18.8, 71.9, 68.2]}, "RightLowerArm": {"r": [50.5, 0.0, 0.0]}, "RightHand": {"r": [-109.7, -10.6, 205.5]}, "LeftUpperArm": {"r": [51.2, -30.6, -6.6]},
+      "LeftLowerArm": {"r": [74.8, 0.0, 0.0]}, "LeftHand": {"r": [-60.0, 0.0, 0.0]}}},
+    {"t": 0.78, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, 0.24, 0.0]}, "UpperTorso": {"r": [6.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [12.4, 0.0, 6.7]}, "RightLowerLeg": {"r": [-35.4, 0.0, 0.0]},
+      "RightFoot": {"r": [23.0, 1.4, -3.5]}, "LeftUpperLeg": {"r": [14.7, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-15.8, 0.0, 0.0]}, "LeftFoot": {"r": [1.1, 0.4, 1.5]}}},
+    {"t": 0.805, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.9, 9.1, 1.7]}}},
+    {"t": 0.83, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [18.8, 71.9, 68.2]}, "RightLowerArm": {"r": [50.5, 0.0, 0.0]}, "RightHand": {"r": [-109.7, -10.6, 205.5]}, "LeftUpperArm": {"r": [51.2, -30.6, -6.6]},
+      "LeftLowerArm": {"r": [74.8, 0.0, 0.0]}, "LeftHand": {"r": [-60.0, 0.0, 0.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.28, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "RightUpperLeg": {"r": [25.9, 0.0, 8.0]}, "RightLowerLeg": {"r": [-68.9, 0.0, 0.0]},
+      "RightFoot": {"r": [43.2, 3.5, -4.2]}, "LeftUpperLeg": {"r": [34.7, 0.0, 1.5]}, "LeftLowerLeg": {"r": [-60.6, 0.0, 0.0]}, "LeftFoot": {"r": [25.9, 0.9, 1.8]}}},
+    {"t": 1.025, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.5, 3.1, -0.4]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-67.2, 36.5, 55.9]}, "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]},
+      "LeftLowerArm": {"r": [95.7, 0.0, 0.0]}, "LeftHand": {"r": [-40.0, 0.0, 0.0]}}},
+    {"t": 1.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.0, -12.0, -3.0], "p": [0.0, -0.16, 0.0]}, "UpperTorso": {"r": [3.0, 8.0, 3.0]}, "Head": {"r": [2.5, 3.1, -0.6]}, "RightUpperArm": {"r": [-67.2, 36.5, 55.9]},
+      "RightLowerArm": {"r": [84.1, 0.0, 0.0]}, "RightHand": {"r": [-179.1, 50.6, 179.1]}, "LeftUpperArm": {"r": [31.4, -31.6, -4.1]}, "LeftLowerArm": {"r": [95.7, 0.0, 0.0]},
+      "LeftHand": {"r": [-40.0, 0.0, 0.0]}, "RightUpperLeg": {"r": [19.7, 0.0, 7.2]}, "RightLowerLeg": {"r": [-53.1, 0.0, 0.0]}, "RightFoot": {"r": [33.5, 2.4, -3.8]},
+      "LeftUpperLeg": {"r": [26.4, 0.0, 1.6]}, "LeftLowerLeg": {"r": [-42.3, 0.0, 0.0]}, "LeftFoot": {"r": [15.8, 0.7, 1.6]}}}
+  ],
+  "notes": "Raises both hands forward with the palms up as a golden barge rises out of the water or sand in front of her, then steps up onto its deck and settles into her regal stance. The barge carries her and allies as moving cover. Timing: windup 0-0.50s, active 0.50-0.55s, recovery 0.55-1.30s. Tell: 0.5 s summon; the barge is large and slow, so treat it as moving cover and attack from its open ends. VFX: VFX_Barge: gilded barge rises with amber shimmer and falling sand/water. SFX: Deep wooden groan, a gong-like shimmer, water or sand pouring."
+}

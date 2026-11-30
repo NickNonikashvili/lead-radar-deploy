@@ -1,0 +1,37 @@
+{
+  "name": "SwordShield_Block", "length": 1.6, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "sword_shield", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-10, -24, 0]},
+      "Head": {"r": [4.1, 18, 0]},
+      "RightUpperArm": {"r": [190.9, -79.9, -142.8]},
+      "RightLowerArm": {"r": [79.5, 0, 0]},
+      "RightHand": {"r": [37.3, 15.9, 5.1]},
+      "LeftUpperArm": {"r": [52.2, 23.7, 13.4]},
+      "LeftLowerArm": {"r": [107.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.78, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8.5, -24, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [190.9, -79.9, -142.8]},
+      "RightLowerArm": {"r": [79.5, 0, 0]},
+      "RightHand": {"r": [37.3, 15.9, 5.1]},
+      "LeftUpperArm": {"r": [52.2, 23.7, 13.4]},
+      "LeftLowerArm": {"r": [107.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.83, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [4.1, 18, 0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-10, -24, 0]},
+      "Head": {"r": [4.1, 18, 0]},
+      "RightUpperArm": {"r": [190.9, -79.9, -142.8]},
+      "RightLowerArm": {"r": [79.5, 0, 0]},
+      "RightHand": {"r": [37.3, 15.9, 5.1]},
+      "LeftUpperArm": {"r": [52.2, 23.7, 13.4]},
+      "LeftLowerArm": {"r": [107.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Shield block (Knight; Plate-Born drains 25% less posture). Shield raised to the face, sword tucked. Use instead of Combat/Block_Idle."
+}

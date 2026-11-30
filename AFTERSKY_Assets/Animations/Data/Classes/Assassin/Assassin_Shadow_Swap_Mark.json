@@ -1,0 +1,19 @@
+{
+  "name": "Assassin_Shadow_Swap_Mark",
+  "length": 0.55,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "dagger",
+  "style": "Historical",
+  "markers": [{"t": 0.15, "name": "Release"}, {"t": 0.15, "name": "VFX_ShadowPool"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-14.0, 10.0, 0.0]}, "Head": {"r": [9.1, -6.9, 1.8]}, "RightUpperArm": {"r": [24.8, 33.2, -0.3]}, "RightLowerArm": {"r": [67.7, 0.0, 0.0]}, "RightHand": {"r": [178.7, 22.1, -173.2]}, "LeftUpperArm": {"r": [52.2, -44.1, 17.8]}, "LeftLowerArm": {"r": [67.3, 0.0, 0.0]}, "LeftHand": {"r": [161.6, -28.4, 114.6]}}},
+    {"t": 0.05, "ease": "Cubic", "dir": "Out", "pose": {"LeftHand": {"r": [170.8, -104.2, 147.3]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "In", "pose": {"UpperTorso": {"r": [-10.0, 20.0, 0.0]}, "Head": {"r": [6.6, -13.9, 2.6]}, "RightUpperArm": {"r": [41.3, 23.7, -13.8]}, "RightLowerArm": {"r": [42.7, 0.0, 0.0]}, "RightHand": {"r": [185.8, 16.7, -217.8]}, "LeftUpperArm": {"r": [-70.2, -57.2, -47.5]}, "LeftLowerArm": {"r": [76.3, 0.0, 0.0]}, "LeftHand": {"r": [180.0, -180.0, 180.0]}}},
+    {"t": 0.17, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-16.0, -8.0, 0.0]}, "Head": {"r": [10.4, 5.5, -1.7]}, "RightUpperArm": {"r": [14.8, 44.0, 10.7]}, "RightLowerArm": {"r": [79.7, 0.0, 0.0]}, "RightHand": {"r": [176.7, 28.3, -167.0]}, "LeftUpperArm": {"r": [79.5, 1.5, -7.9]}, "LeftLowerArm": {"r": [5.0, 0.0, 0.0]}, "LeftHand": {"r": [180.0, -180.0, 180.0]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "Out", "pose": {"LeftHand": {"r": [170.8, -104.2, 147.3]}}},
+    {"t": 0.55, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-14.0, 10.0, 0.0]}, "Head": {"r": [9.1, -6.9, 1.8]}, "RightUpperArm": {"r": [24.8, 33.2, -0.3]}, "RightLowerArm": {"r": [67.7, 0.0, 0.0]}, "RightHand": {"r": [178.7, 22.1, -173.2]}, "LeftUpperArm": {"r": [52.2, -44.1, 17.8]}, "LeftLowerArm": {"r": [67.3, 0.0, 0.0]}, "LeftHand": {"r": [161.6, -28.4, 114.6]}}}
+  ],
+  "notes": "Shadow Swap (Shadow skill), first cast: the free hand flicks a shadow mark onto the floor ahead (underhand toss). Recast plays Assassin_Shadow_Swap. VFX: a drop of ink spreads into a flat shadow pool on the floor SFX: wet drip Camera: none"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Rasputin_Style_Stance", "length": 3.6, "loop": true, "priority": "Action2", "mask": "upper", 
+  "weapon": "none", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14.0, 3.0, 0.0]}, "Head": {"r": [16.5, -2.1, 0.8]}, "RightUpperArm": {"r": [77.7, 19.0, -29.9]}, "RightLowerArm": {"r": [63.7, 0.0, 0.0]},
+      "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]}, "LeftLowerArm": {"r": [47.3, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14.0, 0.0, 4.0]}}},
+    {"t": 1.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [16.5, -1.0, -8.8]}}},
+    {"t": 1.1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [80.2, 18.2, -30.0]}, "RightLowerArm": {"r": [62.2, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, 10.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]},
+      "LeftLowerArm": {"r": [47.3, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 1.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14.0, -3.0, 0.0]}}},
+    {"t": 1.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [16.5, 2.1, -0.8]}}},
+    {"t": 2.0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [77.7, 19.0, -29.9]}, "RightLowerArm": {"r": [63.7, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]},
+      "LeftLowerArm": {"r": [47.3, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 2.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14.0, 0.0, -4.0]}}},
+    {"t": 2.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [16.5, 1.0, 8.8]}}},
+    {"t": 2.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [75.4, 19.9, -29.7]}, "RightLowerArm": {"r": [64.9, 0.0, 0.0]}, "RightHand": {"r": [-50.0, 0.0, -10.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]},
+      "LeftLowerArm": {"r": [47.3, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}},
+    {"t": 3.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-14.0, 3.0, 0.0]}, "Head": {"r": [16.5, -2.1, 0.8]}, "RightUpperArm": {"r": [77.7, 19.0, -29.9]}, "RightLowerArm": {"r": [63.7, 0.0, 0.0]},
+      "RightHand": {"r": [-50.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-20.6, -29.7, -20.1]}, "LeftLowerArm": {"r": [47.3, 0.0, 0.0]}, "LeftHand": {"r": [10.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Upper overlay: hunched, head forward, right hand raised beside the face with the fingers spread; a slow, drunken sway and a counter-tilt of the head. VFX: Dim amber glow in the eyes; frost breath. SFX: Low, wet breathing."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "King_Arthur_Style_Stance", "length": 3.2, "loop": true, "priority": "Action2", "mask": "upper", "weapon": "sword", "style": "Fable",
+  "markers": [],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [35.0, 0.0, 8.0]}, "RightLowerArm": {"r": [55.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-70.5, -46.0, -53.3]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 1.567, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [5.0, 0.0, 0.0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {"Head": {"r": [3.0, 0.0, 0.0]}, "RightUpperArm": {"r": [37.0, 0.0, 8.0]}, "RightLowerArm": {"r": [53.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-70.5, -46.0, -53.3]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}},
+    {"t": 3.2, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [3.0, 0.0, 0.0]}, "Head": {"r": [2.0, 0.0, 0.0]}, "RightUpperArm": {"r": [35.0, 0.0, 8.0]}, "RightLowerArm": {"r": [55.0, 0.0, 0.0]}, "LeftUpperArm": {"r": [-70.5, -46.0, -53.3]}, "LeftLowerArm": {"r": [90.0, 0.0, 0.0]}, "LeftHand": {"r": [0.0, 0.0, 0.0]}}}
+  ],
+  "notes": "Regal overlay: sword held upright before the chest like a vigil, free fist on the hip, slow proud breathing. VFX: A faint silver-blue glint travels up the blade each loop. SFX: Soft armour creak."
+}

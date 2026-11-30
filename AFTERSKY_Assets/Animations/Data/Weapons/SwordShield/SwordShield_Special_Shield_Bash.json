@@ -1,0 +1,97 @@
+{
+  "name": "SwordShield_Special_Shield_Bash", "length": 0.7, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "sword_shield", "style": "Historical",
+  "markers": [{"t": 0.15, "name": "SFX_Swing"}, {"t": 0.2, "name": "HitStart"}, {"t": 0.26, "name": "Impact"}, {"t": 0.26, "name": "SFX_ShieldBash"}, {"t": 0.32, "name": "HitEnd"}, {"t": 0.58, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -14, 0], "p": [0, -0.36, 0]},
+      "RightUpperLeg": {"r": [30.5, 0, 8.9]},
+      "RightLowerLeg": {"r": [-90.3, 0, 0]},
+      "RightFoot": {"r": [49.7, 11.5, -6.3]},
+      "LeftUpperLeg": {"r": [47.1, 0, -7.9]},
+      "LeftLowerLeg": {"r": [-71.8, 0, 0]},
+      "LeftFoot": {"r": [28.4, 0.2, 4.8]},
+      "UpperTorso": {"r": [-4, 4, 0]},
+      "Head": {"r": [3.3, 7.5, 0]},
+      "RightUpperArm": {"r": [33.9, 5.9, 4.9]},
+      "RightLowerArm": {"r": [101.9, 0, 0]},
+      "RightHand": {"r": [-95.1, 2.4, -2.4]},
+      "LeftUpperArm": {"r": [23, 1.2, 22.8]},
+      "LeftLowerArm": {"r": [104.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.125, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [-6, -35, 0], "p": [0, -0.5, 0]},
+      "RightUpperLeg": {"r": [48.1, 0, 9.8]},
+      "RightLowerLeg": {"r": [-102.2, 0, 0]},
+      "RightFoot": {"r": [46.3, 22.5, -5.4]},
+      "LeftUpperLeg": {"r": [46.7, 0, -17.3]},
+      "LeftLowerLeg": {"r": [-90.7, 0, 0]},
+      "LeftFoot": {"r": [47.9, 2.3, 9.4]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-4, -15, 0]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [42.5, 30.3, -24]},
+      "RightLowerArm": {"r": [101.9, 0, 0]},
+      "RightHand": {"r": [-95.1, 10.6, -11.6]},
+      "LeftUpperArm": {"r": [-1.4, 12.3, 17.3]},
+      "LeftLowerArm": {"r": [127.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.19, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [4.1, 37.5, 0]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-12, -5, 0], "p": [0, -0.6, 0]},
+      "RightUpperLeg": {"r": [38.2, 0, 8.5]},
+      "RightLowerLeg": {"r": [-109.3, 0, 0]},
+      "RightFoot": {"r": [68.6, 7.7, -6.9]},
+      "LeftUpperLeg": {"r": [78.3, 0, -6.6]},
+      "LeftLowerLeg": {"r": [-60, 0, 0]},
+      "LeftFoot": {"r": [-6.3, -4.1, 1.6]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-10, -5, 0]}}},
+    {"t": 0.26, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [47.5, 6.1, 4.2]},
+      "RightLowerArm": {"r": [102.3, 0, 0]},
+      "RightHand": {"r": [-95.1, 0.6, -2]},
+      "LeftUpperArm": {"r": [57.5, 43.6, 43.4]},
+      "LeftLowerArm": {"r": [56.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.29, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [9.1, 7.5, 0]}}},
+    {"t": 0.385, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-12, -8, 0], "p": [0, -0.58, 0]},
+      "RightUpperLeg": {"r": [39.9, 0, 8.5]},
+      "RightLowerLeg": {"r": [-107.9, 0, 0]},
+      "RightFoot": {"r": [65.7, 9.1, -7.1]},
+      "LeftUpperLeg": {"r": [77.4, 0, -9.3]},
+      "LeftLowerLeg": {"r": [-60.7, 0, 0]},
+      "LeftFoot": {"r": [-4.7, -5.4, 2.2]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-10, -6, 0]}}},
+    {"t": 0.42, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [47.9, 8.5, 1.4]},
+      "RightLowerArm": {"r": [102.3, 0, 0]},
+      "RightHand": {"r": [-95.1, 1.2, -3]},
+      "LeftUpperArm": {"r": [53.6, 42.4, 41.4]},
+      "LeftLowerArm": {"r": [65.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [9.1, 10.5, 0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -14, 0], "p": [0, -0.36, 0]},
+      "RightUpperLeg": {"r": [30.5, 0, 8.9]},
+      "RightLowerLeg": {"r": [-90.3, 0, 0]},
+      "RightFoot": {"r": [49.7, 11.5, -6.3]},
+      "LeftUpperLeg": {"r": [47.1, 0, -7.9]},
+      "LeftLowerLeg": {"r": [-71.8, 0, 0]},
+      "LeftFoot": {"r": [28.4, 0.2, 4.8]},
+      "UpperTorso": {"r": [-4, 4, 0]},
+      "Head": {"r": [3.3, 7.5, 0]},
+      "RightUpperArm": {"r": [33.9, 5.9, 4.9]},
+      "RightLowerArm": {"r": [101.9, 0, 0]},
+      "RightHand": {"r": [-95.1, 2.4, -2.4]},
+      "LeftUpperArm": {"r": [23, 1.2, 22.8]},
+      "LeftLowerArm": {"r": [104.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Weapon special - Shield Bash (Knight skill base): shove the shield forward with the shoulder behind it; 0.6 s stun on hit, posture damage. Beats block (counts as a guard-break)."
+}
