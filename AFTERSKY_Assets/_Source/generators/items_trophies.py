@@ -15,6 +15,7 @@ CRUST = mat("itm_meteor_crust", "stone", "3a302a")
 CHITIN_RED = mat("itm_queen_chitin", "chitin", "7c3b2f")
 CHITIN_PALE = mat("itm_queen_belly", "chitin", "c2a48e")
 DEEP_IRON = mat("itm_deep_iron", "metal", "2c2d33", rough=0.45)
+METEOR_D = mat("itm_meteor_dark", "stone", "221c19")
 
 
 def note(boss, extra=""):
@@ -341,8 +342,6 @@ def heart_of_the_crater():
                                               "The first fallen star's still-beating core: white-gold light through a "
                                               "broken meteor crust (_Glow, Neon). Add a slow pulse to the glow."))
 
-
-METEOR_D = mat("itm_meteor_dark", "stone", "221c19")
 
 
 def star_eater_fang():

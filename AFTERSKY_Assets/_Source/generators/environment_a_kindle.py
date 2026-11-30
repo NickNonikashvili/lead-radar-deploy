@@ -1452,8 +1452,8 @@ def bounty_board():
     p += window_frame(8.6, 5.8, "enva_plank_dark", depth=0.35, bar=0.3, loc=(0, -0.15, 5.2))
     for sy in (-1, 1):
         rf = corrugated(9.6, 1.8, "enva_galv_rusty", pitch=0.75, depth=0.12, thick=0.04)
-        K.move(rf, rot=(-90, 0, 90))
-        K.move(rf, rot=(sy * -24, 0, 0), loc=(0, sy * 0.75, 9.25))
+        K.move(rf, rot=(-90, 0, 0))
+        K.move(rf, rot=(sy * -24, 0, 0), loc=(0, sy * 0.8, 9.55))
         p.append(rf)
     for i in range(16):
         x = rnd.uniform(-3.4, 3.4)

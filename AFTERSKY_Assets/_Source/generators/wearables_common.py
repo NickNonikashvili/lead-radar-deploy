@@ -125,6 +125,7 @@ D("wr_copper_wire", "metal", "b4683a", rough=0.3, tarnish=0.4)
 D("wr_insulator", "glass", "6a9a8a", rough=0.08)
 D("wr_sealwax", "wax", "7a2a22")
 D("wr_pumpkin_stem", "bark", "5e5a3c")
+D("wr_kelp_bladder", "plant", "5a5230")
 D("wr_galv", "metal", "8e9599", rough=0.42, tarnish=0.25, rust=0.12)
 D("wr_ghost_pale", "enamel", "cfd6d8")
 D("wr_lapis", "enamel", "23407a")
@@ -349,7 +350,7 @@ class Surf:
             inn.append(ri)
             out.append(ro)
         ob = solid_grid(inn, out, closed, color, name, hard)
-        if bevel is False or (bevel is None and th < 0.03):
+        if bevel is False or (bevel is None and (th < 0.03 or nu * nv >= 300)):
             ob["ak_nobevel"] = True
         return ob
 

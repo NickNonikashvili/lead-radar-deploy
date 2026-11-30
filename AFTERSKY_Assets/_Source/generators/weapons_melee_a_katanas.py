@@ -233,7 +233,7 @@ def drying_pole():
     p.append(seppa(zt - 0.035, color="gold"))
     p.append(seppa(zt + 0.035, color="gold"))
     p.append(habaki(0.97, 1.16, -0.14, 0.11, 0.08, color="gold"))
-    p.append(katana_blade(z0=0.95, z1=5.75, w0=0.24, w1=0.17, t0=0.08, t1=0.055, sori=0.3, spine0=0.11, n=60,
+    p.append(katana_blade(z0=0.95, z1=5.75, w0=0.24, w1=0.17, t0=0.08, t1=0.055, sori=0.3, spine0=0.11, n=46,
                           hamon=lambda t: 0.2 + 0.07 * abs(math.sin(t * 60)) ** 0.6,
                           groove=lambda t: 0.4 * smoothstep(t / 0.03) * (1 - smoothstep((t - 0.78) / 0.08))))
     # red silk tassel from the kashira
@@ -321,7 +321,7 @@ def naginata_of_the_thousand():
     p.append(ell_loft(zs, [0.075, 0.08, 0.082, 0.083, 0.083], [0.092, 0.098, 0.1, 0.104, 0.104], "wma_lacquer_red",
                       n=16, name="shaft"))
     p += ito(-0.55, 0.55, 0.082, 0.1, 7, "wma_ito_black", cord=0.042)
-    p.append(helix(2.35, 3.0, 0.084, 9, 0.014, "wma_ito_black", ry=0.104))
+    p.append(helix(2.35, 3.0, 0.084, 9, 0.014, "wma_ito_black", ry=0.104, segs=4, pts_per_turn=10))
     for z in (-2.0, -1.2, -0.62, 0.62, 1.4, 2.3, 3.03):
         p.append(ell_loft([z - 0.03, z - 0.022, z + 0.022, z + 0.03], [0.084, 0.09, 0.09, 0.084],
                           [0.103, 0.11, 0.11, 0.103], "bronze", n=16))

@@ -14,6 +14,7 @@ STARGLASS_D = mat("itm_starshard_d", "gem", "b89c58", rough=0.05)
 METEOR_IRON = mat("itm_meteor_iron", "metal", "3b3632", rough=0.6, rust=0.25)
 CRUST = mat("itm_cur_crust", "stone", "2f2925")
 TWINE_C = mat("itm_twine", "fabric", "8f7b55", weave=0.02, coarse=0.6)
+WHITEGOLD_G = mat("itm_starshard_l", "gem", "fff6dc", rough=0.03)
 
 
 def motes(n, center, radius, seed=0, flat=0.6, big=4, col="glow_stardust", star_col="glow_star", rmin=0.008,
@@ -216,8 +217,6 @@ def _shard_geo(width, length, seed=0, tones=True):
     return ob, edges
 
 
-WHITEGOLD_G = mat("itm_starshard_l", "gem", "fff6dc", rough=0.03)
-
 
 def starshard(loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, seed=0, export_it=True):
     p = []
@@ -257,20 +256,22 @@ def fallen_star_fragment():
     bm = bmesh.new()
     bm.from_mesh(shell.data)
     geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
-    pn = Vector((0.35, -0.75, 0.55)).normalized()
+    pn = Vector((0.15, -0.35, 0.92)).normalized()
     bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-5, plane_co=pn * 0.3, plane_no=pn, clear_outer=True)
     bnd = [e for e in bm.edges if e.is_boundary]
     r = bmesh.ops.holes_fill(bm, edges=bnd, sides=0)
     cap = r["faces"]
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     pts = [v.co.copy() for v in cap[0].verts] if cap else []
+    if cap:
+        bmesh.ops.delete(bm, geom=cap, context='FACES_ONLY')
     bm.to_mesh(shell.data)
     bm.free()
     p.append(shell)
     if pts:
         c = sum(pts, Vector()) / len(pts)
         # sunken glowing core: a shallow cone into the break so the rim of iron shows around it
-        core = mesh([tuple(c + (q - c) * 0.92 + pn * 0.004) for q in pts] + [tuple(c - pn * 0.06)],
+        core = mesh([tuple(q) for q in pts] + [tuple(c - pn * 0.08)],
                     [[i, (i + 1) % len(pts), len(pts)] for i in range(len(pts))], "glow_whitegold", name="core",
                     hard=False)
         p.append(core)
@@ -283,7 +284,7 @@ def fallen_star_fragment():
             rr = rnd.uniform(0.0, rad * 0.55)
             base = c + (t1 * math.cos(a) + t2 * math.sin(a)) * rr
             d = (pn + Vector((rnd.uniform(-.35, .35), rnd.uniform(-.35, .35), rnd.uniform(-.35, .35)))).normalized()
-            cr = crystal_point(rnd.uniform(0.04, 0.07), rnd.uniform(0.1, 0.22), STARGLASS, seed=k)
+            cr = crystal_point(rnd.uniform(0.07, 0.1), rnd.uniform(0.2, 0.34), STARGLASS, seed=k)
             orient_to(cr, d, base - d * 0.03, spin=rnd.uniform(0, 3))
             p.append(cr)
     p += branching_cracks(shell, "glow_whitegold", 0.012, count=4, length=0.35, seed=3, sink=0.4, segs=5, wander=0.5)

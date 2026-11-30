@@ -10,7 +10,6 @@ CAT = CAT_AMU
 AMU_NOTE = ("Accessory (Neck). Pivot = NeckAttachment (R15 UpperTorso top centre); loop sits round the "
             "neck, pendant rests on the chest at BodyFront. Refit with the Accessory Fitting Tool if needed.")
 VIEW = (0.45, -1.3, 0.3)
-D("csj_blued", "metal", "2c3a58", rough=0.35)
 
 
 def amu_export(p, name, notes, view=VIEW, extra=""):

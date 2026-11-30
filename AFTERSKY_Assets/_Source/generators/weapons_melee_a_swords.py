@@ -592,7 +592,7 @@ def hoarfrost_sabre():
         for k in range(rnd.randint(2, 3)):
             L = rnd.uniform(0.07, 0.16) * (1 - 0.4 * t)
             p.append(cone(0.022, L, loc=(rnd.uniform(-0.015, 0.015), y + L * 0.35, z + L * 0.3),
-                          rot=(-55 + rnd.uniform(-20, 20), rnd.uniform(-20, 20), 0), color="ice", segs=5))
+                          rot=(-55 + rnd.uniform(-20, 20), rnd.uniform(-20, 20), 0), color="ice", segs=4))
     for sx in (1, -1):
         for (fy, z, r) in ((0.25, 0.75, 0.06), (0.45, 1.05, 0.045), (0.3, 1.4, 0.035)):
             t = (z - 0.5) / 3.45
@@ -601,7 +601,7 @@ def hoarfrost_sabre():
             p.append(sphere(r, loc=(sx * th(t) / 2 * 0.8, y, z), scale=(0.25, 1, 1.4), color="frost", segs=10, rings=6))
     # ship's wheel guard (in the XY plane) + icicles
     zw = 0.47
-    p.append(torus(0.24, 0.024, loc=(0, 0, zw), color="brass", seg=32, seg2=6))
+    p.append(torus(0.24, 0.024, loc=(0, 0, zw), color="brass", seg=24, seg2=6))
     p.append(cyl(0.075, 0.07, loc=(0, 0, zw), color="brass", segs=16))
     for k in range(8):
         a = 2 * math.pi * k / 8 + math.pi / 8

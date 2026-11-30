@@ -256,6 +256,8 @@ def kissaki(t, t_k, w_base):
 # ------------------------------------------------------------------------------------------------
 def helix(z0, z1, r, turns, cord, color, segs=6, phase=0.0, ry=None, pts_per_turn=14, name="helix", flat=1.0):
     ry = ry if ry is not None else r
+    if cord < 0.013:
+        segs, pts_per_turn = min(segs, 4), min(pts_per_turn, 10)
     N = max(int(turns * pts_per_turn), 4)
     pts = []
     for i in range(N + 1):
@@ -313,7 +315,7 @@ def flat_bands(z0, z1, r, n, width, thick, color, tilt=10, segs=18, rx=None, ry=
     return out
 
 
-def ito(z0, z1, ax, ay, n, color, cord=0.05, under=None, segs=6, flat=0.4):
+def ito(z0, z1, ax, ay, n, color, cord=0.05, under=None, segs=4, flat=0.4):
     """Japanese diamond (hishigami) cord wrap over an elliptical grip (ax = half-thickness X,
     ay = half-width Y). Returns cord tubes. The diamonds between them show the grip underneath."""
     out = []
@@ -323,8 +325,8 @@ def ito(z0, z1, ax, ay, n, color, cord=0.05, under=None, segs=6, flat=0.4):
         for side in (1, -1):
             for flip in (0, 1):
                 pts = []
-                for k in range(9):
-                    u = k / 8
+                for k in range(7):
+                    u = k / 6
                     ang = math.pi * u   # from -Y edge over the +/-X face to +Y edge
                     y = -math.cos(ang) * (ay + cord * 0.5)
                     x = side * math.sin(ang) * (ax + cord * 0.6)

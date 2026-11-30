@@ -834,9 +834,35 @@ def _render_preview(objs, path, view=None, res=512):
     w = scn.world or bpy.data.worlds.new("PreviewWorld")
     scn.world = w
     w.use_nodes = True
-    bg = w.node_tree.nodes.get("Background")
-    bg.inputs[0].default_value = (0.045, 0.048, 0.055, 1)
-    bg.inputs[1].default_value = 1.6
+    # Camera sees a dark backdrop; lighting/reflections see a soft studio gradient so metals read correctly.
+    wn, wl = w.node_tree.nodes, w.node_tree.links
+    for n in list(wn):
+        wn.remove(n)
+    wout = wn.new("ShaderNodeOutputWorld")
+    tc = wn.new("ShaderNodeTexCoord")
+    sep = wn.new("ShaderNodeSeparateXYZ")
+    wl.new(tc.outputs["Generated"], sep.inputs[0])
+    mz = wn.new("ShaderNodeMath"); mz.operation = 'MULTIPLY_ADD'
+    mz.inputs[1].default_value = 0.5; mz.inputs[2].default_value = 0.5
+    wl.new(sep.outputs["Z"], mz.inputs[0])
+    ramp = wn.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.0, (0.02, 0.02, 0.022, 1)
+    els[1].position, els[1].color = 1.0, (0.32, 0.34, 0.38, 1)
+    e = els.new(0.5); e.color = (0.16, 0.16, 0.17, 1)
+    e = els.new(0.8); e.color = (0.55, 0.57, 0.62, 1)
+    wl.new(mz.outputs[0], ramp.inputs["Fac"])
+    env = wn.new("ShaderNodeBackground"); env.inputs[1].default_value = 1.0
+    wl.new(ramp.outputs["Color"], env.inputs[0])
+    cam_bg = wn.new("ShaderNodeBackground")
+    cam_bg.inputs[0].default_value = (0.045, 0.048, 0.055, 1)
+    cam_bg.inputs[1].default_value = 1.6
+    lp = wn.new("ShaderNodeLightPath")
+    mixs = wn.new("ShaderNodeMixShader")
+    wl.new(lp.outputs["Is Camera Ray"], mixs.inputs[0])
+    wl.new(env.outputs[0], mixs.inputs[1])
+    wl.new(cam_bg.outputs[0], mixs.inputs[2])
+    wl.new(mixs.outputs[0], wout.inputs["Surface"])
     scn.render.engine = 'BLENDER_EEVEE'
     ee = scn.eevee
     ee.use_gtao = True

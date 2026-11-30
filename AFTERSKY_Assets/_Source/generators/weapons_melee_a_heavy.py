@@ -384,7 +384,7 @@ def myth_engine_piston():
     p.append(cyl(0.08, 4.6, loc=(0, 0, 0.0), color="gunmetal", segs=16))
     p.append(lathe([(0.0, -2.36), (0.09, -2.35), (0.11, -2.28), (0.1, -2.2), (0.085, -2.16)], color="steel_dark", segs=16))
     rz = [-0.92 + i * 0.1 for i in range(18)]
-    p.append(lathe([(0.088 + (0.012 if i % 2 else 0.0), z) for i, z in enumerate(rz)], color="rubber", segs=16))
+    p.append(lathe([(0.088 + (0.012 if i % 2 else 0.0), z) for i, z in enumerate(rz)], color="rubber", segs=12))
     for sx in (-1, 1):
         pipe = [(sx * 0.13, 0.03, zh - 0.25), (sx * 0.12, 0.05, zh - 0.6), (sx * 0.11, 0.05, 1.1), (sx * 0.1, 0.05, 1.0)]
         p.append(tube(pipe, 0.024, color="copper", segs=8, smooth=2))
@@ -394,9 +394,9 @@ def myth_engine_piston():
     p.append(tube([(0, -0.08, 1.0), (0, -0.2, 0.92), (0, -0.22, 0.78)], 0.02, color="brass", segs=8, smooth=2))
     p.append(sphere(0.03, loc=(0, -0.22, 0.76), color="paint_red", segs=10, rings=6))
     # head: cylinder along Y
-    p.append(cyl(0.24, 0.72, loc=(0, 0.12, zh), rot=(90, 0, 0), color="wma_olive", segs=24))
+    p.append(cyl(0.24, 0.72, loc=(0, 0.12, zh), rot=(90, 0, 0), color="wma_olive", segs=18))
     for i in range(5):
-        p.append(cyl(0.285, 0.025, loc=(0, -0.08 + i * 0.1, zh), rot=(90, 0, 0), color="wma_olive", segs=24))
+        p.append(cyl(0.285, 0.025, loc=(0, -0.08 + i * 0.1, zh), rot=(90, 0, 0), color="wma_olive", segs=18))
     for y in (-0.26, 0.5):
         p.append(cyl(0.3, 0.06, loc=(0, y, zh), rot=(90, 0, 0), color="gunmetal", segs=24))
         for k in range(8):

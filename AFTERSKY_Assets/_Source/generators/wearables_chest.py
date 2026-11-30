@@ -116,7 +116,7 @@ def leather_jacket():
     P = torso_P(z0=2.2, hw=1.1, hd=0.6, nexp=6, flare=0.04, gap=gapf, chest=0.03, neck=(0.7, 0.64), z_neck=4.12)
     fold = lambda u, v: 0.018 * (0.5 + 0.5 * nz(u * 7, v * 5, 0, 1)) + 0.03 * (0.5 + 0.5 * math.sin(u * TAU * 9)) * (1 - sstep(0.06, 0.2, v))
     S = Surf(P, False, fold=fold, thick=0.045)
-    p.append(S.build(48, 18, "wr_leather_brown", "jacket"))
+    p.append(S.build(40, 14, "wr_leather_brown", "jacket"))
     p.append(S.build(48, 1, "wr_leather_brown", "waistband", v0=0.0, v1=0.07, off=S.thick - 0.01, thick=0.04, bevel=True))
     p += hem_belt(S, 0.035, 0.07, "wr_leather_brown", buckle_u=0.1, buckle_col="chrome", thick=0.012)
     C = Surf(collar_P(gap=0.065, lapel=0.32), False, thick=0.04)
@@ -346,11 +346,11 @@ def mirage_silk_robe():
 def frozen_legion_mail():
     p = []
     P = torso_P(z0=2.15, hw=1.1, hd=0.6, nexp=6, flare=0.05)
-    S = Surf(P, True, thick=0.04, fold=lambda u, v: 0.012 * (0.5 + 0.5 * math.sin(u * 300) * math.sin(v * 160)))
-    p.append(S.build(64, 18, "steel_dark", "mail"))
+    S = Surf(P, True, thick=0.04)
+    p.append(S.build(40, 12, "steel_dark", "mail"))
     for k in range(5):
         v0 = 0.04 + k * 0.105
-        p.append(S.build(56, 2, "wr_ice_steel", "hoop", v0=v0, v1=v0 + 0.13, off=0.012 + 0.012 * (4 - k), thick=0.05, bevel=True))
+        p.append(S.build(40, 1, "wr_ice_steel", "hoop", v0=v0, v1=v0 + 0.13, off=0.012 + 0.012 * (4 - k), thick=0.05, bevel=False))
         for u in (0.0, 0.5):
             q, n = S.at(u, v0 + 0.065, 0.07 + 0.012 * (4 - k))
             p.append(place(box((0.1, 0.05, 0.03), color="brass", bevel=0.01), q, n))
@@ -555,7 +555,7 @@ def mantle_of_ten_thousand_nights():
     p = []
     P = torso_P(z0=2.0, hw=1.1, hd=0.6, nexp=6, flare=0.12, neck=(0.7, 0.65))
     S = Surf(P, True, thick=0.04, fold=lambda u, v: 0.03 * (0.5 - 0.5 * math.cos(u * TAU * 10)) * (1 - sstep(0.0, 0.5, v)))
-    p.append(S.build(56, 18, "wr_celest_navy", "robe"))
+    p.append(S.build(44, 14, "wr_celest_navy", "robe"))
     # three layers of scalloped white-gold mantle plates
     for k in range(3):
         zb = 3.25 + 0.22 * k
@@ -566,7 +566,7 @@ def mantle_of_ten_thousand_nights():
             base = torso_P(z0=z0, hw=1.1, hd=0.6, nexp=6, flare=0.12 - 0.03 * k, neck=(0.72, 0.67), v_sh=0.65)
             return base(u, v)
         M = Surf(MP, True, thick=0.045)
-        p.append(M.build(sc * 6, 6, "wr_whitegold", "mantle", off=0.05 + 0.04 * (2 - k), bevel=True))
+        p.append(M.build(sc * 4, 4, "wr_whitegold", "mantle", off=0.05 + 0.04 * (2 - k), bevel=False))
         for j in range(sc):
             u = (j + 0.5) / sc
             q, n = M.at(u, 0.02, 0.05 + 0.04 * (2 - k))
