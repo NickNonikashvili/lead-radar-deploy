@@ -395,8 +395,8 @@ def hannibal():
     a = Anim(C, "Pincer", 1.4, weapon="spear", lag=0.04, phases=(0.42, 0.74),
              desc="Throws two spectral spears in quick succession, right arm then left, each angled outward so they "
                   "curve back in and converge on one point. The meeting point is marked on the ground from the start.",
-             tell="An amber X marks the meeting point from frame 0 (1.0 s before the spears converge). The spears "
-                  "close from both sides: step forward or back, not sideways.",
+             tell="An amber X marks the meeting point from frame 0, 0.42 s before the first spear is even thrown, and "
+                  "stays until they converge. The spears close from both sides: step forward or back, not sideways.",
              vfx="VFX_PincerMark at 0.0; two bronze spear trails curving inward; ash burst at the meeting point.",
              sfx="Two heavy throws, a whistling pair, a crack on convergence.")
     a.at(0, B).mark(0.0, "VFX_PincerMark")
@@ -430,7 +430,7 @@ def hannibal():
     a.at(0.5, up, "Cubic", "Out")
     a.at(0.56, mod(up, dy=0.02, ut=(12, 0, 0), head=(-10, 0)), "Cubic", "In", lag=0.0)
     sm = mod(B, dy=-0.75, drx=-6, ut=(-28, 0, 0), TH=((0.1, -0.55, -1.95), (0, -0.9, -0.6), "root", 0.5), head=(-10, 0), ref=up)
-    a.at(0.66, sm, "Cubic", "Out").mark(0.58, "HitStart").mark(0.7, "HitEnd").mark(0.64, "SFX_Crack", "VFX_Shatter")
+    a.at(0.66, sm, "Cubic", "Out").mark(0.58, "HitStart", "Release").mark(0.7, "HitEnd").mark(0.64, "SFX_Crack", "VFX_Shatter")
     a.at(0.9, mod(sm, dy=0.05, head=(-8, 0)))
     a.at(1.35, B)
     out.append(a)
@@ -687,7 +687,7 @@ def nzinga():
              L=((-1.4, -0.8, 0.5), None, "chest"), head=(6, 0))
     a.at(0.22, ds, "Cubic", "Out").mark(0.12, "Footstep")
     H = nz_hidden()
-    a.at(0.45, H, "Cubic", "Out").mark(0.45, "VFX_Conceal", "SFX_Rustle")
+    a.at(0.45, H, "Cubic", "Out").mark(0.45, "Release", "VFX_Conceal", "SFX_Rustle")
     a.at(0.6, H)
     out.append(a)
 

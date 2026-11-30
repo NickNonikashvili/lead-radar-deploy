@@ -459,10 +459,25 @@ class Anim:
         validate(anim)
         return anim
 
+    def timing(self):
+        """(windup_end, active_end) from the markers (HitStart/End, ParryStart/End, IFrameStart/End), else the
+        explicit phases, else the first Release. None for style idles/loops."""
+        m = {}
+        for mk in sorted(self.markers, key=lambda q: q["t"]):
+            m.setdefault(mk["name"], mk["t"])
+        for s_, e_ in (("HitStart", "HitEnd"), ("ParryStart", "ParryEnd"), ("IFrameStart", "IFrameEnd")):
+            if s_ in m:
+                return m[s_], m.get(e_, m[s_])
+        if self.phases:
+            return self.phases
+        if "Release" in m:
+            return m["Release"], m["Release"]
+        return None
+
     def notes(self):
         parts = [self.desc.strip()]
-        if self.phases:
-            w, a = self.phases
+        if self.timing():
+            w, a = self.timing()
             parts.append(f"Timing: windup 0-{w:.2f}s, active {w:.2f}-{a:.2f}s, recovery {a:.2f}-{self.length:.2f}s.")
         if self.tell:
             parts.append("Tell: " + self.tell.strip())

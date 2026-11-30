@@ -1,7 +1,7 @@
 {
   "name": "Hannibal_Fire_And_Vinegar", "length": 1.35, "loop": false, "priority": "Action", "mask": "full", 
   "weapon": "spear", "style": "Historical",
-  "markers": [{"t": 0.1, "name": "VFX_FireShaft"}, {"t": 0.58, "name": "HitStart"}, {"t": 0.64, "name": "SFX_Crack"}, {"t": 0.64, "name": "VFX_Shatter"}, {"t": 0.7, "name": "HitEnd"}],
+  "markers": [{"t": 0.1, "name": "VFX_FireShaft"}, {"t": 0.58, "name": "HitStart"}, {"t": 0.58, "name": "Release"}, {"t": 0.64, "name": "SFX_Crack"}, {"t": 0.64, "name": "VFX_Shatter"}, {"t": 0.7, "name": "HitEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.42, 0.0]}, "UpperTorso": {"r": [-6.0, 0.0, 0.0]}, "Head": {"r": [2.5, 7.5, 0.3]}, "RightUpperArm": {"r": [15.7, 43.4, -17.0]},

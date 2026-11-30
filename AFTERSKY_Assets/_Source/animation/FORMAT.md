@@ -51,6 +51,10 @@ authored as **JSON keyframe files**. Tools in `_Source/animation/` then:
   - `FeintWindowEnd`
   - `VFX_<name>`
   - `SFX_<name>`
+  - `PropDetach` / `PropAttach`: the held prop leaves the hand (thrown spear, dropped weapon) and returns.
+    The preview hides the prop between them; game code spawns the projectile on `PropDetach`.
+  - `ModelSwap`: a transformation swaps to another model (wolf form, fly form) at this time.
+  - `Teleport`: a blink or teleport arrival; game code moves the character here.
 - `ease` / `dir` (per key, optional): Roblox `EasingStyle` (`Linear`, `Constant`, `Cubic`, `Elastic`, `Bounce`)
   and `EasingDirection` (`In`, `Out`, `InOut`). The ease describes the motion *into the next key*.
 - `pose`: joint name → `{"r": [x, y, z] degrees, "p": [x, y, z] studs}`.
@@ -58,6 +62,13 @@ authored as **JSON keyframe files**. Tools in `_Source/animation/` then:
   - A joint missing from a key is interpolated between the keys that do contain it.
   - A joint that appears in no key stays at rest (and is not animated in Roblox).
 - `notes`: intent, VFX, SFX and camera notes. These go into the spec doc.
+- `style` values: `Core`, `Weapon`, `Class`, `Historical`, `Fable`, `God Tier`, `???`.
+
+## Layering rule: stance overlays vs actions
+`*_Style_Stance` / `*_Stance_Idle` overlays (upper mask) play continuously over locomotion. **While any
+attack, skill or power with priority `Action` or higher is playing, the controller fades the stance overlay
+to weight 0** (0.08 s fade), then fades it back afterwards. The `DataAnimator` implements this, so author
+stances at any priority and actions at `Action`/`Action2`; you do not need to juggle priorities.
 
 ## Joints (R15 part names; each rotates about its joint with its parent)
 `LowerTorso` (Root: whole body, the only joint where `p` is normally used, for crouch, bob and lean),

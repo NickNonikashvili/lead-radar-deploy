@@ -172,7 +172,10 @@ def render(anim, out):
             _box(j, c, s, W[j], off, col)
         # face marker (nose) so facing is obvious
         _box("nose", (0, 1.55, -0.65), (0.25, 0.25, 0.25), W["Head"], off, (0.95, 0.7, 0.2))
-        for hand, c, s, col in props:
+        det = [m["t"] for m in markers if m["name"] == "PropDetach" and m["t"] <= t + 1e-6]
+        att = [m["t"] for m in markers if m["name"] == "PropAttach" and m["t"] <= t + 1e-6]
+        hidden = bool(det) and (not att or max(att) < max(det))
+        for hand, c, s, col in ([] if hidden else props):
             _box("prop", c, s, W[hand], off, col)
         label = f"{t:.2f}s"
         near = [m["name"] for m in markers if abs(m["t"] - t) <= half + 1e-6]

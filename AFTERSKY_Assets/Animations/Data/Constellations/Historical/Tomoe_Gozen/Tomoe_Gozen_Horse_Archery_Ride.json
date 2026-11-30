@@ -38,5 +38,5 @@
       "LeftHand": {"r": [-57.5, -58.2, -143.2]}, "RightUpperLeg": {"r": [58.0, 0.0, 28.0]}, "RightLowerLeg": {"r": [-80.0, 0.0, 0.0]}, "RightFoot": {"r": [13.2, 0.0, -14.0]},
       "LeftUpperLeg": {"r": [58.0, 0.0, -28.0]}, "LeftLowerLeg": {"r": [-80.0, 0.0, 0.0]}, "LeftFoot": {"r": [13.2, 0.0, 14.0]}}}
   ],
-  "notes": "Gallop-and-shoot loop: rising and sitting with the stride, she draws to the cheek, looses at 0.3 s (one arrow per loop, so rapid fire), and reaches for the next arrow. Arrows fly roughly ahead (she aims within the horse's limited turn). Tell: Each shot is a visible full draw (0.3 s) along the horse's heading; she cannot turn sharply, so flank her. VFX: Amber arrow trails. SFX: String release at Release, hoofbeats (mount-side)."
+  "notes": "Gallop-and-shoot loop: rising and sitting with the stride, she draws to the cheek, looses at 0.3 s (one arrow per loop, so rapid fire), and reaches for the next arrow. Arrows fly roughly ahead (she aims within the horse's limited turn). Timing: windup 0-0.30s, active 0.30-0.30s, recovery 0.30-0.60s. Tell: Each shot is a visible full draw (0.3 s) along the horse's heading; she cannot turn sharply, so flank her. VFX: Amber arrow trails. SFX: String release at Release, hoofbeats (mount-side)."
 }

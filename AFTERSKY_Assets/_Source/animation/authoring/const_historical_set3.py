@@ -85,7 +85,7 @@ def alexander():
     a.at(0.32, w, "Cubic", "In").mark(0.0, "VFX_CutLine")
     c = mod(B, dy=-0.45, drx=-4, dry=10, feet=dict(l=(-0.05, -0.65, 0)), ut=(-14, 26, 0),
             R=((-0.35, 0.1, -2.05), (-0.7, -0.4, -0.6), "root"), head=(-4, 0), ref=w)
-    a.at(0.42, c, "Cubic", "Out").mark(0.36, "HitStart").mark(0.5, "HitEnd").mark(0.38, "SFX_Cut")
+    a.at(0.42, c, "Cubic", "Out").mark(0.36, "HitStart", "Release").mark(0.5, "HitEnd").mark(0.38, "SFX_Cut")
     a.at(0.6, mod(c, ut=(-16, 32, 0), R=((-1.0, -0.4, -1.4), (-0.8, -0.6, -0.2), "root"), head=(-4, 0)), "Cubic", "InOut")
     a.at(1.05, B)
     out.append(a)
@@ -366,7 +366,7 @@ def rasputin():
     a.at(0.38, lp, "Cubic", "Out").mark(0.35, "SFX_Leap")
     dv = Pose(lp); dv.root(-1.7, -85, -6, 0); dv.leg("R", (-10, 0, 4), -10, (40, 0, 0)); dv.leg("L", (-5, 0, -4), -10, (40, 0, 0))
     dv.head(-20, 0, stab=0.2)
-    a.at(0.7, dv, "Cubic", "In").mark(0.7, "VFX_Splash", "SFX_Plunge")
+    a.at(0.7, dv, "Cubic", "In").mark(0.7, "Release", "VFX_Splash", "SFX_Plunge")
     a.at(0.85, dv)
     out.append(a)
 
@@ -649,7 +649,7 @@ def leonardo():
     cr = mod(sp, dy=-0.55, drx=-10, ut=(-16, 0, 0), head=(0, 0))
     cr.arm_fk("R", (0, -10, 110), 8, (0, 0, 0)); cr.arm_fk("L", (0, 10, -110), 8, (0, 0, 0))
     a.at(0.55, cr, "Cubic", "In")
-    a.at(0.8, glide_pose(0), "Cubic", "Out").mark(0.6, "SFX_Flap")
+    a.at(0.8, glide_pose(0), "Cubic", "Out").mark(0.6, "Release", "SFX_Flap")
     a.at(1.0, glide_pose(0.5))
     out.append(a)
 

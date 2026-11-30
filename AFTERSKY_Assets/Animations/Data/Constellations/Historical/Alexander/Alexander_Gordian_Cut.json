@@ -1,7 +1,7 @@
 {
   "name": "Alexander_Gordian_Cut", "length": 1.05, "loop": false, "priority": "Action", "mask": "full", 
   "weapon": "sword", "style": "Historical",
-  "markers": [{"t": 0.0, "name": "VFX_CutLine"}, {"t": 0.36, "name": "HitStart"}, {"t": 0.38, "name": "SFX_Cut"}, {"t": 0.5, "name": "HitEnd"}],
+  "markers": [{"t": 0.0, "name": "VFX_CutLine"}, {"t": 0.36, "name": "HitStart"}, {"t": 0.36, "name": "Release"}, {"t": 0.38, "name": "SFX_Cut"}, {"t": 0.5, "name": "HitEnd"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0.0, -10.0, 0.0], "p": [0.0, -0.22, 0.0]}, "UpperTorso": {"r": [4.0, 4.0, 0.0]}, "Head": {"r": [1.0, 4.5, -0.5]}, "RightUpperArm": {"r": [78.9, 30.4, -11.5]},

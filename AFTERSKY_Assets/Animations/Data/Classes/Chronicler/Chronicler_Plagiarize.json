@@ -1,0 +1,17 @@
+{
+  "name": "Chronicler_Plagiarize",
+  "length": 1.2,
+  "loop": false,
+  "priority": "Action",
+  "mask": "upper",
+  "weapon": "tome",
+  "style": "Fable",
+  "markers": [{"t": 0.3, "name": "Release"}, {"t": 0.3, "name": "VFX_CopyLine"}, {"t": 0.6, "name": "VFX_InkIntoPage"}],
+  "keys": [
+    {"t": 0.0, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-4.0, 6.0, 0.0]}, "Head": {"r": [-14.1, -5.8, -1.5]}, "RightUpperArm": {"r": [99.2, 34.9, -53.4]}, "RightLowerArm": {"r": [34.0, 0.0, 0.0]}, "RightHand": {"r": [-98.3, -65.3, -73.2]}, "LeftUpperArm": {"r": [85.3, -55.4, 44.1]}, "LeftLowerArm": {"r": [57.7, 0.0, 0.0]}, "LeftHand": {"r": [-119.0, 34.1, 27.5]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "Out", "pose": {"UpperTorso": {"r": [-2.0, -12.0, 0.0]}, "Head": {"r": [2.0, 12.0, -0.4]}, "RightUpperArm": {"r": [94.7, -1.3, -17.7]}, "RightLowerArm": {"r": [5.0, 0.0, 0.0]}, "RightHand": {"r": [-97.8, -5.7, -6.6]}, "LeftUpperArm": {"r": [75.5, -47.1, 41.0]}, "LeftLowerArm": {"r": [55.4, 0.0, 0.0]}, "LeftHand": {"r": [-123.4, 47.8, 22.4]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-4.0, 6.0, 0.0]}, "Head": {"r": [-14.1, -5.8, -1.5]}, "RightUpperArm": {"r": [103.9, 27.2, -58.8]}, "RightLowerArm": {"r": [17.6, 0.0, 0.0]}, "RightHand": {"r": [-85.8, -67.7, -63.9]}, "LeftUpperArm": {"r": [85.3, -55.4, 44.1]}, "LeftLowerArm": {"r": [57.7, 0.0, 0.0]}, "LeftHand": {"r": [-119.0, 34.1, 27.5]}}},
+    {"t": 1.2, "ease": "Cubic", "dir": "InOut", "pose": {"UpperTorso": {"r": [-4.0, 6.0, 0.0]}, "Head": {"r": [-14.1, -5.8, -1.5]}, "RightUpperArm": {"r": [99.2, 34.9, -53.4]}, "RightLowerArm": {"r": [34.0, 0.0, 0.0]}, "RightHand": {"r": [-98.3, -65.3, -73.2]}, "LeftUpperArm": {"r": [85.3, -55.4, 44.1]}, "LeftLowerArm": {"r": [57.7, 0.0, 0.0]}, "LeftHand": {"r": [-119.0, 34.1, 27.5]}}}
+  ],
+  "notes": "Plagiarize (Ghostwriter evolution skill): the quill points at the enemy (Release: their class skill is copied for 10 s) and then traces the stolen line back into the open tome. VFX: a line of the enemy's skill glyph unspools as ink along the quill's path into the page SFX: a scratch, a slurp of ink, page snap Camera: none"
+}

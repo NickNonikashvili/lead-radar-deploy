@@ -1,7 +1,7 @@
 {
   "name": "Leonardo_Ornithopter", "length": 1.0, "loop": false, "priority": "Action", "mask": "full", 
   "weapon": "none", "style": "Historical",
-  "markers": [{"t": 0.1, "name": "SFX_Unfold"}, {"t": 0.1, "name": "VFX_Wings"}, {"t": 0.6, "name": "SFX_Flap"}],
+  "markers": [{"t": 0.1, "name": "SFX_Unfold"}, {"t": 0.1, "name": "VFX_Wings"}, {"t": 0.6, "name": "Release"}, {"t": 0.6, "name": "SFX_Flap"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [2.0, -14.0, 0.0], "p": [0.0, -0.17, 0.0]}, "UpperTorso": {"r": [-4.0, 8.0, 0.0]}, "Head": {"r": [-6.6, 4.4, 1.2]}, "RightUpperArm": {"r": [56.3, 23.5, -42.0]},

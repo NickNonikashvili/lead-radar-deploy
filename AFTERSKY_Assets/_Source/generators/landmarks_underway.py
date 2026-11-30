@@ -211,7 +211,7 @@ def theater_balcony():
 def computing_hall_bay():
     W, Dp, H = 24, 24, 16
     p = [box((24, 24, 0.6), loc=(0, 0, 0.3), color="lmk_concrete_dk")]
-    p += flagstones(21.6, 24, 2.0, "lmk_tile_dark", z=0.75, seed=5, missing=0.06, color2="lmk_tile_white", thick=0.15)
+    p += flagstones(21.6, 24, 2.7, "lmk_tile_dark", z=0.75, seed=5, missing=0.06, color2="lmk_tile_white", thick=0.15)
     for s in (-1, 1):
         wl = wall(24, 11.0, 1.2, "lmk_brick", z0=0.0)
         tl = box((24, 0.15, 4.0), loc=(0, s * 0.68, 2.6), color="lmk_tile_white")

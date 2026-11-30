@@ -160,7 +160,11 @@ def grandmothers_cottage():
     p.append(box((3.0, 0.8, 0.2), loc=(-5.0, 4.9, 5.5), color=WD))
     p.append(box((2.6, 1.2, 3.4), loc=(6.4, 2.0, 2.8), color=FS))
     p.append(box((1.4, 1.0, 1.6), loc=(6.4, 1.8, 2.0), color="soot"))
-    p += ivy_curtain(1.0, 7.0, -6.1, 9.0, 3.0, n=4, seed=3)
+    p += ivy_curtain(1.0, 7.0, -6.1, 9.0, 3.0, n=6, seed=3)
+    for sx in (-1, 1):
+        iv2 = ivy_curtain(-5.0, 5.0, 0, 9.0, 1.5, n=5, seed=10 + sx)
+        xf(iv2, rot=(0, 0, 90 * sx), loc=(sx * 8.15, 0, 0))
+        p += iv2
     iv = ivy_curtain(-5.0, 4.0, -6.1, 9.0, 2.0, n=3, seed=6)
     xf(iv, rot=(0, 0, 90), loc=(0, 0, 0))
     xf(iv, loc=(-2.0, 0, 0))
@@ -310,6 +314,18 @@ def ruined_city_gate():
         p.append(revolve([(6.0, 26.0 if sx < 0 else 10.0), (6.4, 26.0 if sx < 0 else 10.0), (6.4, 26.6 if sx < 0 else 10.6), (6.0, 26.6 if sx < 0 else 10.6)],
                          segs=20, color="lmk_limestone_lt", loc=(sx * 10.0, -0.5, 0)))
     break_top(gw, -8, 8, [(-8, 20.0), (-4, 19.0), (0, 20.0), (3, 17.0), (6, 13.6), (8, 12.0)], y=0, depth=10)
+    for z in (8.0, 16.0):
+        p.append(revolve([(6.0, z), (6.35, z), (6.35, z + 0.5), (6.0, z + 0.5)], segs=20, color="lmk_limestone_lt", loc=(-10.0, -0.5, 0)))
+    p.append(revolve([(6.0, 8.0), (6.35, 8.0), (6.35, 8.5), (6.0, 8.5)], segs=20, color="lmk_limestone_lt", loc=(10.0, -0.5, 0)))
+    tmer = []
+    for k in range(10):
+        if k in (3, 7):
+            continue
+        m = box((1.6, 1.0, 2.0), loc=(0, -6.0, 27.6), color="lmk_limestone")
+        move(m, rot=(0, 0, 36 * k + 90), loc=(-10.0, -0.5, 0))
+        tmer.append(m)
+    p.append(merge(tmer, "tower_merlons", nobevel=False))
+    p += ivy_curtain(-14.0, -6.5, -6.4, 26.0, 12.0, n=3, seed=9)
     mer = crenellations(10.0, 1.0, 2.0, "lmk_limestone", loc=(-10.0, -3.6, 26.6), merlon=1.4, gap=1.0, seed=3, broken=0.25)
     p += mer
     p += rubble_heap(11.0, -3.0, 0.0, 4.4, 2.8, 3.6, color="lmk_limestone", seed=6, n=12)

@@ -98,14 +98,14 @@ def jade_palace_terrace():
     p.append(box((34.6, 30.6, 0.5), loc=(0, 0, 14.0), color=MBD))
     p += flagstones(33.0, 29.0, 3.0, MB, z=16.0, seed=3, missing=0.03, color2="lmk_marble_dk", thick=0.15, sink=0.05)
     for (L, x, y, rz, miss) in ((34, 0, -14.6, 0, ((-3.5, 3.5),)), (34, 0, 14.6, 0, ()), (29.2, -16.6, 0, 90, ((4, 8),)), (29.2, 16.6, 0, 90, ())):
-        p += balustrade(L, 2.4, MB, loc=(x, y, 15.8), rotz=rz, spacing=1.4, missing=miss, seed=int(x * 3 + y))
+        p += balustrade(L, 2.4, MB, loc=(x, y, 15.8), rotz=rz, spacing=1.9, missing=miss, seed=int(x * 3 + y))
     rnd = random.Random(4)
     for k in range(5):
         a = rnd.uniform(0, TAU)
         r = rnd.uniform(3, 10)
-        L = rnd.uniform(3, 9)
+        L = rnd.uniform(2.5, 4.0)
         x, y = math.cos(a) * r, math.sin(a) * r
-        p.append(tube([(x, y, 2.0), (x + 0.4, y - 0.3, 2.0 - L * 0.5), (x - 0.2, y + 0.2, 2.0 - L * 0.95)], [0.4, 0.25, 0.05], color="bark", segs=6,
+        p.append(tube([(x, y, 4.5), (x + 0.4, y - 0.3, 4.5 - L * 0.5), (x - 0.2, y + 0.2, 4.5 - L * 0.95)], [0.4, 0.25, 0.05], color="bark", segs=6,
                       smooth=2))
     for (x, y) in ((-10.0, -9.0), (9.0, 8.0)):
         p += chain((x, y, 6.0), (x + 0.6, y - 0.4, 0.2), sag=0.1, r=0.22, color="lmk_iron")

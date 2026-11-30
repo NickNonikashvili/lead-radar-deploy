@@ -311,7 +311,7 @@ def hotel_floor_bay():
 def hotel_ballroom():
     W, Dp, H = 32, 24, 26
     p = [box((32, 24, 0.8), loc=(0, 0, 0.4), color="lmk_concrete")]
-    p += flagstones(29.6, 21.6, 2.4, "lmk_parquet", z=0.95, seed=6, missing=0.02, thick=0.15, color2="lmk_wood")
+    p += flagstones(29.6, 21.6, 2.95, "lmk_parquet", z=0.95, seed=6, missing=0.02, thick=0.15, color2="lmk_wood")
     fw = wall(32, 24.0, 1.2, HC, openings=[(x, 3.0, 6.0, 16.0, "round") for x in (-10, 0, 10)], y=-11.4, z0=0.8)
     p.append(fw)
     rnd = random.Random(2)
@@ -470,7 +470,7 @@ def library_rooftop():
     xf(cw, rot=(90, 0, 0), loc=(-2.0, 2.0, 1.22))
     p += cw
     for (L, x, y, rz, miss) in ((32, 0, -15.4, 0, ((-6, -1),)), (32, 0, 15.4, 0, ()), (30.8, -15.4, 0, 90, ((4, 9),)), (30.8, 15.4, 0, 90, ())):
-        p += balustrade(L, 2.6, STL, loc=(x, y, 1.2), rotz=rz, spacing=1.3, missing=miss, seed=int(x + y))
+        p += balustrade(L, 2.6, STL, loc=(x, y, 1.2), rotz=rz, spacing=1.7, missing=miss, seed=int(x + y))
     drum = revolve([(5.4, 0), (6.4, 0), (6.4, 4.0), (5.4, 4.0)], segs=24, color=STL, loc=(8.5, 8.5, 1.2))
     rnd = random.Random(4)
     for v in drum.data.vertices:
