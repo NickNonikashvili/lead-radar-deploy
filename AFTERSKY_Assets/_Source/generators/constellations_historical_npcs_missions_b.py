@@ -583,10 +583,13 @@ def forgotten_spirit_medium():
     hp = forgotten(B, skin, hair="bob", hair_col="chn_paper_dark")
     hp.append(torus(B.head_r.x * 1.1, 0.03 * s, loc=B.head_c + Vector((0, 0, 0.25 * s)), color="chn_gold_leaf",
                     seg=26, seg2=4, scale=(1.0, B.head_r.y / B.head_r.x, 1.0)))
-    veil = sheet(0.9 * s, 1.5 * s, nx=8, ny=10, thickness=0.015 * s, color="cloth_black",
-                 shape=lambda u, v: (0.0, -0.3 * s * math.sin(u * math.pi) * (1 - v * 0.6), 0.0))
-    move(veil, loc=B.head_c + Vector((0, -0.12 * s, 0.36 * s)))
+    veil = _grid_mesh(B, lambda u: smoothstep((u[2] + 0.9) / 0.15), 1.16, "cloth_black", "veil", segs=32, rings=22,
+                      thick=0.015 * s, inner=0.99)
     hp.append(veil)
+    back = sheet(0.62 * s, 1.0 * s, nx=6, ny=6, thickness=0.015 * s, color="cloth_black",
+                 shape=lambda u, v: (0.0, 0.12 * s * v, 0.0))
+    move(back, loc=B.head_c + Vector((0, 0.3 * s, -0.1 * s)))
+    hp.append(back)
     P = list(hp)
     P += torso(B, "cloth_purple", fit=1.0, collar=True)
     P += sleeves(B, "cloth_purple", "long", fit=1.1)
@@ -961,10 +964,10 @@ def analytical_engine():
     P.append(box((13.0, 5.0, 0.4), loc=(0, 0, 9.6), color="iron", bevel=0.05))
     for k, x in enumerate((-4.6, -2.3, 0.0, 2.3, 4.6)):
         P.append(cyl(0.12, 8.6, loc=(x, 0, 5.0), color="steel", segs=8))
-        for j in range(8):
-            z = 1.4 + j * 1.0
-            P += gear(0.85 if (j + k) % 2 else 0.7, 0.18, 14 if (j + k) % 2 else 12, color="chn_brass_bright",
-                      loc=(x, 0, z), axis="Z", spokes=3)
+        for j in range(5):
+            z = 1.5 + j * 1.6
+            P += gear(0.85 if (j + k) % 2 else 0.7, 0.2, 10, color="chn_brass_bright",
+                      loc=(x, 0, z), axis="Z", spokes=2)
     P.append(box((2.6, 1.4, 1.6), loc=(0, -2.6, 10.6), color="chn_brass_bright", bevel=0.08))
     P.append(box((1.8, 0.3, 0.1), loc=(0, -3.32, 11.0), color="soot"))
     for k in range(6):
@@ -1330,7 +1333,7 @@ def grove_shrine():
          box((2.0, 1.6, 2.0), loc=(0, 0.1, 2.4), color="wood", bevel=0.04)]
     for sx in (-1, 1):
         roof = box((1.5, 2.6, 0.12), color="chn_lacquer", bevel=0.02)
-        move(roof, rot=(0, sx * -32, 0), loc=(sx * 0.62, 0.1, 3.85))
+        move(roof, rot=(0, sx * 32, 0), loc=(sx * 0.62, 0.1, 3.85))
         P.append(roof)
         P.append(box((0.12, 0.12, 2.2), loc=(sx * 0.95, -0.7, 2.5), color="wood_dark"))
     P.append(box((0.2, 2.7, 0.2), loc=(0, 0.1, 4.28), color="chn_lacquer"))

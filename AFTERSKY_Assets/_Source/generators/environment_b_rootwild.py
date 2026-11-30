@@ -14,9 +14,9 @@ K.define_material("rw_bark_old", "bark", "3a322a")
 K.define_material("rw_lichen", "plant", "7d8466")
 K.define_material("rw_fungus", "plant", "8f7d5e")
 K.define_material("rw_fungus_dark", "plant", "5e4c3a")
-K.define_material("rw_concrete", "concrete", "66645d")
-K.define_material("rw_concrete_stain", "concrete", "56574c")
-K.define_material("rw_concrete_dark", "concrete", "4a4945")
+K.define_material("rw_concrete", "concrete", "5a5852")
+K.define_material("rw_concrete_stain", "concrete", "4d4e45")
+K.define_material("rw_concrete_dark", "concrete", "43423e")
 K.define_material("rw_moss", "plant", "3f5530")
 K.define_material("rw_leaf", "plant", "4f6a38")
 K.define_material("rw_leaf_dark", "plant", "34482a")
@@ -825,7 +825,7 @@ WT_TWIST = 24.0
 
 def world_tree_root_base():
     H = 26.0
-    parts = [bark_column(lambda z: WT_R + 1.5 * math.exp(-z / 3.0), H, nz=24, segs=120, seed=21, color="rw_bark_world",
+    parts = [bark_column(lambda z: WT_R + 3.6 * math.exp(-z / 6.0), H, nz=24, segs=120, seed=21, color="rw_bark_world",
                          A1=1.6, A2=0.5, k1=1.4, k2=3.6, lump=1.0, twist=WT_TWIST)]
     rnd = random.Random(21)
     n = 8

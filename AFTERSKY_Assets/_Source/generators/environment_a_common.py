@@ -640,3 +640,42 @@ def ibeam(x, y, z0, z1, color="enva_frame", w=0.7):
     return [bx((w, 0.12, h), loc=(x, y - w / 2 + 0.06, z0 + h / 2), color=color, b=0.01),
             bx((w, 0.12, h), loc=(x, y + w / 2 - 0.06, z0 + h / 2), color=color, b=0.01),
             bx((0.1, w, h), loc=(x, y, z0 + h / 2), color=color, b=0.01)]
+
+
+def portal_wall(w, h, holes, thick=1.0, color="enva_concrete", segs=24, y=0.0, name="portal"):
+    """Rectangular wall in the XZ plane (x in [-w/2,w/2], z in [0,h]) with circular holes [(cx, cz, r)], thickness
+    along Y centred on y. Built as one closed mesh: each hole is bridged to its own vertical strip of the wall."""
+    holes = sorted(holes)
+    bm = bmesh.new()
+    edges_x = [-w / 2]
+    for i in range(len(holes) - 1):
+        edges_x.append((holes[i][0] + holes[i + 1][0]) / 2)
+    edges_x.append(w / 2)
+    hy = thick / 2
+    for i, (cx, cz, r) in enumerate(holes):
+        x0, x1 = edges_x[i], edges_x[i + 1]
+        front, back = [], []
+        for k in range(segs):
+            a = 2 * math.pi * k / segs
+            px, pz = cx + math.cos(a) * r, cz + math.sin(a) * r
+            dx, dz = math.cos(a), math.sin(a)
+            tx = ((x1 if dx > 0 else x0) - cx) / dx if abs(dx) > 1e-6 else 1e9
+            tz = ((h if dz > 0 else 0.0) - cz) / dz if abs(dz) > 1e-6 else 1e9
+            t = min(tx, tz)
+            ox, oz = cx + dx * t, cz + dz * t
+            front.append((bm.verts.new((px, y - hy, pz)), bm.verts.new((ox, y - hy, oz))))
+            back.append((bm.verts.new((px, y + hy, pz)), bm.verts.new((ox, y + hy, oz))))
+        # corners of the strip so the outer boundary is a true rectangle
+        for k in range(segs):
+            k2 = (k + 1) % segs
+            bm.faces.new((front[k][0], front[k][1], front[k2][1], front[k2][0]))
+            bm.faces.new((back[k2][0], back[k2][1], back[k][1], back[k][0]))
+            bm.faces.new((front[k2][0], back[k2][0], back[k][0], front[k][0]))
+            bm.faces.new((front[k][1], back[k][1], back[k2][1], front[k2][1]))
+        # fill the four rectangle corners missed by the radial projection
+        for (qx, qz) in ((x0, 0.0), (x1, 0.0), (x1, h), (x0, h)):
+            best = min(range(segs), key=lambda k: (front[k][1].co.x - qx) ** 2 + (front[k][1].co.z - qz) ** 2)
+            front[best][1].co.x, front[best][1].co.z = qx, qz
+            back[best][1].co.x, back[best][1].co.z = qx, qz
+    ob = K._finish(bm, name, color, (0, 0, 0), (0, 0, 0), hard=False)
+    return nob(ob)

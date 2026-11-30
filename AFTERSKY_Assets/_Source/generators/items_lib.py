@@ -379,7 +379,7 @@ def chip_cuts(bm, count, size, seed=0, depth=(0.05, 0.14), zrange=(-0.55, 0.45))
     return caps
 
 
-GEM_BASE = {"ruby": "a8162a", "sapphire": "1d48a8", "emerald": "1b8a4c", "topaz": "e09a26", "amethyst": "7a3db0",
+GEM_BASE = {"ruby": "a8162a", "sapphire": "1d48a8", "emerald": "1b8a4c", "topaz": "cf7a0e", "amethyst": "7a3db0",
             "onyx": "141217", "opal": "cfdcdc", "diamond": "e4f0fb"}
 
 

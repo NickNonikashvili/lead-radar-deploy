@@ -68,7 +68,7 @@ def ceiling_grid(x0, x1, y0, y1, z, seed=0, keep=0.45, hang=0.18, cables=3):
                 out.append(bx((sx - 0.12, sy - 0.12, 0.06), loc=(cx, cy_, z + 0.05), color="plastic_white", b=0.01))
             elif r < keep + hang:
                 t = bx((sx - 0.12, sy - 0.12, 0.06), loc=(0, -(sy - 0.12) / 2, 0), color="plastic_white", b=0.01)
-                out += xf([t], rot=(rnd.uniform(-75, -40), 0, 0), loc=(cx, cy_ + sy / 2 - 0.06, z))
+                out += xf([t], rot=(rnd.uniform(40, 75), 0, 0), loc=(cx, cy_ + sy / 2 - 0.06, z))
     for i in range(cables):
         x = x0 + (rnd.randrange(nx) + 0.5) * sx
         y = y0 + (rnd.randrange(ny) + 0.5) * sy
@@ -353,7 +353,7 @@ def crane_jib_bridge():
 
 def crane_slewing_cab():
     p = []
-    p += xf(lattice(8.0, w=5.0, h=5.0, bay=2.0, tri=False, color="enva_hazard"), rot=(0, -90, 0), loc=(0, 0, 4.0))
+    p += xf(lattice(8.0, w=5.0, h=5.0, bay=2.0, tri=False, color="enva_hazard"), rot=(0, -90, 0), loc=(2.585, 0, 4.0))
     p.append(cy(3.0, 1.2, loc=(0, 0, 8.6), color="enva_hazard", segs=20))
     p.append(nob(torus(3.0, 0.15, loc=(0, 0, 8.0), color="steel_dark", seg=20, seg2=4)))
     p.append(bx((8.0, 5.6, 1.0), loc=(-1.5, 0, 9.7), color="enva_hazard", b=0.06))
@@ -384,7 +384,7 @@ def crane_slewing_cab():
 
 def crane_mast_segment():
     p = []
-    p += xf(lattice(20.0, w=6.0, h=6.0, bay=2.5, chord_r=0.25, lace_r=0.09, tri=False, color="enva_hazard"), rot=(0, -90, 0), loc=(0, 0, 10.0))
+    p += xf(lattice(20.0, w=6.0, h=6.0, bay=2.5, chord_r=0.25, lace_r=0.09, tri=False, color="enva_hazard"), rot=(0, -90, 0), loc=(3.125, 0, 10.0))
     xf(p, loc=(0, -0.0, 0))
     zmin = min((o.matrix_world @ v.co).z for o in p for v in o.data.vertices)
     for sx in (-1, 1):

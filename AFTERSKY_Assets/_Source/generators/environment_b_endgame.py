@@ -80,8 +80,17 @@ def rim_segment(seed, L=36.0, H=12.0, name="", notes=""):
             b0 = pts[k]
             b1 = (b0[0] - rnd.uniform(0.5, 1.5), b0[1] + rnd.uniform(-2, 2), 0)
             parts.append(tube([b0, (b1[0], b1[1], h(b1[0], b1[1]) - 0.05)], [0.14, 0.05], color="glow_whitegold", segs=5))
+    for i in range(5):   # thinner glowing veins on the crest and outer slope
+        y = rnd.uniform(-L / 2 + 5, L / 2 - 5)
+        pts = []
+        x = rnd.uniform(-0.5, 1.0)
+        for k in range(5):
+            x += rnd.uniform(0.6, 1.2)
+            y += rnd.uniform(-1.0, 1.0)
+            pts.append((x, y, h(x, y) - 0.04))
+        parts.append(tube(pts, [0.16, 0.14, 0.11, 0.08, 0.03], color="glow_whitegold", segs=5))
     arc_map(parts, 70.0)
-    export(parts, name, WOUND, notes=notes, roblox="Anchored. The crater centre lies toward -X (radius ~70). _Glow mesh = Neon white-gold.")
+    export(parts, name, WOUND, notes=notes, view=(-0.9, -1.2, 0.8), roblox="Anchored. The crater centre lies toward -X (radius ~70). _Glow mesh = Neon white-gold.")
 
 
 def wound_crater_rim_segment_a():
@@ -145,16 +154,17 @@ def fissure(paths, seed, name, notes):
                 lip.data.transform(Matrix.Translation(c))
                 clamp_z(lip, 0.0)
                 parts.append(lip)
-                wall = box((L + 0.4, 0.3, 1.4), loc=tuple((a + b) / 2 + side * s * (w * 0.55)), rot=(s * 28, 0, ang), color="wd_starglass")
+                wall = box((L + 0.4, 0.3, 0.7), loc=tuple((a + b) / 2 + side * s * (w + 0.25) + Vector((0, 0, 0.3))), rot=(-s * 30, 0, ang),
+                           color="wd_starglass")
                 parts.append(wall)
         outline_l, outline_r = [], []
         for i, p in enumerate(P):
             dn = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized()
             side = Vector((-dn.y, dn.x, 0))
-            w = (0.75 if pi == 0 else 0.45) * (1 - 0.6 * i / (len(P) - 1)) + 0.05
+            w = (1.0 if pi == 0 else 0.6) * (1 - 0.55 * i / (len(P) - 1)) + 0.08
             outline_l.append(tuple((p + side * w * rnd.uniform(0.7, 1.2)).to_2d()))
             outline_r.append(tuple((p - side * w * rnd.uniform(0.7, 1.2)).to_2d()))
-        parts.append(slab(outline_l + outline_r[::-1], 0.3, loc=(0, 0, 0.12), color="glow_whitegold"))
+        parts.append(slab(outline_l + outline_r[::-1], 0.3, loc=(0, 0, 0.3), color="glow_whitegold"))
     export(parts, name, WOUND, notes=notes, roblox="Anchored. Pivot bottom-centre. _Glow mesh = Neon (add a PointLight for real light).")
 
 
@@ -733,8 +743,8 @@ def moon_fragment(a0, a1, seed, tilt, name, notes, R=20.0):
             for nrm in (na, nb):
                 dd = v.co.dot(nrm) - (-0.6)
                 if dd > 0:
-                    jag_ = 1.2 * mn2.noise(v.co * 0.12 + Vector((seed, 0, 0))) + 0.5 * mn2.noise(v.co * 0.4)
-                    v.co -= nrm * (dd + jag_ * 0.5 + 0.6)
+                    jag_ = 1.2 * mn2.noise(v.co * 0.09 + Vector((seed, 0, 0))) + 0.5 * mn2.noise(v.co * 0.3)
+                    v.co -= nrm * (dd + jag_ * 1.6 + 0.6)
                     cut.add(v.index)
     bm.verts.index_update()
     me = bpy.data.meshes.new(name)

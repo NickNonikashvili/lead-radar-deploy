@@ -66,6 +66,22 @@ M("msn_bronze_old", "patina", "6f8a76")
 M("msn_red_hood", "fabric", "7a2e2a")
 M("msn_quilt", "fabric", "8a7a6a")
 M("msn_porcelain", "enamel", "d9d4c8")
+# (shared with both entry files)
+M("msn_frost_skin", "skin", "b9c3cb")
+M("msn_snow_gown", "fabric", "cfd7dc")
+M("msn_motley_r", "fabric", "7a3a30")
+M("msn_motley_y", "fabric", "8a7c44")
+M("msn_ghost_cloth", "fabric", "7d8893")
+M("msn_wool_ghost", "fur", "c3ccd6")
+M("msn_coin_dark", "metal", "6b5a32", rough=0.5, tarnish=0.5)
+M("msn_egg_stone", "stone", "a29d94")
+M("msn_rose", "plant", "7a2830")
+M("msn_vine", "plant", "56683f")
+M("msn_gum", "plastic", "6e4a2a", rough=0.15)
+M("msn_sign_green", "painted", "3d5a45", rust=0.5)
+M("msn_gown_rose", "fabric", "8f7274")
+M("msn_pheasant", "feather", "6a4a34")
+M("msn_pheasant_head", "feather", "3e5048")
 
 
 # ------------------------------------------------------------------ small geometry helpers
@@ -178,7 +194,7 @@ def chain(points, link=0.25, wire=0.05, color="iron", sag=0.0, max_links=60):
     path.append(P[-1])
     # resample by link pitch
     L = sum((P[i + 1] - P[i]).length for i in range(len(P) - 1))
-    n = max(2, min(max_links, int(L / (link * 1.55))))
+    n = max(2, min(max_links, int(L / (link * 0.8)) + 1))
     out = []
     for k in range(n):
         t = k / (n - 1) * L
