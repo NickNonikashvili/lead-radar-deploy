@@ -863,3 +863,61 @@ def finish(parts, name, W, Dp, H, notes, roblox="Anchored. Pivot bottom-centre o
         rb += " Enterable: set CollisionFidelity = PreciseConvexDecomposition."
     return K.export_asset(parts, name, CAT, origin=(0, 0, 0), notes=f"Module {W} x {Dp} x {H} studs (W x D x H). " + notes,
                           roblox=rb, view=view, tex=tex)
+
+
+def radial(parts, ang, rad, center=(0, 0, 0)):
+    """Parts built facing -Y around the origin (their wall plane at y=0) are pushed out to radius `rad` and turned
+    so they face outward along azimuth `ang` (deg), then moved to `center`."""
+    parts = flat(parts)
+    xf(parts, loc=(0, -rad, 0))
+    xf(parts, rot=(0, 0, ang + 90), loc=center)
+    return parts
+
+
+def circle_pts(r, cx=0.0, cz=0.0, n=24):
+    return [(cx + math.cos(TAU * k / n) * r, cz + math.sin(TAU * k / n) * r) for k in range(n)]
+
+
+def jag_circle(r, cx=0.0, cy=0.0, n=14, amt=0.3, seed=0):
+    rnd = random.Random(seed)
+    return [(cx + math.cos(TAU * k / n) * r * rnd.uniform(1 - amt, 1 + amt), cy + math.sin(TAU * k / n) * r * rnd.uniform(1 - amt, 1 + amt))
+            for k in range(n)]
+
+
+def spiral_stair(r0, r1, z0, z1, rise, color, start=0.0, step_deg=20.0, newel=True, thick=0.4, center=(0, 0)):
+    """Newel (spiral) stair winding counter-clockwise from azimuth `start` at z0 up to z1."""
+    n = int((z1 - z0) / rise)
+    rm = (r0 + r1) / 2
+    tw = 2 * r1 * math.tan(math.radians(step_deg) / 2) * 1.25
+    steps = []
+    for i in range(n):
+        z = z0 + (i + 1) * rise
+        s = box((r1 - r0 + 0.2, tw, thick), loc=(rm, 0, z - thick / 2), color=color)
+        move(s, rot=(0, 0, start + i * step_deg), loc=(center[0], center[1], 0))
+        steps.append(nob(s))
+    out = [merge(steps, "spiral_steps")]
+    if newel:
+        out.append(cyl(r0 + 0.05, z1 - z0, loc=(center[0], center[1], (z0 + z1) / 2), color=color, segs=10))
+    return out
+
+
+def louvres(x, z0, w, h, y, color="lmk_wood_grey", n=7, missing=0.25, seed=0, tilt=35):
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        if rnd.random() < missing:
+            continue
+        z = z0 + h * (i + 0.5) / n
+        out.append(box((w, 0.12, h / n * 1.3), loc=(x, y, z), rot=(tilt + rnd.uniform(-8, 8), rnd.uniform(-3, 3), 0), color=color))
+    return [merge(out, "louvres")] if out else []
+
+
+def pew(x, y, z, L=7.0, color="lmk_wood_dk", rot=0.0, tilt=0.0):
+    out = [box((L, 1.1, 0.18), loc=(0, 0, 1.5), color=color), box((L, 0.16, 1.5), loc=(0, 0.55, 2.3), rot=(-8, 0, 0), color=color)]
+    for sx in (-L / 2 + 0.1, L / 2 - 0.1):
+        out.append(box((0.2, 1.5, 3.0), loc=(sx, 0.1, 1.5), color=color))
+    for o in out:
+        nob(o)
+    o = merge(out, "pew")
+    move(o, rot=(tilt, 0, rot), loc=(x, y, z))
+    return o

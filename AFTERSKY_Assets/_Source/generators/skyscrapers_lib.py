@@ -792,3 +792,175 @@ def prune_manifest(builders):
     with open(path, "w") as f:
         for ln in seen.values():
             f.write(ln + "\n")
+
+
+# =====================================================================================================
+# damage-aware members for the modular segments
+# =====================================================================================================
+def ob_center(o):
+    vs = o.data.vertices
+    c = Vector((0, 0, 0))
+    for v in vs:
+        c += v.co
+    return c / max(1, len(vs))
+
+
+def gone_at(sd, dmg, x, y, z):
+    if dmg is None:
+        return False
+    if sd is None:
+        return dmg.gone(x, y, z)
+    return dmg.gone(*to_world(sd, x, y, z))
+
+
+def hrun(out, sd, dmg, x0, x1, z, sy, sz, y, color, step=4.0, b=0.0, bent=0.35, seed=0):
+    """Horizontal member along a side (local coords) from x0 to x1 at height z, split around damage.
+    Ends next to damage get a short bent stub."""
+    rnd = random.Random(seed + int(z * 7) + int(x0 * 3))
+    n = max(1, int(round((x1 - x0) / step)))
+    q = (x1 - x0) / n
+    alive = [not gone_at(sd, dmg, x0 + (i + 0.5) * q, y, z) for i in range(n)]
+    i = 0
+    while i < n:
+        if not alive[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and alive[j + 1]:
+            j += 1
+        a, c = x0 + i * q, x0 + (j + 1) * q
+        out.append(bx((c - a, sy, sz), loc=((a + c) / 2, y, z), color=color, b=b))
+        for end, sgn in ((a, -1), (c, 1)):
+            if (sgn < 0 and i > 0) or (sgn > 0 and j < n - 1):
+                if rnd.random() < bent:
+                    Ls = rnd.uniform(0.8, 2.0)
+                    s = bx((Ls, sy * 0.9, sz * 0.9), loc=(Ls / 2, 0, 0), color=color, b=0)
+                    K.move(s, rot=(rnd.uniform(-25, 25), rnd.uniform(-40, 40), 0 if sgn > 0 else 180))
+                    K.move(s, loc=(end, y, z))
+                    out.append(s)
+        i = j + 1
+
+
+def vmember(out, sd, dmg, x, y, z0, z1, sx, sy, color, b=0.0, seed=0, bent=0.5, rebar_n=0):
+    """Vertical member (local side coords, or world coords if sd is None) cut where damage begins."""
+    rnd = random.Random(seed)
+    if dmg is None:
+        out.append(bx((sx, sy, z1 - z0), loc=(x, y, (z0 + z1) / 2), color=color, b=b))
+        return z1
+    W = (lambda xx, yy, zz: to_world(sd, xx, yy, zz)) if sd else (lambda xx, yy, zz: (xx, yy, zz))
+    wx, wy, _ = W(x, y, 0)
+    zt = dmg.top(wx, wy, z0, z1)
+    if zt is None or zt - z0 < 0.3:
+        return None
+    out.append(bx((sx, sy, zt - z0), loc=(x, y, (z0 + zt) / 2), color=color, b=b))
+    if zt < z1 - 0.2:
+        if rnd.random() < bent:
+            Ls = rnd.uniform(1.0, 2.6)
+            s = bx((sx * 0.9, sy * 0.9, Ls), loc=(0, 0, Ls / 2), color=color, b=0)
+            K.move(s, rot=(rnd.uniform(-45, 25), rnd.uniform(-30, 30), 0))
+            K.move(s, loc=(x, y, zt))
+            out.append(s)
+        for i in range(rebar_n):
+            out.append(EA.rebar((x + rnd.uniform(-sx, sx) * 0.35, y + rnd.uniform(-sy, sy) * 0.35, zt),
+                                (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 1), rnd.uniform(0.8, 2.0),
+                                seed=seed * 5 + i, r=0.06, color="sky_rebar", kink=0.3))
+    return zt
+
+
+def pane_local(out, x, z, w, h, state, color="sky_glass", y=0.0, seed=0, t=0.06):
+    """Glass pane in side-local coords (centre x, z): ok / crack / gone / shard."""
+    if state in ("ok", "crack"):
+        out.append(bx((w, t, h), loc=(x, y, z), color=color, b=0))
+        if state == "crack":
+            r = random.Random(seed)
+            out += xf(crack_web((r.uniform(-w * 0.25, w * 0.25), r.uniform(-h * 0.25, h * 0.2)), w, h, rays=6, rings=2,
+                                seed=seed, thick=0.028), loc=(x, y - 0.035, z))
+    elif state == "shard":
+        out += xf(shards(-w / 2, w / 2, -h / 2, h / 2, 0.0, color=color, n=3, seed=seed), loc=(x, y, z))
+
+
+def frame4(out, x, z, w, h, bar, depth, y, color):
+    """Four-bar rectangular frame (local XZ plane, centred)."""
+    out += [bx((w, depth, bar), loc=(x, y, z + h / 2 - bar / 2), color=color, b=0),
+            bx((w, depth, bar), loc=(x, y, z - h / 2 + bar / 2), color=color, b=0),
+            bx((bar, depth, h - 2 * bar), loc=(x - w / 2 + bar / 2, y, z), color=color, b=0),
+            bx((bar, depth, h - 2 * bar), loc=(x + w / 2 - bar / 2, y, z), color=color, b=0)]
+
+
+def column(p, dmg, x, y, z0, h, s=1.6, color="sky_concrete", seed=0, rebar_n=4):
+    vmember(p, None, dmg, x, y, z0, z0 + h, s, s, color, b=0.06, seed=seed, bent=0.0, rebar_n=rebar_n)
+
+
+def core_walls(p, dmg, cx, cy_, w, d, z0, h, color="sky_concrete_old", door=(0, -1), t=0.8, seed=0, door_w=3.6):
+    """Stair/lift core: four walls with a doorway on the `door` side (0,-1 = -Y)."""
+    walls = [((cx, cy_ - d / 2 + t / 2), (w, t), (0, -1)), ((cx, cy_ + d / 2 - t / 2), (w, t), (0, 1)),
+             ((cx - w / 2 + t / 2, cy_), (t, d - 2 * t), (-1, 0)), ((cx + w / 2 - t / 2, cy_), (t, d - 2 * t), (1, 0))]
+    for (wx, wy), (sx, sy), nrm in walls:
+        if nrm == tuple(door):
+            # split around a door opening
+            if sx > sy:
+                seg = (sx - door_w) / 2
+                for k in (-1, 1):
+                    xx = wx + k * (door_w / 2 + seg / 2)
+                    vmember(p, None, dmg, xx, wy, z0, z0 + h, seg, sy, color, b=0.04, seed=seed + k)
+                if not (dmg and dmg.gone(wx, wy, z0 + h - 1)):
+                    p.append(bx((door_w, sy, 3.0), loc=(wx, wy, z0 + h - 1.5), color=color, b=0.03))
+            else:
+                seg = (sy - door_w) / 2
+                for k in (-1, 1):
+                    yy = wy + k * (door_w / 2 + seg / 2)
+                    vmember(p, None, dmg, wx, yy, z0, z0 + h, sx, seg, color, b=0.04, seed=seed + k)
+                if not (dmg and dmg.gone(wx, wy, z0 + h - 1)):
+                    p.append(bx((sx, door_w, 3.0), loc=(wx, wy, z0 + h - 1.5), color=color, b=0.03))
+            continue
+        vmember(p, None, dmg, wx, wy, z0, z0 + h, sx, sy, color, b=0.04, seed=seed + 3, rebar_n=2)
+
+
+def office_props(p, z, seed=0, n_desk=2, area=10.0, dmg=None):
+    """A few overturned desks and chairs + paper and ash on a floor at height z."""
+    rnd = random.Random(seed)
+    for i in range(n_desk):
+        x, y = rnd.uniform(-area, area), rnd.uniform(-area, area)
+        if dmg and dmg.gone(x, y, z + 1):
+            continue
+        p += EB.office_desk((x, y, z), rot=rnd.uniform(0, 360), tipped=rnd.random() < 0.5, seed=seed + i)
+        if rnd.random() < 0.7:
+            p += EB.office_chair((x + rnd.uniform(-3, 3), y + rnd.uniform(-3, 3), z), rot=rnd.uniform(0, 360),
+                                 fallen=rnd.random() < 0.5)
+    for o in EB.paper_scatter(-area, area, -area, area, z, seed=seed, n=6):
+        c = ob_center(o)
+        if dmg and dmg.gone(c.x, c.y, z + 1):
+            K.delete(o)
+        else:
+            p.append(o)
+    x, y = rnd.uniform(-area, area), rnd.uniform(-area, area)
+    if not (dmg and dmg.gone(x, y, z + 1)):
+        p.append(EA.ash_drift((x, y, z), (rnd.uniform(4, 7), rnd.uniform(3, 5), 0.3), seed=seed + 5, color="sky_ash"))
+
+
+def hanging_cables(p, x0, x1, y0, y1, z, n, seed=0, color="plastic_black"):
+    rnd = random.Random(seed)
+    for i in range(n):
+        x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        L = rnd.uniform(2.5, 6)
+        p.append(nob(tube([(x, y, z), (x + 0.3, y + 0.2, z - L * 0.5), (x + rnd.uniform(-0.5, 0.5), y + 0.4, z - L)],
+                          radius=0.05, color=color, segs=4, smooth=2)))
+
+
+def moss_on(p, pts, seed=0, size=(2.5, 1.0, 0.18), color="sky_moss"):
+    rnd = random.Random(seed)
+    for i, q in enumerate(pts):
+        p.append(moss_pad(q, (size[0] * rnd.uniform(0.6, 1.3), size[1] * rnd.uniform(0.7, 1.2), size[2]), seed=seed + i,
+                          rot=(0, 0, rnd.uniform(0, 180)), color=color))
+
+
+def ac_unit(out, x, y, z, rot=0.0, color="sky_ac", fan=True):
+    """Window/split AC condenser (1.8 x 0.9 x 1.3) with a round fan grille facing -y and a wall bracket."""
+    o = [bx((1.8, 0.9, 1.3), loc=(0, 0, 0), color=color, b=0.04)]
+    if fan:
+        o.append(nob(cyl(0.5, 0.06, loc=(-0.25, -0.47, 0.0), rot=(90, 0, 0), color="plastic_black", segs=12)))
+        for k in range(3):
+            o.append(bx((1.0, 0.05, 0.04), loc=(-0.25, -0.5, -0.3 + k * 0.3), color="sky_rail", b=0))
+    o.append(bx((0.08, 1.0, 0.08), loc=(-0.6, 0.1, -0.7), color="sky_rail", b=0))
+    o.append(bx((0.08, 1.0, 0.08), loc=(0.6, 0.1, -0.7), color="sky_rail", b=0))
+    out += xf(o, rot=(0, 0, rot), loc=(x, y, z))
