@@ -45,22 +45,22 @@ function TouchControls.new(canvas, ctx)
 		{ key = "Grab", action = "Grab", r = 36, icon = "t_grab", caption = "Grab", pos = { CX - 300, CY + 150 } },
 		{ key = "LockOn", action = "LockOn", r = 34, icon = "t_lockon", caption = "Lock on", pos = { CX + 172, CY - 178 } },
 		{ key = "Flask", action = "Flask", r = 36, icon = "flask", caption = "Flask", pos = { 40, H - 52 }, color = Color3.fromRGB(255, 179, 107) },
-		{ key = "F", action = "Ultimate", r = 50, icon = "pw_titans", caption = "Ultimate", pos = { CX + 62, CY - 300 } },
+		{ key = "F", action = "Ultimate", r = 50, icon = "pw_titans", caption = "Ultimate", pos = { CX + 100, CY - 290 } },
 		{ key = "Interact", action = "Interact", r = 44, icon = "t_interact", caption = "Interact", pos = { CX - 120, 40 }, hidden = true },
 	}
-	for i, deg in ipairs({ 180, 210, 240, 270 }) do
-		local x, y = polar(168, deg)
+	for i, deg in ipairs({ 180, 213.3, 246.7, 280 }) do
+		local x, y = polar(190, deg)
 		table.insert(layout, { key = tostring(i), action = "Skill" .. i, r = 46, icon = "lock", caption = "", pos = { x, y } })
 	end
 	local powerKeys = { "Z", "X", "C", "V" }
-	for i, deg in ipairs({ 178, 206, 234, 262 }) do
-		local x, y = polar(282, deg)
+	for i, deg in ipairs({ 174, 204.7, 235.3, 266 }) do
+		local x, y = polar(300, deg)
 		table.insert(layout, { key = powerKeys[i], action = "Power" .. powerKeys[i], r = 42, icon = "lock", caption = "", pos = { x, y } })
 	end
 	for _, spec in ipairs(layout) do
 		self:_makeButton(spec)
 	end
-	self.conLabel = Util.new("Frame", { Name = "Channeled", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromOffset(CX - 120, CY - 372), Size = UDim2.fromOffset(0, 24), AutomaticSize = Enum.AutomaticSize.X, Parent = self.Instance })
+	self.conLabel = Util.new("Frame", { Name = "Channeled", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromOffset(CX + 60, CY - 418), Size = UDim2.fromOffset(0, 24), AutomaticSize = Enum.AutomaticSize.X, Parent = self.Instance })
 	Util.list(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center, self.conLabel)
 	self.conGlyph = Util.text({ Text = "", FontFace = Theme.Fonts.Fallback, TextSize = 18, LayoutOrder = 1, Parent = self.conLabel })
 	self.conName = Util.display("", 14, C.WhiteGold, { LayoutOrder = 2, Wide = true, Parent = self.conLabel })

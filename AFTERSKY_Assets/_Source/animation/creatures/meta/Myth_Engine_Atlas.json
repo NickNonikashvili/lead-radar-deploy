@@ -1,0 +1,257 @@
+{
+ "name": "Myth_Engine_Atlas",
+ "folder": "Monsters/World_Bosses/Myth_Engine_Atlas",
+ "category": "Monsters/World_Bosses",
+ "cls": "biped",
+ "role": "world_boss",
+ "size": [
+  35.65,
+  41.75,
+  70.49
+ ],
+ "bones": 17,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas.png",
+ "summary": "Dormant war automaton carrying a globe; wakes as a world boss.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 9.2,
+   "frames": 276,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 5.0,
+   "frames": 150,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 2.502,
+     "frame": 75,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.9,
+   "frames": 117,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.586
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.8,
+     "frame": 54,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.839,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.839,
+     "frame": 55,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.115,
+     "frame": 63,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lifts the right leg high and hangs there (1.59s telegraph), then stamps. Ground shockwave ring.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.733,
+   "frames": 142,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.966
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.161,
+     "frame": 65,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.219,
+     "frame": 67,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.219,
+     "frame": 67,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.564,
+     "frame": 77,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.97s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 8.3,
+   "frames": 249,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.907
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 3.482,
+     "frame": 104,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.712,
+     "frame": 111,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.712,
+     "frame": 111,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 4.402,
+     "frame": 132,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Globe Crash: Heaves the globe off its shoulders and brings it crashing down in front. Globe Crash: leans back under the globe and braces, holding (2.91s telegraph), then bows forward so the shoulder-borne globe swings over its head and crashes down in front (huge frontal impact + shockwave).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 7.7,
+   "frames": 231,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.415,
+     "frame": 72,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.415,
+     "frame": 72,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 7.705,
+     "frame": 231,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 1.133,
+   "frames": 34,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 5.533,
+   "frames": 166,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.07,
+     "frame": 62,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 3.45,
+     "frame": 104,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.45,
+     "frame": 104,
+     "name": "DeathGround"
+    },
+    {
+     "t": 5.52,
+     "frame": 166,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Atlas/Myth_Engine_Atlas_Death.fbx"
+  }
+ ]
+}

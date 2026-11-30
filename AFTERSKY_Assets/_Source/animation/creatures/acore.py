@@ -18,6 +18,7 @@ import bpy, math, os, json, time
 from mathutils import Matrix, Vector, Quaternion
 
 FPS = 30
+REST_FRAME = -10
 CW = Matrix(((-1, 0, 0), (0, 0, 1), (0, 1, 0)))       # char -> blender world (3x3), orthonormal, symmetric
 I3 = Matrix.Identity(3)
 ZERO = Vector((0, 0, 0))
@@ -203,6 +204,9 @@ def import_rig(path, tries=8, wait=20):
             if not os.path.exists(path):
                 raise FileNotFoundError(path)
             bpy.ops.import_scene.fbx(filepath=path)
+            # the FBX importer sets the scene frame rate from the file (the models were saved at 24 fps): force 30
+            bpy.context.scene.render.fps = FPS
+            bpy.context.scene.render.fps_base = 1.0
             arms = [o for o in bpy.context.scene.objects if o.type == 'ARMATURE']
             if arms:
                 return arms[0]
@@ -389,7 +393,13 @@ class Rig:
                 ch[n][1].append(loc)
         act = bpy.data.actions.new(act_name)
         act.use_fake_user = True
-        frames = list(range(nfr + 1))
+        # A rest-pose key at REST_FRAME (outside the exported range): the FBX exporter writes each bone's Lcl transform
+        # from the pose at the current frame, and an armature-only FBX has no bind pose, so we export while parked on a
+        # rest frame so the file's default transforms equal the model's rest pose.
+        frames = [REST_FRAME] + list(range(nfr + 1))
+        for n in self.names:
+            ch[n][0].insert(0, Quaternion((1, 0, 0, 0)))
+            ch[n][1].insert(0, Vector((0, 0, 0)))
         for n in self.names:
             qs, ls = ch[n]
             for idx in range(4):
@@ -422,9 +432,11 @@ class Rig:
         if arm.animation_data is None:
             arm.animation_data_create()
         arm.animation_data.action = act
+        scn.render.fps = FPS
+        scn.render.fps_base = 1.0
         scn.frame_start = 0
         scn.frame_end = nfr
-        scn.frame_set(0)
+        scn.frame_set(REST_FRAME)
         for o in scn.objects:
             o.select_set(False)
         arm.select_set(True)

@@ -1,0 +1,257 @@
+{
+ "name": "Myth_Engine_Iron_Shepherd",
+ "folder": "Monsters/World_Bosses/Myth_Engine_Iron_Shepherd",
+ "category": "Monsters/World_Bosses",
+ "cls": "biped",
+ "role": "world_boss",
+ "size": [
+  31.27,
+  29.13,
+  57.48
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd.png",
+ "summary": "Shepherd automaton with crook, lantern and herd bell.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 8.633,
+   "frames": 259,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 4.7,
+   "frames": 141,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 2.346,
+     "frame": 70,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.833,
+   "frames": 85,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.096
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.152,
+     "frame": 35,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.43,
+     "frame": 43,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.10s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.133,
+   "frames": 124,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.742
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.827,
+     "frame": 55,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.93,
+     "frame": 58,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.93,
+     "frame": 58,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 2.06,
+     "frame": 62,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.74s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 7.0,
+   "frames": 210,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    4.421
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.186,
+     "frame": 36,
+     "name": "SFX_Bell1"
+    },
+    {
+     "t": 2.372,
+     "frame": 71,
+     "name": "SFX_Bell2"
+    },
+    {
+     "t": 3.558,
+     "frame": 107,
+     "name": "SFX_Bell3"
+    },
+    {
+     "t": 4.96,
+     "frame": 149,
+     "name": "CameraShake"
+    },
+    {
+     "t": 4.96,
+     "frame": 149,
+     "name": "Release"
+    },
+    {
+     "t": 4.96,
+     "frame": 149,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Herd Bell: Rings the herd bell with its whole body three times, calling the flock. Herd Bell: rocks its whole body side to side three times so the herd bell tolls (each toll is a pulse), then raises the crook and drives it down: the flock (adds) arrives on Summon.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 7.233,
+   "frames": 217,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.264,
+     "frame": 68,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.264,
+     "frame": 68,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 7.224,
+     "frame": 217,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 1.067,
+   "frames": 32,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 5.167,
+   "frames": 155,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.941,
+     "frame": 58,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 3.235,
+     "frame": 97,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.235,
+     "frame": 97,
+     "name": "DeathGround"
+    },
+    {
+     "t": 5.175,
+     "frame": 155,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Iron_Shepherd/Myth_Engine_Iron_Shepherd_Death.fbx"
+  }
+ ]
+}

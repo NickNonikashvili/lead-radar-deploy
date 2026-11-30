@@ -14,15 +14,15 @@ local MenuBar = {}
 MenuBar.__index = MenuBar
 
 MenuBar.Items = {
-	{ Id = "inventory", Label = "Inventory", Action = "Inventory" },
-	{ Id = "stats", Label = "Stats", Action = "Stats" },
-	{ Id = "skills", Label = "Skill Tree", Action = "Skills" },
-	{ Id = "constellations", Label = "Constellations", Action = "Constellations" },
-	{ Id = "titles", Label = "Titles", Action = "Titles" },
-	{ Id = "journal", Label = "Journal", Action = "Journal" },
-	{ Id = "shop", Label = "Star Shop", Action = "Shop" },
-	{ Id = "forge", Label = "Forge", Action = "Forge" },
-	{ Id = "settings", Label = "Settings", Action = "Settings" },
+	{ Id = "inventory", Label = "Inventory", Short = "Bag", Action = "Inventory" },
+	{ Id = "stats", Label = "Stats", Short = "Stats", Action = "Stats" },
+	{ Id = "skills", Label = "Skill Tree", Short = "Skills", Action = "Skills" },
+	{ Id = "constellations", Label = "Constellations", Short = "Sky", Action = "Constellations" },
+	{ Id = "titles", Label = "Titles", Short = "Titles", Action = "Titles" },
+	{ Id = "journal", Label = "Journal", Short = "Journal", Action = "Journal" },
+	{ Id = "shop", Label = "Star Shop", Short = "Shop", Action = "Shop" },
+	{ Id = "forge", Label = "Forge", Short = "Forge", Action = "Forge" },
+	{ Id = "settings", Label = "Settings", Short = "Settings", Action = "Settings" },
 }
 
 function MenuBar.new(parent, onOpen)
@@ -52,7 +52,7 @@ function MenuBar:_makeButton(item, order)
 	local stroke = Util.stroke(C.Line, 1, Theme.Line.Normal, b)
 	local icon = Util.icon(item.Id, 22, C.Bone100, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = b })
 	local keyHolder = Util.new("Frame", { Name = "Key", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.fromOffset(0, 18), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 3, Parent = b })
-	local caption = Util.caption(item.Label, C.Ash300, { Name = "Caption", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 6), TextSize = 9, TextXAlignment = Enum.TextXAlignment.Center, Visible = false, Parent = b })
+	local caption = Util.caption(item.Short or item.Label, C.Ash300, { Name = "Caption", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 6), TextSize = 9, TextXAlignment = Enum.TextXAlignment.Center, Visible = false, Parent = b })
 	local badge = Util.new("Frame", { Name = "Badge", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -2, 0, 2), Size = UDim2.fromOffset(18, 18), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = C.Lantern, Visible = false, ZIndex = 4, Parent = b })
 	Util.corner(UDim.new(0.5, 0), badge)
 	Util.padding(4, 0, 4, 0, badge)
@@ -110,7 +110,7 @@ function MenuBar:Refresh()
 		g.Parent = self.lead
 		Util.caption("Menu", C.Bone100, { LayoutOrder = 2, Parent = self.lead })
 	end
-	self.Instance.UIListLayout.Padding = UDim.new(0, mode == "Touch" and 12 or 8)
+	self.Instance.UIListLayout.Padding = UDim.new(0, mode == "Touch" and 16 or 8)
 end
 
 -- badges: { stats = 12, skills = 4, journal = true }

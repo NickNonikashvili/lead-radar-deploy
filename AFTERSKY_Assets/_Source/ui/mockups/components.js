@@ -55,7 +55,7 @@ function hint(label, glyphs, o = {}) {
   const row = o.left
     ? `<span style="display:inline-flex;gap:4px;min-width:${o.gw || 0}px">${glyphs}</span><span style="${hl}">${label}${sub}</span>`
     : `<span style="${hl}">${label}${sub}</span><span style="display:inline-flex;gap:4px;min-width:${o.gw || 0}px;justify-content:flex-end">${glyphs}</span>`;
-  return `<div class="hint ${o.hl ? 'hl' : ''}" style="display:flex;align-items:center;gap:10px;justify-content:${o.left ? 'flex-start' : 'flex-end'};font-size:13px;font-weight:600;letter-spacing:.02em;height:30px">${row}</div>`;
+  return `<div class="hint ${o.hl ? 'hl' : ''}" style="text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7);display:flex;align-items:center;gap:10px;justify-content:${o.left ? 'flex-start' : 'flex-end'};font-size:13px;font-weight:600;letter-spacing:.02em;height:30px">${row}</div>`;
 }
 function hintPanel(title, rows, o = {}) {
   return `<div style="display:flex;flex-direction:column;align-items:${o.left ? 'flex-start' : 'flex-end'};gap:2px;${o.style || ''}">

@@ -1,0 +1,85 @@
+{
+ "name": "Lamplighter_Female",
+ "folder": "NPCs/Lamplighter_Female",
+ "category": "NPCs",
+ "cls": "biped",
+ "role": "npc",
+ "size": [
+  2.09,
+  0.93,
+  7.21
+ ],
+ "bones": 16,
+ "preview_action": "Idle",
+ "preview": "Animations/Previews/Creatures/NPCs/Lamplighter_Female.png",
+ "summary": "Lamplighter; keeps Kindle's lamps lit.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/NPCs/Lamplighter_Female/Lamplighter_Female_Idle.fbx"
+  },
+  {
+   "name": "Talk",
+   "length": 4.333,
+   "frames": 130,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TalkLoop"
+    }
+   ],
+   "notes": "Conversation loop: alternating right/left hand gestures, nods and small weight shifts.",
+   "file": "Animations/Creatures/NPCs/Lamplighter_Female/Lamplighter_Female_Talk.fbx"
+  },
+  {
+   "name": "Walk",
+   "length": 1.2,
+   "frames": 36,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.598,
+     "frame": 18,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/NPCs/Lamplighter_Female/Lamplighter_Female_Walk.fbx"
+  },
+  {
+   "name": "Work",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 1.913,
+     "frame": 57,
+     "name": "VFX_LampLit"
+    }
+   ],
+   "notes": "Lamplighter loop: reaches the lighting pole up to a lamp, twists the wick alight, lowers it.",
+   "file": "Animations/Creatures/NPCs/Lamplighter_Female/Lamplighter_Female_Work.fbx"
+  }
+ ]
+}

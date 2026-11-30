@@ -1,0 +1,257 @@
+{
+ "name": "Starfall_Behemoth",
+ "folder": "Monsters/World_Bosses/Starfall_Behemoth",
+ "category": "Monsters/World_Bosses",
+ "cls": "quadruped",
+ "role": "world_boss",
+ "size": [
+  21.99,
+  58.76,
+  36.77
+ ],
+ "bones": 19,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/World_Bosses/Starfall_Behemoth.png",
+ "summary": "Meteor-shower world boss, molten-cracked quadruped.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 7.967,
+   "frames": 239,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.767,
+   "frames": 113,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.876,
+     "frame": 56,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.876,
+     "frame": 56,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy walk cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.433,
+   "frames": 103,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.136
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.852,
+     "frame": 26,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 1.268,
+     "frame": 38,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.318,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.6,
+     "frame": 48,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Gore: lowers the head and scrapes a forefoot (1.14s telegraph), drives forward and tosses the head up and sideways (launch).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.067,
+   "frames": 122,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.403
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.476,
+     "frame": 44,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.732,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.782,
+     "frame": 53,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Tail sweep: coils the hindquarters and tail to one side (1.40s telegraph), then whips the tail across behind and beside it.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.533,
+   "frames": 166,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.708
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.904,
+     "frame": 87,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.964,
+     "frame": 89,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.964,
+     "frame": 89,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 3.315,
+     "frame": 99,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Meteor Call: Rears up on its hind legs and slams down, calling meteors. Meteor Call: rears up on the hind legs, forelegs pawing the air, and hangs at the top (2.71s telegraph), then slams both forefeet down. Shockwave ring at impact.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 7.733,
+   "frames": 232,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.228,
+     "frame": 67,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.228,
+     "frame": 67,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 7.74,
+     "frame": 232,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: drops the head low, then rears the chest and roars at the sky, jaws wide, shaking.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 1.167,
+   "frames": 35,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 5.167,
+   "frames": 155,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.932,
+     "frame": 88,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.932,
+     "frame": 88,
+     "name": "DeathGround"
+    },
+    {
+     "t": 5.16,
+     "frame": 155,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Starfall_Behemoth/Starfall_Behemoth_Death.fbx"
+  }
+ ]
+}

@@ -3,15 +3,15 @@ const C = require('./components');
 const { T, svg, kc, gp, tch, hotSlot, bar, postureBar, gradeGlyph, stardust, hint, hintPanel, plus } = C;
 
 const MENUS = [
-  { id: 'inventory', label: 'Inventory', key: 'I' },
-  { id: 'stats', label: 'Stats', key: 'P', badge: '12' },
-  { id: 'skills', label: 'Skill Tree', key: 'K', badge: '4' },
-  { id: 'constellations', label: 'Constellations', key: 'N' },
-  { id: 'titles', label: 'Titles', key: 'Y' },
-  { id: 'journal', label: 'Journal', key: 'J', dot: true },
-  { id: 'shop', label: 'Star Shop', key: 'B' },
-  { id: 'forge', label: 'Forge', key: 'U' },
-  { id: 'settings', label: 'Settings', key: 'O' },
+  { id: 'inventory', label: 'Inventory', short: 'Bag', key: 'I' },
+  { id: 'stats', label: 'Stats', short: 'Stats', key: 'P', badge: '12' },
+  { id: 'skills', label: 'Skill Tree', short: 'Skills', key: 'K', badge: '13' },
+  { id: 'constellations', label: 'Constellations', short: 'Sky', key: 'N' },
+  { id: 'titles', label: 'Titles', short: 'Titles', key: 'Y' },
+  { id: 'journal', label: 'Journal', short: 'Journal', key: 'J', dot: true },
+  { id: 'shop', label: 'Star Shop', short: 'Shop', key: 'B' },
+  { id: 'forge', label: 'Forge', short: 'Forge', key: 'U' },
+  { id: 'settings', label: 'Settings', short: 'Settings', key: 'O' },
 ];
 
 function levelBadge(level, xp, s = 64) {
@@ -63,7 +63,7 @@ function menuBar(o) {
     const badge = m.badge ? `<span class="num" style="position:absolute;right:-5px;top:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--lantern);color:#1d1407;font-size:10.5px;display:flex;align-items:center;justify-content:center;font-weight:600">${m.badge}</span>` : '';
     const dot = m.dot ? `<span style="position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--lantern);box-shadow:0 0 8px var(--lantern)"></span>` : '';
     const tip = hov ? `<div style="position:absolute;top:${sz + 18}px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:3px;background:rgba(8,9,11,.92);border:1px solid var(--line2);font-family:var(--fd);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b50)">${m.label}</div>` : '';
-    const label = mode === 'touch' ? `<span class="cap" style="position:absolute;top:${sz + 6}px;left:50%;transform:translateX(-50%);font-size:8.5px;letter-spacing:.12em;white-space:nowrap;color:var(--a300)">${m.label}</span>` : '';
+    const label = mode === 'touch' ? `<span class="cap" style="position:absolute;top:${sz + 6}px;left:50%;transform:translateX(-50%);font-size:8.5px;letter-spacing:.12em;white-space:nowrap;color:var(--a300)">${m.short}</span>` : '';
     return `<div style="position:relative;width:${sz}px;height:${sz}px;border-radius:6px;display:flex;align-items:center;justify-content:center;
       background:${hov ? 'linear-gradient(180deg,rgba(255,210,122,.16),rgba(255,210,122,.04))' : 'rgba(10,11,13,.6)'};border:1px solid ${hov ? 'rgba(255,210,122,.6)' : 'var(--line2)'};${hov ? 'box-shadow:0 0 18px rgba(255,210,122,.25)' : ''}">
       ${svg(m.id, sz * 0.5, hov ? T.light.lantern : T.bone[100])}${keyEl}${badge}${dot}${tip}${label}</div>`;

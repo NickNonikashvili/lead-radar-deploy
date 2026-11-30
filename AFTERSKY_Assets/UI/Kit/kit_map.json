@@ -689,7 +689,7 @@
       "tintable": false,
       "note": "Pre-coloured Star Dust icon."
     },
-    "Icons/robux_free.png": {
+    "Icons/robux_price.png": {
       "size": [
         64,
         64
@@ -959,7 +959,7 @@
       "tintable": true,
       "note": "White; tint with ImageColor3."
     },
-    "Icons/skull_free_pvp.png": {
+    "Icons/deadzone.png": {
       "size": [
         64,
         64

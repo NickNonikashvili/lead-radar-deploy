@@ -31,7 +31,7 @@ function combatPC() {
   </div>
   ${H.reticle(1092, 655, 150)}
   ${H.nameplate(1336, 520, 'Hollowed Husk', '1,280', 88, 20, { op: .9 })}
-  ${H.dmg(1180, 560, '18,512', { crit: true, size: 34, rot: -4 })}
+  ${H.dmg(1215, 548, '18,512', { crit: true, size: 34, rot: -4 })}
   ${H.dmg(1010, 610, '4,207', { size: 20, rot: 3, op: .8 })}
   ${H.dmg(1150, 690, '3,982', { size: 17, op: .55 })}
   ${H.lootFeed([
@@ -164,8 +164,8 @@ function mobileHUD() {
   // attack button centre and the two arcs (inner: class skills, outer: constellation powers)
   const cx = W - 250, cy = Hh - 230, R = 78;
   const arc = (rad, a0, a1, n) => Array.from({ length: n }, (_, i) => { const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180; return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; });
-  const inner = arc(168, 180, 270, 4);
-  const outer = arc(282, 178, 262, 4);
+  const inner = arc(190, 180, 280, 4);
+  const outer = arc(300, 174, 266, 4);
   const amber = T.grade.Historical.c;
   const sk = [['sk_quickdraw', 'Quickdraw'], ['sk_riposte', 'Riposte', 0.5, '4'], ['sk_moonarc', 'Moonlit Arc'], ['sk_heavensedge', "Heaven's Edge", 0.8, '19']];
   const pw = [['pw_voidstep', 'Void Step'], ['pw_latearrival', 'Late Arrival', 0.4, '6'], ['pw_oar', 'Oar Blade'], ['', 'V', null, null, true]];
@@ -173,7 +173,7 @@ function mobileHUD() {
   inner.forEach(([x, y], i) => { btns += touchButton(x, y, 46, sk[i][0], { cd: sk[i][2], cdText: sk[i][3], label: sk[i][1] }); });
   outer.forEach(([x, y], i) => { btns += touchButton(x, y, 42, pw[i][0], { tint: amber, cd: pw[i][2], cdText: pw[i][3], label: pw[i][1], locked: pw[i][4] }); });
   // ultimate (locked for a Historical), block, dodge, jump, grab, flask, lock-on
-  btns += touchButton(cx + 60, cy - 300, 50, 'pw_titans', { locked: true, label: 'Ultimate' });
+  btns += touchButton(cx + 100, cy - 290, 50, 'pw_titans', { locked: true, label: 'Ultimate' });
   btns += touchButton(cx - 140, cy + 150, 46, 't_block', { label: 'Block · tap: parry' });
   btns += touchButton(cx + 150, cy + 120, 44, 't_jump', { label: 'Jump' });
   btns += touchButton(cx + 165, cy - 30, 42, 't_dodge', { label: 'Sidestep' });
@@ -205,7 +205,7 @@ function mobileHUD() {
     <div class="cap" style="position:absolute;top:232px;left:0;right:0;text-align:center;font-size:10px;color:var(--b100)">Move · push far: sprint</div>
   </div>
   <!-- channeled constellation label above arcs -->
-  <div style="position:absolute;right:560px;top:${Hh - 590}px;display:flex;align-items:center;gap:8px">${gradeGlyph('Historical', 22)}<span class="d" style="font-size:14px;letter-spacing:.2em;color:${amber};text-shadow:0 0 10px ${amber}66">Musashi</span><span class="cap" style="font-size:9px">Historical · Mastery 81</span></div>
+  <div style="position:absolute;right:${W - cx - 60}px;top:${cy - 418}px;display:flex;align-items:center;gap:8px">${gradeGlyph('Historical', 22)}<span class="d" style="font-size:14px;letter-spacing:.2em;color:${amber};text-shadow:0 0 10px ${amber}66">Musashi</span><span class="cap" style="font-size:9px">Historical · Mastery 81</span></div>
   ${btns}
   <!-- contextual hint chip (touch icons) -->
   <div style="position:absolute;left:60px;top:300px;display:flex;flex-direction:column;gap:8px">
@@ -219,4 +219,37 @@ function mobileHUD() {
   return { name: 'HUD_Mobile_Landscape', w: W, h: Hh, html: C.page({ css, body, w: W, h: Hh }) };
 }
 
-module.exports = { combatPC, explorePC, gamepadHUD, mobileHUD, PROMPT_KINDLE };
+function menuWheel() {
+  const css = baseCSS();
+  const items = H.MENUS;
+  const R = 250, cx = 960, cy = 540;
+  const btns = items.map((m, i) => {
+    const a = (-90 + i * 40) * Math.PI / 180;
+    const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    const on = m.id === 'shop';
+    return `<div style="position:absolute;left:${x - 50}px;top:${y - 50}px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 50% 35%,${on ? 'rgba(255,210,122,.2)' : 'rgba(40,42,47,.92)'},rgba(10,11,13,.95));border:${on ? 2 : 1.5}px solid ${on ? 'var(--lantern)' : 'rgba(228,223,211,.25)'};${on ? 'box-shadow:0 0 30px rgba(255,210,122,.35)' : ''};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+      ${svg(m.id, 34, on ? T.light.lantern : T.bone[100])}<span class="cap" style="font-size:9px;color:${on ? 'var(--lantern)' : 'var(--a300)'};letter-spacing:.12em">${m.short}</span>
+      ${m.badge ? `<span class="num" style="position:absolute;right:4px;top:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--lantern);color:#1d1407;font-size:11px;display:flex;align-items:center;justify-content:center">${m.badge}</span>` : ''}
+      ${m.dot ? '<span style="position:absolute;right:16px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--lantern);box-shadow:0 0 8px var(--lantern)"></span>' : ''}</div>`;
+  }).join('');
+  const body = `
+  <div style="position:absolute;inset:-30px;background:url('file://${C.RENDERS}kindle_night.png') center/cover;filter:blur(10px) brightness(.45) saturate(.7)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.25),rgba(0,0,0,.7) 70%)"></div>
+  <div style="position:absolute;left:${cx - 330}px;top:${cy - 330}px;width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,rgba(14,15,18,.55),rgba(8,9,11,.82) 70%);border:1px solid rgba(228,223,211,.14)"></div>
+  <div style="position:absolute;left:${cx - 175}px;top:${cy - 175}px;width:350px;height:350px;border-radius:50%;border:1px dashed rgba(228,223,211,.12)"></div>
+  ${btns}
+  <div style="position:absolute;left:${cx - 160}px;top:${cy - 60}px;width:320px;display:flex;flex-direction:column;align-items:center;gap:8px">
+    <span class="cap" style="color:var(--a300)">Menu</span>
+    <span class="d" style="font-size:30px;letter-spacing:.22em;color:var(--b50)">Star Shop</span>
+    <span style="font-size:12.5px;font-weight:600;color:var(--a300);text-align:center">Today: Galileo on the Fallen Shelf</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:rgba(8,9,11,.75);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:34px;font-size:13px;font-weight:600;color:var(--b100)">
+    <span class="row" style="display:flex;align-items:center;gap:8px">${gp('LS')}<span>Choose</span></span>
+    <span style="display:flex;align-items:center;gap:8px">${gp('A')}<span>Open</span></span>
+    <span style="display:flex;align-items:center;gap:8px">${gp('L1')}${gp('R1')}<span>Switch menus once inside</span></span>
+    <span style="display:flex;align-items:center;gap:8px">${gp('B')}${gp('SEL')}<span>Close</span></span></div>
+  <div style="position:absolute;left:40px;top:32px;display:flex;align-items:center;gap:10px">${gp('SEL')}<span class="d" style="font-size:16px;letter-spacing:.22em">Menu wheel</span><span class="cap" style="font-size:9.5px">Gamepad · every menu one press away</span></div>
+  <div class="grain"></div>`;
+  return { name: 'HUD_Gamepad_MenuWheel', w: 1920, h: 1080, html: C.page({ css, body, w: 1920, h: 1080 }) };
+}
+
+module.exports = { combatPC, explorePC, gamepadHUD, mobileHUD, menuWheel, PROMPT_KINDLE };

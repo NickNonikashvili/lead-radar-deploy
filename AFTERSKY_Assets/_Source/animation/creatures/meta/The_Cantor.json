@@ -1,0 +1,236 @@
+{
+ "name": "The_Cantor",
+ "folder": "Monsters/World_Bosses/The_Cantor",
+ "category": "Monsters/World_Bosses",
+ "cls": "floating",
+ "role": "world_boss",
+ "size": [
+  13.12,
+  8.09,
+  21.3
+ ],
+ "bones": 10,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/World_Bosses/The_Cantor.png",
+ "summary": "Leader of the Rust Choir on Choir Nights.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.6,
+   "frames": 168,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hovering bob with drifting arms and trailing robe/tail.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.733,
+   "frames": 112,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Glide: hover drifting forward, body pitched into the move, robe/tail trailing.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.533,
+   "frames": 76,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.968
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.484,
+     "frame": 15,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.131,
+     "frame": 34,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws the hand in to the chest, trembling with gathered light (0.97s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.233,
+   "frames": 97,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.351
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.195,
+     "frame": 36,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.409,
+     "frame": 42,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.409,
+     "frame": 42,
+     "name": "Release"
+    },
+    {
+     "t": 1.409,
+     "frame": 42,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Raises one hand to the sky and holds (1.20s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.733,
+   "frames": 112,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.708
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.512,
+     "frame": 15,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.871,
+     "frame": 56,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.871,
+     "frame": 56,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.871,
+     "frame": 56,
+     "name": "Release"
+    },
+    {
+     "t": 2.337,
+     "frame": 70,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Dimming Hymn: Sings: rises with arms flung wide; stars dim; releases a pulse. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.71s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.2,
+   "frames": 156,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.632,
+     "frame": 49,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.632,
+     "frame": 49,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 5.206,
+     "frame": 156,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.767,
+   "frames": 23,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.433,
+   "frames": 103,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.389,
+     "frame": 12,
+     "name": "SFX_Wail"
+    },
+    {
+     "t": 1.088,
+     "frame": 33,
+     "name": "VFX_Dissolve"
+    },
+    {
+     "t": 3.419,
+     "frame": 103,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Convulses upright, then folds and sinks through the floor while dissolving (fade the mesh from VFX_Dissolve; despawn at DeathEnd).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/The_Cantor/The_Cantor_Death.fbx"
+  }
+ ]
+}

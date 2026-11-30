@@ -91,6 +91,11 @@ w("")
 w("- **Export**: `apply_scale_options='FBX_SCALE_UNITS'`, `axis_forward='-Z'`, `axis_up='Y'`, `add_leaf_bones=False`, "
   "`primary_bone_axis='Y'`, `secondary_bone_axis='X'`, `armature_nodetype='NULL'`, `bake_anim=True` with only that action, 30 fps, "
   "start/end keyed. These match the model export, so the bone rest transforms in each animation FBX are identical to the model's.")
+w("- **Rest pose**: each file is written while parked on a rest-pose key outside the exported range, so the FBX's default bone transforms "
+  "equal the model's rest pose (an armature-only FBX has no bind pose). Verified by re-importing exported files into Blender together with the "
+  "model FBX: same bone names, rest transforms equal to 1e-5 and identical poses when the imported action plays on the model's own armature "
+  "(`_Source/animation/creatures/verify_roundtrip.py`). FBX header: TimeMode 30 fps, UnitScaleFactor 100 (same as the models), "
+  "one AnimationStack per file whose LocalStop equals the clip length.")
 w("- **Bones**: every bone of the rig is keyed on every frame (bones that do not move hold their rest pose), so a clip fully "
   "overrides lower-priority clips on that rig. Bone names are exactly the model's.")
 w("- **In place**: no root travel. Game code moves the model. Lunges, pounces, charges and leaps move the body a little and return; "
@@ -182,6 +187,9 @@ for k in [
     "have no vertices dominated by them, so those keys have little visible effect.",
     "Ring-posed serpents (Serpent of Chaos, World Serpent Echo) only rear from the neck end; the coils stretch a little between loops when they rise.",
     "The Headless Horseman's horse front legs fold elbow-style (joint back) because of the rig's rest bend.",
+    "Rig weighting limits on two props: the Glass Ring Puzzle's base is skinned 1/3 to each ring bone (they share one pivot), so its Act uses small, "
+    "balanced ring turns; the Forgotten Siege Engine's A-frame is largely skinned to the Arm bone, so the throwing arm only kicks ~10 degrees and the sling "
+    "does the whipping. Re-weighting those parts to Root/Frame in the model would allow full turns (models were not modified here).",
     "Roblox bones cannot scale: the Crater Heart's beat is a jolt/twist; pulse its glow in script.",
     "Event markers are not embedded in the FBX (the format has no KeyframeMarkers): use the tables, `_Events.json` or `CreatureAnimEvents.lua`.",
     "Animation FBX files contain the armature only. If a Studio build insists on a mesh, regenerate with `AKA_WITH_MESH=1`.",

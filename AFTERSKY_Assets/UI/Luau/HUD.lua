@@ -63,6 +63,11 @@ function HUD.Start(ctx)
 
 	HUD.Touch = TouchControls.new(canvas, ctx)
 
+	HUD.ToastLabel = Util.new("TextLabel", { Name = "Toast", BackgroundColor3 = C.Ash950, BackgroundTransparency = 0.15, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 96), Size = UDim2.fromOffset(0, 34), AutomaticSize = Enum.AutomaticSize.X, FontFace = Theme.Fonts.UISemi, TextSize = 14, TextColor3 = C.Bone50, Text = "", Visible = false, ZIndex = 30, Parent = canvas })
+	Util.corner(4, HUD.ToastLabel)
+	Util.padding(14, 0, 14, 0, HUD.ToastLabel)
+	HUD.ToastStroke = Util.stroke(C.Lantern, 1, 0.45, HUD.ToastLabel)
+
 	-- data bindings
 	DataProvider.Changed:Connect(function(key)
 		HUD.Refresh(key)
@@ -364,6 +369,24 @@ function HUD._refreshHotbar()
 	if HUD.Touch then
 		HUD.Touch:SetKit(skills, iconByName, channeled, kit)
 	end
+end
+
+-- short message on the HUD (results of actions taken outside menus)
+function HUD.Toast(text, ok)
+	local t = HUD.ToastLabel
+	t.Text = text
+	t.TextColor3 = (ok == false) and C.Hostile or C.Bone50
+	HUD.ToastStroke.Color = (ok == false) and C.Bad or C.Lantern
+	t.TextTransparency = 0
+	t.BackgroundTransparency = 0.15
+	t.Visible = true
+	local stamp = os.clock()
+	HUD._toastStamp = stamp
+	task.delay(2.6, function()
+		if HUD._toastStamp == stamp then
+			Util.tween(t, Theme.Motion.Slow, { TextTransparency = 1, BackgroundTransparency = 1 })
+		end
+	end)
 end
 
 -- ------------------------------------------------------------------ cooldowns (combat client calls this when the server confirms a cast)

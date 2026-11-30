@@ -62,7 +62,7 @@
      "name": "Loaded"
     }
    ],
-   "notes": "Fire: the arm shudders, then the counterweight drops and the arm whips over the top; the sling releases its paper-wrapped shot (Release ~1.0 s), then it is slowly cranked back down.",
+   "notes": "Fire: the arm shudders, kicks up as the counterweight drops and the sling whips over to release the paper-wrapped shot (Release ~1.0 s), then it is cranked back. The arm swing is limited because the frame is skinned to the Arm bone (rig issue).",
    "file": "Animations/Creatures/Missions/Historical/Joan_of_Arc/Forgotten_Siege_Engine/Forgotten_Siege_Engine_Act.fbx"
   },
   {

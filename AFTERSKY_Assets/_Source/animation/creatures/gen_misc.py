@@ -975,13 +975,14 @@ def build_rings(rig, spec):
     T = 6.0
     acts = [loop(S, "Idle", T, lambda t: {"Ring_Outer": 4 * math.sin(2 * math.pi * t / T), "Ring_Middle": 4 * math.sin(2 * math.pi * t / T + 1), "Ring_Inner": 4 * math.sin(2 * math.pi * t / T + 2)},
                  "Idle: the rings rock gently on their pins.")]
-    # the bronze yoke/base is skinned to Ring_Outer, so the outer ring only rocks; the middle and inner rings do the turning
-    keys = [(0, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}), (1.0, {"Ring_Outer": 8.0, "Ring_Middle": 90.0}, 'io'),
-            (2.0, {"Ring_Outer": -6.0, "Ring_Inner": -90.0}, 'io'), (3.0, {"Ring_Outer": 0.0, "Ring_Middle": 180.0, "Ring_Inner": -180.0}, 'io'),
-            (4.5, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}, 'io')]
+    # the bronze yoke/base is auto-weighted 1/3 to each ring bone (they share one pivot), so ring turns are kept small and
+    # balanced (world turns of the three rings sum to ~0) so the base stays put; see the spec's known issues
+    def turn(wo, wm, wi):
+        return {"Ring_Outer": wo, "Ring_Middle": wm - wo, "Ring_Inner": wi - wm}
+    keys = [(0, turn(0, 0, 0)), (1.0, turn(12, -18, 6), 'io'), (2.0, turn(-10, 4, 6), 'io'), (3.0, turn(0, 14, -14), 'io'), (4.5, turn(0, 0, 0), 'io')]
     acts.append(fin(S, "Act", keys, [(1.0, "SFX_Click"), (2.0, "SFX_Click"), (3.0, "SFX_Click"), (3.0, "Aligned")], None,
-                    "Solve demo: the middle and inner rings turn on their pins in turn until the shadows align (Aligned), then reset; the outer ring only rocks "
-                    "(the base is skinned to Ring_Outer, so turning it far would tilt the base). In game drive the ring bones directly."))
+                    "Solve demo: the rings rock against each other on their pins until the shadows align (Aligned), then reset. Kept to small, balanced turns "
+                    "because the base is skinned to all three ring bones (rig issue: re-weight the base to Root for full turns)."))
     return acts
 
 
@@ -1010,12 +1011,12 @@ def build_trebuchet(rig, spec):
         return {"Arm": (theta, 0, 0), "Counterweight": (-theta, 0, 0), "Sling": (sling, 0, 0)}
     T = 4.0
     acts = [loop(S, "Idle", T, lambda t: arm_pose(1.5 * math.sin(2 * math.pi * t / T), 6 * math.sin(2 * math.pi * t / T + 1)), "Idle: cocked and creaking, the sling swaying.")]
-    # the upper A-frame is partly skinned to the Arm bone, so the swing is kept to ~80 deg (more tears the frame); the sling whips past it
-    keys = [(0, arm_pose(0, 0)), (0.6, arm_pose(4, 10), 'io'), (0.75, arm_pose(-40, -30), 'in2'), (1.0, arm_pose(-78, -110), 'out'), (1.3, arm_pose(-82, -150), 'io'),
-            (2.0, arm_pose(-70, -90), 'io'), (5.0, arm_pose(0, 0), 'io')]
+    # the A-frame is largely skinned to the Arm bone (rig issue), so the arm only kicks ~10 deg and the sling does the whipping
+    keys = [(0, arm_pose(0, 0)), (0.6, arm_pose(3, 10), 'io'), (0.75, arm_pose(-5, -50), 'in2'), (1.0, arm_pose(-10, -130), 'out'), (1.3, arm_pose(-11, -170), 'io'),
+            (2.0, arm_pose(-8, -110), 'io'), (5.0, arm_pose(0, 0), 'io')]
     acts.append(fin(S, "Act", keys, [(0.0, "TelegraphStart"), (0.6, "SFX_Creak"), (1.0, "Release"), (2.0, "ReloadStart"), (5.0, "Loaded")], (0.0, 0.6),
-                    "Fire: the arm shudders, then the counterweight drops and the arm whips over the top; the sling releases its paper-wrapped shot "
-                    "(Release ~1.0 s), then it is slowly cranked back down."))
+                    "Fire: the arm shudders, kicks up as the counterweight drops and the sling whips over to release the paper-wrapped shot "
+                    "(Release ~1.0 s), then it is cranked back. The arm swing is limited because the frame is skinned to the Arm bone (rig issue)."))
     acts.append(fin(S, "Hit", [(0, {"Frame": (0, 0, 0)}), (0.08, {"Frame": (2, 0, 2)}, 'out'), (0.6, {"Frame": (0, 0, 0)}, 'io')], [(0.0, "HitReact")], None, "Frame shudders."))
     acts.append(fin(S, "Death", [(0, merge({"Frame": (0, 0, 0)}, arm_pose(0, 0))), (0.5, {"Frame": (3, 0, -4)}, 'out'), (2.0, merge({"Frame": (-6, 8, 32), "Frame@p": (0, -0.4, 0)}, arm_pose(25, 40)), 'in2'),
                                  (2.5, {"Frame": (-7, 8, 34)}, 'out')], [(0.0, "DeathStart"), (2.0, "DeathGround"), (2.5, "DeathEnd")], None,

@@ -26,7 +26,7 @@ local function priceRow(parent, price, order, robux)
 	local r = Util.new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 22), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = order, Parent = parent })
 	Util.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center, r)
 	if robux then
-		Util.icon("robux_free", 15, C.Bone100, { LayoutOrder = 1, Parent = r })
+		Util.icon("robux_price", 15, C.Bone100, { LayoutOrder = 1, Parent = r })
 		Util.number(NumberFormat.commas(price) .. " Robux", 16, C.Bone50, { LayoutOrder = 2, Parent = r })
 	else
 		Util.icon("stardust", 15, C.StarDust, { LayoutOrder = 1, Parent = r })

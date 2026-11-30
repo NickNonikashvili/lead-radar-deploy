@@ -17,11 +17,11 @@
   ]
  },
  "Attack1": {
-  "length": 1.233,
+  "length": 1.4,
   "loop": false,
   "telegraph": [
    0.0,
-   0.214
+   0.385
   ],
   "markers": [
    {
@@ -29,11 +29,11 @@
     "name": "TelegraphStart"
    },
    {
-    "t": 0.345,
+    "t": 0.516,
     "name": "HitStart"
    },
    {
-    "t": 0.695,
+    "t": 0.866,
     "name": "HitEnd"
    }
   ]

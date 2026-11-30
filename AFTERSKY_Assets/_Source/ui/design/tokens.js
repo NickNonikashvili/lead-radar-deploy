@@ -82,7 +82,7 @@ body{font-family:var(--fu);color:var(--b200);-webkit-font-smoothing:antialiased;
 .gp.l{width:32px;height:32px;font-size:13px}
 .gp.sh{border-radius:7px 7px 5px 5px;width:34px;height:22px;font-size:10.5px}
 .gp.tr{border-radius:9px 9px 5px 5px;width:30px;height:26px;font-size:10.5px}
-.gp.dp{border-radius:5px;background:none;border:none;box-shadow:none}
+.gp.dp{border-radius:6px}
 .gp svg{display:block}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 20px;border-radius:4px;

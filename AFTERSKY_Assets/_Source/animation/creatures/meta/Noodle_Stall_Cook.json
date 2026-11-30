@@ -1,0 +1,85 @@
+{
+ "name": "Noodle_Stall_Cook",
+ "folder": "NPCs/Noodle_Stall_Cook",
+ "category": "NPCs",
+ "cls": "biped",
+ "role": "npc",
+ "size": [
+  2.45,
+  1.2,
+  5.56
+ ],
+ "bones": 16,
+ "preview_action": "Idle",
+ "preview": "Animations/Previews/Creatures/NPCs/Noodle_Stall_Cook.png",
+ "summary": "Kindle noodle stall cook: stirring the pot.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.2,
+   "frames": 96,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/NPCs/Noodle_Stall_Cook/Noodle_Stall_Cook_Idle.fbx"
+  },
+  {
+   "name": "Talk",
+   "length": 4.0,
+   "frames": 120,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TalkLoop"
+    }
+   ],
+   "notes": "Conversation loop: alternating right/left hand gestures, nods and small weight shifts.",
+   "file": "Animations/Creatures/NPCs/Noodle_Stall_Cook/Noodle_Stall_Cook_Talk.fbx"
+  },
+  {
+   "name": "Walk",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.549,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/NPCs/Noodle_Stall_Cook/Noodle_Stall_Cook_Walk.fbx"
+  },
+  {
+   "name": "Work",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Bubble"
+    }
+   ],
+   "notes": "Cooking loop: circular ladle stir over the pot (right hand), left hand holds the pot handle, leaning over the steam.",
+   "file": "Animations/Creatures/NPCs/Noodle_Stall_Cook/Noodle_Stall_Cook_Work.fbx"
+  }
+ ]
+}

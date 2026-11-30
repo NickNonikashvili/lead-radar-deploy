@@ -54,7 +54,7 @@
      "name": "SFX_Click"
     }
    ],
-   "notes": "Solve demo: each ring turns a quarter on its pins in turn until the shadows align (Aligned), then resets. In game drive each ring bone directly.",
+   "notes": "Solve demo: the rings rock against each other on their pins until the shadows align (Aligned), then reset. Kept to small, balanced turns because the base is skinned to all three ring bones (rig issue: re-weight the base to Root for full turns).",
    "file": "Animations/Creatures/Missions/Historical/Archimedes/Glass_Ring_Puzzle/Glass_Ring_Puzzle_Act.fbx"
   }
  ]

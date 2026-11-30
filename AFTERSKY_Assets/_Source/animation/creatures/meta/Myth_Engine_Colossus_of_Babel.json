@@ -1,0 +1,257 @@
+{
+ "name": "Myth_Engine_Colossus_of_Babel",
+ "folder": "Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel",
+ "category": "Monsters/World_Bosses",
+ "cls": "biped",
+ "role": "world_boss",
+ "size": [
+  32.2,
+  39.12,
+  71.0
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel.png",
+ "summary": "Tiered tower automaton: Myth Rifle (R) and crane hook (L).",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 9.2,
+   "frames": 276,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 5.0,
+   "frames": 150,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 2.502,
+     "frame": 75,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.967,
+   "frames": 89,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.126
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.185,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.475,
+     "frame": 44,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.13s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.633,
+   "frames": 139,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.391
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.696,
+     "frame": 21,
+     "name": "VFX_AimLaser"
+    },
+    {
+     "t": 1.529,
+     "frame": 46,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.529,
+     "frame": 46,
+     "name": "Release"
+    }
+   ],
+   "notes": "Raises the rifle arm and aims (1.39s telegraph, aim laser), then fires once with heavy recoil. Spawn projectiles on Release markers.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 7.767,
+   "frames": 233,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.987
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.994,
+     "frame": 30,
+     "name": "VFX_AimLaser"
+    },
+    {
+     "t": 2.125,
+     "frame": 64,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.125,
+     "frame": 64,
+     "name": "Release1"
+    },
+    {
+     "t": 3.39,
+     "frame": 102,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.39,
+     "frame": 102,
+     "name": "Release2"
+    },
+    {
+     "t": 4.655,
+     "frame": 140,
+     "name": "CameraShake"
+    },
+    {
+     "t": 4.655,
+     "frame": 140,
+     "name": "Release3"
+    }
+   ],
+   "notes": "Rifle Barrage: Plants its feet and fires the Myth Rifle three times. Raises the rifle arm and aims (1.99s telegraph, aim laser), then fires 3 times, recoiling each shot. Spawn projectiles on Release markers.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 7.7,
+   "frames": 231,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.415,
+     "frame": 72,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.415,
+     "frame": 72,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 7.705,
+     "frame": 231,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 1.133,
+   "frames": 34,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 5.533,
+   "frames": 166,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.07,
+     "frame": 62,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 3.45,
+     "frame": 104,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.45,
+     "frame": 104,
+     "name": "DeathGround"
+    },
+    {
+     "t": 5.52,
+     "frame": 166,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/World_Bosses/Myth_Engine_Colossus_of_Babel/Myth_Engine_Colossus_of_Babel_Death.fbx"
+  }
+ ]
+}
