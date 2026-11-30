@@ -459,8 +459,8 @@ def canopy_highway_deck_broken():
 
 
 def highway_support_branch():
-    pts = [(-21, 0, 7.0), (-17, 0.5, 1.0), (-11, -0.4, -3.8), (0, 0.3, -4.6), (11, -0.5, -3.9), (17, 0.2, 0.5),
-           (21, -0.3, 7.5)]
+    pts = [(-18.5, 0, 7.0), (-15.5, 0.5, 1.0), (-10.5, -0.4, -3.8), (0, 0.3, -4.6), (10.5, -0.5, -3.9), (15.5, 0.2, 0.5),
+           (18.5, -0.3, 7.5)]
     parts = branch(pts, [2.2, 3.4, 4.3, 4.6, 4.3, 3.3, 2.0], color="rw_bark_branch_x", seed=4, segs=24, noise=0.3)
     main = parts[0]
     for v in main.data.vertices:  # worn bearing surface where the deck girders sit
@@ -468,11 +468,11 @@ def highway_support_branch():
             v.co.z = -0.05 + (v.co.z + 0.05) * 0.15
     main.data.update()
     rnd = random.Random(2)
-    for i, (x, side) in enumerate(((-20.5, -1), (20.5, 1))):
+    for i, (x, side) in enumerate(((-18.0, -1), (18.0, 1))):
         p0 = (x, 0, 6.5)
-        parts.append(tube([p0, (x + side * 1.5, 2.5, 11), (x + side * 3.5, 5.5, 14.5)], [1.4, 1.0, 0.5], color="rw_bark",
+        parts.append(tube([p0, (x - side * 0.5, 2.5, 11), (x - side * 1.5, 5.5, 14.5)], [1.4, 1.0, 0.5], color="rw_bark",
                           segs=10, smooth=3))
-        parts += foliage_clump((x + side * 3.5, 5.5, 14.8), 3.0, seed=i, cards=30)
+        parts += foliage_clump((x - side * 1.5, 5.5, 14.8), 3.0, seed=i, cards=30)
         parts.append(tube([p0, (x - side * 0.5, -3, 10.5), (x - side * 1.0, -6.5, 12.5)], [1.0, 0.7, 0.35], color="rw_bark",
                           segs=10, smooth=3))
         parts += foliage_clump((x - side * 1.0, -6.5, 12.8), 2.4, seed=i + 5, cards=24)
@@ -482,7 +482,7 @@ def highway_support_branch():
         x = rnd.uniform(-14, 14)
         parts += fungus_shelf((x, -4.3, -5.5), -90, R=1.5, layers=2, seed=i)
     export(parts, "Rootwild_Highway_Support_Branch", CAT, origin=(0, 0, 0),
-           notes="Giant branch running along X that cradles a highway deck (~42 long). Pivot = centre of the flattened "
+           notes="Giant branch running along X that cradles a highway deck (~40 long). Pivot = centre of the flattened "
                  "bearing surface: put Rootwild_Canopy_Highway_Deck's pivot on it. Upturned ends rise beside the deck edges.",
            roblox="Anchored. Bury the ends in giant trunks.")
 
