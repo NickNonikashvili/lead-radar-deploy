@@ -74,7 +74,7 @@
      "name": "HitEnd"
     }
    ],
-   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right (0.86s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.86s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
    "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Attack1.fbx"
   },
   {

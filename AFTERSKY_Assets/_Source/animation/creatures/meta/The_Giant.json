@@ -1,0 +1,267 @@
+{
+ "name": "The_Giant",
+ "folder": "Missions/Fable/Jack_and_the_Beanstalk/The_Giant",
+ "category": "Missions/Fable/Jack_and_the_Beanstalk",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  19.2,
+  22.64,
+  41.32
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant.png",
+ "summary": "Jack final boss: the cloud-castle giant who hunts by smell.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 7.733,
+   "frames": 232,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 4.2,
+   "frames": 126,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 2.104,
+     "frame": 63,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.533,
+   "frames": 106,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.397
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.477,
+     "frame": 44,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.576,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.576,
+     "frame": 47,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.692,
+     "frame": 51,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.40s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.667,
+   "frames": 110,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.682
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.879,
+     "frame": 56,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.915,
+     "frame": 57,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.915,
+     "frame": 57,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.147,
+     "frame": 64,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lifts the right leg high and hangs there (1.68s telegraph), then stamps. Ground shockwave ring.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.7,
+   "frames": 141,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.334
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.513,
+     "frame": 75,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.567,
+     "frame": 77,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.567,
+     "frame": 77,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.857,
+     "frame": 86,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Telegraph-Pole Smash: Both hands on the club, raised to the clouds, then a shockwave smash. Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (2.33s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 11.7,
+   "frames": 351,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.064,
+     "frame": 32,
+     "name": "SFX_Sniff"
+    },
+    {
+     "t": 2.417,
+     "frame": 73,
+     "name": "SFX_Sniff"
+    },
+    {
+     "t": 3.771,
+     "frame": 113,
+     "name": "SFX_Sniff"
+    },
+    {
+     "t": 7.253,
+     "frame": 218,
+     "name": "CameraShake"
+    },
+    {
+     "t": 7.253,
+     "frame": 218,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 11.701,
+     "frame": 351,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: raises the head and sniffs the air three times (hunting by smell), then roars with arms wide.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.967,
+   "frames": 29,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.867,
+   "frames": 116,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.224,
+     "frame": 67,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.224,
+     "frame": 67,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.868,
+     "frame": 116,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/The_Giant/The_Giant_Death.fbx"
+  }
+ ]
+}
