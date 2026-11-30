@@ -905,3 +905,671 @@ def forge_workbench():
     p.append(ash_drift((0, 0, 0.82), (5.0, 1.8, 0.2), seed=141, color="rust_dark"))
     ex(p, "Forge_Workbench", "Ozzie's welding bench 8 x 3 studs (top at z=3.2): vise with a half-forged rebar blade, "
        "welding mask, torch, grinder, pegboard of tools.")
+
+
+# =====================================================================================================
+# HALL OF CLASSES  (old stone civic building, banners of the eight open classes)
+# =====================================================================================================
+def emblem(kind):
+    """Iron cut-out class emblem in the XZ plane (faces -Y), ~1.6 studs tall, centred at origin."""
+    out = []
+
+    def sl(pts, t=0.08, col="enva_brass_old"):
+        o = slab(pts, thickness=t, color=col, name="emb")
+        K.move(o, rot=(90, 0, 0))
+        return o
+    if kind == "shield":
+        out.append(sl([(-0.6, 0.7), (0.6, 0.7), (0.6, 0.1), (0.0, -0.8), (-0.6, 0.1)]))
+    elif kind == "dagger":
+        out += [sl([(-0.12, -0.1), (0.12, -0.1), (0.0, 0.85)]), sl([(-0.4, -0.18), (0.4, -0.18), (0.4, -0.05), (-0.4, -0.05)]),
+                sl([(-0.07, -0.7), (0.07, -0.7), (0.07, -0.18), (-0.07, -0.18)])]
+    elif kind == "katana":
+        pts = [(-0.08 + 0.25 * math.sin(t * 0.9), -0.8 + 1.7 * t) for t in [i / 8 for i in range(9)]]
+        out.append(sl(pts + [(x + 0.13, z) for (x, z) in reversed(pts)]))
+        out.append(sl([(-0.3, -0.45), (0.35, -0.45), (0.35, -0.35), (-0.3, -0.35)]))
+    elif kind == "axe":
+        out += [sl([(-0.06, -0.85), (0.06, -0.85), (0.06, 0.8), (-0.06, 0.8)]),
+                sl([(0.05, 0.75), (0.65, 0.95), (0.75, 0.4), (0.62, 0.0), (0.05, 0.25)])]
+    elif kind == "bow":
+        pts = [(0.45 * math.cos(math.radians(a)) - 0.2, 0.8 * math.sin(math.radians(a))) for a in range(-90, 91, 15)]
+        out.append(sl(pts + [(x - 0.12, z) for (x, z) in reversed(pts)]))
+        out.append(sl([(-0.22, -0.8), (-0.18, -0.8), (-0.18, 0.8), (-0.22, 0.8)], t=0.04))
+    elif kind == "gun":
+        out.append(sl([(-0.7, 0.15), (0.55, 0.15), (0.55, 0.35), (-0.7, 0.35)]))
+        out.append(sl([(-0.75, 0.1), (-0.2, 0.1), (-0.25, -0.15), (-0.45, -0.7), (-0.75, -0.6), (-0.6, -0.2)]))
+        out.append(sl([(-0.25, 0.42), (0.0, 0.42), (0.0, 0.05), (-0.25, 0.05)]))
+    elif kind == "fist":
+        out.append(sl([(-0.5, -0.5), (0.5, -0.5), (0.55, 0.3), (0.35, 0.6), (-0.45, 0.6), (-0.6, 0.1)]))
+        for i in range(3):
+            out.append(sl([(-0.4 + i * 0.3, 0.3), (-0.38 + i * 0.3, 0.32), (-0.38 + i * 0.3, 0.6), (-0.4 + i * 0.3, 0.6)], t=0.1, col="soot"))
+    elif kind == "star":
+        out.append(sl(star_outline(0.8, 0.33)))
+    return out
+
+
+def hall_of_classes():
+    rnd = random.Random(150)
+    p = []
+    W, Dp = 32.0, 22.0
+    yf = -Dp / 2 + 2.0
+    # podium + steps
+    p.append(bx((W, Dp, 1.6), loc=(0, 1.0, 0.8), color="enva_cladding", b=0.05))
+    for i in range(4):
+        p.append(bx((14.0 - i * 0.6, 1.0, 0.4), loc=(0, yf - 5.2 + i * 0.9 + 0.5, 0.2 + i * 0.4), color="enva_concrete", b=0.03))
+    p.append(bx((W, 3.2, 1.6), loc=(0, yf - 2.6, 0.8), color="enva_cladding", b=0.05))
+    # walls
+    H = 17.5
+    p.append(bx((W, 1.2, H), loc=(0, yf, 1.6 + H / 2), color="enva_cladding", b=0.04))
+    p.append(tiles(W, H - 0.2, 2.0, 1.0, "enva_cladding", loc=(0, yf - 0.6, 1.6 + H / 2), stagger=True, depth=0.1, gap=0.07,
+                   missing=0.03, seed=151, chip=0.04))
+    for sx in (-1, 1):
+        p.append(bx((1.2, Dp - 2.0, H), loc=(sx * (W / 2 - 0.6), 2.0, 1.6 + H / 2), color="enva_cladding", b=0.04))
+        for y in (-2.0, 4.0, 9.0):
+            p += window_frame(3.0, 7.0, "enva_frame", depth=1.3, bar=0.3, loc=(sx * (W / 2 - 0.6), y, 9.0), rot=(0, 0, 90), mullions=1, transoms=2)
+            p.append(bx((0.15, 2.4, 6.4), loc=(sx * (W / 2 - 0.65), y, 9.0), color="enva_glass_grime", b=0))
+    p.append(bx((W, 1.2, H), loc=(0, Dp / 2 + 0.4, 1.6 + H / 2), color="enva_cladding", b=0.04))
+    p.append(bx((W + 0.6, Dp + 0.4, 0.8), loc=(0, 1.2, 1.6 + H + 0.4), color="enva_concrete_old", b=0.06))   # roof slab
+    # front openings: big door + 4 tall windows (2 boarded)
+    p.append(bx((6.4, 0.3, 10.0), loc=(0, yf - 0.62, 6.6), color="soot", b=0))
+    p += window_frame(7.2, 10.6, "enva_cladding", depth=1.6, bar=0.6, loc=(0, yf - 0.4, 6.9))
+    for k in (-1, 1):
+        leaf = [bx((3.0, 0.3, 9.6), loc=(-k * 1.5, 0, 0), color="enva_plank_dark", b=0.04)]
+        for zz in (-3.5, 0.0, 3.5):
+            leaf.append(bx((2.8, 0.2, 0.25), loc=(-k * 1.5, -0.2, zz), color="iron", b=0.02))
+        leaf.append(nob(torus(0.25, 0.05, loc=(-k * 2.6, -0.25, 0.0), rot=(90, 0, 0), color="iron", seg=10, seg2=3)))
+        xf(leaf, rot=(0, 0, k * (70 if k > 0 else 8)), loc=(k * 3.1, yf - 0.9, 6.4))
+        p += leaf
+    for i, x in enumerate((-12.0, -6.5, 6.5, 12.0)):
+        p += window_frame(3.2, 8.0, "enva_frame", depth=1.4, bar=0.3, loc=(x, yf - 0.1, 8.0), mullions=1, transoms=2)
+        if i in (0, 3):
+            p += plank_wall(3.0, 7.6, "enva_plank", loc=(x, yf - 0.85, 8.0), pw=0.75, thick=0.12, seed=152 + i, ragged=0.5, horizontal=True)
+        else:
+            p.append(bx((2.7, 0.15, 7.4), loc=(x, yf - 0.6, 8.0), color="enva_glass_grime", b=0))
+            p += xf(shards(-1.3, 1.3, -3.6, 3.6, 0.0, n=3, seed=153 + i), loc=(x, yf - 0.75, 8.0))
+    # portico: 4 fluted columns, entablature, pediment with a star medallion
+    yc = yf - 3.0
+    for x in (-9.5, -3.4, 3.4, 9.5):
+        p.append(cy(1.25, 0.6, loc=(x, yc, 1.9), color="enva_cladding", segs=8))
+        p.append(nob(lathe([(1.0, 2.2), (1.05, 2.4), (0.95, 2.6)], loc=(x, yc, 0), color="enva_cladding", segs=16)))
+        p.append(fluted(0.9, 0.78, 2.5, 14.6, "enva_cladding", flutes=12, depth=0.08, loc=(x, yc, 0)))
+        p.append(nob(lathe([(0.8, 14.5), (1.0, 14.8), (1.2, 15.1), (1.2, 15.4), (0.0, 15.4)], loc=(x, yc, 0), color="enva_cladding", segs=16)))
+        p.append(bx((2.6, 2.6, 0.4), loc=(x, yc, 15.6), color="enva_cladding", b=0.04))
+    p.append(bx((22.4, 3.6, 2.2), loc=(0, yc + 0.6, 16.9), color="enva_cladding", b=0.06))
+    p.append(bx((23.0, 4.0, 0.4), loc=(0, yc + 0.6, 18.2), color="enva_concrete_old", b=0.04))
+    ped = slab([(-11.5, 0.0), (11.5, 0.0), (0.0, 4.4)], thickness=3.0, color="enva_cladding", name="pediment")
+    K.move(ped, rot=(90, 0, 0), loc=(0, yc + 0.9, 18.4))
+    p.append(ped)
+    p.append(nob(cyl(1.4, 0.3, loc=(0, yc - 0.7, 19.8), rot=(90, 0, 0), color="enva_concrete_old", segs=20)))
+    st = slab(star_outline(1.1, 0.45), thickness=0.2, color="enva_brass_old", name="medstar")
+    K.move(st, rot=(90, 0, 0), loc=(0, yc - 0.9, 19.8))
+    p.append(st)
+    # class banners hung from the entablature: 8 open classes + 2 bare hooks for the hidden ones
+    kinds = ["shield", "dagger", "katana", "axe", "bow", "gun", "fist", "star"]
+    xs = [-12.6, -11.0, -6.9, -5.1, 5.1, 6.9, 11.0, 12.6]
+    cols = ["enva_cloth_red", "cloth_black", "cloth_blue", "enva_cloth_red", "cloth_green", "cloth_brown", "enva_canvas", "cloth_purple"]
+    for i, (k, x) in enumerate(zip(kinds, xs)):
+        bnr = sheet(1.5, 6.2, nx=3, ny=8, thickness=0.04, color=cols[i],
+                    shape=lambda u, v, ph=i: (0.08 * math.sin(v * 5 + ph), 0.15 * v * math.sin(ph + u * 3), 0))
+        xx = x if abs(x) > 8 else x
+        yb = yc - 1.3 if abs(x) < 8 else yf - 0.95
+        K.move(bnr, loc=(xx, yb, 15.4 if abs(x) < 8 else 14.0))
+        p.append(bnr)
+        p.append(cy(0.05, 1.8, loc=(xx, yb, 15.45 if abs(x) < 8 else 14.05), rot=(0, 90, 0), color="iron", segs=5, bev=False))
+        em = emblem(k)
+        xf(em, loc=(xx, yb - 0.12, (15.4 if abs(x) < 8 else 14.0) - 2.4))
+        p += em
+    for x in (-1.6, 1.6):                                                   # two bare hooks: Reaper, Chronicler
+        p.append(cy(0.05, 1.8, loc=(x, yc - 1.3, 15.45), rot=(0, 90, 0), color="iron", segs=5, bev=False))
+        p.append(nob(torus(0.15, 0.03, loc=(x, yc - 1.3, 15.2), rot=(90, 0, 0), color="iron", seg=8, seg2=3, arc=270)))
+    # roof patch: corrugated lean-to over a collapsed corner, moss, braziers by the door
+    for i in range(4):
+        s2 = corrugated(2.8, 9.0, rnd.choice(SCRAP_CORR), pitch=0.75, depth=0.12, thick=0.04)
+        K.move(s2, rot=(-90, 0, 0))
+        K.move(s2, rot=(6, 0, 0), loc=(6.0 + i * 2.7, 6.0, 20.0))
+        p.append(s2)
+    p.append(bx((10.0, 0.4, 1.4), loc=(10.0, 1.6, 20.0), color="enva_plank_dark", b=0.03))
+    for i in range(6):
+        p.append(moss((rnd.uniform(-14, 14), rnd.uniform(-8, 10), 19.6), (rnd.uniform(2, 4), rnd.uniform(2, 3), 0.3), seed=150 + i))
+    for x in (-4.6, 4.6):
+        p.append(nob(tube([(x - 0.6, yf - 4.6, 1.6), (x, yf - 4.6, 4.0), (x + 0.6, yf - 4.6, 1.6)], radius=0.08, color="iron", segs=5)))
+        p.append(nob(tube([(x, yf - 5.2, 1.6), (x, yf - 4.6, 4.0), (x, yf - 4.0, 1.6)], radius=0.08, color="iron", segs=5)))
+        p.append(nob(lathe([(0.0, 3.8), (0.7, 4.0), (0.9, 4.6), (0.75, 4.6), (0.0, 4.2)], loc=(x, yf - 4.6, 0), color="iron", segs=12)))
+        for j in range(4):
+            p.append(nob(cone(0.28, 0.9 + (j % 2) * 0.4, loc=(x + (j - 1.5) * 0.25, yf - 4.6, 4.9), color="glow_fire", segs=6)))
+    ex(p, "Hall_of_Classes", "Hall of Classes: old stone civic hall 32 x 27 x 23 studs with a four-column portico, "
+       "banners of the eight open classes (Knight shield, Assassin dagger, Swordmaster katana, Berserker axe, "
+       "Ranger bow, Gunslinger pistol, Monk fist, Starcaller star) and two bare hooks for the hidden classes.",
+       roblox="Anchored. Door opening 6.4 x 10 at the front (-Y). _Glow = braziers by the steps.")
+
+
+# =====================================================================================================
+# LAMPLIGHTERS' HALL (old fire station with a hose tower) + THE LEDGER
+# =====================================================================================================
+def wall_lantern(loc, rot=0):
+    x, y, z = loc
+    o = [bx((0.25, 0.9, 0.25), loc=(0, 0.45, 0.8), color="iron", b=0.02),
+         nob(lathe([(0, -0.5), (0.32, -0.45), (0.38, 0.25), (0.25, 0.4), (0, 0.42)], color="glow_lantern", segs=8)),
+         nob(cone(0.48, 0.38, loc=(0, 0, 0.6), color="iron", segs=8))]
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        o.append(bx((0.05, 0.05, 0.9), loc=(math.cos(a) * 0.38, math.sin(a) * 0.38, -0.05), color="iron", b=0))
+    return xf(o, rot=(0, 0, rot), loc=(x, y, z))
+
+
+def lamplighters_hall():
+    rnd = random.Random(160)
+    p = []
+    W, Dp, H = 26.0, 20.0, 15.0
+    yf = -Dp / 2
+    p.append(bx((W + 1, Dp + 1, 0.5), loc=(0, 0, 0.25), color="enva_concrete_old", b=0.04))
+    # front wall around two bay doors (each 8 wide x 10 tall, arched heads)
+    bays = (-6.2, 6.2)
+    bw, bh = 8.0, 9.6
+    piers = [(-W / 2, -6.2 - bw / 2), (-6.2 + bw / 2, 6.2 - bw / 2), (6.2 + bw / 2, W / 2)]
+    for (a, b) in piers:
+        p.append(bx((b - a, 1.0, H), loc=((a + b) / 2, yf, 0.5 + H / 2), color="enva_brick", b=0.04))
+        p.append(tiles(b - a, H - 0.4, 1.6, 0.6, "enva_brick", loc=((a + b) / 2, yf - 0.5, 0.5 + H / 2), stagger=True, depth=0.06, gap=0.07, seed=int(a + 50)))
+    for bxc in bays:
+        p.append(bx((bw, 1.0, H - bh - 2.0), loc=(bxc, yf, 0.5 + bh + 2.0 + (H - bh - 2.0) / 2), color="enva_brick", b=0.04))
+        arch = sweep([(-0.5, -0.45), (0.5, -0.45), (0.5, 0.45), (-0.5, 0.45)], arc_pts((bxc, 0.5 + bh), bw / 2 + 0.4, 0, 180, 12, plane="XZ", z=yf - 0.55),
+                     "enva_cladding", side=(0, 1, 0), name="arch")
+        p.append(nob(arch))
+        fill = slab([(bxc - bw / 2 - 0.1, 0.5 + bh)] + [(bxc + (bw / 2 + 0.1) * math.cos(math.radians(a)), 0.5 + bh + (bw / 2 + 0.1) * math.sin(math.radians(a))) for a in range(0, 181, 15)],
+                    thickness=1.0, color="enva_brick", name="archfill")
+        K.move(fill, rot=(90, 0, 0), loc=(0, yf, 0))
+        p.append(fill)
+        p.append(bx((bw + 0.2, 0.3, 0.5), loc=(bxc, yf - 0.1, 0.5 + bh), color="enva_cladding", b=0.03))
+    # left bay: shut folding doors; right bay: open
+    for i in range(4):
+        x = bays[0] - bw / 2 + 1.0 + i * 2.0
+        p.append(bx((1.9, 0.25, bh - 0.2), loc=(x, yf + 0.1, 0.5 + bh / 2), color="enva_cab_red", b=0.04))
+        p.append(bx((1.3, 0.1, 2.4), loc=(x, yf - 0.06, 0.5 + bh - 2.0), color="enva_glass_grime", b=0))
+        p.append(bx((1.5, 0.08, 0.15), loc=(x, yf - 0.06, 0.5 + bh * 0.45), color="enva_brass_old", b=0))
+    for k in (-1, 1):
+        lf = [bx((1.9, 0.25, bh - 0.2), loc=(0, 0, 0), color="enva_cab_red", b=0.04),
+              bx((1.3, 0.1, 2.4), loc=(0, -0.15, bh / 2 - 2.0), color="enva_glass_grime", b=0)]
+        xf(lf, rot=(0, 0, k * 80), loc=(bays[1] + k * (bw / 2 - 0.4), yf - 0.9, 0.5 + bh / 2))
+        p += lf
+    # side + back walls, upper windows, cornice
+    for sx in (-1, 1):
+        p.append(bx((1.0, Dp, H), loc=(sx * (W / 2 - 0.5), 0, 0.5 + H / 2), color="enva_brick", b=0.04))
+    p.append(bx((W, 1.0, H), loc=(0, Dp / 2 - 0.5, 0.5 + H / 2), color="enva_brick", b=0.04))
+    p.append(bx((W - 2, Dp - 2, 0.4), loc=(0, 0, 0.7), color="enva_concrete", b=0.03))          # interior floor
+    p.append(bx((W + 0.8, Dp + 0.8, 0.9), loc=(0, 0, 0.5 + H + 0.45), color="enva_cladding", b=0.05))
+    p.append(bx((W + 0.4, 0.5, 1.2), loc=(0, yf - 0.4, 0.5 + H + 1.4), color="enva_cladding", b=0.04))
+    p.append(bx((W - 0.4, 0.8, 0.5), loc=(0, yf - 0.4, 0.5 + bh + 1.2), color="enva_cladding", b=0.04))
+    for x in (-10.5, -2.0, 2.0, 10.5):
+        p += window_frame(2.4, 2.4, "enva_cladding", depth=1.2, bar=0.25, loc=(x, yf - 0.1, 13.0), mullions=1, transoms=1)
+        p.append(bx((2.0, 0.1, 2.0), loc=(x, yf - 0.55, 13.0), color="glow_lantern" if x == -2.0 else "enva_glass_grime", b=0))
+    # sign board + lantern emblem, wall lanterns, bell
+    p.append(bx((6.0, 0.3, 1.6), loc=(0, yf - 0.65, 0.5 + bh + 2.6), color="enva_plank_dark", b=0.04))
+    lm = slab([(-0.4, -0.6), (0.4, -0.6), (0.55, 0.3), (0.3, 0.6), (-0.3, 0.6), (-0.55, 0.3)], thickness=0.1, color="enva_brass_old", name="lampsign")
+    K.move(lm, rot=(90, 0, 0), loc=(0, yf - 0.85, 0.5 + bh + 2.6))
+    p.append(lm)
+    for x in (-W / 2 + 1.0, 0.0, W / 2 - 1.0):
+        p += wall_lantern((x, yf - 1.3, 8.2), rot=180)
+    p.append(nob(lathe([(0, 0), (0.25, 0.05), (0.6, 0.6), (0.75, 1.3), (0.8, 1.45), (0, 1.45)], loc=(-W / 2 + 2.0, yf - 1.4, 10.4), rot=(180, 0, 0), color="enva_brass_old", segs=14)))
+    p.append(bx((0.3, 1.6, 0.3), loc=(-W / 2 + 2.0, yf - 0.8, 10.55), color="iron", b=0.02))
+    # hose tower at the back +X corner with a lantern room
+    tx, ty = W / 2 - 3.5, Dp / 2 - 3.5
+    p.append(bx((7.0, 7.0, 28.0), loc=(tx, ty, 0.5 + 14.0), color="enva_brick", b=0.05))
+    for z in (16.0, 22.0):
+        p.append(bx((7.4, 7.4, 0.5), loc=(tx, ty, z), color="enva_cladding", b=0.04))
+        p += window_frame(1.6, 2.6, "enva_cladding", depth=0.6, bar=0.2, loc=(tx, ty - 3.55, z + 2.5))
+        p.append(bx((1.3, 0.1, 2.2), loc=(tx, ty - 3.8, z + 2.5), color="enva_glass_grime", b=0))
+    p.append(bx((7.6, 7.6, 0.6), loc=(tx, ty, 28.8), color="enva_cladding", b=0.05))
+    for (dx, dy) in ((-3.3, -3.3), (3.3, -3.3), (-3.3, 3.3), (3.3, 3.3)):
+        p.append(bx((0.8, 0.8, 4.0), loc=(tx + dx, ty + dy, 31.1), color="enva_brick", b=0.04))
+    p.append(nob(lathe([(0, 29.1), (1.4, 29.2), (1.5, 29.6), (1.2, 32.0), (0, 32.1)], loc=(tx, ty, 0), color="glow_lantern", segs=8)))
+    p.append(nob(lathe([(1.6, 29.1), (1.6, 29.5), (0, 29.5)], loc=(tx, ty, 0), color="iron", segs=8)))
+    pyr = cone(5.4, 3.6, loc=(tx, ty, 34.9), color="enva_galv_rusty", segs=4, rot=(0, 0, 45))
+    p.append(pyr)
+    p.append(cy(0.08, 2.0, loc=(tx, ty, 37.6), color="iron", segs=5, bev=False))
+    st = slab(star_outline(0.55, 0.22), thickness=0.1, color="enva_brass_old", name="towerstar")
+    K.move(st, rot=(90, 0, 0), loc=(tx, ty, 38.8))
+    p.append(st)
+    # fire-escape ladder on the -X side
+    for sx2 in (-0.55, 0.55):
+        p.append(bx((0.12, 0.15, 14.0), loc=(-W / 2 - 0.35, -2.0 + sx2, 8.0), color="iron", b=0.01))
+    for i in range(13):
+        p.append(cy(0.05, 1.1, loc=(-W / 2 - 0.35, -2.0, 1.8 + i * 1.0), rot=(90, 0, 0), color="iron", segs=5, bev=False))
+    p.append(ash_drift((-6.0, 2.0, 16.4), (8.0, 6.0, 0.4), seed=161))
+    ex(p, "Lamplighters_Hall", "Lamplighters' hall: old brick fire station 27 x 22 studs, two arched bays (one open for "
+       "the Ledger), three lit wall lanterns, brass bell, hose tower to z=39 with a burning lantern room.",
+       roblox="Anchored. _Glow = lanterns + tower lantern room (Neon + PointLights). Open bay 8 x 9.6 studs at +X front.")
+
+
+def ledger_lectern():
+    p = []
+    p.append(bx((2.6, 2.2, 0.5), loc=(0, 0, 0.25), color="enva_plank_dark", b=0.05))
+    p.append(bx((2.0, 1.6, 0.4), loc=(0, 0, 0.7), color="enva_plank_dark", b=0.05))
+    p.append(nob(lathe([(0.55, 0.9), (0.42, 1.3), (0.42, 3.3), (0.5, 3.5), (0.42, 3.6)], color="enva_plank_dark", segs=10)))
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        p.append(bx((0.2, 1.2, 0.5), loc=(math.cos(a) * 0.7, math.sin(a) * 0.7, 1.1), rot=(0, 0, 45 + 90 * k), color="enva_plank_dark", b=0.03))
+    desk = [box((3.2, 2.4, 0.3), color="enva_plank_dark", bevel=0.08, segments=2),
+            bx((3.2, 0.2, 0.3), loc=(0, -1.25, 0.2), color="enva_plank_dark", b=0.03)]
+    # the Ledger: thick open book, curved page blocks, leather boards, ribbon
+    bk = [box((1.45, 2.1, 0.08), loc=(-0.74, 0, 0.2), color="leather_dark", bevel=0.03, segments=1),
+          box((1.45, 2.1, 0.08), loc=(0.74, 0, 0.2), color="leather_dark", bevel=0.03, segments=1),
+          box((1.35, 1.95, 0.42), loc=(-0.7, 0, 0.45), rot=(0, -4, 0), color="paper", bevel=0.06, segments=2),
+          box((1.35, 1.95, 0.3), loc=(0.7, 0, 0.4), rot=(0, 4, 0), color="paper", bevel=0.06, segments=2),
+          nob(cyl(0.15, 2.1, loc=(0, 0, 0.3), rot=(90, 0, 0), color="leather_dark", segs=8))]
+    for i in range(3):
+        pg = sheet(1.3, 1.9, nx=6, ny=2, thickness=0.01, color="paper", shape=lambda u, v, k=i: (0, 0, 0.25 * math.sin(u * 3.1) * (0.6 + 0.2 * k)))
+        K.move(pg, rot=(-90, 0, 0), loc=(0.65, 0.95, 0.62 + i * 0.03))
+        bk.append(pg)
+    bk.append(bx((0.06, 0.02, 1.2), loc=(0.05, -0.9, -0.2), rot=(0, 8, 0), color="enva_cloth_red", b=0))
+    desk += xf(bk, loc=(0, 0.05, 0.1))
+    desk += [nob(lathe([(0, 0), (0.18, 0.02), (0.2, 0.2), (0.1, 0.3), (0.1, 0.35), (0, 0.35)], loc=(1.35, 0.8, 0.15), color="glass_dark", segs=10))]
+    desk.append(nob(tube([(1.35, 0.8, 0.4), (1.25, 0.9, 1.3)], radius=[0.03, 0.01], color="bone", segs=4)))
+    vane = slab([(0, 0), (0.12, 0.25), (0.1, 0.8), (0.0, 0.95), (-0.04, 0.3)], thickness=0.01, color="feather_white", name="vane")
+    K.move(vane, rot=(90, 0, 40), loc=(1.3, 0.85, 0.75))
+    desk.append(vane)
+    p += xf(desk, rot=(-22, 0, 0), loc=(0, 0, 3.95))
+    for sx in (-1, 1):                                          # candle holders with burning candles
+        x = sx * 1.85
+        p.append(nob(cyl(0.05, 1.3, loc=(x, -0.5, 4.1), color="enva_brass_old", segs=6)))
+        p.append(nob(lathe([(0, 4.7), (0.3, 4.75), (0.25, 4.85), (0, 4.85)], loc=(x, -0.5, 0), color="enva_brass_old", segs=10)))
+        p.append(nob(lathe([(0, 4.85), (0.12, 4.85), (0.12, 5.4), (0.08, 5.45), (0, 5.46)], loc=(x, -0.5, 0), color="wax", segs=8)))
+        p.append(nob(lathe([(0, 5.47), (0.06, 5.55), (0.04, 5.72), (0, 5.82)], loc=(x, -0.5, 0), color="glow_fire", segs=6)))
+        p.append(bx((0.15, 0.15, 0.6), loc=(x * 0.86, -0.5, 3.6), rot=(0, sx * 45, 0), color="enva_brass_old", b=0))
+    p += chain((0.9, -0.9, 3.75), (0.5, -0.4, 1.2), sag=0.15, r=0.04, color="iron")
+    for i in range(3):                                          # old ledgers stacked at the base
+        p.append(box((1.6, 2.1, 0.35), loc=(1.9, 0.2, 0.18 + i * 0.36), rot=(0, 0, 8 - i * 9), color="leather_dark", bevel=0.04, segments=1))
+        p.append(bx((1.45, 1.95, 0.3), loc=(1.95, 0.2, 0.18 + i * 0.36), rot=(0, 0, 8 - i * 9), color="paper", b=0.02))
+    ex(p, "Ledger_Lectern", "The Ledger: a thick open book chained to a carved lectern (reading height ~4.3), two "
+       "burning candles, ink pot and quill, older ledgers stacked at the foot. ~4.2 x 3 x 5.9 studs.",
+       roblox="Anchored. ProximityPrompt on the book (write your name). _Glow = candle flames.")
+
+
+# =====================================================================================================
+# COLOSSEUM OF ASH (walls of Jersey barriers + crushed cars, gate of upended containers, bleachers)
+# =====================================================================================================
+JERSEY = [(-1.0, 0.0), (1.0, 0.0), (1.0, 0.25), (0.55, 0.9), (0.3, 2.7), (-0.3, 2.7), (-0.55, 0.9), (-1.0, 0.25)]
+
+
+def jersey(x0, x1):
+    return sweep(JERSEY, [(x0, 0, 0), (x1, 0, 0)], "enva_concrete", name="jersey")
+
+
+def light_car(L, W, H, paint, seed):
+    rnd = random.Random(seed)
+    p = []
+    for i, (z0, f, col) in enumerate([(0.0, 0.35, "enva_frame"), (0.35, 0.3, paint), (0.65, 0.35, paint)]):
+        h = H * f
+        b = box((L * rnd.uniform(0.92, 1.0), W * rnd.uniform(0.9, 1.0), h), loc=(rnd.uniform(-0.3, 0.3), 0, H * z0 + h / 2),
+                rot=(rnd.uniform(-2, 2), rnd.uniform(-2, 2), rnd.uniform(-2, 2)), color=col)
+        subdivide(b, cuts=3)
+        add_noise(b, amount=0.25, scale=0.5, seed=seed + i)
+        p.append(nob(b))
+    p.append(bx((L * 0.5, 0.08, H * 0.12), loc=(rnd.uniform(-1, 1), -W / 2 - 0.02, H * 0.5), color="enva_glass", b=0))
+    t = revolve([(0.7, -0.3), (1.1, -0.35), (1.1, 0.35), (0.7, 0.3)], "rubber", segs=12)
+    K.move(t, rot=(90, 0, 0), scale=(1, 1, 1))
+    K.move(t, scale=(1, 1, 0.6), loc=(L * 0.3, -W / 2 + 0.1, H * 0.3))
+    p.append(t)
+    return p
+
+
+def colosseum_wall(place, length=24.0, seed=0):
+    """place(s, d) -> ((x, y), yaw_deg) maps distance s along the wall and depth d (toward the arena,+Y)."""
+    rnd = random.Random(seed)
+    p = []
+
+    def put(parts, s, d, z=0.0, extra_yaw=0.0):
+        (x, y), yaw = place(s, d)
+        return xf(parts, rot=(0, 0, yaw + extra_yaw), loc=(x, y, z))
+    # two courses of Jersey barriers (offset joints)
+    for row, off in ((0, 0.0), (1, 5.5)):
+        s = -length / 2 - off
+        while s < length / 2:
+            a, b = max(s, -length / 2), min(s + 11.0, length / 2)
+            if b - a > 1.0:
+                seg = jersey(-(b - a) / 2 + 0.05, (b - a) / 2 - 0.05)
+                p += put([seg], (a + b) / 2, 1.5, z=row * 2.7)
+            s += 11.0
+    # two courses of crushed cars
+    paints = ["enva_cab_red", "enva_cab_blue", "enva_cab_cream", "enva_cab_green", "enva_cab_orange", "enva_bus_yellow"]
+    for row in range(2):
+        s = -length / 2 + (0.0 if row == 0 else 3.0)
+        while s < length / 2 - 2:
+            L = min(rnd.uniform(10, 13), length / 2 - s + 1.0)
+            car = light_car(L, 6.0, 3.9, rnd.choice(paints), seed * 10 + row * 5 + int(s))
+            p += put(car, s + L / 2, 2.3, z=5.4 + row * 3.95, extra_yaw=rnd.uniform(-2, 2))
+            s += L + 0.1
+        if row == 1 and s < length / 2 - 0.5:
+            pass
+    # catwalk on top: grating, posts, railing toward the arena, rebar spikes outward
+    top = 5.4 + 2 * 3.95
+    n = int(length / 3)
+    for i in range(n + 1):
+        s = -length / 2 + i * length / n
+        p += put([bx((0.25, 0.25, 3.6), loc=(0, 0, 1.8), color="enva_frame", b=0.02)], s, 4.8, z=top)
+        p += put([cy(0.06, 2.4, loc=(0, -1.0, 1.0), rot=(-60, 0, 0), color="rust_dark", segs=5, bev=False)], s + 0.7, 0.2, z=top)
+    for i in range(n):
+        s0 = -length / 2 + (i + 0.5) * length / n
+        segL = length / n + 0.05
+        p += put([bx((segL, 3.2, 0.15), loc=(0, 0, 0.1), color="enva_galv", b=0.01)], s0, 3.4, z=top)
+        p += put([bx((segL, 0.12, 0.12), loc=(0, 0, 3.4), color="enva_frame", b=0)], s0, 4.8, z=top)
+        p += put([bx((segL, 0.1, 0.1), loc=(0, 0, 1.8), color="enva_frame", b=0)], s0, 4.8, z=top)
+    # ash-grey banners on the outside face, a brazier
+    for s in (-length / 4, length / 4):
+        bn = sheet(2.4, 7.0, nx=3, ny=8, thickness=0.04, color="cloth_grey", shape=lambda u, v: (0, -0.25 * v * v, 0))
+        p += put([bn], s, -0.1, z=top + 0.2)
+        p += put([cy(0.06, 2.8, loc=(0, 0, 0), rot=(0, 90, 0), color="enva_frame", segs=5, bev=False)], s, -0.1, z=top + 0.25)
+        em = emblem("shield" if s < 0 else "katana")
+        p += put(xf(em, loc=(0, -0.45, -2.8)), s, -0.1, z=top + 0.2)
+    return p
+
+
+def straight_place(s, d):
+    return (s, d), 0.0
+
+
+def colosseum_wall_straight():
+    p = colosseum_wall(straight_place, 24.0, seed=170)
+    ex(p, "Colosseum_Wall_Straight", "Colosseum of Ash wall module, 24 studs long x ~7 deep x ~17 tall: two courses of "
+       "Jersey barriers, two of crushed cars, catwalk with railing on the arena side (+Y), rebar spikes and banners outside.",
+       roblox="Anchored arena module. Tile every 24 studs; catwalk deck at z=13.4.")
+
+
+def colosseum_wall_curve():
+    R, ang = 64.0, 22.5
+    length = math.radians(ang) * R
+
+    def curve_place(s, d):
+        th = s / R
+        x = (R - d) * math.sin(th)
+        y = R - (R - d) * math.cos(th)
+        return (x, y), math.degrees(th)
+    p = colosseum_wall(curve_place, length, seed=171)
+    ex(p, "Colosseum_Wall_Curve", f"Curved Colosseum wall module: 22.5 deg of a 64-stud-radius ring (arena centre at +Y), "
+       f"arc length {length:.1f} studs. 16 modules make a full ring.", roblox="Anchored arena module.")
+
+
+def colosseum_gate():
+    p = []
+    for sx in (-1, 1):
+        c = container(20.0, "enva_cont_grey" if sx < 0 else "enva_cont_orange", seed=172 + sx, ash=False, pitch=1.25)
+        xf(c, rot=(90, 0, 0), loc=(0, 0, 10.0))
+        xf(c, loc=(sx * 9.25, 0, 0))
+        p += c
+    for zz in (17.2, 18.6):
+        p.append(bx((10.8, 0.9, 0.25), loc=(0, -2.0, zz), color="enva_frame", b=0.02))
+    p.append(bx((10.8, 0.15, 1.6), loc=(0, -2.0, 17.9), color="enva_frame", b=0.02))
+    for x in (-4.0, -1.3, 1.3, 4.0):
+        p += chain((x, -2.0, 17.1), (x, -2.4, 13.3), sag=0.0, r=0.06, links=6, color="steel_dark")
+    for i in range(7):                                            # portcullis of pipes and rebar, raised
+        x = -4.5 + i * 1.5
+        p.append(cy(0.12, 6.4, loc=(x, -2.4, 10.2), color="rust_dark", segs=6, bev=False))
+        p.append(nob(cone(0.18, 0.7, loc=(x, -2.4, 6.75), rot=(180, 0, 0), color="rust_dark", segs=6)))
+    for z in (7.6, 10.0, 12.6):
+        p.append(cy(0.1, 10.4, loc=(0, -2.4, z), rot=(0, 90, 0), color="rust_dark", segs=6, bev=False))
+    for sx in (-1, 1):                                            # braziers on the towers
+        x = sx * 9.25
+        p.append(nob(lathe([(0.0, 20.0), (0.4, 20.0), (0.5, 20.6), (1.4, 21.2), (1.5, 21.6), (1.3, 21.6), (0, 21.1)], loc=(x, 0, 0), color="rust", segs=14)))
+        for j in range(5):
+            a = math.radians(j * 72)
+            p.append(nob(cone(0.4, 1.4 + (j % 2) * 0.7, loc=(x + math.cos(a) * 0.55, math.sin(a) * 0.55, 22.0), color="glow_fire", segs=6)))
+        p.append(nob(ico(0.6, loc=(x, 0, 21.4), color="glow_ember", subdiv=1, scale=(1.6, 1.6, 0.4))))
+        bn = sheet(3.0, 9.0, nx=3, ny=8, thickness=0.04, color="cloth_grey", shape=lambda u, v: (0, -0.2 * v * v, 0))
+        K.move(bn, loc=(x, -4.25, 18.5))
+        p.append(bn)
+        em = emblem("star")
+        xf(em, scale=(1.4, 1.4, 1.4), loc=(x, -4.55, 15.0))
+        p += em
+    p.append(bx((10.8, 8.0, 0.4), loc=(0, 0, 0.2), color="enva_concrete_old", b=0.04))
+    ex(p, "Colosseum_Gate", "Colosseum of Ash gate: two 20 ft containers stood on end (towers 8.5 x 8 x 20) flanking a "
+       "10.5-stud opening, I-beam lintel, raised pipe portcullis (clear height ~6.4), lit braziers and banners. "
+       "~27 x 9 x 24 studs.", roblox="Anchored. Portcullis can be split out and tweened. _Glow = braziers.")
+
+
+def colosseum_stands():
+    rnd = random.Random(175)
+    p = []
+    W, tiers, rise, run = 24.0, 5, 1.6, 2.6
+    for i in range(tiers):
+        z = 1.0 + i * rise
+        y = i * run
+        for k in range(3):
+            p.append(bx((W, 0.75, 0.2), loc=(0, y - 0.9 + k * 0.82, z + 0.4), color=rnd.choice(["enva_plank", "enva_plank_dark", "driftwood"]), b=0.02))
+        p.append(bx((W, 0.25, rise + 0.4), loc=(0, y - 1.25, z - 0.4), color="enva_galv_rusty", b=0.02))
+    for x in (-11.8, -6.0, 0.0, 6.0, 11.8):
+        for i in range(tiers):
+            z = 1.0 + i * rise
+            p.append(cy(0.12, z + 0.3, loc=(x, i * run + 0.9, (z + 0.3) / 2), color="enva_galv_rusty", segs=6, bev=False))
+        p.append(nob(tube([(x, -1.0, 0.0), (x, tiers * run - 0.5, 1.0 + (tiers - 1) * rise + 0.3)], radius=0.1, color="enva_galv_rusty", segs=5)))
+        p.append(nob(tube([(x, -1.0, 0.0), (x, -1.0, 1.4)], radius=0.12, color="enva_galv_rusty", segs=5)))
+    ztop = 1.0 + (tiers - 1) * rise
+    for x in (-11.8, -6.0, 0.0, 6.0, 11.8):
+        p.append(cy(0.1, 3.4, loc=(x, (tiers - 1) * run + 1.2, ztop + 2.1), color="enva_galv_rusty", segs=6, bev=False))
+    for z in (ztop + 2.0, ztop + 3.6):
+        p.append(cy(0.08, W, loc=(0, (tiers - 1) * run + 1.2, z), rot=(0, 90, 0), color="enva_galv_rusty", segs=6, bev=False))
+    # a row of salvaged bus seats on the top tier
+    for i in range(4):
+        x = -9.0 + i * 6.0
+        p.append(bx((2.4, 1.1, 0.35), loc=(x, (tiers - 1) * run, ztop + 0.75), color="enva_seat_blue", b=0.06))
+        p.append(bx((2.4, 0.3, 1.6), loc=(x, (tiers - 1) * run + 0.55, ztop + 1.6), rot=(-8, 0, 0), color="enva_seat_blue", b=0.06))
+    for i in range(4):
+        p.append(ash_drift((rnd.uniform(-10, 10), rnd.uniform(0, 4) * run, 1.0 + rnd.randrange(tiers) * rise + 0.5), (2.5, 0.8, 0.12), seed=176 + i))
+    ex(p, "Colosseum_Stands", "Colosseum bleacher module: 24 W x 13 D x 10 H studs, five plank tiers (rise 1.6, run 2.6) "
+       "on scaffold tubes, bus seats on the top row, back railing. Front edge (lowest tier) toward -Y.",
+       roblox="Anchored arena module. Tile every 24 studs behind the walls.")
+
+
+def colosseum_brazier():
+    p = []
+    for k in range(3):
+        a = math.radians(90 + 120 * k)
+        p.append(nob(tube([(math.cos(a) * 1.6, math.sin(a) * 1.6, 0.0), (math.cos(a) * 0.6, math.sin(a) * 0.6, 4.2), (math.cos(a) * 0.7, math.sin(a) * 0.7, 4.8)],
+                          radius=0.09, color="rust_dark", segs=5, smooth=2)))
+    p.append(nob(torus(1.0, 0.07, loc=(0, 0, 2.2), color="rust_dark", seg=12, seg2=3)))
+    p.append(nob(lathe([(0.0, 4.5), (0.5, 4.5), (1.0, 4.6), (1.3, 5.0), (1.3, 5.25), (1.0, 5.1), (0.0, 4.9)], color="rust", segs=16)))
+    for i in range(6):
+        p.append(nob(lathe([(0, 0), (0.08, 0.04), (0.06, 0.25), (0, 0.27)], loc=(math.cos(i) * 1.2, math.sin(i) * 1.2, 5.0), color="steel_dark", segs=5)))
+    p.append(nob(ico(0.7, loc=(0, 0, 5.1), color="glow_ember", subdiv=1, scale=(1.5, 1.5, 0.35))))
+    for j in range(6):
+        a = math.radians(j * 60)
+        p.append(nob(cone(0.35, 1.3 + (j % 3) * 0.5, loc=(math.cos(a) * 0.5, math.sin(a) * 0.5, 5.7), color="glow_fire", segs=6)))
+    ex(p, "Colosseum_Brazier", "Rebar tripod brazier with a wheel-rim fire bowl, 3.4 x 3.4 x 7 studs. Lit.",
+       roblox="Anchored. _Glow1 embers, _Glow2 flames + Fire/PointLight.")
+
+
+# =====================================================================================================
+# NOODLE STALL, BOUNTY BOARD, MARKET STALLS
+# =====================================================================================================
+def paper_lantern(loc, r=0.6, h=1.0):
+    x, y, z = loc
+    o = [nob(lathe([(0.0, -h / 2), (r * 0.5, -h / 2), (r, -h / 4), (r, h / 4), (r * 0.5, h / 2), (0.0, h / 2)], loc=(x, y, z),
+                   color="glow_lantern", segs=12)),
+         nob(cyl(r * 0.52, 0.1, loc=(x, y, z + h / 2 + 0.03), color="soot", segs=10)),
+         nob(cyl(r * 0.52, 0.1, loc=(x, y, z - h / 2 - 0.03), color="soot", segs=10))]
+    return o
+
+
+def noodle_stall():
+    p = []
+    # cart body on two wheels
+    p.append(bx((7.0, 3.0, 2.6), loc=(0, 0, 1.9), color="enva_plank", b=0.05))
+    p += plank_wall(7.0, 2.6, "enva_plank_dark", loc=(0, -1.55, 1.9), pw=0.7, thick=0.1, seed=180, horizontal=True)
+    p.append(bx((7.8, 4.4, 0.3), loc=(0, -0.6, 3.35), color="enva_plank_dark", b=0.05))
+    for sx in (-1, 1):
+        w = [revolve([(0.9, -0.2), (1.1, -0.22), (1.1, 0.22), (0.9, 0.2)], "rubber", segs=18), nob(cyl(0.9, 0.12, color="rust", segs=18)),
+             nob(cyl(0.18, 0.3, color="steel_dark", segs=8))]
+        p += xf(w, rot=(0, 90, 0), loc=(sx * 3.75, 0.6, 1.1))
+    for x in (-3.2, 3.2):
+        p.append(bx((0.3, 0.3, 0.6), loc=(x, -1.2, 0.3), color="enva_plank_dark", b=0.03))
+    p.append(cy(0.08, 3.4, loc=(0, 1.9, 1.5), rot=(0, 90, 0), color="steel_dark", segs=6, bev=False))
+    # roof on four posts with noren curtains + paper lanterns
+    for x in (-3.4, 3.4):
+        for y in (-1.3, 1.3):
+            p.append(bx((0.3, 0.3, 5.4), loc=(x, y, 6.2), color="enva_plank_dark", b=0.03))
+    for sy in (-1, 1):
+        rf = bx((8.4, 2.6, 0.15), loc=(0, sy * 1.25, 0), color="enva_galv_rusty", b=0.02)
+        K.move(rf, rot=(sy * -14, 0, 0), loc=(0, 0, 9.25))
+        p.append(rf)
+    p.append(bx((8.6, 0.3, 0.3), loc=(0, 0, 9.55), color="enva_plank_dark", b=0.03))
+    p.append(bx((8.2, 0.2, 0.9), loc=(0, -2.55, 8.45), color="enva_plank_dark", b=0.03))
+    for i in range(5):
+        cu = sheet(1.5, 1.8, nx=2, ny=5, thickness=0.03, color="enva_cloth_red" if i % 2 == 0 else "enva_canvas",
+                   shape=lambda u, v, k=i: (0, -0.05 * v, 0))
+        K.move(cu, loc=(-3.2 + i * 1.6, -2.62, 8.0))
+        p.append(cu)
+    for x in (-3.9, 3.9):
+        p.append(nob(tube([(x, -2.6, 8.0), (x, -2.6, 7.4)], radius=0.02, color="enva_rope", segs=3)))
+        p += paper_lantern((x, -2.6, 6.8))
+    # stove + big stock pot + ladle, bowls, chopsticks, bottles
+    p.append(bx((2.0, 1.8, 0.8), loc=(1.6, 0.4, 3.9), color="iron", b=0.05))
+    p.append(nob(torus(0.55, 0.08, loc=(1.6, 0.4, 4.33), color="glow_ember", seg=14, seg2=4)))
+    p.append(nob(lathe([(0, 4.35), (0.85, 4.38), (0.9, 4.5), (0.9, 5.7), (0.95, 5.75), (0.0, 5.75)], loc=(1.6, 0.4, 0), color="steel", segs=16)))
+    p.append(nob(tube([(1.9, 0.4, 5.5), (2.2, 0.5, 6.3), (2.4, 0.55, 6.5)], radius=0.04, color="steel_dark", segs=4)))
+    for i in range(4):
+        p.append(nob(lathe([(0, 0), (0.25, 0.0), (0.35, 0.22), (0.32, 0.24), (0, 0.06)], loc=(-1.6, 0.2, 3.5 + i * 0.13), color="plastic_white", segs=12)))
+    for i in range(3):
+        p.append(nob(lathe([(0, 0), (0.25, 0.0), (0.35, 0.22), (0.32, 0.24), (0, 0.06)], loc=(-2.6 + i * 1.6, -2.2, 3.5), color="plastic_white", segs=12)))
+    p.append(nob(cyl(0.2, 0.6, loc=(-0.4, -1.8, 3.8), color="bamboo" if "bamboo" in K.color_names() else "wood_light", segs=10)))
+    for i in range(5):
+        p.append(cy(0.02, 0.9, loc=(-0.45 + (i % 3) * 0.05, -1.8 + (i // 3) * 0.06, 4.2), rot=(6 * (i - 2), 0, 0), color="wood_light", segs=4, bev=False))
+    for i, col in enumerate(("glass_dark", "glass_amber", "enva_cab_red")):
+        p.append(nob(lathe([(0, 0), (0.15, 0.02), (0.15, 0.5), (0.06, 0.65), (0, 0.66)], loc=(0.4 + i * 0.4, -1.9, 3.5), color=col, segs=8)))
+    # stools from paint buckets, blank menu board
+    for i, x in enumerate((-2.4, 0.0, 2.4)):
+        p.append(nob(lathe([(0, 0), (0.55, 0.0), (0.65, 1.9), (0.0, 1.9)], loc=(x, -3.6, 0), color=["enva_cont_blue", "rust", "enva_sign_white"][i], segs=12)))
+        p.append(nob(cyl(0.75, 0.2, loc=(x, -3.6, 2.0), color="enva_plank", segs=12)))
+    p.append(bx((2.0, 0.15, 2.6), loc=(-4.0, 0.0, 6.0), rot=(0, 0, 90), color="enva_plank_dark", b=0.03))
+    p.append(bx((0.08, 1.8, 2.3), loc=(-4.1, 0.0, 6.0), color="charcoal", b=0))
+    ex(p, "Noodle_Stall", "Kindle noodle stall: wheeled plank cart with counter (z=3.5), stock pot on a glowing burner, "
+       "bowls and chopsticks, noren curtains, two lit paper lanterns, bucket stools. ~9 x 8 x 10 studs.",
+       roblox="Anchored. _Glow1 burner ring, _Glow2 paper lanterns (PointLight).")
+
+
+def bounty_board():
+    rnd = random.Random(185)
+    p = []
+    for x in (-4.3, 4.3):
+        p.append(bx((0.65, 0.65, 9.2), loc=(x, 0, 4.6), rot=(0, rnd.uniform(-1, 1), 0), color="enva_sleeper", b=0.05))
+    p += plank_wall(8.0, 5.2, "enva_plank", loc=(0, -0.1, 5.2), pw=0.65, thick=0.15, seed=186, horizontal=True)
+    p += window_frame(8.6, 5.8, "enva_plank_dark", depth=0.35, bar=0.3, loc=(0, -0.15, 5.2))
+    for sy in (-1, 1):
+        rf = corrugated(9.6, 1.8, "enva_galv_rusty", pitch=0.75, depth=0.12, thick=0.04)
+        K.move(rf, rot=(-90, 0, 90))
+        K.move(rf, rot=(sy * -24, 0, 0), loc=(0, sy * 0.75, 9.25))
+        p.append(rf)
+    for i in range(16):
+        x = rnd.uniform(-3.4, 3.4)
+        z = rnd.uniform(3.2, 7.3)
+        w, h = rnd.uniform(0.8, 1.3), rnd.uniform(1.0, 1.6)
+        p.append(bx((w, 0.03, h), loc=(x, -0.33 - i * 0.004, z), rot=(0, rnd.uniform(-8, 8), 0), color="paper", b=0))
+        if i % 3 == 0:                                         # wanted poster: ink silhouette of a head and shoulders
+            p.append(nob(cyl(w * 0.2, 0.01, loc=(x, -0.36 - i * 0.004, z + h * 0.12), rot=(90, 0, 0), color="ink", segs=10)))
+            sil = slab([(-w * 0.35, -h * 0.35), (w * 0.35, -h * 0.35), (w * 0.2, -h * 0.05), (-w * 0.2, -h * 0.05)], thickness=0.01, color="ink", name="sil")
+            K.move(sil, rot=(90, 0, 0), loc=(x, -0.36 - i * 0.004, z))
+            p.append(sil)
+        p.append(nob(cyl(0.04, 0.06, loc=(x, -0.37 - i * 0.004, z + h / 2 - 0.1), rot=(90, 0, 0), color="steel_dark", segs=5)))
+    for i in range(3):                                         # curled contract slips
+        cs = sheet(0.7, 0.9, nx=3, ny=3, thickness=0.01, color="paper", shape=lambda u, v: (0, -0.25 * v * v, 0))
+        K.move(cs, loc=(-3.0 + i * 3.0, -0.4, 7.9 - (i % 2) * 5.2))
+        p.append(cs)
+    p.append(blade([(0, -0.08), (0.8, -0.06), (1.0, 0.0), (0, 0.08)], thickness=0.04, color="steel", name="knife"))
+    K.move(p[-1], rot=(90, 0, 90), loc=(1.6, -0.9, 6.1))
+    p.append(cy(0.07, 0.5, loc=(1.6, -1.15, 6.1), rot=(90, 0, 0), color="wood_dark", segs=6, bev=False))
+    p.append(bx((1.4, 0.04, 1.2), loc=(1.6, -0.36, 6.1), rot=(0, 6, 0), color="paper", b=0))
+    # lantern on a bracket
+    p.append(nob(tube([(4.3, -0.3, 8.4), (5.2, -0.3, 8.6), (5.6, -0.3, 8.3)], radius=0.05, color="iron", segs=4)))
+    p.append(nob(lathe([(0, 7.1), (0.3, 7.15), (0.35, 7.8), (0.2, 7.95), (0, 7.95)], loc=(5.6, -0.3, 0), color="glow_lantern", segs=8)))
+    p.append(nob(cone(0.42, 0.35, loc=(5.6, -0.3, 8.1), color="iron", segs=8)))
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        p.append(bx((0.04, 0.04, 0.9), loc=(5.6 + math.cos(a) * 0.36, -0.3 + math.sin(a) * 0.36, 7.55), color="iron", b=0))
+    ex(p, "Bounty_Board", "Bounty and hunting-contract board: plank board on railway sleepers with a tin roof, pinned "
+       "notices and wanted posters (silhouettes, no text), a knife through one, lit lantern. ~10 x 3 x 10 studs.",
+       roblox="Anchored. Put a SurfaceGui on the board face (-Y) for live bounties. _Glow = lantern.")
+
+
+def market_stall_tarp():
+    rnd = random.Random(190)
+    p = []
+    for (x, y, h) in ((-3.6, -2.6, 7.6), (3.6, -2.6, 7.6), (-3.6, 2.6, 6.6), (3.6, 2.6, 6.6)):
+        p.append(cy(0.13, h, loc=(x, y, h / 2), rot=(rnd.uniform(-2, 2), rnd.uniform(-2, 2), 0), color="driftwood", segs=7, bev=False))
+    tp = sheet(8.4, 6.2, nx=10, ny=8, thickness=0.04, color="tarp_blue", shape=lambda u, v: (0, 0, -0.5 * math.sin(u * 3.14) * math.sin(v * 3.14)))
+    K.move(tp, rot=(-90 + 9, 0, 0), loc=(0, -3.0, 7.7))
+    p.append(tp)
+    sd = sheet(5.0, 5.0, nx=6, ny=6, thickness=0.04, color="enva_tarp_green", shape=lambda u, v: (0, 0.2 * math.sin(u * 9), 0))
+    K.move(sd, rot=(0, 0, 90), loc=(-3.65, 0.0, 6.7))
+    p.append(sd)
+    p += wooden_crate((2.4, 2.4, 2.6), loc=(-2.0, -1.4, 0), seed=191)
+    p += wooden_crate((2.4, 2.4, 2.6), loc=(2.0, -1.4, 0), seed=192)
+    p.append(bx((7.0, 2.6, 0.2), loc=(0, -1.4, 2.7), color="enva_plywood", b=0.03))
+    x = -3.1
+    while x < 3.2:
+        r = rnd.random()
+        if r < 0.35:
+            p.append(nob(lathe([(0, 0), (0.18, 0.02), (0.18, 0.6), (0.07, 0.8), (0.07, 1.0), (0, 1.0)], loc=(x, -1.6, 2.8), color=rnd.choice(["glass_green", "glass_amber", "glass"]), segs=8)))
+            x += 0.45
+        elif r < 0.6:
+            p.append(nob(cyl(0.22, 0.5, loc=(x, -1.9, 3.05), color=rnd.choice(["steel", "rust", "enva_sign_red"]), segs=10)))
+            x += 0.5
+        elif r < 0.8:
+            p.append(nob(torus(0.3, 0.09, loc=(x, -1.5, 2.86), color="steel_dark", seg=10, seg2=4)))
+            x += 0.7
+        else:
+            p.append(bx((0.9, 0.6, 0.6), loc=(x + 0.3, -1.2, 3.1), color="enva_cab_black", b=0.05))
+            p.append(nob(cyl(0.1, 0.05, loc=(x + 0.1, -1.52, 3.15), rot=(90, 0, 0), color="steel_light", segs=8)))
+            x += 1.0
+    for i in range(3):                                         # pots and pans hanging from the front bar
+        p.append(nob(lathe([(0, 0), (0.4, 0.0), (0.45, 0.3), (0.42, 0.32), (0.0, 0.05)], loc=(-2.0 + i * 1.8, -2.6, 5.4), rot=(80, 0, 0), color="copper" if i == 1 else "iron", segs=10)))
+        p.append(nob(tube([(-2.0 + i * 1.8, -2.6, 6.4), (-2.0 + i * 1.8, -2.6, 5.85)], radius=0.02, color="enva_rope", segs=3)))
+    p.append(cy(0.08, 7.4, loc=(0, -2.6, 6.45), rot=(0, 90, 0), color="driftwood", segs=6, bev=False))
+    p.append(nob(lathe([(0, 0), (0.6, 0.0), (0.8, 1.1), (0, 1.1)], loc=(2.5, 1.2, 0), color="burlap", segs=10)))
+    for i in range(6):
+        p.append(rock(0.25, loc=(2.5 + rnd.uniform(-0.35, 0.35), 1.2 + rnd.uniform(-0.35, 0.35), 1.2), color="dirt", seed=i, scale=(1, 1, 0.8)))
+    p.append(nob(cyl(0.7, 0.25, loc=(-1.0, 1.5, 1.6), color="enva_plank", segs=10)))
+    p += drum((-1.0, 1.5, 0), "enva_cab_red", h=1.5)
+    ex(p, "Market_Stall_Tarp", "Scavenger market stall: tarp roof on driftwood poles, plank counter on crates with "
+       "bottles, tins, a radio, hanging pans, a sack of tubers. ~8.4 x 6.5 x 8 studs.")
+
+
+def market_stall_hood():
+    rnd = random.Random(195)
+    p = []
+    p += drum((-2.2, 0, 0), "enva_cont_blue", h=2.9)
+    p += drum((2.2, 0, 0), "enva_cont_green", h=2.9)
+    hood = box((6.0, 3.4, 0.25), loc=(0, 0, 3.05), color="enva_cab_red", bevel=0.3, segments=3, taper=(0.9, 1.0))
+    subdivide(hood, cuts=4)
+    bend(hood, "X", "Z", 8)
+    p.append(nob(hood))
+    p.append(nob(cyl(0.3, 0.1, loc=(0, -1.55, 3.05), rot=(90, 0, 0), color="enva_chrome_pit", segs=10)))
+    # umbrella
+    p.append(cy(0.08, 7.0, loc=(0, 1.2, 3.5), color="steel_light", segs=6, bev=False))
+    p.append(nob(lathe([(0.0, 7.6), (4.0, 6.5), (4.0, 6.45), (0.0, 7.5)], loc=(0, 1.2, 0), color="enva_canvas", segs=8)))
+    for k in range(8):
+        a = math.radians(k * 45)
+        p.append(nob(tube([(0, 1.2, 7.55), (math.cos(a) * 4.0, 1.2 + math.sin(a) * 4.0, 6.45)], radius=0.03, color="steel_light", segs=3)))
+    # goods: tools, jars, rope coils, a blank sign on a stick
+    for i in range(5):
+        p += jar((-2.4 + i * 0.6, -0.8, 3.15), h=0.6, r=0.22, color=rnd.choice(["glass_amber", "glass_green", "glass"]))
+    for i in range(3):
+        p.append(cy(0.06, 1.2, loc=(0.8 + i * 0.5, 0.2, 3.25), rot=(0, 90, i * 20), color="wood_dark", segs=6, bev=False))
+        p.append(bx((0.25, 0.25, 0.45), loc=(0.8 + i * 0.5 + 0.6, 0.2 + i * 0.2, 3.25), rot=(0, 0, i * 20), color="iron", b=0.02))
+    for i in range(2):
+        p.append(nob(torus(0.5, 0.12, loc=(2.2, 0.6, 3.3 + i * 0.25), color="enva_rope", seg=14, seg2=5)))
+    p.append(cy(0.06, 4.0, loc=(-3.6, -1.4, 2.0), color="driftwood", segs=6, bev=False))
+    p.append(bx((1.8, 0.1, 1.1), loc=(-3.6, -1.45, 3.9), rot=(0, 5, 0), color="enva_plank", b=0.02))
+    ex(p, "Market_Stall_Hood", "Market stall made from a car bonnet laid across two drums under a canvas umbrella, "
+       "selling jars, tools and rope. ~8 x 8 x 7.6 studs.")
+
+
+BUILDERS = [("The_Lantern", the_lantern), ("Star_Shop", star_shop), ("Ozzie_Forge", ozzie_forge),
+            ("Forge_Anvil", forge_anvil), ("Forge_Quench_Trough", forge_quench_trough), ("Forge_Workbench", forge_workbench),
+            ("Hall_of_Classes", hall_of_classes), ("Lamplighters_Hall", lamplighters_hall), ("Ledger_Lectern", ledger_lectern),
+            ("Colosseum_Wall_Straight", colosseum_wall_straight), ("Colosseum_Wall_Curve", colosseum_wall_curve),
+            ("Colosseum_Gate", colosseum_gate), ("Colosseum_Stands", colosseum_stands), ("Colosseum_Brazier", colosseum_brazier),
+            ("Noodle_Stall", noodle_stall), ("Bounty_Board", bounty_board), ("Market_Stall_Tarp", market_stall_tarp),
+            ("Market_Stall_Hood", market_stall_hood), ("Lamp_Post_Pipe", lamp_post_pipe), ("Lamp_Post_Traffic", lamp_post_traffic),
+            ("Fence_Scrap", fence_scrap), ("Fence_Pallet", fence_pallet), ("Crate_Wooden", crate_wooden), ("Crate_Stack", crate_stack),
+            ("Barrel_Drum", barrel_drum), ("Barrel_Cluster", barrel_cluster), ("Barrel_Burn", barrel_burn),
+            ("Shanty_Wall_Plain", shanty_wall_plain), ("Shanty_Wall_Window", shanty_wall_window), ("Shanty_Wall_Door", shanty_wall_door),
+            ("Shanty_Roof", shanty_roof), ("Shanty_Deck", shanty_deck), ("Shanty_Stairs", shanty_stairs)]
+
+if __name__ == "__main__":
+    K.run_batch(BUILDERS)

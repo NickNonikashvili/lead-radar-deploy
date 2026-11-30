@@ -111,68 +111,75 @@ def wardens_keystone():
 
 def unwritten_antler():
     p = []
-    nodes = [(0, 0, 0), (0.05, 0, 0.35), (0.18, 0.02, 0.8), (0.32, 0.0, 1.3), (0.3, 0.02, 1.75), (0.22, 0.0, 2.1),
-             (0.12, -0.32, 0.55), (0.18, -0.52, 0.78),                         # 6,7 brow tine
-             (0.38, -0.3, 1.05), (0.5, -0.46, 1.28),                            # 8,9 bez tine
-             (0.62, -0.15, 1.6), (0.8, -0.2, 1.88),                              # 10,11 trez tine
-             (0.05, 0.12, 2.35), (0.42, 0.12, 2.28), (0.25, -0.2, 2.38),          # 12-14 crown
-             (0.45, 0.25, 1.0), (0.55, 0.38, 1.15)]                              # 15,16 back twig
+    nodes = [(0, 0, 0), (0.08, 0.06, 0.32), (0.24, 0.16, 0.75), (0.42, 0.18, 1.2), (0.5, 0.12, 1.62), (0.45, 0.02, 2.0),
+             (0.08, -0.3, 0.5), (0.12, -0.55, 0.72),                            # 6,7 brow tine
+             (0.3, -0.18, 0.95), (0.36, -0.42, 1.16),                            # 8,9 bez tine
+             (0.66, -0.06, 1.42), (0.86, -0.18, 1.66),                            # 10,11 trez tine
+             (0.3, 0.05, 2.3), (0.66, 0.1, 2.22), (0.48, -0.22, 2.3),              # 12-14 crown
+             (0.5, 0.42, 1.0), (0.62, 0.56, 1.18)]                              # 15,16 back twig
     edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (1, 6), (6, 7), (2, 8), (8, 9), (3, 10), (10, 11), (5, 12),
              (5, 13), (5, 14), (2, 15), (15, 16)]
-    radii = [0.13, 0.11, 0.095, 0.08, 0.07, 0.06, 0.055, 0.02, 0.05, 0.018, 0.045, 0.016, 0.016, 0.016, 0.016, 0.035,
-             0.012]
-    ant = skin_body(nodes, edges, radii, color="bark", subdiv=2, lumpy=0.012, seed=2, name="antler")
+    radii = [0.17, 0.15, 0.13, 0.11, 0.095, 0.08, 0.075, 0.025, 0.065, 0.022, 0.06, 0.02, 0.022, 0.022, 0.022, 0.045,
+             0.015]
+    ant = skin_body(nodes, edges, radii, color="bark", subdiv=1, lumpy=0.012, seed=2, name="antler")
     p.append(ant)
-    p.append(rock(0.16, loc=(0.0, 0.0, 0.02), color="bone_dark", seed=4, subdiv=2, jitter=0.35, scale=(1.15, 1.15, 0.45)))
-    p.append(lathe([(0.0, -0.22), (0.15, -0.2), (0.16, -0.08), (0.13, 0.0), (0.0, 0.0)], color="bone", segs=16))
+    p.append(rock(0.21, loc=(0.0, 0.0, 0.03), color="bone_dark", seed=4, subdiv=2, jitter=0.35, scale=(1.1, 1.1, 0.42)))
+    skull = rock(0.32, loc=(-0.08, 0.0, -0.12), color="bone", seed=7, subdiv=2, jitter=0.18, scale=(1.3, 1.0, 0.45))
+    p.append(skull)
     rnd = random.Random(5)
     tips = [7, 9, 11, 12, 13, 14, 16]
     for k, ti in enumerate(tips):
         x, y, z = nodes[ti]
-        lf = leaf(0.16, 0.09, "paper", loc=(x, y, z - 0.02), rot=(rnd.uniform(140, 200), rnd.uniform(-30, 30),
-                                                                  rnd.uniform(0, 360)), curl=25)
-        p.append(lf)
+        p.append(leaf(0.2, 0.11, "paper", loc=(x, y, z - 0.02), rot=(rnd.uniform(140, 200), rnd.uniform(-30, 30),
+                                                                     rnd.uniform(0, 360)), curl=25))
         p.append(tube([(x, y, z), (x, y, z - 0.03)], 0.006, color="bark_dark", segs=4))
-    p += scatter(ant, lambda k, r: leaf(r.uniform(0.1, 0.14), 0.06, "paper", curl=20), 6, seed=8, sink=-0.005,
+    p += scatter(ant, lambda k, r: leaf(r.uniform(0.12, 0.17), 0.08, "paper", curl=20), 8, seed=8, sink=-0.005,
                  zmin=0.5)
-    v = vein(ant, (0.05, -0.1, 0.25), (0, -0.2, -1), 0.3, 0.02, "ink", sink=0.3, wander=0.2, seed=2, gravity=0.5)
+    v = vein(ant, (0.06, -0.12, 0.3), (0, -0.2, -1), 0.3, 0.022, "ink", sink=0.3, wander=0.2, seed=2, gravity=0.5)
     if v:
         p.append(v)
     export(p, "Unwritten_Antler", CAT, note("The Antlered Unwritten (Rootwild)",
-                                           "A branch-grown antler with blank paper leaves, still on its skull pedicle."))
+                                           "A branch-grown antler with blank paper leaves, broken off with a piece of "
+                                           "the skull."))
 
 
 def queens_carapace():
     p = []
-    sh = shell_bowl(1.1, 0.85, 0.42, 0.06, CHITIN_RED, inner_color=CHITIN_PALE, segs=36, rings=16)
+    sh = shell_bowl(1.1, 0.85, 0.5, 0.06, CHITIN_RED, inner_color=CHITIN_PALE, segs=32, rings=14)
     move(sh, rot=(180, 0, 0))
     p.append(sh)
     tree = bvh(sh)
     for k in range(11):
         a = math.radians(-70 + k * 14)
         x, y = math.sin(a) * 1.1, -math.cos(a) * 0.85
-        o = cone(0.05, 0.16 + 0.06 * (k % 2), color=CHITIN_RED, segs=6)
-        orient_to(o, (math.sin(a), -math.cos(a), 0.35), (x * 0.97, y * 0.97, 0.05))
+        h = 0.18 + 0.07 * (k % 2)
+        o = nb(cone(0.055, h, color=CHITIN_RED, segs=6))
+        d = Vector((math.sin(a), -math.cos(a), 0.35)).normalized()
+        orient_to(o, d, Vector((x * 0.97, y * 0.97, 0.04)) + d * h * 0.4)
         p.append(o)
-    # crown of five tall spikes on the dome
     for k in range(5):
-        a = math.radians(-40 + 20 * k)
-        base = Vector((math.sin(a) * 0.32, -0.05 - math.cos(a) * 0.12, 0.36))
-        o = cone(0.08, 0.38 if k == 2 else 0.28, color=CHITIN_RED, segs=8)
-        orient_to(o, (math.sin(a) * 0.5, -0.2, 1.0), base)
+        a = math.radians(-44 + 22 * k)
+        h = 0.62 if k == 2 else (0.48 if k in (1, 3) else 0.38)
+        q = Vector((math.sin(a) * 0.34, -0.12 - math.cos(a) * 0.1, 2.0))
+        loc, n, _, _ = tree.ray_cast(q, Vector((0, 0, -1)))
+        d = Vector((math.sin(a) * 0.45, -0.25, 1.0)).normalized()
+        o = cone(0.09, h, color=CHITIN_RED, segs=8)
+        orient_to(o, d, loc + d * h * 0.42)
         p.append(o)
-    p.append(sphere(0.09, loc=(0, -0.2, 0.42), color=mat("itm_queen_pearl", "gem", "efe8da", rough=0.2), segs=16,
-                    rings=10))
-    p.append(torus(0.09, 0.022, loc=(0, -0.2, 0.39), color="gold", seg=18, seg2=6))
-    # eye notches and ridges
+    loc, n, _, _ = tree.ray_cast(Vector((0, -0.42, 2.0)), Vector((0, 0, -1)))
+    pearl = mat("itm_queen_pearl", "gem", "efe8da", rough=0.2)
+    p.append(sphere(0.1, loc=tuple(loc + n * 0.05), color=pearl, segs=16, rings=10))
+    p.append(orient_to(torus(0.1, 0.024, color="gold", seg=18, seg2=6), n, loc + n * 0.02))
     for sx in (-1, 1):
-        p.append(sphere(0.07, loc=(sx * 0.22, -0.82, 0.08), color="obsidian", segs=12, rings=8))
-        p.append(tube([(sx * 0.3, -0.7, 0.24), (sx * 0.5, -0.2, 0.4), (sx * 0.52, 0.4, 0.3)], [0.04, 0.05, 0.03],
+        p.append(sphere(0.075, loc=(sx * 0.24, -0.83, 0.1), color="obsidian", segs=12, rings=8))
+        p.append(tube([(sx * 0.32, -0.72, 0.26), (sx * 0.52, -0.2, 0.45), (sx * 0.54, 0.4, 0.34)], [0.04, 0.05, 0.03],
                       color=CHITIN_RED, segs=8, smooth=3))
-    p += scatter(sh, lambda k, r: cyl(r.uniform(0.03, 0.055), 0.05, r_top=0.02, color="stone", segs=8), 14, seed=2,
+    p += scatter(sh, lambda k, r: nb(cyl(r.uniform(0.03, 0.055), 0.05, r_top=0.02, color="stone", segs=8)), 14, seed=2,
                  sink=0.005, normal_min_z=0.4)
-    p.append(tube([(-0.9, 0.3, 0.2), (-0.6, 0.55, 0.3), (-0.2, 0.7, 0.25), (0.1, 0.8, 0.1)], [0.02, 0.025, 0.02, 0.01],
+    p.append(tube([(-0.9, 0.3, 0.22), (-0.6, 0.55, 0.34), (-0.2, 0.7, 0.3), (0.1, 0.8, 0.12)], [0.02, 0.025, 0.02, 0.01],
                   color="kelp", segs=6, smooth=3, flat=0.4))
+    for o in p:
+        move(o, rot=(34, 0, 0))
     export(p, "Queens_Carapace", CAT, note("The Deep Crab Queen (Drowned Coast)",
                                           "Her crowned red carapace, barnacled, with a brine pearl set in the crown."))
 
@@ -277,9 +284,9 @@ def hoarfrost_compass():
     move(p[-1], loc=(0, 0, 0.373))
     p.append(nb(slab(star_poly(4, 0.33, 0.06, rot=90), thickness=0.01, color="paint_red", name="rose4")))
     move(p[-1], loc=(0, 0, 0.378))
-    for k in range(32):
-        a = 2 * math.pi * k / 32
-        p.append(nb(box((0.008, 0.03 if k % 4 else 0.05, 0.004), loc=(math.cos(a) * 0.32, math.sin(a) * 0.32, 0.373),
+    for k in range(16):
+        a = 2 * math.pi * k / 16
+        p.append(nb(box((0.008, 0.03 if k % 2 else 0.05, 0.004), loc=(math.cos(a) * 0.32, math.sin(a) * 0.32, 0.373),
                         rot=(0, 0, math.degrees(a) - 90), color="ink")))
     needle = slab([(0, -0.28), (0.035, 0), (0, 0.28), (-0.035, 0)], thickness=0.014, color="steel_light")
     move(needle, rot=(0, 0, -20), loc=(0, 0, 0.392))
@@ -293,13 +300,13 @@ def hoarfrost_compass():
                  seed=3, sink=0.015, zmin=0.2)
     for k in range(9):
         a = math.radians(200 + k * 15)
-        p.append(cone(0.025, 0.12 + 0.05 * (k % 3), loc=(math.cos(a) * 0.52, 0.0 + math.sin(a) * 0.0, 0.3 - 0.04),
-                      rot=(180, 0, 0), color="ice", segs=6))
+        p.append(nb(cone(0.025, 0.12 + 0.05 * (k % 3), loc=(math.cos(a) * 0.52, 0.0, 0.3 + math.sin(a) * 0.52 - 0.04),
+                         rot=(180, 0, 0), color="ice", segs=6)))
     for k in range(7):
         a = math.radians(-60 + k * 20)
-        p.append(cone(0.03, 0.14 + 0.04 * (k % 2), loc=(math.sin(a) * 0.3, -math.cos(a) * 0.3, 0.04), rot=(180, 0, 0),
-                      color="ice", segs=6))
-    p += scatter(p[0], lambda k, r: cone(r.uniform(0.012, 0.02), r.uniform(0.04, 0.07), color="frost", segs=5), 18,
+        p.append(nb(cone(0.03, 0.14 + 0.04 * (k % 2), loc=(math.sin(a) * 0.3, -math.cos(a) * 0.3, 0.04), rot=(180, 0, 0),
+                         color="ice", segs=6)))
+    p += scatter(p[0], lambda k, r: nb(cone(r.uniform(0.012, 0.02), r.uniform(0.04, 0.07), color="frost", segs=5)), 18,
                  seed=5, sink=0.006, normal_min_z=0.2)
     export(p, "Hoarfrost_Compass", CAT, note("Captain Hoarfrost (Frostbound Reach)",
                                             "The sky-ship's binnacle compass, gimballed in brass and rimed with ice; "
@@ -450,7 +457,7 @@ def depth_lord_crown():
         p.append(rg)
     for k in range(10):
         a = 2 * math.pi * (k + 0.5) / 10
-        p.append(cone(0.03, 0.12, loc=(math.cos(a) * 0.47, math.sin(a) * 0.47, 0.26), color=DEEP_IRON, segs=6))
+        p.append(nb(cone(0.03, 0.12, loc=(math.cos(a) * 0.47, math.sin(a) * 0.47, 0.26), color=DEEP_IRON, segs=6)))
     export(p, "Depth_Lord_Crown", CAT, note("a Depth Lord (every 100 floors of the Endless Descent)",
                                            "Black-iron crown with a tine for each of the five Depth Lords; void gems "
                                            "edged in white light (_Glow, Neon)."))

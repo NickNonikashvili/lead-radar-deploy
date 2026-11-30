@@ -1,4 +1,5 @@
-"""AFTERSKY shields (Weapons/Shields). Outer face toward -Y, origin at the hand grip on the back,
+"""AFTERSKY (entry file, run standalone with: xvfb-run -a blender -b --factory-startup --python <this file>)
+shields (Weapons/Shields). Outer face toward -Y, origin at the hand grip on the back,
 forearm strap above the grip (+Z)."""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -586,3 +587,5 @@ BUILDERS = [
     ("Bulwark_of_the_Wound", bulwark_of_the_wound),
     ("Aegis_of_the_Last_Night", aegis_of_the_last_night),
 ]
+
+K.run_batch(BUILDERS)

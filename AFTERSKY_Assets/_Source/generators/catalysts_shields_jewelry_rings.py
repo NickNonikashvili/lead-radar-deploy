@@ -1,4 +1,5 @@
-"""AFTERSKY rings (Accessories/Rings).  Every ring is modelled at real size (inner diameter 18 mm,
+"""AFTERSKY (entry file, run standalone with: xvfb-run -a blender -b --factory-startup --python <this file>)
+rings (Accessories/Rings).  Every ring is modelled at real size (inner diameter 18 mm,
 0.28 m per stud) and then scaled up 3x so it reads as a world pickup / inventory model.
 Band axis = Y (finger runs along Y), setting on top (+Z), pivot = centre of the finger hole."""
 import sys, os, math, random
@@ -48,7 +49,7 @@ def band(ri=RI, t=1.8, hw=1.4, top_w=0.0, top_t=0.0, color="csj_silver", segs=48
     return revolve(loop, segs=segs, rot=(90, 0, 0), color=color, fn=fn, name="band")
 
 
-def twisted(R, n=2, twists=8, wire=0.6, amp=0.6, color="csj_silver", phi0=0.0, phi1=360.0, npts=160, phase=0.0,
+def twisted(R, n=2, twists=8, wire=0.6, amp=0.6, color="csj_silver", phi0=0.0, phi1=360.0, npts=110, phase=0.0,
             amp_y=None):
     """Strands twisted round the band centre-circle (radius R mm) -> list of tubes."""
     out = []
@@ -61,7 +62,7 @@ def twisted(R, n=2, twists=8, wire=0.6, amp=0.6, color="csj_silver", phi0=0.0, p
             r = R + math.cos(psi) * amp
             y = math.sin(psi) * ay
             pts.append((math.cos(phi) * r * S, y * S, math.sin(phi) * r * S))
-        out.append(tube(pts, radius=wire * S, segs=6, color=color, name="strand"))
+        out.append(tube(pts, radius=wire * S, segs=5, color=color, name="strand"))
     return out
 
 
@@ -72,7 +73,7 @@ def ring_export(p, name, notes, roblox=RING_NOTE, view=VIEW):
 # ------------------------------------------------------------------------------------------
 def washer_ring():
     p = []
-    ri, ro, h = 9.75, 18.0, 1.3
+    ri, ro, h = 9.75, 18.0, 0.85
     loop = [(ri, -h + 0.25), (ri + 0.25, -h), (ro - 0.3, -h), (ro, -h + 0.3), (ro, h - 0.3), (ro - 0.3, h),
             (ri + 0.25, h), (ri, h - 0.25)]
 
@@ -264,7 +265,7 @@ def thorn_ring():
 def signet_of_the_iceni():
     p = []
     R = RI + 1.9
-    p += twisted(R, n=2, twists=10, wire=1.0, amp=0.85, color="csj_gold", npts=200)
+    p += twisted(R, n=2, twists=10, wire=1.0, amp=0.85, color="csj_gold", npts=130)
     top = R + 1.0
     face = top + 2.2
     p.append(loft([((top - 2.4) * S, 5.0 * S, 3.8 * S), ((top - 0.6) * S, 6.6 * S, 4.8 * S),
@@ -483,3 +484,5 @@ BUILDERS = [
     ("Ring_of_the_Depths", ring_of_the_depths),
     ("Halo_Ring_of_the_Firmament", halo_ring_of_the_firmament),
 ]
+
+K.run_batch(BUILDERS)

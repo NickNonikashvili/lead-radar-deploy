@@ -983,3 +983,56 @@ def tree(height=14.0, trunk_r=0.7, col="bark", leaf="leaf", seed=0, branches=6, 
 def ground_disc(r=3.0, h=0.3, col="dirt", seed=0, loc=(0, 0, 0)):
     ob = rock(r, loc=(loc[0], loc[1], loc[2]), color=col, seed=seed, subdiv=3, jitter=0.08, scale=(1, 1, h / r))
     return ob
+
+
+# ------------------------------------------------------------------ shared small props
+def feather_vane(L=1.6, W=0.35, col="feather_white", seed=0):
+    """Single flight feather lying along +Y (quill at origin), vane in the XY plane."""
+    rnd = random.Random(seed)
+    n = 12
+    pts, back = [], []
+    for i in range(n + 1):
+        t = i / n
+        w = W * math.sin(min(t * 1.15, 1.0) * math.pi) ** 0.7 * (0.9 if t > 0.1 else 0.2)
+        pts.append((w * 0.55 + (rnd.uniform(-0.03, 0.0) if i % 3 == 1 else 0), 0.25 * L + t * 0.75 * L))
+    for i in range(n, -1, -1):
+        t = i / n
+        w = W * math.sin(min(t * 1.15, 1.0) * math.pi) ** 0.7 * (0.9 if t > 0.1 else 0.2)
+        back.append((-w * 0.45 + (rnd.uniform(0.0, 0.03) if i % 4 == 2 else 0), 0.25 * L + t * 0.75 * L))
+    out = [slab(pts + back, 0.02, color=col)]
+    out.append(tube([(0, 0, 0), (0, 0.5 * L, 0.015), (0, L, 0.0)], [0.03, 0.022, 0.004], color="horn", segs=6, smooth=2))
+    return out
+
+
+def straight_sword(blade_len=3.0, col="steel", grip_col="leather_dark", guard_col="iron", width=0.14):
+    """Sword along +Z, guard at z~0.06, grip below (origin = top of grip)."""
+    bl = blade([(0.0, -width), (blade_len * 0.85, -width * 0.85), (blade_len, 0.0), (blade_len * 0.85, width * 0.85), (0.0, width)],
+               thickness=0.07, spine=0.0, flat=0.4, color=col)
+    move(bl, rot=(90, -90, 0), loc=(0, 0, 0.12))
+    return [bl, box((0.13, 0.85, 0.12), loc=(0, 0, 0.06), color=guard_col, bevel=0.03),
+            cyl(0.06, 0.7, loc=(0, 0, -0.35), color=grip_col, segs=8), sphere(0.1, loc=(0, 0, -0.75), color=guard_col, segs=10, rings=6)]
+
+
+def glow_seams(F, s, color="glow_whitegold", n=6, seed=0, keys=None):
+    """God-echo look: thin glowing cracks over the ash-stone body (bound to nearby bones)."""
+    rnd = random.Random(seed)
+    j = F.j
+    keys = keys or [("chest", "uchest", "UpperTorso"), ("waist", "chest", "UpperTorso"), ("shL", "elL", "LeftUpperArm"),
+                    ("shR", "elR", "RightUpperArm"), ("elL", "wrL", "LeftLowerArm"), ("elR", "wrR", "RightLowerArm"),
+                    ("hipL", "kneeL", "LeftUpperLeg"), ("hipR", "kneeR", "RightUpperLeg")]
+    for k in range(n):
+        a, b, bone = keys[k % len(keys)]
+        pa, pb = j[a], j[b]
+        d = (pb - pa)
+        side = d.cross(Vector((0, 0, 1)))
+        if side.length < 1e-3:
+            side = Vector((1, 0, 0))
+        side.normalize()
+        front = Vector((0, -1, 0))
+        r = (0.5 if "chest" in a or "waist" in a else 0.2) * s
+        pts = []
+        for i in range(5):
+            t = 0.15 + 0.7 * i / 4
+            q = pa.lerp(pb, t) + front * r * 1.05 + side * rnd.uniform(-0.6, 0.6) * r
+            pts.append(tuple(q))
+        F.add(tube(pts, 0.025 * s, color=color, segs=4), bone)

@@ -1,4 +1,5 @@
-"""AFTERSKY catalysts: staffs, hand lanterns and tomes (Weapons/Catalysts).
+"""AFTERSKY (entry file, run standalone with: xvfb-run -a blender -b --factory-startup --python <this file>)
+catalysts: staffs, hand lanterns and tomes (Weapons/Catalysts).
 Staffs: grip at the origin, pointing +Z.  Lanterns: hang from the handle at the origin.
 Tomes: closed books, origin at the book centre, front cover -> -Y, spine on -X (held at the spine)."""
 import sys, os, math, random
@@ -556,6 +557,10 @@ def aurora_staff():
     p.append(skin_body([(0.2, -0.05, 2.38), (0.2, -0.05, 2.26)], [(0, 1)], [0.04, 0.012], color="fur_dark",
                        subdiv=2, name="tailtip"))
     p.append(torus(0.045, 0.01, loc=(0.11, -0.04, 3.09), rot=(0, 30, 0), color="csj_silver", seg=12, seg2=4))
+    for o in p:                                  # enlarge the whole head so it reads at a distance
+        if K.bounds([o])[0].z > 3.2:
+            move(o, loc=(0, 0, -3.26))
+            move(o, scale=(1.45, 1.45, 1.45), loc=(0, 0, 3.26))
     export_ex(p, "Aurora_Staff", CAT, origin=(0, 0, 0), roblox=STAFF_NOTE,
               notes="Legendary. Pale birch staff with silver fittings; a fox-tail spiral of silver cradles an opal "
                     "and moonstone crystal cluster, aurora-pelt cuff and tail tassel, hanging prisms. ~6.4 studs.")
@@ -595,12 +600,13 @@ def sphinx_riddle_tome():
     p.append(sphere(0.01, loc=(oc[0] - 0.175, yf - 0.044, oc[2] + 0.1), segs=6, rings=4, color="csj_lapis"))
     # three gold studs (riddle count) under the oval
     for i in range(3):
-        p.append(cabochon(0.035, 0.025, loc=(0.0 + i * 0.1, yf - 0.002, -0.45), rot=(90, 0, 0), color="csj_gold"))
+        p.append(cabochon(0.035, 0.025, loc=(0.0 + i * 0.1, yf - 0.002, -0.36), rot=(90, 0, 0), color="csj_gold"))
     # cryptex clasp: strap from the back cover round the fore-edge into a 3-ring combination lock
-    p.append(ribbon([(0.3, yb + 0.012, -0.1), (x1 + 0.02, yb * 0.7, -0.1), (x1 + 0.05, 0, -0.1),
-                     (x1 + 0.02, yf * 0.7, -0.1), (0.38, yf - 0.02, -0.1)], w=0.14, t=0.018, wdir=(0, 0, 1),
+    zc = -0.58
+    p.append(ribbon([(0.3, yb + 0.012, zc), (x1 + 0.02, yb * 0.7, zc), (x1 + 0.05, 0, zc),
+                     (x1 + 0.02, yf * 0.7, zc), (0.38, yf - 0.02, zc)], w=0.14, t=0.018, wdir=(0, 0, 1),
                     color="leather_dark", smooth_n=3))
-    lc = (0.3, yf - 0.07, -0.1)
+    lc = (0.3, yf - 0.07, zc)
     p.append(cyl(0.045, 0.42, loc=lc, rot=(0, 90, 0), color="csj_bronze_bright", segs=16))
     for i in range(3):
         ring = lathe2([(0.065, -0.05), (0.075, -0.045), (0.075, 0.045), (0.065, 0.05)], segs=24,
@@ -611,7 +617,7 @@ def sphinx_riddle_tome():
     for sx in (-1, 1):
         p.append(lathe([(0.0, 0.0), (0.06, 0.0), (0.05, 0.03), (0.02, 0.05), (0.0, 0.05)], rot=(0, sx * 90, 0),
                        loc=(lc[0] + sx * 0.2, lc[1], lc[2]), segs=16, color="csj_bronze_bright"))
-    p.append(box((0.05, 0.04, 0.14), loc=(0.07, yf - 0.03, -0.1), color="csj_bronze_bright", bevel=0.01))
+    p.append(box((0.05, 0.04, 0.14), loc=(0.07, yf - 0.03, zc), color="csj_bronze_bright", bevel=0.01))
     export_ex(p, "Sphinx_Riddle_Tome", CAT, origin=(0, 0, 0), roblox=TOME_NOTE, view=TOME_VIEW,
               notes="Legendary. Sand-leather tome, lapis spine with gilt bands, gilt page edges; a recumbent gold "
                     "sphinx on a mirror oval; a three-ring cryptex lock (every third power) holds it shut.")
@@ -780,3 +786,5 @@ BUILDERS = [
     ("Lantern_of_Kindle_replica", lantern_of_kindle),
     ("The_Firmament_Codex", firmament_codex),
 ]
+
+K.run_batch(BUILDERS)

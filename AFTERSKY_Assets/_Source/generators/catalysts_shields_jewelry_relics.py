@@ -1,4 +1,5 @@
-"""AFTERSKY relics (Accessories/Relics): strange handheld trinkets, ~0.5-1.5 studs.
+"""AFTERSKY (entry file, run standalone with: xvfb-run -a blender -b --factory-startup --python <this file>)
+relics (Accessories/Relics): strange handheld trinkets, ~0.5-1.5 studs.
 Pivot = centre of the object (Tool handle / inventory / world pickup)."""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,18 +48,20 @@ def paper_star():
                           color="csj_scrap_paper", name="crease"))
     # thread loop through the top point
     p.append(torus(0.07, 0.007, loc=(0.0, 0.42, 0.0), rot=(0, 90, 0), color="burlap", seg=16, seg2=4))
+    for o in p:                                  # stand it up, face toward -Y, thread loop on top
+        move(o, rot=(90, 0, 0))
     rel_export(p, "Paper_Star", "Uncommon. A puffy origami lucky star folded from a strip of Dryad Paper, with a "
                                 "thread loop. ~0.85 studs.")
 
 
 # ------------------------------------------------------------------------------------------
 def lung_lobe(side, left=False):
-    ob = sphere(1.0, segs=28, rings=18, color="lead", name="lobe")
+    ob = sphere(1.0, segs=28, rings=18, color="csj_lead", name="lobe")
     for v in ob.data.vertices:
         x, y, z = v.co
         t = (z + 1) / 2                              # 0 bottom .. 1 apex
-        w = 0.21 * (1.0 - 0.6 * t ** 1.6)
-        d = 0.15 * (1.0 - 0.45 * t ** 1.4)
+        w = 0.22 * (1.0 - 0.45 * t ** 1.3)
+        d = 0.16 * (1.0 - 0.35 * t ** 1.3)
         xx = x * w
         if xx * side < 0:                            # flattened inner (mediastinal) face
             xx *= 0.4
@@ -81,20 +84,20 @@ def lead_lungs():
     for side, pts in ((-1, [(-0.36, -0.06, 0.08), (-0.25, -0.13, -0.02), (-0.12, -0.12, -0.1)]),
                       (-1, [(-0.36, -0.05, -0.12), (-0.26, -0.13, -0.16), (-0.14, -0.11, -0.2)]),
                       (1, [(0.35, -0.06, 0.12), (0.24, -0.13, -0.04), (0.12, -0.1, -0.16)])):
-        p.append(tube(pts, radius=0.007, segs=5, smooth=3, color="lead", name="fissure"))
+        p.append(tube(pts, radius=0.007, segs=5, smooth=3, color="csj_lead", name="fissure"))
     # trachea with cartilage rings, splitting into bronchi
-    p.append(tube([(0, 0.02, 0.56), (0, 0.02, 0.3), (0, 0.02, 0.2)], radius=0.045, segs=12, color="lead",
+    p.append(tube([(0, 0.02, 0.56), (0, 0.02, 0.3), (0, 0.02, 0.2)], radius=0.045, segs=12, color="csj_lead",
                   name="trachea"))
     for i in range(7):
-        p.append(torus(0.048, 0.01, loc=(0, 0.02, 0.24 + i * 0.045), color="lead", seg=14, seg2=4))
+        p.append(torus(0.048, 0.01, loc=(0, 0.02, 0.24 + i * 0.045), color="csj_lead", seg=14, seg2=4))
     for sx in (-1, 1):
         p.append(tube([(0, 0.02, 0.21), (sx * 0.07, 0.02, 0.17), (sx * 0.14, 0.01, 0.1), (sx * 0.17, 0.0, 0.05)],
-                      radius=[0.042, 0.036, 0.03, 0.026], segs=10, smooth=3, color="lead", name="bronchus"))
+                      radius=[0.042, 0.036, 0.03, 0.026], segs=10, smooth=3, color="csj_lead", name="bronchus"))
     # avalanche-core stone set at the fork + hanging ring at the top
     p.append(lathe([(0.0, 0.0), (0.05, 0.0), (0.055, 0.03), (0.04, 0.04), (0.0, 0.035)], segs=14, rot=(90, 0, 0),
-                   loc=(0, -0.04, 0.2), color="lead"))
+                   loc=(0, -0.04, 0.2), color="csj_lead"))
     p.append(facet_gem(0.04, rot=(90, 0, 0), loc=(0, -0.075, 0.2), color="csj_moonstone", n=8))
-    p.append(torus(0.05, 0.012, loc=(0, 0.02, 0.62), rot=(0, 90, 0), color="lead", seg=14, seg2=5))
+    p.append(torus(0.05, 0.012, loc=(0, 0.02, 0.62), rot=(0, 90, 0), color="csj_lead", seg=14, seg2=5))
     rel_export(p, "Lead_Lungs", "Rare. A pair of lungs cast in dull lead (fissures, trachea rings, cardiac notch) "
                                 "with a pale Avalanche Core stone at the fork. Heavy. ~0.9 studs.")
 
@@ -557,3 +560,5 @@ BUILDERS = [
     ("Night_Shift_Thermos", night_shift_thermos),
     ("Fallen_Star_Setting", fallen_star_setting),
 ]
+
+K.run_batch(BUILDERS)

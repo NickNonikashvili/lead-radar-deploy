@@ -1,4 +1,5 @@
-"""AFTERSKY amulets (Accessories/Amulets).  Built around the R15 reference body: the chain or cord
+"""AFTERSKY (entry file, run standalone with: xvfb-run -a blender -b --factory-startup --python <this file>)
+amulets (Accessories/Amulets).  Built around the R15 reference body: the chain or cord
 loops round the neck on top of the UpperTorso and the pendant rests on the chest (BodyFront).
 Pivot = NeckAttachment (0, 0, 4.0)."""
 import sys, os, math, random
@@ -508,3 +509,5 @@ BUILDERS = [
     ("Locket_with_No_Photo", locket_with_no_photo),
     ("Amulet_of_the_First_Star", amulet_of_the_first_star),
 ]
+
+K.run_batch(BUILDERS)

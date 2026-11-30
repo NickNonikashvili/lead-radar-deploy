@@ -6,7 +6,7 @@ from environment_b_lib import *
 
 CAT = "Environment/Glasslands"
 K.define_material("gl_mirror", "metal", "c9cdc8", rough=0.06, wear=0.05, dirt=0.25)
-K.define_material("gl_dune_glass", "glass", "b7ae94", rough=0.08)
+K.define_material("gl_dune_glass", "glass", "a9a08a", rough=0.05)
 K.define_material("gl_sand_glass", "glass", "a8946c", rough=0.35)
 K.define_material("gl_fulgurite", "stone", "8c7a5c")
 K.define_material("gl_fused_dark", "glass", "2e2a2a", rough=0.1)
@@ -16,7 +16,7 @@ K.define_material("gl_sign_paint", "painted", "4c5e52", rust=0.5)
 K.define_material("gl_column", "concrete", "a39e92")
 
 
-def glass_pool(R=6.0, h=0.5, seed=0, color="gl_mirror", lobes=(0.22, 0.12), base=0.0):
+def glass_pool(R=6.0, h=0.5, seed=0, color="gl_dune_glass", lobes=(0.22, 0.12), base=0.0):
     """Low, smooth puddle of fused glass (wraps the base of buried ruins)."""
     rnd = random.Random(seed)
     ph = [rnd.uniform(0, TAU) for _ in range(3)]
@@ -56,8 +56,7 @@ def shard(size, seed=0, color="gl_shard", thick=0.18):
 
 def dune_faces(ob, crest_fn=None):
     """Mirror on gentle stoss slopes, sandy glass on the steep slip face and the rim."""
-    set_face_colors(ob, ["gl_mirror", "gl_dune_glass", "gl_sand_glass"],
-                    lambda c, n: 2 if c.z < 0.25 else (0 if n.z > 0.86 else 1))
+    set_face_colors(ob, ["gl_dune_glass", "gl_sand_glass"], lambda c, n: 1 if c.z < 0.2 else 0)
     return ob
 
 
@@ -137,7 +136,7 @@ def glass_spire_cluster():
 
 
 def glass_shard_field():
-    parts = [glass_pool(8.5, 0.35, seed=11, color="gl_mirror", lobes=(0.3, 0.15))]
+    parts = [glass_pool(8.5, 0.35, seed=11, color="gl_dune_glass", lobes=(0.3, 0.15))]
     rnd = random.Random(11)
     for i in range(26):
         a = rnd.uniform(0, TAU)
@@ -231,10 +230,10 @@ def _car_upper(paint):
 def buried_car_roof():
     parts = _car_upper("gl_car_paint")
     for p in parts:
-        move(p, rot=(8, -6, 25), loc=(0, 0, -3.4))
+        move(p, rot=(8, -6, 25), loc=(0, 0, -1.9))
         clamp_z(p, 0.0)
-    parts.append(box((3.6, 3.0, 0.6), loc=(0.6, 1.4, 0.9), rot=(0, 0, 25), color="gl_dune_glass"))   # sand-glass filling the cabin
-    parts.append(glass_pool(9.5, 0.9, seed=4, color="gl_mirror"))
+    parts.append(box((3.6, 3.0, 0.6), loc=(0.6, 1.4, 2.0), rot=(0, 0, 25), color="gl_sand_glass"))   # sand-glass filling the cabin
+    parts.append(glass_pool(9.5, 0.9, seed=4, color="gl_dune_glass"))
     rnd = random.Random(2)
     for i in range(5):
         s = shard(rnd.uniform(0.6, 1.4), seed=i + 70)
@@ -263,7 +262,7 @@ def buried_road_sign():
         move(p, rot=(-14, 9, 18), loc=(0, 0, -4.0))
         clamp_z(p, 0.0)
     parts += sign
-    parts.append(glass_pool(7.0, 0.8, seed=5, color="gl_mirror"))
+    parts.append(glass_pool(7.0, 0.8, seed=5, color="gl_dune_glass"))
     export(parts, "Glasslands_Buried_Road_Sign", CAT,
            notes="Blank old highway sign (11x5 panel on two posts) leaning out of fused glass, ~9 tall.",
            roblox="Anchored. Pivot bottom-centre.")
@@ -307,7 +306,7 @@ def buried_columns():
         clamp_z(p, 0.0)
     parts += c1 + c2 + seg
     parts.append(box((6.0, 3.0, 1.4), loc=(-1.5, 4.5, 0.3), rot=(6, 0, 20), color="gl_column", bevel=0.1))   # architrave block
-    parts.append(glass_pool(10.5, 1.0, seed=9, color="gl_mirror"))
+    parts.append(glass_pool(10.5, 1.0, seed=9, color="gl_dune_glass"))
     rnd = random.Random(4)
     for i in range(8):
         parts.append(chunk((rnd.uniform(0.6, 1.4),) * 2 + (rnd.uniform(0.4, 0.8),), loc=(rnd.uniform(-8, 8), rnd.uniform(-8, 8), 0.4),
