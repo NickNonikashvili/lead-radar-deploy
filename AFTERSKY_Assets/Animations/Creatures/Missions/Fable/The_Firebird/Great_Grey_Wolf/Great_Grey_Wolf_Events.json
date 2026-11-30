@@ -1,0 +1,38 @@
+{
+ "Idle": {
+  "length": 4.367,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.633,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.32,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Act": {
+  "length": 4.6,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.538,
+    "name": "MountReady"
+   },
+   {
+    "t": 3.077,
+    "name": "MountWindowEnd"
+   }
+  ]
+ }
+}
