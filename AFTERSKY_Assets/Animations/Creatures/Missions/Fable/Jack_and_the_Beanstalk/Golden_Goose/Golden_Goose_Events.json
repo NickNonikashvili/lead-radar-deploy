@@ -1,0 +1,34 @@
+{
+ "Idle": {
+  "length": 3.467,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.867,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.431,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Act": {
+  "length": 3.233,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.725,
+    "name": "EggLaid"
+   }
+  ]
+ }
+}

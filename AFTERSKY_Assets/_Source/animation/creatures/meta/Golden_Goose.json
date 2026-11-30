@@ -1,0 +1,68 @@
+{
+ "name": "Golden_Goose",
+ "folder": "Missions/Fable/Jack_and_the_Beanstalk/Golden_Goose",
+ "category": "Missions/Fable/Jack_and_the_Beanstalk",
+ "cls": "bird",
+ "role": "figure",
+ "size": [
+  2.16,
+  4.61,
+  5.14
+ ],
+ "bones": 9,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Jack_and_the_Beanstalk/Golden_Goose.png",
+ "summary": "Stealable treasure; lays golden eggs.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/Golden_Goose/Golden_Goose_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.867,
+   "frames": 26,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.431,
+     "frame": 13,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Waddle: side-to-side rocking walk, neck pumping.",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/Golden_Goose/Golden_Goose_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 3.233,
+   "frames": 97,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 1.725,
+     "frame": 52,
+     "name": "EggLaid"
+    }
+   ],
+   "notes": "Squats, ruffles its wings and lays a golden egg (spawn it at EggLaid).",
+   "file": "Animations/Creatures/Missions/Fable/Jack_and_the_Beanstalk/Golden_Goose/Golden_Goose_Act.fbx"
+  }
+ ]
+}

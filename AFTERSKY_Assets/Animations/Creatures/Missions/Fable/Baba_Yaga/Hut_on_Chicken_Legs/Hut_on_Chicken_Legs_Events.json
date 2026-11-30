@@ -1,0 +1,46 @@
+{
+ "Idle": {
+  "length": 6.167,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 2.467,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "CameraShake"
+   },
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 1.234,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Act": {
+  "length": 8.333,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TurnStart"
+   },
+   {
+    "t": 3.085,
+    "name": "Kneeled"
+   },
+   {
+    "t": 6.169,
+    "name": "Rising"
+   }
+  ]
+ }
+}

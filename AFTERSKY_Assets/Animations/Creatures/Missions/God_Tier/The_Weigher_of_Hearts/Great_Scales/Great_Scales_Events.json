@@ -1,0 +1,27 @@
+{
+ "Idle": {
+  "length": 6.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 8.0,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.4,
+    "name": "TippedLeft"
+   },
+   {
+    "t": 4.6,
+    "name": "TippedRight"
+   },
+   {
+    "t": 8.0,
+    "name": "Level"
+   }
+  ]
+ }
+}

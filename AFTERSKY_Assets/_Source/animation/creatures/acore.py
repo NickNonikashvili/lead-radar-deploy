@@ -450,6 +450,8 @@ class Rig:
         """Filmstrip of the real skinned mesh at the given times (seconds)."""
         scn = bpy.context.scene
         arm = self.arm
+        if arm.animation_data is None:
+            arm.animation_data_create()
         arm.animation_data.action = act
         dg = bpy.context.evaluated_depsgraph_get()
         coll = bpy.data.collections.new("_preview")

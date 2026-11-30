@@ -21,6 +21,7 @@ const EQUIP_R = [
   { slot: 'Relic', icon: 'slot_relic', img: 'Accessories/Relics/Night_Shift_Thermos', rarity: 'Legendary' },
   { slot: 'Relic', icon: 'slot_relic', img: 'Accessories/Relics/Broken_Watch_3_12', rarity: 'Legendary' },
 ];
+const NAMES = {"Wearables/Head/Fox_Mask": "Fox Mask", "Accessories/Amulets/Stationmasters_Watch": "Stationmaster's Watch", "Wearables/Chest/Coat_of_the_Long_Night": "Coat of the Long Night", "Wearables/Cloaks/Snow_Queens_Train": "Snow Queen's Train", "Wearables/Hands/Signal_Coil_Bracers": "Signal-Coil Bracers", "Wearables/Feet/Seven_League_Boots": "Seven-League Boots", "Weapons/Katanas/Fox_Fire_Katana": "Fox-Fire Katana", "Accessories/Rings/Golden_Goose_Ring": "Golden-Goose Ring", "Accessories/Rings/Thorn_Ring": "Thorn Ring", "Accessories/Relics/Night_Shift_Thermos": "Night-Shift Thermos", "Accessories/Relics/Broken_Watch_3_12": "Broken Watch (3:12)"};
 const BAG = [
   ['Weapons/Katanas/Severance', 'Mythic', { enh: 14, isNew: true, sel: true }], ['Weapons/Swords/Starfall_Edge', 'Mythic', { enh: 6 }], ['Weapons/Swords/Glassedge', 'Rare', { isNew: true }],
   ['Weapons/Swords/Hoarfrost_Sabre', 'Legendary', { enh: 4 }], ['Wearables/Cloaks/Sky_Ray_Membrane', 'Mythic', { enh: 2 }], ['Wearables/Cloaks/Moth_Wing_Cape', 'Rare'],
@@ -38,7 +39,7 @@ const BAG = [
 function equipSlot(e, side) {
   const label = `<div style="display:flex;flex-direction:column;gap:2px;${side === 'L' ? 'align-items:flex-end;text-align:right' : ''}">
     <span class="cap" style="font-size:9px">${e.slot}</span>
-    <span style="font-size:12px;font-weight:700;color:${e.empty ? 'var(--a500)' : T.rarity[e.rarity].t};max-width:150px;line-height:1.25">${e.empty ? 'Empty' : e.img.split('/').pop().replace(/_/g, ' ').replace('3 12', '(3:12)').replace('Stationmasters', "Stationmaster's").replace('Snow Queens', "Snow Queen's")}</span></div>`;
+    <span style="font-size:12px;font-weight:700;color:${e.empty ? 'var(--a500)' : T.rarity[e.rarity].t};max-width:150px;line-height:1.25">${e.empty ? 'Empty' : NAMES[e.img]}</span></div>`;
   const s = raritySlot({ img: e.img, rarity: e.rarity, enh: e.enh, empty: e.empty, icon: e.icon, size: 62, sel: e.cmp });
   return `<div style="display:flex;align-items:center;gap:12px;${side === 'L' ? 'flex-direction:row' : 'flex-direction:row-reverse'}">${label}${s}</div>`;
 }
@@ -89,19 +90,21 @@ function inventoryMenu() {
   </div>`;
   const filters = ['All', 'Weapons', 'Armor', 'Jewelry', 'Relics', 'Starstones', 'Materials', 'Consumables'].map((f, i) => `<span style="padding:6px 11px;border-radius:13px;font-size:11.5px;font-weight:700;letter-spacing:.06em;${i === 0 ? 'background:rgba(255,210,122,.14);color:var(--lantern);border:1px solid rgba(255,210,122,.5)' : 'color:var(--b200);border:1px solid var(--line2)'}">${f}</span>`).join('');
   const cells = [];
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 84; i++) {
     const b = BAG[i];
-    cells.push(b ? raritySlot({ img: b[0], rarity: b[1], size: 66, ...(b[2] || {}) }) : raritySlot({ empty: true, size: 66 }));
+    if (b) cells.push(raritySlot({ img: b[0], rarity: b[1], size: 80, ...(b[2] || {}) }));
+    else if (i < 75) cells.push(raritySlot({ empty: true, size: 80 }));
+    else cells.push(`<div style="width:80px;height:80px;border-radius:5px;border:1px dashed rgba(228,223,211,.08);display:flex;align-items:center;justify-content:center">${svg('lock', 14, 'rgba(228,223,211,.18)')}</div>`);
   }
   const bag = `<div class="panel" style="flex:1;padding:22px 24px;display:flex;flex-direction:column;gap:14px">
     <div class="row" style="justify-content:space-between"><span class="sect" style="flex:1">Bag</span><span class="num" style="font-size:14px;color:var(--b100);margin-left:14px">33 <span class="muted">/ 75</span></span></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${filters}</div>
-    <div style="display:grid;grid-template-columns:repeat(8,66px);gap:9px;justify-content:space-between">${cells.join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(12,80px);gap:10px 9px;justify-content:space-between">${cells.join('')}</div>
     <div style="flex:1"></div>
     <div class="row" style="gap:18px;font-size:12px;font-weight:600;color:var(--a400)"><span class="row" style="gap:6px">${svg('sort', 14, T.ash[400])}Sort: rarity</span><span class="row" style="gap:6px">${svg('lock', 14, T.ash[400])}Locked items can't be salvaged</span><span style="margin-left:auto" class="row">+25 slots in the Star Shop</span></div>
   </div>`;
   const content = `<div style="display:flex;gap:28px;height:100%;position:relative">${doll}${bag}
-    <div style="position:absolute;left:${640 + 28 + 24 + 75 + 8}px;top:118px">${tooltip()}</div></div>`;
+    <div style="position:absolute;left:${640 + 28 + 24 + 80 + 14}px;top:112px">${tooltip()}</div></div>`;
   return { name: 'Menu_Inventory', w: 1920, h: 1080, html: menuFrame('inventory', { title: 'Inventory', subtitle: 'Equipment · bag · sockets', content,
     hints: [[kc('LMB'), 'Equip'], [kc('Alt'), 'Compare'], [kc('Shift') + kc('LMB'), 'Move to bank'], [kc('L'), 'Lock'], [kc('X'), 'Salvage']] }) };
 }
@@ -110,7 +113,7 @@ function inventoryMenu() {
 const OWNED = [
   ['The_Thunder_Sovereign', 'The Thunder Sovereign', 'GodTier', 47], ['The_Kitsune', 'The Kitsune', 'Fable', 63], ['Musashi', 'Musashi', 'Historical', 81],
   ['The_Snow_Queen', 'The Snow Queen', 'Fable', 22], ['Icarus', 'Icarus', 'Fable', 35], ['Anansi', 'Anansi', 'Fable', 9], ['The_Firebird', 'The Firebird', 'Fable', 14],
-  ['Tesla', 'Tesla', 'Historical', 100], ['Leonidas', 'Leonidas', 'Historical', 58], ['Galileo', 'Galileo', 'Historical', 0, true], ['Ada_Lovelace', 'Ada Lovelace', 'Historical', 31],
+  ['Tesla', 'Tesla', 'Historical', 100], ['Leonidas', 'Leonidas', 'Historical', 58], ['Archimedes', 'Archimedes', 'Historical', 6, true], ['Ada_Lovelace', 'Ada Lovelace', 'Historical', 31],
   ['Boudica', 'Boudica', 'Historical', 44], ['Joan_of_Arc', 'Joan of Arc', 'Historical', 27],
 ];
 function constellationsMenu() {
@@ -123,7 +126,7 @@ function constellationsMenu() {
   }).join('');
   const list = OWNED.map(([f, n, g, m, isNew], i) => {
     const c = T.grade[g].c;
-    return `<div style="display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:4px;${i === 0 ? 'background:rgba(255,241,193,.07);border:1px solid rgba(255,241,193,.4)' : 'border:1px solid transparent'}">
+    return `<div style="display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:4px;${i === 0 ? 'background:rgba(255,241,193,.07);border:1px solid rgba(255,241,193,.4)' : 'border:1px solid transparent'}">
       ${gradeGlyph(g, 20)}<span style="flex:1;font-size:13px;font-weight:700;color:${i < 3 ? 'var(--b50)' : 'var(--b200)'}">${n}${isNew ? '<span class="cap" style="font-size:8px;color:var(--lantern);margin-left:8px">Bought</span>' : ''}</span>
       <div style="width:90px;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden"><div style="width:${m}%;height:100%;background:${c};box-shadow:0 0 6px ${c}"></div></div>
       <span class="num" style="font-size:12px;width:28px;text-align:right;color:${m === 100 ? c : 'var(--b200)'}">${m}</span></div>`;
@@ -135,7 +138,7 @@ function constellationsMenu() {
     const x = rnd() * 100, y = rnd() * 100, z = 1 + rnd() * 2.2, pal = ['#fff8e0', '#ffb347', '#9cc7ff', '#fff1c1'][Math.floor(rnd() * 4)];
     stars += `<span style="position:absolute;left:${x}%;top:${y}%;width:${z}px;height:${z}px;border-radius:50%;background:${pal};opacity:${0.25 + rnd() * 0.5};box-shadow:0 0 ${z * 3}px ${pal}"></span>`;
   }
-  const place = [['The_Thunder_Sovereign', 47, 30, 190, true], ['The_Kitsune', 22, 58, 150], ['Musashi', 68, 62, 130], ['Tesla', 80, 26, 120, false, true], ['The_Snow_Queen', 14, 22, 110], ['Leonidas', 58, 84, 100], ['Icarus', 33, 82, 95], ['Galileo', 90, 74, 92]]
+  const place = [['The_Thunder_Sovereign', 47, 30, 190, true], ['The_Kitsune', 22, 58, 150], ['Musashi', 68, 62, 130], ['Tesla', 80, 26, 120, false, true], ['The_Snow_Queen', 14, 22, 110], ['Leonidas', 58, 84, 100], ['Icarus', 33, 82, 95], ['Archimedes', 90, 74, 92]]
     .map(([f, x, y, w, sel, ring]) => `<div style="position:absolute;left:${x}%;top:${y}%;width:${w}px;height:${w}px;transform:translate(-50%,-50%)">
       ${ring ? `<div style="position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(255,210,150,.55);box-shadow:0 0 18px rgba(255,179,71,.35)"></div>` : ''}
       ${sel ? `<div style="position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(255,241,193,.45)"></div>` : ''}
@@ -187,7 +190,7 @@ function titlesMenu() {
     ['Starlit Hunter', 'Combat', 'Defeat 500 Starlit Elites', '+5% rare drop chance', 1, ''],
     ['Paper Shredder', 'Combat', 'Defeat 10,000 Forgotten', '+4% damage against Forgotten', 0.741, '7,412 / 10,000'],
     ['Bounty Hunter', 'PvP', 'Claim 50 bounties', '+10% bounty rewards, +2% damage to Hostile players', 18 / 50, '18 / 50'],
-    ['Cartographer', 'Exploration', 'Set foot in every region', '+3% move speed out of combat', 10 / 12, '10 / 12'],
+    ['Cartographer', 'Exploration', 'Set foot in every region', '+3% move speed out of combat', 10 / 11, '10 / 11'],
     ['Night Shift', 'Secret', 'Found something in an empty room', '+5% XP at night', 1, ''],
     ['', 'Secret', '', '', 0, ''], ['', 'Secret', '', '', 0, ''],
   ].map(([n, cat, how, buff, p, state, sel]) => {
@@ -218,6 +221,10 @@ function titlesMenu() {
         <span class="cap" style="position:absolute;left:14px;top:12px;font-size:9px;color:var(--b200)">Name tag preview</span></div></div>
     <div class="panel" style="padding:18px;display:flex;flex-direction:column;gap:10px"><span class="sect">Equipped</span>${slots}
       <span class="row" style="gap:8px;font-size:12px;font-weight:600;color:var(--good)">${svg('campfire', 15, T.good)}At a campfire: titles can be swapped</span></div>
+    <div class="panel" style="flex:1;padding:18px;display:flex;gap:18px;align-items:center">
+      <div style="position:relative;width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(var(--lantern) ${13 / 40 * 360}deg, rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle, transparent 40px, #000 41px)"></div>
+      <div style="position:absolute;left:18px;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:24px;color:var(--b50)">13</span><span class="cap" style="font-size:8.5px">of 40</span></div>
+      <div style="display:flex;flex-direction:column;gap:5px"><span class="cap" style="font-size:9px">Selected</span><span class="d" style="font-size:17px">Keeper of the Sky</span><span style="font-size:12px;font-weight:600;color:var(--b200);line-height:1.45">+6% power damage and +5% cooldown reduction when equipped.</span></div></div>
   </div>`;
   const cats = ['All', 'Level', 'Combat', 'PvP', 'Constellation', 'Story & Economy', 'Secret'].map((c, i) => `<span style="padding:6px 12px;border-radius:13px;font-size:11.5px;font-weight:700;${i === 0 ? 'background:rgba(255,210,122,.14);color:var(--lantern);border:1px solid rgba(255,210,122,.5)' : 'color:var(--b200);border:1px solid var(--line2)'}">${c}</span>`).join('');
   const content = `<div style="display:flex;gap:28px;height:100%">${left}

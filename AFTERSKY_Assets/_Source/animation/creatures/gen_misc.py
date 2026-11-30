@@ -406,7 +406,7 @@ class TowSolver(DirectSolver):
     def _solve(self, P, c, t):
         r = self.rig
         for w in self.wheels:
-            sg = 1 if r.ydir[w].x > 0 else -1
+            sg = -1 if r.ydir[w].x > 0 else 1      # roll forward: tyre top moves toward -z
             P[w] = (rot_axis(r.ydir[w], sg * c.get("wheels", 0.0)), ZERO)
         G, Pp = r.fk(P)
         for sd, (up, lo, hd) in self.arms.items():
@@ -502,7 +502,7 @@ def build_loco(rig, spec):
     def wheel_d(ang):
         d = {}
         for w in wheels:
-            sg = 1 if rig.ydir[w].x > 0 else -1
+            sg = -1 if rig.ydir[w].x > 0 else 1    # roll forward
             d[w + "@spin"] = sg * ang
         return d
     ts = dts(S)
@@ -899,7 +899,8 @@ def build_hut(rig, spec):
         G, Pp = rig.fk(P)
         for side, (up, lo, ft, end) in legs.items():
             tgt = end + fwd(c.get("leg" + side, (0, 0, 0))) * s
-            rig.ik2(P, G, Pp, up, lo, end, tgt, end_bone=ft, end_G=eul((c.get("foot" + side, 0.0), 0, 0)))
+            fe = c.get("foot" + side, (0, 0, 0))
+            rig.ik2(P, G, Pp, up, lo, end, tgt, end_bone=ft, end_G=eul(fe if isinstance(fe, tuple) else (fe, 0, 0)))
     S.extra_fn = solve
     ts = dts(S)
     T = 4.0 * ts

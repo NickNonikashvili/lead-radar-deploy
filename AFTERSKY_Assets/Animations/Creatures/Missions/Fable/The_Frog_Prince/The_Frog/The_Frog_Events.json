@@ -1,0 +1,29 @@
+{
+ "Idle": {
+  "length": 2.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.8,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HopStart"
+   },
+   {
+    "t": 0.65,
+    "name": "Land"
+   }
+  ]
+ },
+ "Act": {
+  "length": 1.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ }
+}

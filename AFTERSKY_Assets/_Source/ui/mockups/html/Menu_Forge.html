@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url('file:///workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/fonts/local.css');
+:root{
+  --a950:#0a0b0d;--a900:#111215;--a850:#16181b;--a800:#1c1e22;--a700:#272a2f;--a600:#373a40;--a500:#4f535a;--a400:#787c83;--a300:#a2a4a7;
+  --b200:#c9c3b6;--b100:#e4dfd3;--b50:#f4f1ea;
+  --lantern:#ffd27a;--amber:#ffb347;--bronze:#cd7f32;--silver:#9cc7ff;--wgold:#fff1c1;--gold:#ffd447;--dust:#c9d8ff;--ember:#ff5a1f;
+  --good:#86c08a;--bad:#e0644a;
+  --line: rgba(228,223,211,.13);--line2: rgba(228,223,211,.22);--line3: rgba(228,223,211,.38);
+  --panel: linear-gradient(180deg, rgba(22,24,27,.88), rgba(12,13,15,.92));
+  --glass: rgba(10,11,13,.62);
+  --fd: 'Oswald', 'Arial Narrow', sans-serif; --fu: 'Montserrat', 'Inter', sans-serif; --fl: 'Merriweather', Georgia, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#050506}
+body{font-family:var(--fu);color:var(--b200);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"lnum" 1}
+.ico{display:inline-block;vertical-align:middle;flex:none}
+.d{font-family:var(--fd);text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--b100)}
+.cap{font-family:var(--fu);text-transform:uppercase;letter-spacing:.2em;font-size:10.5px;font-weight:600;color:var(--a400)}
+.lore{font-family:var(--fl);font-style:italic;font-weight:300;color:var(--b100)}
+.num{font-family:var(--fd);font-weight:500;letter-spacing:.02em}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* panel with crafted corner ticks */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.035)}
+.panel::before,.panel::after{content:"";position:absolute;width:10px;height:10px;pointer-events:none;border-color:rgba(228,223,211,.42);border-style:solid}
+.panel::before{left:-1px;top:-1px;border-width:1px 0 0 1px;border-top-left-radius:4px}
+.panel::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;border-bottom-right-radius:4px}
+.glass{background:linear-gradient(180deg,rgba(14,15,18,.62),rgba(8,9,11,.7));border:1px solid var(--line);border-radius:4px;backdrop-filter:blur(6px)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2) 12%,var(--line2) 88%,transparent)}
+.vrule{width:1px;background:linear-gradient(180deg,transparent,var(--line2) 12%,var(--line2) 88%,transparent)}
+/* keycaps */
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:4px;
+  font-family:var(--fd);font-weight:500;font-size:13px;letter-spacing:.04em;color:var(--b50);
+  background:linear-gradient(180deg,#3a3d43,#26282d);border:1px solid rgba(255,255,255,.16);border-bottom-width:3px;border-bottom-color:#141518;
+  box-shadow:0 1px 0 rgba(0,0,0,.6);text-transform:uppercase;line-height:1}
+.kc.s{min-width:18px;height:18px;font-size:10.5px;padding:0 4px;border-bottom-width:2px;border-radius:3px}
+.kc.l{min-width:30px;height:30px;font-size:15px}
+.kc .ico{width:15px;height:15px}
+.kc.s .ico{width:12px;height:12px}
+.kc.mouse{padding:0 2px}
+/* gamepad glyph placeholders (neutral; real glyphs come from UserInputService:GetImageForKeyCode) */
+.gp{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#4a4e56,#24262b);border:1px solid rgba(255,255,255,.22);color:var(--b50);
+  font-family:var(--fd);font-size:12px;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.5);position:relative}
+.gp.s{width:20px;height:20px;font-size:10px}
+.gp.l{width:32px;height:32px;font-size:13px}
+.gp.sh{border-radius:7px 7px 5px 5px;width:34px;height:22px;font-size:10.5px}
+.gp.tr{border-radius:9px 9px 5px 5px;width:30px;height:26px;font-size:10.5px}
+.gp.dp{border-radius:5px;background:none;border:none;box-shadow:none}
+.gp svg{display:block}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 20px;border-radius:4px;
+  font-family:var(--fd);font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--b100);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line2)}
+.btn.primary{color:#1d1407;background:linear-gradient(180deg,#ffe3a6,#f0b85c);border-color:#ffe7b5;box-shadow:0 0 24px rgba(255,210,122,.28), inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{background:none}
+.btn.dis{opacity:.42}
+.btn.sm{height:30px;padding:0 12px;font-size:12px;gap:6px}
+.focus{outline:2px solid var(--lantern);outline-offset:2px;box-shadow:0 0 0 6px rgba(255,210,122,.12),0 0 28px rgba(255,210,122,.25)}
+/* bars */
+.bar{position:relative;height:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;display:block}
+.bar .hl{position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.45)}
+/* item slot */
+.slot{position:relative;width:64px;height:64px;border-radius:5px;background:linear-gradient(180deg,rgba(30,32,36,.9),rgba(12,13,15,.95));
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slot img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.slot .lvl{position:absolute;right:4px;bottom:2px;font-family:var(--fd);font-size:11px;color:var(--b100);text-shadow:0 1px 2px #000}
+.slot .enh{position:absolute;left:4px;top:2px;font-family:var(--fd);font-size:11px;color:var(--lantern);text-shadow:0 1px 2px #000}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid var(--line2);color:var(--b100);background:rgba(0,0,0,.35)}
+
+.tabs{display:flex;align-items:stretch;gap:2px;height:100%}
+.tab{display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;font-family:var(--fd);font-size:13.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(228,223,211,.55);position:relative}
+.tab.on{color:var(--b50)}
+.tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--lantern);box-shadow:0 0 12px var(--lantern),0 0 2px var(--lantern)}
+.tab.on .ico{color:var(--lantern)!important;filter:drop-shadow(0 0 6px rgba(255,210,122,.6))}
+.sect{font-family:var(--fd);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--b100);display:flex;align-items:center;gap:12px}
+.sect::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.row{display:flex;align-items:center}
+.muted{color:var(--a400)}
+.small{font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.seg span{padding:7px 12px;font-family:var(--fd);font-size:13px;letter-spacing:.08em;color:var(--b200);border-right:1px solid var(--line)}
+.seg span:last-child{border-right:none}
+.seg span.on{background:rgba(255,210,122,.14);color:var(--lantern)}
+.sq{width:30px;height:30px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.sq.on{border-color:rgba(255,210,122,.7);background:rgba(255,210,122,.12)}
+.toggle{width:46px;height:24px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line2);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--a400)}
+.toggle.on{background:rgba(255,210,122,.25);border-color:rgba(255,210,122,.7)}
+.toggle.on::after{left:25px;background:var(--lantern);box-shadow:0 0 10px var(--lantern)}
+</style></head><body style="width:1920px;height:1080px;position:relative">
+  <div style="position:absolute;inset:-40px;background:url('file:///workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/renders/kindle_night.png') center/cover;filter:blur(16px) brightness(.36) saturate(.55)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,210,122,.07),transparent 55%),linear-gradient(180deg,rgba(6,7,8,.55),rgba(6,7,8,.82))"></div>
+  <!-- top bar -->
+  <div style="position:absolute;left:0;right:0;top:0;height:74px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(8,9,11,.85),rgba(8,9,11,.55));display:flex;align-items:center;padding:0 40px">
+    <div style="display:flex;justify-content:flex-start;align-items:center;gap:12px;height:100%"><span class="kc ">Q</span><div class="tabs"><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9.5h14l-1.2 10.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/><path d="M5 9.5l1-2.5h12l1 2.5"/><path d="M10 14h4"/></g></svg><span>Inventory</span><span class="kc s">I</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9Z" opacity=".45"/><path d="M12 6.8l4.6 3.1-1.3 5.6L12 17.2l-4-2.6-1-4.5Z"/></g><g fill="currentColor" opacity="0.22"><path d="M12 6.8l4.6 3.1-1.3 5.6L12 17.2l-4-2.6-1-4.5Z"/></g></svg><span>Stats</span><span class="kc s">P</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="4.8" r="2"/><circle cx="5.5" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/><circle cx="5.5" cy="19.2" r="2"/><circle cx="18.5" cy="19.2" r="2"/><path d="M10.6 6.3 6.9 10.5M13.4 6.3l3.7 4.2M5.5 14v3.2M18.5 14v3.2"/></g></svg><span>Skill Tree</span><span class="kc s">K</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 17.5 8 12l5 2.5 3.5-6 4 1.5" opacity=".7"/><circle cx="3.5" cy="17.5" r="1.1"/><circle cx="8" cy="12" r="1.1"/><circle cx="13" cy="14.5" r="1.1"/><circle cx="20.5" cy="10" r="1.1"/></g><g fill="currentColor" opacity="1"><path d="M16.5 4.3 Q16.9116 8.0884 20.7 8.5 Q16.9116 8.9116 16.5 12.7 Q16.0884 8.9116 12.3 8.5 Q16.0884 8.0884 16.5 4.3Z"/></g></svg><span>Constellations</span><span class="kc s">N</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.5c-4.6-1.6-7.5-5.4-7.5-10 0-1.5.3-2.9.9-4.2M12 20.5c4.6-1.6 7.5-5.4 7.5-10 0-1.5-.3-2.9-.9-4.2"/><path d="M5.4 9.3c1.2.1 2.2.9 2.5 2M4.9 13c1.3-.3 2.6.3 3.2 1.4M6.8 16.4c1.2-.6 2.6-.4 3.5.5M18.6 9.3c-1.2.1-2.2.9-2.5 2M19.1 13c-1.3-.3-2.6.3-3.2 1.4M17.2 16.4c-1.2-.6-2.6-.4-3.5.5"/></g><g fill="currentColor" opacity="1"><path d="M12 4.6 Q12.3528 7.847199999999999 15.6 8.2 Q12.3528 8.5528 12 11.799999999999999 Q11.6472 8.5528 8.4 8.2 Q11.6472 7.847199999999999 12 4.6Z"/></g></svg><span>Titles</span><span class="kc s">Y</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 4.5h10.5a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19Z"/><path d="M5 17.5a1.5 1.5 0 0 1 1.5-1.5h11"/><path d="M8.5 8h5.5M8.5 11h4"/><path d="M20.5 3.5 15 12.2l-.6 1.9 1.6-1.1 5.3-8.4Z" fill="currentColor" fill-opacity=".25"/></g></svg><span>Journal</span><span class="kc s">J</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 10.5V20h17v-9.5"/><path d="M2.5 10.5 4.5 4h15l2 6.5c0 1.4-1.2 2.5-2.6 2.5s-2.6-1.1-2.6-2.5c0 1.4-1.2 2.5-2.6 2.5S11 11.9 11 10.5c0 1.4-1.2 2.5-2.6 2.5s-2.6-1.1-2.6-2.5c0 1.4-1.3 2.5-2.7 2.5"/></g><g fill="currentColor" opacity="1"><path d="M12 13.8 Q12.294 16.506 15 16.8 Q12.294 17.094 12 19.8 Q11.706 17.094 9 16.8 Q11.706 16.506 12 13.8Z"/></g></svg><span>Star Shop</span><span class="kc s">B</span></div><div class="tab on"><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:#ffd27a" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5h13c0 2.5-1.9 4-4.5 4.3v2.2h-4v-2.2C5.7 13.4 3.5 12 3.5 9.5Z"/><path d="M6 20h10.5l-1.7-4H7.7Z"/><path d="m15.5 3.2 5.3 5.3M18.2 5.9 14 10.1"/></g></svg><span>Forge</span><span class="kc s">U</span></div><div class="tab "><svg class="ico"  width="18" height="18" viewBox="0 0 24 24" style="color:rgba(228,223,211,.55)" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/><circle cx="12" cy="12" r="6.6"/></g></svg><span>Settings</span><span class="kc s">O</span></div></div><span class="kc ">E</span></div>
+    <div style="flex:1"></div>
+    <div style="display:flex;justify-content:flex-end"><div style="display:flex;align-items:center;gap:18px;justify-content:flex-end">
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" style="filter:drop-shadow(0 0 5px rgba(201,216,255,.7));color:#c9d8ff" width="20" height="20" viewBox="0 0 24 24" style="color:#c9d8ff" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" opacity="1"><path d="M10 3.3000000000000007 Q10.861 10.639 18.2 11.5 Q10.861 12.361 10 19.7 Q9.139 12.361 1.8000000000000007 11.5 Q9.139 10.639 10 3.3000000000000007Z"/><path d="M18.3 1.6 Q18.678 4.822 21.900000000000002 5.2 Q18.678 5.578 18.3 8.8 Q17.922 5.578 14.700000000000001 5.2 Q17.922 4.822 18.3 1.6Z" opacity=".85"/><path d="M18.5 15.9 Q18.773 18.227 21.1 18.5 Q18.773 18.773 18.5 21.1 Q18.227 18.773 15.9 18.5 Q18.227 18.227 18.5 15.9Z" opacity=".7"/><circle cx="4" cy="20" r="1" opacity=".6"/><circle cx="21" cy="12" r=".8" opacity=".5"/></g></svg><span class="num" style="font-size:20px;color:var(--b50)">482.6K</span></span><span class="cap" style="font-size:9px;letter-spacing:.2em">Carried</span></div>
+    <div class="vrule" style="height:34px"></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ico"  width="15" height="15" viewBox="0 0 24 24" style="color:#ffd27a" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.5c2.6 2.9 4 5.1 4 7.3a4 4 0 0 1-8 0c0-2.2 1.4-4.4 4-7.3Z"/><path d="M9 21h6M12 14.8V21"/></g></svg><span class="num" style="font-size:16px;color:var(--b100)">34.2M</span></span><span class="cap" style="font-size:9px;letter-spacing:.2em">Banked</span></div>
+  </div></div>
+  </div>
+  <!-- title -->
+  <div style="position:absolute;left:64px;top:104px;display:flex;align-items:flex-end;gap:22px">
+    <div class="d" style="font-size:40px;letter-spacing:.16em;color:var(--b50);line-height:1">Forge</div>
+    <div class="cap" style="padding-bottom:5px;color:var(--a300)">Craft · fuse · temper · enhance · reforge · socket · salvage</div>
+  </div>
+  
+  <div style="position:absolute;left:64px;right:64px;top:170px;bottom:76px"><div style="display:flex;gap:28px;height:100%"><div style="width:240px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="m14.5 4.5 5 5M17 7l-9.5 9.5M5 21l2.5-4.5L9 18Z"/><path d="M4 8h5M6.5 5.5v5" opacity=".7"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Craft</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="12" cy="16" r="3.5"/></g><g fill="currentColor" opacity="1"><path d="M12 9.1 Q12.2352 11.2648 14.4 11.5 Q12.2352 11.7352 12 13.9 Q11.7648 11.7352 9.6 11.5 Q11.7648 11.2648 12 9.1Z"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Fuse</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3c3 3.2 4.5 5.8 4.5 8.2A4.5 4.5 0 0 1 12 15.5a4.5 4.5 0 0 1-4.5-4.3C7.5 9 9 6.5 12 3Z"/><path d="M12 21v-5M9.5 18.5 12 21l2.5-2.5"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Temper</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.5V6M7 11l5-5 5 5"/><path d="M7 3.5h10" /></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Enhance</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9a7 7 0 0 1 12.5-2.5L19 8.5M19 15a7 7 0 0 1-12.5 2.5L5 15.5"/><path d="M19 4v4.5h-4.5M5 20v-4.5h4.5"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Reforge</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.5 19 9l-7 11.5L5 9Z"/><path d="M5 9h14M9.5 9 12 20.5 14.5 9 12 3.5 9.5 9" opacity=".55"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Socket</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid transparent;background:none">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#c9c3b6" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/></g></svg><span class="d" style="font-size:15px;color:var(--b200)">Salvage</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:4px;border-left:2px solid #ffe9a8;background:linear-gradient(90deg,rgba(255,233,168,.13),transparent)">
+      <svg class="ico"  width="20" height="20" viewBox="0 0 24 24" style="color:#fff1c1" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" opacity="1"><path d="M12 2.5 Q12.7315 11.2685 21.5 12 Q12.7315 12.7315 12 21.5 Q11.2685 12.7315 2.5 12 Q11.2685 11.2685 12 2.5Z"/><path d="M12 7 Q12.385 11.615 17 12 Q12.385 12.385 12 17 Q11.615 12.385 7 12 Q11.615 11.615 12 7Z" transform="rotate(45 12 12)" opacity=".6"/></g></svg><span class="d" style="font-size:15px;color:#fff1c1">Celestial</span></div>
+    <div style="flex:1"></div><div class="panel" style="padding:16px;display:flex;gap:12px;align-items:center"><svg class="ico"  width="26" height="26" viewBox="0 0 24 24" style="color:#ffb36b" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5h13c0 2.5-1.9 4-4.5 4.3v2.2h-4v-2.2C5.7 13.4 3.5 12 3.5 9.5Z"/><path d="M6 20h10.5l-1.7-4H7.7Z"/><path d="m15.5 3.2 5.3 5.3M18.2 5.9 14 10.1"/></g></svg><div><div class="d" style="font-size:14px">Two-Hands Ozzie</div><div class="cap" style="font-size:9px">Kindle's Forge</div></div></div></div>
+    <div class="panel" style="flex:1;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(255,233,168,.12),transparent 42%),radial-gradient(ellipse at 50% 110%,rgba(255,90,31,.12),transparent 55%),linear-gradient(180deg,#0d0e11,#121216)">
+    <div style="position:absolute;left:50%;top:0;width:760px;height:660px;transform:translateX(-50%)">
+      <svg style="position:absolute;inset:0" width="760" height="660"><line x1="380" y1="330" x2="380" y2="146" stroke="rgba(255,233,168,.45)" stroke-width="1.5" stroke-dasharray="0"/><line x1="380" y1="330" x2="554.9943989983083" y2="273.1408730350097" stroke="rgba(255,233,168,.45)" stroke-width="1.5" stroke-dasharray="0"/><line x1="380" y1="330" x2="488.15248642181507" y2="478.8591269649903" stroke="rgba(224,100,74,.45)" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="380" y1="330" x2="271.84751357818493" y2="478.8591269649903" stroke="rgba(255,233,168,.45)" stroke-width="1.5" stroke-dasharray="0"/><line x1="380" y1="330" x2="205.00560100169176" y2="273.14087303500963" stroke="rgba(255,233,168,.45)" stroke-width="1.5" stroke-dasharray="0"/><circle cx="380" cy="330" r="230" fill="none" stroke="rgba(255,233,168,.12)" stroke-width="1"/><circle cx="380" cy="330" r="96" fill="none" stroke="rgba(255,233,168,.35)" stroke-width="1"/></svg>
+      <div style="position:absolute;left:380px;top:100px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px">
+      <div style="position:relative;width:76px;height:76px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #e0313b2e), #0d0e10;border:1px solid #e0313bb0;box-shadow:0 0 14px #e0313b66, inset 0 0 16px #e0313b44;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#e0313b"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Weapons/Swords/Starfall_Edge.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      <span style="font-size:12px;font-weight:700;color:var(--b100);text-align:center">Starfall Edge</span>
+      <span class="num" style="font-size:13px;color:#86c08a">✓ 1 / 1</span></div><div style="position:absolute;left:598.7429987478853px;top:258.9260912937621px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px">
+      <div style="position:relative;width:76px;height:76px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #ff8c1a2e), #0d0e10;border:1px solid #ff8c1ab0;;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#ff8c1a"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Items/Boss_Trophies/Heart_of_the_Crater.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      <span style="font-size:12px;font-weight:700;color:var(--b100);text-align:center">Heart of the Crater</span>
+      <span class="num" style="font-size:13px;color:#86c08a">✓ 1 / 1</span></div><div style="position:absolute;left:515.1906080272688px;top:516.073908706238px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px">
+      <div style="position:relative;width:76px;height:76px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #e0313b2e), #0d0e10;border:1px solid #e0313bb0;box-shadow:0 0 14px #e0313b66, inset 0 0 16px #e0313b44;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#e0313b"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Items/Currency_Special/Fallen_Star_Fragment.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      <span style="font-size:12px;font-weight:700;color:var(--b100);text-align:center">Fallen Star Fragment</span>
+      <span class="num" style="font-size:13px;color:#e0644a">✕ 2 / 3</span></div><div style="position:absolute;left:244.8093919727312px;top:516.073908706238px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px">
+      <div style="position:relative;width:76px;height:76px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #e0313b2e), #0d0e10;border:1px solid #e0313bb0;box-shadow:0 0 14px #e0313b66, inset 0 0 16px #e0313b44;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#e0313b"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Items/Currency_Special/Starshard.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      <span style="font-size:12px;font-weight:700;color:var(--b100);text-align:center">Starshard</span>
+      <span class="num" style="font-size:13px;color:#86c08a">✓ 14 / 10</span></div><div style="position:absolute;left:161.2570012521147px;top:258.92609129376206px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px">
+      <div style="position:relative;width:76px;height:76px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #ff8c1a2e), #0d0e10;border:1px solid #ff8c1ab0;;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#ff8c1a"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Items/Currency_Special/Stardust_Ingot.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      <span style="font-size:12px;font-weight:700;color:var(--b100);text-align:center">Stardust Ingot</span>
+      <span class="num" style="font-size:13px;color:#86c08a">✓ 5 / 5</span></div>
+      <div style="position:absolute;left:380px;top:330px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div style="position:relative;width:132px;height:132px;flex:none;border-radius:5px;
+    background:linear-gradient(180deg,rgba(26,28,32,.92) 30%, #ffe9a82e), #0d0e10;border:1px solid #ffe9a8b0;box-shadow:0 0 18px #ffe9a888, inset 0 0 18px #ffe9a855;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <span style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffe9a8"></span>
+    <img src="file:///workspace/lead-radar-deploy/AFTERSKY_Assets/UI/Kit/ItemIcons/Weapons/Swords/The_First_Light.png" style="width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))">
+    
+    
+    
+    
+    
+  </div>
+      </div></div>
+    <div style="position:absolute;left:0;right:0;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <span class="d" style="font-size:30px;color:#fff1c1;text-shadow:0 0 24px rgba(255,233,168,.6)">The First Light</span>
+      <span class="cap" style="color:#ffe9a8">Celestial sword · forge only</span>
+      <span style="font-size:13.5px;font-weight:500;color:var(--b200);max-width:560px;text-align:center;line-height:1.5;margin-top:4px">Hits draw lines of light between enemies; 15% of damage to one spreads to all linked.</span></div>
+  </div><div class="panel" style="width:420px;padding:24px;display:flex;flex-direction:column;gap:14px">
+    <span class="sect">Celestial forging</span>
+    <span style="font-size:13px;line-height:1.55;font-weight:500;color:var(--b200)">Mythic item + any boss trophy + 3 Fallen Star Fragments + 10 Starshards + 5 Stardust Ingots. The rarest thing a Stray can make.</span>
+    <div class="rule"></div>
+    <div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Stat multiplier</span><span class="num" style="font-size:15px;color:var(--b50)">×2.30 → ×2.80</span></div><div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Substats</span><span class="num" style="font-size:15px;color:var(--b50)">4 → 5</span></div><div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Sockets</span><span class="num" style="font-size:15px;color:var(--b50)">3 (kept)</span></div><div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Enhancement</span><span class="num" style="font-size:15px;color:var(--b50)">+6 (kept)</span></div><div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Item level</span><span class="num" style="font-size:15px;color:var(--b50)">1,280 (kept)</span></div>
+    <div class="rule"></div>
+    <div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span class="muted">Cost</span><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" style="filter:drop-shadow(0 0 5px rgba(201,216,255,.7));color:#c9d8ff" width="15" height="15" viewBox="0 0 24 24" style="color:#c9d8ff" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" opacity="1"><path d="M10 3.3000000000000007 Q10.861 10.639 18.2 11.5 Q10.861 12.361 10 19.7 Q9.139 12.361 1.8000000000000007 11.5 Q9.139 10.639 10 3.3000000000000007Z"/><path d="M18.3 1.6 Q18.678 4.822 21.900000000000002 5.2 Q18.678 5.578 18.3 8.8 Q17.922 5.578 14.700000000000001 5.2 Q17.922 4.822 18.3 1.6Z" opacity=".85"/><path d="M18.5 15.9 Q18.773 18.227 21.1 18.5 Q18.773 18.773 18.5 21.1 Q18.227 18.773 15.9 18.5 Q18.227 18.227 18.5 15.9Z" opacity=".7"/><circle cx="4" cy="20" r="1" opacity=".6"/><circle cx="21" cy="12" r=".8" opacity=".5"/></g></svg><span class="num" style="font-size:18px;color:var(--b50)">10M</span></span></div>
+    <div class="row" style="justify-content:space-between;font-size:12px;font-weight:600"><span class="muted">Paid from</span><span style="color:var(--b100)">Banked 34.2M</span></div>
+    <div style="flex:1"></div>
+    <div style="padding:12px 14px;border-radius:4px;border:1px solid rgba(224,100,74,.45);background:rgba(224,100,74,.07);display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;color:#f2a08f"><svg class="ico"  width="16" height="16" viewBox="0 0 24 24" style="color:#f2a08f" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></g></svg>Missing 1 Fallen Star Fragment</div>
+    <span class="btn primary dis" style="height:50px;font-size:16px">Forge · <span style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" style="filter:drop-shadow(0 0 5px rgba(201,216,255,.7));color:#c9d8ff" width="15" height="15" viewBox="0 0 24 24" style="color:#c9d8ff" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" opacity="1"><path d="M10 3.3000000000000007 Q10.861 10.639 18.2 11.5 Q10.861 12.361 10 19.7 Q9.139 12.361 1.8000000000000007 11.5 Q9.139 10.639 10 3.3000000000000007Z"/><path d="M18.3 1.6 Q18.678 4.822 21.900000000000002 5.2 Q18.678 5.578 18.3 8.8 Q17.922 5.578 14.700000000000001 5.2 Q17.922 4.822 18.3 1.6Z" opacity=".85"/><path d="M18.5 15.9 Q18.773 18.227 21.1 18.5 Q18.773 18.773 18.5 21.1 Q18.227 18.773 15.9 18.5 Q18.227 18.227 18.5 15.9Z" opacity=".7"/><circle cx="4" cy="20" r="1" opacity=".6"/><circle cx="21" cy="12" r=".8" opacity=".5"/></g></svg><span class="num" style="font-size:16px;color:#1d1407">10M</span></span></span>
+  </div></div></div>
+  <!-- footer -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:58px;border-top:1px solid var(--line);background:rgba(8,9,11,.72);display:flex;align-items:center;padding:0 64px">
+    <div style="display:flex;align-items:center"><span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--b100)"><span class="kc mouse "><svg class="ico"  width="17" height="17" viewBox="0 0 24 24" style="color:currentColor" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7.5M6 10.5h12"/></g><g fill="currentColor" opacity="1"><path d="M12 3.2V10.4H6.1V9A5.9 5.9 0 0 1 12 3.2Z"/></g></svg></span><span>Pick ingredient</span></span><span style="width:22px"></span><span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--b100)"><span class="kc ">W</span><span class="kc ">S</span><span>Services</span></span><span style="width:22px"></span><span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--b100)"><span class="kc ">Enter</span><span>Forge</span></span><span style="width:22px"></span><span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--b100)"><span class="kc ">Alt</span><span>Compare</span></span></div>
+    <div style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--b100)"><span class="kc ">U</span><span>Close</span></div>
+  </div>
+  <div class="grain"></div></body></html>

@@ -1,0 +1,83 @@
+{
+ "name": "Hut_on_Chicken_Legs",
+ "folder": "Missions/Fable/Baba_Yaga/Hut_on_Chicken_Legs",
+ "category": "Missions/Fable/Baba_Yaga",
+ "cls": "hut",
+ "role": "figure",
+ "size": [
+  12.3,
+  10.61,
+  25.43
+ ],
+ "bones": 8,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Baba_Yaga/Hut_on_Chicken_Legs.png",
+ "summary": "Wandering hut; turns and kneels when addressed.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 6.167,
+   "frames": 185,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: the hut shifts its weight from leg to leg, settling and creaking; now and then a foot scratches.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Hut_on_Chicken_Legs/Hut_on_Chicken_Legs_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.467,
+   "frames": 74,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.234,
+     "frame": 37,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Chicken walk: high-stepping clawed strides, the whole hut bobbing and rolling.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Hut_on_Chicken_Legs/Hut_on_Chicken_Legs_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 8.333,
+   "frames": 250,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TurnStart"
+    },
+    {
+     "t": 3.085,
+     "frame": 93,
+     "name": "Kneeled"
+    },
+    {
+     "t": 6.169,
+     "frame": 185,
+     "name": "Rising"
+    }
+   ],
+   "notes": "'Turn your front to me': (rotate the model to face the player in script during TurnStart..Kneeled) the hut folds its legs and kneels so the door is reachable, holds, then rises.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Hut_on_Chicken_Legs/Hut_on_Chicken_Legs_Act.fbx"
+  }
+ ]
+}
