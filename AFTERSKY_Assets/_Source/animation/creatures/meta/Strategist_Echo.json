@@ -1,0 +1,247 @@
+{
+ "name": "Strategist_Echo",
+ "folder": "Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo",
+ "category": "Missions/God_Tier/The_Grey_Eyed_Strategist",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.95,
+  4.14,
+  13.7
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo.png",
+ "summary": "Grey-Eyed Strategist final trial avatar: shield and spear.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.3,
+   "frames": 129,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.333,
+   "frames": 40,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.672,
+     "frame": 20,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.923
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.969,
+     "frame": 29,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.185,
+     "frame": 36,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.92s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.3,
+   "frames": 69,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.14
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.202,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.295,
+     "frame": 39,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.402,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (1.14s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.467,
+   "frames": 134,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.629
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.675,
+     "frame": 50,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.864,
+     "frame": 56,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.284,
+     "frame": 69,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 3.026,
+     "frame": 91,
+     "name": "HitStart2"
+    },
+    {
+     "t": 3.11,
+     "frame": 93,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.218,
+     "frame": 97,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Foreseen: Reads the move: a sweep flowing straight into a rising chop. Two-hit combo: wide sweep (1.63s telegraph) flowing straight into a rising overhead chop (a 0.47s beat, then a 0.67s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.5,
+   "frames": 135,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.411,
+     "frame": 42,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.411,
+     "frame": 42,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.501,
+     "frame": 135,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.7,
+   "frames": 81,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.545,
+     "frame": 46,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.545,
+     "frame": 46,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.687,
+     "frame": 81,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Strategist_Echo/Strategist_Echo_Death.fbx"
+  }
+ ]
+}

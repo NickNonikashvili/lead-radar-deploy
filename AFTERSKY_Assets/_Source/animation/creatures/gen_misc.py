@@ -975,10 +975,13 @@ def build_rings(rig, spec):
     T = 6.0
     acts = [loop(S, "Idle", T, lambda t: {"Ring_Outer": 4 * math.sin(2 * math.pi * t / T), "Ring_Middle": 4 * math.sin(2 * math.pi * t / T + 1), "Ring_Inner": 4 * math.sin(2 * math.pi * t / T + 2)},
                  "Idle: the rings rock gently on their pins.")]
-    keys = [(0, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}), (1.0, {"Ring_Outer": 90.0}, 'io'), (2.0, {"Ring_Middle": -90.0}, 'io'),
-            (3.0, {"Ring_Inner": 90.0}, 'io'), (4.5, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}, 'io')]
+    # the bronze yoke/base is skinned to Ring_Outer, so the outer ring only rocks; the middle and inner rings do the turning
+    keys = [(0, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}), (1.0, {"Ring_Outer": 8.0, "Ring_Middle": 90.0}, 'io'),
+            (2.0, {"Ring_Outer": -6.0, "Ring_Inner": -90.0}, 'io'), (3.0, {"Ring_Outer": 0.0, "Ring_Middle": 180.0, "Ring_Inner": -180.0}, 'io'),
+            (4.5, {"Ring_Outer": 0.0, "Ring_Middle": 0.0, "Ring_Inner": 0.0}, 'io')]
     acts.append(fin(S, "Act", keys, [(1.0, "SFX_Click"), (2.0, "SFX_Click"), (3.0, "SFX_Click"), (3.0, "Aligned")], None,
-                    "Solve demo: each ring turns a quarter on its pins in turn until the shadows align (Aligned), then resets. In game drive each ring bone directly."))
+                    "Solve demo: the middle and inner rings turn on their pins in turn until the shadows align (Aligned), then reset; the outer ring only rocks "
+                    "(the base is skinned to Ring_Outer, so turning it far would tilt the base). In game drive the ring bones directly."))
     return acts
 
 
@@ -1007,8 +1010,9 @@ def build_trebuchet(rig, spec):
         return {"Arm": (theta, 0, 0), "Counterweight": (-theta, 0, 0), "Sling": (sling, 0, 0)}
     T = 4.0
     acts = [loop(S, "Idle", T, lambda t: arm_pose(1.5 * math.sin(2 * math.pi * t / T), 6 * math.sin(2 * math.pi * t / T + 1)), "Idle: cocked and creaking, the sling swaying.")]
-    keys = [(0, arm_pose(0, 0)), (0.6, arm_pose(4, 10), 'io'), (0.75, arm_pose(-70, -30), 'in2'), (1.0, arm_pose(-130, -110), 'out'), (1.3, arm_pose(-140, -150), 'io'),
-            (2.0, arm_pose(-120, -90), 'io'), (5.0, arm_pose(0, 0), 'io')]
+    # the upper A-frame is partly skinned to the Arm bone, so the swing is kept to ~80 deg (more tears the frame); the sling whips past it
+    keys = [(0, arm_pose(0, 0)), (0.6, arm_pose(4, 10), 'io'), (0.75, arm_pose(-40, -30), 'in2'), (1.0, arm_pose(-78, -110), 'out'), (1.3, arm_pose(-82, -150), 'io'),
+            (2.0, arm_pose(-70, -90), 'io'), (5.0, arm_pose(0, 0), 'io')]
     acts.append(fin(S, "Act", keys, [(0.0, "TelegraphStart"), (0.6, "SFX_Creak"), (1.0, "Release"), (2.0, "ReloadStart"), (5.0, "Loaded")], (0.0, 0.6),
                     "Fire: the arm shudders, then the counterweight drops and the arm whips over the top; the sling releases its paper-wrapped shot "
                     "(Release ~1.0 s), then it is slowly cranked back down."))

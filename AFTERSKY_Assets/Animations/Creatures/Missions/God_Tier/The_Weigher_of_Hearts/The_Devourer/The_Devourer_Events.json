@@ -1,0 +1,94 @@
+{
+ "Idle": {
+  "length": 4.267,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 1.567,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.783,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Attack1": {
+  "length": 1.867,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.659
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.759,
+    "name": "HitStart"
+   },
+   {
+    "t": 0.887,
+    "name": "SFX_Snap"
+   },
+   {
+    "t": 0.899,
+    "name": "HitEnd"
+   }
+  ]
+ },
+ "Act": {
+  "length": 4.5,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.752,
+    "name": "JawsOpen"
+   },
+   {
+    "t": 3.383,
+    "name": "JawsSnap"
+   }
+  ]
+ },
+ "Hit": {
+  "length": 0.633,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "HitReact"
+   }
+  ]
+ },
+ "Death": {
+  "length": 2.767,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "DeathStart"
+   },
+   {
+    "t": 1.566,
+    "name": "DeathGround"
+   },
+   {
+    "t": 2.757,
+    "name": "DeathEnd"
+   }
+  ]
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "name": "Forgotten_Emperor",
+ "folder": "Missions/Historical/Alexander/Forgotten_Emperor",
+ "category": "Missions/Historical/Alexander",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.02,
+  1.47,
+  7.8
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Alexander/Forgotten_Emperor.png",
+ "summary": "Alexander final trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.567,
+   "frames": 107,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.558,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.833,
+   "frames": 55,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.875
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.918,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.104,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.87s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.0,
+   "frames": 60,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.08
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.124,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.314,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.08s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.033,
+   "frames": 91,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.655
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.543,
+     "frame": 46,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.738,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.738,
+     "frame": 52,
+     "name": "Release"
+    },
+    {
+     "t": 1.738,
+     "frame": 52,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Imperial Command: Commands the chariots in with a raised sword. Raises one hand to the sky and holds (1.54s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.733,
+   "frames": 112,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.171,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.171,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.737,
+     "frame": 112,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.233,
+   "frames": 67,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.283,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.231,
+     "frame": 67,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Alexander/Forgotten_Emperor/Forgotten_Emperor_Death.fbx"
+  }
+ ]
+}

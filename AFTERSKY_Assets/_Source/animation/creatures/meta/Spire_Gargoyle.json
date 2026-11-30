@@ -1,0 +1,120 @@
+{
+ "name": "Spire_Gargoyle",
+ "folder": "Monsters/Old_Babel/Spire_Gargoyle",
+ "category": "Monsters/Old_Babel",
+ "cls": "gargoyle",
+ "role": "monster",
+ "size": [
+  8.98,
+  6.13,
+  6.23
+ ],
+ "bones": 27,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Old_Babel/Spire_Gargoyle.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.667,
+   "frames": 110,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Spire_Gargoyle/Spire_Gargoyle_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.867,
+   "frames": 26,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats, body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Spire_Gargoyle/Spire_Gargoyle_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.567,
+   "frames": 47,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.466
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.52,
+     "frame": 16,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.67,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rises out of its crouch, wings flared and talon raised (0.47s telegraph), then rakes down.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Spire_Gargoyle/Spire_Gargoyle_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Spire_Gargoyle/Spire_Gargoyle_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.5,
+   "frames": 75,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.371,
+     "frame": 41,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.513,
+     "frame": 75,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last wing-flare, then it crumples onto its side, wings folding.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/Spire_Gargoyle/Spire_Gargoyle_Death.fbx"
+  }
+ ]
+}

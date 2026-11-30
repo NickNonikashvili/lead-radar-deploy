@@ -1,0 +1,91 @@
+{
+ "name": "Giants_Stallion",
+ "folder": "Missions/God_Tier/The_Shapeshifting_Trickster/Giants_Stallion",
+ "category": "Missions/God_Tier/The_Shapeshifting_Trickster",
+ "cls": "quadruped",
+ "role": "figure",
+ "size": [
+  3.08,
+  17.71,
+  11.64
+ ],
+ "bones": 17,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Giants_Stallion.png",
+ "summary": "The giant's horse that wrecks the wall overnight.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.0,
+   "frames": 150,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Giants_Stallion/Giants_Stallion_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.733,
+   "frames": 22,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.368,
+     "frame": 11,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Gallop (rotary) cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Giants_Stallion/Giants_Stallion_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 2.667,
+   "frames": 80,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.841
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.989,
+     "frame": 30,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.049,
+     "frame": 31,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.049,
+     "frame": 31,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.27,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rear and kick: rears up on the hind legs, forelegs pawing the air, and hangs at the top (0.84s telegraph), then slams both forefeet down. Shockwave ring at impact.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Giants_Stallion/Giants_Stallion_Act.fbx"
+  }
+ ]
+}

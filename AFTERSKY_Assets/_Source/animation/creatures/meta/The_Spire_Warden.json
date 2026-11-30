@@ -1,0 +1,257 @@
+{
+ "name": "The_Spire_Warden",
+ "folder": "Monsters/Old_Babel/The_Spire_Warden",
+ "category": "Monsters/Old_Babel",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  21.36,
+  19.73,
+  36.23
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Old_Babel/The_Spire_Warden.png",
+ "summary": "Old Babel boss: skyscraper guardian fought down a falling tower.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 7.4,
+   "frames": 222,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 4.033,
+   "frames": 121,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 2.015,
+     "frame": 60,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.533,
+   "frames": 76,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.031
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.084,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.335,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.03s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 5.1,
+   "frames": 153,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.274
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.326,
+     "frame": 40,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.535,
+     "frame": 46,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.133,
+     "frame": 64,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 3.138,
+     "frame": 94,
+     "name": "HitStart2"
+    },
+    {
+     "t": 3.234,
+     "frame": 97,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.382,
+     "frame": 101,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.27s telegraph) flowing straight into a rising overhead chop (a 0.65s beat, then a 0.93s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.533,
+   "frames": 136,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.282
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.458,
+     "frame": 74,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.511,
+     "frame": 75,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.511,
+     "frame": 75,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.789,
+     "frame": 84,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Topple Slam: Two-handed blade plunge that shakes the falling tower. Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (2.28s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 6.2,
+   "frames": 186,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.944,
+     "frame": 58,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.944,
+     "frame": 58,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 6.203,
+     "frame": 186,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.933,
+   "frames": 28,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.433,
+   "frames": 133,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.667,
+     "frame": 50,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 2.778,
+     "frame": 83,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.778,
+     "frame": 83,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.444,
+     "frame": 133,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/Old_Babel/The_Spire_Warden/The_Spire_Warden_Death.fbx"
+  }
+ ]
+}

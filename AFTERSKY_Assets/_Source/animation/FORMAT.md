@@ -63,6 +63,8 @@ authored as **JSON keyframe files**. Tools in `_Source/animation/` then:
   - Before its first key and after its last key, a joint holds that keyed value, in Roblox too. Pin the hands and arms back to
     rest on the first and last key unless the hold is intended.
   - A joint that appears in no key stays at rest (and is not animated in Roblox).
+  - Roblox slerps each joint's rotation between keys, but the preview interpolates Euler angles. Keep every joint's turn
+    between consecutive keys under ~170°; split bigger turns with an in-between key so Roblox doesn't take the short way round.
 - `notes`: intent, VFX, SFX and camera notes. These go into the spec doc.
 - `style` values: `Core`, `Weapon`, `Class`, `Historical`, `Fable`, `God Tier`, `???`.
 

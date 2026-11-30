@@ -377,3 +377,11 @@ Fra:1 Mem:514.71M (Peak 514.88M) | Time:00:03.13 | Syncing Wren
 Fra:1 Mem:518.58M (Peak 520.68M) | Time:00:03.18 | Syncing rim
 Fra:1 Mem:518.58M (Peak 520.68M) | Time:00:03.18 | Syncing cam
 Fra:1 Mem:512.90M (Peak 520.68M) | Time:00:03.37 | Rendering 1 / 49 samples
+Fra:1 Mem:496.04M (Peak 520.68M) | Time:08:20.99 | Rendering 26 / 48 samples
+Fra:1 Mem:496.04M (Peak 520.68M) | Time:15:40.73 | Rendering 48 / 48 samples
+Saved: '/workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/renders/kindle_night.png'
+Time: 15:58.20 (Saving: 00:00.99)
+
+RENDERED /workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/blender/../renders/kindle_night.png
+
+Blender quit

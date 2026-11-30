@@ -1,0 +1,237 @@
+{
+ "name": "The_Debt",
+ "folder": "Missions/Fable/The_Pied_Piper/The_Debt",
+ "category": "Missions/Fable/The_Pied_Piper",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  6.82,
+  3.55,
+  8.95
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Pied_Piper/The_Debt.png",
+ "summary": "Pied Piper final trial: a Forgotten made of coins and rats.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.667,
+   "frames": 140,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.067,
+   "frames": 62,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.032,
+     "frame": 31,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.9,
+   "frames": 57,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.886
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.937,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.126,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.89s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.867,
+   "frames": 86,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.386
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.533,
+     "frame": 46,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.577,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.577,
+     "frame": 47,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.752,
+     "frame": 53,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.39s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.1,
+   "frames": 93,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.68
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.563,
+     "frame": 47,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.76,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.76,
+     "frame": 53,
+     "name": "Release"
+    },
+    {
+     "t": 1.76,
+     "frame": 53,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Collection: Drives a hand into the ground: the rats and coins swarm out. Raises one hand to the sky and holds (1.56s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.9,
+   "frames": 117,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.226,
+     "frame": 37,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.226,
+     "frame": 37,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.911,
+     "frame": 117,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.342,
+     "frame": 40,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.335,
+     "frame": 70,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Pied_Piper/The_Debt/The_Debt_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "name": "Faceless_Governor",
+ "folder": "Missions/Historical/Nzinga/Faceless_Governor",
+ "category": "Missions/Historical/Nzinga",
+ "cls": "biped",
+ "role": "figure",
+ "size": [
+  2.56,
+  1.2,
+  6.31
+ ],
+ "bones": 16,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Nzinga/Faceless_Governor.png",
+ "summary": "Negotiation figure in the head chair.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.333,
+   "frames": 100,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Nzinga/Faceless_Governor/Faceless_Governor_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.133,
+   "frames": 34,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.572,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Historical/Nzinga/Faceless_Governor/Faceless_Governor_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 4.167,
+   "frames": 125,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TalkLoop"
+    }
+   ],
+   "notes": "Conversation loop: alternating right/left hand gestures, nods and small weight shifts.",
+   "file": "Animations/Creatures/Missions/Historical/Nzinga/Faceless_Governor/Faceless_Governor_Act.fbx"
+  }
+ ]
+}

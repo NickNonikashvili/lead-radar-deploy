@@ -128,6 +128,8 @@ def main():
         todo.append((rec, spec))
     ok, bad = 0, []
     for rec, spec in todo:
+        if os.environ.get("AKA_SKIP_DONE") and os.path.exists(os.path.join(META, rec["name"] + ".json")):
+            continue
         try:
             process(rec, spec, not os.environ.get("AKA_NOEXPORT"), not os.environ.get("AKA_NOPREVIEW"))
             ok += 1

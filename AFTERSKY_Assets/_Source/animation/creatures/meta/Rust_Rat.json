@@ -1,0 +1,130 @@
+{
+ "name": "Rust_Rat",
+ "folder": "Monsters/Graveyard_of_Trucks/Rust_Rat",
+ "category": "Monsters/Graveyard_of_Trucks",
+ "cls": "quadruped",
+ "role": "monster",
+ "size": [
+  2.44,
+  6.13,
+  1.97
+ ],
+ "bones": 17,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.2,
+   "frames": 66,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat/Rust_Rat_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.4,
+   "frames": 12,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.202,
+     "frame": 6,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Trot cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat/Rust_Rat_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.0,
+   "frames": 30,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.319
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.396,
+     "frame": 12,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.481,
+     "frame": 14,
+     "name": "SFX_Snap"
+    },
+    {
+     "t": 0.488,
+     "frame": 15,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Bite: draws the head back with a snarl (0.32s telegraph), lunges and snaps.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat/Rust_Rat_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.333,
+   "frames": 10,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat/Rust_Rat_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.433,
+   "frames": 43,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.812,
+     "frame": 24,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.43,
+     "frame": 43,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Graveyard_of_Trucks/Rust_Rat/Rust_Rat_Death.fbx"
+  }
+ ]
+}

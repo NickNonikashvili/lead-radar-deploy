@@ -1,0 +1,222 @@
+{
+ "name": "The_Monkey_King",
+ "folder": "Missions/Fable/The_Monkey_King/The_Monkey_King",
+ "category": "Missions/Fable/The_Monkey_King",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.43,
+  4.57,
+  7.77
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King.png",
+ "summary": "Monkey King final trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.567,
+   "frames": 107,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.9,
+   "frames": 27,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.446,
+     "frame": 13,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Bouncy skipping hop.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.874
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.918,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.108,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.87s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.08
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.123,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.309,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.08s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.833,
+   "frames": 115,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.543
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.543,
+     "frame": 46,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.543,
+     "frame": 46,
+     "name": "VFX_SpinTrail"
+    },
+    {
+     "t": 2.768,
+     "frame": 83,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Ruyi Sweep: Extends the staff (40 studs) and sweeps twice around. Whirlwind: coils with arms/weapon out (1.54s telegraph), then spins 720 degrees; hitbox is a ring around the body.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.733,
+   "frames": 112,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.17,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.17,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.732,
+     "frame": 112,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.233,
+   "frames": 67,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.281,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.228,
+     "frame": 67,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Monkey_King/The_Monkey_King/The_Monkey_King_Death.fbx"
+  }
+ ]
+}

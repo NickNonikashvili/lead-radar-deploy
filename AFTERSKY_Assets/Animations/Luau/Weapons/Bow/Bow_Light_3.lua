@@ -13,12 +13,12 @@ return {
 	style = "Weapon",
 	markers = {
 		{ t = 0.096, name = "SFX_BowDraw" },
-		{ t = 0.21, name = "Release" },
-		{ t = 0.21, name = "SFX_BowRelease" },
-		{ t = 0.21, name = "HitStart" },
-		{ t = 0.23, name = "HitEnd" },
-		{ t = 0.33, name = "ComboWindow" },
-		{ t = 0.42, name = "CancelWindow" },
+		{ t = 0.2, name = "Release" },
+		{ t = 0.2, name = "SFX_BowRelease" },
+		{ t = 0.2, name = "HitStart" },
+		{ t = 0.22, name = "HitEnd" },
+		{ t = 0.32, name = "ComboWindow" },
+		{ t = 0.416, name = "CancelWindow" },
 	},
 	keys = {
 		{ t = 0, ease = "Cubic", dir = "Out", pose = {
@@ -56,13 +56,13 @@ return {
 			LeftLowerArm = { r = { 0.7, 0, 0 } },
 			LeftHand = { r = { -64.3, -0.7, -4.7 } },
 		} },
-		{ t = 0.19, ease = "Cubic", dir = "In", pose = {
-			Head = { r = { 3, 61.2, 0 } },
-		} },
-		{ t = 0.19, ease = "Linear", pose = {
+		{ t = 0.18, ease = "Linear", pose = {
 			UpperTorso = { r = { -2, -72, 0 } },
 		} },
-		{ t = 0.21, ease = "Linear", pose = {
+		{ t = 0.188, ease = "Cubic", dir = "In", pose = {
+			Head = { r = { 3, 61.2, 0 } },
+		} },
+		{ t = 0.2, ease = "Linear", pose = {
 			RightUpperArm = { r = { 75, 8.7, -68 } },
 			RightLowerArm = { r = { 57.5, 0, 0 } },
 			RightHand = { r = { -21.6, 4.1, -11.3 } },
@@ -70,13 +70,13 @@ return {
 			LeftLowerArm = { r = { 0.7, 0, 0 } },
 			LeftHand = { r = { -64.3, -0.7, -4.7 } },
 		} },
-		{ t = 0.24, ease = "Linear", pose = {
+		{ t = 0.23, ease = "Linear", pose = {
 			Head = { r = { 3, 61.2, 0 } },
 		} },
-		{ t = 0.25, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.24, ease = "Cubic", dir = "Out", pose = {
 			UpperTorso = { r = { -2, -72, 0 } },
 		} },
-		{ t = 0.27, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.26, ease = "Cubic", dir = "Out", pose = {
 			RightUpperArm = { r = { 87.5, 20.6, -60.4 } },
 			RightLowerArm = { r = { 98.8, 0, 0 } },
 			RightHand = { r = { -13.1, 6.3, -34.2 } },
@@ -84,7 +84,7 @@ return {
 			LeftLowerArm = { r = { 0.7, 0, 0 } },
 			LeftHand = { r = { -64.3, -0.7, -4.7 } },
 		} },
-		{ t = 0.3, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.29, ease = "Cubic", dir = "Out", pose = {
 			Head = { r = { 3, 61.2, 0 } },
 		} },
 		{ t = 0.56, ease = "Cubic", dir = "InOut", pose = {

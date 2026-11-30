@@ -1,0 +1,257 @@
+{
+ "name": "Sun_Swallowing_Wolf",
+ "folder": "Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf",
+ "category": "Missions/God_Tier/The_One_Eyed_Wanderer",
+ "cls": "quadruped",
+ "role": "boss",
+ "size": [
+  5.29,
+  27.94,
+  14.81
+ ],
+ "bones": 19,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf.png",
+ "summary": "One-Eyed Wanderer: the wolf at the World Tree's crown.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.7,
+   "frames": 171,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.7,
+   "frames": 81,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.344,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.344,
+     "frame": 40,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy walk cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.995
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.111,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.269,
+     "frame": 38,
+     "name": "SFX_Snap"
+    },
+    {
+     "t": 1.286,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Bite: draws the head back with a snarl (0.99s telegraph), lunges and snaps.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.433,
+   "frames": 103,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.229
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.229,
+     "frame": 37,
+     "name": "Leap"
+    },
+    {
+     "t": 1.706,
+     "frame": 51,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.766,
+     "frame": 53,
+     "name": "Land"
+    },
+    {
+     "t": 1.968,
+     "frame": 59,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (1.23s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.6,
+   "frames": 168,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    3.435
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.755,
+     "frame": 53,
+     "name": "VFX_Inhale"
+    },
+    {
+     "t": 3.542,
+     "frame": 106,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.692,
+     "frame": 111,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.692,
+     "frame": 111,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Swallow the Sun: Gapes its jaws impossibly wide and inhales the light. Swallow the Sun: raises the head and gapes the jaws impossibly wide, inhaling the light (3.44s telegraph, pull-in), then lunges and snaps them shut.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.533,
+   "frames": 166,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.596,
+     "frame": 48,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.596,
+     "frame": 48,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 5.545,
+     "frame": 166,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: drops the head low, then rears the chest and roars at the sky, jaws wide, shaking.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.833,
+   "frames": 25,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.7,
+   "frames": 111,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.1,
+     "frame": 63,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.1,
+     "frame": 63,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.697,
+     "frame": 111,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Sun_Swallowing_Wolf/Sun_Swallowing_Wolf_Death.fbx"
+  }
+ ]
+}

@@ -416,16 +416,17 @@ def atk_thrust(S, name, power):
     """Stab / spear thrust / lunge."""
     ts, ta, st = timing(S, power)
     th = ta + st
+    pole = -float(S.prof.get("polearm", 0))      # upright-held polearms tip forward with the wrist for the thrust
     keys = [
         (0, {"spine": (0, 0, 0), "armR": (0, 0, 0), "elbR": 0, "armL": (0, 0, 0), "elbL": 0, "root": (0, 0, 0), "rootR": (0, 0, 0),
-             "legL": (0, 0, 0), "head": (0, 0, 0)}),
+             "legL": (0, 0, 0), "head": (0, 0, 0), "handR": (0, 0, 0)}),
         (ta, {"spine": (4, -26, 0), "rootR": (0, -14, 0), "root": (0, -0.22, 0.28), "armR": S.AR(15, 0, 20), "elbR": S.ER(105),
-              "armL": S.AL(60, 0, 15), "elbL": S.EL(30), "legL": (0, 0.15, 0.1), "head": (0, 14, 0)}, 'snap'),
+              "armL": S.AL(60, 0, 15), "elbL": S.EL(30), "legL": (0, 0.15, 0.1), "head": (0, 14, 0), "handR": (pole * 0.8, 0, 0)}, 'snap'),
         (th, {"spine": (-14, 14, 0), "rootR": (0, 10, 0), "root": (0, -0.32, -0.42), "armR": S.AR(92, 0, 4), "elbR": S.ER(3),
-              "armL": S.AL(-20, 0, 15), "elbL": S.EL(20), "legL": (0, 0, 0.7), "head": (-6, -8, 0)}, 'out'),
+              "armL": S.AL(-20, 0, 15), "elbL": S.EL(20), "legL": (0, 0, 0.7), "head": (-6, -8, 0), "handR": (pole, 0, 0)}, 'out'),
         (th + 0.18 * ts, {"spine": (-16, 16, 0), "root": (0, -0.34, -0.45), "armR": S.AR(88, 0, 4), "elbR": S.ER(6)}, 'io'),
         (th + 0.7 * ts, {"spine": (0, 0, 0), "armR": (0, 0, 0), "elbR": 0, "armL": (0, 0, 0), "elbL": 0, "root": (0, 0, 0),
-                         "rootR": (0, 0, 0), "legL": (0, 0, 0), "head": (0, 0, 0)}, 'io'),
+                         "rootR": (0, 0, 0), "legL": (0, 0, 0), "head": (0, 0, 0), "handR": (0, 0, 0)}, 'io'),
     ]
     mk = [(0.0, "TelegraphStart"), (ta + st * 0.3, "HitStart"), (th + 0.08 * ts, "HitEnd")]
     return _finish(S, name, keys, mk, (0.0, ta),

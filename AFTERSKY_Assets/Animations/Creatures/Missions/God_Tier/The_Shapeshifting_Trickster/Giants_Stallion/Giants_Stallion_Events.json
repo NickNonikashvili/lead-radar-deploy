@@ -1,0 +1,53 @@
+{
+ "Idle": {
+  "length": 5.0,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.733,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "Footstep"
+   },
+   {
+    "t": 0.368,
+    "name": "Footstep"
+   }
+  ]
+ },
+ "Act": {
+  "length": 2.667,
+  "loop": false,
+  "telegraph": [
+   0.0,
+   0.841
+  ],
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "TelegraphStart"
+   },
+   {
+    "t": 0.989,
+    "name": "HitStart"
+   },
+   {
+    "t": 1.049,
+    "name": "CameraShake"
+   },
+   {
+    "t": 1.049,
+    "name": "VFX_Shockwave"
+   },
+   {
+    "t": 1.27,
+    "name": "HitEnd"
+   }
+  ]
+ }
+}

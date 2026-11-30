@@ -1,0 +1,232 @@
+{
+ "name": "Brass_Automaton",
+ "folder": "Missions/Historical/Ada_Lovelace/Brass_Automaton",
+ "category": "Missions/Historical/Ada_Lovelace",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.62,
+  0.91,
+  6.29
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton.png",
+ "summary": "Ada Lovelace final trial: learns and counters your most-used move.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.333,
+   "frames": 100,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.033,
+   "frames": 31,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.52,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.858
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.915,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.0,
+     "frame": 30,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.083,
+     "frame": 32,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.86s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.933,
+   "frames": 58,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.06
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.117,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.264,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Chambers the right knee (1.06s telegraph) and snaps a front kick.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.7,
+   "frames": 81,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.312
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.312,
+     "frame": 9,
+     "name": "ParryStart"
+    },
+    {
+     "t": 1.663,
+     "frame": 50,
+     "name": "ParryEnd"
+    },
+    {
+     "t": 1.811,
+     "frame": 54,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.931,
+     "frame": 58,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Learned Counter: Raises a perfect guard, then ripostes the instant you commit. Snaps into a perfect forearm guard and waits (1.35s parry window: hits on it are countered), then ripostes with a straight punch.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.467,
+   "frames": 104,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.091,
+     "frame": 33,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.091,
+     "frame": 33,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.481,
+     "frame": 104,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.195,
+     "frame": 36,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.078,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Ada_Lovelace/Brass_Automaton/Brass_Automaton_Death.fbx"
+  }
+ ]
+}

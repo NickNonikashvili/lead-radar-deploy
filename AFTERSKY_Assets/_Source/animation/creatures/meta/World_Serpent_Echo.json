@@ -1,0 +1,227 @@
+{
+ "name": "World_Serpent_Echo",
+ "folder": "Missions/God_Tier/The_World_Serpent/World_Serpent_Echo",
+ "category": "Missions/God_Tier/The_World_Serpent",
+ "cls": "serpent",
+ "role": "boss",
+ "size": [
+  17.75,
+  19.28,
+  11.41
+ ],
+ "bones": 11,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo.png",
+ "summary": "World Serpent final trial avatar.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.867,
+   "frames": 146,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: slow breathing undulation along the body, head sways, tongue/jaw flicks.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.933,
+   "frames": 58,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Slither"
+    }
+   ],
+   "notes": "Slither: lateral S-wave travelling head-to-tail, head held steady.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.895
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.994,
+     "frame": 30,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.141,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Strike: rears the front third into an S-coil and opens the jaws (0.90s telegraph), then lunges forward and snaps.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.133,
+   "frames": 94,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.47
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.618,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.678,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.678,
+     "frame": 50,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.86,
+     "frame": 56,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Body slam: rears the front half high and hangs there (1.47s telegraph), then crashes it down across the arena (line + shockwave).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.133,
+   "frames": 154,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.58
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.729,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.729,
+     "frame": 52,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.669,
+     "frame": 110,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Ring of the World: Cinches its ring tight around the arena. Ring of the World: loosens its coils and lifts its head (1.58s telegraph), then cinches every coil tight and holds, crushing what is inside the ring.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.367,
+   "frames": 131,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.273,
+     "frame": 38,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.273,
+     "frame": 38,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.366,
+     "frame": 131,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: coils low, then rears tall with jaws wide and screams, body shivering.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Recoils: the body kinks away, head snaps back.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.167,
+   "frames": 95,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.698,
+     "frame": 51,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.153,
+     "frame": 95,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: rears in a last spasm, convulses, then the coils go slack and the head drops.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_World_Serpent/World_Serpent_Echo/World_Serpent_Echo_Death.fbx"
+  }
+ ]
+}

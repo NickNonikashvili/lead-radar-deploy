@@ -1,0 +1,145 @@
+{
+ "name": "Avalanche_Golem",
+ "folder": "Monsters/Frostbound_Reach/Avalanche_Golem",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  9.57,
+  5.81,
+  10.42
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.9,
+   "frames": 147,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem/Avalanche_Golem_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.167,
+   "frames": 65,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.085,
+     "frame": 33,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem/Avalanche_Golem_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.785
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.935,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.98,
+     "frame": 29,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.98,
+     "frame": 29,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.164,
+     "frame": 35,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (0.79s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem/Avalanche_Golem_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem/Avalanche_Golem_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.933,
+   "frames": 88,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.105,
+     "frame": 33,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 1.841,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.841,
+     "frame": 55,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.946,
+     "frame": 88,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Avalanche_Golem/Avalanche_Golem_Death.fbx"
+  }
+ ]
+}

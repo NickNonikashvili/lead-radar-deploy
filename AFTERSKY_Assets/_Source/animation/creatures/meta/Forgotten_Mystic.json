@@ -1,0 +1,232 @@
+{
+ "name": "Forgotten_Mystic",
+ "folder": "Missions/Historical/Rasputin/Forgotten_Mystic",
+ "category": "Missions/Historical/Rasputin",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.78,
+  1.93,
+  6.42
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic.png",
+ "summary": "Rasputin final trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.333,
+   "frames": 100,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hunched breathing loop.",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.167,
+   "frames": 35,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.575,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.933,
+   "frames": 58,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.86
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.43,
+     "frame": 13,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.002,
+     "frame": 30,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (0.86s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.0,
+   "frames": 60,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.062
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.112,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.288,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (1.06s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.9,
+   "frames": 87,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.517
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.455,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.659,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.659,
+     "frame": 50,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.659,
+     "frame": 50,
+     "name": "Release"
+    },
+    {
+     "t": 1.973,
+     "frame": 59,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Hypnosis: Swaying channel; on release your controls flip. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.52s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.5,
+   "frames": 105,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.099,
+     "frame": 33,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.099,
+     "frame": 33,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.505,
+     "frame": 105,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.1,
+   "frames": 63,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.203,
+     "frame": 36,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.093,
+     "frame": 63,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Rasputin/Forgotten_Mystic/Forgotten_Mystic_Death.fbx"
+  }
+ ]
+}

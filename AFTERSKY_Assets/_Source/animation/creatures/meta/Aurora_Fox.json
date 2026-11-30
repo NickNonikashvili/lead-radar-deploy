@@ -1,0 +1,135 @@
+{
+ "name": "Aurora_Fox",
+ "folder": "Monsters/Frostbound_Reach/Aurora_Fox",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "quadruped",
+ "role": "monster",
+ "size": [
+  1.29,
+  5.58,
+  2.93
+ ],
+ "bones": 20,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Aurora_Fox.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Aurora_Fox/Aurora_Fox_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.433,
+   "frames": 13,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.218,
+     "frame": 7,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Trot cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Aurora_Fox/Aurora_Fox_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.267,
+   "frames": 38,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.324
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.324,
+     "frame": 10,
+     "name": "Leap"
+    },
+    {
+     "t": 0.489,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.549,
+     "frame": 16,
+     "name": "Land"
+    },
+    {
+     "t": 0.634,
+     "frame": 19,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (0.32s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Aurora_Fox/Aurora_Fox_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.367,
+   "frames": 11,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Aurora_Fox/Aurora_Fox_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.533,
+   "frames": 46,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.88,
+     "frame": 26,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.549,
+     "frame": 46,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Aurora_Fox/Aurora_Fox_Death.fbx"
+  }
+ ]
+}

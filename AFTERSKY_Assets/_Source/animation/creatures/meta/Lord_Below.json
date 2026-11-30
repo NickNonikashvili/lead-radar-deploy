@@ -1,0 +1,232 @@
+{
+ "name": "Lord_Below",
+ "folder": "Missions/God_Tier/The_Lord_Below/Lord_Below",
+ "category": "Missions/God_Tier/The_Lord_Below",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.31,
+  4.24,
+  14.27
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below.png",
+ "summary": "Lord Below final trial avatar with the bident.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.367,
+   "frames": 131,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.5,
+   "frames": 45,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.749,
+     "frame": 22,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.927
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.973,
+     "frame": 29,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.191,
+     "frame": 36,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.93s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.3,
+   "frames": 69,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.145
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.191,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.399,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.14s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.433,
+   "frames": 103,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.772
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.636,
+     "frame": 49,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.841,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.841,
+     "frame": 55,
+     "name": "Release"
+    },
+    {
+     "t": 1.841,
+     "frame": 55,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Shades: Drives the bident down: shades of defeated players rise. Raises one hand to the sky and holds (1.64s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.567,
+   "frames": 137,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.43,
+     "frame": 43,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.43,
+     "frame": 43,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.562,
+     "frame": 137,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.733,
+   "frames": 82,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.566,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.566,
+     "frame": 47,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.723,
+     "frame": 82,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Lord_Below/Lord_Below/Lord_Below_Death.fbx"
+  }
+ ]
+}

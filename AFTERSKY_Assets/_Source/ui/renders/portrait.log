@@ -1,0 +1,23 @@
+Blender 4.0.2
+FBX version: 7400
+FBX version: 7400
+Fra:1 Mem:37.90M (Peak 38.98M) | Time:00:00.30 | Syncing Wren_Rig
+Fra:1 Mem:37.90M (Peak 38.98M) | Time:00:00.30 | Syncing Wren_root
+Fra:1 Mem:37.91M (Peak 38.98M) | Time:00:00.30 | Syncing Wren_Glow
+Fra:1 Mem:38.04M (Peak 38.98M) | Time:00:00.31 | Syncing Wren
+Fra:1 Mem:41.91M (Peak 44.01M) | Time:00:00.39 | Syncing Fox_Fire_Katana
+Fra:1 Mem:45.94M (Peak 47.07M) | Time:00:00.45 | Syncing Fox_Fire_Katana_root
+Fra:1 Mem:45.95M (Peak 47.07M) | Time:00:00.45 | Syncing Fox_Fire_Katana_Glow
+Fra:1 Mem:45.97M (Peak 47.07M) | Time:00:00.45 | Syncing key
+Fra:1 Mem:45.97M (Peak 47.07M) | Time:00:00.45 | Syncing rim
+Fra:1 Mem:45.97M (Peak 47.07M) | Time:00:00.45 | Syncing fill
+Fra:1 Mem:45.97M (Peak 47.07M) | Time:00:00.45 | Syncing cam
+Fra:1 Mem:45.30M (Peak 47.07M) | Time:00:00.48 | Rendering 1 / 49 samples
+Fra:1 Mem:43.35M (Peak 47.07M) | Time:00:16.07 | Rendering 26 / 48 samples
+Fra:1 Mem:43.35M (Peak 47.07M) | Time:00:26.69 | Rendering 48 / 48 samples
+Saved: '/workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/renders/wren_portrait.png'
+Time: 00:28.03 (Saving: 00:00.68)
+
+RENDERED /workspace/lead-radar-deploy/AFTERSKY_Assets/_Source/ui/blender/../renders/wren_portrait.png
+
+Blender quit

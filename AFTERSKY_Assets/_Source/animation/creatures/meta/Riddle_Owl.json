@@ -1,0 +1,68 @@
+{
+ "name": "Riddle_Owl",
+ "folder": "Missions/God_Tier/The_Grey_Eyed_Strategist/Riddle_Owl",
+ "category": "Missions/God_Tier/The_Grey_Eyed_Strategist",
+ "cls": "bird",
+ "role": "figure",
+ "size": [
+  1.21,
+  2.83,
+  2.66
+ ],
+ "bones": 9,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Riddle_Owl.png",
+ "summary": "Sits in the olive tree and asks riddles.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.833,
+   "frames": 85,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Riddle_Owl/Riddle_Owl_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.433,
+   "frames": 13,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats (wings unfold from the folded rest), body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Riddle_Owl/Riddle_Owl_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 2.667,
+   "frames": 80,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.531,
+     "frame": 16,
+     "name": "SFX_Hoot"
+    },
+    {
+     "t": 2.299,
+     "frame": 69,
+     "name": "RiddleAsked"
+    }
+   ],
+   "notes": "Riddle: tilts its head one way, then the other, swivels it right round, ruffles.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Grey_Eyed_Strategist/Riddle_Owl/Riddle_Owl_Act.fbx"
+  }
+ ]
+}

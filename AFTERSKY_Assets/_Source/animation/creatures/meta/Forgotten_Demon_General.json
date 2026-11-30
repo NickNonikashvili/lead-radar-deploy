@@ -1,0 +1,247 @@
+{
+ "name": "Forgotten_Demon_General",
+ "folder": "Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General",
+ "category": "Missions/Historical/Tomoe_Gozen",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.56,
+  2.92,
+  9.21
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General.png",
+ "summary": "Tomoe Gozen final trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.767,
+   "frames": 113,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.167,
+   "frames": 35,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.589,
+     "frame": 18,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.467,
+   "frames": 74,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.1
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.166,
+     "frame": 35,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.248,
+     "frame": 37,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.318,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead two-handed smash: rises up and back with a step (1.10s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.6,
+   "frames": 108,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.097
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.141,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.324,
+     "frame": 40,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.686,
+     "frame": 51,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.342,
+     "frame": 70,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.517,
+     "frame": 76,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.10s telegraph) flowing straight into a rising overhead chop (a 0.41s beat, then a 0.59s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.133,
+   "frames": 94,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.685
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.567,
+     "frame": 47,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.764,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.764,
+     "frame": 53,
+     "name": "Release"
+    },
+    {
+     "t": 1.764,
+     "frame": 53,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Thousand Soldiers: Sweeps the arm: the crowd surges in. Raises one hand to the sky and holds (1.57s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.933,
+   "frames": 118,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.237,
+     "frame": 37,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.237,
+     "frame": 37,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.948,
+     "frame": 118,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.367,
+   "frames": 71,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.355,
+     "frame": 41,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.357,
+     "frame": 71,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Demon_General/Forgotten_Demon_General_Death.fbx"
+  }
+ ]
+}

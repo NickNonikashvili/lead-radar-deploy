@@ -1,0 +1,125 @@
+{
+ "name": "Rust_Choir_Singer",
+ "folder": "Monsters/Factions/Rust_Choir_Singer",
+ "category": "Monsters/Factions",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  3.56,
+  1.72,
+  5.92
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Factions/Rust_Choir_Singer.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.267,
+   "frames": 98,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Factions/Rust_Choir_Singer/Rust_Choir_Singer_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.133,
+   "frames": 34,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.56,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Monsters/Factions/Rust_Choir_Singer/Rust_Choir_Singer_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.3,
+   "frames": 39,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.452
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.494,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.674,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.45s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Factions/Rust_Choir_Singer/Rust_Choir_Singer_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Factions/Rust_Choir_Singer/Rust_Choir_Singer_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.171,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.037,
+     "frame": 61,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Factions/Rust_Choir_Singer/Rust_Choir_Singer_Death.fbx"
+  }
+ ]
+}

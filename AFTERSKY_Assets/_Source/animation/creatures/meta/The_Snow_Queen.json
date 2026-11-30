@@ -1,0 +1,232 @@
+{
+ "name": "The_Snow_Queen",
+ "folder": "Missions/Fable/The_Snow_Queen/The_Snow_Queen",
+ "category": "Missions/Fable/The_Snow_Queen",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.5,
+  5.85,
+  7.76
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen.png",
+ "summary": "Snow Queen final trial on a zero-friction lake.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.567,
+   "frames": 107,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.233,
+   "frames": 37,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.613,
+     "frame": 18,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.874
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.437,
+     "frame": 13,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.019,
+     "frame": 31,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (0.87s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.08
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.123,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.309,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.08s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.033,
+   "frames": 91,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.543
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.463,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.687,
+     "frame": 51,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.687,
+     "frame": 51,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.687,
+     "frame": 51,
+     "name": "Release"
+    },
+    {
+     "t": 2.022,
+     "frame": 61,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Mirror Storm: Raises the mirror shard; a storm of ice splinters bursts out. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.54s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.733,
+   "frames": 112,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.169,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.169,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.731,
+     "frame": 112,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.233,
+   "frames": 67,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.281,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.228,
+     "frame": 67,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Snow_Queen/The_Snow_Queen/The_Snow_Queen_Death.fbx"
+  }
+ ]
+}

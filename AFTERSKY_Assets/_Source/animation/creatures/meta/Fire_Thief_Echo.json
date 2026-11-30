@@ -1,0 +1,232 @@
+{
+ "name": "Fire_Thief_Echo",
+ "folder": "Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo",
+ "category": "Missions/God_Tier/The_Fire_Thief",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.08,
+  3.57,
+  9.94
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo.png",
+ "summary": "Fire-Thief final trial avatar.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.867,
+   "frames": 116,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.333,
+   "frames": 40,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.665,
+     "frame": 20,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.933,
+   "frames": 58,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.894
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.939,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.133,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.89s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.1,
+   "frames": 63,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.105
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.149,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.35,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.10s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.167,
+   "frames": 95,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.578
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.473,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.727,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.727,
+     "frame": 52,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.727,
+     "frame": 52,
+     "name": "Release"
+    },
+    {
+     "t": 2.089,
+     "frame": 63,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Stolen Fire: Raises the fennel stalk; the fire bursts outward. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.58s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.033,
+   "frames": 121,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.269,
+     "frame": 38,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.269,
+     "frame": 38,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.048,
+     "frame": 121,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.433,
+   "frames": 73,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.39,
+     "frame": 42,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.417,
+     "frame": 73,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Fire_Thief_Echo/Fire_Thief_Echo_Death.fbx"
+  }
+ ]
+}

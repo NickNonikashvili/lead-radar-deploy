@@ -1,0 +1,68 @@
+{
+ "name": "Fox_Lantern_Bearer",
+ "folder": "Missions/Fable/The_Kitsune/Fox_Lantern_Bearer",
+ "category": "Missions/Fable/The_Kitsune",
+ "cls": "biped",
+ "role": "figure",
+ "size": [
+  2.19,
+  5.37,
+  7.52
+ ],
+ "bones": 16,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Kitsune/Fox_Lantern_Bearer.png",
+ "summary": "Fox lantern wedding procession.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.233,
+   "frames": 127,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/Missions/Fable/The_Kitsune/Fox_Lantern_Bearer/Fox_Lantern_Bearer_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.333,
+   "frames": 40,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.661,
+     "frame": 20,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Fable/The_Kitsune/Fox_Lantern_Bearer/Fox_Lantern_Bearer_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 5.3,
+   "frames": 159,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 1.852,
+     "frame": 56,
+     "name": "LookBack"
+    }
+   ],
+   "notes": "Procession beat: pauses, turns head and shoulders to look back over the left shoulder, holds, then faces front again.",
+   "file": "Animations/Creatures/Missions/Fable/The_Kitsune/Fox_Lantern_Bearer/Fox_Lantern_Bearer_Act.fbx"
+  }
+ ]
+}

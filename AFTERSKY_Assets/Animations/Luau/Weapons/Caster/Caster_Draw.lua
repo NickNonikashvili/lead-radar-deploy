@@ -33,8 +33,8 @@ return {
 			RightUpperArm = { r = { -7.9, 10.9, 0.8 } },
 			RightLowerArm = { r = { 92.2, 0, 0 } },
 			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { -35, 9.3, -14.2 } },
-			LeftLowerArm = { r = { 65.3, 0, 0 } },
+			LeftUpperArm = { r = { -33.6, 13.3, -11.6 } },
+			LeftLowerArm = { r = { 64.6, 0, 0 } },
 			LeftHand = { r = { 0, 0, 0 } },
 		} },
 		{ t = 0.19, ease = "Cubic", dir = "InOut", pose = {

@@ -1,0 +1,252 @@
+{
+ "name": "Forgotten_Giant_Champion",
+ "folder": "Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion",
+ "category": "Missions/Historical/Tomoe_Gozen",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.66,
+  5.04,
+  11.77
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion.png",
+ "summary": "Tomoe Gozen: duel a champion twice your size.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.1,
+   "frames": 123,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.267,
+   "frames": 68,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.13,
+     "frame": 34,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.6,
+   "frames": 78,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.139
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.207,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.291,
+     "frame": 39,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.367,
+     "frame": 41,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead two-handed smash: rises up and back with a step (1.14s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.733,
+   "frames": 82,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.378
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.545,
+     "frame": 46,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.576,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.576,
+     "frame": 47,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.729,
+     "frame": 52,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lifts the right leg high and hangs there (1.38s telegraph), then stamps. Ground shockwave ring.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.933,
+   "frames": 118,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.604
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.604,
+     "frame": 48,
+     "name": "IFrameStart"
+    },
+    {
+     "t": 2.474,
+     "frame": 74,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.474,
+     "frame": 74,
+     "name": "IFrameEnd"
+    },
+    {
+     "t": 2.524,
+     "frame": 76,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.524,
+     "frame": 76,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.716,
+     "frame": 81,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Champion's Leap: Leaps and crashes down. Leap slam: deep crouch (1.60s telegraph), leaps ~3 rig-scaled studs up and crashes down weapon-first. Moves forward ~1.4 scaled studs in place; game code should tween the root toward the target during the air time.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.267,
+   "frames": 128,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.342,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.342,
+     "frame": 40,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.28,
+     "frame": 128,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.633,
+   "frames": 19,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.469,
+     "frame": 44,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.555,
+     "frame": 77,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Tomoe_Gozen/Forgotten_Giant_Champion/Forgotten_Giant_Champion_Death.fbx"
+  }
+ ]
+}

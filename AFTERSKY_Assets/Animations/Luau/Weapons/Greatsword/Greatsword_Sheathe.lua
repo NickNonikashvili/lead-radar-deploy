@@ -19,20 +19,20 @@ return {
 		{ t = 0, ease = "Cubic", dir = "InOut", pose = {
 			UpperTorso = { r = { -6, -30, 0 } },
 			Head = { r = { 2.5, 22.5, 0 } },
-			RightUpperArm = { r = { 2, -3.6, -75.5 } },
-			RightLowerArm = { r = { 47.2, 0, 0 } },
-			RightHand = { r = { 32.5, 90.1, -50 } },
-			LeftUpperArm = { r = { 42, -8.6, 52.4 } },
-			LeftLowerArm = { r = { 16.5, 0, 0 } },
+			RightUpperArm = { r = { 49.8, 0.6, -59.5 } },
+			RightLowerArm = { r = { 32.8, 0, 0 } },
+			RightHand = { r = { -46.2, 26.9, -28.9 } },
+			LeftUpperArm = { r = { 40.5, -19.9, 57.6 } },
+			LeftLowerArm = { r = { 36.2, 0, 0 } },
 			LeftHand = { r = { 0, 0, 0 } },
 		} },
 		{ t = 0.46, ease = "Cubic", dir = "InOut", pose = {
 			UpperTorso = { r = { -6, -30, 0 } },
 		} },
 		{ t = 0.48, ease = "Cubic", dir = "InOut", pose = {
-			RightUpperArm = { r = { 110.3, -68.2, -75 } },
-			RightLowerArm = { r = { 83.8, 0, 0 } },
-			RightHand = { r = { 42.1, 55.4, -46.4 } },
+			RightUpperArm = { r = { 111.2, -68.4, -75 } },
+			RightLowerArm = { r = { 80.3, 0, 0 } },
+			RightHand = { r = { 46, 55.5, -36.9 } },
 			LeftUpperArm = { r = { 0, 0, -4 } },
 			LeftLowerArm = { r = { 8, 0, 0 } },
 			LeftHand = { r = { 0, 0, 0 } },
@@ -41,7 +41,7 @@ return {
 			Head = { r = { 2.5, 22.5, 0 } },
 		} },
 		{ t = 0.59, ease = "Linear", pose = {
-			RightUpperArm = { r = { 55.1, -34.1, -35 } },
+			RightUpperArm = { r = { 55.6, -34.2, -35 } },
 		} },
 		{ t = 0.7, ease = "Cubic", dir = "InOut", pose = {
 			UpperTorso = { r = { 0, 0, 0 } },

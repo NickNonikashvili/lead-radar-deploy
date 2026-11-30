@@ -1,0 +1,232 @@
+{
+ "name": "Forgotten_King",
+ "folder": "Missions/Historical/Leonidas/Forgotten_King",
+ "category": "Missions/Historical/Leonidas",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.09,
+  1.78,
+  8.66
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Leonidas/Forgotten_King.png",
+ "summary": "Leonidas final trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.7,
+   "frames": 111,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.167,
+   "frames": 35,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.577,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.4,
+   "frames": 72,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.091
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.157,
+     "frame": 35,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.237,
+     "frame": 37,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.306,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.09s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.091
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.135,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.324,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.09s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.1,
+   "frames": 93,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.673
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.558,
+     "frame": 47,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.754,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.754,
+     "frame": 53,
+     "name": "Release"
+    },
+    {
+     "t": 1.754,
+     "frame": 53,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Hold the Line: Calls the whip guards forward with a raised hand. Raises one hand to the sky and holds (1.56s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.867,
+   "frames": 116,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.212,
+     "frame": 36,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.212,
+     "frame": 36,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.868,
+     "frame": 116,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.3,
+   "frames": 69,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.328,
+     "frame": 40,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.309,
+     "frame": 69,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Leonidas/Forgotten_King/Forgotten_King_Death.fbx"
+  }
+ ]
+}

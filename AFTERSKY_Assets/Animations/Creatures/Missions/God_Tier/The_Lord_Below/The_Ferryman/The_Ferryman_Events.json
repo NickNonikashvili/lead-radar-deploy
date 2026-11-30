@@ -1,0 +1,19 @@
+{
+ "Idle": {
+  "length": 4.1,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Act": {
+  "length": 3.867,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 1.928,
+    "name": "SFX_PolePush"
+   }
+  ]
+ }
+}

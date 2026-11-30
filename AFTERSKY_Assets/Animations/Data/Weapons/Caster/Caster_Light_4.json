@@ -1,7 +1,7 @@
 {
   "name": "Caster_Light_4", "length": 0.7, "loop": false, "priority": "Action", "mask": "upper",
   "weapon": "lantern", "style": "Weapon",
-  "markers": [{"t": 0.18, "name": "VFX_CastGather"}, {"t": 0.26, "name": "Release"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.26, "name": "SFX_Cast"}, {"t": 0.28, "name": "HitEnd"}, {"t": 0.524, "name": "CancelWindow"}],
+  "markers": [{"t": 0.14, "name": "VFX_CastGather"}, {"t": 0.2, "name": "Release"}, {"t": 0.2, "name": "HitStart"}, {"t": 0.2, "name": "SFX_Cast"}, {"t": 0.22, "name": "HitEnd"}, {"t": 0.5, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-2, 10, 0]},
@@ -12,47 +12,47 @@
       "LeftUpperArm": {"r": [2.4, -15.1, 6.8]},
       "LeftLowerArm": {"r": [65, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
-    {"t": 0.09, "ease": "Linear", "pose": {
+    {"t": 0.07, "ease": "Linear", "pose": {
       "RightUpperArm": {"r": [-144.6, 3.5, 62]},
       "LeftUpperArm": {"r": [-143.3, -3.9, -60.9]}}},
-    {"t": 0.16, "ease": "Cubic", "dir": "In", "pose": {
+    {"t": 0.12, "ease": "Cubic", "dir": "In", "pose": {
       "UpperTorso": {"r": [4, 0, 0]}}},
-    {"t": 0.18, "ease": "Cubic", "dir": "In", "pose": {
+    {"t": 0.14, "ease": "Cubic", "dir": "In", "pose": {
       "RightUpperArm": {"r": [-164.1, 2.4, 70.8]},
       "RightLowerArm": {"r": [107.2, 0, 0]},
       "RightHand": {"r": [0, 0, 0]},
       "LeftUpperArm": {"r": [-164.1, -2.3, -70.6]},
       "LeftLowerArm": {"r": [107.2, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
-    {"t": 0.21, "ease": "Cubic", "dir": "In", "pose": {
+    {"t": 0.17, "ease": "Cubic", "dir": "In", "pose": {
       "Head": {"r": [-1.7, 0, 0]}}},
-    {"t": 0.22, "ease": "Linear", "pose": {
+    {"t": 0.17, "ease": "Linear", "pose": {
       "RightUpperArm": {"r": [-173.1, 12.1, 58.4]},
       "LeftUpperArm": {"r": [-172.5, -12, -57.7]}}},
-    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-6, 0, 0]}}},
-    {"t": 0.26, "ease": "Cubic", "dir": "Out", "pose": {
+    {"t": 0.2, "ease": "Cubic", "dir": "Out", "pose": {
       "RightUpperArm": {"r": [-236.1, 80, -28.3]},
       "RightLowerArm": {"r": [31.6, 0, 0]},
       "RightHand": {"r": [0, 0, 0]},
       "LeftUpperArm": {"r": [-231.7, -80, 32.5]},
       "LeftLowerArm": {"r": [30.4, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
-    {"t": 0.29, "ease": "Cubic", "dir": "Out", "pose": {
+    {"t": 0.23, "ease": "Cubic", "dir": "Out", "pose": {
       "Head": {"r": [2.5, 0, 0]}}},
-    {"t": 0.33, "ease": "Linear", "pose": {
+    {"t": 0.27, "ease": "Linear", "pose": {
       "RightUpperArm": {"r": [-324.6, -26, -69.2]},
       "LeftUpperArm": {"r": [-324.1, 26, 69.8]}}},
-    {"t": 0.38, "ease": "Cubic", "dir": "InOut", "pose": {
+    {"t": 0.32, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-8, 0, 0]}}},
-    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+    {"t": 0.34, "ease": "Cubic", "dir": "InOut", "pose": {
       "RightUpperArm": {"r": [-337.3, -41.1, -75.1]},
       "RightLowerArm": {"r": [42.6, 0, 0]},
       "RightHand": {"r": [0, 0, 0]},
       "LeftUpperArm": {"r": [-337.3, 41.2, 75.1]},
       "LeftLowerArm": {"r": [42.6, 0, 0]},
       "LeftHand": {"r": [0, 0, 0]}}},
-    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+    {"t": 0.37, "ease": "Cubic", "dir": "InOut", "pose": {
       "Head": {"r": [3.3, 0, 0]}}},
     {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
       "UpperTorso": {"r": [-2, 10, 0]},

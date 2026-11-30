@@ -1,0 +1,130 @@
+{
+ "name": "Rimehorn_Ram",
+ "folder": "Monsters/Frostbound_Reach/Rimehorn_Ram",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "quadruped",
+ "role": "monster",
+ "size": [
+  2.23,
+  4.82,
+  4.1
+ ],
+ "bones": 18,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.9,
+   "frames": 87,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram/Rimehorn_Ram_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.533,
+   "frames": 16,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.264,
+     "frame": 8,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Trot cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram/Rimehorn_Ram_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.333,
+   "frames": 40,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.433
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.325,
+     "frame": 10,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 0.508,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.66,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Gore: lowers the head and scrapes a forefoot (0.43s telegraph), drives forward and tosses the head up and sideways (launch).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram/Rimehorn_Ram_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.433,
+   "frames": 13,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram/Rimehorn_Ram_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.867,
+   "frames": 56,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.066,
+     "frame": 32,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.877,
+     "frame": 56,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Rimehorn_Ram/Rimehorn_Ram_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "name": "Forgotten_General",
+ "folder": "Missions/Historical/Sun_Tzu/Forgotten_General",
+ "category": "Missions/Historical/Sun_Tzu",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.61,
+  2.0,
+  7.21
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General.png",
+ "summary": "Sun Tzu thirteenth-chamber boss.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.543,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.868
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.912,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.095,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.87s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.073
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.116,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.303,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.07s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.967,
+   "frames": 89,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.641
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.533,
+     "frame": 46,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.726,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.726,
+     "frame": 52,
+     "name": "Release"
+    },
+    {
+     "t": 1.726,
+     "frame": 52,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Order of Battle: Raises the command; the army surges. Raises one hand to the sky and holds (1.53s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.633,
+   "frames": 109,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.141,
+     "frame": 34,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.141,
+     "frame": 34,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.641,
+     "frame": 109,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.167,
+   "frames": 65,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.25,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.174,
+     "frame": 65,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Sun_Tzu/Forgotten_General/Forgotten_General_Death.fbx"
+  }
+ ]
+}

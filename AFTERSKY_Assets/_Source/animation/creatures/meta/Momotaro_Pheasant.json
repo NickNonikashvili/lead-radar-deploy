@@ -1,0 +1,120 @@
+{
+ "name": "Momotaro_Pheasant",
+ "folder": "Missions/Fable/Momotaro/Momotaro_Pheasant",
+ "category": "Missions/Fable/Momotaro",
+ "cls": "bird",
+ "role": "companion",
+ "size": [
+  1.21,
+  4.99,
+  2.75
+ ],
+ "bones": 9,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant.png",
+ "summary": "Companion: dive-pecks from above.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.867,
+   "frames": 86,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant/Momotaro_Pheasant_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.433,
+   "frames": 13,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats (wings unfold from the folded rest), body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant/Momotaro_Pheasant_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.4,
+   "frames": 42,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.341
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.454,
+     "frame": 14,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.594,
+     "frame": 18,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Dive: rears up with wings high (0.34s telegraph), then stoops forward beak first and strikes.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant/Momotaro_Pheasant_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.433,
+   "frames": 13,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant/Momotaro_Pheasant_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.072,
+     "frame": 32,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.965,
+     "frame": 59,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last wing-flare, then it crumples onto its side, wings folding.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Momotaro_Pheasant/Momotaro_Pheasant_Death.fbx"
+  }
+ ]
+}

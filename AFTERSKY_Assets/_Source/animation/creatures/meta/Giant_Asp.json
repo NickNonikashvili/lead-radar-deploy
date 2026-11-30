@@ -1,0 +1,232 @@
+{
+ "name": "Giant_Asp",
+ "folder": "Missions/Historical/Cleopatra/Giant_Asp",
+ "category": "Missions/Historical/Cleopatra",
+ "cls": "serpent",
+ "role": "boss",
+ "size": [
+  18.44,
+  17.8,
+  15.16
+ ],
+ "bones": 10,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Cleopatra/Giant_Asp.png",
+ "summary": "Cleopatra final trial: the giant asp.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.267,
+   "frames": 158,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: slow breathing undulation along the body, head sways, tongue/jaw flicks.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.1,
+   "frames": 63,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Slither"
+    }
+   ],
+   "notes": "Slither: lateral S-wave travelling head-to-tail, head held steady.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.267,
+   "frames": 68,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.918
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.022,
+     "frame": 31,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.177,
+     "frame": 35,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Strike: rears the front third into an S-coil and opens the jaws (0.92s telegraph), then lunges forward and snaps.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.6,
+   "frames": 78,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.134
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.288,
+     "frame": 39,
+     "name": "Release"
+    }
+   ],
+   "notes": "Spit: rears and draws the head back (1.13s telegraph), then jerks forward with the jaws wide: projectile on Release.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.667,
+   "frames": 140,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.62
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.734,
+     "frame": 52,
+     "name": "HitStart1"
+    },
+    {
+     "t": 1.854,
+     "frame": 56,
+     "name": "HitEnd1"
+    },
+    {
+     "t": 2.349,
+     "frame": 70,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.469,
+     "frame": 74,
+     "name": "HitEnd2"
+    },
+    {
+     "t": 2.965,
+     "frame": 89,
+     "name": "HitStart3"
+    },
+    {
+     "t": 3.085,
+     "frame": 93,
+     "name": "HitEnd3"
+    }
+   ],
+   "notes": "Venom Flurry: Three lightning strikes; the poison drain ticks faster while it is reared. Venom Flurry: rears (1.62s telegraph) and strikes three times, left, right, centre.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.767,
+   "frames": 143,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.386,
+     "frame": 42,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.386,
+     "frame": 42,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.754,
+     "frame": 143,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: coils low, then rears tall with jaws wide and screams, body shivering.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.733,
+   "frames": 22,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Recoils: the body kinks away, head snaps back.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.433,
+   "frames": 103,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.849,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.849,
+     "frame": 55,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.433,
+     "frame": 103,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: rears in a last spasm, convulses, then the coils go slack and the head drops.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Giant_Asp/Giant_Asp_Death.fbx"
+  }
+ ]
+}

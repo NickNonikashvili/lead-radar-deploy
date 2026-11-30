@@ -31,12 +31,12 @@ return {
 			UpperTorso = { r = { -12, 4, 0 } },
 		} },
 		{ t = 0.12, ease = "Cubic", dir = "InOut", pose = {
-			RightUpperArm = { r = { -45.8, 17.5, 55.6 } },
-			RightLowerArm = { r = { 62.1, 0, 0 } },
-			RightHand = { r = { -95.2, 26.9, -50 } },
-			LeftUpperArm = { r = { -42.8, -20.8, -57.6 } },
-			LeftLowerArm = { r = { 59.5, 0, 0 } },
-			LeftHand = { r = { -95.2, -29.5, 50 } },
+			RightUpperArm = { r = { -5.7, 2.9, 38.6 } },
+			RightLowerArm = { r = { 14.1, 0, 0 } },
+			RightHand = { r = { -95.1, 41.6, -50.1 } },
+			LeftUpperArm = { r = { -5.1, -10.8, -39.2 } },
+			LeftLowerArm = { r = { 12.9, 0, 0 } },
+			LeftHand = { r = { -95.2, -41.2, 50.1 } },
 		} },
 		{ t = 0.15, ease = "Cubic", dir = "InOut", pose = {
 			Head = { r = { 5, -3, 0 } },

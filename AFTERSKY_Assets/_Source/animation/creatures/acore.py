@@ -501,7 +501,8 @@ class Rig:
         ymin = min(b[0][1] for b in boxes); ymax = max(b[1][1] for b in boxes)
         me = bpy.data.meshes.new("_floor")
         x0, x1 = -cell * 0.6, (n - 0.4) * cell
-        me.from_pydata([(x0, ymin - 2, -0.02), (x1, ymin - 2, -0.02), (x1, ymax + cell, -0.02), (x0, ymax + cell, -0.02)], [], [(0, 1, 2, 3)])
+        # floor starts just in front of the feet so it never hides the labels (which sit in front of it, below z=0)
+        me.from_pydata([(x0, ymin - 0.15, -0.02), (x1, ymin - 0.15, -0.02), (x1, ymax + cell, -0.02), (x0, ymax + cell, -0.02)], [], [(0, 1, 2, 3)])
         fl = bpy.data.objects.new("_floor", me)
         fl.color = (0.22, 0.22, 0.25, 1)
         coll.objects.link(fl)

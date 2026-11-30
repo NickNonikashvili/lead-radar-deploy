@@ -1,0 +1,252 @@
+{
+ "name": "Bronze_Giant",
+ "folder": "Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant",
+ "category": "Missions/God_Tier/The_Smith_of_the_Burning_Mountain",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  9.65,
+  7.05,
+  18.37
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant.png",
+ "summary": "Smith final trial: the bronze guardian of the forge.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.933,
+   "frames": 178,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.233,
+   "frames": 97,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.61,
+     "frame": 48,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.233,
+   "frames": 67,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.952
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.016,
+     "frame": 30,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.112,
+     "frame": 33,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.231,
+     "frame": 37,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.95s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.472
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.648,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.68,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.68,
+     "frame": 50,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.858,
+     "frame": 56,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lifts the right leg high and hangs there (1.47s telegraph), then stamps. Ground shockwave ring.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.9,
+   "frames": 117,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.05
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.21,
+     "frame": 66,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.258,
+     "frame": 68,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.258,
+     "frame": 68,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.48,
+     "frame": 74,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Forge Quake: Raises both fists and slams; lava cracks run out. Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (2.05s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.967,
+   "frames": 149,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.554,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.554,
+     "frame": 47,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.958,
+     "frame": 149,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.733,
+   "frames": 22,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.567,
+   "frames": 107,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.332,
+     "frame": 40,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 2.22,
+     "frame": 67,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.22,
+     "frame": 67,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.552,
+     "frame": 107,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Smith_of_the_Burning_Mountain/Bronze_Giant/Bronze_Giant_Death.fbx"
+  }
+ ]
+}

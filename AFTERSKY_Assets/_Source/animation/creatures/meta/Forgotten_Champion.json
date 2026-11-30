@@ -1,0 +1,125 @@
+{
+ "name": "Forgotten_Champion",
+ "folder": "Missions/Historical/Spartacus/Forgotten_Champion",
+ "category": "Missions/Historical/Spartacus",
+ "cls": "biped",
+ "role": "mission_enemy",
+ "size": [
+  2.7,
+  3.16,
+  7.08
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Spartacus/Forgotten_Champion.png",
+ "summary": "Arena champion (Spartacus).",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.467,
+   "frames": 104,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Spartacus/Forgotten_Champion/Forgotten_Champion_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.067,
+   "frames": 32,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.54,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Historical/Spartacus/Forgotten_Champion/Forgotten_Champion_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.4,
+   "frames": 42,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.459
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.502,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.685,
+     "frame": 21,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.46s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Historical/Spartacus/Forgotten_Champion/Forgotten_Champion_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Spartacus/Forgotten_Champion/Forgotten_Champion_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.167,
+   "frames": 65,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.242,
+     "frame": 37,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.16,
+     "frame": 65,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Spartacus/Forgotten_Champion/Forgotten_Champion_Death.fbx"
+  }
+ ]
+}

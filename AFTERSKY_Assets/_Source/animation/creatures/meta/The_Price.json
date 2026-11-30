@@ -1,0 +1,237 @@
+{
+ "name": "The_Price",
+ "folder": "Missions/Historical/Mansa_Musa/The_Price",
+ "category": "Missions/Historical/Mansa_Musa",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  6.87,
+  3.41,
+  9.77
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Mansa_Musa/The_Price.png",
+ "summary": "Mansa Musa final trial: a creature of coins.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.8,
+   "frames": 144,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.133,
+   "frames": 64,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.062,
+     "frame": 32,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.933,
+   "frames": 58,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.893
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.952,
+     "frame": 29,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.041,
+     "frame": 31,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.137,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.89s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.933,
+   "frames": 88,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.403
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.552,
+     "frame": 47,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.596,
+     "frame": 48,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.596,
+     "frame": 48,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.776,
+     "frame": 53,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.40s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.933,
+   "frames": 88,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.576
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.635,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.844,
+     "frame": 55,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.144,
+     "frame": 64,
+     "name": "GrabHold"
+    }
+   ],
+   "notes": "Collect: Lunges and clutches: steals carried Star Dust. Spreads both arms wide (1.58s telegraph), lunges and clutches inward. Grab: attach the target at GrabHold.",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.033,
+   "frames": 121,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.261,
+     "frame": 38,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.261,
+     "frame": 38,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.025,
+     "frame": 121,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.4,
+   "frames": 72,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.382,
+     "frame": 41,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.403,
+     "frame": 72,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Mansa_Musa/The_Price/The_Price_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "name": "The_Mirror_Legion",
+ "folder": "Monsters/Endless_Descent/The_Mirror_Legion",
+ "category": "Monsters/Endless_Descent",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  18.88,
+  18.26,
+  27.67
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Endless_Descent/The_Mirror_Legion.png",
+ "summary": "Depth Lord made of mirrored copies of you.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.433,
+   "frames": 163,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.7,
+   "frames": 111,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.843,
+     "frame": 55,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.4,
+   "frames": 72,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.998
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.048,
+     "frame": 31,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.285,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.00s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.733,
+   "frames": 142,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.232
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.283,
+     "frame": 38,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.485,
+     "frame": 45,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.028,
+     "frame": 61,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.951,
+     "frame": 89,
+     "name": "HitStart2"
+    },
+    {
+     "t": 3.044,
+     "frame": 91,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.18,
+     "frame": 95,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.23s telegraph) flowing straight into a rising overhead chop (a 0.59s beat, then a 0.85s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 5.233,
+   "frames": 157,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.76
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.76,
+     "frame": 53,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.76,
+     "frame": 53,
+     "name": "VFX_SpinTrail"
+    },
+    {
+     "t": 3.624,
+     "frame": 109,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Legion Split: The mirrored copies tear loose in a double whirl of Severance. Whirlwind: coils with arms/weapon out (1.76s telegraph), then spins 720 degrees; hitbox is a ring around the body.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 5.667,
+   "frames": 170,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.779,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.779,
+     "frame": 53,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 5.675,
+     "frame": 170,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.833,
+   "frames": 25,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.4,
+   "frames": 102,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.948,
+     "frame": 58,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.948,
+     "frame": 58,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.388,
+     "frame": 102,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Mirror_Legion/The_Mirror_Legion_Death.fbx"
+  }
+ ]
+}

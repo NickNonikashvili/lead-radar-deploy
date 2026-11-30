@@ -1,0 +1,125 @@
+{
+ "name": "Diver_Hollowed",
+ "folder": "Monsters/Drowned_Coast/Diver_Hollowed",
+ "category": "Monsters/Drowned_Coast",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  2.78,
+  4.29,
+  5.98
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Drowned_Coast/Diver_Hollowed.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.267,
+   "frames": 98,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with sudden Hollowed head/shoulder twitches.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Diver_Hollowed/Diver_Hollowed_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.8,
+   "frames": 54,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.904,
+     "frame": 27,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Diver_Hollowed/Diver_Hollowed_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.5,
+   "frames": 45,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.654
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.696,
+     "frame": 21,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.876,
+     "frame": 26,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.65s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Diver_Hollowed/Diver_Hollowed_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Diver_Hollowed/Diver_Hollowed_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.175,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.044,
+     "frame": 61,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Diver_Hollowed/Diver_Hollowed_Death.fbx"
+  }
+ ]
+}

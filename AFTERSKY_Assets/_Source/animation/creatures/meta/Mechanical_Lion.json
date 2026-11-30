@@ -1,0 +1,249 @@
+{
+ "name": "Mechanical_Lion",
+ "folder": "Missions/Historical/Leonardo/Mechanical_Lion",
+ "category": "Missions/Historical/Leonardo",
+ "cls": "quadruped",
+ "role": "boss",
+ "size": [
+  13.72,
+  42.99,
+  28.92
+ ],
+ "bones": 17,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Leonardo/Mechanical_Lion.png",
+ "summary": "Leonardo final trial: ten-times-life-size mechanical lion.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 6.733,
+   "frames": 202,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 3.167,
+   "frames": 95,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.588,
+     "frame": 48,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.588,
+     "frame": 48,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy walk cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.059
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.11,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.228,
+     "frame": 37,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.347,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Paw swipe: rocks back and raises the right forepaw (1.06s telegraph), rakes it across to the left.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.933,
+   "frames": 118,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.309
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.309,
+     "frame": 39,
+     "name": "Leap"
+    },
+    {
+     "t": 1.884,
+     "frame": 57,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.944,
+     "frame": 58,
+     "name": "Land"
+    },
+    {
+     "t": 2.182,
+     "frame": 65,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (1.31s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 9.533,
+   "frames": 286,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "StunStart"
+    },
+    {
+     "t": 1.787,
+     "frame": 54,
+     "name": "CoreExposed"
+    },
+    {
+     "t": 6.75,
+     "frame": 202,
+     "name": "CoreHidden"
+    },
+    {
+     "t": 7.941,
+     "frame": 238,
+     "name": "StunEnd"
+    }
+   ],
+   "notes": "Lily Core: Stunned: rears back and the chest doors swing open on the lily core. Lily Core: staggers back, shuddering, and the chest doors swing open on the lily core (weak point exposed between CoreExposed and CoreHidden), then clang shut.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 6.567,
+   "frames": 197,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.886,
+     "frame": 57,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.886,
+     "frame": 57,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 6.552,
+     "frame": 197,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: drops the head low, then rears the chest and roars at the sky, jaws wide, shaking.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 1.0,
+   "frames": 30,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.367,
+   "frames": 131,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.482,
+     "frame": 74,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.482,
+     "frame": 74,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.368,
+     "frame": 131,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Missions/Historical/Leonardo/Mechanical_Lion/Mechanical_Lion_Death.fbx"
+  }
+ ]
+}

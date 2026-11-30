@@ -1,0 +1,242 @@
+{
+ "name": "Ogre_King",
+ "folder": "Missions/Fable/Momotaro/Ogre_King",
+ "category": "Missions/Fable/Momotaro",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  7.59,
+  7.35,
+  14.8
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Momotaro/Ogre_King.png",
+ "summary": "Momotaro final trial: the Ogre King in scrap armour.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.4,
+   "frames": 132,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.433,
+   "frames": 73,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.218,
+     "frame": 37,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.733,
+   "frames": 82,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.178
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.249,
+     "frame": 37,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.334,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.334,
+     "frame": 40,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.417,
+     "frame": 43,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead two-handed smash: rises up and back with a step (1.18s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.3,
+   "frames": 69,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.149
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.196,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.405,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.15s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.7,
+   "frames": 111,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.986
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.142,
+     "frame": 64,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.189,
+     "frame": 66,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.189,
+     "frame": 66,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.396,
+     "frame": 72,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lamp-Post Quake: Two-handed lamp-post club slam with a shockwave. Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.99s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.633,
+   "frames": 139,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.447,
+     "frame": 43,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.447,
+     "frame": 43,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.617,
+     "frame": 139,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.7,
+   "frames": 21,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.767,
+   "frames": 83,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.585,
+     "frame": 48,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.585,
+     "frame": 48,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.756,
+     "frame": 83,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Momotaro/Ogre_King/Ogre_King_Death.fbx"
+  }
+ ]
+}

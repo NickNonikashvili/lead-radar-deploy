@@ -1,0 +1,56 @@
+{
+ "name": "Harbor_Claw",
+ "folder": "Missions/Historical/Archimedes/Harbor_Claw",
+ "category": "Missions/Historical/Archimedes",
+ "cls": "harborclaw",
+ "role": "figure",
+ "size": [
+  4.5,
+  25.98,
+  22.26
+ ],
+ "bones": 5,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Archimedes/Harbor_Claw.png",
+ "summary": "The Claw of Archimedes in the harbour wall.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.0,
+   "frames": 150,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: the boom creaks and the claw sways on its chain.",
+   "file": "Animations/Creatures/Missions/Historical/Archimedes/Harbor_Claw/Harbor_Claw_Idle.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 5.6,
+   "frames": 168,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 2.6,
+     "frame": 78,
+     "name": "ClawDown"
+    },
+    {
+     "t": 2.9,
+     "frame": 87,
+     "name": "Grab"
+    },
+    {
+     "t": 4.0,
+     "frame": 120,
+     "name": "Lifted"
+    }
+   ],
+   "notes": "Grab cycle: swings the boom out over the water, pays out the chain, the claw bites (Grab), hauls up and swings back. In game, drive Boom (yaw/pitch) and Chain (translate along its axis) from player input.",
+   "file": "Animations/Creatures/Missions/Historical/Archimedes/Harbor_Claw/Harbor_Claw_Act.fbx"
+  }
+ ]
+}

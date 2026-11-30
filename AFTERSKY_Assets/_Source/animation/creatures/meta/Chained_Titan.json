@@ -1,0 +1,257 @@
+{
+ "name": "Chained_Titan",
+ "folder": "Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan",
+ "category": "Missions/God_Tier/The_Thunder_Sovereign",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  19.53,
+  44.54,
+  42.09
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan.png",
+ "summary": "Thunder Sovereign: a colossal Titan climbing the mountain.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 7.767,
+   "frames": 233,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 5.067,
+   "frames": 152,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 1.265,
+     "frame": 38,
+     "name": "SFX_Grip"
+    },
+    {
+     "t": 3.794,
+     "frame": 114,
+     "name": "SFX_Grip"
+    }
+   ],
+   "notes": "Climbing loop in the rig's climbing pose: alternating hand-over-hand pulls and foot pushes.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 3.567,
+   "frames": 107,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.401
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.482,
+     "frame": 44,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.581,
+     "frame": 47,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.581,
+     "frame": 47,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.698,
+     "frame": 51,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.40s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.167,
+   "frames": 125,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.785
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.964,
+     "frame": 59,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.018,
+     "frame": 61,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.018,
+     "frame": 61,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.31,
+     "frame": 69,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.78s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.367,
+   "frames": 131,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.855
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.556,
+     "frame": 17,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 2.034,
+     "frame": 61,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.034,
+     "frame": 61,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.034,
+     "frame": 61,
+     "name": "Release"
+    },
+    {
+     "t": 2.618,
+     "frame": 79,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Shackle Surge: Strains against the shackles until the mountain shakes. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.85s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 6.533,
+   "frames": 196,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 2.043,
+     "frame": 61,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.043,
+     "frame": 61,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 6.518,
+     "frame": 196,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.967,
+   "frames": 29,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.9,
+   "frames": 117,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.238,
+     "frame": 67,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.238,
+     "frame": 67,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.891,
+     "frame": 117,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples forwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Chained_Titan/Chained_Titan_Death.fbx"
+  }
+ ]
+}

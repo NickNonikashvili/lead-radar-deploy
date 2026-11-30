@@ -1,0 +1,232 @@
+{
+ "name": "The_Unwritten_Rider",
+ "folder": "Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider",
+ "category": "Missions/Fable/The_Headless_Horseman",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.85,
+  5.33,
+  7.26
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider.png",
+ "summary": "Headless Horseman final trial: the first Unwritten players meet.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.5,
+   "frames": 105,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.545,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.869
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.912,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.096,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.87s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.074
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.117,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.304,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.07s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.534
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.46,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.677,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.677,
+     "frame": 50,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.677,
+     "frame": 50,
+     "name": "Release"
+    },
+    {
+     "t": 2.004,
+     "frame": 60,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Unwriting: Draws ink from the void where its head should be and bursts it outward. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.53s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.667,
+   "frames": 110,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.144,
+     "frame": 34,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.144,
+     "frame": 34,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.65,
+     "frame": 110,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.167,
+   "frames": 65,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.253,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.179,
+     "frame": 65,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Headless_Horseman/The_Unwritten_Rider/The_Unwritten_Rider_Death.fbx"
+  }
+ ]
+}

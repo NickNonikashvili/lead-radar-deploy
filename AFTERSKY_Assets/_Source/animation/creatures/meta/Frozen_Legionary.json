@@ -1,0 +1,125 @@
+{
+ "name": "Frozen_Legionary",
+ "folder": "Monsters/Frostbound_Reach/Frozen_Legionary",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  3.63,
+  4.68,
+  6.04
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.267,
+   "frames": 98,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary/Frozen_Legionary_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.033,
+   "frames": 31,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.513,
+     "frame": 15,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary/Frozen_Legionary_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.3,
+   "frames": 39,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.453
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.495,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.676,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.45s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary/Frozen_Legionary_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary/Frozen_Legionary_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.179,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.051,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Frozen_Legionary/Frozen_Legionary_Death.fbx"
+  }
+ ]
+}

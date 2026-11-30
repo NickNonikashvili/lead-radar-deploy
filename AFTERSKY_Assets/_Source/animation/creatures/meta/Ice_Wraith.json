@@ -1,0 +1,119 @@
+{
+ "name": "Ice_Wraith",
+ "folder": "Monsters/Frostbound_Reach/Ice_Wraith",
+ "category": "Monsters/Frostbound_Reach",
+ "cls": "floating",
+ "role": "monster",
+ "size": [
+  14.45,
+  10.18,
+  8.01
+ ],
+ "bones": 14,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Frostbound_Reach/Ice_Wraith.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.067,
+   "frames": 122,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hovering bob with drifting arms and trailing robe/tail.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Ice_Wraith/Ice_Wraith_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.7,
+   "frames": 81,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Glide: hover drifting forward, body pitched into the move, robe/tail trailing.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Ice_Wraith/Ice_Wraith_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.5,
+   "frames": 45,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.33
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.165,
+     "frame": 5,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 0.475,
+     "frame": 14,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (0.33s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Ice_Wraith/Ice_Wraith_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Ice_Wraith/Ice_Wraith_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.467,
+   "frames": 74,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.281,
+     "frame": 8,
+     "name": "SFX_Wail"
+    },
+    {
+     "t": 0.788,
+     "frame": 24,
+     "name": "VFX_Dissolve"
+    },
+    {
+     "t": 2.476,
+     "frame": 74,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Convulses upright, then folds and sinks through the floor while dissolving (fade the mesh from VFX_Dissolve; despawn at DeathEnd).",
+   "file": "Animations/Creatures/Monsters/Frostbound_Reach/Ice_Wraith/Ice_Wraith_Death.fbx"
+  }
+ ]
+}

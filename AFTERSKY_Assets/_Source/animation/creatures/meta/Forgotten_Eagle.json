@@ -1,0 +1,120 @@
+{
+ "name": "Forgotten_Eagle",
+ "folder": "Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle",
+ "category": "Missions/God_Tier/The_Fire_Thief",
+ "cls": "bird",
+ "role": "mission_enemy",
+ "size": [
+  14.47,
+  6.74,
+  5.51
+ ],
+ "bones": 9,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle.png",
+ "summary": "Lands on the titan at noon; swarms after the chains melt.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 1.0,
+   "frames": 30,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hovering idle: steady wingbeats, legs hanging, holding position.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle/Forgotten_Eagle_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.833,
+   "frames": 25,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats, body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle/Forgotten_Eagle_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.733,
+   "frames": 52,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.461
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.585,
+     "frame": 18,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.746,
+     "frame": 22,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Dive: rears up with wings high (0.46s telegraph), then stoops forward talons first and strikes.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle/Forgotten_Eagle_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle/Forgotten_Eagle_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.433,
+   "frames": 73,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.321,
+     "frame": 40,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.422,
+     "frame": 73,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last wing-flare, then it crumples onto its side, wings folding as it falls.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Fire_Thief/Forgotten_Eagle/Forgotten_Eagle_Death.fbx"
+  }
+ ]
+}

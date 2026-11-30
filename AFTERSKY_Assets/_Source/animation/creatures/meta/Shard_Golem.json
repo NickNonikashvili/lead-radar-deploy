@@ -1,0 +1,140 @@
+{
+ "name": "Shard_Golem",
+ "folder": "Monsters/Glasslands/Shard_Golem",
+ "category": "Monsters/Glasslands",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  8.03,
+  4.95,
+  9.87
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Glasslands/Shard_Golem.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.833,
+   "frames": 145,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Shard_Golem/Shard_Golem_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.133,
+   "frames": 64,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.066,
+     "frame": 32,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Glasslands/Shard_Golem/Shard_Golem_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.733,
+   "frames": 52,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.683
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.743,
+     "frame": 22,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.832,
+     "frame": 25,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 0.929,
+     "frame": 28,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.68s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Shard_Golem/Shard_Golem_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Shard_Golem/Shard_Golem_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.9,
+   "frames": 87,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.085,
+     "frame": 33,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 1.809,
+     "frame": 54,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.809,
+     "frame": 54,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.894,
+     "frame": 87,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/Glasslands/Shard_Golem/Shard_Golem_Death.fbx"
+  }
+ ]
+}

@@ -31,9 +31,9 @@ return {
 			UpperTorso = { r = { -6, 6, 0 } },
 		} },
 		{ t = 0.16, ease = "Cubic", dir = "InOut", pose = {
-			RightUpperArm = { r = { 98.7, 51, -75.1 } },
-			RightLowerArm = { r = { 25.3, 0, 0 } },
-			RightHand = { r = { -95, 67.6, -24.9 } },
+			RightUpperArm = { r = { 46.4, 78.3, -25.9 } },
+			RightLowerArm = { r = { 64.5, 0, 0 } },
+			RightHand = { r = { 10.2, 90.3, 0.5 } },
 			LeftUpperArm = { r = { 30, 0, -18 } },
 			LeftLowerArm = { r = { 60, 0, 0 } },
 			LeftHand = { r = { 0, 0, 0 } },

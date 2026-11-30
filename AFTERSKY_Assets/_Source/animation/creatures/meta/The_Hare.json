@@ -1,0 +1,232 @@
+{
+ "name": "The_Hare",
+ "folder": "Missions/Fable/The_Tortoise/The_Hare",
+ "category": "Missions/Fable/The_Tortoise",
+ "cls": "quadruped",
+ "role": "boss",
+ "size": [
+  3.25,
+  5.97,
+  5.6
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Tortoise/The_Hare.png",
+ "summary": "Tortoise final trial: paper-white Forgotten hare.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.767,
+   "frames": 83,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.333,
+   "frames": 10,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.17,
+     "frame": 5,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Bounding run cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.567,
+   "frames": 47,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.81
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.892,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.997,
+     "frame": 30,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Hind kick: glances back and gathers the hind legs (0.81s telegraph), then double-barrel kicks behind.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.0
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.0,
+     "frame": 30,
+     "name": "Leap"
+    },
+    {
+     "t": 1.2,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.26,
+     "frame": 38,
+     "name": "Land"
+    },
+    {
+     "t": 1.357,
+     "frame": 41,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (1.00s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.067,
+   "frames": 92,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.429
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.429,
+     "frame": 43,
+     "name": "DashStart"
+    },
+    {
+     "t": 1.429,
+     "frame": 43,
+     "name": "IFrameStart"
+    },
+    {
+     "t": 1.579,
+     "frame": 47,
+     "name": "IFrameEnd"
+    },
+    {
+     "t": 2.402,
+     "frame": 72,
+     "name": "DashEnd"
+    }
+   ],
+   "notes": "Blur: Coils low, then sprints at impossible speed (the fastest boss). Blur: flattens into a coiled crouch (1.43s telegraph), then a blur of bounding strides for 1.0s (drive the root fast between DashStart and DashEnd). Contact damage only.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 2.6,
+   "frames": 78,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 0.486,
+     "frame": 15,
+     "name": "SFX_Thump"
+    },
+    {
+     "t": 2.595,
+     "frame": 78,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro: sits bolt upright on the hind legs, ears up, looks one way then the other, and drops to all fours.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.4,
+   "frames": 12,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.014,
+     "frame": 30,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.784,
+     "frame": 54,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Missions/Fable/The_Tortoise/The_Hare/The_Hare_Death.fbx"
+  }
+ ]
+}

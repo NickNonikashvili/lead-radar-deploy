@@ -1,0 +1,68 @@
+{
+ "name": "Queens_Echo",
+ "folder": "Missions/Historical/Cleopatra/Queens_Echo",
+ "category": "Missions/Historical/Cleopatra",
+ "cls": "biped",
+ "role": "figure",
+ "size": [
+  1.97,
+  0.92,
+  5.57
+ ],
+ "bones": 16,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Cleopatra/Queens_Echo.png",
+ "summary": "The queen's echo: asks you to win with wits.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.2,
+   "frames": 96,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Queens_Echo/Queens_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.549,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Queens_Echo/Queens_Echo_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 4.0,
+   "frames": 120,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TalkLoop"
+    }
+   ],
+   "notes": "Conversation loop: alternating right/left hand gestures, nods and small weight shifts.",
+   "file": "Animations/Creatures/Missions/Historical/Cleopatra/Queens_Echo/Queens_Echo_Act.fbx"
+  }
+ ]
+}

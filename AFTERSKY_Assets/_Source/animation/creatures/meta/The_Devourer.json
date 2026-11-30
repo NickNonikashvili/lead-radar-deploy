@@ -1,0 +1,152 @@
+{
+ "name": "The_Devourer",
+ "folder": "Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer",
+ "category": "Missions/God_Tier/The_Weigher_of_Hearts",
+ "cls": "quadruped",
+ "role": "mission_enemy",
+ "size": [
+  4.43,
+  16.18,
+  7.1
+ ],
+ "bones": 19,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer.png",
+ "summary": "Guards the scales; jaws gape under the trial.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.267,
+   "frames": 128,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.567,
+   "frames": 47,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.783,
+     "frame": 23,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.867,
+   "frames": 56,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.659
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.759,
+     "frame": 23,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.887,
+     "frame": 27,
+     "name": "SFX_Snap"
+    },
+    {
+     "t": 0.899,
+     "frame": 27,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Bite: draws the head back with a snarl (0.66s telegraph), lunges and snaps.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Attack1.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 4.5,
+   "frames": 135,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.752,
+     "frame": 23,
+     "name": "JawsOpen"
+    },
+    {
+     "t": 3.383,
+     "frame": 101,
+     "name": "JawsSnap"
+    }
+   ],
+   "notes": "Gape: tilts the crocodile head up and holds the jaws wide under the scales, then snaps them shut.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Act.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.633,
+   "frames": 19,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.767,
+   "frames": 83,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.566,
+     "frame": 47,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.757,
+     "frame": 83,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Weigher_of_Hearts/The_Devourer/The_Devourer_Death.fbx"
+  }
+ ]
+}

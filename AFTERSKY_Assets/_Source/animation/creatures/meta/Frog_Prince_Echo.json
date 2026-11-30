@@ -1,0 +1,125 @@
+{
+ "name": "Frog_Prince_Echo",
+ "folder": "Missions/Fable/The_Frog_Prince/Frog_Prince_Echo",
+ "category": "Missions/Fable/The_Frog_Prince",
+ "cls": "biped",
+ "role": "companion",
+ "size": [
+  2.78,
+  2.76,
+  6.22
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo.png",
+ "summary": "Ally echo: fights beside the player.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.3,
+   "frames": 99,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo/Frog_Prince_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.133,
+   "frames": 34,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.569,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo/Frog_Prince_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.333,
+   "frames": 40,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.454
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.496,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.676,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.45s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo/Frog_Prince_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo/Frog_Prince_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.191,
+     "frame": 36,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.071,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/Frog_Prince_Echo/Frog_Prince_Echo_Death.fbx"
+  }
+ ]
+}

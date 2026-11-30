@@ -1,0 +1,237 @@
+{
+ "name": "Forgotten_Spirit_Medium",
+ "folder": "Missions/Historical/Houdini/Forgotten_Spirit_Medium",
+ "category": "Missions/Historical/Houdini",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  1.91,
+  1.82,
+  5.65
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium.png",
+ "summary": "Houdini final trial: the Forgotten spirit medium.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.2,
+   "frames": 96,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hunched breathing loop.",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.1,
+   "frames": 33,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.552,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.9,
+   "frames": 57,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.851
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.425,
+     "frame": 13,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 0.991,
+     "frame": 30,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (0.85s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.2,
+   "frames": 66,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.051
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.107,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.291,
+     "frame": 39,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.542,
+     "frame": 46,
+     "name": "GrabHold"
+    }
+   ],
+   "notes": "Spreads both arms wide (1.05s telegraph), lunges and clutches inward. Grab: attach the target at GrabHold.",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.833,
+   "frames": 85,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.501
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.45,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.641,
+     "frame": 49,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.641,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.641,
+     "frame": 49,
+     "name": "Release"
+    },
+    {
+     "t": 1.942,
+     "frame": 58,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Seance: Arms raised, trembling: spirits pour out in a burst. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.50s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.367,
+   "frames": 101,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.053,
+     "frame": 32,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.053,
+     "frame": 32,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.359,
+     "frame": 101,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.0,
+   "frames": 60,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.153,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.005,
+     "frame": 60,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Houdini/Forgotten_Spirit_Medium/Forgotten_Spirit_Medium_Death.fbx"
+  }
+ ]
+}

@@ -237,13 +237,24 @@ def index_lua(items):
     lines.append("}")
     lines.append("""
 Index.ByPath = {}
-Index.ByName = {} -- name -> path, or false when the name is used by more than one group (use the path)
+-- name -> path. A name used by more than one real group maps to false (use "Group/Name"). Groups whose name
+-- starts with "_" (e.g. _Examples) never shadow or make ambiguous a real group's animation.
+Index.ByName = {}
+local auxName = {}
 for _, e in ipairs(Index.Entries) do
 	Index.ByPath[e.path] = e
-	if Index.ByName[e.name] == nil then
+	local isAux = string.sub(e.group, 1, 1) == "_"
+	local current = Index.ByName[e.name]
+	if current == nil then
 		Index.ByName[e.name] = e.path
-	else
-		Index.ByName[e.name] = false
+		auxName[e.name] = isAux
+	elseif current ~= false then
+		if auxName[e.name] and not isAux then
+			Index.ByName[e.name] = e.path
+			auxName[e.name] = false
+		elseif not isAux then
+			Index.ByName[e.name] = false
+		end
 	end
 end
 

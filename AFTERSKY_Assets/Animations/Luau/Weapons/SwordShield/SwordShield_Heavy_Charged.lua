@@ -133,7 +133,7 @@ return {
 			LeftHand = { r = { 0, 0, 0 } },
 		} },
 		{ t = 1.23, ease = "Cubic", dir = "InOut", pose = {
-			Head = { r = { 13.4, -40.3, 0 } },
+			Head = { r = { 13.4, -40.4, 0 } },
 		} },
 		{ t = 1.6, ease = "Cubic", dir = "InOut", pose = {
 			LowerTorso = { r = { -4, -14, 0 }, p = { 0, -0.36, 0 } },

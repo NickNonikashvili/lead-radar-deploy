@@ -1,0 +1,227 @@
+{
+ "name": "Forgotten_Swordsman",
+ "folder": "Missions/Historical/Musashi/Forgotten_Swordsman",
+ "category": "Missions/Historical/Musashi",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.61,
+  11.68,
+  6.82
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman.png",
+ "summary": "Musashi: the long-blade swordsman pacing the island.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.4,
+   "frames": 102,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.5,
+   "frames": 45,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.747,
+     "frame": 22,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Predatory low stalk, arms forward and ready.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.864
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.907,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.089,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.86s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.068
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.11,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.296,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.07s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.8,
+   "frames": 114,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.525
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.568,
+     "frame": 47,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.747,
+     "frame": 52,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.07,
+     "frame": 62,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.668,
+     "frame": 80,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.832,
+     "frame": 85,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Long Reach: Sweep and rising chop at twice your reach. Two-hit combo: wide sweep (1.53s telegraph) flowing straight into a rising overhead chop (a 0.37s beat, then a 0.53s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 2.767,
+   "frames": 83,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 0.854,
+     "frame": 26,
+     "name": "SFX_Taunt"
+    },
+    {
+     "t": 2.775,
+     "frame": 83,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/taunt: beckons the player twice with the off hand, head cocked.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.227,
+     "frame": 37,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.134,
+     "frame": 64,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Musashi/Forgotten_Swordsman/Forgotten_Swordsman_Death.fbx"
+  }
+ ]
+}

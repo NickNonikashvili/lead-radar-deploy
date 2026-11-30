@@ -1,0 +1,222 @@
+{
+ "name": "The_Cold",
+ "folder": "Missions/Fable/The_Little_Match_Girl/The_Cold",
+ "category": "Missions/Fable/The_Little_Match_Girl",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  6.74,
+  7.44,
+  10.07
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold.png",
+ "summary": "Little Match Girl final trial: a blizzard in the shape of a person.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.9,
+   "frames": 117,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.133,
+   "frames": 64,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.073,
+     "frame": 32,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.895
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.948,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.142,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.90s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.106
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.553,
+     "frame": 17,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.255,
+     "frame": 38,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (1.11s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.067,
+   "frames": 122,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.58
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.58,
+     "frame": 47,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.58,
+     "frame": 47,
+     "name": "VFX_SpinTrail"
+    },
+    {
+     "t": 2.915,
+     "frame": 87,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Blizzard: Becomes the storm: a double whirl that pulls the snow into a ring. Whirlwind: coils with arms/weapon out (1.58s telegraph), then spins 720 degrees; hitbox is a ring around the body.",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.067,
+   "frames": 122,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.275,
+     "frame": 38,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.275,
+     "frame": 38,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.066,
+     "frame": 122,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.433,
+   "frames": 73,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.396,
+     "frame": 42,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.428,
+     "frame": 73,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/The_Little_Match_Girl/The_Cold/The_Cold_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "name": "Descent_Warden",
+ "folder": "Monsters/Endless_Descent/Descent_Warden",
+ "category": "Monsters/Endless_Descent",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  6.61,
+  5.63,
+  13.7
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Endless_Descent/Descent_Warden.png",
+ "summary": "Warden every 10 floors of the Endless Descent.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.3,
+   "frames": 129,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.367,
+   "frames": 71,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.187,
+     "frame": 36,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.7,
+   "frames": 81,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.165
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.234,
+     "frame": 37,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.319,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.319,
+     "frame": 40,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.4,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.16s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.233,
+   "frames": 67,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.14
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.186,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.402,
+     "frame": 42,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.14s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.4,
+   "frames": 102,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.763
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.629,
+     "frame": 49,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.833,
+     "frame": 55,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.833,
+     "frame": 55,
+     "name": "Release"
+    },
+    {
+     "t": 1.833,
+     "frame": 55,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Seal the Floor: Plants the lantern staff; the sigil flares and seals the floor. Raises one hand to the sky and holds (1.63s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.5,
+   "frames": 135,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.41,
+     "frame": 42,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.41,
+     "frame": 42,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.5,
+     "frame": 135,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.7,
+   "frames": 81,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.545,
+     "frame": 46,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.545,
+     "frame": 46,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.687,
+     "frame": 81,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/Descent_Warden/Descent_Warden_Death.fbx"
+  }
+ ]
+}

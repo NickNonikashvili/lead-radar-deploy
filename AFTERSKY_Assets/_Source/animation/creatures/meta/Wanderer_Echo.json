@@ -1,0 +1,252 @@
+{
+ "name": "Wanderer_Echo",
+ "folder": "Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo",
+ "category": "Missions/God_Tier/The_One_Eyed_Wanderer",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.76,
+  3.9,
+  15.52
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo.png",
+ "summary": "One-Eyed Wanderer final trial avatar: beat him with feints.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.467,
+   "frames": 134,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.533,
+   "frames": 46,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.77,
+     "frame": 23,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.935
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.982,
+     "frame": 29,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.204,
+     "frame": 36,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.93s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.1,
+   "frames": 123,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.155
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.202,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.393,
+     "frame": 42,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.833,
+     "frame": 55,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.603,
+     "frame": 78,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.69,
+     "frame": 81,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.802,
+     "frame": 84,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.15s telegraph) flowing straight into a rising overhead chop (a 0.49s beat, then a 0.70s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.5,
+   "frames": 105,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.79
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.65,
+     "frame": 50,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.857,
+     "frame": 56,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.857,
+     "frame": 56,
+     "name": "Release"
+    },
+    {
+     "t": 1.857,
+     "frame": 56,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Ravens: Raises the spear; the two ravens dive. Raises one hand to the sky and holds (1.65s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.7,
+   "frames": 141,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.47,
+     "frame": 44,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.47,
+     "frame": 44,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.689,
+     "frame": 141,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.7,
+   "frames": 21,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.8,
+   "frames": 84,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.61,
+     "frame": 48,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.61,
+     "frame": 48,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.8,
+     "frame": 84,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_One_Eyed_Wanderer/Wanderer_Echo/Wanderer_Echo_Death.fbx"
+  }
+ ]
+}

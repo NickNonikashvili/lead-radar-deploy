@@ -1,0 +1,252 @@
+{
+ "name": "Traitor_Knight",
+ "folder": "Missions/Fable/King_Arthur/Traitor_Knight",
+ "category": "Missions/Fable/King_Arthur",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.35,
+  4.87,
+  6.74
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/King_Arthur/Traitor_Knight.png",
+ "summary": "King Arthur final trial: wields your sword's dark twin.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.4,
+   "frames": 102,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.067,
+   "frames": 32,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.532,
+     "frame": 16,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.863
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.906,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.088,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.86s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.333,
+   "frames": 100,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.067
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.109,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.288,
+     "frame": 39,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.61,
+     "frame": 48,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.206,
+     "frame": 66,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.369,
+     "frame": 71,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.07s telegraph) flowing straight into a rising overhead chop (a 0.37s beat, then a 0.53s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.467,
+   "frames": 104,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.524
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.524,
+     "frame": 46,
+     "name": "IFrameStart"
+    },
+    {
+     "t": 2.239,
+     "frame": 67,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.239,
+     "frame": 67,
+     "name": "IFrameEnd"
+    },
+    {
+     "t": 2.289,
+     "frame": 69,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.289,
+     "frame": 69,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.449,
+     "frame": 73,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Dark Twin Plunge: Leaps and drives the dark twin blade into the ground. Leap slam: deep crouch (1.52s telegraph), leaps ~3 rig-scaled studs up and crashes down weapon-first. Moves forward ~1.4 scaled studs in place; game code should tween the root toward the target during the air time.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.567,
+   "frames": 107,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.116,
+     "frame": 33,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.116,
+     "frame": 33,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.562,
+     "frame": 107,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.223,
+     "frame": 37,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.126,
+     "frame": 64,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/King_Arthur/Traitor_Knight/Traitor_Knight_Death.fbx"
+  }
+ ]
+}

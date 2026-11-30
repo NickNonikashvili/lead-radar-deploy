@@ -1,0 +1,63 @@
+{
+ "name": "White_Pigeon",
+ "folder": "Missions/Historical/Tesla/White_Pigeon",
+ "category": "Missions/Historical/Tesla",
+ "cls": "bird",
+ "role": "figure",
+ "size": [
+  0.41,
+  1.35,
+  0.97
+ ],
+ "bones": 9,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Tesla/White_Pigeon.png",
+ "summary": "The pigeon you must follow across the rooftops.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/White_Pigeon/White_Pigeon_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.367,
+   "frames": 11,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats (wings unfold from the folded rest), body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/White_Pigeon/White_Pigeon_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 1.2,
+   "frames": 36,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.225,
+     "frame": 7,
+     "name": "TakeOff"
+    }
+   ],
+   "notes": "Take-off: crouches, wings unfold and beat hard as it springs up and away.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/White_Pigeon/White_Pigeon_Act.fbx"
+  }
+ ]
+}

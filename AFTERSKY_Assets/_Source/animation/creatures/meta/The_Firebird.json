@@ -1,0 +1,63 @@
+{
+ "name": "The_Firebird",
+ "folder": "Missions/Fable/The_Firebird/The_Firebird",
+ "category": "Missions/Fable/The_Firebird",
+ "cls": "bird",
+ "role": "figure",
+ "size": [
+  12.95,
+  10.86,
+  6.4
+ ],
+ "bones": 9,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Firebird/The_Firebird.png",
+ "summary": "Lands in the orchard on the third night.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.7,
+   "frames": 111,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Perched idle: breathing, quick bird-like head turns, an occasional wing ruffle.",
+   "file": "Animations/Creatures/Missions/Fable/The_Firebird/The_Firebird/The_Firebird_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.867,
+   "frames": 26,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight loop in place: full wingbeats, body pitched forward, legs tucked.",
+   "file": "Animations/Creatures/Missions/Fable/The_Firebird/The_Firebird/The_Firebird_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 3.9,
+   "frames": 117,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.921,
+     "frame": 28,
+     "name": "VFX_Flare"
+    }
+   ],
+   "notes": "Spreads its burning wings wide and holds them up, feathers shimmering.",
+   "file": "Animations/Creatures/Missions/Fable/The_Firebird/The_Firebird/The_Firebird_Act.fbx"
+  }
+ ]
+}

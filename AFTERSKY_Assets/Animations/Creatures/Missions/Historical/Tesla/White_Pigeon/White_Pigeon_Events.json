@@ -1,0 +1,30 @@
+{
+ "Idle": {
+  "length": 2.4,
+  "loop": true,
+  "telegraph": null,
+  "markers": []
+ },
+ "Move": {
+  "length": 0.367,
+  "loop": true,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.0,
+    "name": "SFX_Flap"
+   }
+  ]
+ },
+ "Act": {
+  "length": 1.2,
+  "loop": false,
+  "telegraph": null,
+  "markers": [
+   {
+    "t": 0.225,
+    "name": "TakeOff"
+   }
+  ]
+ }
+}

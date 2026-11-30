@@ -1,0 +1,130 @@
+{
+ "name": "Forgotten_Judge",
+ "folder": "Missions/Historical/Galileo/Forgotten_Judge",
+ "category": "Missions/Historical/Galileo",
+ "cls": "biped",
+ "role": "mission_enemy",
+ "size": [
+  2.72,
+  1.84,
+  6.74
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Galileo/Forgotten_Judge.png",
+ "summary": "Grey-robed judges who attack when you refuse.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.4,
+   "frames": 102,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Forgotten_Judge/Forgotten_Judge_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.167,
+   "frames": 35,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.585,
+     "frame": 18,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Forgotten_Judge/Forgotten_Judge_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.7,
+   "frames": 51,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.457
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.521,
+     "frame": 16,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.6,
+     "frame": 18,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 0.664,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (0.46s telegraph), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Forgotten_Judge/Forgotten_Judge_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Forgotten_Judge/Forgotten_Judge_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.223,
+     "frame": 37,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.127,
+     "frame": 64,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Galileo/Forgotten_Judge/Forgotten_Judge_Death.fbx"
+  }
+ ]
+}

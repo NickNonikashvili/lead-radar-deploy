@@ -1,7 +1,7 @@
 {
   "name": "Staff_Light_4", "length": 0.85, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "staff", "style": "Weapon",
-  "markers": [{"t": 0.23, "name": "SFX_Swing"}, {"t": 0.25, "name": "HitStart"}, {"t": 0.25, "name": "VFX_Trail"}, {"t": 0.55, "name": "HitEnd"}, {"t": 0.75, "name": "CancelWindow"}],
+  "markers": [{"t": 0.18, "name": "SFX_Swing"}, {"t": 0.2, "name": "HitStart"}, {"t": 0.2, "name": "VFX_Trail"}, {"t": 0.55, "name": "HitEnd"}, {"t": 0.75, "name": "CancelWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [-4, -30, 0], "p": [0, -0.38, 0]},

@@ -77,11 +77,11 @@
   ]
  },
  "Special": {
-  "length": 4.933,
+  "length": 5.533,
   "loop": false,
   "telegraph": [
    0.0,
-   1.165
+   1.747
   ],
   "markers": [
    {
@@ -89,15 +89,15 @@
     "name": "TelegraphStart"
    },
    {
-    "t": 1.165,
+    "t": 1.747,
     "name": "CameraShake"
    },
    {
-    "t": 1.165,
+    "t": 1.747,
     "name": "SFX_Howl"
    },
    {
-    "t": 2.562,
+    "t": 3.145,
     "name": "Summon"
    }
   ]

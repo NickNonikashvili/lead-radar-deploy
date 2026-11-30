@@ -1,0 +1,222 @@
+{
+ "name": "Thunder_Sovereign_Echo",
+ "folder": "Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo",
+ "category": "Missions/God_Tier/The_Thunder_Sovereign",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.61,
+  4.57,
+  10.66
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo.png",
+ "summary": "Thunder Sovereign final trial avatar.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.967,
+   "frames": 119,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.233,
+   "frames": 37,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.618,
+     "frame": 19,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Upright military march.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.9
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.02,
+     "frame": 31,
+     "name": "Release"
+    }
+   ],
+   "notes": "Overhand throw: winds the arm back with a step (0.90s telegraph); spawn the projectile on Release.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.112
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.157,
+     "frame": 35,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.361,
+     "frame": 41,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.11s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.233,
+   "frames": 97,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.712
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.589,
+     "frame": 48,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.789,
+     "frame": 54,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.789,
+     "frame": 54,
+     "name": "Release"
+    },
+    {
+     "t": 1.789,
+     "frame": 54,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Thunderbolt: Raises the javelin to the storm and calls the bolt down. Raises one hand to the sky and holds (1.59s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.133,
+   "frames": 124,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.299,
+     "frame": 39,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.299,
+     "frame": 39,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.143,
+     "frame": 124,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.633,
+   "frames": 19,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.467,
+   "frames": 74,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.422,
+     "frame": 43,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.473,
+     "frame": 74,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Thunder_Sovereign/Thunder_Sovereign_Echo/Thunder_Sovereign_Echo_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "name": "The_Clockless",
+ "folder": "Monsters/Endless_Descent/The_Clockless",
+ "category": "Monsters/Endless_Descent",
+ "cls": "floating",
+ "role": "boss",
+ "size": [
+  28.58,
+  17.32,
+  33.58
+ ],
+ "bones": 10,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Endless_Descent/The_Clockless.png",
+ "summary": "Depth Lord that bends time; clock hands as blades.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 6.5,
+   "frames": 195,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hovering bob with drifting arms and trailing robe/tail.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 4.333,
+   "frames": 130,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Glide: hover drifting forward, body pitched into the move, robe/tail trailing.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.5,
+   "frames": 75,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.021
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.073,
+     "frame": 32,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.32,
+     "frame": 40,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.02s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 5.0,
+   "frames": 150,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.262
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.314,
+     "frame": 39,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.52,
+     "frame": 46,
+     "name": "HitEnd"
+    },
+    {
+     "t": 2.102,
+     "frame": 63,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 3.083,
+     "frame": 92,
+     "name": "HitStart2"
+    },
+    {
+     "t": 3.179,
+     "frame": 95,
+     "name": "CameraShake"
+    },
+    {
+     "t": 3.324,
+     "frame": 100,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.26s telegraph) flowing straight into a rising overhead chop (a 0.63s beat, then a 0.90s second wind-up from TelegraphStart2). Two separate hit windows.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.7,
+   "frames": 111,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.802
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.352,
+     "frame": 41,
+     "name": "VFX_TimeStop"
+    },
+    {
+     "t": 1.889,
+     "frame": 57,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.341,
+     "frame": 70,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Stopped Hour: Bends time: stutter-frame poses, an impossible hold, two cuts at once. Wrong-time strike: poses snap between frozen frames with no in-betweens, holds impossibly at the top (1.80s telegraph, marked VFX_TimeStop), then two cuts land in the same instant.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 6.067,
+   "frames": 182,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.896,
+     "frame": 57,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.896,
+     "frame": 57,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 6.05,
+     "frame": 182,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.9,
+   "frames": 27,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.967,
+   "frames": 119,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.451,
+     "frame": 14,
+     "name": "SFX_Wail"
+    },
+    {
+     "t": 1.264,
+     "frame": 38,
+     "name": "VFX_Dissolve"
+    },
+    {
+     "t": 3.973,
+     "frame": 119,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Convulses upright, then folds and sinks through the floor while dissolving (fade the mesh from VFX_Dissolve; despawn at DeathEnd).",
+   "file": "Animations/Creatures/Monsters/Endless_Descent/The_Clockless/The_Clockless_Death.fbx"
+  }
+ ]
+}

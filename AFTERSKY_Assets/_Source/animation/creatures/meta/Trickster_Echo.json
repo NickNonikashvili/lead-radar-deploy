@@ -1,0 +1,217 @@
+{
+ "name": "Trickster_Echo",
+ "folder": "Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo",
+ "category": "Missions/God_Tier/The_Shapeshifting_Trickster",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.47,
+  4.12,
+  7.55
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo.png",
+ "summary": "Shapeshifting Trickster final trial avatar.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.533,
+   "frames": 106,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.533,
+   "frames": 46,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.773,
+     "frame": 23,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Predatory low stalk, arms forward and ready.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.833,
+   "frames": 55,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.872
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.988,
+     "frame": 30,
+     "name": "Release"
+    }
+   ],
+   "notes": "Overhand throw: winds the arm back with a step (0.87s telegraph); spawn the projectile on Release.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.077
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.121,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.306,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (1.08s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.7,
+   "frames": 81,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.539
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.154,
+     "frame": 35,
+     "name": "VFX_TimeStop"
+    },
+    {
+     "t": 1.611,
+     "frame": 48,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.887,
+     "frame": 57,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Shapeshift: Flickers between forms in stutter frames, then strikes twice at once. Wrong-time strike: poses snap between frozen frames with no in-betweens, holds impossibly at the top (1.54s telegraph, marked VFX_TimeStop), then two cuts land in the same instant.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.7,
+   "frames": 111,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.159,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.159,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.697,
+     "frame": 111,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.2,
+   "frames": 66,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.269,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.207,
+     "frame": 66,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/God_Tier/The_Shapeshifting_Trickster/Trickster_Echo/Trickster_Echo_Death.fbx"
+  }
+ ]
+}

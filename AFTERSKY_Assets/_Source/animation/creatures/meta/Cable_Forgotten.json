@@ -1,0 +1,242 @@
+{
+ "name": "Cable_Forgotten",
+ "folder": "Missions/Historical/Tesla/Cable_Forgotten",
+ "category": "Missions/Historical/Tesla",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  4.22,
+  1.33,
+  7.46
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Historical/Tesla/Cable_Forgotten.png",
+ "summary": "Tesla final trial: a Forgotten of tangled live cable.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.533,
+   "frames": 106,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with sudden Hollowed head/shoulder twitches.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.633,
+   "frames": 49,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.824,
+     "frame": 25,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Hollowed shamble: dragging steps, head lolling, one arm dead.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.871
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.015,
+     "frame": 30,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.015,
+     "frame": 30,
+     "name": "SFX_Crack"
+    },
+    {
+     "t": 1.147,
+     "frame": 34,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Whips the lash overhead in a circle (0.87s telegraph) and cracks it forward. Long, thin reach.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.076
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.134,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.33,
+     "frame": 40,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.605,
+     "frame": 48,
+     "name": "GrabHold"
+    }
+   ],
+   "notes": "Spreads both arms wide (1.08s telegraph), lunges and clutches inward. Grab: attach the target at GrabHold.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.537
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.461,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "Release"
+    },
+    {
+     "t": 2.011,
+     "frame": 60,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Live Wire: Arms flung out, sparking, then a lightning discharge. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.54s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.667,
+   "frames": 110,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.154,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.154,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.683,
+     "frame": 110,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.2,
+   "frames": 66,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.264,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.199,
+     "frame": 66,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Historical/Tesla/Cable_Forgotten/Cable_Forgotten_Death.fbx"
+  }
+ ]
+}

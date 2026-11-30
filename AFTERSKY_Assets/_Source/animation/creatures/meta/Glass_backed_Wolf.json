@@ -1,0 +1,135 @@
+{
+ "name": "Glass_backed_Wolf",
+ "folder": "Monsters/Glasslands/Glass_backed_Wolf",
+ "category": "Monsters/Glasslands",
+ "cls": "quadruped",
+ "role": "monster",
+ "size": [
+  2.39,
+  7.59,
+  4.43
+ ],
+ "bones": 21,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Glasslands/Glass_backed_Wolf.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.2,
+   "frames": 96,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Glasslands/Glass_backed_Wolf/Glass_backed_Wolf_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.567,
+   "frames": 17,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.291,
+     "frame": 9,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Trot cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Glass_backed_Wolf/Glass_backed_Wolf_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.7,
+   "frames": 51,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.443
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.443,
+     "frame": 13,
+     "name": "Leap"
+    },
+    {
+     "t": 0.684,
+     "frame": 21,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.744,
+     "frame": 22,
+     "name": "Land"
+    },
+    {
+     "t": 0.857,
+     "frame": 26,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Pounce: sinks onto the haunches (0.44s telegraph), leaps forelegs-first ~0.9 hip-heights forward and bites on landing. In place: tween the root forward during Leap..Land.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Glass_backed_Wolf/Glass_backed_Wolf_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.467,
+   "frames": 14,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Glass_backed_Wolf/Glass_backed_Wolf_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.175,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.068,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Glasslands/Glass_backed_Wolf/Glass_backed_Wolf_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "name": "Kelp_Horror",
+ "folder": "Monsters/Drowned_Coast/Kelp_Horror",
+ "category": "Monsters/Drowned_Coast",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  6.72,
+  4.41,
+  10.35
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Drowned_Coast/Kelp_Horror.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.9,
+   "frames": 147,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Kelp_Horror/Kelp_Horror_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.167,
+   "frames": 65,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.083,
+     "frame": 32,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Kelp_Horror/Kelp_Horror_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.687
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.739,
+     "frame": 22,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.934,
+     "frame": 28,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.69s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Kelp_Horror/Kelp_Horror_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.6,
+   "frames": 18,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Kelp_Horror/Kelp_Horror_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.433,
+   "frames": 73,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.408,
+     "frame": 42,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.449,
+     "frame": 73,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Drowned_Coast/Kelp_Horror/Kelp_Horror_Death.fbx"
+  }
+ ]
+}

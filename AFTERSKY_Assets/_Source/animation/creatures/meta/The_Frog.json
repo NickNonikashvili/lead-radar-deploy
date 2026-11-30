@@ -1,0 +1,62 @@
+{
+ "name": "The_Frog",
+ "folder": "Missions/Fable/The_Frog_Prince/The_Frog",
+ "category": "Missions/Fable/The_Frog_Prince",
+ "cls": "frog",
+ "role": "figure",
+ "size": [
+  1.53,
+  1.32,
+  0.82
+ ],
+ "bones": 7,
+ "preview_action": "Act",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/The_Frog_Prince/The_Frog.png",
+ "summary": "Carried frog; thrown at the wall to break the curse.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.0,
+   "frames": 60,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Idle: throat pulsing, occasional blink-bob.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/The_Frog/The_Frog_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.8,
+   "frames": 24,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HopStart"
+    },
+    {
+     "t": 0.65,
+     "frame": 20,
+     "name": "Land"
+    }
+   ],
+   "notes": "Hop loop: crouch, spring with the hind legs, land.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/The_Frog/The_Frog_Move.fbx"
+  },
+  {
+   "name": "Act",
+   "length": 1.0,
+   "frames": 30,
+   "loop": true,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Struggle while carried: all four legs kicking, body twisting.",
+   "file": "Animations/Creatures/Missions/Fable/The_Frog_Prince/The_Frog/The_Frog_Act.fbx"
+  }
+ ]
+}
