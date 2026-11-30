@@ -15,18 +15,18 @@ function block(title, body, o = {}) {
 }
 
 function styleGuide() {
-  const ash = Object.entries(T.ash).sort((a, b) => b[0] - a[0]).map(([k, v]) => sw(v, 'Ash ' + k, v, { w: 92, h: 52 })).join('');
-  const bone = Object.entries(T.bone).sort((a, b) => b[0] - a[0]).map(([k, v]) => sw(v, 'Bone ' + k, v, { w: 92, h: 52 })).join('');
+  const ash = Object.entries(T.ash).sort((a, b) => b[0] - a[0]).map(([k, v]) => sw(v, 'Ash ' + k, v, { w: 84, h: 52 })).join('');
+  const bone = Object.entries(T.bone).sort((a, b) => b[0] - a[0]).map(([k, v]) => sw(v, 'Bone ' + k, v, { w: 84, h: 52 })).join('');
   const lights = [['lantern', 'Lantern', 'selection, primary'], ['amber', 'Amber', 'Historical light'], ['bronze', 'Bronze', 'Historical metal'], ['silverblue', 'Silver-blue', 'Fable light'], ['whitegold', 'White-gold', 'God Tier light'], ['gold', 'Gold', 'God Tier core'], ['stardust', 'Star Dust', 'currency'], ['ember', 'Ember', 'fire, warnings']]
     .map(([k, n, d]) => sw(T.light[k], n, `${T.light[k]} · ${d}`, { w: 150, h: 58, glow: true })).join('');
   const func = [[`linear-gradient(90deg,${T.bar.health[0]},${T.bar.health[1]})`, 'Health', T.bar.health.join(' → ')], [`linear-gradient(90deg,${T.bar.stamina[0]},${T.bar.stamina[1]})`, 'Stamina', T.bar.stamina.join(' → ')],
     [`linear-gradient(90deg,${T.bar.posture[0]},${T.bar.posture[1]})`, 'Posture', T.bar.posture.join(' → ')], [T.bar.exposed, 'Exposed', T.bar.exposed], [`linear-gradient(90deg,${T.bar.xp[0]},${T.bar.xp[1]})`, 'XP', T.bar.xp.join(' → ')], [T.good, 'Better', T.good], [T.bad, 'Worse', T.bad]]
-    .map(([bg, n, s]) => sw(bg, n, s, { w: 150, h: 26 })).join('');
+    .map(([bg, n, s]) => sw(bg, n, s, { w: 170, h: 26 })).join('');
   const rarity = Object.entries(T.rarity).map(([n, r], i) => {
     const icon = ['Weapons/Swords/Rust_Machete', 'Wearables/Head/Lamplighters_Cap', 'Weapons/Swords/Glassedge', 'Wearables/Head/Antler_Crown', 'Weapons/Katanas/Fox_Fire_Katana', 'Weapons/Katanas/Severance', 'Weapons/Swords/The_First_Light'][i];
     const mult = ['×1.00', '×1.15', '×1.35', '×1.60', '×1.90', '×2.30', '×2.80'][i];
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">${raritySlot({ img: icon, rarity: n, size: 96 })}
-      <span class="d" style="font-size:15px;color:${r.t}">${n}</span><span class="num" style="font-size:11.5px;color:var(--a400)">${r.c} · text ${r.t}</span><span class="num" style="font-size:11.5px;color:var(--a300)">${mult} · ${i} substats</span></div>`;
+      <span class="d" style="font-size:15px;color:${r.t}">${n}</span><span class="num" style="font-size:11.5px;color:var(--a400)">${r.c} · text ${r.t}</span><span class="num" style="font-size:11.5px;color:var(--a300)">${mult} · ${[0, 1, 2, 3, 4, 4, 5][i]} substats</span></div>`;
   }).join('');
   const grades = [['Historical', 'Amber and bronze', 'Firelight, forged metal, old photographs', '×1.0'], ['Fable', 'Silver-blue', 'Moonlight, frost, a storybook at night', '×1.6'], ['GodTier', 'White-gold', 'Too bright to look at; lens flare', '×2.5'], ['Unknown', 'Black light, white edge', 'An absence. A hole in the screen', '×5.0']]
     .map(([g, c, feel, m]) => `<div style="flex:1;display:flex;gap:16px;align-items:center;padding:16px;border-radius:6px;border:1px solid ${g === 'Unknown' ? '#ffffff44' : T.grade[g].c + '55'};background:${g === 'Unknown' ? 'rgba(0,0,0,.5)' : `linear-gradient(180deg,${T.grade[g].c}12,transparent)`}">
@@ -54,7 +54,7 @@ function styleGuide() {
   const spacing = `<div style="display:flex;gap:26px;align-items:flex-end">${[4, 8, 12, 16, 24, 32, 48, 64].map(v => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:${v}px;height:${v}px;background:rgba(255,210,122,.22);border:1px solid rgba(255,210,122,.6)"></div><span class="num" style="font-size:12px;color:var(--b200)">${v}</span></div>`).join('')}
     <div style="width:30px"></div>
     ${[3, 6, 10].map(r => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:56px;height:56px;border-radius:${r}px;border:1px solid var(--line3)"></div><span class="num" style="font-size:12px;color:var(--b200)">r ${r}</span></div>`).join('')}
-    <div style="display:flex;flex-direction:column;gap:6px;margin-left:20px;font-size:12px;font-weight:600;color:var(--a300);line-height:1.5"><span>4 px base grid · screen margin 36 px (PC) / 60 px (phone safe area)</span><span>Hit targets ≥ 44 px on touch, ≥ 36 px gamepad focus</span><span>Lines: 1 px bone at 13% / 22% / 38% alpha</span><span>Panels: ash 850 → 950 at 88–92%, corner ticks bone 42%</span></div></div>`;
+    </div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:12px;font-weight:600;color:var(--a300);line-height:1.5"><span>4 px base grid · screen margin 36 px (PC) / 60 px (phone safe area)</span><span>Hit targets ≥ 44 px on touch, ≥ 36 px gamepad focus</span><span>Lines: 1 px bone at 13% / 22% / 38% alpha</span><span>Panels: ash 850 → 950 at 88–92%, corner ticks bone 42%</span></div>`;
   const comps = `<div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">
     <div style="display:flex;flex-direction:column;gap:12px"><span class="cap">Buttons</span><div class="row" style="gap:12px"><span class="btn primary">Confirm</span><span class="btn">Recommended</span><span class="btn ghost">Cancel</span><span class="btn primary dis">Forge</span><span class="btn focus">Focused</span></div></div>
     <div style="display:flex;flex-direction:column;gap:12px"><span class="cap">Keycaps</span><div class="row" style="gap:8px">${kc('E', 'l')}${kc('Q')}${kc('Shift')}${kc('Space')}${kc('LMB')}${kc('RMB')}${kc('MMB')}${kc('1', 's')}${kc('Z', 's')}</div></div>
@@ -72,14 +72,14 @@ function styleGuide() {
       <span class="lore" style="font-size:18px;color:var(--b200);padding-bottom:4px;margin-left:auto">Ash and Starlight: the interface is ash; colour only comes from light, rarity and grade.</span></div>
     <div style="display:flex;gap:22px">${block('Ash & bone neutrals', `<div style="display:flex;gap:12px;flex-wrap:wrap">${ash}</div><div style="display:flex;gap:12px">${bone}</div>`, { style: 'flex:1.1' })}
       ${block('Light', `<div style="display:flex;gap:14px;flex-wrap:wrap">${lights}</div>`, { style: 'flex:1' })}</div>
-    <div style="display:flex;gap:22px">${block('Rarity · item frames use the base colour, names use the text colour', `<div style="display:flex;justify-content:space-between">${rarity}</div>`, { style: 'flex:1' })}
-      ${block('Functional', `<div style="display:flex;flex-direction:column;gap:12px">${func}</div>`, { style: 'width:220px' })}</div>
+    ${block('Rarity · item frames use the base colour, names use the text colour', `<div style="display:flex;justify-content:space-between">${rarity}</div>`)}
     ${block('Constellation grades', `<div style="display:flex;gap:16px">${grades}</div>`)}
+    <div style="display:flex;gap:22px">${block('Functional', `<div style="display:flex;gap:14px;flex-wrap:wrap">${func}</div>`, { style: 'flex:1' })}${block('Spacing & shape', spacing, { style: 'flex:1' })}</div>
     ${block('Type · fonts that ship with Roblox (Google Fonts in these mockups)', type)}
-    <div style="display:flex;gap:22px">${block('Iconography · 24 px grid, 1.6 px stroke, round caps', `<div style="display:flex;flex-direction:column;gap:16px">${groups}</div>`, { style: 'flex:1.25' })}
-      <div style="flex:1;display:flex;flex-direction:column;gap:22px">${block('Spacing & shape', spacing)}${block('Components', comps)}</div></div>
+    <div style="display:flex;gap:22px;align-items:flex-start">${block('Iconography · 24 px grid, 1.6 px stroke, round caps', `<div style="display:flex;flex-direction:column;gap:16px">${groups}</div>`, { style: 'flex:1' })}
+      ${block('Components', comps, { style: 'flex:1' })}</div>
   </div><div class="grain"></div>`;
-  return { name: 'StyleGuide', w: 1920, h: 2380, html: C.page({ css, body, w: 1920, h: 2380 }) };
+  return { name: 'StyleGuide', w: 1920, h: 2560, html: C.page({ css, body, w: 1920, h: 2560 }) };
 }
 
 module.exports = { styleGuide };

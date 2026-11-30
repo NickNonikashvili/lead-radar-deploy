@@ -1,0 +1,116 @@
+{
+  "name": "Greatsword_Heavy_Hammer", "length": 1.35, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "hammer", "style": "Weapon",
+  "markers": [{"t": 0.36, "name": "FeintWindowEnd"}, {"t": 0.629, "name": "SFX_HeavySwing"}, {"t": 0.649, "name": "HitStart"}, {"t": 0.649, "name": "VFX_Trail"}, {"t": 0.74, "name": "Impact"}, {"t": 0.74, "name": "VFX_Shockwave"}, {"t": 0.821, "name": "HitEnd"}, {"t": 1.135, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -24, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35, 0, 11.6]},
+      "RightLowerLeg": {"r": [-93.7, 0, 0]},
+      "RightFoot": {"r": [49.5, 17.9, -7.5]},
+      "LeftUpperLeg": {"r": [46.9, 0, -12.4]},
+      "LeftLowerLeg": {"r": [-77.3, 0, 0]},
+      "LeftFoot": {"r": [33.5, 1, 7.4]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 22.5, 0]},
+      "RightUpperArm": {"r": [77.7, 15.8, -55.1]},
+      "RightLowerArm": {"r": [28.5, 0, 0]},
+      "RightHand": {"r": [-40.7, -0.2, -50]},
+      "LeftUpperArm": {"r": [41, -19.8, 57.8]},
+      "LeftLowerArm": {"r": [36.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.295, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0.5, -24, 0], "p": [0, -0.5, 0]},
+      "RightUpperLeg": {"r": [33.1, 0, 16.5]},
+      "RightLowerLeg": {"r": [-103.2, 0, 0]},
+      "RightFoot": {"r": [57.5, 21.4, -8.9]},
+      "LeftUpperLeg": {"r": [45.8, 0, -11]},
+      "LeftLowerLeg": {"r": [-85.8, 0, 0]},
+      "LeftFoot": {"r": [38.7, 1.6, 7.8]}}},
+    {"t": 0.31, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [7.2, -13.5, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [115.4, -7.3, -73.4]},
+      "RightLowerArm": {"r": [65.2, 0, 0]},
+      "RightHand": {"r": [-28.3, 16.5, -50]},
+      "LeftUpperArm": {"r": [108.9, -11, 75]},
+      "LeftLowerArm": {"r": [64.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-3.2, 28.1, 0]}}},
+    {"t": 0.565, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [0.5, -24, 0], "p": [0, -0.52, 0]},
+      "RightUpperLeg": {"r": [33.6, 0, 17.1]},
+      "RightLowerLeg": {"r": [-105.2, 0, 0]},
+      "RightFoot": {"r": [59.1, 21.9, -9.2]},
+      "LeftUpperLeg": {"r": [46.9, 0, -11.3]},
+      "LeftLowerLeg": {"r": [-88.1, 0, 0]},
+      "LeftFoot": {"r": [40, 1.2, 7.8]}}},
+    {"t": 0.58, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [7.2, -13.5, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [115.4, -7.3, -73.4]},
+      "RightLowerArm": {"r": [65.2, 0, 0]},
+      "RightHand": {"r": [-28.3, 16.5, -50]},
+      "LeftUpperArm": {"r": [108.9, -11, 75]},
+      "LeftLowerArm": {"r": [64.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.63, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-3.2, 28.1, 0]}}},
+    {"t": 0.705, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15.2, -19, 0], "p": [0, -0.7, 0]},
+      "RightUpperLeg": {"r": [48.5, 0, 10]},
+      "RightLowerLeg": {"r": [-115.8, 0, 0]},
+      "RightFoot": {"r": [68.6, 15.5, -9.9]},
+      "LeftUpperLeg": {"r": [89.8, 0, -22.8]},
+      "LeftLowerLeg": {"r": [-77.7, 0, 0]},
+      "LeftFoot": {"r": [3.4, -15, 1.1]}}},
+    {"t": 0.72, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-22, 4, 0]}}},
+    {"t": 0.74, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [81.8, 15.6, -53.1]},
+      "RightLowerArm": {"r": [25.5, 0, 0]},
+      "RightHand": {"r": [-66.1, -33.7, -37.1]},
+      "LeftUpperArm": {"r": [42, -28.6, 60]},
+      "LeftLowerArm": {"r": [53.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.77, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [15.4, 11.2, 0]}}},
+    {"t": 0.885, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-19.8, -16.5, 0], "p": [0, -0.64, 0]},
+      "RightUpperLeg": {"r": [51, 0, 6.8]},
+      "RightLowerLeg": {"r": [-110.2, 0, 0]},
+      "RightFoot": {"r": [64.5, 11.8, -8.7]},
+      "LeftUpperLeg": {"r": [90.9, 0, -19.9]},
+      "LeftLowerLeg": {"r": [-69.9, 0, 0]},
+      "LeftFoot": {"r": [-1, -13.2, 0.9]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-28.8, 6.5, 0]}}},
+    {"t": 0.92, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [63.1, 1.2, -50.6]},
+      "RightLowerArm": {"r": [12.2, 0, 0]},
+      "RightHand": {"r": [-89.5, -45, -50]},
+      "LeftUpperArm": {"r": [46.1, -33.4, 62.7]},
+      "LeftLowerArm": {"r": [64.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [20, 7.5, 0]}}},
+    {"t": 1.35, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -24, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35, 0, 11.6]},
+      "RightLowerLeg": {"r": [-93.7, 0, 0]},
+      "RightFoot": {"r": [49.5, 17.9, -7.5]},
+      "LeftUpperLeg": {"r": [46.9, 0, -12.4]},
+      "LeftLowerLeg": {"r": [-77.3, 0, 0]},
+      "LeftFoot": {"r": [33.5, 1, 7.4]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 22.5, 0]},
+      "RightUpperArm": {"r": [77.7, 15.8, -55.1]},
+      "RightLowerArm": {"r": [28.5, 0, 0]},
+      "RightHand": {"r": [-40.7, -0.2, -50]},
+      "LeftUpperArm": {"r": [41, -19.8, 57.8]},
+      "LeftLowerArm": {"r": [36.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Hammer heavy variant: overhead ground-slam. Impact at contact spawns the shockwave (VFX_Shockwave) and camera shake; toppling knockback."
+}

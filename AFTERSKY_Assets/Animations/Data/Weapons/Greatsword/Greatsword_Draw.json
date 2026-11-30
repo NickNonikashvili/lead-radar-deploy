@@ -1,0 +1,39 @@
+{
+  "name": "Greatsword_Draw", "length": 0.65, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "greatsword", "style": "Weapon",
+  "markers": [{"t": 0, "name": "PropDetach"}, {"t": 0.22, "name": "PropAttach"}, {"t": 0.22, "name": "SFX_Draw"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.11, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [102.8, -59.1, -57.4]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]}}},
+    {"t": 0.22, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [117.5, -67.6, -66.3]},
+      "RightLowerArm": {"r": [82.2, 0, 0]},
+      "RightHand": {"r": [39.5, 54.6, -38.6]},
+      "LeftUpperArm": {"r": [0, 0, -4]},
+      "LeftLowerArm": {"r": [8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.25, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 22.5, 0]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -30, 0]},
+      "Head": {"r": [2.5, 22.5, 0]},
+      "RightUpperArm": {"r": [2, -3.6, -75.5]},
+      "RightLowerArm": {"r": [47.2, 0, 0]},
+      "RightHand": {"r": [32.5, 90.1, -50]},
+      "LeftUpperArm": {"r": [42.1, -8.6, 52.4]},
+      "LeftLowerArm": {"r": [16.5, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Draw from the back over the right shoulder, swing down into guard."
+}

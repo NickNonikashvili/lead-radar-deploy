@@ -1,0 +1,2131 @@
+{
+  "_readme": "Each PNG: size in px, the ImageLabel.ScaleType to use, and SliceCenter as [x0, y0, x1, y1] (Rect.new(x0, y0, x1, y1)) for 9-slice frames. tintable = white art, colour it with ImageColor3. Upload, then paste the rbxassetid into Theme.Images.",
+  "images": {
+    "Frames/panel.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        16,
+        16,
+        48,
+        48
+      ],
+      "tintable": false,
+      "note": "Main panel. Corner ticks top-left and bottom-right."
+    },
+    "Frames/panel_glass.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        52,
+        52
+      ],
+      "tintable": false,
+      "note": "Light HUD backing."
+    },
+    "Frames/button.png": {
+      "size": [
+        48,
+        48
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        36,
+        36
+      ],
+      "tintable": false
+    },
+    "Frames/button_primary.png": {
+      "size": [
+        48,
+        48
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        36,
+        36
+      ],
+      "tintable": false
+    },
+    "Frames/button_white.png": {
+      "size": [
+        48,
+        48
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        36,
+        36
+      ],
+      "tintable": true,
+      "note": "Tint with ImageColor3."
+    },
+    "Frames/slot.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        14,
+        14,
+        50,
+        50
+      ],
+      "tintable": false,
+      "note": "Hotbar / generic slot."
+    },
+    "Frames/tooltip.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        52,
+        52
+      ],
+      "tintable": false
+    },
+    "Frames/keycap.png": {
+      "size": [
+        32,
+        32
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        8,
+        8,
+        24,
+        22
+      ],
+      "tintable": false,
+      "note": "Blank keycap: put a TextLabel on top for any key."
+    },
+    "Frames/pill.png": {
+      "size": [
+        48,
+        24
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        12,
+        12,
+        36,
+        12
+      ],
+      "tintable": false
+    },
+    "Frames/focus_ring.png": {
+      "size": [
+        72,
+        72
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        22,
+        22,
+        50,
+        50
+      ],
+      "tintable": false,
+      "note": "Gamepad SelectionImageObject. Size it 12 px larger than the target."
+    },
+    "Frames/tab_underline.png": {
+      "size": [
+        64,
+        10
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        16,
+        0,
+        48,
+        10
+      ],
+      "tintable": false
+    },
+    "Frames/divider.png": {
+      "size": [
+        256,
+        2
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": false
+    },
+    "Frames/glow_soft.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "Additive-looking light behind icons. Tint to a grade/rarity colour."
+    },
+    "Frames/vignette.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Full-screen menu vignette."
+    },
+    "Bars/bar_track.png": {
+      "size": [
+        32,
+        16
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        6,
+        6,
+        26,
+        10
+      ],
+      "tintable": false
+    },
+    "Bars/bar_fill.png": {
+      "size": [
+        32,
+        16
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        4,
+        4,
+        28,
+        12
+      ],
+      "tintable": true,
+      "note": "Tint: health #dd5a43, stamina #efe9dc, posture #ffb347, xp #ffd27a."
+    },
+    "Bars/bar_ticks.png": {
+      "size": [
+        64,
+        16
+      ],
+      "scaleType": "Tile",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Quarter ticks; use ScaleType Tile with TileSize = bar size / 4."
+    },
+    "Bars/posture_centre.png": {
+      "size": [
+        64,
+        8
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        4,
+        2,
+        60,
+        6
+      ],
+      "tintable": false,
+      "note": "Centre-out posture fill (size from the middle)."
+    },
+    "Cooldown/cooldown_sheet_8x8.png": {
+      "size": [
+        512,
+        512
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "64 frames, 64x64 each. ImageRectSize 64x64, ImageRectOffset ((i%8)*64, floor(i/8)*64), i = floor(elapsed*63)."
+    },
+    "Cooldown/half_disc.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "Two-halves radial wipe (rotate inside a clipped half)."
+    },
+    "Cooldown/ring.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "Ultimate charge ring; drive with a UIGradient for the arc."
+    },
+    "Cooldown/flash.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Stretch",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "Ready flash when a cooldown ends."
+    },
+    "Rarity/rarity_common.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Common #9a9a9a. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_uncommon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Uncommon #4caf50. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_rare.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Rare #3d7bd9. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_epic.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Epic #9b4dd6. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_legendary.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Legendary #ff8c1a. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_mythic.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Mythic #e0313b. Item slot frame; place the item icon on top."
+    },
+    "Rarity/rarity_celestial.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Slice",
+      "sliceCenter": [
+        28,
+        28,
+        100,
+        100
+      ],
+      "tintable": false,
+      "note": "Celestial #ffe9a8. Item slot frame; place the item icon on top."
+    },
+    "Grades/grade_historical.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Historical grade glyph"
+    },
+    "Grades/grade_fable.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Fable grade glyph"
+    },
+    "Grades/grade_godtier.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "God Tier grade glyph"
+    },
+    "Grades/grade_unknown.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "??? grade glyph"
+    },
+    "Icons/Menu/inventory.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/stats.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/skills.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/constellations.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/titles.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/journal.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/shop.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/forge.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/settings.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/menu.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/close.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/back.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Menu/next.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/plus.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/minus.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/check.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/lock.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/search.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/sort.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/filter.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/info.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/reset.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/preset.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/passive.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/sparkle.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/stardust.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Pre-coloured Star Dust icon."
+    },
+    "Icons/robux_free.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/vitality.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/strength.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/blade.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/marksman.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/stellar.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/agility.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Stats/fortune.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_mainhand.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_offhand.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_head.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_chest.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_cloak.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_hands.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_feet.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_ring.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_amulet.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_relic.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/slot_appearance.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/socket.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Slots/socket_empty.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/posture.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/exposed.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/hostile.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/bounty.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/renown.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/haven.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/skull_free_pvp.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/campfire.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/xp.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/level.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/flask.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/timer.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/chime.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/eye.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/eye_off.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/sound.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/monitor.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/controller.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/keyboard.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/touch.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/hints.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/accessibility.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/globe.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/craft.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/fuse.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/temper.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/enhance.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/reforge.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/salvage.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/celestial.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/sk_quickdraw.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/sk_riposte.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/sk_moonarc.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/sk_heavensedge.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/sk_flurry.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_bolt.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_aegis.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_ridestorm.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_eagle.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_titans.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_foxfire.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_face.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_torii.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_wedding.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_voidstep.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_latearrival.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_oar.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Skills/pw_locked.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/mouse_l.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/mouse_r.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/mouse_m.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/mouse_scroll.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/tap.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/hold.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/swipe.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/stick.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_attack.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_block.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_dodge.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_jump.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_grab.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_interact.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_lockon.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_sprint.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_grapple.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Icons/Input/t_realign.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "White; tint with ImageColor3."
+    },
+    "Keys/key_A.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.A"
+    },
+    "Keys/key_B.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.B"
+    },
+    "Keys/key_C.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.C"
+    },
+    "Keys/key_D.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.D"
+    },
+    "Keys/key_E.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.E"
+    },
+    "Keys/key_F.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.F"
+    },
+    "Keys/key_G.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.G"
+    },
+    "Keys/key_H.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.H"
+    },
+    "Keys/key_I.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.I"
+    },
+    "Keys/key_J.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.J"
+    },
+    "Keys/key_K.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.K"
+    },
+    "Keys/key_L.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.L"
+    },
+    "Keys/key_M.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.M"
+    },
+    "Keys/key_N.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.N"
+    },
+    "Keys/key_O.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.O"
+    },
+    "Keys/key_P.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.P"
+    },
+    "Keys/key_Q.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Q"
+    },
+    "Keys/key_R.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.R"
+    },
+    "Keys/key_S.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.S"
+    },
+    "Keys/key_T.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.T"
+    },
+    "Keys/key_U.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.U"
+    },
+    "Keys/key_V.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.V"
+    },
+    "Keys/key_W.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.W"
+    },
+    "Keys/key_X.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.X"
+    },
+    "Keys/key_Y.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Y"
+    },
+    "Keys/key_Z.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Z"
+    },
+    "Keys/key_0.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.0"
+    },
+    "Keys/key_1.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.1"
+    },
+    "Keys/key_2.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.2"
+    },
+    "Keys/key_3.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.3"
+    },
+    "Keys/key_4.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.4"
+    },
+    "Keys/key_5.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.5"
+    },
+    "Keys/key_6.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.6"
+    },
+    "Keys/key_7.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.7"
+    },
+    "Keys/key_8.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.8"
+    },
+    "Keys/key_9.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.9"
+    },
+    "Keys/key_Space.png": {
+      "size": [
+        128,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Space"
+    },
+    "Keys/key_LeftShift.png": {
+      "size": [
+        112,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.LeftShift"
+    },
+    "Keys/key_LeftControl.png": {
+      "size": [
+        96,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.LeftControl"
+    },
+    "Keys/key_LeftAlt.png": {
+      "size": [
+        80,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.LeftAlt"
+    },
+    "Keys/key_Tab.png": {
+      "size": [
+        88,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Tab"
+    },
+    "Keys/key_Return.png": {
+      "size": [
+        112,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Return"
+    },
+    "Keys/key_Backspace.png": {
+      "size": [
+        112,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Backspace"
+    },
+    "Keys/key_Escape.png": {
+      "size": [
+        80,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Escape"
+    },
+    "Keys/key_Backquote.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.Backquote"
+    },
+    "Keys/key_F1.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.F1"
+    },
+    "Keys/key_F10.png": {
+      "size": [
+        80,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.KeyCode.F10"
+    },
+    "Keys/key_MouseButton1.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.UserInputType.MouseButton1"
+    },
+    "Keys/key_MouseButton2.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.UserInputType.MouseButton2"
+    },
+    "Keys/key_MouseButton3.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.UserInputType.MouseButton3"
+    },
+    "Keys/key_MouseWheel.png": {
+      "size": [
+        64,
+        64
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Enum.UserInputType.MouseWheel"
+    },
+    "Touch/touch_button.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Skill / action button base. Icon on top at 55%."
+    },
+    "Touch/touch_button_attack.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Big attack button with sword glyph."
+    },
+    "Touch/touch_button_pressed.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false,
+      "note": "Pressed overlay."
+    },
+    "Touch/touch_ring.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": true,
+      "note": "Cooldown / charge ring (tint with grade colour)."
+    },
+    "Touch/thumbstick_base.png": {
+      "size": [
+        256,
+        256
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false
+    },
+    "Touch/thumbstick_knob.png": {
+      "size": [
+        128,
+        128
+      ],
+      "scaleType": "Fit",
+      "sliceCenter": null,
+      "tintable": false
+    }
+  }
+}

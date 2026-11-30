@@ -1,0 +1,39 @@
+{
+  "name": "Staff_Sheathe", "length": 0.65, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "staff", "style": "Weapon",
+  "markers": [{"t": 0.45, "name": "PropDetach"}, {"t": 0.45, "name": "SFX_Sheathe"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -36, 0]},
+      "Head": {"r": [2.5, 27, 0]},
+      "RightUpperArm": {"r": [-5, 52.4, -20.5]},
+      "RightLowerArm": {"r": [78.9, 0, 0]},
+      "RightHand": {"r": [-42.8, -3.2, -50]},
+      "LeftUpperArm": {"r": [39.6, -28.7, 52.6]},
+      "LeftLowerArm": {"r": [56.1, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.225, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [60, 28.9, 18.4]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -36, 0]}}},
+    {"t": 0.45, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [125, 5.4, 57.2]},
+      "RightLowerArm": {"r": [87.2, 0, 0]},
+      "RightHand": {"r": [-7.7, -43.1, 9.1]},
+      "LeftUpperArm": {"r": [0, 0, -4]},
+      "LeftLowerArm": {"r": [8, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 27, 0]}}},
+    {"t": 0.65, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Twirl and seat on the back."
+}

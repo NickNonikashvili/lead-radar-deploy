@@ -1,0 +1,222 @@
+{
+ "name": "Stepsister_Echo",
+ "folder": "Missions/Fable/Cinderella/Stepsister_Echo",
+ "category": "Missions/Fable/Cinderella",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  3.18,
+  3.22,
+  6.12
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Cinderella/Stepsister_Echo.png",
+ "summary": "Cinderella final trial (two instances).",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.3,
+   "frames": 99,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.133,
+   "frames": 34,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.566,
+     "frame": 17,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.856
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.906,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.08,
+     "frame": 32,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.86s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 1.933,
+   "frames": 58,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.058
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.114,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.261,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Chambers the right knee (1.06s telegraph) and snaps a front kick.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.067,
+   "frames": 92,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.511
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.511,
+     "frame": 45,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.511,
+     "frame": 45,
+     "name": "VFX_SpinTrail"
+    },
+    {
+     "t": 2.078,
+     "frame": 62,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Ballroom Twirl: A furious twirl in the ash-stained gown; spinning ring hitbox. Whirlwind: coils with arms/weapon out (1.51s telegraph), then spins 360 degrees; hitbox is a ring around the body.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.467,
+   "frames": 104,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.081,
+     "frame": 32,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.081,
+     "frame": 32,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.45,
+     "frame": 104,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.067,
+   "frames": 62,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.184,
+     "frame": 36,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.06,
+     "frame": 62,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepsister_Echo/Stepsister_Echo_Death.fbx"
+  }
+ ]
+}

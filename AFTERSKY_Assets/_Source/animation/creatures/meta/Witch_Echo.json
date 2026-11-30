@@ -1,0 +1,237 @@
+{
+ "name": "Witch_Echo",
+ "folder": "Missions/Fable/Hansel_and_Gretel/Witch_Echo",
+ "category": "Missions/Fable/Hansel_and_Gretel",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.76,
+  3.15,
+  7.44
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo.png",
+ "summary": "Hansel and Gretel final trial: near-sighted witch with her bread peel.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.5,
+   "frames": 105,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hunched breathing loop.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.633,
+   "frames": 49,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.824,
+     "frame": 25,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Limping walk favouring the left leg.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.069
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.134,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.213,
+     "frame": 36,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.279,
+     "frame": 38,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead two-handed smash: rises up and back with a step (1.07s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.0,
+   "frames": 60,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.076
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.119,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.308,
+     "frame": 39,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (1.08s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 3.0,
+   "frames": 90,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.537
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.461,
+     "frame": 14,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.681,
+     "frame": 50,
+     "name": "Release"
+    },
+    {
+     "t": 2.011,
+     "frame": 60,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Oven Heat: Gathers the oven's heat and breathes it out in a wave. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.54s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.667,
+   "frames": 110,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.153,
+     "frame": 35,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.153,
+     "frame": 35,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.68,
+     "frame": 110,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.2,
+   "frames": 66,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.263,
+     "frame": 38,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.197,
+     "frame": 66,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Witch_Echo/Witch_Echo_Death.fbx"
+  }
+ ]
+}

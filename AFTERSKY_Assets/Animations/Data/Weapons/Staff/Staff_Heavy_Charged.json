@@ -1,0 +1,97 @@
+{
+  "name": "Staff_Heavy_Charged", "length": 1.6, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "staff", "style": "Weapon",
+  "markers": [{"t": 0.3, "name": "ChargeHold"}, {"t": 0.6, "name": "FeintWindowEnd"}, {"t": 0.9, "name": "ChargeFull"}, {"t": 1, "name": "HitStart"}, {"t": 1.02, "name": "Release"}, {"t": 1.02, "name": "Impact"}, {"t": 1.02, "name": "VFX_NovaRing"}, {"t": 1.15, "name": "HitEnd"}, {"t": 1.4, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -30, 0], "p": [0, -0.38, 0]},
+      "RightUpperLeg": {"r": [40.9, 0, 15.2]},
+      "RightLowerLeg": {"r": [-96.4, 0, 0]},
+      "RightFoot": {"r": [41.7, 24.6, -6.7]},
+      "LeftUpperLeg": {"r": [44.2, 0, -11.7]},
+      "LeftLowerLeg": {"r": [-76.8, 0, 0]},
+      "LeftFoot": {"r": [35.2, 4.3, 6.9]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 27, 0]},
+      "RightUpperArm": {"r": [-18.7, 28.8, -30.3]},
+      "RightLowerArm": {"r": [78.3, 0, 0]},
+      "RightHand": {"r": [-42.6, 30, -50]},
+      "LeftUpperArm": {"r": [39.2, -29.7, 52.2]},
+      "LeftLowerArm": {"r": [57.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.265, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [4, -10, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [16.9, 0, 13.2]},
+      "RightLowerLeg": {"r": [-88, 0, 0]},
+      "RightFoot": {"r": [48.4, 12.1, -8.2]},
+      "LeftUpperLeg": {"r": [37, 0, -2.5]},
+      "LeftLowerLeg": {"r": [-61.4, 0, 0]},
+      "LeftFoot": {"r": [20.3, 2.3, 2.6]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [8, -4, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [90.9, -25.2, -75]},
+      "RightLowerArm": {"r": [33.2, 0, 0]},
+      "RightHand": {"r": [-69.4, -20.9, -15.8]},
+      "LeftUpperArm": {"r": [169.7, -34.2, 75.5]},
+      "LeftLowerArm": {"r": [67, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-5, 10.5, 0]}}},
+    {"t": 0.865, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [4, -10, 0], "p": [0, -0.3, 0]},
+      "RightUpperLeg": {"r": [16.9, 0, 13.2]},
+      "RightLowerLeg": {"r": [-88, 0, 0]},
+      "RightFoot": {"r": [48.4, 12.1, -8.2]},
+      "LeftUpperLeg": {"r": [37, 0, -2.5]},
+      "LeftLowerLeg": {"r": [-61.4, 0, 0]},
+      "LeftFoot": {"r": [20.3, 2.3, 2.6]}}},
+    {"t": 0.88, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [12, -4, 0]}}},
+    {"t": 0.9, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [90.9, -25.2, -75]},
+      "RightLowerArm": {"r": [33.2, 0, 0]},
+      "RightHand": {"r": [-69.4, -20.9, -15.8]},
+      "LeftUpperArm": {"r": [169.7, -34.2, 75.5]},
+      "LeftLowerArm": {"r": [67, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.93, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [-5, 10.5, 0]}}},
+    {"t": 0.985, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15, 0, 0], "p": [0, -0.8, 0]},
+      "RightUpperLeg": {"r": [34.2, 0, 15.4]},
+      "RightLowerLeg": {"r": [-125.4, 0, 0]},
+      "RightFoot": {"r": [87.3, 9.7, -12]},
+      "LeftUpperLeg": {"r": [86.4, 0, 0]},
+      "LeftLowerLeg": {"r": [-103.2, 0, 0]},
+      "LeftFoot": {"r": [31.8, 0, 0]}}},
+    {"t": 1, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-15, 0, 0]}}},
+    {"t": 1.02, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [27.6, -22.6, -50.3]},
+      "RightLowerArm": {"r": [2.5, 0, 0]},
+      "RightHand": {"r": [-81.5, -49.4, -50.1]},
+      "LeftUpperArm": {"r": [61.6, -32.3, 71.3]},
+      "LeftLowerArm": {"r": [71, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.05, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [12.4, 0, 0]}}},
+    {"t": 1.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -30, 0], "p": [0, -0.38, 0]},
+      "RightUpperLeg": {"r": [40.9, 0, 15.2]},
+      "RightLowerLeg": {"r": [-96.4, 0, 0]},
+      "RightFoot": {"r": [41.7, 24.6, -6.7]},
+      "LeftUpperLeg": {"r": [44.2, 0, -11.7]},
+      "LeftLowerLeg": {"r": [-76.8, 0, 0]},
+      "LeftFoot": {"r": [35.2, 4.3, 6.9]},
+      "UpperTorso": {"r": [-4, -6, 0]},
+      "Head": {"r": [3.3, 27, 0]},
+      "RightUpperArm": {"r": [-18.7, 28.8, -30.3]},
+      "RightLowerArm": {"r": [78.3, 0, 0]},
+      "RightHand": {"r": [-42.6, 30, -50]},
+      "LeftUpperArm": {"r": [39.2, -29.7, 52.2]},
+      "LeftLowerArm": {"r": [57.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Charged: lift the staff overhead and channel (Starcaller: the cap gathers starlight), then slam the butt into the ground releasing a nova ring. Hold at ChargeHold."
+}

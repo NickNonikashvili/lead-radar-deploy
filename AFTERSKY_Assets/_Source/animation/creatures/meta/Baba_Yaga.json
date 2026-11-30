@@ -1,0 +1,247 @@
+{
+ "name": "Baba_Yaga",
+ "folder": "Missions/Fable/Baba_Yaga/Baba_Yaga",
+ "category": "Missions/Fable/Baba_Yaga",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.26,
+  2.94,
+  5.26
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga.png",
+ "summary": "Fable final trial: the witch with her pestle.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.133,
+   "frames": 94,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Hunched breathing loop.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.467,
+   "frames": 44,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.735,
+     "frame": 22,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Limping walk favouring the left leg.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.167,
+   "frames": 65,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.022
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.085,
+     "frame": 33,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.161,
+     "frame": 35,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.22,
+     "frame": 37,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.02s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.533,
+   "frames": 76,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.29
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.429,
+     "frame": 43,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.47,
+     "frame": 44,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.47,
+     "frame": 44,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.617,
+     "frame": 49,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (1.29s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.8,
+   "frames": 84,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.492
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.448,
+     "frame": 13,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.632,
+     "frame": 49,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.632,
+     "frame": 49,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.632,
+     "frame": 49,
+     "name": "Release"
+    },
+    {
+     "t": 1.925,
+     "frame": 58,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Bone Curse: Crouches over the pestle, then flings a curse ring outward. Channel: gathers power at the chest, then rises with arms flung skyward, trembling for a long, unmistakable wind-up (1.49s telegraph), then releases an area burst (Release).",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.267,
+   "frames": 98,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.029,
+     "frame": 31,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.029,
+     "frame": 31,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.282,
+     "frame": 98,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.967,
+   "frames": 59,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.127,
+     "frame": 34,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.959,
+     "frame": 59,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Baba_Yaga/Baba_Yaga/Baba_Yaga_Death.fbx"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Fist_Sheathe", "length": 0.6, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "fist", "style": "Weapon",
+  "markers": [{"t": 0.42, "name": "SFX_Salute"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, -18, 0]},
+      "Head": {"r": [3.3, 13.5, 0]},
+      "RightUpperArm": {"r": [36.4, 39.8, -28.6]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [32.5, 2, 14]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-12, -22, 0]}}},
+    {"t": 0.35, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [23.6, 46.4, -27.5]},
+      "RightLowerArm": {"r": [127.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [15.9, -3.7, 14.5]},
+      "LeftLowerArm": {"r": [127.6, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.38, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [5, 16.5, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Drop the guard: fist-in-palm salute, hands down."
+}

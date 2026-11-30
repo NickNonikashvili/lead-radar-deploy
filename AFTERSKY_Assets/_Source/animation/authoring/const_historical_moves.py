@@ -45,7 +45,7 @@ def throw(C, short, B, length=1.0, wind=0.40, rel=0.46, weapon="none", hand="R",
     a.at(rel, P, "Cubic", "Out").mark(rel, "Release")
     gf = {"over": (-s * 0.5, -0.4, -1.6), "side": (-s * 1.3, 0.2, -1.1), "under": (s * 0.4, 1.6, -1.6),
           "chest": (-s * 0.1, 0.2, -1.9)}[style]
-    wf = {"over": (-s * 0.4, -0.7, -1), "side": (-s * 1, 0, -0.3), "under": (0, 0.9, -0.6),
+    wf = {"over": (-s * 0.35, -0.3, -1), "side": (-s * 1, 0, -0.3), "under": (0, 0.9, -0.6),
           "chest": (0, 0, -1)}[style]
     kw = {hand: (gf, wf, "root")}
     P2 = mod(P, dy=-0.05, drx=-3, dry=s * 4, ut=(-18, s * 32, 0), R=kw.get("R"), L=kw.get("L"), head=(-4, 0))

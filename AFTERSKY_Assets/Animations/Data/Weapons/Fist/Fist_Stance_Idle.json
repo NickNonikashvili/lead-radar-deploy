@@ -1,0 +1,37 @@
+{
+  "name": "Fist_Stance_Idle", "length": 1, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "fist", "style": "Weapon",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, -18, 0]},
+      "Head": {"r": [3.3, 13.5, 0]},
+      "RightUpperArm": {"r": [36.4, 39.8, -28.6]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [32.5, 2, 14]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6, -21, 0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [35.9, 43, -29.3]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [30.7, 4.8, 12.8]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.53, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.5, 15.8, 0]}}},
+    {"t": 1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, -18, 0]},
+      "Head": {"r": [3.3, 13.5, 0]},
+      "RightUpperArm": {"r": [36.4, 39.8, -28.6]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [32.5, 2, 14]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Fist/gauntlet guard (Monk): orthodox stance, hands at chin height, slight bounce."
+}

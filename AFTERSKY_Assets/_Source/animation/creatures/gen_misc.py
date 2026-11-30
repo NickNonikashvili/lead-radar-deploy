@@ -748,18 +748,19 @@ def build_choir(rig, spec):
     TM = 4.0 * ts
     acts.append(loop(S, "Move", TM, lambda t: merge(heads_d(t, 0.7), {"Body": (-8 + 2 * math.sin(2 * math.pi * t / TM), 0, 3 * math.sin(2 * math.pi * t / TM)),
                                                                     "Root@p": (0, 0.15 * math.sin(4 * math.pi * t / TM), 0),
-                                                                    "ArmLUpper": (-20, 0, -8), "ArmRUpper": (-20, 0, 8), "ArmL": (-10, 0, 0), "ArmR": (-10, 0, 0)}),
+                                                                    "ArmLUpper": (-8, 0, -4), "ArmRUpper": (-8, 0, 4), "ArmL": (-15, 0, 0), "ArmR": (-15, 0, 0)}),
                      "Glide: leans into the move and drifts, arms trailing behind, heads still murmuring.", [(0.0, "SFX_Choir")], "Movement"))
     _, ta, st = tim(S, "boss")
     th = ta + st * 1.4
+    # NB: the upper-arm tubes are skinned to the body, so swings happen at the elbow (ArmL/ArmR); shoulders move <= 15 deg
     keys = [(0, {"ArmRUpper": (0, 0, 0), "ArmR": (0, 0, 0), "ArmLUpper": (0, 0, 0), "ArmL": (0, 0, 0), "Body": (0, 0, 0), "Chest": (0, 0, 0)}),
-            (ta, {"ArmRUpper": (110, 0, 30), "ArmR": (40, 0, 0), "ArmLUpper": (110, 0, -30), "ArmL": (40, 0, 0), "Body": (8, 0, 0), "Chest": (8, 0, 0)}, 'hold'),
-            (ta + 0.15 * ts, {"ArmRUpper": (115, 0, 30)}, 'snap'),
-            (th + 0.15 * ts, {"ArmRUpper": (20, 0, 0), "ArmR": (5, 0, 0), "ArmLUpper": (20, 0, 0), "ArmL": (5, 0, 0), "Body": (-12, 0, 0), "Chest": (-8, 0, 0)}, 'out'),
+            (ta, {"ArmRUpper": (12, 0, 6), "ArmR": (75, 0, 10), "ArmLUpper": (12, 0, -6), "ArmL": (75, 0, -10), "Body": (8, 0, 0), "Chest": (10, 0, 0)}, 'hold'),
+            (ta + 0.15 * ts, {"ArmR": (80, 0, 10), "ArmL": (80, 0, -10)}, 'snap'),
+            (th + 0.15 * ts, {"ArmRUpper": (-6, 0, 0), "ArmR": (-25, 0, 0), "ArmLUpper": (-6, 0, 0), "ArmL": (-25, 0, 0), "Body": (-12, 0, 0), "Chest": (-10, 0, 0)}, 'out'),
             (th + 0.15 * ts + 1.2 * ts, {"ArmRUpper": (0, 0, 0), "ArmR": (0, 0, 0), "ArmLUpper": (0, 0, 0), "ArmL": (0, 0, 0), "Body": (0, 0, 0), "Chest": (0, 0, 0)}, 'io')]
     thh = th + 0.15 * ts
     acts.append(fin(S, "Attack1", keys, [(0.0, "TelegraphStart"), (thh - 0.08, "HitStart"), (thh + 0.12, "HitEnd"), (thh, "VFX_Shockwave"), (thh, "CameraShake")],
-                    (0.0, ta + 0.15 * ts), "Double hammer: raises both long arms high, holds, then brings them crashing down in front.",
+                    (0.0, ta + 0.15 * ts), "Double hammer: lifts both long forearms high, holds, then brings them crashing down in front.",
                     lambda t: heads_d(t, 0.6)))
     _, ta2, st2 = tim(S, "boss2")
     keys = [(0, {"Chest": (0, 0, 0), "Body": (0, 0, 0)}), (ta2, {"Chest": (-12, 0, 0), "Body": (-6, 0, 0)}, 'io'),
@@ -784,8 +785,10 @@ def build_choir(rig, spec):
         k = window(t, t_all, t_all + 0.15, t_all + 1.2 * ts, t_all + 2.0 * ts)
         d = heads_d(t, 0.4, open_=[o * (1 - k) + 40 * k for o in opens])
         d["Body"] = (6 * k - 4 * smooth(t / t_all) * (1 - k), 0, 0)
-        d["ArmLUpper"] = (0, 0, -60 * k)
-        d["ArmRUpper"] = (0, 0, 60 * k)
+        d["ArmLUpper"] = (0, 0, -12 * k)
+        d["ArmRUpper"] = (0, 0, 12 * k)
+        d["ArmL"] = (30 * k, 0, -35 * k)
+        d["ArmR"] = (30 * k, 0, 35 * k)
         d["Root@p"] = (0, 0.4 * k, 0)
         return S.pose(d, t)
     mk = [(0.0, "TelegraphStart")] + [(i * seq, f"SFX_Voice{i + 1}") for i in range(len(heads))] + [(t_all, "Release"), (t_all, "HitStart"), (t_all + 1.2 * ts, "HitEnd"), (t_all, "CameraShake")]

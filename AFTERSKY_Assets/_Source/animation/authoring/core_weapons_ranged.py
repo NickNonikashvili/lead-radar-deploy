@@ -51,7 +51,7 @@ def bow():
         g, a, _ = weapon_frame(W0, "L")
         Ru, tu = W0["UpperTorso"]
         anchor = Ru @ np.array((0.25, 1.2, -0.65)) + tu
-        start = g + (anchor - g) * 0.35
+        start = g + (anchor - g) * 0.55
         tgt = start + (anchor - start) * min(draw, 1.0) + (anchor - g) * 0.05 * max(0.0, draw - 1.0) * 4
         tgt = tgt + Ru @ np.array((0.25, 0.2, 0.35)) * release
         base["R"] = dict(grip=tgt, seed=(70, -30, -20, 120, (0, 0, 0)))

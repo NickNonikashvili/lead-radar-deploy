@@ -1,0 +1,227 @@
+{
+ "name": "Stepmother_Echo",
+ "folder": "Missions/Fable/Cinderella/Stepmother_Echo",
+ "category": "Missions/Fable/Cinderella",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  2.74,
+  2.99,
+  6.9
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Cinderella/Stepmother_Echo.png",
+ "summary": "Cinderella final trial (one of three bosses).",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.433,
+   "frames": 103,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.167,
+   "frames": 35,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.589,
+     "frame": 18,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.8,
+   "frames": 54,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.865
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.915,
+     "frame": 27,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.094,
+     "frame": 33,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.87s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 2.167,
+   "frames": 65,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.069
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.534,
+     "frame": 16,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.212,
+     "frame": 36,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (1.07s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 2.967,
+   "frames": 89,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.634
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.527,
+     "frame": 46,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 1.72,
+     "frame": 52,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.72,
+     "frame": 52,
+     "name": "Release"
+    },
+    {
+     "t": 1.72,
+     "frame": 52,
+     "name": "Summon"
+    }
+   ],
+   "notes": "Ash Chores: Points to the floor: ash brooms and buckets rise to attack. Raises one hand to the sky and holds (1.53s telegraph), then drives it down: spawn adds / ground effect on Summon.",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 3.6,
+   "frames": 108,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.125,
+     "frame": 34,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.125,
+     "frame": 34,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 3.59,
+     "frame": 108,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.533,
+   "frames": 16,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.133,
+   "frames": 64,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.232,
+     "frame": 37,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.143,
+     "frame": 64,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Cinderella/Stepmother_Echo/Stepmother_Echo_Death.fbx"
+  }
+ ]
+}

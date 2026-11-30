@@ -1,0 +1,116 @@
+{
+  "name": "Fist_Heavy_Charged", "length": 1.4, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "fist", "style": "Weapon",
+  "markers": [{"t": 0.3, "name": "ChargeHold"}, {"t": 0.57, "name": "FeintWindowEnd"}, {"t": 0.85, "name": "ChargeFull"}, {"t": 0.9, "name": "HitStart"}, {"t": 0.92, "name": "Release"}, {"t": 0.92, "name": "VFX_ChiBurst"}, {"t": 1.02, "name": "HitEnd"}, {"t": 1.25, "name": "CancelWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4, -22, 0], "p": [0, -0.36, 0]},
+      "RightUpperLeg": {"r": [37.9, 0, 11.5]},
+      "RightLowerLeg": {"r": [-100.5, 0, 0]},
+      "RightFoot": {"r": [42.6, 18.4, -3.8]},
+      "LeftUpperLeg": {"r": [44.9, 0, -8.3]},
+      "LeftLowerLeg": {"r": [-74, 0, 0]},
+      "LeftFoot": {"r": [32.4, 3.3, 4.7]},
+      "UpperTorso": {"r": [-6, 4, 0]},
+      "Head": {"r": [4.1, 13.5, 0]},
+      "RightUpperArm": {"r": [36.9, 40, -28.7]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [34.8, 2.2, 14.2]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.265, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6, -40, 0], "p": [0, -0.75, 0]},
+      "RightUpperLeg": {"r": [60.9, 0, 17.3]},
+      "RightLowerLeg": {"r": [-129.9, 0, 0]},
+      "RightFoot": {"r": [50, 33.1, 0.1]},
+      "LeftUpperLeg": {"r": [53.4, 0, -20.9]},
+      "LeftLowerLeg": {"r": [-113.2, 0, 0]},
+      "LeftFoot": {"r": [63.5, 0.1, 9.9]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4, -20, 0]}}},
+    {"t": 0.3, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-44.4, -18.7, 3.2]},
+      "RightLowerArm": {"r": [107.4, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-20.7, -6.8, 12.3]},
+      "LeftLowerArm": {"r": [107.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.33, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [4.1, 45, 0]}}},
+    {"t": 0.815, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [-6, -40, 0], "p": [0, -0.8, 0]},
+      "RightUpperLeg": {"r": [60.9, 0, 17.3]},
+      "RightLowerLeg": {"r": [-129.9, 0, 0]},
+      "RightFoot": {"r": [50, 33.1, 0.1]},
+      "LeftUpperLeg": {"r": [53.4, 0, -20.9]},
+      "LeftLowerLeg": {"r": [-113.2, 0, 0]},
+      "LeftFoot": {"r": [63.5, 0.1, 9.9]}}},
+    {"t": 0.83, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-4, -20, 0]}}},
+    {"t": 0.85, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [-44.4, -18.7, 3.2]},
+      "RightLowerArm": {"r": [107.4, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [-20.7, -6.8, 12.3]},
+      "LeftLowerArm": {"r": [107.4, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.88, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [4.1, 45, 0]}}},
+    {"t": 0.915, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-10, 10, 0], "p": [0, -0.7, 0]},
+      "RightUpperLeg": {"r": [24.6, 0, 4.9]},
+      "RightLowerLeg": {"r": [-121.9, 0, 0]},
+      "RightFoot": {"r": [82.1, -1.1, -3.8]},
+      "LeftUpperLeg": {"r": [80, 0, 8.8]},
+      "LeftLowerLeg": {"r": [-56.3, 0, 0]},
+      "LeftFoot": {"r": [-13.8, 4.4, -1.3]}}},
+    {"t": 0.93, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-8, 10, 0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [34.1, -69.2, -72.1]},
+      "RightLowerArm": {"r": [27.8, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [34.8, 29.1, 75]},
+      "LeftLowerArm": {"r": [27.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.98, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [7.4, -15, 0]}}},
+    {"t": 1.065, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-10, 10, 0], "p": [0, -0.66, 0]},
+      "RightUpperLeg": {"r": [25.3, 0, 4.8]},
+      "RightLowerLeg": {"r": [-119.2, 0, 0]},
+      "RightFoot": {"r": [78.7, -1.1, -3.7]},
+      "LeftUpperLeg": {"r": [77.2, 0, 8.6]},
+      "LeftLowerLeg": {"r": [-52.1, 0, 0]},
+      "LeftFoot": {"r": [-15.1, 4.1, -1.6]}}},
+    {"t": 1.08, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-8, 10, 0]}}},
+    {"t": 1.1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [32.3, -62.8, -70.7]},
+      "RightLowerArm": {"r": [39.3, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [32.1, 22.2, 73.9]},
+      "LeftLowerArm": {"r": [39.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 1.13, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [7.4, -15, 0]}}},
+    {"t": 1.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-4, -22, 0], "p": [0, -0.36, 0]},
+      "RightUpperLeg": {"r": [37.9, 0, 11.5]},
+      "RightLowerLeg": {"r": [-100.5, 0, 0]},
+      "RightFoot": {"r": [42.6, 18.4, -3.8]},
+      "LeftUpperLeg": {"r": [44.9, 0, -8.3]},
+      "LeftLowerLeg": {"r": [-74, 0, 0]},
+      "LeftFoot": {"r": [32.4, 3.3, 4.7]},
+      "UpperTorso": {"r": [-6, 4, 0]},
+      "Head": {"r": [4.1, 13.5, 0]},
+      "RightUpperArm": {"r": [36.9, 40, -28.7]},
+      "RightLowerArm": {"r": [123.7, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [34.8, 2.2, 14.2]},
+      "LeftLowerArm": {"r": [110.3, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}}
+  ],
+  "notes": "Charged chi palm: sink, gather chi with both hands at the hip, release a double palm strike (Star Palm base). Hold at ChargeHold; Release spawns the chi burst."
+}

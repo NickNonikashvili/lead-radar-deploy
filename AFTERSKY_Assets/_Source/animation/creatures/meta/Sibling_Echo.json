@@ -1,0 +1,130 @@
+{
+ "name": "Sibling_Echo",
+ "folder": "Missions/Fable/Hansel_and_Gretel/Sibling_Echo",
+ "category": "Missions/Fable/Hansel_and_Gretel",
+ "cls": "biped",
+ "role": "companion",
+ "size": [
+  1.78,
+  1.53,
+  4.39
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo.png",
+ "summary": "Hansel/Gretel AI sibling companion.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.967,
+   "frames": 89,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 0.6,
+   "frames": 18,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.305,
+     "frame": 9,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Run cycle with flight phase, leaning hard into the move.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.133,
+   "frames": 34,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.314
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.369,
+     "frame": 11,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.451,
+     "frame": 14,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 0.524,
+     "frame": 16,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.31s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.467,
+   "frames": 14,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.833,
+   "frames": 55,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.062,
+     "frame": 32,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.846,
+     "frame": 55,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Hansel_and_Gretel/Sibling_Echo/Sibling_Echo_Death.fbx"
+  }
+ ]
+}

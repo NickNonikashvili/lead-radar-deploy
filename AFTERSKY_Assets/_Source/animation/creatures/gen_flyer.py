@@ -277,8 +277,8 @@ def atk_dive(F, name, power, talons=True):
     sp = 85.0 if F.folded else 0.0
     keys = [(0, {"flap": 0.0, "flap2": 0.0, "spread": 0.0, "fold": 0.0, "torsoR": (0, 0, 0), "body": (0, 0, 0), "legs": 0.0, "knee": 0.0, "neckR": (0, 0, 0), "headR": (0, 0, 0), "jaw": 0.0}),
             (ta * 0.4, {"spread": sp, "flap": -20.0, "flap2": -10.0}, 'io'),
-            (ta, {"spread": sp, "flap": 70.0, "flap2": 40.0, "torsoR": (22, 0, 0), "body": (0, 0.6, -0.2), "legs": -20.0, "neckR": (12, 0, 0), "headR": (10, 0, 0), "jaw": 15.0}, 'snap'),
-            (th, {"spread": sp * 0.6, "flap": 20.0, "flap2": 10.0, "fold": 40.0, "torsoR": (-38, 0, 0), "body": (0, -0.1, 0.8),
+            (ta, {"spread": sp, "flap": 70.0 if F.folded else 40.0, "flap2": 40.0 if F.folded else 15.0, "torsoR": (22, 0, 0), "body": (0, 0.6, -0.2), "legs": -20.0, "neckR": (12, 0, 0), "headR": (10, 0, 0), "jaw": 15.0}, 'snap'),
+            (th, {"spread": sp * 0.6, "flap": 20.0 if F.folded else -15.0, "flap2": 10.0 if F.folded else -10.0, "fold": 40.0 if F.folded else 20.0, "torsoR": (-38, 0, 0), "body": (0, -0.1, 0.8),
                   "legs": 60.0 if talons else -40.0, "knee": -20.0 if talons else 20.0, "neckR": (-18, 0, 0), "headR": (-12, 0, 0), "jaw": 40.0}, 'out'),
             (th + 0.08 * ts, {"jaw": 0.0}, 'snap'),
             (th + 0.3 * ts, {"flap": 50.0, "torsoR": (5, 0, 0), "body": (0, 0.2, 0.5)}, 'io'),
@@ -366,7 +366,7 @@ def atk_wingslap(F, name, power):
     th = ta + st * 1.4
     keys = [(0, {"bodyR": (0, 0, 0), "flap": 0.0, "flap2": 0.0, "body": (0, 0, 0), "tailR": (0, 0, 0)}),
             (ta, {"bodyR": (8, 0, -35), "flap": 40.0, "flap2": 30.0, "body": (0.2, 0.4, 0), "tailR": (20, 0, 0)}, 'snap'),
-            (th, {"bodyR": (-6, 0, 30), "flap": -35.0, "flap2": -25.0, "body": (-0.3, -0.1, 0.3), "tailR": (-25, 0, 0)}, 'out'),
+            (th, {"bodyR": (-6, 0, 24), "flap": -25.0, "flap2": -18.0, "body": (-0.3, 0.1, 0.3), "tailR": (-20, 0, 0)}, 'out'),
             (th + 1.0 * ts, {"bodyR": (0, 0, 0), "flap": 0.0, "flap2": 0.0, "body": (0, 0, 0), "tailR": (0, 0, 0)}, 'io')]
     mk = [(0.0, "TelegraphStart"), (ta + st * 0.6, "HitStart"), (th + 0.05, "HitEnd")]
     return fin(F, name, keys, mk, (0.0, ta), f"Banking wing-slap: rolls away and lifts the wing ({ta:.2f}s telegraph), then rolls back and slaps down across the target; tail barb follows.")

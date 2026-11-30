@@ -104,7 +104,8 @@ Held tools point **forward (-Z)** from the hand when the arm hangs down (Roblox 
 
 ## Quality and style rules
 - Every attack follows **anticipation → action → follow-through → recovery**. The telegraph (windup) length
-  matches the attack's power: lights 0.12–0.2 s, heavies 0.35–0.6 s, ultimates 0.6–1.2 s. The GDD law is that
+  matches the attack's power: lights 0.12–0.2 s, medium skills 0.2–0.35 s, heavies 0.35–0.6 s,
+  ultimates 0.6–1.5 s. Stances and parries open within 0.2 s. The GDD law is that
   every attack's telegraph matches its power.
 - Use overlapping action: the torso leads, the arms follow 1–2 frames later, and the head stabilises.
 - Feet stay planted unless stepping. Weight shifts show in `LowerTorso` `p` and the hip and knee angles.

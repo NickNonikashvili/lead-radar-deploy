@@ -466,12 +466,9 @@ def library_rooftop():
     boolean(roof, [cutter_xy(crack, 0.3, 2.0)])
     p.append(roof)
     p.append(drift((-6.2, 1.4, 0.3), 2.8, 2.4, 1.3, color="dirt", seed=4))
-    cw = crack_web((0, 0), 18, 18, color="soot", rays=8, rings=2, seed=5, thick=0.06)
-    xf(cw, rot=(90, 0, 0), loc=(-2.0, 2.0, 1.22))
-    p += cw
     for (L, x, y, rz, miss) in ((32, 0, -15.4, 0, ((-6, -1),)), (32, 0, 15.4, 0, ()), (30.8, -15.4, 0, 90, ((4, 9),)), (30.8, 15.4, 0, 90, ())):
         p += balustrade(L, 2.6, STL, loc=(x, y, 1.2), rotz=rz, spacing=1.7, missing=miss, seed=int(x + y))
-    drum = revolve([(5.4, 0), (6.4, 0), (6.4, 4.0), (5.4, 4.0)], segs=24, color=STL, loc=(8.5, 8.5, 1.2))
+    drum = revolve([(5.4, 0), (6.4, 0), (6.4, 4.0), (5.4, 4.0)], segs=20, color=STL, loc=(8.5, 8.5, 1.2))
     rnd = random.Random(4)
     for v in drum.data.vertices:
         if v.co.z > 4.0:

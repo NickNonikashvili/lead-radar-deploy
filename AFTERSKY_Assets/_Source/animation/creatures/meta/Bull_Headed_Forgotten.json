@@ -1,0 +1,257 @@
+{
+ "name": "Bull_Headed_Forgotten",
+ "folder": "Missions/Fable/Icarus/Bull_Headed_Forgotten",
+ "category": "Missions/Fable/Icarus",
+ "cls": "biped",
+ "role": "boss",
+ "size": [
+  6.0,
+  5.15,
+  11.38
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten.png",
+ "summary": "Icarus final trial: bull-headed Forgotten with a labrys.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.033,
+   "frames": 121,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.233,
+   "frames": 67,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.117,
+     "frame": 34,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.567,
+   "frames": 77,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.133
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.201,
+     "frame": 36,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.285,
+     "frame": 39,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 1.36,
+     "frame": 41,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Overhead smash: rises up and back with a step (1.13s telegraph, held at the top), chops down through the target and digs in, then recovers.",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 3.6,
+   "frames": 108,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.119
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.165,
+     "frame": 35,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.351,
+     "frame": 41,
+     "name": "HitEnd"
+    },
+    {
+     "t": 1.743,
+     "frame": 52,
+     "name": "TelegraphStart2"
+    },
+    {
+     "t": 2.253,
+     "frame": 68,
+     "name": "HitStart2"
+    },
+    {
+     "t": 2.437,
+     "frame": 73,
+     "name": "HitEnd2"
+    }
+   ],
+   "notes": "Two-hit combo: wide sweep (1.12s telegraph) flowing straight into a rising overhead chop (second telegraph 0.44s after a 0.44s beat). Two separate hit windows.",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 4.367,
+   "frames": 131,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.58
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.632,
+     "frame": 19,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 1.327,
+     "frame": 40,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 1.58,
+     "frame": 47,
+     "name": "ChargeStart"
+    },
+    {
+     "t": 1.58,
+     "frame": 47,
+     "name": "HitStart"
+    },
+    {
+     "t": 3.349,
+     "frame": 100,
+     "name": "ChargeEnd"
+    },
+    {
+     "t": 3.349,
+     "frame": 100,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Labyrinth Charge: Paws the ground twice, head down, then rushes horns-first. Paws the ground twice with the head lowered (1.58s telegraph), then rushes horns-first (run cycle in place for 1.77s: game code drives the root forward between ChargeStart and ChargeEnd).",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 4.233,
+   "frames": 127,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.327,
+     "frame": 40,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.327,
+     "frame": 40,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 4.233,
+     "frame": 127,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: hunches and gathers, then throws the chest open, arms wide, head back, roaring (shake while held).",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.633,
+   "frames": 19,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Additive-safe (Action priority).",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.533,
+   "frames": 76,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.453,
+     "frame": 44,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.527,
+     "frame": 76,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Missions/Fable/Icarus/Bull_Headed_Forgotten/Bull_Headed_Forgotten_Death.fbx"
+  }
+ ]
+}

@@ -251,7 +251,7 @@ def sq_throne():
 
 
 def sq_spire():
-    W, Dp, H = 16, 16, 40
+    W, Dp, H = 22, 22, 40
     p = [cyl(7.0, 2.0, loc=(0, 0, 1.0), color=ICED, segs=6)]
     rnd = random.Random(9)
     main = _crystal(3.0, 39.0, (0, 0, 0.5), tip=0.25, color=ICE)
@@ -265,9 +265,10 @@ def sq_spire():
     cr = []
     for k in range(9):
         a = TAU * k / 9 + rnd.uniform(-0.2, 0.2)
-        r = rnd.uniform(3.0, 4.8)
-        h = rnd.uniform(10, 28)
-        cr.append(_crystal(rnd.uniform(1.0, 1.8), h, (math.cos(a) * r, math.sin(a) * r, 1.0), tilt=(math.sin(a) * rnd.uniform(4, 9), -math.cos(a) * rnd.uniform(4, 9)),
+        r = rnd.uniform(4.0, 5.2)
+        h = rnd.uniform(8, 22)
+        tl = rnd.uniform(9, 15)
+        cr.append(_crystal(rnd.uniform(1.1, 2.0), h, (math.cos(a) * r, math.sin(a) * r, 1.0), tilt=(math.sin(a) * tl, -math.cos(a) * tl),
                            color=ICE if k % 3 else ICED))
     p += [main, merge(cr, "spire_cluster")]
     p += icicles((-5, -5.5, 2.0), (5, -5.5, 2.0), 7, length=(0.4, 1.2), seed=3, color=ICE)

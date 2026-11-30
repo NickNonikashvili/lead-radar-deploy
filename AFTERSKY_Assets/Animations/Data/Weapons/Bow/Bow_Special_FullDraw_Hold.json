@@ -4,34 +4,34 @@
   "markers": [],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
-      "UpperTorso": {"r": [-2, -48, 0]},
-      "Head": {"r": [0.8, 36, 0]},
-      "RightUpperArm": {"r": [129.2, 0.1, -77.1]},
-      "RightLowerArm": {"r": [1.4, 0, 0]},
-      "RightHand": {"r": [-3.7, -6.1, -26.4]},
-      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
-      "LeftLowerArm": {"r": [0.9, 0, 0]},
-      "LeftHand": {"r": [-63, -0.4, -0.6]}}},
+      "UpperTorso": {"r": [-2, -72, 0]},
+      "Head": {"r": [1.2, 61.2, 0]},
+      "RightUpperArm": {"r": [72, 18.9, -58.7]},
+      "RightLowerArm": {"r": [84.7, 0, 0]},
+      "RightHand": {"r": [-19.7, 7.1, -22.8]},
+      "LeftUpperArm": {"r": [97.3, -8.8, -63]},
+      "LeftLowerArm": {"r": [0.6, 0, 0]},
+      "LeftHand": {"r": [-62.9, -0.8, -3.6]}}},
     {"t": 0.48, "ease": "Cubic", "dir": "InOut", "pose": {
-      "UpperTorso": {"r": [-1.4, -48, 0]}}},
+      "UpperTorso": {"r": [-1.4, -72, 0]}}},
     {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
-      "RightUpperArm": {"r": [136.3, 0, -77.1]},
-      "RightLowerArm": {"r": [1.4, 0, 0]},
-      "RightHand": {"r": [-4.3, -6.2, -27.9]},
-      "LeftUpperArm": {"r": [97.5, -7.3, -40.6]},
-      "LeftLowerArm": {"r": [0.9, 0, 0]},
-      "LeftHand": {"r": [-63, -0.4, -0.5]}}},
+      "RightUpperArm": {"r": [71.8, 19.4, -57.9]},
+      "RightLowerArm": {"r": [86.2, 0, 0]},
+      "RightHand": {"r": [-19.4, 7.1, -23.5]},
+      "LeftUpperArm": {"r": [96.9, -8.4, -63.1]},
+      "LeftLowerArm": {"r": [0.5, 0, 0]},
+      "LeftHand": {"r": [-62.8, -0.8, -3.4]}}},
     {"t": 0.53, "ease": "Cubic", "dir": "InOut", "pose": {
-      "Head": {"r": [0.6, 36, 0]}}},
+      "Head": {"r": [0.7, 61.2, 0]}}},
     {"t": 1, "ease": "Cubic", "dir": "InOut", "pose": {
-      "UpperTorso": {"r": [-2, -48, 0]},
-      "Head": {"r": [0.8, 36, 0]},
-      "RightUpperArm": {"r": [129.2, 0.1, -77.1]},
-      "RightLowerArm": {"r": [1.4, 0, 0]},
-      "RightHand": {"r": [-3.7, -6.1, -26.4]},
-      "LeftUpperArm": {"r": [98, -7.6, -40.5]},
-      "LeftLowerArm": {"r": [0.9, 0, 0]},
-      "LeftHand": {"r": [-63, -0.4, -0.6]}}}
+      "UpperTorso": {"r": [-2, -72, 0]},
+      "Head": {"r": [1.2, 61.2, 0]},
+      "RightUpperArm": {"r": [72, 18.9, -58.7]},
+      "RightLowerArm": {"r": [84.7, 0, 0]},
+      "RightHand": {"r": [-19.7, 7.1, -22.8]},
+      "LeftUpperArm": {"r": [97.3, -8.8, -63]},
+      "LeftLowerArm": {"r": [0.6, 0, 0]},
+      "LeftHand": {"r": [-62.9, -0.8, -3.6]}}}
   ],
   "notes": "Weapon special (part 1): hold at full draw indefinitely (stamina drain). Tiny tremble. Play Special_FullDraw_Release on button-up."
 }

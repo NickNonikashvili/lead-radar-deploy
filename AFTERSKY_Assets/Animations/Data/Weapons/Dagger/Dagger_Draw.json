@@ -1,0 +1,37 @@
+{
+  "name": "Dagger_Draw", "length": 0.4, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "dual_dagger", "style": "Weapon",
+  "markers": [{"t": 0, "name": "PropDetach"}, {"t": 0.12, "name": "PropAttach"}, {"t": 0.12, "name": "SFX_Draw"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [0, 0, 5]},
+      "RightLowerArm": {"r": [10, 0, 0]},
+      "RightHand": {"r": [0, 0, 0]},
+      "LeftUpperArm": {"r": [0, 0, -5]},
+      "LeftLowerArm": {"r": [10, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.1, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-12, 4, 0]}}},
+    {"t": 0.12, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-45.8, 17.5, 55.6]},
+      "RightLowerArm": {"r": [62.1, 0, 0]},
+      "RightHand": {"r": [-95.2, 26.9, -50]},
+      "LeftUpperArm": {"r": [-42.8, -20.8, -57.6]},
+      "LeftLowerArm": {"r": [59.5, 0, 0]},
+      "LeftHand": {"r": [-95.2, -29.5, 50]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [5, -3, 0]}}},
+    {"t": 0.4, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-12, 4, 0]},
+      "Head": {"r": [5, -3, 0]},
+      "RightUpperArm": {"r": [35.9, 3, -6.5]},
+      "RightLowerArm": {"r": [93.1, 0, 0]},
+      "RightHand": {"r": [-95, -7, -3.6]},
+      "LeftUpperArm": {"r": [39.9, -4.8, 19.4]},
+      "LeftLowerArm": {"r": [99.1, 0, 0]},
+      "LeftHand": {"r": [-95.2, 0.8, 3]}}}
+  ],
+  "notes": "Draw both daggers from the hip sheaths (reverse grip flip into forward grip)."
+}
