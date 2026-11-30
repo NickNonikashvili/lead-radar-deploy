@@ -1057,3 +1057,63 @@ def spoked_wheel(R=2.3, width=0.35, spokes=12, wood="wood", tyre="iron", hub="wo
         if axis == "X":
             move(o, rot=(0, 90, 0))
     return P
+
+
+# ---- generic prop helpers (shared by the mission generators) -------------------------------------
+def xf(parts, M):
+    for o in parts:
+        o.data.transform(M)
+    return parts
+
+
+def rotm(rx=0, ry=0, rz=0):
+    from mathutils import Euler
+    return Euler([math.radians(a) for a in (rx, ry, rz)], 'XYZ').to_matrix().to_4x4()
+
+
+def place(parts, loc=(0, 0, 0), rot=(0, 0, 0)):
+    return xf(parts, Matrix.Translation(Vector(loc)) @ rotm(*rot))
+
+
+def ink_patch(loc, size, rot=(0, 0, 0), seed=0):
+    p = sphere(size, loc=loc, rot=rot, color="chn_ink_smudge", segs=12, rings=6, scale=(1.0, 0.08, 0.6))
+    add_noise(p, size * 0.15, scale=3.0, seed=seed)
+    return p
+
+
+def gear(r, thick=0.3, teeth=16, color="chn_brass_bright", hub="steel_dark", loc=(0, 0, 0), axis="Y", spokes=4):
+    """Spur gear centred at loc, axle along `axis`."""
+    P = [torus(r * 0.86, r * 0.1, color=color, seg=max(16, teeth * 2), seg2=6, scale=(1, 1, thick / (r * 0.2))),
+         cyl(r * 0.2, thick * 1.3, color=hub, segs=12)]
+    tw = 2 * math.pi * r / teeth * 0.5
+    for k in range(teeth):
+        a = 2 * math.pi * k / teeth
+        t = box((r * 0.2, tw, thick), loc=(math.cos(a) * r * 0.98, math.sin(a) * r * 0.98, 0), rot=(0, 0, math.degrees(a)),
+                color=color)
+        t["ak_nobevel"] = True
+        P.append(t)
+    for k in range(spokes):
+        a = 2 * math.pi * k / spokes
+        P.append(box((r * 0.7, r * 0.12, thick * 0.6), loc=(math.cos(a) * r * 0.45, math.sin(a) * r * 0.45, 0),
+                     rot=(0, 0, math.degrees(a)), color=color))
+    if axis == "Y":
+        xf(P, rotm(90, 0, 0))
+    elif axis == "X":
+        xf(P, rotm(0, 90, 0))
+    xf(P, Matrix.Translation(Vector(loc)))
+    return P
+
+
+def sword_simple(length=3.6, curve=0.0, color="steel", guard="iron", grip="leather_dark", grip_len=0.9, width=0.16):
+    """Generic sword built along +Z with the grip centre at the origin, edge toward -Y."""
+    L = length - grip_len
+    n = 10
+    cv = lambda x: curve * (x / L) ** 2
+    edge = [(L * i / n, -width + cv(L * i / n)) for i in range(n)] + [(L, cv(L) + width * 0.3)]
+    spine = [(L * i / n, width * 0.8 + cv(L * i / n)) for i in range(n - 1, -1, -1)]
+    b = blade(edge + spine, thickness=0.07, color=color, flat=0.4, spine=lambda x: width * 0.6 + cv(x))
+    K.move(b, rot=(90, -90, 0), loc=(0, 0, grip_len / 2 + 0.05))
+    P = [b, cyl(width * 1.8, 0.06, loc=(0, 0, grip_len / 2), color=guard, segs=16, scale=(0.8, 1.0, 1.0)),
+         cyl(0.07, grip_len, color=grip, segs=10), sphere(0.09, loc=(0, 0, -grip_len / 2 - 0.04), color=guard, segs=10,
+                                                          rings=6)]
+    return P

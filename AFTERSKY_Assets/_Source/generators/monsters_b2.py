@@ -44,7 +44,7 @@ def starburnt_hollowed():
                     filt=lambda co, n: co.z > 2.4))
     A(surface_lines(hd[0], 4, 14, "glow_whitegold", 0.01, seed=4, lift=0.15, filt=lambda co, n: n.y < 0.2), "Head")
     # scorched rags: a torn hood/mantle, ragged trousers, burnt wraps
-    A(hood(hc + V(0, 0.08, 0.02), 1.15, "mb_char_cloth", depth=1.1, peak=0.2), "Head")
+    A(head_wrap(hc + V(0, 0.03, -0.02), 0.98, "mb_char_cloth", "cloth_grey", layers=3, seed=6), "Head")
     A(robe(J['neck'].z, J['chest'].z - 0.2, 0.34, 0.95, "mb_char_cloth", folds=8, fold_amp=0.07, segs=36, rings=6,
            depth=0.78, hem_jag=0.32, seed=4), "UpperTorso")
     sk = Skel()
@@ -583,12 +583,13 @@ def storm_harpy():
             p1 = an + d * 0.45 * u + V(0, 0, -0.06 * u)
             A(tube([an, p1], [0.07 * u, 0.05 * u], color="horn", segs=7), nm + "Foot")
             A(claw(p1, d, 0.26 * u, 0.045 * u, color="obsidian"), nm + "Foot")
-    # crackling storm: a silver-blue arc between the wings' upper feathers and a charged torc
+    # charged brass torc; storm light crackles along the leading edge of each wing
     A(torus(0.32 * u, 0.04 * u, seg=20, seg2=6, color="mb_old_brass", loc=J['neck'] + V(0, 0, 0.02 * u)), "UpperTorso")
-    for side in (-1, 1):
-        p = J['sh' + ('L' if side > 0 else 'R')] + V(side * 0.6 * u, 0.4 * u, 0.6 * u)
-        pts = [p + V(side * 0.4 * u * k, 0.15 * u * ((-1) ** k), 0.12 * u * ((-1) ** (k + 1))) for k in range(6)]
-        A(tube(pts, 0.018 * u, color="glow_silverblue", segs=4), ("Left" if side > 0 else "Right") + "UpperArm")
+    for side, s_, nm in ((1, 'L', 'Left'), (-1, 'R', 'Right')):
+        sh, el, wr = J['sh' + s_], J['el' + s_], J['wr' + s_]
+        pts = [lerp(sh, el, 0.3), lerp(sh, el, 0.65), el, lerp(el, wr, 0.5), wr]
+        pts = [p + V(0, -0.12 * u, 0.1 * u * ((-1) ** i)) for i, p in enumerate(pts)]
+        A(tube(pts, 0.02 * u, color="glow_silverblue", segs=4), nm + "UpperArm")
     rig = A.rig(r15_specs(J))
     K.export_asset(A.parts, "Storm_Harpy", SI, origin="bottom", rig=rig,
                    roblox="R15-style rig; wings are the arms (feathers on Upper/LowerArm/Hand), digitigrade legs. Glow = eyes + storm arcs.")

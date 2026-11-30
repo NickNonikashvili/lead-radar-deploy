@@ -44,6 +44,7 @@ D("csj_iron_black", "metal", "3a3a3b", rough=0.6, rust=0.12)
 D("csj_mirror", "metal", "e4ecef", rough=0.14, wear=0.05)
 D("csj_cork", "wood", "a6845a")
 D("csj_jade", "gem", "5e9c7e", rough=0.3)
+D("csj_lead", "metal", "8b8f93", rough=0.72)
 D("csj_starshard", "gem", "e9eefc", rough=0.05)
 D("csj_broomcorn", "wood", "b9a263")
 D("csj_broom_tin", "painted", "56694c", rust=0.45)
@@ -69,13 +70,13 @@ D("csj_lacquer", "enamel", "1c1917")
 D("csj_bamboo", "wood", "a8935c")
 D("csj_seaglass", "glass", "86ad9e", rough=0.45)
 D("csj_aurora_pelt", "fur", "d9dde0")
-D("csj_crab_shell", "chitin", "8a4a36")
-D("csj_crab_shell_dark", "chitin", "4e2c24")
+D("csj_crab_shell", "chitin", "6f4b3f")
+D("csj_crab_shell_dark", "chitin", "3e2c27")
 D("csj_ice_blue_enamel", "enamel", "8fb1c4")
 D("csj_dial_enamel", "enamel", "e7e2d4")
 D("csj_aspis_red", "painted", "7d3329", rust=0.08)
-D("csj_zinc", "metal", "8d9296", rough=0.5, rust=0.25)
-D("csj_cap_paint", "painted", "8f3a2e", rust=0.35)
+D("csj_zinc", "metal", "b2b7ba", rough=0.55, rust=0.2)
+D("csj_cap_paint", "painted", "86463a", rust=0.35)
 D("csj_scrap_paper", "paper", "cfc6ad")
 D("csj_ink_wet", "ink", "0d0b14")
 D("csj_kraft", "paper", "a98d63")
@@ -104,7 +105,7 @@ define_glass("csj_clear_glass", "dfeef0", alpha=0.22, transparency=0.65)
 define_glass("csj_polycarb", "d5e3e6", alpha=0.16, transparency=0.7)
 define_glass("csj_lamp_glass", "f2e6cc", alpha=0.26, transparency=0.55)
 define_glass("csj_rose_glass", "e9cfd0", alpha=0.32, transparency=0.5)
-define_glass("csj_ink_glass", "c7d2cf", alpha=0.3, transparency=0.55)
+define_glass("csj_ink_glass", "c7d2cf", alpha=0.12, transparency=0.6)
 
 
 # ------------------------------------------------------------------------------------------
@@ -337,7 +338,7 @@ def resample(points, step, smooth_n=8):
     return out
 
 
-def chain(points, link_len=0.06, wire=0.008, color="silver", smooth_n=8, n=4, seg2=4, width=0.62):
+def chain(points, link_len=0.06, wire=0.008, color="silver", smooth_n=8, n=3, seg2=4, width=0.62):
     """Cable chain of alternating oval links following a path (open)."""
     path = resample(points, link_len - 2.2 * wire, smooth_n)
     out = []

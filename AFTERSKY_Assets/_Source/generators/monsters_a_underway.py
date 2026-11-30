@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monsters_a_lib import *
 from monsters_a_lib import _co_nrm
 from monsters_a_graveyard import place_axes, hollowed_eyes, ink_wound, rat_body
-from monsters_a_towking import between, beam, wheel
 from monsters_a_babel import bx
 
 CAT = "Monsters/Underway"
@@ -29,7 +28,10 @@ def tunnel_rat_swarm():
     for i, (x, y, yaw, sc, tc, col, mut) in enumerate(layout):
         rp, bones, info = rat_body(s=sc, color=col, seed=10 + i, mutation=mut, tail_curve=tc, origin=(x, y, 0), yaw=yaw)
         # lighten: decimate the dense skin body, drop most whiskers
-        decimate(rp[0], 0.34)
+        decimate(rp[0], 0.28)
+        for o in rp:
+            if o.name.startswith(("toe", "ear", "tail")):
+                decimate(o, 0.4)
         for w in info["whiskers"][1::2]:
             rp.remove(w)
             K.delete(w)

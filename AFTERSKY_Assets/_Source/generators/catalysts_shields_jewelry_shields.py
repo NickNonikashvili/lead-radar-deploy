@@ -245,12 +245,13 @@ def crab_queens_buckler():
     p = []
     rnd = random.Random(9)
     yc = -0.17
+    AX, AY, AZ = 1.3, 0.3, 0.8
     # carapace: wide dome, broad at the top (front of the crab), flat back
     cara = sphere(1.0, segs=40, rings=20, color="csj_crab_shell", name="carapace")
     for v in cara.data.vertices:
         x, y, z = v.co
         y = min(y, 0.05)
-        v.co = Vector((x * 1.15 * (0.86 + 0.14 * z), y * 0.42, z * 0.9 + 0.08 * (1 - x * x) * (z > 0)))
+        v.co = Vector((x * AX * (0.8 + 0.2 * z), y * AY, z * AZ + 0.08 * (1 - x * x) * (z > 0)))
     cara.data.update()
     move(cara, loc=(0, yc, 0.05))
     add_noise(cara, 0.025, scale=3.0, seed=2)
@@ -260,23 +261,23 @@ def crab_queens_buckler():
                 [(-0.2, 0.1), (0.2, 0.1)]):
         q = []
         for (x, z) in pts:
-            yy = yc - 0.42 * math.sqrt(max(0.0, 1 - (x / 1.1) ** 2 - ((z - 0.05) / 0.9) ** 2)) - 0.005
+            yy = yc - AY * math.sqrt(max(0.0, 1 - (x / (AX * 0.95)) ** 2 - ((z - 0.05) / AZ) ** 2)) - 0.005
             q.append((x, yy, z + 0.05))
         p.append(tube(q, radius=0.022, segs=6, smooth=4, color="csj_crab_shell_dark", name="groove"))
     # tubercles
     for i in range(26):
         a = rnd.uniform(0, 2 * math.pi)
         rr = math.sqrt(rnd.uniform(0.05, 0.75))
-        x, z = rr * math.cos(a) * 1.0, rr * math.sin(a) * 0.78
-        yy = yc - 0.42 * math.sqrt(max(0.0, 1 - (x / 1.12) ** 2 - (z / 0.9) ** 2)) + 0.01
+        x, z = rr * math.cos(a) * 1.1, rr * math.sin(a) * 0.68
+        yy = yc - AY * math.sqrt(max(0.0, 1 - (x / (AX * 0.95)) ** 2 - (z / AZ) ** 2)) + 0.01
         p.append(sphere(rnd.uniform(0.025, 0.045), loc=(x, yy, z + 0.05), segs=8, rings=5,
                         color="csj_crab_shell_dark"))
     # anterolateral teeth along the upper rim and a rostrum
     for sx in (-1, 1):
         for k in range(5):
             ph = math.radians(12 + 13 * k)
-            x = sx * 1.15 * (0.86 + 0.14 * math.sin(ph)) * math.cos(ph)
-            z = 0.9 * math.sin(ph) + 0.05 + 0.08 * (1 - (x / 1.15) ** 2)
+            x = sx * AX * (0.8 + 0.2 * math.sin(ph)) * math.cos(ph)
+            z = AZ * math.sin(ph) + 0.05 + 0.08 * (1 - (x / AX) ** 2)
             L = 0.22 - 0.025 * k
             t = cone(0.07, L, segs=8, color="csj_crab_shell_dark", name="tooth")
             aim_z(t, (x * 0.97, yc - 0.03, z * 0.97), (sx * math.cos(ph) + sx * 0.25, -0.15, math.sin(ph) + 0.15))
@@ -284,19 +285,19 @@ def crab_queens_buckler():
             p.append(t)
     for dx in (-0.12, -0.04, 0.04, 0.12):
         t = cone(0.045, 0.14, segs=8, color="csj_crab_shell_dark")
-        aim_z(t, (dx, yc - 0.12, 1.0), (dx * 1.5, -0.3, 1))
+        aim_z(t, (dx, yc - 0.1, AZ + 0.12), (dx * 1.5, -0.3, 1))
         p.append(t)
     for sx in (-1, 1):                                       # eye pits
-        p.append(sphere(0.06, loc=(sx * 0.3, yc - 0.2, 0.86), segs=10, rings=6, color="ash_black"))
-        p.append(torus(0.07, 0.018, loc=(sx * 0.3, yc - 0.21, 0.86), rot=(70, 0, 0), color="csj_brass", seg=14, seg2=5))
+        p.append(sphere(0.06, loc=(sx * 0.32, yc - 0.15, AZ - 0.02), segs=10, rings=6, color="ash_black"))
+        p.append(torus(0.07, 0.018, loc=(sx * 0.32, yc - 0.16, AZ - 0.02), rot=(70, 0, 0), color="csj_brass", seg=14, seg2=5))
     # brass rim following the carapace edge + rivets
     rim = []
     N = 48
     for i in range(N):
         ph = 2 * math.pi * i / N
         z = math.sin(ph)
-        x = math.cos(ph) * 1.15 * (0.86 + 0.14 * z) * 0.985
-        rim.append((x, z * 0.9 * 0.985 + 0.05 + 0.08 * (1 - (x / 1.15) ** 2) * (z > 0)))
+        x = math.cos(ph) * AX * (0.8 + 0.2 * z) * 0.985
+        rim.append((x, z * AZ * 0.985 + 0.05 + 0.08 * (1 - (x / AX) ** 2) * (z > 0)))
     rb = loop_sweep(rim, 0.04, seg2=6, rot=(90, 0, 0), color="csj_brass", flat=1.0, name="rim")
     move(rb, loc=(0, yc + 0.01, 0))
     p.append(rb)
@@ -306,10 +307,11 @@ def crab_queens_buckler():
                            color="csj_brass"))
     # gem socket: brine pearl in a brass cup between the eyes
     p.append(lathe([(0.0, 0.0), (0.08, 0.0), (0.09, 0.04), (0.07, 0.06), (0.0, 0.05)], segs=16, color="csj_brass",
-                   rot=(90, 0, 0), loc=(0, yc - 0.33, 0.62)))
-    p.append(sphere(0.06, loc=(0, yc - 0.39, 0.62), segs=16, rings=10, color="csj_brine_pearl"))
+                   rot=(90, 0, 0), loc=(0, yc - 0.24, 0.55)))
+    p.append(sphere(0.06, loc=(0, yc - 0.3, 0.55), segs=16, rings=10, color="csj_brine_pearl"))
     # the queen's claw: chela mounted low on the face, pointing forward
-    base = Vector((0.18, yc - 0.32, -0.42))
+    base = Vector((0.18, yc - 0.22, -0.38))
+    claw_from = len(p)
     palm = skin_body([tuple(base), tuple(base + Vector((0.08, -0.32, -0.08))), tuple(base + Vector((0.12, -0.58, -0.1)))],
                      [(0, 1), (1, 2)], [(0.15, 0.13), (0.2, 0.15), (0.16, 0.13)], color="csj_crab_shell", subdiv=2,
                      lumpy=0.012, name="palm")
@@ -331,6 +333,9 @@ def crab_queens_buckler():
         p.append(cone(0.02, 0.05, loc=tuple(m0 + Vector((0, 0, -0.055))), rot=(180, 0, 0), segs=6, color="bone_dark"))
     p.append(torus(0.16, 0.035, loc=tuple(base + Vector((0.03, -0.1, -0.02))), rot=(75, 0, 0), color="csj_brass",
                    seg=20, seg2=6))
+    for o in p[claw_from:]:                                  # the claw, 1.35x larger about its base
+        move(o, loc=tuple(-base))
+        move(o, scale=(1.35, 1.35, 1.35), loc=tuple(base))
     # back: strap + grip
     p += shield_grip(yc + 0.05, grip_w=0.56, strap_z=0.62, strap_w=0.8, grip_color="leather_dark",
                      metal="csj_brass", strap_color="leather", strap_stand=0.26)

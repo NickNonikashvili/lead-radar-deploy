@@ -52,9 +52,7 @@ def feather_vane(L=1.6, W=0.35, col="feather_white", seed=0):
         t = i / n
         w = W * math.sin(min(t * 1.15, 1.0) * math.pi) ** 0.7 * (0.9 if t > 0.1 else 0.2)
         back.append((-w * 0.45 + (rnd.uniform(0.0, 0.03) if i % 4 == 2 else 0), 0.25 * L + t * 0.75 * L))
-    v = slab(pts + back, 0.015, color=col)
-    subdivide(v, 2)
-    bend(v, "Y", "Z", -14)
+    v = slab(pts + back, 0.02, color=col)
     out.append(v)
     out.append(tube([(0, 0, 0), (0, 0.5 * L, 0.015), (0, L * 1.0, 0.0)], [0.03, 0.022, 0.004], color="horn", segs=6, smooth=2))
     return out
@@ -79,8 +77,10 @@ def The_Hare():
     F.add(sphere(0.38 * s, loc=tuple(tail + P(0, 0.12, 0.1)), color="msn_paper_old", segs=10, rings=8))
     for side, nm in ((1, "L"), (-1, "R")):
         hp, kn, hk, to = P(side * 0.62, 0.95, 1.1), P(side * 0.74, 0.2, 0.55), P(side * 0.72, 1.3, 0.26), P(side * 0.72, -0.2, 0.1)
-        F.add(skin_body([tuple(hp), tuple(kn), tuple(hk), tuple(to)], [(0, 1), (1, 2), (2, 3)],
-                        [0.62 * s, 0.34 * s, 0.17 * s, 0.13 * s], color=col, subdiv=2, name="hind"))
+        F.add(sphere(0.62 * s, loc=tuple(hp + P(side * 0.05, 0.05, 0.1)), color=col, segs=14, rings=10, scale=(0.75, 1.15, 1.05)))
+        F.add(tube([tuple(hp), tuple(hp.lerp(kn, 0.5) + P(side * 0.05, 0, 0)), tuple(kn)], [0.45 * s, 0.36 * s, 0.22 * s], color=col, segs=10))
+        F.add(tube([tuple(kn), tuple(kn.lerp(hk, 0.5)), tuple(hk)], [0.22 * s, 0.17 * s, 0.14 * s], color=col, segs=8))
+        F.add(tube([tuple(hk), tuple(hk.lerp(to, 0.5) + P(0, 0, -0.08)), tuple(to)], [0.15 * s, 0.14 * s, 0.1 * s], color=col, segs=8, flat=0.6))
         sh, el, pw = P(side * 0.4, -0.75, 1.35), P(side * 0.44, -0.62, 0.75), P(side * 0.44, -1.0, 0.1)
         F.add(skin_body([tuple(sh), tuple(el), tuple(pw)], [(0, 1), (1, 2)], [0.27 * s, 0.15 * s, 0.13 * s],
                         color=col, subdiv=2, name="fore"))
@@ -243,8 +243,9 @@ def Wax_Feather():
     p.append(cone(0.03, 0.14, loc=(-0.03, 0.2, -0.08), rot=(180, 0, 0), color="msn_wax", segs=6))
     p.append(tube([(0, 0.5, 0.025), (0, 1.2, 0.03), (0, 1.8, 0.0)], [0.012, 0.012, 0.004], color=SB, segs=4, smooth=2))
     for o in p:
-        move(o, rot=(-80, 0, 20), loc=(0, 0, 0))
-    K.export_asset(p, "Wax_Feather", fcat("Icarus"), origin="center", tex=256,
+        move(o, rot=(0, -75, 0), loc=(0, 0, 0))
+        move(o, rot=(0, 0, 90))
+    K.export_asset(p, "Wax_Feather", fcat("Icarus"), origin="center", tex=256, view=(1.0, -0.4, 0.3),
                    roblox="Collectible (x12). Floats upright and slowly spins; melts 60 s after the first is taken. "
                           "Core line is _Glow (Neon).")
 
@@ -495,7 +496,7 @@ def Straw_House():
                         move(o, rot=(0, 90, 0))
                     move(o, rot=(0, 0, 90), loc=(c, (a0 + a1) / 2, z))
             p.append(b)
-            p += ties
+            p.extend(ties)
             z += 0.85
     _house_shell(p, W, D, Hh, wall, door_w=3.4, door_h=6.0)
     for (x, y) in ((-W / 2, -D / 2), (W / 2, -D / 2), (-W / 2, D / 2), (W / 2, D / 2), (-1.7, -D / 2), (1.7, -D / 2)):
@@ -704,7 +705,7 @@ def Colossal_Hand():
         r = 2.05 - 0.15 * abs(k - 1.5)
         p.append(skin_body([tuple(q) for q in pts], [(0, 1), (1, 2), (2, 3)], [r * 1.05, r, r * 0.92, r * 0.82], color=col,
                            subdiv=2, name="finger"))
-        nail = sphere(r * 0.72, loc=tuple(pts[3] + d * r * 0.3 + V(0, 0, r * 0.35)), color="bone", segs=12, rings=8, scale=(1.0, 1.0, 0.3))
+        nail = sphere(r * 0.72, color="bone", segs=12, rings=8, scale=(1.0, 1.0, 0.3))
         orient(nail, (d * 0.9 + V(0, 0, 1.0)), pts[3] + d * r * 0.35 + V(0, 0, r * 0.25))
         p.append(nail)
         for kk in (1, 2):
@@ -879,8 +880,8 @@ def _sheep_head(F, nt, s):
 
 @builder
 def Ghost_Sheep():
-    F = quadruped(L=2.6, H=1.9, W=1.2, fur="msn_wool_ghost", leg_col="msn_ghost", eyes=SB, head=_sheep_head, tail=0.25,
-                  chest=1.35, leg_t=0.6, lumpy=0.0, seed=3, neck_up=0.3, belly=1.2, crouch=0.2)
+    F = quadruped(L=2.6, H=1.6, W=1.3, fur="msn_wool_ghost", leg_col="msn_ghost", eyes=SB, head=_sheep_head, tail=0.25,
+                  chest=1.5, leg_t=0.7, lumpy=0.0, seed=3, neck_up=0.3, belly=1.3, crouch=0.3)
     s = 2.0 / 3.0
     j = F.j
     rnd = random.Random(2)
@@ -1154,8 +1155,8 @@ def Frozen_Boy_in_Ice():
     s = 4.4 / 6
     F.add(cloth(1.4 * s, 0.9 * s, nx=6, ny=4, color="cloth_red", thickness=0.04 * s,
                 shape=lambda u, v: (0, -0.25 * s * math.sin(u * math.pi), 0), loc=tuple(F.j["neck"] + V(0, -0.15 * s, 0.05 * s))))
-    for o in F.parts:                     # lie him on his back, face up, sunk into the lake
-        move(o, rot=(-90, 0, 0), loc=(0, -2.2, 0.75))
+    for o in F.parts:                     # lie him on his back, face up, half sunk into the lake ice
+        move(o, rot=(-90, 0, 0), loc=(0, -2.2, 1.2))
     p += F.parts
     slabi = box((8.0, 5.0, 1.4), loc=(0, 0, 0.55), color="msn_ice_clear", bevel=0.3, segments=3)
     subdivide(slabi, 3)
@@ -1164,8 +1165,8 @@ def Frozen_Boy_in_Ice():
     rnd = random.Random(4)
     for i in range(14):                   # ice crust and shards over his legs and chest
         x = rnd.uniform(-0.9, 0.9)
-        y = rnd.uniform(-2.4, 1.6)
-        p.append(rock(rnd.uniform(0.35, 0.7), loc=(x, y, 1.35), color="ice" if i % 3 else "frost", seed=i, subdiv=2, jitter=0.35,
+        y = rnd.uniform(-2.4, 0.2) if i % 2 else rnd.uniform(-0.5, 1.8)
+        p.append(rock(rnd.uniform(0.3, 0.55), loc=(x, y, 1.45), color="ice" if i % 3 else "frost", seed=i, subdiv=2, jitter=0.35,
                       scale=(1.0, 1.3, 0.45)))
     for i in range(7):
         a = rnd.uniform(0, 2 * math.pi)
@@ -2100,6 +2101,1802 @@ def The_Cold():
     export_fig(F, "The_Cold", fcat("The Little Match Girl"),
                "Rigged final-trial boss (R15 bones), ~8.5 studs: a blizzard in the shape of a person. Eyes are _Glow "
                "(Neon). Add a snow ParticleEmitter on UpperTorso.")
+
+
+def _straight_sword(blade_len=3.0, col="steel", grip_col="leather_dark", guard_col="iron", width=0.14):
+    bl = blade([(0.0, -width), (blade_len * 0.85, -width * 0.85), (blade_len, 0.0), (blade_len * 0.85, width * 0.85), (0.0, width)],
+               thickness=0.07, spine=0.0, flat=0.4, color=col)
+    move(bl, rot=(90, -90, 0), loc=(0, 0, 0.12))
+    out = [bl, box((0.13, 0.85, 0.12), loc=(0, 0, 0.06), color=guard_col, bevel=0.03), cyl(0.06, 0.7, loc=(0, 0, -0.35), color=grip_col, segs=8),
+           sphere(0.1, loc=(0, 0, -0.75), color=guard_col, segs=10, rings=6)]
+    return out
+
+
+@builder
+def Sword_in_the_Anvil():
+    p = []
+    rnd = random.Random(3)
+    for i in range(3):
+        for j in range(3):
+            if (i, j) == (0, 2):
+                continue
+            p.append(box((2.3, 2.3, 0.3), loc=(-2.4 + i * 2.4, -2.4 + j * 2.4, 0.15 + rnd.uniform(-0.03, 0.05)),
+                         rot=(rnd.uniform(-2, 2), rnd.uniform(-2, 2), rnd.uniform(-3, 3)), color="concrete" if (i + j) % 2 else "stone", bevel=0.06))
+    blk = box((3.0, 2.1, 1.8), loc=(0, 0, 1.2), color="stone", bevel=0.15)
+    subdivide(blk, 2)
+    add_noise(blk, 0.07, 1.5, seed=3)
+    p.append(blk)
+    p.append(rock(0.5, loc=(1.4, -0.9, 2.0), color="moss", seed=2, subdiv=2, scale=(1.2, 0.8, 0.2)))
+    p.append(box((1.0, 0.7, 0.35), loc=(0, 0, 2.27), color="iron", bevel=0.05))
+    p.append(box((0.55, 0.42, 0.45), loc=(0, 0, 2.65), color="iron", bevel=0.04, taper=(1.4, 1.2)))
+    p.append(box((1.7, 0.62, 0.38), loc=(0.1, 0, 3.05), color="iron", bevel=0.06))
+    horn = cone(0.31, 1.0, loc=(0, 0, 0), color="iron", segs=12)
+    move(horn, rot=(0, -90, 0), scale=(1.0, 1.0, 1.0))
+    scale_xy(horn, 1.0, 0.85)
+    move(horn, loc=(-1.25, 0, 3.08))
+    p.append(horn)
+    sw = _straight_sword(3.2, col="steel", grip_col="leather_dark", guard_col="iron")
+    for o in sw:
+        move(o, rot=(180, 0, 8), loc=(0.15, 0, 0))
+        move(o, loc=(0, 0, 6.0))
+    p += sw
+    K.export_asset(p, "Sword_in_the_Anvil", fcat("King Arthur"), origin="bottom",
+                   roblox="Anchored trigger in a ruined Coast plaza (ordinary, no glow). Crumbles when pulled on a new "
+                          "server's first in-game day.")
+
+
+@builder
+def Lake_Hand_with_Blade():
+    p = []
+    p.append(cyl(4.2, 0.15, loc=(0, 0, 0.08), color="water_dark", segs=32))
+    for r in (1.0, 1.8, 2.7, 3.6):
+        p.append(torus(r, 0.05, loc=(0, 0, 0.17), color="water", seg=36, seg2=4))
+    p.append(skin_body([(0, 0, -0.2), (0, 0.15, 1.6), (0, 0.25, 3.0)], [(0, 1), (1, 2)], [0.55, 0.5, 0.42], color="cloth_white", subdiv=2, name="sleeve"))
+    cuff = lathe([(0.4, 0.0), (0.55, 0.3), (0.75, 0.75), (0.72, 0.8), (0.42, 0.25)], color="cloth_white", segs=18, loc=(0, 0.22, 2.55))
+    ripple(cuff, n=7, amp=0.12)
+    p.append(cuff)
+    p.append(cloth(1.0, 2.2, nx=5, ny=8, color="cloth_white", thickness=0.04, shape=lambda u, v: (0, 0.3 * v + 0.1 * math.sin(u * 6), 0),
+                   loc=(0, 0.5, 3.1)))
+    p.append(skin_body([(0, 0.25, 2.9), (0, 0.28, 3.55)], [(0, 1)], [0.33, 0.3], color="skin_pale", subdiv=2, name="wrist"))
+    p.append(sphere(0.3, loc=(0, 0.25, 3.85), color="skin_pale", segs=12, rings=8, scale=(1.0, 0.9, 1.2)))
+    for k in range(4):                                                   # fingers wrapped round the grip
+        t = torus(0.17, 0.075, loc=(0, 0.0, 3.72 + k * 0.15), color="skin_pale", seg=12, seg2=6, arc=250)
+        move(t, rot=(0, 0, 0))
+        p.append(t)
+    p.append(tube([(-0.2, 0.15, 3.65), (-0.24, -0.12, 3.95), (-0.1, -0.2, 4.1)], [0.08, 0.07, 0.06], color="skin_pale", segs=6, smooth=2))
+    sw = _straight_sword(5.0, col="silver", grip_col="leather", guard_col="msn_gold_old", width=0.2)
+    for o in sw:
+        move(o, loc=(0, 0, 4.55))
+    p += sw
+    for side in (-1, 1):
+        p.append(tube([(side * 0.19, 0, 4.75), (side * 0.17, 0, 8.8), (0, 0, 9.65)], 0.02, color=SB, segs=4))
+    for k in range(5):
+        p.append(cone(0.04, 0.2, loc=(math.cos(k) * 0.45, 0.2 + math.sin(k) * 0.4, 1.2 + k * 0.35), rot=(180, 0, 0), color="water", segs=5))
+    K.export_asset(p, "Lake_Hand_with_Blade", fcat("King Arthur"), origin="bottom",
+                   roblox="Anchored, rises from the misty lake. Swim to it; the blade edge light is _Glow (Neon). The "
+                          "blade you receive is the Caliburn Shard item (built by the item team).")
+
+
+def _chair(loc, rot=(0, 0, 0), col="wood_dark", back_h=4.2):
+    out = []
+    out.append(box((1.6, 1.6, 0.2), loc=(0, 0, 1.6), color=col, bevel=0.04))
+    for (x, y) in ((-0.7, -0.7), (0.7, -0.7), (-0.7, 0.7), (0.7, 0.7)):
+        out.append(box((0.18, 0.18, 1.6), loc=(x, y, 0.8), color=col))
+    out.append(slab([(-0.8, 0.0), (0.8, 0.0), (0.8, back_h - 0.6), (0.0, back_h), (-0.8, back_h - 0.6)], 0.18, color=col, rot=(90, 0, 0),
+                    loc=(0, 0.75, 1.65)))
+    out.append(box((1.2, 0.08, 1.4), loc=(0, 0.62, 3.2), color="cloth_red"))
+    for o in out:
+        move(o, rot=rot)
+        move(o, loc=loc)
+    return out
+
+
+@builder
+def Broken_Round_Table():
+    p = []
+    R = 6.2
+    rnd = random.Random(7)
+    brk = [(-R * 0.95, 0.4), (-3.5, -0.3), (-1.5, 0.5), (0.4, -0.4), (2.2, 0.35), (4.0, -0.2), (R * 0.97, 0.3)]
+    halfA = [(math.cos(a) * R, math.sin(a) * R) for a in [math.radians(5 + i * 170 / 16) for i in range(17)]] + list(reversed(brk))
+    a = slab(halfA, 0.6, color="wood_dark", loc=(0, 0, 3.0))
+    p.append(a)
+    p.append(torus(R - 0.6, 0.06, loc=(0, 0, 3.31), color="msn_gold_old", seg=40, seg2=4, arc=170, rot=(0, 0, 5)))
+    halfB = brk + [(math.cos(a2) * R, math.sin(a2) * R) for a2 in [math.radians(-5 - i * 170 / 16) for i in range(17)]]
+    halfB = [(x, y) for (x, y) in brk] + [(math.cos(math.radians(-5 - i * 170 / 16)) * R, math.sin(math.radians(-5 - i * 170 / 16)) * R) for i in range(16, -1, -1)]
+    b = slab(halfB, 0.6, color="wood_dark")
+    rr = torus(R - 0.6, 0.06, loc=(0, 0, 0.31), color="msn_gold_old", seg=40, seg2=4, arc=170, rot=(0, 0, 185))
+    for o in (b, rr):
+        move(o, rot=(-28, 0, 0), loc=(0, -1.2, 1.85))
+    p += [b, rr]
+    p.append(lathe([(0.0, 0.0), (1.6, 0.0), (1.4, 0.4), (0.9, 0.6), (0.8, 2.2), (1.0, 2.5), (1.1, 2.75), (0.0, 2.75)], color="stone", segs=20))
+    for i in range(6):
+        p.append(rock(0.35, loc=(rnd.uniform(-3, 3), rnd.uniform(-5, -2.5), 0.15), color="wood", seed=i, subdiv=1, scale=(1.6, 0.6, 0.4)))
+    p += _chair((0, 7.6, 0), rot=(0, 0, 180))
+    p += _chair((6.5, 3.8, 0), rot=(0, 0, 120))
+    p += _chair((-6.2, -4.0, 0.9), rot=(80, 0, -40))
+    K.export_asset(p, "Broken_Round_Table", fcat("King Arthur"), origin="bottom",
+                   roblox="Anchored set dressing where the three Forgotten knights are found. Split down the middle.")
+
+
+def _great_helm(F, nt, s, col="gunmetal", glow=SB):
+    c = nt + V(0, -0.02 * s, 0.42 * s)
+    h = lathe([(0.0, -0.45), (0.34, -0.45), (0.37, -0.1), (0.36, 0.22), (0.3, 0.4), (0.12, 0.48), (0.0, 0.5)], color=col, segs=22,
+              scale=(s, s * 1.08, s))
+    move(h, loc=tuple(c))
+    F.add(h, "Head")
+    F.add(box((0.56 * s, 0.1 * s, 0.07 * s), loc=tuple(c + V(0, -0.37 * s, 0.06 * s)), color="void"), "Head")
+    F.add(box((0.08 * s, 0.1 * s, 0.36 * s), loc=tuple(c + V(0, -0.38 * s, -0.13 * s)), color="void"), "Head")
+    F.add(box((0.46 * s, 0.04 * s, 0.03 * s), loc=tuple(c + V(0, -0.34 * s, 0.06 * s)), color=glow), "Head")
+    F.add(box((0.06 * s, 0.1 * s, 0.9 * s), loc=tuple(c + V(0, -0.39 * s, 0.05 * s)), color="rust_dark"), "Head")
+    for k in range(5):
+        F.add(cyl(0.022 * s, 0.1 * s, loc=tuple(c + V(0.18 * s, -0.33 * s, -0.12 * s - k * 0.06 * s)), rot=(90, 0, 0), color="void", segs=6), "Head")
+    for k in range(6):                                                       # a broken crown of spikes
+        a = math.radians(k * 60 + 15)
+        F.add(cone(0.05 * s, (0.3 if k % 2 else 0.18) * s, loc=tuple(c + V(math.cos(a) * 0.28 * s, math.sin(a) * 0.3 * s, 0.45 * s)),
+                   color="rust", segs=5), "Head")
+    F.j["head_c"] = c
+
+
+def _plate_armor(F, s, col="gunmetal", trim="rust_dark"):
+    j = F.j
+    for nm, side in (("L", 1), ("R", -1)):
+        bn = ("Left" if nm == "L" else "Right")
+        F.add(sphere(0.46 * s, loc=tuple(j["sh" + nm] + V(side * 0.08 * s, 0.02 * s, 0.08 * s)), color=col, segs=14, rings=8, scale=(1.0, 1.05, 0.75)),
+              "UpperTorso")
+        for k in range(2):
+            F.add(torus(0.4 * s - k * 0.05 * s, 0.05 * s, loc=tuple(j["sh" + nm] + V(side * 0.12 * s, 0.02 * s, -0.12 * s - k * 0.16 * s)),
+                        rot=(0, side * 15, 0), color=trim, seg=16, seg2=4), "UpperTorso")
+        g = cyl(0.21 * s, 0.75 * s, color=col, segs=12, r_top=0.17 * s)
+        orient(g, j["ankle" + nm] - j["knee" + nm], j["knee" + nm].lerp(j["ankle" + nm], 0.45))
+        F.add(g, bn + "LowerLeg")
+        F.add(sphere(0.2 * s, loc=tuple(j["knee" + nm] + V(0, -0.1 * s, 0)), color=col, segs=10, rings=6), bn + "LowerLeg")
+        v = cyl(0.17 * s, 0.6 * s, color=col, segs=12, r_top=0.19 * s)
+        orient(v, j["wr" + nm] - j["el" + nm], j["el" + nm].lerp(j["wr" + nm], 0.6))
+        F.add(v, bn + "LowerArm")
+        F.add(sphere(0.17 * s, loc=tuple(j["el" + nm]), color=col, segs=10, rings=6), bn + "UpperArm")
+    F.add(sphere(0.66 * s, loc=tuple(j["chest"] + V(0, -0.12 * s, 0.12 * s)), color=col, segs=18, rings=10, scale=(1.0, 0.72, 1.05)), "UpperTorso")
+    F.add(tube([tuple(j["chest"] + V(0, -0.58 * s, 0.6 * s)), tuple(j["chest"] + V(0, -0.62 * s, -0.4 * s))], 0.04 * s, color=trim, segs=6), "UpperTorso")
+    for r in range(3):
+        F.add(torus(0.62 * s + r * 0.04 * s, 0.09 * s, loc=tuple(V(0, j["waist"].y, j["waist"].z - 0.1 * s - r * 0.2 * s)), color=col if r % 2 == 0 else trim,
+                    seg=22, seg2=5, scale=(1.0, 0.75, 1.0)), "LowerTorso")
+
+
+@builder
+def Traitor_Knight():
+    s = 6.6 / 6
+    F = humanoid(H=6.6, shoulders=1.12, girth=1.1, skin="gunmetal", shirt="cloth_black", pants="cloth_black", shoes="gunmetal",
+                 hand_col="gunmetal", head=_great_helm, arm_l=(25, 25, 40), arm_r=(15, 45, 25), leg_l=(8, 12, 14), leg_r=(6, -8, 6),
+                 fists=(True, True), seed=22)
+    _plate_armor(F, s, "gunmetal", "rust_dark")
+    j = F.j
+    sc = cloth(1.3 * s, 2.8 * s, nx=6, ny=10, color="cloth_black", thickness=0.04 * s,
+               shape=lambda u, v: (0, -0.25 * s * math.sin(u * math.pi) - 0.2 * s * v, -0.25 * s * (u % 0.34 < 0.1) * v))
+    move(sc, loc=tuple(V(0, j["waist"].y - 0.55 * s, j["chest"].z - 0.2 * s)))
+    F.add(sc, "UpperTorso")
+    cloak(F, s, "cloth_black", length=4.6 * s, width=2.2, flare=0.6, wrap=0.5, seed=8)
+    g = grip_point(F, "R")
+    sw = _straight_sword(4.2, col="obsidian", grip_col="leather_dark", guard_col="rust_dark", width=0.2)
+    for k in range(5):
+        sw.append(box((0.03, 0.05, 0.25), loc=(0, -0.04, 0.6 + k * 0.7), rot=(0, 25 if k % 2 else -25, 0), color=SB))
+    for o in sw:
+        move(o, rot=(-110, 0, 0), loc=tuple(g))
+    F.add(sw, "RightHand")
+    export_fig(F, "Traitor_Knight", fcat("King Arthur"),
+               "Rigged final-trial boss (R15 bones). Rusted plate over black; wields the dark twin of your sword. Visor "
+               "slit and blade runes are _Glow (Neon). Sword bound to RightHand.")
+
+
+@builder
+def Golden_Web_Story_Box():
+    p = []
+    p.append(tube([(-6.0, 0.6, -0.5), (-4.6, 0.4, 3.0), (-4.0, 0.3, 6.5), (-4.5, 0.5, 10.0)], [0.6, 0.5, 0.4, 0.25], color="bark", segs=10, smooth=3))
+    p.append(tube([(-4.3, 0.4, 4.5), (-1.0, 0.5, 9.0), (3.0, 0.4, 10.0), (5.5, 0.6, 9.4)], [0.35, 0.3, 0.25, 0.15], color="bark", segs=10, smooth=3))
+    p.append(tube([(6.0, 0.6, -0.5), (5.0, 0.4, 3.5), (5.0, 0.4, 7.0), (5.6, 0.6, 9.4)], [0.6, 0.45, 0.35, 0.2], color="bark", segs=10, smooth=3))
+    c = V(0.3, 0.4, 4.6)
+    anchors = [V(-4.7, 0.4, 2.0), V(-4.3, 0.4, 5.0), V(-3.6, 0.4, 7.8), V(-1.0, 0.45, 9.0), V(1.8, 0.4, 9.9), V(4.5, 0.4, 9.2),
+               V(5.0, 0.4, 6.5), V(5.0, 0.4, 3.6), V(5.4, 0.4, 0.8), V(0.5, 0.4, 0.2)]
+    for a in anchors:
+        p.append(rod(c, a, 0.025, color="gold", segs=4))
+    for ring in range(1, 8):
+        pts = []
+        for k in range(len(anchors) + 1):
+            a = anchors[k % len(anchors)]
+            pts.append(tuple(c.lerp(a, ring / 8.0) + V(0, 0, -0.08 * ring)))
+        p.append(tube(pts, 0.018, color="gold", segs=4))
+    p.append(tube([(-2.0, 0.4, 0.8), (-2.5, 0.4, -0.5)], 0.02, color="gold", segs=4))
+    # the empty wooden box, lid thrown back, bound in the web's centre
+    bx = []
+    bx.append(box((1.5, 1.0, 0.8), loc=(0, 0, 0.4), color="wood", bevel=0.04))
+    bx.append(box((1.3, 0.8, 0.1), loc=(0, 0, 0.75), color="soot"))
+    lid = box((1.52, 1.02, 0.18), loc=(0, 0.5, 0.0), color="wood", bevel=0.04)
+    move(lid, rot=(-110, 0, 0))
+    move(lid, loc=(0, 0.5, 0.82))
+    bx.append(lid)
+    for x in (-0.55, 0.55):
+        bx.append(box((0.12, 1.04, 0.84), loc=(x, 0, 0.42), color="brass"))
+    for k in range(4):
+        bx.append(sphere(0.07, loc=(-0.45 + k * 0.3, -0.52, 0.45), color="brass", segs=6, rings=4))
+    for o in bx:
+        move(o, loc=tuple(c + V(0, 0, -0.45)))
+    p += bx
+    for a in (V(-0.6, 0.4, 3.9), V(1.2, 0.4, 3.9)):
+        p.append(rod(a, c + V(0, 0, 0.6), 0.02, color="gold", segs=4))
+    K.export_asset(p, "Golden_Web_Story_Box", fcat("Anansi"), origin="bottom",
+                   roblox="Anchored in the Rootwild canopy (looks ordinary in the trigger stage). Bring the four prices "
+                          "to the box; it opens for the final trial.")
+
+
+@builder
+def Giant_Hornet_Nest():
+    p = []
+    prof = [(0.0, -0.2), (0.35, -0.1), (0.9, 0.3), (1.4, 1.0), (1.7, 1.9), (1.75, 2.8), (1.6, 3.6), (1.2, 4.3), (0.6, 4.75), (0.0, 4.85)]
+    nest = lathe(prof, color="msn_paper_old", segs=26)
+    subdivide(nest, 1)
+    for v in nest.data.vertices:                                    # papery shell layers (scalloped bands)
+        r = math.hypot(v.co.x, v.co.y)
+        if r > 1e-4:
+            k = 1.0 + 0.06 * abs(math.sin(v.co.z * 4.2)) + 0.03 * math.sin(math.atan2(v.co.y, v.co.x) * 7 + v.co.z * 3)
+            v.co.x *= k
+            v.co.y *= k
+    add_noise(nest, 0.05, 2.0, seed=4)
+    p.append(nest)
+    for z in (1.2, 2.2, 3.2):
+        p.append(torus(1.78 if z < 3 else 1.68, 0.05, loc=(0, 0, z), color="msn_paper_forgot", seg=26, seg2=4))
+    p.append(cyl(0.3, 0.1, loc=(0, 0, -0.22), color="soot", segs=14))
+    p.append(tube([(-3.5, 0, 5.4), (-1.0, 0.1, 5.0), (1.5, 0, 5.3), (3.5, 0.2, 5.8)], [0.32, 0.28, 0.24, 0.18], color="bark", segs=10, smooth=3))
+    for i in range(4):                                                 # hornets
+        a = i * 1.6
+        c = V(math.cos(a) * 2.6, math.sin(a) * 2.2, 0.8 + i * 0.9)
+        d = V(-math.sin(a), math.cos(a), 0)
+        p.append(skin_body([tuple(c - d * 0.25), tuple(c), tuple(c + d * 0.3)], [(0, 1), (1, 2)], [0.12, 0.08, 0.1], color="chitin", subdiv=1, name="hb"))
+        p.append(sphere(0.13, loc=tuple(c - d * 0.45), color="paint_yellow", segs=8, rings=6, scale=(1, 1, 1)))
+        for sg in (-1, 1):
+            w = slab([(0, 0), (0.4, 0.1), (0.55, 0.0), (0.4, -0.08)], 0.01, color="glass")
+            move(w, rot=(0, 0, math.degrees(math.atan2(d.y, d.x)) + 90 * sg), loc=tuple(c + V(0, 0, 0.08)))
+            p.append(w)
+    for o in p:
+        move(o, loc=(0, 0, 0.3))
+    K.export_asset(p, "Giant_Hornet_Nest", fcat("Anansi"), origin="bottom",
+                   roblox="Hangs beside the story box (anchor the branch). Hold a hollow gourd to it during rain.")
+
+
+@builder
+def Gum_Doll():
+    p = []
+    p.append(cyl(0.38, 1.5, loc=(0, 0, 1.0), color="wood", segs=12, r_top=0.3))
+    p.append(sphere(0.4, loc=(0, 0, 2.05), color="wood", segs=14, rings=10))
+    for x in (-1, 1):
+        p.append(rod((x * 0.3, 0, 1.55), (x * 0.65, -0.35, 1.05), 0.09, color="wood"))
+        p.append(rod((x * 0.18, 0, 0.3), (x * 0.22, 0, -0.0), 0.11, color="wood"))
+    p.append(cloth(1.1, 0.9, nx=6, ny=5, color="burlap", thickness=0.03, shape=lambda u, v: (0, -0.35 * math.sin(u * math.pi), 0),
+                   loc=(0, 0, 1.4)))
+    p.append(lathe([(0.0, 0.0), (0.3, 0.0), (0.45, 0.2), (0.42, 0.22), (0.0, 0.08)], color="wood_dark", segs=14, loc=(0, -0.55, 0.95)))
+    for k in range(3):
+        p.append(sphere(0.1, loc=(-0.12 + k * 0.12, -0.55, 1.12), color="mushroom", segs=8, rings=6, scale=(1, 0.8, 1.3)))
+    rnd = random.Random(2)
+    for k in range(16):                                                  # sticky gum coat and drips
+        a = rnd.uniform(0, 2 * math.pi)
+        z = rnd.uniform(0.4, 2.3)
+        r = 0.4 if z > 1.7 else 0.36
+        p.append(sphere(rnd.uniform(0.1, 0.2), loc=(math.cos(a) * r, math.sin(a) * r, z), color="msn_gum", segs=8, rings=6, scale=(1, 1, 1.4)))
+        if k % 3 == 0:
+            p.append(cone(0.05, 0.3, loc=(math.cos(a) * r, math.sin(a) * r, z - 0.2), rot=(180, 0, 0), color="msn_gum", segs=5))
+    p.append(sphere(0.42, loc=(0, 0.02, 2.12), color="msn_gum", segs=14, rings=8, scale=(1.0, 1.0, 0.6)))
+    for x in (-0.13, 0.13):
+        p.append(sphere(0.05, loc=(x, -0.38, 2.08), color="soot", segs=6, rings=4))
+    K.export_asset(p, "Gum_Doll", fcat("Anansi"), origin="bottom", tex=512,
+                   roblox="Placeable mission prop: the fairy sticks to it. (Same silhouette as the Gum Doll power decoy.)")
+
+
+@builder
+def Anansi_Echo():
+    s = 6.2 / 6
+    F = humanoid(H=6.2, shoulders=0.95, girth=0.85, skin="skin_dark", shirt="msn_quilt", pants="cloth_black", shoes="leather_dark",
+                 eyes=None, hair="cap", hair_col="fur_dark", robe="msn_quilt", robe_flare=1.05, robe_folds=7,
+                 arm_l=(35, 25, 40), arm_r=(30, 40, 60), hunch=8, seed=23, limb=0.85, arm_len=1.15)
+    j = F.j
+    c = j["head_c"]
+    for k, (x, z) in enumerate(((-0.12, 0.05), (0.12, 0.05), (-0.2, 0.14), (0.2, 0.14), (-0.07, 0.2), (0.07, 0.2))):
+        F.add(sphere(0.04 * s if k < 2 else 0.03 * s, loc=tuple(c + V(x * s, -0.27 * s, z * s - 0.02 * s)), color=SB, segs=8, rings=6), "Head")
+    hat = lathe([(0.0, 0.0), (0.62, 0.0), (0.63, 0.04), (0.33, 0.07), (0.32, 0.38), (0.0, 0.4)], color="msn_straw", segs=20)
+    move(hat, rot=(-5, 8, 0), loc=tuple(c + V(0, 0.02 * s, 0.28 * s)))
+    F.add(hat, "Head")
+    rnd = random.Random(23)
+    for k in range(10):                                                  # patches on the story-coat
+        a = rnd.uniform(-math.pi * 0.8, math.pi * 0.8)
+        z = rnd.uniform(0.6, 3.2) * s
+        r = (0.95 - z / (5.0 * s)) * s
+        F.add(box((0.35 * s, 0.03 * s, 0.32 * s), loc=(math.sin(a) * r, -math.cos(a) * r * 0.82, z), rot=(0, 0, math.degrees(a)),
+                  color=rnd.choice(["msn_paper_old", "cloth_red", "cloth_blue", "burlap", "cloth_green"])))
+    # second pair of arms (spider), lower on the ribs
+    for nm, side, full in (("L", 1, "Left"), ("R", -1, "Right")):
+        sh = j["chest"] + V(side * 0.55 * s, 0.05 * s, -0.25 * s)
+        el = sh + V(side * 0.75 * s, -0.25 * s, -0.4 * s)
+        wr = el + V(side * 0.1 * s, -0.75 * s, -0.25 * s)
+        he = wr + V(0, -0.35 * s, -0.05 * s)
+        F.add(skin_body([tuple(sh), tuple(el), tuple(wr)], [(0, 1), (1, 2)], [0.17 * s, 0.13 * s, 0.1 * s], color="msn_quilt", subdiv=2, name="arm2"))
+        F.add(sphere(0.11 * s, loc=tuple(he), color="skin_dark", segs=8, rings=6, scale=(0.9, 1.3, 0.6)), full + "Hand2")
+        for k in range(3):
+            F.add(tube([tuple(he), tuple(he + V((k - 1) * 0.08 * s, -0.25 * s, -0.05 * s))], [0.03 * s, 0.015 * s], color="skin_dark", segs=5),
+                  full + "Hand2")
+        F.bone(full + "UpperArm2", sh, el, "UpperTorso")
+        F.bone(full + "LowerArm2", el, wr, full + "UpperArm2")
+        F.bone(full + "Hand2", wr, he, full + "LowerArm2")
+        F.add(tube([tuple(F.j["he" + nm]), tuple(F.j["he" + nm] + V(side * 0.6, -0.5, -1.2)), tuple(F.j["he" + nm] + V(side * 0.9, -0.6, -2.6))],
+                   0.012, color="gold", segs=4, smooth=2), full + "Hand")
+    ab = sphere(0.95 * s, loc=tuple(j["waist"] + V(0, 1.1 * s, 0.1 * s)), color="chitin", segs=18, rings=12, scale=(0.85, 1.25, 0.95))
+    F.add(ab, "LowerTorso")
+    for k in range(4):
+        F.add(torus(0.7 * s - k * 0.12 * s, 0.035 * s, loc=tuple(j["waist"] + V(0, 1.1 * s + (k - 1.5) * 0.45 * s, 0.1 * s)), rot=(90, 0, 0),
+                    color="msn_gold_old", seg=18, seg2=4, scale=(1.0, 1.25, 1.0)), "LowerTorso")
+    g = grip_point(F, "R")
+    stick = lathe([(0.0, -2.6), (0.05, -2.55), (0.06, 0.5), (0.12, 0.6), (0.16, 0.8), (0.0, 0.85)], color="wood_dark", segs=10)
+    move(stick, rot=(-8, 0, 0), loc=tuple(g))
+    F.add(stick, "RightHand")
+    export_fig(F, "Anansi_Echo", fcat("Anansi"),
+               "Rigged final-trial echo (R15 + LeftUpperArm2/RightUpperArm2... spider arms, spinneret abdomen on "
+               "LowerTorso). Six eyes are _Glow (Neon). Clone for the gauntlet of trickster echoes.")
+
+
+@builder
+def Forgotten_Kings_Throne():
+    p = []
+    p.append(box((5.2, 4.4, 0.6), loc=(0, 0.3, 0.3), color="stone", bevel=0.08))
+    p.append(box((4.6, 3.8, 0.5), loc=(0, 0.4, 0.85), color="stone_dark", bevel=0.06))
+    p.append(box((3.0, 2.4, 0.9), loc=(0, 0.4, 1.55), color="msn_gold_old", bevel=0.1))
+    p.append(box((2.7, 2.2, 0.35), loc=(0, 0.35, 2.15), color="cloth_red", bevel=0.15, segments=3))
+    back = slab([(-1.5, 0), (1.5, 0), (1.5, 3.6), (1.0, 4.6), (0.0, 5.6), (-1.0, 4.6), (-1.5, 3.6)], 0.45, color="msn_gold_old", rot=(90, 0, 0),
+                loc=(0, 1.55, 2.0))
+    p.append(back)
+    p.append(slab([(-1.1, 0), (1.1, 0), (1.1, 3.0), (0.0, 4.4), (-1.1, 3.0)], 0.2, color="cloth_red", rot=(90, 0, 0), loc=(0, 1.3, 2.3)))
+    for x in (-1.6, 1.6):
+        p.append(box((0.35, 2.4, 0.3), loc=(x, 0.3, 2.85), color="msn_gold_old", bevel=0.06))
+        p.append(box((0.3, 0.3, 0.8), loc=(x, -0.7, 2.45), color="msn_gold_old", bevel=0.05))
+        p.append(sphere(0.3, loc=(x, -0.85, 3.05), color="msn_gold_old", segs=12, rings=8))
+        p.append(cone(0.22, 0.9, loc=(x, 1.6, 7.0 if False else 5.9), color="msn_gold_old", segs=10))
+        p.append(lathe([(0.0, 0.0), (0.3, 0.0), (0.25, 0.3), (0.12, 0.45), (0.0, 0.5)], color="msn_gold_old", segs=10, loc=(x, 1.6, 5.4)))
+    p.append(sphere(0.32, loc=(0, 1.3, 7.65), color="ruby", segs=12, rings=8))
+    p.append(sphere(0.22, loc=(0, 1.32, 5.0), color="onyx", segs=10, rings=6))
+    # glass sand drifting over half the dais, shards poking out
+    p.append(rock(2.4, loc=(2.2, -0.8, 0.3), color="sand", seed=7, subdiv=3, jitter=0.15, scale=(1.3, 1.1, 0.45)))
+    rnd = random.Random(4)
+    for k in range(7):
+        c = cone(rnd.uniform(0.1, 0.2), rnd.uniform(0.5, 1.2), color="glass_sand", segs=5)
+        move(c, rot=(rnd.uniform(-30, 30), rnd.uniform(-30, 30), 0), loc=(rnd.uniform(0.5, 4.0), rnd.uniform(-2.5, 0.5), 0.6))
+        p.append(c)
+    K.export_asset(p, "Forgotten_Kings_Throne", fcat("Scheherazade"), origin="bottom",
+                   roblox="Anchored throne in the half-buried palace. Seat cushion top is at z=2.3; seat the "
+                          "Sleeping_Forgotten_King rig on it.")
+
+
+@builder
+def Sleeping_Forgotten_King():
+    s = 6.6 / 6
+    F = humanoid(H=6.6, shoulders=1.05, girth=1.05, belly=0.3, hunch=14, skin="msn_paper_forgot", shirt="cloth_purple", pants="cloth_purple",
+                 shoes="leather_dark", eyes="ink", beard=1.6, hair_col="fur_white", leg_l=(10, 85, 85), leg_r=(8, 85, 80),
+                 arm_l=(18, 15, 70), arm_r=(20, 10, 75), fists=(False, False), seed=24)
+    j = F.j
+    c = j["head_c"]
+    for k in range(8):
+        a = math.radians(k * 45)
+        F.add(cone(0.07 * s, 0.32 * s, loc=tuple(c + V(math.cos(a) * 0.3 * s, math.sin(a) * 0.32 * s, 0.38 * s)), color="msn_gold_old", segs=5), "Head")
+    F.add(torus(0.33 * s, 0.05 * s, loc=tuple(c + V(0, 0.02 * s, 0.24 * s)), color="msn_gold_old", seg=22, seg2=5), "Head")
+    for x in (-0.12, 0.12):
+        F.add(box((0.12 * s, 0.03 * s, 0.015 * s), loc=tuple(c + V(x * s, -0.29 * s, 0.03 * s)), color="soot"), "Head")
+    lap = cloth(2.0 * s, 2.6 * s, nx=8, ny=10, color="cloth_purple", thickness=0.05 * s,
+                shape=lambda u, v: (0, -0.1 * s * math.sin(u * math.pi), 0))
+    for v in lap.data.vertices:                                       # drape over the thighs, then down to the shins
+        t = -v.co.z / (2.6 * s)
+        if t < 0.45:
+            v.co.y, v.co.z = -t * 2.6 * s, 0.0
+        else:
+            v.co.y, v.co.z = -0.45 * 2.6 * s, -(t - 0.45) * 2.6 * s
+    move(lap, loc=tuple(V(0, j["hipL"].y + 0.1 * s, j["hipL"].z + 0.32 * s)))
+    F.add(lap, "LowerTorso")
+    cloak(F, s, "msn_quilt", length=3.4 * s, width=2.3, flare=0.2, wrap=0.7, seed=4)
+    F.add(cloth_strips([tuple(j["shL"] + V(0, -0.2 * s, 0)), tuple(j["shR"] + V(0, -0.2 * s, 0)), tuple(j["elL"]), tuple(j["elR"])],
+                       length=0.8 * s, width=0.08 * s, color="msn_paper_old", seed=5), "UpperTorso")
+    belt(F, s, col="msn_gold_old", buckle="ruby")
+    export_fig(F, "Sleeping_Forgotten_King", fcat("Scheherazade"),
+               "Rigged seated NPC (R15 bones). Seat at pelvis height %.1f; place on Forgotten_Kings_Throne. Wakes each "
+               "night to demand a story (eyes closed in this pose)." % j["pelvis"].z)
+
+
+@builder
+def Story_Door():
+    p = []
+    arch = [(-3.0, 0.0), (-3.0, 6.0)] + [(-3.0 + 3.0 * (1 - math.cos(a)), 6.0 + 3.6 * math.sin(a)) for a in [i * math.pi / 2 / 8 for i in range(1, 9)]]
+    outer = arch + [(-x, z) for (x, z) in reversed(arch)]
+    # frame = band between outer and inner arch, made of carved stone blocks along the curve
+    for i in range(len(outer) - 1):
+        a, b = Vector((outer[i][0] * 1.17, 0, outer[i][1] * 1.04)), Vector((outer[i + 1][0] * 1.17, 0, outer[i + 1][1] * 1.04))
+        seg = box(((b - a).length + 0.05, 1.1, 0.95), color="sand" if i % 2 else "msn_egg_stone", bevel=0.05)
+        orient(seg, b - a, (a + b) / 2, axis='X')
+        p.append(seg)
+    for side in (-1, 1):                                                # two carved leaves, the right one ajar
+        half = [(0.0, 0.0), (side * 2.95, 0.0), (side * 2.95, 6.0)] + [(side * (2.95 - 2.95 * math.sin(a)), 6.0 + 3.5 * (1 - math.cos(a)))
+                                                                       for a in [i * math.pi / 2 / 8 for i in range(1, 9)]]
+        lf = slab(half if side < 0 else list(reversed(half)), 0.3, color="wood_dark", rot=(90, 0, 0))
+        studs = []
+        for r in range(6):
+            for cc in range(3):
+                studs.append(sphere(0.09, loc=(side * (0.5 + cc * 0.9), -0.2, 0.7 + r * 1.0), color="brass", segs=6, rings=4))
+        grp = [lf] + studs + [torus(0.25, 0.05, loc=(side * 0.35, -0.25, 3.3), rot=(90, 0, 0), color="brass", seg=12, seg2=4)]
+        for o in grp:
+            if side > 0:
+                move(o, rot=(0, 0, -28))
+            move(o, loc=(-side * 0.0 + side * 0.0, 0, 0))
+        p += grp
+    p.append(box((5.8, 0.25, 0.1), loc=(0, 0.25, 0.06), color=SB))                 # light spilling under the door
+    p.append(rock(1.6, loc=(-2.8, -1.1, 0.0), color="sand", seed=3, subdiv=2, scale=(1.4, 0.9, 0.35)))
+    p.append(rock(1.0, loc=(3.0, -0.9, 0.0), color="sand", seed=5, subdiv=2, scale=(1.2, 0.9, 0.3)))
+    p.append(box((7.8, 1.6, 0.3), loc=(0, 0, 0.15), color="msn_egg_stone", bevel=0.05))
+    K.export_asset(p, "Story_Door", fcat("Scheherazade"), origin="bottom",
+                   roblox="Anchored (x3, one per tale: the island-whale, the forty thieves' cave, the city of brass). "
+                          "Light under the door is _Glow (Neon).")
+
+
+@builder
+def Kings_Executioner():
+    s = 8.2 / 6
+    F = humanoid(H=8.2, shoulders=1.4, girth=1.35, hips=1.15, hunch=8, skin="msn_paper_forgot", shirt="msn_paper_forgot", pants="cloth_black",
+                 shoes="leather_dark", head=lambda F, nt, s: faceless_head(F, nt, s), arm_l=(20, 15, 25), arm_r=(15, 50, 70),
+                 fists=(True, True), seed=25, limb=1.35, muscle=1.0)
+    j = F.j
+    hood(F, s, "cloth_black", depth=1.05, peak=0.4)
+    c = j["head_c"]
+    for x in (-0.12, 0.12):
+        F.add(sphere(0.05 * s, loc=tuple(c + V(x * s, -0.36 * s, 0.05 * s)), color=SB, segs=8, rings=6), "Head")
+    F.add(cloth(1.4 * s, 1.0 * s, nx=6, ny=4, color="cloth_black", thickness=0.04 * s, shape=lambda u, v: (0, -0.3 * s * math.sin(u * math.pi), 0),
+                loc=tuple(c + V(0, -0.1 * s, -0.25 * s))), "Head")
+    F.add(torus(1.0, 0.18 * s, loc=(0, j["waist"].y, j["waist"].z - 0.1 * s), color="msn_red_hood", seg=24, seg2=6, scale=(0.78 * s, 0.6 * s, 1)),
+          "LowerTorso")
+    F.add(cloth_strips([tuple(V(0.4 * s, j["waist"].y - 0.5 * s, j["waist"].z - 0.15 * s))], length=1.6 * s, width=0.2 * s, color="msn_red_hood",
+                       seed=1, dir=(0.1, -0.2, -1)), "LowerTorso")
+    for nm in ("L", "R"):
+        F.add(torus(0.24 * s, 0.06 * s, loc=tuple(j["el" + nm].lerp(j["wr" + nm], 0.75)), color="brass", seg=14, seg2=5),
+              ("Left" if nm == "L" else "Right") + "LowerArm")
+    g = grip_point(F, "R")
+    sc = blade([(0.0, -0.2), (2.2, -0.35), (3.6, -0.55), (4.6, -0.3), (4.9, 0.25), (3.6, 0.12), (0.0, 0.16)], thickness=0.1, spine=0.14, flat=0.4,
+               color="steel")
+    bend(subdivide(sc, 3), "X", "Y", 18)
+    move(sc, scale=(s, s, s), rot=(90, -90, 0), loc=(0, 0, 0.35 * s))
+    hilt = [sc, box((0.15 * s, 0.9 * s, 0.14 * s), loc=(0, 0, 0.3 * s), color="brass", bevel=0.03), cyl(0.08 * s, 0.9 * s, color="leather_dark", segs=8),
+            sphere(0.13 * s, loc=(0, 0, -0.5 * s), color="brass", segs=10, rings=6)]
+    for o in hilt:
+        move(o, rot=(-55, 0, 0), loc=tuple(g))
+    F.add(hilt, "RightHand")
+    export_fig(F, "Kings_Executioner", fcat("Scheherazade"),
+               "Rigged final-trial boss (R15 bones), 8 studs. Hooded Forgotten with a great scimitar; the story pauses "
+               "before each killing blow. Eyes are _Glow (Neon).")
+
+
+def _statue(name, arm_l, arm_r, leg_l, leg_r, hunch, extra, seed):
+    s = 1.0
+    F = humanoid(H=6.0, skin="stone", shirt="stone", pants="stone", shoes="stone", eyes="stone", hair="cap", hair_col="stone",
+                 arm_l=arm_l, arm_r=arm_r, leg_l=leg_l, leg_r=leg_r, hunch=hunch, seed=seed, lumpy=0.01)
+    j = F.j
+    F.add(torus(0.42, 0.14, loc=tuple(j["neck"] + V(0, 0.22, -0.05)), rot=(-25, 0, 0), color="stone", seg=16, seg2=6, scale=(1, 0.8, 1)))
+    F.add(box((0.95, 0.42, 1.15), loc=tuple(j["chest"] + V(0, 0.55, -0.05)), color="stone", bevel=0.12))
+    F.add(cloth(0.9, 0.7, nx=4, ny=3, color="stone", thickness=0.05, shape=lambda u, v: (0, -0.15 * math.sin(u * math.pi), 0),
+                loc=tuple(j["waist"] + V(0, -0.45, 0.1))))
+    extra(F)
+    parts = list(F.parts)
+    for o in parts:
+        move(o, loc=(0, 0, 1.4))
+    parts.append(box((3.0, 3.0, 1.2), loc=(0, 0, 0.6), color="stone_dark", bevel=0.06))
+    parts.append(box((3.3, 3.3, 0.2), loc=(0, 0, 1.25), color="stone_dark", bevel=0.04))
+    parts.append(box((1.0, 0.05, 0.4), loc=(0, -1.52, 0.65), color="brass"))
+    rnd = random.Random(seed)
+    for k in range(6):
+        parts.append(rock(0.12, loc=(rnd.uniform(-1.2, 1.2), rnd.uniform(-1.2, 1.2), 1.38), color="dust", seed=k, subdiv=1, scale=(1, 1, 0.3)))
+    K.export_asset(parts, name, fcat("Medusa"), origin="bottom",
+                   roblox="Anchored museum statue on a plinth (blank plaque). A real person in there: the gallery "
+                          "'wakes' in the mission. Several poses for the long gallery.")
+
+
+@builder
+def Petrified_Statue_Shielding():
+    _statue("Petrified_Statue_Shielding", (25, 95, 110), (30, 40, 70), (6, 20, 15), (4, -15, 5), 12, lambda F: None, 31)
+
+
+@builder
+def Petrified_Statue_Kneeling():
+    def extra(F):
+        pass
+    _statue("Petrified_Statue_Kneeling", (40, 60, 120), (40, 60, 120), (8, 80, 150), (8, 10, 95), 25, extra, 32)
+
+
+@builder
+def Medusa_Echo():
+    s = 6.6 / 6
+    F = humanoid(H=6.6, shoulders=0.9, hips=0.95, girth=0.9, skin="msn_echo", shirt="msn_echo_cloth", pants="msn_echo_cloth",
+                 shoes="leather_dark", robe="msn_echo_cloth", robe_flare=1.25, robe_folds=14, eyes=SB, nose=1.0,
+                 arm_l=(30, 55, 30), arm_r=(20, 15, 35), fists=(False, False), seed=26, neck=1.1)
+    j = F.j
+    c = j["head_c"]
+    F.add(sphere(0.335 * s, loc=tuple(c + V(0, 0.05 * s, 0.08 * s)), color="msn_snake", segs=14, rings=10, scale=(1.0, 1.05, 0.85)), "Head")
+    rnd = random.Random(26)
+    for k in range(16):                                                 # serpent hair
+        a = (k / 16) * 2 * math.pi + rnd.uniform(-0.15, 0.15)
+        up = 0.25 + 0.6 * (k % 3) / 2
+        st = c + V(math.cos(a) * 0.25 * s, math.sin(a) * 0.25 * s + 0.08 * s, 0.25 * s)
+        d = V(math.cos(a), math.sin(a) + 0.35, up).normalized()
+        L = rnd.uniform(0.8, 1.3) * s
+        mid = st + d * L * 0.5 + V(math.sin(a * 3) * 0.15 * s, 0, -0.15 * s)
+        en = st + d * L + V(0, -0.15 * s, 0.25 * s)
+        F.add(tube([tuple(st), tuple(mid), tuple(en)], [0.07 * s, 0.06 * s, 0.045 * s], color="msn_snake", segs=7, smooth=3), "Head")
+        hd = sphere(0.075 * s, loc=tuple(en + d * 0.05 * s), color="msn_snake", segs=8, rings=6, scale=(1.0, 1.5, 0.7))
+        F.add(hd, "Head")
+        if k % 2 == 0:
+            F.add(sphere(0.018 * s, loc=tuple(en + d * 0.08 * s + V(0, 0, 0.04 * s)), color=SB, segs=5, rings=3), "Head")
+    # draped himation over one shoulder, bronze arm-rings and belt
+    him = cloth(1.4 * s, 3.4 * s, nx=6, ny=12, color="msn_echo_dark", thickness=0.04 * s,
+                shape=lambda u, v: (0.4 * s * v, -0.35 * s * math.sin(u * math.pi) + 0.2 * s * v, 0))
+    move(him, rot=(0, 0, 20), loc=tuple(j["shR"] + V(0.2 * s, -0.1 * s, 0.25 * s)))
+    F.add(him, "UpperTorso")
+    for nm in ("L", "R"):
+        F.add(torus(0.18 * s, 0.04 * s, loc=tuple(j["sh" + nm].lerp(j["el" + nm], 0.5)), color="bronze", seg=14, seg2=4),
+              ("Left" if nm == "L" else "Right") + "UpperArm")
+    belt(F, s, col="bronze", buckle=None, rx=0.55 * s, ry=0.42 * s)
+    for nm in ("L", "R"):                                                # clawed nails
+        for k in range(4):
+            F.add(cone(0.02 * s, 0.12 * s, loc=tuple(j["he" + nm] + V((k - 1.5) * 0.05 * s, -0.04 * s, -0.08 * s)), rot=(180, 0, 0), color="horn", segs=4),
+                  ("Left" if nm == "L" else "Right") + "Hand")
+    export_fig(F, "Medusa_Echo", fcat("Medusa"),
+               "Rigged final-trial boss (R15 bones). Serpent hair bound to Head (animate procedurally). Eyes are "
+               "_Glow (Neon): looking straight at her petrifies; the fight is through the shield's reflection.")
+
+
+@builder
+def Magic_Beans():
+    p = []
+    sc = cloth(1.0, 1.0, nx=6, ny=6, color="paper", thickness=0.01, shape=lambda u, v: (0, 0.18 * ((u - 0.5) ** 2 + (v - 0.5) ** 2) * 4, 0))
+    move(sc, rot=(-90, 0, 0), loc=(0, 0.5, 0.2))
+    p.append(sc)
+    rnd = random.Random(4)
+    for k in range(5):
+        a = k * 1.26
+        b = sphere(0.1, segs=12, rings=8, color="msn_rose" if k % 2 else "wood_dark", scale=(1.7, 1.0, 0.8))
+        subdivide(b, 1)
+        bend(b, "X", "Y", 40)
+        move(b, rot=(0, 0, math.degrees(a)), loc=(math.cos(a) * 0.18, math.sin(a) * 0.18, 0.28 + 0.04 * (k % 2)))
+        p.append(b)
+        p.append(sphere(0.022, loc=(math.cos(a) * 0.18 + 0.03, math.sin(a) * 0.18, 0.36 + 0.04 * (k % 2)), color=SB, segs=6, rings=4))
+    K.export_asset(p, "Magic_Beans", fcat("Jack and the Beanstalk"), origin="bottom", tex=256,
+                   roblox="Mission pickup from the Collector (trade). Plant in the Rootwild clearing at night. Specks are _Glow.")
+
+
+@builder
+def Beanstalk_Segment():
+    p = []
+    Hs = 40.0
+    rnd = random.Random(9)
+    for k, (R, r, ph) in enumerate(((1.6, 1.5, 0.0), (1.6, 1.3, 2.1), (1.5, 1.15, 4.2))):
+        pts = []
+        for i in range(25):
+            t = i / 24
+            a = ph + t * 2 * math.pi * 1.25
+            pts.append((math.cos(a) * R, math.sin(a) * R, t * Hs))
+        p.append(tube(pts, r, color="msn_vine" if k != 1 else "leaf_dark", segs=12))
+    p.append(cyl(1.5, Hs, loc=(0, 0, Hs / 2), color="msn_vine", segs=12))
+    for k in range(11):                                                  # climbable leaves, spiralling
+        t = (k + 0.5) / 11
+        a = k * 2.2
+        base = V(math.cos(a) * 2.5, math.sin(a) * 2.5, t * Hs)
+        d = V(math.cos(a), math.sin(a), 0)
+        L = rnd.uniform(4.5, 6.0)
+        lf = cloth(L * 0.55, L, nx=6, ny=8, color="msn_vine" if k % 2 else "leaf", thickness=0.12,
+                   shape=lambda u, v, L=L: (0, -0.5 * L * 0.1 * math.sin(u * math.pi) + 0.35 * v * v * L * 0.2, 0))
+        for v in lf.data.vertices:                                        # leaf outline: taper the tip
+            vv = -v.co.z / L
+            v.co.x *= math.sin(min(vv * 1.1 + 0.15, 1.0) * math.pi) * 1.1
+        move(lf, rot=(-90 + 10, 0, 0))
+        move(lf, rot=(0, 0, math.degrees(a) - 90), loc=tuple(base))
+        p.append(lf)
+        p.append(rod(base - d * 1.2, base + d * L * 0.6, 0.1, color="msn_vine"))
+        tp = [base + d * 0.5 + V(0, 0, -1.0)]                            # curling tendril
+        for i in range(10):
+            ang = i * 0.9
+            tp.append(base + d * (1.0 + 0.1 * i) + V(math.cos(ang) * 0.5, math.sin(ang) * 0.5, -1.5 - i * 0.15))
+        p.append(tube([tuple(q) for q in tp], 0.06, color="msn_vine", segs=5, smooth=2))
+    for k in range(6):
+        t = rnd.random()
+        a = rnd.uniform(0, 6.28)
+        p.append(sphere(0.12, loc=(math.cos(a) * 2.6, math.sin(a) * 2.6, t * Hs), color=SB, segs=6, rings=4))
+    K.export_asset(p, "Beanstalk_Segment", fcat("Jack and the Beanstalk"), origin="bottom",
+                   roblox="Modular climbable segment, 40 studs tall: stack copies (rotate each 90 deg) from the Rootwild "
+                          "clearing up to the Skyfall Isles. Leaves are platforms. Dew drops are _Glow.",
+                   notes="Snaps at z=0 / z=40, stalk centred on X/Y origin.")
+
+
+@builder
+def Bag_of_Gold():
+    p = []
+    bag = lathe([(0.0, 0.0), (0.7, 0.05), (0.95, 0.4), (0.98, 0.9), (0.75, 1.35), (0.35, 1.55), (0.28, 1.65), (0.4, 1.9), (0.3, 2.0), (0.0, 1.95)],
+                 color="canvas", segs=22)
+    ripple(bag, n=6, amp=0.08, z0=1.0, z1=2.0)
+    move(bag, rot=(0, 18, 0), scale=(1.0, 0.9, 1.0))
+    p.append(bag)
+    p.append(torus(0.3, 0.05, loc=(0.48, 0, 1.6), rot=(0, 18, 0), color="burlap", seg=14, seg2=4))
+    p.append(tube([(0.55, -0.3, 1.6), (0.7, -0.5, 1.2), (0.65, -0.45, 0.9)], 0.03, color="burlap", segs=4))
+    rnd = random.Random(2)
+    for k in range(26):
+        a = rnd.uniform(-1.2, 1.2)
+        r = rnd.uniform(0.9, 2.0)
+        p.append(cyl(rnd.uniform(0.09, 0.13), 0.035, loc=(math.cos(a) * r, math.sin(a) * r * 0.8 - 0.2, 0.02 + rnd.uniform(0, 0.08)),
+                     rot=(rnd.uniform(-15, 15), rnd.uniform(-15, 15), 0), color=rnd.choice(["gold", "gold", "msn_gold_old"]), segs=10))
+    for k in range(8):
+        p.append(cyl(0.11, 0.035, loc=(0.9 + rnd.uniform(-0.15, 0.15), rnd.uniform(-0.2, 0.2), 1.0 - k * 0.1), rot=(rnd.uniform(0, 60), 0, 0),
+                     color="gold", segs=10))
+    K.export_asset(p, "Bag_of_Gold", fcat("Jack and the Beanstalk"), origin="bottom", tex=512,
+                   roblox="Stealable treasure (carryable). Drop coin particles while carried.")
+
+
+@builder
+def Golden_Goose():
+    F = bird(size=2.4, body_col="msn_feather_gold", wing_col="msn_feather_gold", head_col="msn_feather_gold", beak_col="msn_pumpkin",
+             leg_col="msn_pumpkin", eyes=SB, neck=1.4, upright=0.6, tail_len=0.45, tail_fan=0.6, feather_n=8)
+    j = F.j
+    F.add(lathe([(0.0, 0.0), (0.22, 0.05), (0.3, 0.3), (0.25, 0.55), (0.0, 0.66)], color="gold", segs=14, loc=(0.9, 0.4, 0.0)))
+    export_fig(F, "Golden_Goose", fcat("Jack and the Beanstalk"),
+               "Rigged (bird bones: Body, Neck, Head, WingL/R, LegL/R, Tail). Stealable treasure; lays the golden egg "
+               "beside it. Eyes are _Glow (Neon).")
+
+
+@builder
+def The_Giant():
+    s = 30.0 / 6
+    F = humanoid(H=30.0, shoulders=1.18, girth=1.2, belly=0.7, hunch=14, skin="skin_tan", shirt="canvas", pants="cloth_brown",
+                 shoes="leather_dark", eyes="ink", nose=1.8, beard=1.3, hair="wild", hair_col="fur_grey", arm_l=(18, 25, 35),
+                 arm_r=(14, 30, 50), fists=(False, True), seed=27, limb=1.2, muscle=0.6, lumpy=0.05)
+    j = F.j
+    # a sailcloth tunic, belt of anchor chain, patched trousers
+    F.add(cloth(4.0 * s * 0.6, 2.4 * s * 0.6, nx=10, ny=8, color="canvas", thickness=0.3,
+                shape=lambda u, v: (0, -0.5 * s * math.sin(u * math.pi), 0), loc=tuple(V(0, j["waist"].y - 0.45 * s, j["waist"].z + 0.2 * s))),
+          "LowerTorso")
+    F.add(chain([tuple(V(-0.75 * s, j["waist"].y - 0.1 * s, j["waist"].z - 0.15 * s)), tuple(V(0, j["waist"].y - 0.7 * s, j["waist"].z - 0.35 * s)),
+                 tuple(V(0.75 * s, j["waist"].y - 0.1 * s, j["waist"].z - 0.15 * s))], link=0.32 * s, wire=0.05 * s, color="rust"), "LowerTorso")
+    for (bn, a, b, col) in (("LeftUpperLeg", j["hipL"], j["kneeL"], "tarp_blue"), ("RightLowerLeg", j["kneeR"], j["ankleR"], "burlap")):
+        pt = box((0.6 * s, 0.1 * s, 0.7 * s), color=col)
+        orient(pt, b - a, a.lerp(b, 0.5) + V(0, -0.27 * s, 0))
+        F.add(pt, bn)
+    # club: a felled telegraph pole with its crossarm and insulators still on
+    g = grip_point(F, "R")
+    club = [cyl(0.35 * s, 7.0 * s, loc=(0, 0, 2.2 * s), r_top=0.3 * s, color="wood_dark", segs=12),
+            box((2.2 * s, 0.25 * s, 0.25 * s), loc=(0, 0, 5.0 * s), color="wood_dark")]
+    for x in (-0.8, -0.3, 0.3, 0.8):
+        club.append(lathe([(0.0, 0.0), (0.12 * s, 0.0), (0.15 * s, 0.1 * s), (0.08 * s, 0.25 * s), (0.0, 0.28 * s)], color="glass_green", segs=10,
+                          loc=(x * s, 0, 5.12 * s)))
+    for o in club:
+        move(o, rot=(-35, 0, 0), loc=tuple(g))
+    F.add(club, "RightHand")
+    export_fig(F, "The_Giant", fcat("Jack and the Beanstalk"),
+               "Rigged boss (R15 bones), 30 studs tall: the cloud-castle giant who hunts by smell, fought on the "
+               "ground after the beanstalk falls. Telegraph-pole club bound to RightHand.")
+
+
+@builder
+def Candy_House():
+    p = []
+    W, D, Hh = 12.0, 10.0, 7.0
+    rnd = random.Random(10)
+    for (x, y, sx, sy) in ((0, -D / 2, W, 0.5), (0, D / 2, W, 0.5), (-W / 2, 0, 0.5, D), (W / 2, 0, 0.5, D)):
+        if y < 0:
+            for xx, ww in ((-W / 4 - 0.85, W / 2 - 1.7), (W / 4 + 0.85, W / 2 - 1.7)):
+                p.append(box((ww, 0.5, Hh), loc=(xx, y, Hh / 2), color="msn_gingerbread", bevel=0.12))
+            p.append(box((3.4, 0.5, 1.6), loc=(0, y, Hh - 0.8), color="msn_gingerbread", bevel=0.12))
+        else:
+            p.append(box((sx, sy, Hh), loc=(x, y, Hh / 2), color="msn_gingerbread", bevel=0.12))
+    for (a, b) in (((-W / 2, -D / 2), (W / 2, -D / 2)), ((W / 2, -D / 2), (W / 2, D / 2)), ((-W / 2, -D / 2), (-W / 2, D / 2))):
+        for z in (0.3, Hh - 0.1):                                       # piped icing along the edges
+            pts = []
+            for i in range(25):
+                t = i / 24
+                pts.append((a[0] + (b[0] - a[0]) * t + (0 if a[0] != b[0] else -0.3 * (1 if a[0] < 0 else -1)),
+                            a[1] + (b[1] - a[1]) * t - (0.3 if a[1] == b[1] else 0), z + 0.12 * math.sin(i * 1.6)))
+            p.append(tube(pts, 0.13, color="msn_icing", segs=6))
+    for x in (-W / 2, W / 2):                                            # candy-cane corner posts
+        for y in (-D / 2,):
+            for k in range(9):
+                p.append(cyl(0.38, 0.8, loc=(x, y - 0.1, 0.4 + k * 0.8), color="msn_candy_pink" if k % 2 else "msn_icing", segs=12))
+            p.append(torus(0.7, 0.38, loc=(x + (0.7 if x < 0 else -0.7), y - 0.1, Hh + 0.6), rot=(90, 0, 0), color="msn_candy_pink", seg=12, seg2=8, arc=180))
+    for (x, z) in ((-3.8, 3.8), (3.8, 3.8)):                            # lollipop windows
+        p.append(cyl(1.1, 0.25, loc=(x, -D / 2 - 0.25, z), rot=(90, 0, 0), color="msn_candy_mint", segs=20))
+        sp = [(x + math.cos(t * 0.5) * t * 0.055, -D / 2 - 0.4, z + math.sin(t * 0.5) * t * 0.055) for t in range(0, 19)]
+        p.append(tube(sp, 0.06, color="msn_icing", segs=4))
+    door = box((3.0, 0.3, 5.3), loc=(1.4, 0, 2.65), color="wood_dark", bevel=0.1)
+    move(door, rot=(0, 0, -40), loc=(-1.5, -D / 2 - 0.1, 0.05))
+    p.append(door)
+    for r in range(4):
+        for c in range(2):
+            seg = box((1.2, 0.12, 1.1), loc=(0.85 + c * 1.25 - 0.0, -0.18, 0.9 + r * 1.2), color="wood_dark", bevel=0.08)
+            move(seg, rot=(0, 0, -40), loc=(-1.5 - 0.0, -D / 2 - 0.1, 0.05))
+            p.append(seg)
+    pitch = 40
+    half = D / 2 + 1.0
+    ridge = Hh + math.tan(math.radians(pitch)) * half
+    for side in (-1, 1):                                                  # chocolate-tile roof with icing drips
+        for r in range(5):
+            for c in range(8):
+                t = (r + 0.5) / 5
+                yy = side * half * (1 - t)
+                zz = Hh + math.tan(math.radians(pitch)) * half * t
+                tile = box((1.65, half / math.cos(math.radians(pitch)) / 5 - 0.08, 0.3), color="wood_dark", bevel=0.06)
+                move(tile, rot=(-side * pitch, 0, 0), loc=(-W / 2 - 0.4 + 0.83 + c * 1.66, yy, zz + 0.15))
+                p.append(tile)
+        for c in range(20):
+            x = -W / 2 - 0.6 + c * (W + 1.2) / 19
+            p.append(cone(0.14, rnd.uniform(0.3, 0.8), loc=(x, side * (half + 0.05), Hh - 0.25), rot=(180, 0, 0), color="msn_icing", segs=6))
+        p.append(tube([(-W / 2 - 0.6, side * (half + 0.05), Hh), (W / 2 + 0.6, side * (half + 0.05), Hh)], 0.18, color="msn_icing", segs=8))
+    for side in (-1, 1):
+        p.append(slab([(-half, 0), (half, 0), (0, ridge - Hh)], 0.45, color="msn_gingerbread", rot=(90, 0, 90), loc=(side * W / 2, 0, Hh)))
+    for k in range(7):                                                    # gumdrops on the ridge
+        p.append(lathe([(0.0, 0.0), (0.45, 0.0), (0.4, 0.3), (0.2, 0.55), (0.0, 0.6)], color=["msn_candy_pink", "msn_candy_mint", "msn_icing"][k % 3],
+                       segs=12, loc=(-W / 2 + 0.6 + k * (W - 1.2) / 6, 0, ridge - 0.1)))
+    p.append(box((1.6, 1.6, 3.0), loc=(3.5, 2.0, ridge), color="msn_gingerbread", bevel=0.1))
+    p.append(tube([(3.0, 2.0, ridge + 1.6), (3.6, 2.0, ridge + 1.7), (4.0, 1.8, ridge + 1.6)], 0.25, color="msn_icing", segs=8))
+    for k in range(5):                                                   # bleached, cracked and half-eaten patches
+        p.append(rock(0.6, loc=(rnd.uniform(-W / 2, W / 2), -D / 2 - 0.15, rnd.uniform(0.5, 5.5)), color="moss" if k % 2 else "msn_icing", seed=k,
+                      subdiv=1, scale=(1.0, 0.25, 0.8)))
+    K.export_asset(p, "Candy_House", fcat("Hansel and Gretel"), origin="bottom",
+                   roblox="Anchored, enterable (door -Y). Faded sugar-house; the cage and oven are inside (separate assets).",
+                   notes="12 x 10 footprint, ~13 tall.")
+
+
+@builder
+def Witchs_Cage():
+    p = []
+    S, Hc = 4.2, 5.2
+    p.append(box((S + 0.4, S + 0.4, 0.3), loc=(0, 0, 0.15), color="wood_dark", bevel=0.05))
+    for z in (0.35, Hc):
+        for (a, b) in (((-S / 2, -S / 2), (S / 2, -S / 2)), ((S / 2, -S / 2), (S / 2, S / 2)), ((S / 2, S / 2), (-S / 2, S / 2)), ((-S / 2, S / 2), (-S / 2, -S / 2))):
+            p.append(rod((a[0], a[1], z), (b[0], b[1], z), 0.09, color="rust_dark"))
+    for side in range(4):
+        for k in range(9):
+            t = (k + 0.5) / 9
+            if side == 0 and 3 <= k <= 5:
+                continue
+            a = [(-S / 2 + S * t, -S / 2), (S / 2, -S / 2 + S * t), (S / 2 - S * t, S / 2), (-S / 2, S / 2 - S * t)][side]
+            p.append(cyl(0.05, Hc - 0.3, loc=(a[0], a[1], 0.35 + (Hc - 0.35) / 2), color="rust", segs=6))
+    for k in range(4):                                                   # the door, swung partly open
+        t = (k + 0.5) / 4
+        b = cyl(0.05, Hc - 0.5, loc=(-0.7 + 1.4 * t, 0, 0.45 + (Hc - 0.5) / 2), color="rust", segs=6)
+        move(b, rot=(0, 0, -35), loc=(0.0, -S / 2 - 0.05, 0))
+        p.append(b)
+    for z in (0.5, Hc - 0.15):
+        r = rod((-0.7, 0, z), (0.7, 0, z), 0.07, color="rust_dark")
+        move(r, rot=(0, 0, -35), loc=(0, -S / 2 - 0.05, 0))
+        p.append(r)
+    p.append(box((0.4, 0.2, 0.5), loc=(0.85, -S / 2 - 0.3, 2.6), color="brass", bevel=0.05))
+    p.append(torus(0.15, 0.04, loc=(0.85, -S / 2 - 0.3, 2.9), rot=(90, 0, 0), color="brass", seg=10, seg2=4, arc=180))
+    p += chain([(0, 0, Hc), (0, 0, Hc + 2.5)], link=0.3, wire=0.05, color="rust")
+    p.append(cloth(1.6, 1.4, nx=5, ny=5, color="burlap", thickness=0.04, shape=lambda u, v: (0, 0, 0)))
+    move(p[-1], rot=(-90, 0, 0), loc=(-0.8, 0.8, 0.32))
+    K.export_asset(p, "Witchs_Cage", fcat("Hansel and Gretel"), origin="bottom",
+                   roblox="Anchored inside the Candy_House. Two-person escape puzzle; door hinges at -Y.")
+
+
+@builder
+def Witchs_Oven():
+    p = []
+    rnd = random.Random(8)
+    for r in range(8):
+        for c in range(9):
+            x = -2.6 + c * 0.65 + (0.32 if r % 2 else 0)
+            if x > 2.7:
+                continue
+            for side in (-1, 1):
+                p.append(box((0.6, 0.35, 0.36), loc=(x, side * 1.9, 0.2 + r * 0.4), color="msn_brick" if rnd.random() < 0.85 else "soot"))
+            if abs(x) > 1.0 or r > 5:
+                p.append(box((0.6, 0.35, 0.36), loc=(x, -2.1 if r > 5 or abs(x) > 1.0 else 0, 0.2 + r * 0.4), color="msn_brick"))
+    p.append(box((5.8, 4.0, 3.2), loc=(0, 0.1, 1.6), color="msn_brick"))
+    p.append(box((2.0, 0.5, 1.6), loc=(0, -2.0, 1.5), color="soot"))
+    dome = sphere(2.9, loc=(0, 0.1, 3.2), color="msn_brick", segs=20, rings=12, scale=(1.0, 0.75, 0.55))
+    p.append(dome)
+    p.append(box((2.2, 0.3, 1.2), loc=(0, -2.15, 1.5), color=SB if False else "glow_fire"))
+    for k in range(5):
+        p.append(flame((-0.7 + k * 0.35, -1.95, 0.95), h=rnd.uniform(0.5, 0.9), r=0.18, color="glow_fire"))
+    door = box((2.2, 0.15, 1.7), loc=(1.1, 0, 0), color="iron", bevel=0.04)
+    move(door, rot=(0, 0, -100), loc=(1.1, -2.35, 1.5))
+    p.append(door)
+    p.append(cyl(0.07, 0.4, loc=(1.6, -3.2, 1.5), rot=(0, 0, 0), color="brass", segs=8))
+    p.append(cyl(0.45, 3.5, loc=(1.2, 0.8, 5.0), color="rust_dark", segs=12))
+    p.append(cone(0.7, 0.5, loc=(1.2, 0.8, 6.9), color="rust", segs=12))
+    pl = [box((0.9, 1.3, 0.06), loc=(0, 0, 0), color="wood", bevel=0.02), cyl(0.06, 3.5, loc=(0, 1.0 + 1.75, 0), rot=(90, 0, 0), color="wood", segs=8)]
+    for o in pl:
+        move(o, rot=(-70, 0, 15), loc=(-2.4, -2.8, 2.2))
+    p += pl
+    for k in range(6):
+        p.append(cyl(0.18, 1.4, loc=(3.6, -1.4 + (k % 3) * 0.4, 0.2 + (k // 3) * 0.36), rot=(0, 90, 0), color="wood" if k % 2 else "bark", segs=8))
+    K.export_asset(p, "Witchs_Oven", fcat("Hansel and Gretel"), origin="bottom",
+                   roblox="Anchored final-trial prop: shove the witch's echo in together. Fire is _Glow (Neon).")
+
+
+@builder
+def Witch_Echo():
+    s = 6.2 / 6
+    F = humanoid(H=6.2, shoulders=0.85, girth=0.82, hunch=16, skin="msn_echo", shirt="cloth_black", pants="cloth_black", shoes="leather_dark",
+                 robe="cloth_purple", robe_flare=1.05, eyes=SB, nose=1.9, hair="bun", hair_col="fur_grey", arm_l=(15, 40, 50), arm_r=(15, 50, 40),
+                 fists=(False, True), seed=28, limb=0.85)
+    j = F.j
+    c = j["head_c"]
+    for x in (-0.12, 0.12):                                               # thick spectacles (she can't see well)
+        F.add(torus(0.085 * s, 0.018 * s, loc=tuple(c + V(x * s, -0.32 * s, 0.03 * s)), rot=(90, 0, 0), color="brass", seg=14, seg2=4), "Head")
+        F.add(cyl(0.08 * s, 0.02 * s, loc=tuple(c + V(x * s, -0.33 * s, 0.03 * s)), rot=(90, 0, 0), color="glass", segs=14), "Head")
+    cap = sphere(0.36 * s, loc=tuple(c + V(0, 0.05 * s, 0.12 * s)), color="cloth_white", segs=14, rings=8, scale=(1.05, 1.05, 0.7))
+    F.add(cap, "Head")
+    ruff = torus(0.36 * s, 0.05 * s, loc=tuple(c + V(0, 0.05 * s, 0.05 * s)), color="cloth_white", seg=24, seg2=4)
+    ripple(ruff, n=14, amp=0.1)
+    F.add(ruff, "Head")
+    F.add(cloth(1.0 * s, 2.6 * s, nx=6, ny=10, color="canvas", thickness=0.04 * s,
+                shape=lambda u, v: (0, -0.12 * s * math.sin(u * math.pi) - 0.25 * s * v, 0), loc=tuple(V(0, j["chest"].y - 0.55 * s, j["chest"].z + 0.1 * s))),
+          "UpperTorso")
+    for k in range(4):
+        F.add(sphere(0.12 * s, loc=tuple(V((k - 1.5) * 0.2 * s, j["waist"].y - 0.7 * s, j["waist"].z - 0.8 * s + k * 0.35 * s)), color="soot", segs=6, rings=4,
+                     scale=(1.0, 0.2, 0.8)), "LowerTorso")
+    F.add(sphere(0.2 * s, loc=tuple(j["heL"] + V(0, -0.05 * s, 0.05 * s)), color="msn_quilt", segs=10, rings=8, scale=(1.0, 0.8, 1.4)), "LeftHand")
+    g = grip_point(F, "R")
+    peel = [cyl(0.06, 4.0, loc=(0, 0, 1.0), color="wood_light", segs=8), box((1.0, 0.06, 1.2), loc=(0, 0, 3.4), color="wood_light", bevel=0.03)]
+    for o in peel:
+        move(o, rot=(-25, 0, 10), loc=tuple(g))
+    F.add(peel, "RightHand")
+    export_fig(F, "Witch_Echo", fcat("Hansel and Gretel"),
+               "Rigged final-trial boss (R15 bones). Near-sighted echo of the sugar-house witch with her bread peel. "
+               "Eyes are _Glow (Neon). Shove her into Witchs_Oven with the sibling.")
+
+
+@builder
+def Sibling_Echo():
+    s = 4.3 / 6
+    F = humanoid(H=4.3, shoulders=0.95, skin="msn_ghost", shirt="cloth_green", pants="cloth_brown", shoes="leather", hair="long",
+                 hair_col="fur_dark", eyes=SB, arm_l=(10, 5, 15), arm_r=(15, 35, 20), head_scale=1.12, seed=29)
+    j = F.j
+    F.add(torus(0.3 * s, 0.1 * s, loc=tuple(j["neck"] + V(0, 0, -0.03 * s)), color="cloth_red", seg=16, seg2=6), "UpperTorso")
+    F.add(cloth_strips([tuple(j["neck"] + V(0.15 * s, -0.25 * s, -0.05 * s))], length=1.0 * s, width=0.12 * s, color="cloth_red", seed=1,
+                       dir=(0.2, -0.4, -1)), "UpperTorso")
+    F.add(cloth(1.5 * s, 1.0 * s, nx=6, ny=4, color="cloth_green", thickness=0.04 * s, shape=lambda u, v: (0, -0.5 * s * (abs(u - 0.5) * 2) ** 2, 0),
+                loc=tuple(V(0, j["waist"].y + 0.15 * s, j["waist"].z - 0.05 * s))), "LowerTorso")
+    pouch = sphere(0.28 * s, loc=tuple(j["hipL"] + V(0.3 * s, -0.1 * s, 0.1 * s)), color="leather", segs=10, rings=8, scale=(1, 0.7, 1.1))
+    F.add(pouch, "LowerTorso")
+    for k in range(3):
+        F.add(sphere(0.07 * s, loc=tuple(j["hipL"] + V(0.3 * s + (k - 1) * 0.08 * s, -0.12 * s, 0.38 * s)), color="bone_white", segs=6, rings=4), "LowerTorso")
+    export_fig(F, "Sibling_Echo", fcat("Hansel and Gretel"),
+               "Rigged companion echo (R15 bones), child-sized. Follows the player and takes simple commands. Eyes "
+               "are _Glow (Neon); ~0.25 Transparency.")
+
+
+@builder
+def Spinning_Wheel():
+    p = []
+    p.append(box((2.6, 0.9, 0.3), loc=(0, 0, 1.3), rot=(0, -8, 0), color="wood", bevel=0.05))
+    for (x, y, l) in ((-1.1, -0.35, 1.5), (-1.1, 0.35, 1.5), (1.2, 0.0, 1.2)):
+        p.append(rod((x, y, 1.2), (x * 1.1, y * 1.5, 0.0), 0.09, color="wood"))
+    for y in (-0.3, 0.3):
+        p.append(rod((-0.7, y, 1.35), (-0.6, y, 3.4), 0.08, color="wood"))
+    c = V(-0.6, 0, 2.9)
+    p.append(torus(1.25, 0.07, loc=tuple(c), rot=(90, 0, 0), color="wood_dark", seg=40, seg2=6))
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        p.append(rod(c, c + V(math.cos(a) * 1.22, 0, math.sin(a) * 1.22), 0.04, color="wood"))
+    p.append(cyl(0.16, 0.5, loc=tuple(c), rot=(90, 0, 0), color="wood_dark", segs=12))
+    p.append(box((1.6, 0.6, 0.08), loc=(-0.4, 0, 0.3), rot=(0, 10, 0), color="wood", bevel=0.03))          # treadle
+    p.append(rod((-0.4, 0.2, 0.35), tuple(c + V(0.25, 0.2, -0.3)), 0.03, color="wood"))
+    # mother-of-all + flyer + bobbin wound with spun gold
+    p.append(rod((0.9, 0, 1.4), (0.9, 0, 2.6), 0.08, color="wood"))
+    p.append(box((0.3, 0.3, 0.9), loc=(0.9, 0, 2.6), color="wood", bevel=0.04))
+    fl = torus(0.3, 0.035, loc=(1.15, 0, 2.6), rot=(0, 90, 0), color="wood_dark", seg=16, seg2=4, arc=180)
+    p.append(fl)
+    p.append(cyl(0.16, 0.45, loc=(1.15, 0, 2.6), rot=(0, 90, 0), color="gold", segs=14))
+    p.append(tube([(1.4, 0, 2.6), (1.8, 0.1, 2.8), (2.3, 0.2, 3.2)], 0.012, color="gold", segs=4))
+    # distaff with straw
+    p.append(rod((1.3, 0, 1.4), (1.9, 0.2, 3.6), 0.05, color="wood"))
+    p.append(lathe([(0.0, 0.0), (0.3, 0.2), (0.35, 0.6), (0.25, 1.0), (0.0, 1.2)], color="msn_straw", segs=12, loc=(2.05, 0.25, 3.3), rot=(0, 15, 0)))
+    for k in range(10):
+        a = k * 0.63
+        p.append(rod((2.1 + math.cos(a) * 0.25, 0.25 + math.sin(a) * 0.25, 3.6), (2.2 + math.cos(a) * 0.5, 0.25 + math.sin(a) * 0.5, 3.0), 0.02, color="msn_hay", segs=3))
+    K.export_asset(p, "Spinning_Wheel", fcat("Rumpelstiltskin"), origin="bottom",
+                   roblox="Anchored trigger in the Reach mill (ordinary, no glow). Spin all night; by dawn the straw is gold.")
+
+
+@builder
+def Straw_into_Gold_Heap():
+    p = []
+    rnd = random.Random(4)
+    p.append(rock(1.4, loc=(-1.0, 0, 0.0), color="msn_hay", seed=2, subdiv=3, jitter=0.3, scale=(1.4, 1.1, 0.6)))
+    for k in range(40):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(0.3, 1.8)
+        st = V(-1.0 + math.cos(a) * r, math.sin(a) * r * 0.8, rnd.uniform(0.1, 0.7))
+        d = V(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.2, 0.3)).normalized()
+        p.append(rod(st, st + d * rnd.uniform(0.6, 1.2), 0.025, color="msn_straw" if k % 3 else "msn_hay", segs=3))
+    for k in range(7):                                                  # skeins and spools of spun gold
+        x, y = 1.0 + rnd.uniform(-0.6, 0.9), rnd.uniform(-0.9, 0.9)
+        if k % 2:
+            p.append(torus(0.35, 0.12, loc=(x, y, 0.12), rot=(rnd.uniform(-10, 10), rnd.uniform(-10, 10), 0), color="gold", seg=18, seg2=8))
+        else:
+            p.append(cyl(0.22, 0.5, loc=(x, y, 0.25), color="gold", segs=14))
+            for z in (0.0, 0.5):
+                p.append(cyl(0.28, 0.06, loc=(x, y, z + 0.02), color="wood", segs=14))
+    for k in range(6):
+        pts = [(rnd.uniform(-0.5, 2.0), rnd.uniform(-1.0, 1.0), 0.03) for _ in range(4)]
+        p.append(tube(pts, 0.012, color="gold", segs=4, smooth=3))
+    K.export_asset(p, "Straw_into_Gold_Heap", fcat("Rumpelstiltskin"), origin="bottom",
+                   roblox="Anchored mill-room heap. Swap straw for gold at dawn (show/hide the halves).")
+
+
+@builder
+def Rumpelstiltskin():
+    s = 3.6 / 6
+    F = humanoid(H=3.6, shoulders=0.85, girth=0.95, hunch=22, skin="msn_paper_forgot", shirt="cloth_brown", pants="cloth_green",
+                 shoes="leather_dark", eyes=SB, nose=2.4, beard=1.8, hair="wild", hair_col="fur_grey", head_scale=1.4,
+                 arm_l=(55, 20, 70), arm_r=(60, -10, 40), leg_l=(10, 45, 70), leg_r=(6, -10, 10), seed=30, arm_len=1.15)
+    j = F.j
+    c = j["head_c"]
+    capc = cone(0.42 * s * 1.4, 1.5 * s * 1.4, color="msn_red_hood", segs=14)
+    subdivide(capc, 2)
+    bend(capc, "Z", "Y", 50)
+    move(capc, loc=tuple(c + V(0, 0.1 * s, 0.28 * s * 1.4)))
+    F.add(capc, "Head")
+    F.add(torus(0.42 * s * 1.4, 0.05 * s * 1.4, loc=tuple(c + V(0, 0.08 * s, 0.25 * s * 1.4)), color="msn_red_hood", seg=18, seg2=5), "Head")
+    rnd = random.Random(30)
+    for k in range(6):
+        F.add(box((0.25 * s, 0.03 * s, 0.22 * s), loc=tuple(j["chest"] + V(rnd.uniform(-0.4, 0.4) * s, -0.45 * s, rnd.uniform(-0.6, 0.4) * s)),
+                  rot=(0, 0, rnd.uniform(-20, 20)), color=rnd.choice(["burlap", "cloth_grey", "cloth_red"])), "UpperTorso")
+    F.add(cloth(1.6 * s, 1.6 * s, nx=6, ny=6, color="cloth_brown", thickness=0.04 * s, shape=lambda u, v: (0, -0.4 * s * (abs(u - 0.5) * 2) ** 2 + 0.25 * s * v, 0),
+                loc=tuple(V(0, j["waist"].y + 0.2 * s, j["waist"].z + 0.05 * s))), "LowerTorso")
+    belt(F, s, col="leather_dark", buckle="brass")
+    for nm in ("L", "R"):                                                # long curled-toe shoes
+        t = j["toe" + nm]
+        F.add(tube([tuple(t + V(0, 0.1 * s, 0.05 * s)), tuple(t + V(0, -0.35 * s, 0.05 * s)), tuple(t + V(0, -0.55 * s, 0.3 * s))],
+                   [0.12 * s, 0.07 * s, 0.02 * s], color="leather_dark", segs=6, smooth=2), ("Left" if nm == "L" else "Right") + "Foot")
+    for nm in ("L", "R"):
+        for k in range(4):
+            F.add(tube([tuple(j["he" + nm]), tuple(j["he" + nm] + V((k - 1.5) * 0.05 * s, -0.1 * s, -0.22 * s))], [0.025 * s, 0.01 * s],
+                       color="msn_paper_forgot", segs=4), ("Left" if nm == "L" else "Right") + "Hand")
+    export_fig(F, "Rumpelstiltskin", fcat("Rumpelstiltskin"),
+               "Rigged final-trial boss (R15 bones), 3.6 studs: a small Forgotten man mid-dance (he sings his name round "
+               "the fire on the third night). Eyes are _Glow (Neon).")
+
+
+@builder
+def Gold_Thread_Trap():
+    p = []
+    stakes = [V(-1.8, -1.6, 0), V(1.9, -1.4, 0), V(1.6, 1.8, 0), V(-1.7, 1.5, 0), V(0.1, -2.3, 0)]
+    for k, st in enumerate(stakes):
+        h = 1.6 + 0.3 * (k % 2)
+        p.append(cyl(0.1, h, loc=tuple(st + V(0, 0, h / 2 - 0.2)), color="iron", segs=8))
+        p.append(cone(0.14, 0.3, loc=tuple(st + V(0, 0, h - 0.05)), color="iron", segs=8))
+    c = V(0, 0, 0.6)
+    p.append(lathe([(0.0, -0.6), (0.05, -0.5), (0.25, -0.15), (0.28, 0.1), (0.05, 0.5), (0.0, 0.6)], color="wood", segs=12, loc=tuple(c + V(0, 0, 0.1))))
+    p.append(cyl(0.22, 0.4, loc=tuple(c + V(0, 0, 0.1)), color="gold", segs=14))
+    rnd = random.Random(3)
+    for k in range(12):
+        a, b = stakes[k % 5], stakes[(k * 2 + 1) % 5]
+        za, zb = rnd.uniform(0.3, 1.5), rnd.uniform(0.3, 1.5)
+        p.append(tube([tuple(a + V(0, 0, za)), tuple(a.lerp(b, 0.5) + V(0, 0, (za + zb) / 2 - 0.15)), tuple(b + V(0, 0, zb))], 0.018, color="gold", segs=4, smooth=2))
+    for st in stakes:
+        p.append(tube([tuple(c + V(0, 0, 0.2)), tuple(st + V(0, 0, 0.9))], 0.015, color="gold", segs=4))
+    for k in range(6):
+        a, b = stakes[k % 5], stakes[(k + 2) % 5]
+        p.append(sphere(0.05, loc=tuple(a.lerp(b, 0.5) + V(0, 0, 0.8)), color=SB, segs=6, rings=4))
+    K.export_asset(p, "Gold_Thread_Trap", fcat("Rumpelstiltskin"), origin="bottom",
+                   roblox="Anchored hazard in the cavern final trial: spun-gold snare. Knots are _Glow (Neon); touching a "
+                          "thread binds the player.")
+
+
+@builder
+def Courtyard_Well():
+    p = []
+    p.append(lathe([(1.5, 0.0), (1.75, 0.0), (1.75, 2.6), (1.5, 2.6), (1.5, 0.4), (0.0, 0.4)], color="stone_dark", segs=28))
+    rnd = random.Random(5)
+    for r in range(5):
+        for k in range(14):
+            a = 2 * math.pi * (k + 0.5 * (r % 2)) / 14
+            b = box((0.75, 0.45, 0.5), color="stone" if rnd.random() < 0.8 else "moss", bevel=0.06)
+            move(b, rot=(0, 0, math.degrees(a) + 90), loc=(math.cos(a) * 1.8, math.sin(a) * 1.8, 0.27 + r * 0.52))
+            p.append(b)
+    p.append(torus(1.68, 0.2, loc=(0, 0, 2.7), color="stone", seg=28, seg2=6))
+    p.append(cyl(1.5, 0.1, loc=(0, 0, 1.6), color="water_dark", segs=24))
+    for x in (-1.9, 1.9):
+        p.append(box((0.3, 0.3, 5.0), loc=(x, 0, 2.6 + 2.5 - 0.1), color="wood_dark"))
+    p.append(cyl(0.18, 4.4, loc=(0, 0, 4.0), rot=(0, 90, 0), color="wood", segs=10))
+    p.append(torus(0.2, 0.06, loc=(0, 0, 4.0), rot=(0, 90, 0), color="burlap", seg=10, seg2=4))
+    p.append(tube([(2.2, 0, 4.0), (2.3, 0, 3.6), (2.6, -0.3, 3.6)], 0.06, color="iron", segs=6))
+    p.append(cyl(0.025, 1.5, loc=(0.4, 0, 3.2), color="burlap", segs=4))
+    p.append(lathe([(0.0, 0.0), (0.3, 0.0), (0.38, 0.45), (0.36, 0.48), (0.0, 0.1)], color="wood", segs=14, loc=(0.4, 0, 2.0)))
+    p.append(torus(0.36, 0.025, loc=(0.4, 0, 2.3), color="iron", seg=14, seg2=4))
+    for side in (-1, 1):
+        r = box((5.0, 2.6, 0.12), color="wood_dark")
+        move(r, rot=(side * -35, 0, 0), loc=(0, side * 1.05, 5.6))
+        p.append(r)
+    for i in range(3):
+        p.append(cyl(rnd.uniform(0.6, 1.1), 0.03, loc=(rnd.uniform(-3, 3), rnd.uniform(-3, -2), 0.01), color="water", segs=16))
+    K.export_asset(p, "Courtyard_Well", fcat("The Frog Prince"), origin="bottom",
+                   roblox="Anchored trigger in a flooded courtyard (ordinary, no glow). Drop a Legendary ring or amulet in; "
+                          "the voice answers from the water.")
+
+
+@builder
+def The_Frog():
+    F = Fig()
+    s = 1.0
+    b0, b1 = V(0, 0.25, 0.35), V(0, -0.2, 0.45)
+    F.add(skin_body([tuple(b0), tuple(b1)], [(0, 1)], [(0.42, 0.3), (0.38, 0.32)], color="msn_frog", subdiv=2, name="frog"))
+    hc = V(0, -0.45, 0.48)
+    F.add(sphere(0.33, loc=tuple(hc), color="msn_frog", segs=14, rings=10, scale=(1.1, 0.9, 0.6)), "Head")
+    for x in (-1, 1):
+        F.add(sphere(0.13, loc=tuple(hc + V(x * 0.2, 0.0, 0.18)), color="msn_frog", segs=10, rings=8), "Head")
+        F.add(sphere(0.085, loc=tuple(hc + V(x * 0.22, -0.06, 0.24)), color=SB, segs=10, rings=8), "Head")
+        F.add(skin_body([(x * 0.35, 0.35, 0.3), (x * 0.65, 0.1, 0.25), (x * 0.5, 0.55, 0.12), (x * 0.6, -0.05, 0.03)], [(0, 1), (1, 2), (2, 3)],
+                        [0.16, 0.12, 0.08, 0.06], color="msn_frog", subdiv=1, name="hl"))
+        for k in range(3):
+            F.add(tube([(x * 0.6, -0.05, 0.03), (x * (0.55 + 0.1 * k), -0.3, 0.02)], [0.03, 0.015], color="msn_frog", segs=4))
+        F.add(skin_body([(x * 0.25, -0.3, 0.35), (x * 0.33, -0.45, 0.15), (x * 0.35, -0.55, 0.03)], [(0, 1), (1, 2)], [0.08, 0.06, 0.05],
+                        color="msn_frog", subdiv=1, name="fl"))
+    F.add(tube([tuple(hc + V(-0.28, -0.22, -0.02)), tuple(hc + V(0, -0.3, -0.05)), tuple(hc + V(0.28, -0.22, -0.02))], 0.012, color="soot", segs=4,
+               smooth=2), "Head")
+    for k in range(5):                                                    # a tiny bent crown
+        a = math.radians(k * 72)
+        F.add(cone(0.03, 0.09, loc=tuple(hc + V(math.cos(a) * 0.09, 0.05 + math.sin(a) * 0.09, 0.28)), color="msn_gold_old", segs=4), "Head")
+    F.add(torus(0.1, 0.02, loc=tuple(hc + V(0, 0.05, 0.25)), rot=(10, 0, 0), color="msn_gold_old", seg=12, seg2=4), "Head")
+    for k in range(6):
+        F.add(sphere(0.05, loc=(math.cos(k) * 0.2, 0.2 + math.sin(k) * 0.15, 0.62), color="moss", segs=6, rings=4, scale=(1, 1, 0.4)))
+    F.bone("Body", b0, b1)
+    F.bone("Head", b1, hc + V(0, -0.3, 0), "Body")
+    for x, nm in ((1, "L"), (-1, "R")):
+        F.bone("LegB%s" % nm, (x * 0.35, 0.35, 0.3), (x * 0.6, -0.05, 0.03), "Body")
+        F.bone("LegF%s" % nm, (x * 0.25, -0.3, 0.35), (x * 0.35, -0.55, 0.03), "Body")
+    export_fig(F, "The_Frog", fcat("The Frog Prince"), tex=512,
+               roblox="Rigged small creature (~1.3 studs). Carried in both hands (weld to RightGripAttachment). Eyes are "
+                      "_Glow (Neon). Thrown at the wall to break the curse.")
+
+
+@builder
+def Frog_Prince_Echo():
+    s = 6.2 / 6
+    F = humanoid(H=6.2, shoulders=1.05, skin="msn_echo", shirt="cloth_blue", pants="cloth_grey", shoes="leather_dark", hair="cap",
+                 hair_col="fur_dark", eyes=SB, arm_l=(12, 10, 20), arm_r=(15, 25, 35), seed=33)
+    j = F.j
+    c = j["head_c"]
+    F.add(torus(0.34 * s, 0.04 * s, loc=tuple(c + V(0, 0.02 * s, 0.22 * s)), color="msn_gold_old", seg=22, seg2=5), "Head")
+    for k in range(5):
+        a = math.radians(-60 + k * 30)
+        F.add(cone(0.04 * s, 0.14 * s, loc=tuple(c + V(math.sin(a) * 0.33 * s, -math.cos(a) * 0.3 * s, 0.28 * s)), color="msn_gold_old", segs=4), "Head")
+    cloak(F, s, "cloth_red", length=4.4 * s, width=2.0, flare=0.6, wrap=0.6, seed=7, collar=True)
+    belt(F, s, col="leather_dark", buckle="brass")
+    for nm in ("L", "R"):
+        F.add(lathe([(0.22 * s, 0.0), (0.24 * s, 0.9 * s), (0.3 * s, 1.15 * s), (0.25 * s, 1.18 * s)], loc=tuple(j["ankle" + nm] + V(0, 0, -0.05 * s)),
+                    color="leather_dark", segs=12), ("Left" if nm == "L" else "Right") + "LowerLeg")
+    sc = [cyl(0.1 * s, 2.4 * s, color="leather_dark", segs=8), cyl(0.04 * s, 0.6 * s, loc=(0, 0, 1.45 * s), color="brass", segs=6),
+          box((0.1 * s, 0.6 * s, 0.08 * s), loc=(0, 0, 1.25 * s), color="brass")]
+    for o in sc:
+        move(o, rot=(25, 0, 0), loc=tuple(j["hipL"] + V(0.3 * s, 0.1 * s, -0.4 * s)))
+    F.add(sc, "LowerTorso")
+    F.add(sphere(0.06 * s, loc=tuple(j["chest"] + V(0.25 * s, -0.48 * s, 0.25 * s)), color="msn_gold_old", segs=8, rings=6), "UpperTorso")
+    export_fig(F, "Frog_Prince_Echo", fcat("The Frog Prince"),
+               "Rigged ally echo (R15 bones): the prince restored, fights beside the player. Eyes are _Glow (Neon).")
+
+
+@builder
+def Well_Witch():
+    s = 6.6 / 6
+    F = humanoid(H=6.6, shoulders=0.9, girth=0.88, hunch=12, skin="msn_frog", shirt="kelp", pants="kelp", shoes="mud", robe="kelp",
+                 robe_flare=1.2, robe_folds=12, eyes=SB, nose=1.4, hair="long", hair_col="fur_dark", arm_l=(25, 35, 40), arm_r=(15, 40, 45),
+                 fists=(False, True), seed=34)
+    j = F.j
+    rnd = random.Random(34)
+    F.add(cloth_strips([tuple(V(math.cos(a) * 0.7 * s, math.sin(a) * 0.55 * s + j["chest"].y, j["uchest"].z + 0.05 * s)) for a in [i * 0.55 for i in range(12)]],
+                       length=2.2 * s, width=0.1 * s, color="kelp", seed=7), "UpperTorso")
+    for k in range(8):                                                  # shell and bone necklace
+        a = math.pi * (0.2 + 0.6 * k / 7)
+        F.add(sphere(0.06 * s, loc=tuple(j["neck"] + V(math.cos(a) * 0.36 * s, -math.sin(a) * 0.32 * s, -0.25 * s)), color="pearl" if k % 2 else "coral",
+                     segs=6, rings=4, scale=(1, 0.6, 1)), "UpperTorso")
+    g = grip_point(F, "R")
+    st = [tube([(0, 0, -2.6), (0.08, 0, -1.0), (-0.05, 0, 1.0), (0.1, 0, 2.2), (0.3, 0, 2.6)], [0.07, 0.08, 0.07, 0.06, 0.04], color="driftwood",
+               segs=8, smooth=2)]
+    st.append(lathe([(0.0, 0.0), (0.15, 0.02), (0.18, 0.3), (0.06, 0.45), (0.06, 0.6), (0.0, 0.62)], color="glass_green", segs=12, loc=(0.25, 0, 2.15)))
+    st.append(sphere(0.1, loc=(0.25, 0, 2.3), color=SB, segs=8, rings=6))
+    st.append(tube([(0.0, 0, 2.2), (0.25, 0.1, 2.3)], 0.02, color="burlap", segs=4))
+    for o in st:
+        move(o, rot=(-10, 0, 0), loc=tuple(g))
+    F.add(st, "RightHand")
+    export_fig(F, "Well_Witch", fcat("The Frog Prince"),
+               "Rigged final-trial boss (R15 bones): the drowned witch who cursed the prince. Eyes and the bottle-light "
+               "on her driftwood staff are _Glow (Neon).")
+
+
+@builder
+def Ballroom_Clock():
+    p = []
+    p.append(box((2.4, 1.4, 1.4), loc=(0, 0, 0.7), color="wood_dark", bevel=0.08))
+    p.append(box((2.6, 1.6, 0.2), loc=(0, 0, 0.1), color="wood_dark", bevel=0.05))
+    p.append(box((1.9, 1.15, 4.4), loc=(0, 0.05, 3.6), color="wood_dark", bevel=0.06))
+    p.append(box((1.4, 0.1, 3.6), loc=(0, -0.55, 3.6), color="glass_dark"))
+    for x in (-0.75, 0.75):
+        p.append(box((0.12, 0.12, 3.8), loc=(x, -0.6, 3.6), color="msn_gold_old"))
+    p.append(cyl(0.025, 2.6, loc=(0, -0.42, 4.3), color="brass", segs=6))
+    p.append(cyl(0.32, 0.06, loc=(0, -0.42, 2.9), rot=(90, 0, 0), color="brass", segs=20))
+    p.append(tube([(-0.5, -0.6, 4.8), (-0.1, -0.62, 4.1), (0.35, -0.62, 3.6)], 0.012, color="glass", segs=4))
+    p.append(box((2.5, 1.5, 2.8), loc=(0, 0.0, 7.2), color="wood_dark", bevel=0.08))
+    p.append(cyl(0.95, 0.12, loc=(0, -0.72, 7.2), rot=(90, 0, 0), color="msn_porcelain", segs=32))
+    p.append(torus(0.98, 0.07, loc=(0, -0.78, 7.2), rot=(90, 0, 0), color="msn_gold_old", seg=32, seg2=5))
+    for k in range(60):                                                 # minute ticks, longer hour ticks (no numerals)
+        a = 2 * math.pi * k / 60
+        L = 0.16 if k % 5 == 0 else 0.06
+        w = 0.035 if k % 5 == 0 else 0.015
+        r = 0.82 - L / 2
+        p.append(box((w, 0.02, L), loc=(math.sin(a) * r, -0.79, 7.2 + math.cos(a) * r), rot=(0, math.degrees(a), 0), color="ink"))
+    for (ang, L, w) in ((-0.5, 0.5, 0.06), (-6.0, 0.75, 0.035)):          # 11:59
+        a = math.radians(ang)
+        p.append(box((w, 0.02, L), loc=(math.sin(a) * L / 2, -0.82, 7.2 + math.cos(a) * L / 2), rot=(0, ang, 0), color="ink"))
+    p.append(cyl(0.05, 0.05, loc=(0, -0.84, 7.2), rot=(90, 0, 0), color="brass", segs=8))
+    p.append(slab([(-1.35, 0.0), (1.35, 0.0), (1.1, 0.6), (0.5, 1.0), (0.0, 1.15), (-0.5, 1.0), (-1.1, 0.6)], 1.3, color="wood_dark", rot=(90, 0, 0),
+                  loc=(0, 0.0, 8.6)))
+    for x in (-1.0, 0.0, 1.0):
+        p.append(lathe([(0.0, 0.0), (0.12, 0.0), (0.15, 0.15), (0.06, 0.3), (0.1, 0.42), (0.0, 0.55)], color="msn_gold_old", segs=10,
+                       loc=(x, 0, 9.4 + (0.3 if x == 0 else 0))))
+    for x in (-1.15, 1.15):
+        p.append(lathe([(0.12, 0.0), (0.15, 0.2), (0.1, 2.4), (0.15, 2.6)], color="wood", segs=10, loc=(x, -0.65, 5.9)))
+    K.export_asset(p, "Ballroom_Clock", fcat("Cinderella"), origin="bottom",
+                   roblox="Anchored trigger in the Old Babel hotel ballroom, hands stopped at 11:59 (no numerals). Animate "
+                          "the minute hand to 12 at in-game midnight during the mission.")
+
+
+@builder
+def Pumpkin_Coach():
+    p = []
+    body = sphere(3.2, segs=28, rings=18, color="msn_pumpkin", scale=(1.0, 1.35, 0.92))
+    ripple(body, n=10, amp=0.07)
+    for v in body.data.vertices:
+        if v.co.z < -1.8:
+            v.co.z = -1.8 + (v.co.z + 1.8) * 0.4
+    move(body, loc=(0, 0, 4.6))
+    p.append(body)
+    p.append(tube([(0, 0.3, 7.4), (0.1, 0.2, 8.0), (0.5, -0.1, 8.4), (0.9, 0.1, 8.2)], [0.35, 0.3, 0.22, 0.12], color="bark", segs=8, smooth=2))
+    for side in (-1, 1):                                                 # door and window panels with gilded frames
+        for (y, z, w, h) in ((0.0, 4.4, 1.9, 2.6), (-2.4, 5.0, 1.1, 1.2), (2.3, 5.0, 1.1, 1.2)):
+            pn = box((0.2, w, h), loc=(side * 3.05, y, z), color="glass_dark" if h < 2 else "wood_dark", bevel=0.1)
+            move(pn, rot=(0, 0, 0))
+            p.append(pn)
+            p.append(torus(1.0, 0.08, loc=(side * 3.12, y, z), rot=(0, 90, 0), color="msn_gold_old", seg=20, seg2=4, scale=(1.0, w * 0.52, h * 0.52)))
+        p.append(box((0.3, 1.0, 0.25), loc=(side * 3.3, 0.0, 2.3), color="iron"))
+    for k in range(5):                                                   # gilded filigree vines
+        a = k * 1.26
+        pts = []
+        for i in range(12):
+            t = i / 11
+            pts.append((math.cos(a + t * 1.2) * 3.15 * math.sin(0.4 + t * 2.2), math.sin(a + t * 1.2) * 4.2 * math.sin(0.4 + t * 2.2),
+                        4.6 + 2.9 * math.cos(0.4 + t * 2.2)))
+        p.append(tube(pts, 0.06, color="msn_gold_old", segs=5, smooth=2))
+    # chassis: rusted axle frame, mismatched wheels
+    for x in (-1.6, 1.6):
+        p.append(box((0.3, 8.6, 0.35), loc=(x, 0, 1.8), color="rust", bevel=0.04))
+    for y, R in ((-3.0, 1.45), (3.0, 1.75)):
+        p.append(cyl(0.12, 5.6, loc=(0, y, R), rot=(0, 90, 0), color="rust_dark", segs=8))
+        for x in (-2.6, 2.6):
+            p.append(torus(R, 0.12, loc=(x, y, R), rot=(0, 90, 0), color="rubber" if y < 0 else "iron", seg=30, seg2=6))
+            for k in range(12):
+                a = 2 * math.pi * k / 12
+                p.append(rod((x, y, R), (x, y + math.cos(a) * R, R + math.sin(a) * R), 0.045, color="wood" if y > 0 else "steel_dark", segs=5))
+            p.append(cyl(0.25, 0.4, loc=(x, y, R), rot=(0, 90, 0), color="brass", segs=10))
+    p.append(box((2.6, 1.0, 0.25), loc=(0, -4.4, 4.0), color="wood_dark", bevel=0.05))            # driver's bench
+    p.append(rod((-1.2, -4.4, 3.9), (-1.0, -3.2, 2.0), 0.07, color="iron"))
+    p.append(rod((1.2, -4.4, 3.9), (1.0, -3.2, 2.0), 0.07, color="iron"))
+    for x in (-1.4, 1.4):                                                  # coach lanterns
+        p.append(rod((x, -4.6, 4.0), (x, -4.6, 5.0), 0.04, color="iron"))
+        p.append(box((0.35, 0.35, 0.45), loc=(x, -4.6, 5.25), color=SB))
+        p.append(cone(0.3, 0.3, loc=(x, -4.6, 5.62), color="iron", segs=4))
+    K.export_asset(p, "Pumpkin_Coach", fcat("Cinderella"), origin="bottom",
+                   roblox="Mission vehicle / set piece. Turns back into a plain pumpkin at midnight (hide gilding + "
+                          "chassis). Lanterns are _Glow (Neon).", notes="~11 long (Y), 8.5 tall.")
+
+
+@builder
+def Stepmother_Echo():
+    s = 6.8 / 6
+    F = humanoid(H=6.8, shoulders=0.88, girth=0.85, skin="msn_echo", shirt="cloth_black", pants="cloth_black", shoes="leather_dark",
+                 robe="cloth_black", robe_flare=1.3, robe_folds=10, eyes=SB, nose=1.3, hair="bun", hair_col="fur_grey", neck=1.3,
+                 arm_l=(12, 25, 70), arm_r=(15, 15, 20), fists=(False, True), seed=35)
+    j = F.j
+    ruff = torus(0.5 * s, 0.09 * s, loc=tuple(j["neck"] + V(0, 0.05 * s, 0.12 * s)), rot=(-10, 0, 0), color="cloth_white", seg=28, seg2=5)
+    ripple(ruff, n=18, amp=0.14)
+    F.add(ruff, "UpperTorso")
+    F.add(cloth(1.6 * s, 0.9 * s, nx=8, ny=4, color="cloth_white", thickness=0.03 * s, shape=lambda u, v: (0, 0.4 * s * v, 0.55 * s * v),
+                loc=tuple(j["neck"] + V(0, 0.32 * s, 0.1 * s))), "UpperTorso")
+    for k in range(9):
+        a = math.pi * (0.25 + 0.5 * k / 8)
+        F.add(sphere(0.05 * s, loc=tuple(j["neck"] + V(math.cos(a) * 0.3 * s, -math.sin(a) * 0.3 * s, -0.2 * s)), color="pearl", segs=6, rings=4), "UpperTorso")
+    F.add(sphere(0.09 * s, loc=tuple(j["chest"] + V(0, -0.5 * s, 0.25 * s)), color="onyx", segs=8, rings=6), "UpperTorso")
+    for nm in ("L", "R"):
+        F.add(cyl(0.16 * s, 0.7 * s, color="cloth_black", segs=10), ("Left" if nm == "L" else "Right") + "LowerArm")
+        orient(F.parts[-1], j["wr" + nm] - j["el" + nm], j["el" + nm].lerp(j["wr" + nm], 0.6))
+    g = grip_point(F, "R")
+    cane = [cyl(0.05, 4.2, loc=(0, 0, -1.2), color="wood_dark", segs=8), sphere(0.13, loc=(0, 0, 0.95), color="silver", segs=10, rings=8),
+            cone(0.06, 0.2, loc=(0, 0, -3.35), rot=(180, 0, 0), color="steel", segs=6)]
+    for o in cane:
+        move(o, rot=(5, 0, 0), loc=tuple(g))
+    F.add(cane, "RightHand")
+    export_fig(F, "Stepmother_Echo", fcat("Cinderella"),
+               "Rigged final-trial boss (R15 bones), one of three fought at once in the ash kitchen. Eyes are _Glow (Neon).")
+
+
+@builder
+def Stepsister_Echo():
+    s = 6.0 / 6
+    K.define_material("msn_gown_rose", "fabric", "8f7274")
+    F = humanoid(H=6.0, shoulders=0.92, girth=1.02, belly=0.15, skin="msn_echo", shirt="msn_gown_rose", pants="msn_gown_rose", shoes="leather",
+                 robe="msn_gown_rose", robe_flare=1.65, robe_folds=8, eyes=SB, hair="bun", hair_col="fur_red", arm_l=(20, 50, 80),
+                 arm_r=(25, 30, 60), seed=36)
+    j = F.j
+    over = lathe([(0.0, 2.2 * s), (0.9 * s, 2.0 * s), (1.15 * s, 1.4 * s), (1.2 * s, 1.15 * s), (1.0 * s, 1.2 * s), (0.6 * s, 2.3 * s), (0.0, 2.35 * s)],
+                 color="cloth_white", segs=24, scale=(1, 0.85, 1))
+    ripple(over, n=12, amp=0.12)
+    move(over, loc=(0, j["waist"].y, j["waist"].z - 2.25 * s))
+    F.add(over, "LowerTorso")
+    for x in (-1, 1):
+        F.add(sphere(0.3 * s, loc=tuple(V(x * 0.3 * s, j["waist"].y + 0.55 * s, j["waist"].z)), color="cloth_white", segs=10, rings=6, scale=(1.2, 0.6, 0.8)),
+              "LowerTorso")
+    c = j["head_c"]
+    for k in range(6):                                                    # ringlets
+        a = math.radians(-150 + k * 60)
+        F.add(tube([tuple(c + V(math.cos(a) * 0.3 * s, math.sin(a) * 0.3 * s + 0.1 * s, -0.05 * s)),
+                    tuple(c + V(math.cos(a) * 0.36 * s, math.sin(a) * 0.32 * s + 0.12 * s, -0.55 * s))], [0.07 * s, 0.05 * s], color="fur_red",
+                   segs=6), "Head")
+    F.add(sphere(0.16 * s, loc=tuple(c + V(0.2 * s, 0.1 * s, 0.35 * s)), color="cloth_white", segs=8, rings=6, scale=(1.5, 0.6, 0.8)), "Head")
+    fan = slab([(0, 0)] + [(math.cos(a) * 0.7, math.sin(a) * 0.7) for a in [math.radians(20 + i * 10) for i in range(15)]], 0.02, color="cloth_white")
+    move(fan, scale=(s, s, 1), rot=(80, 0, 30), loc=tuple(grip_point(F, "L")))
+    F.add(fan, "LeftHand")
+    for k in range(4):
+        F.add(sphere(0.2 * s, loc=tuple(V((k - 1.5) * 0.4 * s, j["waist"].y - 0.95 * s, 0.6 * s + k * 0.3 * s)), color="soot", segs=6, rings=4,
+                     scale=(1, 0.2, 0.7)), "LowerTorso")
+    export_fig(F, "Stepsister_Echo", fcat("Cinderella"),
+               "Rigged final-trial boss (R15 bones). Use two instances (tint one) for the two stepsisters. Eyes are "
+               "_Glow (Neon); ash-stained ball gown.")
+
+
+@builder
+def Giant_Peach():
+    p = []
+    pe = sphere(2.3, segs=28, rings=18, color="msn_peach", scale=(1.0, 0.95, 1.0))
+    for v in pe.data.vertices:                                        # the crease
+        a = math.atan2(v.co.y, v.co.x)
+        d = abs(math.sin((a - math.pi / 2) / 2))
+        if d < 0.15:
+            k = 1 - 0.12 * (1 - d / 0.15)
+            v.co.x *= k
+            v.co.y *= k
+        if v.co.z > 1.9:
+            v.co.z = 1.9 + (v.co.z - 1.9) * 0.6
+    move(pe, loc=(0, 0, 2.3))
+    p.append(pe)
+    p.append(tube([(0, 2.28, 2.6), (0, 2.12, 3.6), (0, 1.0, 4.35), (0, 0.0, 4.25)], 0.04, color=SB, segs=5, smooth=3))
+    p.append(cyl(0.12, 0.5, loc=(0, 0, 4.25), rot=(0, 15, 0), color="bark", segs=8))
+    lf = sphere(0.6, loc=(0.6, 0, 4.4), color="leaf", segs=10, rings=6, scale=(1.4, 0.45, 0.12), rot=(0, -20, 15))
+    p.append(lf)
+    for k in range(6):
+        p.append(cone(0.05, 0.25, loc=(math.cos(k) * 2.0, math.sin(k) * 2.0, 0.6), rot=(180, 0, 0), color="water", segs=5))
+    K.export_asset(p, "Giant_Peach", fcat("Momotaro"), origin="bottom",
+                   roblox="Physics float on the Coast river (once a day). Grapple it ashore; a heavy attack splits it along "
+                          "the glowing crease (_Glow, Neon).")
+
+
+@builder
+def Momotaro_Raft():
+    p = []
+    for k in range(7):
+        x = -3.0 + k * 1.0
+        p.append(cyl(0.48, 11.0 + (k % 3) * 0.4, loc=(x, 0, 0.6), rot=(90, 0, 0), color="driftwood", segs=10))
+    for y in (-4.2, 0.0, 4.2):
+        p.append(cyl(0.2, 7.6, loc=(0, y, 1.15), rot=(0, 90, 0), color="wood_dark", segs=8))
+        for x in (-3.0, -1.0, 1.0, 3.0):
+            p.append(torus(0.5, 0.05, loc=(x, y, 0.85), rot=(0, 90, 0), color="burlap", seg=12, seg2=4))
+    door = box((2.6, 5.0, 0.2), loc=(1.4, 2.0, 1.2), rot=(0, 0, 8), color="msn_cream_paint", bevel=0.05)
+    p.append(door)
+    p.append(cyl(0.08, 0.3, loc=(2.3, 0.3, 1.35), color="brass", segs=8))
+    for x in (-2.6, 2.6):                                                 # plastic drums for flotation
+        p.append(cyl(0.7, 2.0, loc=(x, -2.6, 0.2), rot=(90, 0, 0), color="tarp_blue", segs=14))
+    p.append(cyl(0.15, 7.5, loc=(-0.5, -1.0, 4.9), color="wood", segs=10))
+    p.append(cyl(0.1, 5.0, loc=(-0.5, -1.0, 6.4), rot=(0, 90, 0), color="wood", segs=8))
+    sail = cloth(4.6, 4.6, nx=8, ny=8, color="canvas", thickness=0.04, shape=lambda u, v: (0, 0.6 * math.sin(u * math.pi) * math.sin(v * math.pi) + 0.1 * v, 0),
+                 loc=(-0.5, -0.95, 6.35))
+    p.append(sail)
+    for (x, z) in ((-1.2, 5.0), (0.6, 3.8)):
+        p.append(box((0.8, 0.06, 0.8), loc=(x, -1.4, z), rot=(0, 15, 0), color="tarp_blue"))
+    p.append(cloth(1.2, 0.7, nx=4, ny=3, color="cloth_white", thickness=0.02, shape=lambda u, v: (0, 0.1 * math.sin(u * 6), 0), loc=(-0.5, -1.0, 8.6)))
+    move(p[-1], rot=(0, 0, 0))
+    p.append(sphere(0.18, loc=(-0.15, -1.2, 8.3), color="msn_peach", segs=8, rings=6, scale=(1, 0.3, 1)))
+    oar = [cyl(0.07, 5.0, color="wood", segs=8), box((0.6, 0.08, 1.4), loc=(0, 0, -2.5), color="wood", bevel=0.03)]
+    for o in oar:
+        move(o, rot=(70, 0, 20), loc=(3.2, 4.0, 1.6))
+    p += oar
+    K.export_asset(p, "Momotaro_Raft", fcat("Momotaro"), origin="bottom",
+                   roblox="Mission boat (VehicleSeat on the door deck) to sail the Ash Sea to Ogre Island.",
+                   notes="~12 long (Y), 7.4 wide.")
+
+
+@builder
+def Momotaro_Dog():
+    F = quadruped(L=2.4, H=1.9, W=1.0, fur="fur_white", leg_col="fur_white", eyes="ink", head="dog", tail=0, chest=1.05, leg_t=0.8,
+                  lumpy=0.02, seed=37, neck_up=0.8, head_scale=1.05)
+    s = 1.9 / 3.0
+    j = F.j
+    t0 = j["hips"] + V(0, 0.3 * s, 0.25 * s)
+    F.add(tube([tuple(t0), tuple(t0 + V(0, 0.4 * s, 0.5 * s)), tuple(t0 + V(0.1 * s, 0.1 * s, 0.85 * s)), tuple(t0 + V(0.05 * s, -0.15 * s, 0.75 * s))],
+               [0.12 * s, 0.14 * s, 0.1 * s, 0.03 * s], color="fur_white", segs=8, smooth=3), "Tail1")
+    F.bone("Tail1", t0, t0 + V(0, 0.3 * s, 0.8 * s), "Spine")
+    for (x, y, z) in ((0.25, 0.3, 0.3), (-0.2, -0.2, 0.25)):
+        F.add(sphere(0.3 * s, loc=tuple(j["mid"] + V(x * s, y * s, z * s)), color="fur_grey", segs=10, rings=6, scale=(1, 1.4, 0.4)), "Spine")
+    F.add(torus(0.42 * s, 0.08 * s, loc=tuple(j["neck0"].lerp(j["neck1"], 0.4)), rot=(-40, 0, 0), color="msn_red_hood", seg=16, seg2=5), "Neck")
+    F.add(cone(0.22 * s, 0.4 * s, loc=tuple(j["neck0"].lerp(j["neck1"], 0.4) + V(0, -0.35 * s, -0.25 * s)), rot=(160, 0, 0), color="msn_red_hood", segs=3),
+          "Neck")
+    export_fig(F, "Momotaro_Dog", fcat("Momotaro"),
+               "Rigged companion (quadruped bones). Recruited in Kindle with a millet dumpling; tracks and bites.")
+
+
+def _plain_monkey_head(F, nt, s):
+    c = nt + V(0, -0.02 * s, 0.42 * s)
+    F.add(skin_body([tuple(nt), tuple(c + V(0, 0, -0.1 * s)), tuple(c + V(0, 0.03 * s, 0.15 * s))], [(0, 1), (1, 2)],
+                    [(0.17 * s, 0.17 * s), (0.34 * s, 0.34 * s), (0.28 * s, 0.28 * s)], color="fur_dark", subdiv=2, name="mh"), "Head")
+    F.add(sphere(0.27 * s, loc=tuple(c + V(0, -0.17 * s, -0.04 * s)), color="skin_tan", segs=14, rings=10, scale=(0.95, 0.6, 1.0)), "Head")
+    F.add(skin_body([tuple(c + V(0, -0.24 * s, -0.12 * s)), tuple(c + V(0, -0.4 * s, -0.16 * s))], [(0, 1)], [(0.16 * s, 0.13 * s), (0.12 * s, 0.1 * s)],
+                    color="skin_tan", subdiv=2, name="mz"), "Head")
+    for x in (-1, 1):
+        F.add(sphere(0.05 * s, loc=tuple(c + V(x * 0.11 * s, -0.37 * s, 0.05 * s)), color="ink", segs=8, rings=6), "Head")
+        F.add(sphere(0.14 * s, loc=tuple(c + V(x * 0.34 * s, 0.0, 0.0)), color="skin_tan", segs=8, rings=6, scale=(0.4, 0.9, 1.1)), "Head")
+    F.add(torus(0.34 * s, 0.05 * s, loc=tuple(c + V(0, 0, 0.12 * s)), rot=(-8, 0, 0), color="cloth_white", seg=20, seg2=5), "Head")
+    F.j["head_c"] = c
+
+
+@builder
+def Momotaro_Monkey():
+    s = 2.6 / 6
+    F = humanoid(H=2.6, shoulders=0.95, girth=1.0, hunch=28, skin="fur_dark", shirt="fur_dark", pants="fur_dark", shoes="skin_tan",
+                 hand_col="skin_tan", head=_plain_monkey_head, arm_l=(25, 30, 30), arm_r=(20, 50, 40), leg_l=(18, 30, 60), leg_r=(18, 25, 55),
+                 arm_len=1.45, leg_len=0.75, seed=38)
+    j = F.j
+    t0 = j["pelvis"] + V(0, 0.45 * s, 0.1 * s)
+    F.add(tube([tuple(t0), tuple(t0 + V(0.3 * s, 1.0 * s, -0.4 * s)), tuple(t0 + V(0.6 * s, 1.6 * s, 0.6 * s)), tuple(t0 + V(0.3 * s, 1.2 * s, 1.4 * s))],
+               [0.12 * s, 0.1 * s, 0.08 * s, 0.04 * s], color="fur_dark", segs=8, smooth=3), "LowerTorso")
+    F.add(cloth(1.4 * s, 1.0 * s, nx=6, ny=4, color="cloth_blue", thickness=0.05 * s, shape=lambda u, v: (0, -0.5 * s * (abs(u - 0.5) * 2) ** 2, 0),
+                loc=tuple(j["uchest"] + V(0, 0.0, 0.1 * s))), "UpperTorso")
+    export_fig(F, "Momotaro_Monkey", fcat("Momotaro"),
+               "Rigged companion (R15 bones + tail): climbs any wall, steals buffs. Recruited in the Rootwild.")
+
+
+@builder
+def Momotaro_Pheasant():
+    K.define_material("msn_pheasant", "feather", "6a4a34")
+    K.define_material("msn_pheasant_head", "feather", "3e5048")
+    F = bird(size=1.5, body_col="msn_pheasant", wing_col="msn_pheasant", head_col="msn_pheasant_head", beak_col="horn", leg_col="horn",
+             eyes="ink", neck=0.7, upright=0.45, tail_len=2.6, tail_fan=0.12, feather_n=8)
+    hc = F.j["head"]
+    for x in (-1, 1):
+        F.add(sphere(0.07, loc=tuple(hc + V(x * 0.12, -0.05, 0.02)), color="cloth_red", segs=8, rings=6, scale=(0.6, 1.2, 1.4)), "Head")
+    F.add(torus(0.16, 0.025, loc=tuple(F.j["neck"] + V(0, 0, -0.05)), color="cloth_white", seg=14, seg2=4), "Neck")
+    export_fig(F, "Momotaro_Pheasant", fcat("Momotaro"),
+               "Rigged companion (bird bones): dive-pecks from above. Recruited in the Glasslands.", tex=512)
+
+
+def _ogre_head(F, nt, s):
+    c = _human_head_ogre(F, nt, s)
+
+
+def _human_head_ogre(F, nt, s):
+    from missions_fable_god_lib import _human_head
+    c = _human_head(F, nt, s, "msn_ogre", SB, "wild", "fur_dark", None, True, 1.6, 9)
+    F.add(sphere(0.32 * s, loc=tuple(c + V(0, -0.12 * s, -0.25 * s)), color="msn_ogre", segs=14, rings=8, scale=(1.15, 0.9, 0.7)), "Head")
+    for x in (-1, 1):
+        F.add(cone(0.06 * s, 0.3 * s, loc=tuple(c + V(x * 0.17 * s, -0.33 * s, -0.12 * s)), color="tooth", segs=6), "Head")
+        F.add(tube([tuple(c + V(x * 0.2 * s, -0.05 * s, 0.3 * s)), tuple(c + V(x * 0.35 * s, -0.15 * s, 0.6 * s)), tuple(c + V(x * 0.32 * s, -0.35 * s, 0.85 * s))],
+                   [0.1 * s, 0.07 * s, 0.01 * s], color="horn", segs=8, smooth=2), "Head")
+    for k in range(7):                                                  # rebar crown
+        a = math.radians(k * 51)
+        F.add(rod(c + V(math.cos(a) * 0.3 * s, math.sin(a) * 0.32 * s, 0.25 * s), c + V(math.cos(a) * 0.38 * s, math.sin(a) * 0.4 * s, 0.6 * s), 0.03 * s,
+                  color="rust"), "Head")
+    F.add(torus(0.33 * s, 0.04 * s, loc=tuple(c + V(0, 0.02 * s, 0.27 * s)), color="rust", seg=20, seg2=4), "Head")
+    return c
+
+
+@builder
+def Ogre_King():
+    s = 12.0 / 6
+    F = humanoid(H=12.0, shoulders=1.35, girth=1.4, belly=0.65, hunch=10, skin="msn_ogre", shirt="msn_ogre", pants="cloth_brown", shoes="msn_ogre",
+                 head=_human_head_ogre, arm_l=(25, 15, 25), arm_r=(15, 40, 55), leg_l=(10, 8, 10), leg_r=(9, -6, 6), fists=(True, True),
+                 seed=39, limb=1.4, muscle=1.1, lumpy=0.04)
+    j = F.j
+    hood_plate = sphere(0.75 * s, color="paint_red", segs=18, rings=10, scale=(1.0, 0.45, 0.8))
+    move(hood_plate, loc=tuple(j["chest"] + V(0, -0.55 * s, 0.1 * s)))
+    F.add(hood_plate, "UpperTorso")
+    for x in (-0.4, 0.0, 0.4):
+        F.add(sphere(0.06 * s, loc=tuple(j["chest"] + V(x * s, -0.88 * s, 0.4 * s)), color="steel_dark", segs=6, rings=4), "UpperTorso")
+    for nm, side in (("L", 1), ("R", -1)):                                # road-sign pauldrons
+        sg = cyl(0.55 * s, 0.08 * s, color="msn_sign_green" if side > 0 else "paint_yellow", segs=8)
+        move(sg, rot=(0, side * 70, 0), loc=tuple(j["sh" + nm] + V(side * 0.25 * s, 0, 0.25 * s)))
+        F.add(sg, "UpperTorso")
+    F.add(cloth(1.8 * s, 1.6 * s, nx=8, ny=6, color="msn_lionfur" if "msn_lionfur" else "fur_red", thickness=0.06 * s,
+                shape=lambda u, v: (0, -0.35 * s * math.sin(u * math.pi), 0), loc=tuple(V(0, j["waist"].y - 0.55 * s, j["waist"].z - 0.15 * s))),
+          "LowerTorso")
+    belt(F, s, col="leather_dark", buckle="rust", rx=0.95 * s, ry=0.78 * s)
+    g = grip_point(F, "R")
+    club = [lathe([(0.0, -0.8), (0.18, -0.75), (0.18, 0.5), (0.4, 1.2), (0.5, 3.8), (0.42, 4.3), (0.0, 4.4)], color="steel_dark", segs=14,
+                  scale=(s, s, s))]
+    rnd = random.Random(4)
+    for k in range(36):
+        z = rnd.uniform(1.3, 4.1) * s
+        a = rnd.uniform(0, 2 * math.pi)
+        r = (0.4 + 0.1 * (z / s - 1.2) / 3) * s
+        club.append(cone(0.09 * s, 0.22 * s, color="rust", segs=6))
+        orient(club[-1], V(math.cos(a), math.sin(a), 0), V(math.cos(a) * r, math.sin(a) * r, z))
+    for o in club:
+        move(o, rot=(-40, 0, 0), loc=tuple(g))
+    F.add(club, "RightHand")
+    export_fig(F, "Ogre_King", fcat("Momotaro"),
+               "Rigged final-trial boss (R15 bones), 12 studs: the Ogre King of Ogre Island in scrap armour, with a "
+               "studded lamp-post club. Eyes are _Glow (Neon).")
+
+
+def _drill_bit(L=4.0, R=0.9, col="steel_dark"):
+    out = [cone(R, L, color=col, segs=16)]
+    pts = []
+    for i in range(60):
+        t = i / 59
+        a = t * 6 * 2 * math.pi
+        r = R * (1 - t) + 0.05
+        pts.append((math.cos(a) * r, math.sin(a) * r, -L / 2 + t * L))
+    out.append(tube(pts, 0.09, color="steel", segs=5))
+    return out
+
+
+@builder
+def Rusted_Steam_Drill():
+    p = []
+    for x in (-1.6, 1.6):
+        p.append(box((0.3, 18.0, 0.35), loc=(x, 0, 0.35), color="rust_dark"))
+    for k in range(12):
+        p.append(box((4.6, 0.8, 0.25), loc=(0, -8.2 + k * 1.5, 0.12), color="wood_dark"))
+    p.append(box((3.6, 12.0, 0.6), loc=(0, 0.5, 1.9), color="rust", bevel=0.06))
+    for y in (-3.5, 4.5):
+        for x in (-1.6, 1.6):
+            p.append(cyl(0.9, 0.3, loc=(x, y, 1.4), rot=(0, 90, 0), color="rust_dark", segs=18))
+            p.append(cyl(0.3, 0.4, loc=(x, y, 1.4), rot=(0, 90, 0), color="steel_dark", segs=10))
+    p.append(cyl(1.6, 7.5, loc=(0, 1.5, 4.0), rot=(90, 0, 0), color="rust", segs=22))
+    for y in (-1.8, 0.2, 2.2, 4.4):
+        p.append(torus(1.62, 0.07, loc=(0, y, 4.0), rot=(90, 0, 0), color="rust_dark", seg=26, seg2=5))
+    p.append(box((3.4, 2.8, 3.6), loc=(0, 6.4, 4.0), color="rust_dark", bevel=0.1))
+    p.append(box((1.0, 0.2, 1.0), loc=(0, 7.85, 3.4), color="iron", bevel=0.05))
+    p.append(cyl(0.5, 3.2, loc=(0, -1.0, 6.8), color="iron", segs=14))
+    p.append(lathe([(0.5, 0.0), (0.9, 0.6), (0.85, 0.7), (0.45, 0.2)], color="iron", segs=14, loc=(0, -1.0, 8.3)))
+    p.append(lathe([(0.0, 0.0), (0.6, 0.0), (0.55, 0.5), (0.0, 0.8)], color="brass", segs=14, loc=(0, 2.5, 5.5)))
+    for side in (-1, 1):
+        p.append(cyl(0.45, 2.6, loc=(side * 1.9, -1.5, 3.6), rot=(90, 0, 0), color="steel_dark", segs=12))
+        p.append(rod((side * 1.9, -2.8, 3.6), (side * 1.4, -4.6, 3.3), 0.12, color="steel"))
+        p.append(tube([(side * 1.6, 2.0, 5.2), (side * 2.2, 0.0, 4.8), (side * 2.0, -1.0, 4.0)], 0.12, color="copper", segs=8, smooth=2))
+    p.append(box((2.2, 1.2, 2.2), loc=(0, -4.6, 3.4), color="steel_dark", bevel=0.08))
+    for o in _drill_bit(4.6, 0.95):
+        move(o, rot=(90, 0, 0), loc=(0, -7.9, 3.4))
+        p.append(o)
+    for (x, z) in ((-0.8, 7.2), (0.8, 7.0)):
+        p.append(cyl(0.3, 0.15, loc=(x, 7.85, 4.8), rot=(90, 0, 0), color="brass", segs=14))
+        p.append(cyl(0.24, 0.05, loc=(x, 7.94, 4.8), rot=(90, 0, 0), color="glass", segs=14))
+    p.append(torus(0.5, 0.06, loc=(1.3, 7.9, 3.0), rot=(90, 0, 0), color="iron", seg=16, seg2=4))
+    K.export_asset(p, "Rusted_Steam_Drill", fcat("John Henry"), origin="bottom",
+                   roblox="Anchored trigger beside the half-dug tunnel (ordinary, no glow). Roars awake on the 1,000th "
+                          "hammer strike on the rock face; race it.", notes="~18 long on its own rails.")
+
+
+@builder
+def Drill_Myth_Engine():
+    F = Fig()
+    H = 14.0
+    J = {"pelvis": V(0, 0, 6.6), "chest": V(0, 0.1, 9.6), "neck": V(0, 0.2, 11.6), "head": V(0, -0.1, 12.8)}
+    for side, nm in ((1, "Left"), (-1, "Right")):
+        J[nm + "Hip"] = V(side * 1.6, 0, 6.2)
+        J[nm + "Knee"] = V(side * 2.0, -0.6, 3.4)
+        J[nm + "Ankle"] = V(side * 2.1, 0.3, 0.9)
+        J[nm + "Toe"] = V(side * 2.1, -1.6, 0.4)
+        J[nm + "Sh"] = V(side * 3.0, 0.2, 10.6)
+        J[nm + "El"] = V(side * 3.8, -0.5, 7.9)
+        J[nm + "Wr"] = V(side * 3.7, -2.2, 6.4)
+    # torso: a boiler standing upright, riveted, with a belief-furnace window
+    F.add(cyl(2.1, 4.8, loc=(0, 0.1, 9.4), color="rust", segs=22), "UpperTorso")
+    for z in (7.4, 9.0, 10.6, 11.6):
+        F.add(torus(2.12, 0.08, loc=(0, 0.1, z), color="rust_dark", seg=26, seg2=5), "UpperTorso")
+    F.add(cyl(1.0, 0.3, loc=(0, -2.0, 9.6), rot=(90, 0, 0), color="iron", segs=20), "UpperTorso")
+    F.add(cyl(0.8, 0.2, loc=(0, -2.1, 9.6), rot=(90, 0, 0), color=SB, segs=20), "UpperTorso")
+    for k in range(6):
+        a = math.radians(k * 60)
+        F.add(rod((math.cos(a) * 0.2, -2.25, 9.6 + math.sin(a) * 0.2), (math.cos(a) * 0.78, -2.25, 9.6 + math.sin(a) * 0.78), 0.05, color="iron"), "UpperTorso")
+    for x in (-0.9, 0.9):
+        F.add(cyl(0.4, 4.2, loc=(x, 1.9, 13.0), color="iron", segs=12), "UpperTorso")
+        F.add(lathe([(0.4, 0.0), (0.7, 0.5), (0.65, 0.6), (0.35, 0.15)], color="iron", segs=12, loc=(x, 1.9, 15.1)), "UpperTorso")
+    F.add(box((3.6, 2.4, 1.6), loc=(0, 0, 6.6), color="rust_dark", bevel=0.12), "LowerTorso")
+    # head: furnace box with a glowing grille
+    F.add(box((1.8, 1.6, 1.4), loc=tuple(J["head"]), color="iron", bevel=0.12), "Head")
+    F.add(box((1.3, 0.1, 0.6), loc=tuple(J["head"] + V(0, -0.82, 0.0)), color=SB), "Head")
+    for k in range(5):
+        F.add(box((0.08, 0.12, 0.65), loc=tuple(J["head"] + V(-0.5 + k * 0.25, -0.88, 0.0)), color="iron"), "Head")
+    F.add(cyl(0.12, 1.2, loc=tuple(J["head"] + V(0.5, 0.3, 1.1)), color="brass", segs=8), "Head")
+    # limbs: pistons and plate
+    for nm in ("Left", "Right"):
+        for (a, b, bone, r) in ((J[nm + "Hip"], J[nm + "Knee"], nm + "UpperLeg", 0.65), (J[nm + "Knee"], J[nm + "Ankle"], nm + "LowerLeg", 0.55),
+                                (J[nm + "Sh"], J[nm + "El"], nm + "UpperArm", 0.55), (J[nm + "El"], J[nm + "Wr"], nm + "LowerArm", 0.5)):
+            F.add(rod(a, b, r, color="rust", segs=12), bone)
+            F.add(rod(a + V(0.5, 0.3, 0), b + V(0.4, 0.3, 0), 0.15, color="steel"), bone)
+            F.add(sphere(r * 1.25, loc=tuple(a), color="steel_dark", segs=12, rings=8), bone)
+        F.add(box((1.8, 3.2, 0.8), loc=tuple(J[nm + "Ankle"] + V(0, -0.6, -0.45)), color="rust_dark", bevel=0.1), nm + "Foot")
+        for y in (-1.6, 0.4):
+            F.add(cyl(0.45, 0.35, loc=tuple(J[nm + "Ankle"] + V(0.95, y, -0.5)), rot=(0, 90, 0), color="steel_dark", segs=14), nm + "Foot")
+        F.add(sphere(1.0, loc=tuple(J[nm + "Sh"]), color="rust_dark", segs=14, rings=8, scale=(1.2, 1.1, 0.9)), nm + "UpperArm")
+    # right arm ends in the drill, left in a hammer-piston
+    for o in _drill_bit(4.2, 1.0):
+        orient(o, J["RightWr"] - J["RightEl"], J["RightWr"] + (J["RightWr"] - J["RightEl"]).normalized() * 2.2)
+        F.add(o, "RightHand")
+    F.add(cyl(1.1, 1.2, color="steel_dark", segs=14), "RightHand")
+    orient(F.parts[-1], J["RightWr"] - J["RightEl"], J["RightWr"])
+    F.add(box((1.6, 1.6, 2.4), color="iron", bevel=0.12), "LeftHand")
+    orient(F.parts[-1], J["LeftWr"] - J["LeftEl"], J["LeftWr"] + (J["LeftWr"] - J["LeftEl"]).normalized() * 0.9)
+    F.add(tube([(1.6, 1.6, 11.0), (2.8, 1.4, 10.0), (3.4, 0.6, 8.6)], 0.16, color="copper", segs=8, smooth=2), "UpperTorso")
+    F.bone("LowerTorso", J["pelvis"], J["chest"])
+    F.bone("UpperTorso", J["chest"], J["neck"], "LowerTorso")
+    F.bone("Head", J["neck"], J["head"] + V(0, 0, 1.0), "UpperTorso")
+    for nm in ("Left", "Right"):
+        F.bone(nm + "UpperLeg", J[nm + "Hip"], J[nm + "Knee"], "LowerTorso")
+        F.bone(nm + "LowerLeg", J[nm + "Knee"], J[nm + "Ankle"], nm + "UpperLeg")
+        F.bone(nm + "Foot", J[nm + "Ankle"], J[nm + "Toe"], nm + "LowerLeg")
+        F.bone(nm + "UpperArm", J[nm + "Sh"], J[nm + "El"], "UpperTorso")
+        F.bone(nm + "LowerArm", J[nm + "El"], J[nm + "Wr"], nm + "UpperArm")
+        F.bone(nm + "Hand", J[nm + "Wr"], J[nm + "Wr"] + (J[nm + "Wr"] - J[nm + "El"]).normalized() * 2.0, nm + "LowerArm")
+    export_fig(F, "Drill_Myth_Engine", fcat("John Henry"),
+               "Rigged final-trial boss (R15-named bones, all parts rigid): the steam drill rebuilt as a Myth Engine. "
+               "Furnace grille and chest window are _Glow (Neon). Constructs take double damage from John Henry.")
+
+
+@builder
+def Golden_Apple_Tree():
+    p, tips = tree(height=11.0, trunk_r=0.6, col="bark", leaf="leaf_dark", seed=12, branches=7, crown=0.8, gnarl=0.5)
+    rnd = random.Random(12)
+    for t in tips:
+        for k in range(3):
+            c = t + V(rnd.uniform(-1.5, 1.5), rnd.uniform(-1.5, 1.5), rnd.uniform(-1.4, -0.2))
+            p.append(sphere(0.32, loc=tuple(c), color="gold", segs=12, rings=8, scale=(1, 1, 0.92)))
+            p.append(cyl(0.03, 0.25, loc=tuple(c + V(0, 0, 0.38)), color="bark", segs=4))
+    p.append(sphere(0.32, loc=(1.6, -1.0, 0.3), color="gold", segs=12, rings=8))
+    p.append(ground_disc(2.6, 0.3, "snow", seed=5))
+    K.export_asset(p, "Golden_Apple_Tree", fcat("The Firebird"), origin="bottom",
+                   roblox="Anchored in the walled Reach orchard. Hide one apple per in-game night (trigger counting).")
+
+
+@builder
+def Firebird_Feather():
+    p = feather_vane(2.4, 0.7, "msn_feather_fire", seed=6)
+    for k in range(7):
+        t = 0.35 + k * 0.1
+        p.append(tube([(0.3 * math.sin(t * math.pi), t * 2.4, 0.02), (0.38 * math.sin(t * math.pi), t * 2.4 + 0.1, 0.02)], [0.04, 0.005], color="glow_fire",
+                      segs=4, flat=0.3))
+    p.append(sphere(0.13, loc=(0, 1.95, 0.04), color=SB, segs=10, rings=6, scale=(1, 1.3, 0.25)))
+    p.append(tube([(0, 0.6, 0.03), (0, 1.5, 0.035), (0, 2.3, 0.0)], 0.014, color="glow_fire", segs=4, smooth=2))
+    for o in p:
+        move(o, rot=(-75, 0, 20))
+    K.export_asset(p, "Firebird_Feather", fcat("The Firebird"), origin="center", tex=256,
+                   roblox="Carried mission item: glows brighter when the holder faces the right way (scale Neon "
+                          "brightness). Fire edges are _Glow, the eye-spot _Glow2 (silver-blue).")
+
+
+@builder
+def The_Firebird():
+    F = bird(size=3.0, body_col="msn_feather_fire", wing_col="msn_feather_fire", head_col="msn_feather_gold", beak_col="gold", leg_col="gold",
+             eyes=SB, spread=0.75, tail_len=1.6, tail_fan=0.5, crest=5, glow_tips="glow_fire", neck=0.8, feather_n=10)
+    j = F.j
+    rear = j["rear"]
+    for k in range(5):                                                   # long trailing plumes
+        a = (k - 2) * 0.18
+        d = V(math.sin(a), 1.0, -0.15).normalized()
+        pts = [rear, rear + d * 2.5 + V(0, 0, -0.4), rear + d * 5.0 + V(math.sin(a * 3), 0, 0.2), rear + d * 6.8 + V(0, 0, -0.3)]
+        F.add(tube([tuple(q) for q in pts], [0.08, 0.07, 0.05, 0.01], color="msn_feather_gold", segs=5, smooth=3, flat=0.4), "Tail")
+        F.add(sphere(0.22, loc=tuple(pts[3]), color="glow_fire", segs=8, rings=6, scale=(0.8, 1.4, 0.25)), "Tail")
+    export_fig(F, "The_Firebird", fcat("The Firebird"),
+               "Rigged bird (Body, Neck, Head, WingL/R, LegL/R, Tail). Lands in the orchard on the third night. Flame "
+               "feather tips are _Glow (warm), eyes _Glow2 (silver-blue).")
+
+
+@builder
+def Great_Grey_Wolf():
+    F = quadruped(L=7.0, H=5.8, W=1.1, fur="fur_grey", leg_col="fur_grey", eyes="topaz", head="wolf", tail=0.9, chest=1.1, leg_t=1.2,
+                  lumpy=0.05, seed=41, neck_up=0.7, head_scale=1.1, tail_r=1.3)
+    s = 5.8 / 3.0
+    j = F.j
+    rnd = random.Random(41)
+    for i in range(18):
+        t = i / 17
+        p = j["neck1"].lerp(j["hips"], t)
+        for sx in (-1, 1):
+            F.add(cone(0.16 * s, 0.45 * s * (1.2 - t * 0.6), loc=tuple(p + V(sx * rnd.uniform(0.1, 0.3) * s, 0, 0.5 * s)),
+                       rot=(-75, sx * rnd.uniform(5, 20), 0), color="fur_grey", segs=5), "Spine" if t > 0.5 else "Chest")
+    for i in range(12):
+        a = i / 11 * math.pi
+        F.add(cone(0.15 * s, 0.45 * s, loc=tuple(j["neck0"] + V(math.cos(a) * 0.5 * s, -0.1 * s, -math.sin(a) * 0.3 * s)),
+                   rot=(-120, math.degrees(math.cos(a)) * 0.5, 0), color="fur_white", segs=5), "Neck")
+    export_fig(F, "Great_Grey_Wolf", fcat("The Firebird"),
+               "Rigged mount (quadruped bones). Offers to carry the player across the Reach; add a seat at the shoulders.")
+
+
+@builder
+def Kashchei_the_Deathless():
+    s = 7.6 / 6
+    F = humanoid(H=7.6, shoulders=0.95, girth=0.7, hips=0.85, hunch=8, skin="bone", shirt="cloth_black", pants="cloth_black", shoes="iron",
+                 hand_col="bone", eyes=SB, nose=0.4, beard=1.8, hair_col="fur_white", robe="cloth_black", robe_flare=1.2, arm_l=(25, 30, 40),
+                 arm_r=(20, 40, 30), fists=(False, True), seed=42, limb=0.72, arm_len=1.1, neck=1.2)
+    j = F.j
+    c = j["head_c"]
+    for x in (-0.12, 0.12):                                              # sunken sockets, cheekbones
+        F.add(sphere(0.09 * s, loc=tuple(c + V(x * s, -0.25 * s, 0.03 * s)), color="soot", segs=8, rings=6, scale=(1.2, 0.5, 1.0)), "Head")
+    for k in range(9):                                                   # tall iron crown
+        a = math.radians(k * 40)
+        h = (0.6 + 0.35 * (k % 2)) * s
+        F.add(cone(0.06 * s, h, loc=tuple(c + V(math.cos(a) * 0.3 * s, math.sin(a) * 0.32 * s, 0.3 * s + h / 2)), color="iron", segs=5), "Head")
+    F.add(torus(0.33 * s, 0.05 * s, loc=tuple(c + V(0, 0.02 * s, 0.28 * s)), color="iron", seg=22, seg2=5), "Head")
+    for k in range(5):                                                   # bare ribcage under an open robe
+        F.add(torus(0.42 * s - k * 0.02 * s, 0.04 * s, loc=tuple(j["chest"] + V(0, -0.05 * s, 0.35 * s - k * 0.18 * s)), color="bone", seg=20, seg2=4,
+                    arc=150, rot=(0, 0, 195), scale=(1.0, 0.75, 1.0)), "UpperTorso")
+    F.add(sphere(0.38 * s, loc=tuple(j["chest"] + V(0, 0.0, 0.0)), color="void", segs=12, rings=8, scale=(0.9, 0.6, 1.2)), "UpperTorso")
+    for nm, side in (("L", 1), ("R", -1)):
+        for k in range(3):
+            F.add(cone(0.12 * s, (0.5 - k * 0.1) * s, loc=tuple(j["sh" + nm] + V(side * (0.1 + k * 0.12) * s, 0.05 * s, 0.25 * s)),
+                       rot=(0, side * (20 + k * 15), 0), color="iron", segs=6), "UpperTorso")
+        F.add(sphere(0.38 * s, loc=tuple(j["sh" + nm] + V(side * 0.05 * s, 0, 0.05 * s)), color="iron", segs=12, rings=8, scale=(1, 1, 0.7)), "UpperTorso")
+    cloak(F, s, "cloth_black", length=6.0 * s, width=2.5, flare=0.9, wrap=0.6, seed=9, collar=True)
+    g = grip_point(F, "R")
+    sw = _straight_sword(4.6, col="steel_dark", grip_col="leather_dark", guard_col="iron", width=0.13)
+    for o in sw:
+        move(o, rot=(-100, 0, 0), loc=tuple(g))
+    F.add(sw, "RightHand")
+    export_fig(F, "Kashchei_the_Deathless", fcat("The Firebird"),
+               "Rigged final-trial boss (R15 bones). Can't die while the needle is whole (see Needle_Egg). Eyes are "
+               "_Glow (Neon); the void in his chest is where his death is not.")
+
+
+@builder
+def Deathless_Chest():
+    p = []
+    p.append(box((3.0, 1.8, 1.4), loc=(0, 0, 0.7), color="wood_dark", bevel=0.08))
+    lid = lathe([(0.0, -1.5), (0.9, -1.5), (0.9, 1.5), (0.0, 1.5)], color="wood_dark", segs=4)
+    K.delete(lid)
+    lid = cyl(0.9, 3.0, loc=(0, 0, 1.4), rot=(0, 90, 0), color="wood_dark", segs=20)
+    for v in lid.data.vertices:
+        if v.co.z < 1.4:
+            v.co.z = 1.4
+    p.append(lid)
+    for x in (-1.1, 0.0, 1.1):
+        p.append(box((0.22, 1.86, 1.45), loc=(x, 0, 0.72), color="iron"))
+        p.append(torus(0.91, 0.09, loc=(x, 0, 1.4), rot=(0, 90, 0), color="iron", seg=20, seg2=4, arc=180, scale=(1, 1, 1)))
+    p.append(box((0.6, 0.25, 0.7), loc=(0, -1.0, 1.15), color="iron", bevel=0.05))
+    p.append(torus(0.22, 0.06, loc=(0, -1.12, 0.75), rot=(90, 0, 0), color="iron", seg=12, seg2=4))
+    p += chain([(-1.6, -0.95, 0.5), (0.0, -1.3, 1.25), (1.6, -0.95, 0.5)], link=0.3, wire=0.05, color="rust")
+    for k in range(6):                                                  # oak roots gripping it
+        a = k * 1.05
+        st = V(math.cos(a) * 2.6, math.sin(a) * 1.8, 1.6 + 0.3 * (k % 2))
+        p.append(tube([tuple(st), tuple(st * 0.75 + V(0, 0, 0.6)), tuple(V(math.cos(a) * 1.4, math.sin(a) * 0.9, 1.9)), tuple(V(math.cos(a) * 0.6, math.sin(a) * 0.4, 2.3))],
+                      [0.35, 0.28, 0.2, 0.08], color="bark", segs=8, smooth=2))
+        p.append(tube([tuple(st), tuple(st + V(math.cos(a) * 1.2, math.sin(a) * 1.0, -1.6))], [0.35, 0.2], color="bark", segs=8))
+    p.append(ground_disc(3.3, 0.35, "dirt", seed=7))
+    K.export_asset(p, "Deathless_Chest", fcat("The Firebird"), origin="bottom",
+                   roblox="Anchored under the oak: the chest (hare, duck, egg inside). Open to release the hare chase.")
+
+
+@builder
+def Needle_Egg():
+    p = []
+    egg = lathe([(0.0, 0.0), (0.3, 0.04), (0.5, 0.25), (0.55, 0.55), (0.48, 0.9), (0.28, 1.15), (0.0, 1.22)], color="msn_egg_stone", segs=24)
+    p.append(egg)
+    p.append(tube([(0.5, -0.2, 0.3), (0.45, -0.3, 0.55), (0.52, -0.15, 0.75), (0.4, -0.3, 0.95)], 0.02, color="soot", segs=4))
+    nd = [cyl(0.018, 1.3, loc=(0, 0, 0), color="steel_light", segs=6), cone(0.018, 0.12, loc=(0, 0, 0.7), color="steel_light", segs=6),
+          torus(0.03, 0.01, loc=(0, 0, -0.62), rot=(90, 0, 0), color="steel_light", seg=8, seg2=4)]
+    for o in nd:
+        move(o, rot=(0, 70, 25), loc=(0.35, -0.2, 0.62))
+    p += nd
+    p.append(sphere(0.05, loc=(-0.2, 0.08, 0.38), color=SB, segs=8, rings=6))
+    p.append(sphere(0.06, loc=(0.47, -0.25, 0.62), color=SB, segs=8, rings=6))
+    K.export_asset(p, "Needle_Egg", fcat("The Firebird"), origin="bottom", tex=256,
+                   roblox="Carried mission item during the final trial. Break the needle (the eye-light is _Glow) to make "
+                          "Kashchei mortal.")
+
+
+def _page(col, w=1.3, h=1.7, seed=1, curl=0.07):
+    pg = cloth(w, h, nx=14, ny=18, thickness=0.012, color=col,
+               shape=lambda u, v: (0.0, curl * math.sin(u * math.pi) + 0.025 * math.sin(v * 7 + seed), 0))
+    rnd = random.Random(seed)
+    for v in pg.data.vertices:                                       # torn left edge
+        if v.co.x < -w / 2 + 0.02:
+            v.co.x += rnd.uniform(0.0, 0.05)
+    move(pg, rot=(-90, 0, 0), loc=(0, h / 2, 0.02))
+    return pg
+
+
+def _scrawl(p, x0, x1, y, rnd, z=0.06, col="ink"):
+    x = x0
+    while x < x1:
+        L = rnd.uniform(0.06, 0.2)
+        pts = [(x + L * k / 5, y + 0.016 * math.sin(k * 2.7 + x * 9), z) for k in range(6)]
+        p.append(tube(pts, 0.006, color=col, segs=4, flat=0.3))
+        x += L + rnd.uniform(0.03, 0.06)
+
+
+@builder
+def W_Journal_Page():
+    p = [_page("msn_paper_page", seed=1)]
+    rnd = random.Random(2)
+    for i in range(13):
+        y = 0.62 - i * 0.105
+        p.append(box((1.2, 0.006, 0.004), loc=(0.02, y, 0.06), color="cloth_blue"))
+        if 0 < i < 12:
+            _scrawl(p, -0.42, 0.5 - (0.45 if i == 11 else 0.0), y + 0.03, rnd)
+    p.append(box((0.004, 1.6, 0.004), loc=(-0.45, 0.0, 0.061), color="cloth_red"))
+    p.append(tube([(0.2, -0.66, 0.065), (0.25, -0.72, 0.065), (0.29, -0.66, 0.065), (0.33, -0.72, 0.065), (0.37, -0.66, 0.065)], 0.01, color="ink", segs=4, flat=0.3))
+    star = slab([(math.cos(math.pi / 2 + i * math.pi / 5) * (0.09 if i % 2 == 0 else 0.04), math.sin(math.pi / 2 + i * math.pi / 5) * (0.09 if i % 2 == 0 else 0.04))
+                 for i in range(10)], 0.01, color=SB, loc=(0.5, 0.72, 0.07))
+    p.append(star)
+    K.export_asset(p, "W_Journal_Page", FAB + "Pages_and_Margin_Notes", origin="bottom", tex=512,
+                   roblox="Collectible Page (Pages I-XI, one mesh): a torn page from W.'s night-shift journal. Rises from "
+                          "the ground with the star; the drawn star is _Glow (Neon). Text lives in the UI.")
+
+
+@builder
+def W_Journal_Page_XII():
+    p = [_page("msn_paper_page", seed=12)]
+    rnd = random.Random(12)
+    for i in range(8):
+        y = 0.62 - i * 0.105
+        p.append(box((1.2, 0.006, 0.004), loc=(0.02, y, 0.06), color="cloth_blue"))
+        if 0 < i < 7:
+            _scrawl(p, -0.42, 0.5 - (0.6 if i == 6 else 0.0), y + 0.03, rnd)
+    # the bottom third is burned away: charred, curling edge and grey ash
+    edge = []
+    for k in range(15):
+        x = -0.62 + k * 1.24 / 14
+        edge.append((x, -0.25 + 0.08 * math.sin(k * 1.7) + rnd.uniform(-0.04, 0.04)))
+    char = slab(edge + [(0.62, -0.85), (-0.62, -0.85)], 0.016, color="msn_paper_burnt", loc=(0, 0, 0.05))
+    p.append(char)
+    for (x, y) in edge[::2]:
+        p.append(sphere(0.05, loc=(x, y, 0.055), color="soot", segs=6, rings=4, scale=(1.5, 1.0, 0.2)))
+    for k in range(9):
+        p.append(rock(0.07, loc=(rnd.uniform(-0.6, 0.6), rnd.uniform(-1.0, -0.4), 0.03), color="ash_light", seed=k, subdiv=1, scale=(1.4, 1.0, 0.3)))
+    for k in range(5):
+        p.append(sphere(0.012, loc=(edge[k * 3][0], edge[k * 3][1] - 0.01, 0.065), color="glow_ember", segs=4, rings=3))
+    K.export_asset(p, "W_Journal_Page_XII", FAB + "Pages_and_Margin_Notes", origin="bottom", tex=512,
+                   roblox="Collectible Page XII 'My Name': burned off below the last line; embers are _Glow (Neon).")
+
+
+@builder
+def Margin_Note():
+    p = []
+    w, h = 0.9, 0.62
+    sc = cloth(w, h, nx=10, ny=8, thickness=0.01, color="msn_paper_old",
+               shape=lambda u, v: (0, 0.04 * math.sin(u * 3.0) + 0.05 * v * v, 0))
+    rnd = random.Random(7)
+    for v in sc.data.vertices:
+        if abs(v.co.x) > w / 2 - 0.02 or v.co.z < -h + 0.02:
+            v.co.x += rnd.uniform(-0.03, 0.03)
+            v.co.z += rnd.uniform(-0.03, 0.03)
+    move(sc, rot=(-90, 0, 8), loc=(0, h / 2, 0.02))
+    p.append(sc)
+    for i in range(5):                                                 # typed lines (another hand, not W.'s)
+        y = 0.2 - i * 0.09
+        x = -0.36
+        while x < 0.36 - (0.25 if i == 4 else 0):
+            L = rnd.uniform(0.04, 0.12)
+            p.append(box((L, 0.018, 0.004), loc=(x + L / 2, y, 0.045), rot=(0, 0, 8), color="ink"))
+            x += L + 0.025
+    clip = tube([(0.3, 0.34, 0.06), (0.3, 0.1, 0.06), (0.36, 0.1, 0.06), (0.36, 0.38, 0.06), (0.24, 0.38, 0.06), (0.24, 0.18, 0.06)], 0.01, color="steel_light",
+                segs=5)
+    p.append(clip)
+    p.append(torus(0.12, 0.015, loc=(-0.2, -0.12, 0.045), color="soot", seg=18, seg2=3))
+    star = slab([(math.cos(math.pi / 2 + i * math.pi / 5) * (0.05 if i % 2 == 0 else 0.022), math.sin(math.pi / 2 + i * math.pi / 5) * (0.05 if i % 2 == 0 else 0.022))
+                 for i in range(10)], 0.008, color=SB, loc=(-0.35, 0.24, 0.05))
+    p.append(star)
+    K.export_asset(p, "Margin_Note", FAB + "Pages_and_Margin_Notes", origin="bottom", tex=256,
+                   roblox="Collectible Margin Note (all twelve Wandering Fables, one mesh): a clipped, typed scrap by "
+                          "someone other than W. The small star is _Glow (Neon). Text lives in the UI.")
 
 
 K.run_batch(BUILDERS)

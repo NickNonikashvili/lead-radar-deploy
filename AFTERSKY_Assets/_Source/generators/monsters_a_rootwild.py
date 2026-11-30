@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monsters_a_lib import *
 from monsters_a_lib import _co_nrm
 from monsters_a_graveyard import place_axes, feather, hollowed_eyes, ink_wound, shard
-from monsters_a_towking import between
 
 CAT = "Monsters/Rootwild"
 

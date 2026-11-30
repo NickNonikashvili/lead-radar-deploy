@@ -392,5 +392,4 @@ BUILDERS = [
     ("Severance", severance),
 ]
 
-if __name__ == "__main__":
-    K.run_batch(BUILDERS)
+K.run_batch(BUILDERS)

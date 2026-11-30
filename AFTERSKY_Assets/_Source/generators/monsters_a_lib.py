@@ -1147,3 +1147,58 @@ def helix_around(path, radius, turns, phase=0.0, n=60, smooth_n=4):
         r = radius(i / (n - 1)) if callable(radius) else radius
         out.append(tuple(p + (nn * math.cos(a) + b * math.sin(a)) * r))
     return out
+
+
+# ------------------------------------------------------------------------------------------------
+# Mechanical helpers (bosses, vehicles)
+# ------------------------------------------------------------------------------------------------
+def between(make, p0, p1, roll=0.0):
+    """make(L) builds a part along local +Z centred at origin; orient it from p0 to p1."""
+    a, b = Vector(p0), Vector(p1)
+    L = (b - a).length
+    ob = make(L)
+    orient_ob(ob, tuple((a + b) / 2), tuple(b - a), roll=roll)
+    return ob
+
+
+def beam(p0, p1, w, h, color, bevel=0.06, roll=0.0):
+    return between(lambda L: box((w, h, L), color=color, bevel=bevel, name="beam", segments=1), p0, p1, roll)
+
+
+def piston(p0, p1, r, ext=0.55):
+    """hydraulic ram: barrel from p0, chrome rod to p1"""
+    a, b = Vector(p0), Vector(p1)
+    m = a.lerp(b, ext)
+    barrel = between(lambda L: cyl(r, L, color="steel_dark", segs=12, name="barrel"), tuple(a), tuple(m))
+    rod = between(lambda L: cyl(r * 0.55, L, color="chrome", segs=10, name="rod"), tuple(m), tuple(b))
+    cap = between(lambda L: cyl(r * 1.15, L, color="steel", segs=12, name="gland"), tuple(m - (m - a).normalized() * 0.15),
+                  tuple(m + (b - a).normalized() * 0.05))
+    eyes = []
+    for p in (a, b):
+        e = cyl(r * 0.9, r * 1.4, color="steel_dark", segs=10, name="pin")
+        orient_ob(e, tuple(p), (1, 0, 0))
+        eyes.append(e)
+    return [barrel, rod, cap] + eyes
+
+
+def wheel(center, r=1.55, w=1.0, axis=(1, 0, 0), rim="rust", tire="rubber", segs=18, hub=True, lugs=False):
+    prof = [(0.0, -w / 2), (r * 0.72, -w / 2), (r * 0.95, -w * 0.44), (r, -w * 0.15), (r, w * 0.15), (r * 0.95, w * 0.44),
+            (r * 0.72, w / 2), (0.0, w / 2)]
+    t = lathe(prof, color=tire, segs=segs, name="tire")
+    orient_ob(t, center, axis)
+    parts = [t]
+    if hub:
+        rm = lathe([(0.0, -w * 0.53), (r * 0.5, -w * 0.53), (r * 0.62, -w * 0.45), (r * 0.62, w * 0.45),
+                    (r * 0.5, w * 0.53), (0.0, w * 0.53)], color=rim, segs=16, name="rim")
+        orient_ob(rm, center, axis)
+        parts.append(rm)
+        ax = Vector(axis).normalized()
+        for k in range(6 if lugs else 0):
+            a = 2 * math.pi * k / 6
+            u = ax.orthogonal().normalized()
+            v = ax.cross(u)
+            p = Vector(center) + ax * w * 0.55 + (u * math.cos(a) + v * math.sin(a)) * r * 0.32
+            n = cyl(0.07 * r, 0.12 * r, color="steel", segs=6, name="lugnut")
+            orient_ob(n, tuple(p), tuple(ax))
+            parts.append(n)
+    return parts

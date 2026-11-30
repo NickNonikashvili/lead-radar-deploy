@@ -777,5 +777,4 @@ BUILDERS = [
     ("The_First_Light", the_first_light),
 ]
 
-if __name__ == "__main__":
-    K.run_batch(BUILDERS)
+K.run_batch(BUILDERS)
