@@ -301,9 +301,9 @@ def _pair(fn, name, notes):
 FX = 0.5
 
 
-def boot_shell(top=1.0, toe=0.78, heel=0.73, hx=0.62, shaft=0.63, flare=0.0, thick=0.045, top_z_fn=None, fold=None, ankle=0.54):
-    prof = [(hx - 0.02, toe - 0.05, heel - 0.03, 0.0, 0), (hx, toe, heel, 0.12, 0), (hx, toe - 0.01, heel, 0.28, 0),
-            (hx - 0.01, toe - 0.08, heel - 0.01, 0.42, 0), (shaft, 0.65, 0.66, ankle, 0)]
+def boot_shell(top=1.0, toe=0.9, heel=0.73, hx=0.62, shaft=0.63, flare=0.0, thick=0.045, top_z_fn=None, fold=None, ankle=0.54):
+    prof = [(hx - 0.02, toe - 0.04, heel - 0.03, 0.0, 0), (hx, toe, heel, 0.12, 0), (hx - 0.01, toe - 0.06, heel, 0.28, 0),
+            (hx - 0.02, max(toe - 0.2, 0.68), heel - 0.01, 0.43, 0), (shaft, 0.65, 0.66, ankle, 0)]
     if top > ankle + 0.15:
         prof.append((shaft, shaft, shaft, lerp(ankle, top, 0.5), 0))
     prof.append((shaft + flare, shaft + flare, shaft + flare, top, 0))
@@ -316,7 +316,7 @@ def boot_shell(top=1.0, toe=0.78, heel=0.73, hx=0.62, shaft=0.63, flare=0.0, thi
     return Surf(base, True, thick=thick, fold=fold)
 
 
-def sole(color, thick=0.1, scale=1.05, z_top=0.03, toe=0.78, heel=0.73, hx=0.62, segs=32, heel_block=0.0, heel_col=None):
+def sole(color, thick=0.1, scale=1.05, z_top=0.03, toe=0.9, heel=0.73, hx=0.62, segs=32, heel_block=0.0, heel_col=None):
     pts = []
     for i in range(segs):
         x, y = sel(i / segs, hx * scale, toe * scale, heel * scale, 4.0)
@@ -371,7 +371,7 @@ def steel_toe_boots_left():
     p.append(S.build(36, 14, "wr_leather_tan", "upper"))
     p += sole("rubber", 0.14, z_top=0.06)
     for i in range(18):
-        x, y = sel(i / 18, 0.62 * 1.06, 0.78 * 1.06, 0.73 * 1.06, 4.0)
+        x, y = sel(i / 18, 0.62 * 1.06, 0.9 * 1.06, 0.73 * 1.06, 4.0)
         p.append(box((0.08, 0.08, 0.06), loc=(FX + x, y, -0.05), rot=(0, 0, -i * 20), color="rubber", bevel=0.01))
     p.append(patch(S, 0.9, 1.1, 0.02, 0.26, 0.03, "steel", off=0.0, nu=6, nv=3,
                    shape=lambda a, b: (lerp(-0.1, 0.1, a) % 1.0, lerp(0.02, 0.26, b)), lift=lambda a, b: 0.01))
@@ -411,14 +411,14 @@ def crampons_left():
     p += sole("rubber", 0.12, z_top=0.05)
     rim = []
     for i in range(29):
-        x, y = sel(i / 28, 0.66, 0.82, 0.76, 4.0)
+        x, y = sel(i / 28, 0.66, 0.94, 0.76, 4.0)
         rim.append((FX + x, y, -0.06))
     p.append(tube(rim, 0.025, color="wr_ice_steel", segs=6))
     for i in range(10):
-        x, y = sel((i + 0.5) / 10, 0.62, 0.74, 0.7, 4.0)
+        x, y = sel((i + 0.5) / 10, 0.62, 0.84, 0.7, 4.0)
         p.append(cone(0.035, 0.18, loc=(FX + x * 0.95, y * 0.95, -0.14), rot=(180, 0, 0), color="wr_ice_steel", segs=5))
     for dx in (-0.15, 0.15):
-        p.append(cone(0.04, 0.24, loc=(FX + dx, -0.88, -0.07), rot=(105, 0, 0), color="wr_ice_steel", segs=5))
+        p.append(cone(0.04, 0.24, loc=(FX + dx, -1.0, -0.07), rot=(105, 0, 0), color="wr_ice_steel", segs=5))
     p.append(tube([(FX - 0.6, -0.1, -0.06), (FX, -0.12, -0.08), (FX + 0.6, -0.1, -0.06)], 0.03, color="wr_ice_steel", segs=6))
     for v in (0.22, 0.48):
         p.append(strap_on(S, [(0.05, v), (0.25, v), (0.5, v), (0.75, v), (0.95, v)], 0.07, 0.02, "hivis_orange", samples=20, off=0.0))
@@ -441,7 +441,7 @@ def gargoyle_talons_left():
     p.append(patch(S, 0.86, 1.14, 0.12, 0.42, 0.07, "wr_gargoyle", off=0.0, nu=6, nv=3,
                    shape=lambda a, b: (lerp(-0.14, 0.14, a) % 1.0, lerp(0.12, 0.42, b))))
     for dx in (-0.28, 0.0, 0.28):
-        base = V((FX + dx, -0.7, 0.2))
+        base = V((FX + dx, -0.82, 0.2))
         pts = [base, base + V((dx * 0.2, -0.22, 0.02)), base + V((dx * 0.3, -0.42, -0.1)), base + V((dx * 0.35, -0.5, -0.26))]
         p.append(tube([tuple(x) for x in pts], [0.1, 0.08, 0.05, 0.0], color="wr_gargoyle_dark", segs=8, smooth=3))
     bs = V((FX, 0.72, 0.18))
@@ -455,9 +455,10 @@ def gargoyle_talons_left():
 
 def seven_league_boots_left():
     p = []
-    S = boot_shell(top=1.45, toe=0.8, fold=lambda u, v: 0.015 * (0.5 + 0.5 * nz(u * 5, v * 8, 0, 5)) * sstep(0.4, 0.6, v))
+    S = boot_shell(top=1.45, toe=0.92, fold=lambda u, v: 0.015 * (0.5 + 0.5 * nz(u * 5, v * 8, 0, 5)) * sstep(0.4, 0.6, v))
     p.append(S.build(36, 16, "wr_leather_brown", "boot"))
-    p += sole("leather_dark", 0.09, z_top=0.04, toe=0.8, heel_block=0.08)
+    p += sole("leather_dark", 0.09, z_top=0.04, toe=0.92)
+    p.append(box((0.5, 0.36, 0.1), loc=(FX, 0.48, -0.09), color="leather_dark", bevel=0.02))
     cuff = Surf(limb_P([(0.66, 0.66, 0.66, 1.28, 0), (0.74, 0.74, 0.74, 1.5, 0), (0.86, 0.86, 0.86, 1.7, 0)], FX, 0.0, 3.0),
                 True, thick=0.05, fold=lambda u, v: 0.03 * (0.5 - 0.5 * math.cos(u * TAU * 7)) * v)
     p.append(cuff.build(36, 4, "wr_leather_tan", "cuff"))
@@ -483,11 +484,11 @@ def glass_slippers_left():
     p = []
     def tz(u):
         c = math.cos(u * TAU)
-        return -0.08 * max(0.0, c) + 0.05 * max(0.0, -c)
-    S = boot_shell(top=0.3, thick=0.035, top_z_fn=tz)
+        return -0.06 * max(0.0, c) + 0.1 * max(0.0, -c) ** 2
+    S = boot_shell(top=0.3, toe=1.0, thick=0.035, top_z_fn=tz)
     p.append(S.build(36, 6, "wr_clearglass", "slipper", bevel=False))
-    p += sole("wr_clearglass", 0.05, z_top=0.02)
-    p.append(cyl(0.11, 0.18, r_top=0.08, loc=(FX, 0.5, -0.08), color="wr_clearglass", segs=14))
+    p += sole("wr_clearglass", 0.05, z_top=0.02, toe=1.0)
+    p.append(lathe([(0.0, -0.24), (0.06, -0.24), (0.07, -0.12), (0.11, 0.0), (0.0, 0.0)], loc=(FX, 0.55, 0.0), color="wr_clearglass", segs=14))
     p.append(row_tube_s(S, 1.0, 0.022, "wr_clearglass"))
     q, n = S.at(0.0, 0.85, 0.02)
     for s_ in (-1, 1):
@@ -503,7 +504,7 @@ def gravity_boots_left():
     p += sole("gunmetal", 0.16, z_top=0.07)
     rim = []
     for i in range(33):
-        x, y = sel(i / 32, 0.62 * 1.07, 0.78 * 1.07, 0.73 * 1.07, 4.0)
+        x, y = sel(i / 32, 0.62 * 1.07, 0.9 * 1.07, 0.73 * 1.07, 4.0)
         rim.append((FX + x, y, -0.02))
     p.append(tube(rim, 0.025, color="glow_purple", segs=6))
     p.append(cyl(0.22, 0.02, loc=(FX, 0.0, -0.095), color="glow_purple", segs=20))

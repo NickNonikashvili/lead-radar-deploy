@@ -240,8 +240,8 @@ def _loose_helmet(seed=0, crest=False, res=(24, 16)):
     add_noise(sh, 0.025, scale=4.0, seed=seed)
     P = [sh]
     if crest:
-        P.append(tube([B0.head_c + Vector((0, -0.25, 0.38)), B0.head_c + Vector((0, 0.0, 0.62)),
-                       B0.head_c + Vector((0, 0.35, 0.5)), B0.head_c + Vector((0, 0.5, 0.1))], [0.05, 0.08, 0.07, 0.03],
+        P.append(tube([B0.head_c + Vector((0, -0.22, 0.34)), B0.head_c + Vector((0, 0.0, 0.5)),
+                       B0.head_c + Vector((0, 0.28, 0.42)), B0.head_c + Vector((0, 0.38, 0.15))], [0.05, 0.08, 0.07, 0.03],
                       color="chn_robe_red", smooth=3, segs=8, flat=0.3))
     xf(P, Matrix.Translation(-B0.head_c))
     return P
