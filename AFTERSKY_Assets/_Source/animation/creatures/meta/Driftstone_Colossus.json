@@ -1,0 +1,140 @@
+{
+ "name": "Driftstone_Colossus",
+ "folder": "Monsters/Skyfall_Isles/Driftstone_Colossus",
+ "category": "Monsters/Skyfall_Isles",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  12.6,
+  5.32,
+  14.24
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 5.433,
+   "frames": 163,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus/Driftstone_Colossus_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.4,
+   "frames": 72,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.203,
+     "frame": 36,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus/Driftstone_Colossus_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.9,
+   "frames": 57,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.709
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.771,
+     "frame": 23,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.864,
+     "frame": 26,
+     "name": "VFX_Impact"
+    },
+    {
+     "t": 0.973,
+     "frame": 29,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wound-up straight punch: shoulder and hip coil back (0.71s telegraph), then the whole body drives the fist forward.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus/Driftstone_Colossus_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus/Driftstone_Colossus_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 3.267,
+   "frames": 98,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.225,
+     "frame": 37,
+     "name": "VFX_Crumble"
+    },
+    {
+     "t": 2.041,
+     "frame": 61,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.041,
+     "frame": 61,
+     "name": "DeathGround"
+    },
+    {
+     "t": 3.266,
+     "frame": 98,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Seizes, then the knees go and it collapses forward into a kneeling heap of parts (crumble VFX).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Driftstone_Colossus/Driftstone_Colossus_Death.fbx"
+  }
+ ]
+}

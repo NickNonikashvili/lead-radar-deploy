@@ -1,0 +1,135 @@
+{
+ "name": "Ink_Behemoth",
+ "folder": "Monsters/The_Wound/Ink_Behemoth",
+ "category": "Monsters/The_Wound",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  11.1,
+  6.01,
+  10.64
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/The_Wound/Ink_Behemoth.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.933,
+   "frames": 148,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Deep, slow breathing; shoulders roll.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Ink_Behemoth/Ink_Behemoth_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.6,
+   "frames": 48,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.803,
+     "frame": 24,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Knuckle-walk: torso pitched forward, long arms swinging to the ground.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Ink_Behemoth/Ink_Behemoth_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.333,
+   "frames": 70,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.787
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.937,
+     "frame": 28,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.982,
+     "frame": 29,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.982,
+     "frame": 29,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 1.167,
+     "frame": 35,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Double-fist/weapon ground slam: crouches, rises to full height with both arms overhead and HOLDS (0.79s telegraph), then crashes down. Circular shockwave at impact (VFX_Shockwave).",
+   "file": "Animations/Creatures/Monsters/The_Wound/Ink_Behemoth/Ink_Behemoth_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.633,
+   "frames": 19,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Ink_Behemoth/Ink_Behemoth_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.467,
+   "frames": 74,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.421,
+     "frame": 43,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.471,
+     "frame": 74,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/The_Wound/Ink_Behemoth/Ink_Behemoth_Death.fbx"
+  }
+ ]
+}

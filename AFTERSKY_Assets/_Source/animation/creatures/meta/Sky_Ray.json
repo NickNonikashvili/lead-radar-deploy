@@ -1,0 +1,114 @@
+{
+ "name": "Sky_Ray",
+ "folder": "Monsters/Skyfall_Isles/Sky_Ray",
+ "category": "Monsters/Skyfall_Isles",
+ "cls": "ray",
+ "role": "monster",
+ "size": [
+  12.73,
+  11.4,
+  1.86
+ ],
+ "bones": 8,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Skyfall_Isles/Sky_Ray.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 2.367,
+   "frames": 71,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Glide hover: slow rippling wingbeats, tail streaming.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Sky_Ray/Sky_Ray_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.6,
+   "frames": 48,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Glide-flap: big rippling manta wingbeats that travel from root to tip.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Sky_Ray/Sky_Ray_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.567,
+   "frames": 47,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.588
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.661,
+     "frame": 20,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.809,
+     "frame": 24,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Banking wing-slap: rolls away and lifts the wing (0.59s telegraph), then rolls back and slaps down across the target; tail barb follows.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Sky_Ray/Sky_Ray_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.4,
+   "frames": 12,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Jolts back, wings jerking open.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Sky_Ray/Sky_Ray_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 1.733,
+   "frames": 52,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.953,
+     "frame": 29,
+     "name": "DeathGround"
+    },
+    {
+     "t": 1.747,
+     "frame": 52,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last wing-flare, then it crumples onto its side, wings folding as it falls.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Sky_Ray/Sky_Ray_Death.fbx"
+  }
+ ]
+}

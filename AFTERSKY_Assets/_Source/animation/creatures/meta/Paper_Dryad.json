@@ -1,0 +1,130 @@
+{
+ "name": "Paper_Dryad",
+ "folder": "Monsters/Rootwild/Paper_Dryad",
+ "category": "Monsters/Rootwild",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  4.46,
+  3.01,
+  8.07
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Rootwild/Paper_Dryad.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.6,
+   "frames": 108,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with a slow weight shift and look-around.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Paper_Dryad/Paper_Dryad_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.233,
+   "frames": 37,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.62,
+     "frame": 19,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Walk cycle, planted IK feet, counter-rotating shoulders.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Paper_Dryad/Paper_Dryad_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.5,
+   "frames": 45,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.33
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.165,
+     "frame": 5,
+     "name": "VFX_Charge"
+    },
+    {
+     "t": 0.476,
+     "frame": 14,
+     "name": "Release"
+    }
+   ],
+   "notes": "Cast: draws both hands in to the chest, trembling with gathered light (0.33s telegraph), then thrusts forward. Spawn the projectile/beam on Release.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Paper_Dryad/Paper_Dryad_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Rootwild/Paper_Dryad/Paper_Dryad_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.467,
+   "frames": 74,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 0.282,
+     "frame": 8,
+     "name": "SFX_Wail"
+    },
+    {
+     "t": 0.79,
+     "frame": 24,
+     "name": "VFX_Dissolve"
+    },
+    {
+     "t": 2.482,
+     "frame": 74,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Convulses upright, then folds and sinks through the floor while dissolving (fade the mesh from VFX_Dissolve; despawn at DeathEnd).",
+   "file": "Animations/Creatures/Monsters/Rootwild/Paper_Dryad/Paper_Dryad_Death.fbx"
+  }
+ ]
+}

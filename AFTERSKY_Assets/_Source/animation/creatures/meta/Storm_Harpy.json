@@ -1,0 +1,120 @@
+{
+ "name": "Storm_Harpy",
+ "folder": "Monsters/Skyfall_Isles/Storm_Harpy",
+ "category": "Monsters/Skyfall_Isles",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  11.09,
+  3.81,
+  8.05
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Skyfall_Isles/Storm_Harpy.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.6,
+   "frames": 108,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Combat-ready crouch, arms loose, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Storm_Harpy/Storm_Harpy_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.0,
+   "frames": 30,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "SFX_Flap"
+    }
+   ],
+   "notes": "Flight: wing-arms beat in big strokes, talons tucked, body pitched forward and bobbing with each beat.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Storm_Harpy/Storm_Harpy_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.333,
+   "frames": 40,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.33
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.381,
+     "frame": 11,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.566,
+     "frame": 17,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rears back with both arms raised (0.33s telegraph), then lunges and rakes both hands down. Short frontal hitbox.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Storm_Harpy/Storm_Harpy_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.567,
+   "frames": 17,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Storm_Harpy/Storm_Harpy_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.267,
+   "frames": 68,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.296,
+     "frame": 39,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.254,
+     "frame": 68,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Storm_Harpy/Storm_Harpy_Death.fbx"
+  }
+ ]
+}

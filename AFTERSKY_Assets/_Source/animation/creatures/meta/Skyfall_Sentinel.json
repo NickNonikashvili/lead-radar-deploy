@@ -1,0 +1,130 @@
+{
+ "name": "Skyfall_Sentinel",
+ "folder": "Monsters/Skyfall_Isles/Skyfall_Sentinel",
+ "category": "Monsters/Skyfall_Isles",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  9.05,
+  5.52,
+  13.0
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 4.233,
+   "frames": 127,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Upright, chest out, slow breathing.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel/Skyfall_Sentinel_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.333,
+   "frames": 70,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.167,
+     "frame": 35,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy stomping walk: big hip drop and sway on every footfall (camera shake on Footstep for big rigs).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel/Skyfall_Sentinel_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.767,
+   "frames": 53,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.702
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.748,
+     "frame": 22,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.961,
+     "frame": 29,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Lunging thrust: draws the weapon/arm back and sinks the hips (0.70s telegraph), then drives straight forward with a long step. Narrow, long hitbox in front.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel/Skyfall_Sentinel_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.667,
+   "frames": 20,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Heavy flinch: barely staggers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel/Skyfall_Sentinel_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.633,
+   "frames": 79,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.519,
+     "frame": 46,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.519,
+     "frame": 46,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.641,
+     "frame": 79,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/Skyfall_Isles/Skyfall_Sentinel/Skyfall_Sentinel_Death.fbx"
+  }
+ ]
+}

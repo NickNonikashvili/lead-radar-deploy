@@ -1,0 +1,125 @@
+{
+ "name": "Starburnt_Hollowed",
+ "folder": "Monsters/The_Wound/Starburnt_Hollowed",
+ "category": "Monsters/The_Wound",
+ "cls": "biped",
+ "role": "monster",
+ "size": [
+  3.75,
+  4.05,
+  5.76
+ ],
+ "bones": 16,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/The_Wound/Starburnt_Hollowed.png",
+ "summary": "",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 3.233,
+   "frames": 97,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop with sudden Hollowed head/shoulder twitches.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Starburnt_Hollowed/Starburnt_Hollowed_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 1.5,
+   "frames": 45,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 0.757,
+     "frame": 23,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Hollowed shamble: dragging steps, head lolling, one arm dead.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Starburnt_Hollowed/Starburnt_Hollowed_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 1.333,
+   "frames": 40,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    0.451
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.493,
+     "frame": 15,
+     "name": "HitStart"
+    },
+    {
+     "t": 0.67,
+     "frame": 20,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Wide horizontal sweep right-to-left: coils the torso to the right with the weapon arm back (0.45s telegraph), steps in and unwinds through ~150 degrees in front. Hitbox is a frontal arc.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Starburnt_Hollowed/Starburnt_Hollowed_Attack1.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.5,
+   "frames": 15,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Stagger: snaps back from the blow and recovers. Play at Action2 priority over the current clip.",
+   "file": "Animations/Creatures/Monsters/The_Wound/Starburnt_Hollowed/Starburnt_Hollowed_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 2.033,
+   "frames": 61,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 1.161,
+     "frame": 35,
+     "name": "DeathGround"
+    },
+    {
+     "t": 2.019,
+     "frame": 61,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Reels from the blow, knees buckle, then topples backwards and lies still (ash/ink burst at DeathGround).",
+   "file": "Animations/Creatures/Monsters/The_Wound/Starburnt_Hollowed/Starburnt_Hollowed_Death.fbx"
+  }
+ ]
+}

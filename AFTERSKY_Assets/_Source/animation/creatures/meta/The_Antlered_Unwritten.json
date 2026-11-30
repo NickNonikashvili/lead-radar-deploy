@@ -1,0 +1,277 @@
+{
+ "name": "The_Antlered_Unwritten",
+ "folder": "Monsters/Rootwild/The_Antlered_Unwritten",
+ "category": "Monsters/Rootwild",
+ "cls": "quadruped",
+ "role": "boss",
+ "size": [
+  10.56,
+  18.12,
+  30.89
+ ],
+ "bones": 20,
+ "preview_action": "Attack1",
+ "preview": "Animations/Previews/Creatures/Monsters/Rootwild/The_Antlered_Unwritten.png",
+ "summary": "Rootwild boss: blank-faced stag with branch antlers.",
+ "actions": [
+  {
+   "name": "Idle",
+   "length": 6.333,
+   "frames": 190,
+   "loop": true,
+   "priority": "Idle",
+   "telegraph": null,
+   "markers": [],
+   "notes": "Breathing loop: ribcage swell, head scanning, tail sway (each head looks on its own for multi-head rigs).",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Idle.fbx"
+  },
+  {
+   "name": "Move",
+   "length": 2.967,
+   "frames": 89,
+   "loop": true,
+   "priority": "Movement",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "CameraShake"
+    },
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "Footstep"
+    },
+    {
+     "t": 1.49,
+     "frame": 45,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.49,
+     "frame": 45,
+     "name": "Footstep"
+    }
+   ],
+   "notes": "Heavy walk cycle in place with IK-planted paws, spine flex and head/tail counter-motion.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Move.fbx"
+  },
+  {
+   "name": "Attack1",
+   "length": 2.867,
+   "frames": 86,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.033
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 0.775,
+     "frame": 23,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 1.147,
+     "frame": 34,
+     "name": "HitStart"
+    },
+    {
+     "t": 1.197,
+     "frame": 36,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.42,
+     "frame": 43,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Gore: lowers the head and scrapes a forefoot (1.03s telegraph), drives forward and tosses the head up and sideways (launch).",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Attack1.fbx"
+  },
+  {
+   "name": "Attack2",
+   "length": 4.1,
+   "frames": 123,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    1.835
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 2.004,
+     "frame": 60,
+     "name": "HitStart"
+    },
+    {
+     "t": 2.064,
+     "frame": 62,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.064,
+     "frame": 62,
+     "name": "VFX_Shockwave"
+    },
+    {
+     "t": 2.343,
+     "frame": 70,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Rear-up stomp: rears up on the hind legs, forelegs pawing the air, and hangs at the top (1.84s telegraph), then slams both forefeet down. Shockwave ring at impact.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Attack2.fbx"
+  },
+  {
+   "name": "Special",
+   "length": 7.633,
+   "frames": 229,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": [
+    0.0,
+    2.607
+   ],
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "TelegraphStart"
+    },
+    {
+     "t": 1.024,
+     "frame": 31,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 2.142,
+     "frame": 64,
+     "name": "SFX_Scrape"
+    },
+    {
+     "t": 2.607,
+     "frame": 78,
+     "name": "ChargeStart"
+    },
+    {
+     "t": 2.607,
+     "frame": 78,
+     "name": "HitStart"
+    },
+    {
+     "t": 5.587,
+     "frame": 168,
+     "name": "ChargeEnd"
+    },
+    {
+     "t": 6.052,
+     "frame": 182,
+     "name": "CameraShake"
+    },
+    {
+     "t": 6.052,
+     "frame": 182,
+     "name": "HitEnd"
+    }
+   ],
+   "notes": "Antler Charge: Lowers the branch-antlers, paws the ground and charges. Antler Charge: lowers the head and paws the ground twice (2.61s telegraph), then gallops in place for 2.98s (game code drives the root between ChargeStart and ChargeEnd) and finishes with an upward toss.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Special.fbx"
+  },
+  {
+   "name": "Roar",
+   "length": 6.133,
+   "frames": 184,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "IntroStart"
+    },
+    {
+     "t": 1.769,
+     "frame": 53,
+     "name": "CameraShake"
+    },
+    {
+     "t": 1.769,
+     "frame": 53,
+     "name": "SFX_Roar"
+    },
+    {
+     "t": 6.145,
+     "frame": 184,
+     "name": "IntroEnd"
+    }
+   ],
+   "notes": "Intro/roar: drops the head low, then rears the chest and roars at the sky, jaws wide, shaking.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Roar.fbx"
+  },
+  {
+   "name": "Hit",
+   "length": 0.933,
+   "frames": 28,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "HitReact"
+    }
+   ],
+   "notes": "Flinch: body jolts sideways, head snaps away from the blow.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Hit.fbx"
+  },
+  {
+   "name": "Death",
+   "length": 4.1,
+   "frames": 123,
+   "loop": false,
+   "priority": "Action",
+   "telegraph": null,
+   "markers": [
+    {
+     "t": 0.0,
+     "frame": 0,
+     "name": "DeathStart"
+    },
+    {
+     "t": 2.328,
+     "frame": 70,
+     "name": "CameraShake"
+    },
+    {
+     "t": 2.328,
+     "frame": 70,
+     "name": "DeathGround"
+    },
+    {
+     "t": 4.097,
+     "frame": 123,
+     "name": "DeathEnd"
+    }
+   ],
+   "notes": "Death: a last snap of the jaws, the legs buckle and it rolls onto its side; legs go limp.",
+   "file": "Animations/Creatures/Monsters/Rootwild/The_Antlered_Unwritten/The_Antlered_Unwritten_Death.fbx"
+  }
+ ]
+}
