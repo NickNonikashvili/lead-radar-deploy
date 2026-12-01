@@ -122,7 +122,7 @@ for sh in SHOTS:
         isl = H.skyfall_isles(cam, 0, 4800, 1400, 650, 6, (3.5, 6))
         H.shot(OUTD + NAME + "_B.png", cam, look, 24, 1.35, PREVIEW, fog_vol=vol, fog_density=0.00024)
         H.remove([g] + isl)
-    elif sh == "C":
+    elif sh == "C" and (PREVIEW or H.c_allowed()):
         cam = (-36, 12, S.ground_z(-36, 12) + 4.5)
         look = (0, 0, LZ + 21)
         H.moon(cam, el=31, distance=2400, scale=8.0, glow=0.9)

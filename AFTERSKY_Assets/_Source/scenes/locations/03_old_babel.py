@@ -283,7 +283,7 @@ for sh in SHOTS:
         isl = H.skyfall_isles(cam, WOUND_AZ, 4800, 1400, 700, 6, (3.5, 6))
         H.shot(OUTD + NAME + "_B.png", cam, look, 24, 1.35, PREVIEW, fog_vol=vol, fog_density=0.00024)
         H.remove([g] + isl)
-    elif sh == "C":
+    elif sh == "C" and (PREVIEW or H.c_allowed()):
         cam = (-28, -165, 7)
         look = (8, 20, 34)
         H.moon(cam)

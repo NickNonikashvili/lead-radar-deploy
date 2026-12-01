@@ -801,9 +801,9 @@ def stats():
 PREVIEW_DIR = "/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart2"
 
 
-def render(path, shot, exposure=1.2, bloom=0.08, samples=24, res=(1920, 1080)):
-    """Final render (1920x1080, 24 samples per the lead). With env LOCKIT_PREVIEW=1 renders a quick 960x540 preview to the
-    scratchpad instead."""
+def render(path, shot, exposure=1.2, bloom=0.08, samples=16, res=(1280, 720)):
+    """Render per the lead's fast settings: 1280x720, 16 samples, coarse volumetrics (tile 16, 16 samples).
+    With env LOCKIT_PREVIEW=1 renders a quick 640x360 preview to the scratchpad instead."""
     import time
     t = time.time()
     lights_cheap()
@@ -812,6 +812,39 @@ def render(path, shot, exposure=1.2, bloom=0.08, samples=24, res=(1920, 1080)):
         return
     if os.environ.get("LOCKIT_PREVIEW"):
         path = os.path.join(PREVIEW_DIR, "prev_" + os.path.basename(path))
-        res, samples = (960, 540), 12
-    S.render(path, res=res, samples=samples, exposure=exposure, bloom=bloom)
+        res, samples = (640, 360), 8
+    S.render(path, res=res, samples=samples, exposure=exposure, bloom=bloom, vol_tile='16', vol_samples=16)
     print(f"[LOCKIT] shot {shot} rendered in {time.time() - t:.0f}s")
+
+
+class Views:
+    """Several cameras sharing one scene build: culling and LOD use the union / nearest camera."""
+    def __init__(self, views):
+        self.v = views                      # list of (cam, look, lens)
+
+    def vis(self, x, y, m=14, md=3000):
+        return any(in_view(c, l, ln, x, y, m, md) for c, l, ln in self.v)
+
+    def dist(self, x, y):
+        return min(math.hypot(x - c[0], y - c[1]) for c, l, ln in self.v)
+
+
+def rig_begin():
+    """Remember existing objects; everything created until rig_end() goes into a camera-relative sky rig."""
+    return set(bpy.context.scene.objects)
+
+
+def rig_end(before, name="SkyRig"):
+    rig = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(rig)
+    for o in bpy.context.scene.objects:
+        if o not in before and o is not rig and o.parent is None and o.type != 'LIGHT':
+            o.parent = rig
+    return rig
+
+
+def shot_only(objs_by_shot, shot):
+    """Show only this shot's camera-local objects (rain/snow/ash streaks)."""
+    for k, objs in objs_by_shot.items():
+        for o in objs:
+            o.hide_render = (k != shot)

@@ -157,7 +157,7 @@ for sh in SHOTS:
         cam = (PE + 6.5, -66, 4.2 + 6.0)
         look = (PE + 3.5, 40, 8.5)
         H.shot(OUTD + NAME + "_B.png", cam, look, 22, 1.6, PREVIEW, fog_vol=vol, fog_density=0.004, fog_end=400, cull_margin=None)
-    elif sh == "C":
+    elif sh == "C" and (PREVIEW or H.c_allowed()):
         cam = (TH.x + 12, TH.y + 23, 8.5)
         look = (TH.x - 2, TH.y - 6, 9)
         H.shot(OUTD + NAME + "_C.png", cam, look, 22, 1.5, PREVIEW, fog_vol=vol, fog_density=0.005, fog_end=200, cull_margin=None)

@@ -321,6 +321,17 @@ def remove(obs):
             pass
 
 
+LAST_TIME = [0.0]
+MAX_TIME = [0.0]
+
+
+def c_allowed(limit=120.0):
+    """Shot C only if the A/B renders of this run were fast enough to grab C in under ~2 minutes."""
+    ok = MAX_TIME[0] < limit
+    print("C_ALLOWED", ok, round(MAX_TIME[0], 1))
+    return ok
+
+
 def shot(path, cam_loc, look_at, lens=24.0, exposure=1.2, preview=False, bloom=0.08, gtao=4.0, fog_vol=None,
          fog_density=None, fog_end=None, roll=0.0, shift_y=0.0, cull_margin=18.0):
     hidden = cull(cam_loc, look_at, lens, cull_margin) if cull_margin is not None else []
@@ -347,8 +358,13 @@ def shot(path, cam_loc, look_at, lens=24.0, exposure=1.2, preview=False, bloom=0
         S.render(p, res=res, samples=smp, bloom=bloom, exposure=exposure, gtao=gtao, vol_tile='8', vol_samples=32)
         print("RENDER_TIME", res, smp, round(_t.time() - t, 1))
     else:
-        S.render(path, res=(1920, 1080), samples=24, bloom=bloom, exposure=exposure, gtao=gtao)
+        import time as _t
+        t = _t.time()
+        S.render(path, res=(1280, 720), samples=16, bloom=bloom, exposure=exposure, gtao=gtao, vol_tile='16', vol_samples=16)
+        LAST_TIME[0] = _t.time() - t
+        print("RENDER_TIME", path, round(LAST_TIME[0], 1))
     fe = bpy.context.scene.eevee.volumetric_end
+    MAX_TIME[0] = max(MAX_TIME[0], LAST_TIME[0])
     bpy.data.objects.remove(cam, do_unlink=True)
     uncull(hidden)
     return fe
