@@ -141,7 +141,7 @@ def shot_B():
 def shot_C():
     # inside: black void, fragments of Old Babel adrift, white-edged cracks, the way out
     exit_ = (6, 230, 46)
-    rift(exit_, 3.2, rz=0, light=2.4)
+    rift(exit_, 3.2, rz=0, light=0.8)
     pieces = [OB + "Babel_Tower_Floor_Concrete", OB + "Babel_Tower_Floor_Bay", OB + "Babel_Tower_Floor_Corner",
               OB + "Babel_Tower_Floor_Flooded", OB + "Babel_Tower_Top_Broken", OB + "Babel_Highway_Deck_Broken",
               OB + "Babel_Rooftop_Stair_Hut", GT + "Bus_On_Side", GT + "Crushed_Car_Block", OB + "Babel_Rooftop_Water_Tank",
@@ -180,7 +180,7 @@ def shot_C():
     S.place("NPCs/Lamplighter_Male", (-4, 14, tz0), (0, 0, 190), 1.0)
     shell = E.sphere((0, 120, 0), 1400, VOID, "VoidShell", segs=32)
     shell.visible_shadow = False
-    return dict(cam=(-14, -22, tz0 + 16), look=(4, 200, 40), lens=22, exp=1.3, moon=0.15, fog=0.002)
+    return dict(cam=(-14, -22, tz0 + 16), look=(4, 200, 40), lens=22, exp=0.9, moon=0.25, fog=0.00025)
 
 
 street()
@@ -195,5 +195,6 @@ spC["cam"] = tuple(Vector(spC["cam"]) + off)
 spC["look"] = tuple(Vector(spC["look"]) + off)
 specs.append(("C", spC))
 print("BUILD", round(time.time() - t0, 1), flush=True)
-E.run_shots(FOLDER, specs, t0=t0)
+ONLY = [a for a in sys.argv[sys.argv.index("--") + 1:] if a in ("A", "B", "C")] if "--" in sys.argv else []
+E.run_shots(FOLDER, [sp for sp in specs if not ONLY or sp[0] in ONLY], t0=t0)
 print("TOTAL", round(time.time() - t0, 1))

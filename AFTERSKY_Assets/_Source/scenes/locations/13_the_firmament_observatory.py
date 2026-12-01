@@ -95,9 +95,10 @@ def shot_C():
     seat = (hits[-1] if hits else 4.2) + 2.2
     print("SEAT", seat)
     S.place(NOTE, (0.2, -0.6, seat + 0.02), (0, 0, 20), 1.0)
-    E.lamp((0, -2.5, seat + 2.5), WHITE, 120, 0.3, "NoteKey", vol=0.0)
-    E.lamp((-1, -6, 14), "e8ecff", 800, 2, "LoneStar", vol=0.4)
-    return dict(cam=(-5.2, -9.5, seat + 3.2), look=(0.1, -0.4, seat + 0.6), lens=32, exp=1.3, gtao=2.0)
+    E.lamp((0, -2.5, seat + 2.5), WHITE, 60, 0.3, "NoteKey", vol=0.0)
+    E.lamp((-1, -6, 14), "e8ecff", 900, 2, "LoneStar", vol=0.4)
+    E.lamp((-6, -12, 9), "aab6d0", 500, 3, "ColdFill", vol=0.1)
+    return dict(cam=(-5.2, -9.5, seat + 3.2), look=(0.1, -0.4, seat + 0.6), lens=32, exp=0.6, gtao=2.0)
 
 
 groups, specs = {}, []
@@ -115,8 +116,22 @@ def only(name):
     return f
 
 
+import bpy
+
+
+def dim_for_c():
+    only("C")()
+    # after the first Witness the Engine is dark: stored stars dimmed, its lamps out
+    E.set_glow(ENGINE, 0.6)
+    for n in ("EngineGlow", "EngineLow"):
+        ob = bpy.data.objects.get(n)
+        if ob:
+            ob.hide_render = True
+
+
 for name, sp in specs:
-    sp["pre"] = only(name)
+    sp["pre"] = only(name) if name != "C" else dim_for_c
 print("BUILD", round(time.time() - t0, 1), flush=True)
-E.run_shots(FOLDER, specs, t0=t0)
+ONLY = [a for a in sys.argv[sys.argv.index("--") + 1:] if a in ("A", "B", "C")] if "--" in sys.argv else []
+E.run_shots(FOLDER, [sp for sp in specs if not ONLY or sp[0] in ONLY], t0=t0)
 print("TOTAL", round(time.time() - t0, 1))
