@@ -54,7 +54,7 @@ def blank(rel):
 
 def unwritten_flood(n=10):
     # the Great Doors burst (phase 1): the Unwritten and a tide of blank shapes pour in from the south
-    S.place(UNW, (0, -31, 1.0), (0, 0, 0), 1.0)
+    S.place(UNW, (0, -31, 1.0), (0, 0, 180), 1.0)
     rels = ["Monsters/The_Wound/Unwritten_Knight", "Monsters/The_Wound/Starburnt_Hollowed", "Monsters/Old_Babel/Faceless_Clerk",
             "Monsters/The_Wound/Crater_Wyrm", "Monsters/Graveyard_of_Trucks/" + "Rust_Hound"]
     rels = [r for r in rels if os.path.exists(os.path.join(S.ROOT, r))]
@@ -64,7 +64,7 @@ def unwritten_flood(n=10):
         x = rnd.uniform(-12, 12); y = rnd.uniform(-34, -22)
         if abs(x) < 4 and y < -27:
             continue
-        S.place(rnd.choice(rels), (x, y, 1.0), (0, 0, rnd.uniform(-30, 30)), 1.0)
+        S.place(rnd.choice(rels), (x, y, 1.0), (0, 0, 180 + rnd.uniform(-30, 30)), 1.0)
     # black light with a white edge spilling through the doorway
     E.area_light((0, -46, 12), (0, 0, 6), size=14, energy=2.5e4, hexcol=WHITE, name="DoorVoidEdge").data.volume_factor = 1.0
     E.lamp((0, -33, 8), WHITE, 6e3, 1, "UnwrittenEdge", vol=0.6)
@@ -78,14 +78,14 @@ def wren(loc, rz, alpha=0.5, strength=3.0):
 
 def shot_A():
     unwritten_flood(12)
-    wren((3.5, -8.6, 2.2), 200, 0.55, 3.5)
+    wren((3.5, -8.6, 2.2), 15, 0.55, 3.5)
     S.place("NPCs/Lamplighter_Female", (-5, -15, 1.0), (0, 0, 0), 1.0)   # the Stray, guarding the Engine
     S.camera((23, 19, 13), (-5, -36, 13), lens=16)
     return 1.25
 
 
 def shot_B():
-    wren((0, -9.6, 2.2), 180, 0.6, 3.0)
+    wren((0, -9.6, 2.2), 0, 0.6, 3.0)
     S.place("NPCs/Lamplighter_Male", (2.2, -24, 1.0), (0, 0, 180), 1.0)   # the Stray (third person)
     S.camera((3.5, -33, 7.0), (0, 0, 15), lens=17)
     return 1.3

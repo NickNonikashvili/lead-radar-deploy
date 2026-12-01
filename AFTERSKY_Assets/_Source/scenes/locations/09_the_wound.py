@@ -120,20 +120,22 @@ for (x, y, rz, rel, sc) in [(-150, -330, 30, SC + "Sky_Skel_Mid_Collapsed", 1.0)
 # ---------------- The Crater Heart (region boss) at the centre
 hz = S.ground_z(0, 0)
 S.place(M + "The_Crater_Heart", (0, 0, hz - 2), (0, 0, 200), 1.6)
-E.lamp((0, 0, hz + 22), STAR, 2.5e6, 8, "HeartLight", vol=0.5, shadow=True)
-E.lamp((0, 0, hz + 6), GOLD, 6e5, 4, "HeartLow", vol=0.3)
+CLOSE = SHOTS[0] in "BC"
+E.lamp((0, 0, hz + 22), STAR, 2.5e6 if not CLOSE else 1.2e6, 8, "HeartLight", vol=0.5 if not CLOSE else 0.12, shadow=True)
+E.lamp((0, 0, hz + 6), GOLD, 6e5 if not CLOSE else 2e5, 4, "HeartLow", vol=0.3 if not CLOSE else 0.05)
 up = E.area_light((0, 0, hz + 40), (0, 0, hz + 800), size=300, energy=5e6, hexcol="ffd28a", name="WoundUpGlow")
-up.data.volume_factor = 0.04
+up.data.volume_factor = 0.04 if not CLOSE else 0.0
 # haze column of starlight above the heart
-E.glow_volume((0, 0, hz - 10), (280, 280, 1000), GOLD, density=0.0015, emission=0.014, fall=2.4, name="HeartColumn",
+E.glow_volume((0, 0, hz - 10), (280, 280, 1000), GOLD, density=0.0015, emission=0.014 if not CLOSE else 0.006, fall=2.4 if not CLOSE else 3.5, name="HeartColumn",
               noise_scale=0.006)
-E.glow_volume((0, 0, hz - 10), (1000, 1000, 200), GOLD, density=0.0005, emission=0.0025, fall=1.2, name="CraterHaze")
+if not CLOSE:
+    E.glow_volume((0, 0, hz - 10), (1000, 1000, 200), GOLD, density=0.0005, emission=0.0025, fall=1.2, name="CraterHaze")
 # lights along the fissures (emissive meshes don't light the scene in EEVEE)
 for k in range(10):
     th = 36 * k + 11
     for rr in (120, 230, 340):
         x, y = rr * math.cos(math.radians(th)), rr * math.sin(math.radians(th))
-        E.lamp((x, y, S.ground_z(x, y) + 6), GOLD, 9e4 * (1.4 - rr / 400), 6, "Fissure", vol=0.3)
+        E.lamp((x, y, S.ground_z(x, y) + 6), GOLD, 9e4 * (1.4 - rr / 400), 6, "Fissure", vol=0.3 if not CLOSE else 0.03)
 
 # ---------------- the Skyfall Isles floating above
 ZK = 0.72  # isle height compression for the crater shots
@@ -175,7 +177,7 @@ for i in range(26):
 
 # ---------------- sky, moon, fog
 S.night_sky(zenith="07070b", horizon="2a2620", glow_dir=(0, 1), glow_hex=GOLD, glow_strength=1.1, glow_width=0.45)
-S.fog(0.00042, "a39a8c", anisotropy=0.55, end=9000)
+S.fog(0.00042 if not CLOSE else 0.00022, "a39a8c", anisotropy=0.55, end=9000)
 
 
 def figure_pack(cx, cy, face, n, seed, rels=None, spread=8):
@@ -217,7 +219,7 @@ def shot_B():
     px, py = -70, -235
     cam = Vector((px, py, S.ground_z(px, py) + 6.0))
     # the player (a Stray, stand-in figure) in front-left of the camera
-    S.place("NPCs/Lamplighter_Female", (px + 2.8, py + 9, S.ground_z(px + 2.8, py + 9)), (0, 0, E.face_to((px, py), (0, 0)) + 180 + 10), 1.0)
+    S.place("NPCs/Lamplighter_Female", (px + 2.8, py + 9, S.ground_z(px + 2.8, py + 9)), (0, 0, E.face_to((px, py), (0, 0)) + 6), 1.0)
     # pack ahead
     figure_pack(-40, -150, (px, py), 5, 11, [M + "Starburnt_Hollowed", M + "Starburnt_Hollowed", M + "Unwritten_Knight"], 10)
     S.place(M + "Ink_Behemoth", (-12, -120, S.ground_z(-12, -120)), (0, 0, E.face_to((-12, -120), (px, py))), 1.0)
@@ -231,19 +233,19 @@ def shot_B():
         S.place_on_ground(W + "Wound_Star_Fused_Rubble", x, y, rot_z=x * 7, scale=sc, sink=0.5)
     E.lamp((px + 4, py + 14, S.ground_z(px, py) + 3), GOLD, 6000, 2, "FissureNear", vol=0.2)
     S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
-    S.camera(tuple(cam), (-14, -10, hz + 95), lens=22)
-    return 1.2
+    S.camera(tuple(cam), (-14, -10, cam.z + 22), lens=22)
+    return 0.8
 
 
 def shot_C():
     # landmark: The Crater Heart, low and close, the fused-rubble arena ring, the starlight column and isles above
     cam = Vector((38, -78, 0)); cam.z = S.ground_z(cam.x, cam.y) + 9
-    figure_pack(18, -34, (0, 0), 3, 31, [M + "Starburnt_Hollowed"], 6)
+    figure_pack(18, -34, (30, -60), 3, 31, [M + "Starburnt_Hollowed"], 6)
     S.place("NPCs/Lamplighter_Male", (30, -60, S.ground_z(30, -60)), (0, 0, E.face_to((30, -60), (0, 0)) ), 1.0)
     S.place(M + "Unwritten_Knight", (-20, -40, S.ground_z(-20, -40)), (0, 0, E.face_to((-20, -40), (30, -60))), 1.0)
     S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
-    S.camera(tuple(cam), (-6, 10, hz + 34), lens=24)
-    return 1.0
+    S.camera(tuple(cam), (-6, 10, hz + 26), lens=24)
+    return 0.8
 
 
 FN = {"A": shot_A, "B": shot_B, "C": shot_C}

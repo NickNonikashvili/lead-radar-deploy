@@ -300,8 +300,6 @@ S.place(MG + "The_Tow_King", (TK[0], TK[1], S.ground_z(*TK) - 0.4), (0, 0, 215))
 # ---------------------------------------------------------------- Kindle on the ridge + its Lantern
 H.kindle(detail="far")
 LZ = S.ground_z(0, 0) + 26
-H.halo((0, 0, LZ), (CA[0], CA[1], 60), 42, "ffb347", 2.6, 2.4, "LanternHalo")
-H.halo((0, 0, LZ + 6), (CA[0], CA[1], 60), 220, "ff9a40", 0.22, 2.0, "KindleHalo")
 lb = H.clear_sightline((CB_P.x, CB_P.y, S.ground_z(CB_P.x, CB_P.y) + 6), (0, 0, LZ - 20), 24, 16)
 la = H.clear_sightline((CA[0], CA[1], S.ground_z(*CA) + 30), (0, 0, LZ), 18, 14)
 print("sightline cleared", lb, la)
@@ -322,15 +320,19 @@ for sh in SHOTS:
         cam = (CA[0], CA[1], S.ground_z(*CA) + 30)
         look = (-10, -300, cam[2] - 95)
         H.moon(cam)
+        hl = [H.halo((0, 0, LZ), cam, 42, "ffb347", 2.6, 2.4, "LanternHalo"), H.halo((0, 0, LZ + 6), cam, 220, "ff9a40", 0.22, 2.0, "KindleHalo")]
         H.shot(OUTD + NAME + "_A.png", cam, look, 38, 1.35, PREVIEW, fog_vol=vol, fog_density=0.00028)
+        H.remove(hl)
     elif sh == "B":
         cam = (CB_P.x, CB_P.y, S.ground_z(CB_P.x, CB_P.y) + 6.0)
         look = (cam[0] + CB_D.x * 400 - CB_R.x * 30, cam[1] + CB_D.y * 400 - CB_R.y * 30, cam[2] + 30)
         H.moon(cam)
+        hl = [H.halo((0, 0, LZ), cam, 16, "ffb347", 2.4, 2.4, "LanternHalo"), H.halo((0, 0, LZ + 6), cam, 80, "ff9a40", 0.12, 2.0, "KindleHalo")]
         H.shot(OUTD + NAME + "_B.png", cam, look, 24, 1.4, PREVIEW, fog_vol=vol, fog_density=0.0003)
+        H.remove(hl)
     elif sh == "C":
         cam = (CC[0], CC[1], S.ground_z(*CC) + 4.5)
-        look = (WAKE[0] + 30, WAKE[1] - 8, wz + 15)
+        look = (WAKE[0] + 30, WAKE[1] - 8, wz + 24)
         H.moon(cam, el=28, distance=2400, scale=8.5, glow=0.9)
         fill = H.lamp((CC[0] - 10, CC[1] - 6, cam[2] + 12), "9fb0d0", 12000, 8, False, "CamFill")
         H.shot(OUTD + NAME + "_C.png", cam, look, 24, 1.4, PREVIEW, fog_vol=vol, fog_density=0.0004)

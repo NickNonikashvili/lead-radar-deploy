@@ -83,16 +83,16 @@ def height(x, y):
 
 
 def far_height(x, y):
-    d = math.hypot(x - 800, y)
-    base = height(x, y) if d < 2400 else 0
-    m = 900 * (rfbm(x, y, 0.00045, 5, 11.0) - 0.25) * K.smooth(1800, 3500, d) + 120
-    return max(base, m) if d > 2000 else base
+    if abs(x - 900) < 2280 and abs(y) < 2280:
+        return -300.0                                   # hidden under the detailed terrain
+    d = math.hypot(x - 900, y)
+    m = 900 * (rfbm(x, y, 0.00045, 5, 11.0) - 0.25) * K.smooth(2200, 3800, d) + 120
+    return max(height(x, y), m)
 
 
 def build_world(cam, look, lens):
     S.terrain(size=(4600, 4600), res=440, height=height, ground="snow", loc=(900, 0, 0))
-    K.terrain_mesh((16000, 16000), 260, lambda x, y: far_height(x, y) - (3 if math.hypot(x - 900, y) < 2300 else 0),
-                   K.ground_mat("snow", name="FarSnow"), loc=(900, 0, 0))
+    K.terrain_mesh((16000, 16000), 260, far_height, K.ground_mat("snow", name="FarSnow"), loc=(0, 0, 0))
 
     def vis(x, y, m=14, md=3600):
         return K.in_view(cam, look, lens, x, y, m, md)
@@ -162,7 +162,7 @@ def build_world(cam, look, lens):
                 off += 1.5
             y = yc + side * (off - 3)
             S.place(FR + "Frostbound_Frozen_Helmet_Wall", (x, y, height(x, y) - 2.5),
-                    (0, 0, (180 if side > 0 else 0) + rnd.uniform(-6, 6)), rnd.uniform(1.0, 1.3))
+                    (0, 0, (0 if side > 0 else 180) + rnd.uniform(-6, 6)), rnd.uniform(1.0, 1.3))
         if k % 2 == 0:
             S.place(FR + "Frostbound_Frozen_Helmet_Cluster", (x + rnd.uniform(-8, 8), yc + rnd.uniform(-4, 4),
                                                               height(x, yc) - 1.2), (0, 0, rnd.uniform(0, 360)), 1.0)
@@ -207,8 +207,7 @@ def aurora_sky(cam, seed=2):
         K.aurora(pts, bz, hh, seed=seed + k, strength=st, ray_scale=55 + 10 * k, name=f"Aurora{k}")
 
 
-def detail_A():
-    c, look, lens = CAM["A"]
+def detail_A(c, look):
     rnd = random.Random(51)
     sx, sy = SHIP
     S.place_on_ground(MON + "Captain_Hoarfrost", sx - 30, sy - 22, 70, 0.9, 1.0)
@@ -225,8 +224,7 @@ def detail_A():
               alpha=0.7, seed=3, flake=True, name="Snow")
 
 
-def detail_B():
-    c, look, lens = CAM["B"]
+def detail_B(c, look):
     rnd = random.Random(61)
     x0 = c[0]
     # the narrowest point: the helmet ice sheet and loose helmets
@@ -254,8 +252,7 @@ def detail_B():
               alpha=0.7, seed=6, flake=True, name="Snow")
 
 
-def detail_C():
-    c, look, lens = CAM["C"]
+def detail_C(c, look):
     ox, oy = PEAK
     oz = height(ox, oy)
     S.place_on_ground(MON + "Aurora_Fox", ox - 20, oy - 26, 30, 1.0)
@@ -266,7 +263,7 @@ def detail_C():
 
 
 DETAIL = {"A": detail_A, "B": detail_B, "C": detail_C}
-EXPO = {"A": 1.25, "B": 1.4, "C": 1.3}
+EXPO = {"A": 1.4, "B": 1.6, "C": 1.4}
 LOOK_DZ = {"A": 170.0, "B": 230.0, "C": 14.0}
 
 for shot in SHOTS:
@@ -281,11 +278,11 @@ for shot in SHOTS:
         c = (c[0], c[1], c[2] + 30)
     look = (look[0], look[1], (height(look[0], look[1]) if shot == "C" else height(c[0], c[1])) + LOOK_DZ[shot])
     build_world(c, look, lens)
-    DETAIL[shot]()
+    DETAIL[shot](c, look)
     K.glow_card(c, WOUND_AZ, dist=5000, width=7000, height=1600, z=100, strength=2.6)
     K.skyfall_isles(c, WOUND_AZ, dist=5000, spread=9, count=8, el=(5.0, 11.0), scale=(7, 14), seed=8)
     K.atmosphere(c, WOUND_AZ, fog=0.00028, fog_hex="9aa8bc", fog_end=6000, glow=1.8, moon_el=27, moon_scale=12,
-                 moon_energy=2.2, moon_glow=3.0, wound_light=0.18, fill=0.10, shadow_dist=2000)
+                 moon_energy=2.8, moon_glow=3.0, wound_light=0.25, fill=0.2, shadow_dist=2000)
     K.mist((900, 0), (6000, 6000), 0, 140, density=0.003, hexcol="a6b3c4", falloff=2.2)
     S.camera(c, look, lens=lens)
     print(f"[LOCKIT] {shot}: {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")

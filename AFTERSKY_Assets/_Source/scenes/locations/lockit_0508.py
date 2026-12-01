@@ -801,8 +801,8 @@ def stats():
 PREVIEW_DIR = "/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart2"
 
 
-def render(path, shot, exposure=1.2, bloom=0.08, samples=48, res=(1920, 1080)):
-    """Final render (1920x1080, 48 samples). With env LOCKIT_PREVIEW=1 renders a quick 960x540 preview to the
+def render(path, shot, exposure=1.2, bloom=0.08, samples=24, res=(1920, 1080)):
+    """Final render (1920x1080, 24 samples per the lead). With env LOCKIT_PREVIEW=1 renders a quick 960x540 preview to the
     scratchpad instead."""
     import time
     t = time.time()

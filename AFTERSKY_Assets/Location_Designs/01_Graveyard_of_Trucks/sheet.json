@@ -1,0 +1,52 @@
+{
+  "title": "The Graveyard of Trucks",
+  "epithet": "where every Stray wakes up",
+  "levels": "1-15",
+  "pvp": "Off",
+  "map_position": "Spawn valley south of Kindle, centre (0, -1800); Kindle's ridge (+120) closes the valley to the north",
+  "summary": "The spawn valley. Thousands of rusted trucks, buses and trains lie stacked like fallen dominoes, jammed along a dead highway that climbs north to the ridge. Every Stray wakes in the driver's seat of one of about 4,000 cabs (the game silently records which). The terrain itself is the tutorial: mantle a bus, slide a tilted trailer, jump between flatbeds, wall-run a derailed boxcar. Above it all, one steady light on the ridge: the Lantern of Kindle. Follow the only light.",
+  "landmarks": [
+    "The waking truck: a long-nose semi with the driver door open and the faintest glow on the handle",
+    "The jammed highway: four lanes of frozen traffic leading up the ridge to Kindle",
+    "Domino rows of toppled trailers, boxcars and buses; container stacks with wrecks on top",
+    "The derailed freight line crossing the valley, its level-crossing pile-up",
+    "Crushed-car walls and tyre heaps between the stacks",
+    "Hollowed scavenger camps round burn barrels",
+    "The Tow-King's clearing (region boss, Lv 15)",
+    "Kindle's Lantern on the ridge: the only warm light on the horizon"
+  ],
+  "palette": [
+    {"hex": "2c2b2a", "name": "Ash floor"},
+    {"hex": "6b6560", "name": "Ash dust"},
+    {"hex": "8a4a2a", "name": "Rust"},
+    {"hex": "b5651d", "name": "Faded orange"},
+    {"hex": "3f5f7a", "name": "Faded blue"},
+    {"hex": "c9c2b0", "name": "Bone paint"},
+    {"hex": "ffb347", "name": "Lantern amber"},
+    {"hex": "fff1c1", "name": "Wound glow"}
+  ],
+  "lighting_weather": "Night by default. Cold silver moonlight from the broken moon in the east-south-east throws long shadows across the stacks. Low ash haze pools on the valley floor; the only warm colour comes from Hollowed burn barrels and from Kindle's Lantern on the ridge. A faint white-gold glow of the Wound sits on the north horizon behind Kindle, with the Skyfall Isles as dark shapes above it. Ash storms cut visibility to a few stacks.",
+  "gameplay": [
+    "No PvP. Lv 1-15. Spawn point: the player's own truck cab (one of ~4,000)",
+    "Tutorial taught by terrain: mantle a bus on its side, slide a tilted trailer, jump the flatbed gap, wall-run a derailed boxcar",
+    "First fight: a Paper Shade rises between two buses (block, parry, attack by timing)",
+    "Monsters: Paper Shade 1-5, Rust Rat 2-8, Hollowed Scavenger 5-12, Glass Crow 8-15",
+    "Boss: the Tow-King (Lv 15), a tow truck rebuilt into a crawling scrap giant",
+    "The highway is the critical path north; container stacks and domino rows give vertical routes and vantage points",
+    "Drops: Rusted Bolt, Paper Scrap, Crow Glass, Hollowed Tag (rare), starter gear (Rust Machete, Car-Door Shield, Hi-Vis Vest)"
+  ],
+  "asset_kits": [
+    "Environment/Graveyard_of_Trucks (all 21 pieces)",
+    "Environment/Underway/Underway_Track_Straight (rail line)",
+    "Environment/Kindle (Lantern, shanties, colosseum on the ridge; Barrel_Burn)",
+    "Environment/Sky/Sky_Broken_Moon_Fragment_A/B/C",
+    "Environment/Skyfall_Isles (distant silhouettes)",
+    "Monsters/Graveyard_of_Trucks (Paper_Shade, Rust_Rat, Hollowed_Scavenger, Glass_Crow, The_Tow_King)",
+    "Terrain: ash ground, asphalt highway ribbon with lane paint"
+  ],
+  "shots": [
+    {"file": "01_Graveyard_of_Trucks_A.png", "caption": "A - The valley of fallen dominoes, looking north up the dead highway to Kindle's Lantern on the ridge."},
+    {"file": "01_Graveyard_of_Trucks_B.png", "caption": "B - Player's-eye on the jammed highway: the climb to the ridge and the only light. A Paper Shade waits between two buses."},
+    {"file": "01_Graveyard_of_Trucks_C.png", "caption": "C - The waking truck under the broken moon: driver door open, the handle's faint glow, a Glass Crow on the cab."}
+  ]
+}

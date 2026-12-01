@@ -320,7 +320,7 @@ def emit_material(hexcol, strength, name="MAP_Glow"):
 
 
 EMIT_STRENGTH = 7.0
-WOUND_POWER = 7.0e8
+WOUND_POWER = 2.6e8
 KINDLE_POWER = 9.0e6
 EXPOSURE = 1.1
 
@@ -723,7 +723,7 @@ log("kindle")
 ENGINE = argv[1] if len(argv) > 1 else "cycles"
 EEVEE = ENGINE == "eevee"
 moon = S.sun(W.MOON_BEARING, W.MOON_ELEV, 2.4, "aebbd0", 1.5, "BrokenMoon")
-wl = S.lamp((wcx, wcy, 420), "fff1c1", WOUND_POWER, 420, "WoundLight")
+wl = S.lamp((wcx, wcy, 700), "fff1c1", WOUND_POWER, 420, "WoundLight")
 wl2 = S.lamp((wcx, wcy, -700), "fff1c1", WOUND_POWER * 0.08, 90, "WoundShaft")
 for L_ in (wl, wl2, lamp):
     L_.data.use_custom_distance = True

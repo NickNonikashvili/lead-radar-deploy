@@ -1,0 +1,52 @@
+{
+  "title": "Kindle",
+  "epithet": "the only town, round the light that never went out",
+  "levels": "Haven",
+  "pvp": "Off (duels by mutual request)",
+  "map_position": "World origin (0, 0) on the ridge at +120, above the Graveyard of Trucks; Old Babel's towers on the WNW horizon",
+  "summary": "The only town in the Afterworld, built by early Strays around the Lantern, a streetlight that has never gone out. Shanties of corrugated sheet and pallets crowd the ridge top inside a scrap fence; a market street climbs from the Graveyard road to the plaza. Round the Lantern stand the Collector's Star Shop, Two-Hands Ozzie's Forge, the Hall of Classes, the Lamplighters' hall with the Ledger, a noodle stall and the bounty board; the Colosseum of Ash rings the north-west quarter. Kindle is the warm heart of a cold, dark world.",
+  "landmarks": [
+    "The Lantern: shows the Count (stars remembered across all servers) and holds the Star Dust bank",
+    "The Star Shop (the Collector), right next to the Lantern; the Fallen Shelf constellation",
+    "Two-Hands Ozzie's Forge: craft, fuse, temper",
+    "The Hall of Classes: choose a class at Lv 10; banners of the eight open classes, two bare hooks",
+    "The Lamplighters' hall: brick fire station, hose-tower lantern, the Ledger of every Stray's name",
+    "The Colosseum of Ash: ranked arenas inside a ring of crushed cars and Jersey barriers",
+    "Noodle stall, bounty and hunting-contract board, scavenger market street",
+    "Shanty quarters and the scrap-fence perimeter with the south gate to the Graveyard road"
+  ],
+  "palette": [
+    {"hex": "4a3b2c", "name": "Packed dirt"},
+    {"hex": "6b6560", "name": "Ash grey"},
+    {"hex": "8a4a2a", "name": "Rust sheet"},
+    {"hex": "9b3b2e", "name": "Fire brick"},
+    {"hex": "c9c2b0", "name": "Civic stone"},
+    {"hex": "2f4a5e", "name": "Faded tarp"},
+    {"hex": "ffb347", "name": "Lantern amber"},
+    {"hex": "ff7a1f", "name": "Forge fire"}
+  ],
+  "lighting_weather": "The only steady warm light in the world: amber from the Lantern, caged jar lamps on pipe posts, burn barrels, stall lanterns, the forge hearth and the colosseum braziers, all hazed by ash and woodsmoke. Cold silver moonlight from the broken moon in the ESE rims the roofs; the Wound's faint white-gold glow sits on the north horizon. Ash storms roll over the ridge but the Lantern always shows through.",
+  "gameplay": [
+    "Haven: no PvP, duels by mutual request; respawn point and Star Dust bank (deposit at the Lantern)",
+    "Lv 10: choose a class at the Hall of Classes; class switches done here",
+    "Star Shop: consumables, rotating rares, one Historical constellation a day; shelf opens at Lv 50",
+    "Ozzie's Forge: Craft, Fuse (odds shown), Temper",
+    "Lamplighter Contracts and player bounties on the board, paid in Star Dust",
+    "Colosseum of Ash: ranked Even Ground / Open / Pure arenas, Renown and seasons",
+    "Stat presets and constellation loadouts can be swapped anywhere in town"
+  ],
+  "asset_kits": [
+    "Environment/Kindle (all 33 pieces: Lantern, Star Shop, Ozzie_Forge, Hall_of_Classes, Lamplighters_Hall, Colosseum, shanty kit, stalls, lamps, fences, props)",
+    "NPCs (Lamplighter_Female/Male, The_Collector, Two_Hands_Ozzie, Noodle_Stall_Cook)",
+    "Environment/Graveyard_of_Trucks (wrecks on the ridge slopes, tyre stacks)",
+    "Environment/Skyscrapers/Sky_Skyline_* (Old Babel silhouettes, WNW)",
+    "Environment/Skyfall_Isles (distant silhouettes over the Wound)",
+    "Environment/Sky/Sky_Broken_Moon_Fragment_A/B/C",
+    "Terrain: dirt ridge with packed-ash street and plaza paths"
+  ],
+  "shots": [
+    {"file": "02_Kindle_A.png", "caption": "A - Kindle from the south-east: the Lantern plaza, shanty roofs and the Colosseum of Ash, Old Babel's towers far to the west-north-west."},
+    {"file": "02_Kindle_B.png", "caption": "B - Player's-eye up the market street to the Lantern: stalls, lamp posts, Lamplighters and Strays."},
+    {"file": "02_Kindle_C.png", "caption": "C - The Lantern and the Count under the broken moon, the Star Shop beside it."}
+  ]
+}

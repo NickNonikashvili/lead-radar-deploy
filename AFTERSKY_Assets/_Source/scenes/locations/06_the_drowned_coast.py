@@ -57,8 +57,15 @@ def height(x, y):
 def build_world(cam, look, lens):
     S.terrain(size=(3600, 3600), res=400, height=height, ground="beach_ash", loc=(200, 300, 0))
     # far land backdrop east/north-east (hills behind the coast)
-    far_h = lambda x, y: (height(x, y) if abs(x - 200) < 1700 and abs(y - 300) < 1700 else
-                          120 * K.smooth(0, 2500, x) + 80 * K.fbm(x, y, 0.0008, 4, 9.0)) - 1.0
+    def far_h(x, y):
+        if abs(x - 200) < 1770 and abs(y - 300) < 1770:
+            return -200.0                                  # hidden under the detailed terrain
+        if x < 700:
+            return -30.0                                   # the open Ash Sea, west and north-west
+        a = K.bearing((150, -520), (x, y))
+        if abs(a - BABEL_AZ) < 22 and math.hypot(x - 150, y + 520) > 1900:
+            return -30.0                                   # the drowned bay of Old Babel
+        return 60 + 140 * K.smooth(700, 3200, x) + 60 * K.fbm(x, y, 0.0009, 4, 9.0)
     K.terrain_mesh((12000, 12000), 260, far_h, K.ground_mat("rock_dark", name="FarLand"), loc=(0, 0, 0))
     S.water(size=(14000, 14000), loc=(0, 0, 0.0), hexcol="40464a", rough=0.09, ripple=0.12, name="AshSea")
 
@@ -84,16 +91,17 @@ def build_world(cam, look, lens):
                 houses.append((x, y, face, rnd.random(), rnd.random()))
     for (x, y, face, r1, r2) in houses:
         gz = S.ground_z(x, y)
+        dd = K.dec_for(math.hypot(x - cam[0], y - cam[1]), 500, 1300)
         depth = -gz                                         # water depth at the lot
         if r1 < 0.45:
-            z = -6.5 + 3.2 - depth * 0.4 - r2 * 1.2
-            S.place(DC + "Drowned_Coast_Flooded_House_A", (x, y, z), (0, 0, face + rnd.uniform(-4, 4)))
+            z = -5.5 - r2 * 2.5
+            K.P(DC + "Drowned_Coast_Flooded_House_A", (x, y, z), (0, 0, face + rnd.uniform(-4, 4)), 1.0, dd)
             if r2 < 0.5:
                 px, py = K.rot2(0, -7.5 - 3.5, face)
                 S.place(DC + "Drowned_Coast_Flooded_Porch", (x + px, y + py, z), (0, 0, face))
         elif r1 < 0.7:
-            S.place(DC + "Drowned_Coast_Flooded_House_B_Tilted", (x, y, gz - 1.5 - r2 * 2),
-                    (rnd.uniform(-3, 3), rnd.uniform(-3, 3), face + rnd.uniform(-8, 8)))
+            K.P(DC + "Drowned_Coast_Flooded_House_B_Tilted", (x, y, gz - 1.5 - r2 * 2),
+                (rnd.uniform(-3, 3), rnd.uniform(-3, 3), face + rnd.uniform(-8, 8)), 1.0, dd)
         else:
             S.place(DC + "Drowned_Coast_Flooded_House_Roof", (x, y, -0.6 - r2 * 3.0),
                     (rnd.uniform(-4, 4), rnd.uniform(-4, 4), face + rnd.uniform(-6, 6)))
@@ -117,6 +125,7 @@ def build_world(cam, look, lens):
             continue
         S.place("Environment/Kindle/Lamp_Post_Traffic", (x, y, S.ground_z(x, y) - 1),
                 (rnd.uniform(-12, 12), rnd.uniform(-12, 12), rnd.uniform(0, 360)))
+    K.recolor("Environment/Kindle/Lamp_Post_Traffic", emit="1e1e1e", strength=0.0)   # drowned, dead lamps
     for k in range(12):
         x, y = rnd.uniform(-900, -250), rnd.uniform(-600, 1200)
         if vis(x, y, 10, 2500) and height(x, y) < -3:
@@ -130,9 +139,8 @@ def build_world(cam, look, lens):
     S.place(DC + "Drowned_Coast_Lighthouse_Tower_Upper", (lx, ly, lz + 32), (0, 0, 200))
     S.place(DC + "Drowned_Coast_Lighthouse_Lantern_Room", (lx, ly, lz + 60), (0, 0, 200))
     S.place(DC + "Drowned_Coast_Lighthouse_Lens", (lx, ly, lz + 60 + 5.4), (0, 0, 33))
-    S.place("Missions/Historical/Tesla/Torn_Lamp_Machinery", (lx + 1.5, ly - 2.5, lz + 61), (0, 0, 80), 0.6)
     # pier from the headland into the sea
-    px, py = lx + 30, ly + 25
+    px, py = lx + 30, ly + 62
     for k in range(6):
         S.place(DC + "Drowned_Coast_Pier_Section", (px - 8 * k * 0.0, py + 20 * k, -1.2), (0, 0, 0))
     S.place(DC + "Drowned_Coast_Pier_End", (px, py + 20 * 6 - 2, -1.2), (0, 0, 0))
@@ -181,22 +189,20 @@ def ash(cam, look, seed, count=2500):
               alpha=0.7, seed=seed, flake=True, name="AshFlakes")
 
 
-def detail_A():
-    c, look, lens = CAM["A"]
+def detail_A(c, look):
     S.place_on_ground(MON + "Kelp_Horror", 120, -330, 150, 1.0, 3.0)
     S.place_on_ground(MON + "Ash_Crab", 190, -360, 200, 1.0, 1.0)
     for (x, y, r) in [(60, -250, 180), (75, -262, 170)]:
         S.place_on_ground(MON + "Tide_Wraith", x, y, r, 1.0, 1.5)
     # a lit window: someone still keeps a lamp in a roof attic; a lantern on the pier end
-    S.lamp((205, -300, 5.5), "ffb347", 4000, 1.0)
-    S.glow_orb((205, -300, 5.5), 0.5, "ffb347", 25)
+    S.place(DC + "Drowned_Coast_Flooded_House_A", (225, -300, -6.0), (0, 0, GRID_ROT - 90))
+    S.lamp((225, -300, 9.0), "ffb347", 5000, 1.5)
     lx, ly = LIGHTHOUSE
-    S.glow_orb((lx + 30, ly + 25 + 118, 10.1 - 1.2 + 6), 0.45, "ffb347", 25, 2500)
+    S.glow_orb((lx + 30, ly + 62 + 118, 10.1 - 1.2 + 6), 0.45, "ffb347", 25, 2500)
     ash(c, look, 4)
 
 
-def detail_B():
-    c, look, lens = CAM["B"]
+def detail_B(c, look):
     rnd = random.Random(12)
     # close street dressing in the shallows
     for (gx, gy, r, nm, sc, sink) in [(0, 30, 165, "Drowned_Coast_Half_Sunk_Car", 1.0, 0.3), (-8, 120, 10, "Drowned_Coast_Half_Sunk_Car", 1.0, 0.4),
@@ -215,12 +221,11 @@ def detail_B():
     S.place(MON + "Kelp_Horror", (c[0] + x, c[1] + y, S.ground_z(c[0] + x, c[1] + y) - 1.5), (0, 0, GRID_ROT + 190))
     # one warm window down the street
     x, y = K.rot2(-30, 140, GRID_ROT)
-    S.lamp((c[0] + x, c[1] + y, 4.0), "ffb347", 5000, 1.0)
+    S.lamp((c[0] + x, c[1] + y, 6.5), "ffb347", 5000, 1.0)
     ash(c, look, 8, 3500)
 
 
-def detail_C():
-    c, look, lens = CAM["C"]
+def detail_C(c, look):
     lx, ly = LIGHTHOUSE
     rnd = random.Random(21)
     S.place_on_ground(MON + "Lighthouse_Echo", lx + 6, ly - 13, 160, 1.0)
@@ -234,7 +239,7 @@ def detail_C():
 
 
 DETAIL = {"A": detail_A, "B": detail_B, "C": detail_C}
-EXPO = {"A": 1.4, "B": 1.5, "C": 1.45}
+EXPO = {"A": 1.7, "B": 1.8, "C": 1.7}
 
 for shot in SHOTS:
     K.new_scene()
@@ -243,11 +248,11 @@ for shot in SHOTS:
     if shot != "A":
         look = (look[0], look[1], look[2])
     build_world(c, look, lens)
-    DETAIL[shot]()
+    DETAIL[shot](c, look)
     K.glow_card(c, WOUND_AZ, dist=6000, width=8000, height=1500, z=-50, strength=2.2)
     K.skyfall_isles(c, WOUND_AZ, dist=6000, spread=9, count=8, el=(3.0, 7.5), scale=(7, 15), seed=6)
-    K.atmosphere(c, WOUND_AZ, fog=0.00045, fog_hex="8e949b", fog_end=6000, glow=1.5, moon_el=30, moon_energy=2.4,
-                 moon_glow=3.0, wound_light=0.14, fill=0.10, shadow_dist=1500)
+    K.atmosphere(c, WOUND_AZ, fog=0.00045, fog_hex="8e949b", fog_end=6000, glow=1.6, moon_el=30, moon_energy=3.0,
+                 moon_glow=3.0, wound_light=0.22, fill=0.2, shadow_dist=1500)
     K.mist((0, 300), (6000, 6000), -5, 45, density=0.006, hexcol="9ba2aa", falloff=1.6)
     S.camera(c, look, lens=lens)
     print(f"[LOCKIT] {shot}: {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")

@@ -121,16 +121,16 @@ def the_rift():
         S.place(DEBRIS, (RIFT[0] + dx, RIFT[1] + rnd.uniform(-8, 8), RIFT[2] + dz), (rnd.uniform(-20, 20), rnd.uniform(-20, 20), rz), sc)
     # the Forgotten walking out of it onto the highway
     for (x, y) in [(-4, 214), (5, 205), (-1, 196), (8, 188)]:
-        S.place(MB + "Faceless_Clerk", (x, y, 26.0 - 0.2), (0, 0, 180 + rnd.uniform(-20, 20)), 1.0)
-    S.place(MB + "Spire_Gargoyle", (18, 214, 56), (10, 0, 160), 1.0)
-    S.place(MB + "Cable_Serpent", (-8, 226, 26.0), (0, 0, 200), 1.0)
+        S.place(MB + "Faceless_Clerk", (x, y, 26.0 - 0.2), (0, 0, rnd.uniform(-20, 20)), 1.0)
+    S.place(MB + "Spire_Gargoyle", (18, 214, 56), (10, 0, -20), 1.0)
+    S.place(MB + "Cable_Serpent", (-8, 226, 26.0), (0, 0, 20), 1.0)
 
 
 def shot_A():
     street()
     the_rift()
-    S.place("NPCs/Lamplighter_Male", (2, 120, 25.8), (0, 0, 0), 1.0)
-    S.place("NPCs/Lamplighter_Female", (-5, 112, 25.8), (0, 0, 8), 1.0)
+    S.place("NPCs/Lamplighter_Male", (2, 120, 25.8), (0, 0, 180), 1.0)
+    S.place("NPCs/Lamplighter_Female", (-5, 112, 25.8), (0, 0, 188), 1.0)
     cam = Vector((-26, -150, 64))
     S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=0.9)
     S.camera(tuple(cam), (6, 240, 50), lens=24)
@@ -141,7 +141,7 @@ def shot_B():
     street()
     the_rift()
     # third-person player on the deck, walking up to the tear
-    S.place("NPCs/Lamplighter_Female", (2.5, 172, 25.8), (0, 0, 0), 1.0)
+    S.place("NPCs/Lamplighter_Female", (2.5, 172, 25.8), (0, 0, 180), 1.0)
     cam = Vector((5.5, 160, 26.0 + 6.0))
     S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=0.9)
     S.camera(tuple(cam), (0, 240, 44), lens=22)
@@ -184,12 +184,12 @@ def shot_C():
                                (-16, 78, 14, "Monsters/The_Wound/Unwritten_Knight", 200), (12, 112, 8, MB + "Cable_Serpent", 160),
                                (-8, 148, 22, "Monsters/The_Wound/Unwritten_Knight", 180)]:
         tz = E.top_z(pieces[[p[3] for p in path if (p[0], p[1]) == (x, y)][0]], 0, 0) or 0
-        S.place(rel, (x, y, z + tz), (0, 0, rz), 1.0)
+        S.place(rel, (x, y, z + tz), (0, 0, rz - 180), 1.0)
     S.place(MB + "Spire_Gargoyle", (-30, 100, 60), (15, 0, 140), 1.2)
     S.place(MB + "Spire_Gargoyle", (40, 160, 80), (-10, 10, 220), 1.0)
     # the player, just arrived
     tz0 = E.top_z(pieces[0], 0, 0) or 0
-    S.place("NPCs/Lamplighter_Male", (-4, 14, tz0), (0, 0, 10), 1.0)
+    S.place("NPCs/Lamplighter_Male", (-4, 14, tz0), (0, 0, 190), 1.0)
     S.camera((-14, -22, tz0 + 16), (4, 200, 40), lens=22)
     return 1.3
 

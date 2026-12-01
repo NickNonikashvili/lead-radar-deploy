@@ -21,7 +21,7 @@ MESH_STEP = 3            # mesh uses every 3rd texel -> 18 studs per vertex
 CAM_ELEV = 58.0
 CAM_TARGET = (-1700.0, 3050.0, 0.0)   # ground point at the picture centre
 CAM_ORTHO_W = 21000.0                 # studs across the 16:9 frame (east-west)
-RES = (3840, 2160)
+RES = (2560, 1440)         # terrain render; the labelled map is drawn at 3840x2160
 
 # ---------------------------------------------------------------------------------------------
 # Regions. centre = agreed centre (WORLD_LAYOUT). extent = (x0, x1, y0, y1) playable footprint.
@@ -60,7 +60,7 @@ REGIONS = [
          blurb="Infinite tower going down beneath the Wound; its mouth is the shaft at the crater's centre."),
     dict(key="underway", name="The Underway", levels="100–300", pvp="On",
          centre=(0, 0), extent=None, elev=-80, high=-40,
-         blurb="Old metro under everything. Seven stations, four lines (see the Underway diagram)."),
+         blurb="Old metro under everything. Seven stations plus the Dead Station, four lines (see the Underway diagram)."),
     dict(key="ash_sea", name="The Ash Sea", levels="—", pvp="—",
          centre=(-10200, 2500), extent=(-13600, -7600, -6400, 12000), elev=0, high=0,
          blurb="Grey water and drifting ash: the whole western edge of the world. Not swimmable far out (map boundary)."),
@@ -110,7 +110,7 @@ HIGHWAYS = [
 # ---------------------------------------------------------------------------------------------
 STATIONS = {
     "kindle":  dict(name="Kindle Central", pos=(0, -180), depth=90, note="under the Lantern; stairs come up beside the bounty board"),
-    "babel":   dict(name="Old Babel", pos=(-2950, 880), depth=60, note="east shore of the bay; lower platforms flooded"),
+    "babel":   dict(name="Old Babel", pos=(-2350, 760), depth=60, note="east shore of the bay; lower platforms flooded"),
     "coast":   dict(name="Drowned Coast", pos=(-6150, -650), depth=40, note="under the flooded suburbs; tidal water on the tracks"),
     "rootwild": dict(name="Rootwild", pos=(3350, 650), depth=80, note="root-broken platforms, under the canopy highway"),
     "glass":   dict(name="Glasslands", pos=(3950, 5150), depth=120, note="under the plateau edge; glass seeps through the ceiling"),
@@ -123,15 +123,15 @@ LINES = [
     dict(key="lantern", name="Lantern Line", colour="ffb347", stops=["coast", "babel", "kindle", "rootwild"]),
     dict(key="starfall", name="Starfall Line", colour="fff1c1", stops=["kindle", "dead", "rim"]),
     dict(key="frost", name="Frost Line", colour="9cc7ff", stops=["babel", "pass", "rim"]),
-    dict(key="glass", name="Glass Line", colour="cfc6b4", stops=["rootwild", "glass", "rim"]),
+    dict(key="glass", name="Glass Line", colour="d0704a", stops=["rootwild", "glass", "rim"]),
 ]
 # Places the map marks as typical rift sightings (rifts open anywhere; these are only examples)
-RIFT_ICONS = [(-1900, -900), (2100, 3600), (-5200, 3300), (6500, 2600), (-2300, 8900), (1500, -2700)]
+RIFT_ICONS = [(-1900, -900), (2100, 3600), (-5200, 3300), (6500, 2600), (-2300, 8900), (2700, -2500)]
 
 # Elevation markers shown on the map (spot heights)
 SPOT_HEIGHTS = [
-    ((-5300, 7650), "1,650"), ((-3050, 5150), "520"), ((0, 0), "120"), ((-5560, -1520), "265"),
-    ((150, 6350), "280"), ((4500, 6000), "220"),
+    ((-4740, 8600), "1,650"), ((-3050, 5150), "520"), ((0, 0), "120"), ((-5560, -1520), "265"),
+    ((150, 6350), "280"), ((5400, 5300), "220"),
 ]
 
 # Directions (bearing in degrees clockwise from north)

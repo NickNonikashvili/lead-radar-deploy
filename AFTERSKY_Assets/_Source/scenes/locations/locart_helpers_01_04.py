@@ -416,26 +416,26 @@ def shanty(x, y, yaw, storeys=1, mods=1, seed=0, light=True, z=None, lit_hex="ff
     return z0
 
 
-def kindle(z0=None, detail="full", seed=7):
+def kindle(z0=None, detail="full", seed=7, lantern_rot=60.0):
     """Kindle around the Lantern at world (0, 0). detail 'far' = silhouettes and lights only (for distant views)."""
     rnd = random.Random(seed)
     full = detail == "full"
     Z = (lambda x, y: gz(x, y) - 0.3) if z0 is None else (lambda x, y: z0)
     lz = Z(0, 0)
-    S.place(KI + "The_Lantern", (0, 0, lz - 0.4), (0, 0, 0))
+    S.place(KI + "The_Lantern", (0, 0, lz - 0.4), (0, 0, lantern_rot))
     lamp((0, 0, lz + 26.5), "ffc46b", 60000 if full else 9e5, 2.0, True, "LanternLight")
     S.glow_orb((0, 0, lz + 26.0), 1.1 if full else 3.5, "ffd27a", 30.0)
     # landmarks round the plaza
-    S.place(KI + "Star_Shop", (-25, 7, Z(-25, 7)), (0, 0, face(1, -0.25)))
+    S.place(KI + "Star_Shop", (-22, -12, Z(-22, -12)), (0, 0, face(1, 0.5)))
     S.place(KI + "Hall_of_Classes", (6, 56, Z(6, 56)), (0, 0, face(-0.1, -1)))
     S.place(KI + "Lamplighters_Hall", (46, 22, Z(46, 22)), (0, 0, face(-1, -0.45)))
     S.place(KI + "Ozzie_Forge", (-52, 38, Z(-52, 38)), (0, 0, face(1, -0.7)))
     S.place(KI + "Noodle_Stall", (24, -22, Z(24, -22)), (0, 0, face(-1, 0.9)))
-    S.place(KI + "Bounty_Board", (-17, -27, Z(-17, -27)), (0, 0, face(0.6, 1)))
+    S.place(KI + "Bounty_Board", (-11, -36, Z(-11, -36)), (0, 0, face(0.5, 1)))
     # warm light pools for the glowing assets
     if full:
-        for (x, y, h, e) in ((-25, 3, 9, 2500), (6, 38, 6, 3500), (36, 12, 10, 3000), (52, 28, 38, 9000), (-46, 32, 4, 4000),
-                             (22, -19, 6, 1800), (-16, -25, 8, 900)):
+        for (x, y, h, e) in ((-17, -7, 9, 2500), (6, 38, 6, 3500), (36, 12, 10, 3000), (52, 28, 38, 9000), (-46, 32, 4, 4000),
+                             (22, -19, 6, 1800), (-9, -33, 8, 900)):
             lamp((x, y, Z(x, y) + h), "ffa040", e, 2.0, False, "KLight")
     else:   # distant view: a few big pools instead of every lamp
         for (x, y, h, e) in ((-30, 10, 14, 60000), (45, 20, 40, 50000), (-60, -40, 16, 40000), (60, -50, 16, 40000),
@@ -484,9 +484,11 @@ def kindle(z0=None, detail="full", seed=7):
                     lamp((x - side * 1.5, y, Z(x, y) + 6.5), "ffb050", 450, 1.0, False, "StallLamp")
         # lamp posts along the plaza ring and street
         for i in range(12):
-            a = math.radians(i * 30 + 15)
+            if i == 6:
+                continue
+            a = math.radians(i * 30)
             x, y = 33 * math.sin(a), 33 * math.cos(a)
-            S.place(KI + ("Lamp_Post_Pipe" if i % 2 else "Lamp_Post_Traffic"), (x, y, Z(x, y)), (0, 0, -i * 30 - 15))
+            S.place(KI + ("Lamp_Post_Pipe" if i % 2 else "Lamp_Post_Traffic"), (x, y, Z(x, y)), (0, 0, -i * 30))
             lamp((x * 0.94, y * 0.94, Z(x, y) + 11.5), "ffb347", 700, 0.6, False, "PostLamp")
         for y in range(-60, -170, -36):
             for side in (-1, 1):

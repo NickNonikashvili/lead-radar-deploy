@@ -25,12 +25,14 @@ RAD = {LARGE: 19, MED: 12, SMALL: 6, ROAD: 17}
 
 S.new_scene()
 for rel, g in [(LARGE, 7), (MED, 7), (SMALL, 7), (ROAD, 7), (SK + "Skyfall_Updraft_Column_Emitter", 14),
-               (SK + "Skyfall_Grapple_Anchor_Point", 16), (W + "Wound_Crater_Rim_Segment_A", 16),
-               (W + "Wound_Glowing_Fissure_Straight", 26), (MS + "The_Star_Eater", 14), (MS + "Sky_Ray", 12),
+               (SK + "Skyfall_Grapple_Anchor_Point", 16), (W + "Wound_Crater_Rim_Segment_A", 6),
+               (W + "Wound_Glowing_Fissure_Straight", 10), (MS + "The_Star_Eater", 14), (MS + "Sky_Ray", 12),
                (MS + "Gravity_Wisp", 22), (MS + "Skyfall_Sentinel", 14), (MS + "Storm_Harpy", 14),
                (MS + "Driftstone_Colossus", 12)]:
     E.preload(rel, g)
 
+for _r in (LARGE, MED, SMALL, ROAD):
+    E.darken(_r, 0.5)
 # ---------------- the Wound far below (same crater as 09)
 ter, hz = E.wound_below(res=260, up_energy=0, column=True)
 rnd = random.Random(10)
@@ -51,7 +53,7 @@ for k in range(10):
         x, y = rr * math.cos(math.radians(th)), rr * math.sin(math.radians(th))
         E.lamp((x, y, S.ground_z(x, y) + 8), GOLD, 1.2e5, 6, "Fissure", vol=0.2)
 # the Wound lights the isles from below
-up = E.area_light((0, 0, hz + 30), (0, 0, hz + 1000), size=900, energy=6e7, hexcol=GOLD, name="WoundUpGlow")
+up = E.area_light((0, 0, hz + 30), (0, 0, hz + 1000), size=900, energy=1.4e7, hexcol="ffd28a", name="WoundUpGlow")
 up.data.volume_factor = 0.03
 
 # ---------------- isle field
@@ -150,7 +152,7 @@ def shot_A():
     fx, fy = cam.x - 26, cam.y + 30
     isl, iz = hero_isle(LARGE, fx, fy, cam.z - 14, 1.5, 200)
     E.place_on(LARGE, (fx, fy, iz), 200, 1.5, SK + "Skyfall_Grapple_Anchor_Point", 8, 6, rot_z=20)
-    E.place_on(LARGE, (fx, fy, iz), 200, 1.5, MS + "Skyfall_Sentinel", -4, -8, rot_z=170)
+    E.place_on(LARGE, (fx, fy, iz), 200, 1.5, MS + "Skyfall_Sentinel", -4, -8, rot_z=-20)
     E.place_on(LARGE, (fx, fy, iz), 200, 1.5, "NPCs/Lamplighter_Male", 4, -2, rot_z=150)
     # road chunk lower right, mid isles stepping down toward the crater
     hero_isle(ROAD, cam.x + 90, cam.y + 120, cam.z - 70, 1.2, -25)
@@ -183,7 +185,7 @@ def shot_B():
     rgt = Vector((fwd.y, -fwd.x, 0))
     road_top = lambda ly: (E.top_z(ROAD, 0, ly) or TOP[ROAD])
     pl_ = Vector((px, py, 0)) + fwd * 4 + rgt * 1.5
-    S.place("NPCs/Lamplighter_Female", (pl_.x, pl_.y, iz + road_top(4)), (0, 0, -hd + 180 + 180), 1.0)
+    S.place("NPCs/Lamplighter_Female", (pl_.x, pl_.y, iz + road_top(4)), (0, 0, E.face_to((0, 0), (fwd.x, fwd.y))), 1.0)
     cam = Vector((px, py, 0)) - fwd * 7 + rgt * 3
     cam.z = iz + road_top(-7) + 6
     # across the gap: a grapple isle with an anchor and a Sentinel

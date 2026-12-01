@@ -1,0 +1,52 @@
+{
+  "title": "Old Babel",
+  "epithet": "the sunken megacity",
+  "levels": "15-80",
+  "pvp": "On (Wilds rules: level-gap protection)",
+  "map_position": "Drowned bay west of Kindle, centre (-3500, 1200); the Ash Sea beyond to the west",
+  "summary": "A megacity sunk into a drowned bay. Skyscrapers lean against each other like tired giants, their lower floors flooded to the tide band; an elevated highway snaps off in mid-air. Rooftops are linked by fallen tower-crane jibs and sagging cables, making Old Babel the best movement playground in the game. The flooded Gothic cathedral rises from the water inside the drowned ramparts of an older fortified town; the sunken museum, the drowned stadium, the grand hotel and a tiny rooftop fox shrine hide secret missions.",
+  "landmarks": [
+    "The flooded cathedral: west front, collapsed nave vault, and the bell tower whose bell lies in the water (The Siege Bell)",
+    "Drowned plaza ramparts and corner towers of the old fortified town",
+    "Tilted skyscrapers and the Tired Giants leaning crown to crown",
+    "Fallen crane jibs and cable lines bridging the rooftops",
+    "The elevated highway that snaps off in mid-air",
+    "The rooftop fox shrine (The Kitsune), sunken museum (Medusa), drowned stadium (Spartacus)",
+    "The twisted Spire with its still-burning red aviation lamp",
+    "Kindle's Lantern: a tiny amber point on the ESE horizon under the broken moon"
+  ],
+  "palette": [
+    {"hex": "17242a", "name": "Bay water"},
+    {"hex": "3a4a44", "name": "Algae band"},
+    {"hex": "5b5752", "name": "Wet concrete"},
+    {"hex": "c9c2b0", "name": "Limestone"},
+    {"hex": "2e4a55", "name": "Dead glass"},
+    {"hex": "c7a03a", "name": "Crane yellow"},
+    {"hex": "ff3b3b", "name": "Aviation red"},
+    {"hex": "ffb347", "name": "Campfire amber"}
+  ],
+  "lighting_weather": "Night over black water. The broken moon hangs in the ESE right above the tiny amber point of Kindle, laying a silver path across the flooded streets; towers stand as backlit silhouettes. Low sea haze hugs the water and climbs the lower floors; Strays' rooftop fires are the only warm light. The Wound's white-gold glow and the Skyfall Isles sit on the NNE horizon. Thunderstorms and sunshowers roll in from the Ash Sea.",
+  "gameplay": [
+    "PvP on, Lv 15-80. Movement playground: wall-run, grapple, cross jib bridges and cables between roofs",
+    "Swimming and diving in flooded streets and floors; the sunken bell rings underwater (The Siege Bell)",
+    "Monsters: Faceless Clerk 15-30, Drowned Commuter 20-45, Spire Gargoyle 35-60, Cable Serpent 50-75, Crane Stalker 60-80",
+    "Boss: the Spire Warden (Lv 80), fought down the outside of a falling skyscraper",
+    "Secret missions: Siege Bell (cathedral), fox wedding (shrine), Gorgon gallery (museum), stadium shackles, hotel ballroom, leaning-tower drop",
+    "Drops: Office Ink, Gargoyle Ash, Copper Cable, Faceless Mask (rare), Warden's Keystone"
+  ],
+  "asset_kits": [
+    "Environment/Old_Babel (crane jib bridges, masts and cabs, highway decks and piers, rooftop props, tower floor modules)",
+    "Environment/Skyscrapers (Glass/Brut/Resi/Skel/Deco modular towers; Sky_Skyline_* giants)",
+    "Environment/Landmarks/Babel_Flooded_Cathedral_* and Babel_Cathedral_Plaza_*",
+    "Environment/Landmarks/Babel_Rooftop_Fox_Shrine, Babel_Sunken_Museum_*, Babel_Drowned_Stadium_*",
+    "Missions/Historical/Joan_of_Arc/Sunken_Siege_Bell, Missions/Fable/The_Kitsune/Fox_Shrine",
+    "Monsters/Old_Babel (Spire_Gargoyle, Cable_Serpent, Crane_Stalker, Drowned_Commuter, Faceless_Clerk)",
+    "Environment/Kindle/Barrel_Burn; Environment/Sky moon; Environment/Skyfall_Isles",
+    "Terrain water at z 0 (flooded lower storeys)"
+  ],
+  "shots": [
+    {"file": "03_Old_Babel_A.png", "caption": "A - The drowned city looking ESE: tilted towers, the cathedral spire, the snapped highway and Kindle's tiny light under the broken moon."},
+    {"file": "03_Old_Babel_B.png", "caption": "B - Player's-eye on a rooftop: the fallen crane jib bridge to the next roof, cables, the fox shrine; the Wound's glow to the NNE."},
+    {"file": "03_Old_Babel_C.png", "caption": "C - The flooded cathedral and its drowned ramparts; the bell tower stands empty, its bell under the water."}
+  ]
+}

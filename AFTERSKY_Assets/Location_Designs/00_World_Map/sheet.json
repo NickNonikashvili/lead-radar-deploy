@@ -1,0 +1,85 @@
+{
+  "title": "The World After",
+  "epithet": "the AFTERSKY world map",
+  "levels": "1 to 2,000+",
+  "pvp": "Off / On / Deadzone",
+  "map_position": "Origin (0, 0) = Kindle's Lantern · x east, y north",
+  "summary": "One continent of ruins about 16,000 studs across, the Ash Sea along its west. Wake in the Graveyard, climb to Kindle, fan out; everything points north to the Wound.",
+  "landmarks": [
+    "Kindle's Lantern (0, 0, +120): the only steady warm light in the south",
+    "The Graveyard of Trucks: spawn valley, floor +20, centred (0, -1,800)",
+    "Old Babel: tilted towers in a drowned bay (-3,500, 1,200), bay floor -45",
+    "The World Tree (4,200, 1,200): about 900 tall over the Rootwild canopy",
+    "Dead lighthouse (-7,720, -2,420) and broadcast tower (-5,560, -1,520)",
+    "Observatory on the highest peak (-4,740, 8,600, +1,650)",
+    "The pass of helmets (-3,050, 5,150), saddle +520",
+    "The Wound (0, 7,500): rim +280, floor -350; Skyfall Isles at +1,100 to +2,300",
+    "The Underway: 8 stations, 4 lines, about 32,800 studs of tunnel"
+  ],
+  "palette": [
+    {
+      "hex": "6b6560",
+      "name": "Ash"
+    },
+    {
+      "hex": "2c3134",
+      "name": "Ash Sea"
+    },
+    {
+      "hex": "dde3e8",
+      "name": "Frost"
+    },
+    {
+      "hex": "d9d4c6",
+      "name": "Fused glass"
+    },
+    {
+      "hex": "414836",
+      "name": "Canopy"
+    },
+    {
+      "hex": "6b3d26",
+      "name": "Truck rust"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Wound light"
+    },
+    {
+      "hex": "ffb347",
+      "name": "Lantern amber"
+    }
+  ],
+  "lighting_weather": "Black starless night, broken moon ESE at 30°. Colour only from light: the Wound white-gold, Kindle's Lantern amber.",
+  "gameplay": [
+    "Level gradient runs outward and north: Graveyard 1-15, Old Babel 15-80, Rootwild 40-150, Coast 60-200, Glasslands 150-400, Reach 250-600, Wound 500+",
+    "PvP is off only in the Graveyard and Kindle; the Wound, Isles and Descent are deadzones",
+    "Kindle to Old Babel is 3,700 studs (2:22 at sprint); Kindle to the Wound's rim is 6,350 (4:04)",
+    "The Underway's straight tunnels beat the surface on every route that bends around the Reach, the bay or the Wound's rim",
+    "The Frostbound pass (+520) is the only easy way into the Reach from the south-east",
+    "The Wound glows on the north horizon from the whole southern half: an always-on compass",
+    "Starfall Rifts can open anywhere; the map shows example sightings only"
+  ],
+  "asset_kits": [
+    "Environment/Graveyard_of_Trucks, Kindle",
+    "Environment/Old_Babel, Skyscrapers, Landmarks",
+    "Environment/Rootwild, Drowned_Coast",
+    "Environment/Glasslands, Frostbound_Reach",
+    "Environment/The_Wound, Skyfall_Isles, Endless_Descent",
+    "Environment/Underway, Starfall_Rifts, Sky"
+  ],
+  "shots": [
+    {
+      "file": "00_World_Map.png",
+      "caption": "The world map: regions, levels, PvP, the Underway's lines and stations, rift sightings, compass, scale and the broken moon in the ESE."
+    },
+    {
+      "file": "00_World_Map_Terrain.png",
+      "caption": "The terrain render (Blender/Cycles, orthographic, looking north, tilted 58°)."
+    },
+    {
+      "file": "00_World_Map_Underway.png",
+      "caption": "The Underway: four lines, eight stations, tunnel lengths and sprint times."
+    }
+  ]
+}

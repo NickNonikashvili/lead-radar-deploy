@@ -133,11 +133,11 @@ def shot_B():
     # stairwell arriving from the floor above (south-west corner)
     S.place(STAIR, (-60, -42, WALK - 0.2), (0, 0, 0))
     # the Warden before the gate, Deep monsters waiting along the walls
-    S.place(MD + "Descent_Warden", (2, hy - 22, WALK), (0, 0, 180), 1.0)
+    S.place(MD + "Descent_Warden", (2, hy - 22, WALK), (0, 0, 0), 1.0)
     for (x, y, rz, rel) in [(-46, 30, 200, "Monsters/The_Wound/Unwritten_Knight"), (44, 26, 160, "Monsters/The_Wound/Unwritten_Knight"),
                             (-30, 44, 190, "Monsters/The_Wound/Starburnt_Hollowed"), (30, 40, 170, "Monsters/The_Wound/Starburnt_Hollowed"),
                             (58, 2, 120, "Monsters/The_Wound/Unwritten_Knight")]:
-        S.place(rel, (x, y, WALK), (0, 0, rz), 1.0)
+        S.place(rel, (x, y, WALK), (0, 0, rz - 180), 1.0)
     E.darken("Monsters/The_Wound/Unwritten_Knight", 0.5)
     E.darken("Monsters/The_Wound/Starburnt_Hollowed", 0.45)
     # player

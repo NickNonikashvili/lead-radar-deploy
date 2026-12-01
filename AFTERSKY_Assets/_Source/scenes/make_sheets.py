@@ -7,7 +7,7 @@ sheet.json fields:
   title, epithet, levels, pvp, map_position, summary,
   landmarks [str], palette [{"hex": "8a4a2a", "name": "Rust"}], lighting_weather, gameplay [str],
   asset_kits [str folder paths], shots [{"file": "03_Old_Babel_A.png", "caption": "..."}]  (2-3 shots, first = hero)
-Writes Location_Designs/<NN>_<Name>/<NN>_<Name>_DesignSheet.png (2560x1600).
+Writes Location_Designs/<NN>_<Name>/<NN>_<Name>_DesignSheet.png (2560x1800).
 """
 import os, sys, json, glob, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -68,7 +68,7 @@ def section(d, x, y, title):
 
 def make(folder):
     meta = json.load(open(os.path.join(folder, "sheet.json")))
-    W, H = 2560, 1600
+    W, H = 2560, 1800
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     # header
@@ -97,21 +97,23 @@ def make(folder):
         im.paste(fit(pic, rw, sh), (rx, ry))
         d.rectangle((rx, ry, rx + rw - 1, ry + sh - 1), outline=LINE, width=2)
         ry = wrap(d, s.get("caption", ""), (rx, ry + sh + 8), rw, font(17), DIM, 4, 2) + 14
-    # right column text: summary + lighting
-    ry = section(d, rx, ry + 4, "Overview")
-    ry = wrap(d, meta.get("summary", ""), (rx, ry), rw, font(19), INK, 7, 12) + 12
-    ry = section(d, rx, ry, "Light & weather")
-    ry = wrap(d, meta.get("lighting_weather", ""), (rx, ry), rw, font(18), INK, 6, 7)
+    # text row under the hero: overview (left) + light & weather (right)
+    ty = 1160
+    d.line((60, ty - 14, W - 60, ty - 14), fill=LINE, width=2)
+    yo = section(d, 60, ty, "Overview")
+    wrap(d, meta.get("summary", ""), (60, yo), 1180, font(19), INK, 7, 8)
+    yl = section(d, 1300, ty, "Light & weather")
+    wrap(d, meta.get("lighting_weather", ""), (1300, yl), W - 60 - 1300, font(18), INK, 6, 8)
     # bottom band
-    by = 1150
+    by = 1420
     d.line((60, by - 14, W - 60, by - 14), fill=LINE, width=2)
     colw = (W - 120 - 80) // 4
     cx = [60 + i * (colw + 26) for i in range(4)]
     y = section(d, cx[0], by, "Landmarks")
-    for lm in meta.get("landmarks", [])[:9]:
+    for lm in meta.get("landmarks", [])[:8]:
         y = wrap(d, "• " + lm, (cx[0], y), colw, font(17), INK, 3, 2) + 4
     y = section(d, cx[1], by, "Gameplay & layout")
-    for g in meta.get("gameplay", [])[:8]:
+    for g in meta.get("gameplay", [])[:7]:
         y = wrap(d, "• " + g, (cx[1], y), colw, font(17), INK, 3, 3) + 4
     y = section(d, cx[2], by, "Palette")
     pal = meta.get("palette", [])[:8]

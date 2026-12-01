@@ -1,0 +1,48 @@
+{
+  "title": "The Underway",
+  "epithet": "the old metro under everything",
+  "levels": "100-300",
+  "pvp": "On (Wilds rules)",
+  "map_position": "Under the whole map: stations under Kindle, Old Babel, the Coast, the Rootwild, the Glasslands, the Frostbound pass and the Wound's rim",
+  "summary": "The old metro network: dark, fast, and full of Forgotten. Tiled stations sit dead under every region, their trains stopped with the doors jammed open, linked by bored tunnels that are the quickest way between regions if you know the lines. Moonlight leaks down vent shafts, Strays leave lanterns on the benches, and somewhere a ghost train still runs: the Last Train. Off the lines lie stranger places: an old computing hall and a flooded Victorian theater with one working spotlight.",
+  "landmarks": [
+    "Dead stations: tiled walls, island pillars, stairs to the surface, turnstiles, line maps",
+    "Stopped metro trains with their doors jammed open",
+    "Bored tunnels and cut-and-cover junctions with one emergency lamp still burning",
+    "The Last Train: a silver-blue ghost locomotive and carriage (region boss)",
+    "The flooded Victorian theater: torn curtains, drowned stalls, one working spotlight on a pair of handcuffs (Locked In)",
+    "The old computing hall with the brass engine (Note G)",
+    "The dead station at the deepest point of the network (The Thirteen Chambers)"
+  ],
+  "palette": [
+    {"hex": "2b2a28", "name": "Soot concrete"},
+    {"hex": "8d8778", "name": "Cream tile"},
+    {"hex": "2f5a46", "name": "Tile band"},
+    {"hex": "6e7378", "name": "Stainless"},
+    {"hex": "3a1a18", "name": "Theater velvet"},
+    {"hex": "a9c8ff", "name": "Ghost blue"},
+    {"hex": "ff3b3b", "name": "Emergency red"},
+    {"hex": "ffb347", "name": "Lantern amber"}
+  ],
+  "lighting_weather": "No sky. Near-black with dusty haze: thin cold moonlight shafts through surface vent grates, red emergency lamps, and Strays' amber lanterns left on benches. The Last Train floods its tunnel with silver-blue ghost light. In the flooded theater a single amber followspot cuts through the dust onto the stage, reflected in the black water of the stalls.",
+  "gameplay": [
+    "PvP on, Lv 100-300. Fast travel between regions along the lines (title: Conductor for walking every line)",
+    "Tight, dark corridors: stealth routes, ambushes from carriages and refuge recesses under the platform edge",
+    "Monsters: Tunnel Rat Swarm 100-150, Echo Bat 120-180, Signal Wraith 160-230, Train Ghoul 200-270, Stationmaster 250-300",
+    "Boss: the Last Train (Lv 300), fought on, inside and on top of the ghost train",
+    "Secret missions: Locked In (theater), Note G (computing hall), Thirteen Chambers, the Pied Piper's ticket machine, Sun Tzu, John Henry's tunnel",
+    "Drops: Tunnel Fur, Signal Coil, Ticket Stub, Stationmaster's Watch (rare), Last Train Bell"
+  ],
+  "asset_kits": [
+    "Environment/Underway (platforms, tiled walls, tracks, tunnels, metro cab car and carriages, stairs, signs, benches, turnstiles, ticket machines, ladder, grates, maintenance loco)",
+    "Environment/Landmarks/Underway_Flooded_Theater_* (stage, proscenium, stalls, balcony)",
+    "Missions/Historical/Houdini (Stage_Handcuffs, Water_Torture_Cell, Forgotten_Spirit_Medium)",
+    "Monsters/Underway (The_Last_Train_Locomotive/Carriage, Stationmaster, Signal_Wraith, Train_Ghoul, Echo_Bat, Tunnel_Rat_Swarm)",
+    "Blockout boxes: station ceiling, pillars, headwall, theater shell"
+  ],
+  "shots": [
+    {"file": "04_The_Underway_A.png", "caption": "A - The dead station under Kindle: a stopped train, moonlight shafts, and the Last Train bursting out of the north tunnel."},
+    {"file": "04_The_Underway_B.png", "caption": "B - Player's-eye on the platform: jammed carriage doors, a Stray's lantern, Forgotten waiting down the line."},
+    {"file": "04_The_Underway_C.png", "caption": "C - The flooded theater: one working spotlight on a pair of handcuffs."}
+  ]
+}

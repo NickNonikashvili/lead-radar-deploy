@@ -566,8 +566,8 @@ def wound_below(R=560.0, D=175.0, res=300, far=True, heart=True, glow_rel_streng
     if far:
         S.terrain(size=(9000, 9000), res=160, height=lambda x, y: h(x, y) - 2.5, ground="rock_dark", name="FarGround")
     ter = S.terrain(size=(crater_size, crater_size), res=res, height=h, ground="crater", glow="fff1c1", name="CraterGround")
-    crater_glow_boost(ter, (0, 0), r0=40, r1=430, inner=28.0 * glow_rel_strength, outer=0.0)
-    add_crack_layer(ter, scale=0.0045, width=0.018, strength=14.0 * glow_rel_strength, hexcol="fff1c1", r1=470)
+    crater_glow_boost(ter, (0, 0), r0=20, r1=280, inner=8.0 * glow_rel_strength, outer=0.0)
+    add_crack_layer(ter, scale=0.0045, width=0.012, strength=6.0 * glow_rel_strength, hexcol="fff1c1", r1=420)
     hz = S.ground_z(0, 0)
     if heart:
         S.load("Monsters/The_Wound/The_Crater_Heart", glow_strength=30)
