@@ -3,7 +3,7 @@
   "epithet": "frozen mountains under the aurora",
   "levels": "250-600",
   "pvp": "On",
-  "map_position": "NORTH-WEST · MAP (-4500, 6500) · THE WOUND TO THE ENE",
+  "map_position": "NORTH-WEST \u00b7 MAP (-4500, 6500) \u00b7 THE WOUND TO THE ENE",
   "summary": "The highest ground in the world: snow peaks, ice falls and pine valleys. A sky-ship crashed on the glacier shelf below the western shoulder. Its hull broke in three along a furrow of shattered ice, and its captain still stands at the wheel. East of the shelf, a narrow pass cuts between two ridges, its walls and floor packed with hundreds of frozen helmets and spears. Beyond it rises the highest peak, carrying the abandoned observatory: a dome that looks like the game's greatest secret and holds only a dusty chair, a telescope and a thermos. Old-world ruins (a frozen tower, a snowbound palace, a mill) lie half-buried in the valleys.",
   "landmarks": [
     "The abandoned observatory on the highest peak (the Night-Shift Thermos)",
@@ -16,14 +16,38 @@
     "The great lake and the glen where thunder sounds like bowling (off-shot)"
   ],
   "palette": [
-    {"hex": "dfe5ea", "name": "Snow"},
-    {"hex": "9aa8bc", "name": "Cold haze"},
-    {"hex": "34312e", "name": "Rock"},
-    {"hex": "6a4a32", "name": "Ship timber"},
-    {"hex": "bff4ff", "name": "Rime glow"},
-    {"hex": "6bffc8", "name": "Aurora green"},
-    {"hex": "c9d6ff", "name": "Aurora silver"},
-    {"hex": "ff9a3c", "name": "Campfire"}
+    {
+      "hex": "dfe5ea",
+      "name": "Snow"
+    },
+    {
+      "hex": "9aa8bc",
+      "name": "Cold haze"
+    },
+    {
+      "hex": "34312e",
+      "name": "Rock"
+    },
+    {
+      "hex": "6a4a32",
+      "name": "Ship timber"
+    },
+    {
+      "hex": "bff4ff",
+      "name": "Rime glow"
+    },
+    {
+      "hex": "6bffc8",
+      "name": "Aurora green"
+    },
+    {
+      "hex": "c9d6ff",
+      "name": "Aurora silver"
+    },
+    {
+      "hex": "ff9a3c",
+      "name": "Campfire"
+    }
   ],
   "lighting_weather": "Night with aurora (only here): green and silver curtains fold across the northern and eastern sky. The broken moon in the ESE and the Wound's white-gold glow in the ENE rise behind the peak's shoulder, so the hero view looks east into all three lights. Cold blue haze fills the valleys. Warm light only from a Strays' campfire in the lee of the wreck. Rime-glow from Frozen Legionaries and Captain Hoarfrost. Weather: aurora, thunderstorms, ash storms, light snow.",
   "gameplay": [
@@ -45,8 +69,17 @@
     "Monsters/Frostbound_Reach"
   ],
   "shots": [
-    {"file": "08_The_Frostbound_Reach_A.png", "caption": "A: east across the glacier shelf and the crashed sky-ship, toward the pass and the observatory peak, under aurora, moon and Wound glow."},
-    {"file": "08_The_Frostbound_Reach_B.png", "caption": "B: player's eye in the narrow pass. Frozen helmets in the walls and floor, Frozen Legionaries ahead, the peak at the end."},
-    {"file": "08_The_Frostbound_Reach_C.png", "caption": "C: the abandoned observatory on the summit. Door open on an empty room (a chair, a telescope, a thermos) under the aurora."}
+    {
+      "file": "08_The_Frostbound_Reach_A.png",
+      "caption": "A: east across the glacier shelf. The crashed sky-ship's broken hull and mast, Captain Hoarfrost and a Strays' campfire, under the aurora, with the pass ridges and the peak beyond."
+    },
+    {
+      "file": "08_The_Frostbound_Reach_B.png",
+      "caption": "B: player's eye in the narrow pass. Ice walls studded with frozen helmets and spears, helmets underfoot, ice spikes, Frozen Legionaries ahead, the peak at the end."
+    },
+    {
+      "file": "08_The_Frostbound_Reach_C.png",
+      "caption": "C: the abandoned observatory near the summit, under the aurora, with the Wound's glow and the Skyfall Isles on the ENE horizon and an Ice Wraith overhead."
+    }
   ]
 }
