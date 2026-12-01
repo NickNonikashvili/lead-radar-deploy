@@ -114,16 +114,12 @@ def shot_A():
     E.lamp((0, 0, -NF * FP - 40), STAR, 4e6, 20, "DeepGlow", vol=1.0)
     E.glow_volume((0, 0, -NF * FP - 200), (70, 70, 260), GOLD, density=0.002, emission=0.03, fall=1.5, name="DeepVol")
     # the mouth above opens into the Wound: crater light falling in from above
-    E.area_light((0, 0, 60), (0, 0, -400), size=120, energy=4e5, hexcol=GOLD, name="WoundAbove").data.volume_factor = 0.6
+    E.area_light((0, 0, 60), (0, 0, -400), size=120, energy=1.2e5, hexcol=GOLD, name="WoundAbove").data.volume_factor = 0.6
     # players at the brink of the top ledge
     S.place("NPCs/Lamplighter_Female", (-20, -34, WALK), (0, 0, 10), 1.0)
     S.place("NPCs/Lamplighter_Male", (-30, -38, WALK), (0, 0, -20), 1.0)
     S.place(MD + "Descent_Warden", (36, 46, -3 * FP + WALK), (0, 0, 180), 1.0)
-    S.night_sky(zenith="030304", horizon="0b0a09", glow_dir=(0, 1), glow_strength=0.0)
-    S.fog(0.0016, "8a8178", anisotropy=0.3, end=1200)
-    cam = Vector((-22, -60, 44))
-    S.camera(tuple(cam), (4, 6, -420), lens=20)
-    return 1.3
+    return dict(cam=(-12, -27, 24), look=(6, 8, -420), lens=17, exp=1.1, fog=0.0016)
 
 
 def shot_B():
@@ -147,10 +143,7 @@ def shot_B():
     E.lamp((12, hy - 6, WALK + 25), FIRE, 2.2e4, 1, "Brazier", vol=0.8)
     E.lamp((0, hy - 9, WALK + 9), STAR, 3e4, 3, "Sigil", vol=0.8)
     E.lamp((2, hy - 18, WALK + 12), INK, 3e3, 1, "WardenLantern", vol=0.5)
-    S.night_sky(zenith="030304", horizon="050505", glow_strength=0.0)
-    S.fog(0.004, "6e655c", anisotropy=0.35, end=400)
-    S.camera((7, -hy + 12, WALK + 6), (0, hy, WALK + 13), lens=22)
-    return 1.35
+    return dict(cam=(7, -hy + 12, WALK + 6), look=(0, hy, WALK + 13), lens=22, exp=1.35, fog=0.004)
 
 
 def shot_C():
@@ -168,18 +161,23 @@ def shot_C():
     for x in (-60, -20, 20, 60):
         E.lamp((x, hy - 10, WALK + 22), FIRE, 4e4, 3, "BackWall", vol=0.9)
     E.area_light((0, -40, 160), (0, 10, 0), size=60, energy=2.5e5, hexcol="c9d0e0", name="HighCold").data.volume_factor = 1.0
-    S.night_sky(zenith="030304", horizon="050505", glow_strength=0.0)
-    S.fog(0.003, "6c655e", anisotropy=0.45, end=600)
-    S.camera((-52, -98, WALK + 15), (2, 22, WALK + 17), lens=22)
-    return 1.3
+    return dict(cam=(-52, -98, WALK + 15), look=(2, 22, WALK + 17), lens=22, exp=1.3, fog=0.003)
 
 
-exp = {"A": shot_A, "B": shot_B, "C": shot_C}[SH]()
-print("BUILD", SH, round(time.time() - t0, 1), flush=True)
-path = E.out_path(FOLDER, SH)
-if QUICK:
-    path = f"/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart9/q_{FOLDER}_{SH}.png"
-    S.render(path, res=(960, 540), samples=12, exposure=exp, bloom=0.1, vol_tile='16', vol_samples=24)
-else:
-    S.render(path, samples=24, exposure=exp, bloom=0.1)
-print("TOTAL", SH, round(time.time() - t0, 1))
+# the three spaces are built far apart (no shadows on lamps, so keep their light out of each other's reach)
+S.night_sky(zenith="030304", horizon="050505", glow_strength=0.0)
+S.fog(0.003, "7a7168", anisotropy=0.35, end=1300)
+specs = []
+for name, fn, off in (("A", shot_A, (0, 0, 0)), ("B", shot_B, (9000, 0, 0)), ("C", shot_C, (18000, 0, 0))):
+    with E.Track() as t:
+        sp = fn()
+    o = Vector(off)
+    for ob in t.objs:
+        ob.location = ob.location + o
+    sp["cam"] = tuple(Vector(sp["cam"]) + o)
+    sp["look"] = tuple(Vector(sp["look"]) + o)
+    specs.append((name, sp))
+print("BUILD", round(time.time() - t0, 1), flush=True)
+ONLY = [a for a in sys.argv[sys.argv.index("--") + 1:] if a in ("A", "B", "C")] if "--" in sys.argv else []
+E.run_shots(FOLDER, [sp for sp in specs if not ONLY or sp[0] in ONLY], t0=t0)
+print("TOTAL", round(time.time() - t0, 1))

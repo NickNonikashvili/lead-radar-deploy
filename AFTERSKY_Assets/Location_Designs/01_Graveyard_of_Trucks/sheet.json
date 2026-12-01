@@ -16,14 +16,38 @@
     "Kindle's Lantern on the ridge: the only warm light on the horizon"
   ],
   "palette": [
-    {"hex": "2c2b2a", "name": "Ash floor"},
-    {"hex": "6b6560", "name": "Ash dust"},
-    {"hex": "8a4a2a", "name": "Rust"},
-    {"hex": "b5651d", "name": "Faded orange"},
-    {"hex": "3f5f7a", "name": "Faded blue"},
-    {"hex": "c9c2b0", "name": "Bone paint"},
-    {"hex": "ffb347", "name": "Lantern amber"},
-    {"hex": "fff1c1", "name": "Wound glow"}
+    {
+      "hex": "2c2b2a",
+      "name": "Ash floor"
+    },
+    {
+      "hex": "6b6560",
+      "name": "Ash dust"
+    },
+    {
+      "hex": "8a4a2a",
+      "name": "Rust"
+    },
+    {
+      "hex": "b5651d",
+      "name": "Faded orange"
+    },
+    {
+      "hex": "3f5f7a",
+      "name": "Faded blue"
+    },
+    {
+      "hex": "c9c2b0",
+      "name": "Bone paint"
+    },
+    {
+      "hex": "ffb347",
+      "name": "Lantern amber"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Wound glow"
+    }
   ],
   "lighting_weather": "Night by default. Cold silver moonlight from the broken moon in the east-south-east throws long shadows across the stacks. Low ash haze pools on the valley floor; the only warm colour comes from Hollowed burn barrels and from Kindle's Lantern on the ridge. A faint white-gold glow of the Wound sits on the north horizon behind Kindle, with the Skyfall Isles as dark shapes above it. Ash storms cut visibility to a few stacks.",
   "gameplay": [
@@ -45,8 +69,13 @@
     "Terrain: ash ground, asphalt highway ribbon with lane paint"
   ],
   "shots": [
-    {"file": "01_Graveyard_of_Trucks_A.png", "caption": "A - The valley of fallen dominoes, looking north up the dead highway to Kindle's Lantern on the ridge."},
-    {"file": "01_Graveyard_of_Trucks_B.png", "caption": "B - Player's-eye on the jammed highway: the climb to the ridge and the only light. A Paper Shade waits between two buses."},
-    {"file": "01_Graveyard_of_Trucks_C.png", "caption": "C - The waking truck under the broken moon: driver door open, the handle's faint glow, a Glass Crow on the cab."}
+    {
+      "file": "01_Graveyard_of_Trucks_A.png",
+      "caption": "A - The valley of fallen dominoes, looking north up the dead highway to Kindle's Lantern on the ridge."
+    },
+    {
+      "file": "01_Graveyard_of_Trucks_B.png",
+      "caption": "B - Player's-eye on the jammed highway: the climb to the ridge and the only light. A Paper Shade waits between two buses."
+    }
   ]
 }

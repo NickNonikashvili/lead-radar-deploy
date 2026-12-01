@@ -3,7 +3,7 @@
   "epithet": "a forest grown over a city",
   "levels": "40-150",
   "pvp": "On",
-  "map_position": "EAST OF KINDLE · MAP (3800, 800) · WORLD TREE AT (4200, 1200)",
+  "map_position": "EAST OF KINDLE \u00b7 MAP (3800, 800) \u00b7 WORLD TREE AT (4200, 1200)",
   "summary": "A forest has swallowed an old-world city. Giant trees, stacked from Rootwild trunk sections, stand 350-460 studs tall, taller than the skyscrapers they grew through. A cracked highway still runs through the branches 200 studs up. It rests on support boughs, is snapped at a parkour gap, and its lanes are now moss, ferns and wrecks. Below, the city floor lies under mist: root-wrapped storeys, overgrown towers and the old main road running downhill to a ruined city gate. At the heart stands the World Tree, about 850 studs tall and visible from anywhere in the region. Lantern Moths are the only warm light in the canopy.",
   "landmarks": [
     "The World Tree: the region's heart, ~850 studs, great roots and the Nine Nights well",
@@ -16,14 +16,38 @@
     "The flooded clearing with the beached rowboat (The Late Duel)"
   ],
   "palette": [
-    {"hex": "3f5230", "name": "Moss"},
-    {"hex": "5a4a3a", "name": "Bark"},
-    {"hex": "8a8c80", "name": "Lichen"},
-    {"hex": "9aa4b2", "name": "Floor mist"},
-    {"hex": "07080d", "name": "Night sky"},
-    {"hex": "ffc76b", "name": "Moth amber"},
-    {"hex": "9cc7ff", "name": "Dryad blue"},
-    {"hex": "fff1c1", "name": "Wound gold"}
+    {
+      "hex": "3f5230",
+      "name": "Moss"
+    },
+    {
+      "hex": "5a4a3a",
+      "name": "Bark"
+    },
+    {
+      "hex": "8a8c80",
+      "name": "Lichen"
+    },
+    {
+      "hex": "9aa4b2",
+      "name": "Floor mist"
+    },
+    {
+      "hex": "07080d",
+      "name": "Night sky"
+    },
+    {
+      "hex": "ffc76b",
+      "name": "Moth amber"
+    },
+    {
+      "hex": "9cc7ff",
+      "name": "Dryad blue"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Wound gold"
+    }
   ],
   "lighting_weather": "Night by default: black starless sky, the broken moon low in the ESE lighting the east faces of the trunks. Ground mist pools 0-190 studs deep, so from the highway the forest floor drops away into haze. The white-gold Wound glow and the Skyfall Isles show NNW through gaps in the canopy. Warm light comes only from Lantern Moths and the one lit window of grandmother's cottage; the Paper Dryads give off silver-blue. Weather: ash storms, rare sunshowers.",
   "gameplay": [
@@ -35,18 +59,22 @@
     "Long sightlines along the highway favour ranged PvP; the misty floor favours ambushes"
   ],
   "asset_kits": [
-    "Environment/Rootwild (trunks, crown forks, branches, highway deck, World Tree kit, roots, undergrowth)",
+    "Environment/Rootwild (trunks, crown forks, branches, highway deck + support boughs, World Tree kit, roots, vines, undergrowth)",
     "Environment/Skyscrapers (Sky_Skyline_Overgrown, Resi/Deco/Brut/Glass/Skel stacks)",
-    "Environment/Landmarks (Rootwild city gate, bridge abutments, churchyard, cottage)",
-    "Missions/Fable/The_Headless_Horseman (Covered_Bridge, Churchyard_Grave)",
-    "Environment/Graveyard_of_Trucks (wrecks on the highway and the main road)",
-    "Environment/Drowned_Coast (Beached_Rowboat)",
+    "Environment/Landmarks (Rootwild_Ruined_City_Gate; bridge, churchyard and cottage modules are placed in the script's shot C)",
+    "Environment/Graveyard_of_Trucks (bus, cabs, trailer, crushed cars as wrecks)",
     "Environment/Sky, Environment/Skyfall_Isles (moon, horizon isles)",
-    "Monsters/Rootwild"
+    "Monsters/Rootwild (Lantern Moth, Thorn Wolf, Barkback Boar, Root Hollowed)",
+    "Missions/Fable/The_Headless_Horseman (Covered_Bridge, Churchyard_Grave: script shot C)"
   ],
   "shots": [
-    {"file": "05_The_Rootwild_A.png", "caption": "A: the canopy highway, 200 studs up, running north between giant trunks toward the World Tree. Wound glow NNW, moonlight from the ESE."},
-    {"file": "05_The_Rootwild_B.png", "caption": "B: player's eye on the old main road, running downhill past root-wrapped ruins to the ruined city gate, with the highway overhead."},
-    {"file": "05_The_Rootwild_C.png", "caption": "C: the covered bridge over the creek, the churchyard and chapel behind it, and grandmother's lit cottage down the path."}
+    {
+      "file": "05_The_Rootwild_A.png",
+      "caption": "A: the canopy highway, 200 studs up, between giant trunks. The World Tree rises beyond (centre-left, in haze), Wound glow NNW, moonlight from the ESE."
+    },
+    {
+      "file": "05_The_Rootwild_B.png",
+      "caption": "B: player's eye on the old main road. Ferns, Lantern Moths and root-wrapped ruins, giant trunks fading into the floor mist."
+    }
   ]
 }

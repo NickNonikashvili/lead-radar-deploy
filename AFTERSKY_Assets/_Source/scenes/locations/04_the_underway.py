@@ -97,12 +97,12 @@ H.lamp((-PE - 10, -30, 12), "ff3b3b", 700, 0.4, False, "Emergency2")
 S.glow_orb((-PE - 11.3, -30, 12), 0.35, "ff3b3b", 20)
 for (x, y) in ((PE + 9, -60), (-PE - 8, 10), (PE + 7, 24), (PE + 9.3, -110), (-PE - 9, -96)):   # Strays' lanterns
     S.glow_orb((x, y, 6.0), 0.35, "ffb347", 24)
-    H.lamp((x, y, 6.5), "ffa040", 650, 0.3, False, "Lantern")
+    H.lamp((x, y, 6.5), "ffa040", 1200, 0.3, False, "Lantern")
 for (y, x) in ((-70, 4.0), (-6, -8.0), (52, 6.0), (100, -2.0)):     # vent shafts: thin moonlight through grates
     H.mesh_box((7, 7, 2.3), (x, y, 21.0), mat=H.mat_emit("3a4866", 1.6, "Grate"), name="Shaft")
-    S.spot((x, y, 19.6), (x + 0.6, y + 1.5, 0), "b8c6e0", 9000, 24, "MoonShaft").data.spot_blend = 0.5
+    S.spot((x, y, 19.6), (x + 0.6, y + 1.5, 0), "b8c6e0", 20000, 24, "MoonShaft").data.spot_blend = 0.5
 for y in range(Y0 + 6, Y1, 24):
-    H.lamp((0, y, 15), "6a7690", 260, 3, False, "Ambient")
+    H.lamp((0, y, 15), "6a7690", 1600, 3, False, "Ambient")
 
 # ---------------------------------------------------------------- the Forgotten and Ashborn
 P(MU + "Stationmaster", (-PE - 5, 58, 4.2), (0, 0, 190))
@@ -137,10 +137,10 @@ spot_src = (TH.x + 0.5, TH.y + 27, 14.5)
 sp = S.spot(spot_src, (TH.x, TH.y - 2, 4.1), "ffcf8a", 60000, 9, "Followspot")
 sp.data.spot_blend = 0.35
 sp.data.shadow_soft_size = 0.2
-S.glow_orb(spot_src, 0.5, "ffd27a", 30)
+S.glow_orb((spot_src[0], spot_src[1] + 0.8, spot_src[2]), 0.5, "ffd27a", 30).visible_shadow = False
 for (x, y) in ((-16.3, 20), (16.3, 20), (-16.3, 34), (16.3, 34)):     # dim sconces
-    H.lamp((TH.x + x, TH.y + y, 12), "ff9a50", 120, 0.3, False, "Sconce")
-H.lamp((TH.x, TH.y + 10, 28), "5a6680", 500, 8, False, "ThAmbient")
+    H.lamp((TH.x + x * 0.94, TH.y + y, 12), "ff9a50", 700, 0.3, False, "Sconce")
+H.lamp((TH.x, TH.y + 10, 26), "5a6680", 4000, 8, False, "ThAmbient")
 P(MU + "Echo_Bat", (TH.x - 6, TH.y + 8, 31.8), (180, 0, 40))
 
 # ---------------------------------------------------------------- atmosphere (no sky: black world, dusty haze)
@@ -152,7 +152,7 @@ for sh in SHOTS:
     if sh == "A":
         cam = (-9, Y0 - 9, 14.0)
         look = (-5, 60, 6)
-        H.shot(OUTD + NAME + "_A.png", cam, look, 20, 1.6, PREVIEW, fog_vol=vol, fog_density=0.004, fog_end=400, cull_margin=None)
+        H.shot(OUTD + NAME + "_A.png", cam, look, 20, 2.0, PREVIEW, fog_vol=vol, fog_density=0.004, fog_end=400, cull_margin=None)
     elif sh == "B":
         cam = (PE + 6.5, -66, 4.2 + 6.0)
         look = (PE + 3.5, 40, 8.5)

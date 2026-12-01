@@ -127,32 +127,19 @@ def the_rift():
 
 
 def shot_A():
-    street()
-    the_rift()
     S.place("NPCs/Lamplighter_Male", (2, 120, 25.8), (0, 0, 180), 1.0)
     S.place("NPCs/Lamplighter_Female", (-5, 112, 25.8), (0, 0, 188), 1.0)
-    cam = Vector((-26, -150, 64))
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=0.9)
-    S.camera(tuple(cam), (6, 240, 50), lens=24)
-    return 1.15
+    return dict(cam=(-26, -150, 64), look=(6, 240, 50), lens=24, exp=1.1, moon=0.9, fog=0.0009)
 
 
 def shot_B():
-    street()
-    the_rift()
     # third-person player on the deck, walking up to the tear
     S.place("NPCs/Lamplighter_Female", (2.5, 172, 25.8), (0, 0, 180), 1.0)
-    cam = Vector((5.5, 160, 26.0 + 6.0))
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=0.9)
-    S.camera(tuple(cam), (0, 240, 44), lens=22)
-    return 1.15
+    return dict(cam=(5.5, 160, 26.0 + 6.0), look=(0, 240, 44), lens=22, exp=1.1, moon=0.9, fog=0.0009)
 
 
 def shot_C():
     # inside: black void, fragments of Old Babel adrift, white-edged cracks, the way out
-    S.night_sky(zenith="000000", horizon="020203", glow_strength=0.0)
-    S.fog(0.0022, "c7d2e6", anisotropy=0.6, end=900)
-    S.sun(112.5, 25, 0.12, "9fb3d6", 3.0, "VoidFill")
     exit_ = (6, 230, 46)
     rift(exit_, 3.2, rz=0, light=2.4)
     pieces = [OB + "Babel_Tower_Floor_Concrete", OB + "Babel_Tower_Floor_Bay", OB + "Babel_Tower_Floor_Corner",
@@ -183,23 +170,30 @@ def shot_C():
     for (x, y, z, rel, rz) in [(14, 44, 6, MB + "Faceless_Clerk", 190), (18, 50, 6, MB + "Faceless_Clerk", 170),
                                (-16, 78, 14, "Monsters/The_Wound/Unwritten_Knight", 200), (12, 112, 8, MB + "Cable_Serpent", 160),
                                (-8, 148, 22, "Monsters/The_Wound/Unwritten_Knight", 180)]:
-        tz = E.top_z(pieces[[p[3] for p in path if (p[0], p[1]) == (x, y)][0]], 0, 0) or 0
+        near = min(path, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
+        tz = E.top_z(pieces[near[3]], 0, 0) or 0
         S.place(rel, (x, y, z + tz), (0, 0, rz - 180), 1.0)
     S.place(MB + "Spire_Gargoyle", (-30, 100, 60), (15, 0, 140), 1.2)
     S.place(MB + "Spire_Gargoyle", (40, 160, 80), (-10, 10, 220), 1.0)
     # the player, just arrived
     tz0 = E.top_z(pieces[0], 0, 0) or 0
     S.place("NPCs/Lamplighter_Male", (-4, 14, tz0), (0, 0, 190), 1.0)
-    S.camera((-14, -22, tz0 + 16), (4, 200, 40), lens=22)
-    return 1.3
+    shell = E.sphere((0, 120, 0), 1400, VOID, "VoidShell", segs=32)
+    shell.visible_shadow = False
+    return dict(cam=(-14, -22, tz0 + 16), look=(4, 200, 40), lens=22, exp=1.3, moon=0.15, fog=0.002)
 
 
-exp = {"A": shot_A, "B": shot_B, "C": shot_C}[SH]()
-print("BUILD", SH, round(time.time() - t0, 1), flush=True)
-path = E.out_path(FOLDER, SH)
-if QUICK:
-    path = f"/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart9/q_{FOLDER}_{SH}.png"
-    S.render(path, res=(960, 540), samples=12, exposure=exp, bloom=0.1, vol_tile='16', vol_samples=24)
-else:
-    S.render(path, samples=24, exposure=exp, bloom=0.1)
-print("TOTAL", SH, round(time.time() - t0, 1))
+street()
+the_rift()
+specs = [("A", shot_A()), ("B", shot_B())]
+with E.Track() as t:
+    spC = shot_C()
+off = Vector((0, 0, -3000))   # the inside of the rift is built far below the street, sealed in a black shell
+for ob in t.objs:
+    ob.location = ob.location + off
+spC["cam"] = tuple(Vector(spC["cam"]) + off)
+spC["look"] = tuple(Vector(spC["look"]) + off)
+specs.append(("C", spC))
+print("BUILD", round(time.time() - t0, 1), flush=True)
+E.run_shots(FOLDER, specs, t0=t0)
+print("TOTAL", round(time.time() - t0, 1))

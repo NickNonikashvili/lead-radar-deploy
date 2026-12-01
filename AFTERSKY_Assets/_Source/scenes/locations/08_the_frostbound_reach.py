@@ -28,7 +28,7 @@ PASS_Y = -110.0                  # the narrow pass runs east-west at this y, bet
 PASS_X = (520.0, 1300.0)
 SHIP = (180.0, 40.0)             # crash site on the glacier shelf
 CAM = {
-    "A": ((-420.0, -150.0, None), (1400.0, 80.0, None), 20.0),
+    "A": ((-70.0, -120.0, None), (1400.0, 80.0, None), 20.0),
     "B": ((640.0, PASS_Y + 2, None), (1500.0, PASS_Y + 60, None), 20.0),
     "C": ((None, None, None), (None, None, None), 22.0),
 }
@@ -78,7 +78,7 @@ def height(x, y):
     # northern and southern ranges framing the valley
     h += 520 * K.smooth(500, 1200, abs(y - 0)) * K.smooth(-600, 600, x)
     # ridged rock detail everywhere, stronger on steep high ground
-    h += 120 * (rfbm(x, y, 0.0022, 5, 3.0) - 0.45) * (0.4 + 0.6 * K.smooth(80, 400, h))
+    h += 230 * (rfbm(x, y, 0.0022, 5, 3.0) - 0.45) * (0.25 + 0.75 * K.smooth(80, 400, h))
     return max(h, 20)
 
 
@@ -90,12 +90,11 @@ def far_height(x, y):
     return max(height(x, y), m)
 
 
-def build_world(cam, look, lens):
+def build_world(V, cam):
     S.terrain(size=(4600, 4600), res=440, height=height, ground="snow", loc=(900, 0, 0))
     K.terrain_mesh((16000, 16000), 260, far_height, K.ground_mat("snow", name="FarSnow"), loc=(0, 0, 0))
 
-    def vis(x, y, m=14, md=3600):
-        return K.in_view(cam, look, lens, x, y, m, md)
+    vis = V.vis
 
     rnd = random.Random(4)
     # ---------------------------------------------------------------- the observatory on the highest peak
@@ -175,7 +174,7 @@ def build_world(cam, look, lens):
             continue
         if abs(y - PASS_Y) < 50 and PASS_X[0] - 100 < x < PASS_X[1] + 200:
             continue
-        d = math.hypot(x - cam[0], y - cam[1])
+        d = V.dist(x, y)
         nm = FR + ("Frostbound_Snowy_Pine_Tall" if rnd.random() < 0.6 else "Frostbound_Snowy_Pine_Small")
         K.P(nm, (x, y, hz - 1), (0, 0, rnd.uniform(0, 360)), rnd.uniform(0.9, 1.6), dec=1.0 if d < 500 else 0.4)
     for k in range(70):
@@ -219,9 +218,6 @@ def detail_A(c, look):
     fx, fy = sx - 70, sy - 70
     S.glow_orb((fx, fy, S.ground_z(fx, fy) + 1.2), 1.0, "ff9a3c", 30, 9000)
     S.place_on_ground("Environment/Kindle/Fence_Scrap", fx + 6, fy + 4, 30, 1.0)
-    aurora_sky(c)
-    K.streaks(c, look, count=1500, near=4, far=120, fov=90, length=(0.08, 0.18), hexcol="eef4ff", strength=0.6,
-              alpha=0.7, seed=3, flake=True, name="Snow")
 
 
 def detail_B(c, look):
@@ -247,9 +243,6 @@ def detail_B(c, look):
         y = PASS_Y + rnd.choice([-1, 1]) * rnd.uniform(14, 22)
         S.place(FR + "Frostbound_Ice_Spike_Cluster", (x, y, height(x, y) - 1.5), (0, 0, rnd.uniform(0, 360)),
                 rnd.uniform(0.8, 1.4))
-    aurora_sky(c, 5)
-    K.streaks(c, look, count=2500, near=3, far=90, fov=90, length=(0.06, 0.14), hexcol="eef4ff", strength=0.7,
-              alpha=0.7, seed=6, flake=True, name="Snow")
 
 
 def detail_C(c, look):
@@ -257,17 +250,15 @@ def detail_C(c, look):
     oz = height(ox, oy)
     S.place_on_ground(MON + "Aurora_Fox", ox - 20, oy - 26, 30, 1.0)
     S.place_on_ground(MON + "Ice_Wraith", ox + 70, oy + 30, 240, 1.0, -40)
-    aurora_sky(c, 8)
-    K.streaks(c, look, count=1500, near=3, far=80, fov=90, length=(0.06, 0.14), hexcol="eef4ff", strength=0.6,
-              alpha=0.6, seed=9, flake=True, name="Snow")
 
 
 DETAIL = {"A": detail_A, "B": detail_B, "C": detail_C}
 EXPO = {"A": 1.4, "B": 1.6, "C": 1.4}
-LOOK_DZ = {"A": 170.0, "B": 230.0, "C": 14.0}
+LOOK_DZ = {"A": 125.0, "B": 230.0, "C": 14.0}
 
+# one scene build, three cameras (the lead's fast pipeline)
+views = {}
 for shot in SHOTS:
-    K.new_scene()
     c, look, lens = CAM[shot]
     if shot == "C":
         ox, oy = PEAK
@@ -277,14 +268,31 @@ for shot in SHOTS:
     if shot == "A":
         c = (c[0], c[1], c[2] + 30)
     look = (look[0], look[1], (height(look[0], look[1]) if shot == "C" else height(c[0], c[1])) + LOOK_DZ[shot])
-    build_world(c, look, lens)
+    views[shot] = (c, look, lens)
+V = K.Views(list(views.values()))
+c0 = views[SHOTS[0]][0]
+K.new_scene()
+build_world(V, c0)
+local = {}
+for shot in SHOTS:
+    c, look, lens = views[shot]
     DETAIL[shot](c, look)
-    K.glow_card(c, WOUND_AZ, dist=5000, width=7000, height=1600, z=100, strength=2.6)
-    K.skyfall_isles(c, WOUND_AZ, dist=5000, spread=9, count=8, el=(5.0, 11.0), scale=(7, 14), seed=8)
-    K.atmosphere(c, WOUND_AZ, fog=0.00028, fog_hex="9aa8bc", fog_end=6000, glow=1.8, moon_el=27, moon_scale=12,
-                 moon_energy=2.8, moon_glow=3.0, wound_light=0.25, fill=0.2, shadow_dist=2000)
-    K.mist((900, 0), (6000, 6000), 0, 140, density=0.003, hexcol="a6b3c4", falloff=2.2)
+    local[shot] = [K.streaks(c, look, count=2500, near=18, far=160, fov=90, length=(0.03, 0.08), hexcol="eef4ff",
+                             strength=0.7, alpha=0.7, seed=3 + ord(shot), flake=True, name="Snow",
+                             zmax=c[2] - 2)]
+before = K.rig_begin()
+aurora_sky(c0)
+K.glow_card(c0, WOUND_AZ, dist=5000, width=7000, height=1600, z=100, strength=2.6)
+K.skyfall_isles(c0, WOUND_AZ, dist=5000, spread=9, count=8, el=(4.0, 9.0), scale=(3.5, 8), seed=8)
+K.atmosphere(c0, WOUND_AZ, fog=0.00028, fog_hex="9aa8bc", fog_end=6000, glow=1.8, moon_el=27, moon_scale=12,
+             moon_energy=2.8, moon_glow=3.0, wound_light=0.25, fill=0.2, shadow_dist=2000)
+rig = K.rig_end(before)
+K.mist((900, 0), (6000, 6000), 0, 140, density=0.003, hexcol="a6b3c4", falloff=2.2)
+print(f"[LOCKIT] {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
+for shot in SHOTS:
+    c, look, lens = views[shot]
+    rig.location = (c[0] - c0[0], c[1] - c0[1], c[2] - c0[2])
+    K.shot_only(local, shot)
     S.camera(c, look, lens=lens)
-    print(f"[LOCKIT] {shot}: {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
     K.render(f"{OUTD}/{NAME}_{shot}.png", shot, exposure=EXPO[shot])
 print("TOTAL", round(time.time() - T0, 1))

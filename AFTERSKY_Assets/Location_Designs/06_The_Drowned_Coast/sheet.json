@@ -3,7 +3,7 @@
   "epithet": "where the suburbs went under the Ash Sea",
   "levels": "60-200",
   "pvp": "On",
-  "map_position": "FAR WEST · MAP (-6500, -500) · ASH SEA TO THE WEST, OLD BABEL NE",
+  "map_position": "FAR WEST \u00b7 MAP (-6500, -500) \u00b7 ASH SEA TO THE WEST, OLD BABEL NE",
   "summary": "The grey Ash Sea has come in over an old-world suburb. Rows of clapboard houses stand half underwater along drowned streets. Porches, picket fences, traffic lights and nose-down cars break the surface, and some houses are sunk to the roof. A rocky headland to the north-north-west carries the lighthouse, which still turns but casts no light. East of the flooded grid the land rises into hills, with a flooded power station on the shore and the old broadcast tower on the highest hill. Out to sea are a drowned palace and Ogre Island's fortress. Old Babel's tilted towers stand on the north-east horizon.",
   "landmarks": [
     "The lighthouse on the headland: turns, casts no light (Wardenclyffe: lamp room in a thunderstorm)",
@@ -16,14 +16,38 @@
     "Old Babel's tilted towers on the NE horizon"
   ],
   "palette": [
-    {"hex": "40464a", "name": "Ash Sea"},
-    {"hex": "6e6a62", "name": "Wet ash"},
-    {"hex": "c9c4b8", "name": "Clapboard"},
-    {"hex": "8a4a3a", "name": "Rust brick"},
-    {"hex": "9ba2aa", "name": "Sea fog"},
-    {"hex": "ffb347", "name": "Lamp amber"},
-    {"hex": "39e6ff", "name": "Drowned glow"},
-    {"hex": "fff1c1", "name": "Wound gold"}
+    {
+      "hex": "40464a",
+      "name": "Ash Sea"
+    },
+    {
+      "hex": "6e6a62",
+      "name": "Wet ash"
+    },
+    {
+      "hex": "c9c4b8",
+      "name": "Clapboard"
+    },
+    {
+      "hex": "8a4a3a",
+      "name": "Rust brick"
+    },
+    {
+      "hex": "9ba2aa",
+      "name": "Sea fog"
+    },
+    {
+      "hex": "ffb347",
+      "name": "Lamp amber"
+    },
+    {
+      "hex": "39e6ff",
+      "name": "Drowned glow"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Wound gold"
+    }
   ],
   "lighting_weather": "Night: black starless sky, the broken moon in the ESE behind the hills, so the houses and lighthouse are side-lit from the right. Sea fog lies flat on the water and drifting ash falls everywhere. The Wound's white-gold glow and the Skyfall Isles silhouettes are NE, over the hills and next to Old Babel. The lighthouse lamp is dark; warm light comes only from one lantern on the pier and a few windows where someone still lives. Weather: thunderstorms over the sea, ash storms.",
   "gameplay": [
@@ -35,17 +59,26 @@
     "PvP on: open water exposes swimmers, so fights happen roof to roof"
   ],
   "asset_kits": [
-    "Environment/Drowned_Coast (houses, porches, fences, cars, buoys, pier, lighthouse, broadcast tower)",
-    "Environment/Landmarks (Coast palace, power station, Ogre Island gate)",
-    "Environment/Skyscrapers (Old Babel skyline towers on the horizon)",
-    "Environment/Kindle (Lamp_Post_Traffic as drowned street lights)",
+    "Environment/Drowned_Coast (flooded houses, roofs, porches, fences, sunk cars, buoys, pier, lighthouse, broadcast tower, rowboat)",
+    "Environment/Landmarks (Coast palace gate/colonnade/throne hall, power station turbine hall, Ogre Island gate)",
+    "Environment/Skyscrapers (Old Babel skyline towers on the NE horizon)",
+    "Environment/Kindle (Lamp_Post_Traffic as dead drowned street lights)",
     "Missions/Historical/Tesla (White_Pigeon on the lamp-room railing)",
     "Environment/Sky, Environment/Skyfall_Isles (moon, horizon isles)",
-    "Monsters/Drowned_Coast"
+    "Monsters/Drowned_Coast (Ash Crab, Diver Hollowed, Kelp Horror, Tide Wraith, Lighthouse Echo)"
   ],
   "shots": [
-    {"file": "06_The_Drowned_Coast_A.png", "caption": "A: the flooded suburb looking NNE. The lighthouse headland is on the left, the broadcast tower on the hills and Old Babel's tilted towers by the Wound's glow on the right."},
-    {"file": "06_The_Drowned_Coast_B.png", "caption": "B: player's eye, wading a drowned street toward the dark lighthouse. Ash Crab in a sunk car, Diver Hollowed ahead."},
-    {"file": "06_The_Drowned_Coast_C.png", "caption": "C: the lighthouse that turns but casts no light. Its lamp room is torn apart, and a Lighthouse Echo keeps the door."}
+    {
+      "file": "06_The_Drowned_Coast_A.png",
+      "caption": "A: the flooded suburb looking NNE. The lighthouse headland is on the left; the broadcast tower, Old Babel's tilted towers and the Wound's glow (with the Skyfall Isles) are over the hills to the right. One window still lit."
+    },
+    {
+      "file": "06_The_Drowned_Coast_B.png",
+      "caption": "B: player's eye, wading a drowned street of half-sunk houses toward the dark lighthouse. Nose-down cars, fences and ash fall."
+    },
+    {
+      "file": "06_The_Drowned_Coast_C.png",
+      "caption": "C: the lighthouse that turns but casts no light, on its rocky headland. A Lighthouse Echo keeps the door."
+    }
   ]
 }

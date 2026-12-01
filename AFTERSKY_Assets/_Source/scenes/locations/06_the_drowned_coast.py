@@ -54,7 +54,7 @@ def height(x, y):
     return h
 
 
-def build_world(cam, look, lens):
+def build_world(V, cam):
     S.terrain(size=(3600, 3600), res=400, height=height, ground="beach_ash", loc=(200, 300, 0))
     # far land backdrop east/north-east (hills behind the coast)
     def far_h(x, y):
@@ -69,8 +69,7 @@ def build_world(cam, look, lens):
     K.terrain_mesh((12000, 12000), 260, far_h, K.ground_mat("rock_dark", name="FarLand"), loc=(0, 0, 0))
     S.water(size=(14000, 14000), loc=(0, 0, 0.0), hexcol="40464a", rough=0.09, ripple=0.12, name="AshSea")
 
-    def vis(x, y, m=14, md=3000):
-        return K.in_view(cam, look, lens, x, y, m, md)
+    vis = V.vis
 
     rnd = random.Random(5)
     # ---------------------------------------------------------------- flooded suburb on a street grid
@@ -91,7 +90,7 @@ def build_world(cam, look, lens):
                 houses.append((x, y, face, rnd.random(), rnd.random()))
     for (x, y, face, r1, r2) in houses:
         gz = S.ground_z(x, y)
-        dd = K.dec_for(math.hypot(x - cam[0], y - cam[1]), 500, 1300)
+        dd = K.dec_for(V.dist(x, y), 500, 1300)
         depth = -gz                                         # water depth at the lot
         if r1 < 0.45:
             z = -5.5 - r2 * 2.5
@@ -185,7 +184,7 @@ def build_world(cam, look, lens):
 
 
 def ash(cam, look, seed, count=2500):
-    K.streaks(cam, look, count=count, near=3, far=120, fov=90, length=(0.08, 0.2), hexcol="b8b4ad", strength=0.4,
+    return K.streaks(cam, look, count=count, near=18, far=160, fov=90, length=(0.03, 0.08), hexcol="b8b4ad", strength=0.4,
               alpha=0.7, seed=seed, flake=True, name="AshFlakes")
 
 
@@ -199,7 +198,6 @@ def detail_A(c, look):
     S.lamp((225, -300, 9.0), "ffb347", 5000, 1.5)
     lx, ly = LIGHTHOUSE
     S.glow_orb((lx + 30, ly + 62 + 118, 10.1 - 1.2 + 6), 0.45, "ffb347", 25, 2500)
-    ash(c, look, 4)
 
 
 def detail_B(c, look):
@@ -222,7 +220,6 @@ def detail_B(c, look):
     # one warm window down the street
     x, y = K.rot2(-30, 140, GRID_ROT)
     S.lamp((c[0] + x, c[1] + y, 6.5), "ffb347", 5000, 1.0)
-    ash(c, look, 8, 3500)
 
 
 def detail_C(c, look):
@@ -235,26 +232,38 @@ def detail_C(c, look):
     S.place("Missions/Historical/Tesla/White_Pigeon", (lx + 6, ly - 6, S.ground_z(lx, ly) - 1 + 60 + 1.2), (0, 0, 40), 1.4)
     # rocks: scatter rough outcrops along the headland (dark weathered stone)
     # lightning far out over the sea (thunderstorms on the Coast)
-    ash(c, look, 15, 3000)
 
 
 DETAIL = {"A": detail_A, "B": detail_B, "C": detail_C}
 EXPO = {"A": 1.7, "B": 1.8, "C": 1.7}
 
+# one scene build, three cameras (the lead's fast pipeline)
+views = {}
 for shot in SHOTS:
-    K.new_scene()
     c, look, lens = CAM[shot]
     c = (c[0], c[1], max(height(c[0], c[1]), -1.2) + 6.0 if c[2] is None else c[2])
-    if shot != "A":
-        look = (look[0], look[1], look[2])
-    build_world(c, look, lens)
+    views[shot] = (c, look, lens)
+V = K.Views(list(views.values()))
+c0 = views[SHOTS[0]][0]
+K.new_scene()
+build_world(V, c0)
+local = {}
+for shot in SHOTS:
+    c, look, lens = views[shot]
     DETAIL[shot](c, look)
-    K.glow_card(c, WOUND_AZ, dist=6000, width=8000, height=1500, z=-50, strength=2.2)
-    K.skyfall_isles(c, WOUND_AZ, dist=6000, spread=9, count=8, el=(3.0, 7.5), scale=(7, 15), seed=6)
-    K.atmosphere(c, WOUND_AZ, fog=0.00045, fog_hex="8e949b", fog_end=6000, glow=1.6, moon_el=30, moon_energy=3.0,
-                 moon_glow=3.0, wound_light=0.22, fill=0.2, shadow_dist=1500)
-    K.mist((0, 300), (6000, 6000), -5, 45, density=0.006, hexcol="9ba2aa", falloff=1.6)
+    local[shot] = [ash(c, look, 4 + ord(shot), 3000)]
+before = K.rig_begin()
+K.glow_card(c0, WOUND_AZ, dist=6000, width=8000, height=1500, z=-50, strength=2.2)
+K.skyfall_isles(c0, WOUND_AZ, dist=6000, spread=9, count=8, el=(2.5, 6.0), scale=(3.5, 8), seed=6)
+K.atmosphere(c0, WOUND_AZ, fog=0.00045, fog_hex="8e949b", fog_end=6000, glow=1.6, moon_el=30, moon_energy=3.0,
+             moon_glow=3.0, wound_light=0.22, fill=0.2, shadow_dist=1500)
+rig = K.rig_end(before)
+K.mist((0, 300), (6000, 6000), -5, 45, density=0.006, hexcol="9ba2aa", falloff=1.6)
+print(f"[LOCKIT] {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
+for shot in SHOTS:
+    c, look, lens = views[shot]
+    rig.location = (c[0] - c0[0], c[1] - c0[1], c[2] - c0[2])
+    K.shot_only(local, shot)
     S.camera(c, look, lens=lens)
-    print(f"[LOCKIT] {shot}: {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
     K.render(f"{OUTD}/{NAME}_{shot}.png", shot, exposure=EXPO[shot])
 print("TOTAL", round(time.time() - T0, 1))

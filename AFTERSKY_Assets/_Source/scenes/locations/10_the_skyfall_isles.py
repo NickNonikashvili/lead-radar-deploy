@@ -115,6 +115,12 @@ def rays(n, cx, cy, cz, az, spread, seed, sc=1.0):
                 (r2.uniform(-15, 15), r2.uniform(-25, 25), rz + r2.uniform(-15, 15)), sc)
 
 
+# keep the random field away from the cameras and the hero isles placed per shot
+for (x, y, z, r) in [(-150, -1120, 640, 90), (-150, -970, 600, 110), (-110, -780, 450, 90),
+                     (-700, -640, 360, 80), (-656, -596, 352, 60), (-620, -560, 380, 60),
+                     (-106, 350, 1385, 80), (27, 295, 1412, 70), (160, 240, 1440, 110)]:
+    placed.append((x, y, z, r))
+RESERVED = len(placed)
 # the main archipelago above the crater, an outer ring over the rim, and a high crown
 field(34, 0, 60, 520, 260, 1150, 2.2, 5.5, 1)
 field(30, 0, 0, 980, 240, 900, 1.4, 3.6, 2)
@@ -126,7 +132,7 @@ S.place(LM + "Skyfall_Jade_Palace_Pagoda", (-342, 430, 838), (0, 0, 30), 1.0)
 cc, cz = hero_isle(LARGE, 380, 330, 760, 1.8, -20)
 S.place(LM + "Skyfall_Cloud_Castle_Gate", (380, 330, 760), (0, 0, 160), 1.0)
 # chains between nearby isles
-pl = sorted(placed, key=lambda p: p[2])
+pl = sorted(placed[RESERVED:RESERVED + 200], key=lambda p: p[2])
 chained = 0
 for i, a in enumerate(pl):
     for b in pl[i + 1:]:
@@ -170,9 +176,7 @@ def shot_A():
     hr = E.heading_rot(MS + "Storm_Harpy", "Head", "LowerTorso", 200) if False else 160
     for (dx, dy, dz) in [(40, 70, 8), (70, 110, 22)]:
         S.place(MS + "Storm_Harpy", (cam.x + dx, cam.y + dy, cam.z + dz), (10, 0, hr), 1.0)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
-    S.camera(tuple(cam), (cam.x + 70, cam.y + 1000, cam.z - math.tan(math.radians(16)) * 1000), lens=18)
-    return 1.0
+    return dict(cam=tuple(cam), look=(cam.x + 70, cam.y + 1000, cam.z - math.tan(math.radians(16)) * 1000), lens=18, exp=0.9, moon=1.0)
 
 
 def shot_B():
@@ -209,11 +213,10 @@ def shot_B():
     s = Vector((px, py, 0)) + fwd * 420 + rgt * -60
     S.place(MS + "The_Star_Eater", (s.x, s.y, pz + 120), (0, -8, se), 1.0)
     wisps(6, g.x, g.y, pz + 14, 30, 12)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.1)
+
     look = cam + fwd * 100
     look.z = cam.z - math.tan(math.radians(13)) * 100
-    S.camera(tuple(cam), tuple(look), lens=18)
-    return 1.1
+    return dict(cam=tuple(cam), look=tuple(look), lens=18, exp=0.95, moon=1.1)
 
 
 def shot_C():
@@ -236,17 +239,10 @@ def shot_C():
     S.place(MS + "The_Star_Eater", (tx - 70, ty + 60, tt - 120), (0, 10, se), 1.0)
     rays(5, tx - 120, ty + 120, tt - 60, 40, 40, 13)
     wisps(8, tx, ty, tt + 10, 50, 14)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.2)
-    S.camera(tuple(cam), (tx, ty, tt + 34), lens=26)
-    return 1.1
+    return dict(cam=tuple(cam), look=(tx, ty, tt + 34), lens=26, exp=1.0, moon=1.2)
 
 
-exp = {"A": shot_A, "B": shot_B, "C": shot_C}[SH]()
-print("BUILD", SH, round(time.time() - t0, 1), flush=True)
-path = E.out_path(FOLDER, SH)
-if QUICK:
-    path = f"/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart9/q_{FOLDER}_{SH}.png"
-    S.render(path, res=(960, 540), samples=12, exposure=exp, bloom=0.1, vol_tile='16', vol_samples=24)
-else:
-    S.render(path, samples=24, exposure=exp, bloom=0.1)
-print("TOTAL", SH, round(time.time() - t0, 1))
+specs = [("A", shot_A()), ("B", shot_B()), ("C", shot_C())]   # all placements first (shaders compile once)
+print("BUILD", round(time.time() - t0, 1), flush=True)
+E.run_shots(FOLDER, specs, t0=t0)
+print("TOTAL", round(time.time() - t0, 1))

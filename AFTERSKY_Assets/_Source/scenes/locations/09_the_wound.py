@@ -46,12 +46,12 @@ S.new_scene()
 # far terrain (horizon) first, fine crater terrain last (ground_z follows the last one)
 S.terrain(size=(9000, 9000), res=180, height=lambda x, y: h(x, y) - 2.5, ground="rock_dark", name="FarGround")
 ter = S.terrain(size=(1700, 1700), res=420, height=h, ground="crater", glow=GOLD, name="CraterGround")
-E.crater_glow_boost(ter, (0, 0), r0=20, r1=260, inner=7.0, outer=0.0)
+E.crater_glow_boost(ter, (0, 0), r0=20, r1=260, inner=7.0 if SHOTS[0] == "A" else 3.5, outer=0.0)
 E.add_crack_layer(ter, scale=0.0045, width=0.011, strength=5.0, hexcol=GOLD, r1=400)
 
 # ---------------- glow levels before first placement
 for rel, g in [(W + "Wound_Crater_Rim_Segment_A", 5), (W + "Wound_Crater_Rim_Segment_B", 5),
-               (W + "Wound_Glowing_Fissure_Straight", 9), (W + "Wound_Glowing_Fissure_Branch", 9),
+               (W + "Wound_Glowing_Fissure_Straight", 9 if SHOTS[0] == "A" else 3.5), (W + "Wound_Glowing_Fissure_Branch", 9 if SHOTS[0] == "A" else 3.5),
                (W + "Wound_Star_Fused_Rubble", 8), (W + "Wound_Crater_Debris", 10),
                (M + "The_Crater_Heart", 30), (M + "Starburnt_Hollowed", 16), (M + "Crater_Wyrm", 14),
                (M + "Unwritten_Knight", 10), (M + "Ink_Behemoth", 12), (M + "Myth_Engine_Drone", 14),
@@ -206,12 +206,10 @@ def shot_A():
     S.place(M + "Ink_Behemoth", (-112, -R + 78, S.ground_z(-112, -R + 78)), (0, 0, 190), 1.0)
     for (x, y, z) in [(-140, -R + 40, 26), (-112, -R + 70, 40), (-186, -R + 80, 34)]:
         S.place(M + "Myth_Engine_Drone", (x, y, S.ground_z(x, y) + z), (0, 0, 160), 1.4)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
     # dark framing ridges in front of the camera, left and right
     for (x, y, rz, sc, rel) in [(-232, -R + 44, 70, 1.6, "B"), (-60, -R + 52, 115, 1.4, "A"), (-262, -R + 90, 80, 1.2, "A")]:
         S.place(W + f"Wound_Crater_Rim_Segment_{rel}", (x, y, S.ground_z(x, y) - 2), (0, -8, rz), sc)
-    S.camera(tuple(cam), (-20, 40, cam.z - 0.11 * 610), lens=19)
-    return 0.95
+    return dict(cam=tuple(cam), look=(-20, 40, cam.z - 0.11 * 610), lens=19, exp=0.95, moon=1.0)
 
 
 def shot_B():
@@ -232,9 +230,7 @@ def shot_B():
     for (x, y, sc) in [(px - 14, py + 18, 1.2), (px + 16, py + 30, 1.0), (px - 26, py + 46, 1.5)]:
         S.place_on_ground(W + "Wound_Star_Fused_Rubble", x, y, rot_z=x * 7, scale=sc, sink=0.5)
     E.lamp((px + 4, py + 14, S.ground_z(px, py) + 3), GOLD, 6000, 2, "FissureNear", vol=0.2)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
-    S.camera(tuple(cam), (-14, -10, cam.z + 22), lens=22)
-    return 0.8
+    return dict(cam=tuple(cam), look=(-14, -10, cam.z + 22), lens=22, exp=-0.9, moon=1.6)
 
 
 def shot_C():
@@ -243,21 +239,11 @@ def shot_C():
     figure_pack(18, -34, (30, -60), 3, 31, [M + "Starburnt_Hollowed"], 6)
     S.place("NPCs/Lamplighter_Male", (30, -60, S.ground_z(30, -60)), (0, 0, E.face_to((30, -60), (0, 0)) ), 1.0)
     S.place(M + "Unwritten_Knight", (-20, -40, S.ground_z(-20, -40)), (0, 0, E.face_to((-20, -40), (30, -60))), 1.0)
-    S.broken_moon(cam_loc=tuple(cam), az=112.5, el=30, distance=5000, scale=23, light_energy=1.0)
-    S.camera(tuple(cam), (-6, 10, hz + 26), lens=24)
-    return 0.8
+    return dict(cam=tuple(cam), look=(-6, 10, hz + 26), lens=24, exp=-0.7, moon=1.6)
 
 
 FN = {"A": shot_A, "B": shot_B, "C": shot_C}
-for sh in SHOTS:
-    # remove previous camera/moon light between shots in one run is messy: run one shot per process when iterating
-    exp = FN[sh]()
-    print("BUILD", sh, round(time.time() - t0, 1), flush=True)
-    path = E.out_path(FOLDER, sh)
-    if QUICK:
-        path = f"/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart9/q_{FOLDER}_{sh}.png"
-        S.render(path, res=(960, 540), samples=12, exposure=exp, bloom=0.1, vol_tile='16', vol_samples=24)
-    else:
-        S.render(path, samples=24, exposure=exp, bloom=0.1)
-    print("SHOT", sh, round(time.time() - t0, 1))
+specs = [(sh, FN[sh]()) for sh in SHOTS]   # all placements first, then one render per camera
+print("BUILD", round(time.time() - t0, 1), flush=True)
+E.run_shots(FOLDER, specs, c_budget=420.0 if SHOTS[0] != "A" else 120.0, t0=t0)
 print("TOTAL", round(time.time() - t0, 1))

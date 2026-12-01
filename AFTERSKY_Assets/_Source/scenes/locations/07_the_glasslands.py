@@ -22,7 +22,7 @@ LM = "Environment/Landmarks/"
 SK = "Environment/Skyscrapers/"
 MON = "Monsters/Glasslands/"
 WOUND_AZ = K.bearing("glasslands", "wound")     # ~288
-MOON_EL = 27.0
+MOON_EL = 25.0
 
 PALACE = (520.0, -30.0, -90.0)                  # x, y, rotation: the iwan faces west
 FUSED = (1150.0, -640.0)
@@ -33,7 +33,7 @@ CAM = {
     "C": ((352.0, -2.0, None), (520.0, -30.0, None), 22.0),
 }
 CAM_DZ = {"A": 34.0, "B": 6.0, "C": 7.0}
-LOOK_DZ = {"A": 60.0, "B": 14.0, "C": 30.0}
+LOOK_DZ = {"A": 110.0, "B": 14.0, "C": 30.0}
 
 
 def dunes(x, y):
@@ -71,7 +71,7 @@ def height(x, y):
     return h
 
 
-def build_world(cam, look, lens):
+def build_world(V, cam):
     S.terrain(size=(5200, 5200), res=420, height=height, ground="none", loc=(0, 0, 0))
     ter = bpy.data.objects["Terrain"]
     ter.data.materials.append(K.ground_mat("glass", cols=["6f7473", "9ea3a0", "c3c6c0", "e0e1da"], rough=0.13,
@@ -82,8 +82,7 @@ def build_world(cam, look, lens):
     # mirror flats: fused glass pools in the dune troughs
     S.water(size=(5200, 5200), loc=(0, 0, -5.2), hexcol="9fa6a9", rough=0.012, ripple=0.01, name="MirrorFlats")
 
-    def vis(x, y, m=14, md=3200):
-        return K.in_view(cam, look, lens, x, y, m, md)
+    vis = V.vis
 
     rnd = random.Random(3)
     # ---------------------------------------------------------------- the half-buried palace
@@ -123,7 +122,7 @@ def build_world(cam, look, lens):
             continue
         s = rnd.uniform(1.5, 4.5) if rnd.random() < 0.6 else rnd.uniform(4.5, 7.0)
         nm = "Glasslands_Glass_Spire_Tall" if rnd.random() < 0.55 else "Glasslands_Glass_Spire_Cluster"
-        d = math.hypot(x - cam[0], y - cam[1])
+        d = V.dist(x, y)
         K.P(GL + nm, (x, y, S.ground_z(x, y) - 1.5 * s), (rnd.uniform(-8, 8), rnd.uniform(-8, 8), rnd.uniform(0, 360)),
             s, dec=1.0 if d < 600 else 0.35)
     for k in range(70):
@@ -151,21 +150,22 @@ def build_world(cam, look, lens):
                                   (rnd.uniform(-6, 6), rnd.uniform(-6, 6)))
 
     # ---------------------------------------------------------------- mirage: the golden city floating on the horizon
-    mc = K.az_point(cam, 72 if cam[0] > -100 else 262, 2600, 30)
-    for (ox, nm, s) in [(0, "Glasslands_Golden_City_Gate", 4.0), (-110, "Glasslands_Mudbrick_Library_Tower", 4.0),
+    for org, maz in ((cam, 72), ((-300.0, 540.0, 0.0), 262)):
+      mc = K.az_point(org, maz, 2600, 30)
+      for (ox, nm, s) in [(0, "Glasslands_Golden_City_Gate", 4.0), (-110, "Glasslands_Mudbrick_Library_Tower", 4.0),
                         (120, "Glasslands_Mudbrick_Library_Tower", 3.4), (-60, "Glasslands_Mudbrick_Library_Facade", 3.6),
                         (70, "Glasslands_Mudbrick_Library_Facade", 3.2), (190, "Glasslands_Mudbrick_Library_Tower", 2.8)]:
-        d = Vector(mc) - Vector(cam)
-        side = Vector((d.y, -d.x, 0)).normalized()
-        p = Vector(mc) + side * ox * 1.4
-        face = math.degrees(math.atan2(-d.x, d.y))
-        K.ghost(LM + nm, (p.x, p.y, 64), (0, 0, face), s, "ffd59a", 4.0, 0.3, "Mirage", fade_z=(64, 92))
-        K.ghost(LM + nm, (p.x, p.y, 60), (0, 0, face), (s, s, -s * 0.6), "ffd59a", 2.5, 0.15, "MirageRefl")
+          d = Vector(mc) - Vector(org)
+          side = Vector((d.y, -d.x, 0)).normalized()
+          p = Vector(mc) + side * ox * 1.4
+          face = math.degrees(math.atan2(-d.x, d.y))
+          K.ghost(LM + nm, (p.x, p.y, 64), (0, 0, face), s, "ffd59a", 4.0, 0.3, "Mirage", fade_z=(64, 92))
+          K.ghost(LM + nm, (p.x, p.y, 60), (0, 0, face), (s, s, -s * 0.6), "ffd59a", 2.5, 0.15, "MirageRefl")
 
 
 def glass_rain(cam, look, seed, count=2500, far=220):
-    K.streaks(cam, look, count=count, near=4, far=far, fov=90, length=(2.5, 6.0), width=0.035, tilt=(0.15, 0.3),
-              hexcol="e6f0ff", strength=1.6, alpha=0.45, seed=seed, name="GlassRain")
+    return K.streaks(cam, look, count=count, near=20, far=far, fov=90, length=(1.5, 3.5), width=0.03, tilt=(0.15, 0.3),
+              hexcol="dfe6f0", strength=0.45, alpha=0.22, seed=seed, name="GlassRain")
 
 
 def detail_A(c, look):
@@ -188,7 +188,6 @@ def detail_A(c, look):
     S.place_on_ground(MON + "Shard_Golem", x, y, 200, 1.3)
     x, y = K.rel(c, look, -20, 190)
     S.place_on_ground(MON + "Sand_Leviathan_Hatchling", x, y, 300, 1.2, 2.0)
-    glass_rain(c, look, 5, 2200, 260)
 
 
 def detail_B(c, look):
@@ -216,7 +215,6 @@ def detail_B(c, look):
                           (rnd.uniform(-7, 7), rnd.uniform(-7, 7)))
     S.place_on_ground(MON + "Mirage_Stalker", -560, 640, 110, 1.0)
     S.place_on_ground(MON + "Sunscorched_Hollowed", -430, 545, 120, 1.0)
-    glass_rain(c, look, 9, 3200, 180)
 
 
 def detail_C(c, look):
@@ -234,27 +232,41 @@ def detail_C(c, look):
     # a brazier still burning in the iwan (someone camps here)
     bx, by = K.rot2(0, -24, pr)
     S.glow_orb((px + bx, py + by, S.ground_z(px + bx, py + by) + 1.5), 0.7, "ffb347", 25, 9000)
-    glass_rain(c, look, 13, 3000, 150)
 
 
 DETAIL = {"A": detail_A, "B": detail_B, "C": detail_C}
 EXPO = {"A": 1.6, "B": 1.6, "C": 1.7}
 
+# one scene build, three cameras (the lead's fast pipeline)
+views = {}
 for shot in SHOTS:
-    K.new_scene()
     c, look, lens = CAM[shot]
     c = (c[0], c[1], height(c[0], c[1]) + CAM_DZ[shot])
     look = (look[0], look[1], height(c[0], c[1]) + LOOK_DZ[shot])
-    build_world(c, look, lens)
+    views[shot] = (c, look, lens)
+V = K.Views(list(views.values()))
+c0 = views[SHOTS[0]][0]
+K.new_scene()
+build_world(V, c0)
+local = {}
+for shot in SHOTS:
+    c, look, lens = views[shot]
     DETAIL[shot](c, look)
-    K.glow_card(c, WOUND_AZ, dist=4200, width=7000, height=1800, z=-80, strength=3.0)
-    K.skyfall_isles(c, WOUND_AZ, dist=4200, spread=12, count=10, el=(4.0, 11.0), scale=(6, 13), seed=7)
-    K.atmosphere(c, WOUND_AZ, fog=0.00055, fog_hex="a59d90", fog_end=5000, glow=2.0, moon_el=MOON_EL, moon_scale=12,
-                 moon_energy=2.8, moon_glow=3.0, wound_light=0.35, fill=0.2, shadow_dist=1500)
-    # sandstorm haze: a warm low dust layer, thicker far away
-    K.mist((c[0], c[1]), (7000, 7000), -10, 120, density=0.0035, hexcol="b3a690", falloff=1.4, noise_scale=0.002,
-           noise_amt=0.7, name="DustHaze")
+    local[shot] = [glass_rain(c, look, 5 + ord(shot), 1100, 200)]
+before = K.rig_begin()
+K.glow_card(c0, WOUND_AZ, dist=4200, width=7000, height=1800, z=-80, strength=3.0)
+K.skyfall_isles(c0, WOUND_AZ, dist=4200, spread=12, count=10, el=(3.5, 9.0), scale=(3, 7), seed=7)
+K.atmosphere(c0, WOUND_AZ, fog=0.00055, fog_hex="a59d90", fog_end=5000, glow=2.0, moon_el=MOON_EL, moon_scale=12,
+             moon_energy=2.8, moon_glow=3.0, wound_light=0.35, fill=0.2, shadow_dist=1500)
+rig = K.rig_end(before)
+# sandstorm haze: a warm low dust layer, thicker far away
+K.mist((0, 0), (7000, 7000), -10, 120, density=0.0035, hexcol="b3a690", falloff=1.4, noise_scale=0.002,
+       noise_amt=0.7, name="DustHaze")
+print(f"[LOCKIT] {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
+for shot in SHOTS:
+    c, look, lens = views[shot]
+    rig.location = (c[0] - c0[0], c[1] - c0[1], c[2] - c0[2])
+    K.shot_only(local, shot)
     S.camera(c, look, lens=lens)
-    print(f"[LOCKIT] {shot}: {len(bpy.data.objects)} objects, build {time.time() - T0:.0f}s")
     K.render(f"{OUTD}/{NAME}_{shot}.png", shot, exposure=EXPO[shot])
 print("TOTAL", round(time.time() - T0, 1))

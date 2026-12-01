@@ -838,6 +838,8 @@ def rig_end(before, name="SkyRig"):
     rig = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(rig)
     for o in bpy.context.scene.objects:
+        if any(c.name.startswith(("LIB_", "LOD", "_LIB")) for c in o.users_collection):
+            continue                          # asset library sources (instanced), never move these
         if o not in before and o is not rig and o.parent is None and o.type != 'LIGHT':
             o.parent = rig
     return rig

@@ -15,14 +15,38 @@
     "The dead station at the deepest point of the network (The Thirteen Chambers)"
   ],
   "palette": [
-    {"hex": "2b2a28", "name": "Soot concrete"},
-    {"hex": "8d8778", "name": "Cream tile"},
-    {"hex": "2f5a46", "name": "Tile band"},
-    {"hex": "6e7378", "name": "Stainless"},
-    {"hex": "3a1a18", "name": "Theater velvet"},
-    {"hex": "a9c8ff", "name": "Ghost blue"},
-    {"hex": "ff3b3b", "name": "Emergency red"},
-    {"hex": "ffb347", "name": "Lantern amber"}
+    {
+      "hex": "2b2a28",
+      "name": "Soot concrete"
+    },
+    {
+      "hex": "8d8778",
+      "name": "Cream tile"
+    },
+    {
+      "hex": "2f5a46",
+      "name": "Tile band"
+    },
+    {
+      "hex": "6e7378",
+      "name": "Stainless"
+    },
+    {
+      "hex": "3a1a18",
+      "name": "Theater velvet"
+    },
+    {
+      "hex": "a9c8ff",
+      "name": "Ghost blue"
+    },
+    {
+      "hex": "ff3b3b",
+      "name": "Emergency red"
+    },
+    {
+      "hex": "ffb347",
+      "name": "Lantern amber"
+    }
   ],
   "lighting_weather": "No sky. Near-black with dusty haze: thin cold moonlight shafts through surface vent grates, red emergency lamps, and Strays' amber lanterns left on benches. The Last Train floods its tunnel with silver-blue ghost light. In the flooded theater a single amber followspot cuts through the dust onto the stage, reflected in the black water of the stalls.",
   "gameplay": [
@@ -41,8 +65,17 @@
     "Blockout boxes: station ceiling, pillars, headwall, theater shell"
   ],
   "shots": [
-    {"file": "04_The_Underway_A.png", "caption": "A - The dead station under Kindle: a stopped train, moonlight shafts, and the Last Train bursting out of the north tunnel."},
-    {"file": "04_The_Underway_B.png", "caption": "B - Player's-eye on the platform: jammed carriage doors, a Stray's lantern, Forgotten waiting down the line."},
-    {"file": "04_The_Underway_C.png", "caption": "C - The flooded theater: one working spotlight on a pair of handcuffs."}
+    {
+      "file": "04_The_Underway_A.png",
+      "caption": "A - The dead station under Kindle: tiled platforms, a stopped metro train, Strays' lanterns and the silver-blue light of the Last Train in the north tunnel."
+    },
+    {
+      "file": "04_The_Underway_B.png",
+      "caption": "B - Player's-eye on the platform: the stalled carriage, a tunnel rat swarm, a Stray's lantern and the red emergency lamp down the line."
+    },
+    {
+      "file": "04_The_Underway_C.png",
+      "caption": "C - The flooded theater: one working spotlight on a pair of handcuffs, centre stage (Locked In)."
+    }
   ]
 }

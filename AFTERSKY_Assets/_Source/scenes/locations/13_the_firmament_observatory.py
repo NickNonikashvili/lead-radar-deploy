@@ -80,15 +80,13 @@ def shot_A():
     unwritten_flood(12)
     wren((3.5, -8.6, 2.2), 15, 0.55, 3.5)
     S.place("NPCs/Lamplighter_Female", (-5, -15, 1.0), (0, 0, 0), 1.0)   # the Stray, guarding the Engine
-    S.camera((23, 19, 13), (-5, -36, 13), lens=16)
-    return 1.25
+    return dict(cam=(23, 19, 13), look=(-5, -36, 13), lens=16, exp=1.25, gtao=2.0)
 
 
 def shot_B():
     wren((0, -9.6, 2.2), 0, 0.6, 3.0)
     S.place("NPCs/Lamplighter_Male", (2.2, -24, 1.0), (0, 0, 180), 1.0)   # the Stray (third person)
-    S.camera((3.5, -33, 7.0), (0, 0, 15), lens=17)
-    return 1.3
+    return dict(cam=(3.5, -33, 7.0), look=(0, 0, 15), lens=17, exp=1.3, gtao=2.0)
 
 
 def shot_C():
@@ -99,16 +97,26 @@ def shot_C():
     S.place(NOTE, (0.2, -0.6, seat + 0.02), (0, 0, 20), 1.0)
     E.lamp((0, -2.5, seat + 2.5), WHITE, 120, 0.3, "NoteKey", vol=0.0)
     E.lamp((-1, -6, 14), "e8ecff", 800, 2, "LoneStar", vol=0.4)
-    S.camera((-5.2, -9.5, seat + 3.2), (0.1, -0.4, seat + 0.6), lens=32)
-    return 1.3
+    return dict(cam=(-5.2, -9.5, seat + 3.2), look=(0.1, -0.4, seat + 0.6), lens=32, exp=1.3, gtao=2.0)
 
 
-exp = {"A": shot_A, "B": shot_B, "C": shot_C}[SH]()
-print("BUILD", SH, round(time.time() - t0, 1), flush=True)
-path = E.out_path(FOLDER, SH)
-if QUICK:
-    path = f"/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/locart9/q_{FOLDER}_{SH}.png"
-    S.render(path, res=(960, 540), samples=12, exposure=exp, bloom=0.1, vol_tile='16', vol_samples=24, gtao=2.0)
-else:
-    S.render(path, samples=24, exposure=exp, bloom=0.1, gtao=2.0)
-print("TOTAL", SH, round(time.time() - t0, 1))
+groups, specs = {}, []
+for name, fn in (("A", shot_A), ("B", shot_B), ("C", shot_C)):
+    with E.Track() as t:
+        sp = fn()
+    groups[name] = t.objs
+    specs.append((name, sp))
+
+
+def only(name):
+    def f():
+        for k, objs in groups.items():
+            E.show(objs, k == name)
+    return f
+
+
+for name, sp in specs:
+    sp["pre"] = only(name)
+print("BUILD", round(time.time() - t0, 1), flush=True)
+E.run_shots(FOLDER, specs, t0=t0)
+print("TOTAL", round(time.time() - t0, 1))

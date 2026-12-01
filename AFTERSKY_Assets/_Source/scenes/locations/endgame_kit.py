@@ -637,3 +637,69 @@ def light_figure_mat(hexcol="fff1c1", strength=3.0, alpha=0.55, name="LightFigur
     m.shadow_method = 'NONE'
     m.show_transparent_back = False
     return m
+
+
+# ----------------------------------------------------------------------------------------------
+# one Blender run per location: build everything once, then switch cameras between renders
+# ----------------------------------------------------------------------------------------------
+FAST = dict(res=(1280, 720), samples=16, vol_tile='16', vol_samples=16)
+_moon_objs = []
+
+
+def moon(cam_loc, energy=1.0):
+    """(Re)place the broken moon for this camera (ESE, el 30) and its moonlight; removes the previous one."""
+    for o in _moon_objs:
+        try:
+            bpy.data.objects.remove(o, do_unlink=True)
+        except Exception:
+            pass
+    _moon_objs.clear()
+    before = set(bpy.context.scene.objects)
+    S.broken_moon(cam_loc=tuple(cam_loc), az=112.5, el=30, distance=5000, scale=23, light_energy=energy)
+    _moon_objs.extend(o for o in bpy.context.scene.objects if o not in before)
+
+
+def set_fog(density):
+    w = bpy.context.scene.world
+    for n in w.node_tree.nodes:
+        if n.type == 'PRINCIPLED_VOLUME':
+            n.inputs["Density"].default_value = density
+
+
+def show(objs, on):
+    for o in objs:
+        o.hide_render = not on
+        o.hide_viewport = not on
+
+
+class Track:
+    """Collect the objects created inside a `with Track() as t:` block (to toggle them per shot)."""
+    def __enter__(self):
+        self.before = set(bpy.context.scene.objects)
+        self.objs = []
+        return self
+
+    def __exit__(self, *a):
+        self.objs = [o for o in bpy.context.scene.objects if o not in self.before]
+
+
+def run_shots(folder, specs, c_budget=120.0, t0=None):
+    """specs: list of (name, dict(cam, look, lens, exp, moon=None, fog=None, pre=callable)).
+    Renders in order with FAST settings; C only if the previous render took under c_budget seconds."""
+    import time
+    last = None
+    for name, sp in specs:
+        if name == "C" and last is not None and last > c_budget:
+            print("SKIP C (previous render took", round(last, 1), "s)", flush=True)
+            continue
+        if sp.get("pre"):
+            sp["pre"]()
+        if sp.get("moon") is not None:
+            moon(sp["cam"], sp["moon"])
+        if sp.get("fog") is not None:
+            set_fog(sp["fog"])
+        S.camera(tuple(sp["cam"]), tuple(sp["look"]), lens=sp.get("lens", 24))
+        t = time.time()
+        S.render(out_path(folder, name), exposure=sp.get("exp", 1.0), bloom=0.1, gtao=sp.get("gtao", 4.0), **FAST)
+        last = time.time() - t
+        print("RENDER", name, round(last, 1), "total", round(time.time() - (t0 or t), 1), flush=True)

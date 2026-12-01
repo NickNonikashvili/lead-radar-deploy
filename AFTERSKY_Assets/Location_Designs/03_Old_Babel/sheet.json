@@ -16,14 +16,38 @@
     "Kindle's Lantern: a tiny amber point on the ESE horizon under the broken moon"
   ],
   "palette": [
-    {"hex": "17242a", "name": "Bay water"},
-    {"hex": "3a4a44", "name": "Algae band"},
-    {"hex": "5b5752", "name": "Wet concrete"},
-    {"hex": "c9c2b0", "name": "Limestone"},
-    {"hex": "2e4a55", "name": "Dead glass"},
-    {"hex": "c7a03a", "name": "Crane yellow"},
-    {"hex": "ff3b3b", "name": "Aviation red"},
-    {"hex": "ffb347", "name": "Campfire amber"}
+    {
+      "hex": "17242a",
+      "name": "Bay water"
+    },
+    {
+      "hex": "3a4a44",
+      "name": "Algae band"
+    },
+    {
+      "hex": "5b5752",
+      "name": "Wet concrete"
+    },
+    {
+      "hex": "c9c2b0",
+      "name": "Limestone"
+    },
+    {
+      "hex": "2e4a55",
+      "name": "Dead glass"
+    },
+    {
+      "hex": "c7a03a",
+      "name": "Crane yellow"
+    },
+    {
+      "hex": "ff3b3b",
+      "name": "Aviation red"
+    },
+    {
+      "hex": "ffb347",
+      "name": "Campfire amber"
+    }
   ],
   "lighting_weather": "Night over black water. The broken moon hangs in the ESE right above the tiny amber point of Kindle, laying a silver path across the flooded streets; towers stand as backlit silhouettes. Low sea haze hugs the water and climbs the lower floors; Strays' rooftop fires are the only warm light. The Wound's white-gold glow and the Skyfall Isles sit on the NNE horizon. Thunderstorms and sunshowers roll in from the Ash Sea.",
   "gameplay": [
@@ -45,8 +69,13 @@
     "Terrain water at z 0 (flooded lower storeys)"
   ],
   "shots": [
-    {"file": "03_Old_Babel_A.png", "caption": "A - The drowned city looking ESE: tilted towers, the cathedral spire, the snapped highway and Kindle's tiny light under the broken moon."},
-    {"file": "03_Old_Babel_B.png", "caption": "B - Player's-eye on a rooftop: the fallen crane jib bridge to the next roof, cables, the fox shrine; the Wound's glow to the NNE."},
-    {"file": "03_Old_Babel_C.png", "caption": "C - The flooded cathedral and its drowned ramparts; the bell tower stands empty, its bell under the water."}
+    {
+      "file": "03_Old_Babel_A.png",
+      "caption": "A - The drowned city looking ESE from a Stray camp on a rooftop: tilted towers and the Spire silhouetted under the broken moon, black water in the flooded streets."
+    },
+    {
+      "file": "03_Old_Babel_B.png",
+      "caption": "B - Player's-eye on a rooftop: a fallen crane jib, sagging cables, a water tank and a Spire Gargoyle; the Wound's glow and the Skyfall Isles to the NNE."
+    }
   ]
 }
