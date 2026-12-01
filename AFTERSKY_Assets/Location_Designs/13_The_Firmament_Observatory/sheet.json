@@ -1,0 +1,84 @@
+{
+  "title": "The Firmament Observatory",
+  "epithet": "Grade ??? · The Last Night",
+  "levels": "2,500+ (???)",
+  "pvp": "Off",
+  "map_position": "Nowhere on the map · reserved place, reached from the truck you woke up in",
+  "summary": "The hidden, shielded observatory where the Firmament Engine anchored humanity's stories into the sky as stars. It is a windowless domed hall the size of a cathedral, and its dome is a sky of forty thousand stars, most of them dark. At the centre the archivist's chair is wired into a machine of brass and glass, where Wren kept the whole sky lit alone for ten thousand years. This is the secret ??? finale, The Last Night. It does not exist in the main world and its assets never ship in the main place.",
+  "landmarks": [
+    "The Firmament Engine: chair, armillary rings, glass star tubes, cable crown",
+    "The stepped Engine Dais: brass rings, sunburst, eight cable sockets feeding the floor",
+    "The star dome: 8 lower + 8 upper sectors; most stars dark, a few lit (relit in the Recital)",
+    "The Great Doors: bronze and brass, bulged and cracked; the Unwritten bursts through",
+    "Wall sectors: star-map panels, instrument shelves, brass cable risers",
+    "Floor: rings of dark stone tiles (each deletable for Erasure), brass inlays, conduits",
+    "Wren: a figure made more of light than of body",
+    "The Witness Note on the empty chair (for every Worthy player after the first)"
+  ],
+  "palette": [
+    {
+      "hex": "050505",
+      "name": "Void"
+    },
+    {
+      "hex": "ffffff",
+      "name": "White edge"
+    },
+    {
+      "hex": "fff8e0",
+      "name": "Starlight"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "White-gold"
+    },
+    {
+      "hex": "a8863f",
+      "name": "Brass"
+    },
+    {
+      "hex": "2e3236",
+      "name": "Dark steel"
+    },
+    {
+      "hex": "1f1d22",
+      "name": "Floor stone"
+    },
+    {
+      "hex": "d9d4c8",
+      "name": "Blank"
+    }
+  ],
+  "lighting_weather": "Interior, always night. The only warm light is the Engine's stored stars, plus the few stars still lit in the dome. The Unwritten brings black light with a thin white edge, and a cold white glow spills through the cracked doors. In the Erasure phase light is removed piece by piece until only Wren's light remains.",
+  "gameplay": [
+    "Hidden requirements: Lv 2,500+, all 24 Fables, 8 of 12 God Tier, your own truck's driver's seat at night, the Final Condition, the horn",
+    "The Recital: retrace the twelve Fable constellations on the dome; Wren speaks each first line",
+    "Phase 1 The Flood: blank Forgotten pour through the Great Doors; protect the Engine",
+    "Phase 2 The Mirror: the Unwritten takes the Stray's own avatar, level and constellations",
+    "Phase 3 Erasure: tiles, walls, then the HUD vanish; fight by sound and by Wren's light",
+    "Ending: type WREN → CONSTELLATION BONDED · ??? · GRADE ???; one holder globally",
+    "Later finishers find the chair empty and a note: title Worthy; Witness Duels decide succession",
+    "One death anywhere in the mission sends you back to the truck"
+  ],
+  "asset_kits": [
+    "Environment/Landmarks/Firmament_Observatory_* (8 rotated sectors + Engine_Dais)",
+    "Missions/Grade_Unknown (Firmament_Engine, The_Unwritten, Witness_Note)",
+    "NPCs/Wren",
+    "Monsters/The_Wound, Monsters/Old_Babel (as blank Forgotten)",
+    "NPCs (Lamplighters as player-scale figures)"
+  ],
+  "shots": [
+    {
+      "file": "13_The_Firmament_Observatory_A.png",
+      "caption": "A · The Last Night: the Unwritten bursts through the Great Doors while Wren holds the Engine."
+    },
+    {
+      "file": "13_The_Firmament_Observatory_B.png",
+      "caption": "B · Player's eye: \"...You came back.\" Wren at the Firmament Engine under the dark dome."
+    },
+    {
+      "file": "13_The_Firmament_Observatory_C.png",
+      "caption": "C · Worthy: the light has gone, the chair is empty, a folded note waits on the seat."
+    }
+  ]
+}

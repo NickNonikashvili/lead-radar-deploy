@@ -1,0 +1,51 @@
+{
+  "title": "The Glasslands",
+  "epithet": "a desert turned to glass by falling stars",
+  "levels": "150-400",
+  "pvp": "On",
+  "map_position": "NORTH-EAST · MAP (4500, 6000) · THE WOUND CLOSE TO THE WNW",
+  "summary": "Where stars fell, the desert melted and set as glass. Crescent dunes are fused into mirror-smooth slopes, and the troughs between them hold mirror flats that double the sky. Glass spires up to 200 studs tall stand everywhere, and fresh impact sites still hold specks of starlight. Old-world ruins stick out of the glass: a skyscraper half-drowned in a slumped glass flow, toppled towers, a buried highway with its painted starting line. A stepped pyramid and a half-buried palace with a blue onion dome sit in the dunes. Sun-bleached caravan posts mark the route across, and the mirage of a golden city floats on the horizon.",
+  "landmarks": [
+    "The half-buried palace: blue onion dome, iwan portal, throne room under the dune",
+    "The fused tower: a skyscraper drowned in a slumped flow of glass",
+    "The mirage of the golden city (it becomes real at the end of the caravan route)",
+    "The caravan route of sun-bleached posts (Mansa Musa)",
+    "The buried highway with the faded starting line and the Forgotten hare (The Tortoise)",
+    "The buried stepped pyramid and the black-glass temple pylon",
+    "Star impact sites: fulgurites still flecked with starlight",
+    "Mirror flats and spire forests"
+  ],
+  "palette": [
+    {"hex": "c3c6c0", "name": "Fused glass"},
+    {"hex": "9fa6a9", "name": "Mirror flat"},
+    {"hex": "6f7473", "name": "Shadow glass"},
+    {"hex": "b3a690", "name": "Dust haze"},
+    {"hex": "3d6f9e", "name": "Dome tile"},
+    {"hex": "ffd59a", "name": "Mirage gold"},
+    {"hex": "ffb347", "name": "Ember"},
+    {"hex": "fff1c1", "name": "Starlight"}
+  ],
+  "lighting_weather": "Night: the broken moon hangs ESE over the dunes, and the mirror glass throws its light back in long specular streaks; seen from the other side the dunes are bright and front-lit. The Wound is close to the WNW, a strong white-gold glow with the Skyfall Isles above it. Fulgurite cores give off starlight. Warm light only from a brazier in the palace iwan and the hot glow of Glass-backed Wolves. Weather: glass rain (thin silver streaks) and sandstorms, a low warm dust haze that hides whole squads.",
+  "gameplay": [
+    "Open dune sea with long sightlines: mirror slopes are fast slides, slip faces are cover",
+    "Spire forests and fused ruins are the only hard cover; the palace and pyramid are the PvP strongholds",
+    "Sandstorms cut visibility to tens of studs; glass rain is an ambient weather state",
+    "Glass-backed Wolves hunt in packs on the crests; Shard Golems at impact sites; Mirage Stalkers along the caravan route; Sand Leviathan Hatchlings under the dunes",
+    "Boss: the Mirror Sphinx (riddles mid-fight)",
+    "Missions: Mansa Musa's caravan route, The Tortoise (starting line), Archimedes (glass harbour)"
+  ],
+  "asset_kits": [
+    "Environment/Glasslands (mirror dunes, spires, shard fields, impacts, buried car, columns, road sign)",
+    "Environment/Landmarks (buried palace, pyramid tier, temple pylon, golden city as mirage)",
+    "Environment/Skyscrapers (Sky_Skyline_Glass_Fused and buried skyline towers)",
+    "Missions/Historical/Mansa_Musa (Caravan_Post)",
+    "Missions/Fable/The_Tortoise (Finish_Line, The_Hare, Broken_Highway_Sign)",
+    "Environment/Sky, Environment/Skyfall_Isles (moon, horizon isles)",
+    "Monsters/Glasslands"
+  ],
+  "shots": [
+    {"file": "07_The_Glasslands_A.png", "caption": "A: looking ESE into the broken moon over mirrored dunes, toward the half-buried palace and the fused tower, under glass rain."},
+    {"file": "07_The_Glasslands_B.png", "caption": "B: player's eye on the buried highway. The faded starting line, the Forgotten hare and caravan posts lead WNW toward the Wound."},
+    {"file": "07_The_Glasslands_C.png", "caption": "C: the half-buried palace. Iwan portal and blue dome in the dune, a brazier still burning in the arch."}
+  ]
+}

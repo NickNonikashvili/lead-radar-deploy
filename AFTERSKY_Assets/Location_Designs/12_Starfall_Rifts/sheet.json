@@ -1,0 +1,87 @@
+{
+  "title": "Starfall Rifts",
+  "epithet": "Tears in the air that open anywhere",
+  "levels": "Any (scales)",
+  "pvp": "On",
+  "map_position": "Anywhere · shown over Old Babel (-3500, 1200), facing NNE toward the Wound",
+  "summary": "Tears in the air that open anywhere in the world: a jagged lens of black void with a thin white edge, silver-blue cracks spreading into the air, drifting splinters, and a slow ring of black-glass debris. Monsters inside scale to the highest-level player who enters, so any level can find a fair fight. Inside is a black void holding pieces torn out of the region where the rift opened (here, floors, roads and traffic from Old Babel) and a white-edged tear that leads back out.",
+  "landmarks": [
+    "The Tear: void core (entry trigger), white edge, silver-blue cracks; big rifts scale up",
+    "Small / closing tears nearby, and cracks that spread across the air",
+    "Debris ring: torn rock and black-glass shards with void hearts, slowly orbiting",
+    "Forgotten walking out onto the host region's streets",
+    "Inside: torn-off fragments of the host region drifting in black",
+    "Inside: the exit tear, the only bright thing in the dark",
+    "Host shown: Old Babel's flooded avenue, elevated highway, leaning towers"
+  ],
+  "palette": [
+    {
+      "hex": "050505",
+      "name": "Void"
+    },
+    {
+      "hex": "ffffff",
+      "name": "White edge"
+    },
+    {
+      "hex": "9cc7ff",
+      "name": "Silver-blue"
+    },
+    {
+      "hex": "c9d8ff",
+      "name": "Stardust"
+    },
+    {
+      "hex": "8c8a84",
+      "name": "Concrete"
+    },
+    {
+      "hex": "10171a",
+      "name": "Floodwater"
+    },
+    {
+      "hex": "8a4a2a",
+      "name": "Rust"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Wound glow"
+    }
+  ],
+  "lighting_weather": "The rift is a hole of black light with a hard white rim. It casts cold white and silver-blue light on wet streets and towers and reflects in floodwater, against the host region's own palette and the Wound's gold glow on the north horizon. Inside, the void is pitch black and every surface is lit only by white-edged tears and cracks.",
+  "gameplay": [
+    "Any level: monsters inside scale to the highest-level player who enters",
+    "Open at random anywhere; PvP follows the host region (On in the Wilds)",
+    "The void core is the entry trigger; the debris ring spins slowly; small tears are closing rifts",
+    "Interior built from the host region's own pieces, re-arranged in the void",
+    "Drops: Nightglass Pair and Coat of the Long Night (night), Seven-League Boots, Wishbone",
+    "Rift bosses: 1–3% Fallen Star Fragment",
+    "Title Riftbreaker: close 100 rifts (+5% damage in Rifts, +5% Rift rewards)"
+  ],
+  "asset_kits": [
+    "Environment/Starfall_Rifts",
+    "Environment/Old_Babel",
+    "Environment/Skyscrapers",
+    "Environment/Graveyard_of_Trucks (traffic, car blocks)",
+    "Monsters/Old_Babel (Faceless Clerk, Cable Serpent, Spire Gargoyle)",
+    "Monsters/The_Wound (Unwritten Knight)",
+    "Environment/Skyfall_Isles (horizon silhouettes)",
+    "Environment/Sky (broken moon)",
+    "NPCs (Lamplighters as player-scale figures)",
+    "scene_kit water"
+  ],
+  "shots": [
+    {
+      "file": "12_Starfall_Rifts_A.png",
+      "caption": "A · A rift opened over Old Babel's flooded avenue; the Wound glows on the north horizon."
+    },
+    {
+      "file": "12_Starfall_Rifts_B.png",
+      "caption": "B · Player's eye on the elevated highway, walking up to the tear."
+    },
+    {
+      "file": "12_Starfall_Rifts_C.png",
+      "caption": "C · Inside: fragments of Old Babel adrift in the void, the exit tear ahead."
+    }
+  ]
+}

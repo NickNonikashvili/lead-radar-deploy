@@ -1,0 +1,83 @@
+{
+  "title": "The Endless Descent",
+  "epithet": "An infinite tower going down",
+  "levels": "1,500+ (infinite)",
+  "pvp": "Deadzone",
+  "map_position": "Beneath the Wound (0, 7500) · reserved place, opens at Lv 1,500",
+  "summary": "An infinite tower going down beneath the Wound. Every floor is harder than the last, forever: floor N holds monsters at Lv 1,500 + 30 × N, mixing 'Deep' versions of every region's monsters. A Warden waits behind a sealed gate every 10 floors, a Depth Lord every 100. Everything snaps to a 32-stud grid (floor slab, wall, doorway, spiral stairwell, Warden gate), so floors can be generated endlessly around a central shaft that drops out of sight.",
+  "landmarks": [
+    "The Shaft: an open well ringed by ledges, burning sconces receding into the dark",
+    "Spiral stairwells, one per floor, changing corner each floor",
+    "Warden Gate (every 10 floors): braziers, iron doors sealed by a white-gold sigil",
+    "The Descent Warden: cage helm with the sigil inside, lantern staff",
+    "Depth Lord arena (every 100 floors): tiered dais, broken obelisks, five-faced spire over a void pool",
+    "Bronze pedestal for the Depth Lord Crown",
+    "Depth Lords rotate: Hollow Choir, Ink Leviathan, Clockless, Mirror Legion, Nameless",
+    "Floor 50 ferry and the Underworld palace (secret: Eat Nothing Below)"
+  ],
+  "palette": [
+    {
+      "hex": "7d776d",
+      "name": "Tower stone"
+    },
+    {
+      "hex": "3a3733",
+      "name": "Deep stone"
+    },
+    {
+      "hex": "8c5a2b",
+      "name": "Bronze"
+    },
+    {
+      "hex": "ffa21f",
+      "name": "Sconce fire"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "Warden sigil"
+    },
+    {
+      "hex": "6a5acd",
+      "name": "Ink"
+    },
+    {
+      "hex": "050505",
+      "name": "Void"
+    },
+    {
+      "hex": "ffffff",
+      "name": "Void edge"
+    }
+  ],
+  "lighting_weather": "No sky. Iron sconces on every wall bay give pools of amber fire. Warden gates burn white-gold, and the Depth Lord arena has white-gold spire seams over a black void pool with a thin white edge. Haze thickens with depth so the shaft fades to black, with a faint white-gold glow far below.",
+  "gameplay": [
+    "Floor N monsters: Lv 1,500 + 30 × N; 'Deep' versions of every region's monsters",
+    "Warden every 10 floors (drops Warden Sigil); Depth Lord every 100 floors (Depth Lord Crown); Deep Ink every floor",
+    "Depth Lord drops: Severance, Whisper, The Last Arrow, Starless Cloak, Locket with No Photo, Crown/Ring of the Depths",
+    "Descent Ward (50,000) saves your floor if you die once",
+    "Titles: Deepwalker (Floor 100, +5% dmg in the Descent), Abyss-Born (Floor 1,000)",
+    "Secret: Eat Nothing Below, 50 floors without eating or healing, then a ferry on floor 50",
+    "The Lord Below (God Tier) is found in the Underway and the Endless Descent",
+    "Reserved place (TeleportService:ReserveServer); Deadzone rules; modular 32-stud grid"
+  ],
+  "asset_kits": [
+    "Environment/Endless_Descent",
+    "Monsters/Endless_Descent",
+    "Monsters/The_Wound (Deep versions: Unwritten Knight, Starburnt Hollowed)",
+    "NPCs (Lamplighters as player-scale figures)"
+  ],
+  "shots": [
+    {
+      "file": "11_The_Endless_Descent_A.png",
+      "caption": "A · Looking down the shaft from the top floor: ledges and sconces falling away forever."
+    },
+    {
+      "file": "11_The_Endless_Descent_B.png",
+      "caption": "B · Player's eye on a Warden floor: the sealed gate, the Warden and Deep monsters."
+    },
+    {
+      "file": "11_The_Endless_Descent_C.png",
+      "caption": "C · A Depth Lord arena (floor 100): the Nameless behind the void-pool spire."
+    }
+  ]
+}

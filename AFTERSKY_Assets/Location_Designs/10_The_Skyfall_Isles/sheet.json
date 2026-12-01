@@ -1,0 +1,87 @@
+{
+  "title": "The Skyfall Isles",
+  "epithet": "Held up by the gravity of fallen stars",
+  "levels": "900–2,000",
+  "pvp": "Deadzone",
+  "map_position": "Far north, 300–1,500 studs above the Wound (0, 7500)",
+  "summary": "Islands of debris (rock fused with snapped highway, street lamps and the corners of ruined buildings) floating above the Wound, held up by the leftover gravity of fallen stars. They are reached by updraft columns and grapple, and the glowing crater is always somewhere below. Isles stack in loose tiers joined by giant mooring chains; the higher you climb, the bigger the isles and the stronger the monsters, up to the highest isle and its throne room. This is vertical PvP at its most dangerous.",
+  "landmarks": [
+    "The highest isle, crowned by the Throne Room of the Twelve (God Tier secret)",
+    "The floating Jade Palace (Havoc, The Monkey King)",
+    "The Cloud Castle gate (Jack and the Beanstalk)",
+    "Updraft columns: stardust vents rising from the rim and between tiers",
+    "Grapple anchor points: iron eye-bolts ringed in silver-blue",
+    "Giant rusted mooring chains spanning the gaps",
+    "Snapped highway spans with guardrails, lamps that still stand",
+    "The Wound's light column, always below"
+  ],
+  "palette": [
+    {
+      "hex": "06070b",
+      "name": "Night"
+    },
+    {
+      "hex": "8a857a",
+      "name": "Isle rock"
+    },
+    {
+      "hex": "34353a",
+      "name": "Old asphalt"
+    },
+    {
+      "hex": "7a4a32",
+      "name": "Chain rust"
+    },
+    {
+      "hex": "c9d8ff",
+      "name": "Stardust"
+    },
+    {
+      "hex": "9cc7ff",
+      "name": "Silver-blue"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "White-gold"
+    },
+    {
+      "hex": "ffd28a",
+      "name": "Under-glow"
+    }
+  ],
+  "lighting_weather": "Night. The Wound lights every isle from below in white-gold; the broken moon (ESE) gives a cold top rim; updrafts and grapple marks glow silver-blue so routes read from far away. Thin haze between tiers sells the depth. Thunderstorms over the Reach can drift across; Starshowers rain toward the crater (the Star-Eater follows them).",
+  "gameplay": [
+    "Deadzone: death drops 100% of carried Star Dust and materials; rewards doubled",
+    "Traversal: updraft columns (force volume + particles over each vent), grapple to eye-bolt anchors, chain-walking, glide",
+    "Vertical PvP: high ground wins; plunging attacks (Skyfall Halberd shockwave from 30+ studs)",
+    "Monsters: Sky Ray 900–1,200, Gravity Wisp 1,100–1,400, Storm Harpy 1,300–1,600, Skyfall Sentinel 1,500–1,800, Driftstone Colossus 1,700–2,000",
+    "Boss: The Star-Eater (Lv 2,000), a sky-whale that swallows falling stars; Star-Eater Fang trophy",
+    "Materials: Sky Ray Membrane, Wisp Essence, Sentinel Plate; rare Driftstone",
+    "Secrets: Too Close (Icarus, tip of the tallest isle at noon), Havoc's nine Peach Trees, the cloud staircase to the throne room",
+    "Thrown from Heaven: fall from the highest isle to the Wound floor and survive"
+  ],
+  "asset_kits": [
+    "Environment/Skyfall_Isles",
+    "Monsters/Skyfall_Isles",
+    "Environment/Landmarks (Skyfall_Throne_Room_of_the_Twelve, Skyfall_Jade_Palace_*, Skyfall_Cloud_Castle_Gate)",
+    "Environment/The_Wound (crater below)",
+    "Monsters/The_Wound (Crater Heart)",
+    "Environment/Sky (broken moon)",
+    "NPCs (Lamplighters as player-scale figures)",
+    "scene_kit terrain: crater + glow"
+  ],
+  "shots": [
+    {
+      "file": "10_The_Skyfall_Isles_A.png",
+      "caption": "A · Tiers of isles over the Wound, chains and updrafts, the Star-Eater crossing."
+    },
+    {
+      "file": "10_The_Skyfall_Isles_B.png",
+      "caption": "B · Player's eye on a snapped highway isle: the next grapple point across the gap."
+    },
+    {
+      "file": "10_The_Skyfall_Isles_C.png",
+      "caption": "C · The highest isle and the Throne Room of the Twelve under the broken moon."
+    }
+  ]
+}

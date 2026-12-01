@@ -1,0 +1,87 @@
+{
+  "title": "The Wound",
+  "epithet": "Where the first star fell",
+  "levels": "500–1,200",
+  "pvp": "Deadzone",
+  "map_position": "Far north, map (0, 7500) · Skyfall Isles above, Endless Descent below",
+  "summary": "The crater where the first star fell, still glowing white-gold ten thousand years later. Monsters spawn thick here and rewards are doubled. A glassy rim veined with light rings a bowl of star-fused rubble and the scorched bones of the old world (girders, skeleton towers, a highway snapped off at the edge); glowing fissures run down the walls and converge on the Crater Heart, the still-beating core of the first fallen star. Its column of starlight lights the undersides of the Skyfall Isles floating overhead, and the Endless Descent opens beneath it at Lv 1,500.",
+  "landmarks": [
+    "The Crater Heart: region boss arena at the centre, ringed by star-fused rubble",
+    "The glowing rim: glassy ridges veined with white-gold fissures, seen from every region's north horizon",
+    "Radial fissures running down the walls to the heart (natural paths and danger lines)",
+    "The snapped highway at the south rim, the classic way in",
+    "Updraft columns on the floor lifting players to the Skyfall Isles",
+    "The reflecting pool (secret: Turn Your Face Back, 3:12 AM)",
+    "The smooth stone egg on a rim boulder (secret: Havoc)",
+    "Underway station at the Wound's rim; the Endless Descent's mouth below"
+  ],
+  "palette": [
+    {
+      "hex": "0f0e0e",
+      "name": "Crater black"
+    },
+    {
+      "hex": "3a302a",
+      "name": "Scorch"
+    },
+    {
+      "hex": "5a4636",
+      "name": "Star-glass"
+    },
+    {
+      "hex": "a39a8c",
+      "name": "Ash haze"
+    },
+    {
+      "hex": "fff1c1",
+      "name": "White-gold"
+    },
+    {
+      "hex": "fff8e0",
+      "name": "Starlight"
+    },
+    {
+      "hex": "ff5a1f",
+      "name": "Ember"
+    },
+    {
+      "hex": "6a5acd",
+      "name": "Ink"
+    }
+  ],
+  "lighting_weather": "Night. The Wound is its own light source: white-gold fissures brightening toward the centre and the Crater Heart's column of starlight rising through warm ash haze, under-lighting the Skyfall Isles. The broken moon (ESE) adds a cold grey rim. Ash Storms cut visibility to a few dozen studs; during Starshowers streaks fall toward the crater.",
+  "gameplay": [
+    "Deadzone: no rules, death drops 100% of carried Star Dust and materials; rewards doubled",
+    "Monsters: Starburnt Hollowed 500–700, Myth Engine Drone 600–850, Crater Wyrm 750–950, Unwritten Knight 900–1,100, Ink Behemoth 1,000–1,200",
+    "Boss: The Crater Heart (Lv 1,200), trophy Heart of the Crater; drops Craterheart, Bulwark of the Wound, Ember-Grip Gloves",
+    "Materials: Starburnt Ash, Myth Gear, Unwritten Ink; rare Crater Heartstone",
+    "Spawn density rises toward the heart; fissures mark the fast but exposed routes down",
+    "Updraft columns lift players to the Skyfall Isles (Lv 900+); the Endless Descent opens beneath at Lv 1,500",
+    "Secrets: Havoc (egg, 72 strikes), Turn Your Face Back (pool), the Forge-God's trial; Reaper class: 999 kills in one night without dying",
+    "Thrown from Heaven: fall from the highest Skyfall Isle to the crater floor and survive"
+  ],
+  "asset_kits": [
+    "Environment/The_Wound",
+    "Monsters/The_Wound",
+    "Environment/Skyfall_Isles",
+    "Environment/Old_Babel (Highway_Deck_Broken / Straight, Highway_Pier)",
+    "Environment/Skyscrapers (Sky_Skel_*)",
+    "Environment/Sky (broken moon)",
+    "NPCs (Lamplighters as player-scale figures)",
+    "scene_kit terrain: crater + glow"
+  ],
+  "shots": [
+    {
+      "file": "09_The_Wound_A.png",
+      "caption": "A · From the south rim at night: the glowing bowl, fissures converging on the Crater Heart, the Skyfall Isles above."
+    },
+    {
+      "file": "09_The_Wound_B.png",
+      "caption": "B · Player's eye on the crater floor: a hunting pack between you and the heart."
+    },
+    {
+      "file": "09_The_Wound_C.png",
+      "caption": "C · The Crater Heart's arena: fused-rubble ring, starlight column, isles overhead."
+    }
+  ]
+}
