@@ -109,7 +109,9 @@ def build_world(V, cam):
     S.place(FR + "Frostbound_Observatory_Thermos", (ox + cx + 0.8, oy + cy - 0.6, oz + 0.6), (0, 0, 0))
     for k in range(10):
         a = rnd.uniform(0, 360)
-        r = rnd.uniform(22, 60)
+        r = rnd.uniform(30, 70)
+        if 200 < (a % 360) < 250:
+            continue                              # keep the view from the south-west (shot C) clear
         x, y = ox + math.cos(math.radians(a)) * r, oy + math.sin(math.radians(a)) * r
         S.place_on_ground(FR + rnd.choice(["Frostbound_Frozen_Rock_Outcrop", "Frostbound_Ice_Spike_Cluster"]), x, y,
                           rnd.uniform(0, 360), rnd.uniform(0.8, 1.6), 1.5)
@@ -262,7 +264,7 @@ for shot in SHOTS:
     c, look, lens = CAM[shot]
     if shot == "C":
         ox, oy = PEAK
-        c = (ox - 46.0, oy - 44.0, None)
+        c = (ox - 66.0, oy - 64.0, max(height(ox - 66.0, oy - 64.0) + 6.0, height(ox, oy) + 9.0))
         look = (ox, oy, None)
     c = (c[0], c[1], height(c[0], c[1]) + 6.0 if c[2] is None else c[2])
     if shot == "A":
