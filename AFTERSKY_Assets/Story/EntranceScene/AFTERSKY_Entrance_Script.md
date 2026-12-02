@@ -6,7 +6,7 @@ The speech a new player hears the first time they join, cut like a trailer. It e
 |---|---|
 | Speaker | NARRATOR (O.S.): an old wizard storyteller. No name tag, no speaker label on subtitles |
 | Placement | Loading screen, then **WAKE**, then black, a heartbeat, another, the truck horn, then **this scene**, then the cab and the GDD tutorial |
-| Length | 31 lines, 248 words. Full cut about **2:21**; short cut about **1:16** (lines marked ★) |
+| Length | 31 lines, 248 words. Full cut about **2:09**; short cut about **1:10** (lines marked ★) |
 | Plays | First join only. Hold Space / B / the screen to skip. Can be replayed from a settings menu |
 | Visuals | In game: illustrated plates with drift, region cards, the grade-light card, under the score. As a video: `AFTERSKY_Entrance_Trailer.mp4` |
 
@@ -51,7 +51,7 @@ The speech a new player hears the first time they join, cut like a trailer. It e
 > **NARRATOR** *(Rising. A promise.)*   ★  
 > Find one. Earn it. And its legend becomes your power.
 
-### 04 · Four kinds of light  <sub>0:34</sub>
+### 04 · Four kinds of light  <sub>0:36</sub>
 *BLACK. One by one, four lights appear in a row as they're named: amber, silver-blue, white-gold, then a hole in the dark with a thin white edge.*
 
 > **NARRATOR**   
@@ -72,7 +72,7 @@ The speech a new player hears the first time they join, cut like a trailer. It e
 > **NARRATOR**   
 > In Kindle, the last town, an undying lantern counts every star remembered.
 
-### 06 · The Forgotten  <sub>0:57</sub>
+### 06 · The Forgotten  <sub>0:56</sub>
 *PLATE: `Entrance_Forgotten.png`. Slow push in.*
 
 > **NARRATOR** *(Low and dangerous.)*   ★  
@@ -84,43 +84,43 @@ The speech a new player hears the first time they join, cut like a trailer. It e
 > **NARRATOR**  ★  
 > And grow stronger... without end.
 
-### 07 · Old Babel  <sub>1:11</sub>
+### 07 · Old Babel  <sub>1:10</sub>
 *PLATE: `03_Old_Babel_A.png`. Slow pull out. Region card: **OLD BABEL** · LV 15-80 · PVP.*
 
 > **NARRATOR** *(The montage starts. Faster now.)*   ★  
 > Run the sunken towers of Old Babel.
 
-### 08 · The Rootwild  <sub>1:15</sub>
+### 08 · The Rootwild  <sub>1:14</sub>
 *PLATE: `05_The_Rootwild_A.png`. Slow push in. Region card: **THE ROOTWILD** · LV 40-150 · PVP.*
 
 > **NARRATOR**   
 > Climb the forest that swallowed a city.
 
-### 09 · The Drowned Coast  <sub>1:19</sub>
+### 09 · The Drowned Coast  <sub>1:17</sub>
 *PLATE: `06_The_Drowned_Coast_B.png`. Slow push in. Region card: **THE DROWNED COAST** · LV 60-200 · PVP.*
 
 > **NARRATOR**   
 > Wade the Drowned Coast.
 
-### 10 · The Underway  <sub>1:22</sub>
+### 10 · The Underway  <sub>1:20</sub>
 *PLATE: `04_The_Underway_A.png`. Slow push in. Region card: **THE UNDERWAY** · LV 100-300 · PVP.*
 
 > **NARRATOR**   
 > Ride the dark rails of the Underway.
 
-### 11 · The Glasslands  <sub>1:25</sub>
+### 11 · The Glasslands  <sub>1:23</sub>
 *PLATE: `07_The_Glasslands_A.png`. Slow pull out. Region card: **THE GLASSLANDS** · LV 150-400 · PVP.*
 
 > **NARRATOR**   
 > Cross the Glasslands, where the desert burned to mirror...
 
-### 12 · The Frostbound Reach  <sub>1:31</sub>
+### 12 · The Frostbound Reach  <sub>1:27</sub>
 *PLATE: `08_The_Frostbound_Reach_A.png`. Slow push in. Region card: **THE FROSTBOUND REACH** · LV 250-600 · PVP.*
 
 > **NARRATOR**   
 > ...and the frozen peaks of the Frostbound Reach.
 
-### 13 · The Wound  <sub>1:36</sub>
+### 13 · The Wound  <sub>1:30</sub>
 *PLATE: `09_The_Wound_A.png`. Slow push in. Region card: **THE WOUND** · LV 500-1,200 · DEADZONE.*
 
 > **NARRATOR** *(Awe. Slower.)*   ★  
@@ -129,37 +129,37 @@ The speech a new player hears the first time they join, cut like a trailer. It e
 > **NARRATOR** *(Flat. A warning.)*   ★  
 > There are no rules there.
 
-### 14 · The Skyfall Isles  <sub>1:45</sub>
+### 14 · The Skyfall Isles  <sub>1:39</sub>
 *PLATE: `10_The_Skyfall_Isles_A.png`. Slow push in. Region card: **THE SKYFALL ISLES** · LV 900-2,000 · DEADZONE.*
 
 > **NARRATOR**   
 > Above it, islands float on broken starlight.
 
-### 15 · The Endless Descent  <sub>1:49</sub>
+### 15 · The Endless Descent  <sub>1:42</sub>
 *PLATE: `11_The_Endless_Descent_A.png`. Slow push in. Region card: **THE ENDLESS DESCENT** · LV 1,500+ · DEADZONE.*
 
 > **NARRATOR**   
 > Below it, a tower that descends... forever.
 
-### 16 · Starfall Rifts  <sub>1:54</sub>
+### 16 · Starfall Rifts  <sub>1:46</sub>
 *PLATE: `12_Starfall_Rifts_B.png`. Slow pull out. Region card: **STARFALL RIFTS** · ANY LEVEL · PVP.*
 
 > **NARRATOR**   
 > And even the air itself can tear open.
 
-### 17 · Others like you  <sub>1:58</sub>
+### 17 · Others like you  <sub>1:50</sub>
 *PLATE: `02_Kindle_B.png`. Slow push in.*
 
 > **NARRATOR**  ★  
 > Others woke as you did. Some will stand beside you. Some will hunt you.
 
-### 18 · No one will show you  <sub>2:04</sub>
+### 18 · No one will show you  <sub>1:57</sub>
 *PLATE: `06_The_Drowned_Coast_A.png`. Slow push in.*
 
 > **NARRATOR** *(Wise. Almost kind.)*   ★  
 > No one will show you the way. Only what you are wise enough to see.
 
-### 19 · Remember them  <sub>2:11</sub>
+### 19 · Remember them  <sub>2:02</sub>
 *PLATE: `Entrance_Cab.png`. Slow push in.*
 
 > **NARRATOR** *(The music swells. Big.)*   ★  

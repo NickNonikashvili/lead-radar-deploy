@@ -109,13 +109,22 @@ def synth_line(text, speed=SPEED):
 # ---- OpenAI voice (default): gpt-4o-mini-tts with acting direction. Natural, human delivery; dry; no processing
 # beyond a high-pass, gentle compression and even loudness. Cached by text + direction so re-runs cost nothing.
 BACKEND = os.environ.get("TTS_BACKEND", "openai")
-OAI_MODEL, OAI_VOICE = "gpt-4o-mini-tts-2025-12-15", os.environ.get("TTS_VOICE", "fable")
+OAI_MODEL, OAI_VOICE = "gpt-4o-mini-tts-2025-12-15", os.environ.get("TTS_VOICE", "ash")
 OAI_DIRECTION = """Voice: a very old wizard, a man in his eighties. Deep, low, resonant and gravelly, with the rasp and weight of great age, but still strong.
 Accent: refined British.
 Tone: grave, wise and warm, with quiet authority, like the narrator of an epic fantasy film trailer.
 Pacing: steady and purposeful, like a film trailer narrator: unhurried, but never slow. Only brief pauses between sentences.
-Delivery: natural and human, never robotic or monotone.
+Delivery: natural and human, never robotic or monotone. Keep the same voice, pitch and energy from start to finish.
+Pronunciation: "Wound" is an injury and rhymes with "swooned" (WOOND), never "wownd". "Tear open" means to rip, rhyming with "bear" (TAIR). "Babel" is BAY-bul. "Stray" as in a stray dog. "Kindle" as in kindling a fire.
 Recording: dry, close to the microphone, no room echo."""
+# the narration is read in four continuous takes (no tone or pitch reset between lines), then cut into lines at the
+# natural pauses using word timestamps; each take gets one note for its mood
+CHUNKS = [
+    (["ENT01", "ENT02", "ENT03", "ENT04", "ENT05", "ENT06", "ENT07"], "The opening: grave and full of awe, then a dry smile at 'Trucks, indeed', then rising to a promise."),
+    (["ENT08", "ENT09", "ENT10", "ENT11", "ENT12", "ENT13", "ENT14", "ENT15"], "Explaining the world: wise and clear; quieter for the star with no light; low and dangerous for the Forgotten."),
+    (["ENT16", "ENT17", "ENT18", "ENT19", "ENT20", "ENT21", "ENT22", "ENT23", "ENT24", "ENT25", "ENT26"], "A montage of places: building energy and wonder, one short sentence per place; awe and weight for the Wound."),
+    (["ENT27", "ENT28", "ENT29", "ENT30", "ENT31"], "The finale: wise and almost kind, then three short, powerful sentences, the last one landing like a title."),
+]
 OAI_CACHE = TTS + "oai_cache/"
 
 
@@ -141,6 +150,34 @@ def squeeze_pauses(x, max_pause=0.28, floor_db=-42):
         i = j
     keep.append(x[n * hop:])
     return np.concatenate(keep).astype(np.float32)
+
+
+def speak_openai_raw(text, note="", take=1):
+    """One continuous take: returns 44.1 kHz mono, high-passed, lightly compressed (no trimming or edits)."""
+    import hashlib
+    os.makedirs(OAI_CACHE, exist_ok=True)
+    instr = OAI_DIRECTION + ("\nThis passage: " + note if note else "") + ("" if take == 1 else "\n(Take %d.)" % take)
+    key = hashlib.sha1((OAI_MODEL + OAI_VOICE + instr + text).encode()).hexdigest()[:16]
+    wav = OAI_CACHE + key + ".wav"
+    if not os.path.exists(wav):
+        body = json.dumps({"model": OAI_MODEL, "voice": OAI_VOICE, "input": text, "instructions": instr, "response_format": "wav"})
+        with tempfile.TemporaryDirectory() as td:
+            open(td + "/b.json", "w").write(body)
+            r = subprocess.run(["curl", "-s", "-o", wav, "-w", "%{http_code}", "https://api.openai.com/v1/audio/speech",
+                                "-H", "Authorization: Bearer sk-placeholder", "-H", "Content-Type: application/json",
+                                "-d", "@" + td + "/b.json"], capture_output=True, text=True)
+        if r.stdout != "200":
+            msg = open(wav, "rb").read(300)
+            os.remove(wav)
+            raise RuntimeError("OpenAI TTS failed: %s %s" % (r.stdout, msg))
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af",
+                        "aresample=44100:resampler=soxr,highpass=f=55,acompressor=threshold=-24dB:ratio=2:attack=10:release=200:knee=6:makeup=1.5",
+                        "-ac", "1", td + "/o.wav"], check=True)
+        out, _ = sf.read(td + "/o.wav", dtype="float32")
+    loud = out[np.abs(out) > 0.01]
+    rms = np.sqrt((loud ** 2).mean()) if len(loud) else 1.0
+    return (out * (10 ** (-19 / 20) / max(rms, 1e-6))).astype(np.float32)
 
 
 def speak_openai(text, note=""):
@@ -220,7 +257,79 @@ def wer(text, audio):
     return sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in ops if op != "equal") / max(1, len(r))
 
 
-for b in BEATS:
+def norm_tokens(t):
+    return re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " ").replace("stardust", "star dust")).split()
+
+
+def cut_chunk(audio, ids):
+    """Find each line inside a continuous take (word timestamps), cut at the quietest point of each pause."""
+    a16 = librosa.resample(audio, orig_sr=SR, target_sr=16000)
+    segs, _ = ASR.transcribe(a16, language="en", word_timestamps=True)
+    words_ = [(w.word, w.start, w.end) for s_ in segs for w in s_.words]
+    hyp = []
+    for w, st, en in words_:
+        for tok in norm_tokens(w):
+            hyp.append((tok, st, en))
+    ref, owner = [], []
+    for k, lid in enumerate(ids):
+        for tok in norm_tokens(LINE[lid]["text"]):
+            ref.append(tok)
+            owner.append(k)
+    sm = difflib.SequenceMatcher(None, ref, [h[0] for h in hyp], autojunk=False)
+    times = [None] * len(ref)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op in ("equal", "replace"):
+            for d_ in range(min(i2 - i1, j2 - j1)):
+                times[i1 + d_] = (hyp[j1 + d_][1], hyp[j1 + d_][2])
+    errs = sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal") / max(1, len(ref))
+    bounds = []
+    for k in range(len(ids)):
+        ts_ = [times[i] for i in range(len(ref)) if owner[i] == k and times[i]]
+        if not ts_:
+            return None, 1.0
+        bounds.append((ts_[0][0], ts_[-1][1]))
+    hop = int(0.01 * SR)
+    rms = np.sqrt(np.convolve(audio ** 2, np.ones(hop) / hop, "same"))
+    cuts = [0]
+    for k in range(len(ids) - 1):
+        lo, hi = int(bounds[k][1] * SR), int(bounds[k + 1][0] * SR)
+        if hi <= lo:
+            hi = lo + 1
+        lo2, hi2 = max(0, lo - int(0.05 * SR)), min(len(audio), hi + int(0.05 * SR))
+        cuts.append(lo2 + int(np.argmin(rms[lo2:hi2])))
+    cuts.append(len(audio))
+    clips = {}
+    for k, lid in enumerate(ids):
+        c = audio[cuts[k]:cuts[k + 1]].copy()
+        c = trim(c, SR, -48, 0.05)
+        f = int(0.012 * SR)
+        c[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+        c[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+        clips[lid] = c
+    return clips, errs
+
+
+LINE = {l["id"]: l for b in BEATS for l in b["lines"]}
+if BACKEND == "openai":
+    for ids, note in CHUNKS:
+        best = None
+        for take in (1, 2, 3):
+            text = "\n".join(LINE[i]["text"] for i in ids)
+            raw = speak_openai_raw(text, note, take)
+            clips, e = cut_chunk(raw, ids)
+            print("  chunk %s-%s take %d: word errors %.2f" % (ids[0], ids[-1], take, e), flush=True)
+            if clips and (best is None or e < best[0]):
+                best = (e, clips)
+            if clips and e <= 0.06:
+                break
+        for lid in ids:
+            n = best[1][lid]
+            save_ogg(n, T.VO_DIR + "Narrator/VO_%s.ogg" % lid)
+            AUDIO[lid] = n
+            man["lines"][lid] = {"narrator": round(len(n) / SR, 3), "speech": round(len(n) / SR, 3)}
+            print(lid, man["lines"][lid], flush=True)
+
+for b in (BEATS if BACKEND == "kokoro" else []):
     for l in b["lines"]:
         best = None
         tries = (SPEED, 1.0, 1.08, 0.96) if BACKEND == "kokoro" else (1, 2, 3)

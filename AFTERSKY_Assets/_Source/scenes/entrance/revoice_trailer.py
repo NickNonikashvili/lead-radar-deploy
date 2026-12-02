@@ -1,7 +1,7 @@
 """Put a new narrator voice on the finished trailer without re-rendering the picture.
     python3 _Source/scenes/entrance/revoice_trailer.py <old_trailer.mp4> <old_vo_manifest.json>
-Each new line (VO/Narrator/VO_ENTxx.ogg) starts exactly where the old line started, so the cuts and subtitles burned
-into the video still match; a line that would run into the next one is tightened slightly (pitch kept). The score,
+Each new line (VO/Narrator/VO_ENTxx.ogg) starts where the old line started, so the cuts and subtitles burned into the
+video still match. One uniform tempo (pitch kept) is used for every line, the smallest that keeps drift under 0.6 s. The score,
 impacts and riser are re-mixed under the new voice, and the old video stream is copied untouched.
 Writes Story/EntranceScene/AFTERSKY_Entrance_Trailer.mp4"""
 import os, sys, json, math, subprocess, tempfile
@@ -38,24 +38,34 @@ def load(path, tempo=1.0):
 
 
 # ---- the new voice, line by line on the old cue times
+CLIPS = {lid: load(ET.VO_DIR + "Narrator/VO_%s.ogg" % lid) for lid in ORDER}
+
+
+def schedule(g):
+    """One uniform tempo g for every line (no per-line speed changes = no jumps); a line that runs over pushes the
+    next one slightly later. Returns the start times and the worst drift from the burned-in cues."""
+    starts, prev_end, worst = [], 0.0, 0.0
+    for lid in ORDER:
+        st = max(at(lid), prev_end + 0.08)
+        starts.append(st)
+        prev_end = st + len(CLIPS[lid]) / SR / g
+        worst = max(worst, st - at(lid))
+    return starts, worst
+
+
+G = 1.0
+for g in np.arange(1.0, 1.101, 0.01):
+    G = round(float(g), 2)
+    if schedule(G)[1] <= 0.6:
+        break
+starts, worst = schedule(G)
 voice = np.zeros(N, np.float32)
 report = []
-prev_end = 0.0
-for i, lid in enumerate(ORDER):
-    # start on the old cue (or just after the previous line if it ran over), tighten by at most 12% to fit
-    start = max(at(lid), prev_end + 0.1)
-    nxt = at(ORDER[i + 1]) if i + 1 < len(ORDER) else TITLE_AT + 0.3
-    room = max(0.5, nxt - start - 0.08)
-    path = ET.VO_DIR + "Narrator/VO_%s.ogg" % lid
-    clip = load(path)
-    tempo = 1.0
-    if len(clip) / SR > room:
-        tempo = min(1.12, (len(clip) / SR) / room)
-        clip = load(path, tempo)
-    j = int(start * SR)
+for lid, st in zip(ORDER, starts):
+    clip = load(ET.VO_DIR + "Narrator/VO_%s.ogg" % lid, G) if G > 1.0 else CLIPS[lid]
+    j = int(st * SR)
     voice[j:j + len(clip)] += clip[: N - j]
-    prev_end = start + len(clip) / SR
-    report.append((lid, round(start - at(lid), 2), round(tempo, 3)))
+    report.append((lid, round(st - at(lid), 2)))
 
 # ---- score + impacts (same mix as make_trailer.py)
 sc, ssr = sf.read(D + "Music/AFTERSKY_Entrance_Score.wav", dtype="float32")
@@ -108,6 +118,5 @@ with tempfile.TemporaryDirectory() as td:
     sf.write(td + "/mix.wav", mix, SR)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", td + "/mix.wav", "-map", "0:v:0", "-map", "1:a:0",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], check=True)
-print("re-voiced", OUT)
-print("  tightened (line, tempo):", [(r[0], r[2]) for r in report if r[2] > 1.0])
-print("  started late (line, seconds):", [(r[0], r[1]) for r in report if r[1] > 0.01])
+print("re-voiced", OUT, "| uniform tempo %.2f, worst drift %.2f s" % (G, worst))
+print("  started late (line, seconds):", [r for r in report if r[1] > 0.05])
