@@ -12,6 +12,7 @@ The screen a player sees from the moment they join, until they "wake" in the wor
    - the Lantern's **Count** of stars remembered, top right
 2. **Loaded:** a pulsing **PRESS ANY KEY TO WAKE**. It shows **TAP TO WAKE** on touch and **PRESS [A] TO WAKE** on gamepad, using Roblox's own button glyph. Returning players see **CONTINUE**.
 3. **Waking (GDD opening):** the screen goes black, a heartbeat, another, then the long, low truck horn. The world fades in over 3 seconds. Returning players skip the heartbeat and horn and get a quick fade.
+4. **Entrance scene (first join):** if `Story/EntranceScene/AFTERSKY_EntranceScene.rbxmx` is in ReplicatedFirst, the Voice's speech about the world plays between the horn and the fade-in (`LoadingConfig.PlayEntranceScene`). The `PlayerWoke` remote fires before it, so the server can put the character in the cab behind it.
 
 Loading really waits for:
 - the loading images

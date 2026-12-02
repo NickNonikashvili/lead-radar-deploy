@@ -409,7 +409,7 @@ if firstJoin then
 		task.wait(0.8)
 	end
 end
--- tell the server (optional) and the rest of the client
+-- tell the server (optional) first, so the waking cab is ready behind the entrance scene
 pcall(function()
 	local node = game:GetService("ReplicatedStorage")
 	for _, n in ipairs(Config.WokeRemotePath) do
@@ -419,6 +419,20 @@ pcall(function()
 		node:FireServer(firstJoin)
 	end
 end)
+-- the entrance scene (first join only): the Voice in the dark, over the world. Optional: if the EntranceScene
+-- ModuleScript isn't in ReplicatedFirst, this is skipped. Controls stay frozen until it ends.
+if firstJoin and Config.PlayEntranceScene then
+	local mod = ReplicatedFirst:FindFirstChild(Config.EntranceModuleName)
+	if mod and mod:IsA("ModuleScript") then
+		local ok, scene = pcall(require, mod)
+		if ok and type(scene) == "table" and scene.Play then
+			local played, err = pcall(scene.Play)
+			if not played then
+				warn("[AfterskyLoading] entrance scene failed: " .. tostring(err))
+			end
+		end
+	end
+end
 if controls then
 	pcall(function() controls:Enable() end)
 end

@@ -1,0 +1,787 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Item class="ModuleScript" referent="RBX_AFTERSKY_ENTRANCE">
+<Properties><string name="Name">EntranceScene</string><ProtectedString name="Source"><![CDATA[-- AFTERSKY entrance scene: "The Voice in the Dark"
+-- ModuleScript named "EntranceScene" in ReplicatedFirst, with two child ModuleScripts:
+--   EntranceConfig  (asset ids, voice lines' audio ids, settings: edit this one)
+--   EntranceScript  (the speech, beat by beat: generated from _Source/scenes/entrance/entrance_script.py)
+--
+-- The loading screen (AfterskyLoading) calls EntranceScene.Play() on a player's first join, after the heartbeat and
+-- the truck horn, while its curtain is still black. When it returns, the loading screen fades the world in on the
+-- waking cab, and the GDD tutorial lines take over ("I know. The last thing you remember is the light...").
+--
+-- API
+--   EntranceScene.Play({ Cut = "Full" | "Short" })   yields until finished or skipped; returns true if skipped
+--   EntranceScene.IsPlaying()
+--   (a settings menu can call Play() again to rewatch it)
+-- Sets the player attribute EntranceSeen = true when it ends (the server can save it).
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local ContentProvider = game:GetService("ContentProvider")
+local SoundService = game:GetService("SoundService")
+local GuiService = game:GetService("GuiService")
+local RunService = game:GetService("RunService")
+
+local Config = require(script:WaitForChild("EntranceConfig"))
+local Speech = require(script:WaitForChild("EntranceScript"))
+local Set, C, F = Config.Settings, Config.Colors, Config.Fonts
+
+local M = {}
+local playing = false
+
+local function has(id)
+	return type(id) == "string" and id ~= "" and id ~= "rbxassetid://0"
+end
+local function tween(obj, t, props, style, dir)
+	local tw = TweenService:Create(obj, TweenInfo.new(t, style or Enum.EasingStyle.Sine, dir or Enum.EasingDirection.InOut), props)
+	tw:Play()
+	return tw
+end
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		o[k] = v
+	end
+	o.Parent = parent
+	return o
+end
+local function spaced(s)
+	-- fake letter tracking for titles: "OLD BABEL" -> "O L D   B A B E L"
+	local out = {}
+	for i = 1, #s do
+		local ch = string.sub(s, i, i)
+		if ch == " " then
+			table.insert(out, "  ")
+		else
+			table.insert(out, ch)
+		end
+	end
+	return table.concat(out, " ")
+end
+
+function M.IsPlaying()
+	return playing
+end
+
+local function pickBeats(cut)
+	local out = {}
+	for _, b in ipairs(Speech.Beats) do
+		local lines = {}
+		for _, l in ipairs(b.lines) do
+			if cut ~= "Short" or l.short then
+				table.insert(lines, l)
+			end
+		end
+		if #lines > 0 then
+			table.insert(out, { beat = b, lines = lines })
+		end
+	end
+	return out
+end
+
+function M.Play(opts)
+	if playing then
+		return false
+	end
+	playing = true
+	opts = opts or {}
+	local cut = opts.Cut or Set.Cut
+	local seq = pickBeats(cut)
+	local player = Players.LocalPlayer
+	local reducedMotion = false
+	pcall(function()
+		reducedMotion = GuiService.ReducedMotionEnabled
+	end)
+
+	-- preload the plates (never wait more than PreloadTimeout)
+	local preload = {}
+	for _, s in ipairs(seq) do
+		local id = Config.Images[s.beat.key]
+		if has(id) then
+			table.insert(preload, id)
+		end
+	end
+	if has(Config.Images.Star) then
+		table.insert(preload, Config.Images.Star)
+	end
+	local preloaded = false
+	task.spawn(function()
+		pcall(function()
+			ContentProvider:PreloadAsync(preload)
+		end)
+		preloaded = true
+	end)
+	local tp = os.clock()
+	while not preloaded and os.clock() - tp < Set.PreloadTimeout do
+		task.wait(0.1)
+	end
+
+	------------------------------------------------------------------------------------------------ build the screen
+	local gui = new("ScreenGui", { Name = "AfterskyEntrance", IgnoreGuiInset = true, ResetOnSpawn = false,
+		DisplayOrder = 10001, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, player:WaitForChild("PlayerGui"))
+	local back = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0 }, gui)
+	-- everything inside "content" is laid out for a 1920x1080 reference screen and scaled to fit
+	local content = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, back)
+	local uiScale = new("UIScale", {}, content)
+	local function fit()
+		local cam = workspace.CurrentCamera
+		local vp = cam and cam.ViewportSize or Vector2.new(1920, 1080)
+		local s = math.clamp(math.min(vp.X / 1920, vp.Y / 1080), 0.42, 1.6)
+		uiScale.Scale = s
+		content.Size = UDim2.fromScale(1 / s, 1 / s)
+	end
+	fit()
+	local vpConn = workspace.CurrentCamera and workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+
+	-- plates: two layers that cross-fade, each drifting slowly (Ken Burns)
+	local plateHolder = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ClipsDescendants = true }, content)
+	local plates = {}
+	for i = 1, 2 do
+		plates[i] = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(1.1, 1.1), BackgroundTransparency = 1, ImageTransparency = 1, ScaleType = Enum.ScaleType.Crop,
+			ZIndex = i }, plateHolder)
+	end
+	-- fallback plate when an image id is still 0: a dark gradient so the scene still reads
+	local fallback = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(24, 26, 32),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, plateHolder)
+	new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(10, 11, 15), Color3.fromRGB(46, 50, 60)) }, fallback)
+
+	-- shades so subtitles and cards always read
+	local function shadeBand(anchorY, posY, h, rot)
+		local f = new("Frame", { AnchorPoint = Vector2.new(0, anchorY), Position = UDim2.new(0, 0, posY, 0), Size = UDim2.new(1, 0, 0, h),
+			BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 5 }, content)
+		new("UIGradient", { Rotation = rot, Transparency = NumberSequence.new(0.1, 1) }, f)
+		return f
+	end
+	shadeBand(0, 0, 360, 90)
+	shadeBand(1, 1, 420, -90)
+
+	-- cinematic letterbox
+	local barH = Set.Letterbox and 92 or 0
+	new("Frame", { Size = UDim2.new(1, 0, 0, barH), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 6 }, content)
+	new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, barH),
+		BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 6 }, content)
+
+	-- grade card: four lights in a row
+	local gradeCard = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.44),
+		Size = UDim2.fromOffset(1280, 360), BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, content)
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 90), SortOrder = Enum.SortOrder.LayoutOrder }, gradeCard)
+	local gradeSlots = {}
+	for i, g in ipairs(Config.Grades) do
+		local slot = new("Frame", { Size = UDim2.fromOffset(220, 300), BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 4 }, gradeCard)
+		local halo = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(110, 110), Size = UDim2.fromOffset(150, 150),
+			BackgroundColor3 = g.Color, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 4 }, slot)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, halo)
+		new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 1) }) }, halo)
+		local core
+		if g.Key == "Void" then
+			-- the ???: no light at all, a hole with a thin white edge
+			core = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(110, 110), Size = UDim2.fromOffset(64, 64),
+				BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 5 }, slot)
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, core)
+			new("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5, Transparency = 1 }, core)
+		elseif has(Config.Images.Star) then
+			core = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(110, 110), Size = UDim2.fromOffset(120, 120),
+				BackgroundTransparency = 1, Image = Config.Images.Star, ImageColor3 = g.Color, ImageTransparency = 1, ZIndex = 5 }, slot)
+		else
+			core = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(110, 110), Size = UDim2.fromOffset(26, 26),
+				BackgroundColor3 = g.Color, BackgroundTransparency = 1, BorderSizePixel = 0, Rotation = 45, ZIndex = 5 }, slot)
+		end
+		local label = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(110, 214), Size = UDim2.fromOffset(240, 30),
+			BackgroundTransparency = 1, Text = spaced(g.Label), FontFace = F.Small, TextSize = 18, TextColor3 = g.Key == "Void" and C.Bone or g.Color,
+			TextTransparency = 1, ZIndex = 5 }, slot)
+		gradeSlots[g.Key] = { halo = halo, core = core, label = label, key = g.Key }
+	end
+	local function lightGrade(key)
+		local s = gradeSlots[key]
+		if not s then
+			return
+		end
+		tween(s.label, 1.0, { TextTransparency = 0.05 })
+		if s.key == "Void" then
+			tween(s.core, 1.6, { BackgroundTransparency = 0 })
+			tween(s.core:FindFirstChildOfClass("UIStroke"), 1.6, { Transparency = 0 })
+		else
+			tween(s.halo, 1.2, { BackgroundTransparency = 0 })
+			if s.core:IsA("ImageLabel") then
+				tween(s.core, 0.8, { ImageTransparency = 0 })
+			else
+				tween(s.core, 0.8, { BackgroundTransparency = 0 })
+			end
+		end
+	end
+
+	-- region card (top left, clear of the moon): name, a fading rule, level band + PvP pill
+	local card = new("CanvasGroup", { Position = UDim2.new(0, 110, 0, barH + 44),
+		Size = UDim2.fromOffset(1000, 120), BackgroundTransparency = 1, GroupTransparency = 1, ZIndex = 7 }, content)
+	local cardName = new("TextLabel", { Size = UDim2.new(1, 0, 0, 52), BackgroundTransparency = 1, Text = "", FontFace = F.Title,
+		TextSize = 40, TextColor3 = C.Bone, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 }, card)
+	local rule = new("Frame", { Position = UDim2.new(0, 0, 0, 62), Size = UDim2.fromOffset(520, 1),
+		BackgroundColor3 = C.Bone, BorderSizePixel = 0, ZIndex = 7 }, card)
+	new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) }) }, rule)
+	local cardRow = new("Frame", { Position = UDim2.new(0, 0, 0, 76), Size = UDim2.fromOffset(600, 30),
+		BackgroundTransparency = 1, ZIndex = 7 }, card)
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Left,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder }, cardRow)
+	local cardBand = new("TextLabel", { AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 30), BackgroundTransparency = 1,
+		Text = "", FontFace = F.Small, TextSize = 18, TextColor3 = C.BoneDim, LayoutOrder = 1, ZIndex = 7 }, cardRow)
+	local pill = new("TextLabel", { AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 26), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, Text = "", FontFace = F.Status, TextSize = 15, TextColor3 = C.Amber, LayoutOrder = 2, ZIndex = 7 }, cardRow)
+	new("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, pill)
+	local pillStroke = new("UIStroke", { Thickness = 1, Color = C.Amber, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pill)
+
+	-- subtitles: no speaker label, ever (GDD section 3)
+	local sub = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -(barH + 34)),
+		Size = UDim2.fromOffset(Set.SubtitleWidth, 96), BackgroundTransparency = 1, Text = "", FontFace = F.Subtitle,
+		TextSize = Set.SubtitleSize, TextColor3 = C.Bone, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Bottom,
+		TextTransparency = 1, TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 1, ZIndex = 8 }, content)
+
+	-- hold-to-skip hint (bottom right, inside the letterbox)
+	local skipHint = new("TextLabel", { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -48, 1, -math.max(26, barH / 2 - 8)),
+		Size = UDim2.fromOffset(420, 22), BackgroundTransparency = 1, Text = "", FontFace = F.Small, TextSize = 15, TextColor3 = C.BoneDim,
+		TextXAlignment = Enum.TextXAlignment.Right, TextTransparency = 1, ZIndex = 9 }, content)
+	local skipTrack = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 1, 6), Size = UDim2.fromOffset(150, 2),
+		BackgroundColor3 = C.Track, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 9 }, skipHint)
+	local skipFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = C.WhiteGold, BorderSizePixel = 0, ZIndex = 9 }, skipTrack)
+
+	-- final fader
+	local fader = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0,
+		BorderSizePixel = 0, ZIndex = 20 }, back)
+
+	------------------------------------------------------------------------------------------------ sounds
+	local function sound(id, vol, looped)
+		if not has(id) then
+			return nil
+		end
+		return new("Sound", { SoundId = id, Volume = vol, Looped = looped or false }, SoundService)
+	end
+	local bed = sound(Config.Sounds.MusicBed, 0, true)
+	local wind = sound(Config.Sounds.Wind, 0, true)
+	if bed then
+		bed:Play()
+		tween(bed, 4, { Volume = Set.MusicVolume })
+	end
+	if wind then
+		wind:Play()
+		tween(wind, 3, { Volume = Set.WindVolume })
+	end
+
+	------------------------------------------------------------------------------------------------ skipping
+	local skipped = false
+	local holding = false
+	local holdT = 0
+	local function skipText()
+		local pad = UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil
+		local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		if pad then
+			return "HOLD  B  TO SKIP"
+		elseif touch then
+			return "HOLD THE SCREEN TO SKIP"
+		end
+		return "HOLD  SPACE  TO SKIP"
+	end
+	local conns = {}
+	if Set.Skippable then
+		skipHint.Text = skipText()
+		table.insert(conns, UserInputService.InputBegan:Connect(function(input)
+			local k, t = input.KeyCode, input.UserInputType
+			if k == Enum.KeyCode.Space or k == Enum.KeyCode.ButtonB or t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1 then
+				holding = true
+				skipHint.Text = skipText()
+				tween(skipHint, 0.3, { TextTransparency = 0.1 })
+				tween(skipTrack, 0.3, { BackgroundTransparency = 0.2 })
+			end
+		end))
+		table.insert(conns, UserInputService.InputEnded:Connect(function(input)
+			local k, t = input.KeyCode, input.UserInputType
+			if k == Enum.KeyCode.Space or k == Enum.KeyCode.ButtonB or t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1 then
+				holding = false
+			end
+		end))
+		table.insert(conns, RunService.RenderStepped:Connect(function(dt)
+			if holding then
+				holdT = holdT + dt
+			else
+				holdT = math.max(0, holdT - dt * 2)
+			end
+			skipFill.Size = UDim2.fromScale(math.clamp(holdT / Set.HoldToSkip, 0, 1), 1)
+			if holdT >= Set.HoldToSkip then
+				skipped = true
+			end
+		end))
+		task.delay(Set.ShowSkipHintAfter, function()
+			if skipHint.Parent then
+				tween(skipHint, 0.8, { TextTransparency = 0.35 })
+				tween(skipTrack, 0.8, { BackgroundTransparency = 0.5 })
+			end
+		end)
+	end
+	local function waitOrSkip(t)
+		local t0 = os.clock()
+		while os.clock() - t0 < t and not skipped do
+			task.wait(0.03)
+		end
+	end
+
+	------------------------------------------------------------------------------------------------ voice
+	local function speakTTS(text)
+		-- optional placeholder voice through Roblox's text-to-speech (Settings.TextToSpeechFallback); never required
+		local ok, node = pcall(function()
+			local t = Instance.new("AudioTextToSpeech")
+			t.Text = text
+			t.VoiceId = Set.TTSVoiceId
+			t.Speed = Set.TTSSpeed
+			t.Volume = Set.VoiceVolume
+			t.Parent = SoundService
+			local out = Instance.new("AudioDeviceOutput")
+			out.Parent = t
+			local w = Instance.new("Wire")
+			w.SourceInstance = t
+			w.TargetInstance = out
+			w.Parent = t
+			pcall(function()
+				t:LoadAsync()
+			end)
+			t:Play()
+			return t
+		end)
+		if ok then
+			return node
+		end
+		return nil
+	end
+
+	local function sayLine(line)
+		local est = line.est
+		local voice, tts = nil, nil
+		local id = Config.VO[line.id]
+		if has(id) then
+			voice = new("Sound", { SoundId = id, Volume = Set.VoiceVolume }, SoundService)
+			local t0 = os.clock()
+			while not voice.IsLoaded and os.clock() - t0 < 3 do
+				task.wait(0.05)
+			end
+			if voice.TimeLength > 0 then
+				est = voice.TimeLength
+			end
+		elseif Set.TextToSpeechFallback then
+			tts = speakTTS(line.text)
+		end
+		sub.Text = line.text
+		tween(sub, 0.45, { TextTransparency = 0, TextStrokeTransparency = 0.65 })
+		if line.grade then
+			lightGrade(line.grade)
+		end
+		if voice then
+			voice:Play()
+		end
+		waitOrSkip(est)
+		if tts then
+			-- let a slow text-to-speech voice finish (bounded)
+			local t0 = os.clock()
+			while not skipped and os.clock() - t0 < 4 do
+				local ok, isPlaying = pcall(function()
+					return tts.IsPlaying
+				end)
+				if not ok or not isPlaying then
+					break
+				end
+				task.wait(0.05)
+			end
+		end
+		tween(sub, 0.35, { TextTransparency = 1, TextStrokeTransparency = 1 })
+		if voice then
+			if skipped then
+				voice:Stop()
+			end
+			task.delay(1, function()
+				voice:Destroy()
+			end)
+		end
+		if tts then
+			pcall(function()
+				if skipped then
+					tts:Stop()
+				end
+			end)
+			task.delay(1, function()
+				tts:Destroy()
+			end)
+		end
+		waitOrSkip(0.35 + Set.GapBetweenLines + (line.after or 0))
+	end
+
+	------------------------------------------------------------------------------------------------ the scene
+	local front = 1
+	local function showPlate(beat, dur)
+		local id = Config.Images[beat.key]
+		local incoming, outgoing = plates[3 - front], plates[front]
+		tween(outgoing, Set.CrossFade, { ImageTransparency = 1 })
+		if beat.image == nil then
+			tween(fallback, Set.CrossFade, { BackgroundTransparency = 1 })
+			return
+		end
+		if not has(id) then
+			tween(fallback, Set.CrossFade, { BackgroundTransparency = 0 })
+			return
+		end
+		tween(fallback, Set.CrossFade, { BackgroundTransparency = 1 })
+		local p = beat.pan
+		incoming.Image = id
+		incoming.ZIndex = 2
+		outgoing.ZIndex = 1
+		incoming.Size = UDim2.fromScale(p[1], p[1])
+		incoming.Position = UDim2.fromScale(0.5 + p[2], 0.5 + p[3])
+		tween(incoming, Set.CrossFade, { ImageTransparency = 0 })
+		if not reducedMotion then
+			tween(incoming, dur + Set.CrossFade, { Size = UDim2.fromScale(p[4], p[4]), Position = UDim2.fromScale(0.5 + p[5], 0.5 + p[6]) },
+				Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+		end
+		front = 3 - front
+	end
+
+	tween(fader, 1.2, { BackgroundTransparency = 1 })
+	for _, s in ipairs(seq) do
+		if skipped then
+			break
+		end
+		local beat = s.beat
+		local dur = Set.LeadIn
+		for _, l in ipairs(s.lines) do
+			dur = dur + l.est + 0.7 + Set.GapBetweenLines + (l.after or 0)
+		end
+		showPlate(beat, dur)
+		gradeCard.Visible = beat.special == "grades"
+		if beat.card and Set.ShowRegionCards then
+			cardName.Text = spaced(beat.card[1])
+			cardBand.Text = beat.card[2]
+			local pc = Config.PvpColors[beat.card[3]] or C.Amber
+			pill.Text = beat.card[3]
+			pill.TextColor3 = pc
+			pillStroke.Color = pc
+			task.delay(0.5, function()
+				if not skipped then
+					tween(card, 0.9, { GroupTransparency = 0 })
+				end
+			end)
+		end
+		waitOrSkip(Set.LeadIn)
+		for _, l in ipairs(s.lines) do
+			if skipped then
+				break
+			end
+			sayLine(l)
+		end
+		if beat.card then
+			tween(card, 0.6, { GroupTransparency = 1 })
+		end
+		if beat.special == "grades" then
+			for _, g in pairs(gradeSlots) do
+				tween(g.label, 0.6, { TextTransparency = 1 })
+				tween(g.halo, 0.6, { BackgroundTransparency = 1 })
+				if g.core:IsA("ImageLabel") then
+					tween(g.core, 0.6, { ImageTransparency = 1 })
+				else
+					tween(g.core, 0.6, { BackgroundTransparency = 1 })
+				end
+				local st = g.core:FindFirstChildOfClass("UIStroke")
+				if st then
+					tween(st, 0.6, { Transparency = 1 })
+				end
+			end
+		end
+	end
+
+	-- out: hard to black (the GDD's cut), then hand back to the loading screen
+	tween(fader, skipped and 0.6 or 0.25, { BackgroundTransparency = 0 }).Completed:Wait()
+	for _, snd in ipairs({ bed, wind }) do
+		if snd then
+			tween(snd, 1.2, { Volume = 0 })
+		end
+	end
+	for _, c in ipairs(conns) do
+		c:Disconnect()
+	end
+	if vpConn then
+		vpConn:Disconnect()
+	end
+	task.wait(skipped and 0.4 or 1.0)
+	for _, snd in ipairs({ bed, wind }) do
+		if snd then
+			snd:Destroy()
+		end
+	end
+	gui:Destroy()
+	player:SetAttribute("EntranceSeen", true)
+	playing = false
+	return skipped
+end
+
+return M
+]]></ProtectedString></Properties>
+<Item class="ModuleScript" referent="RBX_AFTERSKY_ENTRANCE_CFG">
+<Properties><string name="Name">EntranceConfig</string><ProtectedString name="Source"><![CDATA[-- AFTERSKY EntranceConfig (ModuleScript, child of the EntranceScene ModuleScript in ReplicatedFirst)
+-- Upload the plates in Story/EntranceScene/Images/ and paste their ids here. Any id left at 0 falls back
+-- (a dark plate, or subtitles without a voice), so the scene runs before anything is uploaded.
+local C = {}
+
+C.Images = {
+	sky = "rbxassetid://0", -- Entrance_01_sky.jpg  -- same image as LoadingConfig.Images.KeyArt
+	hidden = "rbxassetid://0", -- Entrance_02_hidden.jpg
+	count = "rbxassetid://0", -- Entrance_04_count.jpg
+	forgotten = "rbxassetid://0", -- Entrance_05_forgotten.jpg
+	growth = "rbxassetid://0", -- Entrance_06_growth.jpg
+	world = "rbxassetid://0", -- Entrance_07_world.jpg
+	graveyard = "rbxassetid://0", -- Entrance_08_graveyard.jpg
+	kindle = "rbxassetid://0", -- Entrance_09_kindle.jpg
+	oldbabel = "rbxassetid://0", -- Entrance_10_oldbabel.jpg
+	rootwild = "rbxassetid://0", -- Entrance_11_rootwild.jpg
+	coast = "rbxassetid://0", -- Entrance_12_coast.jpg
+	underway = "rbxassetid://0", -- Entrance_13_underway.jpg
+	glass = "rbxassetid://0", -- Entrance_14_glass.jpg
+	frost = "rbxassetid://0", -- Entrance_15_frost.jpg
+	wound = "rbxassetid://0", -- Entrance_16_wound.jpg
+	isles = "rbxassetid://0", -- Entrance_17_isles.jpg
+	descent = "rbxassetid://0", -- Entrance_18_descent.jpg
+	rifts = "rbxassetid://0", -- Entrance_19_rifts.jpg
+	strays = "rbxassetid://0", -- Entrance_20_strays.jpg
+	rules = "rbxassetid://0", -- Entrance_21_rules.jpg
+	cab = "rbxassetid://0", -- Entrance_22_cab.jpg
+	Star = "rbxassetid://0", -- UI/LoadingScreen/Loading_Star.png (same id as LoadingConfig.Images.Star)
+}
+
+-- Recorded voice lines, one Sound per line id (see VO_Recording_Sheet.csv). 0 = subtitles only.
+C.VO = {
+	ENT01 = "rbxassetid://0", -- Hey. ...Hey.
+	ENT02 = "rbxassetid://0", -- You're okay. You're not there anymore.
+	ENT03 = "rbxassetid://0", -- Don't open your eyes yet. Let me show you where you are.
+	ENT04 = "rbxassetid://0", -- This is the sky now. Black, all the way up.
+	ENT05 = "rbxassetid://0", -- It used to be full. Every light up there was a story someone refused t
+	ENT06 = "rbxassetid://0", -- Legends. Bedtime stories. Gods.
+	ENT07 = "rbxassetid://0", -- And one by one... they fell.
+	ENT08 = "rbxassetid://0", -- A fallen star isn't gone. It's hiding somewhere in the ruins, waiting 
+	ENT09 = "rbxassetid://0", -- Find one. Earn it. And it'll bond with you. Its legend becomes your po
+	ENT10 = "rbxassetid://0", -- ...and its light goes back up into the sky, where it belongs.
+	ENT11 = "rbxassetid://0", -- You'll know them by their light.
+	ENT12 = "rbxassetid://0", -- Amber, for the people history couldn't let go of.
+	ENT13 = "rbxassetid://0", -- Silver-blue, for the stories told at bedtime.
+	ENT14 = "rbxassetid://0", -- White-gold, too bright to look at, for the gods.
+	ENT15 = "rbxassetid://0", -- And one with no light at all. Only one of you can carry it at a time.
+	ENT16 = "rbxassetid://0", -- Nobody knows whose story that one is.
+	ENT17 = "rbxassetid://0", -- When a star comes home, everyone nearby hears it. A soft chime. One ne
+	ENT18 = "rbxassetid://0", -- In town, the Lantern counts every star anyone has ever remembered. It'
+	ENT19 = "rbxassetid://0", -- The things out here are made of what the world forgot. Paper. Ink. Ash
+	ENT20 = "rbxassetid://0", -- When they break, they leave star dust behind. Keep it.
+	ENT21 = "rbxassetid://0", -- Spend it in town. Take what they drop to the forge.
+	ENT22 = "rbxassetid://0", -- You'll get stronger here, and there's no top. No last level. Climb as 
+	ENT23 = "rbxassetid://0", -- When you're ready, the Hall of Classes will ask who you want to be. Yo
+	ENT24 = "rbxassetid://0", -- This is what's left of the world.
+	ENT25 = "rbxassetid://0", -- You're here. The Graveyard of Trucks.
+	ENT26 = "rbxassetid://0", -- Yes. Trucks. ...I know.
+	ENT27 = "rbxassetid://0", -- Everyone wakes up here. No one can hurt you here.
+	ENT28 = "rbxassetid://0", -- Over the ridge, Kindle. The only town, built around a light that never
+	ENT29 = "rbxassetid://0", -- The Lamplighters will write your name in their Ledger, so you're never
+	ENT30 = "rbxassetid://0", -- There's a forge, a shop, an arena made of ash... and somehow, always n
+	ENT31 = "rbxassetid://0", -- West, Old Babel. A city sunk into the bay, its towers leaning on each 
+	ENT32 = "rbxassetid://0", -- Past the ridge, other Strays can hurt you. Some will want what you wan
+	ENT33 = "rbxassetid://0", -- East, the Rootwild. A forest that swallowed a city, with a highway up 
+	ENT34 = "rbxassetid://0", -- Far west, the Drowned Coast. A lighthouse that still turns every night
+	ENT35 = "rbxassetid://0", -- Under all of it, the Underway. The old trains, in the dark. Learn the 
+	ENT36 = "rbxassetid://0", -- North-east, the Glasslands. So many stars fell there, the desert turne
+	ENT37 = "rbxassetid://0", -- North-west, the Frostbound Reach. A broken sky-ship on the ice, and an
+	ENT38 = "rbxassetid://0", -- Everyone climbs up there eventually.
+	ENT39 = "rbxassetid://0", -- And north. Always north. The Wound, where the first star fell. It's st
+	ENT40 = "rbxassetid://0", -- Things gather there thick as ash. The rewards are richer. There are no
+	ENT41 = "rbxassetid://0", -- Above it, the Skyfall Isles. Ground held up by what's left of the star
+	ENT42 = "rbxassetid://0", -- Below it, the Endless Descent. I've never seen the bottom. I don't thi
+	ENT43 = "rbxassetid://0", -- And sometimes the air itself tears open. Whatever's inside will be exa
+	ENT44 = "rbxassetid://0", -- You're not alone. Others woke up in cabs like yours. Some will help yo
+	ENT45 = "rbxassetid://0", -- Some forgot who they were, and kept fighting anyway. Don't let that be
+	ENT46 = "rbxassetid://0", -- At night, if you hear singing, and the stars start to dim... walk the 
+	ENT47 = "rbxassetid://0", -- Nobody here will hold your hand. No arrows. No X on the map.
+	ENT48 = "rbxassetid://0", -- If you find something, it'll be because you looked. So look at everyth
+	ENT49 = "rbxassetid://0", -- Especially the things that look like nothing.
+	ENT50 = "rbxassetid://0", -- That one's yours. Out of all of them.
+	ENT51 = "rbxassetid://0", -- ...Okay.
+	ENT52 = "rbxassetid://0", -- Open your eyes.
+}
+
+C.Sounds = {
+	MusicBed = "rbxassetid://0", -- very quiet, slow piano or strings bed under the whole speech (loops)
+	Wind = "rbxassetid://0",     -- low wind over the valley (loops)
+}
+
+C.Settings = {
+	Cut = "Full",                 -- "Full" (every line) or "Short" (the lines marked short)
+	Skippable = true,
+	HoldToSkip = 1.2,               -- seconds to hold Space / B / the screen
+	ShowSkipHintAfter = 3,
+	PreloadTimeout = 6,
+	LeadIn = 0.6,                    -- silence at the start of each beat while the plate settles
+	CrossFade = 1.4,
+	GapBetweenLines = 0.2,
+	Letterbox = true,
+	ShowRegionCards = true,
+	SubtitleWidth = 1300,
+	SubtitleSize = 32,
+	VoiceVolume = 1,
+	MusicVolume = 0.25,
+	WindVolume = 0.18,
+	-- Placeholder voice: Roblox text-to-speech (AudioTextToSpeech) for lines with no recorded audio.
+	-- Off by default; untested, and it can never break the scene (wrapped in pcall).
+	TextToSpeechFallback = false,
+	TTSVoiceId = "1",
+	TTSSpeed = 0.92,
+}
+
+local rgb = Color3.fromRGB
+C.Colors = {
+	Ink = rgb(8, 9, 12), Bone = rgb(232, 226, 212), BoneDim = rgb(170, 164, 152),
+	WhiteGold = rgb(255, 241, 193), Amber = rgb(255, 179, 71), Track = rgb(70, 68, 64),
+}
+C.Grades = {
+	{ Key = "Historical", Label = "HISTORICAL", Color = rgb(255, 179, 71) },
+	{ Key = "Fable", Label = "FABLE", Color = rgb(156, 199, 255) },
+	{ Key = "GodTier", Label = "GOD TIER", Color = rgb(255, 241, 193) },
+	{ Key = "Void", Label = "???", Color = rgb(0, 0, 0) },
+}
+C.PvpColors = {
+	SAFE = rgb(126, 190, 140),
+	HAVEN = rgb(126, 190, 140),
+	PVP = rgb(255, 179, 71),
+	DEADZONE = rgb(224, 92, 80),
+}
+
+local function family(name, weight, style)
+	local ok, f = pcall(function()
+		return Font.fromName(name, weight or Enum.FontWeight.Regular, style or Enum.FontStyle.Normal)
+	end)
+	if ok and f then
+		return f
+	end
+	return Font.fromEnum(Enum.Font.GothamMedium)
+end
+C.Fonts = {
+	Title = family("Merriweather", Enum.FontWeight.Bold),
+	Subtitle = family("Merriweather", Enum.FontWeight.Light, Enum.FontStyle.Italic),
+	Status = family("Montserrat", Enum.FontWeight.SemiBold),
+	Small = family("Montserrat", Enum.FontWeight.Medium),
+}
+
+return C
+]]></ProtectedString></Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX_AFTERSKY_ENTRANCE_SCRIPT">
+<Properties><string name="Name">EntranceScript</string><ProtectedString name="Source"><![CDATA[-- AFTERSKY EntranceScript: GENERATED by _Source/scenes/entrance/make_entrance.py from entrance_script.py.
+-- Don't hand-edit: change the speech in entrance_script.py and re-run. (Asset ids live in EntranceConfig.)
+-- est = estimated spoken seconds, used for subtitle timing until recorded voice lines exist.
+local S = {}
+S.Beats = {
+	{ key = "dark", title = "In the dark", lines = {
+		{ id = "ENT01", text = "Hey. ...Hey.", est = 2.02, short = true, after = 0.8 },
+		{ id = "ENT02", text = "You're okay. You're not there anymore.", est = 3.07, short = true },
+		{ id = "ENT03", text = "Don't open your eyes yet. Let me show you where you are.", est = 5.47, short = true },
+	} },
+	{ key = "sky", title = "The empty sky", image = "sky", pan = { 1.22, 0.0, -0.1, 1.1, 0.0, 0.05 }, lines = {
+		{ id = "ENT04", text = "This is the sky now. Black, all the way up.", est = 4.89, short = true },
+		{ id = "ENT05", text = "It used to be full. Every light up there was a story someone refused to forget.", est = 7.07, short = true },
+		{ id = "ENT06", text = "Legends. Bedtime stories. Gods.", est = 2.49 },
+		{ id = "ENT07", text = "And one by one... they fell.", est = 3.62, short = true, after = 1.4 },
+	} },
+	{ key = "hidden", title = "Where they went", image = "hidden", pan = { 1.06, 0.02, 0.0, 1.16, -0.03, 0.01 }, lines = {
+		{ id = "ENT08", text = "A fallen star isn't gone. It's hiding somewhere in the ruins, waiting for someone to remember it.", est = 7.69, short = true },
+		{ id = "ENT09", text = "Find one. Earn it. And it'll bond with you. Its legend becomes your power...", est = 7.26, short = true },
+		{ id = "ENT10", text = "...and its light goes back up into the sky, where it belongs.", est = 6.02, short = true },
+	} },
+	{ key = "grades", title = "Four kinds of light", special = "grades", lines = {
+		{ id = "ENT11", text = "You'll know them by their light.", est = 2.85, short = true },
+		{ id = "ENT12", text = "Amber, for the people history couldn't let go of.", est = 4.27, short = true, grade = "Historical" },
+		{ id = "ENT13", text = "Silver-blue, for the stories told at bedtime.", est = 3.47, short = true, grade = "Fable" },
+		{ id = "ENT14", text = "White-gold, too bright to look at, for the gods.", est = 4.49, short = true, grade = "GodTier" },
+		{ id = "ENT15", text = "And one with no light at all. Only one of you can carry it at a time.", est = 7.47, short = true, grade = "Void" },
+		{ id = "ENT16", text = "Nobody knows whose story that one is.", est = 3.25, after = 1.0 },
+	} },
+	{ key = "count", title = "The Lantern's Count", image = "count", pan = { 1.14, 0.0, 0.04, 1.05, 0.0, 0.0 }, lines = {
+		{ id = "ENT17", text = "When a star comes home, everyone nearby hears it. A soft chime. One new light overhead. No name. Just light.", est = 9.55 },
+		{ id = "ENT18", text = "In town, the Lantern counts every star anyone has ever remembered. It's the closest thing we have to good news.", est = 8.89 },
+	} },
+	{ key = "forgotten", title = "The Forgotten", image = "forgotten", pan = { 1.05, 0.0, 0.0, 1.16, 0.02, 0.02 }, lines = {
+		{ id = "ENT19", text = "The things out here are made of what the world forgot. Paper. Ink. Ash.", est = 6.71, short = true },
+		{ id = "ENT20", text = "When they break, they leave star dust behind. Keep it.", est = 4.89 },
+		{ id = "ENT21", text = "Spend it in town. Take what they drop to the forge.", est = 5.07 },
+	} },
+	{ key = "growth", title = "Getting stronger", image = "growth", pan = { 1.04, -0.01, 0.0, 1.12, 0.03, 0.0 }, lines = {
+		{ id = "ENT22", text = "You'll get stronger here, and there's no top. No last level. Climb as long as you can stand it.", est = 8.71 },
+		{ id = "ENT23", text = "When you're ready, the Hall of Classes will ask who you want to be. You get to choose, this time.", est = 9.11, after = 0.8 },
+	} },
+	{ key = "world", title = "The world after", image = "world", pan = { 1.02, 0.0, 0.0, 1.12, 0.0, 0.03 }, lines = {
+		{ id = "ENT24", text = "This is what's left of the world.", est = 3.25, short = true, after = 0.8 },
+	} },
+	{ key = "graveyard", title = "The Graveyard of Trucks", image = "graveyard", pan = { 1.06, 0.0, 0.0, 1.15, 0.0, -0.02 }, card = { "THE GRAVEYARD OF TRUCKS", "LV 1-15", "SAFE" }, lines = {
+		{ id = "ENT25", text = "You're here. The Graveyard of Trucks.", est = 3.07, short = true },
+		{ id = "ENT26", text = "Yes. Trucks. ...I know.", est = 3.04, short = true, after = 0.5 },
+		{ id = "ENT27", text = "Everyone wakes up here. No one can hurt you here.", est = 4.67 },
+	} },
+	{ key = "kindle", title = "Kindle", image = "kindle", pan = { 1.04, 0.0, 0.0, 1.13, 0.0, 0.0 }, card = { "KINDLE", "THE ONLY TOWN", "HAVEN" }, lines = {
+		{ id = "ENT28", text = "Over the ridge, Kindle. The only town, built around a light that never went out.", est = 7.11, short = true },
+		{ id = "ENT29", text = "The Lamplighters will write your name in their Ledger, so you're never forgotten.", est = 5.87 },
+		{ id = "ENT30", text = "There's a forge, a shop, an arena made of ash... and somehow, always noodles.", est = 7.48 },
+	} },
+	{ key = "oldbabel", title = "Old Babel", image = "oldbabel", pan = { 1.12, 0.03, 0.0, 1.04, -0.01, 0.0 }, card = { "OLD BABEL", "LV 15-80", "PVP" }, lines = {
+		{ id = "ENT31", text = "West, Old Babel. A city sunk into the bay, its towers leaning on each other like tired giants.", est = 8.31 },
+		{ id = "ENT32", text = "Past the ridge, other Strays can hurt you. Some will want what you want.", est = 6.49, short = true },
+	} },
+	{ key = "rootwild", title = "The Rootwild", image = "rootwild", pan = { 1.04, 0.0, 0.03, 1.13, 0.0, -0.02 }, card = { "THE ROOTWILD", "LV 40-150", "PVP" }, lines = {
+		{ id = "ENT33", text = "East, the Rootwild. A forest that swallowed a city, with a highway up in its branches.", est = 7.51 },
+	} },
+	{ key = "coast", title = "The Drowned Coast", image = "coast", pan = { 1.05, -0.02, 0.0, 1.13, 0.02, 0.0 }, card = { "THE DROWNED COAST", "LV 60-200", "PVP" }, lines = {
+		{ id = "ENT34", text = "Far west, the Drowned Coast. A lighthouse that still turns every night. It just doesn't shine.", est = 7.51 },
+	} },
+	{ key = "underway", title = "The Underway", image = "underway", pan = { 1.04, 0.0, 0.0, 1.16, 0.0, 0.0 }, card = { "THE UNDERWAY", "LV 100-300", "PVP" }, lines = {
+		{ id = "ENT35", text = "Under all of it, the Underway. The old trains, in the dark. Learn the lines, and they'll take you anywhere.", est = 9.55 },
+	} },
+	{ key = "glass", title = "The Glasslands", image = "glass", pan = { 1.12, 0.0, 0.02, 1.04, 0.0, 0.0 }, card = { "THE GLASSLANDS", "LV 150-400", "PVP" }, lines = {
+		{ id = "ENT36", text = "North-east, the Glasslands. So many stars fell there, the desert turned to glass.", est = 6.31 },
+	} },
+	{ key = "frost", title = "The Frostbound Reach", image = "frost", pan = { 1.04, -0.02, 0.0, 1.13, 0.02, 0.01 }, card = { "THE FROSTBOUND REACH", "LV 250-600", "PVP" }, lines = {
+		{ id = "ENT37", text = "North-west, the Frostbound Reach. A broken sky-ship on the ice, and an old observatory on the highest peak.", est = 8.31 },
+		{ id = "ENT38", text = "Everyone climbs up there eventually.", est = 2.45 },
+	} },
+	{ key = "wound", title = "The Wound", image = "wound", pan = { 1.04, 0.0, 0.0, 1.15, 0.0, 0.02 }, card = { "THE WOUND", "LV 500-1,200", "DEADZONE" }, lines = {
+		{ id = "ENT39", text = "And north. Always north. The Wound, where the first star fell. It's still glowing.", est = 6.93, short = true },
+		{ id = "ENT40", text = "Things gather there thick as ash. The rewards are richer. There are no rules.", est = 6.49 },
+	} },
+	{ key = "isles", title = "The Skyfall Isles", image = "isles", pan = { 1.04, 0.0, 0.03, 1.13, 0.0, -0.03 }, card = { "THE SKYFALL ISLES", "LV 900-2,000", "DEADZONE" }, lines = {
+		{ id = "ENT41", text = "Above it, the Skyfall Isles. Ground held up by what's left of the stars.", est = 6.49 },
+	} },
+	{ key = "descent", title = "The Endless Descent", image = "descent", pan = { 1.04, 0.0, 0.0, 1.2, 0.0, 0.0 }, card = { "THE ENDLESS DESCENT", "LV 1,500+", "DEADZONE" }, lines = {
+		{ id = "ENT42", text = "Below it, the Endless Descent. I've never seen the bottom. I don't think there is one.", est = 7.51 },
+	} },
+	{ key = "rifts", title = "Starfall Rifts", image = "rifts", pan = { 1.13, 0.0, 0.0, 1.04, 0.0, 0.0 }, card = { "STARFALL RIFTS", "ANY LEVEL", "PVP" }, lines = {
+		{ id = "ENT43", text = "And sometimes the air itself tears open. Whatever's inside will be exactly as strong as you are.", est = 7.47, after = 0.8 },
+	} },
+	{ key = "strays", title = "Strays, and the singing", image = "strays", pan = { 1.05, 0.0, 0.0, 1.14, 0.02, -0.01 }, lines = {
+		{ id = "ENT44", text = "You're not alone. Others woke up in cabs like yours. Some will help you. Some will hunt you.", est = 8.31 },
+		{ id = "ENT45", text = "Some forgot who they were, and kept fighting anyway. Don't let that be you.", est = 6.49 },
+		{ id = "ENT46", text = "At night, if you hear singing, and the stars start to dim... walk the other way.", est = 8.06, after = 0.8 },
+	} },
+	{ key = "rules", title = "No one will show you", image = "rules", pan = { 1.04, 0.0, 0.0, 1.12, 0.0, 0.0 }, lines = {
+		{ id = "ENT47", text = "Nobody here will hold your hand. No arrows. No X on the map.", est = 6.09, short = true },
+		{ id = "ENT48", text = "If you find something, it'll be because you looked. So look at everything.", est = 6.09, short = true },
+		{ id = "ENT49", text = "Especially the things that look like nothing.", est = 3.25, short = true, after = 1.2 },
+	} },
+	{ key = "cab", title = "Your truck", image = "cab", pan = { 1.04, 0.04, 0.0, 1.22, 0.1, 0.03 }, lines = {
+		{ id = "ENT50", text = "That one's yours. Out of all of them.", est = 3.87, short = true },
+		{ id = "ENT51", text = "...Okay.", est = 1.4, short = true, after = 0.6 },
+		{ id = "ENT52", text = "Open your eyes.", est = 1.65, short = true, after = 1.2 },
+	} },
+}
+S.Runtime = { Full = 353, Short = 159 } -- estimated seconds
+return S
+]]></ProtectedString></Properties>
+</Item>
+</Item>
+</roblox>
