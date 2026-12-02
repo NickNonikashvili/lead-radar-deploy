@@ -1,0 +1,2143 @@
+[
+ {
+  "name": "King Arthur",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "Excalibur sun-gold and lake-mist teal, with a silver-blue rim",
+  "fantasy": "You are the rightful king: plant your sword like a banner, hold the line for your friends, and end the fight with a blade made of dawn.",
+  "passive": {
+   "name": "The Rightful Hand",
+   "effect": "Every hit you land with the constellation builds Sovereignty (+5 per hit, max 100). At 100 your next move is Crowned: +25% damage and it cannot be blocked. Allies within 20 studs of you take 6% less damage."
+  },
+  "m1": "Four longsword cuts at 9 studs; the fourth is a rising pommel strike that pops the target 4 studs up.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Oath Cleave",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Tap: a lunging overhead cut 14 studs forward that staggers 0.4 s (combo starter). Hold up to 1 s: the edge turns gold and you dash 26 studs, cutting through everyone in the lane and breaking blocks.",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 26,
+    "cc": "0.4 s stagger; the held version breaks block",
+    "vfx": "A gold crescent trail with teal mist peeling off the blade; a bright metal ring on impact.",
+    "counter": "The held version glows gold for its whole charge: sidestep the straight lane, or parry the tap version."
+   },
+   {
+    "key": "X",
+    "name": "Plant the Blade",
+    "input": "tap",
+    "kind": "zone",
+    "effect": "Drive Excalibur into the ground to raise a 16-stud Round circle for 8 s: enemies inside are slowed 25%, you and allies inside take 12% less damage. You fight with shield-bash M1s while it stands; press X again to rip it out in a rising slash that launches 8 studs.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 16,
+    "cc": "25% slow inside; launch 8 studs on the rip-out",
+    "vfx": "A ring of silver-blue runes like a round table carved into the floor, a humming gold sword-beam at its centre.",
+    "counter": "Fight him outside the circle. While the sword is planted his M1 shrinks to a shield bash, and the rip-out has a 0.4 s windup."
+   },
+   {
+    "key": "C",
+    "name": "The Scabbard",
+    "input": "hold",
+    "kind": "counter",
+    "effect": "Raise the jewelled scabbard for up to 1.2 s. Each hit it catches heals you 4% max health (max 3 hits) and cleanses burns and poisons; release to bash back for a 0.8 s stun.",
+    "damage_tier": 2,
+    "cooldown_s": 15,
+    "range_studs": 8,
+    "cc": "0.8 s stun on the counter-bash",
+    "vfx": "The scabbard flares teal with gold filigree; caught hits burst into motes of light that drift into Arthur.",
+    "counter": "Grabs go straight through it. Or stop swinging, wait out the 1.2 s and punish the recovery."
+   },
+   {
+    "key": "V",
+    "name": "Knights of the Round Table",
+    "input": "aim",
+    "kind": "summon",
+    "effect": "Three spectral knights gallop out in a 40-stud fan, trampling everyone in their path. Allies they pass gain a shield worth 10% of their max health for 5 s.",
+    "damage_tier": 3,
+    "cooldown_s": 20,
+    "range_studs": 40,
+    "cc": "knockback 10 studs",
+    "vfx": "Silver-blue riders with gold pennants burst out of mist, hooves striking sparks; a hunting horn sounds first.",
+    "counter": "The horn sounds 0.5 s before the charge. The gaps between the three lanes are safe, and a well-timed jump clears a rider."
+   },
+   {
+    "key": "F",
+    "name": "Excalibur, Light of the Lake",
+    "input": "hold",
+    "kind": "projectile",
+    "effect": "Raise the sword for 1 s as lake mist spirals up into it, then bring down a 90-stud beam of dawn light, 8 studs wide, that knocks back and blinds. If your planted sword is out, it fires a second beam from where it stands.",
+    "damage_tier": 5,
+    "cooldown_s": 75,
+    "range_studs": 90,
+    "cc": "knockback 20 studs, 1 s blind (no stun)",
+    "vfx": "A gold column rises over Arthur and a glowing line is drawn on the ground for the whole windup; the beam lands with a cathedral-bell boom and a teal shockwave.",
+    "counter": "The ground line shows the lane for 1 s: step out of the 8 studs or break line of sight. A stagger during the windup cancels it and refunds only half the cooldown."
+   }
+  ],
+  "awakening": "Oath Cleave gets a second charge and the held dash leaves a gold trail that slows 20%. Plant the Blade's circle grows to 22 studs and heals allies inside 2% per second. Excalibur becomes The Once and Future King: after the beam you stand in a gold aura for 6 s with +20% damage, and the first lethal hit in that time leaves you at 25% health instead.",
+  "combo": "M1 x4 (pop-up) > Z tap > X plant > X rip-out launch > V knights > F down the lane",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T1_TRIAL",
+    "title": "The Lady's Answer",
+    "region": "The Drowned Coast",
+    "landmark": "The pier below the lighthouse",
+    "min_level": 180,
+    "time_condition": "dawn",
+    "rumor": "On the Drowned Coast, when the mist comes off the Ash Sea at dawn, a hand rises from the water holding something that shines. It does not give it to just anyone.",
+    "clues": [
+     "The lake keeps what the king gave back.",
+     "The mist is thickest at the end of the pier, and the water there never moves, not even when the waves do.",
+     "At dawn, walk to the very end of the pier below the lighthouse with no weapon equipped and kneel (Kneel emote). Ask with an empty hand."
+    ],
+    "trigger": "Kneel at the end of the pier at dawn with no weapon equipped.",
+    "steps": [
+     "A pale hand rises with a sword of light, and the pier sinks into a still, mirrored lake pocket.",
+     "Cross the lake on a path of standing stones; three misty knights each hold a stone and must be beaten without stepping into the water.",
+     "Reach the island at the centre, where the hand waits with the sword."
+    ],
+    "final": "The Knight of the Ford stands between you and the sword. His shield blocks everything from the front: break his posture with parries and heavies, then strike while he kneels.",
+    "fail": "You wake on the pier, soaked. The rumor stays active, but the hand only rises again at the next dawn.",
+    "minutes": 20
+   },
+   {
+    "variant": 2,
+    "template": "T7_RIDDLE",
+    "title": "Whoever Pulls This Sword",
+    "region": "Old Babel",
+    "landmark": "Drowned plaza ramparts",
+    "min_level": 150,
+    "time_condition": "any",
+    "rumor": "In Old Babel, a sword stands in an anvil on the drowned plaza, and a thousand Strays have pulled until their arms shook. The Seer says it was never waiting for the strongest.",
+    "clues": [
+     "He comes back when he is needed. Not before.",
+     "Words are cut into the stone under the anvil, half under water: 'Whoso pulleth out this sword...' The rest is worn away, but someone has scratched a new line beneath it: 'not for himself.'",
+     "Pull the sword on the drowned plaza ramparts only when someone beside you needs saving: a party member within 20 studs below 25% health. If you are alone, it must be you, in the middle of a fight."
+    ],
+    "trigger": "Pull the sword (hold interact for 3 s) while a party member within 20 studs, or you alone mid-fight, is below 25% health.",
+    "steps": [
+     "The sword slides free and the plaza floods with gold light; Forgotten raiders pour over the ramparts toward whoever was wounded.",
+     "Hold the corner towers for three minutes; the sword glows brighter every time you take a hit meant for an ally.",
+     "When the raid breaks, the anvil's stone splits open."
+    ],
+    "final": "The stone stands up: a rampart golem with the anvil set in its chest. It is armoured everywhere but the anvil, which only opens when it raises both arms to slam.",
+    "fail": "The sword sinks back into the anvil. The rumor stays active; you can try again as soon as someone is in need.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T5_ESCORT",
+    "title": "The Black Barge",
+    "region": "The Drowned Coast",
+    "landmark": "The lighthouse on the headland",
+    "min_level": 200,
+    "time_condition": "night, fog",
+    "rumor": "A black barge drifts under the dead lighthouse on the Drowned Coast, three veiled queens aboard and a sleeping king between them. They are waiting for someone to see them across.",
+    "clues": [
+     "He sleeps on an island of apples, past the mist.",
+     "The barge only touches the rocks below the headland on foggy nights, when the dark lamp swings toward the sea.",
+     "On a foggy night, stand on the rocks under the lighthouse and raise a lit torch or lantern as the lamp turns toward you. Board when the queens bow."
+    ],
+    "trigger": "On a foggy night, hold a lit torch or lantern on the rocks below the lighthouse as its lamp swings toward you, then board the barge.",
+    "steps": [
+     "The barge pushes off into the Ash Sea mist with the king asleep under a gold cloak.",
+     "Forgotten swimmers and mist-wraiths try to board from both sides; keep the deck clear for three legs of the voyage.",
+     "Between legs, light the queens' three lanterns to clear the fog ahead, or the barge drifts back toward shore."
+    ],
+    "final": "At the edge of the apple island, a sea-serpent of fog coils around the barge. Strike its head each time it rears over the deck, before it can drag the barge under.",
+    "fail": "The barge melts into the fog and you wash up on the rocks. The rumor stays active; it returns on the next foggy night.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "The Questing Beast",
+    "region": "The Rootwild",
+    "landmark": "Overgrown skyline towers",
+    "min_level": 160,
+    "time_condition": "dusk",
+    "rumor": "Something in the Rootwild sounds like thirty hounds baying, and the hounds are inside it. A tired knight has been chasing it for longer than anyone remembers.",
+    "clues": [
+     "Follow the barking that has no dogs.",
+     "Among the root-gripped towers, hoofprints turn into pawprints halfway through a stride, and the moss is chewed bare at serpent height.",
+     "At dusk the beast drinks from the rain pool on the roof of the tallest overgrown tower. Wait there in silence (no sprinting, no abilities) until the baying stops."
+    ],
+    "trigger": "At dusk, wait silently on the roof of the tallest overgrown tower until the baying stops and the beast lowers its head to drink.",
+    "steps": [
+     "The beast bolts. Follow the baying, the trampled ferns and the snapped vines through the canopy.",
+     "The tired knight's echo joins you at the second sighting and points the way, but the trail fades if you leave him behind.",
+     "Cut off its escape routes three times to drive it toward the old churchyard."
+    ],
+    "final": "Cornered at the lych-gate, the Questing Beast fights: a serpent-necked, leopard-bodied blur whose belly-hounds bark before every lunge. Listen, and sidestep on the bark.",
+    "fail": "The beast crashes away into the canopy, baying. The rumor stays active; its tracks reappear the next in-game evening.",
+    "minutes": 25
+   }
+  ]
+ },
+ {
+  "name": "Anansi",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "story-gold and web violet in kente patterns, with a silver-blue rim",
+  "fantasy": "You are the trickster who owns every story: string the fight with silk, steal the move that just hit you, and become the great golden spider when the tale needs a twist.",
+  "passive": {
+   "name": "Every Story Is Mine",
+   "effect": "The last enemy constellation move that hits you is written into your web as a Story for 25 s; your V casts it back at Fable strength. You also cling to any wall or ceiling with no time limit, and enemies who touch your silk are revealed to you for 3 s."
+  },
+  "m1": "Four silk-wrapped palm strikes at 8 studs; the fourth tags a strand that tugs the target 3 studs toward you.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Web Line",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Fire a strand up to 60 studs. On terrain you zip to it and keep the momentum; on a player you yank them 10 studs toward you with a 0.4 s stagger (combo starter).",
+    "damage_tier": 1,
+    "cooldown_s": 6,
+    "range_studs": 60,
+    "cc": "0.4 s stagger, pull 10 studs",
+    "vfx": "A violet strand beaded with gold dew and a taut twang like a plucked string.",
+    "counter": "The strand travels, it isn't instant: sidestep or put a pillar between you. Any melee hit cuts it mid-flight."
+   },
+   {
+    "key": "X",
+    "name": "Gum Doll",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Leave a gum-wax doll of yourself and dash 15 studs in your move direction. The doll copies your last animation; the first enemy to hit it is glued for 1.0 s and takes damage when it pops.",
+    "damage_tier": 2,
+    "cooldown_s": 14,
+    "range_studs": 15,
+    "cc": "1.0 s root on whoever hits the doll",
+    "vfx": "A glossy amber doll with Anansi's grin; it squelches on contact and pops into gold threads.",
+    "counter": "The doll's feet never move and it has no name tag. Follow the dash trail instead."
+   },
+   {
+    "key": "C",
+    "name": "Sky God's Web",
+    "input": "tap",
+    "kind": "zone",
+    "effect": "Throw an 18-stud dome of web for 7 s: enemy projectiles that enter hang in the strands, enemies crossing it are slowed 35%, and you move 30% faster along it. M1 a caught projectile to flick it back at its owner.",
+    "damage_tier": 2,
+    "cooldown_s": 18,
+    "range_studs": 18,
+    "cc": "35% slow inside the dome",
+    "vfx": "A shimmering violet dome traced with gold kente patterns in dew; caught shots freeze mid-air, buzzing.",
+    "counter": "Any area attack of tier 3 or higher tears a hole in it. It can't move, so walk around it."
+   },
+   {
+    "key": "V",
+    "name": "Story Thief",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Cast your stored Story at Fable strength. With no Story stored, weave the Tale of the Python instead: a silk python lashes a 25-stud line and binds the first player hit for 1.2 s.",
+    "damage_tier": 3,
+    "cooldown_s": 20,
+    "range_studs": 25,
+    "cc": "1.2 s root (python); stolen moves keep their own cc, capped at Fable values",
+    "vfx": "An open storybook of light flips its pages in Anansi's hand; the stolen move replays in violet and gold.",
+    "counter": "Feed him a weak move first so that's the Story he holds. A gold page icon over his head shows when he has one."
+   },
+   {
+    "key": "F",
+    "name": "Kwaku Ananse",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Cocoon in gold silk for 1 s, then burst out as a 14-stud golden spider for 18 s with +60% bonus health and 18-stud leg-rake M1s. While transformed, Z pounces from any wall or ceiling and X fires a gum net; press F again to end with a web-slam.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 18,
+    "cc": "1.5 s root (gum net), knockback 10 studs (web-slam)",
+    "vfx": "Kente-gold legs and violet silk, a talking-drum beat on every step, glowing story glyphs running along the strands.",
+    "counter": "The cocoon is the tell: three heavies crack it, cancelling the transform with a stagger. The spider is huge, so area attacks always land, and the net is slow."
+   }
+  ],
+  "awakening": "Web Line gets 2 charges and can tie two surfaces into a tripwire that trips enemies for 0.5 s. Every Story Is Mine holds two Stories at once. Kwaku Ananse lasts 24 s and spawns six spiderlings that chase enemies and steal 10 stamina per bite.",
+  "combo": "Z yank > M1 x4 (tug) > X decoy-dash behind > C dome > V python bind > M1 x4",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "The Price of Stories",
+    "region": "The Rootwild",
+    "landmark": "The Canopy Highway",
+    "min_level": 170,
+    "time_condition": "rain",
+    "rumor": "High on the Rootwild's Canopy Highway, an empty wooden box sits in a golden web. The sky once sold every story in the world for a price nobody could pay. Someone paid.",
+    "clues": [
+     "Four prices: the stinging, the long, the spotted and the small.",
+     "A hornet nest the size of a car hangs at the highway's snapped gap, and the gold web beside it trembles every time it rains.",
+     "In the rain, hold a hollow gourd (sold on Kindle's market street) up to the hornet nest at the snapped gap. Don't swing at the hornets. Tell them it's dry inside."
+    ],
+    "trigger": "During rain, use a hollow gourd while facing the hornet nest at the Canopy Highway's snapped gap.",
+    "steps": [
+     "The hornets fly in to escape the rain: the first price. Seal the gourd.",
+     "Tell the python on the fallen deck he's shorter than a branch; lay the branch beside him and bind him while he stretches. Any damage scares him off.",
+     "Dig a pit on the leopard's path and cover it with leaves, then leave a gum doll for the fairy who never answers back.",
+     "Bring all four prices to the box before the rain stops."
+    ],
+    "final": "The box opens and every story pours out at once: trickster echoes that copy your last three moves. Win by tricking them into each other, not by trading hits.",
+    "fail": "The prices escape back into the canopy. The rumor stays active; the hornets come back to the gourd at the next rainfall.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T7_RIDDLE",
+    "title": "The Pot of Wisdom",
+    "region": "The Rootwild",
+    "landmark": "The World Tree",
+    "min_level": 150,
+    "time_condition": "any",
+    "rumor": "A wax-sealed clay pot sits among the World Tree's roots in the Rootwild. The spider once tried to hide all the wisdom in the world at the top of a tree. He never got it up there.",
+    "clues": [
+     "Even the cleverest spider listens to a child, eventually.",
+     "Carry the pot in front of you and the climb drains your stamina three times as fast, and a small voice giggles from the roots every time you fall.",
+     "Pick up the pot beside the Nine Nights well and sling it to your back slot before you climb. Then carry it to the highest branch you can reach."
+    ],
+    "trigger": "Pick up the wax-sealed pot at the World Tree's roots, move it to your back slot, and start climbing.",
+    "steps": [
+     "Climb the World Tree with the pot on your back while birds of gold silk try to peck it loose.",
+     "At three great branches a riddling echo asks a question in the trickster's voice; pick the cheekiest of three answers or slide down a branch.",
+     "At the highest branch you can reach, tip the pot out into the wind."
+    ],
+    "final": "The wisdom scatters as a storm of glowing words. Catch ten of them before they reach the ground while a jealous silk-spider echo races you for each one.",
+    "fail": "The pot slips and cracks on the roots. The rumor stays active; a fresh pot appears at the well the next in-game day.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T1_TRIAL",
+    "title": "Tiger Wants the Stories",
+    "region": "The Drowned Coast",
+    "landmark": "The broadcast tower on the hills",
+    "min_level": 200,
+    "time_condition": "night",
+    "rumor": "On the Drowned Coast hills, a tiger made of static prowls around the old tower, roaring that every story should be his. He is much stronger than the spider. The spider never minded.",
+    "clues": [
+     "Tiger is strong. Spider is clever. Stories always remember which one won.",
+     "At night the tower hums, and stripes of shadow sweep across the hillside grass whenever the hum grows louder.",
+     "At night, sit at the foot of the broadcast tower (Sit emote) and stay down as if you were too sick to fight, until Tiger comes to gloat. Leave the siren alone."
+    ],
+    "trigger": "At night, use the Sit emote at the foot of the broadcast tower and stay down until Tiger's echo comes to gloat.",
+    "steps": [
+     "Tiger drags you into a pocket hillside lit by the tower's red light and boasts about every story he'll take.",
+     "He's twice your strength and shrugs off frontal hits; lure him into his own pounce traps and the tower's sparking cables."
+    ],
+    "final": "Duel Tiger's echo. He only takes full damage from behind or while stuck in his own traps, and he always pounces at a taunt (any emote): use that pride against him.",
+    "fail": "Tiger laughs and the pocket fades. The rumor stays active; retry the next night.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T2_GAUNTLET",
+    "title": "When Stories Fall Through",
+    "region": "Starfall Rifts",
+    "landmark": "The Tear",
+    "min_level": 150,
+    "time_condition": "any",
+    "rumor": "Wherever the sky has torn, stories are leaking out like rain through a roof. The spider would never let a good story go to waste.",
+    "clues": [
+     "A web catches what falls.",
+     "Near a tear, silver-blue cracks spread across the air, and loose pages of light drift down and burn out before they land.",
+     "Grapple from one orbiting debris shard to another so your line passes straight over a Tear's void core. Then guard what you've strung."
+    ],
+    "trigger": "Grapple between two orbiting debris shards so the line crosses directly over a Tear's void core.",
+    "steps": [
+     "Your grapple line turns to gold silk and becomes a web anchor; three more anchor points light up around the debris ring.",
+     "Swing to each anchor to weave the web wider while Forgotten pour out of the Tear.",
+     "Hold the finished web through three waves as falling stories land in it; every Forgotten that touches it tears a strand you must swing back to mend."
+    ],
+    "final": "The last thing to fall through is a story-eater, a hollow beast that swallows the caught stories. Burst the web-sacs on its back to free them before it crawls back into the Tear.",
+    "fail": "The web snaps and the stories fall into the dark. The rumor stays active; any Tear on the server works for the retry.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "Scheherazade",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "midnight indigo and lamp-flame gold, with a silver-blue rim",
+  "fantasy": "You are the storyteller who never finishes: drift as lamp smoke, stop every tale at the best part, and pull a thousand and one surprises out of the night.",
+  "passive": {
+   "name": "Cliffhanger",
+   "effect": "Your body is lamp smoke and desert night: M1s from players without Will pass through you (each one costs you 4 stamina). If a stun interrupts one of your moves, it isn't lost: it fires automatically 0.4 s after you recover."
+  },
+  "m1": "Four ribbons of violet smoke lash out at 12 studs; the fourth curls into a gold page that pushes the target 6 studs.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Tale of the Roc",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "A roc of indigo smoke swoops along a 45-stud line. The first player hit is carried 12 studs up and dropped (combo starter); others in its path take light damage.",
+    "damage_tier": 2,
+    "cooldown_s": 9,
+    "range_studs": 45,
+    "cc": "launch 12 studs",
+    "vfx": "A huge smoke bird with gold-leaf feathers and a lamp-flame eye; its shriek echoes off the dunes.",
+    "counter": "The roc flies straight and low: jump it or sidestep the lane."
+   },
+   {
+    "key": "X",
+    "name": "Open Sesame",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Place a stone door on any surface within 40 studs; tap again to place its twin. For 10 s you and your allies can step through one and out of the other; the first enemy who follows gets the door slammed on them.",
+    "damage_tier": 1,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "0.6 s stun on the first enemy who follows",
+    "vfx": "Carved sandstone doors with a gold seal that grind open with a deep stone rumble and a whisper of the words.",
+    "counter": "Both doors are visible to everyone: wait at the exit instead of chasing through the entrance."
+   },
+   {
+    "key": "C",
+    "name": "The Forty Thieves",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "Forty shadow thieves sprint through a 30-stud lane in front of you. Each hit steals 3 stamina (up to 36 per target) and gives it to you, and anyone hit is slowed 20% for 2 s.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 30,
+    "cc": "20% slow for 2 s",
+    "vfx": "A rush of hooded shadow figures with gold-glinting eyes and smoke blades; a jangle of stolen coins.",
+    "counter": "They run a straight lane: step out sideways. Blocking stops the stamina theft but not the slow."
+   },
+   {
+    "key": "V",
+    "name": "The Djinn's Lamp",
+    "input": "hold",
+    "kind": "aoe",
+    "effect": "Rub the lamp (0.6 s) and a djinn's fist of violet smoke slams a 16-stud circle up to 35 studs away, marked on the ground. Hold up to 1.5 s to grow the fist from tier 3 to tier 4.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 35,
+    "cc": "knock-up and 0.8 s stun",
+    "vfx": "A giant violet forearm with gold cuffs bursts out of smoke; the ground circle brightens as the hold charges.",
+    "counter": "The circle shows exactly where it lands and grows while she holds: leave it. Interrupting her only delays it (Cliffhanger), so dodge rather than trade."
+   },
+   {
+    "key": "F",
+    "name": "The Thousand and First Night",
+    "input": "tap",
+    "kind": "zone",
+    "effect": "Night falls in a 60-stud dome for 12 s. Every 1.5 s a tale from seven bursts on the enemy nearest your cursor: whirlpool pull, brass wall, djinn's fist, roc drop, sleeping spell, fisherman's jar or magic-horse trample. When the night ends, the dome folds shut like a book on everyone still inside.",
+    "damage_tier": 5,
+    "cooldown_s": 90,
+    "range_studs": 60,
+    "cc": "varies by tale, none longer than a 1.0 s stun; the book-snap knocks back 15 studs",
+    "vfx": "The sky inks over from the edges inward for 1 s, then fills with gold stars and hanging lamps; each tale is sketched in gold ink before it strikes, and the finale is two giant pages slamming together.",
+    "counter": "Each tale shows its gold outline and her hand gesture 0.5 s before it strikes. The dome doesn't move: walk out, and the book-snap only hits players inside."
+   }
+  ],
+  "awakening": "Cliffhanger stores up to two interrupted moves. Open Sesame doors last 20 s and grant 1 s of invulnerability on the way through. The Thousand and First Night lasts 16 s and its book-snap pulls everyone inside to the centre first.",
+  "combo": "Z roc launch > M1 x3 in the air > C thieves > V djinn fist > X door out",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "One More Night",
+    "region": "The Glasslands",
+    "landmark": "The half-buried palace",
+    "min_level": 200,
+    "time_condition": "night",
+    "rumor": "Under a blue dome half-drowned in Glasslands sand, a king sleeps on his throne and only wakes to hear a story. The last teller kept him listening until morning, night after night.",
+    "clues": [
+     "Stop at the best part. Always.",
+     "Sand pours down the throne-room steps at sunset, and a single cushion sits before the throne, warm even at noon.",
+     "At nightfall, sit on the cushion before the throne under the blue dome and stay seated until he speaks. For three nights, never finish a story."
+    ],
+    "trigger": "Sit on the cushion before the throne at nightfall and stay seated until the king wakes.",
+    "steps": [
+     "Each night the king demands a tale: pick one of three doors (the island that was a whale, the cave of the thieves, the city of brass), each a short pocket level.",
+     "Leave each level at its cliffhanger moment (a gold glow on the exit) instead of finishing it.",
+     "Do it for three in-game nights in a row without leaving the server."
+    ],
+    "final": "The king's executioner steps down from the dais. Every time he would defeat you, the story pauses for 2 s; land one hit during the pause or the tale really ends.",
+    "fail": "The king falls asleep again. The rumor stays active; start over from the first night.",
+    "minutes": 35
+   },
+   {
+    "variant": 2,
+    "template": "T6_RUN",
+    "title": "The City of Brass",
+    "region": "The Glasslands",
+    "landmark": "The fused tower",
+    "min_level": 220,
+    "time_condition": "dawn",
+    "rumor": "In the Glasslands, a tower drowned in glass flashes like brass at sunrise. A caravan once climbed a city like that, reading the warnings on its walls, and only the quick came home.",
+    "clues": [
+     "A brass rider on a pillar points the way. Follow his lance.",
+     "At first light the glass on the tower's west face turns gold, and a horseman of brass is fused into the slope near its foot, lance raised.",
+     "At sunrise, touch the brass horseman at the foot of the fused tower and climb where his lance points before the sun clears the dunes. Don't stop to loot the shining rooms."
+    ],
+    "trigger": "At sunrise, touch the brass horseman at the foot of the fused tower.",
+    "steps": [
+     "The horseman turns on his pillar and the run begins: a 4-minute route up slumped glass, ledges and frozen glass waterfalls.",
+     "Shining rooms open along the way, full of treasure; entering one costs 20 s and wakes brass guardians.",
+     "Reach the crown before the glass grows too hot to hold; the walls glow red with 30 s left."
+    ],
+    "final": "At the top, a brass queen sits on a throne, her eyes following you. Read her inscription (stand still for 5 s) instead of touching her treasure, then outrun the collapsing crown down the far side.",
+    "fail": "The glass flares white and you slide to the foot of the tower. The rumor stays active; retry at the next sunrise.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T3_HUNT",
+    "title": "The Chalk on the Door",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb",
+    "min_level": 180,
+    "time_condition": "night",
+    "rumor": "Someone on the Drowned Coast is marking doors with chalk. The forty who once did that were hunting for one house. They found it, and a clever girl was waiting.",
+    "clues": [
+     "Every door looks the same when every door is marked.",
+     "In the flooded suburb, white chalk crosses appear on half-sunk front doors overnight, and one row of houses has had every door marked.",
+     "At night, check the marked row: thirty-nine crosses were drawn top to bottom, one bottom to top. Knock on that door three times."
+    ],
+    "trigger": "At night, knock three times on the one door in the flooded suburb whose chalk cross was drawn bottom to top.",
+    "steps": [
+     "The door creaks open on a room of tall clay jars. Fresh chalk leads away over the rooftops: the thieves' captain is out marking more.",
+     "Track him by new chalk, wet bootprints on the roofs and the jangle of coins; lose him for 60 s and the trail goes cold.",
+     "Seal his hidden jars along the flooded street before the thieves inside climb out."
+    ],
+    "final": "The captain fights in a drowned courtyard with a curved blade of shadow, splitting into decoys. The real one is the only figure with a reflection in the water.",
+    "fail": "The captain slips away over the roofs. The rumor stays active; new chalk appears the next night.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T7_RIDDLE",
+    "title": "Open Sesame",
+    "region": "The Glasslands",
+    "landmark": "The black-glass temple pylon",
+    "min_level": 250,
+    "time_condition": "sunset",
+    "rumor": "A black-glass pylon in the Glasslands has a door no tool can open. A woodcutter once heard the password from a hiding place in a tree. His greedy brother forgot it inside.",
+    "clues": [
+     "It opens for a seed. Not barley. Not wheat.",
+     "At sunset a hairline seam of gold runs down the pylon's black face, and the sand in front of it is scuffed by forty pairs of feet.",
+     "At sunset, stand before the black-glass pylon and say it: 'Open Sesame'. Once inside, take only what you can carry in one hand."
+    ],
+    "trigger": "At sunset, say 'Open Sesame' in chat (or spell it with the letter wheel) within 10 studs of the black-glass pylon.",
+    "steps": [
+     "The pylon grinds open on a lamp-lit cave of treasure; the thieves are out and return in 6 minutes.",
+     "Search three treasure rooms: each hides one star-marked chest among bait chests that slam the room shut when opened.",
+     "Leave with the star chest before the thieves return; carry more than one item and the door forgets the word."
+    ],
+    "final": "The thieves' captain blocks the exit with his band behind him. Hold the doorway against waves of shadow thieves until he steps in himself, then duel him before the door seals.",
+    "fail": "The door seals and drops you outside. The rumor stays active; the word works again at the next sunset.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "Medusa",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "verdigris serpent green and marble white, with a silver-blue rim",
+  "fantasy": "You are the gaze nobody can meet: every look costs your enemy, every strand of hair bites, and when you uncoil into the full Gorgon the whole arena learns to stare at the floor.",
+  "passive": {
+   "name": "Stone Gaze",
+   "effect": "Enemies within 25 studs whose camera faces you build Stone (1 stack per 0.5 s, max 6). Each stack slows them 5%; at 6 they petrify for 1.0 s and the meter resets. Looking away sheds 2 stacks per second, and a Mirror Shield reflects the build-up back onto you."
+  },
+  "m1": "Four serpent-hair lashes at 10 studs; each hit adds 1 Stone stack.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Serpent Strike",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Your hair-snakes dart 22 studs in a narrow cone, biting up to three times. The first bite pulls the target 6 studs toward you (combo starter) and venom ticks for 3 s.",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 22,
+    "cc": "pull 6 studs, 0.3 s stagger",
+    "vfx": "Green serpents with marble-white fangs, leaving inky green venom sparks and a sharp hiss.",
+    "counter": "It's a narrow cone: strafe. Blocking stops the pull but not the venom."
+   },
+   {
+    "key": "X",
+    "name": "Coil Slither",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Drop low into a serpent slither and surge 28 studs, passing under projectiles. You end facing the nearest enemy, and your next M1 adds 2 Stone stacks.",
+    "damage_tier": 1,
+    "cooldown_s": 9,
+    "range_studs": 28,
+    "cc": "none",
+    "vfx": "A green scaled trail hisses across the floor and crackles to marble behind her.",
+    "counter": "She always ends facing you: look away as the slither stops to deny the bonus stacks."
+   },
+   {
+    "key": "C",
+    "name": "Stone Skin",
+    "input": "tap",
+    "kind": "counter",
+    "effect": "Harden to marble for up to 1.5 s: immune to damage but rooted. Each hit you take adds a crack; press C to burst free early, damaging everyone in 14 studs and adding 1 Stone stack per hit absorbed.",
+    "damage_tier": 3,
+    "cooldown_s": 16,
+    "range_studs": 14,
+    "cc": "knockback 10 studs on the burst",
+    "vfx": "Her skin greys and splits with silver-blue cracks that glow brighter per hit; the burst sprays marble dust.",
+    "counter": "Don't feed the statue hits. Back out of 14 studs and punish her when it crumbles."
+   },
+   {
+    "key": "V",
+    "name": "Petrifying Glare",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Her eyes flare for 0.5 s with a hiss, then a 50-stud beam fires. Anyone hit while facing her petrifies; anyone hit while looking away is only slowed.",
+    "damage_tier": 3,
+    "cooldown_s": 20,
+    "range_studs": 50,
+    "cc": "1.2 s petrify if facing her; otherwise 30% slow for 2 s",
+    "vfx": "Two emerald eye-flashes, then a pale green beam that turns every surface it passes to marble.",
+    "counter": "Turn your camera away on the hiss. A Mirror Shield reflects the glare back at her."
+   },
+   {
+    "key": "F",
+    "name": "Gorgon Unbound",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Coil for 1.2 s as the floor around you cracks to marble, then rise as a 16-stud Gorgon with a serpent tail for 20 s: +70% bonus health, 20-stud tail-sweep M1s, and Stone Gaze range doubled to 50 studs. Press F again to end with The Last Look, which hits and petrifies every enemy facing you within 50 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 50,
+    "cc": "1.2 s petrify (Last Look, facing only); tail sweep knockback 12 studs",
+    "vfx": "Scales flash emerald, her hair becomes a crown of serpents, her eyes burn white-green, and marble frost spreads wherever her tail drags.",
+    "counter": "Look at your feet when her eyes go white (0.6 s before the Last Look). The Gorgon turns slowly: circle behind the tail."
+   }
+  ],
+  "awakening": "Stone Gaze builds 50% faster. Serpent Strike bites five times and its venom jumps to one nearby player. Gorgon Unbound turns defeated monsters into gazing statues that slow anyone facing them for 10 s.",
+  "combo": "Z pull > M1 x4 (Stone stacks) > X slither behind > V glare > C crack-burst",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T1_TRIAL",
+    "title": "Through the Shield",
+    "region": "Old Babel",
+    "landmark": "The sunken museum",
+    "min_level": 150,
+    "time_condition": "any",
+    "rumor": "In Old Babel's sunken museum, the statues have all turned to face the door. Something is still in there, looking out.",
+    "clues": [
+     "Never meet her eyes. Meet her reflection.",
+     "The museum's flooded east hall has a tarnished bronze shield on a plinth, and every statue in the gallery is staring at it.",
+     "Take the bronze shield from the flooded east hall and polish it (hold interact for 10 s) while standing on the empty plinth at the end of the statue gallery."
+    ],
+    "trigger": "Polish the bronze shield for 10 s while standing on the empty plinth at the end of the statue gallery.",
+    "steps": [
+     "Your reflection in the shield blinks on its own. The gallery floods and seals into a pocket.",
+     "Direct sight fades to darkness; you can only see clearly through the shield, puddles and polished floor.",
+     "Follow the trail of fresh statues down the stairs to the lair beneath the museum."
+    ],
+    "final": "Duel Medusa's echo through the shield's reflection: looking straight at her for more than 1 s petrifies you. Hit her when she coils to strike, and break her Stone Skin by refusing to swing at it.",
+    "fail": "You wake on the plinth, stiff as stone for a moment. The rumor stays active; the shield can be polished again after 10 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 2,
+    "template": "T5_ESCORT",
+    "title": "The Grey Sisters' Eye",
+    "region": "Old Babel",
+    "landmark": "Fallen crane jibs and cable lines",
+    "min_level": 160,
+    "time_condition": "night",
+    "rumor": "Three blind sisters are tossing one shared eye across Old Babel's rooftops at night. Whoever takes it, they say, will be shown where the Gorgon sleeps.",
+    "clues": [
+     "Three sisters, one eye, and it's always in the air.",
+     "After dark a pale green light arcs between the crane jibs over the rooftops, and cackling echoes from three directions at once.",
+     "At night, stand on the highest crane jib and grab the eye as it flies past (grapple to it or jump into its arc). Then run, and don't let go."
+    ],
+    "trigger": "At night, catch the glowing eye in mid-air between the crane jibs.",
+    "steps": [
+     "The sisters shriek and give chase along the cable lines; they can't see, but they hear every footstep and every sprint.",
+     "Carry the eye across the rooftops to the twisted Spire. While you hold it you can't attack, only move.",
+     "If a sister touches you, she snatches the eye and throws it; catch it again before it falls into the water."
+    ],
+    "final": "At the Spire the sisters corner you together. Toss the eye between three marked ledges so they fight each other for it, and only strike the sister who's holding it.",
+    "fail": "The eye drops into the flooded streets and the sisters vanish. The rumor stays active; they return the next night.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T2_GAUNTLET",
+    "title": "The Stone Passengers",
+    "region": "The Underway",
+    "landmark": "Stopped metro trains",
+    "min_level": 170,
+    "time_condition": "any",
+    "rumor": "Under the city, a stopped train is full of passengers turned to stone. They only move when nobody is watching them.",
+    "clues": [
+     "Keep your eyes on them, and your back to no one.",
+     "In one stopped train every passenger is a grey statue, and their heads have turned a little since the last person passed.",
+     "Board the stone-filled train, sit in its one empty seat and close your eyes (Sleep emote) for 10 s."
+    ],
+    "trigger": "Sit in the empty seat of the stone-filled train and hold the Sleep emote for 10 s.",
+    "steps": [
+     "The doors slam and Forgotten flood the platform from both tunnels, while the statues inch closer whenever they're off your screen.",
+     "Survive three waves; a statue that reaches you petrifies you for 1 s, so keep turning to pin them in place.",
+     "Between waves, smash the green venom vents that are turning the platform to marble."
+    ],
+    "final": "The last wave brings the gorgon-shade who made them. Every second you face her builds Stone; every second you don't, the statues creep. Fight her from the corner of your eye.",
+    "fail": "The train lurches and you're alone on the platform. The rumor stays active; the train can be boarded again after 10 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T7_RIDDLE",
+    "title": "Only in the Mirror",
+    "region": "The Glasslands",
+    "landmark": "Mirror flats and spire forests",
+    "min_level": 220,
+    "time_condition": "noon",
+    "rumor": "Out on the Glasslands' mirror flats stands a statue of black glass that no one can walk up to. Everyone who tries ends up facing the other way.",
+    "clues": [
+     "A hero once fought her looking only at a reflection.",
+     "At noon the flats reflect the sky so perfectly that one black statue appears twice, once standing and once in the glass, and only the reflection has its eyes open.",
+     "At noon, turn your back on the black-glass statue and walk backwards to it, watching it only in the ground's reflection. Touch it without ever facing it."
+    ],
+    "trigger": "At noon, reach the black-glass statue walking backwards, never letting it into your direct view, and touch it.",
+    "steps": [
+     "The reflection opens its eyes and steps up out of the ground; the flats crack into a maze of glass spires.",
+     "Navigate the spire forest through reflections only: facing a statue directly costs you a Stone stack.",
+     "Collect three serpent scales from paths that exist only in the glass."
+    ],
+    "final": "The glass Gorgon fights from inside the mirror flats: she can only be hit through her reflection, and her glare sweeps the ground. Bait the beam into a spire so it bounces back into her.",
+    "fail": "You turn to stone for 3 s and crumble back to the edge of the flats. The rumor stays active; try again at the next noon.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "Jack and the Beanstalk",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "beanstalk green and golden-egg gold, with a silver-blue rim",
+  "fantasy": "You are the small one who climbs: grow towers out of the ground, rob giants blind, and drop the whole beanstalk on whoever is still standing below.",
+  "passive": {
+   "name": "Fee-Fi-Fo-Fum",
+   "effect": "+20% damage against anything bigger than you (large monsters, mounts, Form transformations and bosses). You sense large enemies through walls within 80 studs, climbing costs 50% less stamina, and you take 20% less fall damage."
+  },
+  "m1": "Three woodcutter's-hatchet chops at 8 studs, then an upward swing that pops the target 5 studs (+10% damage on airborne targets).",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Magic Bean",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Flick a bean up to 30 studs: green shoots sprout for 0.6 s, then a 50-stud beanstalk erupts. Enemies on the shoots are launched (combo starter), you ride it to the top if you're standing on it, and it stays climbable for 12 s.",
+    "damage_tier": 2,
+    "cooldown_s": 10,
+    "range_studs": 30,
+    "cc": "launch 15 studs",
+    "vfx": "Bright green shoots curl up through the cracks, then a twisting stalk bursts out in a spray of leaves with a rubbery thwump.",
+    "counter": "The green shoots show 0.6 s before the eruption: step off them."
+   },
+   {
+    "key": "X",
+    "name": "Golden Goose",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "A golden goose waddles beside you for 8 s, laying an egg every 2 s. M1 an egg to kick it as a bouncing bomb (30 studs, 12-stud blast); eggs nobody kicks hatch into a 5% heal for you or an ally.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 30,
+    "cc": "knockback 6 studs per egg",
+    "vfx": "A plump gold goose with a smug honk; eggs crack in bursts of gold sparkle.",
+    "counter": "The goose is fragile: one hit sends it flapping away and stops the eggs."
+   },
+   {
+    "key": "C",
+    "name": "The Singing Harp",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "A golden harp sings for 3 s around you (18 studs). Enemies inside are slowed 30%, and anyone still inside when the second chord rings falls asleep; allies inside move 10% faster.",
+    "damage_tier": 1,
+    "cooldown_s": 18,
+    "range_studs": 18,
+    "cc": "30% slow, then 1.0 s sleep (any damage wakes)",
+    "vfx": "A small golden harp with a singing face; gold music staves ripple outward with each chord.",
+    "counter": "Leave the ring before the second chord. Any hit, even from an ally, wakes a sleeper."
+   },
+   {
+    "key": "V",
+    "name": "Giant's Stomp",
+    "input": "aim",
+    "kind": "aoe",
+    "effect": "Mark a 16-stud circle up to 50 studs away: a cloud gathers and a giant's shadow grows for 1 s, then a boot slams down, knocking everyone flat and leaving a crater that slows for 4 s.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 50,
+    "cc": "0.6 s knockdown, 20% slow for 4 s",
+    "vfx": "A rumbling grey cloud, a swelling shadow, then a colossal hobnailed boot and a ring of dust.",
+    "counter": "The shadow marks the exact circle for 1 s. Just leave it."
+   },
+   {
+    "key": "F",
+    "name": "Timber!",
+    "input": "hold",
+    "kind": "aoe",
+    "effect": "Plant the last bean (0.8 s) and a 120-stud beanstalk erupts, launching anyone at its base. Press F again within 6 s to chop it: it topples the way you face, crushing a 100-stud by 14-stud lane, and the fallen stalk stays as a climbable bridge for 15 s.",
+    "damage_tier": 5,
+    "cooldown_s": 80,
+    "range_studs": 100,
+    "cc": "launch 15 studs at the base; 0.6 s knockdown in the fall lane",
+    "vfx": "A green beam shoots into the sky, then a colossal stalk with raft-sized leaves; the chop rings like a bell, and the stalk groans and leans with its shadow drawn across the ground before it falls.",
+    "counter": "The stalk leans for a full second and its shadow shows the lane: step sideways. Hitting Jack during the 1 s chop swing stops the fall."
+   }
+  ],
+  "awakening": "Magic Bean gets 2 charges and its stalks last 20 s. Golden Goose lays every 1.2 s and its eggs burst twice. Timber!'s fallen stalk sprouts thorns that root anyone still standing on it for 1.0 s.",
+  "combo": "Z launch > M1 x4 in the air > V stomp as they land > X egg kick",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "A Handful of Beans",
+    "region": "The Rootwild",
+    "landmark": "The old main road",
+    "min_level": 160,
+    "time_condition": "night",
+    "rumor": "A peddler on the Rootwild's old main road is trading beans for things worth far more than beans. Most people laugh at him. One boy didn't.",
+    "clues": [
+     "Trade something you love for something that looks like nothing.",
+     "On dark nights a hunched figure sits on a milestone by the old main road with an empty halter rope looped over his arm.",
+     "At night, trade your best mount or pet to the peddler on the old main road for a handful of beans, then plant them where the roots break through the road. Your mount comes back when it's over."
+    ],
+    "trigger": "At night, trade your best mount or pet to the peddler, then plant the beans where the roots break through the old main road.",
+    "steps": [
+     "Water the beans (canteen, or stand in the rain) and guard the sprouting stalk from Forgotten until dawn.",
+     "At dawn, climb the beanstalk above the canopy into a pocket cloud country.",
+     "Sneak into the giant's castle and take the hen that lays golden eggs while he sleeps; every sprint stirs him a little more."
+    ],
+    "final": "The giant wakes and chases you down the stalk. Reach the ground, grab the axe and chop the beanstalk (10 hits) before he arrives, then fight him where he lands.",
+    "fail": "The beanstalk withers and the peddler gives back your mount. The rumor stays active; he's back on the road the next night.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T6_RUN",
+    "title": "Down the Beanstalk",
+    "region": "The Skyfall Isles",
+    "landmark": "The Cloud Castle gate",
+    "min_level": 900,
+    "time_condition": "any",
+    "rumor": "Up in the Skyfall Isles, the Cloud Castle gate stands open and a golden harp is singing inside. Take it, and it will shout for its master.",
+    "clues": [
+     "Fee-fi-fo-fum: he smells you before he sees you.",
+     "Giant bootprints are pressed into the clouds outside the Cloud Castle gate, and the harp's song drifts out every time the gate creaks.",
+     "Crouch through the Cloud Castle gate, take the harp from the giant's table, and run for the mooring chains. Don't stop."
+    ],
+    "trigger": "Take the golden harp from the giant's table inside the Cloud Castle gate.",
+    "steps": [
+     "The harp cries 'Master! Master!' and the giant wakes: a 5-minute descent begins.",
+     "Race down mooring chains, snapped highway spans and updraft columns while the giant's hand sweeps a section of the route every 30 s.",
+     "Land hard without a landing roll and the harp slips from your hands for 3 s."
+    ],
+    "final": "The last stretch is a living beanstalk down toward the rim. Reach the bottom with the harp, then chop the stalk before the giant follows you down.",
+    "fail": "The giant snatches back his harp and the gate slams. The rumor stays active; the gate opens again after 20 minutes.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T3_HUNT",
+    "title": "Fee-Fi-Fo-Fum",
+    "region": "The Rootwild",
+    "landmark": "The Canopy Highway",
+    "min_level": 180,
+    "time_condition": "any",
+    "rumor": "A giant is walking the Rootwild with a sack over his shoulder, sniffing the air. He's looking for the thief who robbed him. You might do instead.",
+    "clues": [
+     "He smells you long before he sees you.",
+     "Trees along the Canopy Highway are snapped off at 60 studs, and gold coins from a torn sack glint in the ferns below.",
+     "Follow the coin trail along the Canopy Highway to the snapped gap. Climb above him, stay downwind, and wait until he stops to sniff."
+    ],
+    "trigger": "Find the giant near the Canopy Highway and land a hit on him from above while he stops to sniff, without being seen first.",
+    "steps": [
+     "The giant roars and stomps off through the canopy; follow snapped trees, spilled gold and ground-shaking footsteps.",
+     "Stay downwind: if he catches your scent he turns and charges, and the trail resets.",
+     "Slash his sack three times to spill the treasure and slow him down."
+    ],
+    "final": "Bring him down at the World Tree's roots: climb his back during each stomp recovery and strike the weak spot under his collar.",
+    "fail": "He strides off into the canopy. The rumor stays active; his footprints reappear after 15 minutes.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T1_TRIAL",
+    "title": "The Giant's Kitchen",
+    "region": "Old Babel",
+    "landmark": "The Tired Giants",
+    "min_level": 150,
+    "time_condition": "night",
+    "rumor": "In Old Babel, where the Tired Giants lean crown to crown, someone very big is cooking. The smell of baking bread drifts off the rooftops, and so does a voice humming an old rhyme.",
+    "clues": [
+     "When the giant came home, the boy hid in the oven.",
+     "Where the two tallest leaning towers touch, a chimney smokes at the crown, and a giant iron oven door is set into the wall of the top floor.",
+     "Climb to where the Tired Giants touch, step into the giant oven on the top floor and pull the door shut behind you. Wait for him to say it."
+    ],
+    "trigger": "Climb into the giant iron oven where the Tired Giants touch and close the door.",
+    "steps": [
+     "The giant thunders in, sniffing: 'Fee-fi-fo-fum.' Stay hidden until he falls asleep at the table.",
+     "Sneak out and climb the table to steal his bag of gold; if he stirs, freeze until the snoring starts again."
+    ],
+    "final": "The giant wakes for good. Duel him in his own kitchen: you're tiny, so climb table legs and shelves, strike his hands when they slam down, and drop his own pots on his head.",
+    "fail": "He tosses you out of the window into the bay. The rumor stays active; retry after 10 minutes.",
+    "minutes": 15
+   }
+  ]
+ },
+ {
+  "name": "Hansel and Gretel",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "gingerbread amber and moon-pebble white, with a silver-blue rim",
+  "fantasy": "You never fight alone: you and your sibling tag-team every fight, leave a glowing trail home, and finish together at the oven door.",
+  "passive": {
+   "name": "Never Alone",
+   "effect": "Your sibling fights beside you with 40% of your max health and attacks whatever you attack. Whenever either of you loses 10% max health in one hit, the other gains +20% damage for 4 s. If your sibling falls, they come back after 12 s."
+  },
+  "m1": "Three oven-paddle swings while your sibling flicks sling-stones, then a two-sibling swing that knocks back 6 studs.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Pebble Trail",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Drop a glowing white pebble. Within 10 s, press Z again to dash back along your path to it (up to 40 studs), bowling through anyone in the way. Enemies who walk over your trail are revealed for 3 s.",
+    "damage_tier": 1,
+    "cooldown_s": 8,
+    "range_studs": 40,
+    "cc": "knockback 5 studs",
+    "vfx": "Moon-white pebbles glow along your footsteps like a string of pearls; the dash is a streak of moonlight.",
+    "counter": "Stand on the pebble: they dash straight to it, so meet them there with a heavy."
+   },
+   {
+    "key": "X",
+    "name": "Sling and Swap",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Your sibling slings a stone at a target up to 35 studs away (combo starter). Press X again within 3 s to swap places with your sibling.",
+    "damage_tier": 2,
+    "cooldown_s": 9,
+    "range_studs": 35,
+    "cc": "0.4 s stagger",
+    "vfx": "An amber sling-stone with a sparkling tail; the swap goes off in a poof of sugar dust.",
+    "counter": "Watch the sibling, not the player: the stone comes from them, and the swap puts the player where the sibling stood."
+   },
+   {
+    "key": "C",
+    "name": "Gingerbread House",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "A gingerbread cottage pops up at a marked spot up to 30 studs away (0.6 s). For 3 s enemies within 14 studs are drawn toward its sweet smell, and anyone pulled inside gets the door slammed on them.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 30,
+    "cc": "pull 3 studs/s for 3 s, then 1.5 s root inside",
+    "vfx": "A candy-striped cottage with an icing roof and lollipop shutters, breathing a sugary pink haze; the door slams with a cheerful bang.",
+    "counter": "Sprint against the pull (it's gentle), or break a candy wall to get out early."
+   },
+   {
+    "key": "V",
+    "name": "The Chicken Bone",
+    "input": "hold",
+    "kind": "counter",
+    "effect": "Hold out a little bone for up to 1 s. The next attack aimed at you hits the bone instead, you and your sibling blink behind the attacker, and your next hit within 2 s is a guaranteed crit.",
+    "damage_tier": 3,
+    "cooldown_s": 15,
+    "range_studs": 10,
+    "cc": "none (sets up a guaranteed crit)",
+    "vfx": "A tiny white bone glinting silver-blue; the fooled hit snaps it with a comic crunch and a puff of crumbs.",
+    "counter": "Don't swing into the bone: wait out the 1 s, or grab instead."
+   },
+   {
+    "key": "F",
+    "name": "Into the Oven",
+    "input": "tap",
+    "kind": "grab",
+    "effect": "Both siblings rush a target within 20 studs (your sibling must be within 25 studs) while an iron oven door glows open behind them for 0.8 s. On contact you shove them in together; they're locked inside, then burst out in a cloud of sparks and soot.",
+    "damage_tier": 5,
+    "cooldown_s": 70,
+    "range_studs": 20,
+    "cc": "1.2 s stun inside the oven, then knockback 20 studs",
+    "vfx": "A black iron oven with glowing amber grates appears behind the target; the door bangs shut, rattles, and blows open in a puff of soot and gold sparks.",
+    "counter": "Separate the siblings: F fails if the sibling is down or more than 25 studs away. Sidestep or parry when the oven door glows."
+   }
+  ],
+  "awakening": "Your sibling gets 60% of your health and casts its own Gingerbread House. Pebble Trail keeps two return points. Into the Oven can take two targets standing within 8 studs of each other.",
+  "combo": "X sling stagger > M1 x4 > C house root > Z dash through > F oven",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "Pebbles in the Moonlight",
+    "region": "The Rootwild",
+    "landmark": "The old churchyard",
+    "min_level": 160,
+    "time_condition": "night",
+    "rumor": "Two children were led into the Rootwild and left there. The first time, they found their way home by moonlight. The Seer says their pebbles are still out there, waiting to be picked up.",
+    "clues": [
+     "White stones shine like silver coins under the moon.",
+     "In the old churchyard, white pebbles lie scattered between the nine graves, and they glow faintly only while the broken moon is up.",
+     "At night, gather twelve white pebbles in the old churchyard and drop them one by one as you walk from the lych-gate into the deep woods. Build a campfire at the end of the trail and sleep."
+    ],
+    "trigger": "At night, drop twelve churchyard pebbles in a trail from the lych-gate into the woods, then sleep at a campfire at its end.",
+    "steps": [
+     "You wake alone. Your minimap is gone and the woods have moved; only the pebbles shine.",
+     "Follow the moonlit trail home while Forgotten birds swoop to steal the pebbles; each one lost darkens a stretch of path.",
+     "A sibling's echo appears halfway and follows you; keep them within 20 studs or they wander off the trail."
+    ],
+    "final": "At the lych-gate, the witch's echo blocks the way home. She can only be hurt while she's turned toward one of you, so one sibling holds her attention while the other strikes.",
+    "fail": "The moon sets and the pebbles go dark. The rumor stays active; the churchyard stones glow again the next night.",
+    "minutes": 25
+   },
+   {
+    "variant": 2,
+    "template": "T1_TRIAL",
+    "title": "Nibble, Nibble, Little Mouse",
+    "region": "The Rootwild",
+    "landmark": "Overgrown skyline towers",
+    "min_level": 180,
+    "time_condition": "any",
+    "rumor": "On the crown of a root-gripped tower in the Rootwild there's a little house made of bread and sugar. A voice inside asks who is nibbling at it.",
+    "clues": [
+     "Who is nibbling at my house?",
+     "Sugar crumbs fall like snow around one overgrown tower, and the birds roosting in its roots are fat and sleepy.",
+     "Climb to the gingerbread house on the tower's crown and take a bite of the windowsill (interact). When the voice asks, answer with the Shrug emote: it's only the wind."
+    ],
+    "trigger": "Bite the gingerbread house's windowsill on the tower crown, then answer the voice with the Shrug emote.",
+    "steps": [
+     "The door opens and a sweet old woman's echo invites you in. The house seals into a pocket, and your sibling's echo is locked in a cage.",
+     "Free your sibling with a two-person puzzle: you work the latches while they call out which one, pebble by pebble."
+    ],
+    "final": "The witch shows her true face. Duel her in her kitchen with your sibling at your side; when her oven door glows, lure her in front of it and shove together.",
+    "fail": "You wake at the foot of the tower with sugar in your hair. The rumor stays active; the house reappears after 10 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T5_ESCORT",
+    "title": "The White Duck",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb",
+    "min_level": 190,
+    "time_condition": "dusk",
+    "rumor": "On the Drowned Coast, a white duck waits where the flooded streets meet open water. In the story, two children couldn't cross a great water on their own. A duck carried them, one at a time.",
+    "clues": [
+     "One at a time, or the duck will sink.",
+     "At dusk a white duck paddles in circles at the end of a drowned street in the suburb, where the rooftops stop and open water begins.",
+     "At dusk, call the white duck (Wave emote at the water's edge) and ask it across. It will only carry one rider at a time."
+    ],
+    "trigger": "At dusk, use the Wave emote at the edge of the open water in the flooded suburb when the white duck circles close.",
+    "steps": [
+     "The duck carries your sibling's echo first; protect them from Forgotten swimmers and rooftop throwers until they reach the far side.",
+     "Then ride across yourself, fighting off divers that try to tip the duck.",
+     "Three crossings in all; each leg the water widens and the attackers grow bolder."
+    ],
+    "final": "On the far shore, a reed-witch of the shallows tries to snatch the duck. Defeat her while keeping both the duck and your sibling alive.",
+    "fail": "The duck flaps away into the dark. The rumor stays active; it returns at the next dusk.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T6_RUN",
+    "title": "Breadcrumbs",
+    "region": "The Underway",
+    "landmark": "Bored tunnels and cut-and-cover junctions",
+    "min_level": 150,
+    "time_condition": "any",
+    "rumor": "Deep in the tunnels, a trail of breadcrumbs glows on the tracks. The second time the children were left in the woods, birds ate their crumbs. Down here, something else is eating them.",
+    "clues": [
+     "Crumbs don't last. Run.",
+     "In the bored tunnels, at a junction where one emergency lamp still burns, someone has left a single slice of bread on the rail.",
+     "Pick up the slice of bread under the burning emergency lamp and follow the crumbs it starts to drop. Every crumb fades 8 s after it lights."
+    ],
+    "trigger": "Pick up the slice of bread on the rail under the burning emergency lamp.",
+    "steps": [
+     "A glowing crumb trail lights the dark ahead and fades 8 s behind you: a 4-minute run through junctions, ventilation shafts and stopped carriages.",
+     "Rat-sized Forgotten nibble the trail ahead; knock them off before they eat a gap you can't cross.",
+     "At three forks the crumbs split; the true trail is the one that smells sweet, wrapped in a faint amber haze."
+    ],
+    "final": "The trail ends at a gingerbread door in a dead station. Get through before the last crumb fades, then outrun the candy-golem that bursts out after you up the frozen escalators.",
+    "fail": "The crumbs go dark and you're lost in the tunnels. The rumor stays active; a new slice appears under the lamp after 10 minutes.",
+    "minutes": 15
+   }
+  ]
+ },
+ {
+  "name": "Rumpelstiltskin",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "molten spun gold and straw yellow, with a silver-blue rim",
+  "fantasy": "You are the little man who spins the world into gold: dissolve into a whirl of golden thread, strike bargains mid-fight, and make everyone who crosses you pay.",
+  "passive": {
+   "name": "Straw into Gold",
+   "effect": "Your body is a whirl of straw and gold thread: M1s from players without Will pass through you (each one costs you 4 stamina). Every hit you land spins 1 Gold (max 10); Guess My Name and Furious Stamp spend it for stronger versions."
+  },
+  "m1": "Four golden-thread whips at 14 studs; the fourth snags an ankle and slows 20% for 1 s.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Golden Thread",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Shoot a gold thread up to 40 studs. On terrain you reel yourself to it; on a player it binds and reels them 8 studs toward you (combo starter).",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 40,
+    "cc": "0.5 s stagger, pull 8 studs",
+    "vfx": "A shining gold filament that hums like a spinning wheel and hangs glittering in the air for a second.",
+    "counter": "The thread is slow: sidestep it, or cut it with any melee hit."
+   },
+   {
+    "key": "X",
+    "name": "Spinning Wheel",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Plant a spinning wheel (it has 15% of your max health) that fires gold thread at the nearest enemy within 35 studs every second for 8 s. Three threads on the same target bind them.",
+    "damage_tier": 2,
+    "cooldown_s": 15,
+    "range_studs": 35,
+    "cc": "1.0 s root after three threads",
+    "vfx": "An old wooden wheel with a spindle of liquid gold, creaking and whirring; each thread fires with a soft zing.",
+    "counter": "The wheel is flimsy: two or three hits burst it into straw."
+   },
+   {
+    "key": "C",
+    "name": "A Deal Is a Deal",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "Seal a gold contract with an enemy within 25 studs for 6 s: you both deal +15% damage, but 25% of every hit they land on you comes back to you as healing. If they don't hit you at all during the deal, they're bound in gold when it ends.",
+    "damage_tier": 1,
+    "cooldown_s": 18,
+    "range_studs": 25,
+    "cc": "1.0 s root if the enemy never hits you during the deal",
+    "vfx": "A glowing parchment unrolls between you, signs itself in gold ink and snaps into two wax seals over your heads.",
+    "counter": "The bonus works for you too: burst him down inside the 6 s, or chip him from range so the gold bind never triggers."
+   },
+   {
+    "key": "V",
+    "name": "Guess My Name",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Hurl a spinning gold name-sigil 40 studs. The target's name scrambles for 8 s: their title buffs and awakened upgrades switch off, and monsters lose their elite powers. Spend 5 Gold to also silence them.",
+    "damage_tier": 2,
+    "cooldown_s": 22,
+    "range_studs": 40,
+    "cc": "1.0 s silence with 5 Gold; otherwise none",
+    "vfx": "A whirling gold seal covered in shifting letters; the target's name tag spins into nonsense.",
+    "counter": "It's a single slow projectile: sidestep it, or block it with any wall or projectile."
+   },
+   {
+    "key": "F",
+    "name": "Furious Stamp",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "Leap up (0.9 s) and stamp so hard the ground splits in a 70-stud golden fissure in front of you, launching everyone along it and leaving gold thread that slows for 5 s. Spend 10 Gold to split a second fissure at a right angle.",
+    "damage_tier": 5,
+    "cooldown_s": 75,
+    "range_studs": 70,
+    "cc": "launch 12 studs, 40% slow for 5 s",
+    "vfx": "Gold cracks race out along the fissure's line during the leap; the stamp splits the earth like glass, molten gold glowing in the split and straw whirling in the shockwave.",
+    "counter": "The cracks trace the fissure's exact line before it opens: step off it. Any launch during the leap cancels the stamp."
+   }
+  ],
+  "awakening": "Golden Thread leaves a gold tripwire behind for 6 s. Spinning Wheel fires two threads at once and binds after two. Furious Stamp always splits twice, and its gold pays you 1 Gold per enemy standing in it each second.",
+  "combo": "Z reel > M1 x4 (ankle snag) > X wheel bind > V name curse > F stamp",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T7_RIDDLE",
+    "title": "Guess My Name",
+    "region": "The Frostbound Reach",
+    "landmark": "The old mill by the frozen stream",
+    "min_level": 280,
+    "time_condition": "night",
+    "rumor": "In the Frostbound Reach, an old mill by a frozen stream has a spinning wheel and a room full of straw. Spin it, and someone will offer to help. He'll want your name in return, unless you can find out his.",
+    "clues": [
+     "Today I bake, tomorrow I brew, and nobody knows my name.",
+     "On still nights the mill's wheel turns by itself, and tiny bootprints circle the straw room though no one has walked in for years.",
+     "Spin at the mill's wheel from dusk until dawn. When he comes for his payment, ask for three days. On the third night he dances around a fire in the snowy woods upstream, singing his own name."
+    ],
+    "trigger": "Spin at the old mill's wheel for a whole in-game night; at dawn, accept the little man's bargain and ask for three days.",
+    "steps": [
+     "The straw is gold by dawn, and a small Forgotten man demands your name unless you guess his within three in-game days. Every player gets a different name, drawn from fifty old ones.",
+     "On each of the first two nights he allows three guesses; wrong ones make him laugh and stamp, spawning gold-thread traps around the mill.",
+     "On the third night, follow his song and firelight upstream and listen from cover; if he spots you, the fire goes out."
+    ],
+    "final": "Back at the mill, speak his name (type it, or spell it on the letter wheel). He stamps through the floor in a rage; fight him in the spun-gold cavern below, among wheels that fire thread.",
+    "fail": "He keeps your name for the night: your name tag shows '???' until dawn. The rumor stays active; start again from the spinning.",
+    "minutes": 35
+   },
+   {
+    "variant": 2,
+    "template": "T4_RITUAL",
+    "title": "Three Rooms of Straw",
+    "region": "The Frostbound Reach",
+    "landmark": "The frozen skyline tower in the valley",
+    "min_level": 300,
+    "time_condition": "night",
+    "rumor": "In the Frostbound Reach, a tower room in the valley is piled with straw, and a voice says it must all be gold by morning. Then the next room. Then the next.",
+    "clues": [
+     "Each night, a bigger room and a bigger price.",
+     "The frozen skyline tower has three lit windows high up, one above the other, glowing straw-yellow; frost never forms on them.",
+     "On the first night, climb to the lowest lit window of the frozen tower and pay the little man a necklace or amulet. On the second night, a ring. On the third, he'll ask for something you mustn't give."
+    ],
+    "trigger": "At night, enter the lowest lit room of the frozen tower and hand the little man an equipped necklace or amulet (you get it back when the mission ends).",
+    "steps": [
+     "Night one: he spins while you defend the room from Forgotten drawn by the gold; keep the wheel intact until dawn.",
+     "Night two: a bigger room, a ring for payment, and twice the attackers.",
+     "Night three: the highest room. He asks for your name. Refuse him."
+    ],
+    "final": "Refused, he fights you in the top room among towers of spun gold that topple when struck. Bring the stacks down on his wheels, then pin him in place long enough to finish him.",
+    "fail": "The gold turns back to straw by morning and your jewellery is returned. The rumor stays active; start again from the first room.",
+    "minutes": 30
+   },
+   {
+    "variant": 3,
+    "template": "T3_HUNT",
+    "title": "The Little Man in the Woods",
+    "region": "The Rootwild",
+    "landmark": "The old main road",
+    "min_level": 170,
+    "time_condition": "any",
+    "rumor": "Someone in the Rootwild is spinning the straw along the old main road into gold, leaving a glittering trail behind him. He's a long way from home, and he hates being followed.",
+    "clues": [
+     "Where the straw ends, the gold begins.",
+     "Along the old main road, wisps of straw lie in the moss, and where they stop, the moss has been gilded.",
+     "Follow the straw-and-gold trail off the old main road into the woods. When you hear a tiny voice singing, crouch and come at him from behind."
+    ],
+    "trigger": "Catch up with the little man on the straw trail and strike him from behind before he spots you.",
+    "steps": [
+     "He shrieks and bolts, leaving straw that turns to gold wherever he steps.",
+     "Track him by gold footprints, the creak of his wheel and his furious stamping; if he sees you, he vanishes and the trail resets 100 studs back.",
+     "Cut his three golden tripwires before they snare you."
+    ],
+    "final": "At a clearing fire he turns to fight, splitting the ground with stamps and hiding behind spinning wheels. Break the wheels to make him stand still.",
+    "fail": "He disappears with a cackle. The rumor stays active; his trail reappears after 15 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T1_TRIAL",
+    "title": "The Spun-Gold Cavern",
+    "region": "The Underway",
+    "landmark": "Bored tunnels and cut-and-cover junctions",
+    "min_level": 200,
+    "time_condition": "any",
+    "rumor": "Deep in the tunnels, a junction has been strung wall to wall with golden thread. Someone has been very angry down there for a very long time.",
+    "clues": [
+     "He stamped so hard, he went straight through the floor.",
+     "At a junction where the emergency lamp still burns, a crack splits the floor with gold glowing inside it, and stamping echoes from below.",
+     "Jump and land three times on the gold-glowing crack under the junction's emergency lamp, then shout a wrong name at it in chat."
+    ],
+    "trigger": "Land three jumps on the gold crack under the junction's lamp, then type a wrong guess at his name in chat.",
+    "steps": [
+     "The floor gives way into a cavern strung with spun gold; the little man shrieks that no one has guessed it in a thousand years.",
+     "Fight him among spinning wheels that fire thread; each wheel you destroy lights one letter of his name on the cavern wall."
+    ],
+    "final": "With every letter lit, speak his name to strip his gold armour, then finish the duel before he spins it back on.",
+    "fail": "He stamps you back up through the floor. The rumor stays active; retry after 10 minutes.",
+    "minutes": 15
+   }
+  ]
+ },
+ {
+  "name": "The Frog Prince",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "pond green and golden-ball gold, with a silver-blue rim",
+  "fantasy": "You are the cursed prince who never stopped being royal: hop rings around everyone, bank a golden ball off every wall, and turn your enemies into frogs before you become the giant crowned Frog King.",
+  "passive": {
+   "name": "Amphibious",
+   "effect": "You swim as fast as you sprint and never run out of breath underwater. Leaving water or standing in rain gives you Spring for 3 s: +60% jump height, and your landings splash for light damage in 8 studs. Your moves recharge 20% faster while you're wet."
+  },
+  "m1": "Three webbed-glove slaps at 8 studs, then a hop-kick that bounces you 6 studs up for an air follow-up.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Lily-Pad Leap",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Spring 35 studs in your move direction. Land on an enemy to bounce off them (combo starter) and leap once more.",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 35,
+    "cc": "0.4 s stagger on a bounce",
+    "vfx": "A green lily-pad ripple blooms under your feet on take-off; a rubbery boing on the bounce.",
+    "counter": "The leap is a fixed arc: step out of the landing shadow."
+   },
+   {
+    "key": "X",
+    "name": "Golden Ball",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Throw a golden ball that ricochets off walls, floors and players up to five times, hitting on every bounce. Catch it when it comes back to refund half the cooldown.",
+    "damage_tier": 2,
+    "cooldown_s": 10,
+    "range_studs": 60,
+    "cc": "0.2 s flinch per bounce",
+    "vfx": "A gleaming gold ball drawing a sparkling arc, with a bright tink on every bounce.",
+    "counter": "It follows real physics: fight in the open where there's nothing to bank it off, or swat it away with any melee hit."
+   },
+   {
+    "key": "C",
+    "name": "Tongue Lash",
+    "input": "aim",
+    "kind": "grab",
+    "effect": "Snap your tongue out 25 studs: grab a player and pull them to you, or grab a ledge, item or ally to yank yourself to it.",
+    "damage_tier": 2,
+    "cooldown_s": 11,
+    "range_studs": 25,
+    "cc": "pull to you, 0.5 s stagger",
+    "vfx": "A long pink tongue with a golden shine and a cartoon thwip.",
+    "counter": "It's a thin skillshot: sidestep, or stand behind a pillar or an ally."
+   },
+   {
+    "key": "V",
+    "name": "Croak",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Spit a slow, wobbling green bubble up to 40 studs. Whoever it pops on becomes a frog: they can only hop, can't attack or cast, and take 10% more damage.",
+    "damage_tier": 1,
+    "cooldown_s": 22,
+    "range_studs": 40,
+    "cc": "1.2 s frog polymorph (counts as a hard stun)",
+    "vfx": "A bubble with a tiny crown inside, croaking as it floats; the target poofs into a confused green frog in a burst of sparkles.",
+    "counter": "The bubble is slow and croaks the whole way: sidestep it, or pop it early with any projectile."
+   },
+   {
+    "key": "F",
+    "name": "The Frog King",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Gulp air for 1 s, then become a 15-stud crowned Frog King for 18 s with +60% bonus health. M1 becomes a 22-stud tongue whip, Z a 60-stud leap that belly-flops on everyone in 18 studs, and C swallows a player for up to 1.2 s before spitting them 25 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 22,
+    "cc": "0.6 s knockdown (belly-flop); 1.2 s swallow, then spit 25 studs",
+    "vfx": "Your throat balloons gold and a deep croak shakes the screen; a huge emerald frog in a gold crown and royal cape appears, and every belly-flop sends out a ring wave of water.",
+    "counter": "The belly-flop shows a shadow marker for 0.8 s: bait it and punish the landing. A swallowed player pops out early if an ally hits the Frog King's belly."
+   }
+  ],
+  "awakening": "Golden Ball splits into two balls. Croak flies twice as fast and can turn two targets into frogs. The Frog King lasts 24 s and every belly-flop leaves a pond that keeps you wet.",
+  "combo": "Z bounce > M1 x3 + hop-kick > X ball off the wall > C tongue pull > V croak > M1 x4",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T7_RIDDLE",
+    "title": "The Golden Ball",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb",
+    "min_level": 170,
+    "time_condition": "dusk",
+    "rumor": "In a back garden of the Drowned Coast's flooded suburb there's a well that croaks. Drop something golden in, and a voice will offer to fetch it, for a price.",
+    "clues": [
+     "A promise made to a frog is still a promise.",
+     "Among the half-sunk houses, one walled garden is bone dry, and an old stone well in it has a golden sheen at the bottom.",
+     "At dusk, throw a golden ball (sold on Kindle's market street) into the dry garden's well. When the frog brings it back, keep your promise: sit on the well's rim and eat a meal (any food item) beside him."
+    ],
+    "trigger": "At dusk, throw a golden ball into the well, then eat any food item while sitting on the rim beside the frog who returns it.",
+    "steps": [
+     "The frog croaks his thanks and asks to come home with you; carry him in your hands (you can't attack) across the drowned streets.",
+     "Forgotten try to knock him out of your arms; dodge and climb, and never drop him into open water.",
+     "Set him down on the steps of the pier below the lighthouse."
+    ],
+    "final": "The witch who cursed him rises from the Ash Sea, hurling curse-bubbles that turn you into a frog for 3 s. Throw the frog against the pier wall (yes, really, just like the old tale) to break the spell, then fight her with the prince beside you.",
+    "fail": "The frog plops back into the well, sulking. The rumor stays active; drop another golden ball at the next dusk.",
+    "minutes": 25
+   },
+   {
+    "variant": 2,
+    "template": "T5_ESCORT",
+    "title": "Faithful Henry",
+    "region": "Old Babel",
+    "landmark": "The elevated highway",
+    "min_level": 160,
+    "time_condition": "any",
+    "rumor": "A carriage waits on Old Babel's elevated highway for a prince who has finally been changed back. His servant bound his own heart in iron bands so it wouldn't break with grief. Something wants it to break now.",
+    "clues": [
+     "'Henry, the carriage is breaking!' 'No, my lord, it's only a band around my heart.'",
+     "Where the elevated highway snaps off, a gilded carriage stands with eight white horses of mist and a servant on the box, three iron bands glowing across his chest.",
+     "Bow to the servant on the carriage (Bow emote) at the broken end of the elevated highway, then take the reins. He won't move for anyone who doesn't."
+    ],
+    "trigger": "Bow to the servant on the carriage at the broken end of the elevated highway, then take the reins.",
+    "steps": [
+     "Drive the carriage along the highway and down the ramps to the drowned plaza while Forgotten leap from the towers to stop it.",
+     "Three times an iron band cracks with a sound like the carriage breaking; shield the servant for 20 s each time so the band snaps cleanly.",
+     "If the carriage takes too much damage it grinds to a halt; repair it by standing at the wheel."
+    ],
+    "final": "At the plaza, the witch-shade who cursed the prince swoops on the carriage. Keep her off the servant until the last band breaks, then strike while his joy blazes and blinds her.",
+    "fail": "The carriage fades to mist on the highway. The rumor stays active; it waits again after 15 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T4_RITUAL",
+    "title": "Share Your Table",
+    "region": "Kindle",
+    "landmark": "The noodle stall",
+    "min_level": 150,
+    "time_condition": "night",
+    "rumor": "A frog has been seen hopping along Kindle's market street at night, asking at every table if there's room for one more. Someone once promised him a seat and didn't mean it.",
+    "clues": [
+     "Your plate, your cup, your pillow.",
+     "At the noodle stall one stool is always left empty at night; the cook says it's 'saved' and shrugs, and small wet footprints lead up to it.",
+     "At night, buy two bowls at Kindle's noodle stall and set one in front of the empty stool. Then share a drink with him, and rest beside him until morning."
+    ],
+    "trigger": "At night, buy two bowls at the noodle stall and place one in front of the empty stool.",
+    "steps": [
+     "The frog hops up and eats from your bowl: the plate.",
+     "Buy a cup of tea on the market street and let him drink first: the cup.",
+     "Rest on a bench or bed in Kindle with the frog beside you until dawn: the pillow."
+    ],
+    "final": "At dawn his empty bowl ripples like a well and pulls you into a pocket beneath it, where the witch who cursed him waits. Dodge her curse-bubbles and break her three charms while the frog keeps her busy.",
+    "fail": "The frog hops off, offended. The rumor stays active; the stool is saved for you again the next night.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T1_TRIAL",
+    "title": "The Prince of the Pier",
+    "region": "The Drowned Coast",
+    "landmark": "The pier below the lighthouse",
+    "min_level": 200,
+    "time_condition": "rain",
+    "rumor": "When it rains on the Drowned Coast, something big croaks under the pier below the lighthouse. It wears a crown, and it does not like to be kept waiting.",
+    "clues": [
+     "Royalty expects good manners, even from the water.",
+     "On rainy nights a ring of lily pads floats at the end of the pier, with a golden glint beneath them.",
+     "When it rains, stand at the end of the pier, throw something golden (a golden ball or any gold-rarity item) into the ring of lily pads, then bow."
+    ],
+    "trigger": "During rain, throw a golden ball or gold-rarity item into the lily-pad ring at the end of the pier, then use the Bow emote.",
+    "steps": [
+     "The Frog King rises and drags you into a pocket pond of floating pads and half-sunk pier posts.",
+     "Prove yourself on the pads first: each one sinks 3 s after you land on it, so keep hopping."
+    ],
+    "final": "Duel the crowned Frog King: dodge his tongue whips, bait his belly-flop and punish the landing, and catch his own golden ball to throw it back at him.",
+    "fail": "He spits you back onto the pier. The rumor stays active; he rises again with the next rain.",
+    "minutes": 15
+   }
+  ]
+ },
+ {
+  "name": "Cinderella",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "midnight blue and glass-slipper crystal, with a silver-blue rim (ash grey before she transforms)",
+  "fantasy": "You fight from the ashes until the magic hits: then you're the belle of the battlefield for exactly as long as the clock allows, and everyone knows when midnight strikes.",
+  "passive": {
+   "name": "Ash Girl",
+   "effect": "While not transformed, every second in combat builds Ember (max 20): +1% damage reduction and +1% damage per stack. Until Midnight spends all your Ember to extend the gown by 0.25 s per stack."
+  },
+  "m1": "Four hearth-broom sweeps that kick up ash (the fourth slows 10%); in the gown they become crystal-heeled spin kicks with sparkle splashes.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Glass Slipper",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Throw a glass slipper 45 studs; it shatters on impact into a 10-stud spray of crystal shards (combo starter). If it hits nothing it stays where it lands for 4 s, and pressing Z again blinks you to it.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 45,
+    "cc": "0.4 s stagger",
+    "vfx": "A spinning crystal slipper trailing starlight; it bursts with a bright chime into blue-white glitter.",
+    "counter": "The slipper spins slowly enough to sidestep. Stand on a dropped slipper to deny the blink."
+   },
+   {
+    "key": "X",
+    "name": "Pumpkin Carriage",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Ride a pumpkin carriage for 6 s at 1.6x sprint speed, trampling anyone in the way. Jump out early to fling the pumpkin forward as a rolling bomb.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 50,
+    "cc": "knockback 10 studs",
+    "vfx": "A glowing orange pumpkin coach on silver-blue wheels, pulled by two mice turned into horses of light; it pops back into a pumpkin in a puff of sparkles.",
+    "counter": "It can't turn sharply: step aside and hit the carriage (it has 10% of her health) to pop it early."
+   },
+   {
+    "key": "C",
+    "name": "Birds of the Hazel Tree",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Two white doves circle you for 5 s, pecking enemies within 12 studs and plucking one buff off each enemy they hit. Once per cast, a dove catches a projectile aimed at you.",
+    "damage_tier": 1,
+    "cooldown_s": 14,
+    "range_studs": 12,
+    "cc": "none",
+    "vfx": "White doves with silver-blue wingtips shedding feathers of light; they coo before each peck.",
+    "counter": "Area attacks scatter the doves. Spend the projectile catch with a weak shot first."
+   },
+   {
+    "key": "V",
+    "name": "Last Dance",
+    "input": "tap",
+    "kind": "grab",
+    "effect": "Glide 15 studs and take an enemy's hand: waltz them (both of you untouchable by anyone else), then throw them up to 25 studs in the direction you choose.",
+    "damage_tier": 3,
+    "cooldown_s": 18,
+    "range_studs": 15,
+    "cc": "1.2 s waltz (stun), then a 25-stud throw (wall-splat applies)",
+    "vfx": "A silver-blue spotlight, three bars of a waltz, a twirl of crystal light, then the release.",
+    "counter": "It's a grab, so blocking won't help: attack into the glide or sidestep her outstretched hand."
+   },
+   {
+    "key": "F",
+    "name": "Until Midnight",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "A wand-flick (0.8 s) turns your rags into a crystal ball gown for 15 s plus your Ember bonus: +35% damage, +30% speed, +50% bonus health, sparkle-burst M1s in 12 studs, and Z throws two slippers. At the end the twelfth chime bursts out in a 25-stud crystal shockwave, then you're in rags for 6 s with -20% damage.",
+    "damage_tier": 4,
+    "cooldown_s": 85,
+    "range_studs": 25,
+    "cc": "knockback 15 studs on the midnight chime",
+    "vfx": "A spiral of glitter and a ringing bell; the gown glows midnight blue with a crystal train, and a clock face over her head counts down.",
+    "counter": "Survive the gown, step out of the midnight shockwave (bells toll on ten, eleven and twelve), then punish her 6 s in rags."
+   }
+  ],
+  "awakening": "Ember caps at 30 and also adds 1% speed per stack. Pumpkin Carriage lasts 9 s and carries one ally. Until Midnight's last chime sends out three expanding rings, and the rags last only 3 s.",
+  "combo": "Z slipper stagger > M1 x4 > V waltz-throw into a wall > F > sparkle M1 x4 > Z double slipper",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T6_RUN",
+    "title": "The Twelfth Chime",
+    "region": "Old Babel",
+    "landmark": "The twisted Spire",
+    "min_level": 170,
+    "time_condition": "night, 11 PM to midnight",
+    "rumor": "At the top of Old Babel's twisted Spire, under the red lamp, a ball begins at eleven and ends at midnight sharp. The magic lasts exactly that long, not a second more.",
+    "clues": [
+     "She ran before the last chime, and left something on the stairs.",
+     "Under the Spire's red aviation lamp a glass ballroom floor appears at eleven at night, and faint music drifts down the stairwells.",
+     "Be at the top of the twisted Spire before 11 PM in-game, wearing your finest (three Epic-or-better items), and dance (Dance emote) when the music starts."
+    ],
+    "trigger": "Use the Dance emote on the glass floor atop the twisted Spire when the music starts at 11 PM in-game, wearing three Epic-or-better items.",
+    "steps": [
+     "The ball: a dance minigame among Forgotten nobles; stay in step to fill the Midnight meter.",
+     "The clock strikes twelve. Get down the Spire before the last of twelve chimes (about 3 minutes): stairwells, cable slides and crumbling balconies.",
+     "A slipper falls on the stairs at the sixth chime; grab it as you run or the finale gets harder."
+    ],
+    "final": "At street level the magic fails. Reach the flooded cathedral before dawn while the prince's guards search the rooftops with the other slipper; if one catches you, beat him within 20 s before the rest arrive.",
+    "fail": "The last chime rings and you're back in rags at the foot of the Spire. The rumor stays active; the ball returns the next in-game night.",
+    "minutes": 15
+   },
+   {
+    "variant": 2,
+    "template": "T4_RITUAL",
+    "title": "The Hazel Tree",
+    "region": "The Rootwild",
+    "landmark": "The old churchyard",
+    "min_level": 170,
+    "time_condition": "dusk",
+    "rumor": "In the Rootwild's old churchyard, someone has planted a hazel twig on a grave. In the story, a girl watered one every day, and the birds that nested in it gave her everything she wished for.",
+    "clues": [
+     "Water it, shake it, and wait for the birds.",
+     "Among the nine graves, one has a thin hazel sapling on it, and white doves roost on the lych-gate at dusk, watching it.",
+     "At dusk on three in-game days, water the hazel sapling on the ninth grave (canteen, or stand in the rain) and shake it. Do whatever the doves ask before dark."
+    ],
+    "trigger": "At dusk, water the hazel sapling on the ninth grave and shake it.",
+    "steps": [
+     "Day one: the doves tip a bowl of lentils into the ashes; pick them all out in 60 s while Forgotten crows try to scatter them.",
+     "Day two: the hazel has grown; shake it for a silver gown, then defend the tree from crows until dark.",
+     "Day three: shake it once more for golden slippers, as the doves sing from the branches."
+    ],
+    "final": "The stepmother's echo arrives with her two daughters to cut the hazel down. Defeat all three while protecting the tree; the doves dazzle whichever sister you mark.",
+    "fail": "The hazel wilts. The rumor stays active; a new twig appears on the grave the next in-game day.",
+    "minutes": 30
+   },
+   {
+    "variant": 3,
+    "template": "T5_ESCORT",
+    "title": "The Pumpkin Carriage",
+    "region": "Old Babel",
+    "landmark": "Drowned plaza ramparts",
+    "min_level": 160,
+    "time_condition": "night",
+    "rumor": "A pumpkin carriage is stuck on Old Babel's drowned plaza, and its passenger is late for the ball. If it isn't across the city by midnight, it's just a pumpkin again.",
+    "clues": [
+     "Mice for horses, a rat for a coachman, and a deadline.",
+     "At night a huge pumpkin sits on the plaza ramparts with six white mice asleep beside it and a lizard sunning on a stone that isn't warm.",
+     "At night, feed the six mice on the drowned plaza ramparts (any food item). When the pumpkin becomes a carriage, get it to the flooded cathedral before midnight."
+    ],
+    "trigger": "At night, feed the six mice beside the giant pumpkin on the plaza ramparts.",
+    "steps": [
+     "The pumpkin swells into a carriage with a ball guest's echo inside; escort it across rooftop bridges and flooded avenues toward the cathedral.",
+     "Forgotten try to turn the horses back into mice by grabbing their reins; knock them off before the carriage slows to a stop.",
+     "The clock ticks louder at every bridge; lower fallen crane jibs as ramps to take shortcuts."
+    ],
+    "final": "At the cathedral steps, a hulking wraith tries to drag the guest back into the dark as midnight strikes. Hold it off until the twelfth chime ends.",
+    "fail": "The carriage turns back into a pumpkin halfway there. The rumor stays active; the mice wait again the next night.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T1_TRIAL",
+    "title": "If the Slipper Fits",
+    "region": "The Drowned Coast",
+    "landmark": "The drowned palace in the shallows",
+    "min_level": 190,
+    "time_condition": "any",
+    "rumor": "In the drowned palace on the Drowned Coast, a glass slipper sits on a velvet cushion in the ballroom. Many have tried it on. Some would do anything to make it fit.",
+    "clues": [
+     "It only fits the one it belongs to, no matter how hard anyone pushes.",
+     "Glass glitters across the palace ballroom floor, and three sets of footprints circle the slipper's cushion again and again.",
+     "Take your boots off (unequip foot gear), sit on the cushion in the drowned palace ballroom and try on the glass slipper."
+    ],
+    "trigger": "With foot gear unequipped, try on the glass slipper in the drowned palace ballroom.",
+    "steps": [
+     "It fits. The ballroom doors slam: the stepmother's echo and her two daughters want the slipper for themselves.",
+     "Ash pours from the hearths and the ballroom shrinks into a cramped, smoky kitchen arena."
+    ],
+    "final": "Fight all three at once. The stepsisters guard their mother and swap places when hurt; break the stepmother's ash-veil first and the sisters lose heart.",
+    "fail": "The slipper slips off and the sisters cackle. The rumor stays active; retry after 10 minutes.",
+    "minutes": 15
+   }
+  ]
+ },
+ {
+  "name": "Momotaro",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "peach-blossom pink and dawn gold, with a silver-blue rim",
+  "fantasy": "You lead a tiny army: a loyal dog, a clever monkey and a sharp-eyed pheasant fight at your call while your sword finishes what they start.",
+  "passive": {
+   "name": "Millet Dumplings",
+   "effect": "Your companions (called by Z, X and C) gain +20% stats and strike whatever your M1s hit. Allies who stay within 15 studs of you for 5 s get a dumpling: +6% damage for 30 s."
+  },
+  "m1": "Three quick sword slashes and a thrust at 9 studs; each hit calls your active companions onto the same target.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Dog: Loyal Bite",
+    "input": "aim",
+    "kind": "summon",
+    "effect": "Your dog sprints along the ground up to 40 studs and bites (combo starter), then hangs on, revealing the target through walls for 4 s. Press Z again to dash to the dog.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 40,
+    "cc": "0.5 s stagger",
+    "vfx": "A white dog of silver-blue light in a peach-pink scarf, barking once before it lunges.",
+    "counter": "The dog runs along the ground: jump it or swat it, it has little health."
+   },
+   {
+    "key": "X",
+    "name": "Monkey: Pilfer",
+    "input": "aim",
+    "kind": "summon",
+    "effect": "Your monkey bounds off walls to a target within 35 studs, scratches, and steals their most recent buff for you (up to 8 s).",
+    "damage_tier": 1,
+    "cooldown_s": 14,
+    "range_studs": 35,
+    "cc": "none",
+    "vfx": "A nimble gold-furred monkey chattering as it ricochets off walls, holding the stolen buff icon over its head like a prize.",
+    "counter": "It's loud and visible: bait it with a minor buff, or swat it with any area attack."
+   },
+   {
+    "key": "C",
+    "name": "Pheasant: Sky Dive",
+    "input": "aim",
+    "kind": "summon",
+    "effect": "Your pheasant circles a 12-stud marker up to 50 studs away for 0.6 s, then dive-pecks three times, hitting even behind cover; the last peck pops targets up.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 50,
+    "cc": "launch 5 studs on the last peck",
+    "vfx": "A copper-and-green pheasant streaking down like a comet, with a sharp cry before each dive.",
+    "counter": "The circling marker shows where it lands: leave the circle."
+   },
+   {
+    "key": "V",
+    "name": "Peach Blossom Charge",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Charge 30 studs with your sword low, petals trailing; everyone you hit is carried along and cut at the end. Hold to curve the charge in an arc.",
+    "damage_tier": 3,
+    "cooldown_s": 15,
+    "range_studs": 30,
+    "cc": "knockback 12 studs",
+    "vfx": "A pink-gold streak of blossoms and a taiko drum hit on contact.",
+    "counter": "Once he starts, the path is committed: sidestep it, or parry the final cut."
+   },
+   {
+    "key": "F",
+    "name": "Raid on Ogre Island",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Raise your peach banner (0.8 s) and all three companions converge on a target within 40 studs: the dog pins them, the monkey drags them down, the pheasant blinds them, and you finish with a flashing draw-cut.",
+    "damage_tier": 5,
+    "cooldown_s": 70,
+    "range_studs": 40,
+    "cc": "0.5 s root (dog), then 0.8 s stun (draw-cut)",
+    "vfx": "A tall banner with a peach crest and a rolling war drum, three companion trails converging, then one golden slash across the screen.",
+    "counter": "The banner raise is the tell: break line of sight, or take out a companion early. Each one is fragile alone, and area attacks scatter the raid."
+   }
+  ],
+  "awakening": "Companions stay out permanently and follow your M1s. Loyal Bite drags its target 8 studs toward you. Raid on Ogre Island ends with a giant peach falling from the sky for a 16-stud splash.",
+  "combo": "Z dog bite > M1 x4 (companions join) > C pheasant pop-up > V charge > F raid",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T5_ESCORT",
+    "title": "The Peach Downstream",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb",
+    "min_level": 170,
+    "time_condition": "dawn",
+    "rumor": "A peach as big as a cart is floating down the Drowned Coast's flooded streets toward the sea. An old woman doing her washing once caught one like it. Something hungry is waiting downstream.",
+    "clues": [
+     "Bring it to the old couple before the sea takes it.",
+     "At dawn the flooded streets run like a river toward the pier, and a pink glow drifts with the current, bumping against the roofs.",
+     "At dawn, grapple the giant peach as it floats through the flooded suburb and haul it onto a rooftop. Then guide it down the current to the old woman washing at the pier."
+    ],
+    "trigger": "At dawn, grapple the giant peach in the flooded suburb and pull it onto a rooftop.",
+    "steps": [
+     "Push the peach back into the current and guide it street by street, clearing debris dams ahead of it.",
+     "Forgotten swimmers and river ogres try to grab it; keep it intact (it has its own health bar).",
+     "Bring it to the old woman washing clothes at the pier, who laughs and gets out her kitchen knife to split it."
+    ],
+    "final": "The river-ogre chief bursts out of the shallows to steal the peach child. Beat him on the pier while the peach glows behind you; every time the ogre gets close, the child's cry buffs you.",
+    "fail": "The peach drifts out into the Ash Sea. The rumor stays active; another one floats down at the next dawn.",
+    "minutes": 20
+   },
+   {
+    "variant": 2,
+    "template": "T2_GAUNTLET",
+    "title": "Storming Ogre Island",
+    "region": "The Drowned Coast",
+    "landmark": "Ogre Island fortress",
+    "min_level": 200,
+    "time_condition": "any",
+    "rumor": "Far out in the Ash Sea, the ogres of Ogre Island have been raiding the coast again. A boy with a dog, a monkey and a pheasant once made them beg forgiveness.",
+    "clues": [
+     "The pheasant watched from the sky, the monkey climbed the wall, and the dog went through the gate.",
+     "The fortress gate faces the Coast, and a rowboat with a peach painted on its bow is pulled up on the rocks below the lighthouse.",
+     "Row the peach-painted boat from below the lighthouse to Ogre Island carrying three millet dumplings (from Kindle's noodle stall), and knock on the fortress gate."
+    ],
+    "trigger": "Reach Ogre Island in the peach-painted rowboat carrying three millet dumplings, and knock on the fortress gate.",
+    "steps": [
+     "Three companion echoes take your dumplings and join you: a dog, a monkey and a pheasant.",
+     "Hold the beach through three waves of ogres while the pheasant scouts the walls and the monkey climbs over to open the gate.",
+     "Push through the courtyard to the ogre chief's hall."
+    ],
+    "final": "The ogre chief and his two lieutenants fight with iron clubs. Each companion breaks one guard when you call it in on that guard's tell; when the chief kneels, he hands over his treasure.",
+    "fail": "The ogres toss you back into the sea. The rumor stays active; the boat drifts back to shore after 15 minutes.",
+    "minutes": 25
+   },
+   {
+    "variant": 3,
+    "template": "T4_RITUAL",
+    "title": "Three Dumplings",
+    "region": "The Rootwild",
+    "landmark": "The Canopy Highway",
+    "min_level": 170,
+    "time_condition": "dawn",
+    "rumor": "A dog, a monkey and a pheasant are waiting somewhere in the Rootwild, each hungry, each looking for someone worth following.",
+    "clues": [
+     "One dumpling each. Ask politely, and in order.",
+     "At dawn a dog sits on the old main road, a monkey chatters on the Canopy Highway, and a pheasant calls from the top of the tallest overgrown tower.",
+     "Carry three millet dumplings from Kindle's noodle stall. At dawn, give one to the dog on the road, then the monkey on the Canopy Highway, then the pheasant on the tallest tower, in that order, without taking a hit in between."
+    ],
+    "trigger": "At dawn, give a millet dumpling to the dog on the old main road.",
+    "steps": [
+     "The dog joins and leads you up to the Canopy Highway; give the monkey its dumpling within 2 minutes, before it gets bored.",
+     "The monkey leads you across the snapped gap to the towers; give the pheasant its dumpling at the top.",
+     "With all three beside you, follow the pheasant's cry to an ogre camp hidden in the canopy."
+    ],
+    "final": "Break the ogre camp with your companions: each guard falls only to its match (the dog pins the brute, the monkey steals the shaman's charm, the pheasant blinds the archer), then face their leader together.",
+    "fail": "Your companions wander off, full and sleepy. The rumor stays active; they return the next dawn.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "The Ogre Raider",
+    "region": "The Glasslands",
+    "landmark": "Mirror flats and spire forests",
+    "min_level": 220,
+    "time_condition": "sandstorm",
+    "rumor": "An ogre raider is loose in the Glasslands, robbing caravans and hiding in the spire forests. His tracks vanish on the mirror flats, but a good dog can follow anything.",
+    "clues": [
+     "Follow your nose, not your eyes.",
+     "Huge three-toed footprints scuff the sand at the edge of the mirror flats, and dropped coins and the drag marks of an iron club lead into the spire forests.",
+     "When a sandstorm blows, find the stray dog sheltering among the Glasslands spires and feed it a millet dumpling. It will track the ogre for you."
+    ],
+    "trigger": "During a sandstorm, feed a millet dumpling to the stray dog in the spire forests.",
+    "steps": [
+     "Follow the dog through the storm as it sniffs, barks and runs; lose sight of it for 20 s and it sits down to wait for you.",
+     "Pick up the stolen treasure the ogre drops as he flees; every piece slows him down.",
+     "Corner him at the edge of the mirror flats."
+    ],
+    "final": "The ogre raider swings a spiked iron club that cracks the mirror ground into shards. Strike when he roars (his tell) and send the dog in to pin him.",
+    "fail": "The ogre vanishes into the storm. The rumor stays active; his tracks reappear in the next sandstorm.",
+    "minutes": 25
+   }
+  ]
+ },
+ {
+  "name": "John Henry",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "forge-spark orange and blued steel, with a silver-blue rim",
+  "fantasy": "You are the steel-driving man: every swing lands heavier than the last, machines crumple, and once you find the rhythm nothing can stop you.",
+  "passive": {
+   "name": "Man Against the Machine",
+   "effect": "+60% damage to summons, constructs, vehicles, Form bonus health and Myth Engines, and they deal 20% less damage to you. Hitting on the beat (a soft hammer-ring every 0.8 s) builds Rhythm, up to 5 stacks of +4% damage; missing a beat drops one."
+  },
+  "m1": "Four hammer swings at 9 studs that grow heavier; the fourth is an overhead that deals heavy posture damage.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Spike Driver",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "Hammer a steel spike into the ground and a rail bursts up along a 25-stud line, launching the first player hit (combo starter).",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 25,
+    "cc": "launch 10 studs",
+    "vfx": "A bright steel rail rips up through the ground in a shower of orange sparks, with a ringing clang.",
+    "counter": "The rail follows the line he faces: strafe, or hit him during the 0.3 s swing."
+   },
+   {
+    "key": "X",
+    "name": "Rail Ride",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Slam the ground and ride a rail of sparks 40 studs forward, plowing through anyone in the way. If you end against a wall, the rail carries you straight up it.",
+    "damage_tier": 2,
+    "cooldown_s": 10,
+    "range_studs": 40,
+    "cc": "knockback 8 studs",
+    "vfx": "A glowing track unrolls ahead of him and he surfs it on his heels, steam hissing behind.",
+    "counter": "It's a straight line: step aside and swing at his back as he passes."
+   },
+   {
+    "key": "C",
+    "name": "Ten-Pound Hammer",
+    "input": "hold",
+    "kind": "aoe",
+    "effect": "Wind up for up to 1.5 s and smash a 12-stud cone. A full charge breaks blocks, wall-splats and stuns.",
+    "damage_tier": 4,
+    "cooldown_s": 12,
+    "range_studs": 12,
+    "cc": "0.8 s stun at full charge",
+    "vfx": "The hammerhead glows from orange to white as the ring rises in pitch; the smash cracks the floor into a steel-blue star.",
+    "counter": "The charge is loud and slow: sidestep at the peak of the ring, or interrupt him with a fast hit before it's full."
+   },
+   {
+    "key": "V",
+    "name": "Hammer in My Hand",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "For 4 s you can't be stunned, rooted, knocked back or interrupted, you take 15% less damage, and your Rhythm stacks don't decay.",
+    "damage_tier": 0,
+    "cooldown_s": 22,
+    "range_studs": 0,
+    "cc": "none (self: unstoppable for 4 s)",
+    "vfx": "His arms glow forge-orange and steam rolls off his shoulders over a deep work-song hum.",
+    "counter": "It doesn't stop damage or slows: kite him for 4 s and keep your distance."
+   },
+   {
+    "key": "F",
+    "name": "Race the Drill",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "A spectral steam drill roars up beside you (1 s). For 8 s every hit you land speeds you up 5% and adds a Drive stack; then (or when you press F) you bring the hammer down in a 40-stud shockwave whose damage grows with Drive.",
+    "damage_tier": 5,
+    "cooldown_s": 80,
+    "range_studs": 40,
+    "cc": "1.0 s stun within 10 studs of the impact; knockback 15 studs beyond",
+    "vfx": "A ghostly iron steam drill pounds beside him with a shrieking whistle; the finale lands with a mountain-cracking boom and a ring of blue-steel light.",
+    "counter": "Kite: he has to land hits to build Drive. The whistle shrieks before the finale, and only the centre 10 studs stun."
+   }
+  ],
+  "awakening": "His fourth M1 throws a spike. Ten-Pound Hammer charges 50% faster. Race the Drill's drill now strikes whatever he strikes, and the finale leaves a fissure that slows 30% for 4 s.",
+  "combo": "Z rail launch > M1 x4 on landing > X rail ride > C full charge into a wall > F",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T6_RUN",
+    "title": "Race the Drill",
+    "region": "The Underway",
+    "landmark": "Bored tunnels and cut-and-cover junctions",
+    "min_level": 200,
+    "time_condition": "any",
+    "rumor": "Deep in the tunnels, a rusted steam drill sits beside a half-dug rock face. A man once raced one like it through a mountain with nothing but a hammer. Somebody has wound it up again.",
+    "clues": [
+     "Before that steam drill beats me down, I'll die with a hammer in my hand.",
+     "In the bored tunnels, a junction ends in raw rock, and the pressure gauge on a rusted steam drill creeps toward red whenever someone swings a hammer nearby.",
+     "Equip a hammer-type weapon and strike the rock face beside the steam drill 100 times without pausing for more than 2 s."
+    ],
+    "trigger": "Strike the rock face beside the rusted steam drill 100 times in a row with a hammer-type weapon, never pausing longer than 2 s.",
+    "steps": [
+     "The drill roars awake and you each dig a parallel tunnel: break 12 rock walls along a 3-minute course while it chews through its own.",
+     "Strike on the beat (the hammer-ring cue) to break walls in fewer hits; miss three beats in a row and the drill pulls ahead.",
+     "Win by at least one wall; the tunnel starts collapsing behind you."
+    ],
+    "final": "Escape the collapse: sprint, slide and wall-run up the falling shaft to the station stairs before the rock closes, hammer still in hand.",
+    "fail": "The drill wins and the rock face seals. The rumor stays active; the drill can be woken again after 15 minutes.",
+    "minutes": 15
+   },
+   {
+    "variant": 2,
+    "template": "T5_ESCORT",
+    "title": "Hold the Steel",
+    "region": "The Underway",
+    "landmark": "Dead stations",
+    "min_level": 180,
+    "time_condition": "any",
+    "rumor": "In a dead station deep below, a shaker is still holding a steel spike against the rock, waiting for a hammer that never came. The Forgotten want him to let go.",
+    "clues": [
+     "The shaker holds the steel. The driver swings. Neither one stops.",
+     "The tiled walls of one dead station are scratched with tally marks, and the ring of an unseen hammer echoes from the tunnel mouth every few seconds.",
+     "Find the shaker on the dead station's island platform, pick up the hammer at his feet, and swing it once onto the steel he's holding."
+    ],
+    "trigger": "Pick up the hammer at the shaker's feet on the island platform and strike the steel he holds.",
+    "steps": [
+     "The shaker stands and walks toward a rock face three stations away, steel in hand; escort him through jammed turnstiles and stopped trains.",
+     "Forgotten swarm from the tunnels to drag him down; if his steel drops, he freezes until you pick it up and hand it back.",
+     "At the rock face, drive the steel 20 times on the beat while waves hit you from behind."
+    ],
+    "final": "A tunnel work-engine of rails and pistons rolls out of the dark to crush the shaker. Smash its piston arms, then its boiler, before it reaches him.",
+    "fail": "The shaker fades and the steel clatters to the floor. The rumor stays active; he waits again after 15 minutes.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T1_TRIAL",
+    "title": "Steel Against Steam",
+    "region": "Old Babel",
+    "landmark": "Fallen crane jibs and cable lines",
+    "min_level": 160,
+    "time_condition": "storm",
+    "rumor": "When storms roll over Old Babel, the fallen cranes groan like engines warming up. Someone swears one of them has started to walk.",
+    "clues": [
+     "The captain said he'd bring his steam drill round. He thought it would win.",
+     "In a storm, one crane jib bridging the rooftops shakes loose of its cables, and steam leaks from its rusted cab.",
+     "During a storm, climb into the leaking crane cab over the rooftops and pull the brake lever with a hammer in your hand."
+    ],
+    "trigger": "During a storm, pull the brake lever in the steaming crane cab while holding a hammer-type weapon.",
+    "steps": [
+     "The crane tears free and stands up as a towering steam construct; the rooftops seal into a storm-lashed arena pocket.",
+     "Break its four cable anchors to drag its arms down within reach."
+    ],
+    "final": "Duel the crane construct on the swaying jibs as it swings a wrecking hook and vents steam. Time your heavies to the hammer-ring beat to crack its boiler plates, then finish it before it rebuilds.",
+    "fail": "The crane slumps back into rust. The rumor stays active; it stirs again in the next storm.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T7_RIDDLE",
+    "title": "In Time With the Thunder",
+    "region": "The Frostbound Reach",
+    "landmark": "The crashed sky-ship on the glacier shelf",
+    "min_level": 260,
+    "time_condition": "thunderstorm",
+    "rumor": "On the Frostbound glacier, a steam drill is frozen to the deck of the crashed sky-ship. No machine can free it, they say. Only a song.",
+    "clues": [
+     "This old hammer rings like silver and shines like gold.",
+     "When thunder rolls over the glacier shelf, the frozen drill on the sky-ship's deck shudders, and a hammer stands frozen in the ice beside it, handle up.",
+     "During a thunderstorm, pull the frozen hammer out of the ice by the sky-ship and strike the drill once on every thunderclap, ten claps in a row. Never swing between them."
+    ],
+    "trigger": "During a thunderstorm, strike the frozen steam drill on the sky-ship's deck exactly once per thunderclap for ten claps in a row.",
+    "steps": [
+     "The ice shatters off the drill; it rumbles awake and bores down through the glacier, dragging you into an ice-tunnel pocket.",
+     "Hammer through the ice walls on the beat to keep pace as it digs."
+    ],
+    "final": "In the ice cavern, the drill rebuilds itself into a steel giant. Every hit you land on the beat cracks its armour; strike its exposed core whenever its pistons stall.",
+    "fail": "The drill freezes over again. The rumor stays active; try again in the next thunderstorm.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "The Firebird",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "phoenix crimson-to-gold flame with white-hot feather tips and a silver-blue rim",
+  "fantasy": "You are living flame with wings: streak across the sky, light the darkest night with a single feather, and rise from your own ashes just when they think you're finished.",
+  "passive": {
+   "name": "From the Ashes",
+   "effect": "Your body is flame: M1s from players without Will pass through you (each one costs you 4 stamina). Once every 240 s, a hit that would defeat you instead turns you into a glowing ember for 2 s (untargetable), then you rise at 30% health with a burst in 15 studs."
+  },
+  "m1": "Four flame-wing slashes at 12 studs; the fourth flings an ember that burns for 1 s.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Feather of Light",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Throw a blazing feather 50 studs. A direct hit staggers (combo starter); wherever it lands it flares and lights a 30-stud area for 10 s, blinding anyone facing it when it pops.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 50,
+    "cc": "0.4 s stagger; 1 s blind if facing the flare",
+    "vfx": "A single gold-red feather with a comet tail; on landing it blooms into a tiny sun with a chime.",
+    "counter": "The feather pulses once before it flares: turn your back. Stand on it for 1 s to stamp it out."
+   },
+   {
+    "key": "X",
+    "name": "Wings of Flame",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Tap: a burning wing-dash 30 studs. Hold: fly for up to 4 s at 1.3x sprint speed, leaving a fire trail that burns for 3 s.",
+    "damage_tier": 1,
+    "cooldown_s": 12,
+    "range_studs": 30,
+    "cc": "none",
+    "vfx": "Huge wings of crimson and gold flame burst from her back; the trail crackles like a hearth.",
+    "counter": "Water and ice hits knock her out of flight. Don't chase her through the trail."
+   },
+   {
+    "key": "C",
+    "name": "Golden Apples",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "Drop three golden apples around you for 10 s. Allies who grab one heal 8% and gain 15% fire resistance; an enemy who grabs one bursts into flame.",
+    "damage_tier": 2,
+    "cooldown_s": 18,
+    "range_studs": 10,
+    "cc": "none",
+    "vfx": "Three gleaming golden apples with a soft glow and a ringing note when picked.",
+    "counter": "Don't touch them; push her away from the apples so her allies can't reach them before they vanish."
+   },
+   {
+    "key": "V",
+    "name": "Phoenix Dive",
+    "input": "aim",
+    "kind": "aoe",
+    "effect": "Fly up and dive at a 14-stud marker up to 40 studs away (0.7 s warning): erupt as a pillar of fire that launches everyone inside, then rise from it with Wings of Flame's cooldown refreshed.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 40,
+    "cc": "launch 10 studs",
+    "vfx": "A red ground circle, then she plummets like a meteor and a pillar of white-gold fire roars up.",
+    "counter": "The red circle gives you 0.7 s to leave. Punish her landing if she doesn't use the refreshed wings straight away."
+   },
+   {
+    "key": "F",
+    "name": "The Firebird Rises",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Become the full Firebird for 14 s: free flight at 1.5x speed, 20-stud flame-wing M1s, and a blazing feather shed every 2 s that blinds. Press F again to end with Sunrise, a dive that detonates in a 35-stud flare.",
+    "damage_tier": 5,
+    "cooldown_s": 90,
+    "range_studs": 35,
+    "cc": "0.6 s blind per feather; knockback 20 studs (Sunrise)",
+    "vfx": "A column of flame and a bell-clear cry (1 s windup), then a vast bird of crimson, orange and gold with white-hot feather tips; Sunrise paints a 35-stud ring of light on the ground 0.8 s before impact.",
+    "counter": "Stay under cover and track her by the glow; the Sunrise ring warns you 0.8 s ahead. Each water or ice hit shaves 2 s off the transformation."
+   }
+  ],
+  "awakening": "From the Ashes recharges every 150 s and its burst heals allies 10%. Wings of Flame flight lasts 6 s. Sunrise leaves a field of embers for 5 s that heals allies 2% per second and burns enemies.",
+  "combo": "Z feather stagger > M1 x4 (burn) > X dash through > V dive launch > M1 x2 > F",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "The Orchard Thief",
+    "region": "The Frostbound Reach",
+    "landmark": "The snowbound palace ruin",
+    "min_level": 300,
+    "time_condition": "night",
+    "rumor": "Behind the snowbound palace in the Frostbound Reach, a golden apple tree still fruits in the ice. Every night one apple goes missing, and the snow around the tree melts in the shape of wings.",
+    "clues": [
+     "Stay awake when everyone else falls asleep.",
+     "In the palace ruin's walled garden, a tree hung with golden apples stands in a ring of melted snow, and feather-shaped scorch marks dot the garden walls.",
+     "Guard the golden apple tree all night, moving at least once a minute so you don't nod off, for three nights. On the third, hide behind the garden wall and grab the bird's tail feathers as she lands."
+    ],
+    "trigger": "On the third night in a row of guarding the golden apple tree, hide behind the garden wall and grab the Firebird's tail as she lands.",
+    "steps": [
+     "Nights one and two: a drowsiness meter fills unless you keep moving, while Forgotten thieves also come for the apples.",
+     "Night three: she lands in a blaze of light; grab her tail on the timing prompt as she bends to the apple.",
+     "She tears free, leaving one burning feather in your hand that glows brighter when you face the way she flew."
+    ],
+    "final": "Follow the feather to the palace's frozen throne hall, where the Firebird fights you as living flame. Melt the ice pillars into steam to ground her, then strike while she's down.",
+    "fail": "You fall asleep and the apple is gone by dawn. The rumor stays active; start the nights again.",
+    "minutes": 35
+   },
+   {
+    "variant": 2,
+    "template": "T3_HUNT",
+    "title": "The Feather's Trail",
+    "region": "The Glasslands",
+    "landmark": "Star impact sites",
+    "min_level": 220,
+    "time_condition": "night",
+    "rumor": "A trail of burning feathers crosses the Glasslands at night, each one lighting the glass for a mile around. Whoever follows it to the end will find the bird, or more trouble than they bargained for.",
+    "clues": [
+     "The feather is always bright, but brightest when you face the right way.",
+     "Near the star impact sites, single feathers of fire lie on the glass, still burning, and the fulgurites glow red where she touched down.",
+     "At night, pick up a burning feather at a star impact site and turn until it glows brightest, then walk that line. Don't stop when the riders call to you."
+    ],
+    "trigger": "At night, pick up a burning feather at a Glasslands star impact site.",
+    "steps": [
+     "The feather brightens when you face her direction; follow it across mirror glass and through the spire forests.",
+     "Riders of a greedy king's court (Forgotten horsemen) chase you for the feather; outride or outfight them.",
+     "Find the three places where she rested; each one feeds the feather brighter."
+    ],
+    "final": "She circles the last impact crater in a firestorm. Survive her dives and feather-rain, break the three fulgurite spires she perches on to ground her, then win the duel in the crater.",
+    "fail": "The feather burns out in your hand. The rumor stays active; new feathers fall the next night.",
+    "minutes": 25
+   },
+   {
+    "variant": 3,
+    "template": "T5_ESCORT",
+    "title": "The Grey Wolf",
+    "region": "The Frostbound Reach",
+    "landmark": "The great lake",
+    "min_level": 280,
+    "time_condition": "dusk",
+    "rumor": "A great grey wolf waits at the edge of the frozen lake in the Frostbound Reach. In the tale it carried a foolish prince across the whole land and back. It's waiting to do it again.",
+    "clues": [
+     "The wolf asks only that you hold on and keep your eyes ahead.",
+     "At dusk, wolf tracks circle the frozen great lake, and a golden birdcage sits in the snow on the shore with its door open.",
+     "At dusk, put a light (a lit torch or lantern) into the open cage on the lake shore and wait. When the wolf comes, climb on its back and carry the cage."
+    ],
+    "trigger": "At dusk, place a lit torch or lantern in the open birdcage on the great lake's shore and mount the grey wolf when it arrives.",
+    "steps": [
+     "The light in the cage becomes a Firebird chick. Ride the grey wolf across the frozen lake as the ice cracks behind you.",
+     "Shadow riders chase on horses of smoke; fight from the saddle and keep the cage from being knocked away.",
+     "Keep your eyes ahead: turning your camera backwards for more than 2 s slows the wolf."
+    ],
+    "final": "On the far shore, Kashchei the Deathless bars the way with his riders. He can't be beaten yet: hold him off for 90 s until the wolf finds a path, then break through his line and ride clear.",
+    "fail": "The wolf throws you into the snow and lopes away. The rumor stays active; it returns at the next dusk.",
+    "minutes": 25
+   },
+   {
+    "variant": 4,
+    "template": "T1_TRIAL",
+    "title": "Kashchei the Deathless",
+    "region": "Starfall Rifts",
+    "landmark": "Inside: torn-off fragments drifting in black",
+    "min_level": 260,
+    "time_condition": "any",
+    "rumor": "Inside a great rift, beyond the edge of everything, a sorcerer who cannot die has built his castle on a drifting rock. His death is hidden somewhere he thinks no one will ever look.",
+    "clues": [
+     "A needle, in an egg, in a duck, in a hare, in a chest, under an oak.",
+     "Inside a large rift, one drifting fragment carries a lone oak tree, and an iron chest hangs from its roots on chains.",
+     "Enter a large Tear and grapple across the drifting fragments to the lone oak. Break open the chained chest, and hold on to everything that comes out of it."
+    ],
+    "trigger": "Inside a large Tear, break open the iron chest chained under the lone oak on a drifting fragment.",
+    "steps": [
+     "A hare bolts from the chest across the drifting rocks; catch it before it leaps into the dark.",
+     "A duck bursts from the hare; bring it down with a ranged hit.",
+     "An egg drops from the duck; catch it before it falls into the void, and carry it into Kashchei's castle."
+    ],
+    "final": "Kashchei can't be hurt while the needle is whole. Duel him while carrying the egg (you can only dodge and fight one-handed); when he raises his sword for his great swing, crack the egg, snap the needle, and finish him.",
+    "fail": "The egg falls into the black and Kashchei laughs. The rumor stays active; any large Tear works for the retry after 15 minutes.",
+    "minutes": 25
+   }
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.frame { left: 60px; top: 60px; width: 1440px; height: 960px; padding: 0; overflow: hidden; border-radius: 30px; }
+.frame img { width: 1440px; height: 960px; object-fit: cover; display: block; }
+.fog { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(200,205,215,.92) 40%, rgba(200,205,215,0) 72%); filter: blur(6px); display: flex; align-items: center; justify-content: center; color: #2a2d36; font-weight: 900; letter-spacing: .14em; font-size: 15px; }
+.rum { position: absolute; border-radius: 50%; border: 3px dashed; }
+.me { position: absolute; left: 662px; top: 740px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 26px solid #fff; filter: drop-shadow(0 0 6px #000); }
+.side { right: 60px; top: 60px; width: 340px; height: 960px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.ent { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); font-size: 14px; }
+.ent b { display: block; font-size: 15px; }
+.zoom { position: absolute; left: 90px; bottom: 90px; display: flex; flex-direction: column; gap: 8px; }
+.zoom span { width: 46px; height: 46px; border-radius: 14px; background: rgba(14,16,22,.85); border: 1px solid var(--stroke-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; }
+.fire { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle,#fff3c8,#ff9a3a 60%,transparent 70%); box-shadow: 0 0 16px #ffae4a; }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Map/map_painted.png)"></div>
+<div class="panel frame">
+  <img src="../../Art/Map/AFTERSKY_World_Map_v3.png">
+  <div class="fog" style="left:870px;top:20px;width:560px;height:430px"></div><div class="fog" style="left:395px;top:-40px;width:420px;height:330px"></div><span class="pill" style="position:absolute;left:1075px;top:220px;background:rgba(14,16,22,.85)">Undiscovered</span><span class="pill" style="position:absolute;left:545px;top:110px;background:rgba(14,16,22,.85)">Undiscovered</span>
+  <div class="rum" style="left:575px;top:470px;width:120px;height:120px;border-color:var(--hist);background:rgba(255,179,71,.14);box-shadow:0 0 30px rgba(255,179,71,.5)"></div>
+  <div class="rum" style="left:300px;top:140px;width:170px;height:170px;border-color:#dff0ff;background:rgba(200,230,255,.14);box-shadow:0 0 30px rgba(180,220,255,.5)"></div>
+  <div class="fire" style="left:760px;top:660px"></div><div class="fire" style="left:520px;top:600px"></div><div class="fire" style="left:1000px;top:640px"></div>
+  <div class="me"></div>
+  <div class="zoom"><span>+</span><span>&minus;</span><span style="font-size:14px">N</span></div>
+</div>
+<div class="panel side ornate">
+  <div class="title"><div class="h" style="font-size:22px">World</div><div class="rule"></div><span class="key">M</span></div>
+  <div class="tabs" style="width:100%"><span class="on">Map</span><span>Underway</span><span>Rifts</span></div>
+  <div class="small" style="font-weight:800;letter-spacing:.1em">TRACKED RUMORS</div>
+  <div class="ent" style="border-color:rgba(255,179,71,.6)"><b style="color:var(--hist)">Joan of Arc</b>Old Babel · clue 2 of 3 · 1.2 km away</div>
+  <div class="ent" style="border-color:rgba(200,230,255,.6)"><b style="color:var(--fable)">The Snow Queen</b>The Frostbound Reach · clue 1 of 3</div>
+  <div class="small" style="font-weight:800;letter-spacing:.1em;margin-top:8px">FAST TRAVEL</div>
+  <div class="ent"><b>&#128293; Campfires you've lit</b>Kindle · Old Babel Station · Rootwild Highway<div style="margin-top:10px"><span class="btn gold" style="height:40px">Travel to Old Babel</span></div></div>
+  <div class="small" style="font-weight:800;letter-spacing:.1em;margin-top:8px">DISCOVERED</div>
+  <div class="ent">7 of 12 regions · 23 of 60 landmarks<div class="bar" style="margin-top:8px;height:8px"><i style="width:38%;background:linear-gradient(90deg,#9be39b,#d6f5c8)"></i></div></div>
+  <div style="flex:1"></div>
+  <div class="small">Unexplored places stay misty until you visit them. Rumor circles show roughly where a star fell: never the exact spot.</div>
+</div>
+</body></html>

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.win { left: 90px; top: 70px; width: 1740px; height: 940px; padding: 28px 32px; }
+.cols { display: flex; gap: 26px; margin-top: 24px; height: 780px; }
+.eq { width: 640px; border-radius: 26px; padding: 26px; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 30% 0%, rgba(255,179,71,.35), transparent 60%), rgba(0,0,0,.3); border: 1px solid rgba(255,179,71,.5); }
+.sigil { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, rgba(255,210,140,.5), rgba(60,30,0,.2) 60%, transparent 70%); }
+.mv { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); }
+.mv .k { width: 40px; height: 40px; border-radius: 12px; font-size: 17px; flex: none; }
+.mv .t { flex: 1; }
+.mv .t b { display: block; font-size: 15px; }
+.mv .t span { font-size: 12.5px; color: var(--muted); }
+.mv.lock { opacity: .5; }
+.badge { font-size: 11px; font-weight: 900; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; }
+.side { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.box { border-radius: 26px; padding: 22px; background: rgba(0,0,0,.28); border: 1px solid var(--stroke); }
+.row { display: flex; gap: 16px; margin-top: 14px; }
+.ps { flex: 1; height: 190px; border-radius: 22px; position: relative; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.ps .orb { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); width: 84px; height: 84px; border-radius: 50%; }
+.ps.emptyslot { border: 2px dashed var(--stroke-strong); align-items: center; justify-content: center; color: var(--dim); font-weight: 800; }
+.vault { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 14px; }
+.vs { height: 132px; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); }
+.vs .mini { position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; }
+.vs b { font-size: 14px; }
+.vs span { font-size: 11.5px; color: var(--muted); }
+.warn { display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 18px; background: rgba(255,90,90,.1); border: 1px solid rgba(255,120,120,.4); font-size: 14px; }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Regions/The_Glasslands.png)"></div>
+<div class="panel win ornate">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="title" style="width:700px"><div class="h">Constellations</div><div class="rule"></div></div>
+    <div class="tabs"><span class="on">My stars</span><span>Star Seer rumors</span><span>Codex (56)</span></div>
+  </div>
+  <div class="cols">
+    <div class="eq glow-hist">
+      <div style="display:flex;gap:22px;align-items:center">
+        <div class="sigil"><span class="star" style="width:86px;height:86px;background:var(--hist);box-shadow:0 0 40px var(--hist)"></span></div>
+        <div>
+          <span class="badge" style="background:rgba(255,179,71,.18);color:var(--hist)">EQUIPPED · HISTORICAL · VALOR</span>
+          <div class="h" style="font-size:34px;margin-top:10px">Joan of Arc</div>
+          <div style="color:var(--muted);font-style:italic;margin-top:2px">The Maid of Orleans</div>
+          <div style="display:flex;gap:8px;margin-top:10px"><span class="chip" style="color:#ffd7a8">Physical star</span><span class="chip" style="color:#ff9d9d">Lost if replaced</span></div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Mastery <b style="color:var(--text)">212</b> / 600</span><span>Awakening at 500</span></div>
+      <div class="bar" style="margin-top:8px;height:12px"><i style="width:35%;background:linear-gradient(90deg,#ffb347,#ffe1a6)"></i></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+        <div class="mv"><span class="key k">Z</span><div class="t"><b>Banner Rush</b><span>Charge forward with the banner, launching enemies hit.</span></div><span class="small">8 s</span></div>
+        <div class="mv"><span class="key k">X</span><div class="t"><b>Voices</b><span>A ring of golden light reveals and slows nearby foes.</span></div><span class="small">12 s</span></div>
+        <div class="mv"><span class="key k">C</span><div class="t"><b>Siege Breaker</b><span>Leaping strike that shatters shields and walls.</span></div><span class="small">14 s</span></div>
+        <div class="mv"><span class="key k">V</span><div class="t"><b>Relief of Orleans</b><span>Plant the banner: allies inside heal and resist control.</span></div><span class="small">22 s</span></div>
+        <div class="mv lock"><span class="key k">F</span><div class="t"><b>Maid's Crusade</b><span>Unlocks at Mastery 300.</span></div><span class="small">&#128274;</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div class="h" style="font-size:18px">Star Pouch</div><span class="small">Physical stars · <b style="color:var(--text)">2 / 3</b> slots</span></div>
+        <div class="row">
+          <div class="ps glow-fable" style="background:radial-gradient(circle at 50% 30%, rgba(156,199,255,.35), rgba(0,0,0,.4))"><div class="orb" style="background:radial-gradient(circle,#e8f3ff,#9cc7ff 40%,transparent 70%);box-shadow:0 0 30px #9cc7ff"></div><b style="font-size:16px">The Snow Queen</b><span class="small">Fable · Element · from a mission</span><div style="display:flex;gap:8px;margin-top:10px"><span class="btn gold" style="height:38px;flex:1">Bond</span><span class="btn" style="height:38px">Drop</span></div></div>
+          <div class="ps glow-hist" style="background:radial-gradient(circle at 50% 30%, rgba(255,179,71,.3), rgba(0,0,0,.4))"><div class="orb" style="background:radial-gradient(circle,#fff1d6,#ffb347 40%,transparent 70%);box-shadow:0 0 30px #ffb347"></div><b style="font-size:16px">Tesla</b><span class="small">Historical · Element · traded</span><div style="display:flex;gap:8px;margin-top:10px"><span class="btn gold" style="height:38px;flex:1">Bond</span><span class="btn" style="height:38px">Drop</span></div></div>
+          <div class="ps emptyslot">+ Empty slot<span class="small" style="margin-top:6px">Bigger Pouch: +2 slots</span></div>
+        </div>
+      </div>
+      <div class="warn"><span style="font-size:26px">&#9888;</span><div><b>Bonding replaces your current star.</b> Joan of Arc is a physical star and will be <b>lost</b>. Stars you own permanently go back to your Vault instead. Your mastery is always kept.</div></div>
+      <div class="box" style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div class="h" style="font-size:18px">Permanent Vault</div><span class="small">Owned forever · equip any time</span></div>
+        <div class="vault">
+          <div class="vs glow-hist"><span class="star mini" style="background:var(--hist)"></span><b>Musashi</b><span>Owned · Mastery 480</span></div>
+          <div class="vs glow-god"><span class="star mini" style="background:var(--god)"></span><b>The Thunder Sovereign</b><span>Owned · Mastery 96</span></div>
+          <div class="vs lock"><span class="star mini" style="background:var(--fable)"></span><b>The Monkey King</b><span>1,499 R$</span></div>
+          <div class="vs lock"><span class="star mini" style="background:var(--hist)"></span><b>Tomoe Gozen</b><span>799 R$</span></div>
+          <div class="vs lock"><span class="star mini" style="background:var(--god)"></span><b>The Broken Moon</b><span>2,999 R$</span></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:18px"><span class="btn gold">Equip Musashi</span><span class="btn">Browse permanent stars</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

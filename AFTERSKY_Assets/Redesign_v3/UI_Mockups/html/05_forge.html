@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.steps { left: 50%; transform: translateX(-50%); top: 34px; display: flex; gap: 10px; padding: 10px; border-radius: 999px; }
+.st { padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 15px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.st.done { color: #9be39b; }
+.st.on { background: linear-gradient(180deg,#ffb36b,#ff7a3a); color: #2b0f02; box-shadow: 0 0 22px rgba(255,140,60,.6); }
+.anvil { left: 90px; top: 150px; width: 560px; padding: 24px; }
+.slots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; }
+.sl { aspect-ratio: 1; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px dashed var(--stroke-strong); display: flex; align-items: center; justify-content: center; color: var(--dim); font-weight: 800; font-size: 13px; overflow: hidden; }
+.sl img { width: 100%; }
+.arrow { text-align: center; font-size: 30px; color: var(--gold); margin: 10px 0; }
+.result { border-radius: 22px; padding: 16px; display: flex; gap: 16px; align-items: center; background: rgba(255,160,40,.1); border: 1px solid rgba(255,160,40,.5); }
+.result .ic { width: 96px; height: 96px; border-radius: 22px; background: radial-gradient(circle,#ffcf8a,#7a3a00 70%); box-shadow: 0 0 30px rgba(255,160,40,.5); display: flex; align-items: center; justify-content: center; font-size: 46px; }
+.heat { left: 700px; top: 150px; width: 300px; height: 760px; padding: 24px; display: flex; flex-direction: column; align-items: center; }
+.tube { width: 90px; flex: 1; margin: 18px 0; border-radius: 999px; background: linear-gradient(0deg,#3a2a20,#5a2a10 30%,#b8440f 55%,#ff8a2a 70%,#ffd36b 82%,#fff3cf 92%); position: relative; border: 2px solid var(--stroke-strong); box-shadow: inset 0 0 20px rgba(0,0,0,.6); }
+.zone { position: absolute; left: -12px; right: -12px; top: 22%; height: 12%; border: 3px solid #9cffb0; border-radius: 14px; box-shadow: 0 0 20px rgba(150,255,170,.6); }
+.needle { position: absolute; left: -26px; right: -26px; top: 27%; height: 4px; background: #fff; box-shadow: 0 0 10px #fff; border-radius: 4px; }
+.hammer { left: 1050px; top: 150px; width: 780px; height: 760px; padding: 24px; }
+.ring { position: relative; width: 420px; height: 420px; margin: 26px auto 10px; }
+.ring .outer { position: absolute; inset: 0; border-radius: 50%; border: 4px solid rgba(255,255,255,.18); }
+.ring .shrink { position: absolute; inset: 60px; border-radius: 50%; border: 6px solid var(--gold-soft); box-shadow: 0 0 30px var(--gold); }
+.ring .target { position: absolute; inset: 120px; border-radius: 50%; border: 10px solid rgba(255,140,60,.9); box-shadow: 0 0 40px rgba(255,120,40,.8), inset 0 0 30px rgba(255,120,40,.6); }
+.ring .core { position: absolute; inset: 165px; border-radius: 50%; background: radial-gradient(circle,#fff6d8,#ff9a3a 60%,#7a2a00); }
+.beats { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.beats i { width: 46px; height: 12px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.beats i.p { background: #ffe39a; box-shadow: 0 0 12px #ffd36b; }
+.beats i.g { background: #9be39b; }
+.beats i.m { background: #ff6b6b; }
+.quality { display: flex; justify-content: center; gap: 8px; margin-top: 18px; font-size: 30px; color: var(--gold-soft); text-shadow: 0 0 14px var(--gold); }
+</style></head><body>
+<div class="bg" style="background-image:url(../../../Location_Designs/02_Kindle/02_Kindle_B.png);filter:brightness(.55)"></div>
+<div class="panel steps"><span class="st done">&#10003; Choose</span><span class="st done">&#10003; Heat</span><span class="st on">&#9874; Hammer</span><span class="st">Quench</span></div>
+<div class="panel anvil ornate">
+  <div class="title"><div class="h" style="font-size:20px">Ozzie's Anvil</div><div class="rule"></div></div>
+  <div class="small" style="margin-top:6px">Put what you want to forge on the anvil.</div>
+  <div class="slots"><div class="sl"><img src="../../Art/Icons/cards/Glass_Bomb.png"></div><div class="sl" style="border-style:solid;background:radial-gradient(circle,rgba(176,100,255,.35),rgba(0,0,0,.3));color:var(--text);flex-direction:column">&#9876;<span style="font-size:11px;margin-top:4px">Glassedge</span></div><div class="sl">+ Catalyst</div></div>
+  <div class="arrow">&#9660;</div>
+  <div class="result"><div class="ic">&#9876;</div><div><div style="color:var(--legendary);font-weight:900;font-size:12px;letter-spacing:.12em">LEGENDARY (IF MASTERWORK)</div><div class="h" style="font-size:20px;margin-top:4px">Prism Edge</div><div class="small" style="margin-top:4px">Glassedge + Glass Bomb: hits leave refracting shards.</div></div></div>
+  <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:14px"><span class="small">Success chance</span><b>78%</b></div>
+  <div class="bar" style="margin-top:6px"><i style="width:78%;background:linear-gradient(90deg,#ffb347,#9be39b)"></i></div>
+  <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:14px"><span class="small">Cost</span><b><span class="star" style="width:14px;height:14px"></span> 42,000 · 6 Glass Shards</b></div>
+</div>
+<div class="panel heat">
+  <div class="h" style="font-size:17px">Heat</div><div class="small" style="text-align:center">Hold <span class="key">Space</span> to pump the bellows.<br>Keep it in the green.</div>
+  <div class="tube"><div class="zone"></div><div class="needle"></div></div>
+  <div style="font-weight:900;font-size:22px;color:#9be39b">In the zone · 6.2 s</div>
+</div>
+<div class="panel hammer ornate">
+  <div class="title"><div class="h" style="font-size:20px">Hammer</div><div class="rule"></div><span class="pill">Strike 5 of 7</span></div>
+  <div class="small" style="margin-top:6px">Click (or tap) when the gold ring meets the glowing metal.</div>
+  <div class="ring"><div class="outer"></div><div class="shrink"></div><div class="target"></div><div class="core"></div></div>
+  <div class="beats"><i class="p"></i><i class="p"></i><i class="g"></i><i class="p"></i><i></i><i></i><i></i></div>
+  <div style="text-align:center;margin-top:10px;font-weight:900;font-size:26px;color:#ffe39a;text-shadow:0 0 16px #ffb347">PERFECT!</div>
+  <div class="quality">&#9733;&#9733;&#9733;&#9733;<span style="opacity:.3">&#9733;</span></div>
+  <div style="text-align:center" class="small">Masterwork at 5 stars · each Perfect adds a star · a miss can crack it</div>
+</div>
+</body></html>

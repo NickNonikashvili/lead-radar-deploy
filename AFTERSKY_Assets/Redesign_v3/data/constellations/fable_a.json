@@ -1,0 +1,2126 @@
+[
+ {
+  "name": "The Tortoise",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "jade green and desert-sand gold, with a silver-blue Fable rim",
+  "fantasy": "You are the slowest thing on the battlefield and the last one standing: you walk through their combos, soak the burst, and cross the finish line just as they run out of stamina.",
+  "passive": {
+   "name": "Slow and Steady",
+   "effect": "You can't sprint: your top speed is a steady 22 studs/s trot that never costs stamina. Slows on you are 60% weaker, and every 2 s you keep moving without dashing grants a Steady stack (max 8, +3% damage reduction each); a knockdown removes half."
+  },
+  "m1": "Four heavy shell-knuckle punches (0.45 s each); the 4th is a shoulder-shell bump with light hyper armor that shoves 8 studs.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Hockey Puck",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Pull into your shell and spin forward 35 studs, bouncing off up to 2 walls; enemies clipped take tier 2 and are batted aside. Hold to steer for up to 2 s. Frontal damage is halved while spinning.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 35,
+    "cc": "knockback 10 studs",
+    "vfx": "Your jade shell becomes a spinning disc trailing sand-gold sparks inside a silver-blue rim ring; a hollow 'tonk' rings on every wall bounce.",
+    "counter": "Jump: the spin only hits grounded targets, and its wall bounces follow clean, readable angles."
+   },
+   {
+    "key": "X",
+    "name": "Patience",
+    "input": "tap-or-hold",
+    "kind": "counter",
+    "effect": "Tap: a short Steady Palm (tier 2, 0.6 s stun), the kit's combo starter. Hold: brace your shell for up to 2.5 s (front 160 degrees takes no damage) and store 1 Patience per blocked hit (max 4); release for a ground-cracking palm at tier 2 plus 1 per 2 Patience, with a 1.0 s stun.",
+    "damage_tier": 4,
+    "cooldown_s": 10,
+    "range_studs": 10,
+    "cc": "0.6 s stun (tap); 1.0 s stun (charged release)",
+    "vfx": "Shell plates lock with a click and glow brighter green-white with each stored hit; the release sends out a ring of sand and a deep gong.",
+    "counter": "Grab him (grabs beat a brace) or hit his back. Or simply stop attacking and let the brace run out empty."
+   },
+   {
+    "key": "C",
+    "name": "Overconfidence",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Lob a slow, gently homing hare-ear wisp (60 studs). For 6 s the target gains a stack for every dash, sidestep or second of sprinting (max 4); at 4 stacks or when the curse ends they trip, taking tier 1 and a 0.3 s stun per stack.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 60,
+    "cc": "trip: up to 1.2 s stun",
+    "vfx": "Two ghostly green-white hare ears sprout over the target's head and twitch faster as stacks build; the trip kicks up a puff of glass sand and a cartoon 'whump'.",
+    "counter": "Walk. The ears show your stack count; if you don't dash or sprint for 6 s, the curse fizzles harmlessly."
+   },
+   {
+    "key": "V",
+    "name": "Finish Line",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Paint a glowing finish line up to 80 studs away, then trundle to it in a straight line over 1.6 s with unstoppable armor (no stun, no knockback, 30% damage reduction). Enemies in your lane are scooped along and launched when you cross it with a tier 4 shockwave (14 studs).",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 80,
+    "cc": "drag, then launch (0.8 s airborne)",
+    "vfx": "A checkered chalk-white and gold line paints itself across the ground with a starter-pistol crack; you leave twin jade tracks and a wake of sand, and crossing pops a burst of gold confetti-light.",
+    "counter": "The lane is painted 0.6 s before he moves: step out of it, or wait beyond the line and punish his 0.8 s recovery after he crosses."
+   },
+   {
+    "key": "F",
+    "name": "The Oldest Shell",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "After a 1.2 s windup, become a 26-stud Ancient Tortoise with a crystal-glass shell for 20 s: +45% max HP as a shield, immune to knockback and slows, M1 becomes 14-stud stomps (tier 3), Z becomes a 60-stud Shell Slide and X becomes Withdraw (2 s, blocks all damage from the front and sides). Recast to end with Slow Slam: rear up and drop for tier 4 in 20 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 95,
+    "range_studs": 20,
+    "cc": "stomps 0.4 s stagger; Slow Slam knockdown",
+    "vfx": "A starting-line ring draws itself on the ground, then jade plates veined with glowing sand-gold glass erupt into a shell the size of a house; every stomp leaves a hexagonal footprint of light and the finisher ripples a silver-blue shockwave.",
+    "counter": "He is huge and still slow: kite him and hit the glowing seam under his tail (+25% damage taken). Slow Slam has a 1 s rear-up; leave the ring."
+   }
+  ],
+  "awakening": "Hockey Puck bounces 4 times and ends in a hop-slam; Patience stores up to 6 hits and reflects the first projectile it blocks; The Oldest Shell lasts 25 s and Finish Line works inside it as a 100-stud stampede.",
+  "combo": "C (curse) > M1 x3 > X tap (stun) > V Finish Line through them > M1 x2 > Z bounced off a wall back into them",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T6_RUN",
+    "title": "The Race No One Watched",
+    "region": "The Glasslands",
+    "landmark": "The buried highway with the faded starting line",
+    "min_level": 180,
+    "time_condition": "night",
+    "rumor": "Out in the Glasslands there's a race that started long ago and was never finished. The hare is still waiting at the line, and it's sure you'll lose.",
+    "clues": [
+     "Whoever wins this race never once hurries.",
+     "Paint flakes under the sand here: a white line across an old road. Something with long ears sits beside it after dark.",
+     "Stand on the starting line of the buried highway at night and walk. No sprint, no slide, no dash, no glide, and reach the end before dawn. If you run, the race never happened."
+    ],
+    "trigger": "At night, step onto the faded starting line while the glowing Forgotten hare sits beside it, then walk forward.",
+    "steps": [
+     "The hare bolts down the highway and vanishes; the race has begun and nothing tells you.",
+     "Walk the 2,500-stud highway before dawn. Sprinting, sliding, dashing, gliding or any movement ability silently ends it; Forgotten ambush you on the way, so fight, but never run.",
+     "Near the end the hare sleeps under a broken road sign. Walk past without attacking within 30 studs of it."
+    ],
+    "final": "Cross the finish line and the hare wakes up furious. It is the fastest boss in the game and can't be chased: it only takes damage from parries, perfect blocks and counter-hits. Out-wait it and the star drops onto the finish line.",
+    "fail": "Running, dying, waking the hare or meeting the dawn ends the race silently; the hare is back at the line the next night. The rumor stays active.",
+    "minutes": 22
+   },
+   {
+    "variant": 2,
+    "template": "T1_TRIAL",
+    "title": "The Old Walker",
+    "region": "The Glasslands",
+    "landmark": "Mirror flats and spire forests",
+    "min_level": 200,
+    "time_condition": "day",
+    "rumor": "On the Glasslands mirror flats, something old has been walking the same circle for longer than anyone has been alive. It has never stopped once. Go and make it stop.",
+    "clues": [
+     "It is never in a hurry, and it never needs to be.",
+     "Among the glass spires, a single line of footprints loops the same path, worn a hand deep. Walk with the loop, never against it.",
+     "Walk one full lap of the worn footprint loop on the mirror flats, in the same direction as the tracks and at walking pace, and the walker will stop to look at you."
+    ],
+    "trigger": "Walk one full lap of the worn footprint loop in the tracks' direction without sprinting.",
+    "steps": [
+     "Halfway round, a second set of tracks falls in behind yours. Don't turn around until the lap is complete.",
+     "Finish the lap: a glass-shelled Old Walker stops in its tracks, and the mirrors fold into a private arena."
+    ],
+    "final": "Duel the Old Walker. Its shell blocks everything from the front, and each of your hits deals more the longer you waited before it (up to x3 after 4 s). Button-mashing fills its Patience meter, and full Patience fires a sand shockwave. Circle, wait, strike once and hard.",
+    "fail": "Dying or leaving the arena ends the duel and the Walker resumes its loop; try again at once from the loop. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T5_ESCORT",
+    "title": "Never Stops",
+    "region": "The Rootwild",
+    "landmark": "The old main road and the Ruined City Gate",
+    "min_level": 160,
+    "time_condition": "dawn",
+    "rumor": "A very small traveler is crossing the Rootwild on the old main road, and every night the hares turn it back. Walk with it. Don't carry it.",
+    "clues": [
+     "It moves at the pace of a heartbeat, and it won't be carried.",
+     "Somewhere on the old main road below the root-gripped towers, a shell-shaped pebble glows green-white and creeps an inch a minute. Listen for paws in the ferns.",
+     "At dawn, crouch beside the glowing pebble on the old main road. The little tortoise will wake and set off for the Ruined City Gate."
+    ],
+    "trigger": "At dawn, crouch for 5 s beside the glowing shell on the old main road.",
+    "steps": [
+     "The little glass tortoise walks for the Ruined City Gate at 6 studs/s. It never stops and can't be picked up.",
+     "Forgotten hares dart out of the ferns to snatch it; each one that succeeds carries it 20 studs back. Block them, body-check them or drop them.",
+     "Halfway, fallen roots cross the road: knock the leaning trunks down into a ramp before it reaches them."
+    ],
+    "final": "At the gate, the Hare Pack Leader runs rings around you to tire you out while the tortoise keeps walking. If it passes under the Ruined City Gate while you're still standing, the star is waiting on the other side.",
+    "fail": "If the tortoise is carried back to the start or you go down, it curls up and fades; it sets out again the next dawn. The rumor stays active.",
+    "minutes": 18
+   },
+   {
+    "variant": 4,
+    "template": "T2_GAUNTLET",
+    "title": "The Road That Stops",
+    "region": "Old Babel",
+    "landmark": "The elevated highway that snaps off in mid-air",
+    "min_level": 170,
+    "time_condition": "dusk",
+    "rumor": "In Old Babel there's a road that simply stops in mid-air, and someone has painted a finish line right on its edge. The Forgotten badly want to push somebody off it.",
+    "clues": [
+     "You win this one by staying put. Slow is not the same as moved.",
+     "Where the elevated highway breaks off, a chalk line glows on the very last slab, and the wind there always blows toward the drop.",
+     "At dusk, stand on the finish line at the broken end of the elevated highway and don't take a single step back for a full minute."
+    ],
+    "trigger": "At dusk, stand on the glowing line at the broken end of the elevated highway and hold still for 60 s.",
+    "steps": [
+     "Six waves of Forgotten sprinters charge down the highway to shove you over the edge. Only knockback matters; they barely hurt.",
+     "Every two waves the slab cracks and the line slides back 10 studs. Step back with it, never forward.",
+     "Wave 5 brings Hare Couriers that dash straight through you; block them and they bounce off the edge instead."
+    ],
+    "final": "The last wave is a Forgotten tow-hare, a huge sprinting brute that charges three times. Block or brace every charge without leaving the line; being pushed off resets the wave. On the third charge it trips over the edge, and the star rolls onto the line.",
+    "fail": "Falling, or being pushed 20 studs past the line, ends it silently; the line glows again next dusk. The rumor stays active.",
+    "minutes": 14
+   }
+  ]
+ },
+ {
+  "name": "Icarus",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "molten sun-orange and melting-wax white, with a silver-blue Fable rim",
+  "fantasy": "You live in the air: leap, hang over the fight and fall on people like a meteor, always one wingbeat away from flying too high.",
+  "passive": {
+   "name": "Wings of Wax",
+   "effect": "Hold jump in the air to glide (free for 4 s, then stamina). Every 10 studs you are above your target adds +3% damage (max +30%). In daylight, 6 s above 80 studs melts your wings: no glide and no Updraft for 4 s. At night the limit is gone."
+  },
+  "m1": "Four quick feather-blade slashes; in the air the chain becomes a 3-hit aerial string ending in a downward spike that knocks down.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Updraft",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Spring 60 studs straight up on a burst of hot air, or 35 studs forward if you're holding a direction. Enemies within 8 studs of your takeoff are popped 10 studs into the air.",
+    "damage_tier": 1,
+    "cooldown_s": 7,
+    "range_studs": 60,
+    "cc": "small launch (0.4 s airborne)",
+    "vfx": "A column of shimmering heat full of loose white feathers; a deep whoosh like a blacksmith's bellows.",
+    "counter": "The launch is tiny: back off when heat shimmers under his feet, and punish the slow descent if he wastes his glide."
+   },
+   {
+    "key": "X",
+    "name": "Feather Storm",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Beat your wings to fire a 30-degree cone of 8 burning feathers (45 studs, tier 1 each, max 3 on one target). Feathers drift with the wind and stick in the ground for 3 s, burning anyone who steps on them.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 45,
+    "cc": "light flinch; burning ground 3 s",
+    "vfx": "Wax-white feathers with glowing orange tips, curling smoke lines behind each; they hiss as they land and smolder.",
+    "counter": "Close the distance: the cone is weak point-blank. Walk around the smoldering patches, not through them."
+   },
+   {
+    "key": "C",
+    "name": "Daedalus' Thread",
+    "input": "aim",
+    "kind": "grab",
+    "effect": "Fling a golden wax thread (70 studs). On hit it tethers the target for 4 s: they're slowed 25% and you see their predicted path. Recast to reel yourself in for a flying knee (tier 2, 0.6 s stun), the kit's combo starter.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 70,
+    "cc": "25% slow for 4 s; recast knee 0.6 s stun",
+    "vfx": "A taut golden thread glowing like a kite line; a pale afterimage of the target shows where they're about to move.",
+    "counter": "The thread is a slow projectile: sidestep it, or snap it by putting a wall or pillar between you."
+   },
+   {
+    "key": "V",
+    "name": "Sun Dive",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "From at least 25 studs up, dive in a straight line at the aimed point. Damage scales with the height you fall from (tier 2 at 25 studs, tier 4 at 100+), and the impact blasts 12 studs with a knockdown. The dive never deals you fall damage.",
+    "damage_tier": 4,
+    "cooldown_s": 14,
+    "range_studs": 100,
+    "cc": "knockdown (0.6 s)",
+    "vfx": "You fold your wings and become an orange comet with a white wax trail; a red-gold target circle lights the ground 0.5 s before impact, which rings like a struck gong.",
+    "counter": "Watch for the ground circle and sidestep at the last moment: a missed dive leaves him stuck for 0.9 s. Under a roof, he can't dive at all."
+   },
+   {
+    "key": "F",
+    "name": "Too Close to the Sun",
+    "input": "hold",
+    "kind": "aoe",
+    "effect": "Hold up to 2 s to soar 120 studs up as your wings ignite (you can be hit), then release to fall as a small sun onto a marked 30-stud zone: tier 5 at the center, tier 3 at the edge, and the crater stays molten for 4 s. Afterwards your wings are spent: no glide or Updraft for 6 s.",
+    "damage_tier": 5,
+    "cooldown_s": 100,
+    "range_studs": 30,
+    "cc": "center: knockdown and launch (0.8 s); molten ground",
+    "vfx": "The sky behind you flares white-gold, a giant orange sun-ring paints the target zone for 1.5 s, and the impact throws up a dome of light and molten wax; feathers drift down for seconds afterward.",
+    "counter": "The ring shows for 1.5 s before he lands: leave it. Afterwards he can't fly for 6 s, which is your window."
+   }
+  ],
+  "awakening": "Updraft gains a second charge; Sun Dive leaves a burning trail and can chain into a second dive within 1.5 s; Too Close to the Sun drags enemies 8 studs toward the center of its ring just before impact.",
+  "combo": "C thread > recast knee (stun) > M1 x3 > Z Updraft (pops them) > aerial M1 x3 > V Sun Dive back down onto them",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T6_RUN",
+    "title": "Too Close",
+    "region": "The Skyfall Isles",
+    "landmark": "Updraft columns: stardust vents rising between tiers",
+    "min_level": 900,
+    "time_condition": "noon",
+    "rumor": "High above the Wound, on the Skyfall Isles, someone left a pair of wings half-finished. Twelve feathers are missing, and they won't keep in the sun.",
+    "clues": [
+     "Every feather starts melting the moment you take the first. Plan your route before you touch one.",
+     "Wax drips upward here, toward the sun. White feathers are stuck in the guardrails of the snapped highway spans.",
+     "At noon, ride the tallest stardust updraft to its peak and jump off toward the sun. Something will catch you."
+    ],
+    "trigger": "At noon, ride an updraft column to its peak and jump toward the sun.",
+    "steps": [
+     "An updraft catches you and you're given wax wings for this mission only.",
+     "Collect twelve wax feathers hidden on chains, eye-bolts and highway spans; every feather melts 60 s after you take the first.",
+     "Fly the Labyrinth: a floating maze of debris that rearranges itself whenever you aren't looking at it."
+    ],
+    "final": "At the Labyrinth's heart, a bull-headed Forgotten fights you on floating platforms over open sky, and your borrowed wings start melting the moment the fight begins (your glide shrinks every 20 s). Falling ends the attempt.",
+    "fail": "Falling, or letting a feather melt, drops you back on the isles without wings; try again the next noon. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 2,
+    "template": "T1_TRIAL",
+    "title": "The Middle Way",
+    "region": "The Drowned Coast",
+    "landmark": "The lighthouse on the headland",
+    "min_level": 190,
+    "time_condition": "day",
+    "rumor": "On the Drowned Coast, the echo of an old craftsman stands on the headland and stares at the sea. He's waiting for someone who listens.",
+    "clues": [
+     "Not too low, where the sea wets the feathers. Not too high, where the sun melts the wax.",
+     "Around the lighthouse, the gulls never fly above the lamp room or below the rocks. Fly where they fly.",
+     "Glide from the lighthouse's top gallery to the end of the pier without rising above the lamp or touching the water. The old man will turn around."
+    ],
+    "trigger": "Glide from the lighthouse gallery to the end of the pier, staying between the lamp's height and the waterline.",
+    "steps": [
+     "The craftsman's echo turns, nods once and hands you a borrowed pair of wings.",
+     "The headland folds into a private pocket between a burning sky and a churning sea."
+    ],
+    "final": "Duel Daedalus' Echo on floating cliffs. He fights with a hammer and wax snares, and the arena has two killing bands: above 80 studs your wings melt, below 20 studs the spray drags you down. Stay in the middle, dodge his snares, and dive on him when he plants his hammer.",
+    "fail": "Dying, or lingering in either band, ends the duel; try again any day. The rumor stays active.",
+    "minutes": 12
+   },
+   {
+    "variant": 3,
+    "template": "T7_RIDDLE",
+    "title": "What Flies and Never Breaks",
+    "region": "Old Babel",
+    "landmark": "The twisted Spire with its red aviation lamp",
+    "min_level": 210,
+    "time_condition": "night",
+    "rumor": "Every night something climbs Old Babel's twisted Spire and falls off it without a sound. It wants to know whether anyone else will climb.",
+    "clues": [
+     "Riddle: I have no wings, yet I fly. I fall, and I never break. Let me go from the highest warning light and I'll show you where he landed.",
+     "The red lamp on the twisted Spire has burned longer than anyone remembers. Something small and white is caught in its cage.",
+     "Climb to the red aviation lamp on the twisted Spire, take the white feather from its cage and drop it. Follow it on the wind, and never let it out of sight."
+    ],
+    "trigger": "Take the wax feather from the Spire's lamp cage and let it go with the Drop action.",
+    "steps": [
+     "The feather drifts across Old Babel's rooftops on the wind; lose sight of it for 5 s and it melts.",
+     "It settles on the drowned plaza over a wax-coated stone, where a boy-shaped ripple lies under the water.",
+     "Dive in and touch the stone."
+    ],
+    "final": "The water erupts as the Fallen Wings, a Forgotten of melted wax and feathers, rises and climbs higher with every exchange; the higher it gets the harder it hits. Bring it down before the 3-minute sun timer fills: if it reaches the sun, it melts and takes the star with it.",
+    "fail": "If the feather melts, the Fallen Wings escapes, or you die, a new feather catches in the lamp cage at the next nightfall. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "The One Who Keeps Falling",
+    "region": "The Glasslands",
+    "landmark": "Star impact sites: fulgurites still flecked with starlight",
+    "min_level": 230,
+    "time_condition": "day",
+    "rumor": "Every day in the Glasslands something falls burning out of the sky, picks itself up and tries again. It will keep trying until somebody catches it.",
+    "clues": [
+     "Follow what drips. It hardens white in the sand and points the way he went.",
+     "Each fall leaves a fresh scorch beside a starlit fulgurite. The newest scorch is still soft and warm.",
+     "Wait at a fresh scorch at a star impact site. When the sky flashes orange, run toward the flash, not away: he always falls toward the brightest sand."
+    ],
+    "trigger": "During the day, touch the soft white wax in a fresh scorch mark at a Glasslands star impact site.",
+    "steps": [
+     "A burning figure streaks overhead and crashes beyond the dunes. Follow the white wax drips before they harden (40 s).",
+     "Three times you reach the crash too late; Forgotten moths drawn to the heat guard each scorch.",
+     "On the fourth fall he's too tired to climb high. Corner him among the glass spires."
+    ],
+    "final": "The Wax-Wing, a desperate aerial elite, refuses to land: he dives, glides and sheds burning feathers. Whenever he climbs above the dunes the sun scorches him and he takes double damage, so bait him high before you strike. Ground him three times to win.",
+    "fail": "Losing the trail for 60 s or dying sends him back into the sky; he falls again the next day. The rumor stays active.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "The Big Bad Wolf",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "storm-grey fur and grandmother's-shawl rose, with hungry amber eye-glow and a silver-blue Fable rim",
+  "fantasy": "You are the friendly face that isn't: stroll up in disguise, huff their cover down, and pounce before they work out the stranger has teeth.",
+  "passive": {
+   "name": "Grandmother's Clothes",
+   "effect": "After 8 s out of combat, enemies see you as a plain neutral Stray with no name tag. Your first hit out of disguise deals +25% and grants 3 s of +15% speed. Attacking or taking damage reveals you."
+  },
+  "m1": "Three fast claw swipes and a lunging jaw-snap that sparks amber light and carries you 6 studs forward.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Pounce",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Leap up to 40 studs at the aimed point. Land on an enemy to pin them (tier 2, 0.8 s stun); a miss leaves you open for 0.5 s.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 40,
+    "cc": "0.8 s pin (stun)",
+    "vfx": "A grey blur with rose-tinged afterimages and two amber eye-trails; the landing scatters leaves and a low growl.",
+    "counter": "He crouches and growls before the leap: sidestep at its peak, or parry to slap him out of the air."
+   },
+   {
+    "key": "X",
+    "name": "Huff and Puff",
+    "input": "hold",
+    "kind": "aoe",
+    "effect": "Inhale for up to 1.5 s, then blow a 30-stud cone that knocks enemies back 10 to 25 studs (by charge), breaks blocks and shields, and smashes straw, wood and glass walls.",
+    "damage_tier": 3,
+    "cooldown_s": 12,
+    "range_studs": 30,
+    "cc": "knockback up to 25 studs; guard break",
+    "vfx": "Your chest swells with a visible gust; the breath is a swirling rose-white gale full of straw and leaves, and walls burst into splinters of light.",
+    "counter": "Stand behind stone or brick: it can't break them or curve around corners. The inhale is 1.5 s of free hits."
+   },
+   {
+    "key": "C",
+    "name": "What Big Eyes",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "For 5 s, see every enemy below 50% health within 120 studs through walls, and move 20% faster toward the nearest one. Your next Pounce gains +15 studs range.",
+    "damage_tier": 0,
+    "cooldown_s": 18,
+    "range_studs": 120,
+    "cc": "none",
+    "vfx": "Your eyes flare huge and amber, the screen edges darken to forest, and wounded prey glow like lanterns through the walls.",
+    "counter": "Stay above half health and you're invisible to it; break line with high ground and keep moving."
+   },
+   {
+    "key": "V",
+    "name": "What Big Teeth",
+    "input": "aim",
+    "kind": "grab",
+    "effect": "Lunge 15 studs with a snapping grab. On hit, shake the target (tier 3) and fling them 20 studs. If they're below 20% health, you gulp them into shadow instead: they're defeated and you heal 15%.",
+    "damage_tier": 3,
+    "cooldown_s": 16,
+    "range_studs": 15,
+    "cc": "0.6 s grab-hold, then thrown 20 studs",
+    "vfx": "Jaws of rose-and-amber light snap shut around the target; a shadowy gulp, then ash and light motes puff out.",
+    "counter": "It's a grab, so attacking into it beats it. He bares glowing teeth for 0.4 s before the lunge; stay above 20% or keep your distance."
+   },
+   {
+    "key": "F",
+    "name": "The Big Bad",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Howl for 1 s (enemies within 20 studs flinch), then become a 22-stud shadow wolf for 20 s: +40% max HP, M1 becomes 14-stud claw sweeps (tier 3), Z becomes a 60-stud Pounce and X a house-flattening 45-stud Huff. Recast to Blow the House Down: a full-power gale and lunge for tier 4 that hurls enemies 30 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 45,
+    "cc": "howl 0.3 s flinch; recast knockback 30 studs",
+    "vfx": "A tattered rose shawl tears away as the wolf swells into storm-grey fur edged in silver-blue light, eyes like twin amber moons; every step leaves glowing pawprints and the howl dims the screen for a beat.",
+    "counter": "He's a huge target: focus him down. Blow the House Down has a 0.8 s chest-swell windup, so get behind something made of stone."
+   }
+  ],
+  "awakening": "Pounce chains into a second leap within 2 s; tapping Huff and Puff inhales instead, dragging enemies 10 studs toward you; The Big Bad lasts 25 s and What Big Teeth's finisher threshold rises to 25% while transformed.",
+  "combo": "Disguised approach > Z Pounce (pin) > M1 x3 > X tap huff into a wall (wall-splat) > V What Big Teeth",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T3_HUNT",
+    "title": "Through the Woods",
+    "region": "The Rootwild",
+    "landmark": "Grandmother's cottage at the end of the overgrown path",
+    "min_level": 210,
+    "time_condition": "night",
+    "rumor": "In the Rootwild there's a path to a little cottage, and something is waiting in Grandmother's bed. Stay on the path, whatever the trees tell you.",
+    "clues": [
+     "Dress for a visit to Grandmother, and bring something to carry her supper in.",
+     "Voices in the ferns call your name here. They are not friends. The path is the only safe ground.",
+     "Wear the red hooded cloak sold in Kindle, carry a basket, and walk the overgrown path to the cottage without stepping off it once. Then look at what's in the bed: eyes, ears, teeth."
+    ],
+    "trigger": "Wearing the red hooded cloak and carrying a basket, walk the overgrown path all the way to the cottage without leaving it.",
+    "steps": [
+     "The path shifts and the trees call you off it; a friendly Forgotten offers a shortcut. One step off the path ends it silently.",
+     "In the cottage, look at the figure in the bed: its eyes, then its ears, then its teeth, for 3 s each.",
+     "The Wolf tears free and vanishes into the dark woods. Hunt it by sound and by its breath steaming in the cold; when it turns to hunt you, its eyes glow just before it pounces."
+    ],
+    "final": "It drives you toward three huts of straw, sticks and brick, blowing down any you hide in. Reach the brick house and fight the Wolf there, where its breath can't break the walls.",
+    "fail": "Leaving the path or dying ends it without a word; the cottage stands empty until the next night. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T4_RITUAL",
+    "title": "Three Little Houses",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb: drowned street grid of half-sunk houses",
+    "min_level": 200,
+    "time_condition": "storm",
+    "rumor": "On one drowned street in the Drowned Coast's flooded suburb, three little doorways are scratched with the same mark. Whoever lived there was very afraid of the wind.",
+    "clues": [
+     "Build it cheap and it falls. Build it well and you sleep soundly. Build all three, in the order the story tells.",
+     "Three neighboring half-sunk houses have trotter marks scratched into their doors: one is thatched with reeds, one patched with driftwood, one built of red brick.",
+     "In a thunderstorm, lay a bundle of straw, a bundle of sticks and a brick at the matching doors, straw first and brick last. Then shut yourself inside the brick house."
+    ],
+    "trigger": "During a thunderstorm, place straw, sticks and a brick at the three marked doors in that order, then enter the brick house.",
+    "steps": [
+     "Gather the materials in the suburb: thatch from a rooftop, driftwood from a flood jam, a brick from a fallen chimney. Each must be carried in hand; sprinting drops it.",
+     "Lay them at the doors in order; each house rebuilds itself and a little pig's echo hides inside.",
+     "A storm breath blows down the straw house, then the sticks. Run the echoes to the brick house before the gusts catch them."
+    ],
+    "final": "The Wolf comes down the chimney. Fight it inside the brick house: it can't blow these walls down, so it climbs into the rafters and drops on you. Light the hearth as it drops to burn it back up the chimney and open a big damage window.",
+    "fail": "If an echo is caught or you die, the houses sink back into the flood; try again in the next thunderstorm. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T1_TRIAL",
+    "title": "Grandmother Is Knitting",
+    "region": "The Underway",
+    "landmark": "Dead stations: tiled walls, island pillars",
+    "min_level": 220,
+    "rumor": "Down in the Underway, an old woman in a rose-colored shawl sits knitting on a platform bench, waiting for a train that never comes. People who sit beside her don't come back up the stairs.",
+    "clues": [
+     "Grandmother always has time for a visitor. Sit with her a while.",
+     "One dead station here smells of pine and wet leaves. Three shawled figures knit on its benches, and only one has ever been seen to blink.",
+     "Sit beside each grandmother and watch her closely: the real ones have small eyes, small ears and very few teeth. Strike the one that fails all three."
+    ],
+    "trigger": "Use the Sit emote on the bench beside one of the shawled figures in the forest-scented station.",
+    "steps": [
+     "Sit with each grandmother for 5 s and watch for big eyes, big ears, big teeth.",
+     "Strike the Wolf. Choose wrong and the station goes dark while a growl circles you; survive 30 s and the benches reset."
+    ],
+    "final": "The shawl tears and the Wolf duels you on the platform in a private pocket. It melts into a crowd of frozen commuters between pounces and is only visible by the fog of its breath. At half health it starts huffing whole carriage doors at you.",
+    "fail": "Dying ends the duel; the grandmothers are back on their benches the next in-game day. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T5_ESCORT",
+    "title": "Don't Talk to Strangers",
+    "region": "The Graveyard of Trucks",
+    "landmark": "The jammed highway: four lanes of frozen traffic up the ridge",
+    "min_level": 180,
+    "time_condition": "dusk",
+    "rumor": "A little girl in a red hood is walking up the jammed highway in the Graveyard of Trucks with a basket for her grandmother. She keeps stopping to talk to strangers.",
+    "clues": [
+     "Keep her on the road. Every kind voice in the wrecks belongs to the same mouth.",
+     "Between the frozen lanes, a basket of bread sits on the hood of a car with its hazard lights still blinking. Its owner will be back for it.",
+     "Hand the basket to the red-hooded girl at the bottom of the jammed highway and walk beside her all the way to Kindle's south gate. Never let her step between the cars."
+    ],
+    "trigger": "Pick up the basket on the hazard-blinking car and give it to the red-hooded echo at the foot of the jammed highway.",
+    "steps": [
+     "She walks up the lanes toward Kindle. Friendly Strays wave from the wrecks and call her over; each one is the Wolf in a borrowed coat, so unmask them with a hit before she reaches them.",
+     "If she steps off the lanes, the Wolf snatches her: catch it within 20 s and strike it to make it drop her.",
+     "Near the ridge the scavenger fires go out and the road fills with fog."
+    ],
+    "final": "In the fog the Wolf drops every disguise and hunts you both. Keep her behind you and fight it on the highway; it only takes full damage right after it misses a pounce. Bring her to the south gate and the star is waiting in her basket.",
+    "fail": "If the Wolf carries her off or you go down, she's back at the bottom with her basket the next dusk. The rumor stays active.",
+    "minutes": 18
+   }
+  ]
+ },
+ {
+  "name": "The Monkey King",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "imperial gold and peach-blossom pink, with cloud-white trails, crimson staff tips and a silver-blue Fable rim",
+  "fantasy": "You are the most annoying fighter in the sky: a staff that grows across the arena, clones that copy your swing, and a cloud that never lets anyone pin you down.",
+  "passive": {
+   "name": "Seventy-Two Transformations",
+   "effect": "After a perfect sidestep, become a tiny golden monkey for 1.5 s: tiny hitbox, +60% speed, and your first hit out of it deals +30%. Your sidesteps cost 10 stamina instead of 15."
+  },
+  "m1": "Five spinning staff strikes, the staff growing to 10 studs on hits 3 and 5; the 5th is a pole-vault kick that bounces you back out of range.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Somersault Cloud",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Flip onto a golden cloud for up to 5 s of flight at double sprint speed (castable mid-air). Tap again to somersault off, kicking anyone below for tier 1 and a small launch.",
+    "damage_tier": 1,
+    "cooldown_s": 12,
+    "range_studs": 90,
+    "cc": "dismount kick: small launch (0.4 s)",
+    "vfx": "A puff of white-gold cloud with peach-pink edges; it leaves a curling contrail and a cheeky 'whoop' of laughter.",
+    "counter": "On the cloud he can only kick on the way off. Shoot him: any hit above tier 2 pops the cloud."
+   },
+   {
+    "key": "X",
+    "name": "Ruyi Extend",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Your staff shoots out to 45 studs in a straight line: tier 3, and the first enemy hit is hooked on the tip and reeled back to you with a 0.6 s stun. The kit's combo starter.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 45,
+    "cc": "pull to you, then 0.6 s stun",
+    "vfx": "The staff blurs gold with glowing crimson ends and rings with a clean 'clang' at full length, leaving a white-gold streak.",
+    "counter": "It's a straight line with a 0.3 s crouch windup: strafe off the line, or block it (it can't break guard)."
+   },
+   {
+    "key": "C",
+    "name": "Hair Clones",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Pluck and blow 3 hairs into golden clones that stand around you for 6 s and repeat your next 3 attacks at 40% damage from their own positions. Each dies in one hit, bursting into peach petals.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 15,
+    "cc": "copies your crowd control at 40% duration (stuns never stack past 1.2 s)",
+    "vfx": "You flick hairs from your wrist that pop into grinning gold monkeys outlined in cloud-white, each mirroring your stance.",
+    "counter": "They copy, they don't think: clones swing a beat after the real one. Any area attack wipes them all."
+   },
+   {
+    "key": "V",
+    "name": "Pillar of Heaven",
+    "input": "aim",
+    "kind": "aoe",
+    "effect": "Hoist your staff and slam it down at giant size: it crashes along a 50-stud lane for tier 4 and knocks down everything on it. The staff's shadow paints the lane during a 1 s windup.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 50,
+    "cc": "knockdown (0.6 s)",
+    "vfx": "The staff swells to a gold-and-crimson pillar as wide as a bus; a long shadow and a line of gold glyphs mark the lane, and the impact cracks the ground in bursts of cloud.",
+    "counter": "Get out of the shadow lane during the windup; if you're beside it, his back is open while he hoists."
+   },
+   {
+    "key": "F",
+    "name": "Havoc in Heaven",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "Laugh and go berserk for 6 s: +40% attack speed, every M1 sends a 10-stud staff shockwave, and light hits can't flinch you (stuns still work). The frenzy ends in Great Sage Slam: leap 40 studs up and drop a city-block staff on a marked 25-stud circle for tier 4.",
+    "damage_tier": 4,
+    "cooldown_s": 85,
+    "range_studs": 25,
+    "cc": "slam: knockdown and launch (0.8 s)",
+    "vfx": "Your eyes burn gold and a halo of crimson-and-gold clouds spins behind you; every strike sheds glowing peach-blossom shards, and the slam's golden ring shows 1 s before impact, ringing like a temple bell.",
+    "counter": "Don't trade with him during the frenzy; back off, because he only gets stronger by hitting. Be outside the slam ring, then punish his landing."
+   }
+  ],
+  "awakening": "Somersault Cloud lasts 8 s and lets you M1 from it; Hair Clones become 5 and also copy Ruyi Extend; Havoc in Heaven ends with a three-stage slam, the staff growing bigger each time.",
+  "combo": "X Ruyi Extend (reel in, stun) > M1 x4 > C Hair Clones > M1 x2 (clones copy) > V Pillar of Heaven > Z cloud away",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "Havoc",
+    "region": "The Wound",
+    "landmark": "The smooth stone egg on a rim boulder",
+    "min_level": 520,
+    "time_condition": "night",
+    "rumor": "On the rim of the Wound sits a stone egg nobody can crack. Something inside it is laughing, and it wants out badly enough to make trouble in heaven.",
+    "clues": [
+     "Seventy-two is a lucky number, for some.",
+     "One boulder on the glowing rim holds a perfectly smooth stone egg. It makes no sound when struck. Not at first, anyway.",
+     "Strike the stone egg exactly 72 times, never pausing more than 3 s. Then, in a single night, wreck the nine peach trees on the isles above."
+    ],
+    "trigger": "Hit the smooth stone egg 72 times without a pause longer than 3 s.",
+    "steps": [
+     "The egg splits and a laughing echo leaps out and dares you to wreck heaven with it.",
+     "In one in-game night, ride the updrafts and destroy nine glowing Peach Trees on the Skyfall Isles, each guarded by Forgotten celestial soldiers.",
+     "Storm the floating Jade Palace. Halfway through, a colossal hand of light closes over it: climb out up the inside of a finger."
+    ],
+    "final": "On the palm of the hand, the Monkey King himself fights you with clones, transformations and a staff that fills the arena. Below a quarter health the palm starts closing; finish him before the fingers meet.",
+    "fail": "Dying, or letting dawn come before the ninth tree falls, seals the egg again until the next night. The rumor stays active.",
+    "minutes": 35
+   },
+   {
+    "variant": 2,
+    "template": "T1_TRIAL",
+    "title": "The Third Eye",
+    "region": "The Skyfall Isles",
+    "landmark": "Giant rusted mooring chains spanning the gaps",
+    "min_level": 900,
+    "rumor": "High on the Skyfall Isles, a heavenly general with a third eye walks the great mooring chains, looking for a monkey who once made a fool of him. He'll settle for you.",
+    "clues": [
+     "He sees through every trick but one: the one you didn't plan.",
+     "Between two isles the rusted mooring chains ring like bells whenever someone rude walks across them. Walk them, and be rude.",
+     "Cross the longest mooring chain without touching the silver-ringed eye-bolts, then use the Laugh emote at the far end. The general will come down to put you in your place."
+    ],
+    "trigger": "Cross the longest mooring chain and use the Laugh emote on the far isle.",
+    "steps": [
+     "The chains ring and a white-armored general with a glowing third eye and a silver hound drops onto the chain behind you.",
+     "The isles fold into a private pocket of swaying chain bridges over the Wound's light."
+    ],
+    "final": "Duel Erlang's Echo on the swaying chains. His third eye exposes clones and disguises, and his hound snaps at you whenever you stand still. Acrobatics beat him: every perfect sidestep blinds the eye for 3 s, and hits from behind deal triple. Knock him off the chains three times.",
+    "fail": "Falling or dying ends the duel; the chains stay silent until the next in-game day. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T6_RUN",
+    "title": "One Somersault",
+    "region": "The Wound",
+    "landmark": "The snapped highway at the south rim",
+    "min_level": 540,
+    "rumor": "Somewhere on the Wound's glowing rim stand five golden pillars that mark the edge of the world. A monkey once got there in a single leap and signed his name, and nobody has beaten his time.",
+    "clues": [
+     "Fast isn't enough. You need to be cheeky about it.",
+     "Golden graffiti on the snapped highway at the south rim reads like a scoreboard. The record has never been beaten.",
+     "Touch the golden graffiti on the snapped highway, run the radial fissures down to the Crater Heart and back up an updraft to the five pillars in under 3 minutes, then sign the middle pillar."
+    ],
+    "trigger": "Touch the golden graffiti scrawled on the snapped highway at the south rim.",
+    "steps": [
+     "A cloud-shaped timer appears: 180 s. Run the radial fissures to the Crater Heart; stray off a fissure and its glow burns you.",
+     "Grab a golden peach at the Heart (+15 s), then ride an updraft column up and leap the rim ridges to the five tall golden pillars.",
+     "Sign the middle pillar (interact) before the timer runs out."
+    ],
+    "final": "The pillars curl: they are fingers, and the hand is closing. Sprint the length of the giant palm as the fingers fold in behind you, smash through the laughing echo clones that block the way, and leap out between thumb and finger before it shuts.",
+    "fail": "Running out of time or falling ends it; the graffiti fades and returns the next in-game day. The rumor stays active.",
+    "minutes": 12
+   },
+   {
+    "variant": 4,
+    "template": "T2_GAUNTLET",
+    "title": "The Peach Keeper",
+    "region": "The Rootwild",
+    "landmark": "The World Tree and the Nine Nights well",
+    "min_level": 260,
+    "time_condition": "night",
+    "rumor": "A golden peach has ripened high in the World Tree, in the Rootwild. Heaven wants it back and is sending soldiers. Somebody has to guard it. Or eat it.",
+    "clues": [
+     "Heaven once made the worst possible choice of orchard keeper. Be worse.",
+     "Above the Nine Nights well, one branch of the World Tree bends under a single glowing peach, and celestial banners flutter in the canopy at night.",
+     "Climb to the bent branch above the Nine Nights well at night and pick the golden peach. Then hold that branch."
+    ],
+    "trigger": "At night, pick the golden peach from the bent branch above the Nine Nights well.",
+    "steps": [
+     "Six more peaches ripen around you as heavenly soldiers descend on cloud ladders in 6 waves to take them back.",
+     "Each peach you eat fully heals you and adds +10% damage for the run, but makes the next wave bigger. Each peach a soldier steals is gone.",
+     "Keep at least one peach to the end."
+    ],
+    "final": "The Heavenly General arrives on a cloud chariot with a mirror shield that reflects projectiles. Crack the mirror with three heavy hits, then knock him off the branch. If even one peach is left, it splits open with the star inside.",
+    "fail": "If every peach is stolen or you fall, heaven reclaims the branch until the next night. The rumor stays active.",
+    "minutes": 16
+   }
+  ]
+ },
+ {
+  "name": "The Boy Who Cried Wolf",
+  "grade": "Fable",
+  "type": "Valor",
+  "signature_color": "warning-flare red and wool white, with a silver-blue Fable rim",
+  "fantasy": "You're the trickster scout who runs the whole fight from range: fake alarms, a sling that punishes every dodge, a flock that clogs the lane, and a wolf that shows up exactly when they think you're lying.",
+  "passive": {
+   "name": "The Real Wolf",
+   "effect": "If a player hits you within 20 s of your last Cry Wolf, a spectral wolf leaps out of your shadow and bites back: tier 2 and a 0.6 s stun, opening your escape (once every 40 s). Allies see your Cry Wolf markers in a slightly different red, so only enemies are fooled."
+  },
+  "m1": "Three sweeping shepherd's-crook hooks and a sling-flick finisher that fires a short stone (20 studs).",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Shepherd's Sling",
+    "input": "tap-or-hold",
+    "kind": "projectile",
+    "effect": "Whirl and loose a sling stone with a real arc (120 studs, tier 2); a headshot dazes for 0.8 s, the kit's combo starter. Hold for 0.8 s to charge a faster, flatter tier 3 shot.",
+    "damage_tier": 3,
+    "cooldown_s": 5,
+    "range_studs": 120,
+    "cc": "headshot: 0.8 s daze (stun)",
+    "vfx": "The sling whirs red-orange; the stone leaves a thin wool-white trail and a whistle that climbs in pitch.",
+    "counter": "It has travel time and drop: strafe unpredictably and close the distance. Blocking turns a headshot into a body hit."
+   },
+   {
+    "key": "X",
+    "name": "Crook Vault",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Hook your crook on any ledge, ally, sheep or wall within 30 studs and vault to it. Hook an enemy and you yank them 8 studs toward you instead and vault-kick them for tier 2.",
+    "damage_tier": 2,
+    "cooldown_s": 9,
+    "range_studs": 30,
+    "cc": "8-stud yank, light stagger",
+    "vfx": "A wooden crook that stretches with a red ribbon of light, a snap of rope, and a flip with a flutter of wool.",
+    "counter": "The hook is a quick line: sidestep it, or stand where he can't land, away from ledges and walls."
+   },
+   {
+    "key": "C",
+    "name": "Cry Wolf",
+    "input": "tap-or-hold",
+    "kind": "summon",
+    "effect": "Shout at a spot within 80 studs: a howling red wolf marker appears, identical every time. Tap for a fake (6 s cooldown, nothing happens). Hold 0.5 s for real: after 1 s a spectral wolf erupts and savages a 12-stud circle for tier 3 and a knockdown, putting the move on an 18 s cooldown.",
+    "damage_tier": 3,
+    "cooldown_s": 18,
+    "range_studs": 80,
+    "cc": "real wolf: knockdown (0.6 s)",
+    "vfx": "A red warning ring with a howling wolf head of light flickers over the spot; the real wolf bursts out in red and silver-blue smoke with glowing eyes.",
+    "counter": "Every marker is a 12-stud circle that waits 1 s, so stepping out is cheap. Count his cooldowns: right after a real wolf, the next few cries are fakes."
+   },
+   {
+    "key": "V",
+    "name": "Flock",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Release 6 ghost sheep that stampede 40 studs forward (tier 1 and a 6-stud shove to anyone trampled), then mill around for 5 s as physics bodies that block paths and stop bullets.",
+    "damage_tier": 1,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "6-stud shove; path blocking",
+    "vfx": "Fluffy wool-white sheep with glowing red bells that baa, bounce, and pop into puffs of light when struck.",
+    "counter": "One sweeping attack or any area hit scatters the flock; they can't climb, so go over them."
+   },
+   {
+    "key": "F",
+    "name": "The Wolf Came",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Crank the old siren: a red alarm wave spreads 60 studs for 1.2 s, then a spectral alpha and 4 wolves burst out of every Cry Wolf marker from the last 10 s (plus one at your side) and charge the nearest enemies. Bites total tier 4 (max 2 per target, each a knockdown), and allies in range gain +15% speed for 6 s.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 60,
+    "cc": "knockdown per bite (0.6 s), max 2 bites per target",
+    "vfx": "A rotating red siren light sweeps the area with a rising wail; wolves of grey-red static and smoke leap from the ground with silver-blue eyes, and their bites burst into red sparks and wool-white wisps.",
+    "counter": "The siren wails for 1.2 s before the wolves come: break line of sight. Each wolf charges in a straight line at its target, so a late sidestep makes it miss."
+   }
+  ],
+  "awakening": "Shepherd's Sling fires a second stone a beat later that also dazes; a fake Cry Wolf becomes real if an enemy stands inside it for the full second; The Wolf Came leaves the alpha as a 10 s companion that hunts whoever you last marked.",
+  "combo": "C real Cry Wolf on their dodge path > Z charged sling headshot (daze) > X Crook Vault yank > M1 x3 > V Flock to pin them against a wall",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T2_GAUNTLET",
+    "title": "Nobody Came",
+    "region": "The Drowned Coast",
+    "landmark": "The broadcast tower on the hills with its emergency siren",
+    "min_level": 240,
+    "time_condition": "night",
+    "rumor": "On the Drowned Coast hills stands a broadcast tower with an old siren that people take for scenery. Sound it often enough, and one night the wolves will be real.",
+    "clues": [
+     "Cry wolf three times. Mean it the fourth.",
+     "The siren on the broadcast tower still works. It only answers someone who is alone when they sound it.",
+     "Sound the broadcast tower's siren on three different in-game days in the same server, with no enemy within 60 studs. On the fourth night, sound it again and stand with the flock."
+    ],
+    "trigger": "Sound the siren a fourth time at night, after three earlier soundings on separate in-game days in the same server with no enemies nearby.",
+    "steps": [
+     "A ghostly flock appears on the hill as Ashborn glass-backed wolves pour over the ridges toward it.",
+     "You're phased out of sight of every other player. Nobody can come to help.",
+     "Defend the flock through 5 waves until dawn. If every sheep is taken, it's over."
+    ],
+    "final": "The alpha arrives: a glass-backed wolf the size of a truck. Bring it down, then climb the tower before dawn; the siren crackles into a radio, and the star falls out of the static.",
+    "fail": "If the whole flock is lost or you die, the siren falls quiet and must be sounded on three new days. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T5_ESCORT",
+    "title": "Bring Them Down",
+    "region": "The Rootwild",
+    "landmark": "The Canopy Highway with its snapped gap and fallen deck",
+    "min_level": 250,
+    "rumor": "A flock of lost ghost sheep is wandering the Canopy Highway in the Rootwild, 200 studs above the ground. Wolves are circling underneath. Someone needs to bring them down.",
+    "clues": [
+     "A good shepherd counts twice and shouts once.",
+     "Tufts of glowing wool snag on the Canopy Highway's guardrails, and a bell tinkles near the snapped gap with no one ringing it.",
+     "Ring the bell hanging from the fallen deck at the snapped gap and the flock will follow you. Herd all twelve across the gap and down the root ramp to the World Tree."
+    ],
+    "trigger": "Ring the bell hanging from the fallen deck beside the Canopy Highway's snapped gap.",
+    "steps": [
+     "Twelve ghost sheep follow you while you stay within 15 studs; gunshots and explosions scatter them.",
+     "Knock a leaning trunk across the snapped gap; sheep won't jump.",
+     "Glass-backed wolves stalk alongside and leap at stragglers. A Shout emote makes them back off, but they return faster each time."
+    ],
+    "final": "At the bottom of the root ramp, the pack leader blocks the way to the World Tree. Keep at least 6 sheep alive while you fight it: each Shout drives it back, but the third time it doesn't believe you.",
+    "fail": "If fewer than 6 sheep remain or you fall, the flock drifts back to the highway at the next dawn. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T7_RIDDLE",
+    "title": "The Third Echo",
+    "region": "The Glasslands",
+    "landmark": "Mirror flats and spire forests",
+    "min_level": 260,
+    "time_condition": "dusk",
+    "rumor": "In the Glasslands spire forest, a shepherd's echo shouts warnings across the mirror flats every evening. Nobody answers him anymore, but he'd settle for someone who can answer his riddle.",
+    "clues": [
+     "Riddle: I say whatever you say, a moment too late, and nobody believes I'm real. Call me three times.",
+     "The tallest glass spire rings when someone shouts at it. At dusk a small figure with a crook stands at its foot, hoarse from yelling.",
+     "At dusk, stand at the foot of the tallest spire and use the Shout emote three times, 5 s apart. Count the echoes. When one doesn't come back, the wolf already has it."
+    ],
+    "trigger": "At dusk, use the Shout emote three times at the foot of the tallest glass spire.",
+    "steps": [
+     "The first two shouts echo back across the mirror flats; the third doesn't. Something out there has swallowed it.",
+     "The mirrors show a wolf that isn't there when you look straight at it. Track it by its reflection, never by the sand.",
+     "Corner it where three mirrors meet, and it turns solid."
+    ],
+    "final": "Fight the Mirror Wolf. It splits into reflections, and only the one that makes footfall sounds is real; strike a reflection instead and the mirror under you shatters, dropping you to the sand below.",
+    "fail": "Dying, or losing the wolf for 60 s, silences the echo until the next dusk. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "The Howler",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb: drowned street grid",
+    "min_level": 270,
+    "time_condition": "storm",
+    "rumor": "Fishermen on the Drowned Coast say a wolf walks the flooded suburb on stormy nights, howling like a person crying for help. Whenever someone goes to help, it's gone.",
+    "clues": [
+     "It cries like a boy calling for help. Don't go where it cries; go where it's quiet.",
+     "Paw prints cross the drowned rooftops and stop at half-sunk chimneys. Every door bangs in the wind but one.",
+     "In a storm, follow the paw prints over the drowned roofs, and when you hear the cry for help, turn the other way. The wolf always waits downwind of its own voice."
+    ],
+    "trigger": "During a storm, step into a fresh, glowing paw print on a half-sunk rooftop in the flooded suburb.",
+    "steps": [
+     "Track the Howler across the roofs by its prints; its cry is a lure, and walking toward it springs Forgotten ambushes.",
+     "Every few streets it shows itself on a chimney and bolts. Tag it with a ranged hit to keep its trail lit.",
+     "It goes to ground in the one house whose door doesn't bang."
+    ],
+    "final": "The Howler fights inside the drowned house, mimicking voices and faking attack telegraphs: red rings that do nothing, between real ones. Learn its tell, an ear-flick before each real lunge, and wear it down.",
+    "fail": "Losing the trail or dying lets the Howler slip into the sea until the next storm. The rumor stays active.",
+    "minutes": 22
+   }
+  ]
+ },
+ {
+  "name": "Baba Yaga",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "skull-lantern green witchfire and birch-bark white, with a silver-blue Fable rim",
+  "fantasy": "You are the witch of the deep woods: fly over the fight in your mortar, fence the field with skull lanterns, and send your walking hut to kick down whoever thinks they're safe.",
+  "passive": {
+   "name": "Old as the Woods",
+   "effect": "Element body: M1s from players without Will pass through you in a puff of bone dust (costs you 4 stamina each). Burns, roots and blinds you apply last 40% longer, and you are immune to blinds and fear."
+  },
+  "m1": "Three heavy pestle bonks that puff green dust, then a broom sweep that shoves 8 studs.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Mortar Flight",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Hop into your mortar and fly for up to 5 s (1.6x sprint, up to 25 studs high). Your broom sweeps a trail of bone dust behind you that blinds anyone who walks through it for 1.5 s. Tap again to drop and pound a 10-stud circle for tier 2.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 100,
+    "cc": "1.5 s blind in the dust trail",
+    "vfx": "A cracked stone mortar wreathed in green witchfire; the birch broom leaves a pale ribbon of bone dust, with a creak and a cackle.",
+    "counter": "The mortar turns slowly: two hits above tier 2 knock her out of it. Walk around the dust trail, not through it."
+   },
+   {
+    "key": "X",
+    "name": "Bone Fence",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Plant a 20-stud ring of bone stakes topped with skull lanterns for 6 s (placed up to 40 studs away). Enemies crossing the fence take a tier 2 witchfire burn and are rooted for 0.8 s, the kit's combo starter.",
+    "damage_tier": 2,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "0.8 s root on crossing (once per 2 s)",
+    "vfx": "Pale birch-bone stakes burst up in a circle, each skull lantern blooming with green fire and chattering its jaw as it turns to watch the nearest enemy.",
+    "counter": "Stay outside or wait out the 6 s. Three hits break a stake and open a gap; fire breaks them in one."
+   },
+   {
+    "key": "C",
+    "name": "The Hut",
+    "input": "tap-or-hold",
+    "kind": "summon",
+    "effect": "Summon your hut on chicken legs for 12 s. Tap: it sits as 20-stud-wide cover with 30% of your HP. Hold and aim: it runs a 50-stud line and kicks the first enemy for tier 3 and a launch, then sits where it stops.",
+    "damage_tier": 3,
+    "cooldown_s": 20,
+    "range_studs": 50,
+    "cc": "kick: launch (0.6 s)",
+    "vfx": "A crooked log hut with a smoking chimney drops onto two giant scaly chicken legs; it clucks, stamps, and its windows glow green.",
+    "counter": "The Run order has a 0.8 s stamping windup and goes in a straight line: sidestep it. Destroy the hut and she has no cover."
+   },
+   {
+    "key": "V",
+    "name": "Three Riders",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "Call the next of three riders, always in order: White Day (a 30-stud flash that blinds anyone facing you for 1.5 s), Red Sun (a 15-stud burning zone for 4 s, tier 3 total), Black Night (a 20-stud dome of darkness for 4 s where enemies lose lock-on and their minimap). The rider waiting on your shoulder shows everyone which comes next.",
+    "damage_tier": 3,
+    "cooldown_s": 16,
+    "range_studs": 30,
+    "cc": "White Day 1.5 s blind; Red Sun burn; Black Night vision loss",
+    "vfx": "A ghostly horseman gallops across the field in white, red or black: a flare of white light, a red sun disc sinking into the ground, or an ink-black dome dotted with green lantern eyes.",
+    "counter": "Check the rider on her shoulder: turn your back on White Day, walk out of Red Sun, back out of Black Night."
+   },
+   {
+    "key": "F",
+    "name": "The Deep Woods",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Plant the hut's heart: for 12 s a 50-stud circle becomes the deep woods, dense pale birches block sight lines, skull lanterns hunt enemies (tier 1 burn every 2 s, 20% slow), and your cooldowns tick 40% faster inside. When it ends, a giant chicken foot stamps the center for tier 4 in 18 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 50,
+    "cc": "lanterns slow 20%; final stamp knockdown (0.6 s)",
+    "vfx": "Pale birches with black eye-knots tear out of the ground in a ring, green lanterns float between them and fog rolls in; at the end a glowing claw-print marks the ground 1.2 s before a colossal scaly foot stamps from the sky.",
+    "counter": "Leave the woods early; the edge glows like a bone fence. The final stamp's claw-print appears 1.2 s before impact."
+   }
+  ],
+  "awakening": "Bone Fence can be planted as a 40-stud line or a ring; The Hut learns a third order, Spin, kicking everything around it; Three Riders sends two riders at once.",
+  "combo": "X Bone Fence around them (root) > M1 x3 > V Red Sun under them > C Hut Run through the fence > Z Mortar pound",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "The Hut That Turns",
+    "region": "The Rootwild",
+    "landmark": "Overgrown skyline towers gripped by roots",
+    "min_level": 280,
+    "time_condition": "night",
+    "rumor": "A hut on chicken legs wanders the deep Rootwild, and it always walks away from whoever chases it. The old woman inside gives work to anyone polite enough to ask.",
+    "clues": [
+     "Don't chase it. Ask it nicely, in the old words.",
+     "Giant three-toed tracks wind between the root-gripped towers, always heading away from the nearest player. Get in front of it.",
+     "Get in front of the walking hut, face it and say: 'Little hut, little hut, turn your back to the forest and your front to me.' (Or face it and Bow three times.)"
+    ],
+    "trigger": "Face the walking hut and type the old words in chat, or use the Bow emote three times in front of it.",
+    "steps": [
+     "The hut turns and kneels. Inside, the witch sets three impossible chores.",
+     "One: sort the poppy seeds from the dirt before dawn. Two: keep her fire burning through a storm while Forgotten moths swarm it. Three: fetch a skull lantern from the Underway and bring it back lit; sprinting snuffs it.",
+     "She keeps her word. Then she decides she's hungry."
+    ],
+    "final": "Fight Baba Yaga inside the hut as it runs through the forest: the floor tilts with every stride, the stove spits witchfire, and she flies her mortar through the rafters. Beat her and she cackles and hands you the star out of her stove.",
+    "fail": "Failing a chore or dying ends it; the hut walks off and won't turn for you again until the next night. The rumor stays active.",
+    "minutes": 45
+   },
+   {
+    "variant": 2,
+    "template": "T7_RIDDLE",
+    "title": "My Bright Day, My Red Sun, My Dark Night",
+    "region": "The Underway",
+    "landmark": "Dead stations: stairs to the surface, line maps",
+    "min_level": 270,
+    "rumor": "Down in the Underway is a station where three horsemen ride through at every turn of the day: one white, one red, one black. The old woman who owns them likes visitors who know their names.",
+    "clues": [
+     "Riddle: who is the white rider, who is the red rider, and who is the black? Greet each one to his face.",
+     "One dead station has a surface stair with hoofprints pressed into the tiles in three colors, and a stone mortar parked beside its line map.",
+     "In a single in-game day, stand at the top of that station's surface stair and Bow as each rider passes: white at dawn, red at sunset, black at nightfall. Then go down and sit in the mortar."
+    ],
+    "trigger": "After bowing to all three riders in one in-game day, sit in the stone mortar beside the line map.",
+    "steps": [
+     "The mortar lifts off and flies you through the dark tunnels, the broom sweeping your trail behind you.",
+     "It sets you down in a dead-end tunnel inside a ring of skull lanterns, and the witch's voice offers you one more question. Ask nothing: stay silent and still for 20 s. Not every question leads somewhere good."
+    ],
+    "final": "The Bone Mother duels you inside the lantern ring as it shrinks, Bone Fences springing up, her riders cycling White Day, Red Sun and Black Night. Turn from the white, step out of the red, and fight on in the black by following the green lantern eyes. (Asking anything starts her at full strength.)",
+    "fail": "Missing a rider or dying fades the hoofprints until the next in-game dawn. The rumor stays active.",
+    "minutes": 25
+   },
+   {
+    "variant": 3,
+    "template": "T2_GAUNTLET",
+    "title": "Keep Her Fire",
+    "region": "The Frostbound Reach",
+    "landmark": "The frozen skyline tower in the valley",
+    "min_level": 290,
+    "time_condition": "night",
+    "rumor": "In the Frostbound Reach, someone keeps a green fire burning in the frozen tower in the valley, all night, every night. When it goes out, things walk out of the snow. The old woman who lit it wants it tended.",
+    "clues": [
+     "A good guest keeps the fire fed and her mouth shut.",
+     "On a low floor of the frozen skyline tower, a black iron stove glows green among the icicles, with a few birch logs stacked beside it. Never enough.",
+     "At nightfall, feed three birch logs into the green stove in the frozen tower and keep it burning until dawn."
+    ],
+    "trigger": "At nightfall, feed three birch logs into the green-glowing stove in the frozen tower.",
+    "steps": [
+     "The room fills with warmth and the windows fill with eyes: Forgotten moths and frost-wolves rush the stove in 6 waves, and any that reach it smother the flame.",
+     "Between waves, fetch birch from the snow outside; the stove burns out after 60 s without fuel.",
+     "At midnight a blizzard hits, and only standing beside the stove to block the wind keeps it lit."
+    ],
+    "final": "At dawn a Cold Rider on a frost horse comes through the wall to snuff the fire. Keep the stove alive while you knock him out of the saddle; when he falls, the hut strides out of the blizzard to fetch its stove and leaves the star glowing in the ashes.",
+    "fail": "If the fire goes out or you die, the stove goes cold until the next nightfall. The rumor stays active.",
+    "minutes": 18
+   },
+   {
+    "variant": 4,
+    "template": "T5_ESCORT",
+    "title": "The Hut Runs",
+    "region": "The Rootwild",
+    "landmark": "The old main road and the Ruined City Gate",
+    "min_level": 260,
+    "time_condition": "dawn",
+    "rumor": "Every so often the old woman's hut in the Rootwild gets the urge to run, and it runs right up the old main road from the Ruined City Gate. Anyone who climbs aboard before it reaches the World Tree gets offered tea.",
+    "clues": [
+     "It won't wait for you, and it hates being chased from behind. Get alongside.",
+     "Fresh three-toed prints crack the paving under the Ruined City Gate, and bone dust hangs in the air all the way up the old main road.",
+     "When the hut sprints out through the Ruined City Gate at dawn, run alongside its left leg and grab the porch rail. Stay aboard until it reaches the World Tree's roots."
+    ],
+    "trigger": "At dawn, grab the porch rail of the hut as it sprints out through the Ruined City Gate.",
+    "steps": [
+     "Hang on as the hut runs the old main road; it bucks, kicks and scrapes against towers to shake you off, so jump at the right moments.",
+     "The witch's mortar chases the hut and her broom sweeps at you: hit her back to keep your grip.",
+     "Climb from the porch to the chimney before the World Tree."
+    ],
+    "final": "On the roof, Baba Yaga lands her mortar and fights you as the hut leaps between the World Tree's great roots. Knock her off the roof three times; she arrives at the Tree laughing, pours you tea, and the star is waiting at the bottom of the cup.",
+    "fail": "Fall off and fail to regrab within 10 s, or die, and the hut runs off without you; it bolts again the next dawn. The rumor stays active.",
+    "minutes": 14
+   }
+  ]
+ },
+ {
+  "name": "The Snow Queen",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "glacier ice blue and aurora violet, with mirror-silver glints and a silver-blue Fable rim",
+  "fantasy": "You are winter with a crown: turn the arena into a frictionless mirror, ricochet shards off every wall, and make your enemies forget the move they were saving.",
+  "passive": {
+   "name": "Splinter",
+   "effect": "Element body: M1s from players without Will pass through you as drifting snow (costs you 4 stamina each). Your hits apply Splinter; at 3 stacks the target's screen frosts at the edges and their footing goes slick for 2 s (they slide on every stop and turn)."
+  },
+  "m1": "Four fast mirror-glass flicks at 12 studs; the 4th fires a short shard that ricochets once.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Mirror Shards",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Throw a fan of 5 mirror shards (60 studs) that each ricochet once off walls and floors: tier 1 per shard, 1 Splinter per hit. Three Splinters from one fan is the kit's combo starter.",
+    "damage_tier": 2,
+    "cooldown_s": 6,
+    "range_studs": 60,
+    "cc": "Splinter stacks (3 = slick footing 2 s)",
+    "vfx": "Spinning violet-edged mirror slivers that flash the target's own reflection and chime like wind bells when they bounce.",
+    "counter": "Fight in the open: with no walls nearby they can't ricochet. A block turns the whole fan aside."
+   },
+   {
+    "key": "X",
+    "name": "Frozen Lake",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Freeze a 30-stud circle (placed up to 50 studs away) into perfect ice for 6 s; the freeze burst deals tier 1. Everyone but you loses all friction, you skate at +30% speed, knockback on the ice is doubled, and anyone slammed into a wall is stunned 0.5 s.",
+    "damage_tier": 1,
+    "cooldown_s": 15,
+    "range_studs": 50,
+    "cc": "zero friction; doubled knockback; wall-slam 0.5 s stun",
+    "vfx": "A sheet of glassy blue ice spreads with a crackle, violet aurora light shimmering underneath and frost ferns curling at the edges.",
+    "counter": "Fire melts it to water instantly. Otherwise jump clear and fight from the edge, where you still have grip."
+   },
+   {
+    "key": "C",
+    "name": "Sleigh of Winter",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Ride a gust of snow 50 studs, steering as you go. Enemies you pass take tier 1, 1 Splinter and a shove aside; your path stays frictionless ice for 4 s.",
+    "damage_tier": 1,
+    "cooldown_s": 10,
+    "range_studs": 50,
+    "cc": "shove aside; ice trail",
+    "vfx": "You blur into a whirl of snowflakes and violet sparkles, leaving a gleaming ice ribbon and the jingle of sleigh bells.",
+    "counter": "The ribbon shows exactly where she stops: wait at the end of it. Fire breaks the trail."
+   },
+   {
+    "key": "V",
+    "name": "Ice Palace",
+    "input": "hold",
+    "kind": "zone",
+    "effect": "Raise up to 3 ice walls (20 studs wide, 12 tall, each with 25% of your HP) in a line or arc for 8 s. A wall raised under an enemy launches them for tier 2; Mirror Shards bounce off the walls and enemies knocked into them are wall-slammed.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 40,
+    "cc": "launch if raised underneath (0.5 s)",
+    "vfx": "Frosted blue pillars with violet facets shoot up like palace windows; the ground glows violet 0.4 s before each one erupts.",
+    "counter": "Fire and heavy hits shatter the walls; step off any violet glow under your feet."
+   },
+   {
+    "key": "F",
+    "name": "Shattered Mirror",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "A towering mirror rises behind you for 1.2 s, then shatters into a 40-stud storm of shards that ricochet through the area for 3 s (tier 4 total). Everyone hit gains 3 Splinter, and enemies caught by the first wave Forget their last-used move: it goes back on full cooldown.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 40,
+    "cc": "Forget (last move reset to full cooldown); slick footing 2 s",
+    "vfx": "An ornate mirror as tall as a tower reflects the whole battlefield, cracks with a deafening chime and bursts into a blizzard of violet-blue glass that glitters in shafts of light.",
+    "counter": "The mirror shows your reflection for 1.2 s before it breaks: get behind cover or out of the 40 studs. Save your big move until after she's spent hers."
+   }
+  ],
+  "awakening": "Mirror Shards ricochet 3 times; Frozen Lake grows to 45 studs, lasts 10 s and freezes any water it touches; Shattered Mirror makes enemies Forget their last two moves.",
+  "combo": "X Frozen Lake > Z Mirror Shards (3 Splinter) > M1 x4 on the sliding target > V Ice Palace wall behind them > C Sleigh of Winter through them into the wall (wall-slam stun)",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T7_RIDDLE",
+    "title": "The Word Made of Ice",
+    "region": "The Frostbound Reach",
+    "landmark": "The great lake",
+    "min_level": 310,
+    "time_condition": "aurora (night)",
+    "rumor": "Under the ice of the great lake in the Frostbound Reach, a boy is frozen solid. He's been trying to spell one word for a very long time, and he can't remember it.",
+    "clues": [
+     "Riddle: a word that never ends, spelled in pieces of ice. Bring him something that only grows where it's warm.",
+     "During an Aurora, a boy's shape glimmers under the lake ice, his frozen hands pointing at loose letters of ice scattered along the shore.",
+     "During an Aurora, lay a fresh rose from the Rootwild on the ice above the boy (roses wilt 10 minutes after picking), then spell ETERNITY with the ice letters in the hall below."
+    ],
+    "trigger": "During an Aurora, lay a freshly picked Rootwild rose on the lake ice above the frozen boy.",
+    "steps": [
+     "The ice cracks open and you fall through into the Snow Queen's palace.",
+     "In the great hall, slide frictionless ice letters (they bounce off each other) into place to spell ETERNITY before the hall freezes over (5 minutes)."
+    ],
+    "final": "The boy wakes, and the Snow Queen doesn't take it well. Fight her on a frozen lake with zero friction, where every hit sends you both sliding; bounce her into her own mirror walls for big damage.",
+    "fail": "Running out of time or dying freezes the boy again; the lake waits for the next Aurora. The rumor stays active.",
+    "minutes": 25
+   },
+   {
+    "variant": 2,
+    "template": "T3_HUNT",
+    "title": "The White Sleigh",
+    "region": "Old Babel",
+    "landmark": "Drowned plaza ramparts and corner towers",
+    "min_level": 300,
+    "time_condition": "night",
+    "rumor": "Some nights it snows on Old Babel, where snow never falls, and a white sleigh crosses the drowned plaza. A boy once tied his sled to it for a dare. Nobody saw him again.",
+    "clues": [
+     "Follow the bells, not the snow. The snow lies: it falls everywhere she has been.",
+     "When snow falls over the drowned plaza, a frost trail runs from the ramparts up the corner towers and onto the crane cables. A small sled lies abandoned by the rampart steps.",
+     "At midnight, when the strange snow begins, drag the abandoned sled into the middle of the drowned plaza and wait for the bells. Then chase the sleigh and break the ice it leaves on the towers."
+    ],
+    "trigger": "At midnight, while the rumor's snowfall covers Old Babel, drag the abandoned sled into the center of the drowned plaza.",
+    "steps": [
+     "Sleigh bells sound overhead and a white sleigh sweeps away across the rooftops. Track it by its bells and the frost it leaves on cable lines (gone in 30 s).",
+     "Three times it lands on a tower and starts freezing its crown; shatter the ice crown within 20 s or the trail goes cold.",
+     "After the third tower, it circles the twisted Spire under the red lamp."
+    ],
+    "final": "Bring the White Sleigh down by shattering its three glowing runners as it strafes the Spire, then fight its driver: a mirror-faced Forgotten in white fur who throws ricocheting shards and freezes the roof under you. Break its mirror face to win.",
+    "fail": "Losing the sleigh or dying ends the snowfall; it comes back another night. The rumor stays active.",
+    "minutes": 22
+   },
+   {
+    "variant": 3,
+    "template": "T1_TRIAL",
+    "title": "The Troll's Mirror",
+    "region": "The Frostbound Reach",
+    "landmark": "The snowbound palace ruin",
+    "min_level": 320,
+    "rumor": "In the Frostbound Reach, the snowbound palace ruin keeps one mirror unbroken. It was made by something that laughed at everything good, and if you look into it, it looks back.",
+    "clues": [
+     "Everything it shows you is ugly and backwards. Fight the reflection, not the room.",
+     "In the palace ruin's frozen ballroom, one tall mirror is clear while all the others are smashed, and your reflection in it blinks a little late.",
+     "Stand before the clear mirror in the palace ruin's ballroom and turn your back on it for 10 s. Then turn around."
+    ],
+    "trigger": "Turn your back on the unbroken mirror in the palace ruin's ballroom for 10 s, then face it.",
+    "steps": [
+     "Your reflection doesn't turn with you, and the ballroom seals into a private pocket of mirrors.",
+     "Every hit you take lodges a splinter in your vision (frosted corners creep inward). At 5 splinters your controls flip left-right for 3 s."
+    ],
+    "final": "Duel the Mirror Troll's Echo, a grinning guardian that copies your moves backwards. Bait its reflected attacks into the mirror walls around the ballroom: each wall it breaks clears one of your splinters and stuns it for 1 s.",
+    "fail": "Dying, or being fully splintered, ends the duel (the mirror shows you smiling); try again after the next in-game dawn. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 4,
+    "template": "T4_RITUAL",
+    "title": "Peepholes",
+    "region": "The Rootwild",
+    "landmark": "Overgrown skyline towers gripped by roots",
+    "min_level": 300,
+    "time_condition": "dawn",
+    "rumor": "Two leaning towers in the Rootwild grip each other so tightly that their attic windows touch. Two children grew roses there once, before one of them went cold. The roses are waiting to be remembered.",
+    "clues": [
+     "Warm a coin. Make a little window in the frost. See what you forgot.",
+     "High in two root-gripped towers that lean together, dead rose boxes sit in the gutter between facing windows. At dawn those panes frost over, the only frost in the Rootwild.",
+     "At dawn, press a copper coin warmed at a campfire to each of the three frosted panes, left to right. Then water the rose box with snow carried from the Frostbound Reach before it melts."
+    ],
+    "trigger": "At dawn, press a campfire-warmed copper coin to the first frosted attic pane.",
+    "steps": [
+     "Each peephole shows a vision of two children and their roses; between visions, Forgotten frost-sprites smother the panes and must be cleared.",
+     "Fetch snow from the Frostbound Reach and pour it on the rose box within 10 real minutes.",
+     "The roses bloom, then freeze, and the window cracks as a mirror splinter flies out."
+    ],
+    "final": "Chase the splinter as it grows into the Splinter Knight, a jagged mirror guardian, and fight it on the gutter between the towers. Every hit it lands frosts your screen; stand beside the blooming roses to thaw it as you fight.",
+    "fail": "If the snow melts or you die, the roses wither until the next dawn. The rumor stays active.",
+    "minutes": 25
+   }
+  ]
+ },
+ {
+  "name": "The Headless Horseman",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "jack-o'-lantern orange and spectral green on midnight black, with a silver-blue Fable rim",
+  "fantasy": "You are the midnight charge: whistle up a ghost horse, ride straight through the enemy line, and hurl your burning head at whoever is still standing.",
+  "passive": {
+   "name": "Headless",
+   "effect": "You have no head hitbox (no headshot bonus against you), and lock-on slides off you after 1 s. While mounted, your steed adds +20% of your max HP as its own health and takes half of every hit aimed at you."
+  },
+  "m1": "Four wide cavalry saber cuts (12 studs), the 4th a rising cut with a small launch; mounted, M1 becomes passing saber swipes.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Nightmare Steed",
+    "input": "tap",
+    "kind": "summon",
+    "effect": "Whistle up a spectral horse and mount it in 0.5 s for up to 10 s of riding (1.8x sprint speed, 20-stud jumps). Tap again to rear up and stomp a 10-stud circle for tier 2 and a 0.5 s stun, the kit's combo starter. If the steed is destroyed you're thrown off and Z goes on a 20 s cooldown.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 10,
+    "cc": "rear stomp 0.5 s stun",
+    "vfx": "A black horse of smoke and green flame bursts out of the ground; its hooves leave burning green prints and its neigh tolls like a church bell.",
+    "counter": "Kill the horse first: it is a big target with only a fifth of his health. On foot he's ordinary."
+   },
+   {
+    "key": "X",
+    "name": "Jack-o'-Lantern",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Hurl a flaming pumpkin head in a long arc (70 studs) that bursts into a 12-stud fire pool for 3 s (tier 3 total). Its shadow marks the landing spot the whole way down.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 70,
+    "cc": "burn 3 s",
+    "vfx": "A carved pumpkin with orange fire in its eyes cackles as it flies, trailing embers, and bursts into a ring of orange flame shot through with green sparks.",
+    "counter": "Watch the ground for the pumpkin's shadow: it's slow, so step off the landing spot."
+   },
+   {
+    "key": "C",
+    "name": "Ride Through",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Charge 45 studs (70 when mounted) straight through enemies, ignoring collisions: tier 3, a 0.3 s stagger and Terror, which delays their next action within 1.5 s by 0.4 s.",
+    "damage_tier": 3,
+    "cooldown_s": 12,
+    "range_studs": 70,
+    "cc": "0.3 s stagger; Terror (next action delayed 0.4 s)",
+    "vfx": "You become a green-black streak with ghostly hoofbeat thunder, and everyone hit flashes with a pale fright aura.",
+    "counter": "The charge is a straight lane after a 0.5 s rear-up: sidestep and hit the horse's flank as it passes."
+   },
+   {
+    "key": "V",
+    "name": "The Covered Bridge",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Raise a spectral covered bridge up to 60 studs long, across any gap or along the ground, for 8 s. You and allies move 30% faster on it; enemies on it are slowed 30%, and a Ride Through along it deals +1 tier and leaves the boards burning (tier 1 per second).",
+    "damage_tier": 1,
+    "cooldown_s": 18,
+    "range_studs": 60,
+    "cc": "30% slow on enemies standing on it",
+    "vfx": "Ghostly planks and a roof of green mist assemble board by board, lanterns flickering inside; it creaks like an old bridge in the wind.",
+    "counter": "Jump off the side, or break its lanterns (2 hits each) to collapse whole sections."
+   },
+   {
+    "key": "F",
+    "name": "The Midnight Ride",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "A midnight bell tolls for 1 s, then you fuse with your steed into an 18-stud Headless Rider for 20 s: +50% max HP, M1 becomes 16-stud saber arcs (tier 3), X throws three pumpkins at once and C becomes a 100-stud stampede. Recast to Lose Your Head: hurl your own blazing head into a 20-stud explosion for tier 4.",
+    "damage_tier": 4,
+    "cooldown_s": 95,
+    "range_studs": 20,
+    "cc": "stampede knockdown (0.6 s); head explosion launch",
+    "vfx": "The sky turns moonlit green as horse and rider merge into a giant headless knight in a tattered cloak with flames where the head should be; every hoofbeat throws orange sparks.",
+    "counter": "The bell gives a full second of warning: break line of sight. The head explosion is marked by a giant grinning pumpkin shadow for 1 s before it lands."
+   }
+  ],
+  "awakening": "Nightmare Steed can be ridden with no time limit and double-jumps; Jack-o'-Lantern bounces once before bursting; Lose Your Head leaves a 6 s field of pumpkin fire.",
+  "combo": "Z mount > C Ride Through (Terror) > Z rear stomp (stun) > M1 x3 > X pumpkin onto their landing > V bridge to ride away",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T5_ESCORT",
+    "title": "Sleepy Hollow",
+    "region": "The Rootwild",
+    "landmark": "The covered bridge where the headless rider crosses at midnight",
+    "min_level": 330,
+    "time_condition": "midnight",
+    "rumor": "At midnight in the Rootwild, a rider without a head thunders across the old covered bridge. They say he'd take any head at all, if someone offered him one.",
+    "clues": [
+     "Bring him something round and orange. He isn't fussy. At first.",
+     "Hoofprints burn green on the covered bridge's planks every midnight. Pumpkins grow in Kindle; he seems to remember them.",
+     "At midnight, stand in the middle of the covered bridge holding a pumpkin and let the rider hit you. Then run, and get back across the bridge before he works out it isn't his."
+    ],
+    "trigger": "At midnight, stand in the rider's path on the covered bridge holding a pumpkin and let him strike you.",
+    "steps": [
+     "He takes the pumpkin as a head, then realizes it isn't his and wheels around.",
+     "The chase: he drives you down into the Underway's tunnels, and you must get back up and across the covered bridge before he lands three hits.",
+     "Behind the bridge, in the old churchyard of nine graves, dig for his real skull while he circles you scattering pumpkin fire."
+    ],
+    "final": "Give back the skull and for one moment he is whole. Then something peels away from him: a shadow in his shape with nothing inside. Defeat it while the Horseman's ghost rides at your side, and the star falls into the empty grave.",
+    "fail": "If he catches you or you die, he rides on and the bridge stays quiet until the next midnight. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T3_HUNT",
+    "title": "Hoofbeats Below",
+    "region": "The Underway",
+    "landmark": "Bored tunnels and junctions with one emergency lamp burning",
+    "min_level": 320,
+    "time_condition": "midnight",
+    "rumor": "Down in the Underway, people hear hoofbeats where no horse could ever go. A headless rider gallops the tunnels at night, searching for something he lost on the line.",
+    "clues": [
+     "Listen with your feet. The tunnels carry hoofbeats a long way.",
+     "Green hoof-burns scorch the sleepers between the rails, and every one points toward a junction where a single emergency lamp still burns.",
+     "At midnight, wait under the last burning emergency lamp. When it flickers three times he is two tunnels away: follow the hoof-burns that are still smoking."
+    ],
+    "trigger": "At midnight, stand beneath the junction's last burning emergency lamp until it flickers three times.",
+    "steps": [
+     "Track the rider through the bored tunnels by his hoofbeats and smoking green prints; dead ends ring hollow.",
+     "Three times he gallops through a stopped metro train. Stand in a jammed doorway and strike the steed as it passes (3 hits lame it).",
+     "Lamed, the steed slows: chase it into a dead station."
+    ],
+    "final": "In the dead station the Headless Horseman fights from the saddle among the island pillars, throwing pumpkins that bounce off the tiles. Bring the steed down first, then duel him on foot; below half health he searches the turnstiles for his head, giving you free hits.",
+    "fail": "Losing the trail or dying fades the hoofbeats until the next midnight. The rumor stays active.",
+    "minutes": 25
+   },
+   {
+    "variant": 3,
+    "template": "T7_RIDDLE",
+    "title": "Nine Graves",
+    "region": "The Rootwild",
+    "landmark": "The old churchyard: chapel, lych-gate and nine graves",
+    "min_level": 340,
+    "time_condition": "night",
+    "rumor": "In the Rootwild's old churchyard there are nine graves, and only one holds anything worth finding. A rider comes to read the stones every night and never finds his.",
+    "clues": [
+     "Riddle: I was cut off, and I still think; I'm in none of these graves and in one of them. What is he looking for, and where does the moon say it lies?",
+     "Nine weathered stones stand behind the lych-gate. One is carved with a pumpkin, one with a horse, one with a bell; the rest are blank.",
+     "At night, set a lit pumpkin on the blank grave where the chapel bell tower's moonshadow falls, then ring the chapel bell once."
+    ],
+    "trigger": "At night, place a lit pumpkin on the blank grave touched by the bell tower's moonshadow, then ring the chapel bell.",
+    "steps": [
+     "Hoofbeats: the Horseman bursts through the lych-gate and circles the churchyard.",
+     "The grave opens. Dig out the skull (20 s of digging in total) while he charges; every charge you sidestep buys 5 s of digging."
+    ],
+    "final": "Hold up the skull as he charges and hand it over in a 0.4 s window. He is whole for a breath, then his shadow tears loose: a hollow rider with his shape and nothing inside. Defeat it among the nine graves while the Horseman holds the gate.",
+    "fail": "Dying, or letting the shadow drag the skull back underground, ends it; the stones go blank until the next night. The rumor stays active.",
+    "minutes": 18
+   },
+   {
+    "variant": 4,
+    "template": "T6_RUN",
+    "title": "Get to the Bridge",
+    "region": "Old Babel",
+    "landmark": "Fallen crane jibs and cable lines bridging the rooftops",
+    "min_level": 330,
+    "time_condition": "midnight",
+    "rumor": "In Old Babel, a nervous schoolmaster's ghost runs the rooftops every midnight with hoofbeats right behind him. He has never once reached safety in time. Maybe you will.",
+    "clues": [
+     "His rule: once you're over the bridge, the rider can't follow. Get there before the pumpkin does.",
+     "A battered top hat sits on a fallen crane jib high over the plaza, and chalk arrows lead from roof to roof toward the flooded cathedral.",
+     "At midnight, put on the top hat on the crane jib and run the rooftop route to the top of the flooded cathedral's west front in under 2 minutes, without ever touching the water."
+    ],
+    "trigger": "At midnight, pick up and wear the battered top hat on the fallen crane jib.",
+    "steps": [
+     "Hoofbeats behind you: the Horseman rides the rooftops. Run the route across crane jibs, cable lines and tilted roofs (120 s).",
+     "Every 20 s he hurls a flaming pumpkin, its shadow marking the landing; a hit knocks the hat off, and you have 5 s to grab it again.",
+     "The cable line to the cathedral's west front is the bridge: cross it before the clock runs out."
+    ],
+    "final": "He reins in at the cable line as if it were a bridge he can't cross and throws one last pumpkin, which hatches into the Hollow Lantern, a cackling pumpkin-headed brute. Beat it on the cathedral front before it knocks you off.",
+    "fail": "Running out of time, losing the hat or touching the water ends it; the hat is back on the jib the next midnight. The rumor stays active.",
+    "minutes": 12
+   }
+  ]
+ },
+ {
+  "name": "The Pied Piper",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "pied red-and-yellow motley with golden music-note light, and a silver-blue Fable rim",
+  "fantasy": "You conduct the fight: play on the beat to empower every move, pour rats down the tunnel, and make your enemies dance to your tune.",
+  "passive": {
+   "name": "Tune",
+   "effect": "Element body: M1s from players without Will pass through you as a scatter of notes (costs you 4 stamina each). Your pipe pulses on a 1-second beat: moves cast on the beat (0.15 s window) deal +25% damage and their effects last 20% longer."
+  },
+  "m1": "Three quick pipe-staff jabs and a sharp whistled note fired 25 studs (tier 1).",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Rat Swarm",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Play a scurrying riff: a stream of 30 ghost rats pours 40 studs forward, dealing tier 1 every 0.5 s for 3 s and smothering the target's vision. Rats climb walls and follow the target.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 40,
+    "cc": "vision blocked; 15% slow while covered",
+    "vfx": "Glowing grey-gold rats with music-note tails surge in a squeaking tide and pop into golden notes when struck.",
+    "counter": "Fire and explosions scatter them instantly; any area attack clears the swarm."
+   },
+   {
+    "key": "X",
+    "name": "Lure",
+    "input": "hold",
+    "kind": "zone",
+    "effect": "Play a sweet tune for up to 2 s: enemies within 18 studs are pulled toward you at 6 studs/s (walking away resists half of it). Release for a sharp note that bursts within 8 studs: tier 2 and a 0.6 s stun, the kit's combo starter.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 18,
+    "cc": "pull, then 0.6 s stun within 8 studs",
+    "vfx": "Golden ribbons of musical staff curl out of the pipe and wrap around enemies; the release is a ring of bright notes.",
+    "counter": "Walk straight away and you'll stay outside the 8-stud burst. Loud hits (explosions, gunshots) cut the tune off."
+   },
+   {
+    "key": "C",
+    "name": "Through the Mountain",
+    "input": "aim",
+    "kind": "dash",
+    "effect": "Play a door-opening note: open a glowing tunnel through any wall or terrain up to 25 studs thick (or 40 studs along open ground) and dash through it. Allies can follow you for 4 s; enemies in the path are bumped aside.",
+    "damage_tier": 1,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "bump aside",
+    "vfx": "A rippling golden archway framed in red-and-yellow harlequin diamonds melts open in the rock, and your footsteps chime as you pass.",
+    "counter": "The exit glows on the far side 0.5 s before he arrives: be waiting there."
+   },
+   {
+    "key": "V",
+    "name": "Dance",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Fire a spinning jig note (50 studs) that bursts in 10 studs: enemies hit dance helplessly for 1.0 s, then move 20% slower for 1 s.",
+    "damage_tier": 2,
+    "cooldown_s": 20,
+    "range_studs": 50,
+    "cc": "1.0 s dance (stun), then 20% slow for 1 s",
+    "vfx": "A big golden note spinning like a top bursts into confetti-light; victims jig with sparkling feet while a jaunty tune plays.",
+    "counter": "It's a slow, whistling projectile: sidestep it. A block with Will active shrugs off the slow."
+   },
+   {
+    "key": "F",
+    "name": "Pay the Piper",
+    "input": "hold",
+    "kind": "zone",
+    "effect": "Plant your feet and play the true tune for 4 s: every enemy within 40 studs is forced to march toward you (walking away holds them at half speed) while a river of rats follows the song. It ends in a crescendo: tier 4 in 25 studs, and everyone caught dances for 1.2 s.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 40,
+    "cc": "forced march (resistible); crescendo 1.2 s dance",
+    "vfx": "A giant ghostly piper in red-and-yellow motley rises behind you, playing; golden staves ring the area and rats swirl in a glowing tide, then the crescendo hits as a white-gold shockwave of notes.",
+    "counter": "He's rooted and glowing for 4 s: burst him, or walk away hard. Each loud hit (explosion, gunshot) cuts the song short by 1 s."
+   }
+  ],
+  "awakening": "Rat Swarm splits into two streams; Lure's release also makes enemies dance for 0.5 s; you can walk at half speed while playing Pay the Piper.",
+  "combo": "Z Rat Swarm on the beat > X Lure (pull) > release (stun) > M1 x3 > V Dance > C tunnel out through the nearest wall",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T5_ESCORT",
+    "title": "Pay the Piper",
+    "region": "The Underway",
+    "landmark": "Dead stations: turnstiles, line maps",
+    "min_level": 350,
+    "rumor": "The Underway is crawling with rats, and they say it's because a bill was never paid. Somewhere down there, a ticket machine is still waiting for the money.",
+    "clues": [
+     "Some debts are older than the town that owes them. Pay in full, and ask for nothing back.",
+     "In one dead station, rats sit on a broken ticket machine like an audience, and faint piping drifts out of its coin slot.",
+     "Feed the broken ticket machine 1,000 Star Dust in one go, then follow the music the moment it starts. If you lose the tune, the tunnels wake up."
+    ],
+    "trigger": "Feed 1,000 Star Dust into the broken ticket machine in the rat-filled dead station.",
+    "steps": [
+     "A ragged piper's echo waits at the end of the platform and walks off playing. While you can hear him, nothing attacks you.",
+     "Follow him through the tunnels; he never waits. Drop out of earshot (30 studs) and the Forgotten swarm until you find the tune again.",
+     "He plays open a sealed door in the rock. Behind it, the Taken sit waiting: echoes of people who were led away. They are not hostile."
+    ],
+    "final": "The Debt rises out of the dark: a Forgotten made of coins and rats. Defeat it while the piper plays (hits on his beat deal double), and the Taken finally walk out into the light, leaving the star where they sat.",
+    "fail": "If you die, the music stops; the payment is remembered, and the piper waits on the platform again the next night. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T2_GAUNTLET",
+    "title": "Into the Sea",
+    "region": "The Drowned Coast",
+    "landmark": "The pier below the lighthouse",
+    "min_level": 340,
+    "time_condition": "night",
+    "rumor": "Rats overrun the Drowned Coast's pier every night now, and the fishermen won't pay anyone to deal with them. Someone who can play a tune might lead them into the sea.",
+    "clues": [
+     "Rats will follow a tune anywhere. Even into the water.",
+     "At the end of the pier below the lighthouse lies a cracked wooden pipe with a coin tied to it. The rats won't go near it.",
+     "At nightfall, play the cracked pipe at the very end of the pier and lead each wave of rats off the edge. Don't stop playing between waves."
+    ],
+    "trigger": "At nightfall, use the cracked wooden pipe at the end of the pier.",
+    "steps": [
+     "Rats pour down the pier in 6 waves. While you play (hold), they follow the tune: lead each wave off the end and into the sea.",
+     "Forgotten rat-catchers attack between waves to break the music; every 2 s you stop playing, the rats turn on you.",
+     "Wave 5 brings the Rat King, a knot of twenty tails that resists the tune."
+    ],
+    "final": "The Rat King swells into a huge, writhing tangle that can't be lured. Fight it at the end of the pier and knock it into the water with heavy hits and knockback (three splashes) before it chews through the planks. When it sinks, the coin on the pipe becomes the star.",
+    "fail": "If the rats overrun the pier or you fall in, the pipe washes up again the next nightfall. The rumor stays active.",
+    "minutes": 18
+   },
+   {
+    "variant": 3,
+    "template": "T7_RIDDLE",
+    "title": "The Mountain Opened",
+    "region": "The Glasslands",
+    "landmark": "The buried stepped pyramid and the black-glass temple pylon",
+    "min_level": 360,
+    "rumor": "In the Glasslands, the buried pyramid hums when the wind blows, like someone humming a tune they half remember. They say a door in its side opened for a song once, and never again.",
+    "clues": [
+     "Riddle: the town would not pay, so I took what it loved most, and the mountain opened for us and closed behind. Open it again.",
+     "On the steps of the buried pyramid, four glass chimes hang from the black-glass pylon, and rat tracks in the sand curl into shapes like musical notes.",
+     "Strike the pylon's four chimes in the order the rat-track notes climb the steps, low to high, in time with the pyramid's hum. The door in the mountain will open."
+    ],
+    "trigger": "Strike the pylon's four glass chimes in the order shown by the rat-track notes, in time with the hum.",
+    "steps": [
+     "A seam opens in the pyramid's side and piping drifts out. Inside, the halls shift to the music: move only on the beat or the floor gives way.",
+     "Deep inside, a hall of small, quiet echoes waits, holding hands in a line."
+    ],
+    "final": "The Collector of Debts, a Forgotten burgher of coins and ledgers, blocks the way out. Fight it while the line of echoes slowly walks past behind you; every echo that reaches daylight weakens it, and the last one carries out the star.",
+    "fail": "Dying or falling through the floor seals the door until the next in-game day. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "The Mayor's Purse",
+    "region": "Old Babel",
+    "landmark": "Tilted skyscrapers and the Tired Giants leaning crown to crown",
+    "min_level": 350,
+    "time_condition": "dusk",
+    "rumor": "A fat Forgotten wearing a mayor's chain is scuttling around Old Babel with a sack of coins that isn't his. He owes somebody a thousand of them, and that somebody is losing patience.",
+    "clues": [
+     "Follow the money. He gets careless with it when he's scared.",
+     "Gold coins stamped with a rat lie on the tilted rooftops, one every few dozen studs, and a rat sits beside each one as if standing guard.",
+     "Pick up a rat-stamped coin on the tilted skyscrapers and always follow the coin the rats are facing. At dusk he counts his money on the crown of the tallest Tired Giant."
+    ],
+    "trigger": "Pick up a rat-stamped gold coin on the roof of a tilted skyscraper.",
+    "steps": [
+     "Follow the coin trail across leaning towers and crane cables; every coin you pick up adds a rat to your following.",
+     "Three times you catch him, and he hurls coin sacks that burst into Forgotten guards before he runs again.",
+     "Corner him at dusk on the tallest Tired Giant's crown, where there's nowhere left to run."
+    ],
+    "final": "The Forgotten Mayor hides behind coin-guards and a ribboned civic seal. Release your rats to chew through the seal's ribbons, then beat him until he pays: every quarter of his health, he coughs up a quarter of the debt, and the last quarter is the star.",
+    "fail": "Losing the trail for 60 s or dying sends him scurrying underground until the next in-game day. The rumor stays active.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "Rip Van Winkle",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "mountain-mist grey and drowsy amber, with thunder-gold sparks and a silver-blue Fable rim",
+  "fantasy": "You are the man time forgot: bowl thunder down the lane, nap straight through danger, and wake the fight up twenty years older than they left it.",
+  "passive": {
+   "name": "Twenty Years",
+   "effect": "Element body: M1s from players without Will pass through you as a drowsy afterimage (costs you 4 stamina each). Stand still for 3 s to start napping: you heal 2% max HP per second (up to 10 s), and your first hit after moving deals +4% per second napped (max +40%)."
+  },
+  "m1": "Three heavy ninepin-club bonks and a flicked pin-ball that rolls 25 studs and topples whoever it hits.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Ninepins",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Bowl a thundering ball 60 studs along the ground: tier 3 and a knockdown to the first target, who bowls over anyone within 8 studs (tier 2, knockdown). It bounces off one wall. The kit's combo starter.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 60,
+    "cc": "knockdown (0.6 s), chains to nearby enemies",
+    "vfx": "A dark wooden ball crackling with gold lightning rumbles like thunder in the mountains; pins of light burst wherever it strikes.",
+    "counter": "It rolls along the ground: jump it. The thunder rumble starts 0.4 s before he bowls."
+   },
+   {
+    "key": "X",
+    "name": "The Flagon",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "Drink and fall asleep for 1.5 s, invulnerable but unable to act. Wake with 2 s of +30% speed and every other cooldown cut by 40%.",
+    "damage_tier": 0,
+    "cooldown_s": 25,
+    "range_studs": 0,
+    "cc": "none (you are invulnerable for 1.5 s)",
+    "vfx": "A frothing amber flagon glows; you snore inside a bubble of drifting gold Zs and mountain mist, and waking pops it with a big yawn.",
+    "counter": "Grab him as he wakes (grabs land in the last 0.2 s), or stand on him with a charged heavy ready."
+   },
+   {
+    "key": "C",
+    "name": "Lost Afternoon",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "Blink 30 studs forward through time, leaving a grey, bearded afterimage where you stood for 2 s. Recast within 2 s to snap back to the afterimage.",
+    "damage_tier": 1,
+    "cooldown_s": 10,
+    "range_studs": 30,
+    "cc": "none",
+    "vfx": "You fade into amber dust and reappear in a puff of dandelion seeds; the afterimage is a faded old man leaning on a fowling-piece.",
+    "counter": "Watch the afterimage: he often snaps back to it, so an area attack placed on it catches the return."
+   },
+   {
+    "key": "V",
+    "name": "Long Beard",
+    "input": "tap",
+    "kind": "zone",
+    "effect": "For 6 s, a 14-stud aura of years spills from your beard: enemies inside take tier 1 per second, move 30% slower and their cooldowns tick 30% slower. Ninepins bowled inside it roll twice as fast.",
+    "damage_tier": 1,
+    "cooldown_s": 18,
+    "range_studs": 14,
+    "cc": "30% slow; enemy cooldowns tick 30% slower",
+    "vfx": "A long silver beard of mist unfurls into a ring around you; leaves inside turn autumn-gold and fall, and you can hear clocks ticking.",
+    "counter": "Step out: it's only 14 studs and follows him slowly."
+   },
+   {
+    "key": "F",
+    "name": "Changed World",
+    "input": "tap",
+    "kind": "zone",
+    "effect": "Thunder rolls for 1.2 s, then twenty years pass inside a 40-stud dome for 4 s: enemies inside move 40% slower and their cooldowns stop recovering. It ends with a thunderclap of falling ninepins on every enemy inside (tier 4, knockdown), and you may swap places with one of them, spinning their camera 180 degrees.",
+    "damage_tier": 4,
+    "cooldown_s": 95,
+    "range_studs": 40,
+    "cc": "40% slow and frozen cooldowns for 4 s; thunderclap knockdown",
+    "vfx": "Clouds race overhead and the dome turns sepia and amber as ivy and moss creep over everything inside; ghostly men in old clothes bowl from the sky and the thunderclap lands like a strike in a bowling alley.",
+    "counter": "The dome's edge glows for 1.2 s before it closes: get out. Already inside? Walk for the edge; the strike only lands at the end of the 4 s."
+   }
+  ],
+  "awakening": "Ninepins bowls three balls in a spread; The Flagon can be drunk in mid-air and wakes you with a 10-stud thunder shove; Changed World also rewinds your health to what it was 5 s earlier.",
+  "combo": "Z Ninepins (knockdown) > M1 x3 > V Long Beard > C blink behind them > M1 x2 > recast C (snap back) > Z",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "The Long Nap",
+    "region": "The Frostbound Reach",
+    "landmark": "The glen where thunder sounds like bowling",
+    "min_level": 360,
+    "time_condition": "storm",
+    "rumor": "Up in the Frostbound Reach there's a glen where the thunder sounds like a game of ninepins. Some short, bearded men up there will share a drink with anyone who bowls a strike.",
+    "clues": [
+     "Bowl well, drink deep, and then stay away. However long it takes.",
+     "In a thunderstorm, ghostly men in old clothes play ninepins in the glen by the great lake. Their ball is real, and so is their flagon.",
+     "Bowl a strike with the ninepin crew's ball, drink from the flagon they offer you, and then don't log in for 20 real hours. Not one minute less."
+    ],
+    "trigger": "During a thunderstorm in the glen, bowl a strike with the ghost crew's ball and drink from their flagon.",
+    "steps": [
+     "You fall asleep; the screen fades and you wake in Kindle as if nothing happened.",
+     "Stay away for at least 20 real hours. Logging in any sooner silently breaks the spell.",
+     "When you return you wake in the glen, and the world has moved on without you: Kindle is overgrown and empty, the Lantern is out, and your name in the Lamplighters' Ledger has been crossed out. Find your way back to the glen."
+    ],
+    "final": "In the glen the ninepin crew waits for one last game, with you as a pin. Survive three thundering frames (jump, dodge or parry the balls back), then bowl all nine of them down. Win and you wake in the real world with the star in your hand.",
+    "fail": "Logging in early or losing the last game breaks the spell; the crew plays again in the next thunderstorm. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T1_TRIAL",
+    "title": "The Thunder Captain",
+    "region": "The Rootwild",
+    "landmark": "The World Tree's great roots",
+    "min_level": 350,
+    "rumor": "In the Rootwild, a man with a beard down to his boots sleeps among the World Tree's great roots with moss growing over him. He talks in his sleep about a game he never finished.",
+    "clues": [
+     "He'll only wake for a good game. Bring a ball and your best aim.",
+     "Among the World Tree's roots, a bearded sleeper lies tangled in moss with a rusted fowling-piece beside him, and nine stones stand in a triangle nearby.",
+     "Roll any round object (a boulder, a cannonball, a ninepin ball) into the nine standing stones by the sleeper and knock them all down in one go. His dream will come to meet you."
+    ],
+    "trigger": "Knock down all nine standing stones beside the bearded sleeper with one rolled object.",
+    "steps": [
+     "Thunder rolls under a clear sky and the roots fold away into a misty mountain pocket.",
+     "The captain of the ghost crew steps out of the mist carrying a ninepin ball."
+    ],
+    "final": "Duel the Thunder Captain, a ghostly skipper in a tall hat who bowls thunderballs down the lane and drinks to skip time: each drink fast-forwards the fight 5 s, refreshing his cooldowns and closing some wounds. Smash his flagon when it glows exposed to stop the healing, then outlast him.",
+    "fail": "Dying ends the duel; the sleeper rolls over and the stones stand up again the next in-game day. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T6_RUN",
+    "title": "Before It Strikes Twelve",
+    "region": "The Frostbound Reach",
+    "landmark": "The frozen skyline tower in the valley",
+    "min_level": 370,
+    "rumor": "In the Frostbound Reach, the frozen tower in the valley ages a year every few seconds once you start to climb it. A man who fell asleep on the roof has been waiting twenty years for someone to wake him.",
+    "clues": [
+     "Climb with the seasons, not against them. Winter builds bridges; spring takes them away.",
+     "A cuckoo clock hangs frozen on the frozen tower's lobby wall, stopped at a quarter to twelve, and a snore drifts down from somewhere far above.",
+     "Wind the frozen cuckoo clock in the tower's lobby and climb to the roof before it strikes twelve. Use the ice in winter and the vines in summer, and never stand still in spring."
+    ],
+    "trigger": "Wind the frozen cuckoo clock in the tower's lobby.",
+    "steps": [
+     "The clock starts and the seasons turn every 15 s: winter freezes bridges between floors, spring melts them into waterfalls, summer grows climbable vines, autumn drops leaf platforms that fall after 2 s.",
+     "Climb 40 floors to the roof in 4 minutes, before the clock strikes twelve.",
+     "On the roof, a bearded sleeper lies under a snowdrift twenty years deep."
+    ],
+    "final": "Wake him (hold interact) while his dream defends him: the Years, a swirling grey elemental of falling leaves and snow, attacks in a different pattern each season. Survive 30 s of every season until he wakes and hands you the star he's been holding all this time.",
+    "fail": "If the clock strikes before you reach the roof or you fall, the tower freezes until the next in-game day. The rumor stays active.",
+    "minutes": 14
+   },
+   {
+    "variant": 4,
+    "template": "T3_HUNT",
+    "title": "A Dog Named Wolf",
+    "region": "The Drowned Coast",
+    "landmark": "The flooded suburb: drowned street grid",
+    "min_level": 360,
+    "time_condition": "dusk",
+    "rumor": "A huge grey ghost hound prowls the flooded suburb on the Drowned Coast, barking at houses that aren't there anymore. He's waiting for a master who went up the mountain a long time ago.",
+    "clues": [
+     "His name is Wolf, but he's a dog. He'll come if you sound like home.",
+     "Muddy paw prints circle a drowned house with an old inn sign; the face painted on it has been changed, and nobody remembers whose it was.",
+     "At dusk, use the Wave emote beside the drowned inn sign and follow the barking from roof to roof. When he finally turns on you, don't try to win: wear him down, then crouch and hold out your hand."
+    ],
+    "trigger": "At dusk, use the Wave emote beside the drowned inn sign.",
+    "steps": [
+     "A deep bark answers from across the drowned streets. Track the hound by his barking and the fresh prints on half-sunk roofs.",
+     "Three times he stops at a house that has changed and howls at it; Forgotten crowd in at the noise and must be cleared before he moves on.",
+     "He leads you to the end of the street, where the land rises out of the water."
+    ],
+    "final": "Wolf doesn't know you, and he is enormous: thundering pounces and howls that slow your cooldowns. He can't be knocked out, only calmed. Wear him down to his last tenth of health, then stop attacking and crouch with your hand held out; he sniffs it, remembers, and lies down with the star on his collar.",
+    "fail": "Dying, or losing the barking for 60 s, sends him back into the mist until the next dusk. The rumor stays active.",
+    "minutes": 20
+   }
+  ]
+ },
+ {
+  "name": "The Kitsune",
+  "grade": "Fable",
+  "type": "Form",
+  "signature_color": "foxfire blue and shrine vermilion, with gold tail-tips and a silver-blue Fable rim",
+  "fantasy": "You are the trickster with a hundred faces: fill the air with homing foxfire, slip between your own shrine gates, and grow tails until you become the great nine-tailed fox.",
+  "passive": {
+   "name": "Nine Tails",
+   "effect": "Every 3 hits you land grows a tail (max 9), each giving +2% damage and move speed. At 9 tails your next move is empowered. A heavy hit or a stun on you costs 3 tails."
+  },
+  "m1": "Four quick paper-fan swipes trailing blue foxfire; the 4th flicks a small homing flame (20 studs).",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Foxfire",
+    "input": "tap-or-hold",
+    "kind": "projectile",
+    "effect": "Tap: three gently homing blue flames (55 studs, tier 1 each). Hold to orbit them around you for up to 3 s, then release all at once; if all three hit one target it is dazed for 0.6 s (the kit's combo starter). Empowered: five flames that also burn.",
+    "damage_tier": 2,
+    "cooldown_s": 6,
+    "range_studs": 55,
+    "cc": "all three on one target: 0.6 s daze",
+    "vfx": "Bobbing blue will-o'-wisps with vermilion cores and a soft chime, leaving thin trails of paper ash.",
+    "counter": "The homing is gentle: a last-moment sidestep makes them overshoot, and a block snuffs them."
+   },
+   {
+    "key": "X",
+    "name": "Torii Gates",
+    "input": "tap-or-hold",
+    "kind": "dash",
+    "effect": "Tap to place a vermilion gate where you stand (max 3, 60 s each, within 200 studs of each other). Hold to step through the nearest gate and out of any other. Enemies who walk through your gates take tier 1 and lose sight of you for 1 s.",
+    "damage_tier": 1,
+    "cooldown_s": 10,
+    "range_studs": 200,
+    "cc": "enemies passing a gate lose track of you for 1 s",
+    "vfx": "Glowing vermilion gates hung with blue-flame lanterns; stepping through ripples like water and scatters maple leaves.",
+    "counter": "Gates are visible and break in 3 hits: smash them and she has no escape, or camp the one she used last."
+   },
+   {
+    "key": "C",
+    "name": "Borrowed Face",
+    "input": "tap",
+    "kind": "buff",
+    "effect": "Take on the look and name tag of the last player you hit (within 10 s) for 8 s. Your first attack out of the disguise deals +30% and makes the target flinch for 0.4 s; taking damage breaks it. Empowered: you also leave a decoy that walks off in your old shape.",
+    "damage_tier": 2,
+    "cooldown_s": 18,
+    "range_studs": 0,
+    "cc": "0.4 s flinch on the reveal hit",
+    "vfx": "Paper leaves swirl around you and peel away to reveal the borrowed face; the only tell is a faint fox-shaped shadow with tails.",
+    "counter": "Check their hands and their shadow: Borrowed Face copies the look, not the weapon, and the shadow has tails."
+   },
+   {
+    "key": "V",
+    "name": "Fox's Wedding",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Bring sun-rain down on a 30-stud circle (up to 50 studs away) for 6 s: the first drops sting for tier 2, enemies inside see 3 illusory copies of you that mirror your moves, and their lock-on jumps to a random copy. You move 20% faster in the rain.",
+    "damage_tier": 2,
+    "cooldown_s": 20,
+    "range_studs": 50,
+    "cc": "lock-on scrambled; illusory copies",
+    "vfx": "Bright golden rain falls from a clear sky inside a ring, a phantom procession of fox lanterns circles it, and the copies flicker with blue outlines.",
+    "counter": "Copies cast no shadow in the sun-rain: hit the one that does. Or simply step out of the circle."
+   },
+   {
+    "key": "F",
+    "name": "Nine-Tailed Form",
+    "input": "tap",
+    "kind": "transform",
+    "effect": "Needs at least 3 tails. After a 1 s spin in blue fire, become a 24-stud nine-tailed fox for 15 s plus 2 s per tail: +40% max HP, M1 becomes 14-stud tail sweeps (tier 3), Z fires a fan of 9 foxfires and X jumps between gates instantly. Recast for Fox Moon: a giant sphere of foxfire that crashes for tier 4 in 22 studs.",
+    "damage_tier": 4,
+    "cooldown_s": 90,
+    "range_studs": 22,
+    "cc": "tail sweeps knock back 10 studs; Fox Moon knockdown",
+    "vfx": "A tornado of blue flame and vermilion paper charms unfolds into a towering white fox with nine gold-tipped tails each burning blue; the sky tints dusk-violet, and Fox Moon is a full moon of blue fire with a ring painted below it.",
+    "counter": "Each stun on her costs 3 tails, so stun her early to cut the form short. Fox Moon shows its ring for 1 s: dodge it, then punish her when the form ends."
+   }
+  ],
+  "awakening": "Foxfire fires five flames by default; Torii Gates allows 5 gates and each fires a foxfire at enemies who pass it; Fox Moon splits into three moons.",
+  "combo": "Z Foxfire hold-release (daze) > M1 x4 > C Borrowed Face > reveal hit (flinch) > V Fox's Wedding > X gate out > F",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T5_ESCORT",
+    "title": "The Fox's Wedding",
+    "region": "Old Babel",
+    "landmark": "The rooftop fox shrine",
+    "min_level": 380,
+    "time_condition": "sunshower",
+    "rumor": "On an Old Babel rooftop sits a little fox shrine with an empty plate. When it rains in sunshine, they say a wedding passes over the rooftops, and nobody is ever invited.",
+    "clues": [
+     "Foxes like what's fried. Leave it when the sky can't make up its mind.",
+     "The rooftop fox shrine's offering plate has never been filled. Kindle's noodle stall sells a side dish foxes are very fond of.",
+     "During a Sunshower, leave fried tofu on the rooftop fox shrine's plate, then follow the lantern procession without ever being in sight when they look back."
+    ],
+    "trigger": "During a Sunshower, place fried tofu on the rooftop fox shrine's offering plate.",
+    "steps": [
+     "A wedding procession of fox lanterns appears and crosses Old Babel's rooftops and crane cables.",
+     "Follow it unseen: it stops and looks back at random moments, and if you're inside a lantern's glow when it does, it vanishes.",
+     "It enters a hall of mirrors full of figures wearing the faces of players in your server right now. One is the fox: find the one whose shadow has tails."
+    ],
+    "final": "The Kitsune fights you wearing your own face and avatar, faking your moves while copies of you fill the hall. Only the real one's shadow has nine tails; every copy you strike by mistake grows her another.",
+    "fail": "Being seen or dying ends the wedding; the plate is empty again at the next Sunshower. The rumor stays active.",
+    "minutes": 25
+   },
+   {
+    "variant": 2,
+    "template": "T7_RIDDLE",
+    "title": "The Face You Keep",
+    "region": "The Rootwild",
+    "landmark": "The World Tree's great roots",
+    "min_level": 370,
+    "rumor": "Deep in the Rootwild, under the roots, there's a fox den with a hundred masks hung at its mouth. The fox who lives there collects faces, and she's missing one.",
+    "clues": [
+     "Riddle: I wear every face but my own. Which face do I want? The one you never show anyone.",
+     "Beneath one of the World Tree's great roots, carved fox masks hang in the dark, each a little different. One hook is empty.",
+     "Take off every cosmetic, hat and mask you wear, then crouch before the empty hook at the fox den under the World Tree's roots for 10 s. Show her your own face."
+    ],
+    "trigger": "With all cosmetics removed, crouch before the empty mask hook at the fox den for 10 s.",
+    "steps": [
+     "The masks turn to look at you and, one by one, speak in the voices of people you've met, asking who you really are.",
+     "A paper mask with your face forms on the empty hook. Take it, and the den opens into a moonlit shrine pocket."
+    ],
+    "final": "The Kitsune duels you in the shrine wearing your face. Every 20 s she hides among the masks on the walls; strike the mask whose eyes glow blue. Break her borrowed mask to win.",
+    "fail": "Dying ends the duel; the masks rehang and the hook stays empty until the next in-game day. The rumor stays active.",
+    "minutes": 15
+   },
+   {
+    "variant": 3,
+    "template": "T3_HUNT",
+    "title": "Whose Shadow",
+    "region": "The Drowned Coast",
+    "landmark": "The drowned palace in the shallows",
+    "min_level": 380,
+    "time_condition": "night",
+    "rumor": "A fox has been seen on the Drowned Coast wearing other people's faces: a fisherman, a Lamplighter, a crab. Every face she steals grows her another tail, and she's nearly at nine.",
+    "clues": [
+     "Look at shadows, not faces. A fox can borrow a face, never a shadow.",
+     "Blue foxfire bobs across the shallows by the drowned palace at night, where a red shrine gate leans knee-deep in the water.",
+     "At night, walk through the leaning shrine gate in the shallows and follow the foxfire. Whenever you meet someone on the Coast, check their shadow: hers has tails."
+    ],
+    "trigger": "At night, walk through the leaning shrine gate in the drowned palace's shallows.",
+    "steps": [
+     "Follow the bobbing foxfire through the shallows and drowned streets; sprinting through water blinks it out, so wade.",
+     "Four times the trail ends in a crowd of Forgotten, Ashborn crabs or echoes, and one has a tailed shadow. Strike it to flush her out; wrong guesses spring foxfire ambushes.",
+     "The fifth time she has nine tails and nowhere left to run."
+    ],
+    "final": "The Nine-Tailed Fox fights on the drowned palace's flooded terrace in her true form: tail sweeps, foxfire volleys and a sun-rain that fills the terrace with copies of you. Hit her during each foxfire volley to cut off a tail, until she bows and gives up the star.",
+    "fail": "Losing the foxfire for 60 s or dying sends her out to sea until the next night. The rumor stays active.",
+    "minutes": 22
+   },
+   {
+    "variant": 4,
+    "template": "T6_RUN",
+    "title": "A Thousand Gates",
+    "region": "Old Babel",
+    "landmark": "Fallen crane jibs and cable lines bridging the rooftops",
+    "min_level": 390,
+    "rumor": "A thousand red shrine gates appeared overnight along the crane cables of Old Babel. They say you can run through every one of them in a single breath, if you trust the right ones.",
+    "clues": [
+     "Some gates lead on, some lead back. A fox's gate always looks a little too perfect.",
+     "Red gates line the fallen crane jibs and cable lines over the rooftops, each with a paper charm; the first one has a bell.",
+     "Ring the bell on the first gate and run the gates to the top of the twisted Spire within 3 minutes. Skip any gate whose shadow points toward the sun: it sends you back."
+    ],
+    "trigger": "Ring the bell hanging from the first red gate on the crane jibs.",
+    "steps": [
+     "Run the line of gates across crane jibs, cable lines and rooftops (180 s). Real gates fling you on to the next section; fake ones send you back three.",
+     "Halfway, fox spirits wearing other players' faces race you and try to shove you off; their shadows have tails.",
+     "The last stretch of gates spirals up the twisted Spire to the red lamp."
+    ],
+    "final": "At the red lamp, a two-tailed fox guardian mirrors your every move on the Spire's tip while fake gates flicker into place around you. Win the short duel, then pass under the one real last gate to claim the star.",
+    "fail": "Running out of time or falling ends the run; the gates fade and return the next in-game day. The rumor stays active.",
+    "minutes": 12
+   }
+  ]
+ },
+ {
+  "name": "The Little Match Girl",
+  "grade": "Fable",
+  "type": "Element",
+  "signature_color": "match-head scarlet and candle gold, with a soft snow-white glow and a silver-blue Fable rim",
+  "fantasy": "You are small, cold and dangerous: strike match after match, conjure visions that fool your enemies, and burn brightest when you're nearly out.",
+  "passive": {
+   "name": "Cold Hands",
+   "effect": "Element body: M1s from players without Will pass through you in a flicker of sparks (costs you 4 stamina each). You take 20% less damage from cold and ice, and the lower your health the hotter your fire: up to +30% damage at 30% health or below."
+  },
+  "m1": "Four quick flicks of flame (14 studs); the 4th sets the target alight for a 2 s burn.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Strike a Match",
+    "input": "tap",
+    "kind": "projectile",
+    "effect": "Flick a lit match 50 studs: fast, tier 2, and it sets the target burning for 3 s. Holds 3 charges (one recharges every 4 s).",
+    "damage_tier": 2,
+    "cooldown_s": 4,
+    "range_studs": 50,
+    "cc": "burn 3 s",
+    "vfx": "A tiny scarlet match-head with a golden comet tail and a crisp 'scritch' as it strikes; it pops into a flower of sparks.",
+    "counter": "Small and fast but dead straight: strafe. Blocking stops the burn."
+   },
+   {
+    "key": "X",
+    "name": "Vision of the Stove",
+    "input": "aim",
+    "kind": "zone",
+    "effect": "Open a 20-stud warm vision (up to 40 studs away) for 6 s: allies inside heal 3% per second and you ignore slows; enemies inside take tier 1 per second and see the world through rippling heat-haze.",
+    "damage_tier": 2,
+    "cooldown_s": 16,
+    "range_studs": 40,
+    "cc": "heat-haze vision blur",
+    "vfx": "A ghostly iron stove on brass feet glows gold in a pool of amber light, and falling snowflakes melt before they land.",
+    "counter": "Leave the circle, or break the stove (3 hits) to end it early."
+   },
+   {
+    "key": "C",
+    "name": "Vision of the Feast",
+    "input": "aim",
+    "kind": "projectile",
+    "effect": "Send a glowing roast goose waddling at an enemy (60 studs). When it reaches them it bursts: tier 2 and a 0.8 s stun, the kit's combo starter, and for 3 s every real match you throw at them is flanked by two fake ones.",
+    "damage_tier": 2,
+    "cooldown_s": 12,
+    "range_studs": 60,
+    "cc": "0.8 s stun on burst",
+    "vfx": "A golden roast goose on a silver platter waddles across the ground and bursts into candlelight and sparkles.",
+    "counter": "It waddles slowly: outrun it, or pop it early with any hit (it bursts harmlessly)."
+   },
+   {
+    "key": "V",
+    "name": "Candle Tree",
+    "input": "tap",
+    "kind": "dash",
+    "effect": "A tree of a thousand candles shoots up beneath you, launching you 40 studs up; you drift down slowly as candles rain from your path onto a 15-stud area below (tier 3 total, burning).",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "burn",
+    "vfx": "A towering tree of golden candles rises under you; the candles lift off like stars, then fall as scarlet sparks.",
+    "counter": "She floats down slowly: shoot her out of the air, and step out of the area marked by falling candle shadows."
+   },
+   {
+    "key": "F",
+    "name": "The Last Match",
+    "input": "tap",
+    "kind": "aoe",
+    "effect": "Burn every match at once: a pillar of light lifts you 30 studs for 3 s (immune to damage), then explodes outward in a 35-stud nova (tier 4, +1 tier at 30% health or below) and sets you back down where you started. Allies caught in the nova heal 15%.",
+    "damage_tier": 4,
+    "cooldown_s": 100,
+    "range_studs": 35,
+    "cc": "knockback 15 studs; 1 s burn",
+    "vfx": "A slender pillar of white-gold light with a small silhouette at its heart; snowflakes freeze in mid-air, then the pillar bursts in a wave of candle-gold with a soft, warm chime. A ring marks the blast zone for the full 3 s.",
+    "counter": "The Last Match always comes down where it started, and the ring shows for 3 s: leave it. She is strongest when low, so burst her from high health."
+   }
+  ],
+  "awakening": "Strike a Match holds 5 charges; Vision of the Stove also burns away enemy projectiles that fly into it; The Last Match leaves a 6 s warm field that keeps healing allies.",
+  "combo": "C Vision of the Feast (stun) > Z Z Z (three matches) > M1 x4 (burn) > X Stove under them > V Candle Tree and rain down on them",
+  "missions": [
+   {
+    "variant": 1,
+    "template": "T4_RITUAL",
+    "title": "New Year's Eve",
+    "region": "Kindle",
+    "landmark": "Noodle stall and scavenger market street",
+    "min_level": 400,
+    "time_condition": "Sunday night (real time)",
+    "rumor": "In Kindle, of all places, there's a corner where it's always snowing. Nobody sits there long. Someone small used to sell matches there, a long time ago.",
+    "clues": [
+     "Light only comes to those who are truly cold. Leave your warmth at home.",
+     "Behind the noodle stall, a narrow alley gets a little snow even when the sky is clear. On the last night of the week, it's colder there than anywhere.",
+     "On a Sunday night (real time), sit in the snowy alley behind the noodle stall with no fire constellation held and no heat items, and let the cold take you. When you're nearly gone, strike a match."
+    ],
+    "trigger": "On a real-world Sunday night, sit in the snowy alley behind the noodle stall without fire or heat items until the cold drains you below 10% health, then light a match.",
+    "steps": [
+     "Each match opens a vision, and each vision is a short level: the Stove, a warm house full of Forgotten; the Feast, a dining hall where the food is bait and the room is a trap.",
+     "The Tree: a towering tree lit with thousands of candles. Climb it as the candles drop away and rise into the sky like stars.",
+     "With the last match, a light appears at the top of the tree, and a warm, grandmotherly figure holds out a hand."
+    ],
+    "final": "Before you can take it, the Cold arrives: a blizzard in the shape of a person. Defeat it while your matches burn down (5 matches, 40 s of light each). When the last match dies, so does the light; win first, and the star is in the hand held out to you.",
+    "fail": "If the last match goes out or you die, you wake in the alley at full health; try again next Sunday night. The rumor stays active.",
+    "minutes": 30
+   },
+   {
+    "variant": 2,
+    "template": "T5_ESCORT",
+    "title": "Somewhere Warm",
+    "region": "The Frostbound Reach",
+    "landmark": "The frozen skyline tower in the valley",
+    "min_level": 390,
+    "time_condition": "dusk",
+    "rumor": "A little girl with an apron full of matches is wandering barefoot through the snow of the Frostbound Reach. She's trying to get somewhere warm before her last match goes out.",
+    "clues": [
+     "Warmth is something you carry for someone else. Keep her by the fire, and keep the fire going.",
+     "Tiny bare footprints lead across the snow toward the frozen tower in the valley, with a burnt match every few steps, each still faintly warm.",
+     "Follow the burnt matches to the girl and light a campfire beside her. She'll walk with you to the frozen tower's lobby, but only while a flame burns within 20 studs of her."
+    ],
+    "trigger": "Light a campfire within 5 studs of the barefoot girl in the snow.",
+    "steps": [
+     "She walks toward the frozen tower; her warmth drains whenever no flame (a fire move, torch or campfire) is within 20 studs.",
+     "Light the frozen braziers along the valley while frost-wraiths try to snuff them, and her.",
+     "Halfway, a blizzard hits: shield her with your body for 8 s while she strikes a match."
+    ],
+    "final": "At the tower doors the Frost Peddler, a tall Forgotten wrapped in frozen shop awnings, blocks the way in. Beat it while keeping at least one brazier lit; she lights the lobby stove with her last match and leaves the star in its glow.",
+    "fail": "If her warmth runs out or you die, she fades into the snow and is back at the start the next dusk. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 3,
+    "template": "T7_RIDDLE",
+    "title": "No One Buys",
+    "region": "Kindle",
+    "landmark": "Scavenger market street",
+    "min_level": 400,
+    "time_condition": "night",
+    "rumor": "Everyone in Kindle has walked past her a hundred times. She stands in the same spot every day, holding out the same bundle, and she has never sold a thing.",
+    "clues": [
+     "Riddle: I stand in the busiest street and no one sees me. I sell the only warmth I have. What do you buy from someone nobody sees?",
+     "Among the scavenger market stalls, a small figure in a thin shawl holds out a bundle of matches to everyone who passes. Her name tag is blank.",
+     "Buy every match the blank-named girl in the market street has (seven), then go to the scrap fence by the south gate at night and strike them one by one, facing out into the dark."
+    ],
+    "trigger": "Buy all seven matches from the blank-named girl in the scavenger market, then strike the first one at the scrap fence by the south gate at night.",
+    "steps": [
+     "Each match lights a small vision on the fence: a window, a goose, a tree, a hand. Answer each by doing what it shows: stand at a lit window, eat at the noodle stall, climb the hose tower, use the Wave emote.",
+     "Get back to the fence before each match burns out (60 s), then strike the next."
+    ],
+    "final": "On the seventh match the cold pours over the scrap fence as the Hollow Winter, a Forgotten of ice and torn wrapping paper. Fight it in a snowbound pocket of the south gate while the girl strikes her last matches behind you; every one still lit makes your fire stronger, and the last one leaves the star in your palm.",
+    "fail": "If a match burns out before its vision is answered or you die, she's back in the market with her matches unsold the next in-game day. The rumor stays active.",
+    "minutes": 20
+   },
+   {
+    "variant": 4,
+    "template": "T2_GAUNTLET",
+    "title": "The Coldest Night",
+    "region": "The Graveyard of Trucks",
+    "landmark": "Hollowed scavenger camps round burn barrels",
+    "min_level": 390,
+    "time_condition": "night",
+    "rumor": "Down in the Graveyard of Trucks, the scavengers' burn barrels go out one by one on the coldest night. Whoever keeps the last one burning until morning sees something worth seeing.",
+    "clues": [
+     "A small fire is still a fire. Don't let it be the last one.",
+     "In one hollowed scavenger camp, seven burn barrels stand in a ring around a child's shoe filled with spent matches.",
+     "At nightfall, drop a lit match into the shoe in the middle of the barrel ring, then keep at least one barrel burning until dawn."
+    ],
+    "trigger": "At nightfall, drop a lit match into the child's shoe at the center of the barrel ring.",
+    "steps": [
+     "The seven barrels flare up as a killing cold sweeps in: frost-wraiths and Forgotten moths attack the barrels in 6 waves.",
+     "Relight barrels with matches or any fire move; you lose warmth while more than 30 studs from a lit barrel.",
+     "At the deepest hour every barrel goes out at once: relight three within 20 s."
+    ],
+    "final": "At dawn the Plow of Winter, a Forgotten snowplow made of ice, grinds down the jammed highway, freezing every barrel it touches. Keep one burning and smash its glowing blade until it shatters in the sunrise; the child's shoe glows, holding the star.",
+    "fail": "If every barrel goes out or you die, the camp goes dark until the next nightfall. The rumor stays active.",
+    "minutes": 18
+   }
+  ]
+ }
+]

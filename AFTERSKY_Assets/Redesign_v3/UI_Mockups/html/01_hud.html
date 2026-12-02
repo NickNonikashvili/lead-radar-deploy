@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.plate { left: 28px; top: 26px; width: 470px; padding: 16px 18px; display: flex; gap: 16px; }
+.avatar { width: 92px; height: 92px; border-radius: 50%; background: url(../../Art/Races/Elf.png) center 12% / 210% no-repeat #222;
+  border: 3px solid var(--gold); box-shadow: 0 0 0 4px rgba(0,0,0,.35), 0 0 22px rgba(243,196,110,.35); flex: none; position: relative; }
+.lv { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: linear-gradient(180deg,#FFE7A6,#E0A548); color: #2a1c06;
+  font-weight: 900; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 2px solid #1a1206; }
+.who { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.name { font-weight: 800; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.bars .bar { height: 16px; position: relative; }
+.bars .t { position: absolute; right: 10px; top: -1px; font-size: 11px; font-weight: 800; text-shadow: 0 1px 2px #000; }
+.dust { left: 520px; top: 30px; padding: 10px 18px; display: flex; gap: 10px; align-items: center; font-weight: 900; font-size: 18px; border-radius: 999px; }
+.region { left: 50%; transform: translateX(-50%); top: 26px; padding: 10px 26px; border-radius: 999px; text-align: center; }
+.region .h { font-size: 20px; }
+.mini { right: 28px; top: 26px; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; padding: 0;
+  background: url(../../Art/Map/map_painted.png) 36.5% 52% / 620% no-repeat; border: 3px solid var(--gold); }
+.mini .ring { position: absolute; left: 92px; top: 70px; width: 110px; height: 110px; border-radius: 50%; border: 3px dashed var(--gold-soft);
+  background: rgba(255,230,168,.12); box-shadow: 0 0 20px rgba(255,230,168,.35); }
+.mini .me { position: absolute; left: 116px; top: 128px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent;
+  border-bottom: 18px solid #fff; filter: drop-shadow(0 0 4px #000); transform: rotate(25deg); }
+.mini .n { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 13px; background: rgba(0,0,0,.6); padding: 1px 7px; border-radius: 6px; }
+.quest { right: 28px; top: 300px; width: 360px; padding: 18px 20px; }
+.quest .grade { color: var(--hist); font-weight: 800; font-size: 12px; letter-spacing: .12em; }
+.quest ul { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.quest li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.quest li b { color: var(--text); font-weight: 600; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--gold); flex: none; margin-top: 2px; }
+.dot.done { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.clues { display: flex; gap: 6px; margin-top: 12px; }
+.clues i { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); }
+.clues i.on { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
+.moves { left: 50%; transform: translateX(-50%); bottom: 138px; display: flex; gap: 14px; padding: 12px 18px; border-radius: 999px; align-items: center; }
+.mv { width: 72px; height: 72px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 35%, rgba(255,200,120,.35), rgba(30,22,10,.9)); border: 2px solid var(--hist); box-shadow: 0 0 18px rgba(255,179,71,.35); }
+.mv svg { width: 38px; height: 38px; }
+.mv .k { position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); }
+.mv .cd { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(0,0,0,.65) 0 var(--p), transparent var(--p) 100%); }
+.mv .cdn { position: absolute; font-weight: 900; font-size: 20px; text-shadow: 0 2px 4px #000; }
+.mv.f { width: 88px; height: 88px; border-color: var(--gold-soft); box-shadow: 0 0 26px rgba(255,230,168,.6); }
+.mv.lock { border-color: #555; box-shadow: none; }
+.hot { left: 50%; transform: translateX(-50%); bottom: 34px; display: flex; gap: 12px; padding: 12px; border-radius: 26px; }
+.slot { width: 86px; height: 86px; border-radius: 20px; position: relative; background: rgba(255,255,255,.06); border: 1px solid var(--stroke-strong); overflow: hidden; }
+.slot img { width: 100%; height: 100%; object-fit: cover; }
+.slot .n { position: absolute; top: 5px; left: 7px; font-weight: 900; font-size: 13px; text-shadow: 0 1px 3px #000; }
+.slot.on { border: 2px solid var(--gold-soft); box-shadow: 0 0 0 3px rgba(243,196,110,.25), 0 0 24px rgba(243,196,110,.5); transform: translateY(-6px); }
+.slot .lbl { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 800; text-shadow: 0 1px 3px #000; }
+.xp { left: 50%; transform: translateX(-50%); bottom: 12px; width: 760px; height: 10px; border-radius: 999px; padding: 0; }
+.hints { left: 28px; bottom: 30px; padding: 12px 16px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; font-weight: 600; }
+.hints div { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.toast { right: 28px; bottom: 210px; width: 360px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; }
+.feed { position: absolute; right: 28px; bottom: 120px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.feed .pill { background: rgba(14,16,22,.8); }
+.bounty { left: 28px; top: 166px; padding: 8px 16px; border-radius: 999px; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 14px; }
+.dmg { position: absolute; left: 980px; top: 440px; font-family: Merriweather; font-weight: 900; font-size: 44px; color: #FFD25C; text-shadow: 0 3px 0 #6a3b00, 0 0 18px rgba(255,180,70,.8); transform: rotate(-6deg); }
+.dmg2 { position: absolute; left: 1060px; top: 500px; font-family: Merriweather; font-weight: 900; font-size: 28px; color: #fff; text-shadow: 0 2px 0 #333; }
+</style></head><body>
+<div class="bg" style="background-image:url(../../Art/Regions/Old_Babel.png)"></div>
+
+<div class="panel plate ornate">
+  <div class="avatar"><span class="lv">47</span></div>
+  <div class="who">
+    <div class="name">Strayling <span class="chip" style="color:#bfe9b4">Elf</span><span class="chip" style="color:#ffd9a0">Swordmaster</span></div>
+    <div class="bars">
+      <div class="bar"><i style="width:78%;background:linear-gradient(90deg,var(--hp1),var(--hp2))"></i><span class="t">1,840 / 2,360</span></div>
+    </div>
+    <div class="bars"><div class="bar" style="height:10px"><i style="width:62%;background:linear-gradient(90deg,var(--en1),var(--en2))"></i></div></div>
+    <div class="bars"><div class="bar" style="height:6px"><i style="width:40%;background:linear-gradient(90deg,#a46bff,var(--will))"></i></div></div>
+  </div>
+</div>
+<div class="panel dust"><span class="star"></span>128,450 <span class="small" style="font-weight:600">Star Dust</span></div>
+<div class="panel bounty"><span style="color:#ff8d6b">&#9876;</span> Bounty 12,400 <span class="chip" style="color:#ff9a8a">Rust Choir</span></div>
+
+<div class="panel region ornate"><div class="h">Old Babel</div><div class="small" style="margin-top:2px">LV 15-80 · <b style="color:#FFB447">PvP on</b></div></div>
+
+<div class="panel mini"><div class="ring"></div><div class="me"></div><span class="n">N</span></div>
+<div class="panel quest ornate">
+  <div class="grade">RUMOR · HISTORICAL</div>
+  <div class="h" style="font-size:20px;margin-top:4px">Joan of Arc</div>
+  <div class="small" style="margin-top:4px">"Where the bells drowned, a banner still waits."</div>
+  <ul>
+    <li><span class="dot done"></span><span>Reach the vicinity in <b>Old Babel</b></span></li>
+    <li><span class="dot done"></span><span>Find the flooded cathedral roof</span></li>
+    <li><span class="dot"></span><span><b>Ring the bell at dawn</b> to begin</span></li>
+  </ul>
+  <div class="clues"><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="small" style="margin-top:8px">Clue 2 of 3 · next clue in 6:40 inside the circle</div>
+</div>
+
+<div class="dmg">2,418!</div><div class="dmg2">612</div>
+
+<div class="panel moves">
+  <div class="mv"><svg viewBox="0 0 24 24" fill="none" stroke="#FFE6A8" stroke-width="2"><path d="M4 20 20 4M14 4h6v6"/></svg><span class="key k">Z</span></div>
+  <div class="mv"><svg viewBox="0 0 24 24" fill="none" stroke="#FFE6A8" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><div class="cd" style="--p:45%"></div><span class="cdn">4</span><span class="key k">X</span></div>
+  <div class="mv"><svg viewBox="0 0 24 24" fill="none" stroke="#FFE6A8" stroke-width="2"><path d="M12 3 21 20H3z"/></svg><span class="key k">C</span></div>
+  <div class="mv"><svg viewBox="0 0 24 24" fill="none" stroke="#FFE6A8" stroke-width="2"><path d="M3 12c4-8 14-8 18 0-4 8-14 8-18 0z"/><circle cx="12" cy="12" r="3"/></svg><div class="cd" style="--p:80%"></div><span class="cdn">11</span><span class="key k">V</span></div>
+  <div class="mv f lock"><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="key k">F</span></div>
+  <div style="margin-left:8px;font-size:12px;color:var(--muted);line-height:1.5"><b style="color:var(--hist)">Joan of Arc</b><br>Mastery 212 / 300<br>F unlocks at 300</div>
+</div>
+<div class="panel hot">
+  <div class="slot"><span class="n">1</span><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px">&#9876;</div><span class="lbl">Katana</span></div>
+  <div class="slot on glow-hist"><span class="n">2</span><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span class="star" style="width:46px;height:46px;background:var(--hist);box-shadow:0 0 20px var(--hist)"></span></div><span class="lbl">Constellation</span></div>
+  <div class="slot"><span class="n">3</span><img src="../../Art/Icons/cards/Greater_Ember_Flask.png"><span class="lbl">x3</span></div>
+  <div class="slot"><span class="n">4</span><img src="../../Art/Icons/cards/Thunder_Jar.png"><span class="lbl">x5</span></div>
+</div>
+<div class="panel xp"><div class="bar" style="height:100%;border:0"><i style="width:63%;background:linear-gradient(90deg,#FFB447,var(--xp))"></i></div></div>
+
+<div class="panel hints">
+  <div><span class="key">Q</span> Dash <span class="key">Space</span> Jump x2</div>
+  <div><span class="key">RMB</span> Block / parry <span class="key">T</span> Race skill</div>
+  <div><span class="key">G</span> Iron Will <span class="key">H</span> Foresight</div>
+  <div><span class="key">B</span> Bag <span class="key">M</span> Map <span class="key">J</span> Journal</div>
+</div>
+<div class="panel toast"><span class="star" style="width:34px;height:34px;background:var(--fable);box-shadow:0 0 18px var(--fable)"></span><div><b>A star was remembered</b><div class="small">Someone in this server bonded a Fable.</div></div></div>
+<div class="feed"><span class="pill">+1 <img src="../../Art/Icons/cards/Glass_Bomb.png" style="width:22px;height:22px;border-radius:6px"> Glass Bomb</span><span class="pill">+1,284 XP</span><span class="pill" style="color:var(--gold-soft)">+640 Star Dust</span></div>
+</body></html>

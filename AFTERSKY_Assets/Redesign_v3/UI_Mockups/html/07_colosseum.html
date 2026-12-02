@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.top { left: 50%; transform: translateX(-50%); top: 30px; padding: 12px 30px; text-align: center; border-radius: 26px; }
+.timer { font-family: Merriweather; font-weight: 900; font-size: 44px; color: var(--gold-soft); text-shadow: 0 0 20px var(--gold); }
+.f { top: 170px; width: 520px; padding: 22px; }
+.f.a { left: 90px; } .f.b { right: 90px; }
+.port { height: 330px; border-radius: 22px; background-size: cover; background-position: center 12%; position: relative; overflow: hidden; }
+.port::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(8,9,13,.9)); }
+.port .nm { position: absolute; left: 18px; bottom: 14px; z-index: 2; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.rec { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.rec b { color: var(--text); }
+.pool { margin-top: 16px; }
+.pool .bar { height: 18px; }
+.vs { left: 50%; transform: translateX(-50%); top: 330px; width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: Merriweather; font-weight: 900; font-size: 52px; color: #fff; background: radial-gradient(circle,#ff9a5a,#a02a10 70%); box-shadow: 0 0 50px rgba(255,120,60,.7); border: 4px solid #ffd3a0; }
+.bet { left: 50%; transform: translateX(-50%); bottom: 50px; width: 860px; padding: 22px 26px; }
+.choice { display: flex; gap: 14px; margin-top: 14px; }
+.choice div { flex: 1; padding: 14px 18px; border-radius: 18px; border: 2px solid var(--stroke-strong); background: rgba(255,255,255,.05); }
+.choice div.on { border-color: #ff8a8a; background: rgba(255,120,120,.12); box-shadow: 0 0 20px rgba(255,120,120,.35); }
+.amt { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+.amt span.chip { font-size: 14px; padding: 8px 14px; }
+.crowd { left: 90px; bottom: 50px; width: 360px; padding: 16px 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px; }
+</style></head><body>
+<div class="bg" style="background-image:url(../../Art/Regions/The_Endless_Descent.png);filter:brightness(.7) saturate(1.1)"></div>
+<div class="panel top ornate"><div class="small" style="font-weight:800;letter-spacing:.14em">THE COLOSSEUM · DUEL 1v1 · BETTING CLOSES IN</div><div class="timer">0:14</div></div>
+<div class="panel f a ornate">
+  <div class="port" style="background-image:url(../../Art/Races/Dwarf.png)"><div class="nm"><div class="h" style="font-size:26px">IronBeard_77</div><div class="small">Lv 412 · Rating 1,846</div></div></div>
+  <div class="meta"><span class="chip" style="color:#ffd2a0">Dwarf</span><span class="chip">Berserker</span><span class="chip" style="color:var(--fable)">Fable · Baba Yaga</span></div>
+  <div class="rec"><span>Record</span><b>38 W · 14 L</b></div>
+  <div class="pool"><div style="display:flex;justify-content:space-between" class="small"><span>Pool</span><b style="color:var(--text)">31,200 Glory · pays 1.9x</b></div><div class="bar" style="margin-top:6px"><i style="width:53%;background:linear-gradient(90deg,#ff7a7a,#ffb08a)"></i></div></div>
+</div>
+<div class="panel vs">VS</div>
+<div class="panel f b ornate">
+  <div class="port" style="background-image:url(../../Art/Races/Tideborn.png)"><div class="nm"><div class="h" style="font-size:26px">Coralline</div><div class="small">Lv 398 · Rating 1,902</div></div></div>
+  <div class="meta"><span class="chip" style="color:#9fe9ff">Tideborn</span><span class="chip">Ranger</span><span class="chip" style="color:var(--hist)">Historical · Ching Shih</span></div>
+  <div class="rec"><span>Record</span><b>51 W · 19 L</b></div>
+  <div class="pool"><div style="display:flex;justify-content:space-between" class="small"><span>Pool</span><b style="color:var(--text)">27,600 Glory · pays 2.1x</b></div><div class="bar" style="margin-top:6px"><i style="width:47%;background:linear-gradient(90deg,#6ad7ff,#8aa0ff)"></i></div></div>
+</div>
+<div class="panel bet ornate">
+  <div class="title"><div class="h" style="font-size:20px">Place your bet</div><div class="rule"></div><span class="pill">You have <b>4,850 Glory</b></span></div>
+  <div class="choice"><div class="on"><b>IronBeard_77</b><div class="small">pays about 1.9x</div></div><div><b>Coralline</b><div class="small">pays about 2.1x</div></div></div>
+  <div class="amt"><span class="chip">100</span><span class="chip">500</span><span class="chip" style="border-color:var(--gold);color:var(--gold-soft)">1,000</span><span class="chip">Max (2,000)</span><div style="flex:1"></div><span class="btn gold">Bet 1,000 Glory</span></div>
+  <div class="small" style="margin-top:12px">Pool betting: winners split the losing side's pool (5% house fee). Glory is earned in the Colosseum and can't be bought. The duel winner also gets <b style="color:var(--gold-soft)">25,000 Star Dust</b> from the arena.</div>
+</div>
+<div class="panel crowd">
+  <div class="small" style="font-weight:800;letter-spacing:.1em">SPECTATORS · 41 WATCHING</div>
+  <div><b style="color:#ffb08a">Nyx</b> bet 2,000 on IronBeard_77</div>
+  <div><b style="color:#9fe9ff">Pip</b> bet 500 on Coralline</div>
+  <div><b style="color:#d7b4ff">Mara</b>: Baba Yaga's hut is going to stomp this</div>
+  <div style="display:flex;gap:8px;margin-top:4px"><span class="btn" style="height:40px">Queue to duel</span><span class="btn" style="height:40px">Leave</span></div>
+</div>
+</body></html>

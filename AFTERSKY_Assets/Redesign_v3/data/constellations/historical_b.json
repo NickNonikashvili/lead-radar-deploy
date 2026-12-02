@@ -1,0 +1,1782 @@
+[
+  {
+    "name": "Alexander",
+    "grade": "Historical",
+    "type": "Valor",
+    "signature_color": "Macedonian crimson and burnished bronze with a 16-ray Vergina sun, amber rim",
+    "fantasy": "A boy-king on a black warhorse who starts every fight small and ends it huge: each enemy you break makes you bigger, meaner and harder to stop.",
+    "passive": {
+      "name": "Conquest",
+      "effect": "Every knockdown, guard break or defeat you cause grants a Conquest stack (max 5): +4% damage and +2% size each. Stacks fade one by one after 8 s out of combat. At 5 stacks the Vergina sun lights on your back and enemy M1s no longer interrupt your attacks."
+    },
+    "m1": "Xiphos and sarissa: three fast sword cuts, then a long spear thrust that reaches 12 studs and shoves 6 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Gordian Cut",
+        "input": "tap-or-hold",
+        "kind": "dash",
+        "effect": "Lunge 18 studs with a rising cleave that cuts every root, net, tether, chain and built shield on its path, on you and on allies. Hold up to 0.6 s to release it instead as a 30-stud bronze crescent that shatters shields and constructs. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 30,
+        "cc": "0.4 s stagger; frees you and allies from roots and nets",
+        "vfx": "A diagonal bronze slash that leaves a hanging trail of cut gold cords; charging coils rope-light around the blade and the release cracks like a whip.",
+        "counter": "Parry the lunge on reaction. The charged crescent glows for 0.6 s before release, so sidestep through it."
+      },
+      {
+        "key": "X",
+        "name": "Aspis of Achilles",
+        "input": "tap",
+        "kind": "counter",
+        "effect": "Raise a bronze sun-shield for 0.8 s. A melee hit triggers a shield-bash counter that launches the attacker; a projectile is reflected back along its path. If nothing hits you, you are open for 0.5 s.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 8,
+        "cc": "launch 10 studs up (target can recover after 0.4 s)",
+        "vfx": "A round bronze shield with a 16-ray sun flares amber; a successful counter rings like a struck gong and sprays sparks of light.",
+        "counter": "Don't swing into a raised shield: grab him (grabs beat counters) or wait out the 0.8 s and punish the 0.5 s recovery."
+      },
+      {
+        "key": "C",
+        "name": "Bucephalus",
+        "input": "tap-or-hold",
+        "kind": "dash",
+        "effect": "Whistle up Bucephalus and charge 45 studs, steering up to 45 degrees and leaping low cover. The first enemy hit is scooped onto the horse's chest and carried, then thrown at the end; tap C again to rear and stomp early (8-stud ring). Your mobility move.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 45,
+        "cc": "carried up to 1.0 s, then knockdown 0.6 s",
+        "vfx": "A black warhorse with a crimson mane and bronze barding bursts out of a sun-flash; hooves leave glowing amber prints and the charge kicks up gold dust.",
+        "counter": "Sidestep at the last moment: the horse can't turn more than 45 degrees, and its hoofbeats start 0.3 s before the charge."
+      },
+      {
+        "key": "V",
+        "name": "Hammer and Anvil",
+        "input": "tap-or-hold",
+        "kind": "zone",
+        "effect": "Slam your spear down to raise a 25-stud line of spectral sarissa pikes (the anvil) for 5 s. Recast within 5 s to charge from up to 40 studs away and hammer everyone in your path into the line, wall-splatting them. Anyone Bucephalus carries into the line splats too.",
+        "damage_tier": 4,
+        "cooldown_s": 20,
+        "range_studs": 40,
+        "cc": "0.8 s stun on splat; the pike line blocks movement for 5 s",
+        "vfx": "A crimson ground marker flashes 0.5 s before twelve translucent bronze-tipped pikes snap up in a slanted wall; the hammer charge leaves a crimson streak and the splat bursts into ash sparks.",
+        "counter": "The pikes are only a wall from the front: step around either end or jump them, and never stand between Alexander and his line."
+      },
+      {
+        "key": "F",
+        "name": "Ten Thousand Spears",
+        "input": "hold",
+        "kind": "summon",
+        "effect": "Sound a war horn (1.2 s windup) and lead a spectral phalanx 30 studs wide on a 60-stud march, riding Bucephalus at its point. The front rank shoves everyone ahead of it, then lowers spears for a final thrust; each Conquest stack adds 10% width.",
+        "damage_tier": 4,
+        "cooldown_s": 70,
+        "range_studs": 60,
+        "cc": "pushed along the march (not a stun), final thrust 1.0 s stun",
+        "vfx": "A crimson battle line burns into the ground, then rows of glowing bronze hoplites rise out of amber light and march in step; a giant 16-ray sun flashes in the sky on the final thrust.",
+        "counter": "Get over or behind it during the horn: grapple, wall-run or jump the front rank. The phalanx marches straight, never turns, and its back ranks don't hit."
+      }
+    ],
+    "awakening": "Gordian Cut gains a second charge, and its charged crescent strips one active buff from players it hits. Bucephalus can be held for up to 3 s of steerable riding and carries one ally behind you. Ten Thousand Spears can be steered 30 degrees and always counts as at least 3 Conquest stacks.",
+    "combo": "V (plant the pikes) > Z lunge > M1 x3 > C scoop and carry them into the pikes (splat) > M1 spear thrust > X to catch their wake-up swing",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T7_RIDDLE",
+        "title": "The Knot",
+        "region": "Old Babel",
+        "landmark": "The Tired Giants (tilted skyscrapers leaning crown to crown)",
+        "min_level": 35,
+        "time_condition": "any",
+        "rumor": "Two giants lean together over Old Babel, tied at the crown by a knot no hand has ever loosened. The star waits for someone who stops trying.",
+        "clues": [
+          "Everyone who tried to untie it is still trying.",
+          "Look up between the Tired Giants: a fist-sized knot of copper cable binds their crowns, and the climbing route to it is worn smooth by hands.",
+          "Stand on the knot itself and strike it once with a fully charged heavy from a bladed weapon. Untying it does nothing, forever."
+        ],
+        "trigger": "Climb to the cable knot between the Tired Giants' crowns, stand on it and break it with a single charged heavy attack from a bladed weapon (the untie prompt only loops).",
+        "steps": [
+          "The cables whip loose, the Giants groan apart, and the knot unravels into a bronze war chariot hanging from a cable line.",
+          "Ride the chariot down the cable into the flooded avenues while Forgotten slingers fire from the windows.",
+          "Tear down the three rooftop banners of the Forgotten satraps; each banner grants a Conquest stack for the rest of the mission."
+        ],
+        "final": "The King of Gordium, a cable-bound giant whose four arms re-tie themselves 6 s after you cut them. Sever all four inside one 6 s window, then strike his crown.",
+        "fail": "If you die or fall into the avenue, the knot re-ties itself; the rumor stays active and you can retry from the knot the next in-game day.",
+        "minutes": 20
+      },
+      {
+        "variant": 2,
+        "template": "T2_GAUNTLET",
+        "title": "Five Towers",
+        "region": "Old Babel",
+        "landmark": "Drowned plaza ramparts and corner towers",
+        "min_level": 45,
+        "time_condition": "dusk",
+        "rumor": "At dusk, the old fortified town in Old Babel fills with helmets. Ten thousand of them, a drunk Stray swore, all waiting for a king.",
+        "clues": [
+          "A conqueror never holds one place. He holds all of them.",
+          "The drowned plaza's ramparts have five towers, four corners and the gate. Each still has an empty torch bracket.",
+          "Light the torch on all five rampart towers of the drowned plaza between dusk and full dark; a Match does it."
+        ],
+        "trigger": "Light all five rampart-tower torches of the drowned plaza with Matches between dusk and full dark.",
+        "steps": [
+          "Banners of a Forgotten army unfurl on every tower and waves of helmeted Forgotten wade in from the flooded streets.",
+          "Hold each tower in turn for 60 s while Forgotten torch-bearers try to douse its flame.",
+          "Every tower you hold grants a Conquest stack and raises a ring of spectral allied spears around it."
+        ],
+        "final": "The Forgotten emperor bursts from the gate tower in a scythed chariot and circles the plaza. Slam him into a rampart wall three times, then finish him before he crashes through the gate and escapes.",
+        "fail": "Losing every tower or dying ends the siege and the torches go out; the rumor stays active and you can relight them at the next dusk.",
+        "minutes": 20
+      },
+      {
+        "variant": 3,
+        "template": "T3_HUNT",
+        "title": "The Horse Afraid of His Shadow",
+        "region": "The Drowned Coast",
+        "landmark": "The flooded suburb",
+        "min_level": 60,
+        "time_condition": "day (the sun must be up)",
+        "rumor": "A black stallion of starlight gallops the drowned streets of the Drowned Coast. Every rider who mounts him is thrown. He isn't wild; he's afraid.",
+        "clues": [
+          "He is afraid of something that follows him everywhere.",
+          "In the flooded suburb his hoofprints glow bronze on the half-sunk roofs. The brightest prints are the newest.",
+          "Corner him in the open main street, then circle him until he faces the sun. With his shadow behind him he stands still and lets you mount."
+        ],
+        "trigger": "In daylight, step into a glowing bronze hoofprint in the flooded suburb; distant gallop echoes start.",
+        "steps": [
+          "Follow the hoofprints and the splashing across rooftops and drowned streets; the trail fades if you fall too far behind.",
+          "Herd the stallion out of the houses into the main street without hitting him (a hit makes him bolt).",
+          "Walk around him until his shadow falls behind him, then mount Bucephalus."
+        ],
+        "final": "Ride Bucephalus through the suburb as six Forgotten horse-thieves give chase on dark mounts; knock every one out of the saddle with mounted charges before the sun touches the sea.",
+        "fail": "Hitting the stallion three times, losing the trail for 60 s or dying makes him vanish until the next day; the rumor stays active.",
+        "minutes": 18
+      },
+      {
+        "variant": 4,
+        "template": "T1_TRIAL",
+        "title": "No More Worlds",
+        "region": "Starfall Rifts",
+        "landmark": "The Tear (void core)",
+        "min_level": 50,
+        "time_condition": "any",
+        "rumor": "A Starfall Rift has opened over the Wilds. Inside it, they say, a young king sits on a broken piece of world and weeps that there is nothing left to take.",
+        "clues": [
+          "He only answers someone who has taken something.",
+          "The Forgotten walking out of this rift wear plumed bronze helmets. A king would want those.",
+          "Defeat three helmeted Forgotten from the rift, then walk into the Tear's void core with all three Plumed Helmets in your bag."
+        ],
+        "trigger": "Carry three Plumed Helmets (dropped by the rift's helmeted Forgotten) into the void core of the Tear.",
+        "steps": [
+          "Inside, torn pieces of the host region drift in black. Leap fragment to fragment toward a throne on the farthest island.",
+          "Lay the three helmets at the throne. The Weeping King rises, crowns himself with one, and draws his sword."
+        ],
+        "final": "A duel with the Weeping King. Every hit he lands gives him a Conquest stack (bigger, faster); every perfect parry or guard break you land strips one. At 5 stacks he roars and heals 25%, so keep stripping them.",
+        "fail": "Dying or falling into the void throws you out of the Tear and the helmets are lost; the rumor stays active, and if the rift closes a new one opens in the vicinity within 30 min.",
+        "minutes": 15
+      }
+    ]
+  },
+  {
+    "name": "Cleopatra",
+    "grade": "Historical",
+    "type": "Form",
+    "signature_color": "lapis blue and Nile gold with venom-emerald glints, amber rim",
+    "fantasy": "A queen who wins fights before they start, charming and poisoning her rivals, then rising as the towering golden cobra from her own crown.",
+    "passive": {
+      "name": "Crown of the Two Lands",
+      "effect": "Your hits apply Venom (max 4 stacks; each deals 1% max health per second for 4 s, refreshed by new stacks). Reaching 4 stacks Charms the target for 0.8 s: they walk slowly toward you and can't attack. Form bonus: +10% max health while the constellation is held."
+    },
+    "m1": "Crook and flail: two crook hooks that tug the target 2 studs closer, a backhand, then a 12-stud flail snap that adds a Venom stack (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Charm",
+        "input": "aim",
+        "kind": "aoe",
+        "effect": "Blow a kiss of gold dust in a 20-stud cone. Enemies hit are Charmed for 1 s, drifting toward you unable to attack; their next attack within 3 s is redirected into the nearest other enemy, or simply whiffs. Combo starter.",
+        "damage_tier": 1,
+        "cooldown_s": 9,
+        "range_studs": 20,
+        "cc": "1.0 s charm (forced slow walk, can't attack)",
+        "vfx": "A gold kiss mark blooms in the air and drifts out as a glittering cone; charmed targets get a spinning gold lotus over their head and a soft harp chord plays.",
+        "counter": "The cone is narrow and slow: sidestep out of the gold dust or come at her from behind. In a 1v1 Charm has no one to redirect into, so it only buys her 1 s."
+      },
+      {
+        "key": "X",
+        "name": "Asp",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "Throw a living asp in a fast arc up to 35 studs. It clings for 5 s, biting once per second for a Venom stack. If its host is defeated or cleanses it, it leaps to the nearest enemy within 15 studs.",
+        "damage_tier": 2,
+        "cooldown_s": 8,
+        "range_studs": 35,
+        "cc": "none (builds Venom toward Charm)",
+        "vfx": "An emerald-and-gold asp with glowing lapis eyes coils around the target's arm, hissing; each bite pops a small burst of green light.",
+        "counter": "Fire or any burn knocks the asp off instantly. The throw hisses before release, and a sidestep beats the arc."
+      },
+      {
+        "key": "C",
+        "name": "Royal Barge",
+        "input": "tap",
+        "kind": "dash",
+        "effect": "Summon a golden barge and glide 50 studs over water, sand or ground at 1.5x sprint speed for 4 s, carrying up to 2 allies. Its ram prow knocks aside anyone in front. Your mobility move.",
+        "damage_tier": 2,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "knockback 10 studs on ram",
+        "vfx": "A gilded barge with lapis sails and lotus-shaped oars rises from a ripple of gold and leaves a sparkling wake, even on land.",
+        "counter": "The barge turns slowly and can't climb walls; a hit from the side knocks her off it early."
+      },
+      {
+        "key": "V",
+        "name": "Coils of the Uraeus",
+        "input": "tap",
+        "kind": "grab",
+        "effect": "A spectral cobra rises behind you and lunges 18 studs straight ahead. The first enemy hit is coiled for 1.5 s (rooted, takes 2 Venom stacks), then flung 15 studs the way you face.",
+        "damage_tier": 3,
+        "cooldown_s": 16,
+        "range_studs": 18,
+        "cc": "1.5 s root, then 15-stud throw",
+        "vfx": "A 15-stud translucent gold cobra with a lapis hood rears over her shoulder (0.4 s hood flare), strikes, and wraps its target in glowing coils.",
+        "counter": "The hood flares 0.4 s before the lunge and the strike only goes straight: sidestep sideways. Allies can hit the coils to free you."
+      },
+      {
+        "key": "F",
+        "name": "Uraeus Ascendant",
+        "input": "tap",
+        "kind": "transform",
+        "effect": "Rise in a column of golden sand (1.0 s) and become a 30-stud golden cobra for 18 s: +40% max health, M1 becomes 25-stud fang strikes that add Venom, and Z becomes a tail sweep that knocks down. Recast F to end the form with a venom river: a 40-stud line that applies 4 Venom stacks (instant Charm).",
+        "damage_tier": 4,
+        "cooldown_s": 80,
+        "range_studs": 40,
+        "cc": "tail sweep knockdown 0.6 s; venom river 0.8 s charm",
+        "vfx": "The shadow of a giant hood unfurls across the ground, then a lapis-and-gold cobra wearing a crown erupts from the sand; the venom river is a glowing emerald wave edged in gold.",
+        "counter": "The cobra is huge and slow to turn: get behind the hood, where hits deal +20%. It rears back for 0.6 s before the venom river."
+      }
+    ],
+    "awakening": "Charm hits up to 3 enemies, and charmed enemies redirect their attacks into each other first. Asps lay a clutch: when one leaps, it splits into two. Uraeus Ascendant lasts 24 s and gains a hood flare (V in form) that reflects projectiles for 1 s.",
+    "combo": "X asp > M1 x3 > Z charm (they drift in) > V coil > M1 flail snap (4 Venom, Charm) > C barge out",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T5_ESCORT",
+        "title": "The Carpet",
+        "region": "The Drowned Coast",
+        "landmark": "The drowned palace in the shallows (throne-room steps)",
+        "min_level": 60,
+        "time_condition": "any",
+        "rumor": "A rolled carpet lies on the throne steps of the Drowned Coast's sunken palace. It's far too heavy to be just a carpet, and it hums a royal tune.",
+        "clues": [
+          "The most important visitor ever smuggled past a guard arrived rolled up.",
+          "In the drowned palace's throne room, a carpet lies on the steps just above the waterline. It is heavy, and it does not want to get wet.",
+          "Carry the carpet from the throne-room steps to the end of the pier without letting it touch water; any hit makes you drop it."
+        ],
+        "trigger": "Pick up the rolled carpet on the drowned palace's throne-room steps (hold interact for 3 s).",
+        "steps": [
+          "Carry it out of the palace at 70% speed, unable to attack or sprint; any hit drops it, and if it touches water it resets to the steps.",
+          "Sneak past the Forgotten palace guards patrolling the shallows, or let allies fight them while you carry.",
+          "Unroll it at the end of the pier: a queen's echo steps out and points at a Forgotten fleet on the horizon."
+        ],
+        "final": "Defend the queen's echo on her golden barge as the Forgotten fleet closes in, then defeat the giant asp that rises from its flagship. Healing doesn't work in this fight, and its Venom timer ticks like a hissing gold hourglass.",
+        "fail": "If the carpet touches water three times or you die, it reappears on the throne steps; the rumor stays active and you can retry immediately.",
+        "minutes": 22
+      },
+      {
+        "variant": 2,
+        "template": "T4_RITUAL",
+        "title": "Nine Tongues",
+        "region": "Old Babel",
+        "landmark": "The twisted Spire with its red aviation lamp",
+        "min_level": 40,
+        "time_condition": "night",
+        "rumor": "Old Babel is the city where every tongue was confused. A queen who spoke nine of them would feel at home there, and someone hears her echo near the burning red lamp.",
+        "clues": [
+          "She never needed a translator. Neither will you, if you listen in the right order.",
+          "At night, nine old brass speaking tubes around the base of the twisted Spire whisper greetings, each in a different voice and pitch.",
+          "Use the nine speaking tubes from the lowest voice to the highest, then climb to the Spire's red lamp before first light."
+        ],
+        "trigger": "At night, use all nine speaking tubes at the base of the twisted Spire in order from lowest voice to highest; the red lamp turns gold.",
+        "steps": [
+          "Nine Forgotten heralds appear on rooftops around the Spire, each holding a sealed tablet in a different script.",
+          "Reach each herald and hand it the tablet you took from the previous one; a wrong tablet makes all nine reshuffle.",
+          "Climb the Spire with all nine tablets before dawn."
+        ],
+        "final": "At the gold lamp, three Forgotten generals argue in three tongues. Hand each the tablet in its own language so they turn on one another, then beat the last one standing in a rooftop duel.",
+        "fail": "Dawn or death scatters the tablets and the lamp turns red again; the rumor stays active and the ritual can restart the next night.",
+        "minutes": 25
+      },
+      {
+        "variant": 3,
+        "template": "T1_TRIAL",
+        "title": "The Glass Asp",
+        "region": "The Glasslands",
+        "landmark": "The buried stepped pyramid and the black-glass temple pylon",
+        "min_level": 150,
+        "time_condition": "noon",
+        "rumor": "In the Glasslands, an asp of black glass coils round a buried pylon and drinks the sun at noon. It was set there to guard a queen who never came home.",
+        "clues": [
+          "Charm works on anything with eyes, even glass ones.",
+          "The carvings on the black-glass pylon show a queen holding a mirror out toward a coiled snake.",
+          "At noon, stand on the pylon's top step and flash the sun into the carved asp's eyes with a piece of Crow Glass."
+        ],
+        "trigger": "At noon, stand on the pylon's top step and use a piece of Crow Glass to flash sunlight into the eyes of the glass asp carved around it.",
+        "steps": [
+          "The carving uncoils with a crack and drags you into a private sunken throne room under the pyramid.",
+          "Survive its opening strikes for 30 s while golden mirrors rise from the floor."
+        ],
+        "final": "Duel the Glass Asp: it is immune to damage until you turn a mirror so it Charms itself with its own reflection (0.8 s stagger, then 4 s vulnerable). Healing doesn't work here, and its Venom only clears while you stand in a mirror's light.",
+        "fail": "Dying ejects you to the pylon and the asp re-carves itself; the rumor stays active and you can retry at the next noon.",
+        "minutes": 18
+      },
+      {
+        "variant": 4,
+        "template": "T7_RIDDLE",
+        "title": "The Pearl in Vinegar",
+        "region": "The Drowned Coast",
+        "landmark": "The pier below the lighthouse",
+        "min_level": 70,
+        "time_condition": "sunset",
+        "rumor": "On the Drowned Coast, a ghostly feast is laid at the end of the pier every sunset. Its host bets that no one can serve a dinner worth more than hers.",
+        "clues": [
+          "She won the bet by swallowing the most expensive meal in history in one gulp.",
+          "On the pier's feast table, a gold cup of sour wine sits untouched next to an empty pearl dish.",
+          "At sunset, drop a Brine Pearl into the gold cup on the pier's feast table, then drink it."
+        ],
+        "trigger": "At sunset, place a Brine Pearl in the gold cup of vinegar on the pier's ghost-feast table and drink it.",
+        "steps": [
+          "The feast turns real for a moment: a queen's echo laughs, accepts the bet, and the pier unfolds into her golden barge.",
+          "Sail the barge along the coast while a Forgotten fleet rams it; keep it above half health by throwing boarders overboard."
+        ],
+        "final": "The Forgotten admiral boards with a crew of shadow marines. Defeat him on the burning deck while the queen's echo charms one marine every 10 s to fight for you.",
+        "fail": "If the barge sinks or you die, the feast fades until the next sunset and the pearl is used up; the rumor stays active.",
+        "minutes": 18
+      }
+    ]
+  },
+  {
+    "name": "Rasputin",
+    "grade": "Historical",
+    "type": "Element",
+    "signature_color": "frozen-river teal and hypnotic violet with candle-gold eyes, amber rim",
+    "fantasy": "A mystic made of black river ice: bullets splash through you, the ground freezes under your enemies, and one stare stops them cold.",
+    "passive": {
+      "name": "Would Not Die",
+      "effect": "Element: M1s from players without Will active pass through you as splashing river water (each costs you 6 stamina). You are immune to poison. Once every 120 s, a hit that would defeat you instead seals you in river ice for 1 s (invulnerable, can't act) and leaves you at 10% health."
+    },
+    "m1": "Frost palm and staff: two icy palm strikes that leave glowing handprints, a staff sweep, then a shove that chills (4-hit; the last hit slows 15% for 1.5 s).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Hypnotic Gaze",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "Your eyes flare violet for 0.4 s, then you stare down a 25-stud line. A target facing you is Mesmerized and stunned for 1.0 s; a target facing away is only slowed 30% for 2 s. Combo starter.",
+        "damage_tier": 1,
+        "cooldown_s": 10,
+        "range_studs": 25,
+        "cc": "1.0 s stun if facing him, otherwise 30% slow for 2 s",
+        "vfx": "Two candle-gold pupils widen inside a spiral of violet light; mesmerized targets get slowly turning violet rings in their eyes and a low hum like a wet finger on glass.",
+        "counter": "Turn away during the 0.4 s eye flare and you're only slowed; any wall that breaks line of sight cancels it."
+      },
+      {
+        "key": "X",
+        "name": "Frozen River",
+        "input": "tap-or-hold",
+        "kind": "dash",
+        "effect": "Melt into river water and flow 35 studs along the ground under a skin of ice (untargetable while flowing), then erupt as a freezing geyser that launches everyone within 8 studs. Hold to flow up to 50 studs. Your mobility move.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 50,
+        "cc": "launch 8 studs up",
+        "vfx": "Rasputin collapses into a teal splash; a line of crackling ice races across the ground and bursts into a pillar of ice-water and violet frost.",
+        "counter": "The crack line shows exactly where he surfaces: step off it, or wait at its end with a charged heavy to hit him as he erupts."
+      },
+      {
+        "key": "C",
+        "name": "Black Ice",
+        "input": "tap",
+        "kind": "zone",
+        "effect": "Freeze a 25-stud circle into black ice for 6 s. Enemies on it lose their footing (sprinting slides them, stopping takes 1 s) while you skate 30% faster. Any water inside freezes solid.",
+        "damage_tier": 0,
+        "cooldown_s": 16,
+        "range_studs": 25,
+        "cc": "frictionless ground for 6 s (no stun)",
+        "vfx": "A violet-veined sheet of glassy black ice spreads with the sound of a cracking lake, and frost ferns creep up nearby walls.",
+        "counter": "Jump or grapple off the ice, or walk slowly instead of sprinting. Fire melts a lane through it, and the steam blocks his gaze."
+      },
+      {
+        "key": "V",
+        "name": "Poisoned, Shot, Drowned",
+        "input": "tap",
+        "kind": "counter",
+        "effect": "Brace for 1 s inside an ice shell that absorbs all damage you take. Then it shatters, dealing damage equal to half of what it absorbed (capped at tier 4) in a 15-stud burst and freezing the feet of everyone who hit it.",
+        "damage_tier": 3,
+        "cooldown_s": 18,
+        "range_studs": 15,
+        "cc": "1.5 s root on anyone who hit the shell",
+        "vfx": "A cracked ice coffin forms around him with three violet marks (a cup, a bullet hole, a wave) that light up as it absorbs hits, then it explodes into teal shards.",
+        "counter": "Stop attacking the shell: back out of the 15-stud burst, let it break on nothing, then punish him."
+      },
+      {
+        "key": "F",
+        "name": "Under the Ice",
+        "input": "hold",
+        "kind": "zone",
+        "effect": "Stamp your staff (1.2 s windup) and turn a 25-stud radius into a frozen river. The ice breaks: for 3 s everyone inside wades in freezing water, slowed 50% and unable to sprint or dash, while icicles rain down. Then the river refreezes, and anyone still inside takes a heavy hit and is frozen in place.",
+        "damage_tier": 4,
+        "cooldown_s": 75,
+        "range_studs": 25,
+        "cc": "3 s 50% slow, then 1.0 s freeze stun",
+        "vfx": "Teal veins crack outward in a wide circle during the windup; the ground drops into churning black water lit violet from below, and Rasputin rises in the center on a pillar of ice with blazing eyes.",
+        "counter": "Leave the cracked circle during the 1.2 s windup. If you're caught, swim straight for the edge: the freeze only hits those still in the water."
+      }
+    ],
+    "awakening": "Hypnotic Gaze chains to one more target within 10 studs. Frozen River can be redirected once mid-flow. Under the Ice grows to a 30-stud radius and leaves a Black Ice field for 6 s after it refreezes.",
+    "combo": "C black ice under them > Z gaze (1 s stun) > M1 x4 > X geyser launch > M1 x2 > V to eat their Break Free burst",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T4_RITUAL",
+        "title": "The Cellar",
+        "region": "The Frostbound Reach",
+        "landmark": "The snowbound palace ruin and its cellar",
+        "min_level": 250,
+        "time_condition": "night",
+        "rumor": "Up in the Frostbound Reach, a palace cellar under the snow has a supper laid out that never goes stale. The host poisoned his guest, and the guest asked for seconds.",
+        "clues": [
+          "Poison didn't. Bullets didn't. Remember the order.",
+          "In the snowbound palace's cellar, a table is set with six cakes and a jug of dark wine. Its candles relight themselves at nightfall.",
+          "At night, eat every cake on the cellar table and drink the wine. Do not heal, whatever happens next."
+        ],
+        "trigger": "At night, eat all six cakes and drink the wine on the cellar table (each bite lowers your health; you end at 1). Don't heal.",
+        "steps": [
+          "Poisoned: at 1 health, survive 90 s while Forgotten assassins with pistols search the cellar. Any healing breaks the ritual.",
+          "Shot: let one assassin's shot hit you on purpose. You fall and are dragged out to the frozen river.",
+          "Drowned: under the ice, swim from air bubble to air bubble to the one hole they forgot to close."
+        ],
+        "final": "Climb out into a blizzard and face the Forgotten Mystic, whose gaze flips your movement controls for 3 s every 10 s. Your health is restored when the duel begins.",
+        "fail": "Healing, dying or running out of air ends it and the table resets the next night; the rumor stays active.",
+        "minutes": 25
+      },
+      {
+        "variant": 2,
+        "template": "T3_HUNT",
+        "title": "He Got Up Again",
+        "region": "Old Babel",
+        "landmark": "The elevated highway that snaps off in mid-air",
+        "min_level": 45,
+        "time_condition": "storm",
+        "rumor": "In Old Babel there's a Forgotten in a long black coat who won't stay down. Three Strays beat him this week. He just got up and walked off, smiling.",
+        "clues": [
+          "He survived the poison and the bullets. Only one thing ever finished him.",
+          "Frost handprints and drips of candle wax cross the rooftops, and they always lead uphill toward the elevated highway.",
+          "Beat him three times wherever the trail finds him, then knock him off the snapped end of the elevated highway into the bay."
+        ],
+        "trigger": "During a storm, touch a glowing frost handprint on an Old Babel rooftop; a long black coat flickers somewhere above you.",
+        "steps": [
+          "Track the Undying Mystic by frost handprints, wax drips and low laughter; he walks, never runs, but you lose him if you stop.",
+          "Defeat him three times. Each time he rises farther along the rooftops, and each fight adds a twist: poison clouds, then pistol-wielding echoes.",
+          "Herd him onto the elevated highway toward the snapped edge."
+        ],
+        "final": "On the broken end of the highway he fights at full strength with his Hypnotic Gaze. Knock him off the edge into the drowned bay; nothing else finishes him.",
+        "fail": "Dying, or dropping him anywhere but the snapped end, sends him back to the rooftops. The rumor stays active until the storm ends and returns with the next storm.",
+        "minutes": 20
+      },
+      {
+        "variant": 3,
+        "template": "T1_TRIAL",
+        "title": "The Gaze",
+        "region": "The Underway",
+        "landmark": "Stopped metro trains with their doors jammed open",
+        "min_level": 100,
+        "time_condition": "any",
+        "rumor": "Deep in the Underway, one metro carriage is frosted solid from the inside. Commuters who look through its window come out unable to walk straight.",
+        "clues": [
+          "Don't look him in the eye, unless you want him to notice you.",
+          "One stopped train's last carriage is rimed with violet frost, and through its jammed door a candle burns on a seat.",
+          "Step into the frosted carriage and stand facing the candle without moving at all for 10 s. His eyes will open in the glass."
+        ],
+        "trigger": "Stand in the frosted carriage facing the candle on the seat, completely still, for 10 s.",
+        "steps": [
+          "The candle goes out and the carriage stretches into an endless frozen train: a private arena.",
+          "The Forgotten Mystic walks the length of the train toward you, freezing every carriage he passes."
+        ],
+        "final": "A duel in the frozen train: his gaze stuns you for 1 s if you face him when his eyes flare, and Black Ice makes the floor slide with every brake lurch. Look away on the flare, stop attacking when he raises his ice shell, and strike after it breaks.",
+        "fail": "Dying ejects you onto the platform and the candle relights after 10 min; the rumor stays active.",
+        "minutes": 15
+      },
+      {
+        "variant": 4,
+        "template": "T6_RUN",
+        "title": "Under the Ice",
+        "region": "The Frostbound Reach",
+        "landmark": "The great lake and the glen",
+        "min_level": 250,
+        "time_condition": "blizzard",
+        "rumor": "Under the frozen great lake of the Frostbound Reach, something swims from hole to hole. Fishing holes freeze shut the moment you look away.",
+        "clues": [
+          "They threw him in the river under the ice. He found his own way out.",
+          "Fishing holes dot the great lake's ice. One has a candle stuck in the snow beside it, burning violet even in a blizzard.",
+          "Dive through the hole with the violet candle and follow the bubbles of light under the ice. Surface only where the holes are ringed in gold."
+        ],
+        "trigger": "During a blizzard, dive into the fishing hole beside the violet candle on the great lake.",
+        "steps": [
+          "Swim under the ice from air pocket to air pocket: your air lasts 20 s and each gold-ringed pocket refills it.",
+          "Black currents push you off course, and Forgotten frozen in the ice grab at you if you swim too close.",
+          "Reach the hole at the far shore in under 3 minutes."
+        ],
+        "final": "Burst up into the glen and race the Undying Mystic across frictionless ice to his candle; touch it first.",
+        "fail": "Running out of air or time puts you back on the shore; the rumor stays active and you can dive again at once while the blizzard lasts.",
+        "minutes": 15
+      }
+    ]
+  },
+  {
+    "name": "Houdini",
+    "grade": "Historical",
+    "type": "Element",
+    "signature_color": "stage-smoke lilac and spotlight gold with steel-chain glints, amber rim",
+    "fantasy": "Turn to stage smoke whenever something grabs you, then cuff your rivals, drop them in a water tank and vanish to applause.",
+    "passive": {
+      "name": "No Lock Holds Me",
+      "effect": "Element: M1s from players without Will active pass through you as a puff of lilac smoke (each costs you 6 stamina). Roots, grabs and stuns on you are 30% shorter, and breaking out of one gives 1 s of +25% speed."
+    },
+    "m1": "Chain patter: two 10-stud handcuff-chain lashes, a padlock jab, then a smoke palm that shoves 6 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Vanishing Act",
+        "input": "tap",
+        "kind": "dash",
+        "effect": "Burst into smoke and reappear 25 studs in your move direction (untargetable for 0.25 s), leaving a ticking padlock behind that explodes after 1 s. Your mobility move.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 25,
+        "cc": "padlock knockback 8 studs",
+        "vfx": "A pop of lilac smoke with gold stage glitter and a snare-drum hit; the padlock ticks audibly and glows brighter before it blows.",
+        "counter": "The smoke trail points to where he reappears. Step away from the ticking padlock."
+      },
+      {
+        "key": "X",
+        "name": "Handcuffs",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "Throw a pair of spinning handcuffs 40 studs. The first enemy hit is cuffed for 1.5 s: they can move but can't M1 or use moves. Tap X again to yank them 10 studs toward you. Combo starter.",
+        "damage_tier": 1,
+        "cooldown_s": 11,
+        "range_studs": 40,
+        "cc": "1.5 s disarm, optional 10-stud pull",
+        "vfx": "Steel cuffs spin in a gold arc trailing a chain of light; on hit they snap shut with a crisp click and the target's hands glow lilac.",
+        "counter": "The cuffs fly in a slow arc: sidestep or block them. Break Free still works if he combos you after the yank."
+      },
+      {
+        "key": "C",
+        "name": "Smoke and Mirrors",
+        "input": "tap",
+        "kind": "zone",
+        "effect": "Fill a 25-stud area with lilac stage smoke for 6 s. Enemies inside lose lock-on and name tags; you turn invisible while inside and standing still for 0.5 s, and your first hit out of the smoke deals +30%.",
+        "damage_tier": 0,
+        "cooldown_s": 16,
+        "range_studs": 25,
+        "cc": "none (vision denial)",
+        "vfx": "Rolling lilac fog full of gold glitter spills out of a stage trapdoor; when Houdini moves inside, his silhouette leaves swirls.",
+        "counter": "Area attacks hit him normally, so watch for swirls. Wind and fire clear the smoke, and so does simply leaving it."
+      },
+      {
+        "key": "V",
+        "name": "Water Torture Cell",
+        "input": "aim",
+        "kind": "grab",
+        "effect": "Mark a spot within 35 studs with a glowing chalk square; 0.6 s later a glass tank of water slams down on it. Anyone caught is trapped for up to 2 s and takes pressure damage every 0.5 s, unless a heavy hit from inside or outside shatters the glass early.",
+        "damage_tier": 3,
+        "cooldown_s": 18,
+        "range_studs": 35,
+        "cc": "trapped up to 2 s (counts as a root)",
+        "vfx": "A chalk-white square glows, a spotlight snaps on, and a gilded glass tank of bubbling blue water crashes down; breaking it bursts into glittering droplets.",
+        "counter": "Step out of the chalk square during the 0.6 s. If caught, a charged heavy breaks the glass from inside, or an ally breaks it from outside."
+      },
+      {
+        "key": "F",
+        "name": "Metamorphosis",
+        "input": "aim",
+        "kind": "dash",
+        "effect": "Lock yourself in a chained trunk (untargetable for 1 s) while a spotlight circles an enemy within 45 studs. You then burst out of a second trunk at the spotlight in a blast of smoke and chains, binding everyone within 12 studs. The first trunk stays behind as a decoy and explodes 1 s later.",
+        "damage_tier": 4,
+        "cooldown_s": 70,
+        "range_studs": 45,
+        "cc": "1.0 s stun (chains)",
+        "vfx": "A steamer trunk wrapped in glowing chains thuds down with a curtain-drop sound; a gold spotlight sweeps onto the target, then a second trunk crashes open there in lilac smoke and flying gold padlocks.",
+        "counter": "The spotlight marks the landing spot for 1 s: dash out of its circle and the trunk opens on empty ground. Don't stand next to the first trunk either."
+      }
+    ],
+    "awakening": "Vanishing Act gets 2 charges, and its padlock cuffs anyone it hits for 0.5 s. Water Torture Cell can trap two targets and sprays glass shards outward when broken. Metamorphosis leaves three smoke doubles that copy your next move.",
+    "combo": "X cuffs > X yank > M1 x3 > V tank > Z vanish behind them > M1 x2 as the glass breaks > F",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T7_RIDDLE",
+        "title": "Rosabelle, Believe",
+        "region": "The Underway",
+        "landmark": "The flooded Victorian theater (the spotlight on the handcuffs)",
+        "min_level": 100,
+        "time_condition": "midnight",
+        "rumor": "In the Underway's drowned theater, a spotlight still burns on a pair of handcuffs. The great escape artist promised to send a message back. Nobody has given him his cue.",
+        "clues": [
+          "He promised to come back if anyone kept the old show going.",
+          "The spotlight in the flooded theater only ever shines on the cuffs. The stalls are drowned, except for one dry seat in the front row.",
+          "At midnight, put on the handcuffs in the spotlight, sit in the dry front-row seat and wait without struggling until the house lights come up."
+        ],
+        "trigger": "At midnight, put on the handcuffs under the spotlight, then sit in the one dry front-row seat and wait 30 s without struggling.",
+        "steps": [
+          "The house lights come up on an audience of ghostly hats. A voice calls out 'Rosabelle, believe' and the stage floods.",
+          "Escape the flooding theater while still cuffed: find a hairpin and pick the cuffs in a timing minigame while dodging falling scenery.",
+          "Follow the spotlight backstage to the Water Torture Cell, now holding a Forgotten stagehand, and break him out before his air runs out."
+        ],
+        "final": "The Forgotten Medium, whose 'spirit' attacks are all stage tricks. Six copies of her float above the stalls; find the real one (the only one that casts a shadow in the spotlight) and land three hits before the curtain falls.",
+        "fail": "Dying or letting the stagehand drown resets the theater to the next midnight; the rumor stays active.",
+        "minutes": 22
+      },
+      {
+        "variant": 2,
+        "template": "T6_RUN",
+        "title": "Overboard Box",
+        "region": "The Drowned Coast",
+        "landmark": "The pier below the lighthouse",
+        "min_level": 65,
+        "time_condition": "any",
+        "rumor": "On the Drowned Coast, a crate with air holes sits nailed shut at the end of the pier. The chain around it is padlocked from the inside.",
+        "clues": [
+          "They nailed him in a box and threw it in the river. He was out before the crowd stopped cheering.",
+          "At the end of the pier, a crate wrapped in chains rattles whenever the tide comes in. Its lid is loose.",
+          "Climb into the crate at the end of the pier and pull the lid shut. Once it hits the water, you have 60 s of air."
+        ],
+        "trigger": "Climb into the chained crate at the end of the pier and close the lid; it is thrown into the sea.",
+        "steps": [
+          "In the dark crate, pick three padlocks in a timing minigame as it sinks and your air drains.",
+          "Swim out through the drowned streets of the flooded suburb, following gold bubbles from air pocket to air pocket.",
+          "Surface on the lighthouse rocks within 3 minutes."
+        ],
+        "final": "Climb the outside of the lighthouse to its gallery while a crowd of Forgotten skeptics throws bottles to knock you back down; touch the gallery rail within 2 minutes.",
+        "fail": "Running out of air or time washes you back onto the pier; the crate rebuilds itself and the rumor stays active for an instant retry.",
+        "minutes": 15
+      },
+      {
+        "variant": 3,
+        "template": "T2_GAUNTLET",
+        "title": "Hanging by the Heels",
+        "region": "Old Babel",
+        "landmark": "Fallen crane jibs and cable lines bridging the rooftops",
+        "min_level": 45,
+        "time_condition": "day",
+        "rumor": "Above the rooftops of Old Babel, a straitjacket swings upside down from a crane hook. A crowd of Forgotten gathers below every afternoon, waiting for the show.",
+        "clues": [
+          "He hung upside down over a crowd and wriggled out in minutes. The crowd was the hard part.",
+          "On the highest fallen crane jib, a straitjacket hangs by its ankle straps from the hook, still buckled.",
+          "In daylight, put on the straitjacket on the highest crane jib's hook with Forgotten watching below, and let the crane hoist you."
+        ],
+        "trigger": "In daylight, put on the straitjacket hanging from the highest crane jib's hook; the crane hoists you upside down.",
+        "steps": [
+          "Hang upside down and wriggle free (press interact in rhythm) while Crane Stalkers climb up to swing at you.",
+          "Once free, defend the crane cab through three waves as the Forgotten crowd tries to cut the cable lines.",
+          "Each wave you clear turns one of three padlocks floating over the crane gold."
+        ],
+        "final": "The Forgotten Jailer, a giant with a ring of keys, cuffs you every 15 s (no attacks until you pick the cuffs). Knock him off the crane jib onto the rooftops below.",
+        "fail": "Falling off the crane or dying ends the show; the straitjacket rehangs the next in-game day and the rumor stays active.",
+        "minutes": 18
+      },
+      {
+        "variant": 4,
+        "template": "T3_HUNT",
+        "title": "The Medium",
+        "region": "The Underway",
+        "landmark": "Bored tunnels and the junction with one emergency lamp",
+        "min_level": 110,
+        "time_condition": "any",
+        "rumor": "A Forgotten 'spirit medium' haunts the Underway's tunnels, knocking on walls and making lamps flicker. The man who exposed every fake medium of his day wants this one caught.",
+        "clues": [
+          "Every ghost he ever met was a trick. Look for the wires.",
+          "In the bored tunnels, knocks echo from behind the walls and candles float away from you. A real ghost wouldn't need candles.",
+          "Follow the floating candles to the junction with the one burning emergency lamp and cut the hidden wire above it with any attack."
+        ],
+        "trigger": "Hear three knocks in a bored tunnel and follow the first floating candle.",
+        "steps": [
+          "Follow floating candles and knocking from tunnel to tunnel; move too fast and the candles blow out and the trail resets.",
+          "Find and break three hidden stage props on the way: a hanging wire, a trumpet on a string and a fake hand on a stick.",
+          "At the emergency-lamp junction, cut the last wire: the lights die and the Medium appears."
+        ],
+        "final": "The Medium splits into six floating copies, and only the real one casts a shadow under the emergency lamp. Land three hits on her, then lock her in the handcuffs she drops.",
+        "fail": "Hitting fakes three times in a row or dying makes her vanish into the walls; the rumor stays active and the knocks return after 10 min.",
+        "minutes": 20
+      }
+    ]
+  },
+  {
+    "name": "Leonardo",
+    "grade": "Historical",
+    "type": "Form",
+    "signature_color": "sepia ink and polished brass with Vitruvian blueprint lines and lily white, amber rim",
+    "fantasy": "Sketch impossible machines out of glowing ink, fly on flapping wings, and finish the fight from inside a giant clockwork lion.",
+    "passive": {
+      "name": "Mirror Writing",
+      "effect": "Your constructs have +30% health, and you see enemy traps, constructs and invisible players within 40 studs as sepia blueprint outlines through walls. Form bonus: +10% max health while the constellation is held."
+    },
+    "m1": "Ink quill: three sweeping strokes of glowing sepia ink (10-stud reach), then a compass spin that draws a Vitruvian circle and knocks back 6 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Ornithopter",
+        "input": "tap-or-hold",
+        "kind": "dash",
+        "effect": "Snap on flapping canvas wings: leap 20 studs up and glide for up to 5 s with 2 extra flaps (each +12 studs of height). Tap Z again to dive-slam, knocking down everyone within 8 studs of where you land. Your mobility move.",
+        "damage_tier": 2,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "knockdown 0.6 s on the dive-slam",
+        "vfx": "Bat-like wings of brass ribs and parchment unfold with a ratcheting whir; each flap puffs sepia ink feathers, and the slam leaves a blueprint crater.",
+        "counter": "Gliding is slow and loud: shoot him down (any hit cancels the wings). The dive shows a shadow circle 0.4 s before landing."
+      },
+      {
+        "key": "X",
+        "name": "Giant Crossbow",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "Sketch a giant crossbow in front of you in 0.5 s and fire one massive bolt 80 studs that pierces everything in line. A target within 10 studs of a wall is pinned to it. Hold to aim longer for +20% damage.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 80,
+        "cc": "pinned 0.8 s stun near walls, otherwise knockback 8 studs",
+        "vfx": "Ink lines draw a 12-stud crossbow out of thin air that hardens into wood and brass; the bolt leaves a sepia streak and a deep TWANG.",
+        "counter": "The 0.5 s sketch is a clear tell: move off the line, and stay away from walls while he aims."
+      },
+      {
+        "key": "C",
+        "name": "Armored Cart",
+        "input": "tap",
+        "kind": "summon",
+        "effect": "Climb into a round armored cart for 5 s: 50% damage reduction, a ram that knocks aside anyone you roll into, and 8 cannons that fire a ring of shots every 1.25 s. You move at 70% speed.",
+        "damage_tier": 2,
+        "cooldown_s": 18,
+        "range_studs": 15,
+        "cc": "ram knockback 10 studs",
+        "vfx": "A conical turtle-shell cart of riveted brass and oak folds up around Leonardo out of ink blueprints; its cannons puff sepia smoke in a spinning ring.",
+        "counter": "The cannons fire on a steady rhythm: step in between shots or stay outside the 15-stud ring. Breaking the cart's armor ends it early."
+      },
+      {
+        "key": "V",
+        "name": "Aerial Screw",
+        "input": "aim",
+        "kind": "zone",
+        "effect": "Throw a spinning linen aerial screw up to 35 studs. It hovers for 3 s, pulling enemies within 14 studs toward its center, then lifts off and launches everyone under it 12 studs up. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 16,
+        "range_studs": 35,
+        "cc": "pull for 3 s, then launch 12 studs up",
+        "vfx": "A helical sail of cream linen and brass struts spins with a rising whine and draws a blueprint spiral on the ground; lift-off whips up a swirl of ink dust.",
+        "counter": "Sprint against the pull and leave the 14-stud spiral before it lifts; the whine climbs in pitch right before launch."
+      },
+      {
+        "key": "F",
+        "name": "Il Leone",
+        "input": "tap",
+        "kind": "transform",
+        "effect": "Ink blueprints wrap you and build a 25-stud clockwork lion around you in 1.2 s. For 20 s you have +50% max health, M1 is a 15-stud three-paw swipe, Z a 40-stud pounce that knocks down and X a roar that knocks back 20 studs. Recast F to open the chest: lilies burst out, healing allies 15% and hitting enemies in front, ending the form.",
+        "damage_tier": 4,
+        "cooldown_s": 80,
+        "range_studs": 40,
+        "cc": "pounce knockdown 0.6 s; roar knockback 20 studs",
+        "vfx": "A blueprint circle spins on the ground as brass plates, gears and a mane of copper wire click into place; the chest swings open on a core of glowing white lilies.",
+        "counter": "The 1.2 s build is a free hit window. The lion is huge and turns slowly, so circle behind it; the chest opening telegraphs for 0.6 s."
+      }
+    ],
+    "awakening": "Ornithopter becomes the Great Bird: 8 s of flight that can carry one ally. Giant Crossbow fires three bolts in a fan. Il Leone lasts 25 s, and its pounce leaves a patch of lilies that slows enemies by 30%.",
+    "combo": "V aerial screw (pull and launch) > X bolt pins them on the way down > M1 x3 > Z hop and dive-slam > C cart to tank their counterattack",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T6_RUN",
+        "title": "Flight of the Great Bird",
+        "region": "The Rootwild",
+        "landmark": "The Canopy Highway's snapped gap",
+        "min_level": 45,
+        "time_condition": "day, wind blowing west",
+        "rumor": "In the Rootwild, a pair of canvas wings is tied to the railing of the Canopy Highway, right at the snapped gap. A note says the great bird will take its first flight from here.",
+        "clues": [
+          "He wrote that the great bird would fill the world with amazement. He just never found anyone brave enough to jump.",
+          "At the Canopy Highway's snapped gap, the wings flap by themselves whenever the wind blows west.",
+          "When the wind blows west, strap on the wings at the gap and jump. Ride the updrafts off the World Tree's roots and never touch the ground."
+        ],
+        "trigger": "When the wind blows west, strap on the canvas wings at the Canopy Highway's snapped gap and jump.",
+        "steps": [
+          "Glide across the gap through ink rings hung between the root-gripped towers; each ring gives 3 s of flapping.",
+          "Catch the updrafts rising from the World Tree's roots while Lantern Moth swarms shove you off course.",
+          "Land on the World Tree's lowest great branch within 2 minutes without touching the ground."
+        ],
+        "final": "A Forgotten rival inventor launches ink-kites to beat you to the canopy. Shoot down all five with the giant crossbow mounted on the branch before they get there.",
+        "fail": "Touching the ground or running out of time returns the wings to the gap; the rumor stays active and you can retry the next time the wind blows west.",
+        "minutes": 15
+      },
+      {
+        "variant": 2,
+        "template": "T4_RITUAL",
+        "title": "The Mirror Notebook",
+        "region": "The Rootwild",
+        "landmark": "Overgrown skyline towers gripped by roots",
+        "min_level": 55,
+        "time_condition": "any",
+        "rumor": "In one of the Rootwild's root-gripped towers, a notebook lies open in an inventor's rooftop workshop. Nobody can read it; the writing runs backwards.",
+        "clues": [
+          "He wrote everything backwards. Read it the way he did.",
+          "The rooftop workshop has an empty mirror stand beside the notebook, and Glass Crows have been seen circling the tower.",
+          "Put a piece of Crow Glass on the empty stand beside the notebook, then build the machines in the order the pages show: wings, cart, crossbow."
+        ],
+        "trigger": "Place a piece of Crow Glass on the empty mirror stand in the rooftop workshop; the mirror writing reads true.",
+        "steps": [
+          "Gather parts in the tower: Barkhide for the wings, Copper Cable for the cart, a Thorn Fang for the bolt.",
+          "Assemble each machine on the workbench in the notebook's order (a physics assembly puzzle); building out of order makes the last one fall apart.",
+          "Test each one: glide off the roof, roll the cart through a wall, and hit a target on the next tower with the crossbow."
+        ],
+        "final": "Hold the workshop against three waves of a Forgotten siege using the cart and the crossbow, then bring down the Forgotten engineer's wooden siege tower.",
+        "fail": "If the workshop falls or you die, the machines break back into parts and the notebook closes; the rumor stays active and the Crow Glass stays on the stand.",
+        "minutes": 25
+      },
+      {
+        "variant": 3,
+        "template": "T1_TRIAL",
+        "title": "The Lion of Lilies",
+        "region": "The Drowned Coast",
+        "landmark": "The flooded suburb",
+        "min_level": 70,
+        "time_condition": "dawn",
+        "rumor": "A mechanical lion walks the drowned streets of the Drowned Coast at dawn. It once strode up to a king and opened its chest full of lilies. Now it opens for no one.",
+        "clues": [
+          "It was built to greet a king. It still expects a gift.",
+          "In the flooded suburb, brass pawprints lead to a house whose roof garden of white flowers sits above the waterline.",
+          "At dawn, pick a lily from that roof garden and offer it to the lion: stand in its path and use the flower."
+        ],
+        "trigger": "At dawn, stand in the mechanical lion's path in the flooded suburb holding a lily from the roof garden, and offer it.",
+        "steps": [
+          "The lion stops and roars, and the street around you seals into a private arena of drowned houses.",
+          "Survive its opening charges for 30 s while its brass plates heat up."
+        ],
+        "final": "Duel the ten-times-life-size Clockwork Lion: it is armored until stunned by a pin, a wall-splat or a crash into a house. Stunned, its chest opens on a core of lilies; strike the core three times to win.",
+        "fail": "Dying ejects you to the street and the lion walks away; the rumor stays active and it returns at the next dawn.",
+        "minutes": 15
+      },
+      {
+        "variant": 4,
+        "template": "T5_ESCORT",
+        "title": "Gran Cavallo",
+        "region": "The Rootwild",
+        "landmark": "The old main road and the Ruined City Gate",
+        "min_level": 50,
+        "time_condition": "any",
+        "rumor": "A clay horse as tall as a house waits on a cart at the top of the Rootwild's old main road. Last time, soldiers used it for target practice. It would like to get down in one piece.",
+        "clues": [
+          "His greatest horse was never cast in bronze. Archers shot the clay model to pieces.",
+          "On the old main road, a 30-stud clay horse stands on a rolling cart with its chocks still in, and Forgotten crossbowmen drill in the ruins nearby.",
+          "Kick the chocks out from under the clay horse's cart and guide it all the way down the old main road to the Ruined City Gate."
+        ],
+        "trigger": "Kick out the wooden chocks under the clay horse's cart on the old main road; it starts to roll.",
+        "steps": [
+          "The cart rolls downhill on its own: clear fallen trees and roots from its path before it hits them.",
+          "Forgotten crossbowmen fire at the horse from the ruins; block bolts or wreck their nests before its health runs out.",
+          "On the steep stretch, grab the cart's rope and hold it back so it doesn't crash."
+        ],
+        "final": "At the Ruined City Gate, a Forgotten condottiere on a bronze warhorse charges the clay horse. Defeat him before he topples it, and the clay cracks open on bronze underneath.",
+        "fail": "If the clay horse shatters or you die, it reforms at the top of the road after 5 min; the rumor stays active.",
+        "minutes": 20
+      }
+    ]
+  },
+  {
+    "name": "Galileo",
+    "grade": "Historical",
+    "type": "Element",
+    "signature_color": "midnight indigo and Jovian cream-orange bands with telescope-brass glints, amber rim",
+    "fantasy": "Command falling and orbiting bodies: moons circle you, weights drop from the sky on cue, and the whole battlefield turns around you.",
+    "passive": {
+      "name": "And Yet It Moves",
+      "effect": "Element: M1s from players without Will active slip around you in a gravity eddy (each costs you 6 stamina). While rooted you can still drift at 30% speed, and you take 50% less fall damage."
+    },
+    "m1": "Astrolabe staff: three spinning jabs that each fling a pebble moon into a tight orbit, then a swing that sends every orbiting pebble flying 15 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Telescope",
+        "input": "tap-or-hold",
+        "kind": "projectile",
+        "effect": "Raise the telescope and fire a beam of focused starlight 70 studs; hold up to 1 s to charge it for +40% damage. A hit marks the target as Observed for 5 s: you see them through walls and your next move on them deals +25%. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 9,
+        "range_studs": 70,
+        "cc": "0.3 s stagger (0.6 s when charged)",
+        "vfx": "A brass telescope snaps open with a lens glint; the beam is a thin white-gold ray ringed in indigo, and Observed targets wear an orbiting lens reticle.",
+        "counter": "The lens glints for the whole charge: break line of sight or sidestep the thin beam."
+      },
+      {
+        "key": "X",
+        "name": "Moons of Jupiter",
+        "input": "tap",
+        "kind": "summon",
+        "effect": "Four moons orbit you for 12 s; each one blocks a projectile and is spent. Tap X again to launch a moon at your target (homing, 50 studs). Melee hits shatter moons.",
+        "damage_tier": 1,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "0.3 s stagger per moon",
+        "vfx": "Four small marbled moons (cream, ochre, ice-white, grey) spin on a tilted ring of faint orbit lines; launched moons streak with indigo trails.",
+        "counter": "Bait the moons out with cheap projectiles, or close in and smash them with melee before you commit."
+      },
+      {
+        "key": "C",
+        "name": "Free Fall",
+        "input": "aim",
+        "kind": "dash",
+        "effect": "Flip your personal gravity and fall 35 studs in any aimed direction, even sideways or up a wall, then land softly. Enemies you pass through are dragged 8 studs along with you. Your mobility move.",
+        "damage_tier": 1,
+        "cooldown_s": 10,
+        "range_studs": 35,
+        "cc": "dragged 8 studs",
+        "vfx": "An indigo gravity ring opens behind Galileo and his coat flares upward as he drops sideways, leaving a trail of floating dust.",
+        "counter": "His direction locks the moment he falls: aim where he will land, not where he is."
+      },
+      {
+        "key": "V",
+        "name": "Two Weights",
+        "input": "aim",
+        "kind": "aoe",
+        "effect": "Mark a spot within 50 studs: a heavy iron ball and a light wooden ball drop from 200 studs up and land at the same moment, 1.0 s later. The heavy ball crushes a 6-stud circle and knocks down; the light one bounces through an 18-stud ring and slows.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "knockdown 0.6 s in the center; 30% slow for 2 s in the ring",
+        "vfx": "Two shadows, one big and one small, grow on the ground with a whistling fall; the impact rings a deep gong and a hollow knock together in a burst of cream-orange dust.",
+        "counter": "Both shadows show 1 s before impact. Leave the small ball's 18-stud ring and you dodge both."
+      },
+      {
+        "key": "F",
+        "name": "Eppur Si Muove",
+        "input": "hold",
+        "kind": "zone",
+        "effect": "Plant your staff (1.0 s windup) and the world turns around you: for 4 s every enemy within 35 studs is dragged in an orbit around you (they can still act, at half movement control) while four giant moons sweep the ring. Then gravity snaps and flings everyone 30 studs outward. A heavy hit on you ends the orbit early.",
+        "damage_tier": 4,
+        "cooldown_s": 75,
+        "range_studs": 35,
+        "cc": "4 s orbital drag (not a stun), then 30-stud knockback",
+        "vfx": "A planetary ring decal spins up in indigo and cream bands; for a moment Jupiter's stripes fill the sky behind Galileo, and the snap rings like a struck brass orrery.",
+        "counter": "Leave the 35-stud ring during the windup. Caught inside, sidestep the moons on their fixed track and ride the drag toward him to land a heavy."
+      }
+    ],
+    "awakening": "Moons of Jupiter adds a fifth moon, and launched moons return to orbit after they hit. Two Weights drops a third, medium weight that roots for 1 s. Eppur Si Muove grows to a 45-stud radius and you can walk at half speed while the world turns.",
+    "combo": "Z charged telescope (Observed) > X launch two moons > M1 x4 > C free fall through them (drag) > V two weights on the landing spot",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T7_RIDDLE",
+        "title": "The Leaning Tower",
+        "region": "Old Babel",
+        "landmark": "Tilted skyscrapers (the sharpest-leaning tower)",
+        "min_level": 35,
+        "time_condition": "any",
+        "rumor": "One of Old Babel's skyscrapers leans harder than all the rest. A man once climbed a leaning tower to prove the whole world wrong, and his star is waiting for you to do it again.",
+        "clues": [
+          "Heavy or light, everything falls the same. Prove it.",
+          "At the top of the sharpest-leaning tower, a balcony has chalk marks: two circles side by side and an arrow pointing down.",
+          "From the chalk circles, drop two throwables of different weight, like a rock and a glass bottle, at the same moment. They must land together."
+        ],
+        "trigger": "On the chalked balcony at the top of the sharpest-leaning skyscraper, drop two throwables of different weight at the same instant.",
+        "steps": [
+          "They land together with one ringing note. Night falls instantly and a brass telescope assembles itself on the balcony.",
+          "Find four moving lights circling a bright point in the sky and track each through the telescope for 10 s.",
+          "Grey-robed Forgotten judges climb the tower and demand you take it back. Refuse every time (each refusal starts a fight); agreeing ends the mission."
+        ],
+        "final": "Fight the Chief Judge inside a giant clockwork orrery that unfolds over the rooftops, dodging the brass planets that sweep the arena on their orbits.",
+        "fail": "Agreeing with the judges, dying or falling ends it; the rumor stays active and the chalk marks return the next day.",
+        "minutes": 20
+      },
+      {
+        "variant": 2,
+        "template": "T4_RITUAL",
+        "title": "The Starry Messenger",
+        "region": "The Frostbound Reach",
+        "landmark": "The abandoned observatory on the highest peak",
+        "min_level": 250,
+        "time_condition": "clear night",
+        "rumor": "High in the Frostbound Reach, the abandoned observatory's telescope turns by itself on clear nights, always toward the same wandering light. Someone is still keeping notes.",
+        "clues": [
+          "He saw four little stars that moved with the planet, night after night, and wrote down every one.",
+          "In the abandoned observatory, a notebook by the telescope has four blank columns under a sketch of a bright dot.",
+          "On a clear night, find the four moons of the bright wandering light through the telescope and log them in the notebook closest first."
+        ],
+        "trigger": "On a clear night, look through the observatory telescope at the bright wandering light and log its first moon in the notebook.",
+        "steps": [
+          "Find all four moons and log them closest first; logging out of order smudges the page.",
+          "Each logged moon falls as a glowing orb onto the snowfield outside. Collect all four before Ice Wraiths snuff them out.",
+          "Set the four orbs into the brass orrery on the observatory roof, each in its own orbit."
+        ],
+        "final": "The orrery spins up and the Grey Censor, a Forgotten of clockwork and robes, steps out of it. Defeat him on the roof while keeping the four orbiting moons alive as your shields.",
+        "fail": "Dawn or death scatters the orbs and wipes the notebook; the rumor stays active for the next clear night.",
+        "minutes": 25
+      },
+      {
+        "variant": 3,
+        "template": "T1_TRIAL",
+        "title": "The Debris Orrery",
+        "region": "Starfall Rifts",
+        "landmark": "Debris ring: torn rock and black-glass shards slowly orbiting",
+        "min_level": 50,
+        "time_condition": "night",
+        "rumor": "A Starfall Rift's debris ring is turning the wrong way. The Star Seer swears the stones are circling a man, not the tear.",
+        "clues": [
+          "Everyone said the world sat still at the center. He said otherwise.",
+          "In this rift's debris ring, one boulder wrapped in a brass band orbits the opposite way to all the others.",
+          "Stand on the brass-banded boulder and ride it around the ring once without stepping off, then jump into the Tear."
+        ],
+        "trigger": "Ride the brass-banded boulder for one full orbit of the debris ring, then jump into the Tear.",
+        "steps": [
+          "Inside, the drifting fragments arrange themselves into a giant orrery around a small burning sun.",
+          "The Grey Censor waits at the sun and orders you to declare that the world stands still."
+        ],
+        "final": "A duel inside the orrery: the arena rotates around the sun every 20 s and the Censor drops weights in pairs. Knock him into the orbiting fragments; each crash staggers him for 1 s.",
+        "fail": "Dying or falling into the void throws you out of the rift; the rumor stays active while it is open, and if it closes a new rift opens in the vicinity within 30 min.",
+        "minutes": 15
+      },
+      {
+        "variant": 4,
+        "template": "T3_HUNT",
+        "title": "The Wanderer",
+        "region": "The Glasslands",
+        "landmark": "Mirror flats and spire forests",
+        "min_level": 150,
+        "time_condition": "night",
+        "rumor": "A light wanders across the Glasslands' mirror flats at night, moving against the stars. The old word for planet means wanderer, and this one is in a hurry.",
+        "clues": [
+          "The fixed stars never move. Follow the one that does.",
+          "On the mirror flats, the wanderer's reflection shows up in the glass a few seconds before the light itself arrives.",
+          "Track the reflection, not the light: wait at the spire where the reflection stops, and catch the wanderer when it touches the tip."
+        ],
+        "trigger": "At night, stand still on the mirror flats for 20 s looking down at the reflected sky until one reflected star starts to move.",
+        "steps": [
+          "Follow the moving reflection through the mirror flats and spire forests; the real light lags behind in the sky.",
+          "Glass-backed Wolves shatter the mirrors as they hunt you, and broken glass loses the reflection, so drive them off.",
+          "Wait at the spire where the reflection stops and catch the wanderer as it lands."
+        ],
+        "final": "The Wanderer unfolds into a Forgotten star-knight with four moons of its own. Shatter all four moons, then knock it down onto the mirror flats to win.",
+        "fail": "Losing the reflection for 30 s or dying ends the hunt until the next night; the rumor stays active.",
+        "minutes": 20
+      }
+    ]
+  },
+  {
+    "name": "Ada Lovelace",
+    "grade": "Historical",
+    "type": "Valor",
+    "signature_color": "loom-gold thread on punch-card ivory with verdigris gear sparks, amber rim",
+    "fantasy": "Fight like a program: whip a brass loom shuttle on golden thread, fire punch cards, and counter your opponent's habits before they finish making them.",
+    "passive": {
+      "name": "Analytical Engine",
+      "effect": "The Engine tallies your target's moves. When they use the same move twice within 10 s, that move becomes Predicted: you see its hitbox outlined in gold 0.3 s early, and your counters against it deal +40% damage."
+    },
+    "m1": "Loom shuttle: three 12-stud lashes of a brass shuttle on golden thread, then a reel that tugs the target 4 studs closer (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Punch Cards",
+        "input": "tap",
+        "kind": "projectile",
+        "effect": "Fan out 5 ivory punch cards in a 30-degree spread, 45 studs. Cards stick to whatever they hit; tap Z again within 3 s to detonate every stuck card at once. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 45,
+        "cc": "0.4 s stagger on detonation",
+        "vfx": "Crisp ivory cards with glowing gold holes fan out with a shuffling flutter; the detonation punches out bright gold dots with a typewriter clack.",
+        "counter": "The spread is wide but slow at range: close the distance, or block, since blocked cards fall off before they can detonate."
+      },
+      {
+        "key": "X",
+        "name": "If-Then",
+        "input": "tap",
+        "kind": "counter",
+        "effect": "Enter a 0.7 s counter stance. If struck in melee, you sidestep behind the attacker and lash a 4-hit thread combo; if struck by a projectile, it is woven into a card and fired back. If nothing hits, you are open for 0.4 s.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 12,
+        "cc": "melee counter ends in a 0.6 s stun",
+        "vfx": "Golden threads snap into a lattice in front of Ada with a clockwork tick; a successful counter flashes the lattice bright and plays a single organ note.",
+        "counter": "Grab her (grabs beat counters) or feint and wait out the 0.7 s. Varying your moves denies the Engine's +40%."
+      },
+      {
+        "key": "C",
+        "name": "Thread the Needle",
+        "input": "aim",
+        "kind": "dash",
+        "effect": "Shoot a golden thread at a surface or enemy within 40 studs and zip to it. Zipping to an enemy ends in a knee strike; zipping to a wall lets you wall-run it for 2 s. Your mobility move.",
+        "damage_tier": 2,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "0.4 s stagger on the knee strike",
+        "vfx": "A taut gold thread draws a straight line with a plucked-string twang, and Ada zips along it trailing ivory card confetti.",
+        "counter": "The thread shows for 0.2 s before she zips: sidestep off the line, or cut the thread with any attack."
+      },
+      {
+        "key": "V",
+        "name": "Algorithm",
+        "input": "tap",
+        "kind": "zone",
+        "effect": "Place three brass nodes in quick succession, each within 25 studs; gold beams link them into a triangle for 6 s. Enemies crossing a beam take a hit and are slowed, and your cooldowns tick 25% faster while you stand inside it.",
+        "damage_tier": 2,
+        "cooldown_s": 18,
+        "range_studs": 25,
+        "cc": "40% slow for 1 s per beam crossing",
+        "vfx": "Spinning verdigris gears drop and click into place; humming gold beams draw a perfect triangle with glowing equations scrolling along them.",
+        "counter": "Break any one node (they're fragile) and the whole triangle fails, or step over a beam once and take the small hit instead of fighting inside."
+      },
+      {
+        "key": "F",
+        "name": "Note G",
+        "input": "hold",
+        "kind": "summon",
+        "effect": "A 30-stud brass Analytical Engine unfolds behind you (1.2 s windup). For 4 s it plays a program: 12 punch-card volleys on the beat into a 45-stud cone, then a closing piston beam 60 studs long. Predicted targets are auto-tracked by the beam.",
+        "damage_tier": 4,
+        "cooldown_s": 70,
+        "range_studs": 60,
+        "cc": "0.2 s stagger per volley; beam knockback 20 studs",
+        "vfx": "Gears, pistons and organ pipes assemble out of gold light with a rising chord; cards fire to a waltz rhythm, and the final beam is a column of ivory light threaded with gold numbers.",
+        "counter": "The Engine can't turn: leave the 45-stud cone during the windup and flank Ada, who stands still while it plays."
+      }
+    ],
+    "awakening": "Punch Cards fans 7 cards, and detonation pulls targets 4 studs toward the center. If-Then also triggers on grabs. Algorithm loops: its beams pulse on their own every 1 s, and Note G plays one extra bar (16 volleys).",
+    "combo": "Z cards > M1 x3 (reel) > Z detonate > C knee strike > M1 x2 > X ready for their Break Free",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T4_RITUAL",
+        "title": "Note G",
+        "region": "The Underway",
+        "landmark": "The old computing hall with the brass engine",
+        "min_level": 120,
+        "time_condition": "any",
+        "rumor": "In the Underway's old computing hall, a brass engine sits silent with an empty card slot. It's waiting for a program, and the first programmer ever wrote one for a machine that didn't exist.",
+        "clues": [
+          "Punch cards, of a sort. The ghouls on the trains hand them out.",
+          "The engine's slot is shaped for tickets, and a brass counter on its side stops at twelve.",
+          "Feed the engine exactly 12 Ticket Stubs from Train Ghouls, one at a time, then pull its lever."
+        ],
+        "trigger": "Feed the brass engine exactly 12 Ticket Stubs, one at a time, then pull its lever.",
+        "steps": [
+          "The engine asks for a program: route power through a wall of gears in the right order (a logic puzzle with three solutions).",
+          "It begins to play music. Fight Forgotten that attack on the beat; your hits that land on the beat deal double.",
+          "It overheats: defend it for 90 s while opening its steam valves in sequence."
+        ],
+        "final": "The engine builds a perfect opponent, a brass automaton that learns and counters your most-used move. Win by varying everything; using the same move three times in a row heals it.",
+        "fail": "If the engine breaks or you die, it spits out 6 of the tickets and falls silent; the rumor stays active.",
+        "minutes": 25
+      },
+      {
+        "variant": 2,
+        "template": "T7_RIDDLE",
+        "title": "Flyology",
+        "region": "The Drowned Coast",
+        "landmark": "The broadcast tower on the hills",
+        "min_level": 65,
+        "time_condition": "dawn",
+        "rumor": "A girl once wrote a book called Flyology and planned to fly by studying birds. On the Drowned Coast, the gulls still circle the broadcast tower at dawn as if waiting for her.",
+        "clues": [
+          "She meant to learn flight the scientific way: watch the birds, and do exactly what they do.",
+          "At dawn, gulls circle the top of the broadcast tower three times, then glide off the same way every morning.",
+          "Climb to the top of the broadcast tower at dawn, wait for the third circle, and jump the moment the gulls glide, following them to where they land."
+        ],
+        "trigger": "At dawn, from the top of the broadcast tower, jump just as the gulls finish their third circle and glide the way they go.",
+        "steps": [
+          "Paper-and-brass wings unfold on your back mid-fall; follow the gulls down the coast without touching the ground.",
+          "Land where they land, on a sunken rooftop in the flooded suburb, where a brass automaton waits with a notebook.",
+          "Answer its three questions by doing: glide farther than it, dive faster than it, and land softer than it."
+        ],
+        "final": "The automaton challenges you to an aerial duel over the flooded suburb: knock it into the water three times before it does the same to you.",
+        "fail": "Touching the ground early or losing the duel ends it; the rumor stays active and the gulls return the next dawn.",
+        "minutes": 15
+      },
+      {
+        "variant": 3,
+        "template": "T1_TRIAL",
+        "title": "The Perfect Opponent",
+        "region": "The Underway",
+        "landmark": "Dead stations: tiled walls and island pillars",
+        "min_level": 100,
+        "time_condition": "any",
+        "rumor": "In a dead station of the Underway, the line map on the wall has been rewritten in numbers. People who stare at it come back saying something down there already knew what they'd do.",
+        "clues": [
+          "It only learns what you show it. So show it everything.",
+          "One dead station's line map is covered in neat columns of numbers that change whenever someone walks past.",
+          "Stand in front of the number map and use five different moves or abilities in a row without repeating one."
+        ],
+        "trigger": "In front of the rewritten line map, use five different moves or abilities in a row without repeating any.",
+        "steps": [
+          "The wall tiles flip like cards and the station becomes a private arena of turnstiles and island pillars.",
+          "A brass automaton steps off a ghost train and studies you for 30 s, copying every move you use."
+        ],
+        "final": "Duel the automaton: any move you use twice in a row it learns and counters perfectly, and any move you haven't used yet hits it for double. Win with variety.",
+        "fail": "Dying ejects you onto the platform and the map scrambles; the rumor stays active and you can retry after 10 min.",
+        "minutes": 15
+      },
+      {
+        "variant": 4,
+        "template": "T5_ESCORT",
+        "title": "The Engine That Sings",
+        "region": "Old Babel",
+        "landmark": "The flooded cathedral: west front and collapsed nave",
+        "min_level": 45,
+        "time_condition": "night",
+        "rumor": "A little brass music engine plays to itself in the ruins of Old Babel's flooded cathedral. She imagined machines would one day make music. This one wants to play for a crowd at the drowned plaza.",
+        "clues": [
+          "She believed an engine could compose music. Listen for it.",
+          "At night, a faint music-box tune drifts out of the flooded cathedral's west front and grows louder under the collapsed nave.",
+          "Wind up the brass music engine under the nave's collapsed vault and walk it to the drowned plaza; it only moves while its tune plays."
+        ],
+        "trigger": "At night, wind up the little brass music engine under the collapsed nave vault (hold interact for 5 s).",
+        "steps": [
+          "The engine walks on brass legs toward the drowned plaza, playing; whenever it takes damage, the tune stops and so does the engine.",
+          "Faceless Clerks swarm toward the music. Keep them off it and wind it up again whenever it runs down (every 60 s).",
+          "Carry it across the flooded avenue on a fallen beam where its legs can't reach."
+        ],
+        "final": "At the plaza the engine plays its finale and a Forgotten Conductor attacks in time with it. Defeat him while dodging the heavy strikes that land on every fourth note.",
+        "fail": "If the engine breaks or you die, it reappears in the nave the next night; the rumor stays active.",
+        "minutes": 20
+      }
+    ]
+  },
+  {
+    "name": "Mansa Musa",
+    "grade": "Historical",
+    "type": "Element",
+    "signature_color": "molten gold and Sahel ochre with indigo cloth and kola-red accents, amber rim",
+    "fantasy": "Become a river of gold dust: rain coins on your enemies, crush them under bullion, and leave your whole crew richer than when the fight began.",
+    "passive": {
+      "name": "Pilgrimage",
+      "effect": "Element: M1s from players without Will active pass through you as drifting gold dust (each costs you 6 stamina). You and allies within 30 studs gain +10% Star Dust from kills, and every third kit hit you land drops a gold coin any ally can grab to heal 3% max health."
+    },
+    "m1": "Royal staff: three gold-dust punches and a staff sweep that scatters coins (4-hit; the last hit slows 20% for 1.5 s).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Gold Rain",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "Fling a fistful of heavy coins in an arc up to 40 studs; it splits into 8 coins over a 12-stud circle and slows everyone hit. Fallen coins stay for 6 s and allies can grab them for a 3% heal. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 8,
+        "range_studs": 40,
+        "cc": "25% slow for 2 s",
+        "vfx": "A glittering fan of gold coins tumbles through the air with a till-bell chime and rains down in a shower that rings on the ground.",
+        "counter": "The arc is slow: watch for the coin shadows and step out of the circle. Enemies can scoop up the coins to deny his allies the heal."
+      },
+      {
+        "key": "X",
+        "name": "River of Gold",
+        "input": "tap",
+        "kind": "dash",
+        "effect": "Melt into a stream of gold dust and pour 35 studs forward (untargetable for 0.4 s), leaving a sticky gilded trail for 4 s that slows enemies standing on it. Your mobility move.",
+        "damage_tier": 1,
+        "cooldown_s": 10,
+        "range_studs": 35,
+        "cc": "30% slow on the trail",
+        "vfx": "Mansa Musa collapses into a hissing stream of gold sand that snakes along the ground and reforms him in a swirl of coins; the trail glitters like spilled treasure.",
+        "counter": "He's only untargetable at the start, so hit him as he reforms. Jump the trail instead of walking through it."
+      },
+      {
+        "key": "C",
+        "name": "Wall of Gold",
+        "input": "tap",
+        "kind": "zone",
+        "effect": "Raise a 20-stud wall of gold bars in front of you with 30% of your max health. Tap C again to topple it forward: the bars crash down over a 20-by-10-stud area and knock down everyone under them.",
+        "damage_tier": 3,
+        "cooldown_s": 15,
+        "range_studs": 20,
+        "cc": "knockdown 0.6 s on topple",
+        "vfx": "Stacked gleaming bullion slams up out of the ground with a vault-door boom; toppling bars tumble in a cascade of clinks and gold sparks.",
+        "counter": "The wall leans and creaks 0.4 s before it falls: back out of its 10-stud drop zone or go around it. Heavy hits break it fast."
+      },
+      {
+        "key": "V",
+        "name": "Inflation",
+        "input": "aim",
+        "kind": "zone",
+        "effect": "Shower a 25-stud area within 40 studs with gold dust for 5 s. Everything costs more for enemies inside: their cooldowns tick 30% slower, their stamina costs rise 50%, and dashes cost double.",
+        "damage_tier": 1,
+        "cooldown_s": 20,
+        "range_studs": 40,
+        "cc": "none (debuff zone)",
+        "vfx": "A shimmering golden haze falls like glitter rain, and small gold coin symbols tick upward over the heads of enemies caught inside.",
+        "counter": "Just leave the haze: the debuff ends 1 s after you step out, and the zone can't follow you."
+      },
+      {
+        "key": "F",
+        "name": "The Golden Caravan",
+        "input": "hold",
+        "kind": "summon",
+        "effect": "Draw a path up to 70 studs long; after a 1.0 s telegraph, a spectral caravan of eighty gold-laden camels thunders down it, trampling everyone in its way. Allies beside the path gain +25% speed while it runs, and the last camel bursts into a coin fountain that heals allies 15% over 3 s.",
+        "damage_tier": 4,
+        "cooldown_s": 75,
+        "range_studs": 70,
+        "cc": "knockdown 0.6 s per trample (max 2 per target)",
+        "vfx": "A dotted gold trail draws itself across the ground to the sound of distant caravan bells, then translucent golden camels with indigo saddle-cloths thunder through in a storm of glittering dust.",
+        "counter": "The trail shows the whole path 1 s ahead: step off it. The camels can't turn and ignore anyone already beside the path."
+      }
+    ],
+    "awakening": "Gold Rain coins also give allies +10% damage for 3 s when grabbed. Wall of Gold can be held to raise it as a 6-stud ring around yourself or a target. The Golden Caravan's path can bend once, and it raises a Wall of Gold where it ends.",
+    "combo": "Z gold rain (slow) > M1 x4 > X pour past them > C wall between you > C topple onto them > V inflation where they get up",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T5_ESCORT",
+        "title": "The Pilgrimage",
+        "region": "The Glasslands",
+        "landmark": "The caravan route of sun-bleached posts",
+        "min_level": 150,
+        "time_condition": "day",
+        "rumor": "Across the Glasslands, ghost camels kneel at the first of the sun-bleached posts, loaded with gold and going nowhere. They need a king to lead them to the city in the mirage.",
+        "clues": [
+          "He gave away so much gold on the road that it lost its value. Generosity is the toll.",
+          "At the first post of the caravan route, ghost camels kneel beside an empty saddle draped in indigo cloth.",
+          "Sit in the empty saddle at the first post while carrying at least 25,000 unbanked Star Dust, then lead the caravan post to post."
+        ],
+        "trigger": "Sit in the empty saddle at the first post of the caravan route while carrying at least 25,000 unbanked Star Dust.",
+        "steps": [
+          "Lead the caravan post to post. At each post, beggar echoes ask for a gift: every 2,500 Star Dust you give away adds a camel and speeds the caravan up.",
+          "Mirage Stalkers, and any players nearby, can attack the caravan; fallen camels drop the gold they carry.",
+          "Reach the last post before sundown and the mirage of the golden city becomes real."
+        ],
+        "final": "At the city gate, The Price, a creature of coins, attacks; every hit it lands steals carried Star Dust. Beat it and it pays back double what it took.",
+        "fail": "If every camel falls, the sun sets or you die, the caravan scatters back to the first post; the rumor stays active and you can retry the next day.",
+        "minutes": 25
+      },
+      {
+        "variant": 2,
+        "template": "T7_RIDDLE",
+        "title": "The Silent Trade",
+        "region": "The Drowned Coast",
+        "landmark": "The flooded suburb (a salt porch above the waterline)",
+        "min_level": 70,
+        "time_condition": "any",
+        "rumor": "On the Drowned Coast, a market stall stands on a half-sunk porch with a heap of salt on it. The richest king's traders never spoke to the salt merchants. They left gold and walked away.",
+        "clues": [
+          "On the old trade roads, gold was worth exactly as much as salt, weight for weight.",
+          "In the flooded suburb, a porch above the waterline holds a balance scale, a heap of white salt and one empty pan.",
+          "Drop 1,000 Star Dust onto the empty pan, then walk out of sight of the porch for 60 s and come back."
+        ],
+        "trigger": "Drop 1,000 carried Star Dust onto the empty pan of the scale on the salt porch, then stay out of sight of it for 60 s.",
+        "steps": [
+          "When you return, the salt is gone and a gold-wrapped map lies in the pan, marking three sunken houses.",
+          "Dive into each house and haul out a salt-packed chest before Kelp Horrors drag it back; open them in the order the map shows.",
+          "Bring all three chests to the porch: the scale balances and a gold doorway rises out of the water."
+        ],
+        "final": "Inside, a Forgotten salt merchant of living crystal refuses to speak. His salt armor only cracks under hits you land while standing on the gold coins he spills; break it and defeat him.",
+        "fail": "Dying or losing a chest resets the porch and your 1,000 Star Dust waits in the pan to be picked up; the rumor stays active.",
+        "minutes": 20
+      },
+      {
+        "variant": 3,
+        "template": "T2_GAUNTLET",
+        "title": "The Burning Library",
+        "region": "The Glasslands",
+        "landmark": "The mirage of the golden city",
+        "min_level": 160,
+        "time_condition": "noon",
+        "rumor": "In the Glasslands, the mirage of the golden city flickers solid at noon, and smoke rises from its great mud-brick library. The richest king valued books above gold.",
+        "clues": [
+          "Gold buys books. Books are worth more.",
+          "At noon, smoke curls from the mirage's library tower, and for a moment its door looks solid enough to touch.",
+          "At noon, run into the golden city mirage carrying Paper Scrap or Dryad Paper and touch the library door."
+        ],
+        "trigger": "At noon, touch the library door in the golden city mirage while carrying Paper Scrap or Dryad Paper.",
+        "steps": [
+          "The city turns real and the library is burning: carry 12 manuscripts out of the fire to the courtyard while Sunscorched Hollowed throw torches.",
+          "Survive three waves of Forgotten raiders trying to burn the courtyard pile; douse flames with water jars.",
+          "Stack the gold bars the scholars hand you into a barricade around the pile."
+        ],
+        "final": "The Ash Scribe, a Forgotten made of burning pages, goes for the manuscripts. Defeat it before the pile burns; the scholars' ink circles make you fireproof for 3 s.",
+        "fail": "If the pile burns or you die, the city fades back into mirage; the rumor stays active for the next noon.",
+        "minutes": 22
+      },
+      {
+        "variant": 4,
+        "template": "T1_TRIAL",
+        "title": "The Price",
+        "region": "The Rootwild",
+        "landmark": "Overgrown skyline towers gripped by roots (the old bank tower)",
+        "min_level": 55,
+        "time_condition": "any",
+        "rumor": "One of the Rootwild's root-gripped towers used to be a bank. Its vault still holds a fortune, and the thing guarding it charges a price for every step.",
+        "clues": [
+          "He gave so much away that prices fell. Anything that costs too much can be made cheap.",
+          "In the old bank tower, the vault door has a coin slot under a brass sign that reads 'Withdrawals only'.",
+          "Bank all your carried Star Dust first, then drop a single coin (a Bottle-Cap Ring counts) into the vault's slot, so there's nothing left to steal."
+        ],
+        "trigger": "With zero carried Star Dust, drop a Bottle-Cap Ring into the coin slot of the bank tower's vault door.",
+        "steps": [
+          "The vault swings open onto a private arena of gold heaps under a root-cracked ceiling.",
+          "The heaps rise into The Price, a creature of coins that grows whenever anyone near it carries Star Dust."
+        ],
+        "final": "Duel The Price: every hit it lands mints a coin that heals it unless you grab the coin first. Give it nothing, grab every coin, and strike when its body thins to bare gold bones.",
+        "fail": "Dying ejects you from the vault and the slot jams for 10 min; the rumor stays active.",
+        "minutes": 15
+      }
+    ]
+  },
+  {
+    "name": "Ching Shih",
+    "grade": "Historical",
+    "type": "Valor",
+    "signature_color": "lacquer red and jade green with junk-sail ochre and cannon-smoke grey, amber rim",
+    "fantasy": "A pirate queen with twin swords and a ghost fleet at her back: hook your prey, board them, and let the cannons settle the argument.",
+    "passive": {
+      "name": "The Code",
+      "effect": "Enemies below 30% health who move away from you are Marked for 5 s (a red flag over their head): you and your allies deal +15% damage to them. Allies within 30 studs of you deal +5% damage."
+    },
+    "m1": "Twin dao: two cross-slashes, a spinning double cut, then a deck-kick that knocks back 8 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Boarding Hook",
+        "input": "aim",
+        "kind": "grab",
+        "effect": "Throw a grappling hook 40 studs. Hook an enemy and you yank yourself onto them with a stomp; hook terrain and you swing to it like a grapple. Your mobility move and combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 8,
+        "range_studs": 40,
+        "cc": "0.5 s stagger on the stomp",
+        "vfx": "A rusted iron hook on a red silk rope whirls once overhead and flies out; the stomp lands in a splash of jade sea spray, even on dry ground.",
+        "counter": "The overhead whirl is a 0.3 s tell: sidestep the hook, or block the stomp like any normal attack."
+      },
+      {
+        "key": "X",
+        "name": "Broadside",
+        "input": "aim",
+        "kind": "projectile",
+        "effect": "A 30-stud spectral junk hull rises behind you, broadside to your aim, and fires 3 volleys of 5 cannonballs over 1.5 s across 60 studs. Each ball knocks back; the ends of the hull are safe.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 60,
+        "cc": "knockback 6 studs per ball",
+        "vfx": "A translucent red-lacquered junk with ribbed ochre sails surges out of a ripple of jade water; its cannons fire in rolling booms of grey smoke and red sparks.",
+        "counter": "Get to either end of the ship or sidestep between volleys; the gun ports glow 0.4 s before each one."
+      },
+      {
+        "key": "C",
+        "name": "Crossed Blades",
+        "input": "tap",
+        "kind": "counter",
+        "effect": "Cross your dao for 0.6 s. Parrying a melee hit makes you riposte with a flurry and steal 15 stamina; a parried projectile is batted back. If nothing hits, you are open for 0.4 s.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 10,
+        "cc": "riposte ends in a 0.5 s stagger",
+        "vfx": "The twin dao cross in an X of red light with a ringing clang; the riposte leaves jade crescent trails.",
+        "counter": "Grab her, or wait out the 0.6 s and punish the 0.4 s recovery."
+      },
+      {
+        "key": "V",
+        "name": "Red Flag Fleet",
+        "input": "aim",
+        "kind": "summon",
+        "effect": "Three ghost junks sail one after another through a 50-by-20-stud lane from behind you, ramming everyone in their path. On land they sail through the air, 3 studs up.",
+        "damage_tier": 3,
+        "cooldown_s": 20,
+        "range_studs": 50,
+        "cc": "knockback 10 studs per ram",
+        "vfx": "Small red-sailed ghost junks with dragon-carved bows glide on a wake of jade spray and ram with booming impacts that scatter ash, never splinters.",
+        "counter": "A jade wake marks the lane 0.6 s before the first ship: step out sideways, since the junks never turn."
+      },
+      {
+        "key": "F",
+        "name": "Raise the Red Flag",
+        "input": "hold",
+        "kind": "zone",
+        "effect": "Plant a giant red banner (1.2 s windup) and a ring of spectral sea rises 40 studs around it for 8 s. Your fleet circles inside the ring firing broadsides: every cannonball lands on a red marker 0.6 s after it appears, and allies inside get double The Code bonus.",
+        "damage_tier": 4,
+        "cooldown_s": 75,
+        "range_studs": 40,
+        "cc": "knockback 8 studs per cannonball",
+        "vfx": "A towering red flag unfurls with a thunderclap; a jade tide floods across the ground and red-sailed junks circle through it, filling the air with cannon smoke and red sparks.",
+        "counter": "Leave the 40-stud ring during the windup, or keep moving and read the red markers. The banner has health: break it and the sea drains away."
+      }
+    ],
+    "awakening": "Boarding Hook can chain: hooking a second target within 2 s yanks you to them too. Broadside fires from both sides of the hull. Raise the Red Flag ends with her flagship ramming straight through the ring's center.",
+    "combo": "Z hook and stomp > M1 x3 > C crossed blades to catch their panic swing > X broadside as they flee (Marked) > V fleet to finish",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T4_RITUAL",
+        "title": "The Red Flag",
+        "region": "The Drowned Coast",
+        "landmark": "The pier below the lighthouse",
+        "min_level": 60,
+        "time_condition": "storm",
+        "rumor": "A tattered red flag hangs from a broken mast at the end of the Drowned Coast's pier. Fly it on the open Ash Sea and see who answers.",
+        "clues": [
+          "She didn't defeat the fleets. She made them hers.",
+          "At the pier below the lighthouse, a broken mast flies a torn red flag, and the boats moored beside it still float.",
+          "In a storm, take the flag, sail any boat from the pier past the lighthouse and raise it. Then answer the three captains' lanterns from smallest to largest."
+        ],
+        "trigger": "During a storm, take the red flag from the broken mast on the pier and fly it from any boat once you're past the lighthouse.",
+        "steps": [
+          "Three ghost fleets light lanterns on the horizon: small, medium and large. Sail to each, smallest first.",
+          "At each fleet, win a ship battle with physics cannons, then beat its captain in a duel on their own deck to claim their flag.",
+          "Write the Code: choose three laws at the flagship's table. Each one changes the final battle (more cannons, a bigger crew or a faster hull)."
+        ],
+        "final": "An armada comes for you. Sink its giant flagship in a sea battle with your united fleet.",
+        "fail": "If your ship sinks or you die, the flag returns to the broken mast; the rumor stays active and you can retry in the next storm.",
+        "minutes": 28
+      },
+      {
+        "variant": 2,
+        "template": "T1_TRIAL",
+        "title": "The Admiral's Deck",
+        "region": "Old Babel",
+        "landmark": "The elevated highway that snaps off in mid-air",
+        "min_level": 50,
+        "time_condition": "fog",
+        "rumor": "In the fog over Old Babel's drowned bay, a ghost junk is moored to the broken end of the elevated highway. Its admiral wants a duel with whoever thinks they rule the sea.",
+        "clues": [
+          "She rose to command six fleets, and every captain she beat was beaten on their own deck.",
+          "At the snapped end of the elevated highway, a red silk rope is tied to a bent guardrail and runs out into the fog.",
+          "When fog rolls in, climb the red rope from the highway's snapped end onto the ship, then cut it behind you."
+        ],
+        "trigger": "In fog, climb the red silk rope from the snapped highway's guardrail onto the ghost junk and cut the rope.",
+        "steps": [
+          "The junk drifts out into a private stretch of the Ash Sea, crewed by Forgotten deckhands who test you.",
+          "Clear eight deckhands without falling overboard while the deck tilts with the waves."
+        ],
+        "final": "Duel the Admiral of the Black Banner on her own pitching deck. Her cannons fire across the deck every 12 s from glowing ports, and knocking her into the rigging staggers her for 1 s. Win before the junk sinks.",
+        "fail": "Falling overboard or dying puts you back on the highway; the rope returns the next time fog rolls in, and the rumor stays active.",
+        "minutes": 15
+      },
+      {
+        "variant": 3,
+        "template": "T7_RIDDLE",
+        "title": "Retired Undefeated",
+        "region": "The Drowned Coast",
+        "landmark": "Ogre Island fortress, far out in the Ash Sea",
+        "min_level": 80,
+        "time_condition": "any",
+        "rumor": "Far out in the Ash Sea, past the Drowned Coast, one tower of the Ogre Island fortress flies a white flag. Its governor will only meet a pirate who can win without fighting.",
+        "clues": [
+          "She never lost a battle. She ended her war by walking into the governor's hall herself.",
+          "The Ogre Island fortress has a sea gate with a bronze bell, and its guards fire on any armed boat.",
+          "Row to the sea gate with nothing equipped, ring the bell and wait 30 s without attacking. Inside, never agree to give up your ships or your crew."
+        ],
+        "trigger": "Arrive at Ogre Island's sea gate with no weapon or constellation equipped, ring the bell and wait 30 s without attacking.",
+        "steps": [
+          "The gate opens and you are led unarmed into the hall, where a Forgotten governor sets out his terms.",
+          "Negotiate: pick answers to his demands. Any answer that surrenders your crew or your ships ends the mission.",
+          "Win fair terms and he hands back your weapon and constellation."
+        ],
+        "final": "As you leave, a Forgotten admiral who rejects the treaty ambushes you on the sea wall. Defeat him and his boarding party to seal the peace.",
+        "fail": "Attacking in the hall, choosing a surrender answer or dying ends the meeting; the rumor stays active and the bell can be rung again after 15 min.",
+        "minutes": 20
+      },
+      {
+        "variant": 4,
+        "template": "T5_ESCORT",
+        "title": "Running the Blockade",
+        "region": "The Drowned Coast",
+        "landmark": "The flooded suburb",
+        "min_level": 65,
+        "time_condition": "night",
+        "rumor": "In the flooded suburb of the Drowned Coast, a ghost junk heavy with loot is stuck in the drowned streets, and a blockade of Forgotten navy boats waits between it and the open sea.",
+        "clues": [
+          "Her Code said every prize was registered and shared. This one has never been counted.",
+          "At night, a red lantern glows in a half-sunk house in the flooded suburb, and a mast pokes above the roofs behind it.",
+          "Board the ghost junk behind the red lantern and steer it out through the drowned streets, past the lighthouse, before dawn."
+        ],
+        "trigger": "At night, board the ghost junk behind the red lantern in the flooded suburb and take the wheel.",
+        "steps": [
+          "Steer the junk through the narrow drowned streets; cut away Kelp Horrors that grab the hull.",
+          "Forgotten navy boats fire from side streets: man the junk's cannons or board them to silence them before its health runs out.",
+          "Break the boom chain across the harbor mouth by ramming it at full speed."
+        ],
+        "final": "The blockade's flagship turns broadside at the lighthouse. Out-sail it and sink it before it sinks the loot ship.",
+        "fail": "If the junk sinks, dawn breaks or you die, it drifts back behind the red lantern; the rumor stays active for the next night.",
+        "minutes": 20
+      }
+    ]
+  },
+  {
+    "name": "Tomoe Gozen",
+    "grade": "Historical",
+    "type": "Valor",
+    "signature_color": "sakura crimson and lacquer black with naginata-silver arcs, amber rim",
+    "fantasy": "A naginata whirlwind worth a thousand: the more enemies crowd around you, the harder you cut, and when the crowd breaks you ride them down.",
+    "passive": {
+      "name": "Worth a Thousand",
+      "effect": "+3% damage and +3% damage reduction for each enemy (player or monster) within 18 studs, max 5. At 3 or more stacks your M1 finisher becomes a full 360-degree sweep."
+    },
+    "m1": "Naginata: two wide 14-stud slashes, a pole-butt jab, then a rising arc that pops the target up lightly (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Petal Sweep",
+        "input": "tap",
+        "kind": "aoe",
+        "effect": "A full-circle naginata sweep with 16-stud reach that knocks down everyone it hits. Each enemy hit keeps your Worth a Thousand stacks for 3 s after they leave range. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 16,
+        "cc": "knockdown 0.6 s",
+        "vfx": "A crimson ring of blade light with drifting sakura petals and a whooshing hiss; the ground blooms with a petal decal.",
+        "counter": "Her shoulders twist back for 0.3 s before the sweep: jump, sidestep out, or stay beyond 16 studs."
+      },
+      {
+        "key": "X",
+        "name": "Horse Archery",
+        "input": "tap-or-hold",
+        "kind": "dash",
+        "effect": "Summon a black warhorse and gallop up to 50 studs over 3 s, firing 3 arrows per second at the nearest enemy in your front 90 degrees. You can't turn more than 60 degrees while galloping. Your mobility move.",
+        "damage_tier": 2,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "0.2 s flinch per arrow",
+        "vfx": "A lacquer-black warhorse with crimson tassels bursts out of a petal swirl; arrows streak silver with crimson fletching.",
+        "counter": "She can't turn sharply: cut behind the horse or break line of sight. The arrows drop over distance, so strafe."
+      },
+      {
+        "key": "C",
+        "name": "Wheel of the Naginata",
+        "input": "tap",
+        "kind": "counter",
+        "effect": "Spin the naginata in front of you for 0.8 s, deflecting every projectile from the front. Each melee hit you parry during it triggers an instant counter-slash.",
+        "damage_tier": 2,
+        "cooldown_s": 11,
+        "range_studs": 14,
+        "cc": "0.4 s stagger per counter-slash",
+        "vfx": "A spinning silver disc of blade light throws sakura sparks; every deflection rings like a temple bell.",
+        "counter": "It only covers her front 120 degrees: hit her from the side or behind, or grab her."
+      },
+      {
+        "key": "V",
+        "name": "Challenge of Champions",
+        "input": "aim",
+        "kind": "zone",
+        "effect": "Point your naginata at an enemy within 30 studs and call them out: a 14-stud ring of crimson banners traps you both for 5 s, and no one else can enter or shoot in. You lose your Worth a Thousand stacks but deal +15% damage inside.",
+        "damage_tier": 1,
+        "cooldown_s": 20,
+        "range_studs": 30,
+        "cc": "both fighters confined to the ring for 5 s (no stun)",
+        "vfx": "Crimson war banners with a white crest slam down in a circle on a taiko drum hit, and a silver duel line glows across the ring's floor.",
+        "counter": "Duel her straight up, or have an ally break a banner from outside (2 heavy hits) to open the ring."
+      },
+      {
+        "key": "F",
+        "name": "Thousand-Petal Whirlwind",
+        "input": "hold",
+        "kind": "aoe",
+        "effect": "Plant your feet (1.0 s windup) and become a naginata whirlwind for 4 s, moving at 70% speed, pulling enemies within 20 studs toward your edge and hitting each up to 8 times. Each enemy caught adds a Worth a Thousand stack, and the whirlwind ends with a 30-stud overhead cleave.",
+        "damage_tier": 4,
+        "cooldown_s": 70,
+        "range_studs": 30,
+        "cc": "pull toward her edge; final cleave knockdown 0.6 s",
+        "vfx": "A storm of crimson petals and silver arcs spins up into a 20-stud vortex over a rising taiko roll; the final cleave splits the ground with a white-silver line.",
+        "counter": "Sprint out of the 20-stud pull during the windup. If caught, block the spin hits and sidestep the cleave line, which glows for 0.4 s first."
+      }
+    ],
+    "awakening": "Petal Sweep can be cast twice in a row. Horse Archery keeps you mounted for 6 s and turns your M1 into mounted naginata slashes. Thousand-Petal Whirlwind lasts 5 s, and each stack adds 2 studs to its radius.",
+    "combo": "Z petal sweep (knockdown) > M1 x3 (rising arc) > X gallop after their roll > C to catch the wake-up attack > M1 x4",
+    "missions": [
+      {
+        "variant": 1,
+        "template": "T2_GAUNTLET",
+        "title": "Worth a Thousand",
+        "region": "The Rootwild",
+        "landmark": "The World Tree's great roots",
+        "min_level": 50,
+        "time_condition": "any",
+        "rumor": "Under the great roots of the Rootwild's World Tree, a broken naginata rests at a shrine nobody remembers building. It wants to see a thousand enemies fall before it. Ten will do for a start.",
+        "clues": [
+          "She was strongest when she was surrounded.",
+          "Between the World Tree's great roots, a small shrine holds a broken naginata, and monsters avoid the clearing around it.",
+          "Pull at least 10 monsters into the shrine's clearing and defeat them all within 60 seconds."
+        ],
+        "trigger": "Lure at least 10 monsters into the root clearing around the broken naginata's shrine and defeat them all within 60 s.",
+        "steps": [
+          "The roots become an old battlefield. Ride a warhorse through three waves of Forgotten riders.",
+          "Hold the clearing on foot as the waves grow; for this mission you borrow her passive, so the crowd makes you stronger.",
+          "Duel a Forgotten champion twice your size inside a ring of crimson banners."
+        ],
+        "final": "A Forgotten demon general wades in behind a hundred soldiers. Cut through the crowd to keep your stacks at max and defeat the general before the soldiers thin out.",
+        "fail": "Dying ends the battle and the shrine sleeps until the next in-game day; the rumor stays active.",
+        "minutes": 22
+      },
+      {
+        "variant": 2,
+        "template": "T1_TRIAL",
+        "title": "The Empty Seat",
+        "region": "Kindle",
+        "landmark": "The Colosseum of Ash (the champion's box)",
+        "min_level": 40,
+        "time_condition": "dusk",
+        "rumor": "In Kindle's Colosseum of Ash, one seat in the champion's box is always left empty. It's kept for a warrior worth a thousand, and she's tired of watching.",
+        "clues": [
+          "Show her a fighter worth watching, then show her respect.",
+          "At dusk, a single crimson petal lies on the empty seat in the Colosseum's champion box.",
+          "Win three Colosseum duels in a row with a polearm equipped, then use the Bow emote toward the empty seat at dusk."
+        ],
+        "trigger": "After winning three Colosseum of Ash duels in a row with a polearm, use the Bow emote toward the empty seat in the champion's box at dusk.",
+        "steps": [
+          "The crowd falls silent and the arena floor peels away into a private battlefield ringed with crimson banners.",
+          "Her honor guard tests you with three first-touch duels: the first clean hit wins each one."
+        ],
+        "final": "Duel a Forgotten giant with a nodachi, twice your size. Use the banners to block his sweeping cuts, parry his heavies, and win within 3 minutes.",
+        "fail": "Losing or dying returns you to the stands; your win streak is kept, the petal returns the next dusk, and the rumor stays active.",
+        "minutes": 15
+      },
+      {
+        "variant": 3,
+        "template": "T5_ESCORT",
+        "title": "The Last Ride",
+        "region": "The Rootwild",
+        "landmark": "The covered bridge",
+        "min_level": 55,
+        "time_condition": "dusk, finished before midnight",
+        "rumor": "At dusk, a lord's ghost on a tired horse waits at the Rootwild's covered bridge, glancing over his shoulder. He has to be across before midnight, and he can't do it alone.",
+        "clues": [
+          "She rode at her lord's side to the very end, until he sent her away so she would live.",
+          "At dusk, fallen banners block the covered bridge's far end, and hoofprints circle its near end.",
+          "Offer the lord's ghost your arm at the covered bridge at dusk, then get him to the old churchyard's lych-gate before midnight."
+        ],
+        "trigger": "At dusk, interact with the lord's ghost at the near end of the covered bridge; he mounts and rides.",
+        "steps": [
+          "Escort the lord across the covered bridge while Forgotten riders charge out of the trees.",
+          "At the far end, hold the bridge alone for 3 minutes so he can get ahead.",
+          "Catch up and ride beside him to the old churchyard's lych-gate before midnight."
+        ],
+        "final": "A Forgotten rival general blocks the lych-gate with his guard. Defeat him, and the lord thanks you and sends you away, as he once did.",
+        "fail": "If the lord falls, midnight strikes or you die, he fades back to the bridge; the rumor stays active for the next dusk.",
+        "minutes": 20
+      },
+      {
+        "variant": 4,
+        "template": "T3_HUNT",
+        "title": "Any God or Demon",
+        "region": "Old Babel",
+        "landmark": "Drowned plaza ramparts and corner towers",
+        "min_level": 45,
+        "time_condition": "night",
+        "rumor": "A Forgotten demon in red lacquer armor stalks the rooftops of Old Babel at night, beating a war drum. A warrior worth a thousand once swore she'd face any demon. Her star wants you to prove it.",
+        "clues": [
+          "Follow the drum. It beats faster when you're getting close.",
+          "Its claw marks scar the rooftops in threes, and torn red banners hang wherever it has rested.",
+          "Its drum beats fastest near the drowned plaza ramparts: corner it there and break the drum with a charged heavy."
+        ],
+        "trigger": "At night, pull down a torn red banner on an Old Babel rooftop; the war drum starts.",
+        "steps": [
+          "Follow the drumbeat, the triple claw marks and the torn banners across the rooftops; the drum quickens as you close in.",
+          "Each time you catch it, it fights for 20 s and then leaps away, dropping a banner that points to its next roost.",
+          "Corner it on the drowned plaza ramparts."
+        ],
+        "final": "The Oni General fights with a giant iron club and calls in waves of Forgotten foot soldiers; for this fight, every soldier near you makes you stronger. Break its drum, then defeat it.",
+        "fail": "Losing the drumbeat for 60 s or dying ends the hunt until the next night; the rumor stays active.",
+        "minutes": 20
+      }
+    ]
+  }
+]

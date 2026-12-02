@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.win { left: 120px; top: 80px; width: 1680px; height: 920px; padding: 28px 32px; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.cats { margin-top: 22px; }
+.body { display: flex; gap: 28px; margin-top: 22px; height: 720px; }
+.left { width: 300px; display: flex; flex-direction: column; gap: 12px; }
+.eq { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.eqs { aspect-ratio: 1; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px dashed var(--stroke-strong); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--dim); font-weight: 700; text-align: center; }
+.eqs.f { border: 1px solid var(--stroke-strong); background: rgba(255,255,255,.08); color: var(--text); }
+.grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; align-content: start; overflow: hidden; }
+.it { position: relative; aspect-ratio: 1; border-radius: 22px; }
+.it img { width: 100%; height: 100%; display: block; }
+.it .q { position: absolute; right: 12px; bottom: 9px; font-weight: 900; font-size: 15px; text-shadow: 0 2px 4px #000; }
+.it.sel { outline: 3px solid var(--gold-soft); outline-offset: 3px; border-radius: 24px; box-shadow: 0 0 30px rgba(255,230,168,.4); }
+.empty { aspect-ratio: 1; border-radius: 22px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); }
+.detail { width: 420px; border-radius: 24px; background: rgba(0,0,0,.28); border: 1px solid var(--stroke); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.big { width: 230px; height: 230px; align-self: center; border-radius: 34px; box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 40px rgba(70,150,255,.35); }
+.stat { display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-bottom: 1px solid var(--stroke); color: var(--muted); }
+.stat b { color: var(--text); }
+.cap { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Regions/The_Drowned_Coast.png)"></div>
+<div class="panel win ornate">
+  <div class="top">
+    <div class="title" style="width:560px"><div class="h">Bag</div><div class="rule"></div></div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="pill"><span class="star"></span><b>128,450</b> Star Dust</span><span class="pill">Slots <b>38 / 60</b></span><span class="btn" style="height:44px">Sort</span><span class="key" style="height:40px;min-width:40px">B</span></div>
+  </div>
+  <div class="tabs cats" style="width:max-content"><span>All</span><span>Weapons</span><span>Armor</span><span>Jewelry</span><span class="on">Consumables</span><span>Materials</span><span>Stars</span></div>
+  <div class="body">
+    <div class="left">
+      <div class="small" style="font-weight:700;letter-spacing:.1em">EQUIPPED</div>
+      <div class="eq"><div class="eqs f">Hood</div><div class="eqs f">Coat</div><div class="eqs f">Cloak</div><div class="eqs f">Katana</div><div class="eqs">Off hand</div><div class="eqs f">Gloves</div><div class="eqs f">Boots</div><div class="eqs f">Ring</div><div class="eqs">Ring</div><div class="eqs f">Amulet</div><div class="eqs f">Relic</div><div class="eqs">Relic</div></div>
+      <div class="small" style="font-weight:700;letter-spacing:.1em;margin-top:10px">QUICK SLOTS</div>
+      <div style="display:flex;gap:10px"><div class="eqs f" style="width:88px;padding:0;overflow:hidden"><img src="../../Art/Icons/cards/Greater_Ember_Flask.png" style="width:100%"></div><div class="eqs f" style="width:88px;padding:0;overflow:hidden"><img src="../../Art/Icons/cards/Thunder_Jar.png" style="width:100%"></div></div>
+      <div class="small" style="margin-top:6px">Drag a consumable onto slot 3 or 4 of your hotbar to use it in combat.</div>
+    </div>
+    <div class="grid">
+      <div class="it"><img src="../../Art/Icons/cards/Ember_Flask_Refill.png"><span class="q">x6</span></div>
+      <div class="it sel"><img src="../../Art/Icons/cards/Greater_Ember_Flask.png"><span class="q">x3</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Starlit_Tonic.png"><span class="q">x2</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Fortune_Tea.png"><span class="q">x1</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Comet_Candy.png"><span class="q">x4</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Smelling_Salts.png"><span class="q">x2</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Antidote.png"><span class="q">x5</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Warmth_Draught.png"><span class="q">x3</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Ash_Bomb.png"><span class="q">x8</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Glass_Bomb.png"><span class="q">x4</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Thunder_Jar.png"><span class="q">x5</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Wayfire_Kit.png"><span class="q">x1</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Torches_x5.png"><span class="q">x5</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Matches_x10.png"><span class="q">x10</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Revival_Feather.png"><span class="q">x1</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Descent_Ward.png"><span class="q">x1</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Stat_Reset_Scroll.png"><span class="q">x1</span></div>
+      <div class="it"><img src="../../Art/Icons/cards/Skill_Reset_Scroll.png"><span class="q">x1</span></div>
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+    </div>
+    <div class="detail">
+      <img class="big" src="../../Art/Icons/cards/Greater_Ember_Flask.png">
+      <div><div class="h" style="font-size:22px">Greater Ember Flask</div><div style="color:var(--rare);font-weight:800;font-size:13px;letter-spacing:.1em;margin-top:4px">RARE · CONSUMABLE</div></div>
+      <div style="font-size:15px;line-height:1.5">Heals <b>70%</b> of your health over 3 s. Taking a hit doesn't cancel it.</div>
+      <div><div class="stat"><span>Cooldown</span><b>20 s (shared with flasks)</b></div><div class="stat"><span>Usable in PvP</span><b>Yes</b></div><div class="stat"><span>Sold by</span><b>The Collector · 1,500</b></div></div>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:10px"><span class="btn gold" style="flex:1">Use</span><span class="btn" style="flex:1">To quick slot</span><span class="btn" style="width:52px;padding:0">&#8942;</span></div>
+      <div class="cap"><span><span class="key">E</span> Use</span><span><span class="key">X</span> Drop</span><span><span class="key">F</span> Favorite</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

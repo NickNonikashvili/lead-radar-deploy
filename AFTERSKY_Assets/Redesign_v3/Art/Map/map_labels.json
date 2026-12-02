@@ -1,0 +1,87 @@
+{
+ "frame": {
+  "x0": -11000,
+  "x1": 9800,
+  "y0": -3900,
+  "y1": 9970,
+  "note": "map x = Roblox X, map y = -Roblox Z; u,v are 0..1 of the image"
+ },
+ "tiles": {
+  "cols": 3,
+  "rows": 2,
+  "size": 1024,
+  "files": "tiles/map_r{row}_c{col}.png"
+ },
+ "labels": [
+  {
+   "name": "The Frostbound Reach",
+   "u": 0.2885,
+   "v": 0.2213,
+   "levels": "LV 250-600",
+   "pvp": "On"
+  },
+  {
+   "name": "The Wound",
+   "u": 0.5288,
+   "v": 0.305,
+   "levels": "LV 500-1,200",
+   "pvp": "Deadzone"
+  },
+  {
+   "name": "The Skyfall Isles",
+   "u": 0.5288,
+   "v": 0.0316,
+   "levels": "LV 900-2,000",
+   "pvp": "Deadzone"
+  },
+  {
+   "name": "The Glasslands",
+   "u": 0.7596,
+   "v": 0.279,
+   "levels": "LV 150-400",
+   "pvp": "On"
+  },
+  {
+   "name": "Old Babel",
+   "u": 0.3606,
+   "v": 0.5066,
+   "levels": "LV 15-80",
+   "pvp": "On"
+  },
+  {
+   "name": "The Rootwild",
+   "u": 0.7212,
+   "v": 0.7764,
+   "levels": "LV 40-150",
+   "pvp": "On"
+  },
+  {
+   "name": "The Drowned Coast",
+   "u": 0.2163,
+   "v": 0.8862,
+   "levels": "LV 60-200",
+   "pvp": "On"
+  },
+  {
+   "name": "Kindle",
+   "u": 0.5907,
+   "v": 0.7091,
+   "levels": "HAVEN",
+   "pvp": "Haven"
+  },
+  {
+   "name": "The Graveyard of Trucks",
+   "u": 0.5288,
+   "v": 0.8896,
+   "levels": "LV 1-15",
+   "pvp": "Off"
+  },
+  {
+   "name": "The Ash Sea",
+   "u": 0.0721,
+   "v": 0.4665,
+   "levels": "",
+   "pvp": ""
+  }
+ ]
+}

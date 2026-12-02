@@ -1,0 +1,265 @@
+{
+ "regions": {
+  "The Graveyard of Trucks": {
+   "levels": "1-15",
+   "pvp": "Off",
+   "map_position": "Spawn valley south of Kindle, centre (0, -1800); Kindle's ridge (+120) closes the valley to the north",
+   "landmarks": [
+    "The waking truck: a long-nose semi with the driver door open and the faintest glow on the handle",
+    "The jammed highway: four lanes of frozen traffic leading up the ridge to Kindle",
+    "Domino rows of toppled trailers, boxcars and buses; container stacks with wrecks on top",
+    "The derailed freight line crossing the valley, its level-crossing pile-up",
+    "Crushed-car walls and tyre heaps between the stacks",
+    "Hollowed scavenger camps round burn barrels",
+    "The Tow-King's clearing (region boss, Lv 15)",
+    "Kindle's Lantern on the ridge: the only warm light on the horizon"
+   ]
+  },
+  "Kindle": {
+   "levels": "Haven",
+   "pvp": "Off (duels by mutual request)",
+   "map_position": "World origin (0, 0) on the ridge at +120, above the Graveyard of Trucks; Old Babel's towers on the WNW horizon",
+   "landmarks": [
+    "The Lantern: shows the Count (stars remembered across all servers) and holds the Star Dust bank",
+    "The Star Shop (the Collector), right next to the Lantern; the Fallen Shelf constellation",
+    "Two-Hands Ozzie's Forge: craft, fuse, temper",
+    "The Hall of Classes: choose a class at Lv 10; banners of the eight open classes, two bare hooks",
+    "The Lamplighters' hall: brick fire station, hose-tower lantern, the Ledger of every Stray's name",
+    "The Colosseum of Ash: ranked arenas inside a ring of crushed cars and Jersey barriers",
+    "Noodle stall, bounty and hunting-contract board, scavenger market street",
+    "Shanty quarters and the scrap-fence perimeter with the south gate to the Graveyard road"
+   ]
+  },
+  "Old Babel": {
+   "levels": "15-80",
+   "pvp": "On (Wilds rules: level-gap protection)",
+   "map_position": "Drowned bay west of Kindle, centre (-3500, 1200); the Ash Sea beyond to the west",
+   "landmarks": [
+    "The flooded cathedral: west front, collapsed nave vault, and the bell tower whose bell lies in the water (The Siege Bell)",
+    "Drowned plaza ramparts and corner towers of the old fortified town",
+    "Tilted skyscrapers and the Tired Giants leaning crown to crown",
+    "Fallen crane jibs and cable lines bridging the rooftops",
+    "The elevated highway that snaps off in mid-air",
+    "The rooftop fox shrine (The Kitsune), sunken museum (Medusa), drowned stadium (Spartacus)",
+    "The twisted Spire with its still-burning red aviation lamp",
+    "Kindle's Lantern: a tiny amber point on the ESE horizon under the broken moon"
+   ]
+  },
+  "The Underway": {
+   "levels": "100-300",
+   "pvp": "On (Wilds rules)",
+   "map_position": "Under the whole map: stations under Kindle, Old Babel, the Coast, the Rootwild, the Glasslands, the Frostbound pass and the Wound's rim",
+   "landmarks": [
+    "Dead stations: tiled walls, island pillars, stairs to the surface, turnstiles, line maps",
+    "Stopped metro trains with their doors jammed open",
+    "Bored tunnels and cut-and-cover junctions with one emergency lamp still burning",
+    "The Last Train: a silver-blue ghost locomotive and carriage (region boss)",
+    "The flooded Victorian theater: torn curtains, drowned stalls, one working spotlight on a pair of handcuffs (Locked In)",
+    "The old computing hall with the brass engine (Note G)",
+    "The dead station at the deepest point of the network (The Thirteen Chambers)"
+   ]
+  },
+  "The Rootwild": {
+   "levels": "40-150",
+   "pvp": "On",
+   "map_position": "EAST OF KINDLE \u00b7 MAP (3800, 800) \u00b7 WORLD TREE AT (4200, 1200)",
+   "landmarks": [
+    "The World Tree: the region's heart, ~850 studs, great roots and the Nine Nights well",
+    "The Canopy Highway, 200 studs up, with its snapped gap and fallen deck",
+    "Overgrown skyline towers gripped by roots, crowned with trees",
+    "The old main road and the Ruined City Gate at the bottom (The Chariot Wheel)",
+    "The covered bridge where the headless rider crosses at midnight",
+    "The old churchyard: chapel, lych-gate and nine graves",
+    "Grandmother's cottage at the end of the overgrown path (Through the Woods)",
+    "The flooded clearing with the beached rowboat (The Late Duel)"
+   ]
+  },
+  "The Drowned Coast": {
+   "levels": "60-200",
+   "pvp": "On",
+   "map_position": "FAR WEST \u00b7 MAP (-6500, -500) \u00b7 ASH SEA TO THE WEST, OLD BABEL NE",
+   "landmarks": [
+    "The lighthouse on the headland: turns, casts no light (Wardenclyffe: lamp room in a thunderstorm)",
+    "The broadcast tower on the hills with its emergency siren (sound it three times)",
+    "The flooded suburb: drowned street grid of half-sunk houses",
+    "The pier below the lighthouse",
+    "The drowned palace in the shallows (The Carpet: throne-room steps)",
+    "The flooded power station on the shore (end of Wardenclyffe)",
+    "Ogre Island fortress, far out in the Ash Sea",
+    "Old Babel's tilted towers on the NE horizon"
+   ]
+  },
+  "The Glasslands": {
+   "levels": "150-400",
+   "pvp": "On",
+   "map_position": "NORTH-EAST \u00b7 MAP (4500, 6000) \u00b7 THE WOUND CLOSE TO THE WNW",
+   "landmarks": [
+    "The half-buried palace: blue onion dome, iwan portal, throne room under the dune",
+    "The fused tower: a skyscraper drowned in a slumped flow of glass",
+    "The mirage of the golden city (it becomes real at the end of the caravan route)",
+    "The caravan route of sun-bleached posts (Mansa Musa)",
+    "The buried highway with the faded starting line and the Forgotten hare (The Tortoise)",
+    "The buried stepped pyramid and the black-glass temple pylon",
+    "Star impact sites: fulgurites still flecked with starlight",
+    "Mirror flats and spire forests"
+   ]
+  },
+  "The Frostbound Reach": {
+   "levels": "250-600",
+   "pvp": "On",
+   "map_position": "NORTH-WEST \u00b7 MAP (-4500, 6500) \u00b7 THE WOUND TO THE ENE",
+   "landmarks": [
+    "The abandoned observatory on the highest peak (the Night-Shift Thermos)",
+    "The crashed sky-ship on the glacier shelf, Captain Hoarfrost at the wheel",
+    "The narrow pass of frozen helmets (Leonidas: stand still through an ash storm)",
+    "The frozen elephant skeleton at the base of the Reach (Hannibal)",
+    "The snowbound palace ruin and its cellar (The Cellar)",
+    "The old mill by the frozen stream (Guess My Name)",
+    "The frozen skyline tower in the valley",
+    "The great lake and the glen where thunder sounds like bowling (off-shot)"
+   ]
+  },
+  "The Wound": {
+   "levels": "500\u20131,200",
+   "pvp": "Deadzone",
+   "map_position": "Far north, map (0, 7500) \u00b7 Skyfall Isles above, Endless Descent below",
+   "landmarks": [
+    "The Crater Heart: region boss arena at the centre, ringed by star-fused rubble",
+    "The glowing rim: glassy ridges veined with white-gold fissures, seen from every region's north horizon",
+    "Radial fissures running down the walls to the heart (natural paths and danger lines)",
+    "The snapped highway at the south rim, the classic way in",
+    "Updraft columns on the floor lifting players to the Skyfall Isles",
+    "The reflecting pool (secret: Turn Your Face Back, 3:12 AM)",
+    "The smooth stone egg on a rim boulder (secret: Havoc)",
+    "Underway station at the Wound's rim; the Endless Descent's mouth below"
+   ]
+  },
+  "The Skyfall Isles": {
+   "levels": "900\u20132,000",
+   "pvp": "Deadzone",
+   "map_position": "Far north, 300\u20131,500 studs above the Wound (0, 7500)",
+   "landmarks": [
+    "The highest isle, crowned by the Throne Room of the Twelve (God Tier secret)",
+    "The floating Jade Palace (Havoc, The Monkey King)",
+    "The Cloud Castle gate (Jack and the Beanstalk)",
+    "Updraft columns: stardust vents rising from the rim and between tiers",
+    "Grapple anchor points: iron eye-bolts ringed in silver-blue",
+    "Giant rusted mooring chains spanning the gaps",
+    "Snapped highway spans with guardrails, lamps that still stand",
+    "The Wound's light column, always below"
+   ]
+  },
+  "The Endless Descent": {
+   "levels": "1,500+ (infinite)",
+   "pvp": "Deadzone",
+   "map_position": "Beneath the Wound (0, 7500) \u00b7 reserved place, opens at Lv 1,500",
+   "landmarks": [
+    "The Shaft: an open well ringed by ledges, burning sconces receding into the dark",
+    "Spiral stairwells, one per floor, changing corner each floor",
+    "Warden Gate (every 10 floors): braziers, iron doors sealed by a white-gold sigil",
+    "The Descent Warden: cage helm with the sigil inside, lantern staff",
+    "Depth Lord arena (every 100 floors): tiered dais, broken obelisks, five-faced spire over a void pool",
+    "Bronze pedestal for the Depth Lord Crown",
+    "Depth Lords rotate: Hollow Choir, Ink Leviathan, Clockless, Mirror Legion, Nameless",
+    "Floor 50 ferry and the Underworld palace (secret: Eat Nothing Below)"
+   ]
+  },
+  "Starfall Rifts": {
+   "levels": "Any (scales)",
+   "pvp": "On",
+   "map_position": "Anywhere \u00b7 shown over Old Babel (-3500, 1200), facing NNE toward the Wound",
+   "landmarks": [
+    "The Tear: void core (entry trigger), white edge, silver-blue cracks; big rifts scale up",
+    "Small / closing tears nearby, and cracks that spread across the air",
+    "Debris ring: torn rock and black-glass shards with void hearts, slowly orbiting",
+    "Forgotten walking out onto the host region's streets",
+    "Inside: torn-off fragments of the host region drifting in black",
+    "Inside: the exit tear, the only bright thing in the dark",
+    "Host shown: Old Babel's flooded avenue, elevated highway, leaning towers"
+   ]
+  }
+ },
+ "world_landmarks": {
+  "lantern": {
+   "pos": [
+    0,
+    0
+   ],
+   "z": 120,
+   "label": "The Lantern"
+  },
+  "colosseum": {
+   "pos": [
+    260,
+    120
+   ],
+   "z": null,
+   "label": "Colosseum of Ash"
+  },
+  "waking_cab": {
+   "pos": [
+    40,
+    -2350
+   ],
+   "z": null,
+   "label": "Waking cab (spawn)"
+  },
+  "world_tree": {
+   "pos": [
+    4200,
+    1200
+   ],
+   "z": null,
+   "label": "The World Tree",
+   "height": 900
+  },
+  "lighthouse": {
+   "pos": [
+    -7720,
+    -2420
+   ],
+   "z": null,
+   "label": "Dead lighthouse"
+  },
+  "broadcast": {
+   "pos": [
+    -5560,
+    -1520
+   ],
+   "z": null,
+   "label": "Broadcast tower"
+  },
+  "observatory": {
+   "pos": [
+    -4740,
+    8600
+   ],
+   "z": null,
+   "label": "Observatory (highest peak)"
+  },
+  "sky_ship": {
+   "pos": [
+    -3950,
+    7050
+   ],
+   "z": null,
+   "label": "Crashed sky-ship"
+  },
+  "pass": {
+   "pos": [
+    -3050,
+    5150
+   ],
+   "z": null,
+   "label": "The pass of helmets"
+  },
+  "descent": {
+   "pos": [
+    0,
+    7500
+   ],
+   "z": null,
+   "label": "Endless Descent (shaft)"
+  }
+ }
+}

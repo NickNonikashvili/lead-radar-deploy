@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.win { left: 80px; top: 70px; width: 1760px; height: 940px; padding: 28px 32px; }
+.pillars { display: flex; gap: 24px; margin-top: 26px; }
+.pc { flex: 1; height: 640px; border-radius: 28px; position: relative; overflow: hidden; border: 1px solid var(--stroke-strong); background: rgba(0,0,0,.3); }
+.pc .art { position: absolute; inset: 0; background-size: cover; background-position: center 15%; }
+.pc .fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(8,9,13,.95) 72%); }
+.pc .info { position: absolute; left: 24px; right: 24px; bottom: 22px; }
+.pc .kind { font-size: 12px; font-weight: 900; letter-spacing: .16em; }
+.pc ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); }
+.pc li b { color: var(--text); }
+.ev { display: flex; gap: 6px; margin-top: 12px; }
+.ev span { flex: 1; text-align: center; padding: 6px 0; border-radius: 10px; font-size: 12px; font-weight: 800; background: rgba(255,255,255,.07); color: var(--dim); }
+.ev span.on { background: linear-gradient(180deg,#d6f5c8,#7fcf6a); color: #12300a; }
+.stats { display: flex; gap: 14px; margin-top: 22px; }
+.sb { flex: 1; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); }
+.sb b { font-size: 22px; display: block; }
+.sb span { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+.plus { float: right; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg,#ffe7a6,#e0a548); color: #2a1c06; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Regions/The_Rootwild.png)"></div>
+<div class="panel win ornate">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="title" style="width:900px"><div class="h">Strayling</div><span class="pill">Level 247</span><div class="rule"></div></div>
+    <div class="tabs"><span class="on">Character</span><span>Stats</span><span>Journal</span><span>Settings</span></div>
+  </div>
+  <div class="pillars">
+    <div class="pc"><div class="art" style="background-image:url(../../Art/Races/Elf.png)"></div><div class="fade"></div>
+      <div class="info"><div class="kind" style="color:#bfe9b4">RACE · COMMON</div><div class="h" style="font-size:32px;margin-top:6px">Elf</div>
+        <ul><li><b>Moonstep:</b> double jump, and dashes go 20% farther</li><li><b>Keen eyes:</b> +10% damage at range, Starsight radius +25%</li><li><span class="key">T</span> <b>Silverleaf Veil:</b> 2 s of untargetable blur</li></ul>
+        <div class="ev"><span class="on">V1</span><span class="on">V2</span><span>V3 · Lv 800</span><span>V4 · Trial</span></div>
+        <div style="margin-top:14px;display:flex;gap:10px"><span class="btn" style="height:42px">Reroll race</span><span class="small" style="align-self:center">uses a Rebirth Ember · odds shown</span></div></div></div>
+    <div class="pc"><div class="art" style="background-image:url(../../../Location_Designs/02_Kindle/02_Kindle_A.png)"></div><div class="fade"></div>
+      <div class="info"><div class="kind" style="color:#ffd9a0">CLASS</div><div class="h" style="font-size:32px;margin-top:6px">Swordmaster</div>
+        <ul><li><b>Weapons:</b> katana, longsword, sword</li><li><b>Passive:</b> a perfect parry refunds 1 dash charge</li><li>Hold your weapon (slot <span class="key">1</span>) and use <span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span> for class arts</li></ul>
+        <div class="ev"><span class="on">Arts 4/4</span><span>Evolve · Lv 250</span><span>Starborn Art · Lv 2,500</span></div>
+        <div style="margin-top:14px"><span class="btn" style="height:42px">Change class in Kindle</span></div></div></div>
+    <div class="pc glow-hist"><div class="art" style="background-image:url(../../Art/Regions/The_Glasslands.png)"></div><div class="fade"></div>
+      <div class="info"><div class="kind" style="color:var(--hist)">CONSTELLATION · HISTORICAL · VALOR</div><div class="h" style="font-size:32px;margin-top:6px">Joan of Arc</div>
+        <ul><li><b>Physical star</b> (lost if you bond another)</li><li><b>Passive:</b> allies near your banner resist control</li><li>Hold it (slot <span class="key">2</span>) and use <span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">F</span></li></ul>
+        <div style="margin-top:12px" class="small">Mastery 212 / 600</div><div class="bar" style="margin-top:6px;height:10px"><i style="width:35%;background:linear-gradient(90deg,#ffb347,#ffe1a6)"></i></div>
+        <div style="margin-top:14px"><span class="btn gold" style="height:42px">Open constellations</span></div></div></div>
+  </div>
+  <div class="stats">
+    <div class="sb"><span class="plus">+</span><span>STRENGTH</span><b>184</b></div>
+    <div class="sb"><span class="plus">+</span><span>VITALITY</span><b>226</b></div>
+    <div class="sb"><span class="plus">+</span><span>STELLAR</span><b>201</b></div>
+    <div class="sb"><span class="plus">+</span><span>AGILITY</span><b>92</b></div>
+    <div class="sb"><span class="plus">+</span><span>WILL</span><b>38</b></div>
+    <div class="sb" style="background:rgba(243,196,110,.12);border-color:rgba(243,196,110,.5)"><span>UNSPENT POINTS</span><b style="color:var(--gold-soft)">12</b></div>
+  </div>
+</div>
+</body></html>

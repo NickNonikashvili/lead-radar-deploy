@@ -1,0 +1,20 @@
+{
+ "Antidote": "Common",
+ "Matches_x10": "Common",
+ "Torches_x5": "Common",
+ "Ember_Flask_Refill": "Common",
+ "Smelling_Salts": "Uncommon",
+ "Warmth_Draught": "Uncommon",
+ "Ash_Bomb": "Uncommon",
+ "Comet_Candy": "Uncommon",
+ "Glass_Bomb": "Rare",
+ "Thunder_Jar": "Rare",
+ "Wayfire_Kit": "Rare",
+ "Greater_Ember_Flask": "Rare",
+ "Starlit_Tonic": "Epic",
+ "Fortune_Tea": "Epic",
+ "Stat_Reset_Scroll": "Epic",
+ "Skill_Reset_Scroll": "Epic",
+ "Revival_Feather": "Legendary",
+ "Descent_Ward": "Legendary"
+}
