@@ -7,6 +7,13 @@
 -- the truck horn, while its curtain is still black. When it returns, the loading screen fades the world in on the
 -- waking cab, and the GDD tutorial lines take over ("I know. The last thing you remember is the light...").
 --
+-- Two speakers: an old wizard NARRATOR tells the world; the VOICE (Wren) has the first and last three lines.
+-- Audio, in order of preference:
+--   1. Config.Tracks[cut]: the whole scene as one sound (Narration_Full.ogg / Narration_Short.ogg). Subtitles,
+--      plates and cards follow the cue times in EntranceScript. Only two uploads.
+--   2. Per-line sounds: Config.VO (Wren's lines) and Config.NarratorVO (every line).
+--   3. Nothing uploaded: subtitles on estimated timings.
+--
 -- API
 --   EntranceScene.Play({ Cut = "Full" | "Short" })   yields until finished or skipped; returns true if skipped
 --   EntranceScene.IsPlaying()
@@ -266,9 +273,35 @@ function M.Play(opts)
 		wind:Play()
 		tween(wind, 3, { Volume = Set.WindVolume })
 	end
+	local skipped = false
+	-- single narration track (Split mode only: the track has Wren's lines in Wren's voice)
+	local track = nil
+	local trackId = Config.Tracks and Config.Tracks[cut]
+	if Set.Narration ~= "NarratorOnly" and has(trackId) then
+		track = new("Sound", { SoundId = trackId, Volume = Set.VoiceVolume }, SoundService)
+		local t0 = os.clock()
+		while not track.IsLoaded and os.clock() - t0 < 4 do
+			task.wait(0.05)
+		end
+		if not track.IsLoaded then
+			track:Destroy()
+			track = nil
+		end
+	end
+	local sceneT0 = os.clock()
+	local function sceneTime()
+		if track and track.IsPlaying and track.TimePosition > 0 then
+			return track.TimePosition
+		end
+		return os.clock() - sceneT0
+	end
+	local function waitUntil(t)
+		while not skipped and sceneTime() < t do
+			task.wait(0.02)
+		end
+	end
 
 	------------------------------------------------------------------------------------------------ skipping
-	local skipped = false
 	local holding = false
 	local holdT = 0
 	local function skipText()
@@ -355,7 +388,26 @@ function M.Play(opts)
 	local function sayLine(line)
 		local est = line.est
 		local voice, tts = nil, nil
-		local id = Config.VO[line.id]
+		if track and line.cue and line.cue[cut] then
+			-- single-track mode: the audio is already playing; just follow the cues
+			local c = line.cue[cut]
+			waitUntil(c[1])
+			if skipped then
+				return
+			end
+			sub.Text = line.text
+			tween(sub, 0.45, { TextTransparency = 0, TextStrokeTransparency = 0.65 })
+			if line.grade then
+				lightGrade(line.grade)
+			end
+			waitUntil(c[2])
+			tween(sub, 0.35, { TextTransparency = 1, TextStrokeTransparency = 1 })
+			return
+		end
+		local id = Config.NarratorVO[line.id]
+		if Set.Narration ~= "NarratorOnly" and line.speaker == "voice" and has(Config.VO[line.id]) then
+			id = Config.VO[line.id]
+		end
 		if has(id) then
 			voice = new("Sound", { SoundId = id, Volume = Set.VoiceVolume }, SoundService)
 			local t0 = os.clock()
@@ -442,6 +494,10 @@ function M.Play(opts)
 	end
 
 	tween(fader, 1.2, { BackgroundTransparency = 1 })
+	sceneT0 = os.clock()
+	if track then
+		track:Play()
+	end
 	for _, s in ipairs(seq) do
 		if skipped then
 			break
@@ -450,6 +506,12 @@ function M.Play(opts)
 		local dur = Set.LeadIn
 		for _, l in ipairs(s.lines) do
 			dur = dur + l.est + 0.7 + Set.GapBetweenLines + (l.after or 0)
+		end
+		if track and beat.cue and beat.cue[cut] then
+			waitUntil(beat.cue[cut])
+			if skipped then
+				break
+			end
 		end
 		showPlate(beat, dur)
 		gradeCard.Visible = beat.special == "grades"
@@ -466,7 +528,9 @@ function M.Play(opts)
 				end
 			end)
 		end
-		waitOrSkip(Set.LeadIn)
+		if not track then
+			waitOrSkip(Set.LeadIn)
+		end
 		for _, l in ipairs(s.lines) do
 			if skipped then
 				break
@@ -495,9 +559,9 @@ function M.Play(opts)
 
 	-- out: hard to black (the GDD's cut), then hand back to the loading screen
 	tween(fader, skipped and 0.6 or 0.25, { BackgroundTransparency = 0 }).Completed:Wait()
-	for _, snd in ipairs({ bed, wind }) do
+	for _, snd in ipairs({ bed, wind, track }) do
 		if snd then
-			tween(snd, 1.2, { Volume = 0 })
+			tween(snd, skipped and 0.5 or 1.2, { Volume = 0 })
 		end
 	end
 	for _, c in ipairs(conns) do
@@ -507,7 +571,7 @@ function M.Play(opts)
 		vpConn:Disconnect()
 	end
 	task.wait(skipped and 0.4 or 1.0)
-	for _, snd in ipairs({ bed, wind }) do
+	for _, snd in ipairs({ bed, wind, track }) do
 		if snd then
 			snd:Destroy()
 		end

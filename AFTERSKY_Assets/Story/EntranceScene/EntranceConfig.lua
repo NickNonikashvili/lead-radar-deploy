@@ -28,8 +28,15 @@ C.Images = {
 	Star = "rbxassetid://0", -- UI/LoadingScreen/Loading_Star.png (same id as LoadingConfig.Images.Star)
 }
 
--- Recorded voice lines, one Sound per line id (see VO_Recording_Sheet.csv). 0 = subtitles only.
-C.VO = {
+-- EASIEST: the whole narration as one sound per cut (Story/EntranceScene/VO/Narration_Full.ogg and
+-- Narration_Short.ogg). Two uploads; subtitles follow the cue times. Used when Settings.Narration = "Split".
+C.Tracks = {
+	Full = "rbxassetid://0",  -- VO/Narration_Full.ogg
+	Short = "rbxassetid://0", -- VO/Narration_Short.ogg
+}
+
+-- OR one sound per line. The old wizard narrator reads every line (VO/Narrator/VO_ENTxx.ogg) ...
+C.NarratorVO = {
 	ENT01 = "rbxassetid://0", -- Hey. ...Hey.
 	ENT02 = "rbxassetid://0", -- You're okay. You're not there anymore.
 	ENT03 = "rbxassetid://0", -- Don't open your eyes yet. Let me show you where you are.
@@ -83,6 +90,15 @@ C.VO = {
 	ENT51 = "rbxassetid://0", -- ...Okay.
 	ENT52 = "rbxassetid://0", -- Open your eyes.
 }
+-- ... and Wren (the Voice) has the first and last three lines (VO/Voice/VO_ENTxx.ogg).
+C.VO = {
+	ENT01 = "rbxassetid://0", -- Hey. ...Hey.
+	ENT02 = "rbxassetid://0", -- You're okay. You're not there anymore.
+	ENT03 = "rbxassetid://0", -- Don't open your eyes yet. Let me show you where you are.
+	ENT50 = "rbxassetid://0", -- That one's yours. Out of all of them.
+	ENT51 = "rbxassetid://0", -- ...Okay.
+	ENT52 = "rbxassetid://0", -- Open your eyes.
+}
 
 C.Sounds = {
 	MusicBed = "rbxassetid://0", -- very quiet, slow piano or strings bed under the whole speech (loops)
@@ -91,6 +107,9 @@ C.Sounds = {
 
 C.Settings = {
 	Cut = "Full",                 -- "Full" (every line) or "Short" (the lines marked short)
+	-- "Split": Wren's six lines in Wren's voice, the rest the narrator (keeps the GDD's reveal that the
+	-- tutorial voice was W.). "NarratorOnly": the old wizard reads everything (per-line sounds only).
+	Narration = "Split",
 	Skippable = true,
 	HoldToSkip = 1.2,               -- seconds to hold Space / B / the screen
 	ShowSkipHintAfter = 3,

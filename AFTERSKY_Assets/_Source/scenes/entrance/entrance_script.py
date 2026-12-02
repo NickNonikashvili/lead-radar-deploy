@@ -12,6 +12,12 @@ never mentions level gates, and never shows the hidden observatory (Location 13)
 It also doesn't steal the tutorial's lines (Look up / You'd have loved it / Follow the only light /
 I can't tell you where they fell / Please don't forget me).
 
+Two speakers:
+  NARRATOR  an old wizard: deep, slow, warm, a little gravel; a storyteller. Narrates the world, the rules and the regions.
+  VOICE     Wren (beats with speaker="voice": the first three lines and the last three). Soft, tired, kind. The GDD's
+            reveal ("the tutorial voice was W.") needs these lines to be the same voice as the cab tutorial.
+  EntranceConfig.Settings.Narration = "NarratorOnly" gives every line to the narrator instead.
+
 Line fields: id, text, short (in the short cut too), dir (direction for the voice actor), after (extra silence, s),
 grade (lights a star on the grade card).
 Beat fields: key, image (plate file or None), pan ((scale, x, y) start -> end; x/y shift the image centre as a
@@ -22,7 +28,7 @@ SRC = "/workspace/lead-radar-deploy/AFTERSKY_Assets/"
 LOC = SRC + "Location_Designs/"
 
 BEATS = [
-    dict(key="dark", title="In the dark", image=None, lines=[
+    dict(key="dark", title="In the dark", image=None, speaker="voice", lines=[
         dict(id="ENT01", text="Hey. ...Hey.", short=True, dir="Barely above a whisper. Close to the mic. Like waking someone you love.", after=0.8),
         dict(id="ENT02", text="You're okay. You're not there anymore.", short=True, dir="Gentle. Certain."),
         dict(id="ENT03", text="Don't open your eyes yet. Let me show you where you are.", short=True, dir="A small breath first."),
@@ -145,7 +151,7 @@ BEATS = [
         dict(id="ENT48", text="If you find something, it'll be because you looked. So look at everything.", short=True),
         dict(id="ENT49", text="Especially the things that look like nothing.", short=True, dir="Quieter. This one matters most.", after=1.2),
     ]),
-    dict(key="cab", title="Your truck", image=SRC + "Story/EntranceScene/Frames/Entrance_Cab.png",
+    dict(key="cab", title="Your truck", speaker="voice", image=SRC + "Story/EntranceScene/Frames/Entrance_Cab.png",
          pan=((1.04, 0.04, 0.0), (1.22, 0.10, 0.03)), lines=[
         dict(id="ENT50", text="That one's yours. Out of all of them.", short=True, dir="Tender. As if you'd been waiting a long time to say it."),
         dict(id="ENT51", text="...Okay.", short=True, after=0.6),

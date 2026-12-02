@@ -5,7 +5,9 @@ Writes Story/EntranceScene/AFTERSKY_Entrance_Preview.mp4 (or _Short.mp4)."""
 import os, sys, math, wave, subprocess
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from entrance_script import BEATS, GRADES, PVP_COLORS, line_seconds
+from entrance_script import BEATS, GRADES, PVP_COLORS
+import entrance_timeline as ET
+import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 CUT = "Short" if "short" in sys.argv else "Full"
@@ -21,38 +23,16 @@ OUT = D + ("AFTERSKY_Entrance_Preview.mp4" if CUT == "Full" else "AFTERSKY_Entra
 TMP = "/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/preview_audio.wav"
 BONE, DIM, WG = (232, 226, 212), (170, 164, 152), (255, 241, 193)
 
-# same timing model as EntranceScene.lua / make_entrance.py
-FADE_IN, LEAD_IN, GAP, SUB_OUT, CROSS = 1.2, 0.6, 0.2, 0.35, 1.4
+# same timing model as EntranceScene.lua / make_entrance.py (real voice-line lengths)
+FADE_IN, LEAD_IN, GAP, SUB_OUT, CROSS = ET.FADE_IN, ET.LEAD_IN, ET.GAP, ET.SUB_OUT, 1.4
+VOICED = ET.apply_durations()
 SUB_FADE_IN = 0.45
 TITLE_END = 3.0           # preview title card
 HEARTS = (3.6, 4.5)       # the loading screen's two heartbeats
 HORN = 5.4
 S0 = 7.4                  # scene starts (horn still dying away)
 
-for b in BEATS:
-    for l in b["lines"]:
-        l["est"] = line_seconds(l)
-
-
-def timeline(cut):
-    t = FADE_IN
-    out = []
-    for b in BEATS:
-        lines = [l for l in b["lines"] if cut == "Full" or l.get("short")]
-        if not lines:
-            continue
-        bt = t
-        t += LEAD_IN
-        rows = []
-        for l in lines:
-            rows.append((t, t + l["est"], l))
-            t += l["est"] + SUB_OUT + GAP + l.get("after", 0)
-        pan_dur = LEAD_IN + sum(l["est"] + 0.7 + GAP + l.get("after", 0) for l in lines)
-        out.append(dict(b=b, t0=bt, t1=t, rows=rows, pan_dur=pan_dur))
-    return out, t
-
-
-TL, SCENE_END = timeline(CUT)
+TL, SCENE_END = ET.timeline(CUT)
 FADE_OUT_AT = SCENE_END          # Luau: tween fader to black 0.25 s, wait 1 s
 END_CARD = (S0 + SCENE_END + 1.4, S0 + SCENE_END + 6.4)
 TOTAL = END_CARD[1] + 0.6
@@ -230,7 +210,8 @@ lw = int(700 * k)
 logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
 TITLE = [to_layer(logo, (W - lw) / 2, H * 0.30),
          text_layer(["ENTRANCE SCENE  ·  PREVIEW"], f_ui(20 * k), BONE, cx=W / 2, y=H * 0.30 + logo.height + 30 * k, shadow=False),
-         text_layer(["Subtitles only: the voice isn't recorded yet. Placeholder wind, heartbeat, horn and chimes."],
+         text_layer(["Generated placeholder voices (an old wizard narrator, and Wren). Placeholder wind, heartbeat, horn and chimes." if VOICED
+                     else "Subtitles only: the voice isn't recorded yet. Placeholder wind, heartbeat, horn and chimes."],
                     f_ui(15 * k, False), DIM, cx=W / 2, y=H * 0.30 + logo.height + 72 * k, shadow=False)]
 ENDC = text_layer(["The world fades in. The Stray wakes in the cab, and the tutorial voice carries on:",
                    "“I know. The last thing you remember is the light. Everyone remembers the light.”"],
@@ -427,7 +408,26 @@ for seg in TL:
         if "A soft chime" in l["text"]:
             chime(S0 + a + (z - a) * 0.36, 1046.5, gain=0.07)
 peak = max(np.abs(mixL).max(), np.abs(mixR).max())
-st = np.stack([mixL, mixR], 1) / (peak + 1e-9) * 0.85
+amb = np.stack([mixL, mixR], 1) / (peak + 1e-9) * 0.55
+# the narration track, starting with the scene; the bed ducks under the voice (heartbeat/horn are before it)
+nar_path = ET.VO_DIR + "Narration_%s.ogg" % CUT
+if os.path.exists(nar_path):
+    from scipy.signal import lfilter
+    nar, nsr = sf.read(nar_path, dtype="float32")
+    if nar.ndim > 1:
+        nar = nar.mean(1)
+    if nsr != SR:
+        from scipy.signal import resample_poly
+        nar = resample_poly(nar, SR, nsr).astype(np.float32)
+    voice = np.zeros(N, np.float32)
+    i = int(S0 * SR)
+    voice[i:i + len(nar)] = nar[: N - i]
+    env = lfilter([0.0015], [1, -0.9985], np.abs(voice))
+    duck = 1 - 0.45 * np.clip(env / 0.03, 0, 1)
+    st = amb * duck[:, None] + voice[:, None] * 0.95
+else:
+    st = amb
+st = np.tanh(st * 1.1) / np.tanh(1.1)
 with wave.open(TMP, "wb") as wf:
     wf.setnchannels(2)
     wf.setsampwidth(2)

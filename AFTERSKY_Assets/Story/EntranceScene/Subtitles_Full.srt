@@ -1,249 +1,249 @@
 1
-00:00:01,800 --> 00:00:03,820
+00:00:01,800 --> 00:00:03,130
 Hey. ...Hey.
 
 2
-00:00:05,170 --> 00:00:08,240
+00:00:04,480 --> 00:00:06,730
 You're okay. You're not there anymore.
 
 3
-00:00:08,790 --> 00:00:14,260
+00:00:07,280 --> 00:00:10,900
 Don't open your eyes yet. Let me show you where
 you are.
 
 4
-00:00:15,410 --> 00:00:20,300
+00:00:12,050 --> 00:00:15,600
 This is the sky now. Black, all the way up.
 
 5
-00:00:20,850 --> 00:00:27,920
+00:00:16,150 --> 00:00:22,060
 It used to be full. Every light up there was a
 story someone refused to forget.
 
 6
-00:00:28,470 --> 00:00:30,960
+00:00:22,610 --> 00:00:25,870
 Legends. Bedtime stories. Gods.
 
 7
-00:00:31,510 --> 00:00:35,130
+00:00:26,420 --> 00:00:28,900
 And one by one... they fell.
 
 8
-00:00:37,680 --> 00:00:45,370
+00:00:31,450 --> 00:00:38,790
 A fallen star isn't gone. It's hiding somewhere
 in the ruins, waiting for someone to remember
 it.
 
 9
-00:00:45,920 --> 00:00:53,180
+00:00:39,340 --> 00:00:45,190
 Find one. Earn it. And it'll bond with you. Its
 legend becomes your power...
 
 10
-00:00:53,730 --> 00:00:59,750
+00:00:45,740 --> 00:00:50,020
 ...and its light goes back up into the sky,
 where it belongs.
 
 11
-00:01:00,900 --> 00:01:03,750
+00:00:51,170 --> 00:00:53,530
 You'll know them by their light.
 
 12
-00:01:04,300 --> 00:01:08,570
+00:00:54,080 --> 00:00:57,670
 Amber, for the people history couldn't let go
 of.
 
 13
-00:01:09,120 --> 00:01:12,590
+00:00:58,220 --> 00:01:01,710
 Silver-blue, for the stories told at bedtime.
 
 14
-00:01:13,140 --> 00:01:17,630
+00:01:02,260 --> 00:01:05,730
 White-gold, too bright to look at, for the gods.
 
 15
-00:01:18,180 --> 00:01:25,650
+00:01:06,280 --> 00:01:11,380
 And one with no light at all. Only one of you
 can carry it at a time.
 
 16
-00:01:26,200 --> 00:01:29,450
+00:01:11,930 --> 00:01:15,250
 Nobody knows whose story that one is.
 
 17
-00:01:31,600 --> 00:01:41,150
+00:01:17,400 --> 00:01:26,000
 When a star comes home, everyone nearby hears
 it. A soft chime. One new light overhead. No
 name. Just light.
 
 18
-00:01:41,700 --> 00:01:50,590
+00:01:26,550 --> 00:01:34,870
 In town, the Lantern counts every star anyone
 has ever remembered. It's the closest thing we
 have to good news.
 
 19
-00:01:51,740 --> 00:01:58,450
+00:01:36,020 --> 00:01:41,450
 The things out here are made of what the world
 forgot. Paper. Ink. Ash.
 
 20
-00:01:59,000 --> 00:02:03,890
+00:01:42,000 --> 00:01:46,130
 When they break, they leave star dust behind.
 Keep it.
 
 21
-00:02:04,440 --> 00:02:09,510
+00:01:46,680 --> 00:01:50,470
 Spend it in town. Take what they drop to the
 forge.
 
 22
-00:02:10,660 --> 00:02:19,370
+00:01:51,620 --> 00:01:58,250
 You'll get stronger here, and there's no top. No
 last level. Climb as long as you can stand it.
 
 23
-00:02:19,920 --> 00:02:29,030
+00:01:58,800 --> 00:02:05,170
 When you're ready, the Hall of Classes will ask
 who you want to be. You get to choose, this
 time.
 
 24
-00:02:30,980 --> 00:02:34,230
+00:02:07,120 --> 00:02:09,800
 This is what's left of the world.
 
 25
-00:02:36,180 --> 00:02:39,250
+00:02:11,750 --> 00:02:14,560
 You're here. The Graveyard of Trucks.
 
 26
-00:02:39,800 --> 00:02:42,840
+00:02:15,110 --> 00:02:17,270
 Yes. Trucks. ...I know.
 
 27
-00:02:43,890 --> 00:02:48,560
+00:02:18,320 --> 00:02:22,110
 Everyone wakes up here. No one can hurt you
 here.
 
 28
-00:02:49,710 --> 00:02:56,820
+00:02:23,260 --> 00:02:29,230
 Over the ridge, Kindle. The only town, built
 around a light that never went out.
 
 29
-00:02:57,370 --> 00:03:03,240
+00:02:29,780 --> 00:02:34,940
 The Lamplighters will write your name in their
 Ledger, so you're never forgotten.
 
 30
-00:03:03,790 --> 00:03:11,270
+00:02:35,490 --> 00:02:41,540
 There's a forge, a shop, an arena made of ash...
 and somehow, always noodles.
 
 31
-00:03:12,420 --> 00:03:20,730
+00:02:42,690 --> 00:02:50,280
 West, Old Babel. A city sunk into the bay, its
 towers leaning on each other like tired giants.
 
 32
-00:03:21,280 --> 00:03:27,770
+00:02:50,830 --> 00:02:55,750
 Past the ridge, other Strays can hurt you. Some
 will want what you want.
 
 33
-00:03:28,920 --> 00:03:36,430
+00:02:56,900 --> 00:03:03,260
 East, the Rootwild. A forest that swallowed a
 city, with a highway up in its branches.
 
 34
-00:03:37,580 --> 00:03:45,090
+00:03:04,410 --> 00:03:11,350
 Far west, the Drowned Coast. A lighthouse that
 still turns every night. It just doesn't shine.
 
 35
-00:03:46,240 --> 00:03:55,790
+00:03:12,500 --> 00:03:19,730
 Under all of it, the Underway. The old trains,
 in the dark. Learn the lines, and they'll take
 you anywhere.
 
 36
-00:03:56,940 --> 00:04:03,250
+00:03:20,880 --> 00:03:26,820
 North-east, the Glasslands. So many stars fell
 there, the desert turned to glass.
 
 37
-00:04:04,400 --> 00:04:12,710
+00:03:27,970 --> 00:03:36,280
 North-west, the Frostbound Reach. A broken sky-
 ship on the ice, and an old observatory on the
 highest peak.
 
 38
-00:04:13,260 --> 00:04:15,710
+00:03:36,830 --> 00:03:39,730
 Everyone climbs up there eventually.
 
 39
-00:04:16,860 --> 00:04:23,790
+00:03:40,880 --> 00:03:46,890
 And north. Always north. The Wound, where the
 first star fell. It's still glowing.
 
 40
-00:04:24,340 --> 00:04:30,830
+00:03:47,440 --> 00:03:53,010
 Things gather there thick as ash. The rewards
 are richer. There are no rules.
 
 41
-00:04:31,980 --> 00:04:38,470
+00:03:54,160 --> 00:03:59,580
 Above it, the Skyfall Isles. Ground held up by
 what's left of the stars.
 
 42
-00:04:39,620 --> 00:04:47,130
+00:04:00,730 --> 00:04:06,410
 Below it, the Endless Descent. I've never seen
 the bottom. I don't think there is one.
 
 43
-00:04:48,280 --> 00:04:55,750
+00:04:07,560 --> 00:04:14,860
 And sometimes the air itself tears open.
 Whatever's inside will be exactly as strong as
 you are.
 
 44
-00:04:57,700 --> 00:05:06,010
+00:04:16,810 --> 00:04:23,420
 You're not alone. Others woke up in cabs like
 yours. Some will help you. Some will hunt you.
 
 45
-00:05:06,560 --> 00:05:13,050
+00:04:23,970 --> 00:04:29,420
 Some forgot who they were, and kept fighting
 anyway. Don't let that be you.
 
 46
-00:05:13,600 --> 00:05:21,660
+00:04:29,970 --> 00:04:35,410
 At night, if you hear singing, and the stars
 start to dim... walk the other way.
 
 47
-00:05:23,610 --> 00:05:29,700
+00:04:37,360 --> 00:04:42,540
 Nobody here will hold your hand. No arrows. No X
 on the map.
 
 48
-00:05:30,250 --> 00:05:36,340
+00:04:43,090 --> 00:04:48,270
 If you find something, it'll be because you
 looked. So look at everything.
 
 49
-00:05:36,890 --> 00:05:40,140
+00:04:48,820 --> 00:04:52,150
 Especially the things that look like nothing.
 
 50
-00:05:42,490 --> 00:05:46,360
+00:04:54,500 --> 00:04:56,780
 That one's yours. Out of all of them.
 
 51
-00:05:46,910 --> 00:05:48,310
+00:04:57,330 --> 00:04:58,310
 ...Okay.
 
 52
-00:05:49,460 --> 00:05:51,110
+00:04:59,460 --> 00:05:00,810
 Open your eyes.
