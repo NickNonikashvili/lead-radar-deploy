@@ -6,6 +6,7 @@ import sys, math, random
 sys.path.insert(0, "/workspace/lead-radar-deploy/AFTERSKY_Assets/_Source")
 from scenes import scene_kit as S
 from mathutils import noise, Vector
+import bpy
 
 SHOT = "cab" if "cab" in sys.argv else "forgotten"
 PREVIEW = "preview" in sys.argv
@@ -80,5 +81,23 @@ else:
     S.sun(az=112.5, el=28, energy=0.45)
     tx, ty = cx - rx * 9, cy - ry * 9
     S.camera(cam, (tx, ty, S.ground_z(cx, cy) + 9), lens=35)
+ANIM_DIR = "/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/anim/"
+if "anim" in sys.argv:
+    camo = bpy.context.scene.camera
+    if SHOT == "forgotten":
+        # fast handheld push toward the Paper Shade, ending close and low
+        tgt = (sx, sy, S.ground_z(sx, sy) + 5.5)
+        S.cam_keys(camo, [(1, cam, (cam[0] + fx * 100, cam[1] + fy * 100, cam[2] + 100 * math.tan(math.radians(13)))),
+                          (72, (fx * 12, fy * 12, 4.4), tgt)], shake=0.06)
+        frames = 72
+    else:
+        # slow push in on the cab, drifting left to reveal the Lantern
+        S.cam_keys(camo, [(1, cam, (tx, ty, S.ground_z(cx, cy) + 9)),
+                          (96, (fx * 14 - rx * 3, fy * 14 - ry * 3, 4.8), (cx - rx * 4, cy - ry * 4, S.ground_z(cx, cy) + 8))])
+        frames = 96
+    if "test" in sys.argv:
+        frames = 2
+    S.render_anim(ANIM_DIR + SHOT, frames, exposure=0.95)
+    raise SystemExit
 S.render(OUT if not PREVIEW else OUT.replace(".png", "_preview.png"), res=(1280, 720) if PREVIEW else (1920, 1080),
          samples=16 if PREVIEW else 64, vol_tile='16' if PREVIEW else '8', vol_samples=16 if PREVIEW else 48, exposure=0.95)

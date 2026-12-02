@@ -6,12 +6,12 @@ from entrance_script import BEATS, line_seconds
 ROOT = "/workspace/lead-radar-deploy/AFTERSKY_Assets/"
 VO_DIR = ROOT + "Story/EntranceScene/VO/"
 MANIFEST = VO_DIR + "vo_manifest.json"
-FADE_IN, LEAD_IN, GAP, SUB_OUT = 1.2, 0.6, 0.2, 0.35
-NARRATION = "Split"          # "Split": Wren's six lines in Wren's voice, the rest narrator. "NarratorOnly": all narrator.
+FADE_IN, LEAD_IN, GAP, SUB_OUT = 1.2, 0.25, 0.12, 0.25   # v2: tight, trailer pacing
+NARRATION = "NarratorOnly"   # v2: one narrator (the old wizard) reads every line
 
 
 def speaker(beat, line):
-    return line.get("speaker") or beat.get("speaker") or "narrator"
+    return "narrator"
 
 
 def manifest():
@@ -28,7 +28,7 @@ def apply_durations(mode=NARRATION):
             l["speaker"] = speaker(b, l)
             d = durs.get(l["id"], {})
             use_voice = mode == "Split" and l["speaker"] == "voice" and d.get("voice")
-            real = d.get("voice") if use_voice else d.get("narrator")
+            real = d.get("voice") if use_voice else (d.get("speech") or d.get("narrator"))
             l["est"] = round(real, 2) if real else line_seconds(l)
     return m is not None
 

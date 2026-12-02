@@ -1,53 +1,32 @@
-line_id,speaker,beat,text,direction,seconds,in_short_cut,narrator_file,voice_file
-ENT01,VOICE (Wren),In the dark,Hey. ...Hey.,Barely above a whisper. Close to the mic. Like waking someone you love.,1.33,yes,VO/Narrator/VO_ENT01.ogg,VO/Voice/VO_ENT01.ogg
-ENT02,VOICE (Wren),In the dark,You're okay. You're not there anymore.,Gentle. Certain.,2.25,yes,VO/Narrator/VO_ENT02.ogg,VO/Voice/VO_ENT02.ogg
-ENT03,VOICE (Wren),In the dark,Don't open your eyes yet. Let me show you where you are.,A small breath first.,3.62,yes,VO/Narrator/VO_ENT03.ogg,VO/Voice/VO_ENT03.ogg
-ENT04,NARRATOR,The empty sky,"This is the sky now. Black, all the way up.",Quiet. Looking at it with them.,3.55,yes,VO/Narrator/VO_ENT04.ogg,
-ENT05,NARRATOR,The empty sky,It used to be full. Every light up there was a story someone refused to forget.,"Warm, a little wistful.",5.91,yes,VO/Narrator/VO_ENT05.ogg,
-ENT06,NARRATOR,The empty sky,Legends. Bedtime stories. Gods.,"Listing treasures. A tiny pause before 'Gods', almost amused.",3.26,,VO/Narrator/VO_ENT06.ogg,
-ENT07,NARRATOR,The empty sky,And one by one... they fell.,Let it land. Don't push.,2.48,yes,VO/Narrator/VO_ENT07.ogg,
-ENT08,NARRATOR,Where they went,"A fallen star isn't gone. It's hiding somewhere in the ruins, waiting for someone to remember it.","Hopeful, for the first time.",7.34,yes,VO/Narrator/VO_ENT08.ogg,
-ENT09,NARRATOR,Where they went,Find one. Earn it. And it'll bond with you. Its legend becomes your power...,,5.85,yes,VO/Narrator/VO_ENT09.ogg,
-ENT10,NARRATOR,Where they went,"...and its light goes back up into the sky, where it belongs.",This is the part you care about.,4.28,yes,VO/Narrator/VO_ENT10.ogg,
-ENT11,NARRATOR,Four kinds of light,You'll know them by their light.,,2.36,yes,VO/Narrator/VO_ENT11.ogg,
-ENT12,NARRATOR,Four kinds of light,"Amber, for the people history couldn't let go of.",,3.59,yes,VO/Narrator/VO_ENT12.ogg,
-ENT13,NARRATOR,Four kinds of light,"Silver-blue, for the stories told at bedtime.",,3.49,yes,VO/Narrator/VO_ENT13.ogg,
-ENT14,NARRATOR,Four kinds of light,"White-gold, too bright to look at, for the gods.",,3.47,yes,VO/Narrator/VO_ENT14.ogg,
-ENT15,NARRATOR,Four kinds of light,And one with no light at all. Only one of you can carry it at a time.,Slower.,5.1,yes,VO/Narrator/VO_ENT15.ogg,
-ENT16,NARRATOR,Four kinds of light,Nobody knows whose story that one is.,Something unsaid here. Don't play it. Just say it.,3.32,,VO/Narrator/VO_ENT16.ogg,
-ENT17,NARRATOR,The Lantern's Count,"When a star comes home, everyone nearby hears it. A soft chime. One new light overhead. No name. Just light.",,8.6,,VO/Narrator/VO_ENT17.ogg,
-ENT18,NARRATOR,The Lantern's Count,"In town, the Lantern counts every star anyone has ever remembered. It's the closest thing we have to good news.",Tired warmth. The faintest smile on the last part.,8.32,,VO/Narrator/VO_ENT18.ogg,
-ENT19,NARRATOR,The Forgotten,The things out here are made of what the world forgot. Paper. Ink. Ash.,Calm. Not scary. Sad.,5.43,yes,VO/Narrator/VO_ENT19.ogg,
-ENT20,NARRATOR,The Forgotten,"When they break, they leave star dust behind. Keep it.",,4.13,,VO/Narrator/VO_ENT20.ogg,
-ENT21,NARRATOR,The Forgotten,Spend it in town. Take what they drop to the forge.,,3.79,,VO/Narrator/VO_ENT21.ogg,
-ENT22,NARRATOR,Getting stronger,"You'll get stronger here, and there's no top. No last level. Climb as long as you can stand it.",Half a joke. Half a warning.,6.63,,VO/Narrator/VO_ENT22.ogg,
-ENT23,NARRATOR,Getting stronger,"When you're ready, the Hall of Classes will ask who you want to be. You get to choose, this time.",'This time' is heavier than it sounds.,6.37,,VO/Narrator/VO_ENT23.ogg,
-ENT24,NARRATOR,The world after,This is what's left of the world.,,2.68,yes,VO/Narrator/VO_ENT24.ogg,
-ENT25,NARRATOR,The Graveyard of Trucks,You're here. The Graveyard of Trucks.,,2.81,yes,VO/Narrator/VO_ENT25.ogg,
-ENT26,NARRATOR,The Graveyard of Trucks,Yes. Trucks. ...I know.,Dry. The faintest smile.,2.16,yes,VO/Narrator/VO_ENT26.ogg,
-ENT27,NARRATOR,The Graveyard of Trucks,Everyone wakes up here. No one can hurt you here.,,3.79,,VO/Narrator/VO_ENT27.ogg,
-ENT28,NARRATOR,Kindle,"Over the ridge, Kindle. The only town, built around a light that never went out.",,5.97,yes,VO/Narrator/VO_ENT28.ogg,
-ENT29,NARRATOR,Kindle,"The Lamplighters will write your name in their Ledger, so you're never forgotten.",,5.16,,VO/Narrator/VO_ENT29.ogg,
-ENT30,NARRATOR,Kindle,"There's a forge, a shop, an arena made of ash... and somehow, always noodles.",Genuinely fond.,6.05,,VO/Narrator/VO_ENT30.ogg,
-ENT31,NARRATOR,Old Babel,"West, Old Babel. A city sunk into the bay, its towers leaning on each other like tired giants.",,7.59,,VO/Narrator/VO_ENT31.ogg,
-ENT32,NARRATOR,Old Babel,"Past the ridge, other Strays can hurt you. Some will want what you want.",Not a threat. Advice from someone who's seen it.,4.92,yes,VO/Narrator/VO_ENT32.ogg,
-ENT33,NARRATOR,The Rootwild,"East, the Rootwild. A forest that swallowed a city, with a highway up in its branches.",,6.36,,VO/Narrator/VO_ENT33.ogg,
-ENT34,NARRATOR,The Drowned Coast,"Far west, the Drowned Coast. A lighthouse that still turns every night. It just doesn't shine.",,6.94,,VO/Narrator/VO_ENT34.ogg,
-ENT35,NARRATOR,The Underway,"Under all of it, the Underway. The old trains, in the dark. Learn the lines, and they'll take you anywhere.",,7.23,,VO/Narrator/VO_ENT35.ogg,
-ENT36,NARRATOR,The Glasslands,"North-east, the Glasslands. So many stars fell there, the desert turned to glass.",,5.94,,VO/Narrator/VO_ENT36.ogg,
-ENT37,NARRATOR,The Frostbound Reach,"North-west, the Frostbound Reach. A broken sky-ship on the ice, and an old observatory on the highest peak.",,8.31,,VO/Narrator/VO_ENT37.ogg,
-ENT38,NARRATOR,The Frostbound Reach,Everyone climbs up there eventually.,Private amusement. Don't explain it.,2.9,,VO/Narrator/VO_ENT38.ogg,
-ENT39,NARRATOR,The Wound,"And north. Always north. The Wound, where the first star fell. It's still glowing.","Lower. Respect, and a little fear.",6.01,yes,VO/Narrator/VO_ENT39.ogg,
-ENT40,NARRATOR,The Wound,Things gather there thick as ash. The rewards are richer. There are no rules.,,5.57,,VO/Narrator/VO_ENT40.ogg,
-ENT41,NARRATOR,The Skyfall Isles,"Above it, the Skyfall Isles. Ground held up by what's left of the stars.",,5.42,,VO/Narrator/VO_ENT41.ogg,
-ENT42,NARRATOR,The Endless Descent,"Below it, the Endless Descent. I've never seen the bottom. I don't think there is one.",,5.68,,VO/Narrator/VO_ENT42.ogg,
-ENT43,NARRATOR,Starfall Rifts,And sometimes the air itself tears open. Whatever's inside will be exactly as strong as you are.,,7.3,,VO/Narrator/VO_ENT43.ogg,
-ENT44,NARRATOR,"Strays, and the singing",You're not alone. Others woke up in cabs like yours. Some will help you. Some will hunt you.,,6.61,,VO/Narrator/VO_ENT44.ogg,
-ENT45,NARRATOR,"Strays, and the singing","Some forgot who they were, and kept fighting anyway. Don't let that be you.",Quiet. This one hurts.,5.45,,VO/Narrator/VO_ENT45.ogg,
-ENT46,NARRATOR,"Strays, and the singing","At night, if you hear singing, and the stars start to dim... walk the other way.",Almost a whisper on the last four words.,5.44,,VO/Narrator/VO_ENT46.ogg,
-ENT47,NARRATOR,No one will show you,Nobody here will hold your hand. No arrows. No X on the map.,,5.18,yes,VO/Narrator/VO_ENT47.ogg,
-ENT48,NARRATOR,No one will show you,"If you find something, it'll be because you looked. So look at everything.",,5.18,yes,VO/Narrator/VO_ENT48.ogg,
-ENT49,NARRATOR,No one will show you,Especially the things that look like nothing.,Quieter. This one matters most.,3.33,yes,VO/Narrator/VO_ENT49.ogg,
-ENT50,VOICE (Wren),Your truck,That one's yours. Out of all of them.,Tender. As if you'd been waiting a long time to say it.,2.28,yes,VO/Narrator/VO_ENT50.ogg,VO/Voice/VO_ENT50.ogg
-ENT51,VOICE (Wren),Your truck,...Okay.,,0.98,yes,VO/Narrator/VO_ENT51.ogg,VO/Voice/VO_ENT51.ogg
-ENT52,VOICE (Wren),Your truck,Open your eyes.,Barely there.,1.35,yes,VO/Narrator/VO_ENT52.ogg,VO/Voice/VO_ENT52.ogg
+line_id,speaker,beat,text,direction,seconds,in_short_cut,file
+ENT01,NARRATOR,"Once, the sky was full","Once, the sky was full.",Slow. Grave. Let it hang.,1.84,yes,VO/Narrator/VO_ENT01.ogg
+ENT02,NARRATOR,"Once, the sky was full",Every star was a story. Heroes. Fables. And gods.,Each word a treasure.,5.7,yes,VO/Narrator/VO_ENT02.ogg
+ENT03,NARRATOR,"Once, the sky was full",And then... the stars began to fall.,Darker. The music drops out under it.,3.47,yes,VO/Narrator/VO_ENT03.ogg
+ENT04,NARRATOR,You woke,"You died, Stray... and woke at the end of the world.",Direct. To the player.,4.42,yes,VO/Narrator/VO_ENT04.ogg
+ENT05,NARRATOR,You woke,"In a valley of rusted trucks. Yes. Trucks, indeed.","A dry, private smile on 'indeed'.",5.04,,VO/Narrator/VO_ENT05.ogg
+ENT06,NARRATOR,Where they went,"Every fallen star hides somewhere in these ruins, waiting to be remembered.",,4.94,yes,VO/Narrator/VO_ENT06.ogg
+ENT07,NARRATOR,Where they went,Find one. Earn it. And its legend becomes your power.,Rising. A promise.,5.0,yes,VO/Narrator/VO_ENT07.ogg
+ENT08,NARRATOR,Four kinds of light,"Amber, for the heroes of history.",,2.36,,VO/Narrator/VO_ENT08.ogg
+ENT09,NARRATOR,Four kinds of light,"Silver, for the fables.",,1.8,,VO/Narrator/VO_ENT09.ogg
+ENT10,NARRATOR,Four kinds of light,"White-gold, for the gods.",,1.99,,VO/Narrator/VO_ENT10.ogg
+ENT11,NARRATOR,Four kinds of light,And one star with no light at all... that only one soul may ever hold.,Quieter. A secret he won't tell.,5.77,,VO/Narrator/VO_ENT11.ogg
+ENT12,NARRATOR,Kindle,"In Kindle, the last town, an undying lantern counts every star remembered.",,5.38,,VO/Narrator/VO_ENT12.ogg
+ENT13,NARRATOR,The Forgotten,"Beyond it, the Forgotten hunt. Paper, ink and ash.",Low and dangerous.,4.23,yes,VO/Narrator/VO_ENT13.ogg
+ENT14,NARRATOR,The Forgotten,Break them. Take their star dust. Forge your weapons from their remains.,"Hard, rhythmic.",5.94,,VO/Narrator/VO_ENT14.ogg
+ENT15,NARRATOR,The Forgotten,And grow stronger... without end.,,3.25,yes,VO/Narrator/VO_ENT15.ogg
+ENT16,NARRATOR,Old Babel,Run the sunken towers of Old Babel.,The montage starts. Faster now.,2.9,yes,VO/Narrator/VO_ENT16.ogg
+ENT17,NARRATOR,The Rootwild,Climb the forest that swallowed a city.,,2.55,,VO/Narrator/VO_ENT17.ogg
+ENT18,NARRATOR,The Drowned Coast,Wade the Drowned Coast.,,1.93,,VO/Narrator/VO_ENT18.ogg
+ENT19,NARRATOR,The Underway,Ride the dark rails of the Underway.,,2.62,,VO/Narrator/VO_ENT19.ogg
+ENT20,NARRATOR,The Glasslands,"Cross the Glasslands, where the desert burned to mirror...",,3.34,,VO/Narrator/VO_ENT20.ogg
+ENT21,NARRATOR,The Frostbound Reach,...and the frozen peaks of the Frostbound Reach.,,3.12,,VO/Narrator/VO_ENT21.ogg
+ENT22,NARRATOR,The Wound,"And always, to the north... the Wound, where the first star fell.",Awe. Slower.,4.96,yes,VO/Narrator/VO_ENT22.ogg
+ENT23,NARRATOR,The Wound,There are no rules there.,Flat. A warning.,1.85,yes,VO/Narrator/VO_ENT23.ogg
+ENT24,NARRATOR,The Skyfall Isles,"Above it, islands float on broken starlight.",,3.16,,VO/Narrator/VO_ENT24.ogg
+ENT25,NARRATOR,The Endless Descent,"Below it, a tower that descends... forever.",,3.9,,VO/Narrator/VO_ENT25.ogg
+ENT26,NARRATOR,Starfall Rifts,And even the air itself can tear open.,,2.99,,VO/Narrator/VO_ENT26.ogg
+ENT27,NARRATOR,Others like you,Others woke as you did. Some will stand beside you. Some will hunt you.,,5.97,yes,VO/Narrator/VO_ENT27.ogg
+ENT28,NARRATOR,No one will show you,No one will show you the way. Only what you are wise enough to see.,Wise. Almost kind.,4.66,yes,VO/Narrator/VO_ENT28.ogg
+ENT29,NARRATOR,Remember them,The stars fell.,The music swells. Big.,1.37,yes,VO/Narrator/VO_ENT29.ogg
+ENT30,NARRATOR,Remember them,You woke up.,,1.1,yes,VO/Narrator/VO_ENT30.ogg
+ENT31,NARRATOR,Remember them,Remember them.,The last word lands on the title.,1.2,yes,VO/Narrator/VO_ENT31.ogg

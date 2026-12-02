@@ -513,3 +513,64 @@ def render(path, res=(1920, 1080), samples=48, bloom=0.08, exposure=1.2, gtao=4.
     s.render.filepath = path
     bpy.ops.render.render(write_still=True)
     print(f"[SCENE] rendered {path}")
+
+
+def cam_keys(cam, keys, shake=0.0, seed=3):
+    """Animate a camera: keys = [(frame, loc, look_at), ...]. Optional handheld shake (studs) on every frame."""
+    import random as _r
+    rnd = _r.Random(seed)
+    for f, loc, look in keys:
+        cam.location = loc
+        cam.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+    if shake > 0:
+        f0, f1 = keys[0][0], keys[-1][0]
+        for f in range(f0, f1 + 1, 2):
+            bpy.context.scene.frame_set(f)
+            base = cam.matrix_world.to_translation()
+            cam.location = base + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * shake
+            cam.keyframe_insert("location", frame=f)
+    return cam
+
+
+def render_anim(out_dir, frame_end, res=(1280, 720), samples=12, bloom=0.08, exposure=1.0, gtao=4.0, vol_tile='16',
+                vol_samples=16, fps=24, motion_blur=True):
+    """Render frames 1..frame_end as PNGs into out_dir (same look as render())."""
+    s = bpy.context.scene
+    s.render.engine = 'BLENDER_EEVEE'
+    e = s.eevee
+    e.taa_render_samples = samples
+    e.use_gtao = True
+    e.gtao_distance = gtao
+    e.use_bloom = True
+    e.bloom_intensity = bloom
+    e.bloom_threshold = 1.0
+    e.use_ssr = True
+    e.use_soft_shadows = True
+    e.shadow_cascade_size = '2048'
+    e.shadow_cube_size = '512'
+    e.use_volumetric_lights = True
+    e.use_volumetric_shadows = True
+    e.volumetric_tile_size = vol_tile
+    e.volumetric_samples = vol_samples
+    e.volumetric_start = 1.0
+    try:
+        e.use_motion_blur = motion_blur
+        e.motion_blur_shutter = 0.5
+    except Exception:
+        pass
+    s.render.resolution_x, s.render.resolution_y = res
+    s.render.fps = fps
+    s.frame_start, s.frame_end = 1, frame_end
+    s.view_settings.view_transform = 'AgX'
+    try:
+        s.view_settings.look = 'AgX - Medium High Contrast'
+    except Exception:
+        pass
+    s.view_settings.exposure = exposure
+    s.render.image_settings.file_format = 'PNG'
+    os.makedirs(out_dir, exist_ok=True)
+    s.render.filepath = os.path.join(out_dir, "f_")
+    bpy.ops.render.render(animation=True)
+    print(f"[SCENE] rendered animation {out_dir} ({frame_end} frames)")

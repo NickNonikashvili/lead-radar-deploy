@@ -7,7 +7,7 @@
 -- the truck horn, while its curtain is still black. When it returns, the loading screen fades the world in on the
 -- waking cab, and the GDD tutorial lines take over ("I know. The last thing you remember is the light...").
 --
--- Two speakers: an old wizard NARRATOR tells the world; the VOICE (Wren) has the first and last three lines.
+-- v2: one NARRATOR (an old wizard) over an original score (Config.Sounds.Score), ending on the AFTERSKY title.
 -- Audio, in order of preference:
 --   1. Config.Tracks[cut]: the whole scene as one sound (Narration_Full.ogg / Narration_Short.ogg). Subtitles,
 --      plates and cards follow the cue times in EntranceScript. Only two uploads.
@@ -263,7 +263,8 @@ function M.Play(opts)
 		end
 		return new("Sound", { SoundId = id, Volume = vol, Looped = looped or false }, SoundService)
 	end
-	local bed = sound(Config.Sounds.MusicBed, 0, true)
+	local score = sound(Config.Sounds.Score, Set.ScoreVolume or 0.5, false)
+	local bed = (not score) and sound(Config.Sounds.MusicBed, 0, true) or nil
 	local wind = sound(Config.Sounds.Wind, 0, true)
 	if bed then
 		bed:Play()
@@ -493,6 +494,11 @@ function M.Play(opts)
 		front = 3 - front
 	end
 
+	if score then
+		-- the score leads the voice by a beat, like the trailer
+		score:Play()
+		waitOrSkip(Set.ScoreLeadIn or 0)
+	end
 	tween(fader, 1.2, { BackgroundTransparency = 1 })
 	sceneT0 = os.clock()
 	if track then
@@ -540,6 +546,17 @@ function M.Play(opts)
 		if beat.card then
 			tween(card, 0.6, { GroupTransparency = 1 })
 		end
+		if beat.special == "title" and not skipped and has(Config.Images.Logo) then
+			-- smash to title
+			local logo = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+				Size = UDim2.fromOffset(1300, 380), BackgroundTransparency = 1, Image = Config.Images.Logo, ScaleType = Enum.ScaleType.Fit,
+				ImageTransparency = 1, ZIndex = 15 }, content)
+			local black = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0,
+				ZIndex = 14 }, content)
+			black.BackgroundTransparency = 0
+			tween(logo, 0.35, { ImageTransparency = 0, Size = UDim2.fromOffset(1100, 320) }, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			waitOrSkip(3.0)
+		end
 		if beat.special == "grades" then
 			for _, g in pairs(gradeSlots) do
 				tween(g.label, 0.6, { TextTransparency = 1 })
@@ -559,9 +576,9 @@ function M.Play(opts)
 
 	-- out: hard to black (the GDD's cut), then hand back to the loading screen
 	tween(fader, skipped and 0.6 or 0.25, { BackgroundTransparency = 0 }).Completed:Wait()
-	for _, snd in ipairs({ bed, wind, track }) do
+	for _, snd in ipairs({ bed, wind, track, score }) do
 		if snd then
-			tween(snd, skipped and 0.5 or 1.2, { Volume = 0 })
+			tween(snd, skipped and 0.5 or 1.6, { Volume = 0 })
 		end
 	end
 	for _, c in ipairs(conns) do
@@ -571,7 +588,7 @@ function M.Play(opts)
 		vpConn:Disconnect()
 	end
 	task.wait(skipped and 0.4 or 1.0)
-	for _, snd in ipairs({ bed, wind, track }) do
+	for _, snd in ipairs({ bed, wind, track, score }) do
 		if snd then
 			snd:Destroy()
 		end

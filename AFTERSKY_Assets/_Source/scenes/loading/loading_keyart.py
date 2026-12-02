@@ -76,6 +76,19 @@ up = right.cross(look).normalized()
 # orient the streak (its length is along local Y) diagonally down-right across the sky
 d = (right * 0.85 - up * 0.55).normalized()
 streak.rotation_euler = d.to_track_quat('Y', 'Z').to_euler()
-S.camera(cam, (cam[0] + fx * 100, cam[1] + fy * 100, cam[2] + 100 * math.tan(math.radians(10))), lens=24)
+camo = S.camera(cam, (cam[0] + fx * 100, cam[1] + fy * 100, cam[2] + 100 * math.tan(math.radians(10))), lens=24)
+if "anim" in sys.argv:
+    # trailer shot: glide forward and up over the trucks; the star streaks down across the sky
+    frames = 2 if "test" in sys.argv else 132
+    end = (fx * 85 + rx * 6, fy * 85 + ry * 6, 30)
+    S.cam_keys(camo, [(1, (cam[0] - fx * 10, cam[1] - fy * 10, 9), (cam[0] + fx * 100, cam[1] + fy * 100, 9 + 100 * math.tan(math.radians(14)))),
+                      (frames, end, (end[0] + fx * 100, end[1] + fy * 100, end[2] + 100 * math.tan(math.radians(4))))])
+    p0 = streak.location.copy()
+    streak.location = p0 - d * 900
+    streak.keyframe_insert("location", frame=1)
+    streak.location = p0 + d * 700
+    streak.keyframe_insert("location", frame=frames)
+    S.render_anim("/tmp/claude-0/-workspace-lead-radar-deploy/743d8214-0ace-5ce3-acf2-ace3b645621c/scratchpad/anim/valley", frames, exposure=0.9)
+    raise SystemExit
 S.render(OUT if not PREVIEW else OUT.replace(".png", "_preview.png"), res=(1280, 720) if PREVIEW else (2560, 1440),
          samples=16 if PREVIEW else 64, vol_tile='16' if PREVIEW else '8', vol_samples=16 if PREVIEW else 48, exposure=0.9)
