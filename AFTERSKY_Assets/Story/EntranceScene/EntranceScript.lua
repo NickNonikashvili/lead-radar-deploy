@@ -5,74 +5,74 @@
 local S = {}
 S.Beats = {
 	{ key = "fall", title = "Once, the sky was full", image = "fall", pan = { 1.3, 0.0, 0.14, 1.1, 0.0, 0.02 }, cue = { Full = 1.2, Short = 1.2 }, lines = {
-		{ id = "ENT01", speaker = "narrator", text = "Once, the sky was full.", est = 1.84, cue = { Full = { 1.45, 3.29 }, Short = { 1.45, 3.29 } }, short = true, after = 0.4 },
-		{ id = "ENT02", speaker = "narrator", text = "Every star was a story. Heroes. Fables. And gods.", est = 5.7, cue = { Full = { 4.06, 9.76 }, Short = { 4.06, 9.76 } }, short = true },
-		{ id = "ENT03", speaker = "narrator", text = "And then... the stars began to fall.", est = 3.47, cue = { Full = { 10.13, 13.6 }, Short = { 10.13, 13.6 } }, short = true, after = 0.6 },
+		{ id = "ENT01", speaker = "narrator", text = "Once, the sky was full.", est = 1.96, cue = { Full = { 1.45, 3.41 }, Short = { 1.45, 3.41 } }, short = true, after = 0.4 },
+		{ id = "ENT02", speaker = "narrator", text = "Every star was a story. Heroes. Fables. And gods.", est = 6.34, cue = { Full = { 4.18, 10.52 }, Short = { 4.18, 10.52 } }, short = true },
+		{ id = "ENT03", speaker = "narrator", text = "And then... the stars began to fall.", est = 3.65, cue = { Full = { 10.89, 14.54 }, Short = { 10.89, 14.54 } }, short = true, after = 0.6 },
 	} },
-	{ key = "woke", title = "You woke", image = "woke", pan = { 1.04, 0.0, 0.0, 1.16, 0.0, -0.02 }, card = { "THE GRAVEYARD OF TRUCKS", "LV 1-15", "SAFE" }, cue = { Full = 14.57, Short = 14.57 }, lines = {
-		{ id = "ENT04", speaker = "narrator", text = "You died, Stray... and woke at the end of the world.", est = 4.42, cue = { Full = { 14.82, 19.24 }, Short = { 14.82, 19.24 } }, short = true },
-		{ id = "ENT05", speaker = "narrator", text = "In a valley of rusted trucks. Yes. Trucks, indeed.", est = 5.04, cue = { Full = { 19.61, 24.65 } } },
+	{ key = "woke", title = "You woke", image = "woke", pan = { 1.04, 0.0, 0.0, 1.16, 0.0, -0.02 }, card = { "THE GRAVEYARD OF TRUCKS", "LV 1-15", "SAFE" }, cue = { Full = 15.51, Short = 15.51 }, lines = {
+		{ id = "ENT04", speaker = "narrator", text = "You died, Stray... and woke at the end of the world.", est = 4.48, cue = { Full = { 15.76, 20.24 }, Short = { 15.76, 20.24 } }, short = true },
+		{ id = "ENT05", speaker = "narrator", text = "In a valley of rusted trucks. Yes. Trucks, indeed.", est = 5.38, cue = { Full = { 20.61, 25.99 } } },
 	} },
-	{ key = "hidden", title = "Where they went", image = "hidden", pan = { 1.05, 0.0, 0.0, 1.18, 0.0, 0.0 }, cue = { Full = 25.02, Short = 19.61 }, lines = {
-		{ id = "ENT06", speaker = "narrator", text = "Every fallen star hides somewhere in these ruins, waiting to be remembered.", est = 4.94, cue = { Full = { 25.27, 30.21 }, Short = { 19.86, 24.8 } }, short = true },
-		{ id = "ENT07", speaker = "narrator", text = "Find one. Earn it. And its legend becomes your power.", est = 5.0, cue = { Full = { 30.58, 35.58 }, Short = { 25.17, 30.17 } }, short = true },
+	{ key = "hidden", title = "Where they went", image = "hidden", pan = { 1.05, 0.0, 0.0, 1.18, 0.0, 0.0 }, cue = { Full = 26.36, Short = 20.61 }, lines = {
+		{ id = "ENT06", speaker = "narrator", text = "Every fallen star hides somewhere in these ruins, waiting to be remembered.", est = 4.71, cue = { Full = { 26.61, 31.32 }, Short = { 20.86, 25.57 } }, short = true },
+		{ id = "ENT07", speaker = "narrator", text = "Find one. Earn it. And its legend becomes your power.", est = 5.34, cue = { Full = { 31.69, 37.03 }, Short = { 25.94, 31.28 } }, short = true },
 	} },
-	{ key = "grades", title = "Four kinds of light", special = "grades", cue = { Full = 35.95 }, lines = {
-		{ id = "ENT08", speaker = "narrator", text = "Amber, for the heroes of history.", est = 2.36, cue = { Full = { 36.2, 38.56 } }, grade = "Historical" },
-		{ id = "ENT09", speaker = "narrator", text = "Silver, for the fables.", est = 1.8, cue = { Full = { 38.93, 40.73 } }, grade = "Fable" },
-		{ id = "ENT10", speaker = "narrator", text = "White-gold, for the gods.", est = 1.99, cue = { Full = { 41.1, 43.09 } }, grade = "GodTier" },
-		{ id = "ENT11", speaker = "narrator", text = "And one star with no light at all... that only one soul may ever hold.", est = 5.77, cue = { Full = { 43.46, 49.23 } }, after = 0.3, grade = "Void" },
+	{ key = "grades", title = "Four kinds of light", special = "grades", cue = { Full = 37.4 }, lines = {
+		{ id = "ENT08", speaker = "narrator", text = "Amber, for the heroes of history.", est = 2.31, cue = { Full = { 37.65, 39.96 } }, grade = "Historical" },
+		{ id = "ENT09", speaker = "narrator", text = "Silver, for the fables.", est = 1.85, cue = { Full = { 40.33, 42.18 } }, grade = "Fable" },
+		{ id = "ENT10", speaker = "narrator", text = "White-gold, for the gods.", est = 2.01, cue = { Full = { 42.55, 44.56 } }, grade = "GodTier" },
+		{ id = "ENT11", speaker = "narrator", text = "And one star with no light at all... that only one soul may ever hold.", est = 5.72, cue = { Full = { 44.93, 50.65 } }, after = 0.3, grade = "Void" },
 	} },
-	{ key = "kindle", title = "Kindle", image = "kindle", pan = { 1.14, 0.0, 0.04, 1.04, 0.0, 0.0 }, card = { "KINDLE", "THE LAST TOWN", "HAVEN" }, cue = { Full = 49.9 }, lines = {
-		{ id = "ENT12", speaker = "narrator", text = "In Kindle, the last town, an undying lantern counts every star remembered.", est = 5.38, cue = { Full = { 50.15, 55.53 } } },
+	{ key = "kindle", title = "Kindle", image = "kindle", pan = { 1.14, 0.0, 0.04, 1.04, 0.0, 0.0 }, card = { "KINDLE", "THE LAST TOWN", "HAVEN" }, cue = { Full = 51.32 }, lines = {
+		{ id = "ENT12", speaker = "narrator", text = "In Kindle, the last town, an undying lantern counts every star remembered.", est = 5.09, cue = { Full = { 51.57, 56.66 } } },
 	} },
-	{ key = "forgotten", title = "The Forgotten", image = "forgotten", pan = { 1.04, 0.0, 0.0, 1.22, 0.02, 0.02 }, cue = { Full = 55.9, Short = 30.54 }, lines = {
-		{ id = "ENT13", speaker = "narrator", text = "Beyond it, the Forgotten hunt. Paper, ink and ash.", est = 4.23, cue = { Full = { 56.15, 60.38 }, Short = { 30.79, 35.02 } }, short = true },
-		{ id = "ENT14", speaker = "narrator", text = "Break them. Take their star dust. Forge your weapons from their remains.", est = 5.94, cue = { Full = { 60.75, 66.69 } } },
-		{ id = "ENT15", speaker = "narrator", text = "And grow stronger... without end.", est = 3.25, cue = { Full = { 67.06, 70.31 }, Short = { 35.39, 38.64 } }, short = true },
+	{ key = "forgotten", title = "The Forgotten", image = "forgotten", pan = { 1.04, 0.0, 0.0, 1.22, 0.02, 0.02 }, cue = { Full = 57.03, Short = 31.65 }, lines = {
+		{ id = "ENT13", speaker = "narrator", text = "Beyond it, the Forgotten hunt. Paper, ink and ash.", est = 4.24, cue = { Full = { 57.28, 61.52 }, Short = { 31.9, 36.14 } }, short = true },
+		{ id = "ENT14", speaker = "narrator", text = "Break them. Take their star dust. Forge your weapons from their remains.", est = 6.25, cue = { Full = { 61.89, 68.14 } } },
+		{ id = "ENT15", speaker = "narrator", text = "And grow stronger... without end.", est = 3.53, cue = { Full = { 68.51, 72.04 }, Short = { 36.51, 40.04 } }, short = true },
 	} },
-	{ key = "oldbabel", title = "Old Babel", image = "oldbabel", pan = { 1.16, 0.03, 0.0, 1.04, -0.01, 0.0 }, card = { "OLD BABEL", "LV 15-80", "PVP" }, cue = { Full = 70.68, Short = 39.01 }, lines = {
-		{ id = "ENT16", speaker = "narrator", text = "Run the sunken towers of Old Babel.", est = 2.9, cue = { Full = { 70.93, 73.83 }, Short = { 39.26, 42.16 } }, short = true },
+	{ key = "oldbabel", title = "Old Babel", image = "oldbabel", pan = { 1.16, 0.03, 0.0, 1.04, -0.01, 0.0 }, card = { "OLD BABEL", "LV 15-80", "PVP" }, cue = { Full = 72.41, Short = 40.41 }, lines = {
+		{ id = "ENT16", speaker = "narrator", text = "Run the sunken towers of Old Babel.", est = 2.88, cue = { Full = { 72.66, 75.54 }, Short = { 40.66, 43.54 } }, short = true },
 	} },
-	{ key = "rootwild", title = "The Rootwild", image = "rootwild", pan = { 1.04, 0.0, 0.03, 1.16, 0.0, -0.02 }, card = { "THE ROOTWILD", "LV 40-150", "PVP" }, cue = { Full = 74.2 }, lines = {
-		{ id = "ENT17", speaker = "narrator", text = "Climb the forest that swallowed a city.", est = 2.55, cue = { Full = { 74.45, 77.0 } } },
+	{ key = "rootwild", title = "The Rootwild", image = "rootwild", pan = { 1.04, 0.0, 0.03, 1.16, 0.0, -0.02 }, card = { "THE ROOTWILD", "LV 40-150", "PVP" }, cue = { Full = 75.91 }, lines = {
+		{ id = "ENT17", speaker = "narrator", text = "Climb the forest that swallowed a city.", est = 2.55, cue = { Full = { 76.16, 78.71 } } },
 	} },
-	{ key = "coast", title = "The Drowned Coast", image = "coast", pan = { 1.05, -0.02, 0.0, 1.16, 0.02, 0.0 }, card = { "THE DROWNED COAST", "LV 60-200", "PVP" }, cue = { Full = 77.37 }, lines = {
-		{ id = "ENT18", speaker = "narrator", text = "Wade the Drowned Coast.", est = 1.93, cue = { Full = { 77.62, 79.55 } } },
+	{ key = "coast", title = "The Drowned Coast", image = "coast", pan = { 1.05, -0.02, 0.0, 1.16, 0.02, 0.0 }, card = { "THE DROWNED COAST", "LV 60-200", "PVP" }, cue = { Full = 79.08 }, lines = {
+		{ id = "ENT18", speaker = "narrator", text = "Wade the Drowned Coast.", est = 1.93, cue = { Full = { 79.33, 81.26 } } },
 	} },
-	{ key = "underway", title = "The Underway", image = "underway", pan = { 1.04, 0.0, 0.0, 1.2, 0.0, 0.0 }, card = { "THE UNDERWAY", "LV 100-300", "PVP" }, cue = { Full = 79.92 }, lines = {
-		{ id = "ENT19", speaker = "narrator", text = "Ride the dark rails of the Underway.", est = 2.62, cue = { Full = { 80.17, 82.79 } } },
+	{ key = "underway", title = "The Underway", image = "underway", pan = { 1.04, 0.0, 0.0, 1.2, 0.0, 0.0 }, card = { "THE UNDERWAY", "LV 100-300", "PVP" }, cue = { Full = 81.63 }, lines = {
+		{ id = "ENT19", speaker = "narrator", text = "Ride the dark rails of the Underway.", est = 2.66, cue = { Full = { 81.88, 84.54 } } },
 	} },
-	{ key = "glass", title = "The Glasslands", image = "glass", pan = { 1.16, 0.0, 0.02, 1.04, 0.0, 0.0 }, card = { "THE GLASSLANDS", "LV 150-400", "PVP" }, cue = { Full = 83.16 }, lines = {
-		{ id = "ENT20", speaker = "narrator", text = "Cross the Glasslands, where the desert burned to mirror...", est = 3.34, cue = { Full = { 83.41, 86.75 } } },
+	{ key = "glass", title = "The Glasslands", image = "glass", pan = { 1.16, 0.0, 0.02, 1.04, 0.0, 0.0 }, card = { "THE GLASSLANDS", "LV 150-400", "PVP" }, cue = { Full = 84.91 }, lines = {
+		{ id = "ENT20", speaker = "narrator", text = "Cross the Glasslands, where the desert burned to mirror...", est = 3.2, cue = { Full = { 85.16, 88.36 } } },
 	} },
-	{ key = "frost", title = "The Frostbound Reach", image = "frost", pan = { 1.04, -0.02, 0.0, 1.16, 0.02, 0.01 }, card = { "THE FROSTBOUND REACH", "LV 250-600", "PVP" }, cue = { Full = 87.12 }, lines = {
-		{ id = "ENT21", speaker = "narrator", text = "...and the frozen peaks of the Frostbound Reach.", est = 3.12, cue = { Full = { 87.37, 90.49 } } },
+	{ key = "frost", title = "The Frostbound Reach", image = "frost", pan = { 1.04, -0.02, 0.0, 1.16, 0.02, 0.01 }, card = { "THE FROSTBOUND REACH", "LV 250-600", "PVP" }, cue = { Full = 88.73 }, lines = {
+		{ id = "ENT21", speaker = "narrator", text = "...and the frozen peaks of the Frostbound Reach.", est = 3.05, cue = { Full = { 88.98, 92.03 } } },
 	} },
-	{ key = "wound", title = "The Wound", image = "wound", pan = { 1.04, 0.0, 0.0, 1.2, 0.0, 0.02 }, card = { "THE WOUND", "LV 500-1,200", "DEADZONE" }, cue = { Full = 90.86, Short = 42.53 }, lines = {
-		{ id = "ENT22", speaker = "narrator", text = "And always, to the north... the Wound, where the first star fell.", est = 4.96, cue = { Full = { 91.11, 96.07 }, Short = { 42.78, 47.74 } }, short = true },
-		{ id = "ENT23", speaker = "narrator", text = "There are no rules there.", est = 1.85, cue = { Full = { 96.44, 98.29 }, Short = { 48.11, 49.96 } }, short = true, after = 0.2 },
+	{ key = "wound", title = "The Wound", image = "wound", pan = { 1.04, 0.0, 0.0, 1.2, 0.0, 0.02 }, card = { "THE WOUND", "LV 500-1,200", "DEADZONE" }, cue = { Full = 92.4, Short = 43.91 }, lines = {
+		{ id = "ENT22", speaker = "narrator", text = "And always, to the north... the Wound, where the first star fell.", est = 4.94, cue = { Full = { 92.65, 97.59 }, Short = { 44.16, 49.1 } }, short = true },
+		{ id = "ENT23", speaker = "narrator", text = "There are no rules there.", est = 1.91, cue = { Full = { 97.96, 99.87 }, Short = { 49.47, 51.38 } }, short = true, after = 0.2 },
 	} },
-	{ key = "isles", title = "The Skyfall Isles", image = "isles", pan = { 1.04, 0.0, 0.03, 1.16, 0.0, -0.03 }, card = { "THE SKYFALL ISLES", "LV 900-2,000", "DEADZONE" }, cue = { Full = 98.86 }, lines = {
-		{ id = "ENT24", speaker = "narrator", text = "Above it, islands float on broken starlight.", est = 3.16, cue = { Full = { 99.11, 102.27 } } },
+	{ key = "isles", title = "The Skyfall Isles", image = "isles", pan = { 1.04, 0.0, 0.03, 1.16, 0.0, -0.03 }, card = { "THE SKYFALL ISLES", "LV 900-2,000", "DEADZONE" }, cue = { Full = 100.44 }, lines = {
+		{ id = "ENT24", speaker = "narrator", text = "Above it, islands float on broken starlight.", est = 3.1, cue = { Full = { 100.69, 103.79 } } },
 	} },
-	{ key = "descent", title = "The Endless Descent", image = "descent", pan = { 1.04, 0.0, 0.0, 1.26, 0.0, 0.0 }, card = { "THE ENDLESS DESCENT", "LV 1,500+", "DEADZONE" }, cue = { Full = 102.64 }, lines = {
-		{ id = "ENT25", speaker = "narrator", text = "Below it, a tower that descends... forever.", est = 3.9, cue = { Full = { 102.89, 106.79 } } },
+	{ key = "descent", title = "The Endless Descent", image = "descent", pan = { 1.04, 0.0, 0.0, 1.26, 0.0, 0.0 }, card = { "THE ENDLESS DESCENT", "LV 1,500+", "DEADZONE" }, cue = { Full = 104.16 }, lines = {
+		{ id = "ENT25", speaker = "narrator", text = "Below it, a tower that descends... forever.", est = 3.96, cue = { Full = { 104.41, 108.37 } } },
 	} },
-	{ key = "rifts", title = "Starfall Rifts", image = "rifts", pan = { 1.16, 0.0, 0.0, 1.04, 0.0, 0.0 }, card = { "STARFALL RIFTS", "ANY LEVEL", "PVP" }, cue = { Full = 107.16 }, lines = {
-		{ id = "ENT26", speaker = "narrator", text = "And even the air itself can tear open.", est = 2.99, cue = { Full = { 107.41, 110.4 } } },
+	{ key = "rifts", title = "Starfall Rifts", image = "rifts", pan = { 1.16, 0.0, 0.0, 1.04, 0.0, 0.0 }, card = { "STARFALL RIFTS", "ANY LEVEL", "PVP" }, cue = { Full = 108.74 }, lines = {
+		{ id = "ENT26", speaker = "narrator", text = "And even the air itself can tear open.", est = 2.83, cue = { Full = { 108.99, 111.82 } } },
 	} },
-	{ key = "strays", title = "Others like you", image = "strays", pan = { 1.05, 0.0, 0.0, 1.15, 0.02, -0.01 }, cue = { Full = 110.77, Short = 50.53 }, lines = {
-		{ id = "ENT27", speaker = "narrator", text = "Others woke as you did. Some will stand beside you. Some will hunt you.", est = 5.97, cue = { Full = { 111.02, 116.99 }, Short = { 50.78, 56.75 } }, short = true },
+	{ key = "strays", title = "Others like you", image = "strays", pan = { 1.05, 0.0, 0.0, 1.15, 0.02, -0.01 }, cue = { Full = 112.19, Short = 51.95 }, lines = {
+		{ id = "ENT27", speaker = "narrator", text = "Others woke as you did. Some will stand beside you. Some will hunt you.", est = 6.29, cue = { Full = { 112.44, 118.73 }, Short = { 52.2, 58.49 } }, short = true },
 	} },
-	{ key = "rules", title = "No one will show you", image = "rules", pan = { 1.04, 0.0, 0.0, 1.14, 0.0, 0.0 }, cue = { Full = 117.36, Short = 57.12 }, lines = {
-		{ id = "ENT28", speaker = "narrator", text = "No one will show you the way. Only what you are wise enough to see.", est = 4.66, cue = { Full = { 117.61, 122.27 }, Short = { 57.37, 62.03 } }, short = true, after = 0.4 },
+	{ key = "rules", title = "No one will show you", image = "rules", pan = { 1.04, 0.0, 0.0, 1.14, 0.0, 0.0 }, cue = { Full = 119.1, Short = 58.86 }, lines = {
+		{ id = "ENT28", speaker = "narrator", text = "No one will show you the way. Only what you are wise enough to see.", est = 4.71, cue = { Full = { 119.35, 124.06 }, Short = { 59.11, 63.82 } }, short = true, after = 0.4 },
 	} },
-	{ key = "title", title = "Remember them", image = "title", pan = { 1.04, 0.04, 0.0, 1.24, 0.1, 0.03 }, special = "title", cue = { Full = 123.04, Short = 62.8 }, lines = {
-		{ id = "ENT29", speaker = "narrator", text = "The stars fell.", est = 1.37, cue = { Full = { 123.29, 124.66 }, Short = { 63.05, 64.42 } }, short = true, after = 0.2 },
-		{ id = "ENT30", speaker = "narrator", text = "You woke up.", est = 1.1, cue = { Full = { 125.23, 126.33 }, Short = { 64.99, 66.09 } }, short = true, after = 0.2 },
-		{ id = "ENT31", speaker = "narrator", text = "Remember them.", est = 1.2, cue = { Full = { 126.9, 128.1 }, Short = { 66.66, 67.86 } }, short = true, after = 1.0 },
+	{ key = "title", title = "Remember them", image = "title", pan = { 1.04, 0.04, 0.0, 1.24, 0.1, 0.03 }, special = "title", cue = { Full = 124.83, Short = 64.59 }, lines = {
+		{ id = "ENT29", speaker = "narrator", text = "The stars fell.", est = 1.58, cue = { Full = { 125.08, 126.66 }, Short = { 64.84, 66.42 } }, short = true, after = 0.2 },
+		{ id = "ENT30", speaker = "narrator", text = "You woke up.", est = 1.2, cue = { Full = { 127.23, 128.43 }, Short = { 66.99, 68.19 } }, short = true, after = 0.2 },
+		{ id = "ENT31", speaker = "narrator", text = "Remember them.", est = 1.33, cue = { Full = { 129.0, 130.33 }, Short = { 68.76, 70.09 } }, short = true, after = 1.0 },
 	} },
 }
-S.Runtime = { Full = 130, Short = 70 } -- seconds
+S.Runtime = { Full = 132, Short = 72 } -- seconds
 return S

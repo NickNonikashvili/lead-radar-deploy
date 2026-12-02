@@ -10,10 +10,11 @@ camera moves through the paintings, effects and the title slam.
 **Read it:** `AFTERSKY_Entrance_Script.md`.
 
 ## What's generated (and how)
-- **Narrator:** a local neural text-to-speech model (Kokoro-82M) with the voice blended toward an older British
-  timbre, paced phrase by phrase, pitched down with formants preserved, chest EQ, grit, and a convolution hall
-  reverb. Every line was checked by speech recognition and retaken if unclear. It's placeholder quality; for
-  release, cast a voice actor in the "old wizard" style using `VO_Recording_Sheet.csv` (don't imitate a specific actor).
+- **Narrator:** a local neural text-to-speech model (Kokoro-82M): the two best British male voices blended, deepened
+  about one semitone by resampling, paced phrase by phrase. It's dry and close-mic like a trailer voice-over:
+  broadcast EQ, de-essing and gentle compression only, with **no reverb or room**. Every line was checked by speech
+  recognition and retaken if unclear. It's placeholder quality; for release, cast a voice actor in the "old wizard"
+  style using `VO_Recording_Sheet.csv` (don't imitate a specific actor).
 - **Score:** MusicGen (medium) in five sections that continue from each other: a dark intro, a build, danger, the
   epic region montage, and the climax into the title. The sections are timed to the narration.
 - **Motion:** each painting gets a depth map (Depth Anything V2), so the camera can move through it with real parallax.
