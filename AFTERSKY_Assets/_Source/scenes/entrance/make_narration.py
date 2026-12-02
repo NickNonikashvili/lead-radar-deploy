@@ -106,6 +106,81 @@ def synth_line(text, speed=SPEED):
     return out.astype(np.float32)
 
 
+# ---- OpenAI voice (default): gpt-4o-mini-tts with acting direction. Natural, human delivery; dry; no processing
+# beyond a high-pass, gentle compression and even loudness. Cached by text + direction so re-runs cost nothing.
+BACKEND = os.environ.get("TTS_BACKEND", "openai")
+OAI_MODEL, OAI_VOICE = "gpt-4o-mini-tts-2025-12-15", os.environ.get("TTS_VOICE", "fable")
+OAI_DIRECTION = """Voice: a very old wizard, a man in his eighties. Deep, low, resonant and gravelly, with the rasp and weight of great age, but still strong.
+Accent: refined British.
+Tone: grave, wise and warm, with quiet authority, like the narrator of an epic fantasy film trailer.
+Pacing: steady and purposeful, like a film trailer narrator: unhurried, but never slow. Only brief pauses between sentences.
+Delivery: natural and human, never robotic or monotone.
+Recording: dry, close to the microphone, no room echo."""
+OAI_CACHE = TTS + "oai_cache/"
+
+
+def squeeze_pauses(x, max_pause=0.28, floor_db=-42):
+    """Voice-over edit: shorten any silence inside a line to at most max_pause seconds (keeps breaths short)."""
+    hop = int(0.01 * SR)
+    n = len(x) // hop
+    if n < 3:
+        return x
+    rms = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1))
+    quiet = rms < (10 ** (floor_db / 20)) * max(1e-6, np.abs(x).max())
+    keep, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j] == quiet[i]:
+            j += 1
+        seg = x[i * hop: j * hop]
+        if quiet[i] and 0 < i and j < n and (j - i) * hop > max_pause * SR:
+            half = int(max_pause * SR / 2)
+            f = np.linspace(1, 0, half, dtype=np.float32)
+            seg = np.concatenate([seg[:half] * f, seg[-half:] * f[::-1]])
+        keep.append(seg)
+        i = j
+    keep.append(x[n * hop:])
+    return np.concatenate(keep).astype(np.float32)
+
+
+def speak_openai(text, note=""):
+    import hashlib
+    os.makedirs(OAI_CACHE, exist_ok=True)
+    instr = OAI_DIRECTION + ("\nThis line: " + note if note else "")
+    key = hashlib.sha1((OAI_MODEL + OAI_VOICE + instr + text).encode()).hexdigest()[:16]
+    wav = OAI_CACHE + key + ".wav"
+    if not os.path.exists(wav):
+        body = json.dumps({"model": OAI_MODEL, "voice": OAI_VOICE, "input": text, "instructions": instr, "response_format": "wav"})
+        with tempfile.TemporaryDirectory() as td:
+            open(td + "/b.json", "w").write(body)
+            r = subprocess.run(["curl", "-s", "-o", wav, "-w", "%{http_code}", "https://api.openai.com/v1/audio/speech",
+                                "-H", "Authorization: Bearer sk-placeholder", "-H", "Content-Type: application/json",
+                                "-d", "@" + td + "/b.json"], capture_output=True, text=True)
+        if r.stdout != "200":
+            msg = open(wav, "rb").read(300)
+            os.remove(wav)
+            raise RuntimeError("OpenAI TTS failed: %s %s" % (r.stdout, msg))
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af",
+                        "aresample=44100:resampler=soxr,highpass=f=55,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:knee=4:makeup=1.5",
+                        "-ac", "1", td + "/o.wav"], check=True)
+        out, _ = sf.read(td + "/o.wav", dtype="float32")
+    out = trim(out, SR, -50, 0.03)
+    out = squeeze_pauses(out)
+    global LAST_SPEECH
+    LAST_SPEECH = len(out) / SR
+    fade = int(0.005 * SR)
+    out[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+    out[-fade * 4:] *= np.linspace(1, 0, fade * 4, dtype=np.float32)
+    loud = out[np.abs(out) > 0.01]
+    rms = np.sqrt((loud ** 2).mean()) if len(loud) else 1.0
+    out = out * (10 ** (-19 / 20) / max(rms, 1e-6))
+    ceil = 10 ** (-1 / 20)
+    over = np.abs(out) > ceil * 0.8
+    out[over] = np.sign(out[over]) * (ceil * 0.8 + (ceil * 0.2) * np.tanh((np.abs(out[over]) - ceil * 0.8) / (ceil * 0.2)))
+    return out.astype(np.float32)
+
+
 def save_ogg(a, path):
     with tempfile.TemporaryDirectory() as td:
         sf.write(td + "/x.wav", a, SR)
@@ -124,7 +199,7 @@ for sub in ("Narrator", "Voice"):
     shutil.rmtree(T.VO_DIR + sub, ignore_errors=True)
 os.makedirs(T.VO_DIR + "Narrator", exist_ok=True)
 AUDIO = {}
-man = {"lines": {}, "voices": {"narrator": "Kokoro-82M bm_george 0.6 + bm_fable 0.4, phrase-paced, dry close-mic, "
+man = {"lines": {}, "voices": {"narrator": ("OpenAI %s, voice %s, old-wizard direction, dry" % (OAI_MODEL, OAI_VOICE)) if BACKEND == "openai" else "Kokoro-82M bm_george 0.6 + bm_fable 0.4, phrase-paced, dry close-mic, "
                                             "resampled -1 st, broadcast EQ, de-esser, compression, no reverb"}}
 # retakes: every line is read back by a speech recognizer; a take it can't read cleanly is redone at another pace
 try:
@@ -148,8 +223,9 @@ def wer(text, audio):
 for b in BEATS:
     for l in b["lines"]:
         best = None
-        for sp in (SPEED, 1.0, 1.08, 0.96):
-            take = synth_line(l["text"], sp)
+        tries = (SPEED, 1.0, 1.08, 0.96) if BACKEND == "kokoro" else (1, 2, 3)
+        for sp in tries:
+            take = synth_line(l["text"], sp) if BACKEND == "kokoro" else speak_openai(l["text"], l.get("dir", "") + ("" if sp == 1 else " (take %d)" % sp))
             e = wer(l["text"], take)
             if best is None or e < best[0]:
                 best = (e, take, sp, LAST_SPEECH)

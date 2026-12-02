@@ -1,71 +1,71 @@
 1
-00:00:01,450 --> 00:00:03,410
+00:00:01,450 --> 00:00:04,270
 Once, the sky was full.
 
 2
-00:00:04,180 --> 00:00:10,520
+00:00:05,040 --> 00:00:10,160
 Every star was a story. Heroes. Fables. And
 gods.
 
 3
-00:00:10,890 --> 00:00:14,540
+00:00:10,530 --> 00:00:13,770
 And then... the stars began to fall.
 
 4
-00:00:15,760 --> 00:00:20,240
+00:00:14,990 --> 00:00:19,920
 You died, Stray... and woke at the end of the
 world.
 
 5
-00:00:20,860 --> 00:00:25,570
+00:00:20,540 --> 00:00:26,000
 Every fallen star hides somewhere in these
 ruins, waiting to be remembered.
 
 6
-00:00:25,940 --> 00:00:31,280
+00:00:26,370 --> 00:00:30,090
 Find one. Earn it. And its legend becomes your
 power.
 
 7
-00:00:31,900 --> 00:00:36,140
+00:00:30,710 --> 00:00:35,220
 Beyond it, the Forgotten hunt. Paper, ink and
 ash.
 
 8
-00:00:36,510 --> 00:00:40,040
+00:00:35,590 --> 00:00:38,750
 And grow stronger... without end.
 
 9
-00:00:40,660 --> 00:00:43,540
+00:00:39,370 --> 00:00:43,280
 Run the sunken towers of Old Babel.
 
 10
-00:00:44,160 --> 00:00:49,100
+00:00:43,900 --> 00:00:49,730
 And always, to the north... the Wound, where the
 first star fell.
 
 11
-00:00:49,470 --> 00:00:51,380
+00:00:50,100 --> 00:00:52,600
 There are no rules there.
 
 12
-00:00:52,200 --> 00:00:58,490
+00:00:53,420 --> 00:00:59,270
 Others woke as you did. Some will stand beside
 you. Some will hunt you.
 
 13
-00:00:59,110 --> 00:01:03,820
+00:00:59,890 --> 00:01:05,980
 No one will show you the way. Only what you are
 wise enough to see.
 
 14
-00:01:04,840 --> 00:01:06,420
+00:01:07,000 --> 00:01:08,950
 The stars fell.
 
 15
-00:01:06,990 --> 00:01:08,190
+00:01:09,520 --> 00:01:11,830
 You woke up.
 
 16
-00:01:08,760 --> 00:01:10,090
+00:01:12,400 --> 00:01:13,830
 Remember them.

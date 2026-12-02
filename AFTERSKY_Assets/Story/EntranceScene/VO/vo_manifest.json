@@ -1,359 +1,359 @@
 {
  "lines": {
   "ENT01": {
-   "narrator": 1.88,
-   "speech": 1.96
+   "narrator": 2.74,
+   "speech": 2.82
   },
   "ENT02": {
-   "narrator": 6.258,
-   "speech": 6.338
+   "narrator": 5.035,
+   "speech": 5.115
   },
   "ENT03": {
-   "narrator": 3.566,
-   "speech": 3.646
+   "narrator": 3.162,
+   "speech": 3.242
   },
   "ENT04": {
-   "narrator": 4.401,
-   "speech": 4.481
+   "narrator": 4.85,
+   "speech": 4.93
   },
   "ENT05": {
-   "narrator": 5.3,
-   "speech": 5.38
+   "narrator": 3.928,
+   "speech": 4.008
   },
   "ENT06": {
-   "narrator": 4.631,
-   "speech": 4.711
+   "narrator": 5.376,
+   "speech": 5.456
   },
   "ENT07": {
-   "narrator": 5.257,
-   "speech": 5.337
+   "narrator": 3.644,
+   "speech": 3.724
   },
   "ENT08": {
-   "narrator": 2.233,
-   "speech": 2.313
+   "narrator": 2.439,
+   "speech": 2.519
   },
   "ENT09": {
-   "narrator": 1.766,
-   "speech": 1.846
+   "narrator": 2.113,
+   "speech": 2.193
   },
   "ENT10": {
-   "narrator": 1.929,
-   "speech": 2.009
+   "narrator": 2.696,
+   "speech": 2.776
   },
   "ENT11": {
-   "narrator": 5.642,
-   "speech": 5.722
+   "narrator": 6.101,
+   "speech": 6.181
   },
   "ENT12": {
-   "narrator": 5.009,
-   "speech": 5.089
+   "narrator": 5.982,
+   "speech": 6.062
   },
   "ENT13": {
-   "narrator": 4.163,
-   "speech": 4.243
+   "narrator": 4.426,
+   "speech": 4.506
   },
   "ENT14": {
-   "narrator": 6.166,
-   "speech": 6.246
+   "narrator": 4.728,
+   "speech": 4.808
   },
   "ENT15": {
-   "narrator": 3.451,
-   "speech": 3.531
+   "narrator": 3.078,
+   "speech": 3.158
   },
   "ENT16": {
-   "narrator": 2.799,
-   "speech": 2.879
+   "narrator": 3.828,
+   "speech": 3.908
   },
   "ENT17": {
-   "narrator": 2.473,
-   "speech": 2.553
+   "narrator": 3.25,
+   "speech": 3.33
   },
   "ENT18": {
-   "narrator": 1.854,
-   "speech": 1.934
+   "narrator": 2.228,
+   "speech": 2.308
   },
   "ENT19": {
-   "narrator": 2.579,
-   "speech": 2.659
+   "narrator": 2.57,
+   "speech": 2.65
   },
   "ENT20": {
-   "narrator": 3.124,
-   "speech": 3.204
+   "narrator": 5.048,
+   "speech": 5.128
   },
   "ENT21": {
-   "narrator": 2.967,
-   "speech": 3.047
+   "narrator": 3.812,
+   "speech": 3.892
   },
   "ENT22": {
-   "narrator": 4.864,
-   "speech": 4.944
+   "narrator": 5.749,
+   "speech": 5.829
   },
   "ENT23": {
-   "narrator": 1.83,
-   "speech": 1.91
+   "narrator": 2.424,
+   "speech": 2.504
   },
   "ENT24": {
-   "narrator": 3.016,
-   "speech": 3.096
+   "narrator": 3.486,
+   "speech": 3.566
   },
   "ENT25": {
-   "narrator": 3.884,
-   "speech": 3.964
+   "narrator": 3.826,
+   "speech": 3.906
   },
   "ENT26": {
-   "narrator": 2.751,
-   "speech": 2.831
+   "narrator": 3.238,
+   "speech": 3.318
   },
   "ENT27": {
-   "narrator": 6.205,
-   "speech": 6.285
+   "narrator": 5.77,
+   "speech": 5.85
   },
   "ENT28": {
-   "narrator": 4.63,
-   "speech": 4.71
+   "narrator": 6.009,
+   "speech": 6.089
   },
   "ENT29": {
-   "narrator": 1.496,
-   "speech": 1.576
+   "narrator": 1.874,
+   "speech": 1.954
   },
   "ENT30": {
-   "narrator": 1.116,
-   "speech": 1.196
+   "narrator": 2.23,
+   "speech": 2.31
   },
   "ENT31": {
-   "narrator": 1.253,
-   "speech": 1.333
+   "narrator": 1.352,
+   "speech": 1.432
   }
  },
  "voices": {
-  "narrator": "Kokoro-82M bm_george 0.6 + bm_fable 0.4, phrase-paced, dry close-mic, resampled -1 st, broadcast EQ, de-esser, compression, no reverb"
+  "narrator": "OpenAI gpt-4o-mini-tts-2025-12-15, voice fable, old-wizard direction, dry"
  },
  "cues": {
   "Full": {
    "ENT01": [
     1.45,
-    3.41
+    4.27
    ],
    "ENT02": [
-    4.18,
-    10.52
+    5.04,
+    10.16
    ],
    "ENT03": [
-    10.89,
-    14.54
+    10.53,
+    13.77
    ],
    "ENT04": [
-    15.76,
-    20.24
+    14.99,
+    19.92
    ],
    "ENT05": [
-    20.61,
-    25.99
+    20.29,
+    24.3
    ],
    "ENT06": [
-    26.61,
-    31.32
+    24.92,
+    30.38
    ],
    "ENT07": [
-    31.69,
-    37.03
+    30.75,
+    34.47
    ],
    "ENT08": [
-    37.65,
-    39.96
+    35.09,
+    37.61
    ],
    "ENT09": [
-    40.33,
-    42.18
+    37.98,
+    40.17
    ],
    "ENT10": [
-    42.55,
-    44.56
+    40.54,
+    43.32
    ],
    "ENT11": [
-    44.93,
-    50.65
+    43.69,
+    49.87
    ],
    "ENT12": [
-    51.57,
-    56.66
+    50.79,
+    56.85
    ],
    "ENT13": [
-    57.28,
-    61.52
+    57.47,
+    61.98
    ],
    "ENT14": [
-    61.89,
-    68.14
+    62.35,
+    67.16
    ],
    "ENT15": [
-    68.51,
-    72.04
+    67.53,
+    70.69
    ],
    "ENT16": [
-    72.66,
-    75.54
+    71.31,
+    75.22
    ],
    "ENT17": [
-    76.16,
-    78.71
+    75.84,
+    79.17
    ],
    "ENT18": [
-    79.33,
-    81.26
+    79.79,
+    82.1
    ],
    "ENT19": [
-    81.88,
-    84.54
+    82.72,
+    85.37
    ],
    "ENT20": [
-    85.16,
-    88.36
+    85.99,
+    91.12
    ],
    "ENT21": [
-    88.98,
-    92.03
+    91.74,
+    95.63
    ],
    "ENT22": [
-    92.65,
-    97.59
+    96.25,
+    102.08
    ],
    "ENT23": [
-    97.96,
-    99.87
+    102.45,
+    104.95
    ],
    "ENT24": [
-    100.69,
-    103.79
+    105.77,
+    109.34
    ],
    "ENT25": [
-    104.41,
-    108.37
+    109.96,
+    113.87
    ],
    "ENT26": [
-    108.99,
-    111.82
+    114.49,
+    117.81
    ],
    "ENT27": [
-    112.44,
-    118.73
+    118.43,
+    124.28
    ],
    "ENT28": [
-    119.35,
-    124.06
+    124.9,
+    130.99
    ],
    "ENT29": [
-    125.08,
-    126.66
+    132.01,
+    133.96
    ],
    "ENT30": [
-    127.23,
-    128.43
+    134.53,
+    136.84
    ],
    "ENT31": [
-    129.0,
-    130.33
+    137.41,
+    138.84
    ]
   },
   "Short": {
    "ENT01": [
     1.45,
-    3.41
+    4.27
    ],
    "ENT02": [
-    4.18,
-    10.52
+    5.04,
+    10.16
    ],
    "ENT03": [
-    10.89,
-    14.54
+    10.53,
+    13.77
    ],
    "ENT04": [
-    15.76,
-    20.24
+    14.99,
+    19.92
    ],
    "ENT06": [
-    20.86,
-    25.57
+    20.54,
+    26.0
    ],
    "ENT07": [
-    25.94,
-    31.28
+    26.37,
+    30.09
    ],
    "ENT13": [
-    31.9,
-    36.14
+    30.71,
+    35.22
    ],
    "ENT15": [
-    36.51,
-    40.04
+    35.59,
+    38.75
    ],
    "ENT16": [
-    40.66,
-    43.54
+    39.37,
+    43.28
    ],
    "ENT22": [
-    44.16,
-    49.1
+    43.9,
+    49.73
    ],
    "ENT23": [
-    49.47,
-    51.38
+    50.1,
+    52.6
    ],
    "ENT27": [
-    52.2,
-    58.49
+    53.42,
+    59.27
    ],
    "ENT28": [
-    59.11,
-    63.82
+    59.89,
+    65.98
    ],
    "ENT29": [
-    64.84,
-    66.42
+    67.0,
+    68.95
    ],
    "ENT30": [
-    66.99,
-    68.19
+    69.52,
+    71.83
    ],
    "ENT31": [
-    68.76,
-    70.09
+    72.4,
+    73.83
    ]
   }
  },
  "beats": {
   "Full": {
    "fall": 1.2,
-   "woke": 15.51,
-   "hidden": 26.36,
-   "grades": 37.4,
-   "kindle": 51.32,
-   "forgotten": 57.03,
-   "oldbabel": 72.41,
-   "rootwild": 75.91,
-   "coast": 79.08,
-   "underway": 81.63,
-   "glass": 84.91,
-   "frost": 88.73,
-   "wound": 92.4,
-   "isles": 100.44,
-   "descent": 104.16,
-   "rifts": 108.74,
-   "strays": 112.19,
-   "rules": 119.1,
-   "title": 124.83
+   "woke": 14.74,
+   "hidden": 24.67,
+   "grades": 34.84,
+   "kindle": 50.54,
+   "forgotten": 57.22,
+   "oldbabel": 71.06,
+   "rootwild": 75.59,
+   "coast": 79.54,
+   "underway": 82.47,
+   "glass": 85.74,
+   "frost": 91.49,
+   "wound": 96.0,
+   "isles": 105.52,
+   "descent": 109.71,
+   "rifts": 114.24,
+   "strays": 118.18,
+   "rules": 124.65,
+   "title": 131.76
   },
   "Short": {
    "fall": 1.2,
-   "woke": 15.51,
-   "hidden": 20.61,
-   "forgotten": 31.65,
-   "oldbabel": 40.41,
-   "wound": 43.91,
-   "strays": 51.95,
-   "rules": 58.86,
-   "title": 64.59
+   "woke": 14.74,
+   "hidden": 20.29,
+   "forgotten": 30.46,
+   "oldbabel": 39.12,
+   "wound": 43.65,
+   "strays": 53.17,
+   "rules": 59.64,
+   "title": 66.75
   }
  }
 }

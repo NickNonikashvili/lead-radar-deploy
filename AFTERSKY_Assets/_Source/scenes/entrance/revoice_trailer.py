@@ -40,19 +40,22 @@ def load(path, tempo=1.0):
 # ---- the new voice, line by line on the old cue times
 voice = np.zeros(N, np.float32)
 report = []
+prev_end = 0.0
 for i, lid in enumerate(ORDER):
-    start = at(lid)
+    # start on the old cue (or just after the previous line if it ran over), tighten by at most 12% to fit
+    start = max(at(lid), prev_end + 0.1)
     nxt = at(ORDER[i + 1]) if i + 1 < len(ORDER) else TITLE_AT + 0.3
-    room = nxt - start - 0.06
+    room = max(0.5, nxt - start - 0.08)
     path = ET.VO_DIR + "Narrator/VO_%s.ogg" % lid
     clip = load(path)
     tempo = 1.0
     if len(clip) / SR > room:
-        tempo = min(1.15, (len(clip) / SR) / room)
+        tempo = min(1.12, (len(clip) / SR) / room)
         clip = load(path, tempo)
     j = int(start * SR)
     voice[j:j + len(clip)] += clip[: N - j]
-    report.append((lid, round(len(clip) / SR, 2), round(room, 2), round(tempo, 3)))
+    prev_end = start + len(clip) / SR
+    report.append((lid, round(start - at(lid), 2), round(tempo, 3)))
 
 # ---- score + impacts (same mix as make_trailer.py)
 sc, ssr = sf.read(D + "Music/AFTERSKY_Entrance_Score.wav", dtype="float32")
@@ -105,5 +108,6 @@ with tempfile.TemporaryDirectory() as td:
     sf.write(td + "/mix.wav", mix, SR)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", td + "/mix.wav", "-map", "0:v:0", "-map", "1:a:0",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], check=True)
-tight = [r for r in report if r[3] > 1.0]
-print("re-voiced", OUT, "| lines tightened:", tight if tight else "none")
+print("re-voiced", OUT)
+print("  tightened (line, tempo):", [(r[0], r[2]) for r in report if r[2] > 1.0])
+print("  started late (line, seconds):", [(r[0], r[1]) for r in report if r[1] > 0.01])

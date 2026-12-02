@@ -1,32 +1,32 @@
 line_id,speaker,beat,text,direction,seconds,in_short_cut,file
-ENT01,NARRATOR,"Once, the sky was full","Once, the sky was full.",Slow. Grave. Let it hang.,1.96,yes,VO/Narrator/VO_ENT01.ogg
-ENT02,NARRATOR,"Once, the sky was full",Every star was a story. Heroes. Fables. And gods.,Each word a treasure.,6.34,yes,VO/Narrator/VO_ENT02.ogg
-ENT03,NARRATOR,"Once, the sky was full",And then... the stars began to fall.,Darker. The music drops out under it.,3.65,yes,VO/Narrator/VO_ENT03.ogg
-ENT04,NARRATOR,You woke,"You died, Stray... and woke at the end of the world.",Direct. To the player.,4.48,yes,VO/Narrator/VO_ENT04.ogg
-ENT05,NARRATOR,You woke,"In a valley of rusted trucks. Yes. Trucks, indeed.","A dry, private smile on 'indeed'.",5.38,,VO/Narrator/VO_ENT05.ogg
-ENT06,NARRATOR,Where they went,"Every fallen star hides somewhere in these ruins, waiting to be remembered.",,4.71,yes,VO/Narrator/VO_ENT06.ogg
-ENT07,NARRATOR,Where they went,Find one. Earn it. And its legend becomes your power.,Rising. A promise.,5.34,yes,VO/Narrator/VO_ENT07.ogg
-ENT08,NARRATOR,Four kinds of light,"Amber, for the heroes of history.",,2.31,,VO/Narrator/VO_ENT08.ogg
-ENT09,NARRATOR,Four kinds of light,"Silver, for the fables.",,1.85,,VO/Narrator/VO_ENT09.ogg
-ENT10,NARRATOR,Four kinds of light,"White-gold, for the gods.",,2.01,,VO/Narrator/VO_ENT10.ogg
-ENT11,NARRATOR,Four kinds of light,And one star with no light at all... that only one soul may ever hold.,Quieter. A secret he won't tell.,5.72,,VO/Narrator/VO_ENT11.ogg
-ENT12,NARRATOR,Kindle,"In Kindle, the last town, an undying lantern counts every star remembered.",,5.09,,VO/Narrator/VO_ENT12.ogg
-ENT13,NARRATOR,The Forgotten,"Beyond it, the Forgotten hunt. Paper, ink and ash.",Low and dangerous.,4.24,yes,VO/Narrator/VO_ENT13.ogg
-ENT14,NARRATOR,The Forgotten,Break them. Take their star dust. Forge your weapons from their remains.,"Hard, rhythmic.",6.25,,VO/Narrator/VO_ENT14.ogg
-ENT15,NARRATOR,The Forgotten,And grow stronger... without end.,,3.53,yes,VO/Narrator/VO_ENT15.ogg
-ENT16,NARRATOR,Old Babel,Run the sunken towers of Old Babel.,The montage starts. Faster now.,2.88,yes,VO/Narrator/VO_ENT16.ogg
-ENT17,NARRATOR,The Rootwild,Climb the forest that swallowed a city.,,2.55,,VO/Narrator/VO_ENT17.ogg
-ENT18,NARRATOR,The Drowned Coast,Wade the Drowned Coast.,,1.93,,VO/Narrator/VO_ENT18.ogg
-ENT19,NARRATOR,The Underway,Ride the dark rails of the Underway.,,2.66,,VO/Narrator/VO_ENT19.ogg
-ENT20,NARRATOR,The Glasslands,"Cross the Glasslands, where the desert burned to mirror...",,3.2,,VO/Narrator/VO_ENT20.ogg
-ENT21,NARRATOR,The Frostbound Reach,...and the frozen peaks of the Frostbound Reach.,,3.05,,VO/Narrator/VO_ENT21.ogg
-ENT22,NARRATOR,The Wound,"And always, to the north... the Wound, where the first star fell.",Awe. Slower.,4.94,yes,VO/Narrator/VO_ENT22.ogg
-ENT23,NARRATOR,The Wound,There are no rules there.,Flat. A warning.,1.91,yes,VO/Narrator/VO_ENT23.ogg
-ENT24,NARRATOR,The Skyfall Isles,"Above it, islands float on broken starlight.",,3.1,,VO/Narrator/VO_ENT24.ogg
-ENT25,NARRATOR,The Endless Descent,"Below it, a tower that descends... forever.",,3.96,,VO/Narrator/VO_ENT25.ogg
-ENT26,NARRATOR,Starfall Rifts,And even the air itself can tear open.,,2.83,,VO/Narrator/VO_ENT26.ogg
-ENT27,NARRATOR,Others like you,Others woke as you did. Some will stand beside you. Some will hunt you.,,6.29,yes,VO/Narrator/VO_ENT27.ogg
-ENT28,NARRATOR,No one will show you,No one will show you the way. Only what you are wise enough to see.,Wise. Almost kind.,4.71,yes,VO/Narrator/VO_ENT28.ogg
-ENT29,NARRATOR,Remember them,The stars fell.,The music swells. Big.,1.58,yes,VO/Narrator/VO_ENT29.ogg
-ENT30,NARRATOR,Remember them,You woke up.,,1.2,yes,VO/Narrator/VO_ENT30.ogg
-ENT31,NARRATOR,Remember them,Remember them.,The last word lands on the title.,1.33,yes,VO/Narrator/VO_ENT31.ogg
+ENT01,NARRATOR,"Once, the sky was full","Once, the sky was full.",Slow. Grave. Let it hang.,2.82,yes,VO/Narrator/VO_ENT01.ogg
+ENT02,NARRATOR,"Once, the sky was full",Every star was a story. Heroes. Fables. And gods.,Each word a treasure.,5.12,yes,VO/Narrator/VO_ENT02.ogg
+ENT03,NARRATOR,"Once, the sky was full",And then... the stars began to fall.,Darker. The music drops out under it.,3.24,yes,VO/Narrator/VO_ENT03.ogg
+ENT04,NARRATOR,You woke,"You died, Stray... and woke at the end of the world.",Direct. To the player.,4.93,yes,VO/Narrator/VO_ENT04.ogg
+ENT05,NARRATOR,You woke,"In a valley of rusted trucks. Yes. Trucks, indeed.","A dry, private smile on 'indeed'.",4.01,,VO/Narrator/VO_ENT05.ogg
+ENT06,NARRATOR,Where they went,"Every fallen star hides somewhere in these ruins, waiting to be remembered.",,5.46,yes,VO/Narrator/VO_ENT06.ogg
+ENT07,NARRATOR,Where they went,Find one. Earn it. And its legend becomes your power.,Rising. A promise.,3.72,yes,VO/Narrator/VO_ENT07.ogg
+ENT08,NARRATOR,Four kinds of light,"Amber, for the heroes of history.",,2.52,,VO/Narrator/VO_ENT08.ogg
+ENT09,NARRATOR,Four kinds of light,"Silver, for the fables.",,2.19,,VO/Narrator/VO_ENT09.ogg
+ENT10,NARRATOR,Four kinds of light,"White-gold, for the gods.",,2.78,,VO/Narrator/VO_ENT10.ogg
+ENT11,NARRATOR,Four kinds of light,And one star with no light at all... that only one soul may ever hold.,Quieter. A secret he won't tell.,6.18,,VO/Narrator/VO_ENT11.ogg
+ENT12,NARRATOR,Kindle,"In Kindle, the last town, an undying lantern counts every star remembered.",,6.06,,VO/Narrator/VO_ENT12.ogg
+ENT13,NARRATOR,The Forgotten,"Beyond it, the Forgotten hunt. Paper, ink and ash.",Low and dangerous.,4.51,yes,VO/Narrator/VO_ENT13.ogg
+ENT14,NARRATOR,The Forgotten,Break them. Take their star dust. Forge your weapons from their remains.,"Hard, rhythmic.",4.81,,VO/Narrator/VO_ENT14.ogg
+ENT15,NARRATOR,The Forgotten,And grow stronger... without end.,,3.16,yes,VO/Narrator/VO_ENT15.ogg
+ENT16,NARRATOR,Old Babel,Run the sunken towers of Old Babel.,The montage starts. Faster now.,3.91,yes,VO/Narrator/VO_ENT16.ogg
+ENT17,NARRATOR,The Rootwild,Climb the forest that swallowed a city.,,3.33,,VO/Narrator/VO_ENT17.ogg
+ENT18,NARRATOR,The Drowned Coast,Wade the Drowned Coast.,,2.31,,VO/Narrator/VO_ENT18.ogg
+ENT19,NARRATOR,The Underway,Ride the dark rails of the Underway.,,2.65,,VO/Narrator/VO_ENT19.ogg
+ENT20,NARRATOR,The Glasslands,"Cross the Glasslands, where the desert burned to mirror...",,5.13,,VO/Narrator/VO_ENT20.ogg
+ENT21,NARRATOR,The Frostbound Reach,...and the frozen peaks of the Frostbound Reach.,,3.89,,VO/Narrator/VO_ENT21.ogg
+ENT22,NARRATOR,The Wound,"And always, to the north... the Wound, where the first star fell.",Awe. Slower.,5.83,yes,VO/Narrator/VO_ENT22.ogg
+ENT23,NARRATOR,The Wound,There are no rules there.,Flat. A warning.,2.5,yes,VO/Narrator/VO_ENT23.ogg
+ENT24,NARRATOR,The Skyfall Isles,"Above it, islands float on broken starlight.",,3.57,,VO/Narrator/VO_ENT24.ogg
+ENT25,NARRATOR,The Endless Descent,"Below it, a tower that descends... forever.",,3.91,,VO/Narrator/VO_ENT25.ogg
+ENT26,NARRATOR,Starfall Rifts,And even the air itself can tear open.,,3.32,,VO/Narrator/VO_ENT26.ogg
+ENT27,NARRATOR,Others like you,Others woke as you did. Some will stand beside you. Some will hunt you.,,5.85,yes,VO/Narrator/VO_ENT27.ogg
+ENT28,NARRATOR,No one will show you,No one will show you the way. Only what you are wise enough to see.,Wise. Almost kind.,6.09,yes,VO/Narrator/VO_ENT28.ogg
+ENT29,NARRATOR,Remember them,The stars fell.,The music swells. Big.,1.95,yes,VO/Narrator/VO_ENT29.ogg
+ENT30,NARRATOR,Remember them,You woke up.,,2.31,yes,VO/Narrator/VO_ENT30.ogg
+ENT31,NARRATOR,Remember them,Remember them.,The last word lands on the title.,1.43,yes,VO/Narrator/VO_ENT31.ogg

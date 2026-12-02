@@ -1,136 +1,136 @@
 1
-00:00:01,450 --> 00:00:03,410
+00:00:01,450 --> 00:00:04,270
 Once, the sky was full.
 
 2
-00:00:04,180 --> 00:00:10,520
+00:00:05,040 --> 00:00:10,160
 Every star was a story. Heroes. Fables. And
 gods.
 
 3
-00:00:10,890 --> 00:00:14,540
+00:00:10,530 --> 00:00:13,770
 And then... the stars began to fall.
 
 4
-00:00:15,760 --> 00:00:20,240
+00:00:14,990 --> 00:00:19,920
 You died, Stray... and woke at the end of the
 world.
 
 5
-00:00:20,610 --> 00:00:25,990
+00:00:20,290 --> 00:00:24,300
 In a valley of rusted trucks. Yes. Trucks,
 indeed.
 
 6
-00:00:26,610 --> 00:00:31,320
+00:00:24,920 --> 00:00:30,380
 Every fallen star hides somewhere in these
 ruins, waiting to be remembered.
 
 7
-00:00:31,690 --> 00:00:37,030
+00:00:30,750 --> 00:00:34,470
 Find one. Earn it. And its legend becomes your
 power.
 
 8
-00:00:37,650 --> 00:00:39,960
+00:00:35,090 --> 00:00:37,610
 Amber, for the heroes of history.
 
 9
-00:00:40,330 --> 00:00:42,180
+00:00:37,980 --> 00:00:40,170
 Silver, for the fables.
 
 10
-00:00:42,550 --> 00:00:44,560
+00:00:40,540 --> 00:00:43,320
 White-gold, for the gods.
 
 11
-00:00:44,930 --> 00:00:50,650
+00:00:43,690 --> 00:00:49,870
 And one star with no light at all... that only
 one soul may ever hold.
 
 12
-00:00:51,570 --> 00:00:56,660
+00:00:50,790 --> 00:00:56,850
 In Kindle, the last town, an undying lantern
 counts every star remembered.
 
 13
-00:00:57,280 --> 00:01:01,520
+00:00:57,470 --> 00:01:01,980
 Beyond it, the Forgotten hunt. Paper, ink and
 ash.
 
 14
-00:01:01,890 --> 00:01:08,140
+00:01:02,350 --> 00:01:07,160
 Break them. Take their star dust. Forge your
 weapons from their remains.
 
 15
-00:01:08,510 --> 00:01:12,040
+00:01:07,530 --> 00:01:10,690
 And grow stronger... without end.
 
 16
-00:01:12,660 --> 00:01:15,540
+00:01:11,310 --> 00:01:15,220
 Run the sunken towers of Old Babel.
 
 17
-00:01:16,160 --> 00:01:18,710
+00:01:15,840 --> 00:01:19,170
 Climb the forest that swallowed a city.
 
 18
-00:01:19,330 --> 00:01:21,260
+00:01:19,790 --> 00:01:22,100
 Wade the Drowned Coast.
 
 19
-00:01:21,880 --> 00:01:24,540
+00:01:22,720 --> 00:01:25,370
 Ride the dark rails of the Underway.
 
 20
-00:01:25,160 --> 00:01:28,360
+00:01:25,990 --> 00:01:31,120
 Cross the Glasslands, where the desert burned to
 mirror...
 
 21
-00:01:28,980 --> 00:01:32,030
+00:01:31,740 --> 00:01:35,630
 ...and the frozen peaks of the Frostbound Reach.
 
 22
-00:01:32,650 --> 00:01:37,590
+00:01:36,250 --> 00:01:42,080
 And always, to the north... the Wound, where the
 first star fell.
 
 23
-00:01:37,960 --> 00:01:39,870
+00:01:42,450 --> 00:01:44,950
 There are no rules there.
 
 24
-00:01:40,690 --> 00:01:43,790
+00:01:45,770 --> 00:01:49,340
 Above it, islands float on broken starlight.
 
 25
-00:01:44,410 --> 00:01:48,370
+00:01:49,960 --> 00:01:53,870
 Below it, a tower that descends... forever.
 
 26
-00:01:48,990 --> 00:01:51,820
+00:01:54,490 --> 00:01:57,810
 And even the air itself can tear open.
 
 27
-00:01:52,440 --> 00:01:58,730
+00:01:58,430 --> 00:02:04,280
 Others woke as you did. Some will stand beside
 you. Some will hunt you.
 
 28
-00:01:59,350 --> 00:02:04,060
+00:02:04,900 --> 00:02:10,990
 No one will show you the way. Only what you are
 wise enough to see.
 
 29
-00:02:05,080 --> 00:02:06,660
+00:02:12,010 --> 00:02:13,960
 The stars fell.
 
 30
-00:02:07,230 --> 00:02:08,430
+00:02:14,530 --> 00:02:16,840
 You woke up.
 
 31
-00:02:09,000 --> 00:02:10,330
+00:02:17,410 --> 00:02:18,840
 Remember them.
