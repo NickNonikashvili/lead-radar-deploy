@@ -1,0 +1,1545 @@
+{
+ "categories": [
+  {
+   "category": "Swords",
+   "declared": 16,
+   "items": [
+    {
+     "name": "Rust Machete",
+     "rarity": "Common",
+     "effect": "A starter blade. Cheap to enhance.",
+     "source": "Starter / Graveyard"
+    },
+    {
+     "name": "Rebar Blade",
+     "rarity": "Common",
+     "effect": "Heavy attacks +10% knockback.",
+     "source": "Hollowed Scavenger"
+    },
+    {
+     "name": "Lamplighter's Sabre",
+     "rarity": "Uncommon",
+     "effect": "Hits reveal the target for 2 s in darkness.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Stop-Sign Cleaver",
+     "rarity": "Uncommon",
+     "effect": "Heavy attacks stagger monsters.",
+     "source": "Forge"
+    },
+    {
+     "name": "Clerk's Letter Opener",
+     "rarity": "Uncommon",
+     "effect": "+8% crit chance on targets not facing you.",
+     "source": "Faceless Clerk"
+    },
+    {
+     "name": "Glassedge",
+     "rarity": "Rare",
+     "effect": "+15% damage to shields and blocking targets.",
+     "source": "Glass-backed Wolf"
+    },
+    {
+     "name": "Gargoyle's Fang",
+     "rarity": "Rare",
+     "effect": "Attacks during a wall-run deal +15%.",
+     "source": "Spire Gargoyle"
+    },
+    {
+     "name": "Inkstained Longsword",
+     "rarity": "Rare",
+     "effect": "Hits drain 3 stamina.",
+     "source": "Unwritten Knight"
+    },
+    {
+     "name": "Tidecaller",
+     "rarity": "Epic",
+     "effect": "Attacks in water deal +20% and push a small wave.",
+     "source": "Deep Crab Queen"
+    },
+    {
+     "name": "Spire Warden's Blade",
+     "rarity": "Epic",
+     "effect": "The first hit after falling 20+ studs deals +40%.",
+     "source": "The Spire Warden"
+    },
+    {
+     "name": "Ember of Kindle",
+     "rarity": "Legendary",
+     "effect": "Hits burn. Water can't put out its fire.",
+     "source": "Forge"
+    },
+    {
+     "name": "Last Oath",
+     "rarity": "Legendary",
+     "effect": "When an ally falls within 20 studs, +25% damage for 10 s.",
+     "source": "Mission: Leonidas (rare)"
+    },
+    {
+     "name": "Hoarfrost Sabre",
+     "rarity": "Legendary",
+     "effect": "Every 5th hit freezes the ground under the target.",
+     "source": "Captain Hoarfrost"
+    },
+    {
+     "name": "Caliburn Shard",
+     "rarity": "Mythic",
+     "effect": "Can't be knocked from your hand. +10% damage while above 90% health.",
+     "source": "Mission: King Arthur"
+    },
+    {
+     "name": "Starfall Edge",
+     "rarity": "Mythic",
+     "effect": "Heavy attacks drop a small star on the target 1 s later.",
+     "source": "The Star-Eater"
+    },
+    {
+     "name": "The First Light",
+     "rarity": "Celestial",
+     "effect": "Hits draw lines of light between enemies; 15% of damage to one spreads to all linked.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Katanas",
+   "declared": 9,
+   "items": [
+    {
+     "name": "Scrap Katana",
+     "rarity": "Common",
+     "effect": "Simple, light, fast.",
+     "source": "Forge"
+    },
+    {
+     "name": "Tape-Wrapped Blade",
+     "rarity": "Uncommon",
+     "effect": "+5% draw-attack speed.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Moonwater Katana",
+     "rarity": "Rare",
+     "effect": "Perfect parries heal 3% health.",
+     "source": "Aurora Fox"
+    },
+    {
+     "name": "Paper Crane Blade",
+     "rarity": "Rare",
+     "effect": "Weightless: +5% attack speed, -10% knockback dealt.",
+     "source": "Paper Dryad"
+    },
+    {
+     "name": "Drying Pole",
+     "rarity": "Epic",
+     "effect": "Enormously long (+40% reach), slower swings.",
+     "source": "Mission: Musashi"
+    },
+    {
+     "name": "Oar of Ganryu",
+     "rarity": "Legendary",
+     "effect": "Breaks posture 30% faster.",
+     "source": "Mission: Musashi (rare)"
+    },
+    {
+     "name": "Fox-Fire Katana",
+     "rarity": "Legendary",
+     "effect": "Draw-slashes leave a trail of blue fire.",
+     "source": "Mission: The Kitsune"
+    },
+    {
+     "name": "Naginata of the Thousand",
+     "rarity": "Legendary",
+     "effect": "Polearm-katana: sweeps hit all around; +3% damage per nearby enemy.",
+     "source": "Mission: Tomoe Gozen"
+    },
+    {
+     "name": "Severance",
+     "rarity": "Mythic",
+     "effect": "Draw-slashes cut projectiles out of the air.",
+     "source": "Depth Lord: The Mirror Legion"
+    }
+   ]
+  },
+  {
+   "category": "Greatswords, Greataxes and Hammers",
+   "declared": 12,
+   "items": [
+    {
+     "name": "Girder Greatsword",
+     "rarity": "Common",
+     "effect": "A steel beam with a handle.",
+     "source": "Forge"
+    },
+    {
+     "name": "Wrecking-Ball Flail",
+     "rarity": "Uncommon",
+     "effect": "Real physics flail; knockback scales with swing speed.",
+     "source": "Forge"
+    },
+    {
+     "name": "Lumberjack Axe",
+     "rarity": "Uncommon",
+     "effect": "+20% damage to wooden structures and Barkback Boars.",
+     "source": "Barkback Boar"
+    },
+    {
+     "name": "Tow-King's Hook",
+     "rarity": "Rare",
+     "effect": "Heavy attacks pull the target 6 studs toward you.",
+     "source": "The Tow-King"
+    },
+    {
+     "name": "Antler Cleaver",
+     "rarity": "Epic",
+     "effect": "+20% damage against Forgotten.",
+     "source": "The Antlered Unwritten"
+    },
+    {
+     "name": "Rail-Spike Hammer",
+     "rarity": "Epic",
+     "effect": "Slams leave a rail you can grind along.",
+     "source": "The Last Train"
+    },
+    {
+     "name": "Avalanche Maul",
+     "rarity": "Epic",
+     "effect": "Hits on slopes launch targets downhill.",
+     "source": "Avalanche Golem"
+    },
+    {
+     "name": "Elephant-Tusk Glaive",
+     "rarity": "Legendary",
+     "effect": "+30% damage while mounted.",
+     "source": "Mission: Hannibal"
+    },
+    {
+     "name": "Myth Engine Piston",
+     "rarity": "Legendary",
+     "effect": "Every 3rd heavy hit vents a steam blast that knocks back everyone nearby.",
+     "source": "Myth Engine Atlas"
+    },
+    {
+     "name": "Steel-Driving Hammer",
+     "rarity": "Legendary",
+     "effect": "+50% damage to constructs and summons.",
+     "source": "Mission: John Henry"
+    },
+    {
+     "name": "Craterheart",
+     "rarity": "Mythic",
+     "effect": "Hits build heat. At full heat, your next slam leaves a crater.",
+     "source": "The Crater Heart"
+    },
+    {
+     "name": "Titanfall",
+     "rarity": "Celestial",
+     "effect": "Heavy attacks become falling-star slams with twice the area.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Daggers",
+   "declared": 10,
+   "items": [
+    {
+     "name": "Shiv",
+     "rarity": "Common",
+     "effect": "A sharpened piece of scrap.",
+     "source": "Starter"
+    },
+    {
+     "name": "Bottle-Glass Knife",
+     "rarity": "Common",
+     "effect": "Crits shatter for a tiny burst of area damage.",
+     "source": "Glass Crow"
+    },
+    {
+     "name": "Twin Can-Openers",
+     "rarity": "Uncommon",
+     "effect": "Twin daggers. +5% attack speed.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Rat King's Tooth",
+     "rarity": "Uncommon",
+     "effect": "Poisons for 1% health per second for 3 s.",
+     "source": "Tunnel Rat Swarm"
+    },
+    {
+     "name": "Moth-Wing Dirks",
+     "rarity": "Rare",
+     "effect": "+10% move speed while in stealth.",
+     "source": "Lantern Moth"
+    },
+    {
+     "name": "Mirage Kris",
+     "rarity": "Epic",
+     "effect": "Attacks from stealth leave a fake afterimage behind.",
+     "source": "Mirage Stalker"
+    },
+    {
+     "name": "Stationmaster's Pocketknife",
+     "rarity": "Epic",
+     "effect": "Backstabs cut every cooldown by 1 s.",
+     "source": "Stationmaster"
+    },
+    {
+     "name": "Wolf's Smile",
+     "rarity": "Legendary",
+     "effect": "Finishes monsters below 8% health instantly.",
+     "source": "Mission: The Big Bad Wolf"
+    },
+    {
+     "name": "Nightglass Pair",
+     "rarity": "Legendary",
+     "effect": "At night, crits blind for 1 s.",
+     "source": "Starfall Rifts (night)"
+    },
+    {
+     "name": "Whisper",
+     "rarity": "Mythic",
+     "effect": "Your footsteps and hits make no sound.",
+     "source": "Depth Lord: The Hollow Choir"
+    }
+   ]
+  },
+  {
+   "category": "Spears and Polearms",
+   "declared": 8,
+   "items": [
+    {
+     "name": "Pipe Spear",
+     "rarity": "Common",
+     "effect": "A pipe with a knife taped to it.",
+     "source": "Forge"
+    },
+    {
+     "name": "Signpost Pike",
+     "rarity": "Uncommon",
+     "effect": "+10% reach.",
+     "source": "Hollowed Scavenger"
+    },
+    {
+     "name": "Harpoon",
+     "rarity": "Rare",
+     "effect": "Throw it to reel a target in.",
+     "source": "Diver Hollowed"
+    },
+    {
+     "name": "Phalanx Dory",
+     "rarity": "Epic",
+     "effect": "+20% damage while an ally stands beside you.",
+     "source": "Frozen Legionary"
+    },
+    {
+     "name": "Lightning-Rod Lance",
+     "rarity": "Legendary",
+     "effect": "Natural lightning that hits you charges it for one triple-damage thrust.",
+     "source": "Storm Harpy"
+    },
+    {
+     "name": "Conqueror's Sarissa",
+     "rarity": "Legendary",
+     "effect": "Every enemy you defeat in a fight adds +2% reach and damage until the fight ends.",
+     "source": "Mission: Alexander"
+    },
+    {
+     "name": "Skyfall Halberd",
+     "rarity": "Mythic",
+     "effect": "Plunging from 30+ studs creates a shockwave.",
+     "source": "Skyfall Sentinel"
+    },
+    {
+     "name": "Worldroot Pike",
+     "rarity": "Celestial",
+     "effect": "Hits root for 0.5 s. A planted spear grows into a climbable tree.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Bows and Crossbows",
+   "declared": 11,
+   "items": [
+    {
+     "name": "PVC Bow",
+     "rarity": "Common",
+     "effect": "Bent plumbing and fishing line.",
+     "source": "Starter"
+    },
+    {
+     "name": "Wheel-Rim Bow",
+     "rarity": "Uncommon",
+     "effect": "+5% draw speed.",
+     "source": "Forge"
+    },
+    {
+     "name": "Crow-Feather Longbow",
+     "rarity": "Rare",
+     "effect": "Arrows fly 15% faster.",
+     "source": "Glass Crow"
+    },
+    {
+     "name": "Thornstring",
+     "rarity": "Rare",
+     "effect": "Arrows leave thorns that slow.",
+     "source": "Thorn Wolf"
+    },
+    {
+     "name": "Mirage Bow",
+     "rarity": "Epic",
+     "effect": "Arrows are invisible for their first 20 studs.",
+     "source": "Mirage Stalker"
+    },
+    {
+     "name": "Gale Crossbow",
+     "rarity": "Epic",
+     "effect": "Bolts ignore wind.",
+     "source": "Gravity Wisp"
+    },
+    {
+     "name": "Harp Bow",
+     "rarity": "Epic",
+     "effect": "Every 3rd fully drawn shot plays a note and homes slightly.",
+     "source": "Mission: Jack and the Beanstalk"
+    },
+    {
+     "name": "Storm-Harpy Recurve",
+     "rarity": "Legendary",
+     "effect": "During storms, arrows chain lightning.",
+     "source": "Storm Harpy"
+    },
+    {
+     "name": "Aurora Longbow",
+     "rarity": "Legendary",
+     "effect": "At night, arrows trail light and deal +15%.",
+     "source": "Aurora Fox (rare)"
+    },
+    {
+     "name": "The Last Arrow",
+     "rarity": "Mythic",
+     "effect": "One arrow. 5x damage. 30 s to 'reload'.",
+     "source": "Depth Lord: The Clockless"
+    },
+    {
+     "name": "Constellation Bow",
+     "rarity": "Celestial",
+     "effect": "Arrows link the enemies they hit; three links burst together.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Guns",
+   "declared": 9,
+   "items": [
+    {
+     "name": "Pipe Pistol",
+     "rarity": "Common",
+     "effect": "Loud and unreliable.",
+     "source": "Forge"
+    },
+    {
+     "name": "Scrap Musket",
+     "rarity": "Common",
+     "effect": "One heavy shot, 3 s reload.",
+     "source": "Starter"
+    },
+    {
+     "name": "Nail Revolver",
+     "rarity": "Uncommon",
+     "effect": "Six fast, light shots.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Blunderbuss",
+     "rarity": "Rare",
+     "effect": "A spread of shot with huge knockback.",
+     "source": "Forge"
+    },
+    {
+     "name": "Signal Flare Gun",
+     "rarity": "Rare",
+     "effect": "Shots ignite and reveal.",
+     "source": "Signal Wraith"
+    },
+    {
+     "name": "Lighthouse Hand Cannon",
+     "rarity": "Epic",
+     "effect": "Heavy shot that blinds in a cone.",
+     "source": "Lighthouse Echo"
+    },
+    {
+     "name": "Pirate Queen's Pistols",
+     "rarity": "Legendary",
+     "effect": "Twin pistols. The first shot after a reload deals +30%.",
+     "source": "Mission: Ching Shih"
+    },
+    {
+     "name": "Myth Rifle",
+     "rarity": "Mythic",
+     "effect": "Charged shots pierce everything in a line.",
+     "source": "Myth Engine: Colossus of Babel"
+    },
+    {
+     "name": "Starshot",
+     "rarity": "Celestial",
+     "effect": "Every crit fires a second bullet made of starlight.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Gauntlets",
+   "declared": 8,
+   "items": [
+    {
+     "name": "Taped Fists",
+     "rarity": "Common",
+     "effect": "Hand wraps.",
+     "source": "Starter"
+    },
+    {
+     "name": "Brass Knuckles",
+     "rarity": "Uncommon",
+     "effect": "+5% posture damage.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Crab-Claw Gauntlets",
+     "rarity": "Rare",
+     "effect": "Grabs deal +20% and hold 0.3 s longer.",
+     "source": "Ash Crab"
+    },
+    {
+     "name": "Shard Golem Fists",
+     "rarity": "Epic",
+     "effect": "Punches leave slowing glass shards on the ground.",
+     "source": "Shard Golem"
+    },
+    {
+     "name": "Rimehorn Knuckles",
+     "rarity": "Epic",
+     "effect": "Charged punches knock back +40%.",
+     "source": "Rimehorn Ram"
+    },
+    {
+     "name": "Hundred-Hand Wraps",
+     "rarity": "Legendary",
+     "effect": "Every 10th hit releases a chi shockwave.",
+     "source": "The Mirror Sphinx"
+    },
+    {
+     "name": "Ogre-Breaker Gauntlets",
+     "rarity": "Legendary",
+     "effect": "+25% damage to enemies larger than you.",
+     "source": "Mission: Momotaro"
+    },
+    {
+     "name": "Fists of the Unwritten",
+     "rarity": "Mythic",
+     "effect": "Hits erase one buff from the target.",
+     "source": "Depth Lord: The Nameless"
+    }
+   ]
+  },
+  {
+   "category": "Scythes",
+   "declared": 7,
+   "items": [
+    {
+     "name": "Field Scythe",
+     "rarity": "Common",
+     "effect": "A farm tool with ambitions.",
+     "source": "Forge"
+    },
+    {
+     "name": "Rusted Sickle-Chain",
+     "rarity": "Uncommon",
+     "effect": "A chain-sickle that pulls.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Moth-Grave Scythe",
+     "rarity": "Rare",
+     "effect": "Kills release moths that heal you 2%.",
+     "source": "Lantern Moth"
+    },
+    {
+     "name": "Crater Reaper",
+     "rarity": "Epic",
+     "effect": "Sweeps leave burning ash.",
+     "source": "Starburnt Hollowed"
+    },
+    {
+     "name": "Ferryman's Scythe",
+     "rarity": "Legendary",
+     "effect": "+1 maximum Soul (Reaper).",
+     "source": "The Last Train"
+    },
+    {
+     "name": "Eclipse Crescent",
+     "rarity": "Mythic",
+     "effect": "At night, sweeps reach 50% further.",
+     "source": "Depth Lord: The Hollow Choir"
+    },
+    {
+     "name": "Harvest of Stars",
+     "rarity": "Celestial",
+     "effect": "Kills drop a small star: +5% damage for 10 s, stacking 5 times.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Catalysts (Staffs, Lanterns, Tomes)",
+   "declared": 11,
+   "items": [
+    {
+     "name": "Broom-Handle Staff",
+     "rarity": "Common",
+     "effect": "It's a broom.",
+     "source": "Forge"
+    },
+    {
+     "name": "Paper Lantern",
+     "rarity": "Common",
+     "effect": "+3% power damage.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Office Ledger",
+     "rarity": "Uncommon",
+     "effect": "Tome. +5% class skill cooldown reduction.",
+     "source": "Faceless Clerk"
+    },
+    {
+     "name": "Moth-Light Lantern",
+     "rarity": "Rare",
+     "effect": "Your powers leave a light that heals allies 1% per second.",
+     "source": "Lantern Moth"
+    },
+    {
+     "name": "Driftwood Staff",
+     "rarity": "Rare",
+     "effect": "+10% power damage in water or rain.",
+     "source": "Kelp Horror"
+    },
+    {
+     "name": "Signal Tome",
+     "rarity": "Epic",
+     "effect": "Your powers travel 15% faster.",
+     "source": "Signal Wraith"
+    },
+    {
+     "name": "Hale's Field Notes",
+     "rarity": "Legendary",
+     "effect": "Constellation cooldowns -10%.",
+     "source": "Hidden somewhere in the Underway"
+    },
+    {
+     "name": "Aurora Staff",
+     "rarity": "Legendary",
+     "effect": "At night, powers deal +15%.",
+     "source": "Aurora Fox"
+    },
+    {
+     "name": "Sphinx Riddle Tome",
+     "rarity": "Legendary",
+     "effect": "Every 3rd power is free: no cooldown.",
+     "source": "The Mirror Sphinx"
+    },
+    {
+     "name": "Lantern of Kindle (replica)",
+     "rarity": "Mythic",
+     "effect": "Allies near you can't be blinded. +12% power damage.",
+     "source": "Forge"
+    },
+    {
+     "name": "The Firmament Codex",
+     "rarity": "Celestial",
+     "effect": "Each different power used in a row adds +5% damage (up to 6 times).",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Shields",
+   "declared": 8,
+   "items": [
+    {
+     "name": "Car-Door Shield",
+     "rarity": "Common",
+     "effect": "Blocks projectiles completely.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Manhole Cover",
+     "rarity": "Uncommon",
+     "effect": "+10% posture capacity.",
+     "source": "Forge"
+    },
+    {
+     "name": "Riot Shield",
+     "rarity": "Rare",
+     "effect": "Transparent: you can see through it while blocking.",
+     "source": "Drowned Commuter"
+    },
+    {
+     "name": "Crab Queen's Buckler",
+     "rarity": "Epic",
+     "effect": "Perfect blocks pinch: 0.4 s stun.",
+     "source": "Deep Crab Queen"
+    },
+    {
+     "name": "Hoplite's Aspis",
+     "rarity": "Legendary",
+     "effect": "Shield bash knockback +30%; allies behind you +5% damage reduction.",
+     "source": "Mission: Leonidas"
+    },
+    {
+     "name": "Mirror Shield",
+     "rarity": "Legendary",
+     "effect": "Reflects beams.",
+     "source": "The Mirror Sphinx / Mission: Medusa"
+    },
+    {
+     "name": "Bulwark of the Wound",
+     "rarity": "Mythic",
+     "effect": "Regenerate 1% health per second while blocking.",
+     "source": "The Crater Heart"
+    },
+    {
+     "name": "Aegis of the Last Night",
+     "rarity": "Celestial",
+     "effect": "Perfect blocks raise a 3 s dome that stops all projectiles.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Head (Hats, Helmets, Hoods, Masks)",
+   "declared": 20,
+   "items": [
+    {
+     "name": "Hard Hat",
+     "rarity": "Common",
+     "effect": "+5% damage reduction against falling debris.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Traffic Cone",
+     "rarity": "Common",
+     "effect": "+3% knockback resistance. Looks ridiculous. Everyone wears it.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Bucket Helm",
+     "rarity": "Common",
+     "effect": "+2% damage reduction.",
+     "source": "Forge"
+    },
+    {
+     "name": "Lamplighter's Cap",
+     "rarity": "Uncommon",
+     "effect": "+5% XP at night.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Clerk's Visor",
+     "rarity": "Uncommon",
+     "effect": "+3% crit chance.",
+     "source": "Faceless Clerk"
+    },
+    {
+     "name": "Paper Crown",
+     "rarity": "Uncommon",
+     "effect": "+5% XP from Forgotten.",
+     "source": "Paper Dryad"
+    },
+    {
+     "name": "Diving Helmet",
+     "rarity": "Rare",
+     "effect": "Breathe underwater forever. +10% damage reduction in water.",
+     "source": "Diver Hollowed"
+    },
+    {
+     "name": "Gargoyle Hood",
+     "rarity": "Rare",
+     "effect": "+10% damage reduction while on rooftops.",
+     "source": "Spire Gargoyle"
+    },
+    {
+     "name": "Faceless Mask",
+     "rarity": "Epic",
+     "effect": "Players more than 30 studs away can't see your name.",
+     "source": "Faceless Clerk (rare)"
+    },
+    {
+     "name": "Antler Crown",
+     "rarity": "Epic",
+     "effect": "+5% damage against Forgotten, +5% health.",
+     "source": "The Antlered Unwritten"
+    },
+    {
+     "name": "Witch's Hat",
+     "rarity": "Epic",
+     "effect": "Your curses last 10% longer.",
+     "source": "Mission: Baba Yaga"
+    },
+    {
+     "name": "Stationmaster's Cap",
+     "rarity": "Epic",
+     "effect": "+10% move speed in the Underway.",
+     "source": "Stationmaster"
+    },
+    {
+     "name": "Sunglass-Eye Visor",
+     "rarity": "Legendary",
+     "effect": "Immune to blinds. +5% crit chance.",
+     "source": "The Mirror Sphinx (rare)"
+    },
+    {
+     "name": "Captain's Tricorn",
+     "rarity": "Legendary",
+     "effect": "+10% damage on boats and at sea.",
+     "source": "Captain Hoarfrost"
+    },
+    {
+     "name": "Pumpkin Head",
+     "rarity": "Legendary",
+     "effect": "Lock-on slides off you.",
+     "source": "Mission: The Headless Horseman"
+    },
+    {
+     "name": "Fox Mask",
+     "rarity": "Legendary",
+     "effect": "After a sidestep, 1 s of invisibility (60 s cooldown).",
+     "source": "Mission: The Kitsune"
+    },
+    {
+     "name": "Myth Pilot Helm",
+     "rarity": "Mythic",
+     "effect": "+15% damage while mounted or in a vehicle.",
+     "source": "Myth Engine Atlas"
+    },
+    {
+     "name": "Crown of the Depths",
+     "rarity": "Mythic",
+     "effect": "+1% damage per 100 Descent floors you've reached (max 20%).",
+     "source": "Depth Lord (any)"
+    },
+    {
+     "name": "Ashen Halo",
+     "rarity": "Mythic",
+     "effect": "Stuns on you are 25% shorter.",
+     "source": "The Star-Eater"
+    },
+    {
+     "name": "Starlit Circlet",
+     "rarity": "Celestial",
+     "effect": "+10% power damage. Your constellation's star hovers above your head.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Chest",
+   "declared": 14,
+   "items": [
+    {
+     "name": "Hi-Vis Vest",
+     "rarity": "Common",
+     "effect": "Allies can see you through walls.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Leather Jacket",
+     "rarity": "Common",
+     "effect": "+3% health.",
+     "source": "Starter"
+    },
+    {
+     "name": "Scrap Plate",
+     "rarity": "Uncommon",
+     "effect": "+5% damage reduction, -3% speed.",
+     "source": "Forge"
+    },
+    {
+     "name": "Lamplighter's Coat",
+     "rarity": "Uncommon",
+     "effect": "+5% healing received.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Barkhide Vest",
+     "rarity": "Rare",
+     "effect": "+8% health, but you take 10% more fire damage.",
+     "source": "Barkback Boar"
+    },
+    {
+     "name": "Ash-Shell Cuirass",
+     "rarity": "Rare",
+     "effect": "+10% damage reduction from the front.",
+     "source": "Ash Crab"
+    },
+    {
+     "name": "Wetsuit",
+     "rarity": "Rare",
+     "effect": "+30% swim speed.",
+     "source": "Diver Hollowed"
+    },
+    {
+     "name": "Mirage-Silk Robe",
+     "rarity": "Epic",
+     "effect": "+10% power damage, -5% health.",
+     "source": "Mirage Stalker"
+    },
+    {
+     "name": "Frozen Legion Mail",
+     "rarity": "Epic",
+     "effect": "+12% damage reduction. Cold never slows you.",
+     "source": "Frozen Legionary"
+    },
+    {
+     "name": "Queen's Carapace Plate",
+     "rarity": "Epic",
+     "effect": "Fully blocks the first hit every 15 s.",
+     "source": "Deep Crab Queen"
+    },
+    {
+     "name": "Sentinel Plate",
+     "rarity": "Legendary",
+     "effect": "+15% damage reduction, -5% speed.",
+     "source": "Skyfall Sentinel"
+    },
+    {
+     "name": "Coat of the Long Night",
+     "rarity": "Legendary",
+     "effect": "+8% damage at night.",
+     "source": "Starfall Rifts (night)"
+    },
+    {
+     "name": "Myth Engine Frame",
+     "rarity": "Mythic",
+     "effect": "+20% health. Your knockback resistance doubles.",
+     "source": "Myth Engine: Colossus of Babel"
+    },
+    {
+     "name": "Mantle of Ten Thousand Nights",
+     "rarity": "Celestial",
+     "effect": "+1% damage for every in-game night survived without dying (max 20%).",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Cloaks",
+   "declared": 20,
+   "items": [
+    {
+     "name": "Tarp Cloak",
+     "rarity": "Common",
+     "effect": "+2% health.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Burlap Poncho",
+     "rarity": "Common",
+     "effect": "+10% damage reduction in rain.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Red Hooded Cloak",
+     "rarity": "Uncommon",
+     "effect": "Cosmetic. No stats. (As far as anyone knows.)",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Ash Shroud",
+     "rarity": "Uncommon",
+     "effect": "You're much harder to see in Ash Storms.",
+     "source": "Forge"
+    },
+    {
+     "name": "Moth-Wing Cape",
+     "rarity": "Rare",
+     "effect": "Glide 30% longer.",
+     "source": "Lantern Moth"
+    },
+    {
+     "name": "Kelp Cape",
+     "rarity": "Rare",
+     "effect": "+15% swim speed.",
+     "source": "Kelp Horror"
+    },
+    {
+     "name": "Thorn Mantle",
+     "rarity": "Rare",
+     "effect": "Melee attackers take 3% of their damage back.",
+     "source": "Thorn Wolf"
+    },
+    {
+     "name": "Oilskin of the Keeper",
+     "rarity": "Epic",
+     "effect": "+15% damage reduction against lightning.",
+     "source": "Lighthouse Echo"
+    },
+    {
+     "name": "Mirage Veil",
+     "rarity": "Epic",
+     "effect": "Standing still for 2 s makes you nearly transparent.",
+     "source": "Mirage Stalker"
+    },
+    {
+     "name": "Choir Robes",
+     "rarity": "Epic",
+     "effect": "+8% damage at night. Rust Choir allegiance only.",
+     "source": "Rust Choir rank"
+    },
+    {
+     "name": "Lamplighter's Long Coat",
+     "rarity": "Epic",
+     "effect": "+8% damage in daylight. Lamplighter allegiance only.",
+     "source": "Lamplighter rank"
+    },
+    {
+     "name": "Wax-Feather Cloak",
+     "rarity": "Legendary",
+     "effect": "Lets you glide. Melts in daylight above 200 studs.",
+     "source": "Mission: Icarus"
+    },
+    {
+     "name": "Snow Queen's Train",
+     "rarity": "Legendary",
+     "effect": "Your footsteps freeze water.",
+     "source": "Mission: The Snow Queen"
+    },
+    {
+     "name": "Aurora-Pelt Cloak",
+     "rarity": "Legendary",
+     "effect": "+10% speed at night.",
+     "source": "Forge"
+    },
+    {
+     "name": "Headless Rider's Cape",
+     "rarity": "Legendary",
+     "effect": "+20% speed while mounted.",
+     "source": "Mission: The Headless Horseman"
+    },
+    {
+     "name": "Patchwork of Strays",
+     "rarity": "Legendary",
+     "effect": "+1% XP for each different region you've visited today (max 10%).",
+     "source": "Forge"
+    },
+    {
+     "name": "Starless Cloak",
+     "rarity": "Mythic",
+     "effect": "You don't show up on minimaps or to tracking abilities.",
+     "source": "Depth Lord: The Nameless"
+    },
+    {
+     "name": "Sky-Ray Membrane",
+     "rarity": "Mythic",
+     "effect": "Glide forever inside updrafts. +15% damage in the air.",
+     "source": "Forge"
+    },
+    {
+     "name": "Cloak of Falling Stars",
+     "rarity": "Mythic",
+     "effect": "Sprinting leaves a trail of falling stars that hits anyone chasing you.",
+     "source": "The Star-Eater"
+    },
+    {
+     "name": "The Night Sky",
+     "rarity": "Celestial",
+     "effect": "Shows your server's Living Sky. +2% power damage per constellation you own (max 40%).",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Hands",
+   "declared": 8,
+   "items": [
+    {
+     "name": "Work Gloves",
+     "rarity": "Common",
+     "effect": "Climbing costs 5% less stamina.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Fingerless Gloves",
+     "rarity": "Common",
+     "effect": "+2% attack speed.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Cable-Wrapped Gloves",
+     "rarity": "Uncommon",
+     "effect": "+10% grapple range.",
+     "source": "Cable Serpent"
+    },
+    {
+     "name": "Glasscutter Gloves",
+     "rarity": "Rare",
+     "effect": "Crits slow by 10%.",
+     "source": "Glass-backed Wolf"
+    },
+    {
+     "name": "Signal-Coil Bracers",
+     "rarity": "Epic",
+     "effect": "Every 10 s, your next hit shocks.",
+     "source": "Signal Wraith"
+    },
+    {
+     "name": "Smith's Gloves",
+     "rarity": "Epic",
+     "effect": "-10% forging costs while worn.",
+     "source": "Forge"
+    },
+    {
+     "name": "Ember-Grip Gloves",
+     "rarity": "Legendary",
+     "effect": "+15% fire damage.",
+     "source": "The Crater Heart"
+    },
+    {
+     "name": "Giant's Grip",
+     "rarity": "Mythic",
+     "effect": "Grabs can't be broken and deal +30%.",
+     "source": "Driftstone Colossus"
+    }
+   ]
+  },
+  {
+   "category": "Feet",
+   "declared": 9,
+   "items": [
+    {
+     "name": "Sneakers",
+     "rarity": "Common",
+     "effect": "+3% sprint speed.",
+     "source": "Starter"
+    },
+    {
+     "name": "Steel-Toe Boots",
+     "rarity": "Common",
+     "effect": "Kicks knock back 10% further.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Rubber Boots",
+     "rarity": "Uncommon",
+     "effect": "Immune to electrified water.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Crampons",
+     "rarity": "Rare",
+     "effect": "Never slip on ice. +10% speed on snow.",
+     "source": "Rimehorn Ram"
+    },
+    {
+     "name": "Gargoyle Talons",
+     "rarity": "Rare",
+     "effect": "Wall-runs last 0.5 s longer.",
+     "source": "Spire Gargoyle"
+    },
+    {
+     "name": "Seven-League Boots",
+     "rarity": "Legendary",
+     "effect": "+15% sprint speed. Landing rolls cost no stamina.",
+     "source": "Starfall Rifts"
+    },
+    {
+     "name": "Glass Slippers",
+     "rarity": "Legendary",
+     "effect": "At in-game midnight they shatter: +30% speed for one in-game hour, then they reform.",
+     "source": "Mission: Cinderella"
+    },
+    {
+     "name": "Gravity Boots",
+     "rarity": "Mythic",
+     "effect": "Double jump.",
+     "source": "Gravity Wisp (very rare)"
+    },
+    {
+     "name": "Boots of the Long Walk",
+     "rarity": "Celestial",
+     "effect": "Walking never costs stamina and gives +10% damage reduction.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Rings",
+   "declared": 12,
+   "items": [
+    {
+     "name": "Washer Ring",
+     "rarity": "Common",
+     "effect": "+1% health.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Bottle-Cap Ring",
+     "rarity": "Common",
+     "effect": "+2% Star Dust.",
+     "source": "Rust Rat"
+    },
+    {
+     "name": "Copper-Wire Ring",
+     "rarity": "Uncommon",
+     "effect": "+3% attack speed.",
+     "source": "Cable Serpent"
+    },
+    {
+     "name": "Brine Pearl Ring",
+     "rarity": "Rare",
+     "effect": "+5% healing received.",
+     "source": "Forge"
+    },
+    {
+     "name": "Ticket-Stub Band",
+     "rarity": "Rare",
+     "effect": "+5% XP.",
+     "source": "Forge"
+    },
+    {
+     "name": "Thorn Ring",
+     "rarity": "Rare",
+     "effect": "+4% crit damage.",
+     "source": "Thorn Wolf"
+    },
+    {
+     "name": "Signet of the Iceni",
+     "rarity": "Epic",
+     "effect": "+10% damage for 5 s after an ally is downed.",
+     "source": "Mission: Boudica"
+    },
+    {
+     "name": "Ring of Gyges",
+     "rarity": "Legendary",
+     "effect": "Turn it to vanish for 3 s (90 s cooldown).",
+     "source": "The Mirror Sphinx"
+    },
+    {
+     "name": "Golden-Goose Ring",
+     "rarity": "Legendary",
+     "effect": "+12% Star Dust.",
+     "source": "Mission: Jack and the Beanstalk"
+    },
+    {
+     "name": "Spindle Ring",
+     "rarity": "Legendary",
+     "effect": "1% of the damage you deal is spun into Star Dust.",
+     "source": "Mission: Rumpelstiltskin"
+    },
+    {
+     "name": "Ring of the Depths",
+     "rarity": "Mythic",
+     "effect": "+2% to everything per Depth Lord you've defeated (max 20%).",
+     "source": "Depth Lord (any)"
+    },
+    {
+     "name": "Halo Ring of the Firmament",
+     "rarity": "Celestial",
+     "effect": "+8% to every stat.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Amulets",
+   "declared": 10,
+   "items": [
+    {
+     "name": "Dog Tag",
+     "rarity": "Common",
+     "effect": "+2% health.",
+     "source": "Hollowed Scavenger"
+    },
+    {
+     "name": "Key on a String",
+     "rarity": "Common",
+     "effect": "+2% XP.",
+     "source": "Graveyard"
+    },
+    {
+     "name": "Lantern Pendant",
+     "rarity": "Uncommon",
+     "effect": "A small light that follows you.",
+     "source": "Kindle shop"
+    },
+    {
+     "name": "Moth Locket",
+     "rarity": "Rare",
+     "effect": "+5% damage at night.",
+     "source": "Lantern Moth"
+    },
+    {
+     "name": "Compass of Hoarfrost",
+     "rarity": "Epic",
+     "effect": "+8% move speed out of combat.",
+     "source": "Captain Hoarfrost"
+    },
+    {
+     "name": "Stationmaster's Watch",
+     "rarity": "Epic",
+     "effect": "-5% cooldowns.",
+     "source": "Stationmaster (rare)"
+    },
+    {
+     "name": "Feather Pendant",
+     "rarity": "Legendary",
+     "effect": "Fall damage halved.",
+     "source": "Sky Ray"
+    },
+    {
+     "name": "Crater Heartstone",
+     "rarity": "Legendary",
+     "effect": "+10% fire damage, +5% health.",
+     "source": "Forge"
+    },
+    {
+     "name": "Locket with No Photo",
+     "rarity": "Mythic",
+     "effect": "+8% all damage. The frame is empty.",
+     "source": "Depth Lord: The Nameless"
+    },
+    {
+     "name": "Amulet of the First Star",
+     "rarity": "Celestial",
+     "effect": "+10% power damage. Constellation Mastery grows 50% faster.",
+     "source": "Celestial Forge"
+    }
+   ]
+  },
+  {
+   "category": "Relics",
+   "declared": 10,
+   "items": [
+    {
+     "name": "Paper Star",
+     "rarity": "Uncommon",
+     "effect": "+5% Star Dust. Lost if you die in a Deadzone.",
+     "source": "Paper Dryad"
+    },
+    {
+     "name": "Lead Lungs",
+     "rarity": "Rare",
+     "effect": "+20% stamina, -5% speed.",
+     "source": "Forge"
+    },
+    {
+     "name": "Tortoise-Shell Charm",
+     "rarity": "Rare",
+     "effect": "+10% damage reduction, -8% speed.",
+     "source": "Mission: The Tortoise"
+    },
+    {
+     "name": "Ink Vial",
+     "rarity": "Rare",
+     "effect": "Every 20 s, your next hit removes one enemy buff.",
+     "source": "Unwritten Knight"
+    },
+    {
+     "name": "Glass Heart",
+     "rarity": "Epic",
+     "effect": "+10% damage dealt, +10% damage taken.",
+     "source": "Glass-backed Wolf"
+    },
+    {
+     "name": "Hare's Foot",
+     "rarity": "Epic",
+     "effect": "+8% sprint speed, -8% damage reduction.",
+     "source": "Mission: The Tortoise (rare)"
+    },
+    {
+     "name": "Wishbone",
+     "rarity": "Epic",
+     "effect": "Once per real hour, survive a lethal hit at 1 health.",
+     "source": "Starfall Rifts"
+    },
+    {
+     "name": "Broken Watch (3:12)",
+     "rarity": "Legendary",
+     "effect": "Once per fight, snap back to where you stood 2 s ago.",
+     "source": "The Last Train"
+    },
+    {
+     "name": "Night-Shift Thermos",
+     "rarity": "Legendary",
+     "effect": "At night, regenerate 1% health per second out of combat. +5% XP at night.",
+     "source": "The empty observatory"
+    },
+    {
+     "name": "Fallen Star Setting",
+     "rarity": "Mythic",
+     "effect": "+15% power damage, +10% power cooldowns.",
+     "source": "Forge"
+    }
+   ]
+  }
+ ],
+ "starstones": [
+  {
+   "name": "Ruby",
+   "bonus": "+8% attack"
+  },
+  {
+   "name": "Sapphire",
+   "bonus": "+5% cooldown reduction"
+  },
+  {
+   "name": "Emerald",
+   "bonus": "+8% max health"
+  },
+  {
+   "name": "Topaz",
+   "bonus": "+5% crit chance"
+  },
+  {
+   "name": "Amethyst",
+   "bonus": "+8% power damage"
+  },
+  {
+   "name": "Onyx",
+   "bonus": "+4% damage reduction"
+  },
+  {
+   "name": "Opal",
+   "bonus": "+8% Star Dust and material find"
+  },
+  {
+   "name": "Diamond",
+   "bonus": "+3% to every stat above"
+  }
+ ],
+ "sets": [
+  {
+   "name": "Sky-Diver",
+   "pieces": "Gargoyle Hood, Moth-Wing Cape, Gargoyle Talons, Feather Pendant",
+   "two": "+10% glide time",
+   "four": "Plunging attacks deal +30%"
+  },
+  {
+   "name": "Deep Sea",
+   "pieces": "Diving Helmet, Wetsuit, Kelp Cape, Brine Pearl Ring",
+   "two": "+20% swim speed",
+   "four": "+15% damage and damage reduction in water"
+  },
+  {
+   "name": "Frozen Legion",
+   "pieces": "Frozen Legion Mail, Crampons, Rimehorn Knuckles, Compass of Hoarfrost",
+   "two": "Immune to cold slows",
+   "four": "Your hits chill enemies (-10% speed)"
+  },
+  {
+   "name": "Myth Pilot",
+   "pieces": "Myth Pilot Helm, Myth Engine Frame, Myth Engine Piston, Myth Rifle",
+   "two": "+10% health",
+   "four": "A small Myth drone fights beside you"
+  },
+  {
+   "name": "Night Shift",
+   "pieces": "Coat of the Long Night, Night-Shift Thermos, Nightglass Pair, Moth Locket",
+   "two": "+5% damage at night",
+   "four": "At night, regenerate 1% health per second even in combat"
+  },
+  {
+   "name": "Lamplighter",
+   "pieces": "Lamplighter's Cap, Lamplighter's Coat, Lamplighter's Long Coat, Lantern Pendant",
+   "two": "+5% healing",
+   "four": "Allies near you deal +5% damage"
+  },
+  {
+   "name": "Starlit",
+   "pieces": "Any Celestial items",
+   "two": "3 Celestials: +10% to everything",
+   "four": "5 Celestials: your aura becomes a constellation"
+  }
+ ],
+ "consumables": [
+  {
+   "name": "Ember Flask Refill",
+   "effect": "Refills all 3 flask charges",
+   "price": "200"
+  },
+  {
+   "name": "Greater Ember Flask",
+   "effect": "Heals 70% over 3 s (one use)",
+   "price": "1,500"
+  },
+  {
+   "name": "Starlit Tonic",
+   "effect": "+25% XP for 30 minutes",
+   "price": "5,000"
+  },
+  {
+   "name": "Fortune Tea",
+   "effect": "+25% Star Dust and drops for 30 minutes",
+   "price": "6,000"
+  },
+  {
+   "name": "Comet Candy",
+   "effect": "+15% move speed for 10 minutes",
+   "price": "2,000"
+  },
+  {
+   "name": "Smelling Salts",
+   "effect": "Remove all debuffs",
+   "price": "800"
+  },
+  {
+   "name": "Antidote",
+   "effect": "Cure poison and immunity for 30 s",
+   "price": "300"
+  },
+  {
+   "name": "Warmth Draught",
+   "effect": "Immune to cold for 10 minutes",
+   "price": "400"
+  },
+  {
+   "name": "Ash Bomb",
+   "effect": "Thrown smoke cloud",
+   "price": "600"
+  },
+  {
+   "name": "Glass Bomb",
+   "effect": "Thrown burst of slowing shards",
+   "price": "900"
+  },
+  {
+   "name": "Thunder Jar",
+   "effect": "Thrown 1 s stun",
+   "price": "1,500"
+  },
+  {
+   "name": "Wayfire Kit",
+   "effect": "Build a campfire anywhere (respawn point)",
+   "price": "1,200"
+  },
+  {
+   "name": "Torches (x5) / Matches (x10)",
+   "effect": "Light",
+   "price": "100 / 50"
+  },
+  {
+   "name": "Revival Feather",
+   "effect": "Revive in place once (monsters only, not PvP)",
+   "price": "25,000"
+  },
+  {
+   "name": "Descent Ward",
+   "effect": "Save your Endless Descent floor if you die once",
+   "price": "50,000"
+  }
+ ]
+}

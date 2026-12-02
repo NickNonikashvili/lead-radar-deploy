@@ -1,0 +1,2044 @@
+[
+ {
+  "name": "Musashi",
+  "epithet": "The Sword Saint",
+  "grade": "Historical",
+  "style": "Dual blades, counter-fighter",
+  "region": "The Rootwild",
+  "blurb": "The undefeated duelist who fought with two swords and once won with a blade carved from an oar.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Two Heavens",
+    "effect": "You can parry with either blade. A perfect parry gives a free, instant counter-slash."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Void Step",
+    "effect": "A silent step forward that passes through an enemy's swing if timed during its windup, leaving you behind them."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Late Arrival",
+    "effect": "For 5 s your next attack is delayed by 0.4 s and cannot be parried. Punishes players who parry on reflex."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Oar Blade",
+    "effect": "Draw a huge wooden blade for one slow overhead that breaks posture instantly on hit or block."
+   }
+  ],
+  "counterplay": "Void Step needs your windup to pass through; throw lights instead of heavies. Late Arrival is beaten by simply blocking or stepping back."
+ },
+ {
+  "name": "Leonidas",
+  "epithet": "The Last Stand",
+  "grade": "Historical",
+  "style": "Shield and spear, anchor",
+  "region": "The Frostbound Reach",
+  "blurb": "The king who held a narrow pass with three hundred against an empire.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Phalanx",
+    "effect": "Allies standing within 8 studs behind you take 30% less damage from projectiles in front of you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Shield Wall",
+    "effect": "Plant your shield as a physics wall for 4 s. It blocks everything from the front but can be shoved back by heavy attacks."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Spartan Kick",
+    "effect": "A front kick with massive knockback. Near a ledge, it is a kill."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Hold the Line",
+    "effect": "For 6 s you can't be knocked back, ragdolled or posture-broken, but you can't sprint."
+   }
+  ],
+  "counterplay": "Get behind him. The shield only faces one way. Hold the Line makes him slow; kite him."
+ },
+ {
+  "name": "Joan of Arc",
+  "epithet": "The Maid of Orleans",
+  "grade": "Historical",
+  "style": "Banner-spear, frontline support",
+  "region": "Old Babel",
+  "blurb": "The young commander with a banner who broke a siege nobody believed could be broken.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Voices",
+    "effect": "You hear a faint whisper 0.3 s before an enemy behind you attacks, from their direction."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Banner",
+    "effect": "Plant your banner. Allies near it regain stamina faster and resist slows."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Siege Breaker",
+    "effect": "A charging lunge that breaks shields and destructible walls."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Relief of Orleans",
+    "effect": "A rallying cry: allies within 20 studs are cleansed of slows and stuns and gain 15% speed for 5 s."
+   }
+  ],
+  "counterplay": "Kill the banner first (it has health). Siege Breaker is a straight line; sidestep it."
+ },
+ {
+  "name": "Tesla",
+  "epithet": "The Lightning Tamer",
+  "grade": "Historical",
+  "style": "Ranged electricity, zoning",
+  "region": "The Drowned Coast",
+  "blurb": "The inventor who dreamed of free power through the air and claimed he had built a death ray.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Alternating Current",
+    "effect": "Your electric hits jump to a second enemy within 6 studs. Water you touch carries your lightning."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Coil",
+    "effect": "Deploy a Tesla coil that zaps enemies in range every second. It can be destroyed."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Wireless Power",
+    "effect": "Tether to an ally to make their melee hits shock, or tether to an enemy to drain them slowly."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Death Ray",
+    "effect": "Charge for 2 s, then fire a long-range beam. Huge damage, huge visible telegraph."
+   }
+  ],
+  "counterplay": "Stay out of water. Break line of sight during the Death Ray charge. Coils die to two heavy hits."
+ },
+ {
+  "name": "Archimedes",
+  "epithet": "The Engineer of Syracuse",
+  "grade": "Historical",
+  "style": "Physics manipulation",
+  "region": "The Glasslands",
+  "blurb": "The mathematician who defended his city with mirrors, levers and a giant claw.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Eureka",
+    "effect": "Objects you throw or launch hit 25% harder, and you see their trajectory before you throw."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Lever",
+    "effect": "Pry the ground: launch a chunk of terrain or any loose object as a projectile, or flip an enemy upward."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "The Claw",
+    "effect": "A giant hooked arm grabs a target or a heavy object, lifts it high and drops it."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Burning Mirrors",
+    "effect": "Summon 3 mirrors that focus sunlight on a point. Daylight only. Damage ramps up the longer the beam stays on target."
+   }
+  ],
+  "counterplay": "Fight him at night or in a sandstorm. The Claw has a long windup; dash out of the shadow it casts."
+ },
+ {
+  "name": "Boudica",
+  "epithet": "Queen of the Iceni",
+  "grade": "Historical",
+  "style": "Aggressive charger",
+  "region": "The Rootwild",
+  "blurb": "The warrior queen who led a rebellion against an empire from the back of a chariot.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Vengeance",
+    "effect": "Each time an ally near you is knocked down, gain Fury: +5% damage, stacking 5 times, for 20 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "War Chariot",
+    "effect": "Ride a chariot for 8 s. Trample enemies; the wheels have blades. Real physics: it can crash and flip."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "War Cry",
+    "effect": "Enemies in front of you have their next action delayed by 0.3 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Torch Spear",
+    "effect": "Throw a burning spear that ignites a line on the ground. Fire spreads across dry grass and wood."
+   }
+  ],
+  "counterplay": "Chariots can't turn sharply; stand near walls and let it crash. Fight her on stone or in rain."
+ },
+ {
+  "name": "Sun Tzu",
+  "epithet": "The Strategist",
+  "grade": "Historical",
+  "style": "Traps, deception, control",
+  "region": "The Underway",
+  "blurb": "The general who wrote that the greatest victory is the one won without fighting.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Know Your Enemy",
+    "effect": "After 10 s of fighting someone, you can see their stamina and posture bars."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Feigned Retreat",
+    "effect": "Drop a decoy of yourself running away while you turn invisible for 1.5 s. Attacking breaks it."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Terrain",
+    "effect": "Create one of three: a pit trap, a caltrop field, or a smoke screen."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Win Without Fighting",
+    "effect": "Mark a target for 4 s. If they attack you, they are staggered. If they don't, your cooldowns drop by 3 s."
+   }
+  ],
+  "counterplay": "Don't chase a fleeing Sun Tzu; it's probably a decoy. When marked, back off and wait 4 s."
+ },
+ {
+  "name": "Hannibal",
+  "epithet": "The Mountain Crosser",
+  "grade": "Historical",
+  "style": "Heavy mounted bruiser",
+  "region": "The Frostbound Reach",
+  "blurb": "The general who marched war elephants over frozen mountains no army was supposed to cross.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Over the Mountains",
+    "effect": "Snow, ice and steep terrain never slow you. Climbing costs half stamina."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "War Elephant",
+    "effect": "Ride an armored elephant for 10 s. Enormous mass: it tramples through everything."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Pincer",
+    "effect": "Throw two spears that curve inward and converge on a single point."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Fire and Vinegar",
+    "effect": "Shatter rock or ice in front of you, destroying cover and creating rubble."
+   }
+  ],
+  "counterplay": "The elephant is huge and slow to turn; fight in tight streets and doorways. Pincer's meeting point is telegraphed; step forward or back, not sideways."
+ },
+ {
+  "name": "Spartacus",
+  "epithet": "The Unchained",
+  "grade": "Historical",
+  "style": "Gladiator, comeback fighter",
+  "region": "Old Babel",
+  "blurb": "The gladiator who broke his chains and led an army of the enslaved.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Unbroken",
+    "effect": "Below 25% health, you deal 20% more posture damage and stuns on you last half as long."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Net",
+    "effect": "Throw a weighted net (cloth physics) that slows and tangles. The target must cut free or mash out."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Rise Up",
+    "effect": "Nearby downed allies get up instantly with 25% health. Once per 60 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Chain Whip",
+    "effect": "Swing a broken chain to yank an enemy toward you, or yank yourself toward a wall or ledge."
+   }
+  ],
+  "counterplay": "Finish him fast or not at all; he gets stronger when low. The net is slow in the air; sidestep early."
+ },
+ {
+  "name": "Nzinga",
+  "epithet": "The Queen Who Would Not Kneel",
+  "grade": "Historical",
+  "style": "Guerrilla ambusher",
+  "region": "The Drowned Coast",
+  "blurb": "The queen and diplomat who refused to stand below anyone, then fought a decades-long war of ambush.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Equal Ground",
+    "effect": "You can't be knocked flat: ragdolls become stumbles. You deal 15% more damage to enemies standing above you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Guerrilla",
+    "effect": "Dash into foliage, water or shadow and stay hidden while still. Your first strike from hiding breaks posture."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Will Not Kneel",
+    "effect": "A counter-stance. If a heavy attack hits you during it, its force is thrown back at the attacker."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Twin Axes",
+    "effect": "Throw both axes; they curve back like boomerangs and can hit twice."
+   }
+  ],
+  "counterplay": "Use reveal abilities or fight in open ground. Feint into the counter-stance and then grab."
+ },
+ {
+  "name": "Alexander",
+  "epithet": "The Unconquered",
+  "grade": "Historical",
+  "style": "Conqueror who snowballs",
+  "region": "Old Babel",
+  "blurb": "The young king who cut the Gordian knot instead of untying it, and conquered most of the known world before he was thirty-three.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Conquest",
+    "effect": "Each player or elite you defeat in a fight gives +4% damage and +2% size until you leave combat (max 5 stacks)."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Gordian Cut",
+    "effect": "A slash that cuts through every bind in a line: roots, nets, tethers, chains and built shields, on you and your allies."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Bucephalus",
+    "effect": "Ride your black warhorse for 8 s. Its charges leap over low obstacles."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Hammer and Anvil",
+    "effect": "Plant a line of spectral spears. Enemies you charge into it take double damage."
+   }
+  ],
+  "counterplay": "Never feed him kills; focus him first in group fights. Don't stand between him and his spear line."
+ },
+ {
+  "name": "Cleopatra",
+  "epithet": "The Last Pharaoh",
+  "grade": "Historical",
+  "style": "Charm, poison, control",
+  "region": "The Drowned Coast",
+  "blurb": "The queen who spoke nine languages, commanded fleets, and outplayed the most powerful men of her age.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Regal Presence",
+    "effect": "Enemies who attack you take 10% more damage from your allies for 4 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Charm",
+    "effect": "The target's next attack is redirected into the nearest other enemy, or wasted if there is none."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Asp",
+    "effect": "Throw an asp that clings and poisons. If its host dies, it jumps to a new one."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Royal Barge",
+    "effect": "A golden barge appears on water or sand and carries you and your allies as moving cover."
+   }
+  ],
+  "counterplay": "Fight her alone: Charm needs a second target. Fire burns the asp off."
+ },
+ {
+  "name": "Rasputin",
+  "epithet": "The Man Who Would Not Die",
+  "grade": "Historical",
+  "style": "Unkillable mystic",
+  "region": "The Frostbound Reach",
+  "blurb": "The mystic who, the story goes, was poisoned, shot and thrown into a frozen river, and still took his time dying.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Poisoned, Shot, Drowned",
+    "effect": "Immune to poison. Damage over time heals you instead. You can't drown."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Hypnotic Gaze",
+    "effect": "Stun a target who is facing you for 1 s."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Mad Blessing",
+    "effect": "Heal an ally a lot, but they take 10% more damage for 5 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Frozen River",
+    "effect": "Dive into ice or water and burst up under a target in a freezing geyser. Without water, you punch a hole in the ground that fills with icy water."
+   }
+  ],
+  "counterplay": "Burst him: damage over time is useless. Look away from his gaze."
+ },
+ {
+  "name": "Houdini",
+  "epithet": "The Escape Artist",
+  "grade": "Historical",
+  "style": "Escapes and tricks",
+  "region": "The Underway",
+  "blurb": "The magician who escaped handcuffs, jails, straitjackets and a locked tank of water, and dared the world to hold him.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "No Lock Holds Me",
+    "effect": "Roots, nets, grabs and stuns on you are 40% shorter. Breaking free gives 1 s of speed."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Straitjacket",
+    "effect": "Bind an enemy's arms for 2 s: they can move, but can't attack or use abilities."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Vanishing Act",
+    "effect": "A puff of smoke: teleport 20 studs the way you were moving, leaving a padlock that explodes."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Water Torture Cell",
+    "effect": "Trap a target in a glass tank of water for 2.5 s. They (or their allies) must break the glass."
+   }
+  ],
+  "counterplay": "Hit him before the smoke clears; the padlock ticks before it blows. A heavy attack shatters the tank from inside."
+ },
+ {
+  "name": "Leonardo",
+  "epithet": "The Universal Genius",
+  "grade": "Historical",
+  "style": "Inventor, constructs",
+  "region": "The Rootwild",
+  "blurb": "The painter and inventor who filled notebooks with flying machines, armored carts and inventions nobody could build for centuries.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Mirror Writing",
+    "effect": "Everything you build or summon has +30% health. You can see enemy traps and constructs through walls."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Ornithopter",
+    "effect": "Strap on flapping wings for 6 s of powered gliding that gains height."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Armored Cart",
+    "effect": "Ride inside a round armored cart that fires cannons in every direction. Slow."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Giant Crossbow",
+    "effect": "Build a huge crossbow that you or allies can fire: one massive bolt every 3 s for 10 s."
+   }
+  ],
+  "counterplay": "His machines are slow and enormous; flank or destroy them. He's fragile outside the cart."
+ },
+ {
+  "name": "Galileo",
+  "epithet": "The Stargazer",
+  "grade": "Historical",
+  "style": "Observer, orbits",
+  "region": "Old Babel",
+  "blurb": "The astronomer who pointed a telescope at the sky, found moons circling Jupiter, and was ordered to take it back.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "And Yet It Moves",
+    "effect": "While rooted or stunned, you can still move at 30% speed."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Telescope",
+    "effect": "For 4 s, reveal everything in a long cone. Your next hit on a revealed target deals +30%."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Moons of Jupiter",
+    "effect": "Four small moons orbit you. Each blocks one projectile or can be launched at a target."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Two Weights",
+    "effect": "Drop a heavy and a light weight from high above a target. They land at the same moment."
+   }
+  ],
+  "counterplay": "Bait out all four moons before committing. Two Weights casts a shadow 1 s before impact."
+ },
+ {
+  "name": "Ada Lovelace",
+  "epithet": "The Enchantress of Numbers",
+  "grade": "Historical",
+  "style": "Pattern reader, programmer",
+  "region": "The Underway",
+  "blurb": "The mathematician who wrote the first program for a machine that didn't exist yet, and imagined it might one day make music.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Analytical Engine",
+    "effect": "The engine studies the enemy you're fighting. After 5 of their actions, you see a faint ghost of what they usually do next."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Punch Cards",
+    "effect": "Queue up to 3 attacks or abilities as a program, then run them with perfect timing and no gaps."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Loop",
+    "effect": "For 4 s, your last ability repeats every second at 40% power."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Algorithm",
+    "effect": "Place 3 nodes. Enemies passing between any two are struck by a calculated beam."
+   }
+  ],
+  "counterplay": "Change your habits; she reads patterns. Break one node to break the whole Algorithm."
+ },
+ {
+  "name": "Mansa Musa",
+  "epithet": "The Golden King",
+  "grade": "Historical",
+  "style": "Wealth and support",
+  "region": "The Glasslands",
+  "blurb": "The emperor of Mali, often called the richest person who ever lived, whose pilgrimage gave away so much gold that prices fell for years.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Pilgrimage",
+    "effect": "You and allies within 30 studs gain +15% Star Dust from kills."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Gold Rain",
+    "effect": "Hurl a handful of heavy gold coins that hit and slow. Allies can pick up the coins for a small heal."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Wall of Gold",
+    "effect": "Raise a wall of gold bars with enormous health."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Caravan",
+    "effect": "A camel caravan walks a path you draw, blocking and trampling. Allies riding it move faster."
+   }
+  ],
+  "counterplay": "Gold Rain arcs slowly; dodge it. His walls are strong but can't move; reposition around them."
+ },
+ {
+  "name": "Ching Shih",
+  "epithet": "The Pirate Queen",
+  "grade": "Historical",
+  "style": "Naval commander",
+  "region": "The Drowned Coast and the Ash Sea",
+  "blurb": "The pirate who commanded tens of thousands at sea, wrote her own laws for them, and retired undefeated.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "The Code",
+    "effect": "Allies within 30 studs deal +5% damage. Enemies who flee from you at low health are marked for 5 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Broadside",
+    "effect": "The side of a spectral junk ship appears for 3 s and fires a line of cannonballs."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Boarding Hook",
+    "effect": "Hook a target, pull yourself onto them, and stomp."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Red Flag Fleet",
+    "effect": "Three small ghost boats sail through an area, ramming everyone. On land, they sail through the air."
+   }
+  ],
+  "counterplay": "Broadside fires along its side; get to either end of the ship."
+ },
+ {
+  "name": "Tomoe Gozen",
+  "epithet": "Worth a Thousand",
+  "grade": "Historical",
+  "style": "Naginata crowd fighter",
+  "region": "The Rootwild",
+  "blurb": "The samurai woman described as a warrior worth a thousand, ready to face any god or demon, on horseback or on foot.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Worth a Thousand",
+    "effect": "+4% damage and damage reduction for each enemy within 15 studs (max 5)."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Sweeping Arc",
+    "effect": "A full-circle naginata sweep that knocks enemies down."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Horse Archery",
+    "effect": "Summon a horse and fire rapid arrows at full gallop for 5 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Challenge of Champions",
+    "effect": "Call out the strongest enemy nearby. You're both pulled into a 10-stud ring for 6 s that no one else can enter."
+   }
+  ],
+  "counterplay": "Fight her one-on-one; she weakens with fewer enemies around. Her mounted archery can't turn sharply."
+ },
+ {
+  "name": "The Tortoise",
+  "epithet": "The One Who Won Slowly",
+  "grade": "Fable",
+  "style": "Unstoppable tank",
+  "region": "The Glasslands",
+  "blurb": "The tortoise who beat the hare, because the hare stopped and the tortoise never did.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Slow and Steady",
+    "effect": "You can't sprint. But slows never affect you, and walking never costs stamina."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Shell",
+    "effect": "Withdraw for 3 s: immune to frontal damage. Heavy hits send you spinning away like a hockey puck."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Finish Line",
+    "effect": "Mark a spot within 60 studs. After 5 s you are there, no matter what's in the way. Everyone can see the mark."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Patience",
+    "effect": "Each second you don't attack (up to 10) adds 8% to your next hit."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Overconfidence",
+    "effect": "Curse a sprinting enemy: the faster they're moving, the harder they stumble."
+   }
+  ],
+  "counterplay": "Ignore him. He can't chase you. Camp his Finish Line mark."
+ },
+ {
+  "name": "Icarus",
+  "epithet": "The One Who Flew Too High",
+  "grade": "Fable",
+  "style": "Aerial striker",
+  "region": "The Skyfall Isles",
+  "blurb": "The boy with wings of feathers and wax who flew too close to the sun.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Wings of Wax",
+    "effect": "You can glide. Height above your target adds damage (1% per 10 studs, up to 30%). But in daylight, above a ceiling height, your wings melt and you fall."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Ascend",
+    "effect": "Launch straight up 80 studs."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Sun Dive",
+    "effect": "Dive-bomb from the air. Damage scales with your real fall speed."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Feather Storm",
+    "effect": "Shed a cone of burning feathers that drift with the wind."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Daedalus' Warning",
+    "effect": "For 5 s, see an enemy's predicted path so you can lead your dives."
+   }
+  ],
+  "counterplay": "Fight him under roofs. Sun Dive commits him to a straight line; sidestep at the last moment and punish the landing."
+ },
+ {
+  "name": "The Big Bad Wolf",
+  "epithet": "What Big Teeth",
+  "grade": "Fable",
+  "style": "Predator, disguise, execution",
+  "region": "The Rootwild",
+  "blurb": "The wolf who wore a grandmother's clothes, and who blew down houses of straw and sticks.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Grandmother's Clothes",
+    "effect": "After 8 s out of combat, enemies see you as a random neutral Stray with no name tag. Attacking reveals you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Huff and Puff",
+    "effect": "A breath blast that destroys weak walls (straw, wood, glass), shatters shields and knocks enemies back."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Pounce",
+    "effect": "Leap onto a target and pin them for 1 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "What Big Eyes",
+    "effect": "For 3 s, see every wounded player within 100 studs through walls."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Swallow Whole",
+    "effect": "A grab that instantly finishes a target below 15% health."
+   }
+  ],
+  "counterplay": "Stay healthy and stay near stone. Swallow Whole is a grab: attack into it."
+ },
+ {
+  "name": "The Monkey King",
+  "epithet": "Great Sage Equal to Heaven",
+  "grade": "Fable",
+  "style": "Acrobatic staff fighter",
+  "region": "The Wound and the Skyfall Isles",
+  "blurb": "The stone-born monkey with a size-changing staff who wrecked heaven because no one could stop him.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Seventy-Two Transformations",
+    "effect": "After a perfect sidestep, you can turn into a small animal for 2 s: tiny hitbox, very fast."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Ruyi Staff",
+    "effect": "Your staff extends to 40 studs for a sweeping strike, or plants to pole-vault you across gaps."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Hair Clones",
+    "effect": "Pluck hairs into 3 clones that copy your last attack. They die in one hit."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Somersault Cloud",
+    "effect": "Ride a cloud for 6 s of fast flight."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Havoc in Heaven",
+    "effect": "5 s of frenzy: faster attacks chaining into a ground slam."
+   }
+  ],
+  "counterplay": "Clones copy, they don't think: the one that's late is real. Havoc in Heaven ends in a slam; be somewhere else when it lands."
+ },
+ {
+  "name": "The Boy Who Cried Wolf",
+  "epithet": "The Warning",
+  "grade": "Fable",
+  "style": "Scout, deception, support",
+  "region": "The Drowned Coast",
+  "blurb": "The shepherd boy who raised false alarms until no one came when the wolf was real.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Cry Wolf",
+    "effect": "You can shout a marker onto any spot, visible to every nearby player. Nobody can tell whether it's real."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Shepherd's Sling",
+    "effect": "Long-range sling stone with a real arc. Headshots daze."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Flock",
+    "effect": "Release a flock of sheep (physics bodies) that block paths and scatter when struck."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "The Real Wolf",
+    "effect": "Once per life, the next time you are truly attacked after crying wolf, a spectral wolf defends you."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Last Broadcast",
+    "effect": "A radio burst that reveals every enemy within 80 studs for 3 s. It reveals you to them too."
+   }
+  ],
+  "counterplay": "Never trust his markers. Sheep are physics objects; one sweep scatters them."
+ },
+ {
+  "name": "Baba Yaga",
+  "epithet": "The Bone Mother",
+  "grade": "Fable",
+  "style": "Witch, curses, battlefield control",
+  "region": "The Rootwild",
+  "blurb": "The ancient witch of the deep woods, who flies in a mortar and lives in a hut that walks on chicken legs.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Old as the Woods",
+    "effect": "Curses you apply last 50% longer. You are immune to blinds and fear."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Mortar and Pestle",
+    "effect": "Fly in a mortar for 6 s. Your broom sweeps away your trail, leaving a blinding dust cloud."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "The Hut",
+    "effect": "Summon your walking hut. Tell it to Sit (it becomes cover) or Run (it charges and kicks)."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Bone Fence",
+    "effect": "A ring of bone stakes topped with skull lanterns. Enemies crossing it burn."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Three Riders",
+    "effect": "Call one rider: White Day (a blinding flash), Red Sun (burning), or Black Night (a zone of darkness where only you can see)."
+   }
+  ],
+  "counterplay": "The hut is slow; outrun it and the witch has no cover. Black Night lasts 4 s; back out of it."
+ },
+ {
+  "name": "The Snow Queen",
+  "epithet": "The Mirror Shard",
+  "grade": "Fable",
+  "style": "Ice control, ricochets",
+  "region": "The Frostbound Reach",
+  "blurb": "The queen of ice whose shattered mirror lodged in a boy's eye and heart, so he forgot the one who loved him.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Splinter",
+    "effect": "Your hits apply Splinter. At 3 stacks, the target's screen frosts at the edges and their feet lose grip for 2 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Mirror Shards",
+    "effect": "A fan of shards that ricochet off walls and floors."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Frozen Lake",
+    "effect": "Freeze a wide area. Zero friction: everyone slides with real momentum, and thrown enemies slam into walls."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Ice Palace",
+    "effect": "Raise destructible ice walls to reshape the battlefield."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Forget-Me",
+    "effect": "A hit that makes the target forget their last-used ability, putting it back on full cooldown."
+   }
+  ],
+  "counterplay": "Fire melts her walls and lake. Forget-Me is a slow projectile; bait it before using your big ability."
+ },
+ {
+  "name": "The Headless Horseman",
+  "epithet": "The Rider Without a Name",
+  "grade": "Fable",
+  "style": "Mounted terror",
+  "region": "The Rootwild and the Underway",
+  "blurb": "The headless ghost who rides every night in search of his missing head.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Headless",
+    "effect": "You have no head hitbox: no headshot bonus against you, and lock-on slides off you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Nightmare Steed",
+    "effect": "Summon a spectral horse and fight from the saddle."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Jack-o'-Lantern",
+    "effect": "Hurl a flaming pumpkin head that bursts into fire."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Ride Through",
+    "effect": "A charge that passes through enemies and terrifies them: their next action is delayed."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "The Bridge",
+    "effect": "Raise a spectral bridge across any gap. Allies cross it fast; enemies on it are slowed."
+   }
+  ],
+  "counterplay": "Kill the horse first; on foot he's ordinary. The pumpkin has a long arc; watch for its shadow."
+ },
+ {
+  "name": "The Pied Piper",
+  "epithet": "The Debt Unpaid",
+  "grade": "Fable",
+  "style": "Summoner, music, crowd control",
+  "region": "The Underway",
+  "blurb": "The piper who rid a town of rats, was cheated of his fee, and led its children away forever.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Tune",
+    "effect": "Your abilities follow a hidden rhythm. Casting on the beat (a faint pulse on your weapon) makes them 30% stronger."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Rat Swarm",
+    "effect": "A stream of rats that deals damage over time and blocks vision."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Lure",
+    "effect": "Play a tune: enemies within 15 studs are pulled toward you for 3 s. Moving away resists it."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Dance",
+    "effect": "Enemies hit are forced to dance for 1 s. Long cooldown."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Through the Mountain",
+    "effect": "Open a temporary tunnel through any wall or terrain up to 20 studs thick."
+   }
+  ],
+  "counterplay": "Fire scatters rats. Fight him with loud weapons: musket shots and explosions throw off his rhythm."
+ },
+ {
+  "name": "Rip Van Winkle",
+  "epithet": "The Long Sleeper",
+  "grade": "Fable",
+  "style": "Time manipulation",
+  "region": "The Frostbound Reach",
+  "blurb": "The man who drank with ghosts in the mountains, fell asleep, and woke twenty years later in a changed world.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Twenty Years",
+    "effect": "Standing still for 30 s fully heals you, and your first attack after moving again deals 40% more."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Ninepins",
+    "effect": "Bowl a thundering ball that knocks enemies down like pins, with real chain physics."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "The Flagon",
+    "effect": "Drink and fall asleep for 2 s, invulnerable. Wake with all cooldowns reduced by half."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Long Beard",
+    "effect": "An aging aura: enemies within 10 studs move 20% slower."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Changed World",
+    "effect": "Swap places with a target and spin their camera."
+   }
+  ],
+  "counterplay": "Pressure him constantly so he never gets 30 s of stillness. Interrupt The Flagon's wake-up with a grab."
+ },
+ {
+  "name": "The Kitsune",
+  "epithet": "Nine Tails",
+  "grade": "Fable",
+  "style": "Illusionist",
+  "region": "Old Babel",
+  "blurb": "The fox spirit who grows a tail for every century of life and can wear any face.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Nine Tails",
+    "effect": "Landing hits grows tails, up to nine. At nine, your next ability is empowered. Taking a heavy hit costs three tails."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Foxfire",
+    "effect": "Three homing blue flames."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Borrowed Face",
+    "effect": "For 10 s, take the exact appearance and name tag of a player you hit in the last 10 s. Attacking breaks it."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Torii Gates",
+    "effect": "Place up to 3 gates. Walking through one takes you out of another."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Fox's Wedding",
+    "effect": "Make it rain under sunlight in an area. Enemies inside see several fake copies of you."
+   }
+  ],
+  "counterplay": "Fakes cast no shadow at noon. Borrowed Face copies the look, not the weapon; check what's in their hands."
+ },
+ {
+  "name": "The Little Match Girl",
+  "epithet": "The Light at the End",
+  "grade": "Fable",
+  "style": "Fire, visions, burst",
+  "region": "Kindle (hidden in plain sight)",
+  "blurb": "The girl alone in the cold on New Year's Eve, who saw visions of warmth in the light of each match.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Cold Hands",
+    "effect": "You take 20% less damage from cold and ice. The lower your health, the hotter your fire (up to +30% damage)."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Strike a Match",
+    "effect": "A quick flick of flame. Fast poke that ignites."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Vision of the Stove",
+    "effect": "A warm area: allies inside heal, enemies inside see heat-haze hallucinations."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Vision of the Feast",
+    "effect": "Throw a vision at an enemy: they see a fake ability coming at them."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "The Last Match",
+    "effect": "Burn every match at once: a pillar of light lifts you, grants immunity for 3 s, then explodes outward. Very long cooldown."
+   }
+  ],
+  "counterplay": "She is strongest when low, so burst her from high health. The Last Match always lands where it started; leave the area."
+ },
+ {
+  "name": "King Arthur",
+  "epithet": "The Once and Future King",
+  "grade": "Fable",
+  "style": "Sword king, rallier",
+  "region": "The Drowned Coast",
+  "blurb": "The boy who pulled a sword from a stone, became king, and is said to sleep somewhere, waiting to return when he's needed.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Sword in the Stone",
+    "effect": "Your planted sword can only be pulled by you. Within 10 studs of it, you take 10% less damage."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Plant the Blade",
+    "effect": "Drive your sword into the ground: a 10-stud zone that slows enemies. You fight barehanded until you rip it out in a rising slash."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Excalibur",
+    "effect": "A blinding beam of light along a line."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "The Scabbard",
+    "effect": "For 4 s, damage over time can't hurt you and you heal 3% per second."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Round Table",
+    "effect": "Link up to 4 allies in a circle. Their buffs are shared among everyone linked."
+   }
+  ],
+  "counterplay": "Fight him away from his planted sword. Excalibur gathers light for 0.5 s before firing."
+ },
+ {
+  "name": "Anansi",
+  "epithet": "The Spider Who Owns All Stories",
+  "grade": "Fable",
+  "style": "Trickster, webs, theft",
+  "region": "The Rootwild",
+  "blurb": "The trickster spider of West African and Caribbean tales, who bought every story in the world from the sky by paying an impossible price.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Every Story Is Mine",
+    "effect": "When an enemy hits you with a constellation power, you remember it. Your next Story Thief casts that power."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Web Line",
+    "effect": "Swing on a web line, or shoot it at a target's feet to pin them."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Web Field",
+    "effect": "A web that traps people and catches projectiles mid-air."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Story Thief",
+    "effect": "Cast the last constellation power that hit you, at Fable strength."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Gum Doll",
+    "effect": "Plant a sticky decoy. Anyone who hits it is stuck to it for 1.5 s."
+   }
+  ],
+  "counterplay": "Don't open with your best power; feed him something weak first. The Gum Doll looks like him but its feet never move."
+ },
+ {
+  "name": "Scheherazade",
+  "epithet": "The Teller of a Thousand and One Nights",
+  "grade": "Fable",
+  "style": "Storyteller with a changing arsenal",
+  "region": "The Glasslands",
+  "blurb": "The queen who survived by telling a story every night and stopping at the best part, for a thousand and one nights.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Cliffhanger",
+    "effect": "If you're stunned or interrupted mid-cast, the power isn't lost. It fires automatically when you recover."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Tale of the Roc",
+    "effect": "A giant bird swoops along a line, carries a target 10 studs up and drops them."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Forty Thieves",
+    "effect": "Forty shadow thieves dash through an area, each stealing a little stamina."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Open Sesame",
+    "effect": "Place two stone doors on any surfaces. Walk into one, come out of the other."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "A Thousand and One",
+    "effect": "Draw a random tale from seven: whirlpool, djinn's fist, flying carpet, brass wall, magic horse, sleeping spell or the fisherman's jar. You see which before you cast."
+   }
+  ],
+  "counterplay": "Each tale has its own hand gesture before it's cast. Learn them."
+ },
+ {
+  "name": "Medusa",
+  "epithet": "The Gorgon",
+  "grade": "Fable",
+  "style": "Gaze and petrification",
+  "region": "Old Babel",
+  "blurb": "The woman with serpents for hair whose gaze turned anyone who met it to stone.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Stone Gaze",
+    "effect": "Enemies who face you for 2 s within 20 studs start turning to stone (30% slow). At 4 s they're stone for 1 s. Looking away resets it."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Serpent Lash",
+    "effect": "The snakes in your hair strike in a cone, poisoning."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Stone Skin",
+    "effect": "Become stone for 2 s: immune, but rooted. When you crack free, nearby enemies are knocked away."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Petrifying Glare",
+    "effect": "A beam that turns the target to stone for 1.5 s unless they look away within 0.3 s."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Statue Garden",
+    "effect": "Turn a defeated monster into a statue that keeps gazing: anyone facing it is slowed."
+   }
+  ],
+  "counterplay": "Fight her looking sideways, or carry a mirror: the Mirror Shield reflects her glare."
+ },
+ {
+  "name": "Jack and the Beanstalk",
+  "epithet": "The Boy Who Climbed",
+  "grade": "Fable",
+  "style": "Vertical play, giant-slayer",
+  "region": "The Rootwild and the Skyfall Isles",
+  "blurb": "The boy who traded a cow for magic beans and climbed to a giant's castle in the clouds.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Fee-Fi-Fo-Fum",
+    "effect": "Sense large enemies through walls. +15% damage against anything bigger than you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Magic Bean",
+    "effect": "A beanstalk erupts 60 studs upward, launching whoever stands there and leaving a climbable tower."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Golden Goose",
+    "effect": "For 6 s, a goose lays golden eggs: throw them as bombs, or leave them as Star Dust."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Giant's Stomp",
+    "effect": "A giant's foot comes down from the sky onto a target area."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "The Harp",
+    "effect": "A golden harp sings: enemies within 15 studs fall asleep for 1.5 s. Damage wakes them."
+   }
+  ],
+  "counterplay": "Green shoots appear before a beanstalk erupts; step off. Allies can wake you from the Harp with any hit."
+ },
+ {
+  "name": "Hansel and Gretel",
+  "epithet": "The Two Who Found the Way Home",
+  "grade": "Fable",
+  "style": "Duo with an AI sibling",
+  "region": "The Rootwild",
+  "blurb": "The brother and sister abandoned in the woods who left a trail home, found a house made of sweets, and turned the tables on a witch.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Never Alone",
+    "effect": "Your sibling fights beside you as a companion. When one of you is hit hard, the other deals +20% damage for 4 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Breadcrumbs",
+    "effect": "Drop a crumb. Within 10 s, dash back along your trail to it. Enemies who step on crumbs eat them."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Candy House",
+    "effect": "A sweet-smelling house that lures monsters in, then slams its door, rooting whoever is inside."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Swap",
+    "effect": "Swap places with your sibling."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "The Oven",
+    "effect": "You and your sibling shove a target into a burning oven together. Needs your sibling nearby."
+   }
+  ],
+  "counterplay": "Separate them: kite or defeat the sibling and The Oven can't be cast."
+ },
+ {
+  "name": "Rumpelstiltskin",
+  "epithet": "The Name Nobody Guessed",
+  "grade": "Fable",
+  "style": "Bargains and gold",
+  "region": "The Frostbound Reach",
+  "blurb": "The little man who spun straw into gold, demanded a terrible price, and lost everything when someone guessed his name.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "A Deal Is a Deal",
+    "effect": "When an enemy hits you, you may accept their bargain: they gain +10% damage for 5 s and you gain +25%."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Spinning Wheel",
+    "effect": "Place a spinning wheel that fires golden thread, binding whoever it hits."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Guess My Name",
+    "effect": "Curse a target for 8 s: their name is scrambled and their title buffs stop working. Monsters lose their elite powers."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Furious Stamp",
+    "effect": "Stamp so hard the ground splits in a line."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Payment",
+    "effect": "Mark a target for 6 s: any healing they receive goes to you instead."
+   }
+  ],
+  "counterplay": "His bargain helps you too; end the fight while you have the bonus. The Spinning Wheel breaks easily."
+ },
+ {
+  "name": "The Frog Prince",
+  "epithet": "The Prince in the Well",
+  "grade": "Fable",
+  "style": "Polymorph and water",
+  "region": "The Drowned Coast",
+  "blurb": "The prince cursed into a frog, who fetched a princess's golden ball from a well and was changed back.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Amphibious",
+    "effect": "You swim as fast as you run. Leaving water gives 2 s of high jumps."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Croak",
+    "effect": "Turn a target into a frog for 2 s: they can only hop. A slow bubble; long cooldown."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Golden Ball",
+    "effect": "Throw a golden ball that bounces with real physics, hitting on every bounce. Catch it to throw again."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Tongue Lash",
+    "effect": "Grab a target or object up to 20 studs away and pull it to you."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Into the Well",
+    "effect": "Open a well under an enemy: they drop into water for 1.5 s, then bob back up."
+   }
+  ],
+  "counterplay": "Croak is slow; sidestep it. Fight him far from water."
+ },
+ {
+  "name": "Cinderella",
+  "epithet": "Until Midnight",
+  "grade": "Fable",
+  "style": "Time-limited transformation",
+  "region": "Old Babel",
+  "blurb": "The girl in the ashes who went to the ball in borrowed magic, and had to leave before the clock struck twelve.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Ash Girl",
+    "effect": "While not transformed, gain +1% damage reduction for each second in combat (max 20%)."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Godmother's Wand",
+    "effect": "Transform for 15 s: +40% damage, +30% speed, sparkling area attacks. When it ends, you're in rags for 8 s: -20% damage."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Pumpkin Carriage",
+    "effect": "Ride a carriage. If your transformation ends, it turns back into a pumpkin."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Glass Slipper",
+    "effect": "Throw a slipper that shatters into cutting shards."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Last Dance",
+    "effect": "Pull an enemy into a waltz for 2 s, then throw them wherever you choose."
+   }
+  ],
+  "counterplay": "Survive her 15 seconds; punish her 8 seconds of rags. A clock icon over her head shows the time left."
+ },
+ {
+  "name": "Momotaro",
+  "epithet": "The Peach Boy",
+  "grade": "Fable",
+  "style": "Summoner trio",
+  "region": "The Drowned Coast and the Ash Sea",
+  "blurb": "The boy born from a giant peach who set out with a dog, a monkey and a pheasant to defeat the ogres of Ogre Island.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Millet Dumplings",
+    "effect": "Your summons gain +20% stats. Allies who stay near you for 5 s get a dumpling: +5% damage for 30 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Dog",
+    "effect": "Your dog tracks and bites, revealing the target for 4 s."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Monkey",
+    "effect": "Your monkey climbs any wall and steals the target's buff."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Pheasant",
+    "effect": "Your pheasant dive-pecks from above, hitting targets behind cover."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Raid on Ogre Island",
+    "effect": "All three companions strike one target together, then you finish with a charge."
+   }
+  ],
+  "counterplay": "Each companion is fragile alone. Area attacks break up the trio."
+ },
+ {
+  "name": "John Henry",
+  "epithet": "The Steel-Driving Man",
+  "grade": "Fable",
+  "style": "Anti-machine bruiser",
+  "region": "The Underway",
+  "blurb": "The railroad worker of American folk song who raced a steam drill through a mountain with nothing but a hammer, and won.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Man Against the Machine",
+    "effect": "+100% damage to constructs, summons, vehicles and Myth Engines. They deal 20% less to you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Spike",
+    "effect": "Drive a steel spike into the ground: a rail bursts up and launches the target."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Ten-Pound Hammer",
+    "effect": "Each consecutive hit grows heavier, eventually smashing straight through blocks."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Race the Drill",
+    "effect": "For 6 s, every hit makes you faster and your next hit stronger. Land 20 and finish with a huge burst."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Hammer in My Hand",
+    "effect": "For 4 s, you can't be stunned, knocked down, disarmed or interrupted."
+   }
+  ],
+  "counterplay": "Against players without summons he's just a strong brawler; kite him. Never summon near him."
+ },
+ {
+  "name": "The Firebird",
+  "epithet": "The Bird of Flame",
+  "grade": "Fable",
+  "style": "Fire flight and rebirth",
+  "region": "The Frostbound Reach",
+  "blurb": "The glowing bird of Slavic tales whose single feather lights a whole room, and who brings both blessing and trouble to whoever catches it.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "From the Ashes",
+    "effect": "Once per life, when you die you burst into flame and are reborn 3 s later at 40% health. The blast hurts everyone nearby."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Feather of Light",
+    "effect": "Throw a glowing feather that blinds anyone facing it and lights the dark."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Wings of Flame",
+    "effect": "Fly for 5 s, leaving burning trails."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Golden Apples",
+    "effect": "Drop three golden apples. Allies who eat one heal 10%."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Phoenix Dive",
+    "effect": "Dive into the ground, erupt as a pillar of fire, and rise again within 20 studs."
+   }
+  ],
+  "counterplay": "You have to defeat her twice; the rebirth is once per life. Step away from her body when she falls."
+ },
+ {
+  "name": "The Thunder Sovereign",
+  "epithet": "King of the High Mountain",
+  "grade": "God Tier",
+  "style": "Storm caller, mobility",
+  "region": "The Frostbound Reach and the Skyfall Isles",
+  "blurb": "The sky-father who ruled from the highest mountain and hurled lightning at those who defied him.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Sovereign",
+    "effect": "Natural lightning never strikes you. During storms, you can redirect natural strikes onto enemies."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Bolt",
+    "effect": "Throw a lightning javelin. Near-instant in a straight line, chains through water."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Aegis",
+    "effect": "A storm-cloud shield that reflects projectiles back where they came from."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Ride the Storm",
+    "effect": "Become lightning: teleport to any point in sight within 60 studs."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Storm Eagle",
+    "effect": "Summon an eagle that dives onto a marked target."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Fall of the Titans",
+    "effect": "Call a storm over a 40-stud area. For 8 s lightning strikes at random and the ground is electrified. Each strike has a 0.5 s glow on the ground first."
+   }
+  ],
+  "counterplay": "Aegis only reflects projectiles, so rush him with melee. Ride the Storm leaves a crackle at the landing point 0.3 s before he arrives."
+ },
+ {
+  "name": "The One-Eyed Wanderer",
+  "epithet": "The Allfather",
+  "grade": "God Tier",
+  "style": "Foresight, precision",
+  "region": "The Rootwild (the World Tree)",
+  "blurb": "The wandering king who gave up an eye for wisdom and hung for nine nights on the World Tree to learn the runes.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Foresight",
+    "effect": "You see a faint ghost of every enemy's next attack 0.2 s before it happens."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "The Spear That Never Misses",
+    "effect": "Throw a homing spear. Slow, but it only loses track if the target breaks line of sight."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Two Ravens",
+    "effect": "One raven scouts and reveals. The other steals a buff from its target."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Runes",
+    "effect": "Carve one of three runes into the ground: Thorns (damage), Protection (shield), or Journey (speed)."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Eight-Legged Steed",
+    "effect": "Ride a horse with eight legs that can run up walls."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Missing Eye",
+    "effect": "Open the eye you gave away. For 6 s you see every enemy through walls, every cooldown, and attack previews 0.5 s early. Your spear throws become instant."
+   }
+  ],
+  "counterplay": "Foresight shows real attacks, so feint constantly. Break line of sight to shake the spear."
+ },
+ {
+  "name": "The Weigher of Hearts",
+  "epithet": "Judge of the Dead",
+  "grade": "God Tier",
+  "style": "Judgment, anti-griefer",
+  "region": "The Glasslands (a buried temple)",
+  "blurb": "The jackal-headed guide of the dead who weighed every heart against a feather.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Judgment",
+    "effect": "You can see the 'weight' of every player: how many unprovoked kills they've made in the last hour. You deal more damage to heavy hearts."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "The Scales",
+    "effect": "Link yourself to a target for 5 s. All damage either of you takes is split evenly between you."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Feather",
+    "effect": "A featherlight dash with 3 charges that also cancels fall damage."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Embalm",
+    "effect": "Wrap a target in bandages: slowed, then rooted."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Jackal Guard",
+    "effect": "Two jackals that guard a point and attack anyone who comes close."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Weighing",
+    "effect": "The area darkens. Every enemy within 30 studs is weighed: heavy hearts (many recent unprovoked kills) are struck for massive damage; light hearts are only knocked down."
+   }
+  ],
+  "counterplay": "Play fair and his ultimate barely touches you. The Scales works both ways: if you're healthier, burn him through his own link."
+ },
+ {
+  "name": "The World Serpent",
+  "epithet": "The One Who Circles",
+  "grade": "God Tier",
+  "style": "Grappler, attrition",
+  "region": "The Drowned Coast and the Ash Sea",
+  "blurb": "The serpent so vast it circled the whole world and bit its own tail.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Coil",
+    "effect": "Your grabs become constrictions: held enemies take damage over time and lose stamina."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Venom",
+    "effect": "Spit venom that deals damage over time and halves healing."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Tidal Thrash",
+    "effect": "A tail slam that creates a real wave, pushing players and objects."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Shed Skin",
+    "effect": "Leave your skin behind as a decoy and cleanse every debuff."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Burrow",
+    "effect": "Dive into the ground or water and resurface beneath a target."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Ouroboros",
+    "effect": "Become the serpent for 8 s. Your body forms a ring around the area; anyone inside is trapped, and the ring slowly tightens."
+   }
+  ],
+  "counterplay": "Constriction is a grab; it loses to attacks, so never stand still near him. The Ouroboros ring has a gap for its first second; that is the way out."
+ },
+ {
+  "name": "The Broken Moon",
+  "epithet": "The One Who Turned Away",
+  "grade": "God Tier",
+  "style": "Gravity control",
+  "region": "The Wound and the sky",
+  "blurb": "The moon goddess who watched over night travelers. Here, she broke shielding the world from its final blow.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Phases",
+    "effect": "Your power follows the three moon pieces as they drift: Crescent nights give you speed, Half nights balance, Full nights power. (The moon's phase is visible in the sky.)"
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Moonbeam",
+    "effect": "A column of light that pins enemies in place."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Tide",
+    "effect": "Pull or push every player and loose object in an area."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Low Gravity",
+    "effect": "A zone with 30% gravity: huge jumps, slow falls, and heavy attacks lose their impact."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Eclipse",
+    "effect": "Blind everyone except you for 2 s."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Moonfall",
+    "effect": "Pull a fragment of the moon down. After a 5 s countdown with a huge shadow, it hits: a massive crater that destroys the environment (it rebuilds after 60 s)."
+   }
+  ],
+  "counterplay": "Moonfall's shadow tells you exactly where it lands. Fight her inside buildings, where Moonbeam can't reach."
+ },
+ {
+  "name": "The Fire-Thief",
+  "epithet": "The One Who Stole Fire",
+  "grade": "God Tier",
+  "style": "Team support, sacrifice",
+  "region": "The Glasslands",
+  "blurb": "The titan who stole fire from the gods to give to humans, and was chained to a rock forever for it.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Gift",
+    "effect": "Whenever you heal or buff an ally, you gain the same amount as a shield."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Stolen Flame",
+    "effect": "Steal an enemy's active buff or aura and give it to yourself or an ally."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Fennel Stalk",
+    "effect": "Carry fire in a hollow stalk: your next 3 attacks ignite."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Break the Chains",
+    "effect": "Instantly break free of roots and stuns; the broken chains lash nearby enemies."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Forethought",
+    "effect": "Leave a marker. If you die within 10 s, you rewind to it with 40% health. Once per 90 s."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Gift of Fire",
+    "effect": "Give your fire to every ally within 40 studs: their attacks ignite and they regenerate for 8 s. During it you cannot attack, but you cannot die. The punishment, in reverse."
+   }
+  ],
+  "counterplay": "He's useless alone; separate him from his team. Destroy the Forethought marker (it glows faintly)."
+ },
+ {
+  "name": "The Lord Below",
+  "epithet": "Keeper of the Dead",
+  "grade": "God Tier",
+  "style": "Underworld control",
+  "region": "The Underway and the Endless Descent",
+  "blurb": "The quiet king of the underworld, who owned every jewel under the earth and a helm that made him unseen.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Helm of Darkness",
+    "effect": "After 3 s without attacking or being hit, players more than 20 studs away can't see you."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Three-Headed Hound",
+    "effect": "Summon a three-headed hound to guard a spot. Each head attacks on its own."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "River of Forgetting",
+    "effect": "A grey stream flows along a line. Enemies crossing it are slowed and forget their last ability: it goes back on full cooldown."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Pomegranate Seeds",
+    "effect": "Plant six seeds on a target. When all six bloom, the ground drags them half under for 1.5 s."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Riches Below",
+    "effect": "Gems burst up around you as a protective ring."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Underworld Rises",
+    "effect": "For 8 s the area becomes the underworld: enemies can't heal, and allies who fall inside it come back at 30% health when it ends."
+   }
+  ],
+  "counterplay": "The hound guards one spot; fight somewhere else. Cross the river at its narrow end."
+ },
+ {
+  "name": "The Grey-Eyed Strategist",
+  "epithet": "Lady of Wisdom and War",
+  "grade": "God Tier",
+  "style": "Tactician and team leader",
+  "region": "Old Babel",
+  "blurb": "The goddess of wisdom and war who sprang fully armed from her father's head, with an owl on her shoulder.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Owl's Insight",
+    "effect": "You see every enemy telegraph 0.3 s earlier than anyone else."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Aegis",
+    "effect": "Block from every direction for 2 s and reflect posture damage."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Owl Scout",
+    "effect": "An owl flies a path you draw and marks everything along it."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Gambit",
+    "effect": "Place three markers. Allies standing on them gain +20% damage, +20% damage reduction, or +20% speed."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Pinning Spear",
+    "effect": "A thrown spear that pins its target to the nearest wall."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Winged Victory",
+    "effect": "For 10 s, every ally within 40 studs shares your Owl's Insight and deals +25% damage."
+   }
+  ],
+  "counterplay": "She makes her team strong but is beatable alone; separate her. Pinning Spear is a slow throw."
+ },
+ {
+  "name": "The Smith of the Burning Mountain",
+  "epithet": "The Forge-God",
+  "grade": "God Tier",
+  "style": "Craftsman and constructs",
+  "region": "The Wound",
+  "blurb": "The god of the forge, thrown from heaven and lamed, who built thrones, armor and golden servants inside his volcano.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Master Smith",
+    "effect": "Your gear counts as one rarity higher: Legendary acts as Mythic, Mythic as Celestial."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Golden Handmaidens",
+    "effect": "Two golden automata fight for you and repair your constructs."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Bronze Net",
+    "effect": "An invisible net drops over an area and hoists everyone inside for 1.5 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Forge Strike",
+    "effect": "Slam your hammer: molten metal splashes forward and hardens into walls."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "The Trap Throne",
+    "effect": "Place a beautiful throne. The first enemy who comes near is seized by it for 2 s."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Volcano Forge",
+    "effect": "Lava erupts in a ring around you, and your weapon turns white-hot for 10 s: +50% damage and hits melt armor (-20% damage reduction)."
+   }
+  ],
+  "counterplay": "Destroy the handmaidens first. Never walk near the only chair on a battlefield."
+ },
+ {
+  "name": "The Feathered Serpent",
+  "epithet": "Wind and Morning Star",
+  "grade": "God Tier",
+  "style": "Wind, time and the dawn",
+  "region": "The Glasslands",
+  "blurb": "The feathered serpent of wind and learning, the morning star, who gave people maize and the calendar and promised one day to return.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Morning Star",
+    "effect": "At in-game dawn and dusk, your abilities have no cooldown for 30 s. At all other times, wind never slows your projectiles and they fly 15% faster."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Wind Serpent",
+    "effect": "A twisting tornado shaped like a serpent travels forward, lifting enemies."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Feathered Flight",
+    "effect": "Become the serpent and fly in a winding path for 4 s."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "The Calendar",
+    "effect": "Mark this moment. 5 s later, all your cooldowns snap back to where they were when you marked."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Obsidian Rain",
+    "effect": "Shards of black glass rain down on an area."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Return",
+    "effect": "For 8 s you can't be knocked back and every ability you cast fires twice."
+   }
+  ],
+  "counterplay": "Check the sky: never fight him at dawn or dusk."
+ },
+ {
+  "name": "The Shapeshifting Trickster",
+  "epithet": "Father of Lies",
+  "grade": "God Tier",
+  "style": "Shapeshifter and liar",
+  "region": "The Frostbound Reach",
+  "blurb": "The trickster of the old northern tales, who changed shape at will, fathered monsters, and laughed at the gods until they chained him.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Shapeshifter",
+    "effect": "After any sidestep, you can become a fly for 1.5 s."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Salmon Leap",
+    "effect": "Become a salmon and leap through water or gaps. On land, a huge flopping leap that knocks enemies back."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Mistletoe Dart",
+    "effect": "A tiny dart that ignores every 'can't be hurt' effect: shields, invulnerability, rebirth."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "The Mare",
+    "effect": "A beautiful mare that lures monsters away and drags players' cameras toward it."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Liar's Tongue",
+    "effect": "Create a fake ability warning anywhere, including a fake ultimate."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Unbound",
+    "effect": "Break your chains: for 10 s, damage you take is also dealt to the attacker, and you can cycle freely through fly, salmon, mare and wolf."
+   }
+  ],
+  "counterplay": "The dart glints when it's thrown. He lies with his warnings, so watch his hands, not the ground."
+ },
+ {
+  "name": "The Sun Who Sails",
+  "epithet": "The Boat of a Million Years",
+  "grade": "God Tier",
+  "style": "Sun and the hours",
+  "region": "The Glasslands and the sky",
+  "blurb": "The sun god who sailed across the sky by day and through the dark below by night, fighting the serpent of chaos every night so the morning could come.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Solar Barque",
+    "effect": "The sun is always overhead for you: daylight-only powers work for you at night. +10% damage in daylight."
+   },
+   {
+    "slot": "Ability 1",
+    "name": "Sun Disc",
+    "effect": "Throw a blazing disc that burns and returns."
+   },
+   {
+    "slot": "Ability 2",
+    "name": "Change the Hour",
+    "effect": "Shift the time of day in a 40-stud area for 10 s, day to night or night to day. Every time-based power inside it changes too."
+   },
+   {
+    "slot": "Ability 3",
+    "name": "Eye of the Sun",
+    "effect": "A lioness of fire leaps from your eye and rampages."
+   },
+   {
+    "slot": "Ability 4",
+    "name": "Golden Barque",
+    "effect": "A golden boat sails through the air along a path, carrying you and your allies."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Night Voyage",
+    "effect": "Become the sun for 8 s: blinding daylight around you, enemies who face you burn, and nothing can blind or slow you."
+   }
+  ],
+  "counterplay": "Change the Hour helps everyone inside it, including enemies with night powers. Fight her indoors."
+ },
+ {
+  "name": "???",
+  "epithet": "The Last Witness",
+  "grade": "???",
+  "style": "Black light with a thin white edge. It looks like a hole cut in the screen.",
+  "region": "Nowhere on the map",
+  "blurb": "There is one holder at a time in the entire game, across every server. Its name, grade and holder show as ???.",
+  "powers": [
+   {
+    "slot": "Passive",
+    "name": "Unwritten",
+    "effect": "Your name, level, constellation and stats show as ??? to everyone. You don't appear on leaderboards. You can't be inspected."
+   },
+   {
+    "slot": "Passive",
+    "name": "Ten Thousand Nights",
+    "effect": "You can't bond any other constellation. Instead, you gain +1% to all damage and damage reduction for every star lit in your server's sky (max +60%)."
+   },
+   {
+    "slot": "Passive",
+    "name": "The Last Witness",
+    "effect": "You can't be silenced, erased or made to forget, and every lockout on you (stun, root, freeze, sleep) is halved."
+   },
+   {
+    "slot": "Ability",
+    "name": "Recall (signature)",
+    "effect": "Cast the signature power of any constellation currently lit in your server's sky, at ??? strength (x5.0). 15 s cooldown; you can't pick the same one twice in a row. The fuller the server, the bigger your arsenal."
+   },
+   {
+    "slot": "Ability",
+    "name": "Forget",
+    "effect": "A close-range grab. On hit, the target's constellation is silenced for 4 s, all their power cooldowns are reset to full, and their HUD flickers out. 30 s cooldown."
+   },
+   {
+    "slot": "Ability",
+    "name": "Unwrite",
+    "effect": "Erase everything in a line: projectiles, summons, constructs, traps, walls and shields simply stop existing. 25 s cooldown."
+   },
+   {
+    "slot": "Ability",
+    "name": "Night Shift",
+    "effect": "For 8 s, see every enemy's cooldowns and a faint line showing the direction of their next attack. 40 s cooldown."
+   },
+   {
+    "slot": "Ability",
+    "name": "Lantern",
+    "effect": "Plant a small light (12-stud radius) for 10 s. Allies inside can't be silenced or erased and regenerate 3% health per second. Enemies inside are revealed. 45 s cooldown."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "The Sky Remembers",
+    "effect": "Every star lit in your server's sky falls onto an area you choose over 6 seconds. Meteors = stars currently lit (min 5, max 40), each with a 1 s ground glow first. Once per in-game night."
+   },
+   {
+    "slot": "Ultimate",
+    "name": "Last Light",
+    "effect": "For 10 s you become pure light: your health can't drop below 1, Recall has no cooldown, and your attacks leave light that blinds. Once per real hour."
+   }
+  ],
+  "counterplay": "Recall depends on who else is in the server; catch the Witness in an empty server and the arsenal shrinks to Forget, Unwrite, Night Shift and Lantern. Forget is a grab, so attack into it. Last Light lasts 10 s; survive it, and it won't return for an hour.",
+  "burden": [
+   "Log in at least once every 7 real days, or the star falls. Every player in every server sees a single long line of black light fall from the sky. The star returns to the world and the final condition rotates.",
+   "You can't decline a Witness Duel (below).",
+   "Whenever you're in a server, its sky holds one extra star with no name. Worthy players see it pulse."
+  ]
+ }
+]
