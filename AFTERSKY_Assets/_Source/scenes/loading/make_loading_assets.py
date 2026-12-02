@@ -69,7 +69,7 @@ def screen(W, H, state, progress=0.62, status="COUNTING THE FALLEN STARS", lore=
     logo = Image.open(os.path.join(D, "Loading_Logo.png")).convert("RGBA")
     lw = int(900 * k)
     logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
-    ty = int(H * 0.13)
+    ty = int(H * 0.24)
     im.alpha_composite(logo, ((W - lw) // 2, ty))
     tf = f_italic(int(34 * k))
     tag = "The stars fell. You woke up. Remember them."

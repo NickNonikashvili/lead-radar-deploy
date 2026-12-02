@@ -104,7 +104,7 @@ shade(90, { NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(0.3,
 shade(0, { NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(0.22, 1), NumberSequenceKeypoint.new(0.78, 1), NumberSequenceKeypoint.new(1, 0.45) })
 
 -- wordmark + tagline
-local titleGroup = new("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0.13, 0),
+local titleGroup = new("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0.24, 0),
 	Size = UDim2.fromOffset(900, 290), BackgroundTransparency = 1, GroupTransparency = 1 }, root)
 if has(Config.Images.Logo) then
 	new("ImageLabel", { Image = Config.Images.Logo, BackgroundTransparency = 1, Size = UDim2.fromOffset(900, 246), ScaleType = Enum.ScaleType.Fit }, titleGroup)
