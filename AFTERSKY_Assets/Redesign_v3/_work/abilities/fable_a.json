@@ -1,0 +1,1144 @@
+[
+  {
+    "name": "The Tortoise",
+    "type": "Form",
+    "signature_color": "jade green and desert-sand gold, with laurel-gold highlights and a silver-blue Fable rim",
+    "legend": "The swift hare laughed at the tortoise's short legs, so the tortoise challenged him to a race, with the fox as judge. The hare shot out of sight, then lay down under a shady tree for a nap, sure of victory. The tortoise plodded on without ever stopping, passed the sleeping hare, and was at the winning post when the hare woke and ran with all his might, too late.",
+    "fantasy": "You never hurry and you never stop: every step makes you heavier, harder and more dangerous, until the fast ones realize they have already lost the race.",
+    "signature": {
+      "name": "Slow and Steady",
+      "effect": "He can't sprint (top speed 85% of normal), but every 1 s he keeps moving or attacking without dashing, sidestepping or being stunned, rooted or knocked down adds 1 Steady (max 10): +3% damage reduction and +4% damage each. At 10 Steady he is Unhurried: immune to knockback and slows. Any dash or sidestep, or being stunned, rooted or knocked down, resets Steady to 0; plain damage never does.",
+      "story_link": "The tortoise won by never stopping once, while the faster runner wasted his lead."
+    },
+    "passive": {
+      "name": "The Hare Who Napped",
+      "effect": "Every 20 s in combat, a spectral hare streaks 40 studs ahead along his path and lies down asleep for 6 s. Walking past it within 6 studs (no dashing) grants +3 Steady and Passed: his next move deals +25% and heals him 6% max HP. Enemies can wake it with any hit, and it bolts off with no reward.",
+      "story_link": "Halfway through the race the tortoise plodded past the hare asleep under a tree."
+    },
+    "m1": "Four slow, heavy forefoot swipes that thud like drumbeats; at 5+ Steady each hit sends an 8-stud ripple of sand along the ground.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Plod On",
+        "kind": "aoe",
+        "story_link": "The tortoise plodding steadily down the course, one patient step after another.",
+        "effect": "TAP: Take three ground-shaking steps forward over 1 s (5 studs each); every step quakes a 14-stud wedge in front of him (tier 2 total) and the third pops enemies 5 studs up. The steps count as walking: +1 Steady per step, and light hits can't interrupt them.",
+        "hold": "HOLD: Keep plodding for up to 6 steps over 2 s; each step widens the wedge 2 studs, the move reaches tier 3, and at 10 Steady the last step cracks a 24-stud fissure that knocks down.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 30,
+        "cc": "pop-up 5 studs on the third step; hold: knockdown 0.6 s on the fissure",
+        "vfx": "Jade footprints glow under each step and sand bursts up in wedges with a deep drum thud; the fissure splits open in gold light.",
+        "counter": "It's slow and straight: step to the side. Any stun or root stops it and resets his Steady."
+      },
+      {
+        "key": "X",
+        "name": "The Fox Drops the Flag",
+        "kind": "grab",
+        "story_link": "The fox, chosen as judge, set the course and started the race between the two runners.",
+        "effect": "TAP: The spectral fox judge appears beside a target up to 40 studs away and drops its flag (0.4 s): the target is hauled 12 studs toward the tortoise, to the starting line, takes tier 3 and is stunned 0.8 s. At 6+ Steady the haul is 20 studs and the stun 1.0 s.",
+        "hold": "HOLD: The fox paints a 60-stud racetrack forward for 6 s. On it he walks 40% faster without it counting as a dash and gains 2 Steady per second; enemies on it are slowed 20%.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 60,
+        "cc": "0.8 s stun (1.0 s stun at 6+ Steady), pull 12-20 studs; hold: 20% slow on the track",
+        "vfx": "A sly silver fox in a judge's sash flicks a chequered flag; a sand-gold running lane with white lines unrolls across the ground.",
+        "counter": "Break line of sight before the flag falls (0.4 s). The racetrack is visible: fight off it, or stun him to reset his Steady."
+      },
+      {
+        "key": "C",
+        "name": "Never Once Stopped",
+        "kind": "aoe",
+        "story_link": "The moral of the race: the tortoise never stopped once, so all his patient steps arrived at the finish together.",
+        "effect": "TAP: Spend all Steady. After a 0.6 s windup (a jade ring grows with the stacks) he drops his whole weight in a shell slam: radius 12 studs + 2 per Steady spent (max 32), tier 3 (tier 4 at 8+ Steady), knockdown, and a shield of 2% max HP per Steady spent for 5 s.",
+        "hold": "HOLD: Keep the pace instead: for 5 s his Steady can't be reset (stuns, roots, knockdowns and his own dashes no longer clear it) and he takes 20% less damage, but he can't spend it.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 32,
+        "cc": "knockdown 0.8 s; hold: none",
+        "vfx": "Sand-gold shockwave rings ripple out from a jade shell print, one ring of laurel leaves for each spent stack, with a deep gong.",
+        "counter": "Read the ring's size during the 0.6 s windup and back out; stun him before he reaches 8 Steady."
+      },
+      {
+        "key": "V",
+        "name": "The Hare Wakes Too Late",
+        "kind": "summon",
+        "story_link": "The hare woke with a start, saw the tortoise near the winning post and raced with all his might, too late.",
+        "effect": "TAP: A giant spectral hare jolts awake at a point up to 60 studs away (1 s dust-line telegraph) and sprints flat out along the line to the tortoise and 30 studs past him: tier 4 to everything on the 12-stud-wide line and knockback 20 studs. If the passive's sleeping hare is on the field, it runs instead, from its own spot.",
+        "hold": "HOLD: At 6+ Steady, aim the hare's whole frantic run (up to 80 studs); it runs so fast it can't stop and tumbles into the end point in a 20-stud dust blast (tier 5 total).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 80,
+        "cc": "knockback 20 studs; hold: knockdown 1 s in the end blast",
+        "vfx": "A towering silver-grey hare blurs down a line of kicked-up sand, leaving hare-shaped afterimages and a skidding thud.",
+        "counter": "The dust line shows the exact path 1 s early: sidestep it. Wake the sleeping hare early with a hit so it can't strike from a flank."
+      },
+      {
+        "key": "F",
+        "name": "The Winning Post",
+        "kind": "transform",
+        "story_link": "The tortoise arriving at the winning post while every animal watched, the slowest runner crowned the winner.",
+        "effect": "After a 1.2 s windup (a giant finish ribbon stretches across the field), become a 30-stud Champion Tortoise for 18 s: Steady locks at 10, +40% max HP as shield, M1 becomes 18-stud stomps. Every 3 s he keeps walking, a jade milestone erupts under the nearest enemy within 60 studs (launch 8 studs). Recast to break the ribbon: a 60-stud quake. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 95,
+        "range_studs": 60,
+        "cc": "1.4 s stun at the quake's center; launch 8 studs per milestone; immune to knockback while transformed",
+        "vfx": "A jade-and-sandglass colossus with a laurel crown; the fable's animals cheer as ghostly silhouettes at the edges, and the ribbon snaps in a gold flash.",
+        "counter": "He is still slow: kite the colossus and stay 60+ studs away. The ribbon marks the quake; be out of its middle before he recasts."
+      }
+    ],
+    "awakening": {
+      "name": "The One Who Won Slowly",
+      "story_link": "The race's ending: the tortoise remembered for ever as the one who never stopped.",
+      "effect": "His shell grows into a gleaming desert dome wreathed in a laurel crown. Steady caps at 15 (the extra 5 add only damage) and roots no longer reset it. Plod On walks 8 steps; The Fox Drops the Flag hauls two targets; Never Once Stopped keeps 3 Steady after the slam; The Winning Post lasts 24 s."
+    },
+    "combo": "M1 x3 > Z (third step pop-up) > X tap (haul, 0.8 s stun) > M1 x2 > C tap at 8+ Steady > V."
+  },
+  {
+    "name": "Icarus",
+    "type": "Valor",
+    "signature_color": "molten sun-orange and melting-wax gold, with sky-blue feather edges and a silver-blue Fable rim",
+    "legend": "Imprisoned on Crete by King Minos, the inventor Daedalus built wings for himself and his son from feathers tied with thread and set in wax, and warned him to fly the middle course: not so low that sea spray soaks the feathers, not so high that the sun melts the wax. Icarus, thrilled by flight, left his father's side and climbed toward the sun. The wax softened, the feathers fell away, and he dropped into the sea that still carries his name.",
+    "fantasy": "You own the sky and gamble with it: every wingbeat higher makes you hotter and deadlier, right up to the moment your wings come apart and you fall like a meteor.",
+    "signature": {
+      "name": "Wax and Sun",
+      "effect": "Icarus flies freely. Heat (0-100) builds 12 per second above 50 studs of altitude and 25 per second above 100; it cools 15 per second below 15 studs and holds steady in between. Each move cast above 50 studs adds 10 Heat. At 50+ Heat moves are Hot (+30% damage and their Hot effect). At 100 the wax melts: he plummets in a Meltdown crash (25-stud ring, tier 3, knockdown) and is wingless for 5 s (no flight, Heat locked at 0).",
+      "story_link": "Daedalus' warning: too low and the sea soaks the feathers, too high and the sun melts the wax."
+    },
+    "passive": {
+      "name": "The Middle Course",
+      "effect": "Between 15 and 50 studs of altitude he takes 15% less damage from projectiles and recovers stamina 50% faster. A Meltdown that lands in water shortens the wingless time by 2 s, and the first move he casts after his wings regrow is Hot whatever his Heat.",
+      "story_link": "His father's advice to fly between sea and sun, and the sea that caught him when he fell."
+    },
+    "m1": "Four wing-edge cuts on the ground; airborne, three spinning feather-blade slashes and a downward wing-slap that spikes the target 10 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Leap from the Cretan Cliff",
+        "kind": "aoe",
+        "story_link": "Father and son strapping on the new wings and leaping from the cliffs of Crete into open air.",
+        "effect": "TAP: Spring 45 studs straight up in a spiral of hot wind; enemies within 12 studs of takeoff take tier 2 and are carried 15 studs up with you (the kit's air combo starter). Cast in the air, it becomes a 35-stud wing-burst toward your aim that buffets anyone it passes (tier 2, knockback 10 studs).",
+        "hold": "HOLD: Crouch for 0.8 s, then rocket 90 studs up: the takeoff gust hits an 18-stud ring (tier 3) and you gain 25 Heat at once.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 45,
+        "cc": "launch 15 studs; air version knockback 10 studs",
+        "vfx": "A corkscrew of sun-gold air and drifting white feathers; wax wings flare open with a gull's cry and a rushing whoosh.",
+        "counter": "The crouch and the ring of dust telegraph the launch: step out of 12 studs. Fight him under roofs, where he can't climb."
+      },
+      {
+        "key": "X",
+        "name": "Wax Softened by His Thumb",
+        "kind": "projectile",
+        "story_link": "While Daedalus worked on the wings, young Icarus played beside him, softening the yellow wax with his thumb.",
+        "effect": "TAP: Flick a ball of molten wax 65 studs (it arcs down from altitude): tier 3, and the target is Sealed as it hardens around their feet (root 1.0 s). Hot: it splashes 12 studs and the root lasts 1.5 s.",
+        "hold": "HOLD: Knead a big glob for up to 1 s and drop it straight below you: a 16-stud splash (tier 4 if dropped from 50+ studs, else tier 3), root 1.2 s, and Sealed targets' next dash goes 50% shorter.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 65,
+        "cc": "root 1.0 s (root 1.5 s when Hot); hold: root 1.2 s",
+        "vfx": "A glowing honey-yellow wax drop with a thumbprint swirl; it splats into a golden crust that cracks as it sets.",
+        "counter": "The wax is a lobbed arc: sidestep late. Cleanses free you; under a roof he has no angle to drop it."
+      },
+      {
+        "key": "C",
+        "name": "Neither Sea Nor Sun",
+        "kind": "aoe",
+        "story_link": "Daedalus' warning to keep between the waves and the sun, and the sea spray that would weigh the feathers down.",
+        "effect": "TAP: Vent up to 60 Heat as a scalding ring of steam around you (20 studs): tier 3 (tier 4 if you vented 50+), knockback 15 studs, and you take 25% less damage for 3 s. Heat drops by what you vented.",
+        "hold": "HOLD: Skim the sea: dive to 6 studs and race 50 studs low along the ground, wingtips cutting a wake of spray. Enemies you pass take tier 3, are slowed 30% for 2 s and have their burns put out, and you cool 80 Heat.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 50,
+        "cc": "knockback 15 studs; hold: 30% slow for 2 s",
+        "vfx": "A white ring of steam bursts off his wings with a kettle shriek; the skim leaves a sea-blue spray wake full of loose feathers.",
+        "counter": "The vent is short-ranged: stay 20 studs away when he glows. He is low and in reach during the skim; hit him there."
+      },
+      {
+        "key": "V",
+        "name": "Drawn to the Open Sky",
+        "kind": "aoe",
+        "story_link": "Thrilled by flying, Icarus abandoned his guide and soared higher and higher toward the sun.",
+        "effect": "TAP: Corkscrew 70 studs up; the sun answers through you, driving a 22-stud-wide pillar of sunlight onto the ground below for 1.5 s after a 0.8 s gold ground marker: tier 4 (tier 5 when Hot), knockdown, and +35 Heat.",
+        "hold": "HOLD: Lock the pillar on one target and drag it up to 40 studs after them over 2 s (tier 4 total, a slower burn); the climb still adds 35 Heat.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "knockdown 1 s",
+        "vfx": "A white-gold sunbeam slams down with a choir swell after the ground ring glows amber; his wings drip glowing wax.",
+        "counter": "Leave the 22-stud gold marker within 0.8 s. The climb often tips him toward 100 Heat: bait it, then punish the Meltdown."
+      },
+      {
+        "key": "F",
+        "name": "The Wax Gives Way",
+        "kind": "buff",
+        "story_link": "The climax of the legend: closest to the sun, the wax melted, the feathers scattered, and Icarus fell into the sea.",
+        "effect": "After a 1 s telegraph (a sun halo flares behind him), Heat locks at 100 without melting for 8 s: every move is Hot and sheds molten drips (tier 1 each). Then the wings come apart: he falls toward an aimed point up to 60 studs away, steering as he drops, and crashes in a 45-stud meteor impact. Tier 5 total, capped at 60% of a same-level player's max HP. He is wingless for 4 s after.",
+        "hold": "HOLD: Let go at once and skip the glory phase: he falls immediately and the crash grows to 55 studs.",
+        "damage_tier": 5,
+        "cooldown_s": 95,
+        "range_studs": 60,
+        "cc": "1.3 s stun at the impact's center, knockback 25 studs at the edge",
+        "vfx": "His wings blaze white, then feathers peel away in a spiral as he plunges as a sun-orange comet; the impact sprays sea-blue light and floating feathers.",
+        "counter": "During the 8 s glory phase he is lit up through walls: hide under roofs. A red ring marks the crash 1 s before impact; then punish him while he is wingless."
+      }
+    ],
+    "awakening": {
+      "name": "The Boy Who Touched the Sun",
+      "story_link": "The one instant in the legend when Icarus flew higher than anyone ever had.",
+      "effect": "His wings become molten gold that never fully sets, trailing light. Heat caps at 150 and moves are Hot from 40 Heat; the Meltdown crash grows to 35 studs (tier 4) and wingless time drops to 3 s. Leap from the Cretan Cliff gains a second charge; Wax Softened by His Thumb splashes 16 studs; Drawn to the Open Sky drops two pillars; The Wax Gives Way's glory phase lasts 11 s."
+    },
+    "combo": "Z (launch 15 studs) > airborne M1 x3 (spike) > X (root) > V at 50+ Heat > C tap to vent before the Meltdown."
+  },
+  {
+    "name": "The Big Bad Wolf",
+    "type": "Form",
+    "signature_color": "storm-grey fur and grandmother's-shawl rose, with frosty breath-white, amber eye-glow and a silver-blue Fable rim",
+    "legend": "He is the wolf of two tales. To the three little pigs he said 'then I'll huff, and I'll puff, and I'll blow your house in,' flattening the houses of straw and sticks before failing at the brick one and trying its chimney. On the path through the woods he sent Little Red Riding Hood off to pick flowers, ran ahead to her grandmother's cottage and lay in the old woman's bed in her nightcap: 'What big teeth you have!' 'All the better to eat you with!'",
+    "fantasy": "Nothing they hide behind survives your breath: blow away the shield, then the guard, then the wall, and eat whoever is left standing in the open.",
+    "signature": {
+      "name": "Huff, Puff, Blow It Down",
+      "effect": "He banks up to 3 Huffs (frosty puffs at his muzzle): holding Z inhales them (1 per 0.4 s) and every 3rd M1 hit banks 1. Each Blow move spends all banked Huff for its houses: 1 Straw strips shields and damage absorbs and blows away projectiles; 2 Sticks also breaks guard (0.8 s stagger on a blocker) and cancels counters and stances; 3 Bricks also topples constructs, walls, cover and summons (400% damage to them) and knocks the target down.",
+      "story_link": "The three houses he blew at, straw, sticks and bricks, each tougher than the last."
+    },
+    "passive": {
+      "name": "Grandmother's Nightcap",
+      "effect": "After 6 s without dealing or taking damage, he wears the grandmother's nightcap and shawl: enemies see a frail old woman with no name tag. While disguised he banks a Huff every 2 s, and his first Blow out of disguise counts as 3 Huff.",
+      "story_link": "The wolf waiting in grandmother's bed, dressed in her clothes."
+    },
+    "m1": "Three raking claw swipes and a snapping lunge that carries him 6 studs; every 3rd landed hit banks a Huff.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "I'll Huff",
+        "kind": "aoe",
+        "story_link": "'Then I'll huff': the great breath the wolf drew in at each little pig's door.",
+        "effect": "TAP (Blow): Snap out a short gust in a 30-stud cone (tier 2, knockback 12 studs) that spends banked Huff for its houses. With 0 Huff it still blows away projectiles in the cone.",
+        "hold": "HOLD: Inhale for up to 1.2 s, banking 1 Huff per 0.4 s: enemies in a 25-stud cone are dragged 8 studs toward him and enemy projectiles in it are swallowed. Release to blow the gust at once (tier 3 at 3 Huff).",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 30,
+        "cc": "knockback 12 studs; hold: pull 8 studs; Sticks: 0.8 s stagger on blockers",
+        "vfx": "His chest swells as frosty white breath streams in; the gust whips straw and splinters across the screen with a roaring whoosh.",
+        "counter": "The chest swell is the tell: close in during the inhale and hit him to stop the bank. Spread out so one gust can't strip everyone."
+      },
+      {
+        "key": "X",
+        "name": "Down the Chimney",
+        "kind": "dash",
+        "story_link": "Unable to blow the brick house down, the wolf climbed onto its roof and came down the chimney.",
+        "effect": "TAP (Blow): Leap 30 studs high and drop straight onto a point up to 40 studs away: a 14-stud soot-and-ember slam (tier 3, knockdown 0.8 s on the center target). If a roof, shield or construct is over the target, he crashes through it (Sticks or Bricks needed for walls and constructs).",
+        "hold": "HOLD: Leap onto any roof, ledge or construct up to 50 studs away and crouch there for up to 3 s, then drop onto any point within 30 studs for tier 4.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "knockdown 0.8 s",
+        "vfx": "A storm-grey arc into the sky, then a plunge trailing soot and chimney sparks; the landing puffs a ring of steam.",
+        "counter": "His shadow marks the landing for 0.6 s: move. On a perch he is exposed to ranged fire, and the drop has a short recovery."
+      },
+      {
+        "key": "C",
+        "name": "Little Pig, Let Me Come In",
+        "kind": "aoe",
+        "story_link": "'Little pig, little pig, let me come in!' and, refused, the gale that flattened the straw house and then the house of sticks.",
+        "effect": "TAP (Blow): Blow a hurricane down a 50-stud lane, 18 studs wide: tier 3 (tier 4 at 3 Huff), knockback 15/25/40 studs by Huff spent. With Bricks, every construct, wall and summon on the lane is flattened and enemies behind cover are blown out of it.",
+        "hold": "HOLD: Puff steadily for up to 3 s in a 40-stud cone, spending 1 Huff per second: enemies are pushed 10 studs per second, shields in the cone can't regenerate, and the last second blows at full force.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "knockback 15-40 studs; Bricks: knockdown 1 s",
+        "vfx": "A swirling grey-white storm shaped like a giant wolf's breath, full of straw, sticks and brick dust; roofs flap away in the wind.",
+        "counter": "Watch his puffs: at 3 he is about to flatten your cover, so leave it. Dodge sideways out of the lane; a heavy hit stops the hold."
+      },
+      {
+        "key": "V",
+        "name": "All the Better to Eat You With",
+        "kind": "grab",
+        "story_link": "Red Riding Hood at grandmother's bedside: 'What big eyes... what big ears... what big teeth!' before the wolf sprang.",
+        "effect": "TAP: The nightcap flies off; a 0.6 s growl telegraph, then a 25-stud shadow-jaw lunge. A caught enemy is swallowed whole for 1.2 s (untargetable, tier 4 over the swallow), then spat out 30 studs. With Sticks banked, the lunge can't be blocked.",
+        "hold": "HOLD: Lie in grandmother's bed: crouch disguised for up to 3 s; the first enemy who comes within 15 studs triggers the lunge at +30% damage, and they are spat out at your feet instead (knockdown 1 s).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 25,
+        "cc": "swallowed: 1.2 s stun, spat out 30 studs; hold: knockdown 1 s",
+        "vfx": "A rose shawl flutters away and a huge shadowy wolf's head with amber eyes snaps shut; the spit-out bursts in ash-grey sparks.",
+        "counter": "The 0.6 s growl and the 'what big teeth' line warn you: sidestep or hit him first, since grabs lose to attacks. Don't walk up to an old woman standing alone."
+      },
+      {
+        "key": "F",
+        "name": "Then I'll Blow Your House In",
+        "kind": "transform",
+        "story_link": "The full threat at the pigs' doors: huff, puff, and the houses blown away one after another.",
+        "effect": "After a 1.2 s howl (enemies within 20 studs flinch), become a 26-stud Great Wolf for 16 s and blow three escalating breaths over 2 s: Straw (35-stud cone, strips every shield), Sticks (50-stud cone, guard break), Bricks (70-stud cone, flattens all cover, constructs and summons, 1.4 s knockdown). For the rest of the form Huff stays at 3 and M1 becomes 15-stud claw sweeps. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 70,
+        "cc": "1.4 s knockdown from the Bricks breath; knockback 20-40 studs",
+        "vfx": "A towering storm-grey wolf in a tattered rose shawl; each breath is bigger, carrying straw, then sticks, then whole bricks in a roaring white gale.",
+        "counter": "Get out of his facing line during the 1.2 s howl, or stand behind something he already blew down. The breaths all go one way: circle behind him."
+      }
+    ],
+    "awakening": {
+      "name": "The Wolf Who Blew Down Brick",
+      "story_link": "The one house the wolf never could blow down, the brick one, finally falling.",
+      "effect": "His fur bristles with brick dust and his eyes burn like hearth embers. He banks up to 4 Huff; the 4th, Stone, makes any Blow unblockable and pierces invulnerable shields. I'll Huff inhales across 35 studs; Down the Chimney can chain a second drop within 2 s; All the Better to Eat You With swallows two targets at once; Then I'll Blow Your House In adds a fourth breath."
+    },
+    "combo": "M1 x3 (bank 1) > Z hold (bank to 3) > C tap (Bricks: cover gone, knockdown) > X (drop on them) > V."
+  },
+  {
+    "name": "The Monkey King",
+    "type": "Valor",
+    "signature_color": "imperial gold and peach-blossom pink, with crimson staff bands, cloud-white trails and a silver-blue Fable rim",
+    "legend": "Born from a stone egg on the Mountain of Flowers and Fruit, Sun Wukong learned seventy-two transformations and a cloud somersault that crosses 108,000 li, and took from the Dragon King's sea palace the iron pillar that had fixed the depth of the ocean: a gold-banded staff that grows or shrinks at his word and hides behind his ear as a needle. Crowned Great Sage Equal to Heaven, he ate the peaches of immortality and scattered Heaven's armies, until he bet the Buddha he could leap out of his palm, flew to five pillars at the end of the world, wrote his name on one, and learned they were the Buddha's fingers.",
+    "fantasy": "One staff, every size: flick a needle across the map, then grow it into a pillar that flattens a whole army, laughing on your cloud the whole time.",
+    "signature": {
+      "name": "The Ruyi Staff",
+      "effect": "Every move has three sizes, set by how long you hold it. Tap: Needle (fastest cast, 60% size, pierces, that cast's cooldown -25%). Hold 0.4 s: Staff (normal size). Hold 1 s: Pillar (2.5x length and area, +1 tier up to the slot's max, knocks down, but 0.4 s slower and its golden shadow telegraphs the hit). The staff's bands glow brighter as it grows.",
+      "story_link": "The As-You-Will Gold-Banded Staff, which shrinks to a needle or swells to a pillar at Wukong's word."
+    },
+    "passive": {
+      "name": "The Cloud Somersault",
+      "effect": "His double jump is a cloud somersault: a 30-stud flip in any direction, once per airtime (3 s recharge). Any move cast within 1 s of landing a somersault grows one size for free (Needle becomes Staff, Staff becomes Pillar) with no extra charge time.",
+      "story_link": "The somersault cloud technique he learned from his master, one flip crossing 108,000 li."
+    },
+    "m1": "Five whirling staff strikes that lengthen with each hit (6 to 14 studs); the 5th plants the staff and he swings around it in a flying kick.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Needle Behind His Ear",
+        "kind": "projectile",
+        "story_link": "Wukong keeps the shrunken staff as a sewing needle tucked behind his ear and plucks it out to fight.",
+        "effect": "TAP (Needle): Flick the needle from behind your ear: a 90-stud golden streak that pierces up to 3 enemies (tier 2) and zips back to your hand.",
+        "hold": "HOLD (Pillar at 1 s): Throw it and let it grow in flight: it lands as a 40-stud iron pillar that topples along your aim (0.7 s golden shadow): tier 3, knockdown.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 90,
+        "cc": "none on tap; hold: knockdown 0.8 s",
+        "vfx": "A needle-thin gold glint with a bright ping; the pillar swells with crimson bands and falls with a temple-bell boom.",
+        "counter": "The needle flies in a straight line: strafe it. The pillar's shadow shows where it falls 0.7 s early."
+      },
+      {
+        "key": "X",
+        "name": "The Sea-Stilling Pillar",
+        "kind": "aoe",
+        "story_link": "The staff was the iron pillar that fixed the depth of the Eastern Sea; when Wukong pulled it free, the Dragon King's whole palace shook.",
+        "effect": "TAP (Needle): Stab the staff into the ground and it shoots up under a target up to 40 studs away as a thin spike: tier 3, launch 15 studs (the kit's combo starter).",
+        "hold": "HOLD (Staff, then Pillar at 1 s): The pillar erupts 20 studs wide under the target in a ring of sea-spray: tier 4, launch 25 studs, and it smashes any construct it rises through.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "launch 15 studs; hold: launch 25 studs",
+        "vfx": "Ocean-blue water bursts around a rising gold-banded iron column, with a distant dragon's roar on the Pillar version.",
+        "counter": "A small gold ripple marks the spot under you: dash off it. The Pillar version takes 1 s to grow; punish the charge."
+      },
+      {
+        "key": "C",
+        "name": "A Mouthful of Plucked Hairs",
+        "kind": "summon",
+        "story_link": "In battle Wukong plucks a handful of hairs, chews them, spits them out with a cry of 'Change!', and they become an army of little monkeys.",
+        "effect": "TAP (Needle): Spit a cloud of 30 thumb-sized monkeys armed with needle staves; they pile onto the nearest enemy within 30 studs and jab for 2 s: tier 3 total, interrupting channels, and the weight of them slows the target 40%.",
+        "hold": "HOLD (Pillar at 1 s): Spit a hundred monkeys into a whirling 20-stud cloud around yourself for 3 s: it blocks enemy projectiles from outside and jabs every enemy inside (tier 3 total).",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 30,
+        "cc": "40% slow for 2 s; channels interrupted",
+        "vfx": "Golden hairs puff into a chattering swarm of tiny peach-faced monkeys; the hold is a spinning gold ring of them, staves flashing.",
+        "counter": "Any area hit scatters the swarm at once. The cloud only blocks shots: walk through it and fight him point-blank."
+      },
+      {
+        "key": "V",
+        "name": "A Hundred Thousand Heavenly Soldiers",
+        "kind": "aoe",
+        "story_link": "When Heaven sent a hundred thousand celestial soldiers to arrest him, Wukong grew his staff huge and swept them off the clouds.",
+        "effect": "TAP (Needle): Spin a needle-thin staff around you in a 30-stud whirl that hits 3 times (tier 4 total) and deflects projectiles for 0.8 s.",
+        "hold": "HOLD (Pillar at 1 s): Grow the staff to 70 studs and sweep a 180-degree arc in front of you over 1.2 s, shown first as a golden arc on the ground: tier 5, knockdown, knockback 30 studs, and every construct in the arc is flattened.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "knockback 15 studs on tap; hold: knockdown 1 s, knockback 30 studs",
+        "vfx": "A blurring gold ring of staff light on tap; the Pillar sweep is a colossal crimson-banded staff dragging clouds behind it, with a thunderous laugh.",
+        "counter": "The Pillar sweep covers 180 degrees: get behind him or above it. The tap is short-ranged; fight him from 30+ studs."
+      },
+      {
+        "key": "F",
+        "name": "The Great Sage Was Here",
+        "kind": "aoe",
+        "story_link": "Betting he could leap out of the Buddha's palm, Wukong somersaulted to five pillars at the end of the world and wrote 'The Great Sage Equal to Heaven was here' on one.",
+        "effect": "Somersault high into the sky (1 s, untargetable) and mark up to 5 enemies within 80 studs with glowing gold calligraphy as the five pillars (1.2 s telegraph). Then the staff grows to the height of heaven and slams down on each pillar in turn, 0.4 s apart, in 25-stud impacts. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "hold": "HOLD: Write on a single enemy: all five slams fall on them in one 35-stud column (still capped).",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 80,
+        "cc": "1.2 s stun per target (once each)",
+        "vfx": "Gold brushstrokes write the Great Sage's title above each target; a staff as wide as a tower crashes down from the clouds with temple-bell booms and peach petals.",
+        "counter": "The calligraphy gives 1.2 s: dash out of the 25-stud circle. He is in the open sky while writing; ranged fire still reaches him."
+      }
+    ],
+    "awakening": {
+      "name": "Victorious Fighting Buddha",
+      "story_link": "The title Wukong earns at the end of the journey, his rebellion finally turned to glory.",
+      "effect": "He wears the phoenix-feather cap, golden chain mail and cloud-walking boots he took from the Dragon Kings, and the staff's bands blaze. Pillar size charges in 0.6 s, and a fourth size, Heaven Pillar (hold 1.6 s), reaches 4x length. The Needle Behind His Ear passes back through enemies a second time; A Mouthful of Plucked Hairs swarms two targets; The Great Sage Was Here marks 7 pillars."
+    },
+    "combo": "M1 x4 > X tap (launch) > double-jump somersault > Z (free Staff size) > V hold (Pillar sweep) > C tap."
+  },
+  {
+    "name": "The Boy Who Cried Wolf",
+    "type": "Valor",
+    "signature_color": "warning-flare red and fleece white, with hillside green and a silver-blue Fable rim",
+    "legend": "A bored shepherd boy watching the village flock cried 'Wolf! Wolf!' for fun, and the villagers ran up the hill with sticks to find no wolf and a laughing boy. He fooled them again. Then a wolf truly came out of the forest; he cried with all his might, but no one believed him and no one came, and the wolf scattered the flock.",
+    "fantasy": "Every cry is a bluff they have to call: two fakes, then a real one, unless you're lying, and by the time they know which, the wolf already has them.",
+    "signature": {
+      "name": "Wolf! Wolf!",
+      "effect": "Every cry summons a wolf that is Fake or Real, in a fixed cycle of Fake, Fake, Real shown to everyone as a tally of 3 notches over his head. Fakes look identical and lunge, then burst into wool: harmless, but they taunt (enemies' lock-on and auto-aim snap to them for 1.5 s) and linger 8 s, snarling. Real wolves bite for full damage. He can Lie (tap Block while crying) to flip the next wolf's truth without the tally showing it.",
+      "story_link": "The boy's false alarms, and the one real wolf that nobody believed in."
+    },
+    "passive": {
+      "name": "No One Believes a Liar",
+      "effect": "Each Lie adds 1 Doubt for 20 s (max 3): his Real wolves deal +12% damage per Doubt. But at 3 Doubt his next cry fails silently, no wolf comes at all, and Doubt resets. The Villagers Come Running weakens with every Doubt.",
+      "story_link": "The moral of the fable: a liar is not believed, even when he tells the truth."
+    },
+    "m1": "Three sweeping crook swings and a two-handed crook hook that yanks the target 5 studs toward him, shedding tufts of fleece-light.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Cry from the Hilltop",
+        "kind": "summon",
+        "story_link": "The boy standing on the hillside above the village, shouting 'Wolf! Wolf!' at the top of his lungs.",
+        "effect": "TAP: Cry at a point up to 70 studs away: the next wolf in the cycle bursts out of the grass and lunges at the nearest enemy within 15 studs. Real: tier 3 bite and a 0.6 s stun. Fake: no damage, a 1.5 s taunt, and it lingers 8 s.",
+        "hold": "HOLD: Run down to the village: sprint 40 studs in 0.8 s, crying, with the cycle's wolf racing at your heels; it lunges at the first enemy within 10 studs of your path.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 70,
+        "cc": "Real: 0.6 s stun; Fake: taunt 1.5 s",
+        "vfx": "A red howl-burst marker with a shout ring; the wolf is a crimson-edged shadow, and fakes pop into white wool with a bleat.",
+        "counter": "Count his notches: the third cry is Real unless he lied. Fakes burst on any hit, so poke the wolf before it reaches you."
+      },
+      {
+        "key": "X",
+        "name": "The Villagers Come Running",
+        "kind": "summon",
+        "story_link": "Each time he cried, the villagers dropped their work and came running up the hill with sticks and pitchforks.",
+        "effect": "TAP: Spectral villagers rush in from the rim of a 30-stud circle around a point up to 50 studs away and converge on its center over 0.6 s: tier 4 at 0 Doubt, a 0.8 s stun at the center, others pulled 10 studs inward. At 1-2 Doubt it drops to tier 3; at 3 Doubt only one old villager comes (tier 2, no stun).",
+        "hold": "HOLD: The villagers search the hill: lanterns sweep a 40-stud circle around you for 4 s, revealing anything hidden, disguised or invisible inside, and the first enemy revealed is struck by their sticks (tier 3).",
+        "damage_tier": 4,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "0.8 s stun at the center, pull 10 studs",
+        "vfx": "Translucent farmers with lanterns, sticks and pitchforks pour over the rise with a shout; their glow dims with every Doubt.",
+        "counter": "Make him lie: at high Doubt the crowd shrinks to nothing. Trampled grass marks the circle for 0.4 s; step out of the middle."
+      },
+      {
+        "key": "C",
+        "name": "This Time It's Real",
+        "kind": "trap",
+        "story_link": "The day the wolf truly came, the boy's cry was the truth at last.",
+        "effect": "TAP: Every lingering Fake wolf turns Real at once and lunges at the nearest enemy within 20 studs: tier 3 per bite (max 2 bites on one target, tier 4 total), 0.4 s stun per bite. The cycle then resets to Fake, Fake, Real.",
+        "hold": "HOLD: Only joking: every Real wolf on the field vanishes in a 12-stud wool burst (blind 1 s); he gains 30% speed for 3 s and refunds 3 s of Cry from the Hilltop's cooldown.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 20,
+        "cc": "0.4 s stun per bite; hold: blind 1 s",
+        "vfx": "Wool fakes flash crimson and grow fangs on a howling chord; the hold pops them into a white fleece cloud and a boy's cackle.",
+        "counter": "Kill lingering fakes (one hit each) before he cashes them in. Never stand near three snarling fakes."
+      },
+      {
+        "key": "V",
+        "name": "The Wolf Scatters the Flock",
+        "kind": "summon",
+        "story_link": "The wolf finally leapt out of the forest into the flock, sending the sheep scattering across the hillside.",
+        "effect": "TAP: Cry three times in one breath: three wolves (the next three in the cycle, lies included) charge a 30-stud zone up to 60 studs away from three sides over 1 s. The Real one deals tier 4, launches 12 studs and stuns 0.8 s; each Fake taunts and lingers. A flock of ghost sheep bursts out of the zone, shoving enemies 10 studs.",
+        "hold": "HOLD (needs 1+ Doubt): Spend all Doubt: every wolf in the pack is Real (tier 3 per bite, max 2 on one target, tier 5 total), and Doubt resets to 0.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 60,
+        "cc": "Real: 0.8 s stun and launch 12 studs; shove 10 studs; Fakes taunt 1.5 s",
+        "vfx": "Three red-eyed wolves streak in on dust trails as a white flock bolts outward bleating; only the Real wolf's fangs flash, on contact.",
+        "counter": "Read the tally: only one of the three is Real unless he lied. The zone is marked for 1 s; leave it on the side the sheep run."
+      },
+      {
+        "key": "F",
+        "name": "Nobody Came",
+        "kind": "summon",
+        "story_link": "The end of the fable: the wolf was real, the boy cried until his voice broke, and nobody came.",
+        "effect": "After a 1.2 s cry that turns the sky warning-red over 60 studs, a truck-sized alpha wolf bursts from the hillside: always Real, ignoring the cycle, and every lingering Fake turns Real too. For 8 s the alpha hunts up to 4 enemies, and inside the red sky no enemy can be healed, shielded or revived by allies: nobody comes. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 60,
+        "cc": "1.4 s stun on the alpha's first bite on each target; no heals or shields from allies for enemies inside for 8 s",
+        "vfx": "A crimson dusk sweeps the field; the alpha is a towering smoke-grey wolf with ember eyes, and the villager silhouettes at the edge turn their backs.",
+        "counter": "Leave the 60-stud red sky to be healed again. The alpha bites one target at a time and has 25% of his max HP: group up and burst it down."
+      }
+    ],
+    "awakening": {
+      "name": "The Warning Heard",
+      "story_link": "The fable's lesson finally learned: a true warning, believed at last.",
+      "effect": "The boy stands in a beacon of red firelight with a battered horn at his hip. His tally shows the truth to allies, and only every second Lie adds Doubt. Cry from the Hilltop holds 2 charges; The Villagers Come Running ignores the first 2 Doubt; This Time It's Real reaches Fakes within 40 studs; Nobody Came's alpha hunts 6 enemies for 10 s."
+    },
+    "combo": "M1 x3 (crook yank) > Z (Real on the third cry: 0.6 s stun) > X tap (0.8 s stun) > C tap (cash in lingering Fakes) > V."
+  },
+  {
+    "name": "Baba Yaga",
+    "type": "Element",
+    "signature_color": "skull-lantern green witchfire and birch-bark white, with mortar brown and a silver-blue Fable rim",
+    "legend": "Baba Yaga, the bony-legged witch of the Russian forest, flies in a mortar steering with a pestle, sweeps away her tracks with a broom and lives in a hut on chicken legs behind a fence of bones crowned with glowing skulls. When Vasilisa came to her for fire, the witch set her impossible chores: sweep the yard, cook the supper, sort the mildewed grain and pick the poppy seeds out of the dirt, or be eaten. Vasilisa finished them all, and Baba Yaga kept her word, sending her home with a skull lantern whose burning eyes turned her cruel stepfamily to ash.",
+    "fantasy": "You set the rules of the fight: every curse is a test, and whoever breaks your chore learns why the woods are afraid of you.",
+    "signature": {
+      "name": "Do My Chores",
+      "effect": "Her moves hang a chore over the target, shown as an icon with a countdown: Sweep the Yard (keep moving), Sort the Poppy Seeds (stand still), Mind the Stove (don't dash), Ask No Questions (don't use a move). Breaking it brings her curse at once: a witchfire burst (tier 2) plus the chore's own penalty, and the target is Cursed (green skull) for 8 s. Keeping it to the end earns a small gift: 4% max HP healed and 10% speed for 2 s. A new chore replaces the old one after a 0.5 s grace.",
+      "story_link": "The impossible chores the witch set Vasilisa, with death for failure and a reward for success."
+    },
+    "passive": {
+      "name": "Bony Leg",
+      "effect": "Element body: M1s from players without Iron Will pass through her as bone dust. Her curses last 30% longer, and she sees every Cursed enemy within 80 studs through walls, as a green scent trail.",
+      "story_link": "'Fie, fie, I smell a Russian soul': the witch who sniffs out anyone who enters her woods."
+    },
+    "m1": "Three heavy pestle bonks that puff green bone dust and a broom sweep that shoves 8 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Mortar, Pestle and Broom",
+        "kind": "dash",
+        "story_link": "Baba Yaga flying through the forest in her mortar, driving it with the pestle and sweeping away her tracks with the broom.",
+        "effect": "TAP: Hop into the mortar and lurch 35 studs; the pestle bonks the first enemy you pass (tier 2) and hangs Sweep the Yard on them: keep moving for 3 s. Standing still for 0.5 s breaks it: curse plus root 1.5 s.",
+        "hold": "HOLD: Fly the mortar for up to 4 s (1.6x sprint, up to 25 studs high); the broom sweeps a dust trail that hangs Sweep the Yard on every enemy who walks through it.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 35,
+        "cc": "Sweep the Yard broken: root 1.5 s",
+        "vfx": "A battered wooden mortar trailing green witchfire and a birch broom whisking pale dust; creaking wood and a cackle.",
+        "counter": "Keep moving and you earn the gift instead. The tap lurch is short and straight: sidestep the pestle."
+      },
+      {
+        "key": "X",
+        "name": "Three Pairs of Hands",
+        "kind": "aoe",
+        "story_link": "When Vasilisa finished sorting, three pairs of disembodied hands appeared at the witch's word to grind the grain and press the poppy seeds.",
+        "effect": "TAP: Fling a sieve of poppy seeds and dirt in a 30-stud cone (tier 3): enemies hit get Sort the Poppy Seeds: stand still for 1.5 s. Moving breaks it: curse plus root 1.5 s. Either way, they stay put.",
+        "hold": "HOLD: Three pairs of pale hands burst from the ground in a 16-stud circle up to 40 studs away and press down: tier 3 (tier 4 on a Cursed target) and a 0.8 s stun.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 40,
+        "cc": "Sort the Poppy Seeds broken: root 1.5 s; hold: 0.8 s stun",
+        "vfx": "A grey spray of seeds and dirt; the hands are birch-white with green-glowing nails, gripping like a vice.",
+        "counter": "Standing still for 1.5 s earns the gift and costs only time. The hands rise for 0.5 s first: leave their circle."
+      },
+      {
+        "key": "C",
+        "name": "The Skull Lantern",
+        "kind": "projectile",
+        "story_link": "The skull on a stick that Baba Yaga gave Vasilisa, whose burning eyes stared at her cruel stepfamily until they were ash.",
+        "effect": "TAP: Raise the skull lantern: its eyes fire a burning stare at every Cursed enemy within 50 studs (tier 3 each, tier 4 if they broke 2+ chores in the last 8 s), spending their Curse. Enemies who kept their chores are untouched.",
+        "hold": "HOLD: Plant the skull on a bone stake for 6 s: it watches a 30-stud circle, and any enemy who breaks a chore inside is struck at once (+1 tier on their curse).",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 50,
+        "cc": "none",
+        "vfx": "A grinning skull on a birch staff fires twin humming green-white eye beams; the struck burn away in green motes of ash.",
+        "counter": "Keep your chores and the lantern can't touch you. The beams need clear sight: break line of sight, or smash the planted skull with one strong hit."
+      },
+      {
+        "key": "V",
+        "name": "Little Hut, Turn Around",
+        "kind": "summon",
+        "story_link": "'Little hut, little hut, turn your back to the forest and your front to me': the hut on chicken legs obeying the old words.",
+        "effect": "TAP: The hut leaps in on chicken legs and lands on a point up to 50 studs away (0.8 s three-toed shadow): a 22-stud stomp (tier 4, knockback 20 studs). It turns its front to her and stays 5 s as cover, kicking any enemy who comes within 12 studs and hanging Mind the Stove on them: don't dash for 4 s (broken: curse plus 1.0 s stun).",
+        "hold": "HOLD: The hut squats on the point and turns in place for 4 s: a 25-stud ring of stamping legs (tier 5 total to anyone who stays inside), and everyone in the ring gets Ask No Questions: don't use a move for 3 s (broken: curse, and that move's cooldown grows 3 s).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "knockback 20 studs; Mind the Stove broken: 1.0 s stun",
+        "vfx": "A log hut with a smoking chimney and clapping shutters on huge scaly yellow chicken legs; every stamp throws out a bone-white shockwave.",
+        "counter": "Leave the three-toed shadow in 0.8 s. Walk, don't dash, past the hut; leave the squat ring instead of tanking it."
+      },
+      {
+        "key": "F",
+        "name": "My Bright Day, My Red Sun, My Dark Night",
+        "kind": "zone",
+        "story_link": "The three riders Baba Yaga called her servants: the white horseman her bright day, the red her red sun, the black her dark night.",
+        "effect": "After a 1.2 s telegraph (the bone fence rises in a 70-stud ring of skull lanterns), three riders gallop through the yard, each trampling those it passes. White Day hangs Ask No Questions on everyone; 2 s later Red Sun charges through in fire, detonating every Cursed enemy; 2 s later Black Night drops 4 s of darkness where enemies see only 15 studs and every broken chore curses twice. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 70,
+        "cc": "darkness 4 s (enemy sight 15 studs); chore penalties up to root 1.5 s or 1.0 s stun",
+        "vfx": "A white rider on a white horse in dawn light, a red rider wreathed in sunfire, a black rider dragging night behind him; the fence skulls' eyes blaze green.",
+        "counter": "Keep every chore and the riders mostly pass you by. Walk out of the fence ring before Black Night falls; light and fire push the dark back."
+      }
+    ],
+    "awakening": {
+      "name": "The Bone Mother",
+      "story_link": "Baba Yaga in her full power as the forest's ancient mistress, the one who decides who goes home.",
+      "effect": "She grows tall and gaunt in a cloak of birch bark, iron teeth gleaming, the hut always pacing behind her. A target can carry two chores at once, and gifts drop to a 2% heal. Mortar, Pestle and Broom flies for 6 s; Three Pairs of Hands also hangs Sort the Poppy Seeds; Little Hut, Turn Around stomps twice; My Bright Day, My Red Sun, My Dark Night lasts 3 s longer."
+    },
+    "combo": "Z tap (Sweep the Yard: keep moving) > X tap (switched to Sort the Poppy Seeds: stop within 0.5 s or be cursed) > C tap (the skull stares down the Cursed) > V tap."
+  },
+  {
+    "name": "The Snow Queen",
+    "type": "Element",
+    "signature_color": "glacier ice blue and aurora violet, with troll-mirror silver glints and a silver-blue Fable rim",
+    "legend": "A wicked troll made a mirror that shrank everything good and magnified everything ugly, and it shattered into billions of splinters across the world. One splinter pierced little Kai's eye and another his heart, which turned to ice, so he scorned his friend Gerda and hitched his sled to the great white sleigh of the Snow Queen, who kissed him until he no longer felt the cold and forgot his home. In her palace of drifted snow, on a frozen lake she called the Mirror of Reason, he tried to spell the word Eternity with pieces of ice, until Gerda's warm tears melted the splinter out of his heart.",
+    "fantasy": "You fight with a broken mirror: lodge splinters in their eyes and hearts until they can't trust what they see or feel, then shatter it all at once.",
+    "signature": {
+      "name": "The Troll Mirror's Splinters",
+      "effect": "Her hits lodge splinters. Eye splinters (max 3): each makes that target alone see one false mirror image of her that copies her moves without effect. Heart splinters (max 3): each slows the target's movement and attacks 10% and drains 1% of their max HP per second into her frost shield. She can Shatter splinters (burst damage; 3 heart splinters freeze the target solid) or Pull them out (they fly back through enemies and reload her). Splinters fade after 10 s.",
+      "story_link": "The troll mirror's splinters: the one in Kai's eye made him see the world falsely, the one in his heart turned it to ice."
+    },
+    "passive": {
+      "name": "The Second Kiss",
+      "effect": "Element body: M1s from players without Iron Will pass through her as drifting snow. Once every 20 s, her first M1 on an enemy carrying 3 heart splinters is a kiss on the brow: they forget their last-used move, which goes back on its full cooldown.",
+      "story_link": "The Snow Queen's kisses: the first took away Kai's cold, the second made him forget Gerda and his home."
+    },
+    "m1": "Four flicks of mirror-glass at 14 studs that chime like a cracked bell; the 4th lodges an eye splinter.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "A Splinter in the Eye",
+        "kind": "projectile",
+        "story_link": "The first sliver of the troll mirror flying into Kai's eye as he looked at the picture book.",
+        "effect": "TAP: Flick a single troll-mirror sliver 80 studs, fast and straight: tier 2 and an eye splinter. The target's false image appears at once and mirrors your next move from a different spot.",
+        "hold": "HOLD: Charge a heavier shard for 0.6 s: it flies 60 studs, pierces every enemy in its path (tier 3) and lodges a heart splinter in each instead.",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 80,
+        "cc": "heart splinter: 10% slow per splinter",
+        "vfx": "A thin silver sliver with a prismatic glint and a glass ping; a struck heart flashes pale blue with a frosted crack.",
+        "counter": "Strafe the thin sliver or hide behind cover. False images make no sound: only the real Queen's moves chime."
+      },
+      {
+        "key": "X",
+        "name": "The Great White Sleigh",
+        "kind": "dash",
+        "story_link": "Kai tied his little sled to the Snow Queen's great white sleigh in the town square, and she drove him away into the snow.",
+        "effect": "TAP: Glide 50 studs on the white sleigh, steering; the first enemy you pass is hitched behind it, dragged the rest of the way and tossed: tier 3, a heart splinter and a 0.8 s stun as they tumble.",
+        "hold": "HOLD: Throw a frost tether at an enemy within 30 studs and tow them behind your glide for up to 3 s (tier 3 over the tow, a heart splinter per second); a dash by them or a hit on you snaps it.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "0.8 s stun; hold: towed up to 3 s (a dash breaks it)",
+        "vfx": "A swan-shaped sleigh of white ice on violet aurora runners, ringing with tiny bells; the tether is a braid of frost.",
+        "counter": "Step off the sleigh's path or dash the tether loose. A heavy hit on her during the glide breaks the sleigh."
+      },
+      {
+        "key": "C",
+        "name": "It Slipped and Shattered",
+        "kind": "aoe",
+        "story_link": "The troll's pupils carried the mirror up toward heaven to mock the angels, until it slipped from their hands and burst into billions of splinters.",
+        "effect": "TAP: Shatter every splinter in enemies within 60 studs. Eye splinters flash (tier 1 each, blind 0.5 s, false images vanish); heart splinters crack (tier 1 each), and 3 heart splinters freeze the target solid for 1.0 s. A target holding 5+ splinters takes tier 4.",
+        "hold": "HOLD: Pull every splinter out of enemies within 60 studs: they stream back to her, hitting everyone between (tier 3 total), heal her 3% max HP each, and her next Z fires one sliver per splinter pulled (max 6).",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 60,
+        "cc": "frozen: 1.0 s stun at 3 heart splinters; blind 0.5 s",
+        "vfx": "Every lodged splinter glows, then bursts into violet-silver glitter with a crash of breaking glass; on Pull, a storm of silver needles streams into her hand.",
+        "counter": "Splinters fade after 10 s: back off and wait them out. Fire and heat melt heart splinters early. Never sit at 3 heart splinters."
+      },
+      {
+        "key": "V",
+        "name": "The Word Was Eternity",
+        "kind": "aoe",
+        "story_link": "In the Snow Queen's palace Kai pushed jagged pieces of ice about the frozen lake, trying to spell the word Eternity that would set him free.",
+        "effect": "TAP: The eight ice letters of E-T-E-R-N-I-T-Y erupt one after another down a 70-stud line (0.8 s frost-crack telegraph), each a jagged spike: tier 4 total, launch 10 studs, a heart splinter per letter that hits. When the last letter rises, the whole word flashes and freezes anyone carrying 3+ splinters for 1.2 s.",
+        "hold": "HOLD: Raise the letters around yourself instead: they orbit once in a 20-stud ring over 2 s, hitting each enemy up to twice (tier 5 total on a target with 3+ splinters, else tier 4) and lodging eye splinters.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "launch 10 studs; frozen: 1.2 s stun at 3+ splinters",
+        "vfx": "Translucent blue ice glyphs with aurora light inside grind up from the ground like puzzle pieces and lock into the word with a deep chime.",
+        "counter": "The frost crack shows the line 0.8 s early: step off it. Shed splinters before the word completes, or melt a letter with fire to leave a gap."
+      },
+      {
+        "key": "F",
+        "name": "A Hundred Halls of Drifted Snow",
+        "kind": "zone",
+        "story_link": "The Snow Queen's palace of more than a hundred halls of drifted snow, lit by the northern lights and guarded by living snowflakes, and the third kiss she told Kai she would never give.",
+        "effect": "After a 1.2 s aurora flare, her palace rises in a 70-stud ring of drifted-snow walls for 10 s. Inside, every enemy gains a heart splinter each second (max 3), living snowflakes shaped like bears, hedgehogs and snakes burst from the drifts, and Shatter has no cooldown. Recast or wait: she glides to the enemy with the most splinters for the Third Kiss. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 70,
+        "cc": "Third Kiss: 1.5 s stun (frozen); heart splinters slow up to 30%",
+        "vfx": "Shimmering snow walls lit green and violet by the aurora; snowflake beasts glitter like cut crystal; the kiss leaves a frost rose on the brow.",
+        "counter": "The drifts are soft: walk out through any wall (30% slow while crossing). Fire melts drifts and splinters; stay under 3 splinters and the kiss finds someone else."
+      }
+    ],
+    "awakening": {
+      "name": "Queen of the Mirror of Reason",
+      "story_link": "The Snow Queen enthroned on the frozen lake she called the Mirror of Reason, the only true mirror in the world.",
+      "effect": "She stands taller in a gown of cracked lake-ice under a crown of frozen aurora. Eye and heart splinters stack to 5 and last 15 s. A Splinter in the Eye fires three slivers in a fan; The Great White Sleigh hitches two enemies; It Slipped and Shattered spreads each freeze to enemies within 10 studs; A Hundred Halls of Drifted Snow grants a second Third Kiss."
+    },
+    "combo": "M1 x4 (eye splinter) > Z hold (heart splinter) > X tap (sleigh drag, heart splinter, 0.8 s stun) > V (word completes: frozen) > C tap (Shatter)."
+  },
+  {
+    "name": "The Headless Horseman",
+    "type": "Form",
+    "signature_color": "jack-o'-lantern orange and spectral green on midnight black, with a silver-blue Fable rim",
+    "legend": "In the drowsy valley of Sleepy Hollow, folk told of the ghost of a Hessian trooper whose head was carried off by a cannonball, who rides out from the churchyard each night in search of it and must be back before daybreak. On a dark road home from a party, the schoolmaster Ichabod Crane met a huge rider on a black horse with his head carried on the pommel of his saddle. Ichabod raced for the church bridge, where the ghost was said to vanish, but the Horseman rose in his stirrups and hurled his head at him; next morning they found only Ichabod's hat and a shattered pumpkin.",
+    "fantasy": "Your head is your best weapon and your best scout: hurl it, watch through its burning eyes, and come thundering out of the dark to wherever it lies.",
+    "signature": {
+      "name": "The Detached Head",
+      "effect": "His burning pumpkin head is a separate object. Thrown or placed, it stays up to 12 s: he sees from it (a second view on his screen; enemies within 30 studs of it are revealed to him), and moves marked From the Head strike from where it lies. Recall pulls it home, scorching enemies between (tier 1). It has 15% of his max HP; broken, it regrows in 8 s. He can't cross running water: rivers, streams and water zones stop him and his horse (bridges only), and a head that lands in water goes out and returns.",
+      "story_link": "The Horseman hurling his head at Ichabod, and the old belief that a ghost can't cross running water, which is why Ichabod ran for the bridge."
+    },
+    "passive": {
+      "name": "The Hessian's Black Charger",
+      "effect": "He always rides his huge black horse: 1.3x sprint, 18-stud vaults, and no head hitbox (headshots do nothing). A hit of tier 4 or more throws him from the saddle for 3 s, fighting on foot at normal speed. While his head is away, lock-on slides off him after 0.5 s.",
+      "story_link": "Irving's rider of large dimensions on a black horse of powerful frame, his head nowhere on his shoulders."
+    },
+    "m1": "Four sweeping saber cuts from the saddle (14 studs) and a rearing hoof stamp that knocks back 8 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Hurled from the Stirrups",
+        "kind": "projectile",
+        "story_link": "At the church bridge the Horseman rose in his stirrups and hurled his head at Ichabod Crane.",
+        "effect": "TAP: Hurl the head in a long arc up to 80 studs: a 12-stud burst of pumpkin fire (tier 3, burn 2 s), and the head stays where it lands, burning, as your eye on the field.",
+        "hold": "HOLD: Bowl it along the ground instead: it rolls up to 60 studs, bouncing through up to 3 enemies (tier 2 each), and stops wherever you release.",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 80,
+        "cc": "none; burn 2 s",
+        "vfx": "A grinning jack-o'-lantern with green fire in its eyes arcs on a thin ghostly trail; its shadow marks the landing the whole way.",
+        "counter": "Watch the shadow and step out. Smash the landed head (15% of his HP) to blind him for 8 s, or stand in running water where it goes out."
+      },
+      {
+        "key": "X",
+        "name": "Gallop for the Church Bridge",
+        "kind": "dash",
+        "story_link": "The terrified race through the dark woods, Ichabod spurring his old horse toward the church bridge with the Horseman thundering behind.",
+        "effect": "TAP: Spur the charger 50 studs at full gallop, trampling: tier 3 and a 0.8 s knockdown on the first enemy hit, others thrown aside. If the head lies ahead, aim at it to scoop it up on the way (recalled, and its next throw is ready 3 s sooner).",
+        "hold": "HOLD: Rear and leap: a 30-stud vault over walls and enemies that lands in a 16-stud hoof crash (tier 3, knockdown 0.6 s).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 50,
+        "cc": "knockdown 0.8 s; hold: knockdown 0.6 s",
+        "vfx": "Green-fire hoofprints scorch the ground behind a black horse with blazing eyes; the hooves clatter like bridge planks.",
+        "counter": "He gallops in a straight line: sidestep. Stand behind running water; the charger can't cross it."
+      },
+      {
+        "key": "C",
+        "name": "Something Huge in the Gloom",
+        "kind": "aoe",
+        "story_link": "By the dark brook Ichabod made out something huge, black and towering, standing where moments before there had been nothing.",
+        "effect": "TAP (From the Head): The head flares into a towering shadow-rider for an instant: a 20-stud ring of green fire around the head (tier 3), and Terror: enemies hit can't sprint or dash for 2 s.",
+        "hold": "HOLD (From the Head): Vanish into the dark and burst out of the head's position in a 40-stud charge toward your aim (tier 4, knockdown 0.8 s), reuniting with the head at the end.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "Terror: no sprint or dash for 2 s; hold: knockdown 0.8 s",
+        "vfx": "A towering black rider silhouette rears out of the pumpkin's glow with a ghostly neigh as green fire spills along the ground.",
+        "counter": "No head, no move: break the head or keep it in water. The pumpkin's eyes flash white 0.4 s before it erupts."
+      },
+      {
+        "key": "V",
+        "name": "The Shattered Pumpkin",
+        "kind": "aoe",
+        "story_link": "The morning after the chase, all that was found by the brook was Ichabod's hat and a shattered pumpkin.",
+        "effect": "TAP (From the Head): The head swells and glows white-hot for 1 s, then shatters in a 30-stud blast of burning pumpkin shards: tier 4 (tier 5 if he is within 20 studs, head and body together), knockback 20 studs. A new head regrows on his shoulders at once.",
+        "hold": "HOLD: Grab the head and gallop 40 studs, then hurl it point-blank at the end of the charge: it shatters on impact in a 25-stud blast (tier 4, 1.0 s stun on the direct hit).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 40,
+        "cc": "knockback 20 studs; hold: 1.0 s stun on the direct hit",
+        "vfx": "Orange light cracks through the pumpkin's skin, then it bursts into a fan of glowing rind and ember seeds with a hollow boom.",
+        "counter": "The white-hot swell gives you 1 s: get 30 studs from the head, or break it first to cancel the blast."
+      },
+      {
+        "key": "F",
+        "name": "Every Night He Rides",
+        "kind": "transform",
+        "story_link": "The heart of the legend: every night the Horseman rides out from the churchyard searching the Hollow for his head, racing to be back before daybreak.",
+        "effect": "A cannon's boom (1.2 s telegraph), then horse and rider fuse into a 24-stud Galloping Hessian wreathed in green fire for 16 s: +40% max HP, 18-stud saber arcs, and his head regrows the moment it's thrown, so up to 3 burn on the field at once (Z has no cooldown). Recast for Back Before Daybreak: a 90-stud gallop through every head in turn, each exploding in a 25-stud blast. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 95,
+        "range_studs": 90,
+        "cc": "1.4 s stun on the first blast; knockback 20 studs per blast",
+        "vfx": "A giant black horse with a burning green mane under a headless trooper in a tattered Hessian coat; pumpkin heads light the field like lanterns.",
+        "counter": "Smash the heads: each one gone is one blast fewer. Stand across running water. The final gallop follows the heads in order: get off that line."
+      }
+    ],
+    "awakening": {
+      "name": "The Rider Without a Name",
+      "story_link": "The Horseman whole for one moment: the unburied trooper Sleepy Hollow never named.",
+      "effect": "A blazing skull flickers inside the pumpkin, and his black horse leaves green fire in its hoofprints for 3 s. He keeps 2 heads that can both lie on the field; the head's sight reaches 45 studs and regrows in 5 s. Hurled from the Stirrups bounces once before stopping; Gallop for the Church Bridge crosses running water once per cast on a phantom bridge; The Shattered Pumpkin leaves a 6 s fire field; Every Night He Rides lasts 20 s."
+    },
+    "combo": "Z (head lands behind them) > X tap (gallop, knockdown, scoop the head) > Z again > C tap (Terror) > V tap (shatter)."
+  },
+  {
+    "name": "The Pied Piper",
+    "type": "Element",
+    "signature_color": "pied red-and-yellow motley with golden music-note light, rat-grey shadows and a silver-blue Fable rim",
+    "legend": "In 1284 the town of Hamelin was overrun with rats, and a stranger in a coat of many colours promised to rid it of them for a fee. He played his pipe, every rat poured out of the houses after him, and he led them into the River Weser, where they drowned. The town refused to pay, so on the day of Saints John and Paul he came back dressed as a huntsman, played a new tune, and the children of Hamelin followed him out of the gate into the Koppen hill, which opened and closed behind them.",
+    "fantasy": "You play the fight like a song: hit your moves on the beat, string them into melodies, and everything that hears you, rats and rivals alike, follows where the music leads.",
+    "signature": {
+      "name": "The Tune",
+      "effect": "A visible metronome pulses every 0.75 s (his pipe and a ring under him flash; everyone can see it). Moves cast within 0.12 s of a beat are In Tune: +30% damage, and they lure (enemies hit are drawn 5 studs toward him). Each In Tune cast adds a note to his Melody (max 4, shown on a staff over his head); an off-beat cast drops them all. Some moves spend the Melody. A hard stun or an explosion on him skips the tune for 2 beats.",
+      "story_link": "The piper's tune, which no rat and no child could keep from following."
+    },
+    "passive": {
+      "name": "The Unpaid Fee",
+      "effect": "Element body: M1s from players without Iron Will pass through him as a scatter of notes. Every 10% of his max HP an enemy deals to him hangs a Debt coin over them (max 3). His next In Tune move on a debtor collects: +20% damage and 4% max HP healed per coin.",
+      "story_link": "Hamelin's broken promise, the fee the mayor refused to pay, and the price the town paid for it later."
+    },
+    "m1": "Three quick pipe-staff jabs and a shrill whistled note fired 25 studs; on-beat M1s ring brighter but add no notes.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Three Shrill Notes",
+        "kind": "projectile",
+        "story_link": "Before the piper had blown three notes, the rats came tumbling out of every house in Hamelin.",
+        "effect": "TAP: Fire one shrill note-dart 70 studs (tier 2). In Tune, the note calls the rats: they boil up under the target and drag them 10 studs toward you.",
+        "hold": "HOLD: Pipe three notes on the next three beats at one target within 70 studs: each on-beat note deals tier 1 and calls rats; landing all three adds 3 notes to the Melody and drags the target 18 studs (tier 3 total).",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 70,
+        "cc": "pull 10 studs (In Tune); hold: pull up to 18 studs",
+        "vfx": "Bright golden note glyphs streak out with a piercing trill; grey ghost rats swarm up from the cracks and tug at the target's feet.",
+        "counter": "The beat is public: sidestep on the pulse. A hard stun or an explosion on him skips his tune for 2 beats."
+      },
+      {
+        "key": "X",
+        "name": "The Children Followed, Skipping",
+        "kind": "aoe",
+        "story_link": "At the piper's second tune the children of Hamelin came running out, skipping and dancing after him.",
+        "effect": "TAP: Play a jig in a 25-stud cone: tier 3 and a 0.6 s stagger (the kit's combo starter). Enemies hit are In Step for 3 s: they can only start attacks and dashes on his beat (anything else waits for the next pulse), and they drift 2 studs toward him each beat.",
+        "hold": "HOLD: Walk backward playing for up to 3 beats: each beat drags In Step enemies within 25 studs 5 studs after you, and the last beat ends in a stamping note (tier 4 total, 1.0 s stun).",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 25,
+        "cc": "0.6 s stagger, In Step 3 s; hold: 1.0 s stun",
+        "vfx": "A swirl of red and yellow ribbons and dancing note-lights; In Step enemies carry a faint golden metronome over their heads.",
+        "counter": "Stay out of the 25-stud cone; In Step only delays you to the next beat (0.75 s at most). A hard stun on him ends the hold."
+      },
+      {
+        "key": "C",
+        "name": "Down into the Weser",
+        "kind": "zone",
+        "story_link": "The piper waded into the River Weser still playing, and the rats followed him in and drowned.",
+        "effect": "TAP: Spend the Melody: the Weser opens as a 50-stud river, 14 studs wide, flowing toward him for 3 s. Enemies in it are swept 10 studs per second toward him, and the rats riding the current bite at the end (tier 3, tier 4 with 3+ notes). The lane stays running water for 4 s.",
+        "hold": "HOLD: Reverse the current and ride it: a 60-stud river flows away from him for 5 s and he surfs it at double speed; enemies in it are swept 8 studs per second downstream. Each note spent adds 1 s.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "swept 10 studs/s toward him; hold: swept 8 studs/s",
+        "vfx": "A grey-blue torrent full of tumbling ghost rats and floating golden notes, with a river roar under the pipe tune.",
+        "counter": "Get out of the lane sideways: the river is shallow, and walking against it holds you at half speed."
+      },
+      {
+        "key": "V",
+        "name": "The Door in the Koppen Hill",
+        "kind": "trap",
+        "story_link": "The Koppen hill outside Hamelin opened like a door; the piper and the children went in, and it closed behind them for ever.",
+        "effect": "TAP: A stone door opens in the ground or a wall up to 45 studs away and plays for one beat, drawing enemies within 20 studs toward it at 10 studs per second; on the next beat it grinds shut: tier 4 (tier 5 In Tune) and a 1.0 s stun to anyone within 8 studs, and everyone else in range is thrown 15 studs.",
+        "hold": "HOLD: Keep the door open for up to 3 beats: each beat widens the pull by 6 studs, and the slam spends the Melody for +1 tier (max tier 5).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "pull 10 studs/s; 1.0 s stun",
+        "vfx": "A carved stone arch splits open glowing with warm gold light and a far-off melody, then grinds shut with a boom.",
+        "counter": "Walk straight away from the door during its beat; walking out resists half the pull. The arch shows one beat before it slams."
+      },
+      {
+        "key": "F",
+        "name": "The Day of Saints John and Paul",
+        "kind": "zone",
+        "story_link": "The piper's return to Hamelin on the day of Saints John and Paul, dressed as a huntsman, playing the tune that led the town's children away.",
+        "effect": "After a 1.2 s telegraph (he changes into a huntsman's green coat and strange red hat), he plays for 8 s at half walking speed: the beat quickens to 0.5 s, every enemy within 70 studs is In Step and drawn 4 studs toward him per beat, and his on-beat moves cost no cooldown. On the last beat a final note collects every Debt coin in a 40-stud shockwave. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 95,
+        "range_studs": 70,
+        "cc": "In Step 8 s; drawn 4 studs per beat; final note: 1.5 s stun",
+        "vfx": "A huntsman in green and a red hat plays a golden pipe as rats pour from every crack; the beat ring floods the screen in red and yellow.",
+        "counter": "Loud weapons and hard stuns skip his tune and cut the pull. Walk directly away (half resistance) to stay outside 40 studs at the final note."
+      }
+    ],
+    "awakening": {
+      "name": "The Piper Who Was Never Paid",
+      "story_link": "The piper as Hamelin has remembered him for seven hundred years: the stranger in pied clothes who always collects.",
+      "effect": "His motley coat swirls with living colour and a crowd of ghost rats trails him like a cape. His Melody holds 6 notes and the In Tune window widens to 0.18 s. Three Shrill Notes calls rats on every hit, beat or not; Down into the Weser opens two rivers in a V; The Door in the Koppen Hill opens two doors at once; The Day of Saints John and Paul lasts 11 s."
+    },
+    "combo": "Z on the beat (pull) > X on the beat (In Step) > M1 x2 > C tap on the beat (3 notes: tier 4) > V on the beat."
+  },
+  {
+    "name": "Rip Van Winkle",
+    "type": "Element",
+    "signature_color": "mountain-mist grey and drowsy amber, with thunder-gold sparks, rust brown and a silver-blue Fable rim",
+    "legend": "Rip Van Winkle, a good-natured idler of a Dutch village below the Catskill Mountains, wandered into the hills with his gun and his dog to escape his wife's scolding. Helping a strange little man carry a keg up a ravine, he found a silent company in old Dutch clothes playing ninepins, the balls rolling like thunder through the peaks, drank from their flagon and fell asleep. He woke with his gun rusted to pieces and a beard a foot long, and came down to a village where twenty years had passed: King George on the inn sign had become General Washington, and no one knew him.",
+    "fantasy": "Time works for you: every hit puts years on them, every buff they cast withers early, and one nap of yours ages the whole fight.",
+    "signature": {
+      "name": "Twenty Years Pass",
+      "effect": "His hits age what they touch. Enemies gain Years (max 20): each Year slows their attacks and casts by 1.5% (30% at 20); Years fade 2 per second after 4 s without a hit. Buffs, shields, summons and constructs his moves hit lose 50% of their remaining duration. An enemy at 20 Years is Grey-Bearded: their next dash goes half as far. He can doze (C) while the world ages around him.",
+      "story_link": "Rip's sleep of twenty years, after which everything he knew had grown old, changed or gone."
+    },
+    "passive": {
+      "name": "Thunder in the Catskills",
+      "effect": "Element body: M1s from players without Iron Will pass through him as drifting mountain mist. Every 10 s in combat, thunder rolls and one of Hendrick Hudson's ghostly crew bowls a ninepin ball from 60 studs out at the enemy with the most Years: tier 1, a 0.4 s topple and +4 Years.",
+      "story_link": "The old saying in the village that summer thunder in the Catskills is Hudson's crew at their ninepins."
+    },
+    "m1": "Three heavy bonks with a rusted fowling piece and a stock-butt shove; each hit adds 2 Years.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Thunder Down the Hollow",
+        "kind": "projectile",
+        "story_link": "In the mountain hollow the strange company bowled their ninepins, and every roll echoed through the Catskills like thunder.",
+        "effect": "TAP: Bowl a thundering ball 70 studs along the ground: tier 2 and +4 Years on the first enemy, who topples into anyone within 10 studs (tier 1, +4 Years and a 0.5 s knockdown each).",
+        "hold": "HOLD: Spin the ball so it hooks back toward you after 50 studs, passing twice: tier 3 total, +6 Years per pass, and any construct, summon or shield it rolls through loses 50% of its remaining duration on each pass.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 70,
+        "cc": "knockdown 0.5 s",
+        "vfx": "A heavy dark wooden ball crackling with gold lightning rolls out with a thunderclap; struck enemies flash grey-silver as the years settle on them.",
+        "counter": "It rolls along the ground: jump it. Spread out so one topple can't chain through your team."
+      },
+      {
+        "key": "X",
+        "name": "The Stranger's Keg",
+        "kind": "projectile",
+        "story_link": "A short, square stranger in antique Dutch clothes asked Rip to help him carry a heavy keg of liquor up the mountain ravine.",
+        "effect": "TAP: Heave the keg 50 studs: it bursts in a 14-stud splash of Hollands (tier 3, +6 Years), and drenched enemies nod off for a 0.8 s stun (the kit's combo starter).",
+        "hold": "HOLD: Shoulder the keg and scramble 40 studs up or along any slope or wall (his mobility), then slam it down where you stop: a 16-stud splash (tier 3, +6 Years, 0.8 s stun).",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "0.8 s stun",
+        "vfx": "An iron-hooped wooden keg tumbles end over end and bursts in amber spray with drowsy golden bubbles and a hiccup of thunder.",
+        "counter": "The keg lobs slowly: move off its landing shadow. He can't attack while carrying it; hit him during the scramble."
+      },
+      {
+        "key": "C",
+        "name": "Asleep in the Glen",
+        "kind": "zone",
+        "story_link": "Rip drank deep from the flagon, his eyes swam, and he fell into a sleep on the green knoll that lasted twenty years.",
+        "effect": "TAP: Doze for 1.2 s (he takes 50% less damage but can't act) while the world ages in a 35-stud radius: every enemy gains 12 Years, every enemy buff, shield, summon and construct loses 10 s of duration, and his own cooldowns tick 4 s. He wakes with a stretch that bursts a 15-stud mist ring (tier 3).",
+        "hold": "HOLD: Sleep up to 3 s: the radius grows to 50 studs and each extra second adds 4 Years and 5 s of aging. Any hit of tier 3 or more wakes him early and ends the aging.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "none (Years slow attacks up to 30%)",
+        "vfx": "Rip slumps snoring on a mossy knoll as seasons flicker across the zone in amber and white, leaves falling and saplings sprouting around him.",
+        "counter": "He is asleep and open: hit him hard to wake him. Keep your summons and shields out of the radius, or recast them after."
+      },
+      {
+        "key": "V",
+        "name": "Hudson's Crew at Ninepins",
+        "kind": "aoe",
+        "story_link": "The silent company of Hendrick Hudson's Half Moon crew, grave faces and long pipes, bowling in their amphitheater among the peaks.",
+        "effect": "TAP: A spectral mountain hollow forms around a 40-stud zone up to 60 studs away (1 s amber ground marker), and Hudson's crew bowls nine thundering balls across it from its rim over 2 s: tier 4 total, +2 Years and a 0.4 s topple per hit (max 4 hits on one target). Grey-Bearded enemies take +1 tier.",
+        "hold": "HOLD: The captain bowls one giant ball down a 70-stud lane, 16 studs wide: tier 5 to Grey-Bearded enemies (tier 4 to others), knockdown 1 s and +10 Years.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "0.4 s topple per hit; hold: knockdown 1 s",
+        "vfx": "Ghostly sailors in doublets and high-crowned hats line the rocky rim; huge balls roll with thunder and gold lightning, and nine giant pins crash down.",
+        "counter": "The marker gives 1 s: leave the hollow. Let your Years fade (4 s without a hit) before he casts it."
+      },
+      {
+        "key": "F",
+        "name": "The Sign Over the Inn",
+        "kind": "zone",
+        "story_link": "Rip came down the mountain to a village twenty years older, where the inn sign's King George had been repainted as General Washington and no one knew his name.",
+        "effect": "After a 1.2 s roll of thunder, Rip lies down and twenty years pass inside a 70-stud circle over 3 s (he sleeps but takes 60% less damage): brambles and saplings grow up, every enemy rises to 20 Years, and every enemy buff, shield, summon and construct inside expires. He wakes to a changed world: a thunderclap strikes every enemy in the circle, and for 8 s his moves deal +25%. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 95,
+        "range_studs": 70,
+        "cc": "1.2 s stun from the thunderclap; Years slow attacks 30%",
+        "vfx": "The ground grows over in time-lapse, grass, brambles and saplings, while an inn signboard repaints itself; Rip snores under a long white beard, then the sky cracks with gold thunder.",
+        "counter": "Leave the circle during the thunder roll, or deal 20% of his max HP while he sleeps to wake him and stop the aging where it is. Recast your buffs after he wakes."
+      }
+    ],
+    "awakening": {
+      "name": "Patriarch of the Village",
+      "story_link": "Rip's ending: an old man on the bench at the inn door, telling his tale to every newcomer until it became the village's own legend.",
+      "effect": "Rip appears with a waist-long silver beard, a pipe trailing amber smoke and a ghostly crowd of listeners. Years cap at 30 and fade only after 6 s; every cooldown a Grey-Bearded enemy starts runs 1 s longer. Thunder Down the Hollow bowls three balls in a spread; Asleep in the Glen reaches 45 studs on tap; Hudson's Crew at Ninepins bowls twelve balls; The Sign Over the Inn lasts 4 s longer."
+    },
+    "combo": "M1 x3 > X tap (0.8 s stun, +6 Years) > Z (topple chain) > C tap (+12 Years: Grey-Bearded) > V."
+  },
+  {
+    "name": "The Kitsune",
+    "type": "Form",
+    "signature_color": "foxfire blue and shrine vermilion, with golden tail-tips, pearl white and a silver-blue Fable rim",
+    "legend": "A fox spirit grows a new tail with each century of life, and at nine tails her fur turns gold and her power rivals the heavens. The greatest of them, the nine-tailed Tamamo-no-Mae, became the most beautiful and learned lady at the imperial court and shone with her own light when a wind blew out the lamps, until a court diviner unmasked her as a fox and she fled to the plain of Nasu. Warriors hunted her down there, and her spirit sank into the Killing Stone, a rock so poisonous it killed anything that touched it.",
+    "fantasy": "Every hit grows another tail and another foxfire until your power is a halo of blue flames, and then the true golden fox comes out.",
+    "signature": {
+      "name": "Nine Tails",
+      "effect": "Every 2 hits she lands grow a tail (max 9): each tail adds +3% damage and stores one foxfire wisp orbiting her (some moves spend wisps; spending them never removes tails). A hit of tier 4 or more, or any stun, on her costs 2 tails and their wisps. Tails fade 1 per 8 s out of combat. At 9 tails the full Nine-Tailed form (F) opens.",
+      "story_link": "The fox who earns a tail with each century of life and becomes a golden nine-tailed fox at a thousand years."
+    },
+    "passive": {
+      "name": "Kitsunetsuki",
+      "effect": "Fox possession: her 3rd hit on the same enemy within 4 s possesses them for 3 s: their next dash goes half as far and veers 4 studs toward her, and their screen edges glow foxfire blue. Each possession also grows a tail at once.",
+      "story_link": "Kitsunetsuki, the old belief that a fox spirit can slip into a person and lead them astray."
+    },
+    "m1": "Four quick paper-fan swipes trailing blue foxfire; the 4th sends a tail-whip of fire 12 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Star Ball",
+        "kind": "projectile",
+        "story_link": "The hoshi no tama, the glowing pearl a kitsune keeps her power in; whoever takes it from her can command her.",
+        "effect": "TAP: Throw your star ball 55 studs: it hits (tier 2) and returns, hitting again on the way back, and each hit counts toward tails. If an enemy strikes the ball mid-flight, it drops for 3 s and you lose 1 tail unless you pick it up first.",
+        "hold": "HOLD: Spin it on a foxfire thread in a 14-stud orbit around you for 2 s: up to 3 hits per enemy (tier 3 total); spend up to 2 wisps to add 1 hit each.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 55,
+        "cc": "none",
+        "vfx": "A glowing white pearl wrapped in blue foxfire, chiming as it spins and leaving ribbons of pearl light.",
+        "counter": "Hit the ball out of the air to drop it and cost her a tail. It returns along the same line: don't stand on it."
+      },
+      {
+        "key": "X",
+        "name": "The Lamps Go Out",
+        "kind": "aoe",
+        "story_link": "At an imperial banquet a sudden wind blew out every lamp, and Tamamo-no-Mae shone in the darkness with a light from her own body.",
+        "effect": "TAP: A gust snuffs the lights around you, then you blaze: a 20-stud radiant nova (tier 3) that dazzles everyone hit for a 0.8 s stun (the kit's combo starter). Each stored wisp widens it 2 studs (max 30).",
+        "hold": "HOLD: Darken a 30-stud area for up to 1 s first (enemies inside see only 10 studs for 2 s), then blaze for tier 4 and a 1.0 s stun.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 30,
+        "cc": "0.8 s stun (dazzled); hold: 1.0 s stun",
+        "vfx": "Every nearby light gutters out in a gust, then she glows pearl-white in a gold aura with a soft bell chord before flaring.",
+        "counter": "The snuffing gust is the tell (0.3 s): get out of 20 studs. It's short-ranged; keep your distance and poke."
+      },
+      {
+        "key": "C",
+        "name": "Rain from a Clear Sky",
+        "kind": "zone",
+        "story_link": "Kitsune no yomeiri, the fox's wedding: rain falling from a sunny sky, and the lines of foxfire lanterns seen at night as the wedding procession passes.",
+        "effect": "TAP: Spend all stored wisps: they line up as a wedding procession of lanterns along a 60-stud path you aim, under a sun shower, and burst one after another, each 10 studs wide: tier 3 (tier 4 with 6+ wisps), and every hit grows tails again.",
+        "hold": "HOLD: Walk the procession: follow the lantern line at double speed for 2 s, veiled in rain (lock-on can't hold you), and the lanterns burst behind you.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 60,
+        "cc": "none",
+        "vfx": "Sunlit rain falls in glittering threads as a line of vermilion paper lanterns with blue fox-flames floats along the ground, each popping like a firecracker.",
+        "counter": "The lantern line is visible: step off it before they pop. Strip her tails with a big hit first and she has few lanterns to spend."
+      },
+      {
+        "key": "V",
+        "name": "The Killing Stone",
+        "kind": "zone",
+        "story_link": "Slain on the plain of Nasu, Tamamo-no-Mae became the Sessho-seki, the Killing Stone that poisons anything that touches it.",
+        "effect": "TAP: Call the stone down on a point up to 50 studs away (1 s shadow): a 20-stud impact (tier 4, knockdown). It then sits for 6 s breathing poison in an 18-stud circle (tier 1 per second), and anyone who touches the stone takes tier 2 and is thrown back 12 studs.",
+        "hold": "HOLD: Split the stone as it lands: five shards fly out across 40 studs, each a 10-stud poison vent for 4 s; spending 5+ wisps makes the impact tier 5.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "knockdown 1 s; knockback 12 studs on touching the stone",
+        "vfx": "A huge black volcanic rock bound with a frayed straw shrine rope crashes down; sulphur-yellow and violet haze curls around it.",
+        "counter": "Leave the shadow within 1 s and stay out of the poison; it does nothing to anyone 18 studs away."
+      },
+      {
+        "key": "F",
+        "name": "Golden Fur, White Face",
+        "kind": "transform",
+        "story_link": "Unmasked at court, Tamamo-no-Mae revealed her true shape, the white-faced, golden-furred nine-tailed fox, and fled across the plain of Nasu.",
+        "effect": "Needs 9 tails. After a 1 s spin in blue fire, become a 30-stud golden nine-tailed fox for 15 s: +40% max HP, 16-stud tail sweeps, and a wisp regrows every 2 s. Each tail is a charge of Flight Across Nasu: recast to bound 25 studs and crash in a 12-stud blast; the 9th bound erupts 45 studs wide. Every 2 tails lost in form cost 2 s. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 60,
+        "cc": "1.4 s stun on the 9th bound's eruption",
+        "vfx": "A towering golden fox with a white mask-like face and nine tails of blue fire fanned like a halo; every bound bursts in vermilion and blue.",
+        "counter": "Big hits strip tails and shorten the form: save your heaviest move for it. She crouches before each bound; dodge the 9th."
+      }
+    ],
+    "awakening": {
+      "name": "Tenko, the Heavenly Fox",
+      "story_link": "A fox who lives a thousand years becomes a tenko, a celestial fox of golden fur in the service of heaven.",
+      "effect": "Her fur stays gold even outside the full form and her tails shed starlight. Above 5 tails every hit grows a tail, and a big hit costs only 1 tail. The Star Ball can't be knocked down; The Lamps Go Out blazes twice; Rain from a Clear Sky lays two lantern lines in a V; Golden Fur, White Face opens at 7 tails and lasts 20 s."
+    },
+    "combo": "M1 x3 (possession) > Z (out and back) > X tap (0.8 s stun) > V tap > C tap (spend the wisps)."
+  },
+  {
+    "name": "The Little Match Girl",
+    "type": "Element",
+    "signature_color": "match-head scarlet and candle gold, with snow white, frost blue and a silver-blue Fable rim",
+    "legend": "On the last evening of the year, a poor girl walked barefoot through the snow selling matches no one would buy. Huddled in a corner between two houses, she struck them one by one to warm her hands, and each flame showed her a vision: a great iron stove, a table where a roast goose leapt from its dish and waddled toward her, a Christmas tree whose thousands of candles rose up and became stars. When a match brought her kind grandmother, she struck the whole bundle to keep her there, and her grandmother took her up in her arms into brightness, where there was no cold and no fear.",
+    "fantasy": "You are small, cold and running out of light, and every match you strike burns brighter than the last, until the final one calls someone who loves you.",
+    "signature": {
+      "name": "The Last Matches",
+      "effect": "She carries a box of 20 matches. Z strikes 1, X 2, C 3, V 4, and F the whole bundle. The fewer left, the brighter each burns: Ember (20-14) normal; Flame (13-7) +20% damage and area; Blaze (6-1) +45% damage and area, burns last twice as long. Striking the last match calls Grandmother for 5 s (she absorbs 30% of incoming damage and heals the girl 3% max HP per second, once per 60 s), then the box refills to 20. Out of combat it refills 1 match per 1.5 s.",
+      "story_link": "The girl striking match after match, each flame brighter, until the last ones brought her grandmother."
+    },
+    "passive": {
+      "name": "Barefoot in the Snow",
+      "effect": "Element body: M1s from players without Iron Will pass through her in a flicker of sparks. Snow and ice never slow her, and every match she strikes warms her: 1% max HP healed per match.",
+      "story_link": "She had lost her slippers in the snow and lit the matches only to warm her frozen hands."
+    },
+    "m1": "Four quick flicks of spark from her fingertips (14 studs); the 4th sets the target smouldering for 2 s. M1s strike no matches.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Struck Against the Wall",
+        "kind": "projectile",
+        "story_link": "She drew a match, struck it against the wall and it blazed up; earlier, dodging two carriages racing down the street, she had lost her slippers.",
+        "effect": "TAP (1 match): Strike a match along the nearest surface: the scrape races forward as a 35-stud fuse of sparks along the ground (tier 2, burn 3 s), climbing any wall it reaches.",
+        "hold": "HOLD (1 match): Dart between the carriages: two spectral coaches thunder past on either side as you run 30 studs forward through the gap, trampling enemies near your path (tier 2, knockback 10 studs).",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 35,
+        "cc": "burn 3 s; hold: knockback 10 studs",
+        "vfx": "A scarlet match-head flare with a crisp scratch, a spark fuse racing along the ground; the coaches are ghostly black carriages with gold lamps.",
+        "counter": "The fuse runs along the ground: jump it. Her dart runs straight between the two coaches; wait for her at the end."
+      },
+      {
+        "key": "X",
+        "name": "The Great Iron Stove",
+        "kind": "aoe",
+        "story_link": "The first match showed her a great iron stove with shining brass feet, so warm she stretched out her feet to it, and then it vanished.",
+        "effect": "TAP (2 matches): A vision of the iron stove appears in front of her and its door bangs open: a 25-stud cone of heat (tier 3) that launches enemies 12 studs (the kit's combo starter).",
+        "hold": "HOLD (3 matches): Set the stove on a point up to 40 studs away for 3 s: it heals her 3% max HP per second within 12 studs and scorches enemies beside it; then, as in the tale, it vanishes in a 20-stud implosion of heat (tier 4) that pulls enemies 8 studs inward.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 40,
+        "cc": "launch 12 studs; hold: pull 8 studs",
+        "vfx": "A black iron stove with shining brass knobs forms out of snow-light and its door opens on a gold-red roar; it vanishes in a soft white puff.",
+        "counter": "The stove appears before the door opens: step out of the cone. Stand on the planted stove to deny her heal and leave before it vanishes."
+      },
+      {
+        "key": "C",
+        "name": "The Goose with Knife and Fork",
+        "kind": "summon",
+        "story_link": "The second match showed a feast; the roast goose leapt from its dish and waddled across the floor toward her, knife and fork still in it.",
+        "effect": "TAP (3 matches): A glowing roast goose hops off its dish at a point up to 60 studs away and waddles straight toward her, trampling every enemy on the line (tier 3, tier 4 at Blaze, knockdown 0.6 s). When it reaches her it bursts into the feast: she heals 1% max HP per match missing from the box.",
+        "hold": "HOLD (3 matches): The goose waddles in a 15-stud circle around her for 3 s, and its knife and fork fly out at anyone who comes close (tier 3 total, knockdown 0.6 s each).",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "knockdown 0.6 s",
+        "vfx": "A golden-brown goose of warm light, apples and prunes tumbling out, knife and fork bobbing in it as it waddles and honks.",
+        "counter": "Its path toward her is fixed: step off the line, or break the goose (one hit) before it reaches her to deny the heal."
+      },
+      {
+        "key": "V",
+        "name": "Candles That Became Stars",
+        "kind": "aoe",
+        "story_link": "The third match lit a Christmas tree of thousands of candles that rose up until they were stars, and one fell in a long streak: a soul going up to the sky, her grandmother used to say.",
+        "effect": "TAP (4 matches): A towering candlelit tree rises at a point up to 50 studs away (1 s gold marker); its candles lift into the sky as stars and fall across a 40-stud area over 2 s (tier 4, tier 5 at Blaze), and the last, brightest star falls on the lowest-health enemy inside.",
+        "hold": "HOLD (4 matches): Ride the falling star: streak 50 studs along your aim in a trail of fire (tier 4 to everything on the line), landing in a 15-stud burst.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "0.8 s stun from the last star",
+        "vfx": "A fir tree hung with thousands of tiny gold candles; the flames drift up into white stars that fall back in streaks of light with a soft bell.",
+        "counter": "Leave the 40-stud marker in time. The last star seeks the weakest enemy inside: heal up or step out first."
+      },
+      {
+        "key": "F",
+        "name": "The Whole Bundle at Once",
+        "kind": "aoe",
+        "story_link": "To keep her grandmother from vanishing, the girl struck the whole bundle of matches, and her grandmother lifted her up into the brightness where there is no cold.",
+        "effect": "After a 1.2 s hush (the falling snow stops), she strikes every match left (at least 1): a nova of light 30 studs wide + 2 per match struck (max 70), with her Brightness bonus. Grandmother appears and lifts her 25 studs into the air for 6 s: she flies freely, heals 4% max HP per second and rains starlight on enemies below. Then the box refills to 20. Tier 5 total, capped at 60% of a same-level player's max HP.",
+        "damage_tier": 5,
+        "cooldown_s": 100,
+        "range_studs": 70,
+        "cc": "1.3 s stun at the nova's center",
+        "vfx": "Snow hangs frozen in the air, then a sunrise-gold nova blooms from her cupped hands; a tall, gentle grandmother of white light lifts her up in a shawl of stars.",
+        "counter": "Leave the nova's radius during the 1.2 s hush. During the flight she is in the open: shoot her down, or take cover from the starlight."
+      }
+    ],
+    "awakening": {
+      "name": "No Cold, No Hunger, No Fear",
+      "story_link": "The end of the tale: carried up by her grandmother to where there is no cold, no hunger and no fear.",
+      "effect": "She glows with a soft dawn light, snow melting where she steps, a halo of match flames over her head. Her box holds 25, Blaze starts at 8 matches left, and Grandmother stays 8 s. Struck Against the Wall fires two spark fuses; The Great Iron Stove heals allies too; Candles That Became Stars drops twice as many stars; The Whole Bundle at Once flies for 9 s."
+    },
+    "combo": "M1 x3 > X tap (launch) > Z (spark fuse) > C tap (goose tramples) > V at Blaze > the last match calls Grandmother."
+  }
+]

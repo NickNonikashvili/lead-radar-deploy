@@ -225,17 +225,17 @@
       },
       {
         "key": "X",
-        "name": "He Who Is Upon His Mountain",
-        "kind": "dash",
-        "story_link": "As guardian of the necropolis the jackal watched over the tombs from the desert cliffs and came down on anyone who robbed them.",
-        "effect": "TAP: leap up to 55 studs as a black jackal and pounce on the point or enemy you aim at (tier 3, 10-stud landing). A Judged target is pinned under your paws (root 1 s), a free follow-up; off a Spared target you bound another 30 studs in any direction and heal 4%.",
-        "hold": "HOLD: leap straight up 40 studs and perch on a ghostly cliff for up to 1.5 s, seeing every heart within 80 studs, then pounce anywhere in that range.",
+        "name": "Between the Gates of the Dead",
+        "kind": "construct",
+        "story_link": "As guide of the dead he led each soul through the gates of the underworld to the hall of judgment, opening the way for those who were ready to pass.",
+        "effect": "TAP: raise two black pylon-gates, one at your feet and one up to 60 studs away, for 6 s: you and allies who walk into either gate step out of the other. Each time you pass through, a gold path flashes between them: enemies on it are weighed and thrown 8 studs up (tier 3), a combo starter; Judged ones also gain a linen strip.",
+        "hold": "HOLD: open a single gate on an enemy within 40 studs. A Judged target is pulled through it and thrown out at your feet (tier 3); a Spared target is pushed 15 studs away and you heal 4%.",
         "damage_tier": 3,
-        "cooldown_s": 9,
-        "range_studs": 80,
-        "cc": "Judged target: root 1 s",
-        "vfx": "A sleek obsidian jackal with lapis-lined ears and a trail of gold sand; the pin presses a glowing paw-print seal into the ground.",
-        "counter": "The pounce is a straight arc with a sand trail: dodge sideways as he leaves the ground. On the perch he is still and exposed for 1.5 s."
+        "cooldown_s": 10,
+        "range_studs": 60,
+        "cc": "launch 8 studs; hold: pull to him, then 0.6 s stun",
+        "vfx": "Two tall obsidian pylons carved with lapis jackals rise from gold sand; the passage between them is a corridor of gold light, and stepping through leaves gold dust in the air.",
+        "counter": "The gates are fixed: don't stand on the line between them. Break one (8% of his max health) to close the road."
       },
       {
         "key": "C",
@@ -283,9 +283,9 @@
     "awakening": {
       "name": "Guardian of the Scales",
       "story_link": "No heart, not even a king's, was weighed by anyone but the jackal: even the gods waited for his plumb line to settle.",
-      "effect": "His jackal head is lapis and gold, a small golden balance floats over his shoulder and the ibis-headed scribe's reed writes beside him. Heavy Hearts: the feather threshold drops to 10% and Spared targets heal him 6%. Feather of Truth throws three feathers in a fan. He Who Is Upon His Mountain pins Judged targets for 1.5 s. Jaws of the Devourer catches the two heaviest hearts. Hall of Two Truths weighs every 2 s."
+      "effect": "His jackal head is lapis and gold, a small golden balance floats over his shoulder and the ibis-headed scribe's reed writes beside him. Heavy Hearts: the feather threshold drops to 10% and Spared targets heal him 6%. Feather of Truth throws three feathers in a fan. Between the Gates of the Dead's gates stand 10 s and reach 90 studs apart. Jaws of the Devourer catches the two heaviest hearts. Hall of Two Truths weighs every 2 s."
     },
-    "combo": "Z tap (weigh) > X pounce (pin a Judged target) > M1 x4 (linen) > C tap (verdict) > V."
+    "combo": "Z tap (weigh) > X (gates: walk through to launch a Judged target) > M1 x4 (linen) > C tap (verdict) > V."
   },
   {
     "name": "The World Serpent",
@@ -637,17 +637,17 @@
       },
       {
         "key": "V",
-        "name": "Four Black Horses",
-        "kind": "dash",
-        "story_link": "His chariot of four black immortal horses burst up out of the earth and plunged back down with his queen before anyone could follow.",
-        "effect": "TAP: a chasm splits 70 studs along your aim (0.8 s violet crack first) and your black chariot gallops out of it along the line, trampling everyone in the way (tier 5) and dragging them 20 studs before dropping them half-sunk in the earth (root 1 s).",
-        "hold": "HOLD: ride the chariot yourself the whole 70 studs, then plunge Below at the end of the chasm with one enemy you trampled for a 3 s duel.",
+        "name": "The Earth Gaped Open",
+        "kind": "zone",
+        "story_link": "The earth gaped open across the meadow, and his four black immortal horses burst out of the chasm and circled before plunging back down with his queen.",
+        "effect": "TAP: the earth gapes along a 60-stud line (0.8 s cracks first), 10 studs wide, for 4 s. Enemies within 12 studs of the edge slide toward it at 4 studs/s; whoever falls in drops Below for 1 s, unable to act, and is spat out at the far end, launched 10 studs (tier 5). Your four black horses gallop around the rim, kicking anyone they pass toward the chasm (tier 3).",
+        "hold": "HOLD: ride the horses around the rim for up to 3 s (the slide doubles), then slam the chasm shut: everyone within 12 studs of the edge is caught in the closing seam (tier 4, root 1 s).",
         "damage_tier": 5,
         "cooldown_s": 19,
-        "range_studs": 70,
-        "cc": "root 1 s (half-sunk); drag 20 studs",
-        "vfx": "Four black horses with emerald eyes and manes of smoke haul a chariot of dark bronze and garnet out of a glowing violet rift, hooves thundering.",
-        "counter": "The crack shows the whole 70-stud lane 0.8 s early: step off the line. The hold commits him to the full ride, so be waiting at the end of the chasm."
+        "range_studs": 60,
+        "cc": "slide 4 studs/s; fallen Below: 1 s, then launch 10 studs; hold: root 1 s",
+        "vfx": "A long violet-black rift tears open with white narcissus petals tumbling in; four black horses with emerald eyes and smoking manes race around its glowing rim.",
+        "counter": "The slide is slow: walk or dash away from the edge as soon as the cracks show. The horses run a fixed loop; jump over them. Against the hold, be past 12 studs when it closes."
       },
       {
         "key": "F",
@@ -667,9 +667,9 @@
     "awakening": {
       "name": "King in the Halls of the Earth",
       "story_link": "Every year his queen goes back below to sit beside him, and while she is there the world above turns grey with winter.",
-      "effect": "He wears the helm of darkness with a burning emerald crest and a crown of garnets, and frost spreads where he steps. Two Realms: he can stay Below for 4.5 s at 80% speed. Six Seeds Eaten Below binds at five seeds. The Narcissus Meadow's duel lasts 5 s. Four Black Horses drags its victims 30 studs. Where the Five Rivers Meet lasts 12 s."
+      "effect": "He wears the helm of darkness with a burning emerald crest and a crown of garnets, and frost spreads where he steps. Two Realms: he can stay Below for 4.5 s at 80% speed. Six Seeds Eaten Below binds at five seeds. The Narcissus Meadow's duel lasts 5 s. The Earth Gaped Open runs 90 studs long. Where the Five Rivers Meet lasts 12 s."
     },
-    "combo": "Z (six seeds) > X sink and upthrust (launch) > M1 x3 > C from 40 studs (Bound Below) > in the duel, M1 x4 > V."
+    "combo": "Z (six seeds) > X sink and upthrust (launch) > M1 x3 > V (slide them into the chasm) > C from 40 studs (Bound Below) > in the duel, M1 x4."
   },
   {
     "name": "The Grey-Eyed Strategist",
@@ -691,31 +691,31 @@
     "moves": [
       {
         "key": "Z",
-        "name": "The Spear She Guided",
-        "kind": "projectile",
-        "story_link": "At Troy she stood in a mortal's chariot and drove his thrown spear home into the war god himself.",
-        "effect": "TAP: hurl your spear 90 studs after a 0.3 s silver glint (tier 3). If the enemy who last cast a Studied move is within 90 studs, it bends in flight to find them and deals +25%.",
-        "hold": "HOLD: guide it: throw and steer the spear with your aim for up to 1.5 s; it pierces up to 3 enemies and pins the last one to the ground (root 1 s).",
-        "damage_tier": 3,
+        "name": "She Guided the Spear Home",
+        "kind": "buff",
+        "story_link": "At Troy she stood unseen in a mortal hero's chariot and guided his spear past the war god's guard and into him.",
+        "effect": "TAP: flick a silver owl-glint at an enemy within 90 studs (tier 2) and mark them for 4 s (6 s if they last cast a Studied move). The next attack from you or any ally aimed within 20 studs of them curves to hit them, pierces shields and damage reduction, and deals +25%.",
+        "hold": "HOLD: guide a whole volley: for 3 s, every ally projectile that passes within 15 studs of the marked enemy bends into them for +15% each.",
+        "damage_tier": 2,
         "cooldown_s": 7,
         "range_studs": 90,
-        "cc": "hold: root 1 s",
-        "vfx": "A silver-tipped olive-wood spear with a storm-blue trail; when it bends, a faint owl's-eye glyph flashes on the target.",
-        "counter": "The glint gives 0.3 s warning. The guided spear is slow while steered: break line of sight behind cover."
+        "cc": "none",
+        "vfx": "A small silver owl-eye glyph blinks onto the target; guided attacks bend toward it along a thin silver thread, and a pierced shield flashes grey like cracked bronze.",
+        "counter": "The glint is a small, slow projectile: strafe it. Once marked, break line of sight or pressure her team's damage dealers; the mark spends itself on the first guided hit."
       },
       {
         "key": "X",
-        "name": "Sprang from Her Father's Brow",
-        "kind": "dash",
-        "story_link": "Born fully armed out of her father's head with a war cry that shook heaven, earth and sea and stopped the sun's horses in the sky.",
-        "effect": "TAP: burst 50 studs in a gleaming arc and land shield-first (tier 3): enemies within 15 studs are launched 10 studs, a combo starter.",
-        "hold": "HOLD: land with her birth cry: every enemy within 25 studs is staggered 0.5 s, and any move they cast in the next 2 s is Studied at once.",
+        "name": "The Sky Trembled at Her Birth",
+        "kind": "aoe",
+        "story_link": "She burst fully armed from her father's head when the smith split it open, with a war cry that made heaven, earth and sea tremble and stopped the sun's horses in the sky.",
+        "effect": "TAP: a golden dome closes over you and splits like a brow 0.3 s later: you burst 25 studs forward in full armor with a war cry that interrupts every cast, hold and channel within 30 studs. Interrupted moves go on cooldown and are Studied, and everyone in range is staggered (tier 3), a combo starter.",
+        "hold": "HOLD (up to 1.5 s): stay inside the dome, rooted and taking 50% less damage; every enemy move that strikes the dome is Studied. Release to split it with a 40-stud cry (tier 3, same interrupt).",
         "damage_tier": 3,
-        "cooldown_s": 9,
-        "range_studs": 50,
-        "cc": "launch 10 studs; hold: 0.5 s stun",
-        "vfx": "She bursts out of a flash of storm-blue light in full bronze armor and lands in a ring of silver sparks; the cry is a ringing shout that ripples the air.",
-        "counter": "Her arc is visible from takeoff: move out of the 15-stud landing. After a war cry, use nothing for 2 s and she learns nothing."
+        "cooldown_s": 10,
+        "range_studs": 40,
+        "cc": "0.6 s stun (interrupt); hold: self-root up to 1.5 s",
+        "vfx": "A dome of gold light etched like a forehead cracks down the middle with a thunderclap and she leaps out in bronze, the cry rippling the air in silver rings while clouds stall overhead.",
+        "counter": "The dome shows 0.3 s before the cry: hold your big casts until it's spent. Against the hold, don't hit the dome; wait out 1.5 s and step past 40 studs."
       },
       {
         "key": "C",
@@ -749,23 +749,23 @@
         "key": "F",
         "name": "Victory in Her Right Hand",
         "kind": "summon",
-        "story_link": "In her great temple she stood forty feet tall in gold and ivory, spear and shield beside her and winged Victory standing in her open right hand.",
-        "effect": "TAP: after a 1.5 s windup (silver light floods 120 studs), a 60-stud gold-and-ivory colossus of you rises for 12 s and allies inside share Studied. Every 2 s it spears the enemy who last cast a Studied move (0.8 s marker, tier 4), and winged Victory dives on enemies below 40% health (tier 5). A 50-stud shield slam ends it (1 s marker, tier 6). Caps at 65% of a same-level player's health.",
-        "hold": "HOLD (optional): Victory flies to an ally instead and rides their shoulder for 12 s, giving them +20% damage and the colossus's spear on whoever they target.",
+        "story_link": "In her great temple she stood in gold and ivory with winged Victory resting in her open right hand: victory was hers to give.",
+        "effect": "TAP: after a 1.5 s windup (silver light floods 120 studs), winged Victory flies from your hand for 10 s and allies inside share Studied. She dives on any enemy who casts a Studied move (0.6 s marker, tier 4) and lays a laurel on an ally every 2 s (+20% damage, 3 s). Her return dives on every enemy with a Studied move (1 s markers, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): Victory rides an ally's shoulder instead for 12 s: +20% damage, and every enemy move that ally avoids is Studied for your whole team.",
         "damage_tier": 6,
         "cooldown_s": 95,
         "range_studs": 120,
-        "cc": "spear thrust: 1 s stun; shield slam: 1.5 s stun, knockback 20 studs",
-        "vfx": "A colossal goddess in gold and ivory with a crested helm rises behind her, a small winged Victory of white-gold light in her palm, owls circling the spearhead.",
-        "counter": "The colossus aims at whoever cast a Studied move most recently: switch to moves she hasn't seen. Every strike shows its marker first, and she herself stays player-sized and hittable."
+        "cc": "dive: 1 s stun; final dive: 1.5 s stun, knockback 15 studs",
+        "vfx": "A small winged woman of white-gold light lifts from her palm, grows to eagle size and streaks across the field in gold arcs, scattering laurel leaves where she strikes.",
+        "counter": "Victory hunts Studied moves: switch to moves she hasn't seen and the dives stop. Each dive shows a marker first, and the final dive only hits enemies with a Studied move."
       }
     ],
     "awakening": {
       "name": "Guardian of the City",
       "story_link": "When invaders burned her city, her sacred olive tree put out a new green shoot the very next day.",
-      "effect": "She wears a high crested gold helm with an owl on the crest, and olive leaves drift around her. Studied: a single block or dodge studies a move twice (40% at once) and a third study reaches 55%. The Spear She Guided can be steered for 2.5 s. The Polished Shield turns back moves up to tier 5. The Horse Left at the Gates carries four allies. Victory in Her Right Hand lasts 15 s."
+      "effect": "She wears a high crested gold helm with an owl on the crest, and olive leaves drift around her. Studied: a single block or dodge studies a move twice (40% at once) and a third study reaches 55%. She Guided the Spear Home marks two enemies at once. The Polished Shield turns back moves up to tier 5. The Horse Left at the Gates carries four allies. Victory in Her Right Hand lasts 13 s."
     },
-    "combo": "C tap (study their opener) > Z (bends to the Studied user) > X (launch) > M1 x5 > V hatch burst."
+    "combo": "C tap (study their opener) > Z (mark) > X war cry (interrupt) > M1 x5 (guided, armor-piercing) > V hatch burst."
   },
   {
     "name": "The Smith of the Burning Mountain",
@@ -803,15 +803,15 @@
         "key": "X",
         "name": "A Whole Day Falling",
         "kind": "dash",
-        "story_link": "Thrown out of heaven, he fell for a whole day and landed on the island of Lemnos at sunset, barely alive.",
-        "effect": "TAP: leap 50 studs in a high arc and crash down like a falling star (tier 3): enemies within 14 studs are launched 10 studs, a combo starter, and the crater gives you 2 Heat.",
-        "hold": "HOLD: the long fall: rocket 80 studs straight up, hang for 0.5 s, then plunge onto a point within 70 studs, leaving a 25-stud crater (tier 4, 0.8 s glowing marker).",
-        "damage_tier": 3,
-        "cooldown_s": 10,
-        "range_studs": 70,
-        "cc": "launch 10 studs; hold: knockdown 0.8 s",
-        "vfx": "He streaks down trailing orange fire like a meteor and hits in a ring of molten cracks and sunset-colored dust.",
-        "counter": "His arc is readable: step out of the 14-stud landing. The long fall's marker gives 0.8 s; he hangs helpless at the top."
+        "story_link": "Thrown out of heaven, he fell for a whole day and crashed onto Lemnos at sunset, lamed for life; in another telling sea-nymphs caught him and hid him in a sea cave, where he learned to forge.",
+        "effect": "TAP: be hurled 100 studs into the sky and fall for 2.5 s onto any point within 120 studs as a falling star (its 25-stud marker glows for everyone the whole time). The crater knocks down everyone within 25 studs (tier 4) and stays molten for 5 s (tier 1 per second). You land lamed, 20% slower for 3 s, but the impact fills your forge: +5 Heat.",
+        "hold": "HOLD: caught by the sea-nymphs: fall only 60 studs away and land in a splash of sea-green light instead of a crater: no lameness, you heal 8%, and enemies within 15 studs are knocked back 12 studs (tier 3).",
+        "damage_tier": 4,
+        "cooldown_s": 12,
+        "range_studs": 120,
+        "cc": "knockdown 0.8 s; self: 20% slow for 3 s (lamed); hold: knockback 12 studs",
+        "vfx": "He vanishes upward in a flash and falls back as a long orange meteor across the sky, landing in a glowing crater of molten bronze that cools to a sunset-colored ring.",
+        "counter": "The marker shows the landing for 2.5 s: leave it, or wait at its edge and punish him while he limps for 3 s."
       },
       {
         "key": "C",
@@ -844,24 +844,24 @@
       {
         "key": "F",
         "name": "The Bronze Giant of Crete",
-        "kind": "construct",
-        "story_link": "His greatest automaton was the bronze giant who strode around Crete three times a day hurling boulders at ships and heated himself red-hot to crush intruders; his life ran in one vein sealed by a nail at the ankle.",
-        "effect": "TAP: after a 1.5 s windup (forge cracks split a 120-stud ring), climb into a 60-stud bronze giant for 12 s (15 s at 10 Heat): +50% max health, no knockback. Stomp 25 studs (tier 4), hurl boulders up to 120 studs (0.8 s shadow, tier 5), and once heat red-hot and crush everything within 30 studs (1.2 s glow, tier 6). Caps at 65% of a same-level player's health.",
-        "hold": "HOLD (optional): build it for an ally instead: the giant strides beside them and hurls its boulders at whatever they attack.",
+        "kind": "summon",
+        "story_link": "His greatest automaton was the bronze giant who ran around Crete three times a day hurling boulders at ships and heated himself red-hot to crush intruders in his arms; his life ran in one vein sealed by a nail at the ankle.",
+        "effect": "TAP: after a 1.5 s windup (forge cracks split the ground), a 60-stud bronze giant strides out and runs three laps of a 120-stud ring around your aim point (4 s each), knocking down anyone in its lane (tier 3). Every 2 s it hurls a boulder at your marked enemy (0.8 s shadow, tier 5). After the third lap it turns red-hot and crushes everything within 30 studs of your mark (1.2 s glow, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): set it to guard you: it runs its laps around you at 40 studs and throws its boulders at whoever hits you. Cast at 10 Heat, it runs a fourth lap.",
         "damage_tier": 6,
         "cooldown_s": 100,
         "range_studs": 120,
-        "cc": "stomp: knockdown 0.6 s; red-hot crush: 1.5 s stun",
-        "vfx": "A 60-stud bronze man glowing at the seams, a single molten vein running from neck to ankle; boulders trail fire and the red-hot crush turns the air to shimmering orange.",
-        "counter": "Like the giant of Crete, it has one weak point: the glowing nail in its left ankle. Dealing 15% of his max health to the ankle pulls the nail and ends the giant early. Every boulder casts a shadow 0.8 s first."
+        "cc": "lap stomp: knockdown 0.6 s; red-hot embrace: 1.5 s stun",
+        "vfx": "A 60-stud bronze man glowing at the seams, one molten vein running from neck to ankle, pounding around the ring in thunderous strides; boulders trail fire and the red-hot embrace turns the air to shimmering orange.",
+        "counter": "It runs a fixed ring: stay off its lane. Like the giant of Crete it has one weak point, the glowing nail in its left ankle: deal 15% of the Smith's max health to the ankle to pull the nail and end it. Boulders cast shadows 0.8 s first and the embrace glows 1.2 s before it closes."
       }
     ],
     "awakening": {
       "name": "Brought Back to Heaven",
       "story_link": "In the end heaven needed him: he was brought back up to free the queen from his throne, and built every hall on the mountain afterward.",
-      "effect": "Gold braces run up his legs, the forge glows through his chest and the handmaidens grow to full size. Masterwork: max Heat 15, pieces last 18 s and a Masterwork piece is +75%. Struck on the Anvil throws two arcs. The Shield with the World on It bursts for tier 4. A Throne for the Queen of Heaven can stand two thrones at once. The Bronze Giant of Crete lasts 15 s and can crush red-hot twice."
+      "effect": "Gold braces run up his legs, the forge glows through his chest and the handmaidens grow to full size. Masterwork: max Heat 15, pieces last 18 s and a Masterwork piece is +75%. Struck on the Anvil throws two arcs. The Shield with the World on It bursts for tier 4. A Throne for the Queen of Heaven can stand two thrones at once. The Bronze Giant of Crete runs a fourth lap and crushes red-hot twice."
     },
-    "combo": "M1 x4 (Heat) > X (launch) > Z tap > hold Z (greaves on yourself) > hold V (net) > M1 x4."
+    "combo": "M1 x4 (Heat) > hold V (net) > X onto the netted enemies (knockdown, +5 Heat) > Z tap > hold Z (greaves on yourself) > M1 x4."
   },
   {
     "name": "The Feathered Serpent",
