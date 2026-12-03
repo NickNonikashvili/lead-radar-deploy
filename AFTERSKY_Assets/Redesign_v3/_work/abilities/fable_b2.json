@@ -1,0 +1,572 @@
+[
+  {
+    "name": "Rumpelstiltskin",
+    "type": "Element",
+    "signature_color": "molten spun gold and straw yellow with mill-night indigo, silver-blue rim",
+    "legend": "A boastful miller told the king his daughter could spin straw into gold, so the king locked her in a tower room heaped with straw and ordered it all spun by morning. Three nights a little man slipped in and spun every strand to gold, and each night he named a price: her necklace, then her ring, and at last her promise of her dearest treasure once she was queen. When he came to collect he gave her three days to guess his name; a messenger heard him singing it around a campfire deep in the forest, and when the queen said 'Rumpelstiltskin!' he stamped so hard he vanished into the floor in a puff of gold straw.",
+    "fantasy": "You are the little bargainer of the mill: every hit signs a golden contract, every price comes due, and the only thing that can stop you is someone saying your name.",
+    "signature": {
+      "name": "The Three Prices",
+      "effect": "Hits from his moves and his fourth M1 sign a contract over the target's head (one per cast, max 3, 12 s each), and each new contract takes its price at once: the Necklace takes their newest buff for 8 s (or gives him +10% damage if they have none), the Ring adds 2 s to each of their running cooldowns and takes 2 s off his, and the Promise makes the next summon, construct or clone they create serve him while their next move restarts at double cooldown. If a target holding all three contracts lands a move on him, his name is guessed: their contracts void and he stamps so hard he vanishes into the floor in a puff of gold straw, popping back up stuck to the knees (1.0 s stun).",
+      "story_link": "Each night in the tower he took a dearer price, the necklace, then the ring, then her promise; the moment the queen guessed his name, every bargain broke and he stamped through the floor in a fury."
+    },
+    "passive": {
+      "name": "Nobody Knows My Name",
+      "effect": "Element: M1s from players without Iron Will pass through his whirl of straw and gold thread (5 stamina each). His nameplate reads '???' to enemies, and every contract he holds on any enemy gives him +4% damage reduction (max 20%): greed makes him tougher, but every full set of contracts is another chance to guess his name.",
+      "story_link": "Nobody in the kingdom knew the little man's name; the queen sent messengers far and wide and guessed every name she had ever heard, from Caspar to Sheepshanks, without luck."
+    },
+    "m1": "Gold-thread lashes: three 14-stud whips of spun thread, then a spindle jab that signs a contract (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Whirr, Whirr, Whirr",
+        "kind": "projectile",
+        "story_link": "Alone with the straw, the little man sat down at the wheel and whirr, whirr, whirr, three turns and the bobbin was full of gold.",
+        "effect": "TAP: A spinning wheel flickers beside him and whirs three times, firing three gold threads 35 studs along his aim, 0.15 s apart (he can sweep them). Each thread hits once; the first enemy hit signs a contract, and an enemy struck by all three is reeled 8 studs toward him. Combo starter.",
+        "hold": "HOLD (up to 1.2 s): Wind all three threads into one gleaming bobbin and lob it 45 studs; it bursts in a 10-stud tangle of gold that signs a contract on everyone inside and slows them 30% for 2 s.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 45,
+        "cc": "0.4 s stagger and an 8-stud reel on a triple hit; hold 30% slow for 2 s",
+        "vfx": "An old wooden wheel of straw-yellow light spins up beside him with three bright whirrs; each thread is a humming gold filament that leaves glitter hanging in the air.",
+        "counter": "The threads fly straight: strafe sideways and only one can hit you. The bobbin glows while he winds it, so step out of its landing circle."
+      },
+      {
+        "key": "X",
+        "name": "A Bigger Room Every Night",
+        "kind": "zone",
+        "story_link": "Each night the king led the miller's daughter to a bigger room piled higher with straw (and in the oldest telling, the little man left by flying out of the window on a cooking spoon).",
+        "effect": "TAP: Hurl a bale 40 studs; it bursts into a 14-stud room of straw for 4 s (25% slow inside). After 0.6 s the straw spins to gold: everyone still inside is wrapped in a sheaf of gold straw (0.8 s stun) and signed. Each cast within 15 s of the last makes a bigger room (18, then 22 studs), like the tale's three rooms. Combo starter.",
+        "hold": "HOLD: Out the Window on a Cooking Spoon: hop onto a giant wooden spoon and fly 40 studs in any direction (over walls), dropping a small 10-stud straw room where you took off. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "0.8 s stun when the straw turns gold; 25% slow inside",
+        "vfx": "Low walls of piled straw burst up in lantern light; at 0.6 s every strand flashes to shining gold and wraps the trapped like sheaves at harvest. The spoon is a huge kitchen ladle trailing straw and sparkles.",
+        "counter": "The straw glows for 0.6 s before it turns: walk or dash out of the room. It only grows if he chains casts, so give him 15 s and it shrinks back to 14 studs."
+      },
+      {
+        "key": "C",
+        "name": "Give Me What You Promised",
+        "kind": "aoe",
+        "story_link": "A year after the wedding the little man walked into the queen's room and demanded the price she had promised on the third night.",
+        "effect": "TAP: Unroll the ledger: every contract within 40 studs is yanked by its gold thread, pulling its holder 10 studs toward him, and cashed in: tier 3 damage at one contract, tier 4 at three. Each contract cashed heals him 3% and takes 1 s off his cooldowns, then it's gone, so no one can guess his name with it.",
+        "hold": "HOLD: The Third Night: aim at one enemy within 40 studs and raise them to all three contracts at once, taking every price; but for the next 4 s any hit they land on him, even an M1, guesses his name.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "pull 10 studs toward him (each signed enemy)",
+        "vfx": "A long parchment unrolls in the air, its signatures glowing; gold threads snap taut from it to every signed foe and reel them in with a 'ka-ching' of coins and flying straw.",
+        "counter": "Let contracts run out (12 s) or stay beyond 40 studs. After he uses the hold, one hit on him guesses his name: swing first."
+      },
+      {
+        "key": "V",
+        "name": "By Morning, All Was Gold",
+        "kind": "construct",
+        "story_link": "When the king unlocked the door each morning, every last straw in the room had been spun into shining gold.",
+        "effect": "TAP: A 20-stud spinning wheel of gold rises at a point within 45 studs (0.8 s) and spins for 3 s, drawing everyone within 30 studs inward (3 studs per second) while its threads lash them 6 times. On its last turn, everyone still inside is spun into gold straw (1.0 s stun) and signed. The wheel has 20% of his max health.",
+        "hold": "HOLD: Spin It Overnight: plant the wheel as a faint glimmer for up to 6 s, then recast to make it rise at full size with a 36-stud pull and two contracts on everyone it catches.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "pull 3 studs per second for 3 s; 1.0 s stun on the last turn",
+        "vfx": "A towering wheel of molten gold; its spokes throw sparks, threads whip out like gold ribbons, and the final turn rings like a hundred tiny bells as straw flashes to gold.",
+        "counter": "The wheel takes 0.8 s to rise and the pull is gentle: sprint straight out of the 30-stud ring. Break the wheel to end it early, and stay off the faint glimmer of a hidden one."
+      },
+      {
+        "key": "F",
+        "name": "Little Does My Lady Dream",
+        "kind": "aoe",
+        "story_link": "On the third night a messenger found him hopping round a campfire deep in the forest, singing 'Little does my lady dream Rumpelstiltskin is my name!'",
+        "effect": "TAP: He kindles a gold campfire and sings (1.2 s) as his name spells itself in giant gold letters over a 60-stud circle. The 15 letters crash down over 3 s, each a 6-stud burst on the enemy with the most contracts, signing one more per hit. Then he stamps and every contract in the circle cashes in as a gold-straw blast. His name can't be guessed mid-song. Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 60,
+        "cc": "0.2 s flinch per letter; 1.2 s stun on the final stamp for anyone holding three contracts",
+        "vfx": "A crackling gold bonfire with a little man hopping round it in silhouette, and fifteen house-sized letters of molten gold spelling R-U-M-P-E-L-S-T-I-L-T-S-K-I-N across the sky before they fall in bursts of straw and glitter.",
+        "counter": "Leave the 60-stud circle during the 1.2 s song. Each letter casts a shadow 0.5 s before it lands and chases whoever holds the most contracts, so let yours run out first. Stunning him before the stamp cancels the cash-in."
+      }
+    ],
+    "awakening": {
+      "name": "The Name Nobody Guessed",
+      "story_link": "For two whole days the queen guessed every name in the land, Caspar, Melchior, Balthazar, Shortribs, Sheepshanks, Laceleg, and not one was his.",
+      "effect": "His beard grows long and spun from gold, his pointed hat sprouts a straw plume, and gold thread trails from every step. Contracts last 18 s, and the first move a three-contract target lands on him is only a wrong guess ('Is it Sheepshanks?'): it deals half damage and his name holds until a second one lands. Whirr, Whirr, Whirr fires five threads. A Bigger Room Every Night starts at 22 studs. Little Does My Lady Dream drops its letters twice as fast and leaves the campfire burning for 5 s, signing a contract on every enemy near it each second."
+    },
+    "combo": "Z triple thread (contract 1, reel) > M1 x4 (contract 2) > X room turns to gold (contract 3, stun) > C cash in all three > V wheel (re-sign) > F."
+  },
+  {
+    "name": "The Frog Prince",
+    "type": "Form",
+    "signature_color": "lily-pond green and golden-ball gold with iron-band grey, silver-blue rim",
+    "legend": "In the Brothers Grimm's very first tale, a princess dropped her golden ball into a deep well under an old linden tree, and a frog fetched it back once she promised he could be her friend, eat from her little golden plate and stay by her side. She ran off, but he came plitsch, platsch up the marble stairs to claim the promise, and when she tossed him against the wall in a huff, the witch's curse broke and he stood up a prince with kind eyes. Next morning his faithful servant Henry arrived with a carriage of eight white horses, and the three iron bands Henry had worn around his heart through the sad years snapped, one by one, for joy.",
+    "fantasy": "Hop, bonk and slurp as a slippery little frog until the curse breaks, then fight as a dashing prince while Faithful Henry's iron bands crack like thunder for joy.",
+    "signature": {
+      "name": "The Curse Breaks",
+      "effect": "He starts every life as the Frog (smaller hitbox, +40% jump) wearing Iron Henry's three bands: each band absorbs one hit of up to 8% of his max health and snaps in a 10-stud shockwave (knockback 8), and they regrow one every 8 s while he's a Frog. The curse breaks when he is knocked into a wall (by anyone) or catches his golden ball after it hit an enemy: he becomes the Prince for 14 s (+20% damage, rapier M1s, the Prince versions of Z, X and C, and Z and X cooldowns reset), and every band left snaps for joy at once. Then the curse returns, and it can break again after 20 s.",
+      "story_link": "The princess's angry toss against the wall broke the witch's spell, and Faithful Henry's iron bands, forged to keep his heart from breaking with sorrow, snapped one after another for joy."
+    },
+    "passive": {
+      "name": "The Well Under the Linden Tree",
+      "effect": "He swims as fast as he sprints and never runs out of breath. As the Frog, every landing from a jump or hop makes a 6-stud splash (light damage). Standing in water or rain doubles how fast Iron Henry's bands regrow (one every 4 s).",
+      "story_link": "The frog lived in the cool, deep well under the old linden tree in the dark forest beside the king's castle."
+    },
+    "m1": "Frog: three webbed slaps and a 10-stud tongue flick that tugs 3 studs. Prince: four gold-hilted rapier thrusts at 11 studs, the last pushing 8 studs (into a wall: wall-splat).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Plitsch, Platsch Up the Marble Stairs",
+        "kind": "dash",
+        "story_link": "That evening something came plitsch, platsch, plitsch, platsch up the palace's marble staircase and knocked at the door: the frog, come to claim his promise.",
+        "effect": "TAP: Hop 18 studs; recast up to twice within 2 s for three hops. Each landing splashes an 8-stud puddle hit, and landing on an enemy bounces off their head (0.4 s stagger, combo starter) for a free extra hop. PRINCE: three gliding fencing lunges of 14 studs instead, each piercing everyone in its line. Mobility.",
+        "hold": "HOLD: Spring 30 studs to any wall and stick to it for up to 3 s (immune to knockback while stuck, so it never breaks the curse); jump off to fly 30 studs along your aim.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 54,
+        "cc": "0.4 s stagger on a head-bounce",
+        "vfx": "Each hop leaves a lily-pad ripple of green light and a wet 'plitsch!'; the Prince's lunges trail ribbons of gold.",
+        "counter": "The hops follow low, fixed arcs: step out of the landing splash or swat him mid-hop. Knock him off a wall, but never into one."
+      },
+      {
+        "key": "X",
+        "name": "Her Favorite Plaything",
+        "kind": "projectile",
+        "story_link": "The golden ball was the princess's favorite plaything; it rolled into the deep well, and the frog dove down and brought it back up in his mouth.",
+        "effect": "TAP: Toss the golden ball 50 studs; it banks off up to 4 walls, floors or enemies, hitting each, and the first enemy it bonks is stunned 0.5 s (combo starter). Then it rolls back toward him for 4 s: catch it after it hit an enemy and the curse breaks. PRINCE: kick it instead, a 70-stud straight volley that knocks the first enemy 18 studs back and returns to his hand.",
+        "hold": "HOLD: Lob the ball in a high arc to a mark up to 45 studs away (0.7 s); it bounces three times in a 10-stud circle there (0.3 s stagger each). Reach it and catch it to break the curse.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 70,
+        "cc": "0.5 s stun on the first bonk; Prince volley knockback 18 studs (wall-splat 0.8 s stun)",
+        "vfx": "A gleaming golden ball tracing a sparkling arc with a bright 'tink' on every bounce; catching it bursts into a shower of gold and pond-green sparkles.",
+        "counter": "Fight in the open where there's nothing to bank it off. Stand between him and the rolling ball, or swat it away with any melee hit, so he can't catch it."
+      },
+      {
+        "key": "C",
+        "name": "Wait! Take Me With You!",
+        "kind": "grab",
+        "story_link": "As the princess ran off with her ball, the frog croaked after her, 'Wait, wait! Take me with you, I can't run as fast as you!'",
+        "effect": "TAP: Tongue-zip 25 studs onto an enemy and sit on their head like a soggy crown for up to 3 s: 6 slurp hits, and they're 20% slower and can't sprint. A dash shakes him off, flinging him 15 studs (into a wall: the curse breaks). PRINCE: Faithful Henry steps in for 5 s and takes the next 2 hits aimed at the Prince on his iron chest, each snapping a 12-stud shockwave (knockback 10).",
+        "hold": "HOLD: Hop onto an ally within 25 studs instead and ride on their shoulder for up to 6 s; one of Iron Henry's bands moves to them as armor, and you can still cast.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 25,
+        "cc": "20% slow and no sprint while he sits on them; Prince shockwaves knockback 10 studs",
+        "vfx": "A pink tongue with a golden glint and a cartoon 'thwip'; he plops onto their head with a tiny gold crown floating over him. Henry is a broad, iron-banded figure of grey light who grins as each band cracks.",
+        "counter": "Dash to shake him off, but dash away from walls. Area hits knock him loose. Against Henry, hold your big hit until both of his bands have snapped."
+      },
+      {
+        "key": "V",
+        "name": "So Deep No One Could See the Bottom",
+        "kind": "trap",
+        "story_link": "The well was so deep that no one could see its bottom, and the golden ball sank out of sight until the frog dove for it.",
+        "effect": "TAP: A ring of mossy stones marks an 18-stud circle within 45 studs (0.8 s), then the bottomless well opens: everyone inside drops into its cool water (1.0 s stun, can't act or be targeted) and a fountain shoots them 18 studs up. Throw his golden ball into the open well and it springs back up into his hand: the curse breaks.",
+        "hold": "HOLD: The well overflows around him instead: a 35-stud ring wave rolls out, pushing every enemy 20 studs (into a wall: wall-splat) and leaving the ground wet for 8 s, so his bands regrow twice as fast.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "1.0 s stun in the well, then launch 18 studs; hold knockback 20 studs",
+        "vfx": "Old stones and linden leaves ring the circle; the ground drops into a glittering blue well and a fountain of water and gold sparkles shoots everyone skyward.",
+        "counter": "The stone ring warns you 0.8 s ahead: step out of it. The overflow wave is low: jump it, and keep walls away from your back."
+      },
+      {
+        "key": "F",
+        "name": "Henry, the Carriage Is Breaking!",
+        "kind": "transform",
+        "story_link": "On the ride home the prince heard three loud cracks and cried, 'Henry, the carriage is breaking!', and Henry answered, 'No, master, it's the bands from around my heart,' as each one snapped for joy.",
+        "effect": "TAP: A carriage of eight white horses in ostrich plumes and golden chains sweeps up beside him (1.0 s) and he steps down as the Restored Prince for 20 s: curse broken, +30% damage, 40% bonus health and the Prince versions of Z, X and C. Faithful Henry's three bands snap 1 s apart in gold shockwaves of 25, 40 and 55 studs; the third stuns. Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 55,
+        "cc": "knockback 10 and 15 studs on the first two cracks; 1.2 s stun on the third",
+        "vfx": "Eight white horses of light with nodding ostrich plumes and gold chains; each band snaps with a thunder-loud CRACK and a ring of gold and iron-grey light, while the Prince stands tall in a pond-green coat and a small gold crown.",
+        "counter": "The carriage arriving is a 1 s tell and the cracks come 1 s apart: get past 55 studs before the third, or jump each low ring. When the 20 s end he's a Frog with no bands for 8 s: punish him then."
+      }
+    ],
+    "awakening": {
+      "name": "Home in the Carriage of Eight White Horses",
+      "story_link": "The prince and princess rode home together in the white-horse carriage while Faithful Henry stood behind, so happy his heart was finally free.",
+      "effect": "The Frog wears a little gold crown and the Prince's coat flares lily-pond green and gold. Iron Henry wears four bands, the Prince lasts 20 s, and the curse can break again after 14 s. Her Favorite Plaything splits into two golden balls (catch either one). Wait! Take Me With You! lasts 4 s. Henry, the Carriage Is Breaking! snaps four bands, the last one a 65-stud ring."
+    },
+    "combo": "X ball bonk (0.5 s stun) > Z hop onto their head > M1 x3 > C sit on their head > catch the rolling ball (curse breaks, bands snap) > Prince X volley into a wall > V well > F."
+  },
+  {
+    "name": "Cinderella",
+    "type": "Form",
+    "signature_color": "midnight blue and glass-slipper crystal with hearth-ash grey and pumpkin gold, silver-blue rim",
+    "legend": "Cinderella swept the hearth for her stepmother and two proud stepsisters until her fairy godmother turned a pumpkin into a golden coach, mice into horses and her rags into a gown, with one warning: the magic ends at midnight. At the ball she outshone everyone and her own stepsisters never knew her, but at the first stroke of twelve she fled down the palace stairs and left a glass slipper behind. The prince's messenger tried it on every foot in the kingdom; the stepsisters pushed and squeezed and could not get it on, but it slid onto Cinderella's foot as if made for her, and she drew its twin from her pocket.",
+    "fantasy": "Sweep from the ashes until the magic strikes, then rule the battlefield in glass and starlight for exactly as long as the clock allows.",
+    "signature": {
+      "name": "Until Midnight",
+      "effect": "You Shall Go to the Ball! (C) turns her from Cinder into the Belle of the Ball for 15 s: +25% damage, +25% speed and the Ball version of every move. A clock face over her head counts down, the last 3 s ring twelve chimes, and at midnight the twelfth chime bursts in a 20-stud crystal ring (knockback 12) and she is Cinder again. Where she transformed, a glass slipper stays for 30 s: step onto it to start the ball again for 10 s (once per slipper); an enemy who stands on it for 1 s shatters it.",
+      "story_link": "The fairy godmother's magic was borrowed time that ended at the stroke of midnight, and the glass slipper Cinderella left on the palace stairs was the one piece of the ball that stayed."
+    },
+    "passive": {
+      "name": "The Good Ones Go in the Pot",
+      "effect": "As Cinder, a white dove picks one debuff off her every 4 s in combat. Each debuff picked and each hit she lands as Cinder adds 0.5 s to her next ball (max +6 s), shown as glowing lentils circling the clock.",
+      "story_link": "When her stepmother tipped lentils into the ashes, Cinderella called the doves of her mother's hazel tree: 'The good ones go into the pot, the bad ones go into your crop.'"
+    },
+    "m1": "Cinder: four hearth-broom sweeps at 10 studs that puff ash (the fourth blinds 0.5 s). Ball: four crystal-heeled spin kicks at 12 studs, each a burst of silver sparkle.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Lentils in the Ashes",
+        "kind": "aoe",
+        "story_link": "Her stepmother tipped a bowl of lentils into the ashes and said she could go to the ball if she picked them all out, and the doves flew down and picked every one.",
+        "effect": "TAP: Sweep a 25-stud cone of ash and lentils; two white doves dive after it, pecking each enemy hit twice more and picking off one buff each. BALL: the cone becomes a 32-stud fan of silver and gold sparkle and the doves peck three times.",
+        "hold": "HOLD (up to 2 s): The whole flock circles her at 12 studs, catching up to 2 projectiles aimed at her and pecking anyone inside 4 times; at the Ball they also carry her 20% faster.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 32,
+        "cc": "none (strips one buff per enemy hit)",
+        "vfx": "A grey puff of ash and tumbling lentils chased by white doves with silver-blue wingtips; at the Ball the ash becomes a glittering fan of starlight.",
+        "counter": "It's a short cone: stay outside 25 studs or behind her. Area attacks scatter the circling flock; spend its projectile catch with a weak shot first."
+      },
+      {
+        "key": "X",
+        "name": "It Would Not Fit the Sisters",
+        "kind": "projectile",
+        "story_link": "When the prince's messenger brought the glass slipper, each stepsister pushed and squeezed with all her might, but her foot would not go in.",
+        "effect": "TAP: Throw a glass slipper 40 studs; it snaps onto the first enemy's foot: 0.6 s stun, then they hobble (35% slow, no dashing) for 2 s, outwitted like the stepsisters. Combo starter. BALL: throw both slippers 0.2 s apart; a second hit on the same target adds 1 s of hobbling.",
+        "hold": "HOLD: Toss it high to a mark up to 45 studs away (0.6 s); it shatters in a 12-stud splash of crystal that makes everyone inside hobble for 1.5 s.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 45,
+        "cc": "0.6 s stun, then 35% slow and no dashing for 2 s",
+        "vfx": "A spinning crystal slipper trailing starlight clamps onto a foot with a bright chime; the hobbling foot glows blue and wobbles comically.",
+        "counter": "The slipper spins slowly enough to sidestep, and the lobbed one shows a sparkling mark for 0.6 s. Hobbled players can still block."
+      },
+      {
+        "key": "C",
+        "name": "You Shall Go to the Ball!",
+        "kind": "transform",
+        "story_link": "The fairy godmother promised Cinderella she would go to the ball, then touched a pumpkin into a golden coach and her rags into a gown of gold and silver.",
+        "effect": "TAP (Cinder): A wand-flick (0.5 s) bursts silver light in 16 studs (knockback 10) and she becomes the Belle of the Ball, leaving a glass slipper on the spot. TAP (Ball): spend 3 s of her clock to throw a second starburst, 22 studs wide (knockback 14).",
+        "hold": "HOLD: Bring Me a Pumpkin: a pumpkin swells into a golden coach that carries her 45 studs (steerable, 1.6x sprint, immune to slows), then pops back into a pumpkin that rolls on and bursts in 8 studs. At the Ball it rides 60 studs. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 16,
+        "range_studs": 22,
+        "cc": "knockback 10 studs (14 at the Ball)",
+        "vfx": "A spiral of silver and gold glitter swirls up from her feet as her ash-grey dress becomes a midnight-blue gown with a crystal train; the coach is a glowing pumpkin on silver-blue wheels drawn by horses of light.",
+        "counter": "The 0.5 s wand-flick is the tell: step out of 16 studs. The coach can't hit you, so follow its path and catch her when it pops. Stand on her slipper for 1 s to deny her second ball."
+      },
+      {
+        "key": "V",
+        "name": "Twelve Strokes of the Palace Clock",
+        "kind": "zone",
+        "story_link": "Cinderella was so happy at the ball that she forgot the time until the palace clock began to strike twelve.",
+        "effect": "TAP: A giant clock face rises over a 40-stud circle (0.9 s) and strikes twelve over 2.4 s, each chime a crystal ripple (12 light hits). On the twelfth, everyone inside is knocked down 0.8 s and enemy summons and constructs turn into pumpkins, mice or lizards for 4 s (harmless). BALL: it's midnight for her too, so she reverts, but each second left on her clock adds 5% damage (up to tier 5).",
+        "hold": "HOLD: Stop the Clock at 11:59: the clock appears over her instead with its hands frozen; her own clock pauses for 5 s while the hands sweep a 20-stud circle around her twice (2 hits).",
+        "damage_tier": 4,
+        "cooldown_s": 20,
+        "range_studs": 40,
+        "cc": "0.8 s knockdown on the twelfth chime; enemy summons and constructs disabled 4 s",
+        "vfx": "A towering silver and midnight-blue clock face whose numerals glow as it strikes, each chime a ring of crystal light; on twelve, enemy summons pop into bewildered pumpkins, mice and lizards in puffs of glitter.",
+        "counter": "The clock rises 0.9 s before it chimes and every chime is loud: you have over 3 s to leave the 40-stud circle before the knockdown. Pull your summon out before the twelfth stroke."
+      },
+      {
+        "key": "F",
+        "name": "If the Slipper Fits",
+        "kind": "transform",
+        "story_link": "The messenger tried the glass slipper on every foot in the kingdom; it would not fit the stepsisters, but it slid onto Cinderella's foot, and she drew the other slipper from her pocket.",
+        "effect": "TAP: A herald's trumpet (1.0 s), then a glowing slipper on a velvet cushion tries each enemy within 50 studs (up to 6, 0.25 s each): it doesn't fit, and bursts on them in crystal. Then it fits her: she is Princess of the Kingdom for 20 s with no clock, +35% damage, +30% speed, 40% bonus health and every move in its Ball version, 25% bigger. Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 50,
+        "cc": "0.8 s stun per slipper burst",
+        "vfx": "A bright trumpet call and a velvet cushion carrying a slipper of pure starlight that darts from foe to foe with a 'nope!' chime; when it fits, a cascade of crystal and midnight-blue light sweeps up into a tiara and a gown of stars.",
+        "counter": "The trumpet is a 1 s tell: break line of sight or get beyond 50 studs and the slipper can't reach you. When the 20 s end she's Cinder with her transform on cooldown: punish her then."
+      }
+    ],
+    "awakening": {
+      "name": "Kind as She Was Beautiful",
+      "story_link": "Perrault's tale ends with Cinderella, as kind as she was beautiful, forgiving her stepsisters and inviting them to live with her at the palace.",
+      "effect": "Her rags become soft silver-grey velvet that glitters with ash like starlight, and her clock hands are crystal. The ball lasts 20 s, stepping onto a slipper restarts it for 15 s, and two slippers can stand at once. Lentils in the Ashes leaves its doves circling for 4 s. It Would Not Fit the Sisters bounces to a second enemy. Twelve Strokes of the Palace Clock turns summons into pumpkins for 6 s. If the Slipper Fits lasts 25 s."
+    },
+    "combo": "X slipper (0.6 s stun, hobble) > M1 x4 > Z doves > C to the Ball (slipper left) > Ball X double slipper > M1 x4 > V strike midnight early for the big hit > step back onto the slipper for 10 s more > F."
+  },
+  {
+    "name": "Momotaro",
+    "type": "Valor",
+    "signature_color": "peach-blossom pink and dawn gold with millet yellow, silver-blue rim",
+    "legend": "An old woman washing clothes in a river saw a giant peach come bobbing downstream, donburako, donburako, and when she and her husband went to cut it open, a baby boy jumped out: Momotaro, the Peach Boy. Grown strong, he set out for Onigashima, the island of ogres who had been raiding the villages, with a pouch of the best millet dumplings in Japan, and a dog, a monkey and a pheasant each asked for one and joined him. The pheasant flew over the fortress walls, the monkey climbed them and threw open the gate, the dog bounded in, and the ogre chief bowed, promised to behave, and handed back every treasure.",
+    "fantasy": "Lead a tiny, fearless army of a dog, a monkey and a pheasant, win their help with millet dumplings, and finish every fight with a peach-blossom sword.",
+    "signature": {
+      "name": "Kibi Dango, Best in Japan",
+      "effect": "A pouch of 3 millet dumplings hangs at his belt (one regrows every 10 s; all refill out of combat). Holding Z, X or C feeds one to that move's companion (Dog, Monkey, Pheasant): it rushes in for its own strike, then follows him for 12 s and joins every hit he lands. Aim that hold at an ally within 30 studs to toss them the dumpling instead: they become a Companion for 12 s (+15% damage and the animal's gift). Strength of a Hundred (C tap) eats one.",
+      "story_link": "'Momotaro-san, Momotaro-san, give me one of the dumplings at your belt': the dog, the monkey and the pheasant each joined his journey for a single millet dumpling."
+    },
+    "passive": {
+      "name": "Born from the Peach",
+      "effect": "He deals +25% damage and posture damage to anything larger than him (giant forms, bosses, oversized monsters) and takes half knockback from them. Each companion (animal or Companion ally) within 20 studs gives him +5% damage reduction (max 15%).",
+      "story_link": "The boy who jumped out of the peach grew stronger than any grown man in the village, strong enough to sail off and face a whole island of ogres."
+    },
+    "m1": "Four peach-steel katana cuts at 10 studs; every hit calls his following companions onto the same target (bite, scratch, peck).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Donburako, Donburako",
+        "kind": "projectile",
+        "story_link": "The giant peach came bobbing down the river toward the old woman, donburako, donburako.",
+        "effect": "TAP: A slash sends a giant glowing peach bobbing 40 studs along the ground in a gentle weave, bumping every enemy it passes (light hit, 0.2 s flinch). At the end, or when you recast, it bursts open in a 12-stud shower of blossom that pops everyone up 6 studs. Combo starter.",
+        "hold": "HOLD (feed the Dog): The Dog bounds 40 studs to the nearest enemy, bites and holds on (root 0.8 s) and reveals them through walls for 5 s. Tossed to an ally, the Dog's gift is +15% speed and hits that reveal.",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 40,
+        "cc": "0.2 s flinch on bumps; launch 6 studs on the burst; hold root 0.8 s",
+        "vfx": "A peach as tall as a man, glowing pink-gold, bobs along a ribbon of river light to a cheerful drumbeat, then splits into a whirl of peach petals. The Dog is white light in a peach-pink scarf.",
+        "counter": "The peach is slow: step aside, or hit it once to burst it early, away from you. The Dog runs on the ground with little health: jump it or swat it."
+      },
+      {
+        "key": "X",
+        "name": "The Iron Gate of Onigashima",
+        "kind": "aoe",
+        "story_link": "At Onigashima the ogres slammed their great iron gate shut against the Peach Boy, and it fell open when the monkey scaled the wall and he struck.",
+        "effect": "TAP: A two-handed overhead cut (0.35 s raise) sends a 6-stud-wide line of peach-pink force 32 studs forward. It breaks guard, stuns everyone in the line 0.7 s, and deals double to shields, constructs and summons. Combo starter.",
+        "hold": "HOLD (feed the Monkey): The Monkey grabs his sleeve and they swing 40 studs to any wall top or enemy. It stays 12 s and steals one buff from each enemy it scratches; with no dumpling, it still swings him, then leaves. Tossed, its gift is wall-climbing and a stolen buff on their next hit. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "0.7 s stun, guard-break",
+        "vfx": "His blade flashes dawn gold and a wall of pink force splits the ground in a straight line with a taiko boom; the Monkey is a chattering gold-furred blur.",
+        "counter": "The cut follows the line he faces after a 0.35 s raise: strafe. Spread out so one line can't catch two of you."
+      },
+      {
+        "key": "C",
+        "name": "Strength of a Hundred",
+        "kind": "buff",
+        "story_link": "Folk say a single bite of the old woman's millet dumplings gave the strength of a hundred men.",
+        "effect": "TAP: Eat a dumpling (0.4 s): for 6 s he's Peach-Strong, with +30% damage, 14-stud cleaving M1s and immunity to knockback and grabs, and his next hit becomes a 12-stud blossom smash (tier 4, 0.8 s knockdown). Needs a dumpling.",
+        "hold": "HOLD (feed the Pheasant): The Pheasant flies over walls to a 12-stud mark up to 50 studs away, cries (revealing everyone inside for 4 s) and dive-pecks three times, ignoring cover; the last peck pops targets up 5 studs. Tossed, its gift is a double jump and sight through walls.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 50,
+        "cc": "0.8 s knockdown on the smash; hold launch 5 studs",
+        "vfx": "He pops a skewered dumpling in his mouth and a peach-pink aura flares around him like opening blossoms; the Pheasant is a copper-and-green comet with a sharp cry.",
+        "counter": "Peach-Strong can't be pushed or grabbed, so kite him for 6 s instead of trading. The Pheasant's mark shows where it dives: leave it."
+      },
+      {
+        "key": "V",
+        "name": "The Ogre Chief Bows",
+        "kind": "grab",
+        "story_link": "Beaten by the Peach Boy and his three friends, the ogre chief bowed low, promised never to steal again and handed over all his treasure.",
+        "effect": "TAP: Lunge 15 studs and seize an enemy, then heave them over his shoulder into a 16-stud shockwave of blossom (others caught are knocked down). Each following companion adds a hit mid-throw. The thrown foe is made to bow (1.0 s stun) and drops a Treasure: grab it to regrow a dumpling and heal 6%.",
+        "hold": "HOLD: Lift them overhead for up to 1 s and throw them up to 35 studs along your aim (wall-splat 0.8 s stun); his companions chase the throw and each strike on landing.",
+        "damage_tier": 4,
+        "cooldown_s": 16,
+        "range_studs": 35,
+        "cc": "1.0 s stun (bow); 0.6 s knockdown in the shockwave",
+        "vfx": "A big over-the-shoulder throw on a taiko drum hit; the landing blooms into a ring of peach petals and a tiny chest of glittering ogre treasure pops out.",
+        "counter": "It's a grab, so blocking won't save you, but dashing away from or through the lunge will. Scatter his companions first to shrink the damage."
+      },
+      {
+        "key": "F",
+        "name": "Storming Onigashima",
+        "kind": "summon",
+        "story_link": "The pheasant flew over the walls, the monkey opened the gate, the dog bounded in, and the Peach Boy stormed the ogres' fortress under his banner.",
+        "effect": "TAP: He plants a banner reading 'Best in Japan' (1.0 s) and all three companions answer, fed or not. Over 3 s in a 50-stud circle, the Pheasant dives on every enemy (revealing them), the Monkey throws open a gate of light that drags them 10 studs toward him, and the Dog pins the nearest (root 1 s). He finishes with a flashing draw-cut across the whole circle. Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 50,
+        "cc": "root 1 s (Dog); 1.2 s stun on the draw-cut",
+        "vfx": "A tall white banner with a peach crest and bold brushstrokes, a rolling war drum, three companion trails of copper, gold and white converging, then one great dawn-gold slash across the screen.",
+        "counter": "The banner is a 1 s tell: leave the 50-stud circle or break line of sight. Area attacks scatter the companions mid-raid, and each one you scatter drops its part."
+      }
+    ],
+    "awakening": {
+      "name": "Home with the Ogres' Treasure",
+      "story_link": "Momotaro came home pulling a cart heaped with the ogres' treasure, his three friends at his side, and the old couple never wanted for anything again.",
+      "effect": "His armor turns peach-pink lacquer with a dawn-gold headband, and a tiny treasure cart rolls after him. He carries 4 dumplings and fed companions stay 20 s. Donburako, Donburako sends two peaches. The Iron Gate of Onigashima reaches 45 studs. The Ogre Chief Bows drops two Treasures. Storming Onigashima ends with a giant peach landing in the circle's center for a 16-stud splash."
+    },
+    "combo": "Z peach burst (launch) > M1 x3 > hold Z (Dog bites, root) > X line cut (0.7 s stun) > C Peach-Strong smash > V Ogre Chief Bows (grab the Treasure) > F."
+  },
+  {
+    "name": "John Henry",
+    "type": "Valor",
+    "signature_color": "forge-spark orange and blued steel with mountain-rock grey, silver-blue rim",
+    "legend": "John Henry was the steel-driving man of the American railroad ballads, swinging a hammer in each hand to drive steel into the mountain at the Big Bend Tunnel. When the captain brought in a steam drill to replace the hammer men, John Henry said a man is only a man, but no machine would beat him, and raced it through the rock. He drove fifteen feet while the steam drill only made nine, then laid his hammer down a winner, and he has been a legend in every song since.",
+    "fantasy": "Outwork the machine: every blow counts, the steam drill chugs at your side keeping score, and when you're ahead nothing made of iron can stand in your way.",
+    "signature": {
+      "name": "Race the Steam Drill",
+      "effect": "In combat a spectral steam drill chugs at his side with a pace gauge: it starts at 6 hits per 10 s and rises by 1 for every 10 s he stays in combat (max 12). His count is the hits he landed in the last 10 s (moves count 2, M1s 1, hits on constructs and summons double). Ahead of the drill: +20% damage, +10% speed and the AHEAD version of his moves. Behind: the drill's whistle pushes him, so his moves recharge 25% faster but deal 10% less.",
+      "story_link": "The captain set a steam drill against John Henry to see which would drive more steel by the end of the day, and he swore he'd beat it with the hammer in his hand."
+    },
+    "passive": {
+      "name": "Polly Ann Drove Steel",
+      "effect": "+50% damage to summons, constructs, vehicles, shields and Myth Engines, and they deal 20% less to him. While he's stunned, rooted or knocked down, a spectral Polly Ann keeps swinging: his race count rises by 1 every 0.5 s, so a stun never drops him behind.",
+      "story_link": "In the ballad, when John Henry fell sick his wife Polly Ann picked up the hammer and 'drove steel like a man'."
+    },
+    "m1": "Twin 20-pound hammers: left, right, left, then both together in a 12-stud cone (4-hit); every blow rings and counts for the race.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Twenty Pounds in Each Hand",
+        "kind": "aoe",
+        "story_link": "The ballads say John Henry drove steel with a twenty-pound hammer in each hand when other men could barely swing one.",
+        "effect": "TAP: Swing both hammers in a full spin: two 14-stud sweeps (2 hits) that drag enemies 4 studs inward. AHEAD: a third overhead blow follows for a 0.4 s stagger.",
+        "hold": "HOLD (up to 1.5 s): Plant your feet and drive steel: up to 5 rapid blows, each a 10-stud shockwave in front of you (5 hits, every one counting for the race). You're rooted while hammering but can turn.",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 14,
+        "cc": "pull 4 studs; AHEAD 0.4 s stagger",
+        "vfx": "Two hammers blur into orange and steel-blue rings with a double 'clang-clang'; held, each blow throws a fan of sparks and a crack of blue light across the ground.",
+        "counter": "The spin is short: stay outside 14 studs, then punish the rooted hold from the side or behind."
+      },
+      {
+        "key": "X",
+        "name": "Shaker, Hold That Steel",
+        "kind": "trap",
+        "story_link": "A steel driver's shaker held and turned the long steel drill against the rock while John Henry drove it home, blow after blow.",
+        "effect": "TAP: Hurl a glowing steel drill 35 studs; it drives into the ground at the first enemy's feet (root 1 s). Every hit he lands on them drives the steel deeper, and the third blow bursts it: 0.8 s stun and launch 8 studs. Combo starter. AHEAD: it bursts after two blows.",
+        "hold": "HOLD: Drive the steel into any wall or rock within 35 studs; recast within 4 s and a 35-stud crack of blue-white force races from it straight back to you, hitting everything on the line.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 35,
+        "cc": "root 1 s; 0.8 s stun and launch 8 studs on the burst",
+        "vfx": "A long steel bit wrapped in orange light rings like a bell as it spikes the ground; each blow sinks it with a 'ting' and a ring of sparks until it bursts in a fountain of steel-blue light.",
+        "counter": "The steel flies straight and slow: sidestep. Once rooted, block until the root ends and get away before he lands the third blow."
+      },
+      {
+        "key": "C",
+        "name": "The Steam Drill Busted",
+        "kind": "projectile",
+        "story_link": "In the ballad the steam drill broke down and quit while John Henry kept on hammering.",
+        "effect": "TAP: He hammers the spectral steam drill itself, sending it 40 studs along his aim like an iron cannonball; it bursts in a 16-stud cloud of gears and steam (knockback 15). Each hit he's Ahead by adds 7% damage (up to tier 4), and the drill rebuilds with its pace lowered by 3. BEHIND: the drill won't budge, so its steam shoves him 35 studs forward instead (mobility).",
+        "hold": "HOLD: Brace against the drill and let its piston fire you 40 studs in any direction, even up a wall, ending in a hammer uppercut that launches 8 studs. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "knockback 15 studs; hold launch 8 studs",
+        "vfx": "A ghostly steam drill of brass and blued steel shrieks as he hammers it away; it tumbles like a cannonball and bursts into spinning gears, bolts and white steam.",
+        "counter": "Keep his count low by blocking and dodging so the drill hits soft or won't fly at all. It travels straight with a loud whistle: step aside."
+      },
+      {
+        "key": "V",
+        "name": "Through the Big Bend Mountain",
+        "kind": "aoe",
+        "story_link": "John Henry and the steam drill raced to drive the Big Bend Tunnel through the heart of the mountain.",
+        "effect": "TAP: Wind up both hammers (0.9 s, the drill whistles) and drive them into the ground: a 55-stud tunnel of force bores straight ahead, 10 studs wide, passing through walls, terrain and cover. Everyone in it is dragged along and dumped at the end (0.8 s knockdown), and constructs in the line shatter. AHEAD: 70 studs and tier 5.",
+        "hold": "HOLD: Bore the tunnel straight down instead: the ground around him caves into a 24-stud crater (0.6 s knockdown), and he counts as Ahead for 4 s whatever his count.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "dragged along the tunnel, then 0.8 s knockdown",
+        "vfx": "A glowing orange ring tears forward through stone like a train in a tunnel, rock dust and blue steel sparks pouring out the far end with a mountain-deep boom.",
+        "counter": "The 0.9 s windup and whistle mark the line he faces: strafe out of the 10-stud lane. Walls won't save you; distance from the line will."
+      },
+      {
+        "key": "F",
+        "name": "Fifteen Feet to the Drill's Nine",
+        "kind": "aoe",
+        "story_link": "John Henry drove fifteen feet into the mountain while the steam drill only made nine, then laid his hammer down a winner.",
+        "effect": "TAP: A 30-stud spectral steam drill roars up (1.0 s) and the last race begins: for 8 s he ignores knockback and each hit digs one foot on a giant gauge against the drill's nine. Then both hammers fall in a 60-stud shockwave, full power at 15 feet. He lays his hammer down: 8 s of bare-fisted M1s beside a glowing monument (allies within 20 studs +15% damage). Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 60,
+        "cc": "1.5 s stun within 15 studs of the impact; knockback 20 studs beyond",
+        "vfx": "A towering ghostly steam drill pounds beside him while a glowing gauge counts his feet against its nine; the finale cracks the ground in a ring of orange and blue-steel light, the drill bursts into gears, and his hammers stand crossed in the earth, ringing like silver and shining like gold.",
+        "counter": "He has to land hits to win the race: kite and block for 8 s and the finale lands at half power. The whistle shrieks before the slam and only the center 15 studs stun. While his hammers rest, he fights bare-handed: punish him then."
+      }
+    ],
+    "awakening": {
+      "name": "The Steel-Driving Legend",
+      "story_link": "Every railroad crew that came after sang John Henry's song, and they say his hammer still rings in the mountain.",
+      "effect": "His hammers ring like silver and shine like gold, and blue steel sparks fly from every footstep. The steam drill's pace caps at 9 (fifteen feet to its nine). Twenty Pounds in Each Hand's hold strikes 7 times. Shaker, Hold That Steel bursts after two blows (one when Ahead). Through the Big Bend Mountain leaves its tunnel open for 6 s as a lane where allies run 25% faster. Fifteen Feet to the Drill's Nine lets him keep his hammers."
+    },
+    "combo": "X steel (root) > M1 x2 (two drives) > Z spin (third drive bursts, launch) > hold Z five blows (now Ahead) > C bust the drill > V Big Bend tunnel > F."
+  },
+  {
+    "name": "The Firebird",
+    "type": "Element",
+    "signature_color": "ember crimson to sunrise gold with white-hot feather tips, silver-blue rim",
+    "legend": "Each night a bird of living flame stole golden apples from the tsar's orchard, and when Prince Ivan lunged for her he caught only a single tail feather, so bright it lit the whole garden. In the ballet, Ivan catches her in the Deathless sorcerer's enchanted garden and sets her free, and she gives him one feather as a promise; when the sorcerer's court surrounds him he waves it, and she comes. Her enchanted dance whirls the whole court around until they tumble, her lullaby sends them to sleep, and Ivan breaks the egg that holds the sorcerer's magic, waking every knight turned to stone.",
+    "fantasy": "You are living flame with wings: scatter burning feathers across the battlefield, call them home through your enemies, and dance a whole court off its feet before you sing it to sleep.",
+    "signature": {
+      "name": "Feathers of Flame",
+      "effect": "She sheds a burning feather when she dashes or flies (one per 15 studs), when she's hit (max one per 0.5 s) and with her moves. Each feather sticks in the ground for 15 s (max 12 at once), lighting a 6-stud glow: enemies in it are revealed and burn lightly each second, and allies heal 1% per second. Every Feather Flies Home (C) recalls them all through her enemies or gives them to an ally.",
+      "story_link": "A single feather from the Firebird's tail lit a whole room like a hundred candles, and the feather she gave Ivan brought her back the moment he waved it."
+    },
+    "passive": {
+      "name": "No Guard Could Catch Her",
+      "effect": "Element: M1s from players without Iron Will pass through her flame (5 stamina each). Hold jump in the air to fly at sprint speed for up to 4 s (refills on landing), shedding feathers as she goes. Water and ice hits end her flight.",
+      "story_link": "Night after night the tsar's sons kept watch in the orchard, and still the Firebird swooped in, took a golden apple and was gone."
+    },
+    "m1": "Four flame-wing slashes at 12 studs that throw gold sparks; the fourth sheds a feather at the target's feet.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Ivan Caught Only a Feather",
+        "kind": "projectile",
+        "story_link": "Prince Ivan grabbed for the Firebird in his father's orchard and came away with one glowing tail feather as she flew off beyond thrice-nine lands.",
+        "effect": "TAP: Flick her tail: three burning feathers fan out 35 studs. Each one hits the first enemy in its path (0.3 s flinch) and sticks in the ground where it stops, as a shed feather. An enemy hit by all three is set Aglow: revealed and burning for 4 s.",
+        "hold": "HOLD: Beyond Thrice-Nine Lands: streak 45 studs in any direction (even straight up) as a comet of flame, shedding a feather every 10 studs along the way. Mobility.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 45,
+        "cc": "0.3 s flinch per feather",
+        "vfx": "Three gold-red feathers with comet tails fan out on a bright chime and plant themselves upright, glowing like candles; the comet streak leaves a ribbon of crimson-to-gold flame.",
+        "counter": "The fan spreads wide: close in so only one feather hits, or slip between them. Stand on a feather for 1 s to stamp it out."
+      },
+      {
+        "key": "X",
+        "name": "Take the Bird, Not the Cage",
+        "kind": "trap",
+        "story_link": "The Grey Wolf warned Ivan to take the Firebird but never her golden cage; he took the cage anyway, and its bells woke the whole palace.",
+        "effect": "TAP: Fling a cage of golden flame 40 studs; it snaps shut around the first enemy (root 1.2 s; they can still attack out of it) and its bells ring, revealing them for 4 s. When the root ends, or on recast, it bursts in feathers: launch 8 studs and 3 feathers shed around them. Combo starter.",
+        "hold": "HOLD: Set the cage as a hidden trap within 20 studs (bells silent, lasts 12 s); the first enemy to step in is caged (root 1.5 s) and the bells ring.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 40,
+        "cc": "root 1.2 s (hold root 1.5 s), then launch 8 studs",
+        "vfx": "An ornate gilded birdcage of flame hung with tiny bells slams down around the target, jingling loudly, then bursts open into a spray of glowing feathers.",
+        "counter": "The cage flies in a visible arc: sidestep. A caged foe can still fight, so trade hits from inside; the hidden cage shimmers within 6 studs."
+      },
+      {
+        "key": "C",
+        "name": "Every Feather Flies Home",
+        "kind": "projectile",
+        "story_link": "However far the Firebird flew, the feather she had given came back to her the moment it was waved.",
+        "effect": "TAP: Call every shed feather home at once: each flies straight back to her, hitting every enemy it passes through (each feather deals a sixth of the damage; full damage at 6). An enemy pierced by 4 or more feathers is stunned 0.8 s. She heals 2% for each feather she catches.",
+        "hold": "HOLD: Wave It and I Will Come: send up to 3 nearby feathers to an ally within 40 studs; they circle the ally for 10 s (+10% damage, their hits burn). Once, the ally can wave them: she streaks to their side from up to 60 studs and the feathers burst in a 12-stud flare.",
+        "damage_tier": 3,
+        "cooldown_s": 11,
+        "range_studs": 60,
+        "cc": "0.8 s stun at 4+ feathers",
+        "vfx": "Every feather on the field lifts with a rising chime and streaks home in lines of crimson and gold light, weaving through her foes; she catches them in a fan of flame at her wings.",
+        "counter": "Watch where her feathers lie and never stand between them and her. Stamp feathers out (stand on one for 1 s) to shrink the recall."
+      },
+      {
+        "key": "V",
+        "name": "Dance of the Enchanted Court",
+        "kind": "zone",
+        "story_link": "When the Deathless sorcerer's court surrounded Ivan, the Firebird swept in and enchanted them into a wild dance that whirled them round and round until they tumbled.",
+        "effect": "TAP: She blazes up and starts the dance (0.8 s, a 30-stud ring of firelight): every enemy inside is swept into it for 1.2 s, whirling along the ring unable to attack or cast while flame hits them 4 times, then flung 12 studs outward, dizzy (20% slow, 2 s). She sheds a feather on every dancer.",
+        "hold": "HOLD: Dance on the Feathers: every shed feather on the field flares into an 8-stud dance circle instead; enemies standing in one are whirled for 0.8 s (2 hits) and that feather is spent.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 30,
+        "cc": "1.2 s whirl (counts as a stun), knockback 12 studs, 20% slow for 2 s",
+        "vfx": "A ring of crimson and gold flame lights up on a crashing orchestral chord; caught foes spin like tops with sparks trailing from their feet while she whirls at the center in a blur of feathers.",
+        "counter": "The ring of firelight shows 0.8 s ahead: get out of 30 studs. The hold only works where feathers lie, so stamp them out."
+      },
+      {
+        "key": "F",
+        "name": "Lullaby for the Deathless Court",
+        "kind": "zone",
+        "story_link": "After the dance the Firebird sang a lullaby that sent the whole court to sleep, and Ivan found the egg that held the sorcerer's magic and broke it, breaking every spell.",
+        "effect": "TAP: She rises and sings (1.2 s), filling a 60-stud circle with drifting golden embers and showering 12 feathers into it. Enemies inside grow drowsy for 2 s (35% slow), then fall asleep for 1.5 s (an ally's hit wakes them). Then the egg breaks: every feather in the circle erupts in a pillar of sunrise light, striking enemies within 6 studs. Max 60% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 60,
+        "cc": "35% slow for 2 s, then 1.5 s sleep",
+        "vfx": "A soft, shimmering melody; golden embers fall like snow and sleepers drift down with tiny sparkling 'z's, then a glowing egg cracks above her and every feather bursts upward as a pillar of dawn light.",
+        "counter": "Leave the 60-stud circle during the 1.2 s song or while drowsy; a teammate's hit wakes you early. Stamp out feathers near you before the egg breaks so no pillar rises under your feet."
+      }
+    ],
+    "awakening": {
+      "name": "Dawn over the Thrice-Tenth Kingdom",
+      "story_link": "With the sorcerer's egg broken, the knights of stone woke, the captive princesses were free, and the Firebird's light rose over the kingdom like morning.",
+      "effect": "She becomes a blazing bird-woman with a sweeping tail of twelve white-hot feathers and a crown of sunrise light. Feathers last 25 s (max 18) and their glow heals allies 2% per second. Every Feather Flies Home stuns at 3 feathers. Take the Bird, Not the Cage can catch two enemies. Dance of the Enchanted Court grows to 40 studs. Lullaby for the Deathless Court showers 18 feathers."
+    },
+    "combo": "Z three feathers (shed) > X cage (root) > M1 x4 > cage bursts (launch) > C recall through them (stun) > V dance > F."
+  }
+]
