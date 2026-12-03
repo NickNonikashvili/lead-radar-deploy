@@ -62,16 +62,16 @@
       {
         "key": "V",
         "name": "The Hare Wakes Too Late",
-        "kind": "summon",
-        "story_link": "The hare woke with a start, saw the tortoise near the winning post and raced with all his might, too late.",
-        "effect": "TAP: A giant spectral hare jolts awake at a point up to 60 studs away (1 s dust-line telegraph) and sprints flat out along the line to the tortoise and 30 studs past him: tier 4 to everything on the 12-stud-wide line and knockback 20 studs. If the passive's sleeping hare is on the field, it runs instead, from its own spot.",
-        "hold": "HOLD: At 6+ Steady, aim the hare's whole frantic run (up to 80 studs); it runs so fast it can't stop and tumbles into the end point in a 20-stud dust blast (tier 5 total).",
+        "kind": "zone",
+        "story_link": "Sure of victory, the hare lay down under a shady tree for a nap, and woke with a start to find the race already lost.",
+        "effect": "TAP: A giant spectral hare curls up asleep under a shade tree up to 50 studs away (the passive's hare if out). For 4 s its snoring fills a 25-stud drowsy zone: enemies inside are slowed 30% and gain 1 Drowsy per second (max 3, lost on leaving); the tortoise gains 2 Steady per second inside. Then it jolts awake in panic, bowling over only enemies with 2+ Drowsy (tier 4, knockdown 1 s).",
+        "hold": "HOLD: At 6+ Steady, the hare naps against his shell: the zone centres on the tortoise and follows him at walking pace, and the panicked wake-up hits tier 5 on enemies with 3 Drowsy.",
         "damage_tier": 4,
         "cooldown_s": 18,
-        "range_studs": 80,
-        "cc": "knockback 20 studs; hold: knockdown 1 s in the end blast",
-        "vfx": "A towering silver-grey hare blurs down a line of kicked-up sand, leaving hare-shaped afterimages and a skidding thud.",
-        "counter": "The dust line shows the exact path 1 s early: sidestep it. Wake the sleeping hare early with a hit so it can't strike from a flank."
+        "range_studs": 50,
+        "cc": "30% slow in the zone; knockdown 1 s on waking (2+ Drowsy only)",
+        "vfx": "A huge silver-grey hare snores under a leafy shade tree as drifting Zzz motes and a hazy jade ring pulse; it wakes with a squeal and a burst of kicked sand.",
+        "counter": "Leave the zone within 2 s and the wake-up can't touch you; Drowsy clears the moment you step out. A hit on the hare wakes it early, before anyone is drowsy enough."
       },
       {
         "key": "F",
@@ -92,7 +92,7 @@
       "story_link": "The race's ending: the tortoise remembered for ever as the one who never stopped.",
       "effect": "His shell grows into a gleaming desert dome wreathed in a laurel crown. Steady caps at 15 (the extra 5 add only damage) and roots no longer reset it. Plod On walks 8 steps; The Fox Drops the Flag hauls two targets; Never Once Stopped keeps 3 Steady after the slam; The Winning Post lasts 24 s."
     },
-    "combo": "M1 x3 > Z (third step pop-up) > X tap (haul, 0.8 s stun) > M1 x2 > C tap at 8+ Steady > V."
+    "combo": "V (drowsy zone, +2 Steady per second) > X tap (haul them back in, 0.8 s stun) > Z (third step pop-up) > M1 x2 > C tap at 8+ Steady."
   },
   {
     "name": "Icarus",
@@ -160,7 +160,7 @@
         "kind": "aoe",
         "story_link": "Thrilled by flying, Icarus abandoned his guide and soared higher and higher toward the sun.",
         "effect": "TAP: Corkscrew 70 studs up; the sun answers through you, driving a 22-stud-wide pillar of sunlight onto the ground below for 1.5 s after a 0.8 s gold ground marker: tier 4 (tier 5 when Hot), knockdown, and +35 Heat.",
-        "hold": "HOLD: Lock the pillar on one target and drag it up to 40 studs after them over 2 s (tier 4 total, a slower burn); the climb still adds 35 Heat.",
+        "hold": "HOLD: Keep climbing for up to 1 s, to 110 studs: the pillar widens to 32 studs and strikes twice (tier 5 total when Hot), but the climb adds 60 Heat, so a Meltdown is close.",
         "damage_tier": 4,
         "cooldown_s": 18,
         "range_studs": 70,
@@ -226,15 +226,15 @@
         "key": "X",
         "name": "Down the Chimney",
         "kind": "dash",
-        "story_link": "Unable to blow the brick house down, the wolf climbed onto its roof and came down the chimney.",
-        "effect": "TAP (Blow): Leap 30 studs high and drop straight onto a point up to 40 studs away: a 14-stud soot-and-ember slam (tier 3, knockdown 0.8 s on the center target). If a roof, shield or construct is over the target, he crashes through it (Sticks or Bricks needed for walls and constructs).",
-        "hold": "HOLD: Leap onto any roof, ledge or construct up to 50 studs away and crouch there for up to 3 s, then drop onto any point within 30 studs for tier 4.",
+        "story_link": "Unable to blow the brick house down, the wolf climbed onto its roof and came down the chimney, straight into the pigs' boiling pot.",
+        "effect": "TAP (Blow): Bound up out of sight and drop straight down onto ONE enemy within 40 studs (a soot ring marks them for 0.6 s). He lands inside their shield, construct or cover and ignores their block: tier 3 and a 0.8 s pin, plus his banked Huff's houses. With no target in range he drops on the aimed point instead, as a 40-stud leap.",
+        "hold": "HOLD: The third pig's trick turned around: he lands on the target with a boiling pot and kicks it over at their feet, leaving a 10-stud scalding puddle for 3 s (tier 4 total with the pin; 25% slow inside).",
         "damage_tier": 3,
         "cooldown_s": 10,
-        "range_studs": 50,
-        "cc": "knockdown 0.8 s",
-        "vfx": "A storm-grey arc into the sky, then a plunge trailing soot and chimney sparks; the landing puffs a ring of steam.",
-        "counter": "His shadow marks the landing for 0.6 s: move. On a perch he is exposed to ranged fire, and the drop has a short recovery."
+        "range_studs": 40,
+        "cc": "0.8 s stun (pinned); hold: 25% slow in the scald",
+        "vfx": "A storm-grey shape vanishes upward in a puff of chimney soot, then plunges in a thin column of sparks; the pot hisses in a cloud of white steam.",
+        "counter": "The soot ring gives 0.6 s: hit him with any move as he drops and he lands in his own boiling pot instead (no damage to you; he is scalded and stunned 0.6 s). Or sidestep out of the ring."
       },
       {
         "key": "C",
@@ -584,7 +584,7 @@
     },
     "passive": {
       "name": "The Second Kiss",
-      "effect": "Element body: M1s from players without Iron Will pass through her as drifting snow. Once every 20 s, her first M1 on an enemy carrying 3 heart splinters is a kiss on the brow: they forget their last-used move, which goes back on its full cooldown.",
+      "effect": "Element body: M1s from players without Iron Will pass through her as drifting snow. Once every 20 s, her first M1 on an enemy carrying 3 heart splinters is a kiss on the brow: for 4 s they forget their moves (their hotbar icons and cooldown timers vanish, though the moves still work), and their heart splinters last 10 s longer.",
       "story_link": "The Snow Queen's kisses: the first took away Kai's cold, the second made him forget Gerda and his home."
     },
     "m1": "Four flicks of mirror-glass at 14 studs that chime like a cracked bell; the 4th lodges an eye splinter.",
@@ -702,27 +702,27 @@
         "key": "X",
         "name": "Gallop for the Church Bridge",
         "kind": "dash",
-        "story_link": "The terrified race through the dark woods, Ichabod spurring his old horse toward the church bridge with the Horseman thundering behind.",
-        "effect": "TAP: Spur the charger 50 studs at full gallop, trampling: tier 3 and a 0.8 s knockdown on the first enemy hit, others thrown aside. If the head lies ahead, aim at it to scoop it up on the way (recalled, and its next throw is ready 3 s sooner).",
-        "hold": "HOLD: Rear and leap: a 30-stud vault over walls and enemies that lands in a 16-stud hoof crash (tier 3, knockdown 0.6 s).",
+        "story_link": "Ichabod's terrified flight through the dark woods, the Horseman gaining on him at every stride, until the schoolmaster reached the church bridge over the brook.",
+        "effect": "TAP: Mark one enemy within 50 studs; for up to 4 s the charger hunts them at 1.3x sprint, gaining 10% speed per 10 studs they open up or per dash they use (max +60%). The catch (within 6 studs) is a passing saber cut: tier 3 (tier 4 at max speed), knockdown 0.8 s. If they cross running water, the chase breaks at the bank. Riding over his head scoops it up.",
+        "hold": "HOLD: Rear and vault 30 studs over walls, gaps and enemies, landing light with no impact; if his head lies within 30 studs of the landing, it flies back to him.",
         "damage_tier": 3,
         "cooldown_s": 9,
         "range_studs": 50,
-        "cc": "knockdown 0.8 s; hold: knockdown 0.6 s",
-        "vfx": "Green-fire hoofprints scorch the ground behind a black horse with blazing eyes; the hooves clatter like bridge planks.",
-        "counter": "He gallops in a straight line: sidestep. Stand behind running water; the charger can't cross it."
+        "cc": "knockdown 0.8 s on the catch",
+        "vfx": "A green lantern-glow hangs over the hunted target; the black charger's hoofbeats quicken and its mane flares brighter as it gains, the saber flashing orange on the catch.",
+        "counter": "Cross running water to break the chase, or stand your ground: he only speeds up while you flee, so turning to fight meets him at base speed and lets you hit first."
       },
       {
         "key": "C",
         "name": "Something Huge in the Gloom",
         "kind": "aoe",
         "story_link": "By the dark brook Ichabod made out something huge, black and towering, standing where moments before there had been nothing.",
-        "effect": "TAP (From the Head): The head flares into a towering shadow-rider for an instant: a 20-stud ring of green fire around the head (tier 3), and Terror: enemies hit can't sprint or dash for 2 s.",
+        "effect": "TAP (From the Head): The head flares into a towering shadow-rider for an instant: a 20-stud ring of green fire around the head (tier 3), and Terror: enemies hit bolt 8 studs away from the head, feared for 0.8 s.",
         "hold": "HOLD (From the Head): Vanish into the dark and burst out of the head's position in a 40-stud charge toward your aim (tier 4, knockdown 0.8 s), reuniting with the head at the end.",
         "damage_tier": 3,
         "cooldown_s": 12,
         "range_studs": 40,
-        "cc": "Terror: no sprint or dash for 2 s; hold: knockdown 0.8 s",
+        "cc": "feared 0.8 s (bolt 8 studs away from the head); hold: knockdown 0.8 s",
         "vfx": "A towering black rider silhouette rears out of the pumpkin's glow with a ghostly neigh as green fire spills along the ground.",
         "counter": "No head, no move: break the head or keep it in water. The pumpkin's eyes flash white 0.4 s before it erupts."
       },
@@ -757,9 +757,9 @@
     "awakening": {
       "name": "The Rider Without a Name",
       "story_link": "The Horseman whole for one moment: the unburied trooper Sleepy Hollow never named.",
-      "effect": "A blazing skull flickers inside the pumpkin, and his black horse leaves green fire in its hoofprints for 3 s. He keeps 2 heads that can both lie on the field; the head's sight reaches 45 studs and regrows in 5 s. Hurled from the Stirrups bounces once before stopping; Gallop for the Church Bridge crosses running water once per cast on a phantom bridge; The Shattered Pumpkin leaves a 6 s fire field; Every Night He Rides lasts 20 s."
+      "effect": "A blazing skull flickers inside the pumpkin, and his black horse leaves green fire in its hoofprints for 3 s. He keeps 2 heads that can both lie on the field; the head's sight reaches 45 studs and regrows in 5 s. Hurled from the Stirrups bounces once before stopping; Gallop for the Church Bridge's chase survives one water crossing on a phantom bridge; The Shattered Pumpkin leaves a 6 s fire field; Every Night He Rides lasts 20 s."
     },
-    "combo": "Z (head lands behind them) > X tap (gallop, knockdown, scoop the head) > Z again > C tap (Terror) > V tap (shatter)."
+    "combo": "Z (head lands behind them) > X tap (chase them down: knockdown, scooping the head) > Z again > C tap (Terror sends them fleeing) > V tap (shatter)."
   },
   {
     "name": "The Pied Piper",
@@ -810,16 +810,16 @@
       {
         "key": "C",
         "name": "Down into the Weser",
-        "kind": "zone",
+        "kind": "aoe",
         "story_link": "The piper waded into the River Weser still playing, and the rats followed him in and drowned.",
-        "effect": "TAP: Spend the Melody: the Weser opens as a 50-stud river, 14 studs wide, flowing toward him for 3 s. Enemies in it are swept 10 studs per second toward him, and the rats riding the current bite at the end (tier 3, tier 4 with 3+ notes). The lane stays running water for 4 s.",
-        "hold": "HOLD: Reverse the current and ride it: a 60-stud river flows away from him for 5 s and he surfs it at double speed; enemies in it are swept 8 studs per second downstream. Each note spent adds 1 s.",
+        "effect": "TAP: Spend the Melody: rats boil out of the ground 50 studs ahead and flood back to him in a 16-stud-wide tide over 1.5 s, carrying enemies caught in it up to 20 studs toward him; at his feet the tide plunges into a splash of the Weser (12-stud burst, tier 3, tier 4 with 3+ notes, knockback 15 studs).",
+        "hold": "HOLD: Ride the rats: a carpet of rats carries him 60 studs along your aim at double speed over 2 s (his mobility), biting enemies he passes (tier 3 total); each note spent adds 15 studs.",
         "damage_tier": 3,
         "cooldown_s": 12,
         "range_studs": 60,
-        "cc": "swept 10 studs/s toward him; hold: swept 8 studs/s",
-        "vfx": "A grey-blue torrent full of tumbling ghost rats and floating golden notes, with a river roar under the pipe tune.",
-        "counter": "Get out of the lane sideways: the river is shallow, and walking against it holds you at half speed."
+        "cc": "carried up to 20 studs toward him; knockback 15 studs",
+        "vfx": "A grey wave of ghost rats with glowing eyes and golden notes pours back toward him and dives into a splash of blue river water.",
+        "counter": "Step sideways out of the 16-stud band before it reaches you; walking out at an angle beats the tide."
       },
       {
         "key": "V",
