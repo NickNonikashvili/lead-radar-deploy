@@ -37,7 +37,8 @@ def glyph(name):
         alpha = diff.point(lambda v: min(255, int(v * 2.4)))
         out = im.convert("RGBA")
         out.putalpha(alpha)
-        out.save(dst)
+        out = out.resize((256, 256), Image.LANCZOS)
+        out.save(dst, optimize=True)
     return "file://" + dst
 
 

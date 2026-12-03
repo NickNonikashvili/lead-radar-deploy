@@ -1,0 +1,574 @@
+[
+ {
+  "name": "King Arthur",
+  "type": "Valor",
+  "signature_color": "Excalibur sun-gold and lake-mist white, with a silver-blue rim",
+  "legend": "A boy named Arthur drew a sword from a stone and anvil that no knight could move, and so proved he was the rightful king. The Lady of the Lake gave him Excalibur, a hand in white samite raising it from the water, and at Camelot he seated his knights at a Round Table with no head, so none sat above another, before they rode out on the Quest for the Holy Grail. When his last battle was done, the sword was thrown back to the lake, a hand caught it and brandished it three times, and Arthur was carried to Avalon to sleep until he is needed again.",
+  "fantasy": "Pull the sword from the stone, fill every seat at your table with friends or ghostly knights, and call the Lady's arm out of the lake to swing Excalibur for you.",
+  "signature": {
+   "name": "The Round Table",
+   "effect": "Twelve seats glow around Arthur's HUD. Every ally within 35 studs is Sworn and takes a seat: Sworn allies take 10% less damage, and each filled seat gives Arthur +2.5% damage (max +30% at 12). When no ally is Sworn, spectral knights take the empty seats instead, one every 3 s in combat (max 6: Kay, Gawain, Lancelot, Percival, Bedivere, Galahad), fading 8 s after combat. Four of his moves call on every filled seat.",
+   "story_link": "Merlin's Round Table had no head and no foot so every knight sat as an equal, and each knight's name appeared on his seat in letters of gold."
+  },
+  "passive": {
+   "name": "Worth Ten Swords",
+   "effect": "Burns, poisons and other damage over time deal 40% less to Arthur and to Sworn allies within 15 studs. Once every 45 s, a hit that would drop him below 25% health leaves him at 25% instead, behind a scabbard ward worth 12% of his max health for 3 s.",
+   "story_link": "Merlin told Arthur the scabbard was worth ten of the sword, because while he wore it no wound could harm him."
+  },
+  "m1": "Four Excalibur cuts at 10 studs trailing gold light and lake mist; the 4th is a two-handed crosscut that knocks back 6 studs and, with no ally near, seats a spectral knight at once.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Rightwise King Born",
+    "kind": "dash",
+    "story_link": "The sword in the stone and anvil, lettered 'Whoso pulleth out this sword of this stone and anvil is rightwise king born', which only the boy Arthur could draw.",
+    "effect": "TAP: Arthur hurls Excalibur 35 studs; a stone and anvil burst up around it, knocking enemies within 8 studs back 8 studs. Press Z within 4 s to fly to the stone (his mobility) and draw the sword in a rising cut (12-stud arc, pops enemies 6 studs up). As he draws it, every Sworn ally within 35 studs gains a 6%-max-health shield for 4 s.",
+    "hold": "HOLD: charge up to 1 s to throw it 55 studs; the stone is larger (14-stud burst, tier 3), and while the sword stands in it (4 s) enemies within 10 studs are slowed 30%, straining at the hilt like the barons who failed.",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 55,
+    "cc": "knockback 8 studs; launch 6 studs on the draw; 30% slow near the held stone",
+    "vfx": "A spinning gold blade with a mist trail, a grey stone and black anvil bursting up in a ring of gold letters, and a bright ringing note as the sword comes free.",
+    "counter": "The stone shows where he will land for up to 4 s: stand beside it and hit him as he arrives, or step out of the 12-stud arc. The thrown sword flies straight, so sidestep it."
+   },
+   {
+    "key": "X",
+    "name": "Kneel, Rise a Knight",
+    "kind": "aoe",
+    "story_link": "Arthur made knights by laying his sword on their shoulders, and the rebel kings who first refused him were brought to kneel and swear to him.",
+    "effect": "TAP: two flat-of-the-blade strikes, left shoulder then right, in a 12-stud arc: enemies hit are forced to Kneel for 0.6 s (they can't act), then can't jump or dash for 1.5 s, and take +15% from Arthur's next hit. A combo starter that pins foes to the ground instead of launching them. Each filled seat adds 1 stud of reach (max +12).",
+    "hold": "HOLD (aim at an ally within 30 studs): knight them. For 8 s they are a Knight of the Table: they fill two seats, gain a shield worth 12% of their max health, and deal +15% to enemies he has made Kneel.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 30,
+    "cc": "0.6 s stun (Kneel), then no jump or dash for 1.5 s",
+    "vfx": "Excalibur flashes flat and silver twice with two bell-like taps; a ring of gold light presses the enemy to one knee, and a knighted ally gains a gold surcoat with a red dragon.",
+    "counter": "It is a short swing with a clear raise of the blade: stay out of the arc, or block (a block stops the Kneel). Fight him before his seats fill, while its reach is shortest."
+   },
+   {
+    "key": "C",
+    "name": "The Grail Comes to Camelot",
+    "kind": "zone",
+    "story_link": "At Pentecost a thunderclap shook Camelot, a sunbeam seven times brighter than day filled the hall, and the veiled Holy Grail glided past every seat before the knights swore to seek it.",
+    "effect": "TAP: a thunderclap, then a 24-stud sunbeam falls around Arthur for 4 s while the veiled Grail glides around its rim. Enemies inside take radiant hits (tier 3 total) and are dazzled: their view washes white beyond 15 studs. Sworn allies inside heal 2% max health per filled seat (max 24%) over the 4 s and are cleansed of slows and burns.",
+    "hold": "HOLD: swear the Quest. Each filled seat sends a knight of light to a different enemy within 40 studs (max 6): they are Sought for 6 s, revealed through walls and taking +12% damage from Arthur and Sworn allies.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 40,
+    "cc": "dazzle 2 s (far vision washes white); no stun",
+    "vfx": "A thunderclap, then a column of white-gold light full of drifting motes; the Grail is a glowing shape under shining white cloth gliding past ghostly seats with golden names.",
+    "counter": "The beam doesn't move: step out of its 24 studs. The dazzle only blurs far vision, so fight him up close. Pull his allies apart and the heal shrinks with every empty seat."
+   },
+   {
+    "key": "V",
+    "name": "The Table with No Head",
+    "kind": "aoe",
+    "story_link": "The Round Table was made round so no knight could sit at its head, and at the high feasts every seat filled and the whole fellowship rose together.",
+    "effect": "TAP: Arthur slams Excalibur down and a 40-stud round table of gold light spins up around a point within 40 studs (1 s: the rim and 12 seat-marks draw on the ground). A knight of light stands at every filled seat and all strike inward at once: crossing sword-lights hit everyone inside (tier 4) and pull them 10 studs toward the center. With 8 or more seats filled it hits at tier 5.",
+    "hold": "HOLD: Arthur takes the center himself: the table forms around him (30 studs) with every blade pointing outward, knocking enemies 20 studs away while Sworn allies inside gain a shield worth 10% of their max health for 5 s.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 40,
+    "cc": "pull 10 studs to the center; hold: knockback 20 studs",
+    "vfx": "A huge ring of gold runes with twelve seats carved in silver-blue, knights of light rising at each one with raised swords, a hunting horn, then a great crash of steel as the blades cross.",
+    "counter": "The rim and seat-marks show 1 s before the strike: leave the circle. A knight only stands where a seat is really filled, so spread out from his allies and it stays at tier 4."
+   },
+   {
+    "key": "F",
+    "name": "Thrice Brandished Above the Mere",
+    "kind": "zone",
+    "story_link": "At the end, Excalibur was thrown into the lake, and an arm clothed in white samite rose, caught it, brandished it three times and drew it under the water.",
+    "effect": "TAP: Arthur hurls Excalibur skyward as lake mist floods a 70-stud circle (1.2 s, a bell tolls). An arm in white samite rises at the center with a 60-stud blade of light and brandishes it three times: left, right, overhead. Each filled seat adds an echo-blade to the third stroke (+4% each). The hand then draws the sword under, pulling everyone inside 15 studs inward. Player cap: 55% of same-level max health per cast.",
+    "hold": "HOLD: Arthur raises the scabbard while the strokes fall: he and every Sworn ally inside take 25% less damage for the 3 s.",
+    "damage_tier": 5,
+    "cooldown_s": 80,
+    "range_studs": 70,
+    "cc": "knockback 8 studs per stroke; final pull 15 studs and 1.0 s stun at the center",
+    "vfx": "The ground becomes a still, shining mere; a slender white-sleeved arm rises taller than a tower with a dawn-gold sword, each stroke leaving a crescent of light and spray, and the sword sinks with a deep bell note.",
+    "counter": "Leave the 70-stud mist during the 1.2 s bell. The strokes always go left, right, overhead and are traced in mist first: jump the low sweeps and step out of the overhead line. Arthur has only the scabbard until it ends."
+   }
+  ],
+  "awakening": {
+   "name": "Rex Quondam, Rexque Futurus",
+   "story_link": "Malory says Arthur's tomb reads 'Here lies Arthur, the once and future king': this is the king returned from Avalon.",
+   "effect": "Arthur wakes from Avalon in moon-silver armor with a red-dragon cloak, apple blossom drifting from his crown. The Round Table seats allies within 45 studs, and alone he holds up to 9 spectral knights, one every 2 s. Rightwise King Born gets 2 charges, Kneel, Rise a Knight Kneels for 0.8 s, The Table with No Head spins twice, and after Thrice Brandished Above the Mere the hand throws Excalibur back to him: for 6 s his M1s fling 20-stud sword-lights."
+  },
+  "combo": "Z Rightwise King Born (throw) > Z again (draw, pop-up) > M1 x3 > X Kneel, Rise a Knight (Kneel) > V The Table with No Head (pull) > C The Grail Comes to Camelot while they're dazzled."
+ },
+ {
+  "name": "Anansi",
+  "type": "Form",
+  "signature_color": "web violet and story-gold in kente stripes, with a silver-blue rim",
+  "legend": "In the Ashanti tales every story in the world belonged to Nyame the Sky God, who kept them in a box and named a price no one had ever paid: Onini the python, Osebo the leopard, the Mmoboro hornets and Mmoatia the fairy. Anansi the spider caught all four by wit alone, tying the python to a palm branch, snaring the leopard in a pit, fooling the hornets into a calabash and sticking the fairy to a gum doll. Nyame handed him the box before the whole sky court, and ever since the tales have been called Anansesem: spider stories.",
+  "fantasy": "String the fight with silk, steal the last trick every enemy used and tell it back in gold thread, then become the Story Spider and tell them all at once.",
+  "signature": {
+   "name": "Owner of All Stories",
+   "effect": "Whenever one of Anansi's moves hits an enemy, he steals the Story of the last move that enemy cast in the past 15 s. The Story waits on the key that stole it for 12 s: the next press of that key tells it instead of the move, rewoven in violet silk and gold (same shape, range and telegraph; Fable strength; tier capped at 4; stolen cc capped at 1.0 s; ultimates told as a tier-4 short version). Monsters and Strays have Stories too: their signature attack.",
+   "story_link": "Anansi bought every story from Nyame the Sky God, and the tales took his name because from then on they were his to tell."
+  },
+  "passive": {
+   "name": "Up in the Rafters",
+   "effect": "Form body: Anansi clings to any wall or ceiling with no time limit and runs 30% faster on his own silk. While clinging, his name tag hides beyond 30 studs, and his first move launched from a wall or ceiling deals +15% damage.",
+   "story_link": "Whenever a trick went wrong, Anansi scuttled up into the rafters to hide, which is why, the tellers say, spiders still live in the corners of the ceiling."
+  },
+  "m1": "Four quick strikes with silk-wrapped hands and feet at 9 studs, tapped out like a talking drum; the 4th sticks a blob of gum that slows the target 20% for 1.5 s.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Strings to Every Feast",
+    "kind": "grab",
+    "story_link": "Wanting to eat at every village feast at once, Anansi tied a string from each feast to his legs, and when every village pulled at the same moment his legs were stretched thin forever.",
+    "effect": "TAP: three silk strings fan out 40 studs and tie to the first enemy or surface each touches. Press Z within 3 s and all three pull at once: tied enemies are yanked 12 studs toward the middle of the strings, and any two who meet bonk heads for a 0.6 s stun (tier 2), a combo starter. A string tied to a surface flings Anansi along it instead.",
+    "hold": "HOLD: tie all three strings to the ground around him and draw back like a slingshot (up to 1 s), then release to fling himself 50 studs in the aim direction, leaving a silk line he can run along for 6 s.",
+    "damage_tier": 2,
+    "cooldown_s": 6,
+    "range_studs": 50,
+    "cc": "pull 12 studs; 0.6 s stun if two tied enemies collide",
+    "vfx": "Three gold-beaded violet strings twang taut like plucked kora strings; colliding enemies bonk with a talking-drum beat and a puff of gold glyphs.",
+    "counter": "The strings fly visibly and tie to the first thing they touch: keep a pillar between you, or cut a string with any melee hit before he pulls. Stand apart from your teammates so nobody bonks heads."
+   },
+   {
+    "key": "X",
+    "name": "Osebo's Covered Pit",
+    "kind": "trap",
+    "story_link": "To catch Osebo the leopard, Anansi dug a pit on his path, hid it under branches and leaves, then bent a young tree to haul the trapped leopard out in a snare.",
+    "effect": "TAP: flick a leaf-and-silk mat up to 30 studs; it becomes a 12-stud hidden pit for 10 s. The first enemy to step on it drops waist-deep and a bent sapling snaps up, hoisting them upside down 8 studs in a silk snare for 1.0 s: they can't act and take +15% from Anansi. A combo starter that leaves the target dangling in reach.",
+    "hold": "HOLD: skip the pit and whip the bent sapling straight out: a 25-stud lash that snares the first enemy hit upside down for 0.8 s. Cast from a wall or ceiling, the snare hangs them from his silk 12 studs up instead.",
+    "damage_tier": 3,
+    "cooldown_s": 10,
+    "range_studs": 30,
+    "cc": "1.0 s stun (hung upside down); hold: 0.8 s stun",
+    "vfx": "A carpet of leaves stitched with gold kente thread; the snare pings up with a wooden creak and a twang, and the hanging enemy spins slowly, sparkling.",
+    "counter": "The pit's gold weave glints when you come within 8 studs: walk around it, or set it off with a summon. The hold's lash is a straight 25-stud line with a 0.3 s windup: sidestep it."
+   },
+   {
+    "key": "C",
+    "name": "The Gum Doll and the Yam Bowl",
+    "kind": "construct",
+    "story_link": "To catch Mmoatia the fairy, Anansi coated a carved doll in sticky gum and put a bowl of mashed yams in its hands; when it didn't answer her thanks, she slapped it and stuck fast.",
+    "effect": "TAP: set a gum doll of Anansi holding a bowl of yams within 20 studs for 8 s. The first enemy move that touches it sticks in the gum: that exact Story is stolen whole onto C (an ultimate as a tier-4 short version), the attacker is glued in place for 1.0 s, and the doll pops for tier 3. Three M1s pop it harmlessly.",
+    "hold": "HOLD: coat himself in gum for 1.2 s. The next enemy move that hits him sticks: he takes only half its damage, steals that exact Story onto C, and the attacker is glued for 1.0 s.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 20,
+    "cc": "root 1.0 s on the attacker",
+    "vfx": "A glossy amber doll with Anansi's grin and a steaming bowl of yams; whatever touches it sticks with a squelch as gold threads stretch like taffy.",
+    "counter": "The doll's feet never move and it has no name tag: check before you swing, and pop it with three M1s instead of a move. Against the hold, wait out the 1.2 s amber gleam on his body."
+   },
+   {
+    "key": "V",
+    "name": "Shelter in My Calabash",
+    "kind": "zone",
+    "story_link": "Anansi poured water over the Mmoboro hornets' nest, cried that the rains had come, and offered his calabash as shelter; the hornets flew in and he plugged it shut.",
+    "effect": "TAP: hurl a gourd of water up to 40 studs: a 30-stud shower falls there for 5 s around a humming calabash. Golden hornets sting enemies inside (tier 4 over the 5 s). The first move each enemy casts inside the rain flies into the calabash instead: it fizzles harmlessly, goes on half its cooldown, and its Story waits on V.",
+    "hold": "HOLD: plug the calabash and throw it 35 studs: it bursts in an 18-stud cloud of hornets (tier 5) and tells every Story Anansi is holding at once, each at half strength.",
+    "damage_tier": 4,
+    "cooldown_s": 20,
+    "range_studs": 40,
+    "cc": "none; swallowed moves fizzle at half cooldown; hold: knockback 10 studs",
+    "vfx": "A grey-blue rain cloud spatters violet drops, a carved calabash hums at its heart and gold hornets zip in loops; swallowed moves spiral into the gourd as glowing pages with a 'thwup'.",
+    "counter": "The 30-stud rain is obvious: step out before you cast, or bait it with your cheapest move first. From outside the rain, one move or three M1s crack the calabash and end the shower."
+   },
+   {
+    "key": "F",
+    "name": "Nyame's Box of Stories",
+    "kind": "transform",
+    "story_link": "Anansi carried all four prices up his web to the sky, and Nyame handed him the box holding every story in the world before the whole court.",
+    "effect": "TAP: a 60-stud web spins out as Anansi rises on a thread (1.2 s); he drops as the Story Spider for 14 s (eight silk limbs, 1.25x size, +40% bonus health). Every hit, M1s too, steals a Story (he holds four, told from any key). Recast or at 14 s: the box snaps shut on every enemy on the web (tier 5, +6% per Story told). Player cap: 55% of same-level max health.",
+    "damage_tier": 5,
+    "cooldown_s": 90,
+    "range_studs": 60,
+    "cc": "box-snap knockback 15 studs; stolen cc capped at 1.0 s",
+    "vfx": "Kente-gold limbs and violet silk with glyphs running along every strand, a talking drum beating with each step, and at the end a carved wooden box the size of a house snapping shut in the sky.",
+    "counter": "Leave the 60-stud web during the 1.2 s rise. In the form every hit steals your last move, so don't trade: kite him. His stored Stories show as gold pages on his back, so you can see how big the final snap will be."
+   }
+  ],
+  "awakening": {
+   "name": "Anansesem",
+   "story_link": "Nyame declared before the sky court that every story would forever be called Anansesem, the spider stories.",
+   "effect": "Anansi wears a kente cloak woven from silk pages, and a ring of story glyphs spins over his head. Stories wait on their key for 20 s and each key can hold two. Strings to Every Feast casts five strings, Osebo's Covered Pit lays two pits, Shelter in My Calabash rains for 8 s, and Nyame's Box of Stories lasts 18 s."
+  },
+  "combo": "Z Strings to Every Feast (bonk) > M1 x4 (gum) > X hold lash (snare) > Z again to tell the stolen Story > V Shelter in My Calabash > C gum doll for their panic move."
+ },
+ {
+  "name": "Scheherazade",
+  "type": "Element",
+  "signature_color": "midnight indigo and lamp-flame gold, with a silver-blue rim",
+  "legend": "A cold-hearted king had sworn never to trust anyone again, so clever Scheherazade told him a tale every night and stopped at the best part just as dawn broke, leaving him to wait for the next night to hear the end. Out of her came Sinbad's roc, Aladdin's lamp, Ali Baba's cave and the jinni in the fisherman's jar, each tale opening into another. After a thousand and one nights the king's heart had changed, and she was his queen.",
+  "fantasy": "Start every tale, stop at the best part, and finish them all at once from somewhere nobody expected.",
+  "signature": {
+   "name": "To Be Continued",
+   "effect": "Every move plays its opening at once and stops at the best part: its finale is held as a Cliffhanger for up to 6 s, shown to everyone as a gold bookmark circling her lamp, and is told when she presses that key again, from wherever she is. Travelling finales start from her current spot; finales set in a place go off where the opening left them. She holds up to 3, and at 6 s an untold finale tells itself. Telling two or more finales within 1 s nests them, a tale within a tale: each one after the first deals +20%.",
+   "story_link": "Every night Scheherazade broke off at dawn in the middle of the best part, and her tales nest inside one another: stories told by characters inside other stories."
+  },
+  "passive": {
+   "name": "The King Had to Know the Ending",
+   "effect": "Element body: M1s from players without Iron Will pass through her as lamp smoke (4 stamina each). Enemies hit by an opening are Hooked until its finale is told: she sees them through walls, and her finales deal +10% to them. A stun never drops a held finale.",
+   "story_link": "Night after night the king put off his plans, because he could not bear to miss how the story ended."
+  },
+  "m1": "Four lashes of ink-black night ribbon at 12 studs; the 4th writes a gold word on the target that pops for a small extra hit the next time she tells a finale.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "The Jinni in the Fisherman's Jar",
+    "kind": "projectile",
+    "story_link": "A poor fisherman netted a brass jar sealed with Solomon's seal, and when he opened it a towering jinni poured out in smoke.",
+    "effect": "TAP (opening): fling the sealed brass jar 35 studs; it bonks the first enemy (tier 2, 0.3 s stagger) and clamps to their belt, rattling. FINALE: the seal pops and the jinni bursts out wherever its wearer now is, launching them 12 studs straight up in a pillar of smoke (enemies within 8 studs are thrown 4 studs). A combo starter whose launch she times herself, from any distance.",
+    "hold": "HOLD (opening): lob the jar 50 studs onto the ground as a rattling trap for 6 s; the first enemy who comes within 10 studs gets it clamped on, and the finale works the same.",
+    "damage_tier": 2,
+    "cooldown_s": 7,
+    "range_studs": 50,
+    "cc": "0.3 s stagger; finale: launch 12 studs",
+    "vfx": "A dented brass jar with a glowing gold seal that rattles and puffs violet smoke; the finale is a towering smoke jinni with gold cuffs bursting up with a whoosh and a booming laugh.",
+    "counter": "The jar flies straight: sidestep it. If it clamps on, dash: a dash roll shakes the jar loose after 0.5 s, before she can tell the finale."
+   },
+   {
+    "key": "X",
+    "name": "The Ebony Horse",
+    "kind": "dash",
+    "story_link": "A sage brought the king a horse of ebony that flew when a pin on its neck was turned; the prince rode it into the sky and only later found the second pin that brought it down.",
+    "effect": "TAP (opening): she mounts the ebony horse and turns the rising pin: it carries her 20 studs up and 40 studs forward over 1 s, steerable, and M1s can't touch her while she rides. FINALE: she turns the second pin: wherever she is, a spectral ebony horse rears beside her and its hooves strike a 20-stud cone ahead (tier 3, knockback 14 studs).",
+    "hold": "HOLD (opening): rise straight up 30 studs and hover for up to 2 s, then glide up to 50 studs wherever she aims; the finale is the same rearing kick.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 50,
+    "cc": "finale: knockback 14 studs",
+    "vfx": "A glossy black horse inlaid with gold and ivory, a clockwork pin that clicks with each turn, and a trail of night-blue sparks; the kick lands with a double clap of hooves.",
+    "counter": "The flight is a fixed 1 s arc that starts with a loud click: be waiting where it lands. The finale only kicks in front of her, so stay behind or beside her while the X bookmark circles her lamp."
+   },
+   {
+    "key": "C",
+    "name": "Morning Overtook Her",
+    "kind": "counter",
+    "story_link": "Each night ends the same way: 'And morning overtook Scheherazade, and she fell silent', leaving the king hanging on the best part.",
+    "effect": "TAP (opening): she lifts a finger to her lips for 0.8 s. The next enemy move or M1 that would hit her stops at the best part: it freezes mid-air as a gold-ink sketch and deals nothing, and the attacker is frozen mid-swing for 0.8 s. FINALE: the sketch bursts into whirling pages around the attacker, wherever they are (16 studs, tier 3). If nothing touches her, 60% of the cooldown returns.",
+    "hold": "HOLD (0.5 s): her sister Dunyazad asks, 'Tell us a story': every finale she holds is told at once as one nested tale, each after the first gaining +30% instead of +20%.",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 16,
+    "cc": "0.8 s stun (frozen mid-swing)",
+    "vfx": "A hush: the lamps dim, she raises one gold-lit finger, and the attack freezes as a sketch of gold ink as a rooster crows; the finale bursts into a whirl of book pages.",
+    "counter": "Her lamp dims for the whole 0.8 s hush: don't swing into it, then punish the recovery. Damage over time and zones already on the ground don't set it off."
+   },
+   {
+    "key": "V",
+    "name": "The Palace Built in a Night",
+    "kind": "construct",
+    "story_link": "Aladdin's jinni of the lamp built a palace of gold and jewels in a single night, and later a sorcerer crying 'New lamps for old!' had the jinni carry the whole palace away to a distant land.",
+    "effect": "TAP (opening): rub the lamp (0.6 s) and the jinni raises a golden palace with six open arches over a 26-stud area up to 40 studs away: enemies inside take tier 4 as it blooms up and are slowed 30%. FINALE: 'New lamps for old!': the jinni lifts the palace with everyone still inside and flies it 40 studs the way she aims, from wherever she is, then sets it down with a crash.",
+    "hold": "HOLD (opening): raise the palace around herself: its walls block projectiles from outside for 5 s and allies inside take 15% less damage. FINALE: the jinni carries her and every ally inside 40 studs wherever she aims and sets them down gently.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 40,
+    "cc": "30% slow inside; finale: carried 40 studs, then 0.8 s knockdown",
+    "vfx": "Gold domes and jeweled arches bloom out of the sand in one breath; a sky-tall jinni of violet smoke cups the palace in his hands and flies it off with a booming laugh.",
+    "counter": "Walk out through any of the six arches before she tells the finale (watch the V bookmark). The direction she picks shows as a gold arrow on the palace roof 0.5 s before it lifts."
+   },
+   {
+    "key": "F",
+    "name": "Dawn After the Thousand and First Night",
+    "kind": "zone",
+    "story_link": "On the thousand and first night the tales ended at last, and at dawn the king, his heart changed, made Scheherazade his queen as the whole city celebrated.",
+    "effect": "TAP (opening): she opens a vast book: night covers a 70-stud dome (1.2 s) for 10 s: her cooldowns recover twice as fast and she holds unlimited finales that never tell themselves, each lighting a sky lamp. FINALE (F, or at 10 s): a gold dawn wave sweeps out from her (tier 5, knock-up 8 studs), telling every held finale at once, nested. Player cap, finales included: 55% of same-level max health.",
+    "damage_tier": 5,
+    "cooldown_s": 90,
+    "range_studs": 70,
+    "cc": "knock-up 8 studs; told finales keep their own cc",
+    "vfx": "Ink drains the sky from the edges inward and a thousand gold lamps light one by one; dawn rolls across as a gold-pink wave of doves, lanterns and fireworks over silhouetted domes.",
+    "counter": "Leave the dome during the 1.2 s nightfall. Count the lamps: each one is a finale waiting. The lamps flare 0.5 s before dawn, and the wave rolls out from her, so the far edge gets time to escape."
+   }
+  ],
+  "awakening": {
+   "name": "Queen of a Thousand and One Nights",
+   "story_link": "After the thousand and first night, the king made the storyteller his queen.",
+   "effect": "She wears a starry indigo robe, lamps orbit her and her voice echoes like a crowded hall. To Be Continued holds 5 finales for up to 8 s and nesting gives +30%. The Jinni in the Fisherman's Jar throws two jars, The Ebony Horse flies 60 studs, The Palace Built in a Night is carried 60 studs, and Dawn After the Thousand and First Night lasts 14 s."
+  },
+  "combo": "Z The Jinni in the Fisherman's Jar (clamped) > M1 x4 > V The Palace Built in a Night (opening) > X The Ebony Horse out > tell X, Z and V within 1 s (nested: kick, launch, palace carried off)."
+ },
+ {
+  "name": "Medusa",
+  "type": "Form",
+  "signature_color": "verdigris serpent green and marble white with gold wings, with a silver-blue rim",
+  "legend": "Medusa was the one mortal sister among the three Gorgons, who lived at the far edge of the world beyond the stream of Ocean. A curse turned her hair into living serpents and gave her a gaze that turned anyone who met it to stone, until the road to her lair was lined with statues of travelers and beasts. Her story ended when the hero Perseus crept in while her serpents slept, walking backward and watching her only in the polished bronze of a mirrored shield.",
+  "fantasy": "Make every enemy choose between watching you and fighting you: one look turns them to marble, and your serpents never stop watching.",
+  "signature": {
+   "name": "The Gaze",
+   "effect": "Her gaze is a 70-degree cone reaching 40 studs ahead. Enemies inside it whose camera or body faces her build Stone: 1 stack per 0.4 s, max 5, each slowing 6% as marble creeps up their legs. At 5 they Petrify for 1.0 s (a statue: can't act, takes 20% less damage), then are immune to Stone for 6 s. Looking away sheds 2 stacks per second, and a Mirror Shield bounces the build-up back onto her.",
+   "story_link": "Anyone who met the Gorgon's eyes turned to stone where they stood; only those who never looked straight at her were safe."
+  },
+  "passive": {
+   "name": "While the Serpents Wake",
+   "effect": "Form body: her serpent hair keeps watch behind her. Hits from behind deal 25% less, and anyone who strikes her back meets a serpent's eyes and gains 1 Stone. Her serpents hiss whenever an enemy within 30 studs reaches 3 Stone, whichever way she is facing.",
+   "story_link": "The poets say the hero could only come near while sleep held both Medusa and her serpents; awake, her snakes watched every side."
+  },
+  "m1": "Four lashes of her serpent hair at 10 studs; each hit on an enemy who is facing her adds 1 Stone.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Turned at a Glance",
+    "kind": "aoe",
+    "story_link": "The statues along the road to the Gorgons' lair were travelers who had turned to stone at a single glance.",
+    "effect": "TAP: her eyes flash emerald and for 0.5 s her gaze surges to a 90-degree cone reaching 50 studs. Enemies in it who are facing her take tier 2 and gain 2 Stone at once; enemies looking away take only a hiss (tier 1). Her fastest way to stack Stone.",
+    "hold": "HOLD: narrow her eyes for up to 1.5 s into a 15-degree stare reaching 70 studs that builds Stone twice as fast on anyone facing her down it; release for a flash that adds 2 more Stone to them.",
+    "damage_tier": 2,
+    "cooldown_s": 6,
+    "range_studs": 70,
+    "cc": "+2 Stone (each stack slows 6%)",
+    "vfx": "Two emerald flashes and a ring of pale green light rippling outward; enemies caught facing her crackle with marble frost up to the knees.",
+    "counter": "Her serpents rear and hiss 0.3 s before the flash: look away or turn your back. A Mirror Shield returns the 2 Stone to her."
+   },
+   {
+    "key": "X",
+    "name": "Every Strand a Serpent",
+    "kind": "grab",
+    "story_link": "Each lock of Medusa's hair was a living serpent, and the hiss of a hundred snakes made travelers turn to look.",
+    "effect": "TAP: one serpent darts from her hair 30 studs; the first enemy hit (tier 3) has it coil gently under their chin and turn their head toward her: for 1.0 s they can't look away (camera and body locked on her, though they can still move and attack) and they gain 1 Stone. A combo starter that feeds her gaze 2-3 more Stone.",
+    "hold": "HOLD: a hundred serpents hiss at once in a 25-stud ring: every enemy inside snaps around to look at her for 0.5 s (the same facing lock), then she is slowed 30% for 1 s.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 30,
+    "cc": "facing lock 1.0 s (can't look away); hold: facing lock 0.5 s",
+    "vfx": "A long emerald serpent with marble-white fangs and gold eyes zips out hissing; a glowing green thread links the locked enemy's eyes to hers.",
+    "counter": "The serpent is a fast, straight projectile: sidestep it or block (a block stops the lock). Once locked, walk backward out of her 40-stud cone or break line of sight behind cover."
+   },
+   {
+    "key": "C",
+    "name": "Golden Wings of the Gorgons",
+    "kind": "dash",
+    "story_link": "The old poets gave the Gorgon sisters great wings of gold on which they flew across the sea.",
+    "effect": "TAP: a buffet of golden wings (16-stud ring, tier 3, knockback 12 studs) lifts her 18 studs up and 45 studs forward over 1 s: her mobility. Enemies below her flight who look up at her count as facing her and build Stone twice as fast. She lands facing the nearest enemy.",
+    "hold": "HOLD: hover 20 studs up for up to 3 s, drifting 12 studs per second, her gaze turned straight down as a 30-stud circle beneath her: anyone inside who looks up builds Stone twice as fast.",
+    "damage_tier": 3,
+    "cooldown_s": 12,
+    "range_studs": 45,
+    "cc": "knockback 12 studs on take-off",
+    "vfx": "Gold-feathered wings snap open in a gust of glittering feathers; her shadow below is ringed in pale green light.",
+    "counter": "The take-off buffet only reaches 16 studs: back off when her wings flare. While she hovers, look at the ground and shoot her: she can't block in the air."
+   },
+   {
+    "key": "V",
+    "name": "The Road of Statues",
+    "kind": "aoe",
+    "story_link": "On the way to her lair the hero passed fields and roads full of men and beasts turned to stone by the Gorgon's face.",
+    "effect": "TAP: she sweeps her gaze across a 50-stud, 90-degree fan (1 s: marble veins race through it). Every enemy in the fan takes tier 4, +10% per Stone stack, as marble surges up from the ground whether they face her or not, and anyone at 3 or more Stone petrifies for 1.2 s, standing as a statue on her road.",
+    "hold": "HOLD (aim at one enemy within 50 studs with 3+ Stone): make them a monument. They petrify for 1.2 s (tier 5), and for 4 s their statue holds her gaze: their own teammates who face it build Stone too.",
+    "damage_tier": 4,
+    "cooldown_s": 20,
+    "range_studs": 50,
+    "cc": "1.2 s petrify (stun) at 3+ Stone; hold: 1.2 s petrify (stun)",
+    "vfx": "Marble veins race across the ground like frost, statues of ancient heroes rise at the fan's edge, and petrified foes turn glossy white with green-gold cracks.",
+    "counter": "The marble veins show the fan 1 s ahead: leave the 90 degrees, or look away first to shed Stone below 3. A Mirror Shield stops the petrify (you still take the hit)."
+   },
+   {
+    "key": "F",
+    "name": "Seen Only in the Mirrored Shield",
+    "kind": "transform",
+    "story_link": "Her story's last moment belongs to a mirror: the hero who never looked at her face, watching her only in the reflection of a polished bronze shield.",
+    "effect": "TAP: eight bronze shields rise in a 60-stud ring around her (1.5 s). For 10 s she is the Gorgon Unveiled (1.2x size, 80-stud gaze) and every shield carries her gaze: enemies in the ring facing her or any shield build Stone twice as fast. Recast for The Last Reflection: every shield flashes (tier 5 to all inside), petrifying anyone at 3+ Stone for 1.5 s. Player cap: 55% of same-level max health.",
+    "damage_tier": 5,
+    "cooldown_s": 90,
+    "range_studs": 60,
+    "cc": "1.5 s petrify (stun) at 3+ Stone on The Last Reflection",
+    "vfx": "Polished bronze shields burst up like a temple colonnade, each holding her green-glowing reflection; The Last Reflection is eight blinding emerald flashes and a ring of marble frost.",
+    "counter": "Leave the ring during the 1.5 s rise, or keep your camera on the ground and fight by her shadow. Each shield breaks after 3 hits or one move: smash the ones in front of you to open a safe direction."
+   }
+  ],
+  "awakening": {
+   "name": "The Face on Every Shield",
+   "story_link": "Long after her tale, the Gorgon's face was painted on heroes' shields and city gates as a guardian that turned harm away.",
+   "effect": "Medusa shines with gold wings, bronze hands and a crown of emerald serpents veined with marble. The Gaze widens to 90 degrees, builds a stack every 0.3 s and petrifies for 1.2 s. Turned at a Glance adds 3 Stone, Every Strand a Serpent locks two enemies, The Road of Statues leaves its statues standing 6 s as walls, and Seen Only in the Mirrored Shield raises twelve shields."
+  },
+  "combo": "X Every Strand a Serpent (facing lock, +1 Stone) > M1 x3 in her gaze (Stone 4) > V The Road of Statues (petrify) > Z Turned at a Glance on the next foe > C Golden Wings of the Gorgons to reposition."
+ },
+ {
+  "name": "Jack and the Beanstalk",
+  "type": "Valor",
+  "signature_color": "beanstalk green and hen's-egg gold under storm-cloud grey, with a silver-blue rim",
+  "legend": "Jack traded the family cow, Milky-White, for five magic beans, and his mother tossed them out of the window in despair; by morning a beanstalk reached right up into the sky. In a castle above the clouds he hid from a giant who roared 'Fee-fi-fo-fum!' and carried off a bag of gold, a hen that laid golden eggs and a golden harp that cried 'Master! Master!' as he ran. He slid down shouting for an axe, chopped the beanstalk through, and the giant toppled back into the clouds.",
+  "fantasy": "Steal from everyone, make the sky angrier with every hit, and be forty-five studs up a beanstalk when the giant's boot comes down on your foes.",
+  "signature": {
+   "name": "Fee-Fi-Fo-Fum",
+   "effect": "Every move hit is a theft from the Giant's hoard: +15 Anger (+5 per M1 hit). The Giant booms 'Fee!', 'Fi!', 'Fo!' at 25, 50 and 75 Anger. At 100, 'Fum!': a cloud shadow swells over the enemy Jack hit most recently for 1.2 s, then a giant boot stomps a 20-stud circle there (tier 4, 0.8 s knockdown) and Anger resets. The Giant can't see Jack, so Jack is never stomped. Anger fades 5 per second after 6 s without a theft; his beanstalk (Z) is his vertical escape.",
+   "story_link": "Each time Jack crept into the cloud castle and carried off a treasure, the giant grew angrier, sniffing the air and roaring 'Fee-fi-fo-fum!'"
+  },
+  "passive": {
+   "name": "Small Enough to Hide",
+   "effect": "+15% damage against anything bigger than Jack (Form transformations, large monsters, bosses). Climbing costs no stamina, and while he is 20+ studs above an enemy (on a beanstalk or a roof) he drops out of their lock-on and his name tag hides.",
+   "story_link": "The giant's wife hid little Jack in the kitchen, and the giant, sniffing right beside his hiding place, never found him."
+  },
+  "m1": "Three chops with his mother's hatchet at 8 studs and a bean-shooter flick out to 20 studs; every hit knocks loose a glint of stolen gold (+5 Anger).",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Right Up to the Sky",
+    "kind": "construct",
+    "story_link": "Jack's mother flung the magic beans out of the window, and by morning a beanstalk had grown right up into the sky.",
+    "effect": "TAP: Jack spikes a bean at his feet and a beanstalk erupts, lifting him 45 studs up in 0.5 s: his vertical escape. Enemies within 8 studs of its base are knocked back 10 studs (tier 2). The stalk stands 10 s: he can stand on its leafy crown or slide down in 0.5 s, and moves cast from the top gain +25% range and +5 Anger per hit.",
+    "hold": "HOLD: throw the bean up to 40 studs and the stalk grows sideways as an arching vine bridge from his feet to that point: he runs along it 40% faster, and enemies under the arch where it lands take tier 2 and are knocked aside 6 studs.",
+    "damage_tier": 2,
+    "cooldown_s": 8,
+    "range_studs": 45,
+    "cc": "knockback 10 studs at the base; hold: knockback 6 studs",
+    "vfx": "Green shoots crack the ground, then a twisting stalk with raft-sized leaves erupts with a rubbery 'thwump' and a burst of leaves, a little cloud puffing at its top.",
+    "counter": "Green shoots flicker at his feet 0.3 s before the stalk erupts: hit him then and it fizzles. The stalk falls after 3 hits or one move, bringing him down with it."
+   },
+   {
+    "key": "X",
+    "name": "Bags of the Giant's Gold",
+    "kind": "projectile",
+    "story_link": "The giant sat counting his bags of gold until he nodded off, and Jack crept away with one over his shoulder and dropped it down the beanstalk into his mother's garden.",
+    "effect": "TAP: Jack heaves a bulging bag of gold in a low arc (35 studs). The first enemy hit is flattened under it (0.6 s stun) and stays Weighed Down for 2 s: no jumping or dashing, and 25% slower. The bag bursts in a 10-stud shower of coins (tier 3). It is the Giant's own gold: +25 Anger. A combo starter that keeps the target on the ground.",
+    "hold": "HOLD: drop it from above. Cast from 15+ studs higher than the target (a beanstalk top or a roof), it falls straight down as a 16-stud crash at tier 4 that flattens and Weighs Down everyone inside; from lower ground it flies 50 studs instead.",
+    "damage_tier": 3,
+    "cooldown_s": 10,
+    "range_studs": 50,
+    "cc": "0.6 s stun, then no jump or dash and 25% slow for 2 s",
+    "vfx": "A patched sack bulging with gold lands with a cartoon 'clonk', coins spraying like a fountain and rolling away sparkling.",
+    "counter": "The bag is lobbed and slow: watch the arc and step aside. The dropped version paints a gold circle on the ground 0.6 s before it lands."
+   },
+   {
+    "key": "C",
+    "name": "Under the Copper Lid",
+    "kind": "counter",
+    "story_link": "On his third climb Jack hid inside the giant's great copper pot, holding his breath while the giant sniffed and searched the kitchen right beside it.",
+    "effect": "TAP: Jack ducks into a huge copper pot and the lid clangs shut: for up to 1.5 s he takes no damage. Each hit on the pot rings it like a bell, dazing the attacker 0.4 s (up to 1.2 s), and the Giant hears it (+15 Anger per bong). Press C to pop out with a 14-stud lid swat (tier 3, knockback 10). Untouched, 40% of the cooldown returns.",
+    "hold": "HOLD (enemy within 10 studs): flip the copper over them instead and bang it twice: they're trapped underneath for 1.0 s (tier 3), and the Giant hears every bong (+30 Anger).",
+    "damage_tier": 3,
+    "cooldown_s": 14,
+    "range_studs": 14,
+    "cc": "0.4 s stun per bong (max 1.2 s); hold: 1.0 s stun under the pot",
+    "vfx": "A dented, shining copper pot with a heavy lid; each hit is a deep BONG with rings of gold sound, and the swat flips the lid like a frisbee.",
+    "counter": "Don't hit the pot: walk away for 1.5 s, then punish him as he pops out. A grab lifts the whole pot and ends it early."
+   },
+   {
+    "key": "V",
+    "name": "Master! Master!",
+    "kind": "aoe",
+    "story_link": "Jack snatched the golden harp while the giant slept to its music, but the harp cried out 'Master! Master!' and woke the giant.",
+    "effect": "TAP: Jack sets the golden harp down up to 35 studs away and it rings for 2 s: every enemy inside its 26-stud ring is Heard (outlined in gold, can't turn invisible or disguised, and every hit they land on Jack adds +10 Anger). Then it cries 'Master! Master!': a golden shriek bursts out (tier 4, knock-up 6 studs) and wakes the Giant: Anger jumps to Fum, so his boot comes down on the ring 1.2 s later.",
+    "hold": "HOLD: carry the harp on his back for 5 s as it plays: allies within 20 studs move 15% faster and each theft gives +10 extra Anger; at the end it cries 'Master!' around him (20 studs, tier 4).",
+    "damage_tier": 4,
+    "cooldown_s": 20,
+    "range_studs": 35,
+    "cc": "Heard (revealed) for 2 s; knock-up 6 studs; then the Fum stomp (0.8 s knockdown)",
+    "vfx": "A small golden harp with a singing face sends gold music staves rippling outward, then a piercing shriek bursts out in gold notes as storm clouds roll in overhead.",
+    "counter": "The harp rings for 2 s before it cries: walk out of the 26-stud ring. The Giant's shadow swells 1.2 s before the boot lands: keep moving and stay out of the growing shadow."
+   },
+   {
+    "key": "F",
+    "name": "Give Me an Axe!",
+    "kind": "aoe",
+    "story_link": "Racing down the beanstalk with the giant climbing after him, Jack shouted 'Mother, give me an axe!', chopped the stalk through, and the giant toppled back into the clouds.",
+    "effect": "TAP: the last bean bursts into a 100-stud beanstalk within 40 studs, launching enemies at its base 15 studs, and the Giant climbs down it. For 6 s his boot stomps the enemy Jack hit most recently every 1.5 s (18 studs, shadowed 1 s ahead). Recast or at 6 s: Jack chops the stalk and the Giant topples back into the clouds, which crash over 60 studs. Player cap: 55% of same-level max health.",
+    "damage_tier": 5,
+    "cooldown_s": 85,
+    "range_studs": 60,
+    "cc": "launch 15 studs at the base; 0.8 s knockdown per stomp; cloudbank knockback 20 studs",
+    "vfx": "A green column shoots into the sky, then a colossal stalk with raft-sized leaves and a pair of enormous patched boots climbing down out of storm clouds; the chop rings like a bell and the whole cloudbank tumbles down in a soft grey-white crash.",
+    "counter": "Green shoots warn 1 s before the stalk: step off. Every stomp casts its shadow 1 s ahead, so keep moving, and staggering Jack during the 0.6 s chop swing stops the cloudbank crash."
+   }
+  ],
+  "awakening": {
+   "name": "Lord of the Castle in the Clouds",
+   "story_link": "With the gold, the hen and the harp home again, Jack and his mother lived happily ever after, and the castle above the clouds was his to climb.",
+   "effect": "Jack wears a cloud-silk cape, the golden harp rides on his back and the hen on his shoulder lays a golden egg after every Fum (pick it up to heal 8%). Fum needs only 80 Anger and the boot stomps 26 studs. Right Up to the Sky gets 2 charges, Bags of the Giant's Gold splits into three bags, Master! Master! rings out over 34 studs, and Give Me an Axe! stomps every 1 s."
+  },
+  "combo": "X Bags of the Giant's Gold (flattened, Weighed Down: Fee) > M1 x4 (Fi) > C hold Under the Copper Lid (bong: Fo) > Z Right Up to the Sky (Fum: the boot falls) > V Master! Master! from the top to refill Anger at once."
+ },
+ {
+  "name": "Hansel and Gretel",
+  "type": "Valor",
+  "signature_color": "gingerbread amber and moon-pebble white with sugar-glass pink, with a silver-blue rim",
+  "legend": "Lost deep in the forest, Hansel led his sister home by dropping white pebbles that shone like silver coins in the moonlight; the next time, birds ate his breadcrumbs, and a snow-white bird led the two children to a house made of bread, with a cake roof and windows of clear sugar. The witch who lived there trapped them, but Hansel fooled her half-blind eyes with a little bone, and Gretel tricked the witch at her own oven and slammed the iron door shut on her spell. Carrying the witch's pearls and jewels, they crossed a great water on a white duck's back, one at a time, and found their way home together.",
+  "fantasy": "Fight as two: swap between brother and sister, keep the moonlit pebble trail between you, and finish together at the iron oven door.",
+  "signature": {
+   "name": "Never Apart",
+   "effect": "You control Hansel (pebble-sling M1s, 30 studs) while Gretel fights beside you as an AI partner with 50% of your max health (baker's-peel M1s, close and heavy); Z swaps which one you control. Together (within 25 studs, or joined by an unbroken pebble trail) both deal +15% damage and take 10% less; Apart, both deal 20% less. Hansel drops a moonlit pebble every 3 studs (each lasts 10 s), and either sibling runs 60% faster along the trail. A fallen partner returns after 10 s at the trail's end.",
+   "story_link": "Hansel and Gretel beat the dark forest and the witch only by sticking together, and Hansel's white pebbles, shining in the moonlight, were the trail that led them home."
+  },
+  "passive": {
+   "name": "A Little Bone Instead",
+   "effect": "Once every 30 s, the first grab, stun or root that lands on either sibling closes on a little bone instead: it has no effect, and that sibling hops 8 studs toward the other.",
+   "story_link": "Each day the half-blind witch reached through the bars to feel Hansel's finger, and each time he held out a little bone instead, fooling her completely."
+  },
+  "m1": "As Hansel: three pebble-sling shots (30 studs) and a fistful-of-pebbles spray; as Gretel: three baker's-peel swings (10 studs) and a broom sweep that knocks back 6 studs. When Together, the partner adds a matching hit.",
+  "moves": [
+   {
+    "key": "Z",
+    "name": "Hansel Took Her by the Hand",
+    "kind": "aoe",
+    "story_link": "When Gretel cried in the dark woods, Hansel took his little sister by the hand and promised to find the way home; at the witch's house it was Gretel who saved them both.",
+    "effect": "TAP: swap control to the other sibling (bodies stay put; your camera hops), and the one you take over strikes at once: Hansel slings a three-pebble volley (30 studs, tier 2), Gretel swings the peel in a 12-stud arc (tier 2, knockback 8 studs). The sibling you leave keeps fighting. Swapping while Together gives both +15% speed for 3 s.",
+    "hold": "HOLD: call your partner: they run to you along the pebble trail (up to 50 studs) at triple speed, take your hand, and both spin into a 14-stud double strike (tier 3) that starts Together.",
+    "damage_tier": 2,
+    "cooldown_s": 5,
+    "range_studs": 50,
+    "cc": "knockback 8 studs (Gretel's tag-in)",
+    "vfx": "A puff of sugar-dust and moonlight between the two as control hops; Hansel's pebbles glow white and Gretel's peel leaves an amber crescent.",
+    "counter": "A gold star floats over the sibling being controlled: Hansel hits from 30 studs, Gretel only up close, so fight each at the range they're weak at. Pull them more than 25 studs apart to break Together."
+   },
+   {
+    "key": "X",
+    "name": "Pebbles Like Silver Coins",
+    "kind": "aoe",
+    "story_link": "Under the full moon, Hansel's white pebbles shone like newly minted silver coins, a shining line through the dark forest that led them home.",
+    "effect": "TAP: your partner dashes up to 25 studs where you aim, spilling pebbles, and the line between the two siblings flashes as a moonlit tripwire (tier 3): every enemy crossing or standing on it is tripped flat (0.6 s knockdown) and bounced 4 studs up, a combo starter for both. The farther apart they stand, the longer the line (max 45 studs), but Apart hits weaker.",
+    "hold": "HOLD: the siblings hold the line taut for 3 s like a skipping rope between them: any enemy who touches it is tripped once, and you steer it by moving.",
+    "damage_tier": 3,
+    "cooldown_s": 9,
+    "range_studs": 45,
+    "cc": "0.6 s knockdown (stun) and bounce 4 studs",
+    "vfx": "A glittering chain of moon-white pebbles snaps taut between brother and sister with a silvery chime; tripped enemies tumble in a puff of sparkles.",
+    "counter": "The line always runs between the two siblings: step out from between them or jump it. Knocking the partner down cancels the line."
+   },
+   {
+    "key": "C",
+    "name": "One at a Time on the White Duck",
+    "kind": "dash",
+    "story_link": "Stopped by a great water on the way home, the children crossed on a white duck's back one at a time, because Gretel said both together would be too heavy for the little duck.",
+    "effect": "TAP: a white duck carries the sibling you control 40 studs over ground, water or gaps in 1 s, your mobility (M1s can't touch them while riding). It flaps back for the partner, who lands beside you 1 s later with a sparkling splash (16-stud ring, tier 3, knockback 10 studs), ending Together.",
+    "hold": "HOLD: send the partner across first: the duck carries them 40 studs to where you aim and their splash lands there, then it comes back for you 1 s later.",
+    "damage_tier": 3,
+    "cooldown_s": 12,
+    "range_studs": 40,
+    "cc": "knockback 10 studs on the splash",
+    "vfx": "A plump snow-white duck with an orange bill paddles through the air on a ribbon of shimmering water with a happy quack, landing in a splash of glittering droplets.",
+    "counter": "The duck carries one sibling at a time: hit the one left behind during the 1 s gap. The splash lands beside whoever crossed first, so back away from them."
+   },
+   {
+    "key": "V",
+    "name": "Nibble, Nibble, Little Mouse",
+    "kind": "construct",
+    "story_link": "The hungry children broke off pieces of the house made of bread, cake and sugar, until a voice inside called, 'Nibble, nibble, little mouse, who is nibbling at my house?'",
+    "effect": "TAP: a snow-white bird circles a 26-stud spot up to 40 studs away (0.8 s), then the house of bread, cake and clear sugar bursts up there: enemies on its floor are lifted and thrown out through the windows 16 studs (tier 4). It stands 8 s as cover (its walls block projectiles), and siblings attacking from its roof deal +25%.",
+    "hold": "HOLD (Together only): both siblings nibble the house as it rises, and it crumbles inward in a sugary crash instead (tier 5, 26 studs): 1.0 s stun at the center, and sticky icing slows everyone inside 30% for 2 s.",
+    "damage_tier": 4,
+    "cooldown_s": 18,
+    "range_studs": 40,
+    "cc": "thrown 16 studs; hold: 1.0 s stun at the center, 30% slow for 2 s",
+    "vfx": "A bright white bird with a sweet song, then a cottage of gingerbread with a frosted cake roof and sugar-glass windows springing up; the crash is a shower of candy, crumbs and pink sparkles.",
+    "counter": "The white bird circles the exact spot for 0.8 s: leave the 26-stud circle. Separate the siblings and the hold can't be cast."
+   },
+   {
+    "key": "F",
+    "name": "The Iron Door Slams Shut",
+    "kind": "zone",
+    "story_link": "Gretel pretended she didn't know how to check the oven, tricked the witch into showing her, and slammed the iron door shut on her spell for good.",
+    "effect": "TAP (partner within 30 studs): the witch's iron oven rises within 40 studs, door glowing open for 2 s as a sugary draft pulls enemies within 35 studs toward it. Gretel slams it: candy-smoke and gold sparks burst from every seam (40-stud blast, tier 5, knockback 20 studs), crystallizing enemies within 10 studs in sugar for 1.5 s. If you play Gretel, it reaches 50 studs. Player cap: 55% of same-level max health.",
+    "hold": "HOLD: when the door slams, the oven bursts open in a shower of the witch's pearls and jewels: allies who pick them up heal 6% max health each (up to 3).",
+    "damage_tier": 5,
+    "cooldown_s": 80,
+    "range_studs": 50,
+    "cc": "pull 4 studs/s for 2 s; 1.5 s stun (sugar crystal) within 10 studs; knockback 20 studs",
+    "vfx": "A black iron oven with warm amber grates and gingerbread trim; the witch's green spell-smoke is sucked inside, the door bangs shut with a huge CLANG, and pink candy-smoke, gold sparks and pearls spray from every crack.",
+    "counter": "It fails if the partner is down or beyond 30 studs: separate the siblings first. The draft is gentle: sprint against it and be more than 10 studs from the door before it slams."
+   }
+  ],
+  "awakening": {
+   "name": "Home with Pockets Full of Pearls",
+   "story_link": "The children came home with their pockets full of the witch's pearls and jewels, and all their troubles were over.",
+   "effect": "The siblings wear pearl-studded cloaks with moon-white pebbles orbiting them. The partner has 70% of your health, and Together reaches 35 studs and gives +20%. Hansel Took Her by the Hand gets 2 charges, Pebbles Like Silver Coins trips for 0.8 s, One at a Time on the White Duck sends a second duck so both siblings cross at once, and The Iron Door Slams Shut draws from 45 studs and always scatters pearls."
+  },
+  "combo": "X Pebbles Like Silver Coins (trip) > M1 x3 as Hansel > Z swap to Gretel (peel knockback) > C One at a Time on the White Duck (splash) > V Nibble, Nibble, Little Mouse > F The Iron Door Slams Shut."
+ }
+]

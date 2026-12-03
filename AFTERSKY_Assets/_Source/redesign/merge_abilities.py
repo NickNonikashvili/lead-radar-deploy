@@ -24,13 +24,16 @@ def clean_move(m):
     """Drop 'TAP:'/'HOLD:' prefixes the writers sometimes repeat, and empty holds written as 'None'."""
     m = dict(m)
     m["effect"] = re.sub(r"^\s*TAP\s*[:.]\s*", "", m.get("effect", ""), flags=re.I)
+    m["effect"] = re.sub(r"^\s*TAP\s*(\([^)]*\))\s*[:.]?\s*", r"\1 ", m["effect"], flags=re.I)
     hold = re.sub(r"^\s*HOLD\s*[:.]\s*", "", m.get("hold") or "", flags=re.I).strip()
+    hold = re.sub(r"^\s*HOLD\s*(\([^)]*\))\s*[:.]?\s*", r"\1 ", hold, flags=re.I)
     if re.fullmatch(r"(none|n/a|-)?\.?(\s*\(.*\))?", hold, flags=re.I):
         hold = ""
     m["hold"] = hold
     for f in ("effect", "hold"):
         if m[f]:
-            m[f] = m[f][0].upper() + m[f][1:]
+            i = m[f].find(") ") + 2 if m[f].startswith("(") else 0
+            m[f] = m[f][:i] + m[f][i:i + 1].upper() + m[f][i + 1:]
     return m
 
 
