@@ -347,16 +347,16 @@
       {
         "key": "V",
         "name": "The Ogre Chief Bows",
-        "kind": "grab",
+        "kind": "summon",
         "story_link": "Beaten by the Peach Boy and his three friends, the ogre chief bowed low, promised never to steal again and handed over all his treasure.",
-        "effect": "TAP: Lunge 15 studs and seize an enemy, then heave them over his shoulder into a 16-stud shockwave of blossom (others caught are knocked down). Each following companion adds a hit mid-throw. The thrown foe is made to bow (1.0 s stun) and drops a Treasure: grab it to regrow a dumpling and heal 6%.",
-        "hold": "HOLD: Lift them overhead for up to 1 s and throw them up to 35 studs along your aim (wall-splat 0.8 s stun); his companions chase the throw and each strike on landing.",
+        "effect": "TAP: Point his sword at an enemy within 40 studs (0.6 s, three companion icons circle them) and his friends pin them from three sides: the Dog tugs a sleeve (pull 4 studs), the Monkey tangles their legs (root 0.6 s), the Pheasant flaps in their face (no casting 0.6 s). They kneel and bow (1.0 s stun), dropping a Treasure (heal 6% or a dumpling). Each fed companion adds 15% damage and a Treasure.",
+        "hold": "HOLD: Round Up the Island: the three companions circle a 16-stud area within 40 studs for 1.5 s, herding every enemy inside 6 studs toward its center; those still inside at the end kneel (0.6 s stun). No Treasure.",
         "damage_tier": 4,
         "cooldown_s": 16,
-        "range_studs": 35,
-        "cc": "1.0 s stun (bow); 0.6 s knockdown in the shockwave",
-        "vfx": "A big over-the-shoulder throw on a taiko drum hit; the landing blooms into a ring of peach petals and a tiny chest of glittering ogre treasure pops out.",
-        "counter": "It's a grab, so blocking won't save you, but dashing away from or through the lunge will. Scatter his companions first to shrink the damage."
+        "range_studs": 40,
+        "cc": "pull 4 studs, root 0.6 s, 0.6 s silence, then 1.0 s stun (bow); hold 0.6 s stun",
+        "vfx": "The Dog, Monkey and Pheasant streak in from three sides as white, gold and copper trails with a bark, a chatter and a cry; the target drops to one knee in a ring of peach petals and a tiny chest of glittering ogre treasure pops out.",
+        "counter": "The three icons circle you for 0.6 s: break line of sight or get beyond 40 studs. Swat a companion as it arrives and its pin is skipped; stop two of them and the bow fails."
       },
       {
         "key": "F",
@@ -375,9 +375,9 @@
     "awakening": {
       "name": "Home with the Ogres' Treasure",
       "story_link": "Momotaro came home pulling a cart heaped with the ogres' treasure, his three friends at his side, and the old couple never wanted for anything again.",
-      "effect": "His armor turns peach-pink lacquer with a dawn-gold headband, and a tiny treasure cart rolls after him. He carries 4 dumplings and fed companions stay 20 s. Donburako, Donburako sends two peaches. The Iron Gate of Onigashima reaches 45 studs. The Ogre Chief Bows drops two Treasures. Storming Onigashima ends with a giant peach landing in the circle's center for a 16-stud splash."
+      "effect": "His armor turns peach-pink lacquer with a dawn-gold headband, and a tiny treasure cart rolls after him. He carries 4 dumplings and fed companions stay 20 s. Donburako, Donburako sends two peaches. The Iron Gate of Onigashima reaches 45 studs. The Ogre Chief Bows counts all three companions as fed. Storming Onigashima ends with a giant peach landing in the circle's center for a 16-stud splash."
     },
-    "combo": "Z peach burst (launch) > M1 x3 > hold Z (Dog bites, root) > X line cut (0.7 s stun) > C Peach-Strong smash > V Ogre Chief Bows (grab the Treasure) > F."
+    "combo": "Z peach burst (launch) > M1 x3 > hold Z (Dog bites, root) > X line cut (0.7 s stun) > C Peach-Strong smash > V Ogre Chief Bows (pick up the Treasures) > F."
   },
   {
     "name": "John Henry",
