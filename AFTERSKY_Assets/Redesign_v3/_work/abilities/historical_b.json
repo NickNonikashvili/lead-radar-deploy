@@ -1,0 +1,952 @@
+[
+  {
+    "name": "Alexander",
+    "type": "Valor",
+    "signature_color": "Macedonian crimson and burnished bronze with a 16-ray Vergina sun, amber rim",
+    "legend": "At Gordium the boy-king was shown a knot no one could untie, and he cut it with one stroke. He tamed Bucephalus by turning him away from his own shadow, broke the Persian line at Gaugamela by riding into the gap he had made, and founded cities from Egypt to the Indus, marking out Alexandria in barley meal when the chalk ran out. Told there were infinite worlds, he wept because he had not yet conquered one; dying at Babylon at thirty-two, he left his empire 'to the strongest'.",
+    "fantasy": "Every new face you hit makes you bigger, and when no one new is left you weep once and swing a move the size of the world.",
+    "signature": {
+      "name": "No More Worlds to Conquer",
+      "effect": "The first time each enemy (player, elite or monster) is hit by one of his moves this fight, it is Conquered and he gains 1 Conquest (max 8): +5% damage, +3% size and +5% move range each. When he holds 3+ Conquest and no un-Conquered enemy is within 60 studs, he weeps for 0.8 s (kneels, a gold tear falls, he takes 25% less damage but can't act). His next move within 6 s is World-Sized: double range and area, +1 damage tier (never above the slot's max), and the Conquered list clears so everyone is new again. Conquest fades 1 stack per 4 s after 8 s out of combat.",
+      "story_link": "Plutarch: hearing the philosopher Anaxarchus speak of infinite worlds, Alexander wept, because he had not yet conquered even one."
+    },
+    "passive": {
+      "name": "The Mallian Wall",
+      "effect": "When he lands from a dash or charge with 3+ enemies within 15 studs, he gains a shield of 12% max health for 4 s (once per 15 s). Below 30% health, each new Conquest also heals him 5% max health.",
+      "story_link": "At the Mallian town he leapt down alone inside the walls and held off the defenders with his back to a tree until his men broke through, an arrow in his chest."
+    },
+    "m1": "Xiphos and sarissa: three crimson sword cuts, then a 14-stud sarissa thrust that shoves 6 studs and counts as a move hit for Conquest (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Gordian Cut",
+        "kind": "aoe",
+        "story_link": "Gordium, 333 BC: rather than untie the knot of the ox-cart, he drew his sword and cut it.",
+        "effect": "TAP: A rising bronze cleave through a 120-degree, 22-stud arc that cuts every root, net, tether, chain and built shield in it, on allies and enemies. Enemies whose shield it breaks take +50% damage from the cut, and each freed ally or broken shield also grants 1 Conquest. Combo starter.",
+        "hold": "HOLD (0.8 s, blade coils with gold cord): a vertical chop that splits a 50-stud line, cutting through walls and up to 2 constructs and throwing enemies on either side 10 studs apart (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 50,
+        "cc": "0.4 s stagger; hold knockback 10 studs to the sides",
+        "vfx": "A diagonal bronze arc trailed by severed gold cords that hang in the air and fade; the hold splits the ground in a crimson seam with a rope-snap crack.",
+        "counter": "The arc is short and frontal: back out of 22 studs or get behind him. The hold's 0.8 s coil telegraphs the line; step off it."
+      },
+      {
+        "key": "X",
+        "name": "Ox-Head's Charge",
+        "kind": "dash",
+        "story_link": "Bucephalus ('ox-head') threw every rider until young Alexander turned him to face the sun so he could no longer see his shadow.",
+        "effect": "TAP: Bucephalus bursts out of a sun-flash and charges 45 studs. While charging he can't be slowed, rooted or knocked off, and enemies in the path are flung 10 studs aside (each is Conquered). Tap X again to rear and stomp: a 12-stud ring that launches 10 studs. Mobility and combo starter.",
+        "hold": "HOLD: ride freely for up to 4 s at 40 studs/s, steering and leaping low cover; M1 becomes 16-stud mounted sarissa thrusts.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 45,
+        "cc": "knockback 10 studs; rear-up launch 10 studs",
+        "vfx": "A black warhorse with a crimson mane and bronze barding; his shadow is cast forward as a fleeing smear of ink that never catches him. Hooves leave glowing amber prints.",
+        "counter": "He can't turn sharply and still takes damage: sidestep the lane and hit him as he rears. Jumping over the charge dodges it."
+      },
+      {
+        "key": "C",
+        "name": "Barley-Meal City",
+        "kind": "zone",
+        "story_link": "Laying out Alexandria's street grid in Egypt, his builders ran out of chalk and marked it in barley meal; flocks of birds ate it, and the seers said the city would feed the world.",
+        "effect": "TAP: Lay out a grid-plan city in barley meal around yourself: a square 32 studs wide (+3 per Conquest, max 56). After 0.8 s white birds pour down and devour the street lines, striking every enemy inside 6 times over 2 s and slowing them 30%. Allies inside heal 2% max health per second for 5 s.",
+        "hold": "HOLD: spend all Conquest to cast the barley up to 40 studs away and found the city there; each stack spent adds a bird wave (5+ spent makes it tier 4).",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 40,
+        "cc": "30% slow for 2 s",
+        "vfx": "Pale gold grain draws a square street grid with a tiny agora at the center, then a whirling column of white birds dives in with a roar of wings and spills grain-gold light.",
+        "counter": "The barley grid shows the exact zone for 0.8 s: step out before the birds land. Allies' heals stop if you knock him out of it."
+      },
+      {
+        "key": "V",
+        "name": "The Gap at Gaugamela",
+        "kind": "dash",
+        "story_link": "At Gaugamela Alexander drew the Persian line apart, then led his Companion cavalry in a wedge straight through the gap at Darius, who fled.",
+        "effect": "TAP: A 0.6 s gold line locks onto the highest-level enemy in a 30-degree cone within 70 studs (the King). A 16-stud-wide wedge of spectral Companion cavalry charges down it with Alexander at the point: everyone else in the path is flung 15 studs aside, and the King takes the full hit and a knockdown (+20% if already Conquered).",
+        "hold": "HOLD (up to 1.5 s): Open the Ranks, as the phalanx did for Darius's scythed chariots. The first charge, dash or projectile aimed at him passes harmlessly through the gap, and the attacker is caught on the sarissas for a 0.8 s stun.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "knockdown 0.6 s on the King, others knocked back 15 studs; hold 0.8 s stun",
+        "vfx": "A blazing gold lane opens through the crowd, then a crimson-and-bronze wedge of ghost riders thunders down it, banners snapping; the hold splits a wall of pikes like a gate.",
+        "counter": "The 0.6 s gold line shows who is the King: stand behind a teammate or cover, or sidestep as the wedge arrives. Don't throw a move into the hold; wait it out."
+      },
+      {
+        "key": "F",
+        "name": "To the Strongest",
+        "kind": "summon",
+        "story_link": "On his deathbed at Babylon he was asked who should inherit his empire and answered 'to the strongest'; his generals spent forty years fighting over it.",
+        "effect": "TAP: Raise the sarissa as the Vergina sun blazes (1.2 s windup). Gold trails race from the horizon to every enemy within 70 studs; 1 s later a spectral general gallops down each (one per enemy, +1 per 3 Conquest) for a knockdown strike. Then Alexander leaps from Bucephalus onto the enemy with the most health in a 20-stud sun-burst. Everyone hit is Conquered. Max 55% of a same-level player's health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 70,
+        "cc": "knockdown 0.6 s per rider (max 2 per target); final burst 1.2 s stun",
+        "vfx": "The sky flares with a 16-ray bronze sun; glittering trails streak across the ground like a map of roads, crimson-cloaked riders burst along them, and the final leap lands in a ring of gold fire.",
+        "counter": "Each trail shows its rider's path for 1 s: break line with cover or sidestep across it. The final leap targets the healthiest enemy: tanks can bait it. Interrupting the windup with a knockdown cancels it."
+      }
+    ],
+    "awakening": {
+      "name": "Lord of Asia",
+      "story_link": "After Gaugamela the army hailed him Lord of Asia, and he rode into Babylon in a chariot under rose petals.",
+      "effect": "Alexander wears the lion-scalp helm and a cloak of Persian purple, and his shadow is a whole army. Conquest caps at 12 and the weep takes only 0.4 s. Gordian Cut gains a second charge. Ox-Head's Charge carries one ally behind him. The Gap at Gaugamela picks two Kings. To the Strongest calls its riders from 100 studs away."
+    },
+    "combo": "X charge through the crowd (Conquests) > X rear-up launch > Z Gordian Cut > M1 x3 > V the gap at Gaugamela on the King; weep > World-Sized C."
+  },
+  {
+    "name": "Cleopatra",
+    "type": "Form",
+    "signature_color": "lapis blue and Nile gold with Tyrian purple sails and venom-emerald glints, amber rim",
+    "legend": "Cleopatra reached Caesar rolled inside a bedroll carried past her brother's guards, and sailed to meet Antony at Tarsus on a gilded barge with purple sails and silver oars while the whole city ran to the river to watch. She bet Antony she could spend ten million sesterces on a single dinner, then dissolved a pearl earring in vinegar and drank it. She spoke nine languages, ruled as the last Pharaoh, and at the end chose the asp hidden in a basket of figs.",
+    "fantasy": "Charm a room until your enemies are hitting each other for you, then rise as the golden cobra of your own crown.",
+    "signature": {
+      "name": "Devotion",
+      "effect": "Each hit from her moves gives the target 1 Devotion (her M1 finisher also gives 1). At 3 Devotion the enemy is Enthralled for 6 s and wears a gold lotus: their next attack on her (M1 or move) is redirected into the nearest other enemy within 25 studs as if they had aimed it there; in a duel it simply misses and leaves them open for 0.4 s. Devotion decays 1 per 5 s without her hitting them.",
+      "story_link": "Ancient writers said it was her conversation and charm, more than her beauty, that bent Caesar and Antony to her side and turned rivals against each other."
+    },
+    "passive": {
+      "name": "Nine Tongues",
+      "effect": "The first time each enemy is Enthralled, she has learned their language: for the rest of the fight their Devotion never drops below 1. Form bonus: +10% max health while the constellation is held.",
+      "story_link": "Plutarch says she spoke to Ethiopians, Hebrews, Arabs, Syrians, Medes and Parthians without interpreters, and was the first of her dynasty to learn Egyptian."
+    },
+    "m1": "Crook and flail: two crook hooks that tug the target 2 studs closer, a backhand, then a 12-stud flail snap that adds 1 Devotion (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Rolled in the Bedroll",
+        "kind": "dash",
+        "story_link": "To slip past her brother's army, she had Apollodorus carry her into Caesar's palace rolled up in a bedroll, and unrolled at his feet.",
+        "effect": "TAP: Roll up in a lapis carpet and tumble 25 studs (projectiles glance off the roll), then unroll in a flourish: every enemy within 10 studs is dazzled, gaining 2 Devotion and a 0.3 s stagger. Mobility.",
+        "hold": "HOLD: Fling the carpet 30 studs instead. The first enemy hit is rolled up inside it (root 1 s, can't act), then the carpet unrolls at her feet, delivering them with 1 Devotion. Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 30,
+        "cc": "0.3 s stagger; hold root 1 s and a 20-stud pull",
+        "vfx": "A patterned lapis-and-gold carpet rolls with a soft thump and unrolls in a burst of gold dust and lotus petals; rolled-up targets wriggle inside it.",
+        "counter": "The unroll only reaches 10 studs: back off as the roll slows. The flung carpet is slow and flat: jump over it or block."
+      },
+      {
+        "key": "X",
+        "name": "Basket of Figs",
+        "kind": "projectile",
+        "story_link": "The asp that ended her life was smuggled into her tomb in a basket of figs.",
+        "effect": "TAP: Toss a basket of figs in an arc up to 35 studs. It bursts on landing and an emerald asp springs at the nearest enemy within 10 studs, biting 3 times over 1.5 s; each bite adds 1 Devotion and venom (2% max health per second for 3 s). If all 3 bites land, the target is Enthralled.",
+        "hold": "HOLD: Set the basket down as a hidden trap for 12 s. The first enemy within 6 studs is struck by 3 asps at once (instant 3 Devotion, Enthralled).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 35,
+        "cc": "none (builds Devotion to Enthrall)",
+        "vfx": "A wicker basket of purple figs tumbles open; an asp of emerald glass with lapis eyes coils out, and each bite pops a ring of green light.",
+        "counter": "The basket arcs slowly and the asp only chases within 10 studs: move away from the landing spot. Fire or a cleanse knocks the asp off. A planted basket shows a faint fig-scent shimmer."
+      },
+      {
+        "key": "C",
+        "name": "Pearl in Vinegar",
+        "kind": "buff",
+        "story_link": "Betting Antony she could spend ten million sesterces on one banquet, she dropped a pearl earring into a cup of vinegar, let it dissolve, and drank it.",
+        "effect": "TAP: Drop the pearl into a cup and drink (0.5 s). The wager is on: if she Enthralls any enemy within 6 s she wins, healing 15% max health and resetting X and V cooldowns. If she loses, she takes 15% more damage for 4 s.",
+        "hold": "HOLD: Throw the cup at an Enthralled enemy within 30 studs. She spends their Enthrall to make them drink: 1.0 s stun as they walk toward her, then a burst of dissolving pearl light (tier 4); they return to 1 Devotion.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 30,
+        "cc": "hold 1.0 s stun (forced walk toward her)",
+        "vfx": "A white pearl fizzes into a gold cup with a bright hiss; winning plays a harp glissando and a shower of pearl light. The thrown cup splashes iridescent vinegar.",
+        "counter": "Deny the wager: stay at range or cleanse Devotion for 6 s and she takes extra damage. The hold needs an Enthralled target, so cleanse or kill the lotus before she throws."
+      },
+      {
+        "key": "V",
+        "name": "Purple Sails at Tarsus",
+        "kind": "summon",
+        "story_link": "She arrived at Tarsus on a gilded barge with purple sails and silver oars rowed to flutes, and the whole crowd left Antony alone in the marketplace to watch her.",
+        "effect": "TAP: A gilded barge sails 60 studs down a 12-stud lane from behind her. Everyone within 20 studs of its path is drawn 8 studs toward its rail to watch and gains 2 Devotion; the prow then rams everyone in the lane. Enthralled enemies rammed are knocked into each other.",
+        "hold": "HOLD: Ride the barge yourself, steering it for 4 s at 35 studs/s with up to 2 allies aboard; perfume clouds off its stern give 1 Devotion per second to enemies they touch. Mobility.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 60,
+        "cc": "pull 8 studs toward the barge; prow knockback 12 studs",
+        "vfx": "A golden barge with purple sails, silver oars and incense smoke glides on a ripple of light, even over sand; flutes play as it passes.",
+        "counter": "The lane glows lapis 0.6 s before the barge arrives: walk away from the rail (the pull is short) and out of the lane. It can't turn while ramming."
+      },
+      {
+        "key": "F",
+        "name": "Queen of Kings",
+        "kind": "transform",
+        "story_link": "At the Donations of Alexandria, Antony proclaimed her Queen of Kings, crowned with the rearing cobra of the Pharaohs.",
+        "effect": "TAP: Rise in a column of gold sand (1.0 s windup), giving every enemy within 40 studs 2 Devotion, and become a 30-stud golden cobra-queen for 18 s: +40% max health, 25-stud fang-strike M1s (+1 Devotion each), and Enthralled enemies' redirected attacks deal +50%. Recast to end with the Asp's Kiss: a 45-stud strike line that Enthralls everyone it hits. Max 55% of a same-level player's health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 45,
+        "cc": "Asp's Kiss: 1.2 s stun",
+        "vfx": "A hooded shadow unfurls over the ground, then a lapis-and-gold cobra wearing the double crown rises with Cleopatra's face in the hood; Enthralled foes trail gold lotus ribbons to her.",
+        "counter": "The rising column is a clear 1 s windup: leave 40 studs. In form she is huge and slow to turn: flank her, and cleanse Devotion before the Asp's Kiss. The Kiss line is telegraphed by her hood flaring."
+      }
+    ],
+    "awakening": {
+      "name": "Descended of So Many Kings",
+      "story_link": "Her handmaid Charmian, dying beside her, called her death 'fitting for a princess descended of so many royal kings'.",
+      "effect": "Cleopatra wears the vulture crown of the Two Lands, and handmaids of gold light (Iras and Charmian) walk at her shoulders. Enthrall now needs only 2 Devotion in fights with 3+ enemies, and a redirected attack also gives its victim 1 Devotion. Rolled in the Bedroll unrolls in a 16-stud ring. Pearl in Vinegar's win also resets C. Queen of Kings lasts 24 s."
+    },
+    "combo": "X basket (3 bites, Enthralled) > Z hold carpet a second foe > M1 x4 (flail snap) > V barge rams them together > C hold cup on the Enthralled one."
+  },
+  {
+    "name": "Rasputin",
+    "type": "Element",
+    "signature_color": "frozen-river black and Neva teal with hypnotic violet and candle-gold eyes, amber rim",
+    "legend": "In December 1916 Prince Yusupov fed the Siberian mystic cakes and Madeira laced with cyanide in a palace cellar; nothing happened. Shot in the chest, he opened his eyes, seized the prince by the shoulder and tore off an epaulette, then staggered into the snowy courtyard where he was shot again. Bound and thrown through the ice of the Malaya Nevka from the Petrovsky Bridge, he was found with one arm raised, as if he had freed it under the water to make the sign of the cross.",
+    "fantasy": "Be the man they could not kill: every way they try to finish you only leaves you angrier, colder and holding a grudge.",
+    "signature": {
+      "name": "The Three Deaths",
+      "effect": "Three deaths each save him once per life: Poisoned (a fatal damage-over-time tick), Shot (a fatal projectile) and Drowned (a fatal melee hit). The save leaves him at 15% health, sealed in black river ice for 0.6 s (invulnerable), and only one save can trigger per 60 s. Each save puts a Grudge on the killer (max 3 per enemy): +15% damage from Rasputin per Grudge, and he sees them through walls. Moves spend Grudges for stronger versions.",
+      "story_link": "Poisoned with cyanide cakes, shot twice by Yusupov and Purishkevich, and drowned under the river ice: the story says he survived each attempt until the last."
+    },
+    "passive": {
+      "name": "The Little One Will Not Die",
+      "effect": "Element: M1s from players without Iron Will pass through him as splashing river water (6 stamina each). Once per 40 s, when an ally within 40 studs drops below 25% health, his telegram reaches them: they heal 15% max health over 3 s and their damage-over-time effects end.",
+      "story_link": "In 1912, with the Tsarevich bleeding at Spala, Rasputin telegraphed the Tsarina from Siberia: 'God has seen your tears. The little one will not die.' The boy recovered."
+    },
+    "m1": "Frost palm and staff: two icy palm strikes that leave glowing violet handprints, a staff sweep, then a shove of river water that chills 15% for 1.5 s (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Cakes and Madeira",
+        "kind": "projectile",
+        "story_link": "In the Moika Palace cellar Yusupov served him pink cakes and Madeira wine laced with enough cyanide to kill several men.",
+        "effect": "TAP: Flick three poisoned rose cakes in a fan, 35 studs. Each hit applies Cyanide (2% max health per second for 4 s, stacks to 3). Against a Grudge target the cakes curve toward them. Combo starter.",
+        "hold": "HOLD (0.6 s): Drink the poisoned Madeira, healing 6% max health, then spit a 20-stud violet cone that applies all 3 Cyanide stacks at once (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 35,
+        "cc": "none (damage over time)",
+        "vfx": "Three frosted pink petit-fours spin through the air trailing violet sugar; the Madeira spray is a glittering violet mist that bubbles on armor.",
+        "counter": "The cakes are slow and spread wide: sidestep between them or block. A cleanse or any heal-over-time burns Cyanide off faster. Interrupt the 0.6 s drink."
+      },
+      {
+        "key": "X",
+        "name": "The Torn Epaulette",
+        "kind": "grab",
+        "story_link": "Yusupov returned to check the body; Rasputin's eyes opened, he leapt up and grabbed the prince by the shoulder, tearing off an epaulette.",
+        "effect": "TAP: Lurch 20 studs at the nearest enemy and seize them by the shoulder: 0.8 s stun, and he rips away one of their active buffs. On a Grudge target he spends 1 Grudge for a 1.2 s stun and +1 tier. Grab: beats block. Combo starter.",
+        "hold": "HOLD (up to 1.5 s): Play dead in the snow, name tag dimmed. The first enemy who hits him or steps within 10 studs makes him rise and seize them (1.2 s stun) and gains a Grudge.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 20,
+        "cc": "0.8 s stun (1.2 s stun on a Grudge target or from the hold)",
+        "vfx": "His candle-gold eyes snap open with a hiss of frost; a violet hand of ice clamps the target's shoulder and a gold epaulette tears away in sparks.",
+        "counter": "Like any grab, an attack beats it: hit him during the 0.3 s lurch. Never walk up to his 'corpse': hit it from range or wait 1.5 s."
+      },
+      {
+        "key": "C",
+        "name": "Hole in the Ice",
+        "kind": "dash",
+        "story_link": "From the Petrovsky Bridge the killers pushed his bound body through a hole in the ice of the Malaya Nevka.",
+        "effect": "TAP: Punch a hole in the ground that fills with black river water, dive in, swim 40 studs under a skin of ice (untargetable; a crack line shows the path) and burst out of a second hole in a geyser that launches everyone within 8 studs 10 studs up. Both holes stay 5 s; enemies who step in one are dunked (root 1 s). Mobility.",
+        "hold": "HOLD: Surface under a Grudge target within 60 studs and drag them through the ice: root 1.2 s while they drown (3 hits), spending 1 Grudge. With no Grudge, hold swims 60 studs.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "launch 10 studs; root 1 s in a hole; hold root 1.2 s",
+        "vfx": "He drops into an inky hole with a splash; frost cracks race across the ground in teal and violet and the exit erupts as a pillar of black water and ice shards.",
+        "counter": "The crack line shows exactly where he will surface: stand off its end. Don't step in the holes. A Grudge target can see the ice glowing under their feet for 0.5 s; dash away."
+      },
+      {
+        "key": "V",
+        "name": "Letter to the Tsar",
+        "kind": "aoe",
+        "story_link": "Rasputin wrote that if he were killed by the Tsar's relatives, none of the imperial family would live more than two years. Within two years they were all dead.",
+        "effect": "TAP: 0.8 s windup, then violet handwriting coils around every enemy within 30 studs, and every Grudge target within 90 studs: they are Prophesied for 5 s. When it ends, each takes 60% of all the damage they dealt to Rasputin during those 5 s as river-ice damage (at least tier 4, at most tier 5; Grudge targets take +1 tier, still capped at 5).",
+        "hold": "HOLD: Read the letter aloud instead: the prophecy lands at once as a 20-stud ring of ice script (tier 4) that knocks everyone back 15 studs.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 90,
+        "cc": "hold knockback 15 studs",
+        "vfx": "Glowing violet Cyrillic script spirals off a frosted letter and wraps the Prophesied, ticking down; at zero it freezes into teal icicles that burst like glass.",
+        "counter": "Stop hitting him while you are Prophesied: the bigger your damage, the bigger the payback. A cleanse removes the writing. Leaving 30 studs during the windup dodges it."
+      },
+      {
+        "key": "F",
+        "name": "The Raised Hand",
+        "kind": "zone",
+        "story_link": "When his body was pulled from the river, one arm was raised and frozen, as if he had freed it under the ice to make the sign of the cross.",
+        "effect": "TAP: Stamp the staff (1.2 s windup): the ground within 45 studs becomes the frozen Malaya Nevka. For 4 s enemies are under the ice (slowed 40%, no jumping or dashing) while he swims beneath, striking each 3 times. Then his frozen hand rises and makes the sign of the cross: two crossing 70-stud lines of ice spears that always hit Grudge targets, each refreshing one used Death. Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 70,
+        "cc": "4 s 40% slow; cross launch 12 studs and 1.0 s stun",
+        "vfx": "Teal cracks race outward in a 45-stud circle and the ground turns to black glass ice with Rasputin's shadow gliding underneath; a huge frozen hand bursts up and draws a blazing violet cross.",
+        "counter": "The windup cracks show the circle: leave it or jump off it before the ice closes. The cross lines glow 0.6 s before they burst: stand between the arms. Area attacks on the ice hit him while he swims."
+      }
+    ],
+    "awakening": {
+      "name": "The Fourth Death",
+      "story_link": "Two years before the cellar, a woman stabbed him in his home village of Pokrovskoye; he was given up for dead and walked out of the hospital weeks later.",
+      "effect": "Rasputin's robe drips meltwater that never stops, his beard is rimed with frost, and a fourth black candle burns over his head. He gains a fourth Death that saves him from any fatal hit once per life, and saves need only 40 s between them. Cakes and Madeira throws five cakes. The Torn Epaulette steals two buffs. Hole in the Ice can redirect once mid-swim. The Raised Hand grows to 55 studs."
+    },
+    "combo": "Z cakes > M1 x3 > X torn epaulette (stun) > M1 x2 > C hole in the ice behind them (launch) > V letter to the Tsar while they panic-swing."
+  },
+  {
+    "name": "Houdini",
+    "type": "Element",
+    "signature_color": "stage-smoke lilac and spotlight gold with chained-steel glints and curtain red, amber rim",
+    "legend": "Harry Houdini's first great act was Metamorphosis: handcuffed in a sack inside a locked trunk, he swapped places with his wife Bess in three seconds behind a curtain. He picked the Daily Mirror's 'unpickable' handcuffs before a London crowd, walked through a brick wall on stage, escaped a nailed crate thrown into New York's East River, and hung upside down in a straitjacket from skyscrapers. He made Bess promise a code word for after his death: 'Rosabelle, believe.'",
+    "fantasy": "Nothing can hold you, and anything aimed at you hits whoever you just traded places with.",
+    "signature": {
+      "name": "Metamorphosis, the Trunk Swap",
+      "effect": "His tagging moves lock a padlock on a target, making it a Trunk (enemy, ally, object or construct; max 2, each lasts 12 s). Swapping with a Trunk is instant (0.1 s curtain flash) and uses up its tag. Whatever was flying at him or swinging at him when he swaps (projectiles, beams, melee swings, grabs) hits whatever now stands in his place. Swapping with an enemy cuffs them for 0.5 s (can't attack).",
+      "story_link": "Metamorphosis, 1894: Houdini was locked in a trunk while Bess stood on top; the curtain fell, and three seconds later Houdini stood on the trunk and Bess was inside it, bound."
+    },
+    "passive": {
+      "name": "Medium Exposed",
+      "effect": "Element: M1s from players without Iron Will pass through him as a puff of lilac smoke (6 stamina each). He sees illusions, clones and invisible enemies within 40 studs outlined in lilac; hitting a clone or illusion pops it instantly and tags its caster as a Trunk.",
+      "story_link": "In his later years Houdini toured exposing fake spirit mediums, reproducing their 'miracles' on stage as plain tricks."
+    },
+    "m1": "Chain patter: two 10-stud handcuff-chain lashes, a padlock jab, then a smoke palm that shoves 6 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Bess on the Trunk",
+        "kind": "swap",
+        "story_link": "In Metamorphosis Bess stood on the locked trunk and clapped three times; at the third clap Houdini stood where she had been.",
+        "effect": "TAP: Throw a chained padlock 40 studs; the first thing it hits (enemy, ally, object or wall point) takes a small hit and becomes a Trunk. Recast within 12 s to swap places with your newest Trunk. Mobility and combo starter.",
+        "hold": "HOLD (0.9 s, three claps): Swap your two Trunks with each other instead: two enemies trade places, or an enemy trades places with the wall padlock, taking anything that was aimed at the other spot.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 40,
+        "cc": "swapped enemies cuffed 0.5 s (can't attack)",
+        "vfx": "A brass padlock on a gold chain clicks shut with a stage drumroll; the swap is a red velvet curtain flicker and a puff of lilac smoke at both spots.",
+        "counter": "A padlock glows on every Trunk: break it by hitting the object, or step away from your teammate's spot. Don't fire your big projectile while he has a fresh Trunk; bait the swap first."
+      },
+      {
+        "key": "X",
+        "name": "The Mirror Cuffs",
+        "kind": "projectile",
+        "story_link": "In 1904 the Daily Mirror challenged him with handcuffs a Birmingham locksmith had spent five years making unpickable; he escaped them in over an hour before 4,000 people.",
+        "effect": "TAP: Throw the Mirror cuffs 40 studs. The first enemy hit is cuffed for 1.5 s (they can move but can't M1 or use moves) and becomes a Trunk. Recast to yank them 10 studs toward you. Combo starter.",
+        "hold": "HOLD: Cuff two enemies within 20 studs of each other together for 3 s: they can't move more than 10 studs apart, 30% of damage to one is shared with the other, and both become Trunks.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 40,
+        "cc": "1.5 s disarm; optional 10-stud pull; hold tether 3 s",
+        "vfx": "Heavy silver cuffs etched with a mirror crest spin in a gold arc and snap shut with a crisp click; chained foes are linked by a glowing lilac chain.",
+        "counter": "The cuffs fly in a slow, visible arc: sidestep or block. Cuffed players can still dash and run: break line of sight before the yank. Chained pairs should move together."
+      },
+      {
+        "key": "C",
+        "name": "Walking Through a Brick Wall",
+        "kind": "construct",
+        "story_link": "In 1914 bricklayers built a wall on stage at Hammerstein's in New York; screens hid each side, and Houdini appeared on the far side, the wall untouched.",
+        "effect": "TAP: A brick wall 14 studs wide and 10 tall rises in front of you for 6 s (25% of your max health, blocks projectiles). It is a Trunk; you can walk through it, enemies can't. Recast to topple it forward over a 14-by-10-stud area for a knockdown.",
+        "hold": "HOLD: Walk straight through up to 30 studs of walls, terrain and enemies (untargetable for 0.5 s at the start); every enemy you pass through becomes a Trunk. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 30,
+        "cc": "knockdown 0.6 s on the topple",
+        "vfx": "Red bricks stack themselves with mortar puffs and a bricklayer's trowel clink; walking through leaves a Houdini-shaped ripple of lilac smoke in the masonry.",
+        "counter": "The wall is a Trunk: break it (or stay away from it) so he can't swap there. It creaks 0.4 s before toppling; step out of its fall zone."
+      },
+      {
+        "key": "V",
+        "name": "Overboard Box",
+        "kind": "trap",
+        "story_link": "In 1912 he was manacled, nailed into a weighted packing crate and lowered into the East River; he surfaced in 57 seconds.",
+        "effect": "TAP: Mark a chalk square within 40 studs; 0.7 s later a weighted packing crate slams down and nails in anyone inside (1.2 s stun), then splits apart. Recast while it holds someone to swap with them: Houdini appears inside and bursts it in a 15-stud chain blast (full tier 5), while they appear where he stood, in whatever was coming at him.",
+        "hold": "HOLD: A crane hook drops on the mark instead: the first enemy is buckled into a straitjacket and hoisted upside down 20 studs (1.0 s stun), then let fall.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 40,
+        "cc": "1.2 s stun in the crate; hold 1.0 s stun and a 20-stud drop",
+        "vfx": "A white chalk square glows under a sweeping spotlight; a pine crate stencilled with shipping marks crashes down in a splash of river water, nails popping like firecrackers.",
+        "counter": "The chalk square and spotlight show for 0.7 s: walk out. Teammates can break the crate early with a heavy hit. A landing roll halves the straitjacket drop."
+      },
+      {
+        "key": "F",
+        "name": "Rosabelle, Believe",
+        "kind": "swap",
+        "story_link": "Houdini and Bess agreed a secret code, 'Rosabelle, believe', so that if any spirit could escape death and speak, he would; she held a seance every Halloween for ten years.",
+        "effect": "TAP: A red curtain drops in a 50-stud ring (1.2 s windup) and every enemy inside is padlocked as a Trunk (no cap). Houdini hangs upside down in a water torture cell at center stage (invulnerable 1.5 s), then escapes, swapping through every Trunk in turn (0.3 s each) to strike each foe from behind, and ends back in the cell as it bursts in a 20-stud wave. Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 50,
+        "cc": "1.0 s stun on each chain strike; final wave knockback 15 studs",
+        "vfx": "A towering red curtain falls with a theater gong; gold spotlights snap onto each padlocked foe, and Houdini blinks between them in lilac smoke while the cell glows blue at center stage.",
+        "counter": "The curtain ring shows during the 1.2 s windup: leave 50 studs and you are never tagged. Each spotlight lands 0.3 s before he arrives: sidestep or block the strike from behind."
+      }
+    ],
+    "awakening": {
+      "name": "The Handcuff King",
+      "story_link": "Early in his career he was billed as the Handcuff King, challenging every police station in Europe to hold him.",
+      "effect": "Houdini's suit turns spotlight gold, chains orbit him like a halo and every footstep leaves a ticking padlock print. He can hold 3 Trunks, and each swap leaves a decoy of him that takes the next hit. Bess on the Trunk gains a second charge. The Mirror Cuffs chain up to three foes. Overboard Box can nail in two targets. Rosabelle, Believe grows to 65 studs."
+    },
+    "combo": "X cuffs (Trunk) > X yank > M1 x3 > Z padlock a wall behind you > V crate > recast V swap in and burst > Z recast swap to the wall."
+  },
+  {
+    "name": "Leonardo",
+    "type": "Form",
+    "signature_color": "sepia ink and polished brass with blueprint-blue lines and lily white, amber rim",
+    "legend": "Leonardo da Vinci filled some seven thousand surviving notebook pages, written backward in mirror script, with machines no one could build for centuries: a flying ornithopter, a pyramid parachute, a giant crossbow, a scythed chariot and an organ gun of thirty-three barrels. For the King of France he built a mechanical lion that walked forward a few steps, then opened its chest to show it was full of lilies.",
+    "fantasy": "Sketch a machine in glowing ink, step back onto the drawing, and watch the real thing rise out of the page and start fighting for you.",
+    "signature": {
+      "name": "From Sketch to Machine",
+      "effect": "The first cast of a move does its light Sketch version and leaves a glowing blueprint on the ground for 20 s. Casting the same move again within 12 studs of its blueprint Builds the real invention, a persistent machine with its own health. Holding a move casts its Mirror Writing version: the invention built backward, doing something reversed (see each hold); a Mirror build needs no blueprint but lasts half as long.",
+      "story_link": "Leonardo designed his machines on paper first, page after page of drawings, most of them in mirror writing, centuries before anyone could build them."
+    },
+    "passive": {
+      "name": "Seven Thousand Pages",
+      "effect": "Everything he builds has +30% health, and he sees enemy traps, constructs and invisible players within 40 studs as sepia outlines through walls. Each machine he Builds takes 1.5 s off his other cooldowns. Form bonus: +10% max health while the constellation is held.",
+      "story_link": "About seven thousand pages of his notebooks survive, crammed with machines, anatomy and studies of water and flight."
+    },
+    "m1": "Ink quill: three sweeping strokes of glowing sepia ink (10-stud reach), then a flick of the inkpot that splashes a sepia blot and knocks back 6 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Thirty-Three Barrels",
+        "kind": "construct",
+        "story_link": "Leonardo drew an organ gun of thirty-three small cannons in three ranks of eleven, so one rank could fire while the others cooled and reloaded.",
+        "effect": "TAP: Sketch: a rank of 11 ink barrels fires once, 11 pellets in a 40-stud fan, and leaves the blueprint. Build: a wheeled 33-barrel organ gun (8 s) fires a rank of 11 at the nearest enemy within 45 studs every 1.2 s, rotating through its three ranks.",
+        "hold": "HOLD (Mirror Writing): the ranks fold together and all 33 barrels fire at once in a 50-stud fan, then the organ crumples into ink (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 50,
+        "cc": "0.2 s flinch per rank; hold knockback 8 studs",
+        "vfx": "Brass barrels ink themselves into a triangle on a wooden frame; each rank fires a rolling puff of sepia smoke with a clockwork clatter.",
+        "counter": "The organ fires on a visible 1.2 s rotation: step between ranks or break line of sight. It is fragile from behind; smash it."
+      },
+      {
+        "key": "X",
+        "name": "Scythed Chariot",
+        "kind": "construct",
+        "story_link": "His notebooks show a war chariot with whirling scythes driven by gears from its wheels, sweeping through the enemy ranks.",
+        "effect": "TAP: Sketch: a 20-stud ink scythe sweep in front of you that knocks back 8 studs. Build: a spring-driven chariot of whirling scythes rolls 50 studs along your aim, hitting everything it passes and launching them 8 studs up. Combo starter.",
+        "hold": "HOLD (Mirror Writing): the chariot is drawn 50 studs out and rolls back toward you, dragging everyone it hits along with it and dropping them at your feet.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "launch 8 studs; hold drags targets up to 50 studs",
+        "vfx": "Wooden wheels and four spinning steel scythes snap together out of blueprint lines; the chariot leaves curling ink tracks and a whir like a mill.",
+        "counter": "The chariot rolls in a straight, marked line: step sideways. It can't climb steps; stand on ledges or block one hit."
+      },
+      {
+        "key": "C",
+        "name": "Ornithopter",
+        "kind": "dash",
+        "story_link": "Leonardo designed a man-powered ornithopter with bat-like flapping wings, and a linen pyramid parachute twelve arms wide.",
+        "effect": "TAP: Sketch: snap on ink wings, leap 25 studs up and glide for 3 s. Build: next to its blueprint, assemble the full ornithopter and fly freely for 6 s at 40 studs/s with 3 climbs; M1 drops ink bombs (8-stud blasts). Mobility.",
+        "hold": "HOLD (Mirror Writing): fold the wings into a pyramid parachute and drop straight down, taking no fall damage and knocking down everyone within 10 studs where you land.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "parachute landing knockdown 0.6 s",
+        "vfx": "Brass-ribbed parchment wings beat with a ratcheting whir and shed ink feathers; the parachute is a cream linen pyramid that lands in a blueprint crater.",
+        "counter": "Flight is slow to turn: shoot him out of the air, since he can't block while flying. The parachute's shadow marks the landing for 0.5 s."
+      },
+      {
+        "key": "V",
+        "name": "Balestra Gigante",
+        "kind": "construct",
+        "story_link": "Leonardo's giant crossbow was drawn with a span of some twenty-four meters, on six wheels, cranked by worm gears.",
+        "effect": "TAP: Sketch: draw a 40-stud crossbow outline that fires one ink bolt 80 studs (one tier lower), piercing everything in line. Build: the real giant crossbow stands for 10 s, and you or an ally can fire it: a massive bolt every 2.5 s, 120 studs, piercing; targets within 10 studs of a wall are pinned to it.",
+        "hold": "HOLD (Mirror Writing): string it backward: the bolt flies out trailing a rope, hooks the first enemy and winches them 40 studs back to the bow.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 120,
+        "cc": "pinned 0.8 s stun near walls, otherwise knockback 10 studs; hold 40-stud pull",
+        "vfx": "A huge oak-and-brass crossbow on six wheels sketches itself in sepia and hardens into wood; each bolt leaves a streak of ink and a deep TWANG that shakes the ground.",
+        "counter": "The bow aims slowly and shows a sepia aim line: stay off it, and stay away from walls. It's a construct: break it, or kill whoever is cranking it."
+      },
+      {
+        "key": "F",
+        "name": "Lion of Lilies",
+        "kind": "transform",
+        "story_link": "For King Francis I Leonardo built a mechanical lion that walked several steps and then opened its breast to reveal it was filled with lilies.",
+        "effect": "TAP: Blueprints build a 28-stud clockwork lion around you (1.2 s windup); its first roar Builds every blueprint you have on the field. For 20 s: +50% max health, 15-stud paw-swipe M1s, Z becomes a 40-stud pounce and X a 20-stud roar. Recast to open the chest: lilies burst in a 45-stud cone, healing allies 15% and striking enemies, ending the form. Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 45,
+        "cc": "pounce knockdown 0.6 s; roar knockback 20 studs; lily burst 1.0 s stun",
+        "vfx": "A blueprint circle spins on the ground as brass plates, gears and a mane of copper springs assemble; the chest swings open like cathedral doors and a storm of white lilies pours out.",
+        "counter": "The 1.2 s assembly is a clear windup: break his blueprints before he roars. The lion is huge and turns slowly: stay behind it, and step out of the cone when the chest glows."
+      }
+    ],
+    "awakening": {
+      "name": "The Vitruvian Man",
+      "story_link": "His drawing of the Vitruvian Man sets a human body inside a circle and a square, the perfect proportions of the world.",
+      "effect": "Leonardo stands inside a spinning circle and square of gold ink, with four arms sketching at once. Every Build also leaves a fresh blueprint behind, so each machine can be built twice. Thirty-Three Barrels keeps two organs at once. Scythed Chariot leaves a 4 s trail of spinning scythes. Ornithopter carries one ally. Lion of Lilies lasts 25 s."
+    },
+    "combo": "X sketch sweep > X build the chariot (launch) > Z sketch volley as they fall > M1 x3 > V build the crossbow and pin them to a wall."
+  },
+  {
+    "name": "Galileo",
+    "type": "Element",
+    "signature_color": "midnight indigo and Jovian cream-orange bands with telescope-brass glints, amber rim",
+    "legend": "In January 1610 Galileo turned his homemade telescope on Jupiter and saw four small stars that moved with it night after night: moons, circling another world. He timed a swinging cathedral lamp in Pisa against his own pulse, rolled bronze balls down inclined planes to measure falling, and projected the Sun onto paper to watch its spots drift. Tried by the Inquisition in 1633 and forced to deny that the Earth moves, he is said to have muttered 'and yet it moves'.",
+    "fantasy": "Four moons circle you as living ammunition, and with a word you make the ground itself turn.",
+    "signature": {
+      "name": "The Four Medicean Moons",
+      "effect": "Io, Europa, Ganymede and Callisto orbit him (four HUD pips), and moves launch specific moons. Io burns (3% max health per second for 3 s); Europa chills (40% slow for 2 s; a second Europa hit within 4 s freezes for a 0.8 s stun); Ganymede shields (in orbit it blocks the next projectile; launched, it hits hardest and knocks back 12 studs); Callisto scouts (reveals the target through walls for 6 s and marks it for +20% damage from his next hit). A launched moon returns 4 s after it lands.",
+      "story_link": "Galileo discovered Jupiter's four great moons in 1610 and named them the Medicean Stars; they are now called Io, Europa, Ganymede and Callisto."
+    },
+    "passive": {
+      "name": "They Fall Together",
+      "effect": "Element: M1s from players without Iron Will slip around him in a gravity eddy (6 stamina each). He takes no fall damage, and his knockbacks ignore mass: heavy targets fly as far as light ones.",
+      "story_link": "Galileo argued that heavy and light bodies fall at the same rate, and his student told the story of him dropping two balls from the Leaning Tower of Pisa."
+    },
+    "m1": "Astrolabe staff: three spinning jabs that each fling a pebble into a tight orbit, then a swing that sends every orbiting pebble flying 15 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Starry Messenger",
+        "kind": "projectile",
+        "story_link": "Sidereus Nuncius, 'The Starry Messenger', was the 1610 booklet in which Galileo announced the four moons to the world.",
+        "effect": "TAP: Launch the moon at the front of the orbit at your target: it homes up to 55 studs, applies its effect and returns. Callisto or Europa makes this a combo starter.",
+        "hold": "HOLD: Turn the orbit: each 0.3 s held rotates the next moon to the front, and releasing fires that moon charged, 80 studs and one tier higher.",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 80,
+        "cc": "depends on the moon: Europa 40% slow (freeze 0.8 s stun on a second hit), Ganymede knockback 12 studs",
+        "vfx": "Four marbled moons (sulfur-orange Io, cracked-ice Europa, grey-brown Ganymede, dark cratered Callisto) spin on a tilted orbit ring; a launched moon streaks with an indigo trail and a chime.",
+        "counter": "Watch the pips: if Europa is gone you are safe from the freeze for 4 s. Moons home slowly; break line of sight or block."
+      },
+      {
+        "key": "X",
+        "name": "Pendulum of Pisa",
+        "kind": "aoe",
+        "story_link": "As a student in Pisa Cathedral, Galileo timed a swinging lamp against his pulse and found every swing took the same time, however wide.",
+        "effect": "TAP: Hang Ganymede on a thread of gravity and swing it as a pendulum through a 22-stud arc in front of you: three swings in 2 s, every swing hitting equally hard; the third knocks down. Ganymede can't block projectiles while it swings. Combo starter.",
+        "hold": "HOLD: Hang the pendulum from a point up to 30 studs away: it keeps swinging there for 4 s across a 20-stud arc, every pass knocking back 8 studs.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 30,
+        "cc": "third swing knockdown 0.6 s; hold knockback 8 studs per pass",
+        "vfx": "Ganymede hangs from a glowing indigo thread and swings with a heavy tick-tock, leaving cream arcs in the air; each pass rings like a struck bronze lamp.",
+        "counter": "Every swing takes exactly the same time, so each one is predictable: step in behind it as it passes, or get out of the 22-stud arc."
+      },
+      {
+        "key": "C",
+        "name": "Inclined Plane",
+        "kind": "dash",
+        "story_link": "Galileo rolled bronze balls down long grooved ramps and found the distance covered grows with the square of the time.",
+        "effect": "TAP: Lay a 45-stud ramp of indigo light along your aim and roll down it: slow for 0.3 s, then accelerating hard. Enemies you hit take more the farther you have rolled (up to +100% at the end) and are knocked back 15 studs. Mobility.",
+        "hold": "HOLD: Roll Callisto down the ramp instead: it scouts 60 studs, revealing everyone within 15 studs of its path and marking the first enemy it touches, then returns.",
+        "damage_tier": 3,
+        "cooldown_s": 11,
+        "range_studs": 60,
+        "cc": "knockback 15 studs",
+        "vfx": "A grooved ramp of indigo light with tick marks at 1, 4, 9 and 16 lays itself out; Galileo curls into a brass-banded sphere of starlight and rolls with a rising hum.",
+        "counter": "He is slow at the top: hit him in the first 0.3 s or stand near the start. The ramp shows his whole path; step off its end."
+      },
+      {
+        "key": "V",
+        "name": "Projecting the Sun",
+        "kind": "zone",
+        "story_link": "Galileo studied sunspots by projecting the Sun's image through his telescope onto a sheet of paper, watching the dark spots drift across it day by day.",
+        "effect": "TAP: Aim the telescope skyward (1.0 s windup) and project the Sun as a 30-stud blazing disc on the ground within 60 studs for 3 s. Everyone inside burns, and five dark sunspots drift across it, each bursting in a 6-stud blast. If Io is in orbit it dives in and the disc flares for +25% damage.",
+        "hold": "HOLD: Focus the image to a 10-stud lens point you drag for 2 s at walking speed: enemies under it burn and lose lock-on.",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 60,
+        "cc": "0.3 s flinch per sunspot burst",
+        "vfx": "A brass telescope swings upward with a lens glint, and a white-gold disc of sunlight blooms on the ground ringed by indigo; black sunspots wander across it and pop in solar flares.",
+        "counter": "The disc's outline glows during the 1.0 s windup: walk out. Sunspots drift slowly, so stay away from them if you must cross it. Interrupt the telescope windup."
+      },
+      {
+        "key": "F",
+        "name": "Jupiter Descends",
+        "kind": "aoe",
+        "story_link": "On 7 January 1610 Galileo saw small 'stars' beside Jupiter that moved with it night after night: moons circling another world, proof that not everything turns around the Earth.",
+        "effect": "TAP: Raise the telescope (1.2 s windup) and Jupiter descends over a point within 70 studs: a 30-stud banded planet whose pull drags every enemy within 50 studs 12 studs inward over 3 s, while the four moons, now giant, orbit it at 20 and 35 studs and apply their effects to everyone they pass. Then Jupiter lands in a 30-stud impact. Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 70,
+        "cc": "pull 12 studs over 3 s; landing impact 1.2 s stun",
+        "vfx": "A cream-and-orange banded planet sinks out of an indigo sky with a deep organ hum, four giant marbled moons sweeping around it on glowing orbit rings before it lands in a burst of starlight.",
+        "counter": "The planet's shadow grows during the windup: leave 50 studs or walk against the pull, watching the moons' shadows. The landing hits the shadow's center 30 studs wide; be at its edge when it falls."
+      }
+    ],
+    "awakening": {
+      "name": "The Sun at the Center",
+      "story_link": "Galileo's Dialogue defended the Copernican system, with the Sun at the center and the Earth moving around it, the book that brought him to trial.",
+      "effect": "Galileo's robe becomes a living star chart and a small blazing sun turns at the center of his orbit. Moons return after 2 s, and a fifth body, Saturn with its 'ears', joins the orbit and pulls enemies 6 studs toward its target. Starry Messenger fires two moons at once. Inclined Plane leaves its ramp for allies for 6 s. Projecting the Sun grows to 40 studs. Jupiter Descends pulls from 65 studs."
+    },
+    "combo": "Z Callisto (marked) > C roll down the inclined plane > M1 x3 > X pendulum knockdown > Z Europa, Z Europa (freeze) > V project the Sun on them."
+  },
+  {
+    "name": "Ada Lovelace",
+    "type": "Valor",
+    "signature_color": "loom-gold thread on punch-card ivory with verdigris gear sparks, amber rim",
+    "legend": "Ada Lovelace saw Charles Babbage's Difference Engine at seventeen and grasped what his Analytical Engine could become: a machine fed on punch cards borrowed from the Jacquard loom, which 'weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves'. Her Note G of 1843 set out the first published program, computing the Bernoulli numbers, for a machine that was never built. As a girl she had planned a flying machine and called the study 'Flyology'.",
+    "fantasy": "Fight once, record it on cards, and let a ghostly engine fight the same fight again from wherever you left it.",
+    "signature": {
+      "name": "Write the Program",
+      "effect": "Tapping Z with no program opens Record for 5 s: the next 3 moves she casts (X, C, V, or an M1 combo as one card) are punched onto cards as they fire normally. Tapping Z with cards loaded Runs the program: a brass Engine appears where she stands and executes the cards in order, 0.6 s apart, at 85% power, aimed at the nearest enemy, while she does something else. A program runs once, then the cards are blank.",
+      "story_link": "Ada's notes describe the Analytical Engine reading operations from punch cards, in order, the first program for a machine that could carry out instructions without its maker."
+    },
+    "passive": {
+      "name": "Poetical Science",
+      "effect": "Each card in her loaded program gives her +4% damage and 4% faster cooldowns. Cards the Engine runs while she is more than 25 studs away deal +15%.",
+      "story_link": "Ada called her way of thinking 'poetical science', imagination joined to mathematics, and Babbage called her the Enchantress of Number."
+    },
+    "m1": "Loom shuttle: three 12-stud lashes of a brass shuttle on golden thread, then a reel that tugs the target 4 studs closer (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Jacquard Cards",
+        "kind": "projectile",
+        "story_link": "Babbage borrowed punch cards from the Jacquard silk loom, whose cards told the threads which pattern to weave.",
+        "effect": "TAP: With no program: fan 5 ivory punch cards in a 30-degree spread, 40 studs, and open Record. With a program loaded: Run it from where you stand (the cards still fan out). Combo starter.",
+        "hold": "HOLD: Backing the Cards. Run the program, then the Engine turns the cards back and runs it once more 2 s later from the same spot at 60% power.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 40,
+        "cc": "0.3 s stagger per card",
+        "vfx": "Ivory cards with glowing gold holes fan out with a crisp shuffle; the Engine is a ghost of brass columns and gear wheels that clacks as it reads each card.",
+        "counter": "The Engine stays where she Ran it and shows its next card glowing: leave its line of fire. Break the Engine (one heavy hit) to cancel the rest of the program."
+      },
+      {
+        "key": "X",
+        "name": "Flyology",
+        "kind": "dash",
+        "story_link": "At twelve Ada studied birds and designed wings of paper, silk and feathers in a project she named Flyology, and dreamed of a winged horse with a steam engine inside it.",
+        "effect": "TAP: Snap on paper-and-silk wings and flap-leap 30 studs, ending in a diving kick that knocks down everyone within 8 studs. Run by the Engine, it releases a paper bird that dive-kicks the nearest enemy instead. Mobility and combo starter.",
+        "hold": "HOLD: Ride the steam horse: a winged brass horse charges 40 studs in a straight line, trampling and launching everyone in its path 8 studs up.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "knockdown 0.6 s; hold launch 8 studs",
+        "vfx": "Wings of cream paper and silk ribbon unfold with a flutter of loose diagrams; the steam horse is gleaming brass with paper wings, puffing white steam.",
+        "counter": "The leap is a slow arc: step out of the landing circle or hit her in the air. The steam horse goes straight: sidestep it."
+      },
+      {
+        "key": "C",
+        "name": "No Pretensions to Originate",
+        "kind": "projectile",
+        "story_link": "Ada wrote that the Analytical Engine 'has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.'",
+        "effect": "TAP: Lash a gold thread 30 studs; the first enemy hit is Ordered for 2.5 s: they can only repeat the last move they used (every other move is locked; M1, blocking and movement still work), and that repeat fires at 70% power. Run by the Engine, it Orders the enemy nearest the Engine.",
+        "hold": "HOLD: Snap the thread into a 15-stud ring around her: every enemy inside is Ordered for 1.5 s.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 30,
+        "cc": "Ordered 2.5 s (move lock, not a stun); hold 1.5 s",
+        "vfx": "A taut golden thread punches a line of holes in the air; Ordered foes wear a spinning ivory card over their head showing their one allowed move.",
+        "counter": "The thread is a thin, visible line: sidestep it. While Ordered, fight with M1s, block and movement, or cleanse it. Using your last move again on purpose before she lashes keeps you flexible."
+      },
+      {
+        "key": "V",
+        "name": "Twenty-Four Thousand Cards",
+        "kind": "aoe",
+        "story_link": "Babbage owned a portrait of Joseph Jacquard woven in silk on a Jacquard loom from 24,000 punch cards, so fine visitors took it for an engraving.",
+        "effect": "TAP: A gold grid glows over a 40-by-20-stud area within 45 studs for 0.8 s, then a blizzard of punch cards weaves through it: 8 hits, and the last weave stitches everyone inside into a silk portrait (root 1.2 s). Run by the Engine, it weaves a half-size portrait at the Engine's spot.",
+        "hold": "HOLD: Weave it upright as a hanging silk tapestry 30 studs wide for 5 s: it blocks projectiles, and enemies who walk through it are stitched (root 1 s).",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "root 1.2 s; hold root 1 s",
+        "vfx": "Thousands of ivory cards whirl like snow and thread themselves with gold silk into a giant woven portrait on the ground, clacking like a loom.",
+        "counter": "The grid shows the area for 0.8 s: leave it. The tapestry wall can be walked around, and fire burns a hole through it."
+      },
+      {
+        "key": "F",
+        "name": "Note G",
+        "kind": "construct",
+        "story_link": "Note G, the last of Ada's notes on the Analytical Engine, laid out step by step how the machine would compute the Bernoulli numbers: the first published computer program.",
+        "effect": "TAP: The full Analytical Engine, a 35-stud tower of gears and card chains, unfolds behind her (1.2 s windup) and computes for 4 s: 6 card volleys into a 60-stud cone, each harder than the last as the Bernoulli numbers grow. Then it runs her loaded program at full power from three points around the nearest enemy at once (with no program: a 60-stud piston beam). Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 60,
+        "cc": "0.2 s stagger per volley; beam knockback 20 studs",
+        "vfx": "Gears, card chains and columns of number wheels assemble out of gold light; equations scroll up the tower, each volley brighter, and the three ghost Engines snap into place around the target.",
+        "counter": "The 1.2 s assembly is a clear windup and the cone is wide but fixed: get behind the Engine. The three run points glow before they fire; step out of their crossing lines."
+      }
+    ],
+    "awakening": {
+      "name": "The Engine That Was Built",
+      "story_link": "The Analytical Engine was never finished in Ada's lifetime; her program waited a century for a machine to run it.",
+      "effect": "Ada's gown turns to woven gold card-silk and a full brass Engine walks behind her on spider-like gear legs. Programs hold 4 cards and run at 100% power, and the Engine can run while she records a new program. Jacquard Cards fans 7 cards. Flyology gains a second charge. No Pretensions to Originate lasts 3.5 s. Note G runs the program from five points."
+    },
+    "combo": "Z (Record) > X leap kick (knockdown) > C Ordered > M1 x3 > V card blizzard > walk away > Z Run: the Engine kicks, Orders and weaves them again."
+  },
+  {
+    "name": "Mansa Musa",
+    "type": "Element",
+    "signature_color": "molten gold and Sahel ochre with indigo cloth and kola-red accents, amber rim",
+    "legend": "In 1324 Mansa Musa of Mali crossed the Sahara to Mecca with a caravan said to number tens of thousands, five hundred heralds carrying staffs of gold and some eighty camels laden with gold dust. In Cairo he gave away so much gold that its value fell for twelve years, and on the way home he had to borrow it back from the city's moneylenders. The Catalan Atlas of 1375 shows him enthroned, holding a nugget of gold up to the world.",
+    "fantasy": "Earn gold with every blow, spend it to supercharge any move, and bury your enemies in so much treasure their strength is worth nothing.",
+    "signature": {
+      "name": "The Treasury",
+      "effect": "He earns Gold (max 100): +5 per move hit, +2 per M1 hit and +2 per second in combat. Holding a move Pays its Gold cost for its upgraded version. Half of every Payment, and some moves, scatter gold dust on the ground (patches last 6 s): Inflation. Enemies standing in gold deal 20% less damage and pay 30% more stamina for dashes and sidesteps (does not stack).",
+      "story_link": "Mansa Musa spent and gave away so much gold in Cairo that the metal lost its value there for years, an inflation chroniclers were still describing a decade later."
+    },
+    "passive": {
+      "name": "Five Hundred Heralds",
+      "effect": "Element: M1s from players without Iron Will pass through him as drifting gold dust (6 stamina each). Allies within 30 studs gain +10% Star Dust from kills, and an ally who walks through one of his gold patches picks up a coin that heals 3% max health (once per patch).",
+      "story_link": "Chroniclers said five hundred heralds walked before him on the pilgrimage, each carrying a staff of gold."
+    },
+    "m1": "Royal staff: three gold-dust punches and a staff sweep that scatters coins (4-hit; the last hit slows 20% for 1.5 s).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Atlas Nugget",
+        "kind": "projectile",
+        "story_link": "On the Catalan Atlas of 1375 Mansa Musa sits on a throne holding up a great golden nugget, the image Europe knew him by.",
+        "effect": "TAP: Hurl a fist-sized gold nugget 45 studs; it bounces once and bursts into an 8-stud gold patch (Inflation). Combo starter.",
+        "hold": "HOLD (Pay 20 Gold): The nugget swells into a gold boulder that rolls 50 studs, knocking down everyone it flattens and leaving a gold trail of Inflation behind it.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 50,
+        "cc": "0.4 s stagger; boulder knockdown 0.6 s",
+        "vfx": "A gleaming nugget spins with a till-bell chime and bursts into a ring of gold dust; the boulder rumbles like a vault door rolling and sheds coins.",
+        "counter": "The nugget's bounce is predictable: step aside after it lands once. The boulder rolls straight; sidestep it, and don't fight inside the gold."
+      },
+      {
+        "key": "X",
+        "name": "Staffs of Gold Before Him",
+        "kind": "dash",
+        "story_link": "His pilgrimage was led by heralds bearing staffs of gold, announcing the king of Mali before he arrived.",
+        "effect": "TAP: Pour forward 35 studs as a stream of gold dust behind a line of spectral heralds (untargetable for the first 0.4 s); at the end their golden staffs slam down in a 12-stud ring that launches 8 studs and leaves a gold patch. Mobility and combo starter.",
+        "hold": "HOLD (Pay 30 Gold): The procession carries up to 3 allies along the stream, and the staffs slam at both ends of it.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 35,
+        "cc": "launch 8 studs",
+        "vfx": "Indigo-robed heralds of gold light stride forward raising tall gold staffs; Mansa Musa flows behind them as a glittering river and the staffs strike with a ringing gong.",
+        "counter": "He is only untargetable at the start: hit him as he reforms. The heralds' line shows where the staffs will land; step out of the 12-stud ring."
+      },
+      {
+        "key": "C",
+        "name": "The Cairo Market",
+        "kind": "aoe",
+        "story_link": "His gold crashed the price of gold in Cairo's markets, and on the way home he had to borrow it back from the city's moneylenders at ruinous interest.",
+        "effect": "TAP: The market crashes: every gold patch within 50 studs erupts in a 10-stud geyser of coins, launching enemies standing in it 8 studs up. Each patch is used up and refunds 5 Gold. The more gold he scattered, the bigger the crash.",
+        "hold": "HOLD: Borrow from the moneylenders: gain 50 Gold at once, but owe 75. For the next 10 s his Gold earnings go to repay the debt; if it isn't repaid in time, he is slowed 30% for 3 s.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 50,
+        "cc": "launch 8 studs per geyser",
+        "vfx": "Every patch shudders, then bursts upward in a fountain of spinning coins with a cascade of chimes; borrowing shows a red ledger seal over his head with the debt counting down.",
+        "counter": "Get out of his gold patches before he crashes them; the patches glow brighter for 0.4 s first. Pressure him while he is in debt: denying his hits leaves him slowed."
+      },
+      {
+        "key": "V",
+        "name": "Eighty Camels",
+        "kind": "summon",
+        "story_link": "Accounts of the pilgrimage tell of some eighty camels each carrying heavy loads of gold dust across the Sahara.",
+        "effect": "TAP: A dotted gold lane draws itself 60 studs long and 16 wide (0.8 s), then a stampede of spectral gold-laden camels thunders down it, trampling everyone in the lane and spilling gold dust along all of it (Inflation for 6 s).",
+        "hold": "HOLD (Pay 40 Gold): The saddlebags split and the lane becomes a river of gold dust that drags enemies 20 studs along it and leaves them knee-deep (slowed 40% for 2 s).",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 60,
+        "cc": "knockdown 0.6 s per trample (max 2 per target); hold slowed 40% for 2 s",
+        "vfx": "Caravan bells ring out as translucent golden camels with indigo saddle-cloths stampede in a cloud of glittering dust, coins pouring from their bags.",
+        "counter": "The dotted lane shows the stampede for 0.8 s: step out sideways. Leave the gold lane afterward so you don't fight at 20% less damage."
+      },
+      {
+        "key": "F",
+        "name": "Twelve Years of Cheap Gold",
+        "kind": "zone",
+        "story_link": "The chronicler al-Umari wrote that Mansa Musa flooded Cairo with so much gold that its value was still depressed twelve years later.",
+        "effect": "TAP: Rise on a throne of gold dust (1.2 s windup) and spend ALL your Gold: for 4 s coins rain over a 70-stud radius (tier 4 with no Gold, full tier 5 at 50+ Gold). The area stays gilded for 8 s: Inflation rises to 30%, enemies' cooldowns tick 25% slower inside, and allies collect coins (3% heal each, up to 5). Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 70,
+        "cc": "0.2 s flinch per coin volley; final bullion drop knockdown 0.6 s",
+        "vfx": "The sky turns to falling gold: coins, ingots and glittering dust pour down over a sea of treasure while Mansa Musa sits enthroned above, gold staff raised.",
+        "counter": "The throne rises for 1.2 s and the edge of the rain is marked in gold: run out of the 70-stud radius. Hit him before the fight so he has little Gold to spend."
+      }
+    ],
+    "awakening": {
+      "name": "The King on the Catalan Atlas",
+      "story_link": "Fifty years after his pilgrimage, mapmakers in Majorca painted him at the heart of Africa, crowned, enthroned and holding up his gold.",
+      "effect": "Mansa Musa sits on a floating throne of gold, crowned, a golden nugget orbiting his hand like a small sun. Gold caps at 150 and every Payment costs 25% less. The Atlas Nugget bounces three times, leaving a patch at each bounce. Staffs of Gold Before Him can be cast twice in a row. Eighty Camels can bend once. Twelve Years of Cheap Gold covers 85 studs."
+    },
+    "combo": "Z nugget (gold patch) > M1 x4 > X staffs launch > hold Z boulder as they land > V eighty camels down the lane > C crash the gold under them."
+  },
+  {
+    "name": "Ching Shih",
+    "type": "Valor",
+    "signature_color": "lacquer red and jade green with junk-sail ochre and cannon-smoke grey, amber rim",
+    "legend": "Zheng Yi Sao, the widow Ching, took command of the Red Flag Fleet when her husband died in 1807 and built it into a confederation of six colored fleets, hundreds of junks and tens of thousands of pirates under a written code: all plunder registered, a fifth to the captor, the rest to the common fund. She routed the Qing navy at the Tiger's Mouth, held a British officer for ransom, and in 1810 walked unarmed into the Governor-General's office in Canton, negotiated a pardon, kept her fortune and retired undefeated.",
+    "fantasy": "A pirate queen with twin swords and a ghost flagship that answers every order: point, and the cannons speak.",
+    "signature": {
+      "name": "The Red Flag Flagship",
+      "effect": "A phantom red-sailed junk, 60 studs long, sails 40 studs behind her (over land as a ghost 6 studs up), turning to follow her. Her moves command it, and every command comes from the ship: cannon fire, grappling lines and boarders launch from its position after a 0.5 s tell (gun ports glow, crew line the rail). The ship can't be damaged, but solid cover between the ship and a target blocks its fire.",
+      "story_link": "Ching Shih commanded the Red Flag Fleet from her own flagship; her orders reached hundreds of junks, and her ships' cannons, grapnels and boarders did the fighting."
+    },
+    "passive": {
+      "name": "Plunder Registered",
+      "effect": "Enemies below 30% health who move away from her are Marked for 5 s (a red flag): she and her allies deal +15% damage to them. 15% of the damage she deals to Marked enemies is paid out as healing: a fifth to her, four fifths split among allies within 30 studs.",
+      "story_link": "Her code punished deserters, and every piece of plunder had to be registered: a fifth for the captor, four fifths for the fleet's common fund."
+    },
+    "m1": "Twin dao: two cross-slashes, a spinning double cut, then a deck-kick that knocks back 8 studs (4-hit).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Bow Chaser",
+        "kind": "projectile",
+        "story_link": "Pirate junks carried bow guns to fire on the ships they chased down along the Guangdong coast.",
+        "effect": "TAP: Point a dao and the flagship's bow gun fires over your head: a heavy ball arcs to a spot within 60 studs (red marker for 0.6 s) and bursts in a 10-stud blast that knocks back 10 studs.",
+        "hold": "HOLD: Chain shot: two balls on a chain fly flat 50 studs from the ship, spinning; the first enemy is wrapped (root 1 s) and loses any dash, sprint or mount buff (tier 3). Combo starter.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 60,
+        "cc": "knockback 10 studs; hold root 1 s",
+        "vfx": "The ghost junk's bow cannon flashes red behind her and a smoking black ball whistles overhead onto a red marker; the chain shot whirls like a jade bolas.",
+        "counter": "Watch the red marker and step out. The ship fires from behind her: put a wall between yourself and the ship, not her."
+      },
+      {
+        "key": "X",
+        "name": "Grapnels from the Rail",
+        "kind": "grab",
+        "story_link": "Her pirates boarded their prey by throwing grappling irons from the rail and hauling the ships together.",
+        "effect": "TAP: The flagship fires a grappling line past her at the first enemy within 45 studs and hauls them 15 studs toward the ship, dropping them staggered at her feet. Combo starter.",
+        "hold": "HOLD: Grapple into the ship's rigging and swing 40 studs along the hull in any direction, landing with a deck-stomp that knocks down everyone within 8 studs. Mobility.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 45,
+        "cc": "15-stud pull and 0.5 s stagger; hold knockdown 0.6 s",
+        "vfx": "An iron grapnel on red silk rope shoots from the junk's rail with a crossbow snap; the haul kicks up jade sea spray, even on dry ground.",
+        "counter": "The crew lines the rail for 0.5 s before the line flies: sidestep, or stand behind cover from the ship. Block the stomp like any heavy."
+      },
+      {
+        "key": "C",
+        "name": "Taken for Ransom",
+        "kind": "grab",
+        "story_link": "In 1809 her fleet captured the British officer Richard Glasspoole and held him for months until the East India Company paid his ransom.",
+        "effect": "TAP: Her boarding party leaps from the flagship onto the first enemy within 30 studs and hauls them 20 studs back onto the deck (1.0 s stun) under the deck gun. Recast within 1 s to fire it point-blank (full tier 4), or let them drop to save the cooldown by 4 s. Grab: beats block.",
+        "hold": "HOLD: The boarders storm a 12-stud area instead: 6 boarding-axe hits, and boarders cling to each enemy hit for 3 s, slowing them 8% each.",
+        "damage_tier": 4,
+        "cooldown_s": 14,
+        "range_studs": 30,
+        "cc": "1.0 s stun on deck; hold up to 24% slow for 3 s",
+        "vfx": "Red-sashed ghost pirates swing down on ropes with a roar and drag the target up the hull; the deck gun's mouth glows ember red before it fires.",
+        "counter": "The boarders swing in on visible ropes for 0.5 s: attack them (attacks beat grabs) or dash away. Cover between you and the ship stops them."
+      },
+      {
+        "key": "V",
+        "name": "Battle of the Tiger's Mouth",
+        "kind": "projectile",
+        "story_link": "In 1809 near the Bocca Tigris, the Tiger's Mouth of the Pearl River, her fleet routed the Qing navy and captured dozens of its ships.",
+        "effect": "TAP: The flagship sails into full view broadside to your aim (0.8 s, gun ports glow red) and fires three volleys across a 70-stud lane 20 studs wide, then rams 40 studs forward through it. The ends of the hull and the gaps between volleys are safe.",
+        "hold": "HOLD: Concentrate fire: every gun aims at one 15-stud spot within 70 studs and fires a single massive volley after 1 s.",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 70,
+        "cc": "knockback 8 studs per volley; ram knockdown 0.6 s",
+        "vfx": "A towering red-sailed junk with painted eyes on its bow swings broadside in a rolling jade wave; cannons fire in rows of grey smoke and red sparks, scattering ash.",
+        "counter": "Reach either end of the ship or slip between volleys. The concentrated spot is marked for a full second: leave it."
+      },
+      {
+        "key": "F",
+        "name": "Six Flags of the Confederation",
+        "kind": "zone",
+        "story_link": "Her confederation was six fleets, each under its own colored flag: Red, Black, White, Green, Blue and Yellow, with her Red Flag the greatest.",
+        "effect": "TAP: Plant the red flag (1.2 s windup). Five more phantom flagships, Black, White, Green, Blue and Yellow, rise on an 80-stud ring around her Red flagship. In turn each fires a broadside onto red ground markers (each lands 0.6 s after its marker appears), then all six ram through the center. Allies inside deal +10% damage. A cast deals at most 55% of a same-level player's max health.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 80,
+        "cc": "knockback 8 studs per broadside; final ram 1.2 s stun",
+        "vfx": "A giant red banner unfurls with a thunderclap; a jade tide floods the ground and six ghost junks in six colors surge out of the haze, firing in a rolling ring of smoke and sparks.",
+        "counter": "Every broadside lands on a marker 0.6 s after it shows: keep moving off the markers. The final ram goes through the center; leave it as the six ships turn inward."
+      }
+    ],
+    "awakening": {
+      "name": "Retired Undefeated",
+      "story_link": "In 1810 she negotiated her own pardon in Canton, kept her fleet's fortune and lived out her life running a gambling house, one of the few pirates ever to retire on her own terms.",
+      "effect": "Ching Shih wears a mandarin's gold-embroidered robe over her armor, and the flagship's sails burn red-gold. A second phantom junk sails beside the first, so every command fires from both ships. Bow Chaser fires two balls. Grapnels from the Rail can hook a second target within 2 s. Taken for Ransom's deck gun fires twice. Six Flags of the Confederation grows to a 90-stud ring."
+    },
+    "combo": "Z hold chain shot (root) > X grapnel haul > M1 x3 > C taken for ransom > recast deck gun > V Tiger's Mouth as they flee (Marked)."
+  },
+  {
+    "name": "Tomoe Gozen",
+    "type": "Valor",
+    "signature_color": "sakura crimson and lacquer black with naginata-silver arcs, amber rim",
+    "legend": "The Tale of the Heike calls Tomoe a remarkably strong archer and a warrior worth a thousand, ready to face a demon or a god, mounted or on foot, who rode unbroken horses down the steepest slopes. At Awazu in 1184, when her lord Kiso Yoshinaka was down to his last five riders and ordered her to go, she charged into thirty horsemen led by Onda no Hachiro, dragged him against her saddle and threw him down, then rode away east into legend.",
+    "fantasy": "The more enemies crowd around you, the more you are worth; alone with one, you call out your name and duel.",
+    "signature": {
+      "name": "Worth a Thousand",
+      "effect": "Each enemy within 20 studs (players, monsters, summons, clones) gives her a Thousand stack (max 6): +5% damage, +4% damage reduction and +1 stud reach each, and every move uses its Crowd version. When exactly one enemy is within 40 studs, she calls out her name and that foe is Challenged: she deals them +20% and her moves use their Duel version. A second enemy entering 20 studs ends the challenge.",
+      "story_link": "The Heike names her 'a warrior worth a thousand', and samurai of her age called out their name and lineage before single combat."
+    },
+    "passive": {
+      "name": "Demon or God",
+      "effect": "At 4+ Thousand stacks, knockdowns on her become 0.3 s staggers. In a Duel, the first hit of each of her moves ignores half of the foe's block.",
+      "story_link": "The Heike says she was ready to face 'a demon or a god', on horseback or on foot."
+    },
+    "m1": "Naginata: two wide 14-stud slashes, a pole-butt jab, then a rising arc that pops the target up lightly (4-hit; at 3+ stacks the finisher sweeps a full circle).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Kabura-ya",
+        "kind": "projectile",
+        "story_link": "Battles of her age opened with kabura-ya, whistling turnip-headed arrows, and the Heike calls Tomoe a remarkably strong archer.",
+        "effect": "TAP: Loose a screaming whistling arrow 60 studs. Crowd: on hit it splits into one arrow for each other enemy within 20 studs of the target (max 6). Duel: it pins the Challenged foe (0.4 s stagger) and her next hit on them deals +15%. Combo starter.",
+        "hold": "HOLD (0.7 s full draw): The arrow pierces everything in a 100-stud line, and every enemy it passes through counts toward her Thousand stacks for 5 s, however far away (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 100,
+        "cc": "0.4 s stagger",
+        "vfx": "A red-fletched arrow with a carved bulb head shrieks like a hawk and leaves a crimson streak; splitting arrows fan out in silver petals.",
+        "counter": "The whistle is loud and the arrow has travel time: sidestep it. Spread out from your team so the split arrows have no one to find."
+      },
+      {
+        "key": "X",
+        "name": "Down the Steepest Slope",
+        "kind": "dash",
+        "story_link": "The Heike says she could ride unbroken horses down the most dangerous descents.",
+        "effect": "TAP: Her warhorse bursts in and she charges 45 studs, taking no fall damage and gaining +50% speed and damage when riding downhill or off ledges. Crowd: it ends in a rearing sweep of 14 studs (+2 per stack) that launches 8 studs. Duel: it ends in a straight naginata thrust that knocks down. Mobility and combo starter.",
+        "hold": "HOLD: Stay mounted for 5 s; M1 becomes wide mounted naginata sweeps and she leaps low cover.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 45,
+        "cc": "launch 8 studs (Crowd) or knockdown 0.6 s (Duel)",
+        "vfx": "A lacquer-black horse with crimson tassels bursts out of a petal swirl, hooves striking sparks; riding downhill leaves a crimson speed trail.",
+        "counter": "She charges straight and can't turn sharply: step aside, and fight her on flat ground where the charge is weakest."
+      },
+      {
+        "key": "C",
+        "name": "Against the Saddle",
+        "kind": "grab",
+        "story_link": "At Awazu she rode at Onda no Hachiro Moroshige, dragged him from his horse, pinned him against the pommel of her saddle and threw him down.",
+        "effect": "TAP: Lunge 15 studs and seize the first enemy, crushing them against her saddle (1.0 s stun), then hurl them. Crowd: into the densest group within 25 studs, knocking down everyone they hit. Duel: slam them down at her feet for +1 tier. Grab: beats block.",
+        "hold": "HOLD: Haul them onto her horse and ride 30 studs before throwing (mobility).",
+        "damage_tier": 4,
+        "cooldown_s": 14,
+        "range_studs": 25,
+        "cc": "1.0 s stun, then knockdown 0.6 s",
+        "vfx": "Her gauntlet flashes crimson as she drags the foe across a ghostly saddle; the throw lands in a burst of sakura petals and dust.",
+        "counter": "Like any grab, attacking her during the 15-stud lunge beats it. In a crowd, don't stand where your team is packed together."
+      },
+      {
+        "key": "V",
+        "name": "Ikki Tosen",
+        "kind": "aoe",
+        "story_link": "'Ikki tosen', one rider worth a thousand, is how the Heike describes her.",
+        "effect": "TAP: Plant the naginata and roar your name (0.8 s windup). Crowd: a 25-stud naginata storm strikes every enemy once for each enemy caught (max 6 hits each). Duel: a 30-stud dash-cut through the Challenged foe, then three returning cuts.",
+        "hold": "HOLD: Nanori. Call out the strongest enemy within 40 studs: they are Challenged for 6 s even in a crowd (other enemies no longer break it), and she gains a shield of 15% max health.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 40,
+        "cc": "Crowd: knockdown 0.6 s on the last hit; Duel: 0.8 s stun on the last cut",
+        "vfx": "A ring of crimson war banners flares around her and the naginata spins into a silver storm of petals; the duel cut is a single white line across the screen.",
+        "counter": "The roar is a clear 0.8 s windup: back out of 25 studs, or bring friends to turn the duel into a crowd. The Challenged foe should break the shield before trading."
+      },
+      {
+        "key": "F",
+        "name": "The Charge at Awazu",
+        "kind": "summon",
+        "story_link": "Ordered away by her lord at Awazu, she made one last charge alone into Onda's thirty riders and broke through.",
+        "effect": "TAP: Tie back your hair as your horse rears (1.2 s windup): thirty spectral riders of Onda's band circle a 50-stud ring for 6 s. They count as 6 enemies for Worth a Thousand, even in a duel, and wheel inward in 3 waves, sweeping enemies toward you while you ride 3 passes through the ring (16-stud lanes). Finale: seize the healthiest enemy and throw them down. Max 55% of a same-level player's health.",
+        "damage_tier": 5,
+        "cooldown_s": 75,
+        "range_studs": 50,
+        "cc": "riders push 8 studs per wave; finale 1.5 s stun",
+        "vfx": "A storm of crimson petals and ghostly samurai horsemen thunders around the ring on a rising taiko roll; her passes leave silver arcs, and the finale crashes down in a pillar of blossoms.",
+        "counter": "The ring forms during the 1.2 s windup: get out of 50 studs. Inside, the riders' waves are marked by dust: brace and sidestep her lanes. Healthy tanks can bait the finale."
+      }
+    ],
+    "awakening": {
+      "name": "The Pine Grove at Awazu",
+      "story_link": "In the Noh play Tomoe, her ghost still haunts the pine grove at Awazu where she left her lord.",
+      "effect": "Tomoe rides a white spectral horse, her long black hair streaming with crimson petals, a ghost army of the Kiso clan at her back. Thousand stacks cap at 8, and a Challenge no longer ends when a second enemy arrives. Kabura-ya splits twice. Down the Steepest Slope gains a second charge. Against the Saddle can throw a second enemy. The Charge at Awazu lasts 8 s."
+    },
+    "combo": "Z whistling arrow (splits through the crowd) > X ride down the slope (launch) > M1 x3 > C hurl one into the pack > V Ikki Tosen storm."
+  }
+]

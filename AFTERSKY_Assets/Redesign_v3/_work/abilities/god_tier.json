@@ -1,0 +1,1154 @@
+[
+  {
+    "name": "The Thunder Sovereign",
+    "type": "Element",
+    "signature_color": "storm violet and forked gold-white lightning, white-gold rim",
+    "legend": "Hidden as a baby from a father who swallowed his own children, the youngest son grew up, made the old king vomit up his brothers and sisters, and freed the one-eyed smiths and the Hundred-Handed from the pit below. The smiths forged him the thunderbolt; with it he won ten years of war against the Titans, buried the hundred-headed storm-giant under a burning mountain, and ruled from the highest summit. Whoever climbed too high, a boy driving the sun's chariot or a king faking thunder from a bronze cart, he struck out of the sky.",
+    "fantasy": "You are the ceiling of the sky: anyone who jumps, flies or climbs above you gets the bolt, and the bigger they are, the harder they fall.",
+    "signature": {
+      "name": "King of the Sky",
+      "effect": "Any enemy more than 5 studs above your feet within 100 studs is Overreaching (a gold crown-glint flickers over their head): your bolt moves turn to strike the nearest Overreaching enemy on their own and deal +15% to them. You deal +5% damage per 10 levels a target has above yours and +20% to anything larger than a player (Forms, giants, bosses), capped at +30% in total.",
+      "story_link": "No one stood above the king of the high mountain: he struck down the boy who drove the sun's chariot too high, the king who faked thunder from a chariot, and the Titans and giants of the old order."
+    },
+    "passive": {
+      "name": "The Cyclopes' Gift",
+      "effect": "Element: M1 hits from players without Iron Will pass through you as sparks (3 stamina each). Natural lightning never strikes you; in storms, one natural bolt every 8 s hits an Overreaching enemy for you (tier 2, 0.6 s gold ring first). Landing from a fall onto ground lower than where you jumped sends out a 10-stud thunder-shock (tier 1) and costs you no fall damage.",
+      "story_link": "When he freed the one-eyed smiths from the pit, they thanked him with thunder and lightning, and the sky has obeyed him ever since."
+    },
+    "m1": "Four-hit storm-palm string: two crackling jabs, a rising backhand that pops the target 5 studs up (Overreaching for 0.6 s), then a downward thunder-chop that slams them back to the ground.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Bolt for the Sun-Chariot",
+        "kind": "projectile",
+        "story_link": "The bolt he hurled at the boy who lost the reins of the sun's chariot and set the earth burning, knocking him out of the sky into the river.",
+        "effect": "TAP: snap a forked bolt in a straight line, 90 studs, near-instant (tier 2). If any enemy within 90 studs is Overreaching, the bolt ignores your aim and strikes the highest one for tier 3, slamming them to the ground: they can't jump, glide or fly for 1.5 s.",
+        "hold": "HOLD (up to 0.8 s): a gold ring opens under the cursor and a vertical bolt drops there 0.5 s after release (12-stud radius, tier 3). Airborne enemies caught are smashed down and bounce 3 studs, a free follow-up.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 90,
+        "cc": "grounded 1.5 s (no jumping or flying); hold: 0.4 s stun on airborne targets",
+        "vfx": "A gold-white fork with storm-violet edges and a whip-crack; struck fliers fall trailing gold sparks and land in a brief river-blue splash ring.",
+        "counter": "Stay at or below his height and the tap is only a straight line you can strafe. The hold's gold ring shows 0.5 s before the bolt."
+      },
+      {
+        "key": "X",
+        "name": "Down from the High Summit",
+        "kind": "dash",
+        "story_link": "He threw himself down from the summit of the high mountain as lightning to strike whoever defied him below.",
+        "effect": "TAP: rise as a reversed bolt and strike down on any point in sight within 70 studs, arriving from 40 studs up (a crackling gold ring marks it 0.3 s first). Enemies within 12 studs take tier 3 and are launched 12 studs up, which makes them Overreaching for your Z and C.",
+        "hold": "HOLD: perch on a storm cloud 30 studs above your start for up to 2 s, higher than everyone (Overreaching enemies take a tier 1 auto-spark every 0.5 s), then release to strike down at the cursor.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 70,
+        "cc": "launch 12 studs",
+        "vfx": "His body becomes a jagged gold bolt that shoots upward, then forks down into the ring with a thunder snap and a burst of violet sparks.",
+        "counter": "The crackling ring shows his landing 0.3 s early: step out or swing into it. On the cloud he hangs still in the open sky, an easy target for projectiles."
+      },
+      {
+        "key": "C",
+        "name": "Three Hundred Stones",
+        "kind": "summon",
+        "story_link": "In the war against the Titans, the Hundred-Handed he freed hurled three hundred boulders at once and buried the Titans under them.",
+        "effect": "TAP: three hundred-armed giants of grey storm-stone rise around a 30-stud circle within 70 studs and, after a 0.7 s falling shadow, hurl three volleys of boulders into it (tier 3). Overreaching and larger-than-player targets are hit by every boulder at +30% and fliers are knocked out of the air.",
+        "hold": "HOLD: the giants reach up instead: every Overreaching enemy within 70 studs is seized by a stone hand and dragged to the ground (tier 4, root 1.2 s), the way the Titans were pinned in the pit.",
+        "damage_tier": 4,
+        "cooldown_s": 13,
+        "range_studs": 70,
+        "cc": "tap: knockdown 0.5 s; hold: root 1.2 s",
+        "vfx": "Grey stone giants with a hundred arms each, veined with violet lightning, loom out of the ground; boulders trail gold sparks and burst into dust and light.",
+        "counter": "Leave the 30-stud shadow in its 0.7 s windup. Against the hold, just don't be airborne or on a roof when he casts: grounded players are never grabbed."
+      },
+      {
+        "key": "V",
+        "name": "Mountain on the Storm-Giant",
+        "kind": "aoe",
+        "story_link": "He finished the hundred-headed storm-giant by throwing a whole mountain on him; the giant still breathes fire under it, the burning mountain.",
+        "effect": "TAP: tear a smoking mountain out of the earth and hurl it onto a point within 80 studs: its shadow grows for 1.2 s, then it crashes down in a 30-stud crater (tier 5) and smoulders for 4 s (tier 1 per second, 20% slow inside). Giants, Forms and bosses take +30% from the impact (within the King of the Sky cap).",
+        "hold": "HOLD: keep the mountain overhead for up to 1.5 s, steering its shadow, then drop it with a 50-stud shockwave that knocks every enemy 20 studs away and grounds fliers for 2 s.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 80,
+        "cc": "impact center (10 studs): 0.8 s stun; hold: knockback 20 studs",
+        "vfx": "A violet-grey peak with glowing orange vents and a crown of thunderheads, a black shadow spreading below it, an earth-shaking boom and a plume of ash and gold embers.",
+        "counter": "The growing shadow shows the exact landing 1.2 s early; get out of the center. The lift is slow: any stun during it cancels the throw."
+      },
+      {
+        "key": "F",
+        "name": "Thunder That Ended the Titans",
+        "kind": "zone",
+        "story_link": "The last battle of the ten-year war, when he hurled the smiths' thunderbolts without pause until the earth burned, the sea boiled and the Titans fell into the pit.",
+        "effect": "TAP: after a 1.5 s windup (you rise 50 studs on a thunder throne as 120 studs of sky turn violet-black), storm the area for 9 s: anyone airborne is struck, each enemy gets a gold ring and a bolt every 1.5 s (tier 2), and you hurl three aimed bolts (tier 5). A 60-stud strike at your aim ends it (tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): skip the three bolts and pour the whole storm into one throw: after 2 s of gathering, a 90-stud strike lands at the cursor (tier 6, same cap).",
+        "damage_tier": 6,
+        "cooldown_s": 95,
+        "range_studs": 120,
+        "cc": "Cyclopean bolt: 1 s stun; final strike: 1.5 s stun at its center, knockback 25 studs",
+        "vfx": "The whole sky blacks out to storm violet, a colossal crown of gold-white lightning hangs over him, forked strikes walk the ground and rolling thunder shakes every camera in range.",
+        "counter": "Stay grounded and under cover: roofs and overhangs block the ring bolts, and only the three aimed throws can reach you. He hangs still 50 studs up for the whole storm: dealing 30% of his max health in 3 s knocks him off the throne and ends it."
+      }
+    ],
+    "awakening": {
+      "name": "Victor of the Titans",
+      "story_link": "When the Titans fell, the three brothers drew lots for the world, and the youngest drew the sky.",
+      "effect": "He wears a crown of standing lightning and a golden eagle circles his head. King of the Sky now marks enemies only 3 studs above him and fliers take +25% instead of +15%. Bolt for the Sun-Chariot forks into two Overreaching targets. Down from the High Summit gets a second charge. Three Hundred Stones throws a fourth volley. Thunder That Ended the Titans lasts 11 s and its final strike follows his aim while he holds."
+    },
+    "combo": "M1 x3 (pop-up) > Z tap (auto-bolts the popped target down) > X (launch 12) > hold C (drag the fliers down) > V > M1 x4."
+  },
+  {
+    "name": "The One-Eyed Wanderer",
+    "type": "Valor",
+    "signature_color": "rune blue and raven black on wanderer grey, white-gold rim",
+    "legend": "The wandering king gave one of his eyes to drink from the well of wisdom under the World Tree's root, then hung for nine nights on the windswept Tree, pierced by his own spear, until he looked down, seized the runes and fell screaming. He rode an eight-legged grey steed, threw a spear forged by dwarves that never missed, and sent two ravens, Thought and Memory, over the world every morning. He knew how the end of the world would go, the wolf, the fire, the fall, and rode out to meet it anyway.",
+    "fantasy": "Every move is a bargain: pay in blue rune-light to carve a rune into it, and make the spear that never misses worth the price.",
+    "signature": {
+      "name": "The Price of Wisdom",
+      "effect": "Holding any move pays health instead of charging: 6% of your max health (12% for C and F) leaves you as blue rune-light and is carved into the move as its rune version. Paid health becomes a Debt bar that returns at 1.5% of max health per second after 3 s without taking damage, and paying can never take you below 10% health. Each rune carved this fight gives +3% damage (max +15%).",
+      "story_link": "He paid an eye at the well for one drink of wisdom and paid himself, hung nine nights on the Tree, for the runes: everything he knows was bought."
+    },
+    "passive": {
+      "name": "Thought and Memory",
+      "effect": "Two ravens circle you. Every 8 s Thought flies out and reveals hidden or invisible enemies within 60 studs for 2 s (every 5 s while you carry Debt). Memory perches on the last enemy you hit with a rune move and shows you their move cooldowns for 4 s.",
+      "story_link": "His two ravens flew over the whole world each morning and came home at dinner to whisper everything they had seen into his ears."
+    },
+    "m1": "Five-hit spear-and-staff string: two wanderer's-staff jabs, a spinning sweep, a long spear thrust and a rune-lit butt-strike that knocks the target 8 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Thrown Over the Host",
+        "kind": "projectile",
+        "story_link": "In the first war between the gods he threw his spear over the enemy host to give them all to himself, the first spear cast in any battle.",
+        "effect": "TAP: hurl the spear that never misses at the enemy under your cursor: it homes at a steady speed for up to 110 studs, loses them only if they break line of sight, and flies back to your hand, hitting again on the way (tier 3 in total).",
+        "hold": "RUNE (pay 6%): the spear arcs high over a 25-stud area around the target and every enemy under its arc is Given: struck once (tier 3) and taking +15% damage from you and your allies for 5 s.",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 110,
+        "cc": "none; rune: Given for 5 s (+15% damage taken)",
+        "vfx": "A grey ash-wood spear wrapped in glowing blue runes with a soft homing whine; Given enemies carry a faint blue spear-rune over their heads.",
+        "counter": "Break line of sight behind any wall or pillar to shake the tap. The rune arc is slow and high: leave its blue shadow before it falls."
+      },
+      {
+        "key": "X",
+        "name": "Eight Hooves Over the Gate",
+        "kind": "dash",
+        "story_link": "His eight-legged grey steed, the best of all horses, ran over sea and sky and leapt the gate of the dead without touching it.",
+        "effect": "TAP: the grey steed bursts out of mist and you ride it 60 studs at a full gallop, trampling every enemy in the path (tier 3) and knocking them 6 studs up, a combo starter. You dismount where it stops.",
+        "hold": "RUNE (pay 6%): the steed clears the gate: a 45-stud-high leap over walls and roofs that lands up to 70 studs away with an eight-hoof stamp (15 studs, tier 3, root 1 s).",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 70,
+        "cc": "knock-up 6 studs; rune: root 1 s",
+        "vfx": "A pale grey horse with eight legs and a mane of blue mist, hooves striking rune-sparks; the gate leap leaves a ghostly blue arc in the air.",
+        "counter": "The mist puff shows the charge lane a beat early: sidestep it. The rune leap is high and visible, so stand at the edge of its landing shadow and hit him as he lands."
+      },
+      {
+        "key": "C",
+        "name": "Nine Nights on the Windy Tree",
+        "kind": "stance",
+        "story_link": "He hung nine nights on the windswept Tree, wounded by his own spear, given to himself, with no bread or drink, until he looked down and took up the runes.",
+        "effect": "TAP: a branch of the World Tree rips up through the ground at a point within 40 studs: enemies within 10 studs are hoisted 10 studs and hang there 1 s (tier 3), helpless for your spear.",
+        "hold": "RUNE (pay 12%, the full price): hang yourself on the branch for 2 s, rooted but taking 50% less damage and immune to stuns. When you drop you seize the runes: your next 3 holds cost no health and the branch whips down in a 20-stud ring (tier 4).",
+        "damage_tier": 4,
+        "cooldown_s": 14,
+        "range_studs": 40,
+        "cc": "tap: 1 s stun (hoisted); hold: self-root 2 s",
+        "vfx": "A huge ash branch tears up through a blue rune circle; hanging, he sways in a wind that blows only around him while rune-light pours down the trunk.",
+        "counter": "The rune circle cracks open 0.4 s before the branch rises. While he hangs, back off instead of hitting him and punish the ring slam, which glows before it lands; his Debt is high afterwards."
+      },
+      {
+        "key": "V",
+        "name": "Choosers of the Slain",
+        "kind": "summon",
+        "story_link": "His shieldmaidens rode over every battlefield to choose who would fall and carry the chosen up to his hall.",
+        "effect": "TAP: nine shieldmaidens dive out of the clouds onto a 40-stud area within 80 studs (gold rings 0.8 s first), each spear-strike tier 2 to anyone below. The enemy with the lowest health inside is Chosen: all nine strike them together (tier 5).",
+        "hold": "RUNE (pay 6%): the shieldmaidens choose your side: they ring you and every ally within 20 studs for 3 s, and each blocks one incoming hit and strikes the attacker back (tier 2).",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 80,
+        "cc": "Chosen: 0.8 s stun",
+        "vfx": "Nine armored riders of white-gold light with blue-feathered helms dive in spirals, horns sounding; the Chosen is lit by a single shaft of light before they strike.",
+        "counter": "The gold rings show 0.8 s early and the Chosen is always the lowest-health enemy inside: heal, or step out before they dive. The hold blocks only nine hits: spread damage with fast attacks."
+      },
+      {
+        "key": "F",
+        "name": "Song of the Eighteen Charms",
+        "kind": "zone",
+        "story_link": "After the nine nights he knew eighteen charms: to blunt enemy blades, stop arrows in flight, break fetters, quench fire, calm the wind, and a last one he told to no one.",
+        "effect": "TAP: after a 1.5 s windup (the World Tree's silhouette fills the sky over 120 studs), chant for 9 s, rooted for the first 4. Enemy projectiles inside stop and fall, enemies deal 25% less, allies shake off roots and stuns, and 18 rune-stones drop on enemies (0.6 s ring each, tier 3). The Eighteenth ends it: a 40-stud rune blast at your aim (tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "RUNE (pay 12%): the spear joins the song, flying on its own between the three nearest enemies during the chant (tier 2 per pass), and the Eighteenth grows to 60 studs.",
+        "damage_tier": 6,
+        "cooldown_s": 95,
+        "range_studs": 120,
+        "cc": "rune-stones: 0.3 s flinch; the Eighteenth: 1.5 s stun, knockback 20 studs",
+        "vfx": "A colossal blue World Tree glows against the sky, runes fall like burning hail, arrows freeze in the air, and his voice echoes in a deep chant over the whole area.",
+        "counter": "Projectiles fail inside the Tree's shadow, so close to melee while he's rooted in the first 4 s. Every rune-stone shows its ring 0.6 s early and the Eighteenth's circle glows for 1 s."
+      }
+    ],
+    "awakening": {
+      "name": "The Allfather on the High Seat",
+      "story_link": "From his high seat he could look out over all nine worlds at once and see everything that happened in them.",
+      "effect": "His missing eye now burns as a blue star in its socket and Thought and Memory grow to the size of eagles. The Price of Wisdom costs 4% (8% for C and F) and the first hold every 15 s is free. Thrown Over the Host makes a second homing pass at a new target. Nine Nights on the Windy Tree's tap hoists in a 15-stud radius. Song of the Eighteen Charms lasts 11 s and blunts enemy damage by 35%."
+    },
+    "combo": "M1 x4 > X (knock-up) > Z tap > C tap (hoist) > hold Z (rune: Given) > V on the Chosen."
+  },
+  {
+    "name": "The Weigher of Hearts",
+    "type": "Form",
+    "signature_color": "obsidian black and lapis blue with feather gold, white-gold rim",
+    "legend": "The jackal-headed god wrapped the murdered green-skinned king in linen and made the first mummy, and from then on he led every soul through the dark to the Hall of Two Truths. There he set each heart on a scale against the feather of truth while the ibis-headed scribe wrote the verdict. A heart that balanced walked on to the Field of Reeds; one heavy with wrongs was thrown to the Devourer, part crocodile, part lion, part hippo.",
+    "fantasy": "Every enemy's heart hangs over the fight like a price tag: punish the cruel twice as hard, spare the gentle, and let the Devourer sort out the rest.",
+    "signature": {
+      "name": "Heavy Hearts",
+      "effect": "Every enemy carries a heart weighed by the damage they dealt in the last 20 s, shown as a small gold scale over their head. If it outweighs the feather (more than 15% of their own max health), they are Judged: your hits deal +20% to them and the Devourer takes them first. If it is lighter, they are Spared: your hits on them deal 15% less, but each move that hits a Spared target heals you 4% of your max health.",
+      "story_link": "In the Hall of Two Truths each heart was weighed against the feather of truth: heavy hearts went to the Devourer, light ones walked on to paradise."
+    },
+    "passive": {
+      "name": "Linen of the First Mummy",
+      "effect": "Each hit on a Judged enemy winds a strip of glowing linen around them; at 5 strips they are Wrapped for 2 s: slowed 30% with healing halved. Form: +15% max health and your claw M1s reach 10 studs.",
+      "story_link": "He embalmed and wrapped the murdered king so carefully that the body could live again: the first mummy."
+    },
+    "m1": "Four-hit jackal-claw string with long reach: two raking swipes, a spinning backhand and a lunging bite that throws gold dust; every hit on a Judged target winds linen.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Feather of Truth",
+        "kind": "projectile",
+        "story_link": "The single ostrich feather of truth that sat in the other pan of the scale against every heart.",
+        "effect": "TAP: flick a golden feather 80 studs. On a Judged target it lands like a blade (tier 3) and shows their scale to everyone for 5 s; on a Spared target it is a soft touch (tier 2) that heals you 4%.",
+        "hold": "HOLD: stand the feather in the ground as a 15-stud weighing circle for 5 s that re-weighs everyone inside every second; Judged enemies in it are slowed 25% and take tier 1 per second.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 80,
+        "cc": "none (Judged: 0.3 s flinch); hold circle: 25% slow",
+        "vfx": "A tall gold feather that spins like a dart and chimes on impact; the circle is a ring of lapis hieroglyphs with a tiny scale tipping above each enemy.",
+        "counter": "Fight clean and the feather barely scratches you. The weighing circle is small and static: walk out of it."
+      },
+      {
+        "key": "X",
+        "name": "He Who Is Upon His Mountain",
+        "kind": "dash",
+        "story_link": "As guardian of the necropolis the jackal watched over the tombs from the desert cliffs and came down on anyone who robbed them.",
+        "effect": "TAP: leap up to 55 studs as a black jackal and pounce on the point or enemy you aim at (tier 3, 10-stud landing). A Judged target is pinned under your paws (root 1 s), a free follow-up; off a Spared target you bound another 30 studs in any direction and heal 4%.",
+        "hold": "HOLD: leap straight up 40 studs and perch on a ghostly cliff for up to 1.5 s, seeing every heart within 80 studs, then pounce anywhere in that range.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 80,
+        "cc": "Judged target: root 1 s",
+        "vfx": "A sleek obsidian jackal with lapis-lined ears and a trail of gold sand; the pin presses a glowing paw-print seal into the ground.",
+        "counter": "The pounce is a straight arc with a sand trail: dodge sideways as he leaves the ground. On the perch he is still and exposed for 1.5 s."
+      },
+      {
+        "key": "C",
+        "name": "The Forty-Two Judges",
+        "kind": "zone",
+        "story_link": "The forty-two judges of the hall, before whom every soul had to swear it had never done each of forty-two wrongs.",
+        "effect": "TAP: a hall of 42 seated judges rises in a 30-stud ring around you for 5 s and weighs every enemy inside at once. Judged enemies take a tier 4 verdict strike; Spared enemies are pushed gently out of the ring and heal you 4% each.",
+        "hold": "HOLD (up to 2 s): speak the Negative Confession: every hit you take adds double its damage to the attacker's heart, and on release everyone who struck you is weighed with a tier 4 verdict.",
+        "damage_tier": 4,
+        "cooldown_s": 14,
+        "range_studs": 30,
+        "cc": "verdict: 0.8 s stun on Judged targets",
+        "vfx": "Forty-two tall seated figures of black glass with gold eyes rise in a circle; a verdict is a falling bar of gold light and the boom of a gavel-drum.",
+        "counter": "Stay light: stop dealing damage for a few seconds before he casts and you are just pushed out. Against the hold, don't hit him; wait 2 s and punish."
+      },
+      {
+        "key": "V",
+        "name": "Jaws of the Devourer",
+        "kind": "grab",
+        "story_link": "The Devourer of the Dead crouched beneath the scales to eat any heart heavier than the feather; to be eaten was to die a second time, forever.",
+        "effect": "TAP: the scale pit opens under a 25-stud circle within 60 studs (gold cracks 1 s first) and the Devourer bursts up: the heaviest Judged enemy inside is caught in its jaws for 1.2 s (tier 5) and everyone else inside is knocked down (tier 4). If no one is Judged it only snaps (tier 4) and you heal 8%.",
+        "hold": "HOLD: send the Devourer prowling: it charges 70 studs toward the heaviest heart in range, smashing through anyone in the way (tier 4, knockdown) and catching the target if it reaches them (1.2 s, tier 5).",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 70,
+        "cc": "caught in the jaws: 1.2 s stun; others: knockdown 0.6 s",
+        "vfx": "A colossal beast with a crocodile's jaws, a lion's mane of gold flame and a hippo's bulk erupts from a lapis pit, jaws snapping shut with a sound like a temple door.",
+        "counter": "The gold cracks give 1 s to leave the circle. The prowling charge runs straight at the heaviest heart: that player should break line or dodge sideways at the last moment."
+      },
+      {
+        "key": "F",
+        "name": "Hall of Two Truths",
+        "kind": "transform",
+        "story_link": "The weighing itself: the heart on one pan, the feather on the other, the jackal at the plumb line, the scribe writing and the Devourer waiting below.",
+        "effect": "TAP: after a 1.5 s windup (the sky over 120 studs turns dusk-gold), become a 40-stud jackal-headed judge for 14 s: +40% max health, 25-stud claw sweeps (tier 4). Every 3 s the temple-sized scale weighs every enemy inside: Judged ones get a falling verdict (0.7 s ring, tier 5) and the Devourer bites the heaviest; Spared ones are knocked down and heal you 5% each. Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): set a single heart on the scale: the heaviest enemy is chained to the balance by a gold cord for the whole form and every weighing strikes them as Judged (still 65% capped).",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "verdict: 1 s stun; Devourer bite: 1.5 s stun",
+        "vfx": "A towering obsidian jackal-judge with lapis and gold collar, a balance the size of a temple swinging overhead, hieroglyphs scrolling across the dusk-gold sky.",
+        "counter": "Deal little damage before he casts and you are Spared: knocked down, never broken. Each verdict ring shows 0.7 s early. He is huge and slow to turn: stay behind his legs and burn his health."
+      }
+    ],
+    "awakening": {
+      "name": "Guardian of the Scales",
+      "story_link": "No heart, not even a king's, was weighed by anyone but the jackal: even the gods waited for his plumb line to settle.",
+      "effect": "His jackal head is lapis and gold, a small golden balance floats over his shoulder and the ibis-headed scribe's reed writes beside him. Heavy Hearts: the feather threshold drops to 10% and Spared targets heal him 6%. Feather of Truth throws three feathers in a fan. He Who Is Upon His Mountain pins Judged targets for 1.5 s. Jaws of the Devourer catches the two heaviest hearts. Hall of Two Truths weighs every 2 s."
+    },
+    "combo": "Z tap (weigh) > X pounce (pin a Judged target) > M1 x4 (linen) > C tap (verdict) > V."
+  },
+  {
+    "name": "The World Serpent",
+    "type": "Form",
+    "signature_color": "deep-sea teal and venom green scales, white-gold rim",
+    "legend": "The trickster's child by a giantess was thrown into the ocean by the Allfather and grew until it circled the whole world and bit its own tail. The thunder god once hooked it on a fishing line baited with an ox head and was a heartbeat from killing it before the frightened giant in the boat cut the line; in a giant-king's hall he could lift only one paw of a grey cat that was the serpent in disguise. At the end of the world it rises, floods the land and blows venom over sea and sky; the thunder god kills it, walks nine steps and falls dead from its poison.",
+    "fantasy": "Draw a circle and the fight is inside it with you: wall foes in with your own body, then let your venom count down their every step.",
+    "signature": {
+      "name": "The Endless Circle",
+      "effect": "Your body leaves a glowing teal trail on the ground that lasts 6 s; when you cross your own trail and close a loop, enemies inside are Encircled for 4 s and the coil is a solid wall to them (12% of your max health in damage to one segment opens a gap). Your venom counts Nine Steps: a poisoned enemy gets 9 green marks, one ticks off for every 4 studs they move (a dash ticks 3), and the ninth bursts (tier 3, 0.5 s stagger). Standing still lets the venom fade after 6 s.",
+      "story_link": "It ringed the world holding its own tail, and its venom killed even the thunder god, nine steps after his last blow."
+    },
+    "passive": {
+      "name": "Grew in the Deep",
+      "effect": "Form: +18% max health and you swim at full sprint speed. Each second you spend inside a loop you closed, you regenerate 1.5% of your max health and your coils grow (+5% M1 reach per stack, max 5, lost when you leave the loop).",
+      "story_link": "Thrown into the sea as a hatchling, it grew in the dark water until it could hold the whole world in its coils."
+    },
+    "m1": "Four-hit coil string: a tail lash, a body slam, a sweeping tail circle that draws a short arc of trail, and a fanged lunge that starts Nine Steps.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Ninth Step",
+        "kind": "projectile",
+        "story_link": "The thunder god's last nine steps, walking away from the dead serpent before its venom dropped him.",
+        "effect": "TAP: spit a venom glob 60 studs (tier 2) that starts Nine Steps on the target. Hitting a target that is already counting knocks 3 marks off at once, and their burst deals tier 3 when it comes.",
+        "hold": "HOLD: spray a 30-stud cone of venom mist that hangs in the air for 3 s; enemies who touch it count from 6 steps instead of 9.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 60,
+        "cc": "burst: 0.5 s stagger",
+        "vfx": "A glossy venom-green glob with a hiss; nine small green fang-marks circle the victim's feet and wink out one by one, the last with a sharp green pop.",
+        "counter": "Stand still or walk carefully and the count barely moves; the venom fades in 6 s. Dashing ticks 3 steps, so don't panic-dash."
+      },
+      {
+        "key": "X",
+        "name": "Cast into the Deep",
+        "kind": "dash",
+        "story_link": "The Allfather threw the young serpent into the deep sea that rings the world, where it sank and grew.",
+        "effect": "TAP: lunge 50 studs as a striking serpent, leaving trail behind you; the first enemy bitten takes tier 3, starts Nine Steps and is knocked 8 studs up, a combo starter.",
+        "hold": "HOLD: sink into ground or water and swim up to 70 studs for up to 2 s as a teal ripple (the buried path still counts as trail), then burst up under the cursor, launching enemies within 10 studs (tier 3).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 70,
+        "cc": "knock-up 8 studs; hold: launch 10 studs",
+        "vfx": "A long teal-and-gold serpent body whips forward, scales flashing; underground, a ripple of sea-green light and sand races toward the target.",
+        "counter": "The lunge is a straight line: sidestep. The ripple shows exactly where he swims: jump as it reaches you."
+      },
+      {
+        "key": "C",
+        "name": "The Giant-King's Grey Cat",
+        "kind": "counter",
+        "story_link": "In the giant-king's hall the thunder god was dared to lift a grey cat and could raise only one paw: the cat was the World Serpent in disguise, too vast to move.",
+        "effect": "TAP: curl into a huge grey cat for 1.5 s: you can't be knocked back, launched, pulled or grabbed, and anyone who tries is stunned 0.8 s and counts Nine Steps from 6. Then you uncoil in a 15-stud tail sweep (tier 3) that draws a full circle of trail, closing a loop at once.",
+        "hold": "HOLD: stay the cat for up to 3 s, drawing a 25-stud circle of trail that closes the moment you release: everyone inside is Encircled.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 25,
+        "cc": "anyone who tries to move him: 0.8 s stun",
+        "vfx": "A giant smoke-grey cat with sea-green eyes and a tail that trails teal light; it sits heavy as a mountain, one paw lifting slightly when struck.",
+        "counter": "Plain damage still works on the cat: shoot it, don't grab or push it. Step out of the 25-stud circle before he releases the hold."
+      },
+      {
+        "key": "V",
+        "name": "Hooked on the Ox-Head",
+        "kind": "aoe",
+        "story_link": "Hooked on the thunder god's ox-head bait, it reared out of the sea glaring and spitting venom until the terrified giant cut the line and it sank back.",
+        "effect": "TAP: rear up as a 40-stud serpent head (1 s windup, the ground bulges) and crash down on a 30-stud area within 60 studs (tier 5). The crash leaves a ring of trail around the crater, Encircling everyone inside, and throws a 50-stud surge of seawater outside it that knocks enemies 18 studs.",
+        "hold": "HOLD: stay reared for up to 2 s with the broken hook in your jaw, spewing venom over a 45-stud cone (Nine Steps from 5 on everyone hit), then crash.",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 60,
+        "cc": "crash center: 1 s stun; surge: knockback 18 studs",
+        "vfx": "A colossal teal head with a bronze hook and a frayed line in its jaw towers over the field, then slams down in a burst of sea spray and gold light.",
+        "counter": "The ground bulge shows the landing 1 s early. Get outside the 30-stud crater: the surge pushes you away from his loop instead of into it."
+      },
+      {
+        "key": "F",
+        "name": "Girdle of the World",
+        "kind": "transform",
+        "story_link": "At the end of the world the serpent let go of its tail and heaved onto the land, flooding it with the sea and blowing venom over all the sky.",
+        "effect": "TAP: after a 1.5 s windup (a 120-stud teal ring rises), become the World Serpent for 12 s, your body ringing the area and Encircling everyone inside (a gap stays open 1.5 s). The sea floods in (20% slow), venom rains (Nine Steps, bursts tier 4), and head and tail strike anywhere inside (0.8 s marker, tier 5). The ring tightens 15 studs every 3 s. Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): bite your tail at once: the ring closes with no gap but starts at 80 studs and lasts 9 s.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "head strike: 1.2 s stun; tail sweep: knockback 15 studs",
+        "vfx": "A serpent big enough to wall in the battlefield rises from the earth in a ring of teal and gold, sea water pours in and green venom falls from the sky like rain.",
+        "counter": "Run for the gap in the first 1.5 s, or deal 12% of his max health to one segment to open a new one. Every strike shows its marker 0.8 s early, and standing still in the flood stops the venom ticking."
+      }
+    ],
+    "awakening": {
+      "name": "Risen at the World's End",
+      "story_link": "On the last day it rose from the sea, and the god who killed it did not survive its venom.",
+      "effect": "His scales turn storm-teal ringed with gold and venom drips from his fangs like green starlight. The Endless Circle: the trail lasts 9 s and Encircled enemies start counting Nine Steps from 6. The Ninth Step spits three globs in a fan. Cast into the Deep swims 100 studs. The Giant-King's Grey Cat lasts 2 s. Girdle of the World forms a double ring and the inner ring tightens twice as fast."
+    },
+    "combo": "M1 x3 (trail arc) > X tap (bite, knock-up) > Z > C tap (closes a loop) > V crash inside the loop."
+  },
+  {
+    "name": "The Broken Moon",
+    "type": "Element",
+    "signature_color": "moon silver and twilight violet with a soft rose glow, white-gold rim",
+    "legend": "Before the war she was the moon goddess who watched over night travelers, the lantern every lost walker looked up to on the road home. When a city-sized Myth Engine fired the war's final blow at the world, she turned her face toward it and took the shot herself. She broke into three pieces that still hang in the sky, Crescent, Half and Full: she chose to shatter rather than let the world below her break.",
+    "fantasy": "Turn the broken moon overhead to change your own gravity, light the road for your friends, and take the blow for them when it matters.",
+    "signature": {
+      "name": "Three Pieces",
+      "effect": "Three moon pieces hang over you and one is aligned (lit) at a time: Crescent (light gravity: +20% speed, longer jumps, moves reach 25% farther), Half (balanced gravity: 15% damage reduction, moves also shield allies they touch for 5% of max health) or Full (heavy gravity: +20% damage, moves slam enemies down). The alignment turns one step on its own every 12 s and whenever you cast C, and every move changes with the aligned piece. Shields you give are 25% stronger under Half.",
+      "story_link": "She broke into exactly three pieces taking the Myth Engine's shot, and the pieces still turn in the sky, each one a different face of her."
+    },
+    "passive": {
+      "name": "Lantern for Night Travelers",
+      "effect": "Element: M1 hits from players without Iron Will pass through you as silver mist (3 stamina each). Allies within 40 studs are lit by your moonlight: you see their health, and you move 30% faster toward any of them below 30% health. You fall at 60% speed and can hover for 1.5 s.",
+      "story_link": "She watched over night travelers, the light that showed lost walkers the road home."
+    },
+    "m1": "Four-hit moon-palm string: two silver crescent swipes, a rising palm and a gravity press that shoves the target 10 studs (under Full it slams them down instead).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Light on the Lost Road",
+        "kind": "aoe",
+        "story_link": "The moonlight she laid on the roads so night travelers could find their way home.",
+        "effect": "TAP: drop a 12-stud column of moonlight on a point within 80 studs after a 0.4 s silver circle (tier 3). Crescent: the column sweeps 25 studs along your aim. Half: allies inside gain a 10% max health shield. Full: enemies inside are slammed down and can't jump for 1.5 s.",
+        "hold": "HOLD: lay a 70-stud road of moonlight along your aim for 5 s: allies on it move 25% faster and enemies who cross it are pinned in its light (root 0.6 s, once each).",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 80,
+        "cc": "Full: grounded 1.5 s; hold: root 0.6 s",
+        "vfx": "A soft silver pillar edged in rose light falls with a chime like a struck glass; the road is a ribbon of pale moonlight with drifting motes.",
+        "counter": "It needs open sky: indoors or under a roof the column can't reach you. The silver circle shows 0.4 s before it falls."
+      },
+      {
+        "key": "X",
+        "name": "The Pieces Fell Upward",
+        "kind": "dash",
+        "story_link": "When she broke, her pieces did not fall on the world they had saved: they fell upward into the sky and stayed there.",
+        "effect": "TAP: flip your own gravity and fall 55 studs in any direction, straight up included, then drift. Recast to crash down with a 20-stud shockwave that launches enemies 10 studs (tier 3), a combo starter. Crescent gives one extra flip in the air; Half lets one touched ally fall with you; Full doubles the shockwave's radius.",
+        "hold": "HOLD: take an enemy with you: seize one enemy within 8 studs and fall 30 studs upward together, then let go so they drop to a knockdown landing (tier 3).",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 55,
+        "cc": "launch 10 studs; hold: knockdown 0.8 s",
+        "vfx": "She tumbles upward through a ring of violet light, trailing silver dust; the crash cracks the ground in a crescent pattern.",
+        "counter": "She drifts slowly at the top of the fall: shoot her there. The crash shockwave glows around her for 0.3 s before it hits."
+      },
+      {
+        "key": "C",
+        "name": "Turn Your Face",
+        "kind": "counter",
+        "story_link": "The moment she turned her face toward the Myth Engine to take the last blow of the war herself.",
+        "effect": "TAP: turn the pieces one step and release a 30-stud gravity pulse shaped by the new alignment (tier 3): Crescent throws enemies 20 studs away, Half lifts them weightless for 1 s, Full pulls them 15 studs inward and slams them down.",
+        "hold": "HOLD (up to 2 s): take the blow for someone: a moonlight shield covers you or an ally within 40 studs and absorbs up to 30% of max health. Whatever it absorbed cracks and bursts outward when you release (up to tier 4, 20 studs).",
+        "damage_tier": 4,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "Crescent: knockback 20 studs; Half: 1 s weightless; Full: knockdown 0.6 s",
+        "vfx": "The three pieces overhead rotate with a deep bell tone and a ring of gravity ripples outward; the shield is a cracked silver disc that splinters into rose-white shards.",
+        "counter": "Watch which piece lights up: it tells you what the pulse will do. Don't feed the shield: stop hitting it and its burst is weak."
+      },
+      {
+        "key": "V",
+        "name": "Belt of Broken Light",
+        "kind": "aoe",
+        "story_link": "The belt of moon debris that still circles between her three pieces, the wreckage of the night she broke.",
+        "effect": "TAP: a 40-stud ring of moon debris spins up around you for 3 s; enemies inside are caught in orbit, swung around you twice and flung 30 studs outward (tier 4). Crescent: a faster orbit that throws 45 studs. Half: the debris blocks projectiles aimed at you and allies inside. Full: enemies are slammed into the ground instead of flung (tier 5).",
+        "hold": "HOLD: throw the belt: the debris ring flies to a point within 70 studs and orbits there for 3 s, catching enemies inside the same way.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 70,
+        "cc": "orbit: 1.2 s stun then knockback 30 studs; Full: 1 s stun",
+        "vfx": "Glittering silver rocks and rose-lit dust whirl in a wide halo, pulling caught players in a smooth spiral before flinging them out with a whoosh.",
+        "counter": "The debris gathers for 0.6 s before the orbit catches: dash out of the 40-stud ring. Iron Will lets you break orbit early at the cost of stamina."
+      },
+      {
+        "key": "F",
+        "name": "The Night She Broke",
+        "kind": "aoe",
+        "story_link": "The war's final blow: a city-sized Myth Engine fired at the world, and she turned her face to it, took the shot and broke into three.",
+        "effect": "TAP: after a 2 s windup (a city-sized Myth Engine charges on the black horizon), every ally within 120 studs gets a 40% max health shield for 6 s. The beam fires at your chosen point; you take it and shatter, and three pieces crash on enemies (1.2 s shadow each): Crescent (30 studs, tier 4), Half (40 studs, tier 4), Full (50 studs, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): steer each falling piece's shadow yourself for up to 1 s before it lands.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "Full crater: 1.5 s stun, knockback 25 studs; other pieces: knockdown 0.6 s",
+        "vfx": "A blinding white beam splits the black sky and breaks on a silver disc; the moon shatters into three glowing pieces that fall trailing violet fire and rose dust.",
+        "counter": "Each piece throws a shadow 1.2 s before it lands: leave it. Hit her during the 2 s windup while she floats still, or break her allies' shields before the pieces fall."
+      }
+    ],
+    "awakening": {
+      "name": "Whole for One Night",
+      "story_link": "From one spot in the Wound, at 3:12 at night, the three pieces line up in the floodwater's reflection and she looks whole again.",
+      "effect": "Her three pieces orbit close around her head like a broken crown and her rose glow brightens to full moonlight. Three Pieces: she can align two pieces at once (both effects at 70%). Light on the Lost Road drops three columns in a crescent. Turn Your Face's shield covers two allies at once. The Night She Broke drops a fourth piece at the center, the whole moon's reflection (tier 4)."
+    },
+    "combo": "Z under Full (grounded) > M1 x3 > X recast crash (launch) > C tap (turn to Full: slam) > V."
+  },
+  {
+    "name": "The Fire-Thief",
+    "type": "Valor",
+    "signature_color": "stolen-fire orange with a blue-white core over chain-iron grey, white-gold rim",
+    "legend": "The titan whose name means forethought shaped people out of clay and tricked the king of the gods into choosing bones wrapped in fat as the gods' share of every sacrifice. When fire was taken from people as punishment, he stole it back from heaven hidden in a hollow fennel stalk. For that he was chained to a peak in the Caucasus, where an eagle came every day to tear at him and every night his wounds grew back, until a passing hero shot the eagle and broke the chains.",
+    "fantasy": "Rob the enemy of time itself: every hit makes their cooldowns longer and yours shorter, and you hand the stolen fire to your friends.",
+    "signature": {
+      "name": "Steal and Give",
+      "effect": "Every hit you land steals Fire: the target's running cooldowns grow by 0.4 s and yours shrink by the same, and you bank 1 Fire (max 10, shown as embers in your chest). Giving Fire to an ally takes 1 s off their cooldowns per Fire and lights their next hit. Chained, his wounds regrow: while you are stunned, rooted, grabbed or slowed, you regenerate 3% of your max health per second.",
+      "story_link": "He stole fire from the gods to give it to people; chained to the rock, his torn body healed every night."
+    },
+    "passive": {
+      "name": "Fire in a Hollow Stalk",
+      "effect": "While you carry 5 or more Fire, your M1s ignite for 2 s. Banked Fire is never lost when you are knocked down. Every Fire you give away also shields you for 2% of your max health.",
+      "story_link": "He carried the stolen ember inside a hollow fennel stalk, where it smouldered unseen all the way down from heaven."
+    },
+    "m1": "Four-hit chain-and-stalk string: two blazing chain lashes, a fennel-stalk swing that leaves embers and a chain wrap that drags the target 6 studs to you; every hit steals Fire.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Ember in the Fennel",
+        "kind": "grab",
+        "story_link": "He hid the stolen ember inside a hollow fennel stalk, where it smouldered unseen as he carried it out of heaven.",
+        "effect": "TAP: lunge 15 studs with an open palm that snatches the target's fire (tier 2): steal 3 Fire at once, 1.2 s added to their cooldowns, and hide it in your stalk.",
+        "hold": "HOLD: open the stalk and pour your banked Fire out as a 40-stud flame stream for up to 1.5 s (tier 3, 1 Fire per 0.3 s, ignites for 3 s).",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 40,
+        "cc": "none",
+        "vfx": "His palm flares blue-white as it closes on a thread of orange fire pulled out of the target's chest; the stream roars out of a glowing green fennel stalk.",
+        "counter": "The lunge is short and his hand glows before it: back off 15 studs. The stream drains his Fire, so survive it and he has nothing left to give."
+      },
+      {
+        "key": "X",
+        "name": "Down from the Hearth of Heaven",
+        "kind": "dash",
+        "story_link": "The thief who climbed into heaven and ran back down to earth with the gods' fire hidden on him.",
+        "effect": "TAP: sprint 55 studs as a comet of stolen fire; every enemy you pass loses 1 Fire to you and is knocked aside, and the last one is kicked 10 studs up (tier 3), a combo starter.",
+        "hold": "HOLD: carry the fire to a friend: dash to an ally within 60 studs and hand them all your banked Fire on arrival, landing in a 12-stud flame ring that shoves enemies off them (tier 2).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 60,
+        "cc": "knock-up 10 studs",
+        "vfx": "He streaks as an orange comet with a blue-white core, chain links rattling behind; the gift ring is a bloom of gold flame shaped like an open hand.",
+        "counter": "The sprint is a straight line with a glowing start: step aside. Peel the ally he dashes to and his landing ring hits nothing."
+      },
+      {
+        "key": "C",
+        "name": "Fire for the Clay-Born",
+        "kind": "buff",
+        "story_link": "He gave the stolen fire to the people he had shaped from clay, and with it every craft and art.",
+        "effect": "TAP: throw all your banked Fire as a burning gift to one ally within 60 studs (or keep it yourself): each Fire takes 1 s off all their cooldowns and shields them for 3% max health, their next 3 hits ignite, and the gift bursts in a 12-stud bloom around them (tier 3 to enemies).",
+        "hold": "HOLD: kindle the first hearth: a 20-stud ring of firelight for 6 s; allies inside lose 1 s of cooldowns and heal 2% each second, and enemies inside lose 1 Fire to you each second.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 60,
+        "cc": "none",
+        "vfx": "A ball of orange fire with a blue heart arcs to the ally and opens like a flower; the hearth is a ring of clay-red stones around a tall gold flame.",
+        "counter": "He's weak alone: separate him from his team so the gift has no one to go to. Stand outside the hearth ring or he keeps stealing."
+      },
+      {
+        "key": "V",
+        "name": "Chained on the Caucasus",
+        "kind": "trap",
+        "story_link": "He was chained with unbreakable chains to a peak in the Caucasus, where the eagle came for him every day.",
+        "effect": "TAP: drive a pillar of mountain rock up at a point within 50 studs (0.8 s cracks first): adamant chains lash out and bind the three nearest enemies within 20 studs to it (root 1.5 s, tier 4), then a bronze eagle dives on the pillar, hitting everyone bound (tier 5 total).",
+        "hold": "HOLD: chain yourself to the rock for 3 s: rooted but unstoppable, you regrow 6% of your max health per second and steal 1 Fire from everyone who hits you; the chains shatter at the end in a 20-stud lash (tier 4).",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "root 1.5 s; eagle dive: 0.6 s stun",
+        "vfx": "A jagged grey peak bursts from the ground hung with glowing iron chains; a bronze eagle with fire in its wings screams down from above.",
+        "counter": "The cracks show the pillar 0.8 s early and the chains only reach 20 studs: stay wide. Against the hold, stop hitting him: every hit feeds him Fire."
+      },
+      {
+        "key": "F",
+        "name": "Torch Lit at the Sun's Wheel",
+        "kind": "zone",
+        "story_link": "In the oldest telling he climbed to heaven, lit his torch at the wheel of the sun's chariot and carried fire down to people who had none.",
+        "effect": "TAP: after a 1.5 s windup (the sun's wheel blazes over 120 studs), three walls of stolen sunfire sweep the area over 8 s (0.8 s line first, tier 4), each adding 2 s to struck enemies' cooldowns. Then you give it away: allies inside get half their cooldowns back and +20% damage for 8 s, and the Gift bursts 40 studs around you (tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): keep the torch: no gift to allies, but your own cooldowns reset fully and the Gift burst grows to 60 studs.",
+        "damage_tier": 6,
+        "cooldown_s": 95,
+        "range_studs": 120,
+        "cc": "flame wall: knockback 12 studs; Gift burst: 1.2 s stun",
+        "vfx": "A huge golden chariot wheel spins in the sky, raining sunfire; walls of orange flame with blue-white cores sweep the ground and allies glow like torches.",
+        "counter": "Every wall shows its orange line 0.8 s early: cross it between waves or jump it. The final burst is centered on him, so get out of 40 studs before the gift."
+      }
+    ],
+    "awakening": {
+      "name": "Unchained by the Hero's Arrow",
+      "story_link": "A passing hero shot the eagle and broke the chains; the titan walked free wearing a ring made from his chain with a chip of the rock set in it, so the old sentence would still be kept.",
+      "effect": "He wears a single iron ring set with a chip of grey rock, and his chains now glow molten gold. Steal and Give: he banks up to 15 Fire and each hit steals 0.6 s. The Ember in the Fennel steals 5 Fire. Down from the Hearth of Heaven passes through two allies and gives to both. Chained on the Caucasus binds four enemies. Torch Lit at the Sun's Wheel gives allies a full cooldown reset."
+    },
+    "combo": "M1 x3 (steal) > Z tap (steal 3) > X (knock-up) > V tap (chains) > C to your best ally with all your Fire."
+  },
+  {
+    "name": "The Lord Below",
+    "type": "Element",
+    "signature_color": "underworld violet-black glittering with garnet red and emerald, white-gold rim",
+    "legend": "When three brothers drew lots for the world after the Titans fell, the eldest drew the realm below and almost never left it. Once he rode his black chariot up through a chasm in a flowering meadow and carried the grain goddess's daughter down to be his queen; she ate six pomegranate seeds below, so she must return to him for part of every year. He wore a helm of darkness forged by the one-eyed smiths, owned every jewel and seed under the earth, and let no soul go back up, except once, for a singer who looked behind him too soon.",
+    "fantasy": "Rule two worlds at once: slip under the floor where no one can touch you, then pull one enemy down into your kingdom, where the duel is yours.",
+    "signature": {
+      "name": "Two Realms",
+      "effect": "Your moves can step you Below, a shadow layer under the floor: untargetable, at 60% speed, for up to 3 s, seeing every enemy above as a warm silhouette while a dark ripple on the ground shows where you are. You can also drag one foe Below for a duel: no one above can hit either of you, you deal +25% and take 15% less, and it ends early if they deal 15% of your max health to you. Both of you surface where you went down.",
+      "story_link": "He ruled the realm under the living world and took only one person down alive: the queen he carried off through a chasm in the earth."
+    },
+    "passive": {
+      "name": "Wealth Under the Earth",
+      "effect": "Element: M1 hits from players without Iron Will pass through you as shadow (3 stamina each). Every 4 s you spend Below or out of combat grows a garnet in your crown (max 3); each garnet absorbs one hit of up to 8% of your max health.",
+      "story_link": "He was called the wealthy one: every jewel, metal and seed under the earth belonged to him."
+    },
+    "m1": "Four-hit bident string: two forked thrusts, a sweeping shadow arc and a downward stab that sinks the target ankle-deep (0.3 s slow), garnet sparks flying from every hit.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Six Seeds Eaten Below",
+        "kind": "projectile",
+        "story_link": "Below, the queen he took ate six pomegranate seeds, and whoever eats the food of the dead must come back to it.",
+        "effect": "TAP: flick six garnet seeds in a fan, 50 studs (tier 2, tier 3 if all six land); each seed stays on its target for 8 s. A target carrying six seeds is Bound Below: The Narcissus Meadow can take them from 40 studs, and when you surface near them they are pulled half under (root 1 s).",
+        "hold": "HOLD: crack a whole pomegranate on the ground: a 15-stud burst of red juice plants 3 seeds on everyone it touches and stains the floor for 5 s; surfacing from Below on the stain gives your next hit +20%.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 50,
+        "cc": "Bound Below target: root 1 s when you surface beside them",
+        "vfx": "Six glossy garnet seeds glint in a fan and stick like tiny red stars; the burst is a splash of deep red juice that dries into garnet glitter.",
+        "counter": "The fan is narrow: sidestep its edge so fewer seeds land. Seeds fade after 8 s, so play keep-away until they do."
+      },
+      {
+        "key": "X",
+        "name": "Helm of the Unseen",
+        "kind": "dash",
+        "story_link": "The helm of darkness the one-eyed smiths forged for him in the war against the Titans, which made its wearer impossible to see.",
+        "effect": "TAP: put on the helm and sink Below for up to 2.5 s (untargetable, 60% speed, the dark ripple shows where you are), then surface with a bident upthrust that launches enemies within 10 studs 10 studs up (tier 3), a combo starter.",
+        "hold": "HOLD: wear the helm above ground instead: invisible beyond 15 studs (a faint shimmer inside it) and 40% faster for 4 s; your first hit out of it deals +30%.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 45,
+        "cc": "launch 10 studs",
+        "vfx": "A tall bronze helm with an emerald crest closes over his face and he melts into a pool of violet-black shadow; the upthrust bursts out in a spray of garnet light.",
+        "counter": "Watch the ripple: it is slow, so stand where it is heading and swing when he rises. Area moves on the ripple don't hit him, but they make him surface somewhere else."
+      },
+      {
+        "key": "C",
+        "name": "The Narcissus Meadow",
+        "kind": "grab",
+        "story_link": "The earth split open in a flowering meadow while she reached for a narcissus, and he rode up out of the chasm and took her down.",
+        "effect": "TAP: the ground cracks under one enemy within 12 studs (40 if Bound Below; 0.4 s crack first) and you drag them Below for a 4 s duel (tier 3 on the drag): no one above can touch either of you, you deal +25% and take 15% less, and it ends early if they deal 15% of your max health.",
+        "hold": "HOLD: plant a pale narcissus within 40 studs for 8 s: the first enemy who touches it is dragged Below and you sink and surface beside them for the same 4 s duel.",
+        "damage_tier": 3,
+        "cooldown_s": 15,
+        "range_studs": 40,
+        "cc": "drag: 0.5 s stun as they are pulled under",
+        "vfx": "White narcissus flowers bloom and wilt in a ring as the ground tears open in violet light; Below, the world turns to dark glass with the living world as a glowing ceiling.",
+        "counter": "The 12-stud reach is short and the crack shows 0.4 s early: dash. In the duel, burst him for 15% of his max health to break out early. Never touch a lone narcissus."
+      },
+      {
+        "key": "V",
+        "name": "Four Black Horses",
+        "kind": "dash",
+        "story_link": "His chariot of four black immortal horses burst up out of the earth and plunged back down with his queen before anyone could follow.",
+        "effect": "TAP: a chasm splits 70 studs along your aim (0.8 s violet crack first) and your black chariot gallops out of it along the line, trampling everyone in the way (tier 5) and dragging them 20 studs before dropping them half-sunk in the earth (root 1 s).",
+        "hold": "HOLD: ride the chariot yourself the whole 70 studs, then plunge Below at the end of the chasm with one enemy you trampled for a 3 s duel.",
+        "damage_tier": 5,
+        "cooldown_s": 19,
+        "range_studs": 70,
+        "cc": "root 1 s (half-sunk); drag 20 studs",
+        "vfx": "Four black horses with emerald eyes and manes of smoke haul a chariot of dark bronze and garnet out of a glowing violet rift, hooves thundering.",
+        "counter": "The crack shows the whole 70-stud lane 0.8 s early: step off the line. The hold commits him to the full ride, so be waiting at the end of the chasm."
+      },
+      {
+        "key": "F",
+        "name": "Where the Five Rivers Meet",
+        "kind": "zone",
+        "story_link": "His kingdom was ringed by five rivers: of oaths, of woe, of wailing, of fire, and of forgetting, which wipes the memory of anyone who drinks from it.",
+        "effect": "TAP: after a 1.5 s windup (violet cracks split 120 studs), the realm below rises for 10 s and five rivers cross it (0.8 s glow first): Fire burns (tier 4), Wailing slows 35%, Woe deals tier 2 per second, Oaths bars dashing 2 s, Forgetting resets the crosser's last-used move. You step Below anywhere inside. Then the earth closes over everyone (1.2 s marker, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): raise only the river of forgetting, wider and lasting the full 10 s, and the closing strike drags the lowest-health enemy into a final 4 s duel.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "Wailing: 35% slow; Oaths: no dashing for 2 s; closing: 1.5 s stun",
+        "vfx": "The ground turns to black glass glittering with garnets and emeralds, five glowing rivers wind across it (red fire, grey mist, violet tears, black water, silver forgetting) and a pale black sun hangs above.",
+        "counter": "Every river glows 0.8 s before it flows: stay on the dry ground between them. The closing marker shows 1.2 s early, and a team that stays together can break his duels by bursting him."
+      }
+    ],
+    "awakening": {
+      "name": "King in the Halls of the Earth",
+      "story_link": "Every year his queen goes back below to sit beside him, and while she is there the world above turns grey with winter.",
+      "effect": "He wears the helm of darkness with a burning emerald crest and a crown of garnets, and frost spreads where he steps. Two Realms: he can stay Below for 4.5 s at 80% speed. Six Seeds Eaten Below binds at five seeds. The Narcissus Meadow's duel lasts 5 s. Four Black Horses drags its victims 30 studs. Where the Five Rivers Meet lasts 12 s."
+    },
+    "combo": "Z (six seeds) > X sink and upthrust (launch) > M1 x3 > C from 40 studs (Bound Below) > in the duel, M1 x4 > V."
+  },
+  {
+    "name": "The Grey-Eyed Strategist",
+    "type": "Valor",
+    "signature_color": "owl grey and olive silver with a storm-blue eye glow, white-gold rim",
+    "legend": "She sprang fully armed from her father's head when the smith split it with an axe, with a war cry that shook the sky and stopped the sun's horses. She won her city from the sea god with the gift of an olive tree, lent a hero her polished shield so he could fight a gorgon by reflection, and stood in a mortal's chariot at Troy to drive his spear into the war god himself. In the end it was her plan, the wooden horse, that ended ten years of siege in one night.",
+    "fantasy": "Learn your enemy as you fight: every move you beat makes you harder to hurt with it, until you can hand it straight back.",
+    "signature": {
+      "name": "Studied",
+      "effect": "Every enemy move you block, parry or dodge (a sidestep that makes it miss) is Studied for that enemy for the rest of the fight: it deals 25% less to you, 40% less once studied twice, and its hitbox shows to you as a silver outline 0.3 s before it fires. Your C turns Studied moves back on their users. You see every enemy's Studied moves listed under their name.",
+      "story_link": "The goddess of wisdom won by understanding her enemy: she planned the fall of Troy, and taught a hero to turn the gorgon's own power back on her with a polished shield."
+    },
+    "passive": {
+      "name": "Sprang Forth Armed",
+      "effect": "You start every fight wearing Armor worth 15% of your max health that absorbs damage first and rebuilds after 8 s out of combat. Your owl rides your shoulder and turns its head toward any hidden or invisible enemy within 30 studs.",
+      "story_link": "She was born already in armor with a spear in her hand, and the owl, the bird of wisdom, was always with her."
+    },
+    "m1": "Five-hit spear-and-shield drill: two spear thrusts, a shield bash that staggers, a low sweep and a long spear lunge that pushes 10 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Spear She Guided",
+        "kind": "projectile",
+        "story_link": "At Troy she stood in a mortal's chariot and drove his thrown spear home into the war god himself.",
+        "effect": "TAP: hurl your spear 90 studs after a 0.3 s silver glint (tier 3). If the enemy who last cast a Studied move is within 90 studs, it bends in flight to find them and deals +25%.",
+        "hold": "HOLD: guide it: throw and steer the spear with your aim for up to 1.5 s; it pierces up to 3 enemies and pins the last one to the ground (root 1 s).",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 90,
+        "cc": "hold: root 1 s",
+        "vfx": "A silver-tipped olive-wood spear with a storm-blue trail; when it bends, a faint owl's-eye glyph flashes on the target.",
+        "counter": "The glint gives 0.3 s warning. The guided spear is slow while steered: break line of sight behind cover."
+      },
+      {
+        "key": "X",
+        "name": "Sprang from Her Father's Brow",
+        "kind": "dash",
+        "story_link": "Born fully armed out of her father's head with a war cry that shook heaven, earth and sea and stopped the sun's horses in the sky.",
+        "effect": "TAP: burst 50 studs in a gleaming arc and land shield-first (tier 3): enemies within 15 studs are launched 10 studs, a combo starter.",
+        "hold": "HOLD: land with her birth cry: every enemy within 25 studs is staggered 0.5 s, and any move they cast in the next 2 s is Studied at once.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 50,
+        "cc": "launch 10 studs; hold: 0.5 s stun",
+        "vfx": "She bursts out of a flash of storm-blue light in full bronze armor and lands in a ring of silver sparks; the cry is a ringing shout that ripples the air.",
+        "counter": "Her arc is visible from takeoff: move out of the 15-stud landing. After a war cry, use nothing for 2 s and she learns nothing."
+      },
+      {
+        "key": "C",
+        "name": "The Polished Shield",
+        "kind": "counter",
+        "story_link": "She lent a hero her polished bronze shield so he could face the gorgon only in its reflection and turn her own power against her.",
+        "effect": "TAP: raise the mirror-bright shield for 0.8 s, guarding from the front. The first enemy move that touches it is Studied at once; if it was already Studied, it is turned back: a silver echo of that move flies back along its path to its user at its own damage tier (max tier 4), without its CC.",
+        "hold": "HOLD (up to 2 s): set the shield and plant your feet: block everything from the front, covering allies in a 15-stud cone behind you, then bash forward 15 studs on release (tier 3).",
+        "damage_tier": 4,
+        "cooldown_s": 12,
+        "range_studs": 15,
+        "cc": "hold bash: 0.6 s stun",
+        "vfx": "A round bronze shield polished to a mirror that shows the attacker's own reflection; a turned-back move flies home as a silver ghost of itself.",
+        "counter": "It only guards the front for 0.8 s: hit her from the side or bait it with a move she hasn't Studied. Grabs pass through the hold."
+      },
+      {
+        "key": "V",
+        "name": "The Horse Left at the Gates",
+        "kind": "construct",
+        "story_link": "Her plan ended the war: a hollow wooden horse left at Troy's gates and wheeled inside, and at night the warriors hidden in it opened the city.",
+        "effect": "TAP: a 30-stud wooden horse rolls 60 studs along your aim, knocking enemies down (tier 4), then stands for 6 s as cover you and allies can climb. Recast, or when it is destroyed: its hatch bursts and bronze warriors pour out in a 25-stud ring, striking everyone around it (tier 5).",
+        "hold": "HOLD: hide inside with up to 2 allies within 10 studs; it rolls 60 studs and when it stops you all burst out together, your first hits dealing +25%.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 60,
+        "cc": "roll: knockdown 0.6 s; burst: knockback 15 studs",
+        "vfx": "A towering horse of pale wood on bronze wheels, olive garlands on its neck; the hatch blows open in silver light as spectral warriors leap out shouting.",
+        "counter": "Get out of the roll lane, then never stand next to the horse: its burst is 25 studs. It has 25% of her max health, so you can break it early, but it bursts when it breaks."
+      },
+      {
+        "key": "F",
+        "name": "Victory in Her Right Hand",
+        "kind": "summon",
+        "story_link": "In her great temple she stood forty feet tall in gold and ivory, spear and shield beside her and winged Victory standing in her open right hand.",
+        "effect": "TAP: after a 1.5 s windup (silver light floods 120 studs), a 60-stud gold-and-ivory colossus of you rises for 12 s and allies inside share Studied. Every 2 s it spears the enemy who last cast a Studied move (0.8 s marker, tier 4), and winged Victory dives on enemies below 40% health (tier 5). A 50-stud shield slam ends it (1 s marker, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): Victory flies to an ally instead and rides their shoulder for 12 s, giving them +20% damage and the colossus's spear on whoever they target.",
+        "damage_tier": 6,
+        "cooldown_s": 95,
+        "range_studs": 120,
+        "cc": "spear thrust: 1 s stun; shield slam: 1.5 s stun, knockback 20 studs",
+        "vfx": "A colossal goddess in gold and ivory with a crested helm rises behind her, a small winged Victory of white-gold light in her palm, owls circling the spearhead.",
+        "counter": "The colossus aims at whoever cast a Studied move most recently: switch to moves she hasn't seen. Every strike shows its marker first, and she herself stays player-sized and hittable."
+      }
+    ],
+    "awakening": {
+      "name": "Guardian of the City",
+      "story_link": "When invaders burned her city, her sacred olive tree put out a new green shoot the very next day.",
+      "effect": "She wears a high crested gold helm with an owl on the crest, and olive leaves drift around her. Studied: a single block or dodge studies a move twice (40% at once) and a third study reaches 55%. The Spear She Guided can be steered for 2.5 s. The Polished Shield turns back moves up to tier 5. The Horse Left at the Gates carries four allies. Victory in Her Right Hand lasts 15 s."
+    },
+    "combo": "C tap (study their opener) > Z (bends to the Studied user) > X (launch) > M1 x5 > V hatch burst."
+  },
+  {
+    "name": "The Smith of the Burning Mountain",
+    "type": "Valor",
+    "signature_color": "molten orange and bronze gold with forge-white sparks, white-gold rim",
+    "legend": "Born lame, the smith was thrown out of heaven and fell for a whole day before landing on an island, where he learned his craft and built forges under burning mountains. He sent the queen of heaven a golden throne that bound her fast until he was brought back to free her, caught the war god in a net of bronze too fine to see, and made golden handmaidens who could think and speak, tripods that walked by themselves and the bronze giant that guarded Crete. When a hero needed armor, he forged him a shield with the whole world on it in a single night.",
+    "fantasy": "Fight with a hammer and an anvil: forge real armor onto your friends mid-fight, trap enemies in gifts too beautiful to refuse, then climb into the bronze giant you built.",
+    "signature": {
+      "name": "Masterwork",
+      "effect": "Your hits heat the forge: +1 Heat per hit and +2 per move hit (max 10, a glowing anvil on your back). Moves spend Heat to forge real gear onto you or an ally you aim at, each piece lasting 12 s (up to 3 worn per player): Greaves, Shield, Helm, Throne and Net. A piece forged at 10 Heat is a Masterwork with +50% effect.",
+      "story_link": "The smith made the gear of heaven: armor, nets, thrones, helmets and helpers for everyone who came to his forge."
+    },
+    "passive": {
+      "name": "Handmaidens of Gold",
+      "effect": "Two small golden handmaidens follow you and pass you your tools. Once every 20 s they rush to a forged piece on you or an ally within 30 studs that is about to break and restore it to full. They ring a bell when a hidden enemy comes within 20 studs.",
+      "story_link": "He built golden handmaidens who could think, speak and work, to help him walk and to tend his forge."
+    },
+    "m1": "Four-hit hammer-and-tongs string: two heavy hammer swings, a tongs hook that pulls the target 5 studs and an anvil-ringing overhead that sprays forge sparks, each hit adding Heat.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Struck on the Anvil",
+        "kind": "aoe",
+        "story_link": "The ringing hammer blows in his forge under the burning mountain, which made the mountain smoke and rumble.",
+        "effect": "TAP: slam your hammer on a conjured anvil and throw a 30-stud arc of molten sparks forward (tier 3, burns 2 s), +2 Heat for each enemy hit.",
+        "hold": "FORGE (3 Heat): hammer out bronze greaves onto yourself or an ally within 40 studs: +25% speed and one free 20-stud dash for 12 s.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 40,
+        "cc": "none",
+        "vfx": "A white-hot anvil appears with a clang and the blow throws a fan of orange and gold sparks; greaves form around the legs in glowing bronze plates that cool to gold.",
+        "counter": "The arc is a forward cone: stay behind or beside him. Kill the sparks' value by not standing in the burn."
+      },
+      {
+        "key": "X",
+        "name": "A Whole Day Falling",
+        "kind": "dash",
+        "story_link": "Thrown out of heaven, he fell for a whole day and landed on the island of Lemnos at sunset, barely alive.",
+        "effect": "TAP: leap 50 studs in a high arc and crash down like a falling star (tier 3): enemies within 14 studs are launched 10 studs, a combo starter, and the crater gives you 2 Heat.",
+        "hold": "HOLD: the long fall: rocket 80 studs straight up, hang for 0.5 s, then plunge onto a point within 70 studs, leaving a 25-stud crater (tier 4, 0.8 s glowing marker).",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 70,
+        "cc": "launch 10 studs; hold: knockdown 0.8 s",
+        "vfx": "He streaks down trailing orange fire like a meteor and hits in a ring of molten cracks and sunset-colored dust.",
+        "counter": "His arc is readable: step out of the 14-stud landing. The long fall's marker gives 0.8 s; he hangs helpless at the top."
+      },
+      {
+        "key": "C",
+        "name": "The Shield with the World on It",
+        "kind": "buff",
+        "story_link": "In one night he forged a hero a shield with the whole world worked on it: cities at war and at peace, harvests, dancers, the stars, and the ocean running round its rim.",
+        "effect": "TAP (5 Heat): forge the world-shield onto yourself or an ally within 50 studs: it absorbs 20% of max health and blocks projectiles from the front, and when it breaks its rim-ocean bursts outward (tier 3, knockback 15 studs). With less Heat it forms at half strength.",
+        "hold": "FORGE (8 Heat): the full panoply on one ally at once: the shield, a crested helm (the next stun on them is ignored) and greaves (+25% speed).",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 50,
+        "cc": "break burst: knockback 15 studs",
+        "vfx": "A round shield of five layers of bronze, tin and gold forms in a shower of sparks, tiny moving scenes glowing across its face and a ring of blue ocean around its rim.",
+        "counter": "The shield guards only the front: flank the ally wearing it. Expect the burst when it breaks and keep 15 studs away."
+      },
+      {
+        "key": "V",
+        "name": "A Throne for the Queen of Heaven",
+        "kind": "trap",
+        "story_link": "He sent his mother, who had thrown him out of heaven, a golden throne as a gift; when she sat, invisible bonds held her fast and no god could free her.",
+        "effect": "TAP: set a beautiful golden throne within 50 studs for 20 s (one at a time). The first enemy who comes within 10 studs is seized by invisible bonds (root 1.5 s) and burned (tier 5). An ally can sit in it for 2 s of 40% damage reduction while it repairs their forged pieces.",
+        "hold": "HOLD: forge the net instead: a bronze net too fine to see drops over a 25-stud area within 50 studs after a 0.8 s shimmer; enemies inside are hoisted off the ground for 1.2 s (tier 4) and revealed to everyone for 5 s, as the gods were called to laugh at the caught war god.",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "throne: root 1.5 s; net: 1.2 s stun (hoisted)",
+        "vfx": "A gleaming gold throne with lion feet and molten rubies; its bonds flash as hair-thin bronze threads. The net is only a shimmer until it closes in a glinting mesh.",
+        "counter": "Never walk near the only chair on a battlefield: shoot the throne (10% of his max health) from range. The net's shimmer gives 0.8 s to step out."
+      },
+      {
+        "key": "F",
+        "name": "The Bronze Giant of Crete",
+        "kind": "construct",
+        "story_link": "His greatest automaton was the bronze giant who strode around Crete three times a day hurling boulders at ships and heated himself red-hot to crush intruders; his life ran in one vein sealed by a nail at the ankle.",
+        "effect": "TAP: after a 1.5 s windup (forge cracks split a 120-stud ring), climb into a 60-stud bronze giant for 12 s (15 s at 10 Heat): +50% max health, no knockback. Stomp 25 studs (tier 4), hurl boulders up to 120 studs (0.8 s shadow, tier 5), and once heat red-hot and crush everything within 30 studs (1.2 s glow, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): build it for an ally instead: the giant strides beside them and hurls its boulders at whatever they attack.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "stomp: knockdown 0.6 s; red-hot crush: 1.5 s stun",
+        "vfx": "A 60-stud bronze man glowing at the seams, a single molten vein running from neck to ankle; boulders trail fire and the red-hot crush turns the air to shimmering orange.",
+        "counter": "Like the giant of Crete, it has one weak point: the glowing nail in its left ankle. Dealing 15% of his max health to the ankle pulls the nail and ends the giant early. Every boulder casts a shadow 0.8 s first."
+      }
+    ],
+    "awakening": {
+      "name": "Brought Back to Heaven",
+      "story_link": "In the end heaven needed him: he was brought back up to free the queen from his throne, and built every hall on the mountain afterward.",
+      "effect": "Gold braces run up his legs, the forge glows through his chest and the handmaidens grow to full size. Masterwork: max Heat 15, pieces last 18 s and a Masterwork piece is +75%. Struck on the Anvil throws two arcs. The Shield with the World on It bursts for tier 4. A Throne for the Queen of Heaven can stand two thrones at once. The Bronze Giant of Crete lasts 15 s and can crush red-hot twice."
+    },
+    "combo": "M1 x4 (Heat) > X (launch) > Z tap > hold Z (greaves on yourself) > hold V (net) > M1 x4."
+  },
+  {
+    "name": "The Feathered Serpent",
+    "type": "Form",
+    "signature_color": "jade green and turquoise feathers with morning-star gold, white-gold rim",
+    "legend": "The feathered serpent of wind and learning swept the roads clean for the rain, gave people maize and the calendar, and went down to the Dead Land to fetch the bones of the people of the last age. Its lord tricked him with a conch that had no holes; he dropped the bones and they broke, and he bled on the pieces to raise humankind again. Shamed when his rival, the Smoking Mirror, showed him his own aged face, he burned himself on a pyre by the eastern sea and his heart rose as the morning star; in another telling he sailed away on a raft of serpents, promising to return.",
+    "fantasy": "Leave the fight as a gust of wind and come back as a storm: the longer you're gone, the harder your return lands.",
+    "signature": {
+      "name": "The Return",
+      "effect": "Your moves can make you Depart as wind for up to 6 s: a jade gust at 1.8x sprint that passes through enemies, can't be locked onto by single-target moves and takes 50% from area moves, but can't attack. When you return, your next move gains Return power for each second you were gone: +10% damage and +5% area per second, up to +60% at 6 s, and a full 6 s Return makes that move unstoppable. You can also raise fallen allies from the bones of the Dead Land (Bones from the Dead Land).",
+      "story_link": "He left over the eastern sea promising to come back, and the morning star he became vanishes from the sky for days before it returns blazing at dawn."
+    },
+    "passive": {
+      "name": "The Morning Star",
+      "effect": "At in-game dawn and dusk (2 real minutes each), Return power reaches its full +60% after only 3 s gone. Your projectiles ignore wind and fly 15% faster, and you glide on feathered wings by holding jump in the air. Form: +15% max health.",
+      "story_link": "As the morning star he rises before dawn and shines again at dusk: the light that always comes back."
+    },
+    "m1": "Four-hit wind-and-feather string: two feathered tail lashes, a spinning gust that pushes 6 studs and a rising coil strike that lifts the target 5 studs.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Sweeping the Road for the Rain",
+        "kind": "projectile",
+        "story_link": "As the wind, he swept the roads clean ahead of the rain gods so the rain could come.",
+        "effect": "TAP: send a feathered serpent of wind slithering 75 studs forward in an S-curve (tier 3): it carries enemies 12 studs along and sweeps away enemy ground zones, traps and clouds it passes through. With Return power it is twice as wide.",
+        "hold": "HOLD: blow a sustained gale for up to 1.5 s in a 40-stud cone, pushing enemies back 4 studs every 0.5 s and shoving projectiles off course.",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 75,
+        "cc": "carried 12 studs; hold: knockback 4 studs per 0.5 s",
+        "vfx": "A translucent jade serpent of wind with turquoise feathers whirls along the ground, picking up dust, leaves and the glow of swept-away zones.",
+        "counter": "It curves in a readable S: step out of the lane where the curve swings away. The gale is frontal: circle to his side."
+      },
+      {
+        "key": "X",
+        "name": "Raft of Serpents",
+        "kind": "dash",
+        "story_link": "He set out over the eastern sea on a raft of woven serpents, promising one day to return.",
+        "effect": "TAP: Depart as jade wind for up to 6 s (1.8x sprint, through enemies, unable to attack). Recast to Return wherever you are with a 15-stud gust (tier 3) that launches enemies 8 studs, a combo starter, and powers your next move with Return power.",
+        "hold": "HOLD: carry a friend: one ally within 10 studs becomes wind with you for up to 4 s and returns at your side, their next hit also gaining your Return power.",
+        "damage_tier": 3,
+        "cooldown_s": 11,
+        "range_studs": 70,
+        "cc": "launch 8 studs",
+        "vfx": "He unravels into a swirl of jade and gold feathers riding on a woven raft of serpent shapes; his return is a burst of feathers and a horn-like rush of wind.",
+        "counter": "As wind he still takes area damage (50%): fill his path with zones. A long absence means a big Return, so watch where the feathers gather and leave that spot."
+      },
+      {
+        "key": "C",
+        "name": "Bones from the Dead Land",
+        "kind": "summon",
+        "story_link": "He went down to the Dead Land for the bones of the people of the last age; its lord tricked him with a conch that had no holes, he dropped the bones and they broke, and he raised humankind from the pieces.",
+        "effect": "TAP: blow a jade conch (worms bored its holes, bees made it sing): a ring of ancient bones erupts in a 25-stud circle within 50 studs (tier 4), launching enemies 8 studs. The bones that break scatter as shards that trip anyone who steps on them for 4 s.",
+        "hold": "HOLD (1.5 s, broken by a hit): gather the bones: an ally who fell within the last 20 s within 40 studs rises where they fell at 30% health (once per ally every 3 minutes). With no fallen ally, the bones rise as a 20-stud wall for 5 s.",
+        "damage_tier": 4,
+        "cooldown_s": 15,
+        "range_studs": 50,
+        "cc": "launch 8 studs; shards: 0.4 s trip",
+        "vfx": "A conch of jade with tiny glowing worm-holes sounds a deep note; pale bones carved with turquoise glyphs burst from the ground and crack into glittering shards.",
+        "counter": "The conch's note gives 0.5 s before the ring: leave the circle. Interrupt the hold with any hit and the fallen ally stays down."
+      },
+      {
+        "key": "V",
+        "name": "The Pyre by the Eastern Sea",
+        "kind": "aoe",
+        "story_link": "In shame he burned himself on a pyre by the eastern sea; his ashes rose as birds of bright feathers and his heart climbed into the sky as the morning star.",
+        "effect": "TAP: the pyre flares under you (1 s), you rise 50 studs as the morning star and Depart there for up to 4 s, then plunge onto a point within 90 studs (1 s gold marker) in a 30-stud explosion (tier 5) with your Return power. Bright-feathered birds of ash peck enemies within 15 studs of the pyre (tier 2).",
+        "hold": "HOLD: stand in the flames for up to 3 s first (40% less damage, enemies within 15 studs burn tier 1 per second); every second in the fire counts as 2 s gone for Return power.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 90,
+        "cc": "impact: 1 s stun; knockback 20 studs",
+        "vfx": "A pyre of turquoise and gold fire roars up, birds of jewel-colored ash scatter, and a brilliant white-gold star climbs the sky before streaking down like a comet.",
+        "counter": "The gold marker shows the landing 1 s early. While he stands on the pyre he isn't moving: hit him from range, or leave before the comet."
+      },
+      {
+        "key": "F",
+        "name": "The Promised Return",
+        "kind": "transform",
+        "story_link": "He promised he would come back from the east one day, as the morning star comes back after its days of absence.",
+        "effect": "TAP: after a 1.5 s windup (dawn floods 120 studs of sky), Depart as the dawn wind up to 6 s, then return as a feathered serpent 60 studs long (150 at 6 s) for 12 s: +40% max health, no knockback, 40-stud wind breath (tier 4), diving strikes (0.8 s marker, tier 5). Arrival crashes in a 40-stud ring (1.2 s marker, tier 6 plus Return). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): return at once without departing: a 60-stud serpent, but the form lasts 15 s.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "arrival crash: 1.5 s stun; dive: 1 s stun",
+        "vfx": "A colossal plumed serpent of jade and turquoise feathers coils across a sunrise sky, its scales shining gold, a morning star burning on its brow.",
+        "counter": "While he's gone the gold arrival marker grows where he'll land: leave it. He can't attack during the departure, so use that time to reposition or heal."
+      }
+    ],
+    "awakening": {
+      "name": "Dawn of the Fifth Sun",
+      "story_link": "From the broken bones he gave life to the people of the Fifth Sun, the age we live in, and the dawn has come back for them every morning since.",
+      "effect": "His feathers turn to jade and gold flame and a morning star burns on his brow. The Return: full Return power at 4 s gone, up to +80%. Sweeping the Road for the Rain sends two braided serpents. Raft of Serpents lasts 8 s. Bones from the Dead Land raises allies at 45% health. The Promised Return's serpent starts at 100 studs long."
+    },
+    "combo": "X Depart (3-6 s) > recast Return (launch) > Z with Return power > M1 x4 > C > V."
+  },
+  {
+    "name": "The Shapeshifting Trickster",
+    "type": "Form",
+    "signature_color": "wildfire green and trickster orange, white-gold rim",
+    "legend": "The trickster of the northern tales was a giant's son who became the gods' blood-brother. He cut off a goddess's hair and bet his own head that dwarves could forge better gifts, became a mare to lure away a giant builder's stallion, and fought the watchman of the gods as a seal. He tricked the blind brother into throwing the mistletoe dart that killed the shining god, then hid as a salmon in a waterfall until the gods caught him in the very net he had invented. They bound him in a cave under a serpent dripping venom, and when it falls on him the whole earth shakes.",
+    "fantasy": "Be four animals in one fight, each with its own tricks, get away with every lie, and when they finally bind you, shake the earth.",
+    "signature": {
+      "name": "Many Shapes",
+      "effect": "Tap X to shift into the next animal (fly, salmon, seal, mare; hold X to choose). Each shape has its own M1 and a trick on recasting X: Fly (tiny, can't be locked onto; M1 stings; trick: sting an eyelid within 30 studs, cancelling their hold or channel), Salmon (M1 tail slaps; slips grabs and roots; trick: a 50-stud leap that doubles through water or windows), Seal (30% damage reduction, swims at 2x; M1 body slams; trick: snatch a shield of up to 15% max health from the nearest enemy), Mare (1.5x speed; M1 kicks; trick: a 60-stud gallop that draws monsters and tugs nearby players' cameras toward her). A shape lasts until you change back or one hit takes 15% of your max health.",
+      "story_link": "He changed shape whenever it suited him: a fly that stung a dwarf at the forge, a salmon in the waterfall, a seal fighting the gods' watchman over a stolen necklace, a mare who led a giant's stallion away."
+    },
+    "passive": {
+      "name": "My Head, Not My Neck",
+      "effect": "Once every 45 s, a single hit that would deal more than 25% of your max health deals only 25% instead (a green flash and a laugh). Form: +12% max health.",
+      "story_link": "He bet his head with a dwarf and lost, then argued the dwarf could have the head but not one inch of the neck, so the dwarf could only sew his lips shut."
+    },
+    "m1": "Four-hit trickster string in his own shape: two quick knife slashes, a mocking spin kick and a wildfire palm that pushes 8 studs; each animal shape replaces it with its own M1.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Too Young to Swear",
+        "kind": "projectile",
+        "story_link": "Everything in the world swore never to harm the shining god except a sprig of mistletoe, thought too young to swear; the trickster made a dart of it and put it in the blind brother's hand.",
+        "effect": "TAP: flick a mistletoe dart 100 studs (tier 2) that ignores every 'can't be hurt' effect: it hits through invulnerability, immunity frames, revival windows and untargetable layers (shadow, wind, mist), and pops one shield layer. Thrown from an animal shape, it pops two shield layers.",
+        "hold": "HOLD: put the dart in another hand: an ally within 30 studs, or a blind green phantom 20 studs to your side, throws it at the target 0.5 s later from their position (tier 3).",
+        "damage_tier": 3,
+        "cooldown_s": 8,
+        "range_studs": 100,
+        "cc": "none",
+        "vfx": "A tiny green sprig with white berries, a faint glint as it leaves his fingers; when it pierces a shield, the shield cracks like thin ice with a little laugh.",
+        "counter": "The dart glints when thrown: it's small and straight, so strafe. Watch for the green phantom at his side during the hold."
+      },
+      {
+        "key": "X",
+        "name": "Skin After Skin",
+        "kind": "transform",
+        "story_link": "Fly, salmon, seal and mare: the four shapes he took in his most famous tricks.",
+        "effect": "TAP: burst into the next shape with its entry move: Fly blinks 15 studs; Salmon leaps 45 studs and lands in a splash that knocks enemies 12 studs (tier 3), a combo starter; Seal dives and slams up under the nearest enemy within 20 studs (tier 3, launch 6 studs); Mare gallops 50 studs. Recast while in a shape for its trick (once per shape).",
+        "hold": "HOLD: open the shape wheel and pick any shape. Turning back into yourself from a shape bursts 12 studs of green wildfire (tier 2).",
+        "damage_tier": 3,
+        "cooldown_s": 7,
+        "range_studs": 50,
+        "cc": "Salmon: knockback 12 studs; Seal: launch 6 studs",
+        "vfx": "Each shift is a green-orange flash and a puff of wildfire: a glittering fly, a silver salmon, a sleek grey seal, a beautiful chestnut mare with a flame-orange mane.",
+        "counter": "The shift flash gives away which shape is coming. Big hits (15% of his max health) knock him out of a shape: save your burst for that."
+      },
+      {
+        "key": "C",
+        "name": "Insults at the Sea-Giant's Feast",
+        "kind": "aoe",
+        "story_link": "At the sea-giant's feast he insulted every god at the table in turn, spilling each one's most shameful secret.",
+        "effect": "TAP: hurl a 40-stud cone of insults (tier 3): every enemy hit has their secret told: invisibility and disguises drop, their strongest buff loses half its time, and they are Mocked for 4 s, dealing 20% less damage to anyone but you.",
+        "hold": "HOLD: lie in a giantess's voice: for 3 s you look like a harmless old giantess (a wandering monster to enemy players), and enemies within 25 studs of you can't be healed or revived: she would not weep, so the dead stayed dead.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "Mocked 4 s (no hard CC)",
+        "vfx": "Floating rune-words in sneering orange letters spill out of his mouth and burst on each target; the giantess is a hunched old figure in a grey shawl with green eyes.",
+        "counter": "Mocked players should hit him, not someone else: that's the only way to deal full damage. Kill unknown 'monsters' near him on sight."
+      },
+      {
+        "key": "V",
+        "name": "The Net He Wove",
+        "kind": "trap",
+        "story_link": "Hiding at a waterfall as a salmon, he invented the first fishing net and burned it when the gods came; they wove a new one from its ashes and caught him with it.",
+        "effect": "TAP: cast a net of green fire 45 studs (tier 4): it catches every enemy in a 20-stud spread and drags them 15 studs toward you, then holds them (root 1 s). Cast as the Salmon, you leap clean over your own net and land behind the caught enemies.",
+        "hold": "HOLD: burn the net on the ground: it leaves a 25-stud ash outline for 2 s, then the gods' net re-forms from the ashes and snaps shut on everyone inside (tier 5, root 1.5 s).",
+        "damage_tier": 5,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "tap: root 1 s; hold: root 1.5 s",
+        "vfx": "A wide net of glowing green thread with orange knots spreads in the air; the ash outline smoulders on the ground before the net rises from it in a flash.",
+        "counter": "The cast is a wide but slow throw: dash sideways out of its spread. The ash outline gives 2 s to walk out."
+      },
+      {
+        "key": "F",
+        "name": "Bound Beneath the Serpent",
+        "kind": "zone",
+        "story_link": "The gods bound him to three stones in a cave and hung a serpent over him; his wife holds a bowl to catch the venom, and each time she empties it the drops fall and his writhing shakes the earth.",
+        "effect": "TAP: after a 1.5 s windup (green chains pin you under a huge serpent), you're bound 10 s: rooted, CC-immune, 50% damage reduction. Every 2 s venom falls and you writhe: an earthquake crosses the 120-stud area (0.6 s tremor lines, tier 4; jumping avoids it), and attackers are chained (root 1 s). Then you break free in a 50-stud wildfire blast (1.2 s warning, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): cast it from a shape: Mare quakes every 1.5 s, Seal takes 65% less damage, Salmon and Fly slip the chains and end the binding early with the blast.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "quake: knockdown 0.5 s; chained attacker: root 1 s; breaking blast: 1.5 s stun",
+        "vfx": "He is pinned under glowing chains on three dark stones while a vast serpent drips glowing green venom; each quake cracks the ground in green-orange fault lines that ripple outward.",
+        "counter": "Jump as the tremor lines reach you: airborne players are untouched. Don't melee him while he's bound; shoot him from range, and leave 50 studs when the chains start to crack."
+      }
+    ],
+    "awakening": {
+      "name": "Unbound at the World's End",
+      "story_link": "At the end of the world his bonds break and he sails against the gods with an army of the dead.",
+      "effect": "Broken chains hang from his wrists, wildfire burns in his hair and his grin is stitched with green light. Many Shapes: shape tricks recharge every 6 s instead of once per shape. Too Young to Swear ricochets to a second target. Insults at the Sea-Giant's Feast Mocks for 6 s. The Net He Wove re-forms a second time. Bound Beneath the Serpent quakes every 1.5 s."
+    },
+    "combo": "X (Salmon leap: splash) > M1 tail slaps x3 > X (Seal: launch) > Z > V net > hold X back to his own shape (wildfire burst)."
+  },
+  {
+    "name": "The Sun Who Sails",
+    "type": "Element",
+    "signature_color": "noon gold and solar orange with lapis-blue night trails, white-gold rim",
+    "legend": "Each morning the sun god rose as a scarab rolling the sun over the horizon and sailed the sky in the Barque of Morning; each evening he grew old, stepped into the Barque of Night and sailed through the twelve hours of the underworld, where the chaos serpent rose to swallow the boat and was speared at the prow and pinned down with knives. When people plotted against him he sent his Eye out as a raging lioness, and stopped her only by flooding the fields with beer dyed red. And every morning, the sun came back.",
+    "fantasy": "Carry a whole day in your hands: burn like noon, then sail into the night and wrestle the serpent of chaos, and come back at dawn stronger.",
+    "signature": {
+      "name": "The Twelve Hours",
+      "effect": "A 12-hour dial sails around your HUD: hours 1-6 are Day, 7-12 are Night. Each move you cast advances 1 hour, and 1 hour passes every 5 s on its own. Day: your moves burn (+15% damage, burns last 3 s). Night: your moves coil and pin, and you take 15% less damage. Passing hour 12 is Sunrise: a 30-stud dawn flare (tier 2) that cleanses your debuffs and heals you 8%. Every move has a Day and a Night version.",
+      "story_link": "The sun sailed twelve hours of day in one boat and twelve hours of night in another, through the underworld, and was born again every dawn."
+    },
+    "passive": {
+      "name": "Old at Evening, Young at Dawn",
+      "effect": "Element: M1 hits from players without Iron Will pass through you as heat shimmer (3 stamina each). Every hour since your last Sunrise gives +2% damage reduction (max +22%); Sunrise resets it and makes you 20% faster for 3 s.",
+      "story_link": "He was a child at dawn, a man at noon and an old man at evening, and was born young again each morning."
+    },
+    "m1": "Four-hit sun-disc string: two blazing palm strikes, a spinning disc slash and a crook-and-flail finisher (Day: it burns; Night: it pulls the target 5 studs to you).",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Spear at the Prow",
+        "kind": "projectile",
+        "story_link": "At the prow of the night boat a defender stood with a spear to drive off the chaos serpent when it rose to swallow the sun.",
+        "effect": "TAP. Day: hurl a sunbeam spear 90 studs that pierces every enemy in its line and burns (tier 3). Night: hurl a lapis harpoon 70 studs that tethers the first enemy hit for 2 s; recast to haul them 20 studs to you (tier 3).",
+        "hold": "HOLD. Day: charge 0.8 s for a spear of noon that leaves a 90-stud burning line on the ground for 3 s. Night: haul yourself along the tether to the target instead.",
+        "damage_tier": 3,
+        "cooldown_s": 6,
+        "range_studs": 90,
+        "cc": "Night: tether 2 s, pull 20 studs",
+        "vfx": "Day: a white-gold spear of light with a heat shimmer. Night: a lapis-blue harpoon trailing a rope of stars that glows taut when it bites.",
+        "counter": "Both are straight throws: strafe. Break the Night tether by moving 70 studs away or by breaking line of sight before he recasts."
+      },
+      {
+        "key": "X",
+        "name": "Barque of Morning, Barque of Night",
+        "kind": "dash",
+        "story_link": "His two boats: the Barque of Morning that sailed across the sky and the Barque of Night that sailed the underworld.",
+        "effect": "TAP. Day: the golden Barque of Morning sails 90 studs through the air along your aim (climbing up to 35 studs), carrying you and up to 3 allies who jump aboard; its prow rams enemies (tier 3, knockback 15 studs). Night: the Barque of Night glides 60 studs along the ground, dragging every enemy it passes in its wake for 1 s and launching them 8 studs at the end (tier 3), a combo starter.",
+        "hold": "HOLD (either): anchor the barque where it stops for 5 s as a platform and cover (in the sky by Day, on the ground by Night); you can board and leap off it again once.",
+        "damage_tier": 3,
+        "cooldown_s": 11,
+        "range_studs": 90,
+        "cc": "Day: knockback 15 studs; Night: launch 8 studs",
+        "vfx": "Day: a gleaming gold reed boat with a sun disc at its mast, oars of light. Night: a dark lapis boat with a ram-headed prow, towed by ropes of stars.",
+        "counter": "The barque's route is a straight line you can see coming. The Day barque is a big target in the sky: shoot it down (riders fall)."
+      },
+      {
+        "key": "C",
+        "name": "The Eye Sent Forth",
+        "kind": "summon",
+        "story_link": "When people plotted against him he sent his Eye out as a raging lioness, and stopped her rampage only by flooding the fields with beer dyed red, which she drank until she fell asleep.",
+        "effect": "TAP. Day: the Eye leaps from your brow as a lioness of fire and pounces three times on the enemy under your cursor within 60 studs (tier 4; the last pounce knocks down). Night: the Eye becomes a burning cobra that coils around you or an ally within 40 studs for 4 s, shielding 15% of max health and spitting fire at anyone who attacks them (tier 2 each).",
+        "hold": "HOLD (either): pour the red beer: a 25-stud lake of red ochre within 60 studs for 5 s; enemies in it are drowsy, slowed 35% with their moves 0.3 s slower to come out.",
+        "damage_tier": 4,
+        "cooldown_s": 14,
+        "range_studs": 60,
+        "cc": "Day: knockdown 0.8 s; hold: 35% slow",
+        "vfx": "Day: a lioness of orange flame with a gold sun disc on her brow. Night: a rearing cobra of blue fire. The beer is a shining red lake that ripples like wine.",
+        "counter": "The lioness hunts one target: that player should keep moving or break line of sight. The beer lake is slow to fill: walk out of its edge."
+      },
+      {
+        "key": "V",
+        "name": "Knives in the Seventh Hour",
+        "kind": "zone",
+        "story_link": "In the seventh hour of the night the chaos serpent rises across the river to stop the boat, and is pinned down with knives so the sun can pass.",
+        "effect": "TAP. Night: the chaos serpent's coils burst up in a 35-stud ring within 70 studs and knives of light fall on it (0.8 s glint first), pinning every enemy inside (tier 5, root 1.5 s). Day: the knives fall as sunlight blades in a 35-stud burning ring that collapses inward, pulling enemies 12 studs to the center (tier 5).",
+        "hold": "HOLD: jump the dial to the next Sunset or Sunrise and fire both versions at once, pin and pull, at 80% damage each.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 70,
+        "cc": "Night: root 1.5 s; Day: pull 12 studs",
+        "vfx": "Dark coils of a sand-colored serpent rise in a ring and a ring of white-gold knives drops on them; by Day the knives are blades of pure noon light.",
+        "counter": "The glint shows the ring 0.8 s early: leave it. Check his dial: Night pins, Day pulls you in, so stand outside the ring either way."
+      },
+      {
+        "key": "F",
+        "name": "Through the Twelve Gates",
+        "kind": "transform",
+        "story_link": "Every night the sun passed through the twelve gates of the underworld, beat back the chaos serpent and came out at dawn as the newborn sun.",
+        "effect": "TAP: after a 1.5 s windup (night falls over 120 studs), sail the twelve hours, 12 s. Night half: the chaos serpent rings the edge and strikes (0.8 s marker, tier 4) as your barque rams through. Day half: rise 40 studs as the sun, raining sunfire (0.6 s ring, tier 2). At the twelfth gate, dawn explodes 60 studs around you (1.2 s glow, tier 6). Caps at 65% of a same-level player's health.",
+        "hold": "HOLD (optional): sail only the night: 8 s of serpent strikes and barque passes, ending in the dawn explosion.",
+        "damage_tier": 6,
+        "cooldown_s": 100,
+        "range_studs": 120,
+        "cc": "serpent strike: 1 s stun; dawn explosion: 1.5 s stun, knockback 25 studs",
+        "vfx": "Deep lapis night with twelve glowing gates in a ring, a vast serpent coiling at the edges, then a sunrise that blooms gold and orange across the whole sky.",
+        "counter": "In the night half, watch the serpent's head markers. In the day half, get under a roof: sunfire needs open sky. The dawn glows on him for 1.2 s while he hangs in the sky, hittable."
+      }
+    ],
+    "awakening": {
+      "name": "Boat of a Million Years",
+      "story_link": "His boat sails forever: a million years of mornings and nights, and the sun always comes back.",
+      "effect": "His crown is a sun disc wrapped by a coiled cobra, and he glows gold by Day and lapis by Night. The Twelve Hours: Sunrise heals 15% and its flare is tier 3. Spear at the Prow's Night harpoon tethers two enemies. Barque of Morning, Barque of Night carries five allies. The Eye Sent Forth's lioness pounces four times. Through the Twelve Gates lasts 14 s."
+    },
+    "combo": "Day: Z spear > X Barque of Night at Sunset (launch) > M1 x4 (pulls) > V (Night: pin) > C hold (red beer) > Z harpoon."
+  }
+]

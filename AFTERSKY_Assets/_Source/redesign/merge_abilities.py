@@ -38,6 +38,12 @@ def load_new():
     out = {}
     for f in FILES:
         p = R + "_work/abilities/%s.json" % f
+        parts = [R + "_work/abilities/%s%d.json" % (f, i) for i in (1, 2)]
+        if not os.path.exists(p) and all(os.path.exists(q) for q in parts):
+            json.dump(json.load(open(parts[0])) + json.load(open(parts[1])), open(p, "w"), indent=1, ensure_ascii=False)
+            os.makedirs(R + "_work/abilities/parts", exist_ok=True)
+            for q in parts:   # keep the halves out of abilities/*.json so names aren't counted twice
+                os.replace(q, R + "_work/abilities/parts/" + os.path.basename(q))
         if os.path.exists(p):
             kits = json.load(open(p))
             for k in kits:
