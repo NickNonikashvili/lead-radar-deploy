@@ -112,9 +112,16 @@ Every kit has:
 - a **type**: `Valor` (weapons and martial arts), `Element` (become or command an element), or `Form` (transform).
   There are 20 Valor, 20 Element and 16 Form kits.
 - a **signature color** on top of its grade **rim color** (Historical amber, Fable silver-blue, God Tier white-gold).
-- a **passive**, an **M1 combo** (the constellation's basic attack when held), and **Z X C V F** moves, each with
-  input type, kind, effect, damage tier 0-5, cooldown, range, crowd control, VFX notes and a counter.
-- an **Awakening** (2-3 move upgrades at Mastery 500) and a sample **combo**.
+- a **legend** (the story the star remembers) and a **signature mechanic** taken from that story that **no other
+  star has** (Musashi's Five Rings cycle, Medusa's facing-based gaze, the Little Match Girl's dwindling matches, the
+  Lord Below's two realms...). At least 3 of the 5 moves read, build or spend it.
+- a **passive**, an **M1 combo** (the constellation's basic attack when held), and **Z X C V F** moves. Every move
+  has a **story link** (the moment of the legend it comes from), a **tap** version and a **hold** version (charged
+  or different), a kind, damage tier 1-6, cooldown, range, crowd control, VFX notes and a counter.
+- an **Awakening** at Mastery 500: a named awakened form from the story's climax that upgrades the signature
+  mechanic and at least 3 moves, and a sample **combo**.
+
+The full kits are also printed in `AFTERSKY_Constellation_Abilities.pdf` (and `.md`).
 
 **Mastery unlocks** (gain mastery by landing the constellation's moves and M1s): Z at 1, X at 25, C at 75, V at
 150, F at 300, Awakening at 500, cap 600. At 600 the star's light in the Living Sky gains a ring.
@@ -122,12 +129,23 @@ Every kit has:
 **Power budget by grade:** Historical 100, Fable 130, God Tier 170 (damage multipliers x1.0, x1.3, x1.7). God
 Tier F moves are true screen-filling ultimates.
 
+**Power per slot** (raised in the abilities rework; holds may go one tier higher, within the slot's max):
+
+| Slot | Damage tier | Cooldown | Role |
+|---|---|---|---|
+| Z | 2-3 | 4-8 s | The kit's identity move (never a plain dash) |
+| X | 3-4 | 7-12 s | Combo starter or main tool |
+| C | 3-4 | 9-16 s | The signature mechanic's payoff, or the kit's trick |
+| V | 4-5 | 13-22 s | The big story moment |
+| F | Historical 5, Fable 5, God Tier 6 | 55-100 s | The legend's climax; ranges 40-90 studs (God Tier up to 120) |
+
 **Element type rule:** basic M1 attacks from players **without Iron Will** pass through Element users (costing the
 Element user a little stamina each time). Moves always hit. This makes Will matter in PvP (section 7.3).
 
-**Rules every kit already respects** (keep them when tuning): max hard stun 1.2 s, max root 2 s, every big move
-has a telegraph that matches its power, every kit has a mobility move and a combo starter, and nothing one-shots a
-same-level player at full health.
+**Rules every kit already respects** (keep them when tuning): max hard stun 1.2 s (an F may reach 1.5 s), max root
+2 s, every big move has a telegraph that matches its power, every kit has a mobility move and a combo starter, an F
+deals at most 55% (Historical), 60% (Fable) or 65% (God Tier) of a same-level player's max health per cast
+(`Progression.ClampUltimateVsPlayer`), and nothing one-shots a same-level player at full health.
 
 **VFX:** use the grade rim color for outlines and the signature color for the body of the effect. Build from the
 existing `Animations/` pack (combat and constellation animations) and `Constellations/` models.
@@ -274,7 +292,8 @@ arts), slot 2 your constellation (its moves), slots 3-4 consumables. Code: `Luau
 
 ### 7.2 Damage
 `damage = BaseHit(level) x moveTier x (1 + stat bonus) x gradeMult x gapMult x resistances`
-- `BaseHit(L) = 10 + L`. Move tier multipliers: tier 1 x1.0, 2 x1.8, 3 x2.8, 4 x4.0, 5 x5.5.
+- `BaseHit(L) = 10 + L`. Move tier multipliers: tier 1 x1.0, 2 x1.8, 3 x2.8, 4 x4.0, 5 x5.5, 6 x7.5 (God Tier
+  ultimates only). All in `Progression.lua` (`MoveTierMult`, `GradeMult`, `MoveDamage`).
 - `gradeMult`: Historical 1.0, Fable 1.3, God Tier 1.7 (constellation moves only).
 - `gapMult`: only against monsters (section 9). PvP uses levels through stats and health, not gap multipliers.
 

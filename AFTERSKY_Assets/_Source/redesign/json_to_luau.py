@@ -42,12 +42,20 @@ def lua(v, ind=1):
 cons = json.load(open(R + "data/constellations_v3.json"))
 cat = {}
 for c in cons:
+    aw = c["awakening"]
+    if isinstance(aw, str):
+        aw = {"name": "Awakened", "story_link": "", "effect": aw}
+    mech = c.get("signature") or {}
     cat[c["name"]] = {
-        "Name": c["name"], "Grade": c["grade"], "Type": c["type"], "Rim": RIM[c["grade"]], "Signature": c["signature_color"],
-        "Fantasy": c["fantasy"], "Passive": {"Name": c["passive"]["name"], "Effect": c["passive"]["effect"]}, "M1": c["m1"],
-        "Moves": {m["key"]: {"Name": m["name"], "Input": m["input"], "Kind": m["kind"], "Effect": m["effect"], "DamageTier": m["damage_tier"],
-                             "Cooldown": m["cooldown_s"], "Range": m["range_studs"], "CC": m["cc"], "Vfx": m["vfx"], "Counter": m["counter"]} for m in c["moves"]},
-        "Awakening": c["awakening"], "Combo": c["combo"],
+        "Name": c["name"], "Grade": c["grade"], "Type": c["type"], "Rim": RIM[c["grade"]], "SignatureColor": c["signature_color"],
+        "Legend": c.get("legend", ""), "Fantasy": c["fantasy"],
+        "Mechanic": {"Name": mech.get("name", ""), "Effect": mech.get("effect", ""), "StoryLink": mech.get("story_link", "")},
+        "Passive": {"Name": c["passive"]["name"], "Effect": c["passive"]["effect"], "StoryLink": c["passive"].get("story_link", "")},
+        "M1": c["m1"],
+        "Moves": {m["key"]: {"Name": m["name"], "Kind": m["kind"], "StoryLink": m.get("story_link", ""), "Tap": m["effect"],
+                             "Hold": m.get("hold", "") or "", "DamageTier": m["damage_tier"], "Cooldown": m["cooldown_s"],
+                             "Range": m["range_studs"], "CC": m["cc"], "Vfx": m["vfx"], "Counter": m["counter"]} for m in c["moves"]},
+        "Awakening": {"Name": aw["name"], "StoryLink": aw.get("story_link", ""), "Effect": aw["effect"]}, "Combo": c["combo"],
         "Missions": [{"Variant": x["variant"], "Template": x["template"], "Title": x["title"], "Region": x["region"], "Landmark": x["landmark"],
                       "AnchorId": "%s_%d" % (re.sub(r"[^A-Za-z0-9]", "", c["name"]), x["variant"]), "MinLevel": x["min_level"],
                       "TimeCondition": x.get("time_condition", "any") or "any", "Rumor": x["rumor"], "Clues": x["clues"], "Trigger": x["trigger"],

@@ -105,4 +105,28 @@ P.StatPointsPerLevel = 3
 -- PvP: in the Wilds you can't attack a player below 70% of your level unless they are Outlawed or hit you first.
 P.PvpProtectRatio = 0.70
 
+-- Constellation move damage (design doc 7.2): BaseHit(level) x tier x grade. Tier 6 = God Tier ultimates only.
+P.MoveTierMult = { [1] = 1.0, [2] = 1.8, [3] = 2.8, [4] = 4.0, [5] = 5.5, [6] = 7.5 }
+P.GradeMult = { Historical = 1.0, Fable = 1.3, ["God Tier"] = 1.7 }
+-- An ultimate (F) can't deal more than this share of a same-level player's max health in one cast
+P.UltimatePvpCap = { Historical = 0.55, Fable = 0.60, ["God Tier"] = 0.65 }
+P.MaxHardStun = 1.2          -- seconds (an F may reach P.MaxUltimateStun)
+P.MaxUltimateStun = 1.5
+P.MaxRoot = 2.0
+
+function P.BaseHit(L)
+	return 10 + L
+end
+
+-- Damage of one constellation move hit before stats, resistances and the level-gap multiplier
+function P.MoveDamage(L, tier, grade)
+	return P.BaseHit(L) * (P.MoveTierMult[tier] or 1) * (P.GradeMult[grade] or 1)
+end
+
+-- Clamp an ultimate's total damage to a player target (call per cast, with the running total for that target)
+function P.ClampUltimateVsPlayer(grade, targetMaxHealth, dealtSoFar, nextHit)
+	local cap = targetMaxHealth * (P.UltimatePvpCap[grade] or 0.55)
+	return math.max(0, math.min(nextHit, cap - dealtSoFar))
+end
+
 return P

@@ -6,7 +6,7 @@ OLD = {c["name"]: c for c in json.load(open("/workspace/lead-radar-deploy/AFTERS
 TEMPLATES = {"T1_TRIAL", "T2_GAUNTLET", "T3_HUNT", "T4_RITUAL", "T5_ESCORT", "T6_RUN", "T7_RIDDLE", "T8_RAID"}
 KEYS = ["Z", "X", "C", "V", "F"]
 TOP = ["name", "grade", "type", "signature_color", "fantasy", "passive", "m1", "moves", "awakening", "combo", "missions"]
-MOVE = ["key", "name", "input", "kind", "effect", "damage_tier", "cooldown_s", "range_studs", "cc", "vfx", "counter"]
+MOVE = ["key", "name", "kind", "effect", "damage_tier", "cooldown_s", "range_studs", "cc", "vfx", "counter"]
 MIS = ["variant", "template", "title", "region", "landmark", "min_level", "rumor", "clues", "trigger", "steps", "final", "fail", "minutes"]
 LV = {"Historical": (30, 80), "Fable": (150, 400), "God Tier": (700, 1200)}
 
@@ -44,8 +44,8 @@ for path in sys.argv[1:]:
             for k in MOVE:
                 if k not in m or m[k] in ("", None):
                     err("%s %s: move missing %s" % (n, m.get("key"), k))
-            if not isinstance(m.get("damage_tier"), (int, float)) or not 0 <= m.get("damage_tier", -1) <= 5:
-                err("%s %s: damage_tier must be 0-5" % (n, m.get("key")))
+            if not isinstance(m.get("damage_tier"), (int, float)) or not 0 <= m.get("damage_tier", -1) <= 6:
+                err("%s %s: damage_tier must be 0-6" % (n, m.get("key")))
             if not isinstance(m.get("cooldown_s"), (int, float)) or m.get("cooldown_s", 0) <= 0:
                 err("%s %s: cooldown_s must be a positive number" % (n, m.get("key")))
         ms = c.get("missions", [])
