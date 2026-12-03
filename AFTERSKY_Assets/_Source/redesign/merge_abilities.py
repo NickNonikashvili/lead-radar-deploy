@@ -9,6 +9,7 @@ a human can confirm every kit stays unique.
 """
 import json
 import os
+import re
 import sys
 
 R = "/workspace/lead-radar-deploy/AFTERSKY_Assets/Redesign_v3/"
@@ -19,12 +20,29 @@ MOVE_ORDER = ["key", "name", "kind", "story_link", "effect", "hold", "damage_tie
               "vfx", "counter"]
 
 
+def clean_move(m):
+    """Drop 'TAP:'/'HOLD:' prefixes the writers sometimes repeat, and empty holds written as 'None'."""
+    m = dict(m)
+    m["effect"] = re.sub(r"^\s*TAP\s*[:.]\s*", "", m.get("effect", ""), flags=re.I)
+    hold = re.sub(r"^\s*HOLD\s*[:.]\s*", "", m.get("hold") or "", flags=re.I).strip()
+    if re.fullmatch(r"(none|n/a|-)?\.?(\s*\(.*\))?", hold, flags=re.I):
+        hold = ""
+    m["hold"] = hold
+    for f in ("effect", "hold"):
+        if m[f]:
+            m[f] = m[f][0].upper() + m[f][1:]
+    return m
+
+
 def load_new():
     out = {}
     for f in FILES:
         p = R + "_work/abilities/%s.json" % f
         if os.path.exists(p):
-            out[f] = json.load(open(p))
+            kits = json.load(open(p))
+            for k in kits:
+                k["moves"] = [clean_move(m) for m in k["moves"]]
+            out[f] = kits
     return out
 
 
@@ -74,7 +92,7 @@ def main():
             c["grade"] = o["grade"]
             c["type"] = o["type"]
             c["missions"] = o["missions"]
-            c["moves"] = [{f2: m[f2] for f2 in MOVE_ORDER if f2 in m} for m in k["moves"]]
+            c["moves"] = [{f2: m[f2] for f2 in MOVE_ORDER if f2 in m and (f2 != "hold" or m[f2])} for m in k["moves"]]
             merged.append({f2: c[f2] for f2 in ORDER if f2 in c})
         if [c["name"] for c in merged] != list(old):
             sys.exit("%s: order or names differ from the current data" % f)

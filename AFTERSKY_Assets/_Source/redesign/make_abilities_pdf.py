@@ -186,7 +186,8 @@ def write_md(cons):
 
 
 def main():
-    cons = json.load(open(R + "data/constellations_v3.json"))
+    import sys
+    cons = json.load(open(sys.argv[1] if len(sys.argv) > 1 else R + "data/constellations_v3.json"))
     sky = "".join('<img src="%s">' % glyph(c["name"]) for c in cons[:49])
     cover = ("<section class='cover'><div class='sky'>%s</div><div class='t'><div class='k'>AFTERSKY &middot; v3</div>"
              "<h1>Constellation Abilities</h1><div class='s'>56 stars, each with its own story-born mechanic, "

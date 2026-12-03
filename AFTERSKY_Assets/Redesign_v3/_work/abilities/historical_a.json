@@ -1,0 +1,957 @@
+[
+  {
+    "name": "Musashi",
+    "type": "Valor",
+    "signature_color": "steel white blades and sumi-ink black brushwork, amber rim",
+    "legend": "Miyamoto Musashi fought more than sixty duels and never lost, wielding two swords at once in the style he called Two Heavens as One. At Ganryujima in 1612 he arrived hours late, carved a wooden sword from a spare oar on the crossing, told Sasaki Kojiro 'You have already lost' when Kojiro flung his scabbard into the sea, and ended the duel with one blow. In old age he withdrew to the Reigando cave and wrote The Book of Five Rings: Earth, Water, Fire, Wind and Void.",
+    "fantasy": "A patient duelist turning a five-ring dial: every swing sets up the next one, and the longer you make them wait, the worse it gets for them.",
+    "signature": {
+      "name": "The Five Rings",
+      "effect": "A five-ring dial sits under his health bar: each move takes the lit ring's bonus, then turns the dial Earth > Water > Fire > Wind > Void > Earth. Earth breaks guard (a blocked hit fills 60% posture), Water cancels recovery and adds a free 10-stud flowing cut (tier 1), Fire adds a burning hit 0.5 s later (tier 1), Wind adds 50% range and 30% faster startup, Void can't be blocked or parried. Arriving late: going 2.5 s without casting a move Ripens the lit ring, doubling its bonus for the next move.",
+      "story_link": "The five scrolls of The Book of Five Rings (1645), and the lesson of Ganryujima, where his lateness broke Kojiro's composure before a blade was drawn."
+    },
+    "passive": {
+      "name": "Jujidome: The Cross-Block",
+      "effect": "Blocking with both swords crossed covers 180 degrees. A perfect block (0.2 s window) locks the attacker's weapon in the cross (0.5 s stagger) and turns his ring dial one step for free, so he can skip a ring he doesn't want.",
+      "story_link": "Musashi caught Muso Gonnosuke's staff in the cross of his two swords and sent him away unharmed, a defeat Gonnosuke spent years training to answer."
+    },
+    "m1": "Two Heavens string: four alternating katana and wakizashi cuts (9 studs) and a crossing X-cut that staggers 0.35 s; hold M1 for a 12-stud quick-draw lunge from the sheath. M1s never turn the dial.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Red Leaves Cut",
+        "kind": "aoe",
+        "story_link": "Koyo no uchi, the Water Scroll's 'red leaves cut': strike the enemy's sword so hard that it falls from his hands like autumn leaves.",
+        "effect": "TAP: a double knock-down cut through a 14-stud cone that strikes the weapon, not the body: enemies hit are Disarmed for 1.5 s (no M1s; their weapon flutters off as red maple leaves) and take the lit ring's bonus. On Earth it disarms even through a block.",
+        "hold": "HOLD: Arrive Late. Stand with both swords sheathed for up to 3 s (walking at 50%) while the lit ring Ripens on the spot, then release the cut as a 32-stud ink wave that disarms for 2 s (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 14,
+        "cc": "Disarm 1.5 s (2 s on hold); 0.3 s stagger",
+        "vfx": "Two white crescents cross downward and burst into a flurry of red and gold maple leaves; the hold washes the ground into grey ink with a single temple-bell note.",
+        "counter": "Disarm only stops M1s: answer with moves or projectiles. The waiting stance is plainly lit: rush him before it ripens or zone him from beyond 32 studs."
+      },
+      {
+        "key": "X",
+        "name": "Spark from the Flint",
+        "kind": "dash",
+        "story_link": "Sekka no atari, the 'fire and stones cut': strike as fast as a spark from a flint, arms and body as one, without raising the sword; the hold is the Water Scroll's 'lacquer and glue body'.",
+        "effect": "TAP: lunge 18 studs and strike once with both blades together: the target is launched 9 studs (his combo starter). On Wind the lunge reaches 27 studs; on Void the launch can't be blocked.",
+        "hold": "HOLD: Lacquer and Glue Body. Lunge and cling to the target at 4 studs for 2 s: every sidestep or dash they make within 15 studs, he follows instantly, and his M1 strings on them gain a 6th hit. Any hit on him breaks the cling.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 18,
+        "cc": "launch 9 studs (recover after 0.4 s)",
+        "vfx": "A flint-white spark streak with an amber edge and a sharp crack like struck stone; the cling stretches threads of ink between them.",
+        "counter": "A 0.25 s crouch, then a straight line: sidestep sideways or block (no launch on block unless Void). Break the cling with any hit, or wait out its 2 s behind a move."
+      },
+      {
+        "key": "C",
+        "name": "Mountain-Sea Change",
+        "kind": "aoe",
+        "story_link": "Yama-umi no kawari, the Fire Scroll's 'mountain-sea change': never repeat a technique a third time; shift between them like mountain and sea.",
+        "effect": "TAP: unleash the lit ring as a full technique. Earth: a 16-stud crater cut that breaks guard outright. Water: a 3-hit flowing cut along a 20-stud dash. Fire: five burning cuts in a 12-stud whirl. Wind: a 40-stud cyclone slash. Void: a soundless cut landing 0.6 s later on everything within 18 studs. Then the dial jumps two rings instead of one.",
+        "hold": "HOLD: turn the dial by hand (each 0.4 s held steps it one ring, shown on screen) and release to unleash the ring you stopped on. A hand-picked ring never Ripens.",
+        "damage_tier": 4,
+        "cooldown_s": 13,
+        "range_studs": 40,
+        "cc": "Earth guard break (Exposed 1.2 s); Wind knockback 15 studs; Void 0.6 s stagger",
+        "vfx": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
+        "counter": "The glyph behind him tells you what's coming: Earth and Fire are short-range (step out), Water is a dash line (sidestep), Wind is a projectile (block or duck), Void lands 0.6 s late (leave 18 studs)."
+      },
+      {
+        "key": "V",
+        "name": "The Hanging Pine of Ichijoji",
+        "kind": "aoe",
+        "story_link": "In 1604 the Yoshioka school waited in ambush at the hanging pine of Ichijoji; Musashi came early, struck from its shade and cut his way out, driving them together 'like a string of fish' as the Water Scroll teaches against many enemies.",
+        "effect": "TAP: an ink pine bursts from the ground up to 35 studs away (0.6 s root-spread telegraph); its branches sweep every enemy within 26 studs into one straight line (pulled up to 12 studs), then he blurs down the line with both swords: 4 hits on each, the last launching 10 studs. The lit ring applies to every target.",
+        "hold": "HOLD: Arrive Early. Plant the pine silently with no sweep; for 5 s the first enemy to come within 14 studs of it triggers the full sweep while he dashes in from anywhere within 60 studs, Ripening the lit ring on the way.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 35,
+        "cc": "pull 12 studs into a line; launch 10 studs",
+        "vfx": "A crooked black pine paints itself onto the air in quick brushstrokes, branches lashing like whips; his dash is one white stroke down the line, with ink leaves exploding at every hit.",
+        "counter": "The roots show the 26-stud sweep 0.6 s early: leave it, or sidestep once lined up (the dash is a straight line). A waiting pine is visible and falls to 3 hits before it triggers."
+      },
+      {
+        "key": "F",
+        "name": "The Oar at Ganryujima",
+        "kind": "aoe",
+        "story_link": "13 April 1612: he rowed to Ganryujima hours late, carved an oar into a sword on the way, and dropped Kojiro with a single blow while Kojiro's swallow cut only took his headband.",
+        "effect": "TAP: the ground within 60 studs becomes an ink sea with a tide line (1.2 s telegraph) as he vanishes into a phantom rowboat, carving the oar. He rises at the targeted enemy with a 16-stud oar for one overhead carrying all five rings at once: guard-breaking, a free follow-up, a burning hit, a 26-stud crater, unblockable. Player cap: 50% of a same-level player's max health per cast.",
+        "hold": "HOLD: row longer, up to 3 s more (untargetable; the boat's shadow shows where it will land and he can steer it anywhere within 60 studs). Each extra second widens the crater by 8 studs.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 60,
+        "cc": "main target 1.2 s stun; crater knockdown",
+        "vfx": "The world turns to ink wash with an amber sunrise behind him; a black rowboat glides across the ground, then a towering oar-sword falls with a deep wooden crack and a ring of five element colours.",
+        "counter": "The tide line and boat shadow warn for 1.2 s or more: leave the 60 studs, or spread out so only one person takes the oar. It is a single vertical blow: sidestep its long shadow in the last 0.4 s."
+      }
+    ],
+    "awakening": {
+      "name": "Reigando: The Way of the Void",
+      "story_link": "In 1643 he withdrew to the Reigando cave to write the Void Scroll: 'By knowing things that exist, you can know that which does not exist.'",
+      "effect": "Musashi's robes turn to flowing ink wash and five faint rings hover behind him like a halo. The dial gains a sixth ring, Sky, after Void: a move cast on Sky takes all five bonuses at half strength, and rings Ripen after 1.5 s. Red Leaves Cut disarms for 2 s, Spark from the Flint gets 2 charges, The Hanging Pine of Ichijoji raises two pines that sweep into a cross, and The Oar at Ganryujima can be held to hurl the oar 60 studs and catch it for a second blow."
+    },
+    "combo": "M1 x4 > X Spark from the Flint on Earth (launch, guard break) > Z Red Leaves Cut on Water (disarm + free cut) > C Mountain-Sea Change on Fire (dial jumps to Void) > wait 2.5 s to Ripen > V The Hanging Pine of Ichijoji, unblockable."
+  },
+  {
+    "name": "Leonidas",
+    "type": "Form",
+    "signature_color": "burnished bronze and Spartan crimson, amber rim",
+    "legend": "In 480 BC King Leonidas of Sparta marched to Thermopylae, the Hot Gates, with three hundred hand-picked Spartans, every one a father with a living son, and held the narrow pass against the army of Xerxes for three days. Told to hand over their weapons, he answered 'Molon labe': come and take them. Betrayed by a goat path over the mountain, he sent the allies home and made the last stand on a small hill, fighting with spears, then swords, then bare hands.",
+    "fantasy": "A bronze wall with three hundred ghosts at your back: let them take the hits, spend your men on huge plays, and fight hardest when only a handful remain.",
+    "signature": {
+      "name": "The Three Hundred",
+      "effect": "A counter of 300 spectral Spartans stands behind him, on his HUD and as a ghost phalanx. Blocked hits and hits on his front 160 degrees spend Spartans instead of health, 1 Spartan per 0.2% of his max health (300 = 60%), and moves can commit Spartans for bigger versions. Below 100 he makes the Last Stand: +20% damage, immune to knockback, and committing costs nothing. Spartans refill 30 per second after 6 s out of combat, and each wall-splat or ledge-out he causes returns 10.",
+      "story_link": "Herodotus' three hundred at Thermopylae, who held the front of the pass shield to shield, and the last stand on the hill when only a few were left."
+    },
+    "passive": {
+      "name": "Each Shield Covers Two",
+      "effect": "Heavy: +20% max health and double mass (half knockback taken, his knockback hits harder). Allies within 10 studs behind him have hits from his front absorbed by his Spartans too, at the same rate.",
+      "story_link": "A hoplite's shield covered the man beside him as much as himself, which is why a Spartan could come home without his helmet but never without his shield."
+    },
+    "m1": "Dory-and-aspis string: three spear thrusts (11-stud reach) and an aspis bash that staggers 0.4 s; hold M1 to advance behind the raised shield at 70% speed while frontal hits feed the Three Hundred.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Othismos",
+        "kind": "dash",
+        "story_link": "Othismos, the great shove of locked shields; on the last day at Thermopylae the Persian front was pushed back so hard that many were driven into the sea.",
+        "effect": "TAP: drive forward 16 studs behind the aspis with the ghost phalanx at his shoulders; enemies in the 10-stud-wide front are carried with him and slammed into any wall in the way (wall-splat). Frontal hits during the drive cost half the usual Spartans.",
+        "hold": "HOLD: commit 20 Spartans. The ghost phalanx bursts ahead as a 20-stud-wide wall of shields that shoves everything 30 studs (tier 3) while he runs behind it; anyone shoved off a ledge keeps falling.",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 16,
+        "cc": "carried up to 16 studs (30 on hold); wall-splat 0.5 s stun",
+        "vfx": "Crimson cloak snapping, a bronze shield-face blazing amber, ghost hoplites locking shields with a rolling thunder of bronze.",
+        "counter": "It can't turn: sidestep the lane or hit him from the side, where the Spartans don't cover him. Don't stand between him and a wall or a ledge."
+      },
+      {
+        "key": "X",
+        "name": "Molon Labe",
+        "kind": "aoe",
+        "story_link": "Xerxes demanded that the Greeks hand over their weapons; Leonidas answered with two words, 'Molon labe': come and take them.",
+        "effect": "TAP: he offers the dory point-first and 30 ghost spears thrust with it down a 22-by-8-stud lane: 2 hits, the second launching 8 studs (his combo starter). In the Last Stand the lane is 30 studs and hits 3 times.",
+        "hold": "HOLD: the dare. Plant spear and shield for up to 1.5 s: the first enemy who steps within 10 studs of his front, or lands a melee hit on it, is met by 30 spears at once (tier 4, 0.8 s stun), and that hit costs no Spartans.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 22,
+        "cc": "launch 8 studs; dare 0.8 s stun",
+        "vfx": "A rank of translucent bronze spear-tips stabs out as one with a single 'MOLON LABE' from three hundred voices; the dare plants a crimson half-circle on the ground.",
+        "counter": "The tap has a 0.3 s spear drawback: sidestep the lane. The dare shows its crimson half-circle: wait out the 1.5 s, come from the side or behind, or hit him with a projectile from beyond 10 studs."
+      },
+      {
+        "key": "C",
+        "name": "Fight in the Shade",
+        "kind": "zone",
+        "story_link": "Warned that the Persian arrows would hide the sun, the Spartan Dienekes answered: 'Then we will fight in the shade.'",
+        "effect": "TAP: he lifts his aspis and the Three Hundred lock shields overhead: a 22-stud bronze dome for 4 s. Every enemy projectile that strikes it is caught (1 Spartan each, up to 30), and allies under it have outside hits absorbed by his Spartans. When it ends, every caught projectile is hurled back as a ghost spear at enemies within 40 studs (tier 3 total).",
+        "hold": "HOLD: commit 40 Spartans: the dome grows to 32 studs, lasts 6 s, and allies inside take 25% less damage from every direction.",
+        "damage_tier": 3,
+        "cooldown_s": 15,
+        "range_studs": 40,
+        "cc": "return spears 0.3 s stagger each",
+        "vfx": "A roof of interlocking bronze shields, each with a crimson lambda, throws cool amber shade; arrows clatter into it like hail and fly back as glowing spears.",
+        "counter": "Don't feed it projectiles: walk under its edge and fight in melee, or wait 4 s. The return volley only throws back what it caught."
+      },
+      {
+        "key": "V",
+        "name": "Spear, Sword, Bare Hands",
+        "kind": "aoe",
+        "story_link": "On the last day their spears broke, so they fought on with swords, and when the swords were gone, with their hands, as Herodotus tells it.",
+        "effect": "TAP: commit 60 Spartans for three escalating strikes in an 18-stud front while the ghosts echo each one across a 36-stud cone: the dory shatters in a sweeping thrust (launch 8), the xiphos cuts four times in the air, then he catches the target bare-handed and hurls them 45 studs (wall-splat). In the Last Stand it costs nothing and the throw reaches 60 studs.",
+        "hold": "HOLD: skip straight to the hands: lunge 24 studs, seize the first enemy and pound them three times before the throw; commits 30 Spartans.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 36,
+        "cc": "launch 8 studs; throw 45 studs; wall-splat 0.5 s stun; the hold is a grab (beats block)",
+        "vfx": "Bronze splinters, then a flurry of crimson sword arcs, then two huge ghost hands of amber light closing around the target; every strike rings like a struck bell.",
+        "counter": "0.5 s windup with the spear drawn back: leave the 18-stud front, or parry the opening thrust to stop the whole chain. The hold's grab loses to any attack during its lunge."
+      },
+      {
+        "key": "F",
+        "name": "Go Tell the Spartans",
+        "kind": "transform",
+        "story_link": "Simonides' epitaph at Thermopylae: 'Go tell the Spartans, stranger passing by, that here, obedient to their laws, we lie.'",
+        "effect": "TAP: kneel for 1.5 s as the epitaph's letters circle him, then every remaining Spartan fuses into his armour and he rises as a 4x-size bronze colossus for 18 s (bonus health 0.2% of max per Spartan fused), immune to knockback, with a 50-stud shockwave as he rises. M1 becomes 26-stud spear sweeps, Othismos shoves 50 studs, Molon Labe's lane reaches 45 studs. Player cap: 50% of a same-level player's max health per cast.",
+        "hold": "HOLD: The Last Hill. Instead of growing, raise the 30-stud hillock of Kolonos under him for 12 s: on it he and his allies can't be moved, he refills 10 Spartans per second, and enemies climbing it are slowed 30%.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 50,
+        "cc": "rising shockwave knockback 20 studs; colossus M1 0.4 s stagger",
+        "vfx": "Bronze cracks across him in amber light, then a towering bronze king with a crimson horsehair crest rises, three hundred ghost shields welded into his armour; every step sends out a ring of frost and ash.",
+        "counter": "A grab interrupts the 1.5 s kneel. Fewer Spartans means a thinner colossus: drain them by hitting his front first, then kite the slow giant and strike his back."
+      }
+    ],
+    "awakening": {
+      "name": "The Stone Lion of Thermopylae",
+      "story_link": "Herodotus records the stone lion raised in honour of Leonidas on the hill where the three hundred made their last stand.",
+      "effect": "His helm grows a mane of crimson light and a stone lion's roar rolls under every step. The Three Hundred refill 4 per second in combat as long as he hasn't stepped backward for 3 s, and the Last Stand begins below 150. Othismos gets 2 charges, Fight in the Shade throws back every caught projectile twice, and Go Tell the Spartans lasts 24 s with a ghost phalanx marching beside the colossus."
+    },
+    "combo": "M1 x3 > X Molon Labe (launch) > M1 x2 > Z Othismos into a wall (splat) > V Spear, Sword, Bare Hands > C Fight in the Shade to soak the return fire."
+  },
+  {
+    "name": "Joan of Arc",
+    "type": "Valor",
+    "signature_color": "lily white and sky blue with gold fleur-de-lis sparks, amber rim",
+    "legend": "A farm girl from Domremy heard Saint Michael, Saint Catherine and Saint Margaret tell her to save France. At seventeen she rode to Orleans under a white standard, pulled an English bolt from her own shoulder at Les Tourelles and broke a siege nobody believed could be broken, then stood beside Charles VII as he was crowned at Reims. She was burned at Rouen at nineteen, and the executioner swore her heart would not burn.",
+    "fantasy": "Listen for the saints, answer them in time, and turn every heeded call into a brighter, bolder move until your banner catches fire.",
+    "signature": {
+      "name": "Heed the Voices",
+      "effect": "Every 6 s in combat one of her three saints (each with their own voice and halo colour) names one of her ready moves above the hotbar. Casting the named move within 5 s gives its Heard version (listed on each move) and 1 Faith (max 5). At 5 Faith her banner ignites for 8 s: every move is Heard and her M1s leave burning lilies, then Faith resets to 0.",
+      "story_link": "From the age of thirteen she heard her saints in her father's garden at Domremy, and at her trial she said she had done nothing except by their command."
+    },
+    "passive": {
+      "name": "Forty Times My Banner",
+      "effect": "Her M1s and moves use the white standard, never the sword. Allies within 20 studs of her regain stamina 25% faster and shrug off 30% of every slow, and she takes 3% less damage per Faith point she holds.",
+      "story_link": "At her trial she said she loved her banner forty times more than her sword, and carried it in battle so that she would never kill anyone."
+    },
+    "m1": "Standard-spear string: two thrusts (11 studs), a wide flag sweep that pushes 4 studs and a rising pole lift that pops the target 5 studs; hold M1 to plant the butt and spin the flag in a 10-stud guard.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Jhesus Maria",
+        "kind": "aoe",
+        "story_link": "Her standard bore the words 'Jhesus Maria' beside two angels on a field of lilies, and soldiers followed it rather than any sword.",
+        "effect": "TAP: unfurl the standard in a sweeping 18-stud arc: 2 hits, the second dragging enemies 6 studs toward the flag's tip, and allies the flag passes over are cleansed of one slow. Heard: the sweep becomes a full 360-degree spin that launches 6 studs.",
+        "hold": "HOLD: raise the standard and listen for up to 2 s: a saint speaks at once instead of waiting the 6 s, and the named move's Heard window stretches to 6 s. Once per voice.",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 18,
+        "cc": "drag 6 studs; Heard launch 6 studs",
+        "vfx": "A huge white silk banner sweeps through the air, its gold lilies and painted angels flaring sky blue; a soft choir chord sounds on Heard.",
+        "counter": "The arc only covers her front: step behind her or block (no drag on a block). Listening leaves her standing still for up to 2 s: punish it."
+      },
+      {
+        "key": "X",
+        "name": "All Is Yours, Go In!",
+        "kind": "dash",
+        "story_link": "At Les Tourelles on 7 May 1429 she told a soldier to watch until the fringe of her standard touched the wall, then cried 'All is yours, go in!' and the fort fell.",
+        "effect": "TAP: charge 22 studs with the standard couched like a lance; the first enemy is launched 7 studs (her combo starter). If the fringe touches an enemy or a wall, it flares: she and allies within 25 studs gain 25% speed and 15% damage for 4 s. Heard: the flare also cleanses roots and slows.",
+        "hold": "HOLD: lean a gold scaling ladder on any wall or enemy within 25 studs, run up it in 0.5 s and dive 20 studs further, banner-first, into a 14-stud slam that knocks down.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 22,
+        "cc": "launch 7 studs; ladder slam knockdown",
+        "vfx": "A streak of white silk and blue light with a trumpet note; the fringe flare is a burst of gold fleurs-de-lis, and the ladder is glowing gold timber.",
+        "counter": "A straight line: sidestep it. The ladder takes 0.5 s to climb and shows her landing circle: move out, or hit her while she's on it."
+      },
+      {
+        "key": "C",
+        "name": "The Bolt at Les Tourelles",
+        "kind": "buff",
+        "story_link": "Struck between neck and shoulder by a bolt at Les Tourelles, she pulled it out herself, had the wound dressed and went back to lead the final assault.",
+        "effect": "TAP (castable while stunned or rooted): she wrenches a bolt of light from her shoulder, cleansing every stun, root, slow and damage-over-time on her and healing 10% max health (+2% per Faith), then hurls it 50 studs, piercing one enemy per Faith point (tier 3). Heard: allies within 15 studs are healed the same amount.",
+        "hold": "HOLD: leave it in. For up to 2 s she takes 30% less damage; release to pull the bolt and throw it at +1 tier if she was hit during the hold.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 50,
+        "cc": "0.4 s stagger on each enemy pierced",
+        "vfx": "A white-gold crossbow bolt drawn from her shoulder in a spray of lily petals; the throw leaves a sky-blue streak and a ringing note.",
+        "counter": "It can't cleanse what hasn't landed yet: bait it out, then save your real stun for the 14 s it's down. The thrown bolt flies straight: sidestep it."
+      },
+      {
+        "key": "V",
+        "name": "The Bells of Orleans",
+        "kind": "zone",
+        "story_link": "When Les Tourelles fell, the bells of Orleans rang all night, and the next morning the English lifted the siege and marched away.",
+        "effect": "TAP: plant the standard (0.8 s windup as a ring of gold bells appears) to raise a 35-stud dome of tolling bells: four tolls 0.75 s apart, each a shockwave from the standard that hits every enemy inside and pushes them 8 studs outward, while allies inside heal 3% max health per toll. Heard: six tolls.",
+        "hold": "HOLD: The Siege Lifts. Every bell rings at once after a 1.4 s windup: one great toll (tier 5) that throws every enemy inside 30 studs out of the dome.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 35,
+        "cc": "push 8 studs per toll; great toll knockback 30 studs",
+        "vfx": "Gold church bells swing in a ring overhead, each toll a visible sky-blue sound ripple across the ground, with lilies blooming where her allies stand.",
+        "counter": "The bells hang for 0.8 s before the first toll: leave the 35 studs, or break the planted standard (25% of her max health) to silence it."
+      },
+      {
+        "key": "F",
+        "name": "Crowned at Reims",
+        "kind": "zone",
+        "story_link": "On 17 July 1429 Charles VII was crowned in Reims Cathedral with Joan beside him holding her standard; it had borne the burden, she said, so it was right it should have the honour.",
+        "effect": "TAP: plant the standard as a 55-stud rose window of stained glass draws itself on the ground (1.2 s telegraph). It lifts into the sky and twelve coloured petal beams spiral down across it over 3 s, each striking once per target, while allies beneath it are anointed with a shield of 20% max health. The last beam ignites her banner (full Faith). Player cap: 50% of a same-level player's max health per cast.",
+        "hold": "HOLD: aim the rose window anywhere within 60 studs instead of centring it on herself.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 60,
+        "cc": "each beam 0.3 s stagger; last beam launch 8 studs",
+        "vfx": "A cathedral rose window in sapphire, ruby and gold glass blooms across the ground, rises into the sky and pours down twelve beams of coloured light to an organ chord and a crowning bell.",
+        "counter": "The window draws itself for 1.2 s: get out of it. The beams spiral on a path you can watch, so keep moving against the spiral, and a grab during the plant cancels the whole thing."
+      }
+    ],
+    "awakening": {
+      "name": "The Heart That Would Not Burn",
+      "story_link": "Witnesses at the retrial said the executioner at Rouen found her heart untouched by the fire and feared he had burned a saint.",
+      "effect": "Her armour turns polished white gold and a living ember glows through the breastplate where her heart is, untouched by any flame. Saints speak every 4 s, Heard windows last 7 s, and the banner ignites at 4 Faith and burns for 12 s. Jhesus Maria sweeps twice, All Is Yours, Go In! flares on every hit, The Bells of Orleans tolls eight times, and while the banner burns she is immune to damage-over-time."
+    },
+    "combo": "M1 x3 > X All Is Yours, Go In! (launch) > Z Jhesus Maria, Heard (360 launch) > M1 x2 > V The Bells of Orleans > C The Bolt at Les Tourelles to cleanse and finish."
+  },
+  {
+    "name": "Tesla",
+    "type": "Element",
+    "signature_color": "electric cyan (+) and violet (-) arcs, amber rim",
+    "legend": "Nikola Tesla saw the rotating magnetic field in a vision in a Budapest park in 1882 and built the alternating-current world that beat Edison's direct current in the War of the Currents. At Colorado Springs in 1899 he threw artificial lightning more than 40 metres long, and at Wardenclyffe he raised a tower to send power through the earth to anyone, for free. In old age he promised a 'teleforce' death ray and loved a white pigeon whose eyes, he said, shone brighter than any lamp he ever built.",
+    "fantasy": "Paint the field in plus and minus, then close the circuit: lightning leaps through every opposite charge in a chain reaction.",
+    "signature": {
+      "name": "Alternating Current",
+      "effect": "His hits charge targets + (cyan) or - (violet) for 6 s, and his polarity flips after every move he casts; holding M1 for 0.3 s flips it by hand. Hitting a target that carries the opposite charge completes a circuit: +30% damage, and lightning chains to every charged enemy within 20 studs (tier 1 each). Hitting the same charge repels the target 14 studs instead.",
+      "story_link": "The War of the Currents: Tesla's alternating current, which reverses direction many times a second, against Edison's one-way direct current."
+    },
+    "passive": {
+      "name": "Lamps in His Hands",
+      "effect": "Element body: M1s from players without Iron Will pass through him as sparks (4 stamina each), and each pass-through charges the attacker with his opposite polarity. Water and metal he hits stay live for 2 s: anyone touching them takes his charge too.",
+      "story_link": "At his lectures Tesla lit lamps in his bare hands, passing high-frequency current through his own body to show it was harmless."
+    },
+    "m1": "Arc jabs: three crackling palm strikes (10 studs) that charge the target with his polarity, then a forked spark (14 studs) that jumps to a second enemy within 8 studs; hold M1 for 0.3 s to flip polarity with a bright snap.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "War of the Currents",
+        "kind": "projectile",
+        "story_link": "The 1880s battle between Tesla's AC and Edison's DC over who would light America, settled when AC lit the 1893 Chicago World's Fair.",
+        "effect": "TAP: fire a crackling bolt 45 studs in his current polarity. Against an opposite charge it completes the circuit and chains; against the same charge it repels the target 14 studs (into a wall for a wall-splat); an uncharged target simply takes his charge.",
+        "hold": "HOLD: a slower twin-helix bolt of both charges (30 studs) that strikes as + then as -, completing a circuit on its own target (tier 3) and chaining to every charged enemy within 20 studs.",
+        "damage_tier": 2,
+        "cooldown_s": 5,
+        "range_studs": 45,
+        "cc": "repel 14 studs on a same charge; wall-splat 0.5 s stun",
+        "vfx": "A jagged cyan or violet bolt with a sharp crack; the twin helix is a corkscrew of both colours humming like a transformer.",
+        "counter": "His gloves show his polarity, and the bolt is a dodgeable projectile. Spread out from charged allies so the chains have nowhere to jump."
+      },
+      {
+        "key": "X",
+        "name": "Earthquake Machine",
+        "kind": "aoe",
+        "story_link": "In 1898 his small mechanical oscillator shook his Houston Street laboratory so hard that the neighbours called the police, and Tesla smashed it with a sledgehammer.",
+        "effect": "TAP: slam a brass oscillator into the ground: three resonance pulses roll through a 22-stud circle and the third launches everyone 10 studs (his combo starter). The pulses alternate polarity, so anyone hit by two of them completes a circuit.",
+        "hold": "HOLD: tune it. Toss the oscillator up to 30 studs; it whines for 1.5 s, finds the resonance and quakes a 28-stud circle, knocking every enemy down and doubling damage on anyone already charged.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 30,
+        "cc": "launch 10 studs; tuned quake knockdown",
+        "vfx": "A brass piston drum hammers the ground; concentric cyan and violet rings ripple out with a deep rising hum and cracking floor tiles.",
+        "counter": "The pulses come 0.4 s apart: leave the 22 studs before the third. The tuned version whines for 1.5 s first: walk out of its circle."
+      },
+      {
+        "key": "C",
+        "name": "Rotating Magnetic Field",
+        "kind": "zone",
+        "story_link": "Walking in a Budapest park in 1882 and reciting Goethe's Faust, Tesla suddenly saw the rotating magnetic field that would drive every induction motor.",
+        "effect": "TAP: a 24-stud field spins up around a point within 30 studs for 3 s: + targets are spun clockwise and drawn to the centre, - targets are flung to the edge, and uncharged targets take his polarity. When it stops, every charged enemy inside is struck once and opposite charges arc into each other.",
+        "hold": "HOLD: Induction Motor. Centre the field on himself and become a spinning dynamo for 3 s: +40% move speed, with sparks lashing everything within 12 studs every 0.5 s in alternating polarity.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 30,
+        "cc": "pull to the centre (+) or push to the edge (-); final strike 0.4 s stagger",
+        "vfx": "A ring of iron-filing light rotates like a motor; + targets glow cyan and spiral in, - targets glow violet and bounce out; the dynamo is a whirling coil of both colours.",
+        "counter": "It sorts by charge: let yours fade (6 s) before stepping in, or leave the 24-stud ring during its 3 s. The dynamo only reaches 12 studs: kite it."
+      },
+      {
+        "key": "V",
+        "name": "World Wireless System",
+        "kind": "construct",
+        "story_link": "Wardenclyffe, his 57-metre tower on Long Island, was meant to be the heart of a 'world wireless system' sending power through the earth itself.",
+        "effect": "TAP: a lattice tower rises up to 35 studs away (1 s, the ground glows) and turns the ground within 35 studs into a live plate for 3 s. Every 0.5 s it charges every enemy standing on it, flipping their polarity each pulse, so every pulse completes a circuit and chains. Being in the air skips a pulse.",
+        "hold": "HOLD: Free Power for All. The tower powers allies within 35 studs for 6 s instead: their hits carry his current polarity and complete circuits just like his own.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 35,
+        "cc": "0.2 s stagger per pulse",
+        "vfx": "A white-and-copper lattice tower topped with a mushroom dome; its plate is a glowing cyan-violet grid that flips colour with a heavy thrum at each pulse.",
+        "counter": "The grid flashes before every pulse: jump, climb onto a ledge or roof, or break the tower with two heavy hits."
+      },
+      {
+        "key": "F",
+        "name": "Teleforce",
+        "kind": "projectile",
+        "story_link": "In 1934 Tesla announced 'teleforce', a particle beam he said could bring down ten thousand planes 400 kilometres away; the newspapers called it his death ray.",
+        "effect": "TAP: he rises 10 studs on a column of current and charges for 1.5 s while a cyan dot paints the target and the air hums. Then a 90-stud piercing beam fires for 2 s, sweepable at 40 degrees per second; it flips polarity every 0.25 s, completing circuits on all it touches, and arcs leap to enemies within 15 studs of its path. Player cap: 50% of a same-level player's max health per cast.",
+        "hold": "HOLD: lock the beam on the painted target instead of sweeping: it tracks them for 1.2 s at half width, and breaking line of sight ends it.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 90,
+        "cc": "0.25 s stagger per flip; final flip knockback 15 studs",
+        "vfx": "A blinding beam braided from cyan and violet like a rope, a vacuum-tube glow in his chest and a rising whine; the ground beneath its path melts into glowing glass lines.",
+        "counter": "The 1.5 s charge and the painted dot are the warning: get behind a wall. The sweep is slow, so cross it rather than run along it, and spread out so the arcs can't jump."
+      }
+    ],
+    "awakening": {
+      "name": "The White Pigeon's Light",
+      "story_link": "Tesla said that when his beloved white pigeon died, a light came from her eyes more intense than any lamp in his laboratory.",
+      "effect": "A white pigeon of pure light perches on his shoulder and his coat becomes a lattice of cyan and violet filaments. Circuits chain twice (to charged enemies within 30 studs) and repels add a 0.4 s stagger. War of the Currents fires three alternating bolts, Rotating Magnetic Field reaches 34 studs, and Teleforce fires a second beam from the pigeon that he aims separately for 1 s."
+    },
+    "combo": "M1 x3 (charges +) > hold M1 to flip to - > Z War of the Currents completes the circuit > X Earthquake Machine (launch) > C Rotating Magnetic Field to sort them > V World Wireless System."
+  },
+  {
+    "name": "Archimedes",
+    "type": "Element",
+    "signature_color": "molten sun-gold light with chalk-white geometry and prism refractions, amber rim",
+    "legend": "Archimedes of Syracuse found the law of the lever, ran from his bath shouting 'Eureka!' when he saw how to test King Hiero's golden crown, and trapped pi between polygons of 96 sides. When Rome besieged Syracuse in 214 BC his iron claw hoisted ships out of the sea and his mirrors, the legend says, set their sails on fire. When the city fell, a soldier found him drawing circles in the sand, and tradition gives him the last words 'Do not disturb my circles.'",
+    "fantasy": "Draw the battlefield like a geometry problem: drop points, close triangles and circles, then solve it with levers, claws and burning light.",
+    "signature": {
+      "name": "Circles in the Sand",
+      "effect": "Each of his moves leaves a glowing chalk point where it lands (max 3; the oldest fades after 20 s). Three points join into a Triangle for 8 s: enemies inside take 20% more from him and his projectiles ricochet once off its edges. Levers pivot on points, mirrors stand on them, and his C draws a circle of do-not-disturb ground around him.",
+      "story_link": "Archimedes worked his geometry in sand and ash, and died bent over a diagram he refused to leave."
+    },
+    "passive": {
+      "name": "The Law of the Lever",
+      "effect": "Element body: M1s from players without Iron Will pass through him as refracted light (4 stamina each). His knockback ignores mass (Heavy foes fly as far as anyone), he sees the landing arc of everything he launches, and launched enemies or objects hit 25% harder on impact.",
+      "story_link": "On the Equilibrium of Planes proved that a small weight far from the fulcrum balances a huge one close to it, so any mass can be moved."
+    },
+    "m1": "Compass-and-rod string: three quick strikes with a bronze compass (8 studs), then a spin that scribes a 12-stud chalk arc; the 4th hit leaves a chalk point (once per 6 s). Hold M1 to focus a 16-stud sunbeam lance that heats up over 1 s.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Dos Moi Pou Sto",
+        "kind": "aoe",
+        "story_link": "'Give me a place to stand' (dos moi pou sto), his boast about the lever, made, the story goes, after he hauled a loaded ship ashore alone with a compound pulley.",
+        "effect": "TAP: a bronze lever slams down under the nearest enemy within 20 studs and flips them 16 studs up on a 12-stud slab (his combo starter), leaving a chalk point at the fulcrum. If the fulcrum lands on an existing point the lever is longer: a 30-stud launch in the direction he aims.",
+        "hold": "HOLD: put the fulcrum under himself and catapult 50 studs along a shown arc, leaving chalk points at takeoff and landing; the landing knocks enemies 10 studs back in a 10-stud ring.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 20,
+        "cc": "launch 16 studs (30 on a chalk point)",
+        "vfx": "A glowing bronze beam pivots on a chalk triangle with a deep wooden creak, and the slab flips in a spray of golden sand.",
+        "counter": "The fulcrum glows under the target for 0.3 s: sidestep off it. Recover from the launch with a sidestep after 0.4 s, and landing-roll to halve the fall."
+      },
+      {
+        "key": "X",
+        "name": "The Iron Hand",
+        "kind": "grab",
+        "story_link": "Polybius describes his 'iron hand': a claw on a chain swung from a crane over the city walls, which gripped Roman prows, stood the ships on end and let them drop.",
+        "effect": "TAP: a bronze claw drops from a crane of light onto a point within 40 studs (0.6 s shadow), grabs the first enemy, hoists them 25 studs and drops them (fall damage applies). Inside his Triangle it swings them into each vertex in turn (3 hits) before the drop.",
+        "hold": "HOLD: grab a boulder, car or wreck (or an enemy) and swing it as a wrecking flail through a 30-stud arc (tier 4), then fling it 50 studs along a shown arc.",
+        "damage_tier": 3,
+        "cooldown_s": 11,
+        "range_studs": 40,
+        "cc": "grab (beats block); lift 25 studs and drop",
+        "vfx": "A huge bronze claw on a golden chain hangs from a crane-arm drawn in chalk lines; its shadow is a dark hand spreading on the ground.",
+        "counter": "The shadow lands 0.6 s early: dash out of it. A landing roll halves the drop, and the flail's arc is shown, so duck behind cover."
+      },
+      {
+        "key": "C",
+        "name": "Noli Turbare Circulos Meos",
+        "kind": "zone",
+        "story_link": "The words tradition gives him when a Roman soldier stepped on his diagram: 'Noli turbare circulos meos', do not disturb my circles.",
+        "effect": "TAP: he drags his rod and draws a 20-stud circle around himself in 0.6 s, lasting 5 s. The first time each enemy crosses its line, either way, a compass needle stabs them (tier 3) and shoves them back across it; projectiles crossing the line glance off along it. Drawn inside his Triangle, the circle also gives the Triangle's bonus to allies within it.",
+        "hold": "HOLD: keep drawing for up to 1.5 s (rooted), inscribing a polygon inside the circle at 32 sides per 0.5 s, as he trapped pi; at 96 sides the circle becomes a lens and its whole interior flashes for tier 4.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 20,
+        "cc": "crossing stab 0.5 s stagger and shove 6 studs",
+        "vfx": "A perfect circle of glowing chalk scored into the ground with Greek letters around its rim; the 96-gon spins inside it like a gold gear before the lens flash.",
+        "counter": "Each enemy is stabbed only on the first crossing: tank one needle and you're in, or wait the 5 s outside. The polygon draw roots him for 1.5 s: punish it before the lens."
+      },
+      {
+        "key": "V",
+        "name": "Mirrors of Syracuse",
+        "kind": "construct",
+        "story_link": "The legend of the burning mirrors: Archimedes had polished bronze turned on the Roman fleet until the sun set its sails alight.",
+        "effect": "TAP: bronze mirrors rise on his chalk points (missing ones rise around the target) and focus one sunbeam on a point within 50 studs; the hot spot drifts toward the nearest enemy at 8 studs/s and ramps from tier 2 to tier 4 over 3 s. If the three mirrors form a Triangle, the focus sits at its centre, twice as wide, and ramps to tier 5.",
+        "hold": "HOLD: Set the Sails Alight. Steer the focus by hand as a 60-stud burning line he drags across the field for 2 s, leaving a fire trail for 4 s.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "20% slow while in the hot spot",
+        "vfx": "Three tall polished bronze mirrors throw rainbow-fringed beams that meet in a white-gold point; the ground glows molten and smokes where it lingers.",
+        "counter": "The spot drifts slowly: keep moving and it never ramps. Break a mirror with two heavy hits, or put cover between you and the mirrors to cut the beam."
+      },
+      {
+        "key": "F",
+        "name": "Move the Earth",
+        "kind": "aoe",
+        "story_link": "The second half of his lever boast: give him a place to stand and a long enough lever, he said, and he would move the earth itself.",
+        "effect": "TAP: a fulcrum of light splits a 60-stud disc within 40 studs into two halves (1.3 s telegraph: a chalk diagram and a giant lever). He presses down: the far half heaves up and launches everyone on it 35 studs, then both halves slam down in a quake that hits every enemy inside; enemies in his Triangle fly toward its centre. Player cap: 50% of a same-level player's max health per cast.",
+        "hold": "HOLD: turn the fulcrum to choose which half rises, and hold the slam for up to 1.5 s while the high side tilts further (launch up to 50 studs).",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 60,
+        "cc": "launch 35 studs; quake knockdown",
+        "vfx": "A colossal golden lever on a glowing triangular fulcrum; the ground cracks along the chalk line and tilts like a seesaw, sand pouring off the lifted edge, then slams down with a booming quake.",
+        "counter": "The 1.3 s diagram shows the split line: stand on the near half or leave the disc. Landing-roll to halve the fall from the launch."
+      }
+    ],
+    "awakening": {
+      "name": "The Sphere and the Cylinder",
+      "story_link": "He asked for a sphere inside a cylinder on his tomb, his proudest proof; Cicero found it overgrown outside Syracuse in 75 BC.",
+      "effect": "A gold sphere inside a cylinder of light turns slowly around him and his chalk lines shine rainbow. He keeps 4 chalk points, so two Triangles can stand at once, each lasting 12 s. Dos Moi Pou Sto flips a second target, The Iron Hand grabs two enemies, Mirrors of Syracuse raises a fourth mirror, and Move the Earth tilts twice, seesawing back."
+    },
+    "combo": "M1 x4 (point 1) > Z Dos Moi Pou Sto (point 2, launch) > X The Iron Hand where they fall (point 3: the Triangle closes, vertex slams) > C Noli Turbare Circulos Meos inside the Triangle > V Mirrors of Syracuse on the Triangle (tier 5 focus)."
+  },
+  {
+    "name": "Boudica",
+    "type": "Element",
+    "signature_color": "woad-blue flame with wildfire-orange cores, amber rim",
+    "legend": "When Rome seized the Iceni kingdom, flogged its queen and wronged her daughters, Boudica raised Britain in AD 60-61. Before the war she let a hare run from the folds of her cloak; it ran on the lucky side, she called on Andraste, goddess of victory, and then burned Camulodunum, Londinium and Verulamium so thoroughly that a red layer of ash still lies under London. Tacitus says she drove her chariot from tribe to tribe with her daughters before her, swearing to win or die.",
+    "fantasy": "Loose the hare, ride its blue trail and turn every Foretold enemy into an eruption of wildfire as the rebellion grows.",
+    "signature": {
+      "name": "The Hare of Andraste",
+      "effect": "Her Z looses a spirit hare that runs the field: enemies it passes are Foretold for 8 s, and it leaves a blue trail for 6 s. Her moves on Foretold enemies Erupt (an extra 10-stud fire burst, tier 1) and give 1 Rebellion (max 10, +3% damage each, fading 1 per 3 s out of combat). Standing on the hare's trail gives her +25% speed and makes her fire spread 50% wider.",
+      "story_link": "Cassius Dio: before her speech Boudica let a hare escape from her garment, and when it ran on the side the Britons thought lucky, the crowd roared and she called on Andraste."
+    },
+    "passive": {
+      "name": "The Red Layer",
+      "effect": "Element body: M1s from players without Iron Will pass through her as embers (4 stamina each). Ground her fire burns stays Red Layer for 8 s: she moves 15% faster on it, and enemies standing on it heal 50% less.",
+      "story_link": "Archaeologists still dig through a layer of burnt red clay and ash beneath London: the city she burned in AD 60-61."
+    },
+    "m1": "Spear-and-torch string: two burning spear thrusts (10 studs), a sweeping torch arc that lights the grass and a spear-butt shove (0.4 s stagger); the 4th hit Erupts on Foretold targets.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Hare from Her Cloak",
+        "kind": "summon",
+        "story_link": "The hare she let run from the folds of her cloak before the rising, the omen that set the Iceni roaring.",
+        "effect": "TAP: loose a woad-blue spirit hare that sprints 60 studs along her aim, swerving to pass through up to 3 enemies within 10 studs of its path: each one is Foretold and takes a nip. It leaves its blue trail for 6 s.",
+        "hold": "HOLD: Andraste's Side. Steer the hare with your aim for up to 2.5 s; when released it leaps and bursts into a 12-stud ring of blue fire (tier 3) that Foretells everyone inside.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 60,
+        "cc": "none (Foretold 8 s)",
+        "vfx": "A hare made of blue flame with orange-tipped ears, bounding in zig-zags and leaving glowing pawprints, released with a blare of a boar-headed carnyx.",
+        "counter": "The hare is fast but visible and only swerves 10 studs: sidestep its line, or pop it with one hit before it reaches you. Foretold fades in 8 s: back off and let it."
+      },
+      {
+        "key": "X",
+        "name": "Tribe After Tribe",
+        "kind": "dash",
+        "story_link": "Tacitus: 'Boudica, with her daughters before her in a chariot, went up to tribe after tribe.'",
+        "effect": "TAP: a scythe-wheeled war chariot of blue fire bursts into being under her and charges 40 studs, trampling: enemies are launched 8 studs (her combo starter) and the wheels leave twin fire lines. Started on the hare's trail, the chariot follows the trail's shape for 50% more distance, and Foretold enemies it hits Erupt.",
+        "hold": "HOLD: leap off mid-charge: the driverless chariot thunders on 40 studs and crashes in a 16-stud fire blast (tier 4) while she lands 12 studs to the side.",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "launch 8 studs; crash knockback 14 studs",
+        "vfx": "Two horses of woad-blue flame with orange manes, fire scythes on the wheels and her gold torc glinting; thunder of hooves and a carnyx blast.",
+        "counter": "Off the trail it can't turn: stand by walls and let it crash, or sidestep. On the trail it follows the path the hare ran, so watch where the hare went."
+      },
+      {
+        "key": "C",
+        "name": "Andraste's Grove",
+        "kind": "zone",
+        "story_link": "Dio says the rebels held their rites to Andraste, their goddess of victory, in her sacred grove.",
+        "effect": "TAP: a 26-stud grove of blue-burning trees bursts up around a point within 35 studs (0.8 s) and burns for 5 s: every enemy inside is Foretold and every hit she lands there Erupts for double Rebellion. When it ends the grove collapses in a blaze (tier 3).",
+        "hold": "HOLD: offer your Rebellion to Andraste: spend all of it; the closing blaze gains +10% per point spent and she heals 1.5% max health per point.",
+        "damage_tier": 3,
+        "cooldown_s": 14,
+        "range_studs": 35,
+        "cc": "collapse knockback 10 studs",
+        "vfx": "Oak and ash trees of woad-blue fire with orange-hearted leaves rise in a ring, hare and boar shapes glowing on their trunks, before the grove crashes down in sparks.",
+        "counter": "The grove takes 0.8 s to grow: step out of the 26-stud ring and wait 5 s. The trees lean inward before the collapse: leave before they fall."
+      },
+      {
+        "key": "V",
+        "name": "Londinium Burns",
+        "kind": "aoe",
+        "story_link": "In AD 60-61 her army burned Londinium to the ground, leaving the red layer that archaeologists still find beneath the city.",
+        "effect": "TAP: hurl the torch-spear 50 studs; where it lands a city of fire flashes up: four burning streets race 30 studs out in a cross, then the whole 30-stud block collapses in one blaze (tier 4), leaving Red Layer ground for 10 s. Foretold enemies caught in it Erupt and give 2 Rebellion each.",
+        "hold": "HOLD: throw the spear down the hare's trail instead: it rides the whole trail (up to 60 studs), setting a burning street along it that collapses in the same blaze.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 50,
+        "cc": "collapse launch 8 studs",
+        "vfx": "Ghostly Roman rooftops and colonnades flicker up out of the flames along the burning streets, then fold in on themselves in a roar of orange and blue fire.",
+        "counter": "The spear's arc and the four streets give 0.8 s of warning: step diagonally out of the cross before the block collapses."
+      },
+      {
+        "key": "F",
+        "name": "Win or Perish",
+        "kind": "transform",
+        "story_link": "Her words before the last battle, in Tacitus: she would win or die, and the men could live on as slaves if they wished.",
+        "effect": "TAP: she raises her spear as a 70-stud ring of woad fire draws itself (1.2 s telegraph, a long carnyx note). Everyone inside is Foretold, nine spirit hares sweep the field, and for 10 s she is the Queen in Flame: 1.5x size, fire spreading double, every hit Erupting. At the end every enemy still Foretold Erupts at once, +5% per Rebellion spent. Player cap: 50% of a same-level player's max health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 70,
+        "cc": "final eruption launch 10 studs",
+        "vfx": "Her tawny hair streams as orange fire over woad-blue spirals, the great gold torc blazes at her throat, and nine blue hares race out across a field of red ash.",
+        "counter": "Leave the 70-stud ring during its 1.2 s and you start un-Foretold. Then dodge the hares and let Foretold fade before the 10 s end, and spread out so her Eruptions don't splash your team."
+      }
+    ],
+    "awakening": {
+      "name": "Andraste Answers",
+      "story_link": "Dio has her pray 'I thank you, Andraste, and call on you as woman to woman'; this is the answer the Iceni prayed for.",
+      "effect": "Woad spirals blaze across her skin, her hair streams as orange fire and the gold torc burns white. Her Z looses two hares on mirrored paths, Foretold lasts 12 s and Rebellion caps at 15. Tribe After Tribe gets 2 charges, Londinium Burns adds a second, larger collapse 1 s later, and Win or Perish lasts 14 s."
+    },
+    "combo": "Z The Hare from Her Cloak through them (Foretold) > X Tribe After Tribe along the trail (launch, Erupt) > M1 x3 > V Londinium Burns > C Andraste's Grove where they land, hold to spend Rebellion."
+  },
+  {
+    "name": "Sun Tzu",
+    "type": "Element",
+    "signature_color": "jade-green war smoke with ink-black brush lines, amber rim",
+    "legend": "Sun Tzu, a general of the state of Wu around 500 BC, wrote the thirteen chapters of The Art of War on strips of bamboo: 'All warfare is based on deception', 'when able to attack, seem unable', 'the supreme art of war is to subdue the enemy without fighting'. Tradition says that with Wu's small army he helped crush the mighty state of Chu at Boju in 506 BC and march into its capital, Ying.",
+    "fantasy": "Every windup might be a lie: fake the telegraph, punish whoever flinches, and spend the Advantage you stole from them.",
+    "signature": {
+      "name": "All Warfare Is Deception",
+      "effect": "Releasing any move early (pressing its key again during the windup) turns it into a feint: the full telegraph plays exactly, nothing fires, and 70% of the cooldown is refunded. Enemies who react during that telegraph (block, sidestep, dash or cast) are Deceived for 3 s: his next hit on them can't be blocked and deals +30%. Each Deceive gives him 1 Advantage (max 3), which his moves spend.",
+      "story_link": "'All warfare is based on deception. When able to attack, we must seem unable; when near, we must make the enemy believe we are far away' (The Art of War, chapter 1)."
+    },
+    "passive": {
+      "name": "Know the Enemy and Know Yourself",
+      "effect": "Element body: M1s from players without Iron Will pass through him as jade smoke (4 stamina each). Once he has Deceived an enemy, he sees their stamina, posture and the cooldown of the last move they used for the rest of the fight.",
+      "story_link": "'If you know the enemy and know yourself, you need not fear the result of a hundred battles' (chapter 3)."
+    },
+    "m1": "War-fan string: three fan slashes (9 studs) and a smoke burst that pushes 5 studs; hold M1 to flick a bamboo slip of The Art of War 25 studs that staggers 0.3 s.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Feign Inability",
+        "kind": "counter",
+        "story_link": "'When able to attack, we must seem unable... Hold out baits to entice the enemy. Feign disorder, and crush him' (chapter 1).",
+        "effect": "TAP: he reels as if Exposed, with a perfect fake posture-break flash, for 0.8 s. Anyone who attacks him in that window strikes a husk of smoke, is Deceived, and he steps out 6 studs behind them with a fan strike (tier 2). Spend 1 Advantage: the strike launches 8 studs.",
+        "hold": "HOLD: Appear Weak When Strong. Keep up the reeling act for up to 2.5 s while shuffling at 50% speed, then snap the fan open in a 14-stud smoke burst (tier 3) that Deceives anyone who attacked him during the act.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 14,
+        "cc": "0.5 s stagger; launch 8 studs with Advantage",
+        "vfx": "His posture bar seems to shatter in the usual red flash; a hit turns him into a puff of jade smoke and ink brushstrokes, and he steps out behind the attacker with his fan.",
+        "counter": "The fake has a tell: his smoke edges flicker jade, not red. Hold your attack for 0.8 s, or grab him (a grab isn't an attack and breaks the act)."
+      },
+      {
+        "key": "X",
+        "name": "Fall Like a Thunderbolt",
+        "kind": "dash",
+        "story_link": "'Let your plans be dark and impenetrable as night, and when you move, fall like a thunderbolt' (chapter 7).",
+        "effect": "TAP: dart 22 studs as a jade-ink thunderbolt; the first enemy hit is launched 8 studs (his combo starter). On a Deceived target the bolt strikes three times.",
+        "hold": "HOLD: When Near, Seem Far. Dart 22 studs backward instead, leaving a coiled thunderbolt where he stood for 4 s; the first enemy to step on it is struck and launched 8 studs (tier 3).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 22,
+        "cc": "launch 8 studs",
+        "vfx": "A forked bolt of jade lightning painted in ink strokes with a thunderclap; the left-behind bolt crackles on the ground like a coiled brushstroke.",
+        "counter": "A 0.2 s crouch, then a straight line: sidestep it. The left-behind bolt is visible: walk around it instead of chasing him through it."
+      },
+      {
+        "key": "C",
+        "name": "Half Across the River",
+        "kind": "zone",
+        "story_link": "'When an invading force crosses a river, do not advance to meet it in mid-stream. It will be best to let half the army get across, and then deliver your attack' (chapter 9).",
+        "effect": "TAP: brush a river of jade ink 45 studs long and 10 wide across the ground ahead for 6 s: enemies wading in it are slowed 30% and can't sidestep. The first time each enemy reaches its middle, an ink wave strikes them (tier 3) and they're Deceived. Spend 1 Advantage: the river flows, carrying everyone in it 12 studs along its length.",
+        "hold": "HOLD: lay the river lengthwise from his feet toward his aim instead, so anyone chasing him has to wade its whole 45 studs.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 45,
+        "cc": "30% slow and no sidestep in the river; mid-stream strike 0.4 s stagger",
+        "vfx": "A flowing ribbon of jade ink with drifting brush-painted reeds and ripples; the mid-stream strike is a cresting black wave.",
+        "counter": "Go around its ends or wait 6 s. If you must cross, keep away from the middle line for as long as possible and hit him from range."
+      },
+      {
+        "key": "V",
+        "name": "Gongs, Drums, Banners and Flags",
+        "kind": "construct",
+        "story_link": "'The spoken word does not carry far enough: hence gongs and drums. Nor can ordinary objects be seen clearly enough: hence banners and flags' (chapter 7).",
+        "effect": "TAP: four war banners slam down at the corners of a 36-stud square within 40 studs (0.8 s) and his drum begins: for 4 s, every 1 s, two banners snap and fire a smoke volley across the square between them (tier 4 total), each telegraphed by its flags 0.5 s before. Tapping V again during a snap feints that volley: the flags snap, nothing flies.",
+        "hold": "HOLD: Drums by Night. Smother the square in night smoke: enemies inside can't see beyond 12 studs or lock on, and the volleys are announced only by the drum.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 40,
+        "cc": "each volley 0.3 s stagger; 20% slow inside the square",
+        "vfx": "Four tall jade banners painted with black brush characters; each snap is a crack of silk and a war-drum boom, and the volleys are streaking ink arrows.",
+        "counter": "The square is fixed: leave it. Inside, watch which flags snap and step off that line, but don't panic-dodge, since some snaps are lies. Each banner breaks in two hits."
+      },
+      {
+        "key": "F",
+        "name": "The Thirteen Chapters",
+        "kind": "aoe",
+        "story_link": "The thirteen chapters of The Art of War, from Laying Plans to The Use of Spies, written on bamboo strips bound with cord.",
+        "effect": "TAP: he flings open a giant bamboo scroll and thirteen slips, one per chapter, slam down across a 70-stud field over 3 s, each painting its 8-by-40-stud stripe 0.5 s early; tapping F mid-cast makes the next slip a feint. Anyone who dodges or blocks a feint is Deceived, and the last slip, The Use of Spies, strikes every Deceived enemy. Player cap: 50% of a same-level player's max health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 70,
+        "cc": "each slip 0.4 s stagger; The Use of Spies 1.2 s stun",
+        "vfx": "A colossal bamboo scroll unrolls across the sky; each slip falls like a wall of jade light with its chapter name blazing in ink, and the last one writes itself above every Deceived enemy.",
+        "counter": "Every slip paints its stripe 0.5 s early: stand still in an unpainted gap and ignore stripes that aren't over you. If you never flinch at a feint, The Use of Spies never finds you."
+      }
+    ],
+    "awakening": {
+      "name": "The Fall of Ying",
+      "story_link": "Tradition says Wu's small army, guided by Sun Tzu, won five battles in a row and took Ying, capital of mighty Chu, in 506 BC.",
+      "effect": "His robe becomes living jade smoke written over with all thirteen chapters, and an ink seal of Wu glows on his fan. Feints refund their whole cooldown, Advantage caps at 5 and Deceived lasts 4 s. Feign Inability's hold no longer slows him, Half Across the River flows on its own every 2 s, and The Thirteen Chapters drops a second, crossing scroll."
+    },
+    "combo": "Feint V (the banners snap; they dodge: Deceived) > X Fall Like a Thunderbolt on the Deceived target (three strikes, launch) > M1 x3 > C Half Across the River where they land > Z Feign Inability as they rush back in."
+  },
+  {
+    "name": "Hannibal",
+    "type": "Form",
+    "signature_color": "glacier white and Carthaginian purple, amber rim",
+    "legend": "As a boy Hannibal Barca swore at his father's altar to be Rome's enemy forever, and in 218 BC he marched an army and thirty-seven war elephants over the Alps, splitting boulders with fire and vinegar. At Cannae in 216 BC he let his centre bow back until the legions poured in, then closed his wings and cavalry around them in the most famous encirclement in history. Told the Alps could not be crossed, he is said to have answered: 'I will find a way, or make one.'",
+    "fantasy": "Hit them from two sides at once, you from the front and your elephant or torch-oxen from behind, and the pocket snaps shut around them.",
+    "signature": {
+      "name": "Double Envelopment",
+      "effect": "When a target is hit from two sides (at least 120 degrees apart around it) within 2 s, by Hannibal, Surus, his torch-oxen or a thrown force, it is Encircled: the closing hit deals +35% and the target is Pocketed for 2 s inside a 12-stud purple ring it can't dash or move-cast out of (walking out is slowed 50%). Each target can be Encircled once per 8 s.",
+      "story_link": "Cannae, 216 BC: his centre gave way on purpose while his African infantry closed on the Roman flanks and Hasdrubal's cavalry sealed the rear."
+    },
+    "passive": {
+      "name": "Over the Alps",
+      "effect": "Heavy: +15% max health and 1.5x mass. Snow, ice, rubble and steep slopes never slow him, climbing costs half stamina, and his charges and his beasts smash straight through destructible walls, glass, ice and enemy constructs (dealing their full hit to them) instead of stopping.",
+      "story_link": "Livy tells how, crossing the Alps in 218 BC, he heated a blocking cliff with fire and split it with vinegar so the elephants could pass."
+    },
+    "m1": "Falcata string: three chopping cuts (8 studs) and a shield-rim bash that knocks back 6 studs (toward Surus if he's out); on a slope the 4th hit becomes a sliding slam.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Surus",
+        "kind": "summon",
+        "story_link": "Surus, 'the Syrian', the bravest of his elephants by Cato's account, had one tusk, and Hannibal is said to have ridden the last surviving elephant through the Arno marshes.",
+        "effect": "TAP: whistle and Surus, a one-tusked armoured war elephant, charges 40 studs along your aim from beside you, trampling (launch 6), then stands guard for 6 s, stomping a 12-stud circle every 1.5 s. While Surus is out, any target hit by both of you from opposite sides is Encircled.",
+        "hold": "HOLD: ride Surus for 4 s: 40% faster, immune to knockback, his tusk sweeping 14 studs; dismounting leaves him on guard for the remaining time.",
+        "damage_tier": 2,
+        "cooldown_s": 8,
+        "range_studs": 40,
+        "cc": "launch 6 studs; stomp 0.3 s stagger",
+        "vfx": "A towering ghost elephant in purple-and-white war barding with a single golden tusk, trumpeting; every stomp throws up frost and ash.",
+        "counter": "Surus has 20% of Hannibal's max health and turns slowly: break him, or keep both of them in front of you so they can never hit from two sides."
+      },
+      {
+        "key": "X",
+        "name": "Torches on the Horns",
+        "kind": "summon",
+        "story_link": "Trapped by Fabius in 217 BC, Hannibal tied burning brushwood to the horns of 2,000 oxen and drove them up a hill at night; the Romans chased the lights and left the pass open.",
+        "effect": "TAP: four oxen with blazing horns stampede from behind him through his aim point out to 40 studs, trampling (launch 7, his combo starter) and leaving burning hoofprints for 3 s. They count as a second side for Encirclement.",
+        "hold": "HOLD: Night March. Send the herd wide: it swings in a 50-stud arc around the target and hits from the far side, so his own next hit closes the envelopment. Their torches show the arc 0.8 s early.",
+        "damage_tier": 3,
+        "cooldown_s": 10,
+        "range_studs": 50,
+        "cc": "launch 7 studs",
+        "vfx": "Purple-white spectral oxen crowned with orange torch-fire on their horns stampede with a low rumble, trailing glowing hoofprints.",
+        "counter": "The torches are bright: read the herd's arc and step off it, then turn so Hannibal and the herd are both in front of you. The herd can't change course once launched."
+      },
+      {
+        "key": "C",
+        "name": "Find a Way or Make One",
+        "kind": "dash",
+        "story_link": "His reply when told the Alps were impassable: 'aut viam inveniam aut faciam', I will find a way or make one.",
+        "effect": "TAP: charge 35 studs, breaking through every wall, construct and piece of cover in the path; enemies hit are launched 6 studs, and the road he leaves stays for 6 s as a purple ice lane where he and Surus move 40% faster and enemies are slowed 25%.",
+        "hold": "HOLD: Fire and Vinegar. Douse the path first (1.2 s, hissing steam): the ground splits into a 35-stud fissure that knocks down everyone along it, then he charges down the open road.",
+        "damage_tier": 3,
+        "cooldown_s": 13,
+        "range_studs": 35,
+        "cc": "launch 6 studs; fissure knockdown",
+        "vfx": "Glacier-white shards burst outward as walls give way, a hiss of vinegar steam, and a lane of purple-veined ice crackles behind him.",
+        "counter": "It only goes straight: sidestep it, and don't trust cover, since he goes through it. The fissure steams for 1.2 s first: step off its line."
+      },
+      {
+        "key": "V",
+        "name": "Cannae",
+        "kind": "zone",
+        "story_link": "Cannae, 2 August 216 BC: the bowed Carthaginian crescent, the wings closing on the Roman flanks and Hasdrubal's cavalry sealing the rear.",
+        "effect": "TAP: a 40-stud crescent of purple shields arcs on the ground around a point within 40 studs, its open side facing him (1 s). Its centre bows back, drawing enemies inside 10 studs deeper; then both wings slam shut from left and right and a cavalry wave seals the open side: three hits from three sides, Encircling everyone inside at once.",
+        "hold": "HOLD: The Centre Holds. Let the centre bow for up to 1.5 s longer, drawing enemies up to 20 studs deep before it closes; if Surus or the oxen are out, they charge into the pocket for an extra hit.",
+        "damage_tier": 5,
+        "cooldown_s": 20,
+        "range_studs": 40,
+        "cc": "draw 10 studs (20 on hold); Pocketed 2 s",
+        "vfx": "Rows of ghost shields in purple and white curve into a crescent, bow, then snap shut like jaws with a clash of bronze; the cavalry is a white gust of galloping horse shapes.",
+        "counter": "The crescent shows for 1 s: run out through its open side, toward Hannibal, before the wings and cavalry close."
+      },
+      {
+        "key": "F",
+        "name": "Hannibal at the Gates",
+        "kind": "transform",
+        "story_link": "'Hannibal ad portas': in 211 BC he marched to the walls of Rome, and Roman parents frightened their children with his name for centuries.",
+        "effect": "TAP: he rears and trumpets for 1.5 s, then becomes a 30-stud armoured war elephant with a fortress tower for 18 s: bonus health 60% of max, immune to knockback. M1 becomes 18-stud tusk sweeps, Z a 30-stud trunk toss, X a 60-stud stampede, and the tower's archers arc volleys onto his targets from behind, a second side. Player cap: 50% of a same-level player's max health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 90,
+        "range_studs": 60,
+        "cc": "stampede launch 10 studs; trunk toss 30 studs",
+        "vfx": "A colossal war elephant in glacier-white and purple barding with a gold-trimmed fortress tower and torches burning on its tusks; each step cracks rings in the ice and its trumpet shakes the screen.",
+        "counter": "A grab interrupts the 1.5 s rear-up. Once transformed he turns slowly: circle his flank where the tusks can't reach, stay off the stampede line, and break line of sight to the tower so the archers can't close the pocket."
+      }
+    ],
+    "awakening": {
+      "name": "The Oath at the Altar",
+      "story_link": "At nine, Livy says, his father Hamilcar had him lay a hand on the altar and swear never to be a friend of Rome, an oath he kept all his life.",
+      "effect": "His purple cloak becomes a storm of snow and torch sparks, and a scar of white light marks the eye he lost in the Arno marshes. Encirclement needs only 90 degrees between sides, and Pocketed targets take 15% more from everything. Surus stays out 10 s, Torches on the Horns sends eight oxen, and Cannae closes twice, the second crescent turned 90 degrees."
+    },
+    "combo": "Z Surus behind them > M1 x3 from the front (Encircled, Pocketed) > X Torches on the Horns (launch) > C Find a Way or Make One through their cover > V Cannae."
+  },
+  {
+    "name": "Spartacus",
+    "type": "Valor",
+    "signature_color": "broken-chain iron with sunrise-orange link sparks, amber rim",
+    "legend": "Spartacus, a Thracian sold to the gladiator school of Lentulus Batiatus at Capua, broke out in 73 BC with about seventy men armed with kitchen choppers and spits, then climbed down the cliffs of Vesuvius on ropes of wild vine to rout the Romans besieging him. His army of the enslaved grew to tens of thousands, took a praetor's lictors and fasces, and broke through Crassus' wall across the toe of Italy on a snowy night. In the last battle he refused his horse and cut his way toward Crassus himself.",
+    "fantasy": "Let them stun you, root you, grab you: every chain they put on you becomes the weapon that breaks them.",
+    "signature": {
+      "name": "Unbroken",
+      "effect": "Every stun, root or grab on him becomes Defiance: 40 per second it lasts (at least 15 per instance), and Break Free costs him no stamina and gives 20. At 100 Defiance his next move is Unchained: +1 damage tier, it can't be interrupted, and his broken shackle chains lash out with it (a 14-stud chain hit on every target it strikes). Defiance fades after 10 s out of combat.",
+      "story_link": "The breakout from the gladiator school at Capua, where men in chains turned the tools of their prison into weapons."
+    },
+    "passive": {
+      "name": "Every Chain Is Mine",
+      "effect": "Allies within 25 studs suffer stuns, roots and grabs 20% shorter, and each one they suffer gives him half the usual Defiance.",
+      "story_link": "On the march through Campania his army broke open the slave prisons of the great estates and freed the chained field workers, who joined him by the thousand."
+    },
+    "m1": "Sica-and-shackle string: two curved sica cuts (8 studs), a 14-stud swing of the broken manacle chain and a parmula shield-check (0.4 s stagger); Unchained, the chain swing hits twice.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "Shackles of Capua",
+        "kind": "aoe",
+        "story_link": "The chains of Batiatus' school at Capua, which some seventy gladiators broke in 73 BC.",
+        "effect": "TAP: he wrenches his wrists apart and the shackle chain snaps outward in a 16-stud ring of iron links: 2 hits, the second knocking enemies back 10 studs (into walls for a wall-splat). Unchained, the links fly on to 30 studs as shrapnel.",
+        "hold": "HOLD: pull the chain taut between his fists for up to 1.5 s: stuns, roots and grabs that land on him in that time last half as long and give double Defiance.",
+        "damage_tier": 2,
+        "cooldown_s": 6,
+        "range_studs": 16,
+        "cc": "knockback 10 studs; wall-splat 0.5 s stun",
+        "vfx": "Rusted iron links burst outward in a ring of sunrise-orange sparks with a heavy clank and snap.",
+        "counter": "It's a short ring: stay outside 16 studs. While the chain is taut (it glows orange), don't feed him control: use damage instead, or wait 1.5 s."
+      },
+      {
+        "key": "X",
+        "name": "Kitchen Knives and Spits",
+        "kind": "projectile",
+        "story_link": "Plutarch says the escaping gladiators armed themselves with choppers and spits snatched from a kitchen.",
+        "effect": "TAP: hurl an iron roasting spit 40 studs: it skewers the first enemy and carries them up to 12 studs; driven into a wall they're pinned (1.0 s stun), otherwise knocked down. Unchained, he throws a fan of three spits.",
+        "hold": "HOLD: Cleaver Rush. Dash 20 studs with two kitchen cleavers and chop the first enemy six times, the last chop launching 8 studs (his combo starter).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 40,
+        "cc": "carry 12 studs; wall-pin 1.0 s stun; knockdown; cleaver launch 8 studs",
+        "vfx": "An iron spit trailing orange sparks hits with a ringing clang; the cleavers flash in a blur of iron and kitchen-fire glow.",
+        "counter": "The spit flies straight after a 0.3 s windup: sidestep it, and stay away from walls. The cleaver rush is a dash: block or parry the first chop and the rest miss."
+      },
+      {
+        "key": "C",
+        "name": "Vines of Vesuvius",
+        "kind": "dash",
+        "story_link": "Trapped on Vesuvius by Glaber's army, the rebels twisted wild vines into ropes, climbed down the cliffs where no one stood guard and fell on the Roman camp from behind.",
+        "effect": "TAP: whip a vine rope 40 studs to any surface or ledge and swing to it; if an enemy is within 12 studs of where he lands, he drops behind them with a falling sica strike (tier 3).",
+        "hold": "HOLD: Down the Cliff. From any height, rappel down a vine curtain to a point up to 40 studs below or ahead; the curtain hangs for 5 s and roots any enemy who walks into it (root 1 s).",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 40,
+        "cc": "landing strike 0.5 s stagger; curtain root 1 s",
+        "vfx": "Green vines with orange-glowing knots lash out and snap taut, scattering leaves and ash as he swings.",
+        "counter": "The vine shows its anchor: stay away from the walls and ledges he can swing to, and turn to face where he lands. The curtain is visible: walk around it."
+      },
+      {
+        "key": "V",
+        "name": "The Fasces of Varinius",
+        "kind": "aoe",
+        "story_link": "In 72 BC he beat the praetor Publius Varinius and seized his lictors with their fasces, the bound rods and axe that stood for Rome's power, and even his horse.",
+        "effect": "TAP: he seizes a giant ghost fasces (0.6 s windup) and smashes its axe down on a 22-stud area ahead (launch 10); then the binding snaps and its twelve rods fly outward to 45 studs in a starburst, each enemy taking up to 3 rods. Unchained, the rods are chains that drag each target 8 studs back toward him.",
+        "hold": "HOLD: Break It Over the Knee. Snap the bundle and hurl the twelve rods at up to 4 enemies within 45 studs who stunned, rooted or grabbed him in the last 8 s (3 rods each, tier 5).",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 45,
+        "cc": "launch 10 studs; each rod 0.2 s stagger",
+        "vfx": "A towering bundle of crimson-bound iron rods around a bronze axe; the binding bursts in orange sparks and the rods spin out like a sunburst.",
+        "counter": "The 0.6 s raise shows the axe's 22-stud footprint: leave it, then sidestep the rods, which fly straight out. The hold only hunts people who controlled him: beat him with damage, not CC."
+      },
+      {
+        "key": "F",
+        "name": "The Charge at the Silarus",
+        "kind": "dash",
+        "story_link": "Before the last battle in 71 BC he refused his horse (a winner would have plenty of Roman horses, a loser would need none) and fought his way toward Crassus, cutting down two centurions.",
+        "effect": "TAP: every shackle on the field tears up and bursts in a 60-stud circle (1.2 s telegraph: chains erupt from the ground), hitting all enemies inside; then he charges 70 studs at a marked enemy, carving through everyone in a 10-stud-wide path, and ends on the target with a two-handed chain-and-sica blow. Always Unchained; each 10 Defiance he holds adds 5% damage. Player cap: 50% of a same-level player's max health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 80,
+        "range_studs": 70,
+        "cc": "path knockdown; final blow 1.2 s stun",
+        "vfx": "Hundreds of rusted shackles rip out of the ground and explode into orange sparks; the charge is a streak of iron and sunrise light that leaves broken chains in its wake.",
+        "counter": "The 1.2 s of rising chains marks the circle: leave it. The charge is a straight line at the marked enemy, who should sidestep at the last moment while everyone else clears the path."
+      }
+    ],
+    "awakening": {
+      "name": "The Army of the Unchained",
+      "story_link": "From some seventy runaways to an army of tens of thousands that beat Roman army after Roman army for two years.",
+      "effect": "His broken manacles fuse into molten-orange gauntlets and loose links orbit him like sparks off an anvil. Unchained needs only 70 Defiance and lasts for two moves. Shackles of Capua's ring reaches 24 studs, Vines of Vesuvius gets 2 charges, The Fasces of Varinius throws 18 rods, and The Charge at the Silarus can be steered once mid-charge."
+    },
+    "combo": "X hold Cleaver Rush (launch) > M1 x3 > Z Shackles of Capua (push into a wall) > C Vines of Vesuvius behind them > V The Fasces of Varinius (Unchained after their stun)."
+  },
+  {
+    "name": "Nzinga",
+    "type": "Valor",
+    "signature_color": "deep river teal and royal gold, amber rim",
+    "legend": "In 1622 Nzinga came to Luanda to make peace for her brother, the king of Ndongo; the Portuguese governor sat in a chair and offered her only a mat on the floor, so one of her attendants knelt to make her a seat and she negotiated eye to eye. As queen of Ndongo and Matamba she then fought Portugal for some thirty years from the river islands of the Kwanza and the war camps of her Imbangala allies, leading troops herself into her sixties. In 1656 she won a peace on equal terms.",
+    "fantasy": "Raise a throne anywhere, rule the ground around it, strike out of the river, and flow back to your seat when the fight turns.",
+    "signature": {
+      "name": "The Throne She Made",
+      "effect": "Her Z raises a throne (one at a time, 18 s, health 30% of her max). Within 28 studs of it her moves are Decreed: each lists its Decreed bonus, bigger and commanding enemies to kneel or come. Once per throne she can Retreat to it from up to 90 studs. If the throne is broken she is Dethroned: no Decreed moves for 6 s.",
+      "story_link": "Offered no chair by the governor of Luanda in 1622, she made her own seat and refused to sit lower than the man she was negotiating with."
+    },
+    "passive": {
+      "name": "Never Below Him",
+      "effect": "Knockdowns and launches on her become 0.3 s stumbles: she never ends up on the floor. Her hits on enemies who are knocked down, kneeling or seated deal 20% more.",
+      "story_link": "Her refusal at Luanda to sit on the floor beneath the governor, the moment that defined her."
+    },
+    "m1": "Royal battle-axe string: three sweeping axe chops (9 studs), a hook that drags 3 studs and a flung throwing knife (24 studs, 0.3 s stagger); Decreed, the knife splits into three.",
+    "moves": [
+      {
+        "key": "Z",
+        "name": "The Seat at Luanda",
+        "kind": "construct",
+        "story_link": "The seat she made in the governor's audience hall at Luanda when he left her only a floor mat.",
+        "effect": "TAP: raise her throne of teal river-stone and gold at a point within 20 studs: it bursts from the ground in a 12-stud eruption that launches enemies 8 studs, then stands for 18 s. Casting again moves it, and the old one crumbles.",
+        "hold": "HOLD: Retreat. Once per throne, melt into river water and flow back to it from up to 90 studs (0.8 s, a visible teal trail), arriving seated with a 15% max-health shield; enemies within 12 studs of the throne are knocked back 12 studs (tier 3).",
+        "damage_tier": 2,
+        "cooldown_s": 7,
+        "range_studs": 20,
+        "cc": "launch 8 studs; Retreat knockback 12 studs",
+        "vfx": "A high-backed throne of teal stone banded with gold rises in a spray of river water and red earth; the Retreat is a rushing teal stream along the ground.",
+        "counter": "The throne has 30% of her max health and no armour: break it to Dethrone her and cancel the Retreat. The Retreat's trail is visible: be waiting at the throne."
+      },
+      {
+        "key": "X",
+        "name": "Kwanza Current",
+        "kind": "dash",
+        "story_link": "The Kwanza River, whose current and islands carried her war bands in and out of Portuguese reach for decades.",
+        "effect": "TAP: dive into a surge of river water that rushes 28 studs along the ground, then burst up under the first enemy with an axe uppercut (launch 9, her combo starter). Decreed: the surge runs 40 studs and the uppercut hits twice.",
+        "hold": "HOLD: Undertow. The surge runs toward her throne from up to 40 studs away, sweeping up the first enemy it meets and dropping them at the throne's feet, on Decreed ground (knockdown).",
+        "damage_tier": 3,
+        "cooldown_s": 9,
+        "range_studs": 28,
+        "cc": "launch 9 studs; Undertow carry and knockdown",
+        "vfx": "A teal wave with gold foam races along the ground and arcs up around her gold-edged axe.",
+        "counter": "The surge is a visible straight wave: sidestep it, or block the uppercut (no launch on block). Break the throne and the Undertow has nowhere to take you."
+      },
+      {
+        "key": "C",
+        "name": "A Mat for the Governor",
+        "kind": "projectile",
+        "story_link": "The governor's insult turned around: at Luanda she was offered only a mat on the floor; now her enemies get the mat.",
+        "effect": "TAP: fling a gold-embroidered floor mat 35 studs; it unrolls under the first enemy and pulls them down to sit: 1.0 s stun, then they can't jump for 3 s. Decreed: a mat lands under every enemy within 18 studs of the first.",
+        "hold": "HOLD: lay the mat as a trap at her feet for 8 s; the first enemy to step on it is seated for the same 1.0 s stun.",
+        "damage_tier": 3,
+        "cooldown_s": 12,
+        "range_studs": 35,
+        "cc": "1.0 s stun (seated); no jumping for 3 s",
+        "vfx": "A long woven mat of gold and teal unrolls through the air with a whip-crack and slaps flat under the target, who drops cross-legged in a puff of gold dust.",
+        "counter": "A slow, spinning projectile: sidestep it, or block (it can't seat a blocking target). The trap mat is visible: walk around it."
+      },
+      {
+        "key": "V",
+        "name": "Kindonga Islands",
+        "kind": "zone",
+        "story_link": "In 1626 she withdrew to the Kindonga islands of the Kwanza and turned them into a refuge her raids struck out from.",
+        "effect": "TAP: a 34-stud circle within 35 studs floods with river water and five stone islands rise (1 s, water spreading). For 5 s each tap of V leaps her to another island (up to 4), each landing a 10-stud splash that hits and pulls enemies 6 studs toward it; enemies in the water are slowed 30%. Decreed: the islands become thrones and every splash makes enemies kneel (0.6 s stun).",
+        "hold": "HOLD: flood the ground around her throne instead (at any distance), so every island stands on Decreed ground.",
+        "damage_tier": 4,
+        "cooldown_s": 18,
+        "range_studs": 35,
+        "cc": "pull 6 studs per splash; 30% slow in the water; Decreed kneel 0.6 s stun",
+        "vfx": "Teal river water spreads in a fast ring and stone islands with gold-veined tops shoulder up out of it; each landing throws up a crown-shaped splash.",
+        "counter": "The flood spreads for 1 s: step out of the 34 studs. The islands show where she can land, so keep away from them, and break the throne first so the kneel never comes."
+      },
+      {
+        "key": "F",
+        "name": "Queen of Ndongo and Matamba",
+        "kind": "aoe",
+        "story_link": "The two kingdoms she ruled and fought for over thirty years, until in 1656 Portugal signed a peace that treated her as an equal sovereign.",
+        "effect": "TAP: royal tiers of teal stone ripple into a 70-stud court around her throne or herself (1.3 s telegraph) and she rises onto a 20-stud dais. Every enemy in it is pulled 15 studs toward the dais and made to kneel (1.2 s stun), then seven gold decree axes fall on each. For 8 s her moves are Decreed anywhere in the court. Player cap: 50% of a same-level player's max health per cast.",
+        "damage_tier": 5,
+        "cooldown_s": 85,
+        "range_studs": 70,
+        "cc": "pull 15 studs; kneel 1.2 s stun",
+        "vfx": "Stepped teal-and-gold stone terraces ripple out like a royal court to a war-drum roll and a herald's horn, and seven huge gold axes of light fall one after another.",
+        "counter": "The terraces spread for 1.3 s: leave the 70 studs, or put a wall between you and the dais (the summons needs line of sight). Break her throne beforehand and the court can only centre on her."
+      }
+    ],
+    "awakening": {
+      "name": "Ngola of Two Kingdoms",
+      "story_link": "Ngola, the ruler's title of Ndongo that gave Angola its name; she held it over Ndongo and Matamba until her death at about eighty.",
+      "effect": "She wears a crown of gold beads and a teal leopard-skin cape, and a small river-stone dais rises under her feet whenever she stands still. She can keep two thrones at once, is Decreed near either, and can Retreat once per throne. Kwanza Current gets 2 charges, A Mat for the Governor seats for 1.2 s, and Queen of Ndongo and Matamba opens a second court around her second throne."
+    },
+    "combo": "Z The Seat at Luanda (launch) > X Kwanza Current, Decreed (double uppercut) > M1 x3 > C A Mat for the Governor (seated) > V Kindonga Islands > hold Z to Retreat when the fight turns."
+  }
+]
