@@ -383,7 +383,7 @@
     "name": "Leonardo",
     "type": "Form",
     "signature_color": "sepia ink and polished brass with blueprint-blue lines and lily white, amber rim",
-    "legend": "Leonardo da Vinci filled some seven thousand surviving notebook pages, written backward in mirror script, with machines no one could build for centuries: a flying ornithopter, a pyramid parachute, a giant crossbow, a scythed chariot and an organ gun of thirty-three barrels. For the King of France he built a mechanical lion that walked forward a few steps, then opened its chest to show it was full of lilies.",
+    "legend": "Leonardo da Vinci filled some seven thousand surviving notebook pages, written backward in mirror script, with machines no one could build for centuries: a flying ornithopter, a pyramid parachute, a giant crossbow, a turtle-shelled armored car and an organ gun of thirty-three barrels. For the King of France he built a mechanical lion that walked forward a few steps, then opened its chest to show it was full of lilies.",
     "fantasy": "Sketch a machine in glowing ink, step back onto the drawing, and watch the real thing rise out of the page and start fighting for you.",
     "signature": {
       "name": "From Sketch to Machine",
@@ -413,17 +413,17 @@
       },
       {
         "key": "X",
-        "name": "Scythed Chariot",
+        "name": "Carro Armato",
         "kind": "construct",
-        "story_link": "His notebooks show a war chariot with whirling scythes driven by gears from its wheels, sweeping through the enemy ranks.",
-        "effect": "TAP: Sketch: a 20-stud ink scythe sweep in front of you that knocks back 8 studs. Build: a spring-driven chariot of whirling scythes rolls 50 studs along your aim, hitting everything it passes and launching them 8 studs up. Combo starter.",
-        "hold": "HOLD (Mirror Writing): the chariot is drawn 50 studs out and rolls back toward you, dragging everyone it hits along with it and dropping them at your feet.",
+        "story_link": "In his letter to Ludovico Sforza, Leonardo promised 'covered chariots, safe and unattackable' that would break any body of men. He drew a turtle-shelled car ringed with cannon whose gears, as drawn, turn the wrong way.",
+        "effect": "TAP: Sketch: a ring of 8 ink cannon puffs bursts around you (14 studs), popping enemies 6 studs up, and leaves the blueprint. Build: beside the blueprint, climb into the turtle-shell car for 6 s: 40% damage reduction, ram anyone you roll into, and its 8 cannons fire a ring outward every 1 s (20 studs). Combo starter.",
+        "hold": "HOLD (Mirror Writing): built with the gears reversed, as in his drawing, it can't roll but spins in place for 3 s, firing every 0.5 s and flinging enemies within 8 studs outward.",
         "damage_tier": 3,
         "cooldown_s": 10,
-        "range_studs": 50,
-        "cc": "launch 8 studs; hold drags targets up to 50 studs",
-        "vfx": "Wooden wheels and four spinning steel scythes snap together out of blueprint lines; the chariot leaves curling ink tracks and a whir like a mill.",
-        "counter": "The chariot rolls in a straight, marked line: step sideways. It can't climb steps; stand on ledges or block one hit."
+        "range_studs": 20,
+        "cc": "sketch launch 6 studs; ram knockback 10 studs; 0.2 s flinch per volley; spin knockback 10 studs",
+        "vfx": "A conical shell of riveted brass and oak folds up out of blueprint lines around Leonardo; its cannons puff sepia smoke in a turning ring, and the reversed build whirls like a top.",
+        "counter": "The cannons fire on a steady 1 s cycle: step in between volleys or stay beyond 20 studs. It is slow and can't climb, so get above it. It's a construct: focus it down, or wait out the 6 s."
       },
       {
         "key": "C",
@@ -470,9 +470,9 @@
     "awakening": {
       "name": "The Vitruvian Man",
       "story_link": "His drawing of the Vitruvian Man sets a human body inside a circle and a square, the perfect proportions of the world.",
-      "effect": "Leonardo stands inside a spinning circle and square of gold ink, with four arms sketching at once. Every Build also leaves a fresh blueprint behind, so each machine can be built twice. Thirty-Three Barrels keeps two organs at once. Scythed Chariot leaves a 4 s trail of spinning scythes. Ornithopter carries one ally. Lion of Lilies lasts 25 s."
+      "effect": "Leonardo stands inside a spinning circle and square of gold ink, with four arms sketching at once. Every Build also leaves a fresh blueprint behind, so each machine can be built twice. Thirty-Three Barrels keeps two organs at once. Carro Armato carries one ally inside and lasts 9 s. Ornithopter carries one ally. Lion of Lilies lasts 25 s."
     },
-    "combo": "X sketch sweep > X build the chariot (launch) > Z sketch volley as they fall > M1 x3 > V build the crossbow and pin them to a wall."
+    "combo": "X sketch cannon ring (pop-up) > X build the car beside the blueprint and ram them > Z sketch volley as they fall > M1 x3 > V build the crossbow and pin them to a wall."
   },
   {
     "name": "Galileo",
@@ -726,17 +726,17 @@
       },
       {
         "key": "V",
-        "name": "Eighty Camels",
-        "kind": "summon",
-        "story_link": "Accounts of the pilgrimage tell of some eighty camels each carrying heavy loads of gold dust across the Sahara.",
-        "effect": "TAP: A dotted gold lane draws itself 60 studs long and 16 wide (0.8 s), then a stampede of spectral gold-laden camels thunders down it, trampling everyone in the lane and spilling gold dust along all of it (Inflation for 6 s).",
-        "hold": "HOLD (Pay 40 Gold): The saddlebags split and the lane becomes a river of gold dust that drags enemies 20 studs along it and leaves them knee-deep (slowed 40% for 2 s).",
+        "name": "The Caravan Circles the King",
+        "kind": "construct",
+        "story_link": "His caravan to Mecca was said to number tens of thousands, with some eighty camels laden with gold dust: a moving city that camped in rings around the king.",
+        "effect": "TAP: Twelve gold-laden camels form a ring 18 studs out and circle him slowly (one turn per 4 s) for 6 s, moving with him at 70% speed. Enemies the ring touches are hit and shoved 12 studs outward (max 3 hits each). The camels block projectiles fired from outside, and each one spills a gold patch every second as it walks (Inflation). Allies can shelter inside.",
+        "hold": "HOLD (Pay 40 Gold): The caravan marches outward instead, its ring growing from 10 to 40 studs over 2 s and sweeping every enemy it meets to the edge. Then the camels kneel and burst their saddlebags: 12 gold patches in a ring.",
         "damage_tier": 5,
         "cooldown_s": 19,
-        "range_studs": 60,
-        "cc": "knockdown 0.6 s per trample (max 2 per target); hold slowed 40% for 2 s",
-        "vfx": "Caravan bells ring out as translucent golden camels with indigo saddle-cloths stampede in a cloud of glittering dust, coins pouring from their bags.",
-        "counter": "The dotted lane shows the stampede for 0.8 s: step out sideways. Leave the gold lane afterward so you don't fight at 20% less damage."
+        "range_studs": 40,
+        "cc": "knockback 12 studs outward per shove (max 3 per target)",
+        "vfx": "Caravan bells ring as translucent golden camels with indigo saddle-cloths plod around him in a slow wheel, dust glittering and coins trickling from their bags in a widening gold ring.",
+        "counter": "The ring has two camel-wide gaps that turn with it: slip through one, or lob arcing shots over the camels. Inside it you can hit him freely. It lasts only 6 s, and he moves slowly while it walks."
       },
       {
         "key": "F",
@@ -755,9 +755,9 @@
     "awakening": {
       "name": "The King on the Catalan Atlas",
       "story_link": "Fifty years after his pilgrimage, mapmakers in Majorca painted him at the heart of Africa, crowned, enthroned and holding up his gold.",
-      "effect": "Mansa Musa sits on a floating throne of gold, crowned, a golden nugget orbiting his hand like a small sun. Gold caps at 150 and every Payment costs 25% less. The Atlas Nugget bounces three times, leaving a patch at each bounce. Staffs of Gold Before Him can be cast twice in a row. Eighty Camels can bend once. Twelve Years of Cheap Gold covers 85 studs."
+      "effect": "Mansa Musa sits on a floating throne of gold, crowned, a golden nugget orbiting his hand like a small sun. Gold caps at 150 and every Payment costs 25% less. The Atlas Nugget bounces three times, leaving a patch at each bounce. Staffs of Gold Before Him can be cast twice in a row. The Caravan Circles the King lasts 9 s and has no gaps. Twelve Years of Cheap Gold covers 85 studs."
     },
-    "combo": "Z nugget (gold patch) > M1 x4 > X staffs launch > hold Z boulder as they land > V eighty camels down the lane > C crash the gold under them."
+    "combo": "Z nugget (gold patch) > M1 x4 > X staffs launch > hold Z boulder as they land > V the caravan circles and shoves them into the gold > C crash the gold under them."
   },
   {
     "name": "Ching Shih",

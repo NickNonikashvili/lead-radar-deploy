@@ -864,7 +864,7 @@
     "type": "Valor",
     "signature_color": "deep river teal and royal gold, amber rim",
     "legend": "In 1622 Nzinga came to Luanda to make peace for her brother, the king of Ndongo; the Portuguese governor sat in a chair and offered her only a mat on the floor, so one of her attendants knelt to make her a seat and she negotiated eye to eye. As queen of Ndongo and Matamba she then fought Portugal for some thirty years from the river islands of the Kwanza and the war camps of her Imbangala allies, leading troops herself into her sixties. In 1656 she won a peace on equal terms.",
-    "fantasy": "Raise a throne anywhere, rule the ground around it, strike out of the river, and flow back to your seat when the fight turns.",
+    "fantasy": "Raise a throne anywhere, rule the ground around it, hook them on a cord of river water, and flow back to your seat when the fight turns.",
     "signature": {
       "name": "The Throne She Made",
       "effect": "Her Z raises a throne (one at a time, 18 s, health 30% of her max). Within 28 studs of it her moves are Decreed: each lists its Decreed bonus, bigger and commanding enemies to kneel or come. Once per throne she can Retreat to it from up to 90 studs. If the throne is broken she is Dethroned: no Decreed moves for 6 s.",
@@ -893,17 +893,17 @@
       },
       {
         "key": "X",
-        "name": "Kwanza Current",
-        "kind": "dash",
-        "story_link": "The Kwanza River, whose current and islands carried her war bands in and out of Portuguese reach for decades.",
-        "effect": "TAP: dive into a surge of river water that rushes 28 studs along the ground, then burst up under the first enemy with an axe uppercut (launch 9, her combo starter). Decreed: the surge runs 40 studs and the uppercut hits twice.",
-        "hold": "HOLD: Undertow. The surge runs toward her throne from up to 40 studs away, sweeping up the first enemy it meets and dropping them at the throne's feet, on Decreed ground (knockdown).",
+        "name": "Two Axes, One River",
+        "kind": "projectile",
+        "story_link": "Into her sixties Nzinga led her own raids, battle-axe in hand, striking Portuguese posts and slipping back up the Kwanza before a column could catch her.",
+        "effect": "TAP: fling both battle-axes in two arcs out to 30 studs, joined by a cord of river water; the first enemy an axe or the cord touches is hooked, and as the axes whip back to her hands the target is yanked 10 studs toward her and popped up 8 studs (her combo starter). Decreed: the cord yanks them toward the throne instead, up to 16 studs.",
+        "hold": "HOLD: Raid and Withdraw. One quick axe cut on the nearest enemy within 8 studs (tier 3), then she springs 20 studs back toward her throne (or straight back), the water cord still tied to them; within 1.5 s, recast to snap it taut, yanking them 12 studs after her and launching 8 studs.",
         "damage_tier": 3,
         "cooldown_s": 9,
-        "range_studs": 28,
-        "cc": "launch 9 studs; Undertow carry and knockdown",
-        "vfx": "A teal wave with gold foam races along the ground and arcs up around her gold-edged axe.",
-        "counter": "The surge is a visible straight wave: sidestep it, or block the uppercut (no launch on block). Break the throne and the Undertow has nowhere to take you."
+        "range_studs": 30,
+        "cc": "yank 10 studs and launch 8 studs (Decreed yank 16 studs); Withdraw snap yank 12 studs, launch 8 studs",
+        "vfx": "Two gold-edged battle-axes spin out on a glittering rope of teal river water that snaps back with a splash; the withdrawal leaves a spray of droplets hanging in the air for a beat.",
+        "counter": "The arcs show for 0.3 s: step outside them or block (a blocking target isn't hooked). After the withdrawal the cord glows for 1.5 s: break line of sight or hit her to cut it before she snaps it."
       },
       {
         "key": "C",
@@ -950,8 +950,8 @@
     "awakening": {
       "name": "Ngola of Two Kingdoms",
       "story_link": "Ngola, the ruler's title of Ndongo that gave Angola its name; she held it over Ndongo and Matamba until her death at about eighty.",
-      "effect": "She wears a crown of gold beads and a teal leopard-skin cape, and a small river-stone dais rises under her feet whenever she stands still. She can keep two thrones at once, is Decreed near either, and can Retreat once per throne. Kwanza Current gets 2 charges, A Mat for the Governor seats for 1.2 s, and Queen of Ndongo and Matamba opens a second court around her second throne."
+      "effect": "She wears a crown of gold beads and a teal leopard-skin cape, and a small river-stone dais rises under her feet whenever she stands still. She can keep two thrones at once, is Decreed near either, and can Retreat once per throne. Two Axes, One River gets 2 charges, A Mat for the Governor seats for 1.2 s, and Queen of Ndongo and Matamba opens a second court around her second throne."
     },
-    "combo": "Z The Seat at Luanda (launch) > X Kwanza Current, Decreed (double uppercut) > M1 x3 > C A Mat for the Governor (seated) > V Kindonga Islands > hold Z to Retreat when the fight turns."
+    "combo": "Z The Seat at Luanda (launch) > X Two Axes, One River, Decreed (yanked to the throne, launch) > M1 x3 > C A Mat for the Governor (seated) > V Kindonga Islands > hold Z to Retreat when the fight turns."
   }
 ]
