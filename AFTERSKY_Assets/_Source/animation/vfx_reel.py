@@ -14,6 +14,7 @@ import math
 import os
 import subprocess
 import sys
+import zlib
 from functools import lru_cache
 
 import cv2
@@ -223,7 +224,8 @@ class Frame:
         m = np.zeros((y1 - y0, x1 - x0), np.uint8)
         sh = [np.round((p.reshape(-1, 2) - [x0, y0]) * 16).astype(np.int32) for p in pts_list]
         if kind == "poly":
-            cv2.fillPoly(m, sh, 255, cv2.LINE_AA, shift=4)
+            for s in sh:      # one at a time: fillPoly on a list XORs the overlaps into holes
+                cv2.fillPoly(m, [s], 255, cv2.LINE_AA, shift=4)
         else:
             cv2.polylines(m, sh, closed, 255, max(1, int(round(thick))), cv2.LINE_AA, shift=4)
         return m.astype(np.float32) * (1 / 255.0)
@@ -1168,8 +1170,32 @@ class FX:
         rp = self.s.root(self.tc)
         pts = [joint_world(Wm, j, J[j][2], rp, 0.0) for j in ("UpperTorso", "Head", "RightHand", "LeftHand",
                                                              "RightFoot", "LeftFoot", "LowerTorso")]
-        for i, P in enumerate(pts):
-            self.glow_pt(P, 1.6 * size, col, 0.35 * e)
+        for i, P in enumerate(pts[:2]):
+            self.glow_pt(P, 0.9 * size, col, 0.14 * e)
+        if l.get("persist"):     # an awakened form: a slow rune ring under the feet and flame tongues off the body
+            F = rp * np.array([1, 0, 1]) + UP * 0.08
+            rr = 3.2 * size
+            q = annulus(self.cam, F, rr * 0.86, rr)
+            if q:
+                self.fr.add(1, q, col, 0.55 * e, blur=1)
+            for k in range(8):
+                th = a * 0.9 + k * 0.785
+                P = F + np.array([math.cos(th) * rr * 0.93, 0, math.sin(th) * rr * 0.93])
+                p, z, kk = self.px(P)
+                if z > NEAR:
+                    particle(self.fr, "glyph", p, 0.5 * kk, th, col, 0.8 * e, self.s.inv)
+            tor = pts[0]
+            for k in range(6):
+                ph2 = (a * 1.8 + k / 6) % 1.0
+                base = tor + rot_y(k * 60 + a * 40) @ (FWD * 0.9 * size)
+                tip = base + UP * (1.5 + 3 * ph2) * size
+                rb = ribbon(self.cam, np.stack([base, (base + tip) / 2 + RIGHT * 0.3 * math.sin(a * 7 + k), tip]),
+                            0.35 * size * (1 - ph2) + 0.05)
+                if rb:
+                    if self.s.inv:      # ink / void forms smoke black instead of glowing
+                        self.fr.blend([rb[0]], [0.0, 0.0, 0.01], 0.5 * e * (1 - ph2))
+                    else:
+                        self.fr.add(2, [rb[0]], col, 0.45 * e * (1 - ph2))
         n = 22
         ph = rng.u(0, 1, n)
         ji = rng.r.integers(0, len(pts), n)
@@ -1181,7 +1207,7 @@ class FX:
             if z > NEAR:
                 particle(self.fr, "ember" if self.s.el == "fire" else self.s.motif if i % 3 else "spark", p,
                          0.45 * size * k * (1 - q), off[i][0] * 3, col, 0.9 * e * (1 - q), self.s.inv)
-        self.light(rp, col, 0.5 * e, 10)
+        self.light(rp, col, 0.35 * e, 10)
 
     def fx_burst(self, l, a, rng, t0):
         d = float(l.get("dur", 0.4)) + 0.5
@@ -1535,6 +1561,8 @@ class FX:
         A = self.s.anchor("feet", t0)
         R = float(l.get("radius", 30)) * eo(a / 0.5)
         col = self.col(l)
+        if float(np.max(col) - np.min(col)) < 0.25 * max(float(np.max(col)), 1e-3):
+            col = vivid(self.s.pal)        # a white ground wash just bleaches the arena
         e = env(a, d, 0.1, 1.2)
         el = self.s.el
         q = annulus(self.cam, A, 0, R)
@@ -1542,7 +1570,10 @@ class FX:
             if self.s.inv:
                 self.fr.blend(q, [0, 0, 0], 0.42 * e, blur=3)
             else:
-                self.fr.add(1, q, col, 0.22 * e, blur=3)
+                self.fr.add(1, q, col, 0.11 * e, blur=3)
+                qr = annulus(self.cam, A, R * 0.96, R)
+                if qr:
+                    self.fr.add(1, qr, col, 0.6 * e, blur=1)
         # element-specific aftermath scattered over the area
         r2 = RNG(self.s.seed + 99)
         m = 26
@@ -1952,12 +1983,20 @@ class HeroFX:
     def h_giant(self):
         sz, a = self.size, self.a
         sc = sz / 5.4
-        G = (self.T - FWD * sz * 0.45) if self.dist > 0 else (self.C0 - FWD * sz * 0.12 + RIGHT * sz * 0.18)
-        rise = eo(a / 0.6)
+        avatar = self.l.get("species") == "avatar"
+        if avatar:      # the caster's own spirit, towering behind them and copying the move; dissolves after it strikes
+            self.e *= 1 - sstep(self.st + 0.35, self.st + 1.2, a)
+            if self.e <= 0.01:
+                return
+            G = self.s.root(self.fx.tc) * np.array([1, 0, 1]) - FWD * sz * 0.22
+        else:
+            G = (self.T - FWD * sz * 0.45) if self.dist > 0 else (self.C0 - FWD * sz * 0.12 + RIGHT * sz * 0.18)
+        rise = eo(a / (0.9 if avatar else 0.6))
         G = G + UP * (-sz * 0.9 * (1 - rise))
-        Wm = slam_pose(clamp(self.q, 0, 1.2))
+        Wm = self.s.pose(clamp(self.fx.tc, 0, self.s.clip_len)) if avatar else slam_pose(clamp(self.q, 0, 1.2))
         faces = []
-        figure_boxes(Wm, G, 0.0, sc, {j: tuple(self.col * 0.6) for j in ORDER}, "none", faces, alpha=0.5)
+        figure_boxes(Wm, G, 0.0, sc, {j: tuple(self.col * 0.6) for j in ORDER}, self.s.weapon if avatar else "none",
+                     faces, alpha=0.5)
         sub = Frame(self.cam)
         sub.img8 = self.fr.img8
         items = []
@@ -1970,7 +2009,7 @@ class HeroFX:
                 items.append((float(self.cam.cs(q.mean(0)[None])[0][2]), pq))
         items.sort(key=lambda x: -x[0])
         polys = [p for _, p in items]
-        stone = "stone" in (self.s.rec.get("text") or "") or self.s.el == "earth"
+        stone = ("stone" in (self.s.rec.get("text") or "") or self.s.el == "earth") and not avatar
         if stone and not self.s.inv:
             for q, col, alpha, glow, tag in faces:
                 self.s.extra_faces.append((q, (0.42, 0.42, 0.46), 1.0, None, None))
@@ -1980,6 +2019,19 @@ class HeroFX:
                 self.fr.add(2, [np.stack([c0 + r2.u(-0.4, 0.4, 2) * (p.max(0) - p.min(0)), c0,
                                           c0 + r2.u(-0.4, 0.4, 2) * (p.max(0) - p.min(0))])],
                             np.clip(self.col * 1.4, 0, 3), 0.9 * self.e, kind="line", thick=2)
+        elif polys and avatar:
+            # one solid silhouette (union of the boxes) with a soft halo - no box edges
+            pal = self.s.pal
+            col = vivid(pal)
+            e2 = self.e
+            if self.s.inv:
+                self.fr.blend(polys, [0.0, 0.0, 0.01], 0.82 * e2)
+                self.fr.add(2, polys, pal["rim"], 0.35 * e2, blur=6)
+            else:
+                self.fr.blend(polys, col * 0.55, 0.4 * e2)
+                self.fr.add(2, polys, col, 0.28 * e2)
+                self.fr.add(2, polys, col, 0.45 * e2, blur=9)
+                self.fr.blend(polys, col * 0.25, 0.28 * e2, kind="line", thick=1, closed=True)
         elif polys:
             if self.s.inv:
                 self.fr.blend(polys, [0, 0, 0], 0.85 * self.e)
@@ -1992,7 +2044,15 @@ class HeroFX:
         self.fx.glow_pt(eye, sz * 0.02, self.core, 1.5 * self.e, min_px=2)
         hand = joint_world(Wm, "RightHand", GRIP_R, G, 0.0, sc)
         self.fx.light(hand, self.col, 1.0 * self.e, sz * 0.5)
-        if self.q >= 1:
+        if avatar:
+            eye2 = joint_world(Wm, "Head", (-0.25, 1.7, -0.58), G, 0.0, sc)
+            self.fx.glow_pt(eye2, sz * 0.02, self.core, 1.5 * self.e, min_px=2)
+            # motes streaming up off the avatar's body
+            self.fx.spray(G + UP * sz * 0.5, 10, sz * 0.25, sz * 0.012, 0.8, self.s.motif, self.col2, 0.8 * self.e,
+                          self.rng, 0.8, age=(a * 1.3) % 0.8)
+            if self.q >= 1:
+                self.strike_fx(self.C0, sz * 0.1)
+        elif self.q >= 1:
             self.strike_fx(np.array([hand[0], 0, hand[2]]), sz * 0.08)
 
     # ---------------------------------------------------------------------------------------- objects
@@ -2798,7 +2858,19 @@ def place_dummies(strike, shot):
     elif sh == "point":
         c, R = strike.get("centre", 20), strike.get("radius", 8)
         pts = [FWD * c + RIGHT * R * -0.3, FWD * (c + R * 0.4) + RIGHT * R * 0.35, FWD * (c - R * 0.35) + RIGHT * R * 0.2]
-    return [Dummy(p, np.zeros(3)) for p in pts]
+    # per-kit jitter so no two kits share a layout (and so no two kits roll the same damage numbers)
+    jr = RNG(shot.seed * 7 + 3)
+    out = []
+    for p in pts:
+        p = rot_y(jr.u(-11, 11)) @ (np.asarray(p, float) * jr.u(0.88, 1.1))
+        out.append(Dummy(p, np.zeros(3)))
+    return out
+
+
+def roll(seed, *parts):
+    """Deterministic 0..1 from a seed and some ints (python's hash() of floats repeats across kits)."""
+    h = zlib.crc32(("%d:" % seed + ":".join("%d" % p for p in parts)).encode())
+    return (h % 10007) / 10007.0
 
 
 def schedule_hits(shot, dummies, strike, at_offset=0.0, tier=3, big=False):
@@ -2830,7 +2902,7 @@ def schedule_hits(shot, dummies, strike, at_offset=0.0, tier=3, big=False):
             last = k == len(strike["times"]) - 1
             knock = strike["knock"] if last else ("none" if strike["knock"] != "up" else "up")
             power = strike["power"] * (1.0 if last else 0.4)
-            dmg = int(DMG[min(tier, 6)] * (0.85 + 0.3 * ((hash((d, k)) % 100) / 100)) * (0.6 if not last else 1.0))
+            dmg = int(DMG[min(tier, 6)] * (0.8 + 0.4 * roll(shot.seed, int(d * 10), k)) * (0.6 if not last else 1.0))
             dm.hits.append((t_at + tt + delay + shot.pre, knock, power, dirv, dmg, big or last))
 
 
@@ -2947,8 +3019,8 @@ class CamPlan:
                 continue
             fwd = dist if dist > 0 else {"eye": sz * 0.3, "blade": sz * 0.35, "hand": sz * 0.6, "meteor": sz * 2,
                                          "giant": 0, "tower": 0, "tree": 0}.get(shp, 0)
-            self.look = (t0, t0 + float(l.get("strike", 0.5)), FWD * fwd * 0.6 + UP * hgt * 0.55,
-                         clamp(hgt * 1.5, 30, 150))
+            lw = clamp(hgt * (2.1 if sp == "avatar" else 1.5), 30, 150)
+            self.look = (t0, t0 + float(l.get("strike", 0.5)), FWD * fwd * 0.6 + UP * hgt * 0.55, lw)
             break
 
     def at(self, t, shake, frame_i):
@@ -2971,6 +3043,13 @@ class CamPlan:
         w *= 1.0 - 0.06 * clamp((tc - self.hit) / 2.5, 0, 1)
         az = math.radians(self.az0 + 10 * math.sin(t * 0.45) - 8 * u)
         el = math.radians((14 + 14 * u + (8 if self.tall > 40 else 0) * u) * (1 - v) + 5 * v)
+        if s.key == "Awaken":    # after the detonation, swing in on the transformed caster and orbit them
+            z = sstep(self.hit + 0.6, self.hit + 1.5, tc)
+            if z > 0:
+                c = c * (1 - z) + (rp + UP * 4.5) * z
+                w = w * (1 - z) + 30.0 * z
+                az += math.radians(60.0 * z * clamp((tc - self.hit - 0.6) / 3.0, 0, 1.5))
+                el = el * (1 - z) + math.radians(9.0) * z
         d = (w / 2) / HFOV_T
         dirv = np.array([math.cos(az) * math.cos(el), math.sin(el), -math.sin(az) * math.cos(el)])
         pos = c + dirv * d
@@ -2984,6 +3063,17 @@ class CamPlan:
 
 
 # ------------------------------------------------------------------------------------------------ rendering
+def vivid(pal):
+    """The palette colour to paint a whole figure with: main, unless it is near-white/grey (then second)."""
+    def sat(c):
+        c = np.asarray(c, float)
+        return float(np.max(c) - np.min(c)) / max(float(np.max(c)), 1e-3)
+    for k in ("main", "second"):
+        if sat(pal[k]) >= 0.3:
+            return np.asarray(pal[k], float)
+    return np.asarray(pal["main"], float)
+
+
 def kit_colours(pal, outer):
     if outer:
         k = (0.035, 0.035, 0.05)
@@ -3020,7 +3110,7 @@ def render_frame(shot, dummies, plan, t, fi, labels, extra_post=None):
     rp = shot.root(clamp(tc, 0, shot.clip_len))
     shadows = [(rp, 1.6, 0.45)] + [(dm.p, 1.6, 0.4 * clamp(1 - dm.p[1] / 30, 0, 1)) for dm in dummies]
     lights = sorted(fr.lights, key=lambda x: -x[2])
-    base = arena(cam, shot.pal["main"] if not shot.outer else np.zeros(3), fr.dark, lights, [],
+    base = arena(cam, vivid(shot.pal) if not shot.outer else np.zeros(3), fr.dark, lights, [],
                  night=shot.outer and fr.dark > 0.3)
     g1 = fr.g1 / (1.0 + 0.5 * fr.g1.max(axis=2, keepdims=True))
     base = tone(base + g1 * (1.0 if not shot.inv else 0.6))
@@ -3031,7 +3121,14 @@ def render_frame(shot, dummies, plan, t, fi, labels, extra_post=None):
     faces = []
     Wm = shot.pose(clamp(tc, 0, shot.clip_len))
     ol = (0.85, 0.86, 0.95) if shot.outer else None
-    figure_boxes(Wm, rp, 0.0, 1.0, shot.colours, shot.weapon, faces, tag=ol)
+    cglow = None
+    if shot.key == "Awaken":    # awakened: the caster's silhouette burns in the kit colour
+        ta = shot.mark_time("VFX_Awaken")
+        if ta is not None and tc >= ta:
+            cglow = np.clip(vivid(shot.pal) * (0.45 + 0.35 * min(1.0, (tc - ta) / 0.3)), 0, 2.0)
+            if shot.inv:
+                cglow = None if shot.outer else shot.pal["rim"] * 0.6
+    figure_boxes(Wm, rp, 0.0, 1.0, shot.colours, shot.weapon, faces, tag=ol, glow=cglow)
     for dm in dummies:
         dm.faces(t, faces)
     for M, P, col in shot._debris_faces:
@@ -3146,7 +3243,7 @@ def kit_segments(kit_name, rk, mk, kd):
         t_at = shot.starts[i] + c.marks["HitStart"] + shot.pre
         last = i == len(shot.clips) - 1
         for dm in dummies:
-            dmg = int(DMG[2] * (1.6 if last else 0.6) * (0.9 + 0.2 * ((i * 37 + int(dm.home[0] * 10)) % 10) / 10))
+            dmg = int(DMG[2] * (1.6 if last else 0.6) * (0.85 + 0.3 * roll(shot.seed, i, int(dm.home[0] * 10))))
             dm.hits.append((t_at + 0.02, st["knock"], st["power"], nrm(dm.home), dmg, last))
     segs.append(("M1", "M1 string", "%d-hit combo  ·  finisher launches" % len(clips), shot, dummies, None))
     # Awakening

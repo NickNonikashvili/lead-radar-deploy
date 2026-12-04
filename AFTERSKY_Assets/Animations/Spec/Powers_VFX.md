@@ -79,28 +79,28 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Joan of Arc | V | The Bells of Orleans | PLANT_SIGIL | nature | petal | `#ffc440` `#549aff` `#f8f8ff` | charge, zone, pillar, burst, ring* |
 | Joan of Arc | F | Crowned at Reims | ULT_GROUND | light | shard | `#1e50e6` `#e11446` `#ffc440` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, beam*, hero(vine)*, lift, rays, field |
 | Joan of Arc | M1 | M1 string | M1_WEAPON | nature | petal | `#f6f6ff` `#ffc440` `#549aff` | slash, burst, ring, shake |
-| Joan of Arc | Awaken | The Heart That Would Not Burn | AWAKEN | fire | ember | `#f6f6ff` `#ffc440` `#549aff` | charge, flash, pillar, ring, burst, aura, shake, hero(vine)*, lift, rays, field |
+| Joan of Arc | Awaken | The Heart That Would Not Burn | AWAKEN | fire | ember | `#f6f6ff` `#ffc440` `#549aff` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Tesla | Z | War of the Currents | PALM_BLAST | lightning | bolt | `#1ee6ff` `#a050ff` `#ffa828` | charge, burst, projectile, lightning*, cracks* |
 | Tesla | X | Earthquake Machine | GROUND_POUND | lightning | spark | `#dcb650` `#1ee6ff` `#a050ff` | charge, ring, cracks, debris, burst, shake |
 | Tesla | C | Rotating Magnetic Field | PLANT_SIGIL | light | star | `#1ee6ff` `#a050ff` `#ffa828` | charge, zone, pillar, burst, ring*, cyclone* |
 | Tesla | V | World Wireless System | EARTH_RAISE | lightning | spark | `#e0a487` `#6c8cff` `#1ee6ff` | spikes, debris, ring, shake, pillar*, zone*, hero(tower)* |
 | Tesla | F | Teleforce | ULT_ASCEND | light | shard | `#1ee6ff` `#a050ff` `#ffa828` | charge, darken, flash, ring, burst, shake, pillar, beam*, tether*, hero(dragon)*, lift, rays, field |
 | Tesla | M1 | M1 string | M1_STRIKE | lightning | bolt | `#1ee6ff` `#a050ff` `#ffa828` | burst, ring, shake |
-| Tesla | Awaken | The White Pigeon's Light | AWAKEN | lightning | bolt | `#f6f6ff` `#1ee6ff` `#a050ff` | charge, flash, pillar, ring, burst, aura, shake, hero(dragon)*, lift, rays, field |
+| Tesla | Awaken | The White Pigeon's Light | AWAKEN | lightning | bolt | `#f6f6ff` `#1ee6ff` `#a050ff` | charge, flash, pillar, ring, burst, aura, shake, hero(dove)*, lift, rays, field |
 | Archimedes | Z | Dos Moi Pou Sto | RISING_LAUNCH | earth | drop | `#d68436` `#ffc440` `#f6f6ff` | slash, pillar, ring, beam* |
 | Archimedes | X | The Iron Hand | GRAB_HAUL | shadow | smoke | `#d68436` `#ffc440` `#f6f6ff` | charge, tether, burst, ring, hero(claw)* |
 | Archimedes | C | Noli Turbare Circulos Meos | PLANT_SIGIL | arcane | glyph | `#ffc440` `#f6f6ff` `#ffa828` | charge, zone, pillar, burst, cyclone*, flash*, hero(sigil)* |
 | Archimedes | V | Mirrors of Syracuse | TWIN_BEAM | light | star | `#d68436` `#fbd88c` `#ffc236` | charge, beam, burst, shake |
 | Archimedes | F | Move the Earth | ULT_GROUND | earth | dust | `#ffc440` `#f6f6ff` `#ffa828` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(sun)*, lift, rays, field |
 | Archimedes | M1 | M1 string | M1_WEAPON | earth | drop | `#d68436` `#ffc440` `#f6f6ff` | slash, burst, ring, shake |
-| Archimedes | Awaken | The Sphere and the Cylinder | AWAKEN | light | drop | `#ffc440` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(sun)*, lift, rays, field |
+| Archimedes | Awaken | The Sphere and the Cylinder | AWAKEN | light | drop | `#ffc440` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Boudica | Z | The Hare from Her Cloak | SUMMON_COMMAND | fire | ember | `#3c82ff` `#ff821e` `#ffa828` | charge, summon, burst, ring, hero(boar)* |
 | Boudica | X | Tribe After Tribe | MOUNT_CHARGE | fire | ember | `#3c72eb` `#ff821e` `#ffc440` | burst, trail, hero(horse)* |
 | Boudica | C | Andraste's Grove | EARTH_RAISE | nature | dust | `#3c72eb` `#ff821e` `#ffa828` | spikes, debris, ring, shake, hero(boar)* |
 | Boudica | V | Londinium Burns | HURL_OVERHEAD | fire | ember | `#ff821e` `#3c82ff` `#ffa828` | charge, projectile, ring, summon* |
 | Boudica | F | Win or Perish | TRANSFORM_BURST | fire | ember | `#ff821e` `#3c72eb` `#ffc440` | charge, flash, burst, pillar, ring, aura, shake, cyclone*, zone*, hero(sun)*, lift, rays, field |
 | Boudica | M1 | M1 string | M1_WEAPON | fire | ember | `#3c82ff` `#ff821e` `#ffa828` | slash, burst, ring, shake |
-| Boudica | Awaken | Andraste Answers | AWAKEN | fire | ember | `#ff821e` `#ffc440` `#f6f6ff` | charge, flash, pillar, ring, burst, aura, shake, hero(sun)*, lift, rays, field |
+| Boudica | Awaken | Andraste Answers | AWAKEN | fire | ember | `#ff821e` `#ffc440` `#f6f6ff` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Sun Tzu | Z | Feign Inability | COUNTER_GUARD | mist | smoke | `#f02828` `#28c882` `#ffa828` | shield, slash, burst, flash |
 | Sun Tzu | X | Fall Like a Thunderbolt | LUNGE_DASH | lightning | bolt | `#28c882` `#ffa828` `#94e4c0` | burst, trail, slash, lightning* |
 | Sun Tzu | C | Half Across the River | PLANT_SIGIL | shadow | ink | `#28c882` `#ffa828` `#94e4c0` | charge, zone, pillar, burst, tether*, ring*, hero(wave)* |
@@ -114,14 +114,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Hannibal | V | Cannae | PLANT_SIGIL | wind | feather | `#9632e6` `#f6f6ff` `#d68436` | charge, zone, pillar, burst, summon*, slash*, hero(horse)* |
 | Hannibal | F | Hannibal at the Gates | TRANSFORM_BURST | fire | shard | `#e8f4ff` `#9632e6` `#ffc440` | charge, flash, burst, pillar, ring, aura, shake, cracks*, hero(elephant)*, lift, rays, field |
 | Hannibal | M1 | M1 string | M1_WEAPON | ice | snow | `#d0a8f5` `#ffc440` `#e8f4ff` | slash, burst, ring, shake |
-| Hannibal | Awaken | The Oath at the Altar | AWAKEN | ice | snow | `#9632e6` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(sword)*, lift, rays, field |
+| Hannibal | Awaken | The Oath at the Altar | AWAKEN | ice | snow | `#9632e6` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Spartacus | Z | Shackles of Capua | POWER_SURGE | nature | spark | `#ff862a` `#ffa828` `#ffc294` | charge, burst, ring, pillar, aura, hero(sun)* |
 | Spartacus | X | Kitchen Knives and Spits | HURL_OVERHEAD | nature | spark | `#ff821e` `#ffa828` `#ffc08e` | charge, projectile, ring, flash* |
 | Spartacus | C | Vines of Vesuvius | GRAB_HAUL | nature | leaf | `#46dc64` `#ff821e` `#ffa828` | charge, tether, burst, ring, hero(tree)* |
 | Spartacus | V | The Fasces of Varinius | GROUND_POUND | nature | spark | `#e1143c` `#d68436` `#ffa828` | charge, ring, cracks, debris, burst, shake, cyclone* |
 | Spartacus | F | The Charge at the Silarus | ULT_GROUND | light | spark | `#ff821e` `#ffa828` `#ffc08e` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, tether*, hero(chains)*, lift, rays, field |
 | Spartacus | M1 | M1 string | M1_WEAPON | nature | spark | `#ff862a` `#ffa828` `#ffc294` | slash, burst, ring, shake |
-| Spartacus | Awaken | The Army of the Unchained | AWAKEN | nature | spark | `#ff821e` `#ffa828` `#ffc08e` | charge, flash, pillar, ring, burst, aura, shake, hero(chains)*, lift, rays, field |
+| Spartacus | Awaken | The Army of the Unchained | AWAKEN | nature | spark | `#ff821e` `#ffa828` `#ffc08e` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Nzinga | Z | The Seat at Luanda | EARTH_RAISE | water | rock | `#00beaf` `#ffc440` `#f02828` | spikes, debris, ring, shake |
 | Nzinga | X | Two Axes, One River | HURL_OVERHEAD | water | star | `#ffc440` `#00beaf` `#ffa828` | charge, projectile, ring, cyclone*, tether* |
 | Nzinga | C | A Mat for the Governor | GRAB_HAUL | earth | drop | `#ffc440` `#00beaf` `#ffa828` | charge, tether, burst, ring, cracks* |
@@ -142,14 +142,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Cleopatra | V | Purple Sails at Tarsus | SUMMON_COMMAND | light | smoke | `#ffc440` `#9632e6` `#cdd6e6` | charge, summon, burst, ring |
 | Cleopatra | F | Queen of Kings | TRANSFORM_BURST | shadow | petal | `#a99a80` `#ffc440` `#285ae1` | charge, flash, burst, pillar, ring, aura, shake, tether*, hero(crown)*, lift, rays, field |
 | Cleopatra | M1 | M1 string | M1_STRIKE | light | dust | `#a99a80` `#ffc440` `#285ae1` | burst, ring, shake |
-| Cleopatra | Awaken | Descended of So Many Kings | AWAKEN | light | dust | `#ffc440` `#285ae1` `#9632e6` | charge, flash, pillar, ring, burst, aura, shake, hero(crown)*, lift, rays, field |
+| Cleopatra | Awaken | Descended of So Many Kings | AWAKEN | light | dust | `#ffc440` `#285ae1` `#9632e6` | charge, flash, pillar, ring, burst, aura, shake, hero(eagle)*, lift, rays, field |
 | Rasputin | Z | Cakes and Madeira | PALM_BLAST | ice | drop | `#ff82c8` `#a050ff` `#00beaf` | charge, burst, projectile, cyclone* |
 | Rasputin | X | The Torn Epaulette | GRAB_HAUL | ice | snow | `#ffc852` `#a050ff` `#00beaf` | charge, tether, burst, ring, hero(hand)* |
 | Rasputin | C | Hole in the Ice | FLASH_STEP | shadow | drop | `#00beaf` `#a050ff` `#ffc852` | burst, trail, slash, cracks*, pillar*, hero(tower)* |
 | Rasputin | V | Letter to the Tsar | WAR_CRY | ice | shard | `#a050ff` `#00beaf` `#ffc852` | ring, aura, shake, cyclone* |
 | Rasputin | F | The Raised Hand | ULT_GROUND | shadow | shard | `#00beaf` `#ae6aff` `#ffc852` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(hand)*, lift, rays, field |
 | Rasputin | M1 | M1 string | M1_WEAPON | ice | drop | `#ff82c8` `#a050ff` `#00beaf` | slash, burst, ring, shake |
-| Rasputin | Awaken | The Fourth Death | AWAKEN | fire (inv.) | snow | `#00beaf` `#a050ff` `#ffc852` | charge, flash, pillar, ring, burst, aura, shake, hero(glacier)*, lift, rays, field |
+| Rasputin | Awaken | The Fourth Death | AWAKEN | fire (inv.) | snow | `#00beaf` `#a050ff` `#ffc852` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Houdini | Z | Bess on the Trunk | FLASH_STEP | mist | smoke | `#dcb650` `#f02828` `#c8a0ff` | burst, trail, slash, tether*, hero(chains)* |
 | Houdini | X | The Mirror Cuffs | HURL_OVERHEAD | mist | smoke | `#cdd6e6` `#ffc440` `#f02828` | charge, projectile, ring, cyclone*, slash*, hero(chains)* |
 | Houdini | C | Walking Through a Brick Wall | EARTH_RAISE | mist | rock | `#f02828` `#c8a0ff` `#ffc440` | spikes, debris, ring, shake |
@@ -191,7 +191,7 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Ching Shih | V | Battle of the Tiger's Mouth | SUMMON_COMMAND | fire | ember | `#f02828` `#28c882` `#9698a5` | charge, summon, burst, ring, hero(wave)* |
 | Ching Shih | F | Six Flags of the Confederation | ULT_GROUND | water | smoke | `#f02828` `#28c882` `#d28c28` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, summon*, hero(wave)*, lift, rays, field |
 | Ching Shih | M1 | M1 string | M1_WEAPON | water | drop | `#f02828` `#28c882` `#d28c28` | slash, burst, ring, shake |
-| Ching Shih | Awaken | Retired Undefeated | AWAKEN | fire | drop | `#ffc440` `#f02828` `#28c882` | charge, flash, pillar, ring, burst, aura, shake, hero(wave)*, lift, rays, field |
+| Ching Shih | Awaken | Retired Undefeated | AWAKEN | fire | drop | `#ffc440` `#f02828` `#28c882` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Tomoe Gozen | Z | Kabura-ya | PALM_BLAST | nature | leaf | `#f02828` `#cdd6e6` `#ffa828` | charge, burst, projectile, hero(eagle)* |
 | Tomoe Gozen | X | Down the Steepest Slope | MOUNT_CHARGE | nature (inv.) | petal | `#e1143c` `#ffb4c8` `#ffa828` | burst, trail, hero(horse)* |
 | Tomoe Gozen | C | Against the Saddle | GRAB_HAUL | nature | petal | `#e1143c` `#ffb4c8` `#ffa828` | charge, tether, burst, ring, flash*, summon* |
@@ -206,20 +206,20 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Tortoise | F | The Winning Post | TRANSFORM_BURST | nature | leaf | `#28c882` `#ffc440` `#76a4f5` | charge, flash, burst, pillar, ring, aura, shake, summon*, tether*, hero(colossus)*, lift, rays, field |
 | The Tortoise | M1 | M1 string | M1_STRIKE | nature | dust | `#28c882` `#ffc440` `#76a4f5` | burst, ring, shake |
 | The Tortoise | Awaken | The One Who Won Slowly | AWAKEN | nature | dust | `#28c882` `#e6c87d` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(crown)*, lift, rays, field |
-| Icarus | Z | Leap from the Cretan Cliff | LEAP_SLAM | wind | feather | `#ffc236` `#f6f6ff` `#549aff` | trail, ring, cracks, debris, burst, shake, flash*, hero(sun)* |
+| Icarus | Z | Leap from the Cretan Cliff | LEAP_SLAM | wind | feather | `#ffc236` `#f6f6ff` `#549aff` | trail, ring, cracks, debris, burst, shake, flash*, hero(swan)* |
 | Icarus | X | Wax Softened by His Thumb | PALM_BLAST | earth | drop | `#ffd636` `#549aff` `#76a4f5` | charge, burst, projectile, cracks* |
 | Icarus | C | Neither Sea Nor Sun | POWER_SURGE | nature | smoke | `#f6f6ff` `#3482ed` `#ff9a22` | charge, burst, ring, pillar, aura |
 | Icarus | V | Drawn to the Open Sky | SKY_CALL | light | star | `#fbd88c` `#ffa828` `#549aff` | charge, pillar, ring, burst, shake |
 | Icarus | F | The Wax Gives Way | ULT_ASCEND | fire | ember | `#f6f6ff` `#ff9a22` `#3482ed` | charge, darken, flash, ring, burst, shake, pillar, cyclone*, meteor*, hero(meteor)*, lift, rays, field |
 | Icarus | M1 | M1 string | M1_STRIKE | fire | feather | `#ffc236` `#f6f6ff` `#549aff` | burst, ring, shake |
-| Icarus | Awaken | The Boy Who Touched the Sun | AWAKEN | fire | feather | `#ffc440` `#549aff` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(sun)*, lift, rays, field |
+| Icarus | Awaken | The Boy Who Touched the Sun | AWAKEN | fire | feather | `#ffc440` `#549aff` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Big Bad Wolf | Z | I'll Huff | WAR_CRY | wind | rock | `#f6f6ff` `#868c9d` `#ffa828` | ring, aura, shake |
 | The Big Bad Wolf | X | Down the Chimney | LEAP_SLAM | mist | smoke | `#868c9d` `#f6f6ff` `#ffa828` | trail, ring, cracks, debris, burst, shake, pillar*, hero(tower)* |
 | The Big Bad Wolf | C | Little Pig, Let Me Come In | TWIN_BEAM | earth | dust | `#d0d0db` `#868c9d` `#ffa828` | charge, beam, burst, shake, hero(wolf)* |
 | The Big Bad Wolf | V | All the Better to Eat You With | GRAB_HAUL | wind | dust | `#ffa828` `#9698a5` `#f6f6ff` | charge, tether, burst, ring, hero(wolf)* |
 | The Big Bad Wolf | F | Then I'll Blow Your House In | TRANSFORM_BURST | wind | rock | `#868c9d` `#f6f6ff` `#ffa828` | charge, flash, burst, pillar, ring, aura, shake, hero(wolf)*, lift, rays, field |
 | The Big Bad Wolf | M1 | M1 string | M1_STRIKE | wind | rock | `#f6f6ff` `#868c9d` `#ffa828` | burst, ring, shake |
-| The Big Bad Wolf | Awaken | The Wolf Who Blew Down Brick | AWAKEN | fire | dust | `#868c9d` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(wolf)*, lift, rays, field |
+| The Big Bad Wolf | Awaken | The Wolf Who Blew Down Brick | AWAKEN | fire | dust | `#868c9d` `#f6f6ff` `#ffa828` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Monkey King | Z | The Needle Behind His Ear | PALM_BLAST | light | spark | `#ffc440` `#e1143c` `#ffba8c` | charge, burst, projectile, pillar*, hero(tower)* |
 | The Monkey King | X | The Sea-Stilling Pillar | RISING_LAUNCH | water | drop | `#3c82ff` `#ffc440` `#ffba8c` | slash, pillar, ring, hero(dragon)* |
 | The Monkey King | C | A Mouthful of Plucked Hairs | SUMMON_COMMAND | mist | smoke | `#ffc440` `#ffba8c` `#ff82c8` | charge, summon, burst, ring, cyclone*, hero(monkey)* |
@@ -233,14 +233,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Boy Who Cried Wolf | V | The Wolf Scatters the Flock | SUMMON_COMMAND | lightning | dust | `#f02828` `#f6f6ff` `#46dc64` | charge, summon, burst, ring, lightning*, flash*, hero(wolf)* |
 | The Boy Who Cried Wolf | F | Nobody Came | ULT_GROUND | fire | smoke | `#e1143c` `#9698a5` `#f6f6ff` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(wolf)*, lift, rays, field |
 | The Boy Who Cried Wolf | M1 | M1 string | M1_WEAPON | fire | smoke | `#f02828` `#f6f6ff` `#46dc64` | slash, burst, ring, shake |
-| The Boy Who Cried Wolf | Awaken | The Warning Heard | AWAKEN | sound | smoke | `#f02828` `#f6f6ff` `#46dc64` | charge, flash, pillar, ring, burst, aura, shake, hero(wolf)*, lift, rays, field |
+| The Boy Who Cried Wolf | Awaken | The Warning Heard | AWAKEN | sound | smoke | `#f02828` `#f6f6ff` `#46dc64` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Baba Yaga | Z | Mortar, Pestle and Broom | MOUNT_CHARGE | earth | dust | `#46dc64` `#f6f6ff` `#965f32` | burst, trail |
 | Baba Yaga | X | Three Pairs of Hands | SWEEP_ARC | nature | drop | `#9698a5` `#f6f6ff` `#46dc64` | slash, burst, hero(hand)* |
 | Baba Yaga | C | The Skull Lantern | WAR_CRY | light | star | `#b0ecc1` `#46dc64` `#f6f6ff` | ring, aura, shake, beam* |
 | Baba Yaga | V | Little Hut, Turn Around | SUMMON_COMMAND | light | star | `#ffe632` `#f6f6ff` `#46dc64` | charge, summon, burst, ring |
 | Baba Yaga | F | My Bright Day, My Red Sun, My Dark Night | ULT_GROUND | light | ember | `#f6f6ff` `#f02828` `#46dc64` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(horse)*, lift, rays, field |
 | Baba Yaga | M1 | M1 string | M1_WEAPON | light | dust | `#46dc64` `#f6f6ff` `#965f32` | slash, burst, ring, shake |
-| Baba Yaga | Awaken | The Bone Mother | AWAKEN | light | dust | `#46dc64` `#f6f6ff` `#965f32` | charge, flash, pillar, ring, burst, aura, shake, hero(sun)*, lift, rays, field |
+| Baba Yaga | Awaken | The Bone Mother | AWAKEN | light | dust | `#46dc64` `#f6f6ff` `#965f32` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Snow Queen | Z | A Splinter in the Eye | PALM_BLAST | ice | spark | `#cdd6e6` `#8ab4ff` `#3c82ff` | charge, burst, projectile, flash*, cracks* |
 | The Snow Queen | X | The Great White Sleigh | MOUNT_CHARGE | ice | shard | `#f6f6ff` `#a050ff` `#3c82ff` | burst, trail, tether*, hero(swan)* |
 | The Snow Queen | C | It Slipped and Shattered | POWER_SURGE | lightning | star | `#bba0f0` `#3c82ff` `#a050ff` | charge, burst, ring, pillar, aura, hero(hand)* |
@@ -261,21 +261,21 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Pied Piper | V | The Door in the Koppen Hill | EARTH_RAISE | light | rock | `#ffc440` `#9698a5` `#76a4f5` | spikes, debris, ring, shake, cracks* |
 | The Pied Piper | F | The Day of Saints John and Paul | ULT_GROUND | water | drop | `#46dc64` `#f02828` `#ffc440` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(wave)*, lift, rays, field |
 | The Pied Piper | M1 | M1 string | M1_WEAPON | water | glyph | `#ffcd5d` `#9698a5` `#76a4f5` | slash, burst, ring, shake |
-| The Pied Piper | Awaken | The Piper Who Was Never Paid | AWAKEN | light | glyph | `#f99a2e` `#9698a5` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(waterspout)*, lift, rays, field |
+| The Pied Piper | Awaken | The Piper Who Was Never Paid | AWAKEN | light | glyph | `#f99a2e` `#9698a5` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Rip Van Winkle | Z | Thunder Down the Hollow | PALM_BLAST | lightning | bolt | `#ffc440` `#b7bdcc` `#b95023` | charge, burst, projectile, lightning*, flash* |
 | Rip Van Winkle | X | The Stranger's Keg | HURL_OVERHEAD | lightning | drop | `#ffa828` `#9698a5` `#b95023` | charge, projectile, ring |
 | Rip Van Winkle | C | Asleep in the Glen | PLANT_SIGIL | nature | leaf | `#ffa828` `#f6f6ff` `#9698a5` | charge, zone, pillar, burst |
 | Rip Van Winkle | V | Hudson's Crew at Ninepins | SUMMON_COMMAND | lightning | bolt | `#ffc440` `#9698a5` `#b95023` | charge, summon, burst, ring, lightning* |
 | Rip Van Winkle | F | The Sign Over the Inn | ULT_GROUND | lightning | spark | `#f6f6ff` `#ffc440` `#9698a5` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(mountain)*, lift, rays, field |
 | Rip Van Winkle | M1 | M1 string | M1_WEAPON | lightning | bolt | `#ffc440` `#b7bdcc` `#b95023` | slash, burst, ring, shake |
-| Rip Van Winkle | Awaken | Patriarch of the Village | AWAKEN | mist | smoke | `#cdd6e6` `#ffa828` `#9698a5` | charge, flash, pillar, ring, burst, aura, shake, hero(mountain)*, lift, rays, field |
+| Rip Van Winkle | Awaken | Patriarch of the Village | AWAKEN | mist | smoke | `#cdd6e6` `#ffa828` `#9698a5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Kitsune | Z | The Star Ball | HURL_OVERHEAD | light | star | `#f6f6ff` `#3c82ff` `#eb3c1e` | charge, projectile, ring, cyclone*, tether* |
 | The Kitsune | X | The Lamps Go Out | POWER_SURGE | light | star | `#f4f2f3` `#ffc440` `#3c82ff` | charge, burst, ring, pillar, aura |
 | The Kitsune | C | Rain from a Clear Sky | PLANT_SIGIL | water | drop | `#eb3c1e` `#3c82ff` `#ffc440` | charge, zone, pillar, burst, tether*, hero(fox)* |
 | The Kitsune | V | The Killing Stone | SKY_CALL | earth (inv.) | rock | `#ffe632` `#a050ff` `#3c82ff` | charge, pillar, ring, burst, shake, tether* |
 | The Kitsune | F | Golden Fur, White Face | TRANSFORM_BURST | light | ember | `#ffc440` `#f6f6ff` `#3c82ff` | charge, flash, burst, pillar, ring, aura, shake, hero(fox)*, lift, rays, field |
 | The Kitsune | M1 | M1 string | M1_STRIKE | light | drop | `#f6f6ff` `#3c82ff` `#eb3c1e` | burst, ring, shake |
-| The Kitsune | Awaken | Tenko, the Heavenly Fox | AWAKEN | light | star | `#ffc440` `#3c82ff` `#eb3c1e` | charge, flash, pillar, ring, burst, aura, shake, hero(wings)*, lift, rays, field |
+| The Kitsune | Awaken | Tenko, the Heavenly Fox | AWAKEN | light | star | `#ffc440` `#3c82ff` `#eb3c1e` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Little Match Girl | Z | Struck Against the Wall | SWEEP_ARC | shadow | spark | `#fa241e` `#ffc440` `#f4f7ff` | slash, burst, flash*, summon* |
 | The Little Match Girl | X | The Great Iron Stove | TWIN_BEAM | light (inv.) | snow | `#dcb650` `#f0f8ff` `#f66632` | charge, beam, burst, shake |
 | The Little Match Girl | C | The Goose with Knife and Fork | SUMMON_COMMAND | light | star | `#c08738` `#fa241e` `#ffc852` | charge, summon, burst, ring |
@@ -296,14 +296,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Anansi | V | Shelter in My Calabash | HURL_OVERHEAD | water | drop | `#608bdb` `#a050ff` `#ffc440` | charge, projectile, ring, cyclone* |
 | Anansi | F | Nyame's Box of Stories | TRANSFORM_BURST | arcane | glyph | `#ffc440` `#a050ff` `#76a4f5` | charge, flash, burst, pillar, ring, aura, shake, hero(eye)*, lift, rays, field |
 | Anansi | M1 | M1 string | M1_STRIKE | arcane | smoke | `#ffc440` `#a050ff` `#76a4f5` | burst, ring, shake |
-| Anansi | Awaken | Anansesem | AWAKEN | arcane | card | `#a050ff` `#ffc440` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(eye)*, lift, rays, field |
+| Anansi | Awaken | Anansesem | AWAKEN | arcane | card | `#a050ff` `#ffc440` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Scheherazade | Z | The Jinni in the Fisherman's Jar | HURL_OVERHEAD | mist | smoke | `#dcb650` `#a050ff` `#4432b6` | charge, projectile, ring, hero(sigil)* |
 | Scheherazade | X | The Ebony Horse | MOUNT_CHARGE | shadow (inv.) | spark | `#ffc440` `#fffae4` `#2e58b1` | burst, trail, hero(horse)* |
-| Scheherazade | C | Morning Overtook Her | COUNTER_GUARD | ice | ink | `#ffc440` `#4432b6` `#ff781e` | shield, slash, burst, flash, cyclone*, hero(raven)* |
+| Scheherazade | C | Morning Overtook Her | COUNTER_GUARD | ice | ink | `#ffc440` `#4432b6` `#ff781e` | shield, slash, burst, flash, cyclone*, hero(eagle)* |
 | Scheherazade | V | The Palace Built in a Night | EARTH_RAISE | earth | dust | `#ffc440` `#78beff` `#a050ff` | spikes, debris, ring, shake, zone*, hero(hand)* |
-| Scheherazade | F | Dawn After the Thousand and First Night | ULT_GROUND | light (inv.) | ink | `#ffc440` `#ff9c92` `#4432b6` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(wave)*, lift, rays, field |
+| Scheherazade | F | Dawn After the Thousand and First Night | ULT_GROUND | light (inv.) | ink | `#ffc440` `#ff9c92` `#4432b6` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(dove)*, lift, rays, field |
 | Scheherazade | M1 | M1 string | M1_STRIKE | mist | smoke | `#dcb650` `#a050ff` `#4432b6` | burst, ring, shake |
-| Scheherazade | Awaken | Queen of a Thousand and One Nights | AWAKEN | mist | smoke | `#5a3ce6` `#ff781e` `#ffc440` | charge, flash, pillar, ring, burst, aura, shake, hero(claw)*, lift, rays, field |
+| Scheherazade | Awaken | Queen of a Thousand and One Nights | AWAKEN | mist | smoke | `#5a3ce6` `#ff781e` `#ffc440` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | Medusa | Z | Turned at a Glance | WAR_CRY | light | snow | `#1ed26e` `#90eaa2` `#e8e6e1` | ring, aura, shake, flash*, zone* |
 | Medusa | X | Every Strand a Serpent | GRAB_HAUL | arcane | glyph | `#1ed26e` `#f0f0f3` `#ffc440` | charge, tether, burst, ring, hero(serpent)* |
 | Medusa | C | Golden Wings of the Gorgons | LEAP_SLAM | light | star | `#ffc440` `#90eaa2` `#46b996` | trail, ring, cracks, debris, burst, shake, hero(wings)* |
@@ -331,7 +331,7 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Rumpelstiltskin | V | By Morning, All Was Gold | EARTH_RAISE | fire | spark | `#ffc440` `#5a3ce6` `#76a4f5` | spikes, debris, ring, shake, tether*, flash*, hero(gear)* |
 | Rumpelstiltskin | F | Little Does My Lady Dream | ULT_GROUND | fire | glyph | `#ffc440` `#5a3ce6` `#76a4f5` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(tree)*, lift, rays, field |
 | Rumpelstiltskin | M1 | M1 string | M1_STRIKE | nature | leaf | `#ffe632` `#5a3ce6` `#76a4f5` | burst, ring, shake |
-| Rumpelstiltskin | Awaken | The Name Nobody Guessed | AWAKEN | nature | leaf | `#ffc440` `#5a3ce6` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(tree)*, lift, rays, field |
+| Rumpelstiltskin | Awaken | The Name Nobody Guessed | AWAKEN | nature | leaf | `#ffc440` `#5a3ce6` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Frog Prince | Z | Plitsch, Platsch Up the Marble Stairs | LEAP_SLAM | light | leaf | `#fafaff` `#46dc64` `#ffc440` | trail, ring, cracks, debris, burst, shake, tether* |
 | The Frog Prince | X | Her Favorite Plaything | HURL_OVERHEAD | light | star | `#ffc440` `#46dc64` `#fafaff` | charge, projectile, ring, slash*, hero(stars)* |
 | The Frog Prince | C | Wait! Take Me With You! | GRAB_HAUL | light | spark | `#ff82c8` `#ffc440` `#9698a5` | charge, tether, burst, ring, cracks*, hero(crown)* |
@@ -339,7 +339,7 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Frog Prince | F | Henry, the Carriage Is Breaking! | TRANSFORM_BURST | light | star | `#f6f6ff` `#ffc440` `#9698a5` | charge, flash, burst, pillar, ring, aura, shake, tether*, cracks*, hero(horse)*, lift, rays, field |
 | The Frog Prince | M1 | M1 string | M1_STRIKE | light | leaf | `#fafaff` `#46dc64` `#ffc440` | burst, ring, shake |
 | The Frog Prince | Awaken | Home in the Carriage of Eight White Horses | AWAKEN | light | petal | `#ffc440` `#fafaff` `#46dc64` | charge, flash, pillar, ring, burst, aura, shake, hero(frog)*, lift, rays, field |
-| Cinderella | Z | Lentils in the Ashes | SWEEP_ARC | light | smoke | `#9698a5` `#f6f6ff` `#76a4f5` | slash, burst |
+| Cinderella | Z | Lentils in the Ashes | SWEEP_ARC | light | smoke | `#9698a5` `#f6f6ff` `#76a4f5` | slash, burst, hero(dove)* |
 | Cinderella | X | It Would Not Fit the Sisters | HURL_OVERHEAD | light | shard | `#3c82ff` `#325cc5` `#9698a5` | charge, projectile, ring, cyclone* |
 | Cinderella | C | You Shall Go to the Ball! | TRANSFORM_BURST | nature | star | `#cdd6e6` `#ffc440` `#9698a5` | charge, flash, burst, pillar, ring, aura, shake, cyclone*, hero(horse)* |
 | Cinderella | V | Twelve Strokes of the Palace Clock | PLANT_SIGIL | light | shard | `#cdd6e6` `#325cc5` `#9698a5` | charge, zone, pillar, burst, ring*, hero(clock)* |
@@ -352,14 +352,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | Momotaro | V | The Ogre Chief Bows | SUMMON_COMMAND | wealth | drop | `#f6f6ff` `#ffc440` `#d26e37` | charge, summon, burst, ring, hero(monkey)* |
 | Momotaro | F | Storming Onigashima | ULT_GROUND | light | ink | `#f6f6ff` `#ffba8c` `#d26e37` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, slash*, hero(sun)*, lift, rays, field |
 | Momotaro | M1 | M1 string | M1_WEAPON | light | petal | `#ffba8c` `#f6f6ff` `#ff82c8` | slash, burst, ring, shake |
-| Momotaro | Awaken | Home with the Ogres' Treasure | AWAKEN | wealth | coin | `#ff98b0` `#ffbc56` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(sun)*, lift, rays, field |
+| Momotaro | Awaken | Home with the Ogres' Treasure | AWAKEN | wealth | coin | `#ff98b0` `#ffbc56` `#76a4f5` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | John Henry | Z | Twenty Pounds in Each Hand | CYCLONE_SPIN | light | spark | `#ff821e` `#6e9ced` `#b9c3d2` | cyclone, slash, ring*, cracks* |
 | John Henry | X | Shaker, Hold That Steel | HURL_OVERHEAD | light | spark | `#b9c3d2` `#ff821e` `#6e9ced` | charge, projectile, ring, spikes*, pillar* |
 | John Henry | C | The Steam Drill Busted | SWEEP_ARC | mist | smoke | `#dcb650` `#b9c3d2` `#f6f6ff` | slash, burst, summon*, cyclone*, hero(gear)* |
 | John Henry | V | Through the Big Bend Mountain | GROUND_POUND | earth | drop | `#ff821e` `#3c82ff` `#b9c3d2` | charge, ring, cracks, debris, burst, shake, hero(mountain)* |
 | John Henry | F | Fifteen Feet to the Drill's Nine | ULT_GROUND | light | smoke | `#ff821e` `#87a9e4` `#cdd6e6` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, summon*, hero(gear)*, lift, rays, field |
 | John Henry | M1 | M1 string | M1_WEAPON | light | spark | `#ff821e` `#6e9ced` `#b9c3d2` | slash, burst, ring, shake |
-| John Henry | Awaken | The Steel-Driving Legend | AWAKEN | light | spark | `#cdd6e6` `#ffc440` `#3c82ff` | charge, flash, pillar, ring, burst, aura, shake, hero(mountain)*, lift, rays, field |
+| John Henry | Awaken | The Steel-Driving Legend | AWAKEN | light | spark | `#cdd6e6` `#ffc440` `#3c82ff` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Firebird | Z | Ivan Caught Only a Feather | PALM_BLAST | fire | feather | `#f66632` `#ffae3e` `#fffaeb` | charge, burst, projectile, meteor*, tether*, hero(meteor)* |
 | The Firebird | X | Take the Bird, Not the Cage | HURL_OVERHEAD | fire | ember | `#ed3030` `#ffae3e` `#fffaeb` | charge, projectile, ring, hero(cage)* |
 | The Firebird | C | Every Feather Flies Home | GRAB_HAUL | light | feather | `#e1143c` `#ffc440` `#fffaeb` | charge, tether, burst, ring, zone* |
@@ -387,14 +387,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Weigher of Hearts | V | Jaws of the Devourer | GRAB_HAUL | fire | ember | `#ffc440` `#285ae1` `#fbd88c` | charge, tether, burst, ring, hero(wolf)* |
 | The Weigher of Hearts | F | Hall of Two Truths | TRANSFORM_BURST | shadow (inv.) | smoke | `#285ae1` `#ffc440` `#fbd88c` | charge, flash, burst, pillar, ring, aura, shake, hero(serpent)*, lift, rays, field |
 | The Weigher of Hearts | M1 | M1 string | M1_STRIKE | shadow | feather | `#ffc440` `#285ae1` `#fbd88c` | burst, ring, shake |
-| The Weigher of Hearts | Awaken | Guardian of the Scales | AWAKEN | shadow | feather | `#285ae1` `#ffc440` `#fbd88c` | charge, flash, pillar, ring, burst, aura, shake, hero(serpent)*, lift, rays, field |
+| The Weigher of Hearts | Awaken | Guardian of the Scales | AWAKEN | shadow | feather | `#285ae1` `#ffc440` `#fbd88c` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The World Serpent | Z | The Ninth Step | PALM_BLAST | venom | drop | `#46dc64` `#2882d2` `#00beaf` | charge, burst, projectile, zone*, hero(sigil)* |
 | The World Serpent | X | Cast into the Deep | LUNGE_DASH | light | shard | `#99c26c` `#3ab890` `#2882d2` | burst, trail, slash, ring*, hero(serpent)* |
 | The World Serpent | C | The Giant-King's Grey Cat | COUNTER_GUARD | light | smoke | `#9698a5` `#3ab890` `#2882d2` | shield, slash, burst, flash, hero(fox)* |
 | The World Serpent | V | Hooked on the Ox-Head | LEAP_SLAM | light | drop | `#00beaf` `#d68436` `#ffc440` | trail, ring, cracks, debris, burst, shake, pillar*, zone*, hero(tower)* |
 | The World Serpent | F | Girdle of the World | TRANSFORM_BURST | water | drop | `#00beaf` `#ffc440` `#46dc64` | charge, flash, burst, pillar, ring, aura, shake, hero(serpent)*, lift, rays, field |
 | The World Serpent | M1 | M1 string | M1_STRIKE | water | drop | `#46dc64` `#2882d2` `#00beaf` | burst, ring, shake |
-| The World Serpent | Awaken | Risen at the World's End | AWAKEN | venom | shard | `#2ca3a3` `#ffc440` `#46dc64` | charge, flash, pillar, ring, burst, aura, shake, hero(serpent)*, lift, rays, field |
+| The World Serpent | Awaken | Risen at the World's End | AWAKEN | venom | shard | `#2ca3a3` `#ffc440` `#46dc64` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Broken Moon | Z | Light on the Lost Road | SKY_CALL | light | shard | `#e1e6f0` `#a050ff` `#fbd88c` | charge, pillar, ring, burst, shake, tether*, hero(tower)* |
 | The Broken Moon | X | The Pieces Fell Upward | LEAP_SLAM | earth | dust | `#a050ff` `#cdd6e6` `#fbd88c` | trail, ring, cracks, debris, burst, shake, zone*, slash* |
 | The Broken Moon | C | Turn Your Face | POWER_SURGE | earth | rock | `#cdd6e6` `#a050ff` `#fbd88c` | charge, burst, ring, pillar, aura |
@@ -429,14 +429,14 @@ Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `han
 | The Smith of the Burning Mountain | V | A Throne for the Queen of Heaven | PLANT_SIGIL | fire | ember | `#ffc440` `#d68436` `#f6f6ff` | charge, zone, pillar, burst, flash*, tether*, hero(lion)* |
 | The Smith of the Burning Mountain | F | The Bronze Giant of Crete | ULT_GROUND | fire | rock | `#d68436` `#f02828` `#ffc440` | charge, darken, flash, ring, burst, shake, zone, cracks, pillar, hero(dragon)*, lift, rays, field |
 | The Smith of the Burning Mountain | M1 | M1 string | M1_WEAPON | fire | spark | `#fffaeb` `#ff821e` `#ffc440` | slash, burst, ring, shake |
-| The Smith of the Burning Mountain | Awaken | Brought Back to Heaven | AWAKEN | fire | spark | `#ffc440` `#ff821e` `#f6f6ff` | charge, flash, pillar, ring, burst, aura, shake, hero(mountain)*, lift, rays, field |
+| The Smith of the Burning Mountain | Awaken | Brought Back to Heaven | AWAKEN | fire | spark | `#ffc440` `#ff821e` `#f6f6ff` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Feathered Serpent | Z | Sweeping the Road for the Rain | PALM_BLAST | wind | feather | `#28c882` `#3ce1cd` `#ffc440` | charge, burst, projectile, cyclone*, hero(serpent)* |
 | The Feathered Serpent | X | Raft of Serpents | FLASH_STEP | wind | feather | `#28c882` `#ffc440` `#3ce1cd` | burst, trail, slash, hero(serpent)* |
 | The Feathered Serpent | C | Bones from the Dead Land | WAR_CRY | earth | glyph | `#28c882` `#3ce1cd` `#ffc440` | ring, aura, shake, cracks* |
 | The Feathered Serpent | V | The Pyre by the Eastern Sea | RISING_LAUNCH | fire | ember | `#3ce1cd` `#ffc440` `#fcde9d` | slash, pillar, ring, meteor*, hero(phoenix)* |
 | The Feathered Serpent | F | The Promised Return | TRANSFORM_BURST | light | feather | `#28c882` `#3ce1cd` `#ffc440` | charge, flash, burst, pillar, ring, aura, shake, hero(serpent)*, lift, rays, field |
 | The Feathered Serpent | M1 | M1 string | M1_STRIKE | fire | feather | `#28c882` `#3ce1cd` `#ffc440` | burst, ring, shake |
-| The Feathered Serpent | Awaken | Dawn of the Fifth Sun | AWAKEN | fire | feather | `#28c882` `#ffc440` `#3ce1cd` | charge, flash, pillar, ring, burst, aura, shake, hero(serpent)*, lift, rays, field |
+| The Feathered Serpent | Awaken | Dawn of the Fifth Sun | AWAKEN | fire | feather | `#28c882` `#ffc440` `#3ce1cd` | charge, flash, pillar, ring, burst, aura, shake, hero(avatar)*, lift, rays, field |
 | The Shapeshifting Trickster | Z | Too Young to Swear | PALM_BLAST | ice | spark | `#46dc64` `#f6f6ff` `#ff821e` | charge, burst, projectile, cracks* |
 | The Shapeshifting Trickster | X | Skin After Skin | TRANSFORM_BURST | fire | smoke | `#b5a63a` `#cdd6e6` `#9698a5` | charge, flash, burst, pillar, ring, aura, shake, hero(sigil)* |
 | The Shapeshifting Trickster | C | Insults at the Sea-Giant's Feast | WAR_CRY | arcane | glyph | `#ff821e` `#9698a5` `#46dc64` | ring, aura, shake |

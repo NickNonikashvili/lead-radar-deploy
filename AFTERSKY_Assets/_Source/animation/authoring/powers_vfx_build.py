@@ -650,7 +650,9 @@ def epic(layers, c):
 
 HERO_RULES = [  # (priority group, shape, regex); group 0 = creatures/figures, 1 = big objects, 2 = structures
     (0, "serpent", r"\b(dragons?|wyrms?|serpents?|snakes?|eels?|hydra|naga)\b"),
-    (0, "bird", r"\b(phoenix|firebird|eagles?|hawks?|falcons?|owls?|ravens?|crows?|swans?|birds?|cranes? of)\b"),
+    (0, "bird", r"\b(phoenix|firebird|eagles?|hawks?|falcons?|owls?|ravens?|crows?|swans?|birds?|cranes? of|pigeons?"
+                r"|doves?|sparrows?|nightingales?|songbirds?|hummingbirds?|herons?|storks?|gulls?|magpies?|vultures?"
+                r"|condors?|peacocks?|roosters?)\b"),
     (0, "beast", r"\b(wolf|wolves|hounds?|lions?|tigers?|fox|foxes|horses?|steeds?|stallions?|boars?|elephants?|bears?"
                  r"|oxen|ox|bulls?|stags?|rams?|monkeys?|apes?|frogs?|toads?|tortoise|turtles?|beasts?|cats?)\b"),
     (0, "giant", r"\b(colossus|colossi|titans?|giants|(?:giant|towering|huge) (?:stone |shadow |ghost |ghostly )?"
@@ -680,7 +682,9 @@ HERO_RULES = [  # (priority group, shape, regex); group 0 = creatures/figures, 1
 SPECIES = {  # matched word stem -> species the renderer/runtime draws
     "dragon": "dragon", "wyrm": "dragon", "hydra": "dragon", "phoenix": "phoenix", "firebird": "phoenix",
     "eagle": "eagle", "hawk": "eagle", "falcon": "eagle", "owl": "owl", "raven": "raven", "crow": "raven",
-    "swan": "swan", "wolf": "wolf", "wolves": "wolf", "hound": "wolf", "lion": "lion", "tiger": "lion",
+    "swan": "swan", "pigeon": "dove", "dove": "dove", "sparrow": "dove", "nightingale": "dove",
+    "songbird": "dove", "hummingbird": "dove", "heron": "swan", "stork": "swan", "gull": "swan", "peacock": "swan",
+    "magpie": "raven", "vulture": "eagle", "condor": "eagle", "rooster": "eagle", "wolf": "wolf", "wolves": "wolf", "hound": "wolf", "lion": "lion", "tiger": "lion",
     "fox": "fox", "foxes": "fox", "cat": "fox", "horse": "horse", "steed": "horse", "stallion": "horse",
     "stag": "horse", "boar": "boar", "elephant": "elephant", "bear": "bear", "ox": "ox", "oxen": "ox", "bull": "ox",
     "ram": "ox", "monkey": "monkey", "ape": "monkey", "frog": "frog", "toad": "frog", "tortoise": "tortoise",
@@ -752,7 +756,7 @@ def hero_layer(shape, species, c, at, strike, ult=False):
     }[shape] * tf
     if shape in ("wave", "army", "beast"):        # travel from the caster to the far edge of the range
         dist = round(clamp(R, 12, 150), 1)
-    if shape == "wings":
+    if shape == "wings" or species == "avatar":   # the avatar stands behind the caster
         dist = 0.0
     dur = {"serpent": 1.8, "bird": 1.6, "beast": 1.4, "giant": 2.2, "hand": 1.6, "eye": 2.6, "blade": 1.9,
            "meteor": 1.6, "rain": 1.8, "wave": 1.8, "tornado": 2.4, "army": 1.9, "storm": 2.6, "wings": 2.4,
@@ -995,7 +999,9 @@ def build():
         aw_marks, _ = markers(folder, aw["clips"][0])
         c.base = "AWAKEN"
         aw_layers = epic(awaken_layers(c), c)
-        hp = hero_pick(aw_text) or kit_hero or fallback[0]
+        # an Awakening's set-piece is what its own text names; otherwise the caster's giant spirit avatar rises behind
+        # them and copies the move (kit-coloured, holding the kit's weapon) - per kit, never a borrowed element prop
+        hp = hero_pick(aw_text) or ("giant", "avatar")
         if hp[0] == "bird" and aw_el == "fire":
             hp = ("bird", "phoenix")
         aw_layers.append(hero_layer(hp[0], hp[1], c, "VFX_Windup", aw_marks["VFX_Awaken"] - aw_marks["VFX_Windup"],
