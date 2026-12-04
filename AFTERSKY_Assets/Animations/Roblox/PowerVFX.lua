@@ -25,10 +25,26 @@
 	  PowerVFX.StopAura(character)                             -- ends an Awakening aura (persist = true)
 	  PowerVFX.Clear(character)                                -- or PowerVFX.Clear() for everything
 
+	Game-code helpers (generated data; PowerVFX itself never moves characters or applies hits):
+	  PowerVFX.GetStrike("Musashi", "Z")       -- { at, times, shape = cone|line|circle|point, reach/radius/angle/
+	                                            --   width/centre, knock = back|up|down|pull|none, power }
+	  PowerVFX.GetStrike("Musashi", "M1", 5)   -- one hit of the M1 string
+	  PowerVFX.GetMotion("Musashi", "X")       -- { type = dash|teleport|leap|hop|rise, from, to, dist, height, ... }
+	  PowerVFX.HitSpark(hitPos, PowerVFX.Map.Get("Musashi", "Z"))   -- small impact burst where a target was hit
+
+	Effect types (PowerVFX.FX): charge, projectile, beam, cone, slash (`fly` = the crescent travels forward), ring,
+	pillar, zone, shield, aura, burst, trail, tether, summon, meteor, lightning, cracks, debris, spikes, cyclone, and
+	from recipes v2: hero = one big set-piece per ability (shape serpent / bird / beast / giant (species avatar = a
+	giant copy of the caster mirroring their pose) / hand / eye / blade / meteor / rain / wave / tornado / storm /
+	army / wings / cage / chains / tree / wall / tower / emblem / orb, plus species, size, dist, strike; unknown
+	shapes draw a sigil), lift (debris and motes rising during a gather), rays (god-ray shafts from the sky) and
+	field (lingering aftermath styled by the recipe's Element). Screen layers: flash, darken, shake.
+
 	Settings: Quality (0..1, part and particle counts), Scale (size multiplier for radius / size / width /
 	height; reach such as dist, range and length is kept so effects line up with hitboxes), MaxDistance (skip
 	effects farther from the camera), Textures (motif -> texture), ElementTextures (element -> texture),
-	MaxPartsPerLayer, ScreenEffects (flash / darken / shake on this screen), Highlights (aura outlines), Enabled.
+	MaxPartsPerLayer, MaxPartsPerHero (hero set-pieces), ScreenEffects (flash / darken / shake on this screen),
+	Highlights (aura and avatar outlines), Enabled.
 	Only built-in content is used: Neon / ForceField parts, WedgeParts, rbxasset://textures/particles/*, Trails,
 	Beams, PointLights, ColorCorrectionEffects and a ScreenGui. Every part lives in workspace.PowerVFX.
 ]]
@@ -52,6 +68,7 @@ PowerVFX.Quality = 1 -- 0..1: multiplies particle and part counts
 PowerVFX.Scale = 1 -- multiplies sizes (radius, size, width, height)
 PowerVFX.MaxDistance = 400 -- effects whose character is farther than this from the camera are skipped
 PowerVFX.MaxPartsPerLayer = 40
+PowerVFX.MaxPartsPerHero = 64 -- part budget of one hero set-piece (fx = "hero")
 PowerVFX.ScreenEffects = true
 PowerVFX.Highlights = true
 
@@ -1415,7 +1432,8 @@ FX.cone = function(ctx)
 	return dur + 1
 end
 
--- A crescent arc round the body: `radius`, `arc` degrees, `tilt` (0 flat, 90 vertical), `spin` direction.
+-- A crescent arc round the body: `radius`, `arc` degrees, `tilt` (0 flat, 90 vertical), `spin` direction;
+-- `fly` (studs) sends the crescent travelling forward that far over its life (M1 finishers).
 FX.slash = function(ctx)
 	local L, st = ctx.layer, ctx.st
 	local R = scaled(L.radius or 7)
@@ -1446,9 +1464,12 @@ FX.slash = function(ctx)
 		shedHost = ctx:host(plane)
 		shedder = ctx:motifEmitter(shedHost, W * 0.6 + 0.3, 2, 6)
 	end
-	local light = ctx:light(ctx:host(base), st.light, R * 1.5, 3)
+	local lightHost = ctx:host(base)
+	local light = ctx:light(lightHost, st.light, R * 1.5, 3)
 	ctx:tween(light, dur * 1.3, { Brightness = 0 })
 	local sweep, fadeT = dur * 0.45, dur * 0.8
+	local fly = math.max(tonumber(L.fly) or 0, 0)
+	local fwd = ctx.forward
 	local thick = 0.12 + W * 0.06
 	local segLen = R * (arc / n) * 1.18
 	local bodyT = st.inverted and 0 or 0.12
@@ -1456,6 +1477,12 @@ FX.slash = function(ctx)
 		local grow = 1 + 0.14 * easeOut(t / (sweep + fadeT))
 		local r = R * grow
 		local alive = false
+		local plane = plane
+		if fly > 0 then
+			local shift = fwd * (fly * easeOut(t / (sweep + fadeT)))
+			plane = CFrame.new(shift) * plane
+			lightHost.CFrame = CFrame.new(shift) * base
+		end
 		for _, s in ipairs(segs) do
 			local revealAt = s.u * sweep
 			if t < revealAt then
@@ -2599,6 +2626,2600 @@ SCREEN.shake = function(layer, _, pos)
 	end
 end
 
+-- ------------------------------------------------------------------------------- hero set-pieces (recipes v2)
+-- fx = "hero": one big set-piece per ability, drawn from its description (a dragon, a giant falling blade, a tidal
+-- wave, an eye in the sky...). Fields: shape, species, size (main dimension, studs), dist (studs ahead of the
+-- caster's feet where it strikes; 0 = on the caster), strike (seconds after the layer starts when it hits), dur,
+-- color, color2. Built from Neon / ForceField parts, WedgePart pairs, emitters and per-frame placement: it arrives
+-- at `strike`, hits (burst + flat shockwave + camera shake) and fades out by `dur`. Parts come from
+-- PowerVFX.MaxPartsPerHero (counts scale with Quality; sizes never do). Kept after the shake code so strikes can
+-- shake the camera. Unknown shapes draw a sigil.
+local HERO = {}
+PowerVFX.HeroShapes = HERO
+
+local function heroShake(pos, amp, dur)
+	local f = screenFactor(pos, 40, 260)
+	if f > 0.02 then
+		addShake(clamp(amp * f, 0, 1.5), dur)
+	end
+end
+
+local function easeInOut(x)
+	x = clamp(x, 0, 1)
+	return x * x * (3 - 2 * x)
+end
+
+local function bezier(p0, p1, p2, p3, u)
+	local v = 1 - u
+	return p0 * (v * v * v) + p1 * (3 * v * v * u) + p2 * (3 * v * u * u) + p3 * (u * u * u)
+end
+
+-- Piecewise-linear lookup: xs ascending, ys the values at them.
+local function interp(x, xs, ys)
+	if x <= xs[1] then
+		return ys[1]
+	end
+	for i = 2, #xs do
+		if x <= xs[i] then
+			return lerp(ys[i - 1], ys[i], (x - xs[i - 1]) / math.max(xs[i] - xs[i - 1], 1e-6))
+		end
+	end
+	return ys[#ys]
+end
+
+-- Ground under pos, searching well above and below (for set-pieces that travel over hills).
+local function groundUnder(pos)
+	return (groundBelow(pos + UP * 40, 120)) or pos
+end
+
+-- CFrame at p whose -Z points along dir (safe when dir is vertical or zero).
+local function lookAlong(p, dir, up)
+	if dir.Magnitude < 1e-4 then
+		return CFrame.new(p)
+	end
+	dir = dir.Unit
+	up = up or UP
+	if math.abs(dir:Dot(up)) > 0.97 then
+		up = Vector3.new(1, 0, 0)
+		if math.abs(dir.X) > 0.9 then
+			up = Vector3.new(0, 0, 1)
+		end
+	end
+	return CFrame.lookAt(p, p + dir, up)
+end
+
+-- CFrame at pos whose -Z faces the camera (a billboard), else facing `fallback`.
+local function facingCamera(pos, fallback)
+	local cam = workspace.CurrentCamera
+	if cam then
+		local d = cam.CFrame.Position - pos
+		if d.Magnitude > 0.5 and math.abs(d.Unit.Y) < 0.97 then
+			return CFrame.lookAt(pos, cam.CFrame.Position)
+		end
+	end
+	return lookAlong(pos, fallback)
+end
+
+local function rimSize(size)
+	local pad = clamp(math.min(size.X, size.Y, size.Z) * 0.12, 0.12, 1.2)
+	return size + Vector3.new(pad, pad, pad)
+end
+
+-- One set-piece being built: pieces fade together with the layer's visibility envelope.
+local Hero = {}
+Hero.__index = Hero
+
+local function newHero(ctx)
+	local L = ctx.layer
+	local h = setmetatable({}, Hero)
+	h.ctx, h.L, h.st, h.rng = ctx, L, ctx.st, ctx.rng
+	h.st2 = makeStyle(ctx.recipe, L.color2 or "second")
+	h.inv = ctx.st.inverted
+	h.species = tostring(L.species or "")
+	h.S = math.max(scaled(L.size or 30), 1)
+	h.dist = math.max(tonumber(L.dist) or 0, 0)
+	h.dur = math.max(tonumber(L.dur) or 2.5, 0.6)
+	h.strike = clamp(tonumber(L.strike) or 0.5, 0.05, math.max(h.dur - 0.25, 0.05))
+	h.fwd = ctx.forward
+	h.right = ctx.forward:Cross(UP).Unit
+	h.C0 = feetPos(ctx.character) or ctx.getAnchor().Position
+	h.T = h.C0
+	if h.dist > 0 then
+		h.T = frontPos(ctx.character, h.dist, h.fwd) or (h.C0 + h.fwd * h.dist)
+	end
+	h.pieces, h.emitters, h.lights = {}, {}, {}
+	h.vis = 0
+	h.reserve = math.min(14, ctx.budget) -- kept back for the strike's burst
+	ctx.budget = ctx.budget - h.reserve
+	return h
+end
+
+-- A part of the set-piece. o.kind: "body" (default), "second" (color2), "accent" (white-hot core / inverted rim),
+-- "ghost" (very translucent); o.t base transparency, o.color, o.mat; o.rim: inverted recipes add a ForceField
+-- shell in the rim colour (the hairline rim).
+function Hero:add(shape, size, o)
+	o = o or {}
+	local st, ctx = self.st, self.ctx
+	local kind = o.kind or "body"
+	local color, mat, t = st.body, st.material, 0.3
+	if self.inv then
+		mat, t = Enum.Material.SmoothPlastic, 0.04
+		if kind == "accent" then
+			color, mat, t = st.rim, Enum.Material.Neon, 0
+		end
+	elseif kind == "second" then
+		color = self.st2.color
+	elseif kind == "accent" then
+		color, t = st.core, 0
+	elseif kind == "ghost" then
+		t = 0.62
+	end
+	if o.color then
+		color = o.color
+	end
+	if o.mat then
+		mat = o.mat
+	end
+	if o.t then
+		t = o.t
+		if self.inv and kind ~= "accent" and not o.color then
+			t = math.min(t, 0.25) -- inverted bodies stay starless black
+		end
+	end
+	local p = ctx:part(shape, size, CFrame.new(self.C0), color, mat, 1)
+	ctx.budget = ctx.budget - 1
+	local pc = { part = p, t = t, size = size, alpha = 1, hidden = false }
+	if self.inv and o.rim and ctx.budget > 0 then
+		ctx.budget = ctx.budget - 1
+		pc.rim = ctx:part(shape, rimSize(size), p.CFrame, st.rim, Enum.Material.ForceField, 1)
+	end
+	table.insert(self.pieces, pc)
+	return pc
+end
+
+-- How many of n parts (scaled by Quality, at least `minimum`) fit in what is left of the budget. Unlike
+-- ctx:take it reserves nothing: add() spends one per part as it is made.
+function Hero:count(n, minimum)
+	local want = qcount(n, minimum)
+	if want > self.ctx.budget then
+		want = math.max(self.ctx.budget, math.min(minimum or 0, want), 0)
+	end
+	return want
+end
+
+function Hero:put(pc, cf, size)
+	if not pc then
+		return
+	end
+	pc.part.CFrame = cf
+	if size then
+		pc.size = size
+		pc.part.Size = size
+	end
+	if pc.rim then
+		pc.rim.CFrame = cf
+		if size then
+			pc.rim.Size = rimSize(size)
+		end
+	end
+end
+
+-- Two WedgeParts back to back: a flat isosceles triangle. putSpike(s, cf) puts its base centre at cf with the
+-- apex at cf * (0, len, 0) (the triangle lies in cf's YZ plane).
+function Hero:spike(len, width, thick, o)
+	local sz = V(thick, len, width * 0.5)
+	return { a = self:add("Wedge", sz, o), b = self:add("Wedge", sz, o), len = len, width = width, thick = thick }
+end
+
+function Hero:putSpike(s, cf, len, width)
+	len = len or s.len
+	width = width or s.width
+	local sz = V(s.thick, len, width * 0.5)
+	self:put(s.a, cf * CFrame.new(0, len * 0.5, -width * 0.25), sz)
+	self:put(s.b, cf * CFrame.new(0, len * 0.5, width * 0.25) * CFrame.Angles(0, math.pi, 0), sz)
+end
+
+function Hero:hideSpike(s, hidden)
+	s.a.hidden, s.b.hidden = hidden, hidden
+end
+
+-- A flat triangle a b c from two wedges (o as in add).
+function Hero:tri(o)
+	return { self:add("Wedge", V1(0.2), o), self:add("Wedge", V1(0.2), o) }
+end
+
+function Hero:putTri(tr, a, b, c, thick)
+	setTriangle(tr[1].part, tr[2].part, a, b, c, thick)
+end
+
+function Hero:emitter(e)
+	table.insert(self.emitters, e)
+	return e
+end
+
+function Hero:light(parent, rangeStuds, brightness, color)
+	local l = self.ctx:light(parent, color or self.st.light, rangeStuds, brightness)
+	table.insert(self.lights, { l, brightness })
+	return l
+end
+
+-- Invisible host that carries emitters / lights for this set-piece.
+function Hero:host(cf, size)
+	self.ctx.budget = self.ctx.budget - 1
+	return self.ctx:host(cf, size)
+end
+
+function Hero:apply(vis)
+	for _, pc in ipairs(self.pieces) do
+		local k = vis * pc.alpha
+		if pc.hidden then
+			k = 0
+		end
+		pc.part.Transparency = lerp(pc.t, 1, 1 - k)
+		if pc.rim then
+			pc.rim.Transparency = 1 - k
+		end
+	end
+	for _, lt in ipairs(self.lights) do
+		lt[1].Brightness = lt[2] * vis
+	end
+end
+
+function Hero:finish()
+	for _, pc in ipairs(self.pieces) do
+		pc.part.Transparency = 1
+		if pc.rim then
+			pc.rim.Transparency = 1
+		end
+	end
+	for _, e in ipairs(self.emitters) do
+		e.Enabled = false
+	end
+	for _, lt in ipairs(self.lights) do
+		lt[1].Enabled = false
+	end
+end
+
+-- The hit: flash + motif spray + chunks + star streaks, a wide flat shockwave and a camera shake.
+function Hero:impact(pos, scale)
+	local ctx = self.ctx
+	ctx.budget = ctx.budget + self.reserve
+	self.reserve = 0
+	scale = clamp(scale, 1, 14)
+	impactBurst(ctx, pos + UP * math.min(scale * 0.3, 3), scale, false)
+	flatWave(ctx, CFrame.new(pos + UP * 0.2), scale * 7, 0.8)
+	heroShake(pos, clamp(0.3 + scale * 0.07, 0.3, 1.2), clamp(0.3 + scale * 0.04, 0.3, 0.8))
+end
+
+-- serpent (serpent / dragon / vine): a chain of diamond-section segments on a bezier from behind the caster, up
+-- and over, diving into the ground at the strike point. Dragons add horns and a fiery breath trail.
+HERO.serpent = function(h)
+	local ctx, L = h.ctx, h.S
+	local sp = h.species
+	local dragon = sp == "dragon"
+	local vine = sp == "vine"
+	local th = clamp(L * 0.075, 2.5, 15)
+	if vine then
+		th = th * 0.7
+	end
+	local C0, fwd, right = h.C0, h.fwd, h.right
+	local T, side = h.T, right
+	if h.dist <= 0 then
+		T = groundUnder(C0 + fwd * clamp(L * 0.1, 6, 24))
+		side = (right - fwd * 0.3).Unit
+	end
+	local P0 = C0 - fwd * (L * 0.22) + side * (L * 0.25) - UP * (th * 3)
+	local P1 = C0 - fwd * (L * 0.15) + side * (L * 0.1) + UP * (L * 0.55)
+	local P2 = T - fwd * (L * 0.05) - side * (L * 0.1) + UP * (L * 0.5)
+	local plen = (P1 - P0).Magnitude + (P2 - P1).Magnitude + (T - P2).Magnitude
+	local dv = ((T - P2).Unit - UP * 0.6).Unit
+	local function path(v)
+		if v < 0 then
+			return P0 + UP * (v * plen)
+		elseif v > 1 then
+			return T + dv * ((v - 1) * plen)
+		end
+		return bezier(P0, P1, P2, T, v)
+	end
+	local n = h:count(14, 6)
+	local frac = math.min(0.95, L / plen)
+	local segLen = plen * frac / math.max(n - 1, 1) * 1.35
+	local PX = { 0, 0.06, 0.25, 0.6, 1 }
+	local PY = { 1.1, 0.9, 1.15, 0.8, 0.12 }
+	local segs = {}
+	for i = 1, n do
+		local u = (i - 1) / math.max(n - 1, 1)
+		local kind = "body"
+		if i % 4 == 0 then
+			kind = "second"
+		end
+		segs[i] = { pc = h:add("Block", V1(1), { kind = kind, rim = true }), u = u, w = interp(u, PX, PY) * th * 2 }
+	end
+	local head, jaw, horns, eyes = nil, nil, {}, {}
+	if vine then
+		head = h:spike(th * 2.6, th * 1.6, th * 0.8, { kind = "second", rim = true })
+	else
+		head = h:add("Block", V(th * 2.2, th * 1.3, th * 3), { rim = true })
+		jaw = h:add("Wedge", V(th * 1.8, th * 0.7, th * 2.6), { rim = true })
+		for k = 1, 2 do
+			eyes[k] = h:add("Ball", V1(th * 0.45), { kind = "accent" })
+		end
+		if dragon then
+			for k = 1, 2 do
+				horns[k] = h:add("Wedge", V(th * 0.35, th * 2.4, th * 0.9), { kind = "second" })
+			end
+		end
+	end
+	local headHost = h:host(CFrame.new(P0))
+	if dragon then
+		h:emitter(ctx:elementEmitter(headHost, th * 0.5, 30, { speed = nrange(th * 0.5, th * 1.5) }))
+	end
+	local motif = nil
+	if vine then
+		motif = "leaf"
+	end
+	h:emitter(ctx:motifEmitter(headHost, clamp(th * 0.25, 0.6, 3), 1, th, { rate = 18, motif = motif }))
+	h:light(headHost, th * 6, 3)
+	local groundY = math.min(C0.Y, T.Y) - 0.5
+	h.hit, h.hitScale = T, clamp(L * 0.05, 2, 12)
+	local pts = {}
+	return function(t)
+		local q = t / h.strike
+		local vh = easeInOut(math.min(q, 1)) + math.max(q - 1, 0) * 0.35
+		for i, s in ipairs(segs) do
+			local v = vh - s.u * frac
+			pts[i] = { p = path(v), v = v }
+		end
+		for i, s in ipairs(segs) do
+			local a, b = pts[math.max(i - 1, 1)].p, pts[math.min(i + 1, n)].p
+			local tan = a - b
+			if tan.Magnitude < 1e-3 then
+				tan = fwd
+			end
+			tan = tan.Unit
+			local sideDir = tan:Cross(UP)
+			if sideDir.Magnitude < 1e-3 then
+				sideDir = right
+			end
+			local p = pts[i].p + sideDir.Unit * (math.sin(pts[i].v * 16 - t * 9) * th * 1.1)
+			pts[i].p, pts[i].tan = p, tan
+			h:put(s.pc, lookAlong(p, tan) * CFrame.Angles(0, 0, math.pi / 4), V(s.w, s.w, segLen))
+			s.pc.hidden = p.Y < groundY
+		end
+		local hp, tan = pts[1].p, pts[1].tan
+		local hcf = lookAlong(hp + tan * (th * 1.2), tan)
+		headHost.CFrame = hcf
+		local under = hp.Y < groundY
+		if vine then
+			h:putSpike(head, lookAlong(hp, tan) * CFrame.Angles(-math.pi / 2, 0, 0))
+			h:hideSpike(head, under)
+			return
+		end
+		local mouth = 0.08
+		if q > 0.7 and q < 1.25 then
+			mouth = 0.4
+		end
+		h:put(head, hcf)
+		h:put(jaw, hcf * CFrame.new(0, -th * 0.5, th * 1.2) * CFrame.Angles(-mouth, 0, 0) * CFrame.new(0, -th * 0.35, -th * 1.3))
+		head.hidden, jaw.hidden = under, under
+		for k, e in ipairs(eyes) do
+			local sg = k * 2 - 3
+			h:put(e, hcf * CFrame.new(sg * th * 0.8, th * 0.35, -th * 0.6))
+			e.hidden = under
+		end
+		for k, hn in ipairs(horns) do
+			local sg = k * 2 - 3
+			h:put(hn, hcf * CFrame.new(sg * th * 0.65, th * 0.9, th * 0.9) * CFrame.Angles(math.rad(55), 0, sg * math.rad(18)))
+			hn.hidden = under
+		end
+	end
+end
+
+-- bird (phoenix / eagle / owl / raven / swan): body, head, beak, fan tail and two flapping wings (two triangles
+-- each), swooping onto the strike point, or circling above the caster when dist = 0. Phoenixes trail fire.
+HERO.bird = function(h)
+	local ctx, st, S = h.ctx, h.st, h.S
+	local sp = h.species
+	local fwd, right, C0 = h.fwd, h.right, h.C0
+	local span, chord = S * 0.5, S * 0.16
+	local headD = S * 0.1
+	if sp == "owl" then
+		span, chord, headD = S * 0.43, S * 0.21, S * 0.14
+	elseif sp == "swan" then
+		span, chord = S * 0.52, S * 0.14
+	elseif sp == "dove" then
+		span, chord, headD = S * 0.46, S * 0.17, S * 0.09
+	end
+	local body = h:add("Block", V(S * 0.09, S * 0.08, S * 0.3), { rim = true })
+	local head = h:add("Ball", V1(headD), { rim = true })
+	local neck = nil
+	if sp == "swan" then
+		neck = h:add("Block", V(S * 0.035, S * 0.16, S * 0.035), { rim = true })
+	end
+	local beak = h:add("Wedge", V(S * 0.03, S * 0.035, S * 0.07), { kind = "second" })
+	local eyes = { h:add("Ball", V1(S * 0.022), { kind = "accent" }), h:add("Ball", V1(S * 0.022), { kind = "accent" }) }
+	local tail = h:spike(S * 0.2, S * 0.16, math.max(S * 0.012, 0.2), { kind = "second" })
+	local wings = {}
+	for k = 1, 2 do
+		wings[k] = { inner = h:tri({ rim = false }), outer = h:tri({ kind = "second", t = 0.4 }),
+			edge = h:add("Block", V(0.3, 0.3, 1), { kind = "accent" }) }
+	end
+	local host = h:host(CFrame.new(C0))
+	local phoenix = sp == "phoenix"
+	if phoenix then
+		h:emitter(ctx:emitter(host, { texture = TEX.fire, colorSeq = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, st.core), ColorSequenceKeypoint.new(0.3, st.color),
+			ColorSequenceKeypoint.new(1, h.st2.color) }), glow = st.glow, size = seq({ { 0, S * 0.08 }, { 1, 0 } }),
+			lifetime = nrange(0.5, 0.9), speed = nrange(0.5, 2), rate = 60, accel = Vector3.new(0, 6, 0) }))
+		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+		a0.Position, a1.Position = Vector3.new(0, S * 0.04, 0), Vector3.new(0, -S * 0.04, 0)
+		a0.Parent, a1.Parent = body.part, body.part
+		local tr = Instance.new("Trail")
+		tr.Attachment0, tr.Attachment1 = a0, a1
+		tr.Color = ColorSequence.new(st.inverted and st.rim or st.core, st.inverted and st.body or h.st2.color)
+		tr.Transparency = seq({ { 0, 0.15 }, { 1, 1 } })
+		tr.WidthScale = seq({ { 0, 1 }, { 1, 0 } })
+		tr.LightEmission, tr.LightInfluence = st.glow, 0
+		tr.Lifetime, tr.FaceCamera = 0.6, true
+		tr.Parent = body.part
+	end
+	local feather = "feather"
+	if phoenix then
+		feather = "ember"
+	end
+	h:emitter(ctx:motifEmitter(host, clamp(S * 0.03, 0.6, 3), 1, 6, { rate = 16, motif = feather }))
+	h:light(host, S, 3)
+	local dist, strike = h.dist, h.strike
+	local T = h.T
+	local S0 = C0 - fwd * (S * 0.4) + UP * (S * 0.9) + right * (S * 0.5)
+	local M = C0 + fwd * (dist * 0.35) + UP * (S * 0.75) - right * (S * 0.2)
+	local Tg = T + UP * (S * 0.05 + 2.5)
+	local P2 = Tg + UP * (S * 0.4)
+	h.hit, h.hitScale = T, clamp(S * 0.06, 2, 10)
+	local thick = math.max(S * 0.012, 0.2)
+	local TAIL_ROT = CFrame.fromMatrix(ZERO, UP, Vector3.new(0, 0, 1), Vector3.new(1, 0, 0)) -- flat fan pointing back
+	return function(t)
+		local q = t / strike
+		local pos, f, flap, bank
+		if dist > 0 then
+			if q <= 1 then
+				local u = easeInOut(q)
+				pos = bezier(S0, M, P2, Tg, u)
+				f = bezier(S0, M, P2, Tg, math.min(u + 0.02, 1)) - bezier(S0, M, P2, Tg, math.max(u - 0.02, 0))
+			else
+				local b = t - strike
+				pos = Tg + fwd * (S * 0.8 * b) + UP * (S * 1.2 * b * b)
+				f = fwd + UP * (2.4 * b)
+			end
+			flap = 0.55 * math.sin(t * 10)
+			if q > 0.55 and q < 1 then
+				flap = 0.9
+			end
+			bank = 0.15 * math.sin(t * 3)
+		else
+			local a = t * 2
+			local rr = S * 0.55
+			pos = C0 + Vector3.new(math.cos(a) * rr, S * 0.25 + 8, math.sin(a) * rr)
+			f = Vector3.new(-math.sin(a), 0, math.cos(a))
+			flap = 0.6 * math.sin(t * 7)
+			if math.abs(q - 1) < 0.15 then
+				flap = -0.8
+			end
+			bank = 0.35
+		end
+		local bcf = lookAlong(pos, f) * CFrame.Angles(0, 0, bank)
+		h:put(body, bcf)
+		host.CFrame = bcf
+		local hcf = bcf * CFrame.new(0, S * 0.03, -S * 0.19)
+		if neck then
+			h:put(neck, bcf * CFrame.new(0, S * 0.08, -S * 0.15) * CFrame.Angles(math.rad(-20), 0, 0))
+			hcf = bcf * CFrame.new(0, S * 0.17, -S * 0.21)
+		end
+		h:put(head, hcf)
+		h:put(beak, hcf * CFrame.new(0, -headD * 0.1, -headD * 0.75))
+		for k, e in ipairs(eyes) do
+			h:put(e, hcf * CFrame.new((k * 2 - 3) * headD * 0.32, headD * 0.15, -headD * 0.35))
+		end
+		h:putSpike(tail, bcf * CFrame.new(0, 0, S * 0.12) * TAIL_ROT)
+		local r, u, back = bcf.RightVector, bcf.UpVector, -bcf.LookVector
+		for k, w in ipairs(wings) do
+			local sg = k * 2 - 3
+			local sh = bcf.Position + r * (sg * S * 0.04) + u * (S * 0.02) - back * (S * 0.03)
+			local out = r * (sg * math.cos(flap)) + u * math.sin(flap)
+			local A = sh - back * (chord * 0.4)
+			local B = sh + back * (chord * 0.6)
+			local Ct = sh + out * span + back * (chord * 0.3)
+			local D = sh + out * (span * 0.55) + back * (chord * 0.95)
+			h:putTri(w.inner, A, Ct, D, thick)
+			h:putTri(w.outer, A, D, B, thick)
+			local mid = (A + Ct) * 0.5
+			h:put(w.edge, lookAlong(mid, Ct - A), V(thick * 1.6, thick * 1.6, (Ct - A).Magnitude))
+		end
+	end
+end
+
+-- beast (wolf / fox / lion / horse / boar / elephant / bear / ox / monkey / frog / tortoise): a spirit quadruped
+-- (body, neck, head, snout, ears, four swinging legs, tail, species extras) charging along the ground from behind
+-- the caster to `dist`, pouncing as it strikes.
+HERO.beast = function(h)
+	local ctx, S = h.ctx, h.S
+	local sp = h.species
+	local fwd, right, C0 = h.fwd, h.right, h.C0
+	local bl, bh, legL, hx, hy = 0.55, 0.22, 0.6, 0.72, 1.02
+	if sp == "elephant" or sp == "bear" or sp == "ox" then
+		bl, bh = 0.6, 0.3
+	elseif sp == "frog" then
+		bl, bh, legL = 0.4, 0.25, 0.35
+	elseif sp == "tortoise" then
+		bl, bh, legL = 0.5, 0.2, 0.32
+	elseif sp == "horse" then
+		hx, hy, legL = 0.78, 1.25, 0.72
+	end
+	if sp == "elephant" or sp == "bear" or sp == "boar" or sp == "frog" or sp == "tortoise" then
+		hx, hy = 0.62, 0.86
+	end
+	local bodyY = legL + 0.1
+	local headY = bodyY + (hy - 0.72)
+	local function L3(x, y, z)
+		return CFrame.new(x * S, y * S, z * S)
+	end
+	local body = h:add("Block", V(0.42 * S, bh * 2 * S, bl * 2 * S), { rim = true })
+	local neckA = Vector3.new(0, bodyY + bh * 0.4, -bl * 0.75) * S
+	local neckB = Vector3.new(0, headY - 0.05, -(hx - 0.05)) * S
+	local neckCF = lookAlong((neckA + neckB) * 0.5, neckB - neckA)
+	local neck = h:add("Block", V(0.2 * S, 0.2 * S, (neckB - neckA).Magnitude + 0.1 * S), { rim = true })
+	local headSize, headTilt = V(0.26 * S, 0.26 * S, 0.34 * S), 0
+	if sp == "horse" then
+		headSize, headTilt = V(0.2 * S, 0.22 * S, 0.46 * S), -0.6
+	elseif sp == "elephant" or sp == "bear" then
+		headSize = V(0.34 * S, 0.32 * S, 0.32 * S)
+	end
+	local head = h:add("Block", headSize, { rim = true })
+	local snout = nil
+	if sp == "wolf" or sp == "fox" or sp == "lion" or sp == "boar" or sp == "ox" or sp == "monkey" or sp == "bear"
+		or sp == "" then
+		snout = h:add("Block", V(0.15 * S, 0.13 * S, 0.22 * S))
+	end
+	local eyes = { h:add("Ball", V1(0.06 * S), { kind = "accent" }), h:add("Ball", V1(0.06 * S), { kind = "accent" }) }
+	local extras = {} -- { piece, local CFrame relative to the head (h) or body (b) }
+	local function extra(where, pc, cf)
+		table.insert(extras, { pc, cf, where })
+	end
+	if sp == "wolf" or sp == "fox" or sp == "lion" or sp == "horse" or sp == "monkey" or sp == "" then
+		for k = 1, 2 do
+			local sg = k * 2 - 3
+			extra("h", h:add("Wedge", V(0.04 * S, 0.16 * S, 0.09 * S)), L3(sg * 0.08, 0.19, 0.04))
+		end
+	elseif sp == "bear" then
+		for k = 1, 2 do
+			extra("h", h:add("Ball", V1(0.11 * S)), L3((k * 2 - 3) * 0.13, 0.16, 0.05))
+		end
+	end
+	if sp == "lion" then
+		extra("h", h:add("Ball", V1(0.56 * S), { kind = "second", t = 0.45 }), L3(0, 0, 0.1))
+	elseif sp == "horse" then
+		extra("b", h:add("Block", V(0.05 * S, 0.1 * S, (neckB - neckA).Magnitude), { kind = "second" }), "mane")
+	elseif sp == "elephant" then
+		extra("h", h:add("Block", V(0.1 * S, 0.34 * S, 0.1 * S)), L3(0, -0.2, -0.2) * CFrame.Angles(0.25, 0, 0))
+		extra("h", h:add("Block", V(0.08 * S, 0.26 * S, 0.08 * S)), L3(0, -0.46, -0.26) * CFrame.Angles(-0.35, 0, 0))
+		for k = 1, 2 do
+			local sg = k * 2 - 3
+			extra("h", h:add("Block", V(0.04 * S, 0.34 * S, 0.3 * S), { kind = "second" }), L3(sg * 0.2, 0, 0.08)
+				* CFrame.Angles(0, sg * 0.4, 0))
+			extra("h", h:add("Wedge", V(0.05 * S, 0.24 * S, 0.06 * S), { kind = "accent" }), L3(sg * 0.1, -0.18, -0.16)
+				* CFrame.Angles(math.rad(-110), 0, 0))
+		end
+	elseif sp == "boar" then
+		for k = 1, 2 do
+			extra("h", h:add("Wedge", V(0.04 * S, 0.14 * S, 0.05 * S), { kind = "accent" }), L3((k * 2 - 3) * 0.08,
+				-0.06, -0.26) * CFrame.Angles(math.rad(-30), 0, 0))
+		end
+	elseif sp == "ox" then
+		for k = 1, 2 do
+			local sg = k * 2 - 3
+			extra("h", h:add("Block", V(0.32 * S, 0.06 * S, 0.06 * S), { kind = "second" }), L3(sg * 0.24, 0.16, 0)
+				* CFrame.Angles(0, 0, sg * 0.5))
+		end
+	elseif sp == "tortoise" then
+		extra("b", h:add("Ball", V1(bl * 2.1 * S), { kind = "second", t = 0.35, rim = true }), L3(0, bh * 0.6, 0))
+	end
+	local legs = {}
+	local hipX, hipZ = 0.13, bl * 0.62
+	for k = 1, 4 do
+		local sx, sz2 = 1, -1
+		if k % 2 == 0 then
+			sx = -1
+		end
+		if k > 2 then
+			sz2 = 1
+		end
+		local len = legL
+		if sp == "frog" and k > 2 then
+			len = legL * 1.6
+		end
+		legs[k] = { pc = h:add("Block", V(0.11 * S, len * S, 0.12 * S)), x = sx * hipX, z = sz2 * hipZ, len = len,
+			off = ({ 0, 1.4, 3.1, 4.6 })[k] }
+	end
+	local tailSize, tailKind = V(0.06 * S, 0.06 * S, 0.42 * S), "body"
+	if sp == "fox" then
+		tailSize, tailKind = V(0.2 * S, 0.2 * S, 0.6 * S), "second"
+	elseif sp == "monkey" then
+		tailSize = V(0.05 * S, 0.05 * S, 0.7 * S)
+	end
+	local tail = nil
+	if sp ~= "frog" and sp ~= "tortoise" then
+		tail = h:add("Block", tailSize, { kind = tailKind })
+	end
+	local host = h:host(CFrame.new(C0), V(0.4 * S, 0.4 * S, bl * 2 * S))
+	h:emitter(ctx:elementEmitter(host, clamp(S * 0.12, 0.8, 4), 22, { shape = Enum.ParticleEmitterShape.Box,
+		speed = nrange(0.5, 2) }))
+	local feetHost = h:host(CFrame.new(C0))
+	h:emitter(ctx:motifEmitter(feetHost, clamp(S * 0.12, 1, 4), 2, 6, { rate = 24, motif = "dust" }))
+	h:light(host, S * 3, 3)
+	local x0 = -1.2 * S
+	local dist, strike = math.max(h.dist, 4), h.strike
+	h.hit, h.hitScale = h.T, clamp(S * 0.18, 1.5, 6)
+	return function(t)
+		local q = t / strike
+		local x
+		if q <= 1 then
+			x = x0 + (dist - x0) * easeOut(q ^ 0.9)
+		else
+			x = dist + 0.5 * S * easeOut((q - 1) * 2)
+		end
+		local pounce, tilt = 0, 0
+		if q > 0.75 and q < 1.05 then
+			local w = (q - 0.75) / 0.3
+			pounce = 4 * w * (1 - w) * S * 0.45
+			tilt = 0.35 * (0.5 - w)
+		end
+		local bob = math.abs(math.sin(t * 11)) * S * 0.06
+		if sp == "frog" then
+			bob = math.abs(math.sin(t * 6)) * S * 0.5
+		end
+		local g = groundUnder(C0 + fwd * x + right * (S * 0.15))
+		local base = lookAlong(g + UP * (bob + pounce), fwd) * CFrame.Angles(tilt, 0, 0)
+		feetHost.CFrame = CFrame.new(g + UP * 0.5)
+		local bcf = base * L3(0, bodyY, 0)
+		h:put(body, bcf)
+		host.CFrame = bcf
+		h:put(neck, base * neckCF)
+		local hcf = base * L3(0, headY, -hx - 0.1) * CFrame.Angles(headTilt, 0, 0)
+		h:put(head, hcf)
+		if snout then
+			h:put(snout, hcf * L3(0, -0.05, -0.24))
+		end
+		for k, e in ipairs(eyes) do
+			h:put(e, hcf * L3((k * 2 - 3) * 0.09, 0.06, -0.15))
+		end
+		for _, ex in ipairs(extras) do
+			if ex[2] == "mane" then
+				h:put(ex[1], base * neckCF * L3(0, 0.12, 0))
+			elseif ex[3] == "h" then
+				h:put(ex[1], hcf * ex[2])
+			else
+				h:put(ex[1], bcf * ex[2])
+			end
+		end
+		for _, lg in ipairs(legs) do
+			local sw = math.sin(t * 11 + lg.off) * 0.55
+			if pounce > 0 then
+				sw = 0.7 * -lg.z / math.abs(lg.z)
+			end
+			h:put(lg.pc, base * L3(lg.x, legL, lg.z) * CFrame.Angles(sw, 0, 0) * L3(0, -lg.len * 0.5, 0))
+		end
+		if tail then
+			local wag = math.sin(t * 9) * 0.3
+			local up = 0.6
+			if sp == "monkey" then
+				up = 1.1
+			end
+			h:put(tail, bcf * L3(0, bh * 0.5, bl) * CFrame.Angles(up, wag, 0) * CFrame.new(0, 0, tailSize.Z * 0.5))
+		end
+	end
+end
+
+-- giant / avatar: a giant translucent copy of the caster standing behind them, rising out of the ground, mirroring
+-- the caster's pose every frame (their body parts, accessories and any welded weapon, scaled up).
+local function heroAvatar(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local character = ctx.character
+	local root = rootPart(character)
+	if not root then
+		return nil
+	end
+	local srcs = {}
+	for _, d in ipairs(character:GetDescendants()) do
+		if d:IsA("BasePart") and d ~= root and d.Transparency < 0.9 then
+			table.insert(srcs, d)
+		end
+	end
+	table.sort(srcs, function(a, b)
+		local da, db = a.Parent == character, b.Parent == character
+		if da ~= db then
+			return da
+		end
+		return a.Size.Magnitude > b.Size.Magnitude
+	end)
+	local height = 5
+	local okH, ext = pcall(function()
+		return character:GetExtentsSize()
+	end)
+	if okH and ext then
+		height = math.max(ext.Y, 2)
+	end
+	local k = sz / height
+	local model = Instance.new("Model")
+	model.Name = "Avatar"
+	model.Parent = ctx.folder
+	local color, mat, t = st.color, Enum.Material.Neon, 0.55
+	if h.inv then
+		color, mat, t = st.body, Enum.Material.SmoothPlastic, 0.12
+	end
+	local copies = {}
+	local n = math.min(#srcs, math.max(ctx.budget, 4))
+	for i = 1, n do
+		local src = srcs[i]
+		local ok, copy = pcall(function()
+			return src:Clone()
+		end)
+		if ok and copy then
+			copy:ClearAllChildren()
+			if copy:IsA("MeshPart") then
+				pcall(function()
+					copy.TextureID = ""
+				end)
+			end
+		else
+			copy = Instance.new("Part")
+		end
+		copy.Name = "AvatarPart"
+		copy.Anchored, copy.CanCollide, copy.CanQuery, copy.CanTouch = true, false, false, false
+		copy.CastShadow, copy.Massless, copy.Reflectance = false, true, 0
+		copy.Material, copy.Color, copy.Transparency = mat, color, 1
+		copy.Size = src.Size * k
+		copy.Parent = model
+		ctx.budget = ctx.budget - 1
+		table.insert(h.pieces, { part = copy, t = t, alpha = 1, hidden = false })
+		copies[i] = { part = copy, src = src }
+	end
+	local hl = Instance.new("Highlight")
+	hl.Adornee = model
+	hl.DepthMode = Enum.HighlightDepthMode.Occluded
+	hl.FillTransparency = 1
+	hl.OutlineColor = st.inverted and st.rim or st.core
+	hl.OutlineTransparency = 1
+	hl.Parent = model
+	local feetY = h.C0.Y
+	local rootH = root.Position.Y - feetY
+	local host = h:host(CFrame.new(h.C0), V(sz * 0.3, sz * 0.5, sz * 0.2))
+	h:emitter(ctx:elementEmitter(host, clamp(sz * 0.05, 1, 5), 30, { shape = Enum.ParticleEmitterShape.Box,
+		speed = nrange(1, 4) }))
+	h:light(host, sz, 3)
+	h.fadeOut = 0.6
+	h.hit, h.hitScale = h.C0, clamp(sz * 0.06, 2, 8)
+	return function(t)
+		if not root.Parent then
+			return
+		end
+		local rcf = root.CFrame
+		local look = flat(rcf.LookVector) or h.fwd
+		local rise = -sz * (1 - easeOut(t / 0.6))
+		local o = Vector3.new(rcf.Position.X, feetY, rcf.Position.Z) - look * (0.22 * sz)
+		local acf = CFrame.new(o + UP * (rootH * k + rise)) * rcf.Rotation
+		for _, c in ipairs(copies) do
+			if c.src.Parent then
+				local rel = rcf:ToObjectSpace(c.src.CFrame)
+				c.part.CFrame = acf * CFrame.new(rel.Position * k) * rel.Rotation
+			end
+		end
+		host.CFrame = acf
+		hl.OutlineTransparency = lerp(0.25, 1, 1 - h.vis)
+	end
+end
+
+-- giant (colossus): a huge translucent block humanoid rising behind the strike point, arms up, then slamming
+-- down onto it at `strike`. Stone (earth recipes) is solid Slate; others are ForceField spirits.
+HERO.giant = function(h)
+	if h.species == "avatar" then
+		local pose = heroAvatar(h)
+		if pose then
+			return pose
+		end
+	end
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local sc = sz / 5.4
+	local stone = ctx.element == "earth" and not h.inv
+	local o = { rim = true, mat = Enum.Material.ForceField, t = 0.05 }
+	if stone then
+		o = { mat = Enum.Material.Slate, color = st.color:Lerp(C(120, 115, 110), 0.6), t = 0 }
+	elseif h.inv then
+		o = { rim = true }
+	end
+	local function part(size)
+		return h:add("Block", size * sc, o)
+	end
+	local torso = part(Vector3.new(2, 2, 1))
+	local head = part(Vector3.new(1.2, 1.2, 1.2))
+	local arms = { part(Vector3.new(0.9, 2.3, 0.9)), part(Vector3.new(0.9, 2.3, 0.9)) }
+	local legs = { part(Vector3.new(0.9, 2, 0.9)), part(Vector3.new(0.9, 2, 0.9)) }
+	local fists = { h:add("Ball", V1(1.2 * sc), { kind = "accent", t = 0.2 }), h:add("Ball", V1(1.2 * sc), { kind = "accent", t = 0.2 }) }
+	local eyes = { h:add("Block", V(0.25, 0.12, 0.1) * sc, { kind = "accent" }), h:add("Block", V(0.25, 0.12, 0.1) * sc,
+		{ kind = "accent" }) }
+	local G = h.C0 - h.fwd * (sz * 0.12) + h.right * (sz * 0.18)
+	if h.dist > 0 then
+		G = groundUnder(h.T - h.fwd * (sz * 0.45))
+	end
+	local host = h:host(CFrame.new(G), V(2, 2, 1) * sc)
+	h:emitter(ctx:elementEmitter(host, clamp(sc * 0.8, 1, 6), 26, { shape = Enum.ParticleEmitterShape.Box,
+		speed = nrange(1, 3) }))
+	h:light(host, sz, 3)
+	h.hitScale = clamp(sz * 0.08, 2, 10)
+	local fwd = h.fwd
+	return function(t)
+		local q = t / h.strike
+		local rise = easeOut(t / math.min(0.6, h.strike * 0.9 + 0.1))
+		local base = lookAlong(G + UP * (-sz * 0.9 * (1 - rise)), fwd)
+		local up = easeInOut(q / 0.8)
+		local down = 0
+		if q > 0.8 then
+			down = easeOut((q - 0.8) / 0.2)
+		end
+		local ang = math.rad(175 * up - 120 * down)
+		local lean = math.rad(30 * down - 6 * up)
+		local tcf = base * CFrame.new(0, 2 * sc, 0) * CFrame.Angles(-lean, 0, 0) * CFrame.new(0, sc, 0)
+		h:put(torso, tcf)
+		host.CFrame = tcf
+		local hcf = tcf * CFrame.new(0, 1.65 * sc, 0)
+		h:put(head, hcf)
+		for i, e in ipairs(eyes) do
+			h:put(e, hcf * CFrame.new((i * 2 - 3) * 0.28 * sc, 0.1 * sc, -0.6 * sc))
+		end
+		for i, a in ipairs(arms) do
+			local sg = i * 2 - 3
+			local sh = tcf * CFrame.new(sg * 1.45 * sc, 0.85 * sc, 0) * CFrame.Angles(ang, 0, -sg * 0.12)
+			h:put(a, sh * CFrame.new(0, -1.15 * sc, 0))
+			local fcf = sh * CFrame.new(0, -2.4 * sc, 0)
+			h:put(fists[i], fcf)
+			if i == 1 then
+				h.hit = groundUnder(fcf.Position)
+			end
+		end
+		for i, lg in ipairs(legs) do
+			local sg = i * 2 - 3
+			h:put(lg, base * CFrame.new(sg * 0.5 * sc, 2 * sc, 0) * CFrame.Angles(sg * math.rad(12) * down, 0, 0)
+				* CFrame.new(0, -sc, 0))
+		end
+	end
+end
+
+-- hand (hand / claw / fist): a giant hand descending from the sky onto the strike point, fingers curling as it
+-- lands, with a ground shadow that grows as it falls.
+HERO.hand = function(h)
+	local ctx, sz = h.ctx, h.S
+	local sp = h.species
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * (sz * 0.6))
+	end
+	local pw, pl, pt = sz * 0.5, sz * 0.5, sz * 0.14
+	local fl = sz * 0.42
+	if sp == "fist" then
+		fl = sz * 0.26
+	end
+	local fw = pw * 0.2
+	local shadow = h:add("Cylinder", V(0.2, 1, 1), { color = BLACK, mat = Enum.Material.SmoothPlastic, t = 0.45 })
+	local palm = h:add("Block", V(pw, pt, pl), { rim = true })
+	local fingers = {}
+	for i = 1, 4 do
+		local kind = "body"
+		if sp == "claw" then
+			kind = "second"
+		end
+		fingers[i] = { h:add("Block", V(fw, fw, fl * 0.55), { rim = true }), h:add("Block", V(fw * 0.9, fw * 0.9, fl * 0.5),
+			{ kind = kind }) }
+		if sp == "claw" then
+			fingers[i][3] = h:add("Wedge", V(fw * 0.6, fw * 0.8, fl * 0.4), { kind = "accent" })
+		end
+	end
+	local thumb = { h:add("Block", V(fw * 1.1, fw * 1.1, fl * 0.45)), h:add("Block", V(fw, fw, fl * 0.4)) }
+	local host = h:host(CFrame.new(T), V(pw, pt, pl))
+	h:emitter(ctx:elementEmitter(host, clamp(sz * 0.06, 1, 5), 24, { shape = Enum.ParticleEmitterShape.Box,
+		speed = nrange(1, 4) }))
+	h:light(host, sz, 3)
+	h.hit, h.hitScale = T, clamp(sz * 0.12, 2, 8)
+	local fwd = h.fwd
+	local curl0, curl1 = 0.15, 0.3
+	if sp == "fist" then
+		curl0, curl1 = 1.4, 1.5
+	elseif sp == "claw" then
+		curl0, curl1 = 0.25, 0.9
+	end
+	return function(t)
+		local q = t / h.strike
+		local e = easeInOut(math.min(q, 1))
+		local hgt = sz * 0.18 + sz * 2.4 * (1 - e) + math.max(0, q - 1.6) * sz * 1.5
+		local pitch = -0.3 * (1 - e)
+		local P = lookAlong(T - fwd * (pl * 0.3) + UP * (hgt + pt * 0.5), fwd) * CFrame.Angles(pitch, 0, 0)
+		local curl = curl0 + (curl1 - curl0) * clamp((q - 0.85) / 0.2, 0, 1)
+		h:put(palm, P)
+		host.CFrame = P
+		for i, f in ipairs(fingers) do
+			local x = (i - 2.5) / 1.5 * pw * 0.4
+			local j1 = P * CFrame.new(x, 0, -pl * 0.5) * CFrame.Angles(-curl * 0.6, 0, 0)
+			h:put(f[1], j1 * CFrame.new(0, 0, -fl * 0.275))
+			local j2 = j1 * CFrame.new(0, 0, -fl * 0.55) * CFrame.Angles(-curl * 0.8, 0, 0)
+			h:put(f[2], j2 * CFrame.new(0, 0, -fl * 0.25))
+			if f[3] then
+				h:put(f[3], j2 * CFrame.new(0, 0, -fl * 0.6))
+			end
+		end
+		local tj = P * CFrame.new(pw * 0.55, 0, -pl * 0.1) * CFrame.Angles(0, math.rad(-50), 0) * CFrame.Angles(-curl * 0.6, 0, 0)
+		h:put(thumb[1], tj * CFrame.new(0, 0, -fl * 0.22))
+		h:put(thumb[2], tj * CFrame.new(0, 0, -fl * 0.45) * CFrame.Angles(-curl * 0.6, 0, 0) * CFrame.new(0, 0, -fl * 0.2))
+		local r = sz * 0.45 * (0.4 + 0.6 * e)
+		h:put(shadow, CFrame.new(T + UP * 0.12) * CYL_UP, V(0.2, r * 2, r * 2))
+		shadow.alpha = clamp(1 - math.max(q - 1.2, 0), 0, 1)
+	end
+end
+
+-- eye: a giant almond eye in the sky facing the camera, opening as the gather builds; at `strike` a gaze column
+-- falls onto the ground below. Inverted: starless black eye, white hairline rim, faint stars in the iris.
+HERO.eye = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local G0 = h.T
+	if h.dist <= 0 then
+		G0 = groundUnder(h.C0 + h.fwd * (sz * 0.3))
+	end
+	local Cc = G0 + UP * (sz * 0.3 + 10)
+	local k = h:count(9, 5)
+	local strips = {}
+	for i = 1, k do
+		local o = { t = 0.55 }
+		if h.inv then
+			o = { t = 0.02 }
+		end
+		strips[i] = h:add("Block", V1(1), o)
+	end
+	local nr = math.max(4, math.floor(h:count(16, 8) / 2))
+	local rims = {}
+	for i = 1, nr * 2 do
+		rims[i] = h:add("Block", V1(0.3), { kind = "accent" })
+	end
+	local iris, pupil
+	if h.inv then
+		iris = h:add("Cylinder", V1(1), { color = st.rim, mat = Enum.Material.ForceField, t = 0 })
+	else
+		iris = h:add("Cylinder", V1(1), { kind = "second", t = 0.05 })
+		pupil = h:add("Block", V1(1), { color = BLACK, mat = Enum.Material.SmoothPlastic, t = 0 })
+	end
+	local column = h:add("Cylinder", V1(1), { t = 0.5, rim = true })
+	if h.inv then
+		column.t = 0.3
+	end
+	column.alpha = 0
+	local host = h:host(CFrame.new(Cc), V(sz * 0.3, sz * 0.3, 0.3))
+	local stars = nil
+	if h.inv then
+		stars = h:emitter(ctx:emitter(host, { texture = TEX.sparkles, color = WHITE, glow = 1,
+			size = seq({ { 0, 0 }, { 0.5, clamp(sz * 0.012, 0.3, 1.2) }, { 1, 0 } }), lifetime = nrange(0.8, 1.6),
+			speed = nrange(0), rate = 24, locked = true, shape = Enum.ParticleEmitterShape.Box }))
+	end
+	h:light(host, sz, 3)
+	local hair = clamp(sz * 0.012, 0.25, 1.2)
+	h.hit, h.hitScale = G0, clamp(sz * 0.06, 2, 8)
+	local dur, strike = h.dur, h.strike
+	return function(t)
+		local open = easeOut(math.min(t / strike, 1)) * (1 - easeIn((t - (dur - 0.6)) / 0.6))
+		local F = facingCamera(Cc, -h.fwd)
+		local function top(x)
+			return (1 - x * x) * sz * 0.2 * open + 0.03
+		end
+		local function bot(x)
+			return (1 - x * x) * sz * 0.16 * open + 0.03
+		end
+		for i, s in ipairs(strips) do
+			local x = -1 + (i - 0.5) * 2 / k
+			local a, b = top(x), bot(x)
+			h:put(s, F * CFrame.new(x * sz * 0.5, (a - b) * 0.5, 0), V(sz / k * 1.02, a + b, 0.4))
+		end
+		for i = 1, nr do
+			local x0, x1 = -1 + (i - 1) * 2 / nr, -1 + i * 2 / nr
+			for side = 0, 1 do
+				local fn, sg = top, 1
+				if side == 1 then
+					fn, sg = bot, -1
+				end
+				local pa = (F * CFrame.new(x0 * sz * 0.5, sg * fn(x0), -0.25)).Position
+				local pb = (F * CFrame.new(x1 * sz * 0.5, sg * fn(x1), -0.25)).Position
+				h:put(rims[i + side * nr], lookAlong((pa + pb) * 0.5, pb - pa), V(hair, hair, (pb - pa).Magnitude + hair))
+			end
+		end
+		local d = math.max(math.min(sz * 0.32 * math.min(1, open * 1.3), (top(0) + bot(0)) * 0.95), 0.05)
+		h:put(iris, F * CFrame.new(0, 0, -0.35) * CYL_FWD, V(0.3, d, d))
+		if pupil then
+			h:put(pupil, F * CFrame.new(0, 0, -0.6), V(d * 0.22, d * 0.8, 0.2))
+		end
+		host.CFrame = F * CFrame.new(0, 0, -0.5)
+		host.Size = V(d * 0.8, d * 0.8, 0.2)
+		if stars then
+			stars.Enabled = open > 0.2 and quality() > 0
+		end
+		local span = Cc - G0
+		h:put(column, CFrame.new((Cc + G0) * 0.5) * CYL_UP, V(span.Magnitude, sz * 0.12, sz * 0.12))
+		if t >= strike then
+			column.alpha = clamp((t - strike) / 0.08, 0, 1)
+		end
+	end
+end
+
+-- blade (sword / spear / axe / hammer): a giant weapon falling point-down out of a sky portal and impaling the
+-- ground at `strike`, with a shadow that tightens as it falls.
+HERO.blade = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local sp = h.species
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * (sz * 0.35))
+	end
+	local ax = (UP + h.fwd * 0.12).Unit
+	local rv = (h.right - ax * h.right:Dot(ax)).Unit
+	local items = {} -- { pc | spk, y (fraction of size along the axis from the tip), z (fraction across) }
+	local function blk(size, y, z, o, shape)
+		table.insert(items, { pc = h:add(shape or "Block", size * sz, o), y = y, z = z or 0 })
+	end
+	local function tipSpike(len, width, thick, o)
+		table.insert(items, { spk = h:spike(len * sz, width * sz, thick * sz, o), y = len })
+	end
+	local main = nil
+	if sp == "spear" then
+		tipSpike(0.17, 0.1, 0.03, { rim = true })
+		blk(Vector3.new(0.03, 0.85, 0.03), 0.575, 0, { rim = true })
+		blk(Vector3.new(0.05, 0.04, 0.05), 0.18, 0, { kind = "second" })
+		main = items[2].pc
+	elseif sp == "axe" then
+		blk(Vector3.new(0.03, 1, 0.03), 0.5, 0, { rim = true })
+		blk(Vector3.new(0.025, 0.2, 0.22), 0.12, 0.11, { rim = true })
+		blk(Vector3.new(0.03, 0.24, 0.03), 0.12, 0.23, { kind = "accent" })
+		main = items[1].pc
+	elseif sp == "hammer" then
+		blk(Vector3.new(0.03, 0.9, 0.03), 0.55, 0, { rim = true })
+		blk(Vector3.new(0.16, 0.2, 0.32), 0.1, 0, { kind = "second", rim = true })
+		main = items[1].pc
+	else
+		tipSpike(0.12, 0.1, 0.025, { rim = true })
+		blk(Vector3.new(0.025, 0.6, 0.1), 0.42, 0, { rim = true })
+		blk(Vector3.new(0.03, 0.55, 0.02), 0.44, 0, { kind = "accent" })
+		blk(Vector3.new(0.06, 0.04, 0.4), 0.74, 0, { kind = "second", rim = true })
+		blk(Vector3.new(0.05, 0.19, 0.05), 0.855, 0, { rim = true })
+		blk(Vector3.new(0.08, 0.08, 0.08), 0.98, 0, { kind = "second" }, "Ball")
+		main = items[2].pc
+	end
+	if main and not h.inv then
+		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+		a0.Position, a1.Position = Vector3.new(0, 0, sz * 0.05), Vector3.new(0, 0, -sz * 0.05)
+		a0.Parent, a1.Parent = main.part, main.part
+		local tr = Instance.new("Trail")
+		tr.Attachment0, tr.Attachment1 = a0, a1
+		tr.Color = ColorSequence.new(st.core, st.color)
+		tr.Transparency = seq({ { 0, 0.3 }, { 1, 1 } })
+		tr.LightEmission, tr.LightInfluence = 1, 0
+		tr.Lifetime, tr.FaceCamera = 0.25, true
+		tr.Parent = main.part
+	end
+	local portalPos = T + UP * (sz * 2.2)
+	local portalCF = CFrame.new(portalPos)
+	local disc = h:add("Cylinder", V(0.4, 1, 1), { color = (st.inverted and st.body) or st.color:Lerp(BLACK, 0.6),
+		mat = Enum.Material.SmoothPlastic, t = 0.1 })
+	local nring = ctx:take(12, 8)
+	local _, ringUpd = segmentRing(ctx, portalCF, nring, st.rim, Enum.Material.Neon, math.max(sz * 0.015, 0.3))
+	local shadow = h:add("Cylinder", V(0.2, 1, 1), { color = BLACK, mat = Enum.Material.SmoothPlastic, t = 0.45 })
+	local host = h:host(CFrame.new(T))
+	h:emitter(ctx:motifEmitter(host, clamp(sz * 0.03, 0.8, 3), 2, 8, { rate = 20 }))
+	h:light(host, sz, 4)
+	h.hit, h.hitScale = T, clamp(sz * 0.1, 3, 10)
+	local frameRot = CFrame.fromMatrix(ZERO, ax:Cross(rv), ax, rv)
+	return function(t)
+		local q = t / h.strike
+		local drop = sz * 2 * (1 - easeIn(math.min(q, 1)))
+		local tipPos = T + UP * (drop - sz * 0.12)
+		local wob = 0
+		if q > 1 then
+			wob = math.sin((t - h.strike) * 40) * 0.04 * math.max(0, 1 - (t - h.strike) / 0.4)
+		end
+		local F = CFrame.new(tipPos) * frameRot * CFrame.Angles(wob, 0, 0)
+		host.CFrame = F * CFrame.new(0, sz * 0.4, 0)
+		for _, it in ipairs(items) do
+			if it.spk then
+				h:putSpike(it.spk, F * CFrame.new(0, it.y * sz, 0) * CFrame.Angles(math.pi, 0, 0))
+			else
+				h:put(it.pc, F * CFrame.new(0, it.y * sz, it.z * sz))
+			end
+		end
+		local open = easeOut(q / 0.3) * (1 - easeIn((t - h.strike) / 0.45))
+		local pr = math.max(sz * 0.25 * open, 0.05)
+		h:put(disc, portalCF * CYL_UP, V(0.4, pr * 2, pr * 2))
+		disc.alpha = clamp(open * 1.5, 0, 1)
+		ringUpd(portalCF, pr, math.max(sz * 0.02, 0.4), lerp(0.05, 1, 1 - h.vis * clamp(open * 1.5, 0, 1)), t * 1.5)
+		local sr = sz * 0.2 * (0.3 + math.min(q, 1))
+		h:put(shadow, CFrame.new(T + UP * 0.1) * CYL_UP, V(0.2, sr * 2, sr * 2))
+		shadow.alpha = clamp(1.4 - q, 0, 1)
+	end
+end
+
+-- meteor (meteor / mountain): a giant burning rock (or upturned peak) falling diagonally with a fire trail and a
+-- growing shadow; it vanishes into a big burst of rubble at `strike`.
+HERO.meteor = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local rng = h.rng
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * (sz * 2))
+	end
+	local mountain = h.species == "mountain"
+	local src = T + UP * (sz * 9) - h.fwd * (sz * 4) + h.right * (sz * 2.5)
+	local finish = T + UP * (sz * 0.6)
+	local rock = { color = C(72, 60, 54), mat = Enum.Material.Slate, t = 0, rim = true }
+	if h.inv then
+		rock = { rim = true }
+	end
+	local chunks, spikes = {}, {}
+	if mountain then
+		spikes[1] = h:spike(sz * 1.6, sz * 2.2, sz * 1.2, rock)
+		spikes[2] = h:spike(sz * 1.6, sz * 2.2, sz * 1.2, rock)
+		chunks[1] = { pc = h:add("Block", V(sz * 2, sz * 0.4, sz * 2), rock), off = CFrame.new(0, -sz * 0.2, 0) }
+	else
+		for i = 1, h:count(5, 3) do
+			local s = sz * rng:NextNumber(0.5, 0.9)
+			chunks[i] = { pc = h:add("Block", V(s, s * rng:NextNumber(0.7, 1), s * rng:NextNumber(0.7, 1)), rock),
+				off = CFrame.new(rng:NextUnitVector() * (sz * 0.25)) * CFrame.Angles(rng:NextNumber(0, TAU), rng:NextNumber(0, TAU), 0) }
+		end
+	end
+	local shell
+	if h.inv then
+		shell = h:add("Ball", V1(sz * 1.7), { color = st.rim, mat = Enum.Material.ForceField, t = 0 })
+	else
+		shell = h:add("Ball", V1(sz * 1.7), { t = 0.55 })
+	end
+	local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+	a0.Position, a1.Position = Vector3.new(0, sz * 0.6, 0), Vector3.new(0, -sz * 0.6, 0)
+	a0.Parent, a1.Parent = shell.part, shell.part
+	local tr = Instance.new("Trail")
+	tr.Attachment0, tr.Attachment1 = a0, a1
+	tr.Color = ColorSequence.new(st.inverted and st.rim or st.core, st.inverted and st.body or st.color)
+	tr.Transparency = seq({ { 0, 0.05 }, { 1, 1 } })
+	tr.WidthScale = seq({ { 0, 1 }, { 1, 0 } })
+	tr.LightEmission, tr.LightInfluence = st.glow, 0
+	tr.Lifetime, tr.FaceCamera = 0.45, true
+	tr.Parent = shell.part
+	local fireTex = TEX.fire
+	if h.inv then
+		fireTex = TEX.smoke
+	end
+	local fire = h:emitter(ctx:emitter(shell.part, { texture = fireTex, colorSeq = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, st.inverted and st.body or st.core), ColorSequenceKeypoint.new(0.4, st.inverted and st.body or st.color),
+		ColorSequenceKeypoint.new(1, st.inverted and st.rim or h.st2.color) }), glow = st.glow,
+		size = seq({ { 0, sz * 0.9 }, { 1, sz * 0.2 } }), lifetime = nrange(0.4, 0.7), speed = nrange(1, 4), rate = 50,
+		shape = Enum.ParticleEmitterShape.Sphere }))
+	local shadow = h:add("Cylinder", V(0.2, 1, 1), { color = BLACK, mat = Enum.Material.SmoothPlastic, t = 0.45 })
+	h:light(shell.part, sz * 6, 4)
+	h.hit, h.hitScale = T, clamp(sz * 0.5, 3, 14)
+	h.onStrike = function()
+		fire.Enabled = false
+		tr.Enabled = false
+		chunkSpray(ctx, T + UP, 14, clamp(sz * 0.25, 1, 6), sz * 3 + 20, 1.2, { motif = "rock", up = 1 })
+	end
+	local dir = (finish - src).Unit
+	return function(t)
+		local q = t / h.strike
+		local u = easeIn(math.min(q, 1))
+		local P = src:Lerp(finish, u)
+		local spin = CFrame.Angles(t * 2.2, t * 1.3, 0)
+		if mountain then
+			spin = CFrame.new()
+		end
+		local gone = q >= 1
+		for _, c in ipairs(chunks) do
+			h:put(c.pc, CFrame.new(P) * spin * c.off)
+			c.pc.hidden = gone
+		end
+		for i, s in ipairs(spikes) do
+			h:putSpike(s, lookAlong(P, h.fwd) * CFrame.Angles(0, (i - 1) * math.pi / 2, 0))
+			h:hideSpike(s, gone)
+		end
+		h:put(shell, lookAlong(P, dir))
+		shell.hidden = gone
+		local sr = sz * (0.6 + 1.5 * u)
+		h:put(shadow, CFrame.new(T + UP * 0.1) * CYL_UP, V(0.2, sr * 2, sr * 2))
+		shadow.hidden = gone
+	end
+end
+
+-- rain (arrows / stars / coins): many small projectiles falling out of a glowing disc over an area; arrows stay
+-- stuck in the ground, stars and coins ping into motif sparks.
+HERO.rain = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local rng = h.rng
+	local sp = h.species
+	local Cc = h.T
+	local cloud = h:add("Cylinder", V(0.4, 1, 1), { t = 0.75, rim = true })
+	local n = h:count(18, 6)
+	local drops = {}
+	local slant = UP * 60 - h.fwd * 14 + h.right * 8
+	for i = 1, n do
+		local a, r = rng:NextNumber(0, TAU), sz * math.sqrt(rng:NextNumber(0, 1))
+		local G = groundUnder(Cc + Vector3.new(math.cos(a) * r, 0, math.sin(a) * r))
+		local pc
+		if sp == "arrows" then
+			pc = h:add("Block", V(0.3, 0.3, 4.5), { kind = "accent" })
+		elseif sp == "coins" then
+			local o = { color = C(255, 200, 60):Lerp(st.color, 0.2), t = 0 }
+			if h.inv then
+				o = {}
+			end
+			pc = h:add("Cylinder", V(0.3, 2, 2), o)
+		else
+			pc = h:add("Block", V(1.4, 1.4, 0.3), { kind = "accent" })
+		end
+		drops[i] = { pc = pc, G = G, src = G + slant, tt = h.strike - 0.25 + rng:NextNumber(0, 0.9), landed = false }
+	end
+	local landHost = h:host(CFrame.new(Cc))
+	local ping = ctx:motifEmitter(landHost, 0.7, 4, 10)
+	h:light(cloud.part, sz, 2)
+	h.hit, h.hitScale = Cc, clamp(sz * 0.05, 2, 5)
+	local cloudPos = Cc + UP * 60
+	return function(t)
+		local grow = easeOut(t / 0.35)
+		local cr = math.max(sz * 1.1 * grow, 0.1)
+		h:put(cloud, CFrame.new(cloudPos) * CYL_UP * CFrame.Angles(t * 0.3, 0, 0), V(0.4, cr * 2, cr * 2))
+		for _, d in ipairs(drops) do
+			local b = t - d.tt
+			if b < -0.3 then
+				d.pc.hidden = true
+			elseif b < 0 then
+				local u = (b + 0.3) / 0.3
+				local P = d.src:Lerp(d.G, u)
+				d.pc.hidden = false
+				h:put(d.pc, lookAlong(P, d.G - d.src) * CFrame.Angles(0, 0, t * 6))
+			else
+				if not d.landed then
+					d.landed = true
+					landHost.CFrame = CFrame.new(d.G + UP * 0.3)
+					ctx:emit(ping, 4)
+					if sp == "arrows" then
+						h:put(d.pc, lookAlong(d.G + (d.G - d.src).Unit * -1.2, d.G - d.src))
+					end
+				end
+				d.pc.hidden = sp ~= "arrows"
+			end
+		end
+	end
+end
+
+-- wave: a wall of water / the element sweeping forward from the caster to `dist`, columns with a curling lip.
+HERO.wave = function(h)
+	local ctx, sz = h.ctx, h.S
+	local hgt = sz * 0.3
+	local travel = math.max(h.dist, 10)
+	local n = math.max(5, math.floor(h:count(20, 10) / 2))
+	local cols = {}
+	for i = 1, n do
+		cols[i] = { body = h:add("Block", V1(1), { t = 0.35, rim = true }), lip = h:add("Wedge", V1(1), { kind = "second", t = 0.2 }),
+			y = -sz / 2 + sz * (i - 0.5) / n }
+	end
+	local host = h:host(CFrame.new(h.C0), V(sz, 1, 2))
+	local motif = nil
+	if ctx.element == "water" then
+		motif = "drop"
+	end
+	h:emitter(ctx:motifEmitter(host, clamp(sz * 0.025, 0.8, 3), 6, 16, { rate = 40, motif = motif,
+		shape = Enum.ParticleEmitterShape.Box, spread = Vector2.new(40, 40) }))
+	h:emitter(ctx:elementEmitter(host, clamp(sz * 0.04, 1, 4), 25, { shape = Enum.ParticleEmitterShape.Box }))
+	h:light(host, sz * 0.6, 3)
+	h.hitScale = clamp(sz * 0.06, 2, 8)
+	local fwd, right, C0 = h.fwd, h.right, h.C0
+	local w = sz / n * 1.06
+	return function(t)
+		local u = easeInOut(t / (h.strike + 0.5))
+		local x = -2 + (travel + 2) * u
+		local hh = hgt * math.min(1, t / 0.3) * (1 - easeInOut((t - h.strike - 0.5) / 0.6))
+		local g = groundUnder(C0 + fwd * x)
+		h.hit = g
+		local base = lookAlong(g, fwd)
+		host.CFrame = base * CFrame.new(0, hh, 0)
+		host.Size = V(sz, 1, 2)
+		local depth = hgt
+		for _, c in ipairs(cols) do
+			local wob = 1 + 0.15 * math.sin(c.y / sz * 12 + t * 6)
+			local ch = math.max(hh * wob, 0.1)
+			local ccf = base * CFrame.new(c.y, ch * 0.5, depth * 0.35) * CFrame.Angles(-0.15, 0, 0)
+			h:put(c.body, ccf, V(w, ch, depth))
+			local lh = ch * 0.35
+			h:put(c.lip, ccf * CFrame.new(0, ch * 0.5 + lh * 0.5, -depth * 0.1) * CFrame.Angles(0, math.pi, 0), V(w, lh, depth * 0.8))
+			c.body.hidden, c.lip.hidden = hh < 0.2, hh < 0.2
+		end
+	end
+end
+
+-- tornado (tornado / waterspout): a tall swaying funnel of spinning streaks with debris and element swirl.
+HERO.tornado = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local rng = h.rng
+	local T = h.T
+	local m = h:count(26, 10)
+	local streaks = {}
+	for i = 1, m do
+		local kind = "body"
+		if i % 3 == 0 then
+			kind = "accent"
+		elseif i % 3 == 1 then
+			kind = "second"
+		end
+		streaks[i] = { pc = h:add("Block", V1(1), { kind = kind, t = 0.25 }), hf = (i - 1) / m, a = rng:NextNumber(0, TAU),
+			len = rng:NextNumber(0.8, 1.2) }
+	end
+	local host = h:host(CFrame.new(T), V(sz * 0.4, sz, sz * 0.4))
+	h:emitter(ctx:elementEmitter(host, clamp(sz * 0.05, 1, 5), 40, { shape = Enum.ParticleEmitterShape.Box,
+		speed = nrange(2, 6) }))
+	local debrisMotif = "rock"
+	if h.species == "waterspout" then
+		debrisMotif = "drop"
+	end
+	local baseHost = h:host(CFrame.new(T + UP))
+	h:emitter(ctx:motifEmitter(baseHost, clamp(sz * 0.03, 1, 3), sz * 0.2, sz * 0.4, { rate = 30, motif = debrisMotif,
+		spread = Vector2.new(70, 70) }))
+	h:light(baseHost, sz * 0.5, 3)
+	h.hit, h.hitScale = T, clamp(sz * 0.05, 2, 6)
+	local rb, rt = sz * 0.05, sz * 0.32
+	local thick = clamp(sz * 0.006, 0.12, 0.6)
+	local wid = clamp(sz * 0.012, 0.3, 1.5)
+	return function(t)
+		local grow = easeOut(t / 0.4) * (1 - easeInOut((t - h.dur + 0.5) / 0.5))
+		local hT = math.max(sz * grow, 0.5)
+		host.CFrame = CFrame.new(T + UP * (hT * 0.5))
+		host.Size = V(sz * 0.4, hT, sz * 0.4)
+		for _, s in ipairs(streaks) do
+			local hf = (s.hf + t * 0.35) % 1
+			local r = rb + (rt - rb) * hf ^ 1.5
+			local a = s.a + t * (9 - 4 * hf)
+			local c = T + UP * (hf * hT) + h.right * (math.sin(hf * 3 + t * 2) * sz * 0.05)
+			local p = c + Vector3.new(math.cos(a) * r, 0, math.sin(a) * r)
+			h:put(s.pc, lookAlong(p, Vector3.new(-math.sin(a), 0.18, math.cos(a))), V(thick, wid * (0.6 + hf), r * 0.9 * s.len))
+			s.pc.alpha = clamp(grow * 1.5, 0, 1)
+		end
+	end
+end
+
+-- storm: a dark cloud over the area (puffs + smoke) that rains jagged lightning strikes from just before `strike`.
+HERO.storm = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local rng = h.rng
+	local T = h.T
+	local cl = T + UP * math.max(55, sz * 1.2)
+	local puffs = {}
+	local po = { color = C(40, 38, 50):Lerp(st.color, 0.15), mat = Enum.Material.SmoothPlastic, t = 0.2 }
+	if h.inv then
+		po = { rim = true }
+	end
+	for i = 1, h:count(10, 5) do
+		local a, r = rng:NextNumber(0, TAU), sz * 0.9 * math.sqrt(rng:NextNumber(0, 1))
+		puffs[i] = { pc = h:add("Ball", V1(1), po), a = a, r = r, y = rng:NextNumber(-3, 3), d = sz * 0.45 * rng:NextNumber(0.7, 1.2) }
+	end
+	local cloudHost = h:host(CFrame.new(cl), V(sz * 1.6, 6, sz * 1.6))
+	h:emitter(ctx:emitter(cloudHost, { texture = TEX.smoke, color = po.color or st.body, glow = 0,
+		size = seq({ { 0, sz * 0.15 }, { 1, sz * 0.3 } }), transparency = seq({ { 0, 0.5 }, { 1, 1 } }),
+		lifetime = nrange(1, 1.6), speed = nrange(0.5, 2), rate = 10, shape = Enum.ParticleEmitterShape.Box }))
+	local cloudLight = ctx:light(cloudHost, st.light, 60, 2)
+	local nb = 3
+	local segs = math.max(3, math.floor(h:count(18, 9) / nb))
+	local w = clamp(sz * 0.012, 0.3, 1)
+	local bolts = {}
+	for b = 1, nb do
+		local parts = {}
+		for j = 1, segs do
+			parts[j] = h:add("Block", V(w, w, 1), { kind = "accent" })
+			parts[j].alpha = 0
+		end
+		bolts[b] = { parts = parts, age = 99 }
+	end
+	local groundHost = h:host(CFrame.new(T))
+	local sparks = ctx:motifEmitter(groundHost, 0.9, 6, 16, { motif = "spark" })
+	local flash = h.ctx:light(groundHost, st.light, 40, 0)
+	local function fire(bolt, G)
+		bolt.age = 0
+		local o = cl + (G - T) * 0.3
+		local span = G - o
+		local side = span:Cross(UP)
+		if side.Magnitude < 1e-3 then
+			side = h.right
+		end
+		side = side.Unit
+		local up2 = side:Cross(span.Unit).Unit
+		local prev = o
+		for j = 1, segs do
+			local f = j / segs
+			local amp = span.Magnitude * 0.07 * math.sin(math.pi * f)
+			local p = o:Lerp(G, f) + side * rng:NextNumber(-amp, amp) + up2 * rng:NextNumber(-amp, amp)
+			h:put(bolt.parts[j], lookAlong((prev + p) * 0.5, p - prev), V(w, w, (p - prev).Magnitude + w))
+			prev = p
+		end
+		groundHost.CFrame = CFrame.new(G + UP * 0.3)
+		ctx:emit(sparks, 6)
+		flash.Brightness = 6
+	end
+	local nextBolt, which = 0, 0
+	h.hit, h.hitScale = T, 3
+	h.onStrike = function()
+		which = which % nb + 1
+		fire(bolts[which], T)
+	end
+	return function(t, dt)
+		local grow = easeOut(t / 0.5)
+		for i, p in ipairs(puffs) do
+			local a = p.a + t * 0.1
+			h:put(p.pc, CFrame.new(cl + Vector3.new(math.cos(a) * p.r * grow, p.y, math.sin(a) * p.r * grow)), V1(math.max(p.d * grow, 0.2)))
+		end
+		local q = t / h.strike
+		if q >= 0.8 and t < h.dur - 0.4 and t >= nextBolt then
+			nextBolt = t + rng:NextNumber(0.1, 0.22)
+			which = which % nb + 1
+			fire(bolts[which], groundUnder(T + Vector3.new(rng:NextNumber(-1, 1), 0, rng:NextNumber(-1, 1)) * (sz * 0.7)))
+		end
+		for _, b in ipairs(bolts) do
+			b.age = b.age + (dt or 0)
+			local a = clamp(1 - (b.age - 0.06) / 0.12, 0, 1)
+			for _, p in ipairs(b.parts) do
+				p.alpha = a
+			end
+		end
+		flash.Brightness = math.max(flash.Brightness - (dt or 0) * 40, 0)
+		cloudLight.Brightness = (2 + 3 * math.max(0, math.sin(t * 23)) * clamp(q - 0.8, 0, 1)) * h.vis
+	end
+end
+
+-- army (army / ghosts): ranks of translucent soldiers (the summon figure, with spears) charging from behind the
+-- caster to `dist`; ghosts float without weapons.
+HERO.army = function(h)
+	local ctx, sz = h.ctx, h.S
+	local ghosts = h.species == "ghosts"
+	local per = #FIGURE + 1
+	if ghosts then
+		per = #FIGURE
+	end
+	local n = qcount(clamp(math.floor(ctx.budget / per), 1, 7), 1)
+	n = math.max(1, math.min(n, math.floor(ctx.budget / per)))
+	local k = clamp(sz * 0.05, 1.2, 2.6)
+	local soldiers = {}
+	for i = 1, n do
+		local row, colm = math.floor((i - 1) / 3), (i - 1) % 3
+		local parts = {}
+		for j, spec in ipairs(FIGURE) do
+			parts[j] = h:add(spec[3], spec[2] * k, { kind = "ghost", t = 0.55 })
+		end
+		local spear = nil
+		if not ghosts then
+			spear = h:add("Block", V(0.25, 0.25, 7) * k, { kind = "accent", t = 0.3 })
+		end
+		soldiers[i] = { parts = parts, spear = spear, lat = (colm - 1) * sz * 0.28 + (row % 2) * sz * 0.14,
+			start = -10 - row * 6 * k, delay = 0.05 * i, ph = i * 1.7 }
+	end
+	local host = h:host(CFrame.new(h.C0), V(sz * 0.8, 1, 4))
+	local motif = "dust"
+	if ghosts then
+		motif = nil
+	end
+	h:emitter(ctx:motifEmitter(host, clamp(k, 1, 3), 2, 6, { rate = 28, motif = motif, shape = Enum.ParticleEmitterShape.Box }))
+	h:light(host, sz, 2)
+	h.hit, h.hitScale = h.T, clamp(sz * 0.05, 1.5, 3)
+	local fwd, right, C0 = h.fwd, h.right, h.C0
+	local dist = math.max(h.dist, 8)
+	return function(t)
+		local rise = easeOut(t / 0.35)
+		local front = nil
+		for _, s in ipairs(soldiers) do
+			local x = s.start + (dist + 6 - s.start) * easeOut((t - s.delay) / (h.strike + 0.4))
+			local g = groundUnder(C0 + fwd * x + right * s.lat)
+			local y = -3 * k * (1 - rise)
+			local sw = 0.7 * math.sin(t * 12 + s.ph)
+			if ghosts then
+				y = y + k * (1.5 + 0.3 * math.sin(t * 4 + s.ph))
+				sw = 0.15 * math.sin(t * 3 + s.ph)
+			end
+			local base = lookAlong(g + UP * y, fwd)
+			front = front or base
+			for j, p in ipairs(s.parts) do
+				local off = FIGURE[j][1]
+				if j >= 3 then
+					local sg = 1
+					if j == 4 or j == 5 then
+						sg = -1
+					end
+					local pivotY = 4.1
+					if j >= 5 then
+						pivotY = 2
+					end
+					local a = sw * sg
+					if j == 4 and s.spear then
+						a = 1.2
+					end
+					h:put(p, base * CFrame.new(off.X * k, pivotY * k, 0) * CFrame.Angles(a, 0, 0) * CFrame.new(0, -k, 0))
+				else
+					h:put(p, base * CFrame.new(off * k))
+				end
+			end
+			if s.spear then
+				h:put(s.spear, base * CFrame.new(1.5 * k, 2.8 * k, -1.8 * k) * CFrame.Angles(-0.12, 0, 0))
+			end
+		end
+		if front then
+			host.CFrame = front * CFrame.new(0, 0.5, 0)
+		end
+	end
+end
+
+-- wings: great wings unfurling from the caster's back (a bone and a fan of feathers each side), following the
+-- body; one big flap at `strike` with a feather burst.
+HERO.wings = function(h)
+	local ctx, sz = h.ctx, h.S
+	local root = rootPart(ctx.character)
+	local m = math.max(3, math.floor(h:count(14, 6) / 2))
+	local wings = {}
+	for k = 1, 2 do
+		local feathers = {}
+		for j = 1, m do
+			local kind = "body"
+			if j % 2 == 0 then
+				kind = "second"
+			end
+			feathers[j] = h:add("Block", V1(1), { kind = kind, t = 0.25 })
+		end
+		wings[k] = { bone = h:add("Block", V1(1), { kind = "accent", t = 0.1 }), feathers = feathers }
+	end
+	local host = h:host(CFrame.new(h.C0))
+	local burst = ctx:motifEmitter(host, clamp(sz * 0.03, 0.8, 3), 6, 18, { motif = "feather" })
+	h:emitter(ctx:motifEmitter(host, clamp(sz * 0.025, 0.6, 2.5), 1, 4, { rate = 10, motif = "feather" }))
+	h:light(host, sz, 3)
+	h.hit, h.hitScale = h.C0, clamp(sz * 0.05, 2, 5)
+	h.onStrike = function()
+		ctx:emit(burst, 30)
+	end
+	local thick = clamp(sz * 0.006, 0.2, 0.5)
+	return function(t)
+		local rcf = lookAlong(h.C0 + UP * 3, h.fwd)
+		if root and root.Parent then
+			rcf = root.CFrame
+		end
+		local back = rcf * CFrame.new(0, 1, 0.7)
+		host.CFrame = back
+		local spread = easeOut(t / 0.45)
+		local flap = math.sin(clamp((t - h.strike) / 0.35, 0, 1) * math.pi) * 0.7
+		local up = rcf.UpVector
+		for k, w in ipairs(wings) do
+			local sg = k * 2 - 3
+			local sw = math.rad(lerp(70, 15, spread))
+			local e = math.rad(lerp(-60, 20, spread)) - flap
+			local out = rcf.RightVector * (sg * math.cos(sw)) - rcf.LookVector * math.sin(sw)
+			local nrm = out:Cross(up).Unit
+			local S0 = back.Position + rcf.RightVector * (sg * 0.5)
+			local A = sz * 0.45 * (0.4 + 0.6 * spread)
+			local d = out * math.cos(e) + up * math.sin(e)
+			h:put(w.bone, lookAlong(S0 + d * (A * 0.5), d, nrm), V(sz * 0.035, sz * 0.035, A))
+			for j, f in ipairs(w.feathers) do
+				local u = j / m
+				local phi = e - math.rad(100 - 70 * u)
+				local fdir = out * math.cos(phi) + up * math.sin(phi)
+				local lf = sz * (0.28 + 0.25 * u) * (0.4 + 0.6 * spread)
+				h:put(f, lookAlong(S0 + d * (A * u) + fdir * (lf * 0.5), fdir, nrm), V(sz * 0.07, thick, lf))
+			end
+		end
+	end
+end
+
+-- cage: bars and hoops slamming down around the strike point, bursting outward before it fades.
+HERO.cage = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local T = h.T
+	local R, Hh = sz * 0.5, sz * 1.1
+	local w = clamp(sz * 0.05, 0.3, 1.2)
+	local bars = {}
+	for i = 1, h:count(12, 6) do
+		bars[i] = h:add("Block", V(w, w, Hh), { rim = true })
+	end
+	local cap = h:add("Ball", V1(w * 3), { kind = "accent" })
+	local nh = ctx:take(10, 6)
+	local _, hoopLo = segmentRing(ctx, CFrame.new(T), nh, st.rim, Enum.Material.Neon, w)
+	local _, hoopHi = segmentRing(ctx, CFrame.new(T), ctx:take(10, 6), st.rim, Enum.Material.Neon, w)
+	h.hit, h.hitScale = T, 2
+	return function(t)
+		local q = t / h.strike
+		local drop = 40 * (1 - easeIn(math.min(q, 1)))
+		local burst = easeOut((t - h.strike - 0.6) / 0.4)
+		local r = R * (1 + burst * 1.5)
+		local n = #bars
+		for i, b in ipairs(bars) do
+			local a = i / n * TAU
+			local radial = Vector3.new(math.cos(a), 0, math.sin(a))
+			local dir = (UP + radial * (burst * 0.8)).Unit
+			h:put(b, lookAlong(T + radial * r + UP * drop + dir * (Hh * 0.5), dir))
+			b.alpha = 1 - burst
+		end
+		h:put(cap, CFrame.new(T + UP * (drop + Hh)))
+		cap.alpha = 1 - burst
+		local tr = lerp(0.05, 1, 1 - h.vis * (1 - burst))
+		hoopLo(CFrame.new(T + UP * (drop + Hh * 0.08)), r, w * 1.5, tr, 0)
+		hoopHi(CFrame.new(T + UP * (drop + Hh * 0.92)), r, w * 1.5, tr, 0)
+	end
+end
+
+-- chains: six chains erupting from the ground around the strike point, arching in and converging on it.
+HERO.chains = function(h)
+	local ctx, sz = h.ctx, h.S
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * 8)
+	end
+	local nc = 6
+	local kk = math.max(3, math.floor(h:count(36, 12) / nc))
+	local w = clamp(sz * 0.05, 0.6, 2.5)
+	local chains = {}
+	for i = 1, nc do
+		local a = i / nc * TAU + 0.3
+		local S0 = groundUnder(T + Vector3.new(math.cos(a), 0, math.sin(a)) * sz)
+		local M = (S0 + T) * 0.5 + UP * (sz * 0.5)
+		local P2 = T + UP * (sz * 0.2)
+		local E = T + UP * 2.5
+		local links = {}
+		for j = 1, kk do
+			local kind = "body"
+			if j % 2 == 0 then
+				kind = "second"
+			end
+			links[j] = h:add("Block", V1(1), { kind = kind, t = 0.1, rim = j % 2 == 1 })
+		end
+		local plen = (M - S0).Magnitude + (P2 - M).Magnitude + (E - P2).Magnitude
+		chains[i] = { S0 = S0, M = M, P2 = P2, E = E, links = links, plen = plen }
+	end
+	local host = h:host(CFrame.new(T + UP * 2.5))
+	h:emitter(ctx:motifEmitter(host, 0.8, 2, 6, { rate = 16 }))
+	h:light(host, sz, 3)
+	h.hit, h.hitScale = T, clamp(sz * 0.06, 1.5, 4)
+	local rng = h.rng
+	return function(t)
+		local q = t / h.strike
+		local grow = easeOut((q - 0.15) / 0.85)
+		local jit = 0
+		if q > 1 then
+			jit = w * 0.3 * math.max(0, 1 - (t - h.strike) / 0.3)
+		end
+		for _, c in ipairs(chains) do
+			local ll = math.max(c.plen * grow / kk * 1.15, 0.05)
+			for j, l in ipairs(c.links) do
+				local v = grow * (j - 0.5) / kk
+				local p = bezier(c.S0, c.M, c.P2, c.E, v)
+				local dir = bezier(c.S0, c.M, c.P2, c.E, math.min(v + 0.01, 1)) - bezier(c.S0, c.M, c.P2, c.E, math.max(v - 0.01, 0))
+				if jit > 0 then
+					p = p + rng:NextUnitVector() * jit
+				end
+				h:put(l, lookAlong(p, dir) * CFrame.Angles(0, 0, (j % 2) * math.pi / 2), V(w * 0.9, w * 0.3, ll))
+				l.hidden = grow < 0.02
+			end
+		end
+	end
+end
+
+-- tree (tree / vine roots): a trunk and two levels of branches growing out of the ground at the strike point,
+-- with glowing leaf clusters at the tips shedding leaves.
+HERO.tree = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local rng = h.rng
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 - h.fwd * (sz * 0.2) + h.right * (sz * 0.2))
+	end
+	local wood = { color = C(92, 64, 44):Lerp(st.color, 0.15), mat = Enum.Material.Wood, t = 0, rim = true }
+	if h.inv then
+		wood = { rim = true }
+	end
+	local branches = {}
+	local function branch(parent, attach, dir, len, w, s)
+		local b = { parent = parent, attach = attach, dir = dir.Unit, len = len, w = w, s = s, cur = 0 }
+		b.pc = h:add("Cylinder", V(1, w, w), wood)
+		table.insert(branches, b)
+		return b
+	end
+	local function horiz()
+		local a = rng:NextNumber(0, TAU)
+		return Vector3.new(math.cos(a), 0, math.sin(a))
+	end
+	local trunk = {}
+	local prev = nil
+	for i = 1, 3 do
+		local dir = UP + h.right * 0.12 + horiz() * 0.12
+		prev = branch(prev, 1, dir, sz * 0.2, sz * lerp(0.09, 0.055, (i - 1) / 2), (i - 1) * 0.12)
+		trunk[i] = prev
+	end
+	local tips = {}
+	local mains = math.min(3, h:count(3, 2))
+	for i = 1, mains do
+		local m = branch(trunk[2 + (i % 2)], 0.6 + 0.4 * (i % 2), UP * rng:NextNumber(0.4, 0.9) + horiz(), sz * 0.33, sz * 0.045, 0.4)
+		table.insert(tips, m)
+		for _ = 1, math.min(2, h:count(2, 1)) do
+			table.insert(tips, branch(m, 1, m.dir + horiz() * 0.8 + UP * 0.3, sz * 0.18, sz * 0.025, 0.6))
+		end
+	end
+	local leafO = { kind = "second", t = 0.35, rim = true }
+	local leaves = {}
+	for i = 1, math.min(#tips, h:count(9, 3)) do
+		leaves[i] = { pc = h:add("Ball", V1(sz * 0.16), leafO), b = tips[#tips - i + 1] }
+	end
+	local motif = "leaf"
+	if h.inv then
+		motif = nil
+	end
+	local canopy = h:host(CFrame.new(T + UP * (sz * 0.7)), V(sz * 0.6, sz * 0.3, sz * 0.6))
+	h:emitter(ctx:motifEmitter(canopy, clamp(sz * 0.02, 0.8, 3), 1, 4, { rate = 22, motif = motif,
+		shape = Enum.ParticleEmitterShape.Box }))
+	local base = h:host(CFrame.new(T + UP))
+	local dust = ctx:motifEmitter(base, clamp(sz * 0.04, 1, 4), 4, 10, { motif = "dust" })
+	ctx:emit(dust, 16)
+	h:light(canopy, sz, 2)
+	h.hit, h.hitScale = T, clamp(sz * 0.05, 2, 6)
+	return function(t)
+		local g = easeOut(math.min(1, t / h.strike * 1.05))
+		for _, b in ipairs(branches) do
+			local f = easeOut((g - b.s) / 0.4)
+			local origin = T
+			if b.parent then
+				origin = b.parent.origin + b.parent.dir * (b.parent.cur * b.attach)
+			end
+			local sway = Vector3.new(math.sin(t * 1.3 + b.s * 9), 0, math.cos(t * 1.1 + b.s * 7)) * (0.03 * b.s)
+			local dir = (b.dir + sway).Unit
+			b.origin, b.cur = origin, b.len * f
+			h:put(b.pc, lookAlong(origin + dir * (b.cur * 0.5), dir) * CYL_FWD, V(math.max(b.cur, 0.05), b.w, b.w))
+			b.pc.hidden = b.cur < 0.05
+		end
+		for _, l in ipairs(leaves) do
+			local f = easeOut((g - 0.7) / 0.3)
+			local tip = l.b.origin + l.b.dir * l.b.cur
+			h:put(l.pc, CFrame.new(tip), V1(math.max(sz * 0.16 * f, 0.1)))
+			l.pc.hidden = f <= 0.01
+		end
+	end
+end
+
+-- wall (wall / glacier): a crenellated wall rising across the path at the strike point (stone for earth /
+-- nature / wealth, glass-ice for ice, energy otherwise), sinking at the end.
+HERO.wall = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * (sz * 0.3))
+	end
+	local el = ctx.element
+	local o = { t = 0.35, rim = true }
+	if h.species == "glacier" or el == "ice" then
+		o = { mat = Enum.Material.Glass, t = 0.3, rim = true }
+	elseif (el == "earth" or el == "nature" or el == "wealth") and not h.inv then
+		o = { color = st.color:Lerp(C(120, 112, 104), 0.6), mat = Enum.Material.Slate, t = 0 }
+	end
+	local n = h:count(10, 5)
+	local hgt, th = sz * 0.25, clamp(sz * 0.06, 2, 6)
+	local blocks = {}
+	for i = 1, n do
+		local top = hgt * (1 + 0.18 * (i % 2))
+		blocks[i] = { pc = h:add("Block", V(sz / n * 0.96, top, th), o), x = -sz / 2 + sz * (i - 0.5) / n, top = top }
+	end
+	local baseCF = lookAlong(T, h.fwd)
+	local host = h:host(baseCF * CFrame.new(0, 0.5, 0), V(sz, 1, th))
+	local dust = h:emitter(ctx:motifEmitter(host, clamp(sz * 0.04, 1, 4), 4, 12, { rate = 40, motif = "dust",
+		shape = Enum.ParticleEmitterShape.Box }))
+	ctx:later(h.strike + 0.3, function()
+		dust.Enabled = false
+	end)
+	h:light(host, sz * 0.6, 2)
+	h.hit, h.hitScale = T, clamp(sz * 0.05, 2, 6)
+	return function(t)
+		local rise = easeOut(t / clamp(h.strike, 0.2, 0.6)) * (1 - easeInOut((t - (h.dur - 0.5)) / 0.5))
+		for _, b in ipairs(blocks) do
+			h:put(b.pc, baseCF * CFrame.new(b.x, b.top * (rise - 0.5), 0))
+			b.pc.hidden = rise <= 0.01
+		end
+	end
+end
+
+-- tower (tower / crystal): a prism column with a pointed cap and glowing bands, or a cluster of leaning crystal
+-- spires (crystal species or ice recipes), rising out of the ground.
+HERO.tower = function(h)
+	local ctx, sz = h.ctx, h.S
+	local rng = h.rng
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 - h.fwd * (sz * 0.15) + h.right * (sz * 0.2))
+	end
+	local crystal = h.species == "crystal" or ctx.element == "ice"
+	local spires = { { off = ZERO, hf = 1, wf = 0.1 } }
+	if crystal then
+		for _ = 1, math.min(4, math.floor(h:count(20, 5) / 5)) do
+			table.insert(spires, { off = Vector3.new(rng:NextNumber(-1, 1), 0, rng:NextNumber(-1, 1)) * (sz * 0.12),
+				hf = rng:NextNumber(0.4, 0.75), wf = 0.06 })
+		end
+	end
+	for _, s in ipairs(spires) do
+		local w = sz * s.wf
+		s.w = w
+		s.B = groundUnder(T + s.off)
+		s.lean = (UP + s.off * 0.02).Unit
+		if crystal then
+			s.body = h:add("Block", V(w * 2, w * 2, 1), { t = 0.25, rim = true })
+		else
+			s.body = h:add("Cylinder", V(1, w * 2, w * 2), { t = 0.25, rim = true })
+			s.bands = { h:add("Cylinder", V(w * 0.3, w * 2.6, w * 2.6), { kind = "accent" }),
+				h:add("Cylinder", V(w * 0.3, w * 2.6, w * 2.6), { kind = "accent" }) }
+		end
+		s.caps = { h:spike(w * 3, w * 2.2, w * 0.8, { kind = "second" }), h:spike(w * 3, w * 2.2, w * 0.8, { kind = "second" }) }
+	end
+	local host = h:host(CFrame.new(T + UP))
+	local motif = "dust"
+	if crystal then
+		motif = "shard"
+	end
+	local puff = ctx:motifEmitter(host, clamp(sz * 0.04, 1, 4), 4, 12, { motif = motif })
+	ctx:emit(puff, 18)
+	local top = h:host(CFrame.new(T + UP * sz))
+	h:light(top, sz * 0.4, 3)
+	h.hit, h.hitScale = T, clamp(sz * 0.04, 2, 5)
+	return function(t)
+		local grow = easeOut(math.min(1, t / h.strike)) * (1 - easeInOut((t - h.dur + 0.5) / 0.5))
+		for _, s in ipairs(spires) do
+			local hl = math.max(sz * s.hf * grow * 0.85, 0.05)
+			local frame = lookAlong(s.B + s.lean * (hl * 0.5), s.lean)
+			if crystal then
+				h:put(s.body, frame * CFrame.Angles(0, 0, math.pi / 4), V(s.w * 2, s.w * 2, hl))
+			else
+				h:put(s.body, frame * CYL_FWD, V(hl, s.w * 2, s.w * 2))
+				for i, b in ipairs(s.bands) do
+					h:put(b, lookAlong(s.B + s.lean * (hl * (0.25 + 0.4 * i)), s.lean) * CYL_FWD)
+					b.hidden = grow < 0.05
+				end
+			end
+			local capCF = lookAlong(s.B + s.lean * hl, s.lean) * CFrame.Angles(-math.pi / 2, 0, 0)
+			for i, c in ipairs(s.caps) do
+				h:putSpike(c, capCF * CFrame.Angles(0, (i - 1) * math.pi / 2, 0))
+				h:hideSpike(c, grow < 0.02)
+			end
+			s.body.hidden = grow < 0.02
+			if s.off == ZERO then
+				top.CFrame = CFrame.new(s.B + s.lean * hl)
+			end
+		end
+	end
+end
+
+-- emblem / sigil: a glowing ground circle (two rings, a hexagram, orbiting glyphs) that flares at `strike` and
+-- throws up six light beams. Also the fallback for unknown shapes and species.
+local function emblemSigil(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local C0 = h.T
+	local R = sz * 0.6
+	local disc = h:add("Cylinder", V(0.15, 1, 1), { t = 0.82 })
+	local lineW = clamp(R * 0.03, 0.4, 2.5)
+	if h.inv then
+		lineW = clamp(R * 0.012, 0.2, 0.8)
+	end
+	local lineColor = st.inverted and st.rim or st.color
+	local _, outer = segmentRing(ctx, CFrame.new(C0), ctx:take(20, 10), lineColor, Enum.Material.Neon, 0.25)
+	local _, inner = segmentRing(ctx, CFrame.new(C0), ctx:take(12, 8), lineColor, Enum.Material.Neon, 0.25)
+	local chords = {}
+	for k = 1, 6 do
+		chords[k] = h:add("Block", V1(1), { kind = "accent" })
+	end
+	local glyphs = {}
+	for k = 1, h:count(8, 4) do
+		glyphs[k] = h:add("Block", V1(1), { kind = "second", t = 0.1 })
+	end
+	local beams = {}
+	for k = 1, math.min(6, h:count(6, 0)) do
+		beams[k] = h:add("Cylinder", V1(1), { t = 0.3 })
+		beams[k].alpha = 0
+	end
+	local host = h:host(CFrame.new(C0 + UP * 0.5), V(R * 1.4, 0.3, R * 1.4))
+	h:emitter(ctx:motifEmitter(host, clamp(R * 0.02, 0.6, 2.5), 1.5, 5, { rate = clamp(R * 1.2, 10, 50), motif = "glyph",
+		shape = Enum.ParticleEmitterShape.Box, spread = Vector2.new(10, 10) }))
+	h:light(host, R, 3)
+	h.hit, h.hitScale = C0, clamp(R * 0.06, 2, 8)
+	local g = C0 + UP * 0.14
+	return function(t)
+		local r = R * math.max(backOut(t / math.min(0.5, h.strike + 0.1)), 0.02)
+		local rev = easeOut(t / math.max(h.strike, 0.25))
+		local rot = t * 0.6
+		local flare = 1
+		local since = t - h.strike
+		if since >= 0 and since < 0.25 then
+			flare = 1.8
+		end
+		local tr = lerp(0.05, 1, 1 - h.vis)
+		h:put(disc, CFrame.new(g - UP * 0.04) * CYL_UP, V(0.15, r * 2, r * 2))
+		outer(CFrame.new(g), r, lineW * flare, tr, rot)
+		inner(CFrame.new(g), r * 0.55, lineW * 0.8 * flare, tr, -rot)
+		local verts = {}
+		for k = 1, 6 do
+			local a = rot + k / 6 * TAU
+			verts[k] = g + Vector3.new(math.cos(a), 0, math.sin(a)) * (r * 0.92)
+		end
+		for k, c in ipairs(chords) do
+			local a = verts[k]
+			local b = a:Lerp(verts[(k + 1) % 6 + 1], rev)
+			h:put(c, lookAlong((a + b) * 0.5, b - a), V(lineW * flare, 0.2, math.max((b - a).Magnitude, 0.05)))
+		end
+		for k, gl in ipairs(glyphs) do
+			local a = -rot * 1.5 + k / #glyphs * TAU
+			h:put(gl, CFrame.new(g + Vector3.new(math.cos(a), 0, math.sin(a)) * (r * 0.74)) * CFrame.Angles(0, -a + math.pi / 4, 0),
+				V(r * 0.08, 0.2, r * 0.08))
+			gl.alpha = rev
+		end
+		for k, b in ipairs(beams) do
+			if since >= 0 then
+				local hb = math.max(sz * 1.2 * easeOut(since / 0.2), 0.1)
+				h:put(b, CFrame.new(verts[k] + UP * (hb * 0.5)) * CYL_UP, V(hb, R * 0.05, R * 0.05))
+				b.alpha = 1 - clamp((since - 0.2) / 1, 0, 1)
+			end
+		end
+	end
+end
+
+-- crown / halo: a floating ring above the caster's head (crowns add a ring of spikes); huge ones float high.
+local function emblemCrown(h, halo)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local character = ctx.character
+	local head = character:FindFirstChild("Head")
+	if not (head and head:IsA("BasePart")) then
+		head = rootPart(character)
+	end
+	local big = sz > 60
+	local R, above = 1.8, 1.6
+	if big then
+		R = sz * 0.22
+		above = R * 0.5 + 6
+	end
+	local w = clamp(R * 0.06, 0.15, 1.5)
+	if h.inv then
+		w = clamp(R * 0.02, 0.1, 0.5)
+	end
+	local _, ring = segmentRing(ctx, CFrame.new(h.C0), ctx:take(14, 8), st.inverted and st.rim or st.color, Enum.Material.Neon, w)
+	local inner = nil
+	if halo then
+		local _, u = segmentRing(ctx, CFrame.new(h.C0), ctx:take(10, 6), st.inverted and st.rim or h.st2.color, Enum.Material.Neon, w * 0.6)
+		inner = u
+	end
+	local spikes = {}
+	if not halo then
+		for k = 1, math.max(3, math.floor(h:count(14, 6) / 2)) do
+			spikes[k] = h:spike(R * 0.7, R * 0.45, math.max(R * 0.06, 0.1), { kind = "second", t = 0.1, rim = true })
+		end
+	end
+	local host = h:host(CFrame.new(h.C0), V(R * 2, 0.3, R * 2))
+	h:emitter(ctx:emitter(host, { texture = TEX.sparkles, color = st.inverted and st.rim or st.core, glow = 1,
+		size = seq({ { 0, clamp(R * 0.12, 0.3, 3) }, { 1, 0 } }), lifetime = nrange(0.4, 0.8), speed = nrange(0.5, 2),
+		rate = 20, shape = Enum.ParticleEmitterShape.Box }))
+	h:light(host, math.max(R * 2, 10), 3)
+	h.hit, h.hitScale = h.C0, clamp(sz * 0.04, 1.5, 4)
+	return function(t)
+		local base = h.C0 + UP * 5
+		if head and head.Parent then
+			base = head.Position
+		end
+		local s = math.max(backOut(t / 0.35), 0.02)
+		local C = base + UP * above
+		local rot = t * 0.7
+		local tr = lerp(0.05, 1, 1 - h.vis)
+		ring(CFrame.new(C), R * s, w * 2, tr, rot)
+		if inner then
+			inner(CFrame.new(C + UP * 0.05), R * s * 0.8, w * 1.2, tr, -rot)
+		end
+		host.CFrame = CFrame.new(C)
+		local n = #spikes
+		for k, sp in ipairs(spikes) do
+			local a = rot + k / n * TAU
+			local p = C + Vector3.new(math.cos(a), 0, math.sin(a)) * (R * s)
+			h:putSpike(sp, CFrame.lookAt(p, p + Vector3.new(-math.sin(a), 0, math.cos(a)), UP), R * 0.7 * s, R * 0.45 * s)
+		end
+	end
+end
+
+-- clock / gear: a vertical disc behind the caster facing forward; clock hands race until `strike`, gears turn.
+local function emblemDial(h, gear)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local fwd = h.fwd
+	local C = h.C0 - fwd * (sz * 0.1) + UP * (sz * 0.45)
+	local R = sz * 0.4
+	local Fd = CFrame.lookAt(C, C + fwd)
+	local ringCF = Fd * CFrame.Angles(math.pi / 2, 0, 0)
+	local fill = h:add("Cylinder", V(0.3, 1, 1), { t = 0.75 })
+	local lineW = clamp(R * 0.04, 0.3, 2)
+	if h.inv then
+		lineW = clamp(R * 0.015, 0.15, 0.6)
+	end
+	local _, ring = segmentRing(ctx, ringCF, ctx:take(16, 10), st.inverted and st.rim or st.color, Enum.Material.Neon, 0.3)
+	local marks = {}
+	for k = 1, h:count(12, 6) do
+		if gear then
+			marks[k] = h:add("Block", V(R * 0.14, R * 0.12, R * 0.08), { kind = "second", rim = true })
+		else
+			marks[k] = h:add("Block", V(R * 0.03, R * 0.1, 0.25), { kind = "accent" })
+		end
+	end
+	local hands = {}
+	if gear then
+		for k = 1, 3 do
+			hands[k] = { pc = h:add("Block", V(R * 0.06, R * 1.8, 0.3), { kind = "accent" }), len = 0, off = k / 3 * math.pi }
+		end
+	else
+		hands[1] = { pc = h:add("Block", V(R * 0.04, R * 0.75, 0.3), { kind = "accent" }), len = R * 0.75, spd = 1 }
+		hands[2] = { pc = h:add("Block", V(R * 0.07, R * 0.5, 0.3), { kind = "accent" }), len = R * 0.5, spd = 0.25 }
+	end
+	local host = h:host(Fd, V(R * 1.6, R * 1.6, 0.3))
+	h:emitter(ctx:motifEmitter(host, clamp(R * 0.03, 0.6, 2.5), 1, 4, { rate = 14, shape = Enum.ParticleEmitterShape.Box }))
+	h:light(host, R * 2, 3)
+	h.hit, h.hitScale = groundUnder(h.C0 + fwd * 6), 3
+	local ang = 0
+	return function(t, dt)
+		local s = math.max(backOut(t / 0.4), 0.02)
+		local spd = 9
+		if t >= h.strike then
+			spd = 0.3
+		end
+		ang = ang + spd * (dt or 0)
+		local spin = 0
+		if gear then
+			spin = t * 0.5
+		end
+		local tr = lerp(0.05, 1, 1 - h.vis)
+		h:put(fill, Fd * CYL_FWD, V(0.3, R * 2 * s, R * 2 * s))
+		ring(ringCF, R * s, lineW, tr, spin)
+		local n = #marks
+		for k, m in ipairs(marks) do
+			local a = k / n * TAU + spin
+			local rr = R * 0.86
+			if gear then
+				rr = R * 1.04
+			end
+			h:put(m, Fd * CFrame.Angles(0, 0, a) * CFrame.new(0, rr * s, -0.2))
+		end
+		for _, hd in ipairs(hands) do
+			if gear then
+				h:put(hd.pc, Fd * CFrame.Angles(0, 0, spin + hd.off) * CFrame.new(0, 0, -0.3), V(R * 0.06, R * 1.8 * s, 0.3))
+			else
+				h:put(hd.pc, Fd * CFrame.Angles(0, 0, -ang * hd.spd) * CFrame.new(0, hd.len * 0.5 * s, -0.4), V(hd.pc.size.X, hd.len * s, 0.3))
+			end
+		end
+	end
+end
+
+-- coin: a giant coin spinning on its edge as it falls onto the strike point, then landing flat.
+local function emblemCoin(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local T = h.T
+	if h.dist <= 0 then
+		T = groundUnder(h.C0 + h.fwd * (sz * 0.4))
+	end
+	local R = sz * 0.3
+	local o = { color = C(255, 200, 60):Lerp(st.color, 0.25), t = 0 }
+	if h.inv then
+		o = { rim = true }
+	end
+	local face = h:add("Cylinder", V(R * 0.15, R * 2, R * 2), o)
+	local boss = h:add("Cylinder", V(R * 0.2, R * 1.4, R * 1.4), { kind = "second", t = 0.1 })
+	local star = h:add("Block", V(R * 0.24, R * 0.6, R * 0.6), { kind = "accent" })
+	local host = h:host(CFrame.new(T))
+	h:emitter(ctx:motifEmitter(host, clamp(R * 0.05, 0.6, 2.5), 2, 6, { rate = 20, motif = "coin" }))
+	h:light(host, R * 4, 3)
+	h.hit, h.hitScale = T, clamp(R * 0.2, 2, 6)
+	local spin0 = 0
+	return function(t)
+		local q = t / h.strike
+		local cf
+		if q < 1 then
+			spin0 = t * 8
+			cf = CFrame.new(T + UP * (R + 30 * (1 - easeInOut(q)))) * CFrame.Angles(0, spin0, 0)
+		else
+			local f = easeOut((t - h.strike) / 0.3)
+			cf = CFrame.new(T + UP * lerp(R, R * 0.08 + 0.2, f)) * CFrame.Angles(0, spin0, 0) * CFrame.Angles(0, 0, f * math.pi / 2)
+		end
+		h:put(face, cf)
+		h:put(boss, cf)
+		h:put(star, cf * CFrame.Angles(math.pi / 4, 0, 0))
+		host.CFrame = cf
+	end
+end
+
+HERO.emblem = function(h)
+	local sp = h.species
+	if sp == "crown" or sp == "halo" then
+		return emblemCrown(h, sp == "halo")
+	elseif sp == "clock" or sp == "gear" then
+		return emblemDial(h, sp == "gear")
+	elseif sp == "coin" then
+		return emblemCoin(h)
+	end
+	return emblemSigil(h)
+end
+
+-- orb (sun / moon / egg): a sun (white core, coloured shell, flickering corona), a crescent moon or a cracking egg
+-- hanging in the sky over the strike point; at `strike` a broad beam falls onto it (the egg bursts).
+HERO.orb = function(h)
+	local ctx, st, sz = h.ctx, h.st, h.S
+	local sp = h.species
+	local T = h.T
+	local fwd = h.fwd
+	local parts = {} -- { pc, x, y (camera-plane offsets in units of size), d (diameter in units of size) }
+	local rays = {}
+	local cracks = {}
+	local shell = nil
+	if sp == "moon" then
+		local o = { color = C(225, 230, 255):Lerp(st.color, 0.3), t = 0.1, rim = true }
+		if h.inv then
+			o = { rim = true }
+		end
+		local nm = h:count(9, 5)
+		for i = 1, nm do
+			local a = math.rad(-110 + 220 * (i - 1) / math.max(nm - 1, 1))
+			table.insert(parts, { pc = h:add("Ball", V1(1), o), x = math.cos(a) * 0.5, y = math.sin(a) * 0.5,
+				d = 0.34 * (0.25 + 0.75 * math.cos(a * 0.8)) })
+		end
+		local ho = { t = 0.7 }
+		if h.inv then
+			ho = { color = st.rim, mat = Enum.Material.ForceField, t = 0.3 }
+		end
+		table.insert(parts, { pc = h:add("Ball", V1(1), ho), x = 0, y = 0, d = 1.3 })
+	elseif sp == "egg" then
+		local o = { kind = "second", t = 0.15, rim = true }
+		table.insert(parts, { pc = h:add("Ball", V1(1), o), x = 0, y = -0.12, d = 0.8 })
+		table.insert(parts, { pc = h:add("Ball", V1(1), o), x = 0, y = 0.05, d = 0.72 })
+		table.insert(parts, { pc = h:add("Ball", V1(1), o), x = 0, y = 0.25, d = 0.55 })
+		for i = 1, h:count(6, 3) do
+			cracks[i] = { pc = h:add("Block", V(sz * 0.02, sz * 0.25, 0.3), { kind = "accent" }), x = h.rng:NextNumber(-0.25, 0.25),
+				y = h.rng:NextNumber(-0.3, 0.3), a = h.rng:NextNumber(-1, 1) }
+			cracks[i].pc.alpha = 0
+		end
+	else
+		if h.inv then
+			table.insert(parts, { pc = h:add("Ball", V1(1), {}), x = 0, y = 0, d = 1 })
+			shell = h:add("Ball", V1(1), { color = st.rim, mat = Enum.Material.ForceField, t = 0 })
+		else
+			table.insert(parts, { pc = h:add("Ball", V1(1), { kind = "accent" }), x = 0, y = 0, d = 0.55 })
+			shell = h:add("Ball", V1(1), { t = 0.45 })
+		end
+		for i = 1, h:count(10, 6) do
+			rays[i] = h:add("Block", V1(1), { kind = "second", t = 0.2 })
+		end
+	end
+	local beam = h:add("Cylinder", V1(1), { t = 0.45, rim = true })
+	beam.alpha = 0
+	local host = h:host(CFrame.new(T))
+	h:emitter(ctx:elementEmitter(host, clamp(sz * 0.08, 1, 5), 25, { shape = Enum.ParticleEmitterShape.Sphere,
+		speed = nrange(1, 4) }))
+	h:light(host, sz * 5, 4)
+	h.hit, h.hitScale = T, clamp(sz * 0.15, 2, 10)
+	if sp == "egg" then
+		h.onStrike = function()
+			for _, p in ipairs(parts) do
+				p.pc.hidden = true
+			end
+			for _, c in ipairs(cracks) do
+				c.pc.hidden = true
+			end
+			chunkSpray(ctx, host.Position, 12, clamp(sz * 0.12, 0.8, 4), sz * 2 + 10, 1, { motif = "shard", color = h.st2.color })
+		end
+	end
+	return function(t)
+		local q = t / h.strike
+		local Cpos = T + UP * (sz * 1.1 + 12 - 6 * easeOut(math.min(q, 1))) - fwd * (sz * 0.2)
+		local grow = math.max(easeOut(t / 0.5), 0.02)
+		local F = facingCamera(Cpos, -fwd)
+		host.CFrame = F
+		for _, p in ipairs(parts) do
+			h:put(p.pc, F * CFrame.new(p.x * sz * grow, p.y * sz * grow, 0), V1(math.max(p.d * sz * grow, 0.1)))
+		end
+		if shell then
+			h:put(shell, F, V1(sz * grow * 1.04))
+		end
+		local n = #rays
+		for i, r in ipairs(rays) do
+			local a = i / n * TAU + t * 0.4
+			local len = sz * (0.35 + 0.12 * math.sin(t * 5 + i))
+			h:put(r, F * CFrame.Angles(0, 0, a) * CFrame.new(0, sz * 0.55 * grow + len * 0.5, -0.2), V(sz * 0.05, len * grow, 0.4))
+		end
+		for i, c in ipairs(cracks) do
+			c.pc.alpha = clamp((q - (i - 1) / #cracks * 0.7) / 0.15, 0, 1)
+			h:put(c.pc, F * CFrame.new(c.x * sz, c.y * sz, -sz * 0.36) * CFrame.Angles(0, 0, c.a))
+		end
+		local since = t - h.strike
+		if since >= 0 then
+			local span = Cpos - T
+			local wb = sz * lerp(0.5, 0.9, clamp(since / 1.4, 0, 1))
+			h:put(beam, CFrame.new((Cpos + T) * 0.5) * CYL_UP, V(span.Magnitude, wb, wb))
+			beam.alpha = clamp(since / 0.05, 0, 1) * (1 - clamp((since - 0.3) / 1.1, 0, 1))
+		end
+	end
+end
+
+-- The hero layer: build the shape, then one frame job runs its pose, the visibility envelope and the strike.
+FX.hero = function(ctx)
+	local L = ctx.layer
+	ctx.budget = math.max(math.floor(tonumber(PowerVFX.MaxPartsPerHero) or 64), 16)
+	local h = newHero(ctx)
+	local shape = tostring(L.shape or "emblem")
+	local build = HERO[shape]
+	if not build then
+		warnOnce("hero:" .. shape, "unknown hero shape '" .. shape .. "', drawing a sigil")
+		build = HERO.emblem
+		h.species = "sigil"
+	end
+	local pose = build(h)
+	local dur, strike = h.dur, h.strike
+	local fadeOut = h.fadeOut or clamp((dur - strike) * 0.45, 0.3, 1.2)
+	ctx:job(function(t, dt)
+		h.vis = math.min(clamp(t / 0.15, 0, 1), clamp((dur - t) / fadeOut, 0, 1))
+		if pose then
+			pose(t, dt)
+		end
+		h:apply(h.vis)
+		if not h.struck and t >= strike then
+			h.struck = true
+			if h.hit ~= false then
+				h:impact(h.hit or h.T, h.hitScale or clamp(h.S * 0.06, 1.5, 10))
+			end
+			if h.onStrike then
+				h.onStrike(t)
+			end
+		end
+		if t >= dur then
+			h:finish()
+			return false
+		end
+		return true
+	end)
+	return dur + 1.8
+end
+
+-- Debris (the ground's own colour, a few glowing bits) and motes rising out of an area of `radius` while the
+-- ultimate gathers, spiralling slowly upward; `count` pieces (capped by the part budget), a faint ground glow.
+FX.lift = function(ctx)
+	local L, st, rng = ctx.layer, ctx.st, ctx.rng
+	local R = math.max(scaled(L.radius or 20), 2)
+	local count = tonumber(L.count) or 24
+	local dur = math.max(tonumber(L.dur) or 1, 0.2)
+	local c = ctx.getAnchor().Position
+	local _, res = groundBelow(c + UP * 3, 10)
+	local gColor, gMat = groundLook(res)
+	local disc = ctx:part("Cylinder", V(0.12, 0.1, 0.1), CFrame.new(c + UP * 0.1) * CYL_UP, st.body, st.material, 1)
+	ctx.budget = ctx.budget - 1
+	local pieces = {}
+	for i = 1, ctx:take(math.min(count, 18), 3) do
+		local s = clamp(R * 0.03, 0.6, 2.2) * rng:NextNumber(0.6, 1.4)
+		local a, rad = rng:NextNumber(0, TAU), R * math.sqrt(rng:NextNumber(0.05, 1))
+		local p0 = groundAt(c + Vector3.new(math.cos(a) * rad, 0, math.sin(a) * rad), 12)
+		local part
+		if i % 3 == 0 then
+			part = ctx:part("Block", V1(s * 0.7), CFrame.new(p0), st.inverted and st.rim or st.color, Enum.Material.Neon, 1)
+		else
+			part = ctx:part("Block", V(s, s * 0.7, s * 0.9), CFrame.new(p0), gColor, Enum.Material.Slate, 1)
+			pcall(function()
+				part.Material = gMat
+			end)
+		end
+		pieces[i] = { part = part, y0 = p0.Y, a = a, rad = rad, ph = rng:NextNumber(0, math.min(0.6, dur * 0.5)),
+			rot = CFrame.Angles(rng:NextNumber(0, TAU), rng:NextNumber(0, TAU), 0), sx = rng:NextNumber(-3, 3),
+			sy = rng:NextNumber(-3, 3) }
+	end
+	local host = ctx:host(CFrame.new(c + UP * 1), V(R * 1.6, 1, R * 1.6))
+	local box = Enum.ParticleEmitterShape.Box
+	local sc = clamp(R / 30, 0.8, 2.5)
+	local motes = ctx:elementEmitter(host, sc, clamp(count * 1.5, 10, 70), { shape = box, speed = nrange(1, 3),
+		accel = Vector3.new(0, 8, 0), lifetime = nrange(0.8, 1.4) })
+	local bits = ctx:motifEmitter(host, 0.7 * sc, 3, 8, { rate = clamp(count * 0.6, 6, 30), shape = box,
+		spread = Vector2.new(15, 15) })
+	local light = ctx:light(host, st.light, R, 0)
+	heroShake(c, 0.12, dur)
+	local discT = 0.82
+	if st.inverted then
+		discT = 0.4
+	end
+	ctx:job(function(t)
+		local g = clamp(t / dur, 0, 1)
+		local fade = clamp((t - dur) / 0.35, 0, 1)
+		local r = R * (0.3 + 0.7 * easeOut(g))
+		disc.Size = V(0.12, r * 2, r * 2)
+		disc.Transparency = lerp(lerp(1, discT, math.min(t / 0.3, 1)), 1, fade)
+		light.Brightness = 2.5 * g * (1 - fade)
+		for _, pc in ipairs(pieces) do
+			local b = t - pc.ph
+			if b < 0 then
+				pc.part.Transparency = 1
+			else
+				local hgt = b * b * 14 + b * 3
+				local a = pc.a + b * 0.6
+				pc.rot = pc.rot * CFrame.Angles(pc.sx * 0.016, pc.sy * 0.016, 0)
+				pc.part.CFrame = CFrame.new(c.X + math.cos(a) * pc.rad, pc.y0 + hgt, c.Z + math.sin(a) * pc.rad) * pc.rot
+				pc.part.Transparency = lerp(1 - clamp(b / 0.15, 0, 1), 1, fade)
+			end
+		end
+		if t >= dur then
+			motes.Enabled, bits.Enabled = false, false
+		end
+		return t < dur + 0.4
+	end)
+	return dur + 1.2
+end
+
+-- Vertical god-ray shafts (tapering Beams, wide at the sky end) from `height` studs up onto `count` spots inside
+-- `radius`; inverted recipes draw dark shafts with a hairline bright core.
+FX.rays = function(ctx)
+	local L, st, rng = ctx.layer, ctx.st, ctx.rng
+	local R = math.max(scaled(L.radius or 20), 1)
+	local H = math.max(scaled(L.height or 160), 10)
+	local dur = math.max(tonumber(L.dur) or 1.6, 0.2)
+	local c = ctx.getAnchor().Position
+	local host = ctx:host(CFrame.new(c))
+	ctx.budget = ctx.budget - 1
+	local n = qcount(clamp(math.floor(tonumber(L.count) or 7), 1, 24), 1)
+	local beams = {}
+	local function addBeam(a0, a1, w0, w1, color, glow)
+		local b = Instance.new("Beam")
+		b.Attachment0, b.Attachment1 = a0, a1
+		b.Width0, b.Width1 = w0, w1
+		b.Color = cseq(color)
+		b.LightEmission, b.LightInfluence = glow, 0
+		b.FaceCamera = true
+		b.Segments = 1
+		b.Transparency = NumberSequence.new(1)
+		b.Parent = host
+		table.insert(beams, b)
+		return b
+	end
+	for _ = 1, n do
+		local a, rr = rng:NextNumber(0, TAU), R * math.sqrt(rng:NextNumber(0, 1))
+		local p0 = groundAt(c + Vector3.new(math.cos(a) * rr, 0, math.sin(a) * rr), 20)
+		local p1 = p0 + UP * H + Vector3.new(rng:NextNumber(-15, 15), 0, rng:NextNumber(-15, 15))
+		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+		a0.Position, a1.Position = p0 - c, p1 - c
+		a0.Parent, a1.Parent = host, host
+		local w = rng:NextNumber(1.5, 4) * (1 + R / 60)
+		if st.inverted then
+			addBeam(a0, a1, w, w * 3.5, st.body, 0)
+			addBeam(a0, a1, math.max(w * 0.08, 0.15), math.max(w * 0.25, 0.3), st.rim, 1)
+		else
+			addBeam(a0, a1, w, w * 3.5, st.color, 1)
+			addBeam(a0, a1, w * 0.3, w, st.core, 1)
+		end
+	end
+	local moteHost = ctx:host(CFrame.new(c + UP * (H * 0.2)), V(R * 1.6, H * 0.4, R * 1.6))
+	local motes = ctx:motifEmitter(moteHost, clamp(R * 0.03, 0.6, 2.5), 0.5, 2, { rate = clamp(R, 8, 40),
+		shape = Enum.ParticleEmitterShape.Box })
+	local light = ctx:light(host, st.light, R, 0)
+	local base = 0.72
+	if st.inverted then
+		base = 0.4
+	end
+	ctx:job(function(t)
+		local e = math.min(clamp(t / 0.05, 0, 1), clamp((dur - t) / 0.8, 0, 1))
+		local tr = lerp(1, base, e)
+		local ns = NumberSequence.new({ NumberSequenceKeypoint.new(0, clamp(tr + 0.1, 0, 1)),
+			NumberSequenceKeypoint.new(0.15, tr), NumberSequenceKeypoint.new(0.75, clamp(tr + 0.12, 0, 1)),
+			NumberSequenceKeypoint.new(1, 1) })
+		for _, b in ipairs(beams) do
+			b.Transparency = ns
+		end
+		light.Brightness = 3 * e
+		if t >= dur then
+			motes.Enabled = false
+			for _, b in ipairs(beams) do
+				b.Enabled = false
+			end
+			return false
+		end
+		return true
+	end)
+	return dur + 1
+end
+
+-- Lingering aftermath on the ground over `radius`, styled by the recipe's Element: fire = flames and embers,
+-- ice = frost spikes, lightning = crackling arcs, water / mist / wind = shimmer and ripples, nature = petals and
+-- leaves, earth = rubble, shadow or inverted = black ooze with a hairline rim, anything else = motif particles.
+FX.field = function(ctx)
+	local L, st, rng = ctx.layer, ctx.st, ctx.rng
+	local R = math.max(scaled(L.radius or 30), 2)
+	local dur = math.max(tonumber(L.dur) or 3, 0.5)
+	local c = ctx.getAnchor().Position
+	local el = ctx.element
+	local ooze = st.inverted or el == "shadow"
+	local pal = ctx.recipe.Palette or DEFAULT_PALETTE
+	local dark = pal.dark or DEFAULT_PALETTE.dark
+	local sc = clamp(R / 40, 1, 3)
+	local box = Enum.ParticleEmitterShape.Box
+	local discColor, discMat, discT = st.body, st.material, 0.82
+	if ooze then
+		discColor, discMat, discT = dark, Enum.Material.SmoothPlastic, 0.18
+	end
+	local disc = ctx:part("Cylinder", V(0.12, 0.1, 0.1), CFrame.new(c + UP * 0.1) * CYL_UP, discColor, discMat, 1)
+	local host = ctx:host(CFrame.new(c + UP * 0.4), V(R * 1.6, 0.4, R * 1.6))
+	ctx.budget = ctx.budget - 2
+	local emitters = {}
+	local function E(e)
+		table.insert(emitters, e)
+		return e
+	end
+	local function scatter(frac)
+		local a, r = rng:NextNumber(0, TAU), R * (frac or 0.9) * math.sqrt(rng:NextNumber(0, 1))
+		return groundAt(c + Vector3.new(math.cos(a) * r, 0, math.sin(a) * r), 12)
+	end
+	local update = nil -- fn(t, fade, r)
+	if ooze then
+		E(ctx:emitter(host, { texture = TEX.smoke, color = dark, glow = 0, size = seq({ { 0, 2 * sc }, { 1, 5 * sc } }),
+			transparency = seq({ { 0, 0.4 }, { 1, 1 } }), lifetime = nrange(1, 1.8), speed = nrange(0.5, 2),
+			accel = Vector3.new(0, 1.5, 0), rate = clamp(R * 0.8, 10, 60), shape = box }))
+		local bubbles = {}
+		for i = 1, ctx:take(10, 4) do
+			bubbles[i] = { part = ctx:part("Ball", V1(1), CFrame.new(c), dark, Enum.Material.SmoothPlastic, 1), p = scatter(0.85),
+				off = rng:NextNumber(0, 1), rate = rng:NextNumber(0.5, 0.9) }
+		end
+		local rimUpd = nil
+		if st.inverted then
+			local _, u = segmentRing(ctx, CFrame.new(c + UP * 0.14), ctx:take(16, 8), st.rim, Enum.Material.Neon, 0.15)
+			rimUpd = u
+		end
+		update = function(t, fade, r)
+			for _, b in ipairs(bubbles) do
+				local ph = (t * b.rate + b.off) % 1
+				local d = sc * (1.5 + 2.5 * ph)
+				b.part.Size = V1(d)
+				b.part.CFrame = CFrame.new(b.p + UP * (d * 0.15))
+				b.part.Transparency = lerp(0.1 + 0.8 * ph * ph, 1, fade)
+			end
+			if rimUpd then
+				rimUpd(CFrame.new(c + UP * 0.14), r, clamp(R * 0.006, 0.12, 0.5), lerp(0.05, 1, fade), t * 0.1)
+			end
+		end
+	elseif el == "fire" then
+		E(ctx:elementEmitter(host, 3 * sc, clamp(R * 1.2, 15, 120), { shape = box, speed = nrange(0.5, 2) }))
+		E(ctx:motifEmitter(host, 0.8 * sc, 1, 4, { rate = clamp(R * 0.4, 6, 40), motif = "ember", shape = box }))
+	elseif el == "ice" then
+		local spikes = {}
+		for i = 1, math.floor(ctx:take(16, 6) / 2) do
+			local hgt = sc * rng:NextNumber(2, 5)
+			local sz = V(hgt * 0.24, hgt, hgt * 0.3)
+			local color = st.color
+			if i % 3 == 0 then
+				color = st.core
+			end
+			spikes[i] = { a = ctx:part("Wedge", sz, CFrame.new(c), color, Enum.Material.Neon, 1),
+				b = ctx:part("Wedge", sz, CFrame.new(c), color, Enum.Material.Neon, 1), h = hgt,
+				cf = CFrame.new(scatter()) * CFrame.Angles(0, rng:NextNumber(0, TAU), 0)
+					* CFrame.Angles(rng:NextNumber(-0.3, 0.3), 0, rng:NextNumber(-0.3, 0.3)), at = rng:NextNumber(0, 0.4) }
+		end
+		E(ctx:motifEmitter(host, 0.6 * sc, 0.5, 2, { rate = clamp(R * 0.5, 8, 40), motif = "snow", shape = box }))
+		update = function(t, fade)
+			for _, s in ipairs(spikes) do
+				local y = lerp(-s.h - 0.3, 0, backOut((t - s.at) / 0.25)) - fade * s.h
+				local c0 = s.cf * CFrame.new(0, y, 0)
+				s.a.CFrame = c0 * CFrame.new(0, s.h * 0.5, -s.h * 0.15)
+				s.b.CFrame = c0 * CFrame.new(0, s.h * 0.5, s.h * 0.15) * CFrame.Angles(0, math.pi, 0)
+				local tr = 0.15
+				if t < s.at then
+					tr = 1
+				end
+				s.a.Transparency, s.b.Transparency = lerp(tr, 1, fade), lerp(tr, 1, fade)
+			end
+		end
+	elseif el == "lightning" then
+		local na = 3
+		local segs = math.max(3, math.floor(ctx:take(15, 6) / na))
+		local arcs = {}
+		for i = 1, na do
+			local parts = {}
+			for j = 1, segs do
+				parts[j] = ctx:part("Block", V1(0.2), CFrame.new(c), st.core, Enum.Material.Neon, 1)
+			end
+			arcs[i] = parts
+		end
+		local sparks = E(ctx:motifEmitter(host, 0.6 * sc, 3, 8, { rate = clamp(R * 0.4, 6, 30), motif = "spark", shape = box }))
+		local nextT = 0
+		local w = clamp(sc * 0.18, 0.15, 0.5)
+		update = function(t, fade)
+			if t >= nextT then
+				nextT = t + 0.08
+				for _, parts in ipairs(arcs) do
+					local p = scatter()
+					local a = rng:NextNumber(0, TAU)
+					local q = p + Vector3.new(math.cos(a), 0, math.sin(a)) * (sc * rng:NextNumber(3, 7))
+					local prev = p + UP * 0.2
+					for j, part in ipairs(parts) do
+						local f = j / segs
+						local pt = p:Lerp(q, f) + Vector3.new(rng:NextNumber(-0.6, 0.6) * sc, rng:NextNumber(0.2, 1) * sc,
+							rng:NextNumber(-0.6, 0.6) * sc)
+						part.CFrame = lookAlong((prev + pt) * 0.5, pt - prev)
+						part.Size = V(w, w, (pt - prev).Magnitude + w)
+						prev = pt
+					end
+				end
+			end
+			local flick = 0
+			if math.floor(t * 30) % 3 == 0 then
+				flick = 0.5
+			end
+			for _, parts in ipairs(arcs) do
+				for _, part in ipairs(parts) do
+					part.Transparency = lerp(flick, 1, fade)
+				end
+			end
+			sparks.Enabled = fade < 0.5 and quality() > 0
+		end
+	elseif el == "water" or el == "mist" or el == "wind" then
+		local motif = "drop"
+		if el == "mist" then
+			motif = "smoke"
+		elseif el == "wind" then
+			motif = "dust"
+		end
+		E(ctx:motifEmitter(host, 0.7 * sc, 0.5, 2, { rate = clamp(R * 0.4, 6, 30), motif = motif, shape = box }))
+		local nextRipple = 0
+		update = function(t, fade, r)
+			disc.Transparency = lerp(discT + 0.06 * math.sin(t * 5), 1, fade)
+			if t >= nextRipple and fade < 0.6 then
+				nextRipple = t + 0.6
+				flatWave(ctx, CFrame.new(scatter(0.7) + UP * 0.15), R * 0.25, 1)
+			end
+		end
+	elseif el == "nature" then
+		local air = ctx:host(CFrame.new(c + UP * 6), V(R * 1.6, 8, R * 1.6))
+		E(ctx:motifEmitter(air, 0.8 * sc, 0.5, 2, { rate = clamp(R * 0.5, 8, 50), motif = "petal", shape = box }))
+		E(ctx:motifEmitter(air, 0.8 * sc, 0.5, 2, { rate = clamp(R * 0.4, 6, 40), motif = "leaf", shape = box }))
+	elseif el == "earth" then
+		local _, res = groundBelow(c + UP * 3, 10)
+		local gColor, gMat = groundLook(res)
+		local rubble = {}
+		for i = 1, ctx:take(14, 5) do
+			local s = sc * rng:NextNumber(0.8, 2)
+			local part = ctx:part("Block", V(s, s * 0.7, s * 0.9), CFrame.new(c), gColor, Enum.Material.Slate, 1)
+			pcall(function()
+				part.Material = gMat
+			end)
+			rubble[i] = { part = part, s = s, cf = CFrame.new(scatter()) * CFrame.Angles(rng:NextNumber(-0.5, 0.5),
+				rng:NextNumber(0, TAU), rng:NextNumber(-0.5, 0.5)) }
+		end
+		E(ctx:motifEmitter(host, 1.2 * sc, 1, 3, { rate = clamp(R * 0.3, 5, 25), motif = "dust", shape = box }))
+		update = function(t, fade)
+			local up = easeOut(t / 0.3)
+			for _, rb in ipairs(rubble) do
+				rb.part.CFrame = rb.cf * CFrame.new(0, lerp(-rb.s, -rb.s * 0.2, up) - fade * rb.s, 0)
+				rb.part.Transparency = fade
+			end
+		end
+	else
+		E(ctx:motifEmitter(host, 0.8 * sc, 1, 4, { rate = clamp(R * 0.6, 8, 60), shape = box }))
+		E(ctx:emitter(host, { texture = TEX.sparkles, color = st.core, glow = 1, size = seq({ { 0, 0.6 * sc }, { 1, 0 } }),
+			lifetime = nrange(0.5, 1), speed = nrange(0.5, 2), rate = clamp(R * 0.3, 5, 30), shape = box }))
+	end
+	local light = ctx:light(host, st.light, R, 2)
+	ctx:job(function(t)
+		local r = math.max(R * easeOut(t / 0.5), 0.1)
+		local fade = clamp((t - (dur - 1.2)) / 1.2, 0, 1)
+		disc.Size = V(0.12, r * 2, r * 2)
+		disc.Transparency = lerp(discT, 1, fade)
+		light.Brightness = 2 * (1 - fade)
+		if update then
+			update(t, fade, r)
+		end
+		if fade > 0.6 then
+			for _, e in ipairs(emitters) do
+				e.Enabled = false
+			end
+		end
+		return t < dur
+	end)
+	return dur + 1.5
+end
+
 -- ----------------------------------------------------------------------------------------------- scheduling
 local holds = {} -- [track] = { character, handles, conns, done }
 local watched = setmetatable({}, { __mode = "k" })
@@ -3128,6 +5749,72 @@ function PowerVFX.PlayLayer(character, layer, recipe, opts)
 		go()
 	end
 	return pb
+end
+
+-- The recipe Play would use for this key (M1: one hit of the string).
+local function recipeFor(kitName, key, hitIndex)
+	if key == "M1" then
+		return Map.M1(kitName, tonumber(hitIndex) or 1)
+	end
+	return Map.Get(kitName, key)
+end
+
+--[[ GetStrike(kitName, key, hitIndex?) -> table?   what the hit does to targets (generated, read-only data):
+	{ at = marker, times = { seconds after `at`, ... }, shape = "cone" | "line" | "circle" | "point", reach / radius /
+	angle / width / centre (studs, degrees), knock = "back" | "up" | "down" | "pull" | "none", power }.
+	key "M1" reads hit `hitIndex` (default 1, wraps) of the M1 string. Nil when the recipe has none. ]]
+function PowerVFX.GetStrike(kitName, key, hitIndex)
+	local ok, recipe = pcall(recipeFor, kitName, key, hitIndex)
+	if ok and type(recipe) == "table" then
+		return recipe.Strike
+	end
+	return nil
+end
+
+--[[ GetMotion(kitName, key) -> table?   how the caster's root moves during the ability (generated data):
+	{ type = "dash" | "teleport" | "leap" | "hop" | "rise", from = marker, to = marker?, dist?, height?, hold?, dur? }.
+	PowerVFX never moves characters; game code may use this for movement or previews. ]]
+function PowerVFX.GetMotion(kitName, key)
+	local ok, recipe = pcall(recipeFor, kitName, key)
+	if ok and type(recipe) == "table" then
+		return recipe.Motion
+	end
+	return nil
+end
+
+--[[ HitSpark(position, recipe?, size?) -> boolean   a small impact burst (flash, motif spray, chunks, flat ring)
+	at a world position, for game code to call when a target is hit. recipe: a recipe table (e.g. from
+	PowerVFX.Map.Get) for its palette, motif and inverted style; defaults to PowerVFX.DefaultRecipe. ]]
+function PowerVFX.HitSpark(position, recipe, size)
+	if not IS_CLIENT or not PowerVFX.Enabled or typeof(position) ~= "Vector3" or not withinView(position) then
+		return false
+	end
+	if type(recipe) ~= "table" then
+		recipe = DEFAULT_RECIPE
+	end
+	local handle = newHandle(nil, "hitspark")
+	local ok, err = pcall(function()
+		local cf = CFrame.new(position)
+		local ctx = setmetatable({
+			character = nil, layer = { fx = "hitspark" }, recipe = recipe, opts = {}, handle = handle,
+			folder = handle.Folder, rng = Random.new(), st = makeStyle(recipe, "main"),
+			budget = math.max(math.floor(tonumber(PowerVFX.MaxPartsPerLayer) or 40), 4),
+			getAnchor = function()
+				return cf
+			end,
+			forward = Vector3.new(0, 0, -1), aim = Vector3.new(0, 0, -1),
+			motif = recipe.Motif2 or recipe.Motif or "spark", element = recipe.Element or "light", endless = false,
+		}, Ctx)
+		impactBurst(ctx, position, clamp(tonumber(size) or 1.2, 0.3, 8), false)
+	end)
+	if not ok then
+		warnOnce("hitspark", "HitSpark failed: " .. tostring(err))
+		killHandle(handle)
+		return false
+	end
+	task.delay(1.5, killHandle, handle)
+	Debris:AddItem(handle.Folder, 6)
+	return true
 end
 
 -- End the lasting (persist) auras on a character, e.g. when its Awakening form ends.
