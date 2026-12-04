@@ -89,7 +89,7 @@ local function pickConstellation(grade, rumors)
 	end
 	local pool = {}
 	for name, entry in pairs(Catalog) do
-		if entry.Grade == grade and not held[name] then
+		if entry.Grade == grade and not entry.Unlisted and not held[name] then   -- the ??? is never rumored
 			table.insert(pool, name)
 		end
 	end

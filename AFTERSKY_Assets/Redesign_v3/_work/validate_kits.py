@@ -19,6 +19,19 @@ def err(msg):
     print("ERROR:", msg)
 
 
+ACQ = ["summary", "requirements", "final_condition_pool", "final_mission", "succession", "burden"]
+
+
+def check_outer_god(c):
+    """The ??? (grade Outer God) has no missions: it is earned through the hidden ending (acquisition block)."""
+    a = c.get("acquisition") or {}
+    for k in ACQ:
+        if not a.get(k):
+            err("???: acquisition missing %s" % k)
+    if c.get("missions"):
+        err("???: the Outer God must not have Star Seer missions")
+
+
 for path in sys.argv[1:]:
     data = json.load(open(path))
     if not isinstance(data, list):
@@ -26,12 +39,15 @@ for path in sys.argv[1:]:
         continue
     for c in data:
         n = c.get("name", "?")
+        og = c.get("grade") == "Outer God"
         for k in TOP:
+            if og and k == "missions":
+                continue
             if k not in c or c[k] in ("", None, []):
                 err("%s: missing %s" % (n, k))
         if n not in OLD:
             err("%s: not a known constellation name" % n)
-        elif OLD[n]["grade"] != c.get("grade"):
+        elif OLD[n]["grade"] != c.get("grade") and not (og and OLD[n]["grade"] == "???"):
             err("%s: grade should be %s" % (n, OLD[n]["grade"]))
         if c.get("type") not in ("Valor", "Element", "Form"):
             err("%s: type must be Valor, Element or Form" % n)
@@ -48,6 +64,9 @@ for path in sys.argv[1:]:
                 err("%s %s: damage_tier must be 0-6" % (n, m.get("key")))
             if not isinstance(m.get("cooldown_s"), (int, float)) or m.get("cooldown_s", 0) <= 0:
                 err("%s %s: cooldown_s must be a positive number" % (n, m.get("key")))
+        if og:
+            check_outer_god(c)
+            continue
         ms = c.get("missions", [])
         if len(ms) != 4:
             err("%s: needs exactly 4 missions" % n)

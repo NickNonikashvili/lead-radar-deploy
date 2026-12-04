@@ -9,7 +9,7 @@
 --
 -- Data lives in the player's profile (any profile system: pass one in with ConstellationService.Init):
 --   profile.Constellations = {
---     Equipped  = { Id = "Musashi", Source = "physical" | "permanent" } | nil,
+--     Equipped  = { Id = "Musashi", Source = "physical" | "permanent" | "throne" } | nil,
 --     Pouch     = { { Uid = "...", Id = "Tesla", From = "mission", At = os.time() }, ... },
 --     Permanent = { ["Musashi"] = true, ... },
 --     Mastery   = { ["Musashi"] = 312, ... },
@@ -179,6 +179,36 @@ function S.EquipPermanent(player, id, confirmLoss)
 	return true, lost
 end
 
+-- Equip the ??? (Outer God). Only the current global holder may (OuterGodService.IsHolder). It is never stored in
+-- Permanent: it belongs to the throne, and leaves the moment the throne passes on.
+local OuterGod = nil                           -- injected by OuterGodService.Init via S.SetOuterGod
+function S.SetOuterGod(service)
+	OuterGod = service
+end
+function S.EquipThrone(player, confirmLoss)
+	local c = data(player)
+	if not c or not OuterGod or not OuterGod.IsHolder(player) then
+		return false, "not the holder"
+	end
+	if c.Equipped and c.Equipped.Id == "???" then
+		return true
+	end
+	if S.WouldLoseCurrent(player) and not confirmLoss then
+		return false, "confirm"
+	end
+	local lost = replaceEquipped(c, "???", "throne")
+	publish(player)
+	return true, lost
+end
+-- Called by OuterGodService when the throne passes on (Throne Duel) or the star falls (7 days without a login)
+function S.RemoveThrone(player)
+	local c = data(player)
+	if c and c.Equipped and c.Equipped.Source == "throne" then
+		c.Equipped = nil
+		publish(player)
+	end
+end
+
 -- Throw away a stored star (it drops as a world item other players can pick up for 60 s, or is destroyed)
 function S.DiscardFromPouch(player, uid)
 	local c = data(player)
@@ -221,6 +251,10 @@ function S.CanUse(player, key)
 	local c = data(player)
 	if not c or not c.Equipped then
 		return false
+	end
+	local entry = Catalog[c.Equipped.Id]
+	if entry and entry.NoMasteryGates and key ~= "Awakening" then
+		return true                            -- the ??? : every move from the moment the throne is taken
 	end
 	return (c.Mastery[c.Equipped.Id] or 0) >= (S.Unlocks[key] or math.huge)
 end

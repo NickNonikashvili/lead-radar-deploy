@@ -107,12 +107,23 @@ P.PvpProtectRatio = 0.70
 
 -- Constellation move damage (design doc 7.2): BaseHit(level) x tier x grade. Tier 6 = God Tier ultimates only.
 P.MoveTierMult = { [1] = 1.0, [2] = 1.8, [3] = 2.8, [4] = 4.0, [5] = 5.5, [6] = 7.5 }
-P.GradeMult = { Historical = 1.0, Fable = 1.3, ["God Tier"] = 1.7 }
+P.GradeMult = { Historical = 1.0, Fable = 1.3, ["God Tier"] = 1.7, ["Outer God"] = 2.2 }
 -- An ultimate (F) can't deal more than this share of a same-level player's max health in one cast
-P.UltimatePvpCap = { Historical = 0.55, Fable = 0.60, ["God Tier"] = 0.65 }
+P.UltimatePvpCap = { Historical = 0.55, Fable = 0.60, ["God Tier"] = 0.65, ["Outer God"] = 0.70 }
 P.MaxHardStun = 1.2          -- seconds (an F may reach P.MaxUltimateStun)
 P.MaxUltimateStun = 1.5
 P.MaxRoot = 2.0
+
+-- The ??? (Outer God) passive "Eyes Older Than Light": x1.3 to the FINAL value of all five stats (after gear, titles,
+-- buffs and soft caps, so it is always a true x1.3). Stats stolen with Tithe of Light are added after this, unmultiplied.
+P.OuterGodStatMult = 1.3
+function P.FinalStat(softCappedValue, equippedGrade, stolen)
+	local v = softCappedValue
+	if equippedGrade == "Outer God" then
+		v = v * P.OuterGodStatMult
+	end
+	return v + (stolen or 0)
+end
 
 function P.BaseHit(L)
 	return 10 + L

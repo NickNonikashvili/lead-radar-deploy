@@ -3,6 +3,10 @@ missions, then rebuild data/constellations_v3.json.
 
     python3 merge_abilities.py            # merge + write
     python3 merge_abilities.py --check    # only report cross-kit similarity (no writes)
+    python3 merge_abilities.py --rebuild  # only rebuild data/constellations_v3.json from data/constellations/*.json
+
+The Outer God (???) lives only in data/constellations/outer_god.json (EXTRA): it has no rework file and no missions,
+and is appended last to constellations_v3.json.
 
 The similarity report flags move pairs from DIFFERENT constellations whose effect text is close (TF-IDF cosine), so
 a human can confirm every kit stays unique.
@@ -14,8 +18,9 @@ import sys
 
 R = "/workspace/lead-radar-deploy/AFTERSKY_Assets/Redesign_v3/"
 FILES = ["historical_a", "historical_b", "fable_a", "fable_b", "god_tier"]
-ORDER = ["name", "grade", "type", "signature_color", "legend", "fantasy", "signature", "passive", "m1", "moves",
-         "awakening", "combo", "missions"]
+EXTRA = ["outer_god"]
+ORDER = ["name", "epithet", "grade", "type", "signature_color", "legend", "fantasy", "signature", "passive", "m1", "moves",
+         "awakening", "combo", "missions", "acquisition"]
 MOVE_ORDER = ["key", "name", "kind", "story_link", "effect", "hold", "damage_tier", "cooldown_s", "range_studs", "cc",
               "vfx", "counter"]
 
@@ -80,12 +85,25 @@ def similarity(kits, threshold=0.34, top=40):
     return pairs
 
 
+def load_extra():
+    return [c for f in EXTRA if os.path.exists(R + "data/constellations/%s.json" % f)
+            for c in json.load(open(R + "data/constellations/%s.json" % f))]
+
+
+def rebuild():
+    allc = [c for f in FILES + EXTRA for c in json.load(open(R + "data/constellations/%s.json" % f))]
+    json.dump(allc, open(R + "data/constellations_v3.json", "w"), indent=1, ensure_ascii=False)
+    print("rebuilt data/constellations_v3.json:", len(allc), "constellations")
+
+
 def main():
+    if "--rebuild" in sys.argv:
+        return rebuild()
     new = load_new()
     allkits = [k for f in FILES for k in new.get(f, [])]
     print("reworked kits found:", len(allkits))
     if allkits:
-        similarity(allkits)
+        similarity(allkits + load_extra())
     if "--check" in sys.argv:
         return
     if len(allkits) != 56:
@@ -107,6 +125,7 @@ def main():
             sys.exit("%s: order or names differ from the current data" % f)
         json.dump(merged, open(path, "w"), indent=2, ensure_ascii=False)
         merged_all += merged
+    merged_all += load_extra()
     json.dump(merged_all, open(R + "data/constellations_v3.json", "w"), indent=1, ensure_ascii=False)
     print("merged", len(merged_all), "kits into data/constellations/ and data/constellations_v3.json")
 

@@ -15,7 +15,10 @@ T.Colors = {
 	Energy1 = rgb(69, 211, 255), Energy2 = rgb(125, 134, 255),
 	Will = rgb(197, 139, 255), Xp = rgb(255, 210, 92),
 }
-T.Grades = { Historical = rgb(255, 179, 71), Fable = rgb(156, 199, 255), ["God Tier"] = rgb(255, 241, 193) }
+T.Grades = { Historical = rgb(255, 179, 71), Fable = rgb(156, 199, 255), ["God Tier"] = rgb(255, 241, 193),
+	["Outer God"] = rgb(240, 240, 255) }                -- the ??? : a hairline white rim...
+T.OuterGodBody = rgb(4, 4, 8)                          -- ...around starless black (a hole cut in the screen)
+T.HiddenText = "???"                                   -- what others see for the ??? holder's name, level, star and stats
 T.Rarity = {
 	Common = rgb(170, 170, 178), Uncommon = rgb(92, 200, 110), Rare = rgb(70, 150, 255), Epic = rgb(176, 100, 255),
 	Legendary = rgb(255, 160, 40), Mythic = rgb(255, 70, 80), Celestial = rgb(255, 226, 140),
