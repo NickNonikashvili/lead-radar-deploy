@@ -214,5 +214,7 @@ Rep.Client.PlayLocal(Map.M1("Joan of Arc", comboIndex))
 ```
 Spawn the ability's effect on the `Release` marker (or `HitStart` / `Teleport` / `ModelSwap` / `ParryStart` for
 the bases that use them); `ReleaseAt` in the map is the same time in seconds. Previews (`Previews/Constellations/`)
-cover every tap, M1 and Awakening clip in the 3/4 view. `Spec/Powers_Showcase.gif` loops all 25 bases at once
-(`_Source/animation/showcase_powers.py` renders its frames).
+cover every tap, M1 and Awakening clip in the 3/4 view, and each kit folder there has `<Kit>_Abilities.gif`: that
+constellation's own Z X C V F, M1 string and Awakening playing side by side, labelled with the ability names.
+`Spec/Powers_Showcase.gif` loops all 25 bases at once. Both are rendered by `_Source/animation/showcase_powers.py`
+(bases: `-- <frames_dir>`; kits: `-- --kits <frames_root> 12 <chunk> <nchunks>`), then encoded with ffmpeg.

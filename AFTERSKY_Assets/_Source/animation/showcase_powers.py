@@ -1,8 +1,11 @@
-"""Animated showcase of the 25 v3 power base animation types: a 5x5 grid, every figure playing its base on loop.
+"""Animated showcases of the v3 constellation power animations.
 
+  Bases: a 5x5 grid, every figure playing one of the 25 base types on loop.
     xvfb-run -a blender -b --factory-startup --python _Source/animation/showcase_powers.py -- <frames_dir> [fps]
+  Kits: per constellation, its real Z X C V F, M1 string and Awakening clips side by side, labelled.
+    ... showcase_powers.py -- --kits <frames_root> [fps] [chunk] [nchunks]   (writes <frames_root>/<Kit>/f_*.png)
 
-Writes <frames_dir>/f_0000.png ... ; turn them into a GIF / MP4 with ImageMagick or ffmpeg (see README section 6).
+Writes f_0000.png ... ; turn them into a GIF / MP4 with ImageMagick or ffmpeg (see README section 6).
 Reuses the figure, prop and easing code of preview_anim.py (same rig, same look).
 """
 import math
@@ -40,10 +43,10 @@ PAUSE = 0.35          # seconds of idle between loops
 PERIOD = [3.0]
 
 
-def load(names):
+def load(names, folder=BASE):
     out = []
     for n in names:
-        a = json.load(open(os.path.join(BASE, n + ".json")))
+        a = json.load(open(os.path.join(folder, n + ".json")))
         out.append((a, PA["tracks"](a), float(a["length"])))
     return out
 
@@ -62,14 +65,16 @@ def at(seq, t, period):
     return a, tr, L
 
 
-def frame(cells, t, out):
+def frame(cells, t, out, cols=COLS, title=None, stagger=True, numbered=True):
+    COLS = cols
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scn = bpy.context.scene
     rows = math.ceil(len(cells) / COLS)
     for i, (label, seq) in enumerate(cells):
         cx, cy = i % COLS, i // COLS
         off = Vector((-cx * CW, 0, (rows - 1 - cy) * CH))
-        a, tr, lt = at(seq, t + PERIOD[0] * (i * 7 % len(cells)) / len(cells), PERIOD[0])   # staggered starts
+        shift = PERIOD[0] * (i * 7 % len(cells)) / len(cells) if stagger else 0.0
+        a, tr, lt = at(seq, t + shift, PERIOD[0])
         W = PA["pose_matrices"](tr, lt)
         for j in PA["ORDER"]:
             _, _, c, s, col = PA["J"][j]
@@ -77,7 +82,8 @@ def frame(cells, t, out):
         PA["_box"]("nose", (0, 1.55, -0.65), (0.25, 0.25, 0.25), W["Head"], off, (0.95, 0.7, 0.2))
         for hand, c, s, col in PA["PROPS"].get(a.get("weapon", "none"), []):
             PA["_box"]("prop", c, s, W[hand], off, col)
-        PA["_text"]("%d %s" % (i + 1, label), off + Vector((0, 1.5, -3.9)), 0.5, (1, 0.9, 0.7))
+        PA["_text"](("%d %s" % (i + 1, label)) if numbered else label, off + Vector((0, 1.5, -3.9)),
+                    0.5 if numbered else 0.44, (1, 0.9, 0.7))
         me = bpy.data.meshes.new("floor")
         me.from_pydata([(2.6, -2.2, -3.02), (-2.6, -2.2, -3.02), (-2.6, 1.6, -3.02), (2.6, 1.6, -3.02)], [], [(0, 3, 2, 1)])
         fl = bpy.data.objects.new("floor", me)
@@ -87,11 +93,13 @@ def frame(cells, t, out):
     cam_d = bpy.data.cameras.new("cam")
     cam_d.type = 'ORTHO'
     width = COLS * CW
-    height = rows * CH
+    height = rows * CH + (1.6 if title else 0.0)
     cam_d.ortho_scale = max(width, height) + 0.6
     cam = bpy.data.objects.new("cam", cam_d)
     scn.collection.objects.link(cam)
-    centre = Vector((-(COLS - 1) * CW / 2, 0, (rows - 1) * CH / 2 + 0.4))
+    centre = Vector((-(COLS - 1) * CW / 2, 0, (rows - 1) * CH / 2 + 0.4 + (0.8 if title else 0.0)))
+    if title:
+        PA["_text"](title, Vector((-(COLS - 1) * CW / 2, 1.5, (rows - 1) * CH + 5.4)), 0.62, (1, 1, 1))
     d = Vector((0.0, 1.0, 0.22)).normalized()
     cam.location = centre + d * 80
     cam.rotation_euler = (centre - cam.location).to_track_quat('-Z', 'Y').to_euler()
@@ -115,8 +123,44 @@ def frame(cells, t, out):
     bpy.ops.render.render(write_still=True)
 
 
+def short(s, n=26):
+    return s if len(s) <= n else s[: n - 2].rstrip(" ,;:'-") + ".."
+
+
+def kits_main(argv):
+    root = argv[0]
+    fps = float(argv[1]) if len(argv) > 1 else 12.0
+    chunk = int(argv[2]) if len(argv) > 2 else 0
+    nchunks = int(argv[3]) if len(argv) > 3 else 1
+    man = json.load(open(os.path.join(PA["ROOT"], "Animations", "Spec", "Powers_Manifest.json")))["kits"]
+    names = list(man)[chunk::nchunks]
+    for kname in names:
+        e = man[kname]
+        folder = os.path.join(DATA, *e["folder"].split("/"))
+        cells = []
+        for key in ("Z", "X", "C", "V", "F"):
+            mv = e["moves"][key]
+            cells.append(("%s  %s" % (key, short(mv["name"])), load([mv["tap"]], folder)))
+        m1 = e["moves"]["M1"]
+        cells.append(("M1  %d-hit string" % m1["hits"], load(m1["clips"], folder)))
+        aw = e["moves"]["Awaken"]
+        cells.append(("Awaken  %s" % short(aw["name"], 20), load(aw["clips"], folder)))
+        PERIOD[0] = max(sum(L for _, _, L in seq) for _, seq in cells) + PAUSE
+        n = int(round(fps * PERIOD[0]))
+        out = os.path.join(root, e["slug"])
+        os.makedirs(out, exist_ok=True)
+        grade = "??? (Outer God)" if e["grade"] == "Outer God" else e["grade"]
+        title = "%s  -  %s %s  -  %s" % (kname, grade, e["type"], "bare-handed" if e["weapon"] == "none" else e["weapon"])
+        for f in range(n):
+            frame(cells, f / fps, os.path.join(out, "f_%04d.png" % f), cols=4, title=title, stagger=False,
+                  numbered=False)
+        print("[showcase] %s: %d frames -> %s" % (kname, n, out))
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if argv and argv[0] == "--kits":
+        return kits_main(argv[1:])
     outdir = argv[0]
     fps = float(argv[1]) if len(argv) > 1 else 12.0
     os.makedirs(outdir, exist_ok=True)
