@@ -5,7 +5,9 @@ Every ability's animation already carries markers (`VFX_Windup`, `Release`, `Hit
 * **Recipes:** `Animations/Spec/Powers_VFX.json` and `Animations/Roblox/PowerVFXMap.lua` (generated).
 * **Runtime:** `Animations/Roblox/PowerVFX.lua` builds every layer from Neon parts, ParticleEmitters (built-in Roblox textures, swappable), Beams and Tweens, and plays a recipe on a DataAnimator track's markers.
 * **Previews:** `Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Abilities.gif` show the animations with the effects drawn in (same recipes).
-* **Regenerate:** `python3 _Source/animation/authoring/powers_vfx_build.py`, then `json2luau.py`.
+* **Regenerate:** `python3 _Source/animation/authoring/powers_vfx_build.py`, then `json2luau.py`. Previews: `showcase_powers.py -- --fxkits <dir> 12 <chunk> <nchunks>` (Blender), then `_Source/animation/vfx_composite.py <dir>/<Kit> <out>` and ffmpeg.
+
+![Twelve abilities at the peak of their effects](Powers_VFX_Samples.png)
 
 ## How a recipe is made
 
