@@ -12,7 +12,7 @@ Clip names: `<Kit>_<Key>` (tap), `<Kit>_<Key>_Charge` (hold loop), `<Kit>_<Key>_
 
 ![All 25 base types, looping](Powers_Showcase.gif)
 
-Particles and effects for every ability (fired on these clips' markers): `Spec/Powers_VFX.md`, runtime `Roblox/PowerVFX.lua`; per-kit previews with effects: `<Kit>_Abilities_FX.mp4`.
+Particles and effects for every ability (fired on these clips' markers): `Spec/Powers_VFX.md`, runtime `Roblox/PowerVFX.lua`; per-kit showcase reels (arena, dummies, every move at full range): `<Kit>_Showcase.mp4`.
 
 ## Grade style
 

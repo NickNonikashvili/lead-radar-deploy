@@ -465,7 +465,7 @@ def write_spec(manifest, root, counts):
          "`PowerAnimationMap` (`Animations/Roblox/PowerAnimationMap.lua`). Full data: `Spec/Powers_Manifest.json`.", "",
          "![All 25 base types, looping](Powers_Showcase.gif)", "",
          "Particles and effects for every ability (fired on these clips' markers): `Spec/Powers_VFX.md`, runtime "
-         "`Roblox/PowerVFX.lua`; per-kit previews with effects: `<Kit>_Abilities_FX.mp4`.", "",
+         "`Roblox/PowerVFX.lua`; per-kit showcase reels (arena, dummies, every move at full range): `<Kit>_Showcase.mp4`.", "",
          "## Grade style", "",
          "| Grade | Feel |", "|---|---|",
          "| Historical | grounded and quick: shortest windups, crisp recoveries |",

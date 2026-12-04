@@ -9,6 +9,12 @@ renderer-agnostic effect recipe built the same way:
      motif (maple leaves, feathers, coins, notes...), and extra shapes it names (a beam, chains, a dome, meteors...);
   3. range_studs and damage_tier set the sizes; M1 strings and Awakenings get their own recipes.
 
+v2 makes it epic: every size is scaled to the ability's real range (a 60-stud cone reaches 60 studs), big moves get
+a hero set-piece picked from their description (a serpent, a colossus, a lightning crown, a falling peak, an army...),
+ultimates gather for their whole wind-up (lift, light rays, a ground field) before they detonate, and each ability
+carries `Strike` (hit shape, reach, knock-back/launch) and `Motion` (dash, blink, leap, rise) data that the runtime and
+the showcase reels (vfx_reel.py) use.
+
 Outputs (under $AK_OUT, default the AFTERSKY_Assets folder):
   Animations/Spec/Powers_VFX.json         -- the recipes (read by the preview renderer, handy for other engines)
   Animations/Roblox/PowerVFXMap.lua       -- the same recipes as a Luau table, played by PowerVFX.lua
@@ -540,7 +546,8 @@ def m1_layers(c, hits, motif):
             reach = 11 if c.long else 9
             ls.append(L("slash", "HitStart", anchor="root", radius=reach * (1.15 if last else 0.85), arc=150 if not last else 200,
                         tilt=tilt, spin=spin, width=0.7 if not last else 1.2, dur=0.16 if not last else 0.22,
-                        color="main" if i % 2 == 0 else "second", particles=last))
+                        color="main" if i % 2 == 0 else "second", particles=last,
+                        fly=(18.0 if c.long else 15.0) if last else None))
         else:
             ls.append(L("burst", "HitStart", anchor="hand_r" if i % 2 == 0 else "hand_l", size=1.1 if not last else 1.8,
                         count=6 if not last else 14, dur=0.22, color="main" if i % 2 == 0 else "second"))
@@ -565,12 +572,314 @@ def awaken_layers(c):
             L("shake", "VFX_Awaken", intensity=0.9, dur=0.7)]
 
 
+# ----------------------------------------------------------------------------------------------- v2: scale, set-pieces
+# Recipes v2 (after "too small, too repetitive, not epic"): every effect reaches the ability's full range and
+# overshoots it, each ability gets a hero set-piece drawn from its own description (a dragon, a giant falling blade,
+# a tidal wave, a mountain-sized eye...), ultimates play gather -> detonation -> aftermath, and each recipe carries
+# the caster's movement (dash, leap, teleport, rise) and what the hit does to targets (for previews and game code).
+def epic(layers, c):
+    R, T = min(c.r, 160.0), c.T
+    for l in layers:
+        fx = l["fx"]
+
+        def g(k, f):
+            if k in l:
+                v = f(l[k])
+                l[k] = int(v) if isinstance(l[k], int) and not isinstance(l[k], bool) else round(float(v), 2)
+
+        if fx == "ring":
+            g("radius", lambda v: max(v * 1.5, 0.95 * R, 10))
+            g("width", lambda v: v * 1.8)
+            l.setdefault("width", round(1.8 + 0.4 * T, 2))
+        elif fx == "zone":
+            g("radius", lambda v: max(v * 1.4, 0.85 * R))
+        elif fx == "cracks":
+            g("radius", lambda v: max(v * 1.5, 0.6 * R))
+        elif fx == "slash":
+            g("radius", lambda v: min(max(v * 1.6, 8), 48))
+            g("width", lambda v: v * 2.0)
+        elif fx == "beam":
+            g("length", lambda v: max(v, R * 1.1))
+            l["width"] = round(2 + 0.8 * T, 2)
+        elif fx == "projectile":
+            g("size", lambda v: v * 1.8)
+            g("speed", lambda v: v * 1.4)
+            g("range", lambda v: max(v, R))
+        elif fx == "pillar":
+            g("radius", lambda v: v * 1.6)
+            g("height", lambda v: v * 1.8)
+        elif fx == "burst":
+            g("size", lambda v: v * 1.6)
+            g("count", lambda v: v * 1.5)
+        elif fx == "debris":
+            g("count", lambda v: v * 1.6)
+            g("size", lambda v: v * 1.5)
+        elif fx == "cone":
+            g("length", lambda v: max(v, R))
+            l["angle"] = 60
+        elif fx == "cyclone":
+            g("radius", lambda v: v * 1.7)
+            g("height", lambda v: v * 2)
+        elif fx == "spikes":
+            g("length", lambda v: max(v, R * 0.9))
+            g("height", lambda v: v * 1.6)
+            g("count", lambda v: v + 3)
+        elif fx == "trail":
+            g("width", lambda v: v * 1.8)
+        elif fx == "shake":
+            g("intensity", lambda v: min(1.2, v * 1.3))
+        elif fx == "tether":
+            g("width", lambda v: v * 2)
+        elif fx == "meteor":
+            g("radius", lambda v: v * 1.6)
+            g("size", lambda v: v * 2)
+            g("count", lambda v: v + 4)
+        elif fx == "summon":
+            g("size", lambda v: v * 1.5)
+            g("count", lambda v: v + 2)
+        elif fx == "lightning":
+            g("count", lambda v: v + 2)
+        elif fx == "charge":
+            g("size", lambda v: v * 1.4)
+        elif fx == "aura":
+            g("size", lambda v: v * 1.2)
+        elif fx == "shield":
+            g("radius", lambda v: v * 1.3)
+    return layers
+
+
+HERO_RULES = [  # (priority group, shape, regex); group 0 = creatures/figures, 1 = big objects, 2 = structures
+    (0, "serpent", r"\b(dragons?|wyrms?|serpents?|snakes?|eels?|hydra|naga)\b"),
+    (0, "bird", r"\b(phoenix|firebird|eagles?|hawks?|falcons?|owls?|ravens?|crows?|swans?|birds?|cranes? of)\b"),
+    (0, "beast", r"\b(wolf|wolves|hounds?|lions?|tigers?|fox|foxes|horses?|steeds?|stallions?|boars?|elephants?|bears?"
+                 r"|oxen|ox|bulls?|stags?|rams?|monkeys?|apes?|frogs?|toads?|tortoise|turtles?|beasts?|cats?)\b"),
+    (0, "giant", r"\b(colossus|colossi|titans?|giants|(?:giant|towering|huge) (?:stone |shadow |ghost |ghostly )?"
+                 r"(?:warrior|figure|hoplite|knight|samurai|shadow|ghost|statue|king|soldier|man|woman|guardian))\b"),
+    (1, "blade", r"\b(?:giant|huge|enormous|colossal|towering|massive|vast|titanic|mountain-sized|falling|great) "
+                 r"(?:[\w-]+ ){0,2}?([\w-]*(?:swords?|blades?|katanas?|spears?|lances?|axes?|hammers?|oars?))\b"),
+    (1, "hand", r"\b(hands?|fists?|claws?|palms?)\b"),
+    (1, "eye", r"\b((?:giant|huge|vast|great|enormous|single|third|all-seeing|burning|glowing|watching) eyes?|an eye"
+               r"|eyes? (?:opens?|of the|the size)|eye the size)\b"),
+    (1, "meteor", r"\b(meteors?|comets?|falling stars?|peak|mountain)\b"),
+    (1, "rain", r"\b(rain of|rains? down|volleys?|hail of|shower of|arrows)\b"),
+    (1, "wave", r"\b(tidal|waves?|tides?|tsunami|floods?)\b"),
+    (1, "tornado", r"\b(tornado|whirlwind|cyclone|twister|vortex|waterspout)\b"),
+    (1, "army", r"\b(army|soldiers|hoplites|legion|warriors|riders|horsemen|phalanx|ghosts|spirits|knights|host of)\b"),
+    (1, "storm", r"\b(thunderheads?|storm ?clouds?|thunderclouds?)\b"),
+    (2, "wings", r"\b((?:feathered|angel|angelic|burning|golden|great|giant|huge|fiery|flaming|blazing|bright|"
+                 r"spectral|ghostly) wings|wings? (?:spread|unfurl|open|burst|flare|of (?:fire|flame|light|feathers)))\b"),
+    (2, "cage", r"\b(cages?|birdcage)\b"),
+    (2, "chains", r"\b(chains?|shackles?|fetters?)\b"),
+    (2, "tree", r"\b(trees?|beanstalk|vines?|roots|pine|oak)\b"),
+    (2, "wall", r"\b(walls?|gates?|ramparts?|barricades?|palisades?)\b"),
+    (2, "tower", r"\b(towers?|spires?|pillars?|columns?|obelisks?|lighthouse)\b"),
+    (2, "emblem", r"\b(sigils?|seals?|circles?|clocks?|clock-faces?|wheels?|gears?|cogs?|crowns?|mandalas?|glyph|"
+                  r"calligraphy|halo|compass)\b"),
+    (2, "orb", r"\b(suns?|moons?|planets?|sunrise|egg)\b"),
+]
+SPECIES = {  # matched word stem -> species the renderer/runtime draws
+    "dragon": "dragon", "wyrm": "dragon", "hydra": "dragon", "phoenix": "phoenix", "firebird": "phoenix",
+    "eagle": "eagle", "hawk": "eagle", "falcon": "eagle", "owl": "owl", "raven": "raven", "crow": "raven",
+    "swan": "swan", "wolf": "wolf", "wolves": "wolf", "hound": "wolf", "lion": "lion", "tiger": "lion",
+    "fox": "fox", "foxes": "fox", "cat": "fox", "horse": "horse", "steed": "horse", "stallion": "horse",
+    "stag": "horse", "boar": "boar", "elephant": "elephant", "bear": "bear", "ox": "ox", "oxen": "ox", "bull": "ox",
+    "ram": "ox", "monkey": "monkey", "ape": "monkey", "frog": "frog", "toad": "frog", "tortoise": "tortoise",
+    "turtle": "tortoise", "spear": "spear", "lance": "spear", "axe": "axe", "hammer": "hammer", "oar": "sword",
+    "arrow": "spear", "katana": "sword", "claw": "claw", "fist": "fist", "clock": "clock", "clock-face": "clock",
+    "wheel": "gear", "gear": "gear", "cog": "gear", "crown": "crown", "halo": "halo", "moon": "moon",
+    "planet": "moon", "egg": "egg", "peak": "mountain", "mountain": "mountain", "arrows": "arrows",
+}
+ELEMENT_HERO = {  # ultimate/awakening fallback when the text names no set-piece (picked per kit, for variety)
+    "fire": [("bird", "phoenix"), ("meteor", "meteor"), ("serpent", "dragon"), ("orb", "sun")],
+    "lightning": [("storm", "storm"), ("serpent", "dragon"), ("blade", "spear")],
+    "ice": [("tower", "crystal"), ("blade", "sword"), ("wall", "glacier")],
+    "water": [("wave", "wave"), ("serpent", "serpent"), ("tornado", "waterspout")],
+    "wind": [("tornado", "tornado"), ("bird", "eagle")],
+    "earth": [("hand", "fist"), ("giant", "colossus"), ("meteor", "mountain")],
+    "shadow": [("hand", "claw"), ("eye", "eye"), ("serpent", "serpent")],
+    "light": [("blade", "sword"), ("wings", "wings"), ("orb", "sun")],
+    "nature": [("tree", "tree"), ("serpent", "vine")],
+    "wealth": [("emblem", "coin"), ("rain", "coins")],
+    "sound": [("emblem", "sigil"), ("wave", "wave")],
+    "venom": [("serpent", "serpent")],
+    "mist": [("army", "ghosts"), ("hand", "claw")],
+    "arcane": [("emblem", "sigil"), ("eye", "eye"), ("rain", "stars")],
+}
+
+
+def hero_pick(text, kit_name=None):
+    """The set-piece an ability's description names: (shape, species) or None. Creatures beat objects beat
+    structures; within a group the first one named wins."""
+    low = clean(text)
+    best = None
+    for grp, shape, rx in HERO_RULES:
+        m = re.search(rx, low)
+        if m and (best is None or (grp, m.start()) < best[0]):
+            word = (m.group(m.lastindex) if m.lastindex else m.group(0)).split()[-1]
+            stem = word.split("-")[-1]
+            stem = stem if stem in SPECIES else stem.rstrip("s") if stem.rstrip("s") in SPECIES else stem
+            sp = SPECIES.get(stem) or {"blade": "sword", "hand": "hand", "eye": "eye", "meteor": "meteor",
+                                       "rain": "arrows" if "arrow" in low else "stars", "emblem": "sigil",
+                                       "orb": "sun", "tree": "tree", "tower": "tower", "giant": "colossus",
+                                       "serpent": "serpent", "bird": "eagle", "beast": "wolf"}.get(shape, shape)
+            if shape == "beast" and stem in ("beast", "beasts"):
+                sp = "wolf"
+            best = ((grp, m.start()), shape, sp)
+    if best is None and kit_name:
+        return hero_pick(kit_name) if kit_name != text else None
+    return best and (best[1], best[2])
+
+
+def hero_layer(shape, species, c, at, strike, ult=False):
+    """One hero set-piece. `dist` = studs ahead where it strikes (0 = on the caster), `strike` = seconds after `at`
+    when it hits, `size` = its main dimension in studs."""
+    R, T = min(c.r, 160.0), c.T
+    tf = 0.75 + 0.09 * T + (0.25 if ult else 0.0)
+    self_centred = c.kind in ("zone", "buff", "transform", "stance") or c.base in (
+        "GROUND_POUND", "LEAP_SLAM", "POWER_SURGE", "WAR_CRY", "TRANSFORM_BURST", "ULT_GROUND", "PLANT_SIGIL",
+        "CYCLONE_SPIN", "AWAKEN")
+    dist = 0.0 if self_centred else round(clamp(R * 0.6, 8, 90), 1)
+    if self_centred and shape in ("blade", "meteor", "hand", "cage", "giant", "tower", "tree", "chains", "wall"):
+        dist = round(clamp(R * 0.4, 10, 50), 1)       # lands in front of the caster, not on him
+    size = {
+        "serpent": clamp(R * 1.4, 40, 220), "bird": clamp(R * 0.7, 24, 110), "beast": clamp(R * 0.22, 9, 36),
+        "giant": clamp(R * 0.6, 30, 90), "hand": clamp(R * 0.35, 12, 50), "eye": clamp(R * 0.5, 16, 80),
+        "blade": clamp(R * 0.7, 24, 90), "meteor": clamp(R * 0.18, 7, 30), "rain": clamp(R * 0.5, 12, 60),
+        "wave": clamp(R * 0.8, 24, 120), "tornado": clamp(R * 0.8, 40, 140), "army": clamp(R * 0.5, 14, 60),
+        "storm": clamp(R * 0.6, 24, 110), "wings": clamp(14 + 5 * T, 20, 56), "cage": clamp(R * 0.25, 10, 30),
+        "chains": clamp(R * 0.4, 10, 40), "tree": clamp(R * 0.6, 25, 90), "wall": clamp(R * 0.8, 20, 90),
+        "tower": clamp(R * 0.6, 30, 100), "emblem": clamp(R * 0.7, 16, 120), "orb": clamp(R * 0.25, 10, 40),
+    }[shape] * tf
+    if shape in ("wave", "army", "beast"):        # travel from the caster to the far edge of the range
+        dist = round(clamp(R, 12, 150), 1)
+    if shape == "wings":
+        dist = 0.0
+    dur = {"serpent": 1.8, "bird": 1.6, "beast": 1.4, "giant": 2.2, "hand": 1.6, "eye": 2.6, "blade": 1.9,
+           "meteor": 1.6, "rain": 1.8, "wave": 1.8, "tornado": 2.4, "army": 1.9, "storm": 2.6, "wings": 2.4,
+           "cage": 1.8, "chains": 1.8, "tree": 2.4, "wall": 2.4, "tower": 2.2, "emblem": 2.4, "orb": 2.4}[shape]
+    lead = {"serpent": 0.55, "bird": 0.5, "beast": 0.45, "giant": 0.7, "hand": 0.45, "eye": 0.6, "blade": 0.4,
+            "meteor": 0.5, "rain": 0.35, "wave": 0.5, "tornado": 0.3, "army": 0.55, "storm": 0.5, "wings": 0.25,
+            "cage": 0.3, "chains": 0.3, "tree": 0.35, "wall": 0.35, "tower": 0.35, "emblem": 0.3, "orb": 0.6}[shape]
+    s = lead if strike is None else max(strike, 0.2)
+    return L("hero", at, shape=shape, species=species, anchor="feet", dist=dist, size=round(size, 1),
+             strike=round(s, 2), dur=round(dur + (0.8 if ult else 0.0) + s, 2), color="main", color2="second",
+             from_text=True)
+
+
+def ult_extras(c, at_gather, at_hit, gather, big):
+    """Gather -> detonation -> aftermath for ultimates and awakenings."""
+    return [L("lift", at_gather, anchor="feet", radius=round(big * 0.6, 1), count=24 + 2 * c.T, dur=round(gather, 2),
+              color="second"),
+            L("rays", at_hit, anchor="feet", radius=round(big * 0.5, 1), count=7, height=160, dur=1.6, color="core"),
+            L("field", at_hit, anchor="feet", radius=round(big, 1), dur=3.2, color="main")]
+
+
+def knock_of(cc, base, kind):
+    t = (cc or "").lower()
+    m = re.search(r"(launch|lift|carried up|knock ?up)\D{0,12}(\d+)", t)
+    if m:
+        return "up", float(m.group(2))
+    m = re.search(r"(knockback|knock back|push|repel|shove|throw|blast back)\D{0,12}(\d+)", t)
+    if m:
+        return "back", float(m.group(2))
+    m = re.search(r"(pull|drag|draw|reel)\D{0,12}(\d+)", t)
+    if m:
+        return "pull", float(m.group(2))
+    if re.search(r"knockdown|knocked down|slam", t):
+        return "down", 6.0
+    if kind in ("buff", "stance") or t.startswith("none"):
+        return "none", 0.0
+    return {"RISING_LAUNCH": ("up", 10.0), "LEAP_SLAM": ("up", 8.0), "GROUND_POUND": ("up", 8.0),
+            "GRAB_HAUL": ("pull", 10.0), "CYCLONE_SPIN": ("pull", 6.0), "ULT_GROUND": ("up", 14.0),
+            "ULT_ASCEND": ("up", 14.0), "EARTH_RAISE": ("up", 9.0), "SKY_CALL": ("down", 6.0)}.get(base, ("back", 10.0))
+
+
+def motion_of(base, c, marks, gap):
+    """How the caster's root moves during the ability (the game moves the HumanoidRootPart; previews follow it)."""
+    R = min(c.r, 160.0)
+    if base in ("LUNGE_DASH", "MOUNT_CHARGE"):
+        return {"type": "dash", "from": "HitStart", "to": "HitEnd", "dist": round(clamp(R, 10, 90), 1)}
+    if base == "FLASH_STEP":
+        return {"type": "teleport", "from": "Teleport", "dist": round(clamp(R * 0.8, 10, 70), 1)}
+    if base == "LEAP_SLAM":
+        return {"type": "leap", "from": "SFX_Jump", "to": "VFX_Impact", "dist": round(clamp(R * 0.5, 6, 40), 1),
+                "height": round(clamp(6 + R * 0.25, 8, 26), 1)}
+    if base == "RISING_LAUNCH":
+        return {"type": "hop", "from": "HitStart", "height": 7.0, "dur": 0.7}
+    if base == "ULT_ASCEND":
+        return {"type": "rise", "from": "VFX_Windup", "to": "VFX_Ultimate", "height": 16.0, "hold": 1.0}
+    if base == "AWAKEN":
+        return {"type": "rise", "from": "VFX_Windup", "to": "VFX_Awaken", "height": 5.0, "hold": 0.8}
+    if c.kind == "dash" and base in ("SWEEP_ARC", "CYCLONE_SPIN", "COUNTER_GUARD"):
+        return {"type": "dash", "from": "HitStart", "to": "HitEnd", "dist": round(clamp(R * 0.8, 8, 60), 1)}
+    return None
+
+
+def strike_of(base, c, hit, layers, mv, motion):
+    """What the hit does to targets: where (shape/reach), when (seconds after `at`, one per hit) and how hard."""
+    R = min(c.r, 160.0)
+    knock, power = knock_of(mv.get("cc"), base, c.kind)
+    times = [0.0]
+    shape, reach, centre, radius, width = "cone", R, 0.0, 0.0, 0.0
+    for l in layers:
+        if l["at"] != hit:
+            continue
+        if l["fx"] == "projectile":
+            times = [round(l["range"] / max(l["speed"], 1) * 0.6, 2)]
+            shape, reach, width = "line", l["range"], max(6.0, l["size"] * 2.5)
+        elif l["fx"] == "beam":
+            shape, reach, width = "line", l["length"], max(6.0, l["width"] * 2.5)
+            times = [0.05, 0.2, 0.35]
+    if base in ("LEAP_SLAM", "GROUND_POUND", "POWER_SURGE", "WAR_CRY", "TRANSFORM_BURST", "ULT_GROUND", "PLANT_SIGIL",
+                "CYCLONE_SPIN", "AWAKEN") or c.kind in ("zone",):
+        shape, radius = "circle", clamp(R, 10, 160)
+        if base == "CYCLONE_SPIN" or c.kind == "zone":
+            times = [0.0, 0.3, 0.6]
+    elif base in ("SKY_CALL", "HURL_OVERHEAD", "GRAB_HAUL", "SUMMON_COMMAND", "ULT_ASCEND"):
+        shape = "point"
+        centre = clamp(R * (0.7 if base == "HURL_OVERHEAD" else 0.6), 8, 90)
+        radius = clamp(R * 0.35, 6, 50)
+        for l in layers:
+            if l["at"] == hit and l.get("anchor") == "front" and l.get("dist"):
+                centre = l["dist"]
+                break
+        if base == "HURL_OVERHEAD":
+            times = [round(centre / clamp(R * 2.24, 63, 154), 2)]
+        if base == "SUMMON_COMMAND":
+            times = [0.4, 0.8]
+    elif base in ("LUNGE_DASH", "MOUNT_CHARGE", "FLASH_STEP", "EARTH_RAISE") or (motion and motion["type"] == "dash"):
+        shape, width = "line", 8.0
+        reach = motion["dist"] if motion else clamp(R * 1.1, 14, 80)
+    elif base in ("SWEEP_ARC", "RISING_LAUNCH", "COUNTER_GUARD"):
+        shape, reach = "cone", clamp(R, 8, 40)
+    for l in layers:   # a hero set-piece lands later: one more hit
+        if l["fx"] == "hero" and l["at"] == hit and l["strike"] > 0.15:
+            times.append(l["strike"])
+    out = {"at": hit, "times": sorted(set(round(t, 2) for t in times)), "shape": shape, "knock": knock,
+           "power": power}
+    if shape in ("cone", "line"):
+        out["reach"] = round(reach, 1)
+    if shape == "cone":
+        out["angle"] = 70
+    if shape == "line":
+        out["width"] = round(width, 1)
+    if shape in ("circle", "point"):
+        out["radius"] = round(radius, 1)
+    if shape == "point":
+        out["centre"] = round(centre, 1)
+    return out
+
+
 def markers(folder, clip):
     a = json.load(open(os.path.join(CLIPS, folder, clip + ".json")))
     out = {}
     for m in a.get("markers", []):
         out.setdefault(m["name"], float(m["t"]))
     return out, float(a["length"])
+
+
+def gap_of(marks, a, b, d=0.4):
+    return round(max(0.08, marks.get(b, marks.get(a, 0) + d) - marks.get(a, 0)), 2)
 
 
 def seed_of(*parts):
@@ -595,6 +904,10 @@ def build():
         kit_motifs = motifs_of(" ".join(kit_texts) + " " + k["signature_color"]) or [ELEMENT_MOTIF[kit_el]]
         entry = {"grade": k["grade"], "element": kit_el, "inverted": kit_inv, "palette": kit_pal,
                  "motif": kit_motifs[0], "abilities": {}}
+        kit_hero = hero_pick(k["name"].replace("???", "") + " " + k["signature_color"])
+        fallback = ELEMENT_HERO[kit_el]
+        fallback = fallback[seed_of(k["name"]) % len(fallback):] + fallback[:seed_of(k["name"]) % len(fallback)]
+        used = set()
         for mv in k["moves"]:
             mm = e["moves"][mv["key"]]
             marks, length = markers(folder, mm["tap"])
@@ -620,6 +933,31 @@ def build():
                 if lay:
                     lay["from_text"] = True
                     layers.append(lay)
+            layers = epic(layers, c)
+            c.base = mm["base"]
+            ult = mv["key"] == "F" or mm["base"] in ("ULT_ASCEND", "ULT_GROUND")
+            hp = hero_pick(text)
+            if hp is None and ult:
+                hp = kit_hero if kit_hero and kit_hero[0] not in used else next(
+                    (o for o in fallback if o[0] not in used), fallback[0])
+            if hp and hp[0] == "bird" and el == "fire":
+                hp = ("bird", "phoenix")
+            if hp:
+                used.add(hp[0])
+                if ult and ("VFX_Windup" in marks or "VFX_Gather" in marks):
+                    h_at = "VFX_Windup" if "VFX_Windup" in marks else "VFX_Gather"
+                    h_s = marks[hit] - marks[h_at]
+                elif "VFX_Windup" in marks and marks[hit] - marks["VFX_Windup"] >= 0.3:
+                    h_at, h_s = "VFX_Windup", marks[hit] - marks["VFX_Windup"]
+                else:
+                    h_at, h_s = hit, None
+                layers.append(hero_layer(hp[0], hp[1], c, h_at, h_s, ult))
+            if ult:
+                big = clamp(min(c.r, 160.0) * 0.9, 30, 150)
+                g0 = "VFX_Windup" if "VFX_Windup" in marks else "VFX_Gather" if "VFX_Gather" in marks else hit
+                layers += ult_extras(c, g0, hit, max(0.3, marks[hit] - marks[g0]), big)
+            motion = motion_of(mm["base"], c, marks, None)
+            strike = strike_of(mm["base"], c, hit, layers, mv, motion)
             if k["grade"] == "Outer God" and mv["key"] == "Z":      # Emperor's Night: the 100-stud blinding dome
                 layers = [l for l in layers if l["fx"] not in ("zone", "darken")]
                 layers += [L("darken", "Release", intensity=0.75, dur=3.0),
@@ -635,22 +973,41 @@ def build():
             entry["abilities"][mv["key"]] = {
                 "name": mv["name"], "base": mm["base"], "clip": mm["tap"], "element": el, "palette": pal,
                 "inverted": inv or kit_inv, "motif": motif, "motif2": motif2, "seed": seed_of(k["name"], mv["key"]),
-                "hit": hit, "layers": layers, "hold": hold, "text": text,
+                "hit": hit, "layers": layers, "hold": hold, "text": text, "strike": strike,
             }
+            if motion:
+                entry["abilities"][mv["key"]]["motion"] = motion
         c = Ctx(k, {"range_studs": 10, "damage_tier": 1, "kind": "m1"}, {}, kit_el, kit_motifs[0], "spark", kit_inv, weapon)
         m1 = e["moves"]["M1"]
         entry["abilities"]["M1"] = {"name": "M1 string", "base": m1["base"], "clips": m1["clips"], "element": kit_el,
                                     "palette": kit_pal, "inverted": kit_inv, "motif": kit_motifs[0], "motif2": "spark",
-                                    "seed": seed_of(k["name"], "M1"), "hits": m1_layers(c, m1["hits"], kit_motifs[0])}
+                                    "seed": seed_of(k["name"], "M1"), "hits": m1_layers(c, m1["hits"], kit_motifs[0]),
+                                    "strikes": [{"at": "HitStart", "times": [0.0], "shape": "cone",
+                                                 "reach": 11.0 if c.long else 9.0, "angle": 80,
+                                                 "knock": ("up" if i == 2 else "back") if i == m1["hits"] - 1 or i == 2
+                                                 else "none", "power": 14.0 if i == m1["hits"] - 1 else 6.0}
+                                                for i in range(m1["hits"])]}
         aw_el = element_of([(aw_text, 1.0), (k["signature_color"], 0.6)]) or kit_el
         aw_pal, aw_inv = palette([aw_text], k["signature_color"], k["grade"])
         aw_mot = motifs_of(aw_text) or [kit_motifs[0]]
         c = Ctx(k, {"range_studs": 40, "damage_tier": 5, "kind": "awaken"}, {}, aw_el, aw_mot[0], "star", aw_inv or kit_inv, weapon)
         aw = e["moves"]["Awaken"]
+        aw_marks, _ = markers(folder, aw["clips"][0])
+        c.base = "AWAKEN"
+        aw_layers = epic(awaken_layers(c), c)
+        hp = hero_pick(aw_text) or kit_hero or fallback[0]
+        if hp[0] == "bird" and aw_el == "fire":
+            hp = ("bird", "phoenix")
+        aw_layers.append(hero_layer(hp[0], hp[1], c, "VFX_Windup", aw_marks["VFX_Awaken"] - aw_marks["VFX_Windup"],
+                                    True))
+        aw_layers += ult_extras(c, "VFX_Windup", "VFX_Awaken", aw_marks["VFX_Awaken"] - aw_marks["VFX_Windup"], 60)
         entry["abilities"]["Awaken"] = {"name": aw["name"], "base": "AWAKEN", "clip": aw["clips"][0], "element": aw_el,
                                         "palette": aw_pal, "inverted": aw_inv or kit_inv, "motif": aw_mot[0],
                                         "motif2": "star", "seed": seed_of(k["name"], "Awaken"), "hit": "VFX_Awaken",
-                                        "layers": awaken_layers(c), "text": aw_text}
+                                        "layers": aw_layers, "text": aw_text,
+                                        "motion": motion_of("AWAKEN", c, aw_marks, None),
+                                        "strike": {"at": "VFX_Awaken", "times": [0.0], "shape": "circle",
+                                                   "radius": 40.0, "knock": "back", "power": 16.0}}
         out["kits"][k["name"]] = entry
     return out, warnings
 
@@ -682,6 +1039,13 @@ FX_DOC = [
     ("flash", "A brief full-screen colour flash (local player's screen)."),
     ("darken", "The screen/sky darkens (ultimates, the ??? dome)."),
     ("shake", "Camera shake of `intensity` (0-1) for `dur` seconds."),
+    ("hero", "**Set-piece** picked from the description: `shape` is one of serpent, bird, beast, giant, hand, eye, "
+             "blade, meteor, rain, wave, tornado, army, storm, wings, cage, chains, tree, wall, tower, emblem, orb; "
+             "`species` refines it (dragon, phoenix, wolf, stone giant, crown, sun...). It forms at `at`, lands at "
+             "`at + strike` `dist` studs ahead, `size` studs big."),
+    ("lift", "Ultimate gather: rocks and motes float up off the ground in a `radius` round the caster."),
+    ("rays", "Ultimate gather: god-rays fan out from above the caster."),
+    ("field", "Ultimate gather: a huge glowing ground sigil that grows under the caster until the detonation."),
 ]
 
 
@@ -715,6 +1079,9 @@ def write_lua(rec):
         "--   Map.Get(kitName, key) -> recipe for \"Z\" \"X\" \"C\" \"V\" \"F\" \"Awaken\"   (Layers, Hold, Palette, ...)",
         "--   Map.M1(kitName, hitIndex) -> recipe for one hit of the M1 string (wraps)",
         "--   Map.ForClip(clipName) -> recipe, kitName, key, phase   (phase \"Tap\" \"Charge\" \"Release\" \"M1\" \"Awaken\")",
+        "-- v2: Layers include fx = \"hero\" set-pieces (shape/species/size/dist/strike) and \"lift\"/\"rays\"/\"field\";",
+        "-- Strike = what the hit does to targets {at, times, shape, reach/radius/centre, knock, power};",
+        "-- Motion = how the caster's root moves {type = dash|teleport|leap|hop|rise, from, to, dist, height}.",
         "local C = Color3.fromRGB",
         "local Map = {}",
         "Map.Kits = {",
@@ -737,11 +1104,17 @@ def write_lua(rec):
                         lines.append("\t\t\t\t\t%s," % lua_val({x: y for x, y in l.items() if x != "from_text"}))
                     lines.append("\t\t\t\t},")
                 lines.append("\t\t\t},")
+                if a.get("strikes"):
+                    lines.append("\t\t\tStrikes = %s," % lua_val(a["strikes"]))
             else:
                 lines.append("\t\t\tLayers = {")
                 for l in a["layers"]:
                     lines.append("\t\t\t\t%s," % lua_val({x: y for x, y in l.items() if x != "from_text"}))
                 lines.append("\t\t\t},")
+                if a.get("strike"):
+                    lines.append("\t\t\tStrike = %s," % lua_val(a["strike"]))
+                if a.get("motion"):
+                    lines.append("\t\t\tMotion = %s," % lua_val(a["motion"]))
                 if a.get("hold"):
                     lines.append("\t\t\tHold = {")
                     for l in a["hold"]:
@@ -777,7 +1150,8 @@ def write_lua(rec):
         "\tlocal hits = kit.M1.Hits",
         "\tlocal hit = hits[((hitIndex - 1) % #hits) + 1]",
         "\treturn { Name = kit.M1.Name, Palette = kit.M1.Palette, Motif = kit.M1.Motif, Motif2 = kit.M1.Motif2,",
-        "\t\tElement = kit.M1.Element, Inverted = kit.M1.Inverted, Seed = kit.M1.Seed + hitIndex, Layers = hit }",
+        "\t\tElement = kit.M1.Element, Inverted = kit.M1.Inverted, Seed = kit.M1.Seed + hitIndex, Layers = hit,",
+        "\t\tStrike = kit.M1.Strikes and kit.M1.Strikes[((hitIndex - 1) % #kit.M1.Strikes) + 1] }",
         "end",
         "",
         "function Map.ForClip(clipName)",
@@ -805,19 +1179,21 @@ def hexc(c):
 
 
 def write_md(rec, warnings):
-    md = ["# Constellation powers: particles & effects (v3)", "",
+    md = ["# Constellation powers: particles & effects (v3, recipes v2)", "",
           "Every ability's animation already carries markers (`VFX_Windup`, `Release`, `HitStart`, `VFX_Impact`, "
           "`VFX_Ultimate`...). This adds the effects that fire on them: one **recipe** per ability, built from its "
           "base animation type plus its own VFX description.", "",
           "* **Recipes:** `Animations/Spec/Powers_VFX.json` and `Animations/Roblox/PowerVFXMap.lua` (generated).",
           "* **Runtime:** `Animations/Roblox/PowerVFX.lua` builds every layer from Neon parts, ParticleEmitters (built-in "
           "Roblox textures, swappable), Beams and Tweens, and plays a recipe on a DataAnimator track's markers.",
-          "* **Previews:** `Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Abilities.gif` show the "
-          "animations with the effects drawn in (same recipes).",
-          "* **Regenerate:** `python3 _Source/animation/authoring/powers_vfx_build.py`, then `json2luau.py`. Previews: "
-          "`showcase_powers.py -- --fxkits <dir> 12 <chunk> <nchunks>` (Blender), then "
-          "`_Source/animation/vfx_composite.py <dir>/<Kit> <out>` and ffmpeg.", "",
-          "![Twelve abilities at the peak of their effects](Powers_VFX_Samples.png)", "",
+          "* **Showcase reels:** `Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Showcase.mp4`, about 30 "
+          "seconds per kit at 24 fps: the caster in an arena with training dummies, a game camera, and every move at "
+          "its real range (floor grid 10 studs, rings every 25). Dummies are hit, launched and knocked back as the "
+          "move's `Strike` says, with damage numbers. `<Kit>_Abilities.gif` is the plain animation sheet.",
+          "* **Regenerate:** `python3 _Source/animation/authoring/powers_vfx_build.py`, then `json2luau.py`. Reels: "
+          "`python3 _Source/animation/vfx_reel.py <out_dir> [kit names...]` (numpy + OpenCV + ffmpeg, no Blender; "
+          "`AK_JOBS` workers, `AK_CRF` quality); it also writes `chapters.json` with each move's start time.", "",
+          "![Showcase reel frames](Powers_VFX_Samples.png)", "",
           "## How a recipe is made", "",
           "1. **Base layers.** Each of the 25 base animation types has a default set of layers on its markers: "
           "PALM_BLAST charges in the hand on `VFX_Windup` and fires a projectile on `Release`; GROUND_POUND throws a "
@@ -832,8 +1208,19 @@ def write_md(rec, warnings):
           "embers, stars, glyphs, ink...), else the element's default.",
           "5. **Extra shapes** the text names that the base doesn't already draw (beams, chains, meteors, ghostly "
           "soldiers, pillars, domes, cracks, lightning, spikes...), up to two, on the ability's hit marker.",
-          "6. **Sizes** from `range_studs` and `damage_tier`. M1 strings get one small slash/punch per hit with a "
-          "bigger finisher; Awakenings get flash + pillar + rings + a lasting aura.", "",
+          "6. **Sizes** from `range_studs` and `damage_tier`, at full scale: rings and zones reach the ability's "
+          "range, beams run its full length, slashes are 8-48 studs across. M1 strings get one slash/punch per hit "
+          "with a bigger finisher that flies; Awakenings get flash + pillar + rings + a lasting aura.",
+          "7. **Hero set-piece** (v2). The ability's text is matched against shape rules (\"a serpent of water\", "
+          "\"a colossus\", \"a crown of lightning\", \"the peak falls\"...); ultimates and F moves always get one, "
+          "falling back to the kit's signature or its element. It forms on `VFX_Windup` (ultimates) or `VFX_Gather` "
+          "and strikes on the hit marker.",
+          "8. **Gather** (v2). Ultimates add `lift`, `rays` and `field` from the wind-up to the detonation, so the "
+          "move builds up for its whole charge before it goes off.",
+          "9. **Strike and Motion** (v2). `Strike` = `{at, times, shape = cone|line|circle|point, reach, angle, width, "
+          "radius, knock = up|back|pull|down|none, power}` from the base type, range and crowd control "
+          "(\"launch 12\", \"knockback 20\"...). `Motion` = dash / teleport / leap / hop / rise with distance and "
+          "height. `PowerVFX.GetStrike` and `GetMotion` return them for hit detection and root motion.", "",
           "## Effect types", "", "| fx | what it draws |", "|---|---|"]
     md += ["| `%s` | %s |" % (k, v) for k, v in FX_DOC]
     md += ["", "Common fields: `at` (marker), `delay`, `dur`, `anchor` (`hand_r`, `hand_l`, `hands`, `tip` = weapon tip, "
@@ -846,7 +1233,8 @@ def write_md(rec, warnings):
             lay = a.get("layers") or [l for h in a["hits"] for l in h]
             fx = []
             for l in lay:
-                n = l["fx"] + ("*" if l.get("from_text") else "")
+                n = l["fx"] + ("(%s)" % (l.get("species") or l["shape"]) if l["fx"] == "hero" else "") + \
+                    ("*" if l.get("from_text") else "")
                 if n not in fx:
                     fx.append(n)
             pal = " ".join("`%s`" % hexc(a["palette"][p]) for p in ("main", "second", "accent"))
