@@ -4,6 +4,9 @@
     xvfb-run -a blender -b --factory-startup --python _Source/animation/showcase_powers.py -- <frames_dir> [fps]
   Kits: per constellation, its real Z X C V F, M1 string and Awakening clips side by side, labelled.
     ... showcase_powers.py -- --kits <frames_root> [fps] [chunk] [nchunks]   (writes <frames_root>/<Kit>/f_*.png)
+  Kits with effects: same, but figures only (transparent background, roomier cells) plus layout.json with the
+  camera and every cell's clips; _Source/animation/vfx_composite.py then draws floor, particles and glow.
+    ... showcase_powers.py -- --fxkits <frames_root> [fps] [chunk] [nchunks]
 
 Writes f_0000.png ... ; turn them into a GIF / MP4 with ImageMagick or ffmpeg (see README section 6).
 Reuses the figure, prop and easing code of preview_anim.py (same rig, same look).
@@ -39,6 +42,7 @@ CELLS = [
     ("M1_WEAPON", ["Base_M1_WEAPON_M1_%d" % i for i in range(1, 6)]),
 ]
 COLS, CW, CH = 5, 7.2, 9.0
+FX = [False]          # --fxkits: transparent figures-only frames + layout.json for the VFX compositor
 PAUSE = 0.35          # seconds of idle between loops
 PERIOD = [3.0]
 
@@ -65,7 +69,7 @@ def at(seq, t, period):
     return a, tr, L
 
 
-def frame(cells, t, out, cols=COLS, title=None, stagger=True, numbered=True):
+def frame(cells, t, out, cols=COLS, title=None, stagger=True, numbered=True, layout=None):
     COLS = cols
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scn = bpy.context.scene
@@ -84,6 +88,12 @@ def frame(cells, t, out, cols=COLS, title=None, stagger=True, numbered=True):
             PA["_box"]("prop", c, s, W[hand], off, col)
         PA["_text"](("%d %s" % (i + 1, label)) if numbered else label, off + Vector((0, 1.5, -3.9)),
                     0.5 if numbered else 0.44, (1, 0.9, 0.7))
+        if layout is not None:
+            layout["cells"].append({"label": label, "off": list(off), "clips": [a["name"] for a, _, _ in seq],
+                                    "lengths": [L for _, _, L in seq],
+                                    "shift": PERIOD[0] * (i * 7 % len(cells)) / len(cells) if stagger else 0.0})
+        if FX[0]:
+            continue
         me = bpy.data.meshes.new("floor")
         me.from_pydata([(2.6, -2.2, -3.02), (-2.6, -2.2, -3.02), (-2.6, 1.6, -3.02), (2.6, 1.6, -3.02)], [], [(0, 3, 2, 1)])
         fl = bpy.data.objects.new("floor", me)
@@ -112,13 +122,22 @@ def frame(cells, t, out, cols=COLS, title=None, stagger=True, numbered=True):
     if scn.world is None:
         scn.world = bpy.data.worlds.new("w")
     scn.world.color = (0.03, 0.03, 0.035)
-    px = 26
+    px = 24 if FX[0] else 26
     scn.render.resolution_x = int(width * px)
     scn.render.resolution_y = int(height * px)
     if height > width:
         cam_d.sensor_fit = 'VERTICAL'
         cam_d.ortho_scale = height + 0.6
     scn.view_settings.view_transform = 'Standard'
+    if FX[0]:
+        scn.render.film_transparent = True
+        scn.render.image_settings.color_mode = 'RGBA'
+    if layout is not None:
+        bpy.context.view_layer.update()
+        layout.update({"cam_matrix": [list(r) for r in cam.matrix_world], "ortho_scale": cam_d.ortho_scale,
+                       "sensor_fit": cam_d.sensor_fit, "res": [scn.render.resolution_x, scn.render.resolution_y],
+                       "cw": CW, "ch": CH, "cols": COLS, "rows": rows, "pause": PAUSE, "period": PERIOD[0],
+                       "fig_rot_deg": 62.0})
     scn.render.filepath = out
     bpy.ops.render.render(write_still=True)
 
@@ -127,13 +146,19 @@ def short(s, n=26):
     return s if len(s) <= n else s[: n - 2].rstrip(" ,;:'-") + ".."
 
 
-def kits_main(argv):
+def kits_main(argv, fx=False):
+    global CW, CH
+    if fx:
+        FX[0] = True
+        CW, CH = 9.6, 10.0
     root = argv[0]
     fps = float(argv[1]) if len(argv) > 1 else 12.0
     chunk = int(argv[2]) if len(argv) > 2 else 0
     nchunks = int(argv[3]) if len(argv) > 3 else 1
     man = json.load(open(os.path.join(PA["ROOT"], "Animations", "Spec", "Powers_Manifest.json")))["kits"]
     names = list(man)[chunk::nchunks]
+    if os.environ.get("AK_KITS"):                      # e.g. AK_KITS="Tesla,???" renders only those kits
+        names = [n for n in os.environ["AK_KITS"].split(",") if n in man]
     for kname in names:
         e = man[kname]
         folder = os.path.join(DATA, *e["folder"].split("/"))
@@ -151,9 +176,13 @@ def kits_main(argv):
         os.makedirs(out, exist_ok=True)
         grade = "??? (Outer God)" if e["grade"] == "Outer God" else e["grade"]
         title = "%s  -  %s %s  -  %s" % (kname, grade, e["type"], "bare-handed" if e["weapon"] == "none" else e["weapon"])
+        layout = {"kit": kname, "folder": e["folder"], "weapon": e["weapon"], "fps": fps, "frames": n,
+                  "title": title, "cells": []} if fx else None
         for f in range(n):
             frame(cells, f / fps, os.path.join(out, "f_%04d.png" % f), cols=4, title=title, stagger=False,
-                  numbered=False)
+                  numbered=False, layout=layout if f == 0 else None)
+            if f == 0 and layout is not None:
+                json.dump(layout, open(os.path.join(out, "layout.json"), "w"), indent=1)
         print("[showcase] %s: %d frames -> %s" % (kname, n, out))
 
 
@@ -161,6 +190,8 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if argv and argv[0] == "--kits":
         return kits_main(argv[1:])
+    if argv and argv[0] == "--fxkits":
+        return kits_main(argv[1:], fx=True)
     outdir = argv[0]
     fps = float(argv[1]) if len(argv) > 1 else 12.0
     os.makedirs(outdir, exist_ok=True)

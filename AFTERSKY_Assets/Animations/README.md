@@ -14,6 +14,8 @@ model file** with a runtime that plays them live or turns them into publishable 
 | `Spec/AFTERSKY_Animation_Design.md` | design rules, timing tables, marker vocabulary; links to every animator's spec |
 | `Spec/Constellation_Powers.md`, `Spec/Powers_Manifest.json` | v3 constellation powers: the 25 base animation types and which one every ability uses (generated) |
 | `Roblox/PowerAnimationMap.lua` | v3 ability -> clip names (generated; packaged into the rbxmx like the rest of `Roblox/`) |
+| `Spec/Powers_VFX.md`, `Spec/Powers_VFX.json` | v3 particles & effects: one recipe per ability (generated) |
+| `Roblox/PowerVFX.lua`, `Roblox/PowerVFXMap.lua` | the effects runtime (plays recipes on animation markers) and the generated recipes |
 | `_Legacy_v2/` | the v2 constellation kit animations, kept for reference only (not packaged; their abilities no longer exist) |
 | `Spec/ANIMATION_INDEX.md` | generated table of every animation |
 | `Creatures/` | creature animations (Blender; not part of this pipeline) |
