@@ -1,0 +1,97 @@
+{
+  "name": "Baba_Yaga_V_Charge", "length": 0.4, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [2.2, -15.1, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [14.4, 0, 14.9]},
+      "RightLowerLeg": {"r": [-49.3, 0, 0]},
+      "RightFoot": {"r": [34.7, 10, -13.9]},
+      "LeftUpperLeg": {"r": [24.2, 0, -11.6]},
+      "LeftLowerLeg": {"r": [-49.5, 0, 0]},
+      "LeftFoot": {"r": [22.5, 0.8, 11]},
+      "UpperTorso": {"r": [5.4, -14.8, 0]},
+      "Head": {"r": [-8.7, 26.2, -0.8]},
+      "RightUpperArm": {"r": [11.1, -14.6, 122.4]},
+      "RightLowerArm": {"r": [41, 0, 0]},
+      "RightHand": {"r": [95, -90.8, -44.6]},
+      "LeftUpperArm": {"r": [-80.1, 44.4, 1.9]},
+      "LeftLowerArm": {"r": [69.4, 0, 0]},
+      "LeftHand": {"r": [86.2, -42, -50.1]}}},
+    {"t": 0.065, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [2.2, -15.1, 0], "p": [0, -0.244, 0]},
+      "RightUpperLeg": {"r": [14.4, 0, 14.9]},
+      "RightLowerLeg": {"r": [-49.3, 0, 0]},
+      "RightFoot": {"r": [34.7, 10, -13.9]},
+      "LeftUpperLeg": {"r": [24.2, 0, -11.6]},
+      "LeftLowerLeg": {"r": [-49.5, 0, 0]},
+      "LeftFoot": {"r": [22.5, 0.8, 11]}}},
+    {"t": 0.08, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6.72, -14.14, -1.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [13.3, -14.6, 123.94]},
+      "RightLowerArm": {"r": [41, 0, 0]},
+      "RightHand": {"r": [95, -90.8, -44.6]},
+      "LeftUpperArm": {"r": [-77.9, 44.4, 0.36]},
+      "LeftLowerArm": {"r": [69.4, 0, 0]},
+      "LeftHand": {"r": [86.2, -42, -50.1]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "Head": {"r": [-8.7, 26.2, -0.8]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [2.2, -15.1, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [14.4, 0, 14.9]},
+      "RightLowerLeg": {"r": [-49.3, 0, 0]},
+      "RightFoot": {"r": [34.7, 10, -13.9]},
+      "LeftUpperLeg": {"r": [24.2, 0, -11.6]},
+      "LeftLowerLeg": {"r": [-49.5, 0, 0]},
+      "LeftFoot": {"r": [22.5, 0.8, 11]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [5.4, -14.8, 0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [11.1, -14.6, 122.4]},
+      "RightLowerArm": {"r": [41, 0, 0]},
+      "RightHand": {"r": [95, -90.8, -44.6]},
+      "LeftUpperArm": {"r": [-80.1, 44.4, 1.9]},
+      "LeftLowerArm": {"r": [69.4, 0, 0]},
+      "LeftHand": {"r": [86.2, -42, -50.1]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "Head": {"r": [-8.7, 26.2, -0.8]}}},
+    {"t": 0.265, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [2.2, -15.1, 0], "p": [0, -0.156, 0]},
+      "RightUpperLeg": {"r": [14.4, 0, 14.9]},
+      "RightLowerLeg": {"r": [-49.3, 0, 0]},
+      "RightFoot": {"r": [34.7, 10, -13.9]},
+      "LeftUpperLeg": {"r": [24.2, 0, -11.6]},
+      "LeftLowerLeg": {"r": [-49.5, 0, 0]},
+      "LeftFoot": {"r": [22.5, 0.8, 11]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [4.08, -15.46, 1.1]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [8.9, -14.6, 120.86]},
+      "RightLowerArm": {"r": [41, 0, 0]},
+      "RightHand": {"r": [95, -90.8, -44.6]},
+      "LeftUpperArm": {"r": [-82.3, 44.4, 3.44]},
+      "LeftLowerArm": {"r": [69.4, 0, 0]},
+      "LeftHand": {"r": [86.2, -42, -50.1]}}},
+    {"t": 0.33, "ease": "Linear", "pose": {
+      "Head": {"r": [-8.7, 26.2, -0.8]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [2.2, -15.1, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [14.4, 0, 14.9]},
+      "RightLowerLeg": {"r": [-49.3, 0, 0]},
+      "RightFoot": {"r": [34.7, 10, -13.9]},
+      "LeftUpperLeg": {"r": [24.2, 0, -11.6]},
+      "LeftLowerLeg": {"r": [-49.5, 0, 0]},
+      "LeftFoot": {"r": [22.5, 0.8, 11]},
+      "UpperTorso": {"r": [5.4, -14.8, 0]},
+      "Head": {"r": [-8.7, 26.2, -0.8]},
+      "RightUpperArm": {"r": [11.1, -14.6, 122.4]},
+      "RightLowerArm": {"r": [41, 0, 0]},
+      "RightHand": {"r": [95, -90.8, -44.6]},
+      "LeftUpperArm": {"r": [-80.1, 44.4, 1.9]},
+      "LeftLowerArm": {"r": [69.4, 0, 0]},
+      "LeftHand": {"r": [86.2, -42, -50.1]}}}
+  ],
+  "notes": "Baba Yaga V 'Little Hut, Turn Around' (summon) | base SUMMON_COMMAND (Summon and Command) | The hut leaps in on chicken legs and lands on a point up to 50 studs away (0.8 s three-toed shadow): a 22-stud stomp (tier 4, knockback 20 studs). It turns its front to her and stays 5 s as cover, kic | hold: The hut squats on the point and turns in place for 4 s: a 25-stud ring of stamping legs (tier 5 total to anyone who stays inside), and everyone in the ring gets | HOLD: loop while the key is held (charging pose, trembling)."
+}

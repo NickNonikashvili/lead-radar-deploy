@@ -1,0 +1,157 @@
+{
+  "name": "Grey_Eyed_Strategist_X", "length": 1.117, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "spear", "style": "God Tier",
+  "markers": [{"t": 0, "name": "VFX_Windup"}, {"t": 0.343, "name": "HitStart"}, {"t": 0.343, "name": "SFX_Dash"}, {"t": 0.703, "name": "HitEnd"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.117, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15.7, -13.4, 0], "p": [0, -0.57, 0]},
+      "RightUpperLeg": {"r": [22.8, 0, 14.1]},
+      "RightLowerLeg": {"r": [-75, 0, 0]},
+      "RightFoot": {"r": [69.2, 6.5, -17.7]},
+      "LeftUpperLeg": {"r": [74.2, 0, -20.5]},
+      "LeftLowerLeg": {"r": [-87.8, 0, 0]},
+      "LeftFoot": {"r": [29.9, -12.6, 7.2]}}},
+    {"t": 0.132, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-8.5, -20.3, 0]}}},
+    {"t": 0.152, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-21.3, -64, 17.2]},
+      "RightLowerArm": {"r": [66, 0, 0]},
+      "RightHand": {"r": [20.8, 29, 50]},
+      "LeftUpperArm": {"r": [43.6, -2.1, -69.6]},
+      "LeftLowerArm": {"r": [77.6, 0, 0]},
+      "LeftHand": {"r": [36.9, -14.6, -36]}}},
+    {"t": 0.177, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-15.7, -13.4, 0], "p": [0, -0.594, 0]},
+      "RightUpperLeg": {"r": [22.8, 0, 14.1]},
+      "RightLowerLeg": {"r": [-75, 0, 0]},
+      "RightFoot": {"r": [69.2, 6.5, -17.7]},
+      "LeftUpperLeg": {"r": [74.2, 0, -20.5]},
+      "LeftLowerLeg": {"r": [-87.8, 0, 0]},
+      "LeftFoot": {"r": [29.9, -12.6, 7.2]}}},
+    {"t": 0.182, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [5.1, 22.9, 1.7]}}},
+    {"t": 0.192, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-7.78, -19.94, -0.6]}}},
+    {"t": 0.212, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-20.1, -64, 18.04]},
+      "RightLowerArm": {"r": [66, 0, 0]},
+      "RightHand": {"r": [20.8, 29, 50]},
+      "LeftUpperArm": {"r": [44.8, -2.1, -70.44]},
+      "LeftLowerArm": {"r": [77.6, 0, 0]},
+      "LeftHand": {"r": [36.9, -14.6, -36]}}},
+    {"t": 0.242, "ease": "Linear", "pose": {
+      "Head": {"r": [5.1, 22.9, 1.7]}}},
+    {"t": 0.253, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [55.9, -32.5, 15.6]}}},
+    {"t": 0.258, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-26.568, 12.096, 0], "p": [0, -0.85, 0]},
+      "RightUpperLeg": {"r": [-22.9, 0, 2.7]},
+      "RightLowerLeg": {"r": [-42.4, 0, 0]},
+      "RightFoot": {"r": [119.7, -3.3, 5.2]},
+      "LeftUpperLeg": {"r": [82.9, 0, 4]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-57.2, -0.1, 2.6]}}},
+    {"t": 0.273, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-14.04, 11.88, 0]}}},
+    {"t": 0.293, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [132, -1.1, 13.1]},
+      "RightLowerArm": {"r": [5.9, 0, 0]},
+      "RightHand": {"r": [-90.5, 2.4, 50]},
+      "LeftUpperArm": {"r": [27.8, 90.3, -40.2]},
+      "LeftLowerArm": {"r": [66.2, 0, 0]},
+      "LeftHand": {"r": [55.6, -26.9, -49.8]}}},
+    {"t": 0.308, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-24.6, 11.2, 0], "p": [0, -0.85, 0]},
+      "RightUpperLeg": {"r": [-22.9, 0, 2.7]},
+      "RightLowerLeg": {"r": [-42.4, 0, 0]},
+      "RightFoot": {"r": [119.7, -3.3, 5.2]},
+      "LeftUpperLeg": {"r": [82.9, 0, 4]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-57.2, -0.1, 2.6]}}},
+    {"t": 0.323, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-13, 11, 0]},
+      "Head": {"r": [10.6, -19.1, 1.7]}}},
+    {"t": 0.343, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [132, -1.1, 13.1]},
+      "RightLowerArm": {"r": [5.9, 0, 0]},
+      "RightHand": {"r": [-90.5, 2.4, 50]},
+      "LeftUpperArm": {"r": [27.8, 90.3, -40.2]},
+      "LeftLowerArm": {"r": [66.2, 0, 0]},
+      "LeftHand": {"r": [55.6, -26.9, -49.8]}}},
+    {"t": 0.373, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.6, -19.1, 1.7]}}},
+    {"t": 0.668, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-24.6, 11.2, 0], "p": [0, -0.86, 0]},
+      "RightUpperLeg": {"r": [-22.9, 0, 2.7]},
+      "RightLowerLeg": {"r": [-42.4, 0, 0]},
+      "RightFoot": {"r": [119.7, -3.3, 5.2]},
+      "LeftUpperLeg": {"r": [82.9, 0, 4]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-57.2, -0.1, 2.6]}}},
+    {"t": 0.683, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-12.7, 11.15, -0.25]}}},
+    {"t": 0.703, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [132.5, -1.1, 13.45]},
+      "RightLowerArm": {"r": [5.9, 0, 0]},
+      "RightHand": {"r": [-90.5, 2.4, 50]},
+      "LeftUpperArm": {"r": [28.3, 90.3, -40.55]},
+      "LeftLowerArm": {"r": [66.2, 0, 0]},
+      "LeftHand": {"r": [55.6, -26.9, -49.8]}}},
+    {"t": 0.733, "ease": "Linear", "pose": {
+      "Head": {"r": [10.6, -19.1, 1.7]}}},
+    {"t": 0.829, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-11.2, 4.5, 0], "p": [0, -0.54, 0]},
+      "RightUpperLeg": {"r": [-0.6, 0, 7.1]},
+      "RightLowerLeg": {"r": [-59.9, 0, 0]},
+      "RightFoot": {"r": [71.4, -3.1, -6.1]},
+      "LeftUpperLeg": {"r": [72.6, 0, -5.6]},
+      "LeftLowerLeg": {"r": [-60, 0, 0]},
+      "LeftFoot": {"r": [-1.2, -6.6, 3.6]}}},
+    {"t": 0.844, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-4, 4.3, 0]}}},
+    {"t": 0.864, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [93.7, -17.9, 17.9]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-90.5, -0.7, 44.7]},
+      "LeftUpperArm": {"r": [31.1, 97.9, -38.2]},
+      "LeftLowerArm": {"r": [51.9, 0, 0]},
+      "LeftHand": {"r": [46.6, -17.2, -47.8]}}},
+    {"t": 0.894, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.4, -9, 1.7]}}},
+    {"t": 0.99, "ease": "Linear", "pose": {
+      "RightHand": {"r": [-8.8, 5.4, 30.1]}}},
+    {"t": 1.117, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [28.2, -79.7, 31.1]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [72.9, 11.5, 15.4]},
+      "LeftUpperArm": {"r": [35.4, 97.4, -34]},
+      "LeftLowerArm": {"r": [27.6, 0, 0]},
+      "LeftHand": {"r": [17.7, -4.9, -24.7]}}}
+  ],
+  "notes": "The Grey-Eyed Strategist X 'The Sky Trembled at Her Birth' (aoe) | base LUNGE_DASH (Lunge Dash) | A golden dome closes over you and splits like a brow 0.3 s later: you burst 25 studs forward in full armor with a war cry that interrupts every cast, hold and channel within 30 studs. Interrupted move | hold: (up to 1.5 s) Stay inside the dome, rooted and taking 50% less damage; every enemy move that strikes the dome is Studied. Release to split it with a 40-stud cry | TAP"
+}

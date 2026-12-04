@@ -1,0 +1,208 @@
+{
+  "name": "Rip_Van_Winkle_Awaken", "length": 2.958, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "musket", "style": "Fable",
+  "markers": [{"t": 0.294, "name": "VFX_Windup"}, {"t": 1.33, "name": "ModelSwap"}, {"t": 1.33, "name": "VFX_Awaken"}, {"t": 1.33, "name": "SFX_Awaken"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.259, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-22.3, 0, 0], "p": [0, -0.56, 0]},
+      "RightUpperLeg": {"r": [15, 0, 8.5]},
+      "RightLowerLeg": {"r": [-84.5, 0, 0]},
+      "RightFoot": {"r": [136.5, -6.7, -5.3]},
+      "LeftUpperLeg": {"r": [84.6, 0, -7.3]},
+      "LeftLowerLeg": {"r": [-70.2, 0, 0]},
+      "LeftFoot": {"r": [8, -6.5, 3.4]}}},
+    {"t": 0.274, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-25.2, -1.4, 0]}}},
+    {"t": 0.294, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [62.6, 4.5, 18.9]},
+      "RightLowerArm": {"r": [5, 0, 0]},
+      "RightHand": {"r": [-64.8, -1.1, 23]},
+      "LeftUpperArm": {"r": [-10.5, 20, -44.3]},
+      "LeftLowerArm": {"r": [60.9, 0, 0]},
+      "LeftHand": {"r": [36.2, -11.3, -26.4]}}},
+    {"t": 0.324, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-6.8, 8.2, 2.6]}}},
+    {"t": 0.655, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-22.3, 0, 0], "p": [0, -0.58, 0]},
+      "RightUpperLeg": {"r": [15, 0, 8.4]},
+      "RightLowerLeg": {"r": [-83.5, 0, 0]},
+      "RightFoot": {"r": [135.4, -6.7, -5.2]},
+      "LeftUpperLeg": {"r": [83.8, 0, -7.2]},
+      "LeftLowerLeg": {"r": [-68.7, 0, 0]},
+      "LeftFoot": {"r": [7.4, -6.3, 3.4]}}},
+    {"t": 0.67, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-24.3, -0.95, -0.75]}}},
+    {"t": 0.69, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [64.1, 4.5, 19.95]},
+      "RightLowerArm": {"r": [5, 0, 0]},
+      "RightHand": {"r": [-64.8, -1.1, 23]},
+      "LeftUpperArm": {"r": [-9, 20, -45.35]},
+      "LeftLowerArm": {"r": [60.9, 0, 0]},
+      "LeftHand": {"r": [36.2, -11.3, -26.4]}}},
+    {"t": 0.72, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.8, 8.2, 2.6]}}},
+    {"t": 1.145, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.28, 0]},
+      "RightUpperLeg": {"r": [24, 0, 17.9]},
+      "RightLowerLeg": {"r": [-63.8, 0, 0]},
+      "RightFoot": {"r": [40.8, 7.2, -16.4]},
+      "LeftUpperLeg": {"r": [32, 0, -17.9]},
+      "LeftLowerLeg": {"r": [-63.8, 0, 0]},
+      "LeftFoot": {"r": [33.1, -9.4, 15.3]}}},
+    {"t": 1.16, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4.7, -2, 1]}}},
+    {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-14.1, 21.5, 19.2]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-67.5, -20.7, 50.1]},
+      "LeftUpperArm": {"r": [-42.7, 28.6, -20.2]},
+      "LeftLowerArm": {"r": [55.9, 0, 0]},
+      "LeftHand": {"r": [59.4, -27.4, -40.8]}}},
+    {"t": 1.21, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.2, 8.2, 2.6]}}},
+    {"t": 1.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [17.784, 0, 0], "p": [0, 0.07, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 16.9]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.2, -16.9]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 16.9]}}},
+    {"t": 1.26, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [24.51, -1.596, 0]}}},
+    {"t": 1.28, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-29.5, -23.3, 106.8]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-47, -2, 19.2]},
+      "LeftUpperArm": {"r": [-78.6, 47.4, -79.8]},
+      "LeftLowerArm": {"r": [14.5, 0, 0]},
+      "LeftHand": {"r": [9.4, -13.6, -16.5]}}},
+    {"t": 1.31, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [23.3, 8.2, 2.6]}}},
+    {"t": 1.33, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.07, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 16.9]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.2, -16.9]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 16.9]},
+      "UpperTorso": {"r": [21.5, -1.4, 0]},
+      "Head": {"r": [23.3, 8.2, 2.6]},
+      "RightUpperArm": {"r": [-29.5, -23.3, 106.8]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-47, -2, 19.2]},
+      "LeftUpperArm": {"r": [-78.6, 47.4, -79.8]},
+      "LeftLowerArm": {"r": [14.5, 0, 0]},
+      "LeftHand": {"r": [9.4, -13.6, -16.5]}}},
+    {"t": 1.691, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.12, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 16.9]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.2, -16.9]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 16.9]}}},
+    {"t": 1.706, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [20, -2.15, 1.25]}}},
+    {"t": 1.726, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-32, -23.3, 105.05]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-47, -2, 19.2]},
+      "LeftUpperArm": {"r": [-81.1, 47.4, -78.05]},
+      "LeftLowerArm": {"r": [14.5, 0, 0]},
+      "LeftHand": {"r": [9.4, -13.6, -16.5]}}},
+    {"t": 1.756, "ease": "Linear", "pose": {
+      "Head": {"r": [23.3, 8.2, 2.6]}}},
+    {"t": 2.087, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.02, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 16.9]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.2, -16.9]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 16.9]}}},
+    {"t": 2.102, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [23, -0.65, -1.25]}}},
+    {"t": 2.122, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-27, -23.3, 108.55]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-47, -2, 19.2]},
+      "LeftUpperArm": {"r": [-76.1, 47.4, -81.55]},
+      "LeftLowerArm": {"r": [14.5, 0, 0]},
+      "LeftHand": {"r": [9.4, -13.6, -16.5]}}},
+    {"t": 2.152, "ease": "Linear", "pose": {
+      "Head": {"r": [23.3, 8.2, 2.6]}}},
+    {"t": 2.417, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.7, -13.4, 0], "p": [0, -0.54, 0]},
+      "RightUpperLeg": {"r": [33.3, 0, 24]},
+      "RightLowerLeg": {"r": [-81.9, 0, 0]},
+      "RightFoot": {"r": [59.3, 15.4, -23.7]},
+      "LeftUpperLeg": {"r": [57.5, 0, -24.1]},
+      "LeftLowerLeg": {"r": [-86.1, 0, 0]},
+      "LeftFoot": {"r": [36.4, -13.4, 13.8]}}},
+    {"t": 2.432, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-3, -17, 0]}}},
+    {"t": 2.452, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-61, 50.4, 137.7]},
+      "RightLowerArm": {"r": [34.3, 0, 0]},
+      "RightHand": {"r": [-95.2, -22.4, 46.2]},
+      "LeftUpperArm": {"r": [-80, 57.6, -118.3]},
+      "LeftLowerArm": {"r": [53.8, 0, 0]},
+      "LeftHand": {"r": [34.3, -24.5, -45.5]}}},
+    {"t": 2.482, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [7.6, 29.9, 2.6]}}},
+    {"t": 2.681, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-6.7, -13.4, 0], "p": [0, -0.32, 0]},
+      "RightUpperLeg": {"r": [24, 0, 18.5]},
+      "RightLowerLeg": {"r": [-57.9, 0, 0]},
+      "RightFoot": {"r": [43, 10.4, -19.5]},
+      "LeftUpperLeg": {"r": [45.4, 0, -18.9]},
+      "LeftLowerLeg": {"r": [-63.2, 0, 0]},
+      "LeftFoot": {"r": [24.6, -6.7, 13.2]}}},
+    {"t": 2.696, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-3, -17, 0]}}},
+    {"t": 2.716, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-61, 50.4, 137.7]},
+      "RightLowerArm": {"r": [34.3, 0, 0]},
+      "RightHand": {"r": [-95.2, -22.4, 46.2]},
+      "LeftUpperArm": {"r": [-80, 57.6, -118.3]},
+      "LeftLowerArm": {"r": [53.8, 0, 0]},
+      "LeftHand": {"r": [34.3, -24.5, -45.5]}}},
+    {"t": 2.746, "ease": "Linear", "pose": {
+      "Head": {"r": [7.6, 29.9, 2.6]}}},
+    {"t": 2.958, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-31.1, 36.9, 31.7]},
+      "RightLowerArm": {"r": [36.8, 0, 0]},
+      "RightHand": {"r": [-75.9, -90.8, -26.9]},
+      "LeftUpperArm": {"r": [-80, -54.8, -75.7]},
+      "LeftLowerArm": {"r": [38.7, 0, 0]},
+      "LeftHand": {"r": [5.8, -28.4, -1.8]}}}
+  ],
+  "notes": "Rip Van Winkle Awaken 'Patriarch of the Village' | base AWAKEN | Rip appears with a waist-long silver beard, a pipe trailing amber smoke and a ghostly crowd of listeners. Years cap at 30 and fade only after 6 s; every cooldown a Grey-Bearded enemy starts runs 1 s longer. Thunder Down "
+}

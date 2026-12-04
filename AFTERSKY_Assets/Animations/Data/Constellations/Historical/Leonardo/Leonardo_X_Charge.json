@@ -1,0 +1,97 @@
+{
+  "name": "Leonardo_X_Charge", "length": 0.4, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 30, 0], "p": [0, -0.61, 0]},
+      "LeftUpperLeg": {"r": [49.9, 0, -25.8]},
+      "LeftLowerLeg": {"r": [-92, 0, 0]},
+      "LeftFoot": {"r": [49.3, -30.8, 19.1]},
+      "RightUpperLeg": {"r": [31.2, 0, 25.8]},
+      "RightLowerLeg": {"r": [-92, 0, 0]},
+      "RightFoot": {"r": [58.9, 1.9, -21.9]},
+      "UpperTorso": {"r": [5, 40, 0]},
+      "Head": {"r": [-6.6, -45.2, 1.8]},
+      "LeftUpperArm": {"r": [-260, -142.2, 239.6]},
+      "LeftLowerArm": {"r": [97, 0, 0]},
+      "LeftHand": {"r": [-95.1, 42.8, -50]},
+      "RightUpperArm": {"r": [12.2, -37.9, -1.8]},
+      "RightLowerArm": {"r": [86.3, 0, 0]},
+      "RightHand": {"r": [65.4, -44.8, -50]}}},
+    {"t": 0.065, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 30, 0], "p": [0, -0.654, 0]},
+      "LeftUpperLeg": {"r": [49.9, 0, -25.8]},
+      "LeftLowerLeg": {"r": [-92, 0, 0]},
+      "LeftFoot": {"r": [49.3, -30.8, 19.1]},
+      "RightUpperLeg": {"r": [31.2, 0, 25.8]},
+      "RightLowerLeg": {"r": [-92, 0, 0]},
+      "RightFoot": {"r": [58.9, 1.9, -21.9]}}},
+    {"t": 0.08, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6.32, 40.66, -1.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-257.8, -142.2, 238.06]},
+      "LeftLowerArm": {"r": [97, 0, 0]},
+      "LeftHand": {"r": [-95.1, 42.8, -50]},
+      "RightUpperArm": {"r": [14.4, -37.9, -0.26]},
+      "RightLowerArm": {"r": [86.3, 0, 0]},
+      "RightHand": {"r": [65.4, -44.8, -50]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.6, -45.2, 1.8]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 30, 0], "p": [0, -0.61, 0]},
+      "LeftUpperLeg": {"r": [49.9, 0, -25.8]},
+      "LeftLowerLeg": {"r": [-92, 0, 0]},
+      "LeftFoot": {"r": [49.3, -30.8, 19.1]},
+      "RightUpperLeg": {"r": [31.2, 0, 25.8]},
+      "RightLowerLeg": {"r": [-92, 0, 0]},
+      "RightFoot": {"r": [58.9, 1.9, -21.9]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [5, 40, 0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-260, -142.2, 239.6]},
+      "LeftLowerArm": {"r": [97, 0, 0]},
+      "LeftHand": {"r": [-95.1, 42.8, -50]},
+      "RightUpperArm": {"r": [12.2, -37.9, -1.8]},
+      "RightLowerArm": {"r": [86.3, 0, 0]},
+      "RightHand": {"r": [65.4, -44.8, -50]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.6, -45.2, 1.8]}}},
+    {"t": 0.265, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 30, 0], "p": [0, -0.566, 0]},
+      "LeftUpperLeg": {"r": [49.9, 0, -25.8]},
+      "LeftLowerLeg": {"r": [-92, 0, 0]},
+      "LeftFoot": {"r": [49.3, -30.8, 19.1]},
+      "RightUpperLeg": {"r": [31.2, 0, 25.8]},
+      "RightLowerLeg": {"r": [-92, 0, 0]},
+      "RightFoot": {"r": [58.9, 1.9, -21.9]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [3.68, 39.34, 1.1]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-262.2, -142.2, 241.14]},
+      "LeftLowerArm": {"r": [97, 0, 0]},
+      "LeftHand": {"r": [-95.1, 42.8, -50]},
+      "RightUpperArm": {"r": [10, -37.9, -3.34]},
+      "RightLowerArm": {"r": [86.3, 0, 0]},
+      "RightHand": {"r": [65.4, -44.8, -50]}}},
+    {"t": 0.33, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.6, -45.2, 1.8]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 30, 0], "p": [0, -0.61, 0]},
+      "LeftUpperLeg": {"r": [49.9, 0, -25.8]},
+      "LeftLowerLeg": {"r": [-92, 0, 0]},
+      "LeftFoot": {"r": [49.3, -30.8, 19.1]},
+      "RightUpperLeg": {"r": [31.2, 0, 25.8]},
+      "RightLowerLeg": {"r": [-92, 0, 0]},
+      "RightFoot": {"r": [58.9, 1.9, -21.9]},
+      "UpperTorso": {"r": [5, 40, 0]},
+      "Head": {"r": [-6.6, -45.2, 1.8]},
+      "LeftUpperArm": {"r": [-260, -142.2, 239.6]},
+      "LeftLowerArm": {"r": [97, 0, 0]},
+      "LeftHand": {"r": [-95.1, 42.8, -50]},
+      "RightUpperArm": {"r": [12.2, -37.9, -1.8]},
+      "RightLowerArm": {"r": [86.3, 0, 0]},
+      "RightHand": {"r": [65.4, -44.8, -50]}}}
+  ],
+  "notes": "Leonardo X 'Carro Armato' (construct) | base CYCLONE_SPIN (Cyclone Spin) | Sketch: a ring of 8 ink cannon puffs bursts around you (14 studs), popping enemies 6 studs up, and leaves the blueprint. Build: beside the blueprint, climb into the turtle-shell car for 6 s: 40% damag | hold: (Mirror Writing) Built with the gears reversed, as in his drawing, it can't roll but spins in place for 3 s, firing every 0.5 s and flinging enemies within 8 st | HOLD: loop while the key is held (charging pose, trembling)."
+}

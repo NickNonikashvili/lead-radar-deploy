@@ -1,0 +1,252 @@
+{
+  "name": "Mansa_Musa_F", "length": 3.093, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "staff", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_Windup"}, {"t": 0.891, "name": "SFX_Rise"}, {"t": 1.251, "name": "VFX_Gather"}, {"t": 1.691, "name": "Release"}, {"t": 1.691, "name": "VFX_Ultimate"}, {"t": 1.691, "name": "SFX_Ultimate"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.14, "ease": "Linear", "pose": {
+      "RightHand": {"r": [-74.5, -0.2, -40.6]}}},
+    {"t": 0.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-14.8, 0, 0], "p": [0, -0.82, 0]},
+      "RightUpperLeg": {"r": [59.1, 0, 24.7]},
+      "RightLowerLeg": {"r": [-113.8, 0, 0]},
+      "RightFoot": {"r": [72.2, 17, -18.3]},
+      "LeftUpperLeg": {"r": [71, 0, -24.4]},
+      "LeftLowerLeg": {"r": [-112.9, 0, 0]},
+      "LeftFoot": {"r": [59.3, -20, 14.1]}}},
+    {"t": 0.26, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-19.8, -5, 0]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [28.3, 16.2, -37.9]},
+      "RightLowerArm": {"r": [121, 0, 0]},
+      "RightHand": {"r": [-95.6, 1.2, -50.2]},
+      "LeftUpperArm": {"r": [35, -21.5, 20.6]},
+      "LeftLowerArm": {"r": [114.8, 0, 0]},
+      "LeftHand": {"r": [42, 12.8, 25.5]}}},
+    {"t": 0.31, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-2.9, 5.9, -0.4]}}},
+    {"t": 0.485, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-14.8, 0, 0], "p": [0, -0.88, 0]},
+      "RightUpperLeg": {"r": [59.1, 0, 24.7]},
+      "RightLowerLeg": {"r": [-113.8, 0, 0]},
+      "RightFoot": {"r": [72.2, 17, -18.3]},
+      "LeftUpperLeg": {"r": [71, 0, -24.4]},
+      "LeftLowerLeg": {"r": [-112.9, 0, 0]},
+      "LeftFoot": {"r": [59.3, -20, 14.1]}}},
+    {"t": 0.5, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-18, -4.1, -1.5]}}},
+    {"t": 0.52, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [31.3, 16.2, -35.8]},
+      "RightLowerArm": {"r": [121, 0, 0]},
+      "RightHand": {"r": [-95.6, 1.2, -50.2]},
+      "LeftUpperArm": {"r": [38, -21.5, 18.5]},
+      "LeftLowerArm": {"r": [114.8, 0, 0]},
+      "LeftHand": {"r": [42, 12.8, 25.5]}}},
+    {"t": 0.55, "ease": "Linear", "pose": {
+      "Head": {"r": [-2.9, 5.9, -0.4]}}},
+    {"t": 0.67, "ease": "Linear", "pose": {
+      "RightFoot": {"r": [-34.6, 9.2, -8.6]}}},
+    {"t": 0.706, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [63, 26.6, 21.4]}}},
+    {"t": 0.856, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [6.4, 0, 0], "p": [0, 1.7, 0]},
+      "RightUpperLeg": {"r": [-89, 0, -1.8]},
+      "RightLowerLeg": {"r": [-171, 0, 0]},
+      "RightFoot": {"r": [-141.4, 1.3, 1.2]},
+      "LeftUpperLeg": {"r": [-145.4, 0, 1.8]},
+      "LeftLowerLeg": {"r": [-169.9, 0, 0]},
+      "LeftFoot": {"r": [-86.1, -1.7, 0.4]}}},
+    {"t": 0.871, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [7.8, -5, 0]}}},
+    {"t": 0.891, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [94.7, 37.1, 78.6]},
+      "RightLowerArm": {"r": [6.8, 0, 0]},
+      "RightHand": {"r": [-63.2, 10.7, 18.8]},
+      "LeftUpperArm": {"r": [99.6, -25.2, -76.8]},
+      "LeftLowerArm": {"r": [24.3, 0, 0]},
+      "LeftHand": {"r": [-6.9, 0.8, -5.8]}}},
+    {"t": 0.921, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [22, 5.9, -0.4]}}},
+    {"t": 1.216, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [6.4, 0, 0], "p": [0, 1.66, 0]},
+      "RightUpperLeg": {"r": [-89, 0, -1.8]},
+      "RightLowerLeg": {"r": [-171, 0, 0]},
+      "RightFoot": {"r": [-141.4, 1.3, 1.2]},
+      "LeftUpperLeg": {"r": [-145.4, 0, 1.8]},
+      "LeftLowerLeg": {"r": [-169.9, 0, 0]},
+      "LeftFoot": {"r": [-86.1, -1.7, 0.4]}}},
+    {"t": 1.231, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [9, -4.4, -1]}}},
+    {"t": 1.251, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [96.7, 37.1, 80]},
+      "RightLowerArm": {"r": [6.8, 0, 0]},
+      "RightHand": {"r": [-63.2, 10.7, 18.8]},
+      "LeftUpperArm": {"r": [101.6, -25.2, -78.2]},
+      "LeftLowerArm": {"r": [24.3, 0, 0]},
+      "LeftHand": {"r": [-6.9, 0.8, -5.8]}}},
+    {"t": 1.281, "ease": "Linear", "pose": {
+      "Head": {"r": [22, 5.9, -0.4]}}},
+    {"t": 1.516, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [6.4, 0, 0], "p": [0, 1.748, 0]},
+      "RightUpperLeg": {"r": [-89, 0, -1.8]},
+      "RightLowerLeg": {"r": [-171, 0, 0]},
+      "RightFoot": {"r": [-141.4, 1.3, 1.2]},
+      "LeftUpperLeg": {"r": [-145.4, 0, 1.8]},
+      "LeftLowerLeg": {"r": [-169.9, 0, 0]},
+      "LeftFoot": {"r": [-86.1, -1.7, 0.4]}}},
+    {"t": 1.531, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6.36, -5.72, 1.2]}}},
+    {"t": 1.551, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [92.3, 37.1, 76.92]},
+      "RightLowerArm": {"r": [6.8, 0, 0]},
+      "RightHand": {"r": [-63.2, 10.7, 18.8]},
+      "LeftUpperArm": {"r": [97.2, -25.2, -75.12]},
+      "LeftLowerArm": {"r": [24.3, 0, 0]},
+      "LeftHand": {"r": [-6.9, 0.8, -5.8]}}},
+    {"t": 1.581, "ease": "Linear", "pose": {
+      "Head": {"r": [22, 5.9, -0.4]}}},
+    {"t": 1.606, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-23.744, 0, 0], "p": [0, 1.5, 0]},
+      "RightUpperLeg": {"r": [-1.2, 0, 7.9]},
+      "RightLowerLeg": {"r": [-157.8, 0, 0]},
+      "RightFoot": {"r": [150.2, 1, -7.8]},
+      "LeftUpperLeg": {"r": [-18.9, 0, -6.7]},
+      "LeftLowerLeg": {"r": [-148.7, 0, 0]},
+      "LeftFoot": {"r": [158.7, 1.2, 6.6]}}},
+    {"t": 1.621, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-24.528, -5.6, 0]}}},
+    {"t": 1.641, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [60.2, 90.7, 44.5]},
+      "RightLowerArm": {"r": [2.4, 0, 0]},
+      "RightHand": {"r": [-79.9, 2.4, 13]},
+      "LeftUpperArm": {"r": [80.6, -53.7, -28.7]},
+      "LeftLowerArm": {"r": [21.4, 0, 0]},
+      "LeftHand": {"r": [-60, 0, 0]}}},
+    {"t": 1.671, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.6, 5.9, -0.4]}}},
+    {"t": 1.691, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-21.2, 0, 0], "p": [0, 1.5, 0]},
+      "RightUpperLeg": {"r": [-1.2, 0, 7.9]},
+      "RightLowerLeg": {"r": [-157.8, 0, 0]},
+      "RightFoot": {"r": [150.2, 1, -7.8]},
+      "LeftUpperLeg": {"r": [-18.9, 0, -6.7]},
+      "LeftLowerLeg": {"r": [-148.7, 0, 0]},
+      "LeftFoot": {"r": [158.7, 1.2, 6.6]},
+      "UpperTorso": {"r": [-21.9, -5, 0]},
+      "Head": {"r": [10.6, 5.9, -0.4]},
+      "RightUpperArm": {"r": [60.2, 90.7, 44.5]},
+      "RightLowerArm": {"r": [2.4, 0, 0]},
+      "RightHand": {"r": [-79.9, 2.4, 13]},
+      "LeftUpperArm": {"r": [80.6, -53.7, -28.7]},
+      "LeftLowerArm": {"r": [21.4, 0, 0]},
+      "LeftHand": {"r": [-60, 0, 0]}}},
+    {"t": 2.016, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-21.2, 0, 0], "p": [0, 1.53, 0]},
+      "RightUpperLeg": {"r": [-1.2, 0, 7.9]},
+      "RightLowerLeg": {"r": [-157.8, 0, 0]},
+      "RightFoot": {"r": [150.2, 1, -7.8]},
+      "LeftUpperLeg": {"r": [-18.9, 0, -6.7]},
+      "LeftLowerLeg": {"r": [-148.7, 0, 0]},
+      "LeftFoot": {"r": [158.7, 1.2, 6.6]}}},
+    {"t": 2.031, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-22.8, -5.45, 0.75]}}},
+    {"t": 2.051, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [58.7, 90.7, 43.45]},
+      "RightLowerArm": {"r": [2.4, 0, 0]},
+      "RightHand": {"r": [-79.9, 2.4, 13]},
+      "LeftUpperArm": {"r": [79.1, -53.7, -27.65]},
+      "LeftLowerArm": {"r": [21.4, 0, 0]},
+      "LeftHand": {"r": [-60, 0, 0]}}},
+    {"t": 2.081, "ease": "Linear", "pose": {
+      "Head": {"r": [10.6, 5.9, -0.4]}}},
+    {"t": 2.376, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-21.2, 0, 0], "p": [0, 1.47, 0]},
+      "RightUpperLeg": {"r": [-1.2, 0, 7.9]},
+      "RightLowerLeg": {"r": [-157.8, 0, 0]},
+      "RightFoot": {"r": [150.2, 1, -7.8]},
+      "LeftUpperLeg": {"r": [-18.9, 0, -6.7]},
+      "LeftLowerLeg": {"r": [-148.7, 0, 0]},
+      "LeftFoot": {"r": [158.7, 1.2, 6.6]}}},
+    {"t": 2.391, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-21, -4.55, -0.75]}}},
+    {"t": 2.411, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [61.7, 90.7, 45.55]},
+      "RightLowerArm": {"r": [2.4, 0, 0]},
+      "RightHand": {"r": [-79.9, 2.4, 13]},
+      "LeftUpperArm": {"r": [82.1, -53.7, -29.75]},
+      "LeftLowerArm": {"r": [21.4, 0, 0]},
+      "LeftHand": {"r": [-60, 0, 0]}}},
+    {"t": 2.441, "ease": "Linear", "pose": {
+      "Head": {"r": [10.6, 5.9, -0.4]}}},
+    {"t": 2.694, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [-10.6, 0, 0], "p": [0, -0.72, 0]},
+      "RightUpperLeg": {"r": [46.1, 0, 27.6]},
+      "RightLowerLeg": {"r": [-101.9, 0, 0]},
+      "RightFoot": {"r": [69.7, 15.6, -23.1]},
+      "LeftUpperLeg": {"r": [67.4, 0, -27.1]},
+      "LeftLowerLeg": {"r": [-100.8, 0, 0]},
+      "LeftFoot": {"r": [47.1, -22.4, 15.7]}}},
+    {"t": 2.709, "ease": "Cubic", "dir": "In", "pose": {
+      "UpperTorso": {"r": [-9.2, -5, 0]}}},
+    {"t": 2.729, "ease": "Cubic", "dir": "In", "pose": {
+      "RightUpperArm": {"r": [5.6, 49, 34.5]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-72.8, -25.1, 15.6]},
+      "LeftUpperArm": {"r": [26.9, -26.5, -28.9]},
+      "LeftLowerArm": {"r": [0, 0, 0]},
+      "LeftHand": {"r": [-51.5, -7.5, 18.1]}}},
+    {"t": 2.759, "ease": "Cubic", "dir": "In", "pose": {
+      "Head": {"r": [11, 5.9, -0.4]}}},
+    {"t": 2.838, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-10.6, 0, 0], "p": [0, -0.72, 0]},
+      "RightUpperLeg": {"r": [46.1, 0, 27.6]},
+      "RightLowerLeg": {"r": [-101.9, 0, 0]},
+      "RightFoot": {"r": [69.7, 15.6, -23.1]},
+      "LeftUpperLeg": {"r": [67.4, 0, -27.1]},
+      "LeftLowerLeg": {"r": [-100.8, 0, 0]},
+      "LeftFoot": {"r": [47.1, -22.4, 15.7]}}},
+    {"t": 2.853, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-9.2, -5, 0]}}},
+    {"t": 2.873, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [5.6, 49, 34.5]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-72.8, -25.1, 15.6]},
+      "LeftUpperArm": {"r": [27.9, -26.3, -29.7]},
+      "LeftLowerArm": {"r": [0, 0, 0]},
+      "LeftHand": {"r": [-74.6, -16.5, 27]}}},
+    {"t": 2.903, "ease": "Linear", "pose": {
+      "Head": {"r": [11, 5.9, -0.4]}}},
+    {"t": 3.093, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-6, 41.1, 15.3]},
+      "RightLowerArm": {"r": [0.9, 0, 0]},
+      "RightHand": {"r": [-75.2, -90.9, -15.8]},
+      "LeftUpperArm": {"r": [-1.1, -18.3, -13.6]},
+      "LeftLowerArm": {"r": [0, 0, 0]},
+      "LeftHand": {"r": [-52.5, -7.7, 18.9]}}}
+  ],
+  "notes": "Mansa Musa F 'Twelve Years of Cheap Gold' (zone) | base ULT_ASCEND (Ultimate: Ascend) | Rise on a throne of gold dust (1.2 s windup) and spend ALL your Gold: for 4 s coins rain over a 70-stud radius (tier 4 with no Gold, full tier 5 at 50+ Gold). The area stays gilded for 8 s: Inflation  | TAP"
+}

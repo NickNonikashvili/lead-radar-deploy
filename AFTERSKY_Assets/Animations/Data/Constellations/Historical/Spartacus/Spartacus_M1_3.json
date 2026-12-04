@@ -1,0 +1,118 @@
+{
+  "name": "Spartacus_M1_3", "length": 0.514, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0.204, "name": "HitStart"}, {"t": 0.204, "name": "SFX_Swing"}, {"t": 0.294, "name": "HitEnd"}, {"t": 0.294, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [1.3, -2.6, 12.4]},
+      "RightLowerArm": {"r": [5.2, 0, 0]},
+      "RightHand": {"r": [-60.5, 1.5, 1.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.058, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, -13.6, 0], "p": [0, -0.39, 0]},
+      "RightUpperLeg": {"r": [20.1, 0, 15.8]},
+      "RightLowerLeg": {"r": [-71.9, 0, 0]},
+      "RightFoot": {"r": [53.9, 10.6, -15.1]},
+      "LeftUpperLeg": {"r": [43.9, 0, -14]},
+      "LeftLowerLeg": {"r": [-71.4, 0, 0]},
+      "LeftFoot": {"r": [27.4, -4.3, 10.1]}}},
+    {"t": 0.073, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2.9, -25, 0]}}},
+    {"t": 0.093, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-37, -85.5, 58.9]},
+      "RightLowerArm": {"r": [105.5, 0, 0]},
+      "RightHand": {"r": [19.8, -6.4, -50]},
+      "LeftUpperArm": {"r": [33.3, 2.7, -59.6]},
+      "LeftLowerArm": {"r": [78.1, 0, 0]},
+      "LeftHand": {"r": [37.7, -13.7, -31.6]}}},
+    {"t": 0.118, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-14.688, 10.476, 0], "p": [0, -0.59, 0]},
+      "RightUpperLeg": {"r": [-6.8, 0, 5.2]},
+      "RightLowerLeg": {"r": [-53.4, 0, 0]},
+      "RightFoot": {"r": [73.4, -5.4, -2.6]},
+      "LeftUpperLeg": {"r": [74, 0, 0.9]},
+      "LeftLowerLeg": {"r": [-38.9, 0, 0]},
+      "LeftFoot": {"r": [-21.5, -2.8, 1.8]}}},
+    {"t": 0.123, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-3.2, 30.7, 5.7]}}},
+    {"t": 0.123, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [2.8, 56.6, 106.5]}}},
+    {"t": 0.134, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-13.608, 4.428, 0]}}},
+    {"t": 0.153, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [8.5, 76.9, 113.3]},
+      "RightLowerArm": {"r": [8.4, 0, 0]},
+      "RightHand": {"r": [-91.4, -2.2, -49.4]},
+      "LeftUpperArm": {"r": [19.2, 89, -49.8]},
+      "LeftLowerArm": {"r": [67.8, 0, 0]},
+      "LeftHand": {"r": [54.5, -23.5, -50]}}},
+    {"t": 0.169, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-13.6, 9.7, 0], "p": [0, -0.59, 0]},
+      "RightUpperLeg": {"r": [-6.8, 0, 5.2]},
+      "RightLowerLeg": {"r": [-53.4, 0, 0]},
+      "RightFoot": {"r": [73.4, -5.4, -2.6]},
+      "LeftUpperLeg": {"r": [74, 0, 0.9]},
+      "LeftLowerLeg": {"r": [-38.9, 0, 0]},
+      "LeftFoot": {"r": [-21.5, -2.8, 1.8]}}},
+    {"t": 0.183, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [6.4, -8.6, 5.7]}}},
+    {"t": 0.184, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-12.6, 4.1, 0]}}},
+    {"t": 0.204, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [8.5, 76.9, 113.3]},
+      "RightLowerArm": {"r": [8.4, 0, 0]},
+      "RightHand": {"r": [-91.4, -2.2, -49.4]},
+      "LeftUpperArm": {"r": [19.2, 89, -49.8]},
+      "LeftLowerArm": {"r": [67.8, 0, 0]},
+      "LeftHand": {"r": [54.5, -23.5, -50]}}},
+    {"t": 0.234, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [6.4, -8.6, 5.7]}}},
+    {"t": 0.259, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-13.6, 9.7, 0], "p": [0, -0.59, 0]},
+      "RightUpperLeg": {"r": [-6.8, 0, 5.2]},
+      "RightLowerLeg": {"r": [-53.4, 0, 0]},
+      "RightFoot": {"r": [73.4, -5.4, -2.6]},
+      "LeftUpperLeg": {"r": [74, 0, 0.9]},
+      "LeftLowerLeg": {"r": [-38.9, 0, 0]},
+      "LeftFoot": {"r": [-21.5, -2.8, 1.8]}}},
+    {"t": 0.274, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-12.6, 4.1, 0]}}},
+    {"t": 0.294, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [8.5, 76.9, 113.3]},
+      "RightLowerArm": {"r": [8.4, 0, 0]},
+      "RightHand": {"r": [-91.4, -2.2, -49.4]},
+      "LeftUpperArm": {"r": [19.2, 89, -49.8]},
+      "LeftLowerArm": {"r": [67.8, 0, 0]},
+      "LeftHand": {"r": [54.5, -23.5, -50]}}},
+    {"t": 0.324, "ease": "Linear", "pose": {
+      "Head": {"r": [6.4, -8.6, 5.7]}}},
+    {"t": 0.514, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-47.4, 73.6, 50.5]},
+      "RightLowerArm": {"r": [8.2, 0, 0]},
+      "RightHand": {"r": [-89.9, -32.4, -50.1]},
+      "LeftUpperArm": {"r": [36.5, 98.4, -35.3]},
+      "LeftLowerArm": {"r": [28.9, 0, 0]},
+      "LeftHand": {"r": [15.5, -10.3, -21.2]}}}
+  ],
+  "notes": "Spartacus M1 'M1 string' | base M1_WEAPON | Sica-and-shackle string: two curved sica cuts (8 studs), a 14-stud swing of the broken manacle chain and a parmula shield-check (0.4 s stagger); Unchained, the chain swing hits twice. | M1 hit 3 of 4"
+}

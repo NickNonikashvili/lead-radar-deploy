@@ -1,0 +1,208 @@
+{
+  "name": "Nzinga_Awaken", "length": 2.747, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "axe", "style": "Historical",
+  "markers": [{"t": 0.28, "name": "VFX_Windup"}, {"t": 1.267, "name": "ModelSwap"}, {"t": 1.267, "name": "VFX_Awaken"}, {"t": 1.267, "name": "SFX_Awaken"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [1.3, -2.6, 12.4]},
+      "RightLowerArm": {"r": [5.2, 0, 0]},
+      "RightHand": {"r": [-60.5, 1.5, 1.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-21.2, 0, 0], "p": [0, -0.54, 0]},
+      "RightUpperLeg": {"r": [13.7, 0, 10.8]},
+      "RightLowerLeg": {"r": [-82.1, 0, 0]},
+      "RightFoot": {"r": [134.1, -8.6, -6.6]},
+      "LeftUpperLeg": {"r": [82.1, 0, -9.3]},
+      "LeftLowerLeg": {"r": [-67.6, 0, 0]},
+      "LeftFoot": {"r": [7, -8.1, 4.5]}}},
+    {"t": 0.26, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-24.5, -4.4, 0]}}},
+    {"t": 0.28, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [55.6, 14.2, 20.2]},
+      "RightLowerArm": {"r": [11.4, 0, 0]},
+      "RightHand": {"r": [-69.7, -3.6, -2.2]},
+      "LeftUpperArm": {"r": [4.4, 10.4, -39.6]},
+      "LeftLowerArm": {"r": [63.3, 0, 0]},
+      "LeftHand": {"r": [33.4, -8.1, -19.9]}}},
+    {"t": 0.31, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-6.4, 7, -2.9]}}},
+    {"t": 0.605, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-21.2, 0, 0], "p": [0, -0.57, 0]},
+      "RightUpperLeg": {"r": [13.7, 0, 10.8]},
+      "RightLowerLeg": {"r": [-82.1, 0, 0]},
+      "RightFoot": {"r": [134.1, -8.6, -6.6]},
+      "LeftUpperLeg": {"r": [82.1, 0, -9.3]},
+      "LeftLowerLeg": {"r": [-67.6, 0, 0]},
+      "LeftFoot": {"r": [7, -8.1, 4.5]}}},
+    {"t": 0.62, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-23.6, -3.95, -0.75]}}},
+    {"t": 0.64, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [57.1, 14.3, 21.25]},
+      "RightLowerArm": {"r": [11.4, 0, 0]},
+      "RightHand": {"r": [-69.7, -3.6, -2.2]},
+      "LeftUpperArm": {"r": [5.9, 10.4, -40.65]},
+      "LeftLowerArm": {"r": [63.3, 0, 0]},
+      "LeftHand": {"r": [33.4, -8.1, -19.9]}}},
+    {"t": 0.67, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.4, 7, -2.9]}}},
+    {"t": 1.082, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.28, 0]},
+      "RightUpperLeg": {"r": [23.4, 0, 19.7]},
+      "RightLowerLeg": {"r": [-61.7, 0, 0]},
+      "RightFoot": {"r": [39.6, 7.7, -18.2]},
+      "LeftUpperLeg": {"r": [31.3, 0, -19.7]},
+      "LeftLowerLeg": {"r": [-61.7, 0, 0]},
+      "LeftFoot": {"r": [31.9, -10.1, 17]}}},
+    {"t": 1.097, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4, -5, 1]}}},
+    {"t": 1.117, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [54, -49.4, 69.9]},
+      "RightLowerArm": {"r": [0.8, 0, 0]},
+      "RightHand": {"r": [-92, 44.9, -50.1]},
+      "LeftUpperArm": {"r": [-39.2, 13.9, -16.6]},
+      "LeftLowerArm": {"r": [60.6, 0, 0]},
+      "LeftHand": {"r": [57.8, -20.1, -27.5]}}},
+    {"t": 1.147, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [2.6, 7, -2.9]}}},
+    {"t": 1.182, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [16.872, 0, 0], "p": [0, -0.15, 0]},
+      "RightUpperLeg": {"r": [-8.6, 0, 19.4]},
+      "RightLowerLeg": {"r": [-25.6, 0, 0]},
+      "RightFoot": {"r": [19.8, 2.1, -19.3]},
+      "LeftUpperLeg": {"r": [-0.7, 0, -19.5]},
+      "LeftLowerLeg": {"r": [-27.4, 0, 0]},
+      "LeftFoot": {"r": [14, -4.7, 19]}}},
+    {"t": 1.197, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [22.914, -5.016, 0]}}},
+    {"t": 1.217, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [9, -6, 119.6]},
+      "RightLowerArm": {"r": [5.4, 0, 0]},
+      "RightHand": {"r": [-56.4, 24.6, 20.7]},
+      "LeftUpperArm": {"r": [-68.3, 37.3, -78.1]},
+      "LeftLowerArm": {"r": [16, 0, 0]},
+      "LeftHand": {"r": [9.3, -7.8, -14.4]}}},
+    {"t": 1.247, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [25.4, 7, -2.9]}}},
+    {"t": 1.267, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [14.8, 0, 0], "p": [0, -0.15, 0]},
+      "RightUpperLeg": {"r": [-8.6, 0, 19.4]},
+      "RightLowerLeg": {"r": [-25.6, 0, 0]},
+      "RightFoot": {"r": [19.8, 2.1, -19.3]},
+      "LeftUpperLeg": {"r": [-0.7, 0, -19.5]},
+      "LeftLowerLeg": {"r": [-27.4, 0, 0]},
+      "LeftFoot": {"r": [14, -4.7, 19]},
+      "UpperTorso": {"r": [20.1, -4.4, 0]},
+      "Head": {"r": [25.4, 7, -2.9]},
+      "RightUpperArm": {"r": [9, -6, 119.6]},
+      "RightLowerArm": {"r": [5.4, 0, 0]},
+      "RightHand": {"r": [-56.4, 24.6, 20.7]},
+      "LeftUpperArm": {"r": [-68.3, 37.3, -78.1]},
+      "LeftLowerArm": {"r": [16, 0, 0]},
+      "LeftHand": {"r": [9.3, -7.8, -14.4]}}},
+    {"t": 1.592, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [14.8, 0, 0], "p": [0, -0.1, 0]},
+      "RightUpperLeg": {"r": [-8.6, 0, 19.4]},
+      "RightLowerLeg": {"r": [-25.6, 0, 0]},
+      "RightFoot": {"r": [19.8, 2.1, -19.3]},
+      "LeftUpperLeg": {"r": [-0.7, 0, -19.5]},
+      "LeftLowerLeg": {"r": [-27.4, 0, 0]},
+      "LeftFoot": {"r": [14, -4.7, 19]}}},
+    {"t": 1.607, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [18.6, -5.15, 1.25]}}},
+    {"t": 1.627, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [6.5, -6, 117.85]},
+      "RightLowerArm": {"r": [5.4, 0, 0]},
+      "RightHand": {"r": [-56.4, 24.6, 20.7]},
+      "LeftUpperArm": {"r": [-70.8, 37.3, -76.35]},
+      "LeftLowerArm": {"r": [16, 0, 0]},
+      "LeftHand": {"r": [9.3, -7.8, -14.4]}}},
+    {"t": 1.657, "ease": "Linear", "pose": {
+      "Head": {"r": [25.4, 7, -2.9]}}},
+    {"t": 1.952, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [14.8, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-8.6, 0, 19.4]},
+      "RightLowerLeg": {"r": [-25.6, 0, 0]},
+      "RightFoot": {"r": [19.8, 2.1, -19.3]},
+      "LeftUpperLeg": {"r": [-0.7, 0, -19.5]},
+      "LeftLowerLeg": {"r": [-27.4, 0, 0]},
+      "LeftFoot": {"r": [14, -4.7, 19]}}},
+    {"t": 1.967, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [21.6, -3.65, -1.25]}}},
+    {"t": 1.987, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [11.5, -6, 121.35]},
+      "RightLowerArm": {"r": [5.4, 0, 0]},
+      "RightHand": {"r": [-56.4, 24.6, 20.7]},
+      "LeftUpperArm": {"r": [-65.8, 37.3, -79.85]},
+      "LeftLowerArm": {"r": [16, 0, 0]},
+      "LeftHand": {"r": [9.3, -7.8, -14.4]}}},
+    {"t": 2.017, "ease": "Linear", "pose": {
+      "Head": {"r": [25.4, 7, -2.9]}}},
+    {"t": 2.252, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.4, -12.7, 0], "p": [0, -0.53, 0]},
+      "RightUpperLeg": {"r": [32.4, 0, 25.8]},
+      "RightLowerLeg": {"r": [-79.1, 0, 0]},
+      "RightFoot": {"r": [57.4, 15.6, -25.4]},
+      "LeftUpperLeg": {"r": [56.3, 0, -25.6]},
+      "LeftLowerLeg": {"r": [-83.5, 0, 0]},
+      "LeftFoot": {"r": [34.9, -14.5, 15.3]}}},
+    {"t": 2.267, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-3.3, -19.2, 0]}}},
+    {"t": 2.287, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-18.3, 62.6, 96]},
+      "RightLowerArm": {"r": [44.5, 0, 0]},
+      "RightHand": {"r": [-95.2, -15, 44.4]},
+      "LeftUpperArm": {"r": [-65.6, 30, -129.9]},
+      "LeftLowerArm": {"r": [50.8, 0, 0]},
+      "LeftHand": {"r": [39.3, -23.9, -50]}}},
+    {"t": 2.317, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [8.8, 27.7, -2.9]}}},
+    {"t": 2.492, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-6.4, -12.7, 0], "p": [0, -0.53, 0]},
+      "RightUpperLeg": {"r": [32.4, 0, 25.8]},
+      "RightLowerLeg": {"r": [-79.1, 0, 0]},
+      "RightFoot": {"r": [57.4, 15.6, -25.4]},
+      "LeftUpperLeg": {"r": [56.3, 0, -25.6]},
+      "LeftLowerLeg": {"r": [-83.5, 0, 0]},
+      "LeftFoot": {"r": [34.9, -14.5, 15.3]}}},
+    {"t": 2.507, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-3.3, -19.2, 0]}}},
+    {"t": 2.527, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-18.3, 62.6, 96]},
+      "RightLowerArm": {"r": [44.5, 0, 0]},
+      "RightHand": {"r": [-95.2, -15, 44.4]},
+      "LeftUpperArm": {"r": [-65.6, 30, -129.9]},
+      "LeftLowerArm": {"r": [50.8, 0, 0]},
+      "LeftHand": {"r": [39.3, -23.9, -50]}}},
+    {"t": 2.557, "ease": "Linear", "pose": {
+      "Head": {"r": [8.8, 27.7, -2.9]}}},
+    {"t": 2.747, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-44.1, 67.4, 47.1]},
+      "RightLowerArm": {"r": [15.4, 0, 0]},
+      "RightHand": {"r": [-89.9, -32.4, -48.4]},
+      "LeftUpperArm": {"r": [-80, -56.1, -74.9]},
+      "LeftLowerArm": {"r": [34.7, 0, 0]},
+      "LeftHand": {"r": [10.8, -24.9, -8.7]}}}
+  ],
+  "notes": "Nzinga Awaken 'Ngola of Two Kingdoms' | base AWAKEN | She wears a crown of gold beads and a teal leopard-skin cape, and a small river-stone dais rises under her feet whenever she stands still. She can keep two thrones at once, is Decreed near either, and can Retreat once pe"
+}

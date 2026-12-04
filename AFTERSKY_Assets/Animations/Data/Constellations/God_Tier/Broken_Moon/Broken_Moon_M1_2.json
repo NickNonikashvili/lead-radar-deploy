@@ -1,0 +1,115 @@
+{
+  "name": "Broken_Moon_M1_2", "length": 0.606, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "God Tier",
+  "markers": [{"t": 0.245, "name": "HitStart"}, {"t": 0.245, "name": "SFX_Swing"}, {"t": 0.353, "name": "HitEnd"}, {"t": 0.353, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.091, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 13, 0], "p": [0, -0.34, 0]},
+      "RightUpperLeg": {"r": [0.7, 0, 5.4]},
+      "RightLowerLeg": {"r": [-56.7, 0, 0]},
+      "RightFoot": {"r": [55.5, -5.1, -5.4]},
+      "LeftUpperLeg": {"r": [47.9, 0, -2.9]},
+      "LeftLowerLeg": {"r": [-55.1, 0, 0]},
+      "LeftFoot": {"r": [7.4, -7.4, 2]}}},
+    {"t": 0.106, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [1.8, 21.2, 0]}}},
+    {"t": 0.126, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [28.5, -5.3, 60.6]},
+      "RightLowerArm": {"r": [77.3, 0, 0]},
+      "RightHand": {"r": [38.4, 14.9, 34]},
+      "LeftUpperArm": {"r": [-36.3, 55.6, -58.1]},
+      "LeftLowerArm": {"r": [92.2, 0, 0]},
+      "LeftHand": {"r": [55.5, -30, -49]}}},
+    {"t": 0.156, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.4, -26.4, -0.1]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-7.02, -16.416, 0], "p": [0, -0.39, 0]},
+      "RightUpperLeg": {"r": [27.8, 0, 13.9]},
+      "RightLowerLeg": {"r": [-70.9, 0, 0]},
+      "RightFoot": {"r": [51.5, 10.8, -14.9]},
+      "LeftUpperLeg": {"r": [51.2, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-72.5, 0, 0]},
+      "LeftFoot": {"r": [27.8, -6, 10.3]}}},
+    {"t": 0.175, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-5.076, -16.956, 0]}}},
+    {"t": 0.195, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [19.5, -69.2, 66.8]},
+      "RightLowerArm": {"r": [85.4, 0, 0]},
+      "RightHand": {"r": [79.7, 41.6, 50]},
+      "LeftUpperArm": {"r": [-80, 36.7, -143.5]},
+      "LeftLowerArm": {"r": [23.5, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6.5, -15.2, 0], "p": [0, -0.39, 0]},
+      "RightUpperLeg": {"r": [27.8, 0, 13.9]},
+      "RightLowerLeg": {"r": [-70.9, 0, 0]},
+      "RightFoot": {"r": [51.5, 10.8, -14.9]},
+      "LeftUpperLeg": {"r": [51.2, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-72.5, 0, 0]},
+      "LeftFoot": {"r": [27.8, -6, 10.3]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-4.7, -15.7, 0]},
+      "Head": {"r": [7.8, 22.5, -0.1]}}},
+    {"t": 0.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [19.5, -69.2, 66.8]},
+      "RightLowerArm": {"r": [85.4, 0, 0]},
+      "RightHand": {"r": [79.7, 41.6, 50]},
+      "LeftUpperArm": {"r": [-80, 36.7, -143.5]},
+      "LeftLowerArm": {"r": [23.5, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.275, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [7.8, 22.5, -0.1]}}},
+    {"t": 0.318, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-6.5, -15.2, 0], "p": [0, -0.39, 0]},
+      "RightUpperLeg": {"r": [27.8, 0, 13.9]},
+      "RightLowerLeg": {"r": [-70.9, 0, 0]},
+      "RightFoot": {"r": [51.5, 10.8, -14.9]},
+      "LeftUpperLeg": {"r": [51.2, 0, -16.9]},
+      "LeftLowerLeg": {"r": [-72.5, 0, 0]},
+      "LeftFoot": {"r": [27.8, -6, 10.3]}}},
+    {"t": 0.333, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4.7, -15.7, 0]}}},
+    {"t": 0.353, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [19.5, -69.2, 66.8]},
+      "RightLowerArm": {"r": [85.4, 0, 0]},
+      "RightHand": {"r": [79.7, 41.6, 50]},
+      "LeftUpperArm": {"r": [-80, 36.7, -143.5]},
+      "LeftLowerArm": {"r": [23.5, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.383, "ease": "Linear", "pose": {
+      "Head": {"r": [7.8, 22.5, -0.1]}}},
+    {"t": 0.606, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [44.2, -98.3, 45.5]},
+      "RightLowerArm": {"r": [28.8, 0, 0]},
+      "RightHand": {"r": [21.7, 38, 5.3]},
+      "LeftUpperArm": {"r": [-80, -56, -77.2]},
+      "LeftLowerArm": {"r": [39.3, 0, 0]},
+      "LeftHand": {"r": [-1.4, -23.9, 8.9]}}}
+  ],
+  "notes": "The Broken Moon M1 'M1 string' | base M1_STRIKE | Four-hit moon-palm string: two silver crescent swipes, a rising palm and a gravity press that shoves the target 10 studs (under Full it slams them down instead). | M1 hit 2 of 4"
+}

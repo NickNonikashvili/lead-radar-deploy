@@ -1,0 +1,115 @@
+{
+  "name": "Rumpelstiltskin_M1_1", "length": 0.549, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.208, "name": "HitStart"}, {"t": 0.208, "name": "SFX_Swing"}, {"t": 0.307, "name": "HitEnd"}, {"t": 0.307, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.063, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, -12.2, 0], "p": [0, -0.39, 0]},
+      "RightUpperLeg": {"r": [19.1, 0, 15.9]},
+      "RightLowerLeg": {"r": [-70.8, 0, 0]},
+      "RightFoot": {"r": [53.7, 9.9, -15.3]},
+      "LeftUpperLeg": {"r": [44.1, 0, -14]},
+      "LeftLowerLeg": {"r": [-70.3, 0, 0]},
+      "LeftFoot": {"r": [26.3, -4.9, 10.1]}}},
+    {"t": 0.078, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0.8, -19.3, 0]}}},
+    {"t": 0.098, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-51.2, -65.2, 38.7]},
+      "RightLowerArm": {"r": [87.6, 0, 0]},
+      "RightHand": {"r": [65.7, 39.5, 49.7]},
+      "LeftUpperArm": {"r": [34.9, -0.4, -46.6]},
+      "LeftLowerArm": {"r": [79.7, 0, 0]},
+      "LeftHand": {"r": [36.8, -10.5, -23.2]}}},
+    {"t": 0.123, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6.588, 13.176, 0], "p": [0, -0.22, 0]},
+      "RightUpperLeg": {"r": [3, 0, 7]},
+      "RightLowerLeg": {"r": [-41.7, 0, 0]},
+      "RightFoot": {"r": [44.3, -5.2, -5.8]},
+      "LeftUpperLeg": {"r": [42.8, 0, -1.9]},
+      "LeftLowerLeg": {"r": [-32.1, 0, 0]},
+      "LeftFoot": {"r": [-4.5, -5.9, 2.8]}}},
+    {"t": 0.128, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-1.4, 16.8, 4.9]}}},
+    {"t": 0.138, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-5.724, 14.364, 0]}}},
+    {"t": 0.158, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-80.1, -38.8, 150.4]},
+      "RightLowerArm": {"r": [17.3, 0, 0]},
+      "RightHand": {"r": [-50, 0, 0]},
+      "LeftUpperArm": {"r": [17.3, 95.6, -59.7]},
+      "LeftLowerArm": {"r": [92.2, 0, 0]},
+      "LeftHand": {"r": [63.3, -24.5, -50]}}},
+    {"t": 0.173, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6.1, 12.2, 0], "p": [0, -0.22, 0]},
+      "RightUpperLeg": {"r": [3, 0, 7]},
+      "RightLowerLeg": {"r": [-41.7, 0, 0]},
+      "RightFoot": {"r": [44.3, -5.2, -5.8]},
+      "LeftUpperLeg": {"r": [42.8, 0, -1.9]},
+      "LeftLowerLeg": {"r": [-32.1, 0, 0]},
+      "LeftFoot": {"r": [-4.5, -5.9, 2.8]}}},
+    {"t": 0.188, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-5.3, 13.3, 0]},
+      "Head": {"r": [3.7, -26, 4.9]}}},
+    {"t": 0.208, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-80.1, -38.8, 150.4]},
+      "RightLowerArm": {"r": [17.3, 0, 0]},
+      "RightHand": {"r": [-50, 0, 0]},
+      "LeftUpperArm": {"r": [17.3, 95.6, -59.7]},
+      "LeftLowerArm": {"r": [92.2, 0, 0]},
+      "LeftHand": {"r": [63.3, -24.5, -50]}}},
+    {"t": 0.238, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [3.7, -26, 4.9]}}},
+    {"t": 0.272, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-6.1, 12.2, 0], "p": [0, -0.22, 0]},
+      "RightUpperLeg": {"r": [3, 0, 7]},
+      "RightLowerLeg": {"r": [-41.7, 0, 0]},
+      "RightFoot": {"r": [44.3, -5.2, -5.8]},
+      "LeftUpperLeg": {"r": [42.8, 0, -1.9]},
+      "LeftLowerLeg": {"r": [-32.1, 0, 0]},
+      "LeftFoot": {"r": [-4.5, -5.9, 2.8]}}},
+    {"t": 0.287, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-5.3, 13.3, 0]}}},
+    {"t": 0.307, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-80.1, -38.8, 150.4]},
+      "RightLowerArm": {"r": [17.3, 0, 0]},
+      "RightHand": {"r": [-50, 0, 0]},
+      "LeftUpperArm": {"r": [17.3, 95.6, -59.7]},
+      "LeftLowerArm": {"r": [92.2, 0, 0]},
+      "LeftHand": {"r": [63.3, -24.5, -50]}}},
+    {"t": 0.337, "ease": "Linear", "pose": {
+      "Head": {"r": [3.7, -26, 4.9]}}},
+    {"t": 0.549, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-80.1, 54.7, 75.4]},
+      "RightLowerArm": {"r": [40.9, 0, 0]},
+      "RightHand": {"r": [2.9, -48.1, 6.4]},
+      "LeftUpperArm": {"r": [41.3, 100, -40.6]},
+      "LeftLowerArm": {"r": [32.9, 0, 0]},
+      "LeftHand": {"r": [10.6, -11.7, -15.4]}}}
+  ],
+  "notes": "Rumpelstiltskin M1 'M1 string' | base M1_STRIKE | Gold-thread lashes: three 14-stud whips of spun thread, then a spindle jab that signs a contract (4-hit). | M1 hit 1 of 4"
+}

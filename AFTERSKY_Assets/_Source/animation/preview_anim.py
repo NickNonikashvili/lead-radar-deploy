@@ -15,7 +15,8 @@ ROOT = os.environ.get("AK_OUT", "/workspace/lead-radar-deploy/AFTERSKY_Assets")
 DATA = os.path.join(ROOT, "Animations", "Data")
 PREV = os.path.join(ROOT, "Animations", "Previews")
 NFIG = 8
-SPACING = 5.5
+VIEW34 = os.environ.get("AK_VIEW") == "34"   # 3/4 camera: reads forward thrusts and beams (v3 powers)
+SPACING = 7.0 if VIEW34 else 5.5
 
 # name: (parent, pivot, box_centre, box_size, colour)   -- Roblox space, HumanoidRootPart centre = origin
 R_COL, L_COL = (0.75, 0.33, 0.3), (0.3, 0.45, 0.78)
@@ -195,11 +196,11 @@ def render(anim, out):
     cam_d = bpy.data.cameras.new("cam")
     cam_d.type = 'ORTHO'
     width = NFIG * SPACING + 1.0
-    cam_d.ortho_scale = width
+    cam_d.ortho_scale = width * (0.85 if VIEW34 else 1.0)
     cam = bpy.data.objects.new("cam", cam_d)
     scn.collection.objects.link(cam)
     centre = Vector((-(NFIG - 1) * SPACING / 2, 0, 0.6))
-    d = Vector((0.0, 1.0, 0.22)).normalized()
+    d = (Vector((0.8, 0.6, 0.25)) if VIEW34 else Vector((0.0, 1.0, 0.22))).normalized()
     cam.location = centre + d * 60
     cam.rotation_euler = (centre - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scn.camera = cam

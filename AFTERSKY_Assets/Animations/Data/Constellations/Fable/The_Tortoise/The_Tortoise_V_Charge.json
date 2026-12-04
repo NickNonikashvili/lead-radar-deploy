@@ -1,0 +1,97 @@
+{
+  "name": "The_Tortoise_V_Charge", "length": 0.4, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-26, 0, 0], "p": [0, -0.74, 0]},
+      "LeftUpperLeg": {"r": [55.6, 0, -28.2]},
+      "LeftLowerLeg": {"r": [-99.8, 0, 0]},
+      "LeftFoot": {"r": [73.2, -13.5, 25]},
+      "RightUpperLeg": {"r": [85.1, 0, 28]},
+      "RightLowerLeg": {"r": [-99.2, 0, 0]},
+      "RightFoot": {"r": [43.3, 23.7, -15.2]},
+      "UpperTorso": {"r": [-17.9, -0.6, 0]},
+      "Head": {"r": [24.3, 3.2, 3.3]},
+      "LeftUpperArm": {"r": [51, -43.3, -32.8]},
+      "LeftLowerArm": {"r": [12.4, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]},
+      "RightUpperArm": {"r": [76.6, 13.8, 12.7]},
+      "RightLowerArm": {"r": [21.6, 0, 0]},
+      "RightHand": {"r": [60, 0, 0]}}},
+    {"t": 0.065, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-26, 0, 0], "p": [0, -0.784, 0]},
+      "LeftUpperLeg": {"r": [55.6, 0, -28.2]},
+      "LeftLowerLeg": {"r": [-99.8, 0, 0]},
+      "LeftFoot": {"r": [73.2, -13.5, 25]},
+      "RightUpperLeg": {"r": [85.1, 0, 28]},
+      "RightLowerLeg": {"r": [-99.2, 0, 0]},
+      "RightFoot": {"r": [43.3, 23.7, -15.2]}}},
+    {"t": 0.08, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-16.58, 0.06, -1.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [53.2, -43.3, -34.34]},
+      "LeftLowerArm": {"r": [12.4, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]},
+      "RightUpperArm": {"r": [78.8, 13.8, 14.24]},
+      "RightLowerArm": {"r": [21.6, 0, 0]},
+      "RightHand": {"r": [60, 0, 0]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "Head": {"r": [24.3, 3.2, 3.3]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-26, 0, 0], "p": [0, -0.74, 0]},
+      "LeftUpperLeg": {"r": [55.6, 0, -28.2]},
+      "LeftLowerLeg": {"r": [-99.8, 0, 0]},
+      "LeftFoot": {"r": [73.2, -13.5, 25]},
+      "RightUpperLeg": {"r": [85.1, 0, 28]},
+      "RightLowerLeg": {"r": [-99.2, 0, 0]},
+      "RightFoot": {"r": [43.3, 23.7, -15.2]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-17.9, -0.6, 0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [51, -43.3, -32.8]},
+      "LeftLowerArm": {"r": [12.4, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]},
+      "RightUpperArm": {"r": [76.6, 13.8, 12.7]},
+      "RightLowerArm": {"r": [21.6, 0, 0]},
+      "RightHand": {"r": [60, 0, 0]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "Head": {"r": [24.3, 3.2, 3.3]}}},
+    {"t": 0.265, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-26, 0, 0], "p": [0, -0.696, 0]},
+      "LeftUpperLeg": {"r": [55.6, 0, -28.2]},
+      "LeftLowerLeg": {"r": [-99.8, 0, 0]},
+      "LeftFoot": {"r": [73.2, -13.5, 25]},
+      "RightUpperLeg": {"r": [85.1, 0, 28]},
+      "RightLowerLeg": {"r": [-99.2, 0, 0]},
+      "RightFoot": {"r": [43.3, 23.7, -15.2]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-19.22, -1.26, 1.1]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [48.8, -43.3, -31.26]},
+      "LeftLowerArm": {"r": [12.4, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]},
+      "RightUpperArm": {"r": [74.4, 13.8, 11.16]},
+      "RightLowerArm": {"r": [21.6, 0, 0]},
+      "RightHand": {"r": [60, 0, 0]}}},
+    {"t": 0.33, "ease": "Linear", "pose": {
+      "Head": {"r": [24.3, 3.2, 3.3]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-26, 0, 0], "p": [0, -0.74, 0]},
+      "LeftUpperLeg": {"r": [55.6, 0, -28.2]},
+      "LeftLowerLeg": {"r": [-99.8, 0, 0]},
+      "LeftFoot": {"r": [73.2, -13.5, 25]},
+      "RightUpperLeg": {"r": [85.1, 0, 28]},
+      "RightLowerLeg": {"r": [-99.2, 0, 0]},
+      "RightFoot": {"r": [43.3, 23.7, -15.2]},
+      "UpperTorso": {"r": [-17.9, -0.6, 0]},
+      "Head": {"r": [24.3, 3.2, 3.3]},
+      "LeftUpperArm": {"r": [51, -43.3, -32.8]},
+      "LeftLowerArm": {"r": [12.4, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]},
+      "RightUpperArm": {"r": [76.6, 13.8, 12.7]},
+      "RightLowerArm": {"r": [21.6, 0, 0]},
+      "RightHand": {"r": [60, 0, 0]}}}
+  ],
+  "notes": "The Tortoise V 'The Hare Wakes Too Late' (zone) | base EARTH_RAISE (Raise from the Earth) | A giant spectral hare curls up asleep under a shade tree up to 50 studs away (the passive's hare if out). For 4 s its snoring fills a 25-stud drowsy zone: enemies inside are slowed 30% and gain 1 Drow | hold: At 6+ Steady, the hare naps against his shell: the zone centres on the tortoise and follows him at walking pace, and the panicked wake-up hits tier 5 on enemies | HOLD: loop while the key is held (charging pose, trembling)."
+}

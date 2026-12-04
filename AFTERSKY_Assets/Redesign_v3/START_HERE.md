@@ -34,7 +34,7 @@ place where duelists fight and spectators bet. Who you are is three things: your
 - All 1,053 models in `AFTERSKY_Assets/` (weapons, wearables, monsters, NPCs, environment, skyscrapers, landmarks).
 - The world layout, terrain tiles and coordinates (`World_Build/`). Only the lighting and colors change (v3 palettes).
 - The loading screen (`UI/LoadingScreen`) and the entrance scene (`Story/EntranceScene`).
-- The animation pack (`Animations/`): reuse its combat and constellation animations for the v3 kits.
+- The animation pack (`Animations/`): core and combat animations as they are, plus the **v3 constellation powers**: every v3 ability, M1 string and Awakening has its own clips built from 25 base animation types (`Animations/Spec/Constellation_Powers.md`, look-up module `PowerAnimationMap`). The v2 kit animations moved to `Animations/_Legacy_v2/`.
 - The story (Wren, the Pages, the Count, the Living Sky): it continues through the Fable missions.
 
 ## What's in this folder

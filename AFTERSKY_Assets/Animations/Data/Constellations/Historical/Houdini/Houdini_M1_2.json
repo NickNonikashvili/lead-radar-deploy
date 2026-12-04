@@ -1,0 +1,118 @@
+{
+  "name": "Houdini_M1_2", "length": 0.514, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0.204, "name": "HitStart"}, {"t": 0.204, "name": "SFX_Swing"}, {"t": 0.294, "name": "HitEnd"}, {"t": 0.294, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.058, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 11.6, 0], "p": [0, -0.41, 0]},
+      "RightUpperLeg": {"r": [3.4, 0, 8.7]},
+      "RightLowerLeg": {"r": [-65.4, 0, 0]},
+      "RightFoot": {"r": [61.3, -4.1, -8.7]},
+      "LeftUpperLeg": {"r": [52.8, 0, -6]},
+      "LeftLowerLeg": {"r": [-64.2, 0, 0]},
+      "LeftFoot": {"r": [11.9, -9.4, 3.7]}}},
+    {"t": 0.073, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-1, 14, 0]}}},
+    {"t": 0.093, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [34.1, -0.3, 53.9]},
+      "RightLowerArm": {"r": [78.8, 0, 0]},
+      "RightHand": {"r": [37.1, 12.7, 28.6]},
+      "LeftUpperArm": {"r": [-53.3, 80.1, -38.7]},
+      "LeftLowerArm": {"r": [85.2, 0, 0]},
+      "LeftHand": {"r": [74.5, -43, -50]}}},
+    {"t": 0.118, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-6.264, -14.688, 0], "p": [0, -0.46, 0]},
+      "RightUpperLeg": {"r": [29.1, 0, 17.6]},
+      "RightLowerLeg": {"r": [-77.4, 0, 0]},
+      "RightFoot": {"r": [56.6, 12, -17.9]},
+      "LeftUpperLeg": {"r": [54.4, 0, -19.6]},
+      "LeftLowerLeg": {"r": [-78.4, 0, 0]},
+      "LeftFoot": {"r": [30.3, -9.4, 11.6]}}},
+    {"t": 0.123, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-5.4, -18.5, 2.3]}}},
+    {"t": 0.123, "ease": "Linear", "pose": {
+      "LeftHand": {"r": [-34.4, -5.4, -6.2]}}},
+    {"t": 0.134, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-7.344, -20.52, 0]}}},
+    {"t": 0.153, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [21.3, -68.6, 65.2]},
+      "RightLowerArm": {"r": [86.1, 0, 0]},
+      "RightHand": {"r": [79.3, 38.8, 49.8]},
+      "LeftUpperArm": {"r": [-80.1, 56.6, -142.5]},
+      "LeftLowerArm": {"r": [18.9, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.169, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-5.8, -13.6, 0], "p": [0, -0.46, 0]},
+      "RightUpperLeg": {"r": [29.1, 0, 17.6]},
+      "RightLowerLeg": {"r": [-77.4, 0, 0]},
+      "RightFoot": {"r": [56.6, 12, -17.9]},
+      "LeftUpperLeg": {"r": [54.4, 0, -19.6]},
+      "LeftLowerLeg": {"r": [-78.4, 0, 0]},
+      "LeftFoot": {"r": [30.3, -9.4, 11.6]}}},
+    {"t": 0.183, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.6, 25.2, 2.3]}}},
+    {"t": 0.184, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-6.8, -19, 0]}}},
+    {"t": 0.204, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [21.3, -68.6, 65.2]},
+      "RightLowerArm": {"r": [86.1, 0, 0]},
+      "RightHand": {"r": [79.3, 38.8, 49.8]},
+      "LeftUpperArm": {"r": [-80.1, 56.6, -142.5]},
+      "LeftLowerArm": {"r": [18.9, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.234, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.6, 25.2, 2.3]}}},
+    {"t": 0.259, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-5.8, -13.6, 0], "p": [0, -0.46, 0]},
+      "RightUpperLeg": {"r": [29.1, 0, 17.6]},
+      "RightLowerLeg": {"r": [-77.4, 0, 0]},
+      "RightFoot": {"r": [56.6, 12, -17.9]},
+      "LeftUpperLeg": {"r": [54.4, 0, -19.6]},
+      "LeftLowerLeg": {"r": [-78.4, 0, 0]},
+      "LeftFoot": {"r": [30.3, -9.4, 11.6]}}},
+    {"t": 0.274, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-6.8, -19, 0]}}},
+    {"t": 0.294, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [21.3, -68.6, 65.2]},
+      "RightLowerArm": {"r": [86.1, 0, 0]},
+      "RightHand": {"r": [79.3, 38.8, 49.9]},
+      "LeftUpperArm": {"r": [-80.1, 56.6, -142.5]},
+      "LeftLowerArm": {"r": [18.9, 0, 0]},
+      "LeftHand": {"r": [-50, 0, 0]}}},
+    {"t": 0.324, "ease": "Linear", "pose": {
+      "Head": {"r": [-0.6, 25.2, 2.3]}}},
+    {"t": 0.514, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [44.4, -98.3, 45.4]},
+      "RightLowerArm": {"r": [28.8, 0, 0]},
+      "RightHand": {"r": [20.7, 33.4, 7.4]},
+      "LeftUpperArm": {"r": [-80, -56.1, -77.8]},
+      "LeftLowerArm": {"r": [39.1, 0, 0]},
+      "LeftHand": {"r": [-10.8, 24.6, 13]}}}
+  ],
+  "notes": "Houdini M1 'M1 string' | base M1_STRIKE | Chain patter: two 10-stud handcuff-chain lashes, a padlock jab, then a smoke palm that shoves 6 studs (4-hit). | M1 hit 2 of 4"
+}

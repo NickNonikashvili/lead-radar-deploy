@@ -1,0 +1,117 @@
+{
+  "name": "Smith_Of_The_Burning_Mountain_M1_3", "length": 0.606, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "hammer", "style": "God Tier",
+  "markers": [{"t": 0.245, "name": "HitStart"}, {"t": 0.245, "name": "SFX_Swing"}, {"t": 0.353, "name": "HitEnd"}, {"t": 0.353, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [1.3, -2.6, 12.4]},
+      "RightLowerArm": {"r": [5.2, 0, 0]},
+      "RightHand": {"r": [-60.5, 1.5, 1.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.091, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, -15.2, 0], "p": [0, -0.64, 0]},
+      "RightUpperLeg": {"r": [30.4, 0, 26.4]},
+      "RightLowerLeg": {"r": [-94, 0, 0]},
+      "RightFoot": {"r": [68.8, 18.6, -23.9]},
+      "LeftUpperLeg": {"r": [54.8, 0, -24]},
+      "LeftLowerLeg": {"r": [-94, 0, 0]},
+      "LeftFoot": {"r": [40, -13.5, 13.9]}}},
+    {"t": 0.106, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-2, -20, 0]}}},
+    {"t": 0.126, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-33.3, -90.6, 59.5]},
+      "RightLowerArm": {"r": [105.8, 0, 0]},
+      "RightHand": {"r": [20, -4.9, -50]},
+      "LeftUpperArm": {"r": [29.3, 3.6, -50]},
+      "LeftLowerArm": {"r": [78.8, 0, 0]},
+      "LeftHand": {"r": [37.9, -12.1, -26.3]}}},
+    {"t": 0.156, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-4.5, 24.9, -2.6]}}},
+    {"t": 0.16, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-16.416, 11.772, 0], "p": [0, -0.6, 0]},
+      "RightUpperLeg": {"r": [-6.6, 0, 8]},
+      "RightLowerLeg": {"r": [-52.5, 0, 0]},
+      "RightFoot": {"r": [73.5, -6.9, -4.6]},
+      "LeftUpperLeg": {"r": [74.8, 0, -0.7]},
+      "LeftLowerLeg": {"r": [-35.2, 0, 0]},
+      "LeftFoot": {"r": [-24.4, -4.6, 3.2]}}},
+    {"t": 0.161, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-3.7, 47.1, 114.9]}}},
+    {"t": 0.175, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-13.932, 13.608, 0]}}},
+    {"t": 0.195, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [0.5, 66.8, 122.8]},
+      "RightLowerArm": {"r": [7.6, 0, 0]},
+      "RightHand": {"r": [-91, -2.1, -48.2]},
+      "LeftUpperArm": {"r": [-25.3, 56.1, -11.4]},
+      "LeftLowerArm": {"r": [59.5, 0, 0]},
+      "LeftHand": {"r": [71.4, -32.1, -49.8]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15.2, 10.9, 0], "p": [0, -0.6, 0]},
+      "RightUpperLeg": {"r": [-6.6, 0, 8]},
+      "RightLowerLeg": {"r": [-52.5, 0, 0]},
+      "RightFoot": {"r": [73.5, -6.9, -4.6]},
+      "LeftUpperLeg": {"r": [74.8, 0, -0.7]},
+      "LeftLowerLeg": {"r": [-35.2, 0, 0]},
+      "LeftFoot": {"r": [-24.4, -4.6, 3.2]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-12.9, 12.6, 0]},
+      "Head": {"r": [6.2, -19.1, -2.6]}}},
+    {"t": 0.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [0.5, 66.8, 122.8]},
+      "RightLowerArm": {"r": [7.6, 0, 0]},
+      "RightHand": {"r": [-91, -2.1, -48.2]},
+      "LeftUpperArm": {"r": [-25.3, 56.1, -11.4]},
+      "LeftLowerArm": {"r": [59.5, 0, 0]},
+      "LeftHand": {"r": [71.4, -32.1, -49.8]}}},
+    {"t": 0.275, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [6.2, -19.1, -2.6]}}},
+    {"t": 0.318, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-15.2, 10.9, 0], "p": [0, -0.6, 0]},
+      "RightUpperLeg": {"r": [-6.6, 0, 8]},
+      "RightLowerLeg": {"r": [-52.5, 0, 0]},
+      "RightFoot": {"r": [73.5, -6.9, -4.6]},
+      "LeftUpperLeg": {"r": [74.8, 0, -0.7]},
+      "LeftLowerLeg": {"r": [-35.2, 0, 0]},
+      "LeftFoot": {"r": [-24.4, -4.6, 3.2]}}},
+    {"t": 0.333, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-12.9, 12.6, 0]}}},
+    {"t": 0.353, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [0.5, 66.8, 122.8]},
+      "RightLowerArm": {"r": [7.6, 0, 0]},
+      "RightHand": {"r": [-91, -2.1, -48.2]},
+      "LeftUpperArm": {"r": [-25.3, 56.1, -11.4]},
+      "LeftLowerArm": {"r": [59.5, 0, 0]},
+      "LeftHand": {"r": [71.4, -32.1, -49.8]}}},
+    {"t": 0.383, "ease": "Linear", "pose": {
+      "Head": {"r": [6.2, -19.1, -2.6]}}},
+    {"t": 0.606, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-53.4, 73.9, 56.2]},
+      "RightLowerArm": {"r": [10.2, 0, 0]},
+      "RightHand": {"r": [-91.7, -32.8, -50]},
+      "LeftUpperArm": {"r": [-15.9, 51, 3.5]},
+      "LeftLowerArm": {"r": [26.2, 0, 0]},
+      "LeftHand": {"r": [23, -22.5, -14.2]}}}
+  ],
+  "notes": "The Smith of the Burning Mountain M1 'M1 string' | base M1_WEAPON | Four-hit hammer-and-tongs string: two heavy hammer swings, a tongs hook that pulls the target 5 studs and an anvil-ringing overhead that sprays forge sparks, each hit adding Heat. | M1 hit 3 of 4"
+}

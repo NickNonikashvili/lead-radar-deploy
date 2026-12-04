@@ -1,0 +1,97 @@
+{
+  "name": "Feathered_Serpent_C_Charge", "length": 0.48, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "God Tier",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [11.5, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-5.4, 0, 14]},
+      "RightLowerLeg": {"r": [-42.3, 0, 0]},
+      "RightFoot": {"r": [36.3, 1.5, -13.9]},
+      "LeftUpperLeg": {"r": [17.6, 0, -14.2]},
+      "LeftLowerLeg": {"r": [-45, 0, 0]},
+      "LeftFoot": {"r": [16.6, -6.9, 12.5]},
+      "UpperTorso": {"r": [16.4, -3.5, 0]},
+      "Head": {"r": [11.3, 5.4, 2.8]},
+      "RightUpperArm": {"r": [-80.1, -42.4, 30.9]},
+      "RightLowerArm": {"r": [12.4, 0, 0]},
+      "RightHand": {"r": [89.3, 41.3, 50]},
+      "LeftUpperArm": {"r": [-80.1, 34.9, -24]},
+      "LeftLowerArm": {"r": [11.6, 0, 0]},
+      "LeftHand": {"r": [95, -28.4, -42.3]}}},
+    {"t": 0.085, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [11.5, 0, 0], "p": [0, -0.255, 0]},
+      "RightUpperLeg": {"r": [-5.4, 0, 14]},
+      "RightLowerLeg": {"r": [-42.3, 0, 0]},
+      "RightFoot": {"r": [36.3, 1.5, -13.9]},
+      "LeftUpperLeg": {"r": [17.6, 0, -14.2]},
+      "LeftLowerLeg": {"r": [-45, 0, 0]},
+      "LeftFoot": {"r": [16.6, -6.9, 12.5]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [18.05, -2.675, -1.375]}}},
+    {"t": 0.12, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-77.35, -42.4, 32.825]},
+      "RightLowerArm": {"r": [12.4, 0, 0]},
+      "RightHand": {"r": [89.3, 41.3, 50]},
+      "LeftUpperArm": {"r": [-77.35, 34.9, -25.925]},
+      "LeftLowerArm": {"r": [11.6, 0, 0]},
+      "LeftHand": {"r": [95, -28.4, -42.3]}}},
+    {"t": 0.15, "ease": "Linear", "pose": {
+      "Head": {"r": [11.3, 5.4, 2.8]}}},
+    {"t": 0.205, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [11.5, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-5.4, 0, 14]},
+      "RightLowerLeg": {"r": [-42.3, 0, 0]},
+      "RightFoot": {"r": [36.3, 1.5, -13.9]},
+      "LeftUpperLeg": {"r": [17.6, 0, -14.2]},
+      "LeftLowerLeg": {"r": [-45, 0, 0]},
+      "LeftFoot": {"r": [16.6, -6.9, 12.5]}}},
+    {"t": 0.22, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [16.4, -3.5, 0]}}},
+    {"t": 0.24, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-80.1, -42.4, 30.9]},
+      "RightLowerArm": {"r": [12.4, 0, 0]},
+      "RightHand": {"r": [89.3, 41.3, 50]},
+      "LeftUpperArm": {"r": [-80.1, 34.9, -24]},
+      "LeftLowerArm": {"r": [11.6, 0, 0]},
+      "LeftHand": {"r": [95, -28.4, -42.3]}}},
+    {"t": 0.27, "ease": "Linear", "pose": {
+      "Head": {"r": [11.3, 5.4, 2.8]}}},
+    {"t": 0.325, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [11.5, 0, 0], "p": [0, -0.145, 0]},
+      "RightUpperLeg": {"r": [-5.4, 0, 14]},
+      "RightLowerLeg": {"r": [-42.3, 0, 0]},
+      "RightFoot": {"r": [36.3, 1.5, -13.9]},
+      "LeftUpperLeg": {"r": [17.6, 0, -14.2]},
+      "LeftLowerLeg": {"r": [-45, 0, 0]},
+      "LeftFoot": {"r": [16.6, -6.9, 12.5]}}},
+    {"t": 0.34, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [14.75, -4.325, 1.375]}}},
+    {"t": 0.36, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-82.85, -42.4, 28.975]},
+      "RightLowerArm": {"r": [12.4, 0, 0]},
+      "RightHand": {"r": [89.3, 41.3, 50]},
+      "LeftUpperArm": {"r": [-82.85, 34.9, -22.075]},
+      "LeftLowerArm": {"r": [11.6, 0, 0]},
+      "LeftHand": {"r": [95, -28.4, -42.3]}}},
+    {"t": 0.39, "ease": "Linear", "pose": {
+      "Head": {"r": [11.3, 5.4, 2.8]}}},
+    {"t": 0.48, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [11.5, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-5.4, 0, 14]},
+      "RightLowerLeg": {"r": [-42.3, 0, 0]},
+      "RightFoot": {"r": [36.3, 1.5, -13.9]},
+      "LeftUpperLeg": {"r": [17.6, 0, -14.2]},
+      "LeftLowerLeg": {"r": [-45, 0, 0]},
+      "LeftFoot": {"r": [16.6, -6.9, 12.5]},
+      "UpperTorso": {"r": [16.4, -3.5, 0]},
+      "Head": {"r": [11.3, 5.4, 2.8]},
+      "RightUpperArm": {"r": [-80.1, -42.4, 30.9]},
+      "RightLowerArm": {"r": [12.4, 0, 0]},
+      "RightHand": {"r": [89.3, 41.3, 50]},
+      "LeftUpperArm": {"r": [-80.1, 34.9, -24]},
+      "LeftLowerArm": {"r": [11.6, 0, 0]},
+      "LeftHand": {"r": [95, -28.4, -42.3]}}}
+  ],
+  "notes": "The Feathered Serpent C 'Bones from the Dead Land' (summon) | base WAR_CRY (War Cry) | Blow a jade conch (worms bored its holes, bees made it sing): a ring of ancient bones erupts in a 25-stud circle within 50 studs (tier 4), launching enemies 8 studs. The bones that break scatter as sh | hold: (1.5 s, broken by a hit) Gather the bones: an ally who fell within the last 20 s within 40 studs rises where they fell at 30% health (once per ally every 3 minu | HOLD: loop while the key is held (charging pose, trembling)."
+}

@@ -1,0 +1,208 @@
+{
+  "name": "The_Kitsune_Awaken", "length": 2.958, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.294, "name": "VFX_Windup"}, {"t": 1.33, "name": "ModelSwap"}, {"t": 1.33, "name": "VFX_Awaken"}, {"t": 1.33, "name": "SFX_Awaken"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.259, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-22.3, 0, 0], "p": [0, -0.57, 0]},
+      "RightUpperLeg": {"r": [15, 0, 9.3]},
+      "RightLowerLeg": {"r": [-85.2, 0, 0]},
+      "RightFoot": {"r": [137.1, -7.3, -5.7]},
+      "LeftUpperLeg": {"r": [85.3, 0, -7.9]},
+      "LeftLowerLeg": {"r": [-71.1, 0, 0]},
+      "LeftFoot": {"r": [8.3, -7, 3.6]}}},
+    {"t": 0.274, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-29.2, 6.3, 0]}}},
+    {"t": 0.294, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [28, 13.5, 38.1]},
+      "RightLowerArm": {"r": [38.1, 0, 0]},
+      "RightHand": {"r": [8.2, 0.3, 8.1]},
+      "LeftUpperArm": {"r": [11.4, 5.9, -34.8]},
+      "LeftLowerArm": {"r": [64.5, 0, 0]},
+      "LeftHand": {"r": [32.1, -6.3, -15.8]}}},
+    {"t": 0.324, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-12.5, -3.1, -2.2]}}},
+    {"t": 0.655, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-22.3, 0, 0], "p": [0, -0.58, 0]},
+      "RightUpperLeg": {"r": [15, 0, 9.1]},
+      "RightLowerLeg": {"r": [-83.4, 0, 0]},
+      "RightFoot": {"r": [135.3, -7.2, -5.6]},
+      "LeftUpperLeg": {"r": [83.8, 0, -7.7]},
+      "LeftLowerLeg": {"r": [-68.7, 0, 0]},
+      "LeftFoot": {"r": [7.4, -6.8, 3.7]}}},
+    {"t": 0.67, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-28.3, 6.75, -0.75]}}},
+    {"t": 0.69, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [29.5, 13.5, 39.15]},
+      "RightLowerArm": {"r": [38.1, 0, 0]},
+      "RightHand": {"r": [8.2, 0.3, 8.1]},
+      "LeftUpperArm": {"r": [12.9, 5.9, -35.85]},
+      "LeftLowerArm": {"r": [64.5, 0, 0]},
+      "LeftHand": {"r": [32.1, -6.3, -15.8]}}},
+    {"t": 0.72, "ease": "Linear", "pose": {
+      "Head": {"r": [-12.5, -3.1, -2.2]}}},
+    {"t": 1.145, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.35, 0]},
+      "RightUpperLeg": {"r": [27.4, 0, 20]},
+      "RightLowerLeg": {"r": [-71.9, 0, 0]},
+      "RightFoot": {"r": [45.9, 9, -17.9]},
+      "LeftUpperLeg": {"r": [35.8, 0, -20]},
+      "LeftLowerLeg": {"r": [-71.9, 0, 0]},
+      "LeftFoot": {"r": [37.7, -11.5, 16.4]}}},
+    {"t": 1.16, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0.8, 5.7, 1]}}},
+    {"t": 1.18, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-35.7, -11.3, 20]},
+      "RightLowerArm": {"r": [44.8, 0, 0]},
+      "RightHand": {"r": [67.8, 42.1, 49.9]},
+      "LeftUpperArm": {"r": [-34.4, 11.6, -16.5]},
+      "LeftLowerArm": {"r": [62.4, 0, 0]},
+      "LeftHand": {"r": [56.8, -15.9, -22.1]}}},
+    {"t": 1.21, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-4.6, -3.1, -2.2]}}},
+    {"t": 1.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [17.784, 0, 0], "p": [0, 0.07, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 17.3]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.3, -17.3]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -17.3]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 17.3]}}},
+    {"t": 1.26, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [20.064, 7.182, 0]}}},
+    {"t": 1.28, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-72.7, -44, 75.5]},
+      "RightLowerArm": {"r": [8.5, 0, 0]},
+      "RightHand": {"r": [12.8, 27.9, 17.6]},
+      "LeftUpperArm": {"r": [-74.1, 45.2, -91.1]},
+      "LeftLowerArm": {"r": [15.2, 0, 0]},
+      "LeftHand": {"r": [10, -2, -16.3]}}},
+    {"t": 1.31, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [17.6, -3.1, -2.2]}}},
+    {"t": 1.33, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.07, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 17.3]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.3, -17.3]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -17.3]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 17.3]},
+      "UpperTorso": {"r": [17.6, 6.3, 0]},
+      "Head": {"r": [17.6, -3.1, -2.2]},
+      "RightUpperArm": {"r": [-72.7, -44, 75.5]},
+      "RightLowerArm": {"r": [8.5, 0, 0]},
+      "RightHand": {"r": [12.8, 27.9, 17.6]},
+      "LeftUpperArm": {"r": [-74.1, 45.2, -91.1]},
+      "LeftLowerArm": {"r": [15.2, 0, 0]},
+      "LeftHand": {"r": [10, -2, -16.3]}}},
+    {"t": 1.691, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.12, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 17.3]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.3, -17.3]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -17.3]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 17.3]}}},
+    {"t": 1.706, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [16.1, 5.55, 1.25]}}},
+    {"t": 1.726, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-75.2, -44, 73.75]},
+      "RightLowerArm": {"r": [8.5, 0, 0]},
+      "RightHand": {"r": [12.8, 27.9, 17.6]},
+      "LeftUpperArm": {"r": [-76.6, 45.2, -89.35]},
+      "LeftLowerArm": {"r": [15.2, 0, 0]},
+      "LeftHand": {"r": [10, -2, -16.3]}}},
+    {"t": 1.756, "ease": "Linear", "pose": {
+      "Head": {"r": [17.6, -3.1, -2.2]}}},
+    {"t": 2.087, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [15.6, 0, 0], "p": [0, 0.02, 0]},
+      "RightUpperLeg": {"r": [-19.8, 0, 17.3]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [5.3, -1.3, -17.3]},
+      "LeftUpperLeg": {"r": [-13.6, 0, -17.3]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-0.7, -0.6, 17.3]}}},
+    {"t": 2.102, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [19.1, 7.05, -1.25]}}},
+    {"t": 2.122, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-70.2, -44, 77.25]},
+      "RightLowerArm": {"r": [8.5, 0, 0]},
+      "RightHand": {"r": [12.8, 27.9, 17.6]},
+      "LeftUpperArm": {"r": [-71.6, 45.2, -92.85]},
+      "LeftLowerArm": {"r": [15.2, 0, 0]},
+      "LeftHand": {"r": [10, -2, -16.3]}}},
+    {"t": 2.152, "ease": "Linear", "pose": {
+      "Head": {"r": [17.6, -3.1, -2.2]}}},
+    {"t": 2.417, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.7, -13.4, 0], "p": [0, -0.62, 0]},
+      "RightUpperLeg": {"r": [36, 0, 27]},
+      "RightLowerLeg": {"r": [-88.3, 0, 0]},
+      "RightFoot": {"r": [63.9, 17.6, -26]},
+      "LeftUpperLeg": {"r": [61.2, 0, -26.9]},
+      "LeftLowerLeg": {"r": [-92.4, 0, 0]},
+      "LeftFoot": {"r": [39.4, -16.6, 14.3]}}},
+    {"t": 2.432, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-6.9, -9.3, 0]}}},
+    {"t": 2.452, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-71.5, -12.2, 156.1]},
+      "RightLowerArm": {"r": [36.5, 0, 0]},
+      "RightHand": {"r": [56.8, 40.6, 50]},
+      "LeftUpperArm": {"r": [-64.5, 69.9, -158.7]},
+      "LeftLowerArm": {"r": [49.3, 0, 0]},
+      "LeftHand": {"r": [38.1, -19.3, -50.1]}}},
+    {"t": 2.482, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.9, 18.6, -2.2]}}},
+    {"t": 2.681, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-6.7, -13.4, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [27.6, 0, 20.6]},
+      "RightLowerLeg": {"r": [-66.5, 0, 0]},
+      "RightFoot": {"r": [48.5, 12.2, -21.2]},
+      "LeftUpperLeg": {"r": [49.6, 0, -21]},
+      "LeftLowerLeg": {"r": [-71.3, 0, 0]},
+      "LeftFoot": {"r": [28.9, -9, 13.8]}}},
+    {"t": 2.696, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-6.9, -9.3, 0]}}},
+    {"t": 2.716, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-71.5, -12.2, 156.1]},
+      "RightLowerArm": {"r": [36.5, 0, 0]},
+      "RightHand": {"r": [56.8, 40.6, 50]},
+      "LeftUpperArm": {"r": [-64.5, 69.9, -158.7]},
+      "LeftLowerArm": {"r": [49.3, 0, 0]},
+      "LeftHand": {"r": [38.1, -19.3, -50.1]}}},
+    {"t": 2.746, "ease": "Linear", "pose": {
+      "Head": {"r": [1.9, 18.6, -2.2]}}},
+    {"t": 2.958, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-80.1, 55.1, 76.6]},
+      "RightLowerArm": {"r": [36.7, 0, 0]},
+      "RightHand": {"r": [17.3, 49.5, -5.5]},
+      "LeftUpperArm": {"r": [-80, -55, -78.2]},
+      "LeftLowerArm": {"r": [41.9, 0, 0]},
+      "LeftHand": {"r": [-4.9, -12.3, 15.5]}}}
+  ],
+  "notes": "The Kitsune Awaken 'Tenko, the Heavenly Fox' | base AWAKEN | Her fur stays gold even outside the full form and her tails shed starlight. Above 5 tails every hit grows a tail, and a big hit costs only 1 tail. The Star Ball can't be knocked down; The Lamps Go Out blazes twice; Rain "
+}

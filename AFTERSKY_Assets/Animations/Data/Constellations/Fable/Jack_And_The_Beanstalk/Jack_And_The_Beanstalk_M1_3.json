@@ -1,0 +1,117 @@
+{
+  "name": "Jack_And_The_Beanstalk_M1_3", "length": 0.549, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "axe", "style": "Fable",
+  "markers": [{"t": 0.208, "name": "HitStart"}, {"t": 0.208, "name": "SFX_Swing"}, {"t": 0.307, "name": "HitEnd"}, {"t": 0.307, "name": "ComboWindow"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [1.3, -2.6, 12.4]},
+      "RightLowerArm": {"r": [5.2, 0, 0]},
+      "RightHand": {"r": [-60.5, 1.5, 1.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.063, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, -14.3, 0], "p": [0, -0.48, 0]},
+      "RightUpperLeg": {"r": [25.1, 0, 24.3]},
+      "RightLowerLeg": {"r": [-77.7, 0, 0]},
+      "RightFoot": {"r": [56.8, 15.3, -22.8]},
+      "LeftUpperLeg": {"r": [46.7, 0, -22.4]},
+      "LeftLowerLeg": {"r": [-77.8, 0, 0]},
+      "LeftFoot": {"r": [31.8, -10.6, 15.4]}}},
+    {"t": 0.078, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [0.6, -25.3, 0]}}},
+    {"t": 0.098, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [-45.1, -83.1, 59.2]},
+      "RightLowerArm": {"r": [105, 0, 0]},
+      "RightHand": {"r": [19.9, -8.6, -50]},
+      "LeftUpperArm": {"r": [23.8, 11.5, -72.8]},
+      "LeftLowerArm": {"r": [75, 0, 0]},
+      "LeftHand": {"r": [40.2, -17.8, -41.7]}}},
+    {"t": 0.123, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-15.444, 11.016, 0], "p": [0, -0.62, 0]},
+      "RightUpperLeg": {"r": [-8.1, 0, 10.5]},
+      "RightLowerLeg": {"r": [-52.2, 0, 0]},
+      "RightFoot": {"r": [73.5, -7.7, -7.3]},
+      "LeftUpperLeg": {"r": [75.3, 0, -3.7]},
+      "LeftLowerLeg": {"r": [-37.2, 0, 0]},
+      "LeftFoot": {"r": [-23.7, -7, 4.3]}}},
+    {"t": 0.128, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [1.7, 26.4, -0.3]}}},
+    {"t": 0.128, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [0, 55.5, 106.4]}}},
+    {"t": 0.138, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-10.26, 5.616, 0]}}},
+    {"t": 0.158, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [6.4, 75.3, 113.1]},
+      "RightLowerArm": {"r": [8.1, 0, 0]},
+      "RightHand": {"r": [-91.5, -2.3, -50]},
+      "LeftUpperArm": {"r": [17.6, 74.8, -57.3]},
+      "LeftLowerArm": {"r": [68.5, 0, 0]},
+      "LeftHand": {"r": [50.5, -25.1, -50]}}},
+    {"t": 0.173, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-14.3, 10.2, 0], "p": [0, -0.62, 0]},
+      "RightUpperLeg": {"r": [-8.1, 0, 10.5]},
+      "RightLowerLeg": {"r": [-52.2, 0, 0]},
+      "RightFoot": {"r": [73.5, -7.7, -7.3]},
+      "LeftUpperLeg": {"r": [75.3, 0, -3.7]},
+      "LeftLowerLeg": {"r": [-37.2, 0, 0]},
+      "LeftFoot": {"r": [-23.7, -7, 4.3]}}},
+    {"t": 0.188, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-9.5, 5.2, 0]},
+      "Head": {"r": [11.8, -14.8, -0.3]}}},
+    {"t": 0.208, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [6.4, 75.3, 113.1]},
+      "RightLowerArm": {"r": [8.1, 0, 0]},
+      "RightHand": {"r": [-91.5, -2.3, -50]},
+      "LeftUpperArm": {"r": [17.6, 74.8, -57.3]},
+      "LeftLowerArm": {"r": [68.5, 0, 0]},
+      "LeftHand": {"r": [50.5, -25.1, -50]}}},
+    {"t": 0.238, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [11.8, -14.8, -0.3]}}},
+    {"t": 0.272, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-14.3, 10.2, 0], "p": [0, -0.62, 0]},
+      "RightUpperLeg": {"r": [-8.1, 0, 10.5]},
+      "RightLowerLeg": {"r": [-52.2, 0, 0]},
+      "RightFoot": {"r": [73.5, -7.7, -7.3]},
+      "LeftUpperLeg": {"r": [75.3, 0, -3.7]},
+      "LeftLowerLeg": {"r": [-37.2, 0, 0]},
+      "LeftFoot": {"r": [-23.7, -7, 4.3]}}},
+    {"t": 0.287, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-9.5, 5.2, 0]}}},
+    {"t": 0.307, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [6.4, 75.3, 113.1]},
+      "RightLowerArm": {"r": [8.1, 0, 0]},
+      "RightHand": {"r": [-91.5, -2.3, -50]},
+      "LeftUpperArm": {"r": [17.6, 74.8, -57.3]},
+      "LeftLowerArm": {"r": [68.5, 0, 0]},
+      "LeftHand": {"r": [50.5, -25.1, -50]}}},
+    {"t": 0.337, "ease": "Linear", "pose": {
+      "Head": {"r": [11.8, -14.8, -0.3]}}},
+    {"t": 0.549, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-48.1, 73.6, 51.1]},
+      "RightLowerArm": {"r": [8.4, 0, 0]},
+      "RightHand": {"r": [-90.1, -32.5, -50]},
+      "LeftUpperArm": {"r": [39.9, 96.8, -38.8]},
+      "LeftLowerArm": {"r": [27.7, 0, 0]},
+      "LeftHand": {"r": [14.9, -11.4, -23.8]}}}
+  ],
+  "notes": "Jack and the Beanstalk M1 'M1 string' | base M1_WEAPON | Three chops with his mother's hatchet at 8 studs and a bean-shooter flick out to 20 studs; every hit knocks loose a glint of stolen gold (+5 Anger). | M1 hit 3 of 4"
+}

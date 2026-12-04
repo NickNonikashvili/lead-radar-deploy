@@ -1,0 +1,97 @@
+{
+  "name": "Spartacus_V_Charge", "length": 0.4, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8.2, 0, 0], "p": [0, -0.1, 0]},
+      "RightUpperLeg": {"r": [67.5, 0, 31.7]},
+      "RightLowerLeg": {"r": [-142.6, 0, 0]},
+      "RightFoot": {"r": [57.6, 31.6, -2.6]},
+      "LeftUpperLeg": {"r": [6.3, 0, -7.6]},
+      "LeftLowerLeg": {"r": [-36.1, 0, 0]},
+      "LeftFoot": {"r": [21.7, -1.9, 7.4]},
+      "UpperTorso": {"r": [8.1, 9.3, 0]},
+      "Head": {"r": [-11.2, -4.5, 3]},
+      "RightUpperArm": {"r": [70.3, 56.5, 101.6]},
+      "RightLowerArm": {"r": [3.5, 0, 0]},
+      "RightHand": {"r": [-71.3, -10.8, -5.4]},
+      "LeftUpperArm": {"r": [36, -20.9, -117.3]},
+      "LeftLowerArm": {"r": [24.9, 0, 0]},
+      "LeftHand": {"r": [33.8, 5.7, -19.5]}}},
+    {"t": 0.065, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8.2, 0, 0], "p": [0, -0.144, 0]},
+      "RightUpperLeg": {"r": [67.5, 0, 31.7]},
+      "RightLowerLeg": {"r": [-142.6, 0, 0]},
+      "RightFoot": {"r": [57.6, 31.6, -2.6]},
+      "LeftUpperLeg": {"r": [6.3, 0, -7.6]},
+      "LeftLowerLeg": {"r": [-36.1, 0, 0]},
+      "LeftFoot": {"r": [21.7, -1.9, 7.4]}}},
+    {"t": 0.08, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [9.42, 9.96, -1.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [72.5, 56.5, 103.14]},
+      "RightLowerArm": {"r": [3.5, 0, 0]},
+      "RightHand": {"r": [-71.3, -10.8, -5.4]},
+      "LeftUpperArm": {"r": [38.2, -20.9, -118.84]},
+      "LeftLowerArm": {"r": [24.9, 0, 0]},
+      "LeftHand": {"r": [33.8, 5.7, -19.5]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "Head": {"r": [-11.2, -4.5, 3]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8.2, 0, 0], "p": [0, -0.1, 0]},
+      "RightUpperLeg": {"r": [67.5, 0, 31.7]},
+      "RightLowerLeg": {"r": [-142.6, 0, 0]},
+      "RightFoot": {"r": [57.6, 31.6, -2.6]},
+      "LeftUpperLeg": {"r": [6.3, 0, -7.6]},
+      "LeftLowerLeg": {"r": [-36.1, 0, 0]},
+      "LeftFoot": {"r": [21.7, -1.9, 7.4]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [8.1, 9.3, 0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [70.3, 56.5, 101.6]},
+      "RightLowerArm": {"r": [3.5, 0, 0]},
+      "RightHand": {"r": [-71.3, -10.8, -5.4]},
+      "LeftUpperArm": {"r": [36, -20.9, -117.3]},
+      "LeftLowerArm": {"r": [24.9, 0, 0]},
+      "LeftHand": {"r": [33.8, 5.7, -19.5]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "Head": {"r": [-11.2, -4.5, 3]}}},
+    {"t": 0.265, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8.2, 0, 0], "p": [0, -0.056, 0]},
+      "RightUpperLeg": {"r": [67.5, 0, 31.7]},
+      "RightLowerLeg": {"r": [-142.6, 0, 0]},
+      "RightFoot": {"r": [57.6, 31.6, -2.6]},
+      "LeftUpperLeg": {"r": [6.3, 0, -7.6]},
+      "LeftLowerLeg": {"r": [-36.1, 0, 0]},
+      "LeftFoot": {"r": [21.7, -1.9, 7.4]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6.78, 8.64, 1.1]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [68.1, 56.5, 100.06]},
+      "RightLowerArm": {"r": [3.5, 0, 0]},
+      "RightHand": {"r": [-71.3, -10.8, -5.4]},
+      "LeftUpperArm": {"r": [33.8, -20.9, -115.76]},
+      "LeftLowerArm": {"r": [24.9, 0, 0]},
+      "LeftHand": {"r": [33.8, 5.7, -19.5]}}},
+    {"t": 0.33, "ease": "Linear", "pose": {
+      "Head": {"r": [-11.2, -4.5, 3]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8.2, 0, 0], "p": [0, -0.1, 0]},
+      "RightUpperLeg": {"r": [67.5, 0, 31.7]},
+      "RightLowerLeg": {"r": [-142.6, 0, 0]},
+      "RightFoot": {"r": [57.6, 31.6, -2.6]},
+      "LeftUpperLeg": {"r": [6.3, 0, -7.6]},
+      "LeftLowerLeg": {"r": [-36.1, 0, 0]},
+      "LeftFoot": {"r": [21.7, -1.9, 7.4]},
+      "UpperTorso": {"r": [8.1, 9.3, 0]},
+      "Head": {"r": [-11.2, -4.5, 3]},
+      "RightUpperArm": {"r": [70.3, 56.5, 101.6]},
+      "RightLowerArm": {"r": [3.5, 0, 0]},
+      "RightHand": {"r": [-71.3, -10.8, -5.4]},
+      "LeftUpperArm": {"r": [36, -20.9, -117.3]},
+      "LeftLowerArm": {"r": [24.9, 0, 0]},
+      "LeftHand": {"r": [33.8, 5.7, -19.5]}}}
+  ],
+  "notes": "Spartacus V 'The Fasces of Varinius' (aoe) | base GROUND_POUND (Ground Pound) | He seizes a giant ghost fasces (0.6 s windup) and smashes its axe down on a 22-stud area ahead (launch 10); then the binding snaps and its twelve rods fly outward to 45 studs in a starburst, each enem | hold: Break It Over the Knee. Snap the bundle and hurl the twelve rods at up to 4 enemies within 45 studs who stunned, rooted or grabbed him in the last 8 s (3 rods e | HOLD: loop while the key is held (charging pose, trembling)."
+}

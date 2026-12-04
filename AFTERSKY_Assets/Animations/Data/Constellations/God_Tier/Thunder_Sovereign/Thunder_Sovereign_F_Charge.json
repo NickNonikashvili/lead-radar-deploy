@@ -1,0 +1,97 @@
+{
+  "name": "Thunder_Sovereign_F_Charge", "length": 0.48, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "God Tier",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [7.3, 0, 0], "p": [0, 1.7, 0]},
+      "RightUpperLeg": {"r": [-87.5, 0, 10.1]},
+      "RightLowerLeg": {"r": [-170.1, 0, 0]},
+      "RightFoot": {"r": [-145.2, -7.1, -7.1]},
+      "LeftUpperLeg": {"r": [-144.4, 0, -10]},
+      "LeftLowerLeg": {"r": [-169.4, 0, 0]},
+      "LeftFoot": {"r": [-88.4, 9.8, -2.1]},
+      "UpperTorso": {"r": [11.8, 8, 0]},
+      "Head": {"r": [14.1, -2.5, -5.7]},
+      "RightUpperArm": {"r": [-5.2, -2.9, 121.9]},
+      "RightLowerArm": {"r": [2, 0, 0]},
+      "RightHand": {"r": [-24.9, -3.5, 16.3]},
+      "LeftUpperArm": {"r": [44.9, -33.7, -104.1]},
+      "LeftLowerArm": {"r": [5.1, 0, 0]},
+      "LeftHand": {"r": [-30.2, -11.4, -12.1]}}},
+    {"t": 0.085, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [7.3, 0, 0], "p": [0, 1.645, 0]},
+      "RightUpperLeg": {"r": [-87.5, 0, 10.1]},
+      "RightLowerLeg": {"r": [-170.1, 0, 0]},
+      "RightFoot": {"r": [-145.2, -7.1, -7.1]},
+      "LeftUpperLeg": {"r": [-144.4, 0, -10]},
+      "LeftLowerLeg": {"r": [-169.4, 0, 0]},
+      "LeftFoot": {"r": [-88.4, 9.8, -2.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [13.45, 8.825, -1.375]}}},
+    {"t": 0.12, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-2.45, -2.9, 123.825]},
+      "RightLowerArm": {"r": [2, 0, 0]},
+      "RightHand": {"r": [-24.9, -3.5, 16.3]},
+      "LeftUpperArm": {"r": [47.65, -33.7, -106.025]},
+      "LeftLowerArm": {"r": [5.1, 0, 0]},
+      "LeftHand": {"r": [-30.2, -11.4, -12.1]}}},
+    {"t": 0.15, "ease": "Linear", "pose": {
+      "Head": {"r": [14.1, -2.5, -5.7]}}},
+    {"t": 0.205, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [7.3, 0, 0], "p": [0, 1.7, 0]},
+      "RightUpperLeg": {"r": [-87.5, 0, 10.1]},
+      "RightLowerLeg": {"r": [-170.1, 0, 0]},
+      "RightFoot": {"r": [-145.2, -7.1, -7.1]},
+      "LeftUpperLeg": {"r": [-144.4, 0, -10]},
+      "LeftLowerLeg": {"r": [-169.4, 0, 0]},
+      "LeftFoot": {"r": [-88.4, 9.8, -2.1]}}},
+    {"t": 0.22, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [11.8, 8, 0]}}},
+    {"t": 0.24, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-5.2, -2.9, 121.9]},
+      "RightLowerArm": {"r": [2, 0, 0]},
+      "RightHand": {"r": [-24.9, -3.5, 16.3]},
+      "LeftUpperArm": {"r": [44.9, -33.7, -104.1]},
+      "LeftLowerArm": {"r": [5.1, 0, 0]},
+      "LeftHand": {"r": [-30.2, -11.4, -12.1]}}},
+    {"t": 0.27, "ease": "Linear", "pose": {
+      "Head": {"r": [14.1, -2.5, -5.7]}}},
+    {"t": 0.325, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [7.3, 0, 0], "p": [0, 1.755, 0]},
+      "RightUpperLeg": {"r": [-87.5, 0, 10.1]},
+      "RightLowerLeg": {"r": [-170.1, 0, 0]},
+      "RightFoot": {"r": [-145.2, -7.1, -7.1]},
+      "LeftUpperLeg": {"r": [-144.4, 0, -10]},
+      "LeftLowerLeg": {"r": [-169.4, 0, 0]},
+      "LeftFoot": {"r": [-88.4, 9.8, -2.1]}}},
+    {"t": 0.34, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [10.15, 7.175, 1.375]}}},
+    {"t": 0.36, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-7.95, -2.9, 119.975]},
+      "RightLowerArm": {"r": [2, 0, 0]},
+      "RightHand": {"r": [-24.9, -3.5, 16.3]},
+      "LeftUpperArm": {"r": [42.15, -33.7, -102.175]},
+      "LeftLowerArm": {"r": [5.1, 0, 0]},
+      "LeftHand": {"r": [-30.2, -11.4, -12.1]}}},
+    {"t": 0.39, "ease": "Linear", "pose": {
+      "Head": {"r": [14.1, -2.5, -5.7]}}},
+    {"t": 0.48, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [7.3, 0, 0], "p": [0, 1.7, 0]},
+      "RightUpperLeg": {"r": [-87.5, 0, 10.1]},
+      "RightLowerLeg": {"r": [-170.1, 0, 0]},
+      "RightFoot": {"r": [-145.2, -7.1, -7.1]},
+      "LeftUpperLeg": {"r": [-144.4, 0, -10]},
+      "LeftLowerLeg": {"r": [-169.4, 0, 0]},
+      "LeftFoot": {"r": [-88.4, 9.8, -2.1]},
+      "UpperTorso": {"r": [11.8, 8, 0]},
+      "Head": {"r": [14.1, -2.5, -5.7]},
+      "RightUpperArm": {"r": [-5.2, -2.9, 121.9]},
+      "RightLowerArm": {"r": [2, 0, 0]},
+      "RightHand": {"r": [-24.9, -3.5, 16.3]},
+      "LeftUpperArm": {"r": [44.9, -33.7, -104.1]},
+      "LeftLowerArm": {"r": [5.1, 0, 0]},
+      "LeftHand": {"r": [-30.2, -11.4, -12.1]}}}
+  ],
+  "notes": "The Thunder Sovereign F 'Thunder That Ended the Titans' (zone) | base ULT_ASCEND (Ultimate: Ascend) | After a 1.5 s windup (you rise 50 studs on a thunder throne as 120 studs of sky turn violet-black), storm the area for 9 s: anyone airborne is struck, each enemy gets a gold ring and a bolt every 1.5  | hold: (optional) Skip the three bolts and pour the whole storm into one throw: after 2 s of gathering, a 90-stud strike lands at the cursor (tier 6, same cap). | HOLD: loop while the key is held (charging pose, trembling)."
+}

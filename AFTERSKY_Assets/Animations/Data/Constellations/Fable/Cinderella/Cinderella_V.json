@@ -1,0 +1,153 @@
+{
+  "name": "Cinderella_V", "length": 1.192, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_Windup"}, {"t": 0.389, "name": "Release"}, {"t": 0.389, "name": "VFX_Impact"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.081, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [55, 60.7, 89.4]}}},
+    {"t": 0.127, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [4.3, -10.8, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [11.7, 0, 11.8]},
+      "RightLowerLeg": {"r": [-51.8, 0, 0]},
+      "RightFoot": {"r": [37, 7.5, -10.6]},
+      "LeftUpperLeg": {"r": [25.1, 0, -10.3]},
+      "LeftLowerLeg": {"r": [-47.8, 0, 0]},
+      "LeftFoot": {"r": [18.1, -0.8, 9.8]}}},
+    {"t": 0.142, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [9.1, -11.3, 0]}}},
+    {"t": 0.162, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [64, 72, 101.2]},
+      "RightLowerArm": {"r": [9.2, 0, 0]},
+      "RightHand": {"r": [68.5, 49.5, -46.2]},
+      "LeftUpperArm": {"r": [12.4, 9, -65.7]},
+      "LeftLowerArm": {"r": [61.4, 0, 0]},
+      "LeftHand": {"r": [32, -11.2, -33.1]}}},
+    {"t": 0.192, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-0.2, 10.1, -0.8]}}},
+    {"t": 0.224, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.3, -10.8, 0], "p": [0, 0, 0]},
+      "RightUpperLeg": {"r": [-9.3, 0, 10]},
+      "RightLowerLeg": {"r": [-1.2, 0, 0]},
+      "RightFoot": {"r": [6.9, 3.4, -9.1]},
+      "LeftUpperLeg": {"r": [4, 0, -8.7]},
+      "LeftLowerLeg": {"r": [-1.2, 0, 0]},
+      "LeftFoot": {"r": [-7.6, 3, 9.5]}}},
+    {"t": 0.239, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [9.7, -11, -0.5]}}},
+    {"t": 0.259, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [65, 72, 101.9]},
+      "RightLowerArm": {"r": [9.2, 0, 0]},
+      "RightHand": {"r": [68.5, 49.5, -46.2]},
+      "LeftUpperArm": {"r": [13.4, 9, -66.4]},
+      "LeftLowerArm": {"r": [61.4, 0, 0]},
+      "LeftHand": {"r": [32, -11.2, -33.1]}}},
+    {"t": 0.289, "ease": "Linear", "pose": {
+      "Head": {"r": [-0.2, 10.1, -0.8]}}},
+    {"t": 0.304, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-21.06, 7.02, 0], "p": [0, -0.54, 0]},
+      "RightUpperLeg": {"r": [7.3, 0, 8.6]},
+      "RightLowerLeg": {"r": [-79.1, 0, 0]},
+      "RightFoot": {"r": [135.9, -7.2, -1.6]},
+      "LeftUpperLeg": {"r": [79.7, 0, -3.9]},
+      "LeftLowerLeg": {"r": [-58.5, 0, 0]},
+      "LeftFoot": {"r": [-1.6, -5.6, 4.1]}}},
+    {"t": 0.319, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-18.252, 11.124, 0]}}},
+    {"t": 0.339, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [23.4, 51.2, 49.8]},
+      "RightLowerArm": {"r": [1.7, 0, 0]},
+      "RightHand": {"r": [77.7, 90.8, -50]},
+      "LeftUpperArm": {"r": [3.6, 49.4, -65.9]},
+      "LeftLowerArm": {"r": [40.2, 0, 0]},
+      "LeftHand": {"r": [23.5, -3.4, -41]}}},
+    {"t": 0.369, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [20.3, -19.1, -0.8]}}},
+    {"t": 0.389, "ease": "Cubic", "dir": "In", "pose": {
+      "LowerTorso": {"r": [-19.5, 6.5, 0], "p": [0, -0.54, 0]},
+      "RightUpperLeg": {"r": [7.3, 0, 8.6]},
+      "RightLowerLeg": {"r": [-79.1, 0, 0]},
+      "RightFoot": {"r": [135.9, -7.2, -1.6]},
+      "LeftUpperLeg": {"r": [79.7, 0, -3.9]},
+      "LeftLowerLeg": {"r": [-58.5, 0, 0]},
+      "LeftFoot": {"r": [-1.6, -5.6, 4.1]},
+      "UpperTorso": {"r": [-16.9, 10.3, 0]},
+      "Head": {"r": [20.3, -19.1, -0.8]},
+      "RightUpperArm": {"r": [23.4, 51.2, 49.8]},
+      "RightLowerArm": {"r": [1.7, 0, 0]},
+      "RightHand": {"r": [77.7, 90.8, -50]},
+      "LeftUpperArm": {"r": [3.6, 49.4, -65.9]},
+      "LeftLowerArm": {"r": [40.2, 0, 0]},
+      "LeftHand": {"r": [23.5, -3.4, -41]}}},
+    {"t": 0.717, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-19.5, 6.5, 0], "p": [0, -0.56, 0]},
+      "RightUpperLeg": {"r": [7.3, 0, 8.6]},
+      "RightLowerLeg": {"r": [-79.1, 0, 0]},
+      "RightFoot": {"r": [135.9, -7.2, -1.6]},
+      "LeftUpperLeg": {"r": [79.7, 0, -3.9]},
+      "LeftLowerLeg": {"r": [-58.5, 0, 0]},
+      "LeftFoot": {"r": [-1.6, -5.6, 4.1]}}},
+    {"t": 0.732, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-16.3, 10.6, -0.5]}}},
+    {"t": 0.752, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [24.4, 51.2, 50.5]},
+      "RightLowerArm": {"r": [1.7, 0, 0]},
+      "RightHand": {"r": [77.7, 90.8, -50]},
+      "LeftUpperArm": {"r": [4.6, 49.4, -66.6]},
+      "LeftLowerArm": {"r": [40.2, 0, 0]},
+      "LeftHand": {"r": [23.5, -3.4, -41]}}},
+    {"t": 0.782, "ease": "Linear", "pose": {
+      "Head": {"r": [20.3, -19.1, -0.8]}}},
+    {"t": 0.915, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-6.5, 2.2, 0], "p": [0, -0.53, 0]},
+      "RightUpperLeg": {"r": [12.6, 0, 10.6]},
+      "RightLowerLeg": {"r": [-76.8, 0, 0]},
+      "RightFoot": {"r": [70.7, 0.3, -10.3]},
+      "LeftUpperLeg": {"r": [65.7, 0, -9.7]},
+      "LeftLowerLeg": {"r": [-74.2, 0, 0]},
+      "LeftFoot": {"r": [15.5, -9.2, 5.3]}}},
+    {"t": 0.93, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-3.9, 6, 0]}}},
+    {"t": 0.95, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [88.4, -70.7, 59.3]},
+      "RightLowerArm": {"r": [3.7, 0, 0]},
+      "RightHand": {"r": [95, 90.9, -10.8]},
+      "LeftUpperArm": {"r": [13.4, 83.3, -20.5]},
+      "LeftLowerArm": {"r": [39.1, 0, 0]},
+      "LeftHand": {"r": [33.7, -12.2, -50.1]}}},
+    {"t": 0.98, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [9.6, -12.6, -0.8]}}},
+    {"t": 1.192, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [69.4, -84.2, 76]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [76.7, 11.6, -22.4]},
+      "LeftUpperArm": {"r": [17.8, 90.4, -16.2]},
+      "LeftLowerArm": {"r": [20.4, 0, 0]},
+      "LeftHand": {"r": [19.2, -0.5, -39.1]}}}
+  ],
+  "notes": "Cinderella V 'Twelve Strokes of the Palace Clock' (zone) | base PLANT_SIGIL (Plant the Sigil) | A giant clock face rises over a 40-stud circle (0.9 s) and strikes twelve over 2.4 s, each chime a crystal ripple (12 light hits). On the twelfth, everyone inside is knocked down 0.8 s and enemy summo | hold: Stop the Clock at 11:59: the clock appears over her instead with its hands frozen; her own clock pauses for 5 s while the hands sweep a 20-stud circle around he | TAP"
+}

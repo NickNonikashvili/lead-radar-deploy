@@ -1,0 +1,153 @@
+{
+  "name": "Cinderella_Z", "length": 0.878, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_Windup"}, {"t": 0.295, "name": "HitStart"}, {"t": 0.295, "name": "SFX_Swing"}, {"t": 0.493, "name": "HitEnd"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.081, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 26.5, 0], "p": [0, -0.47, 0]},
+      "RightUpperLeg": {"r": [-9.3, 0, 7.4]},
+      "RightLowerLeg": {"r": [-56.3, 0, 0]},
+      "RightFoot": {"r": [64.2, -11.7, -7.5]},
+      "LeftUpperLeg": {"r": [57.5, 0, -4.6]},
+      "LeftLowerLeg": {"r": [-55.5, 0, 0]},
+      "LeftFoot": {"r": [-1.4, -14.5, 2.6]}}},
+    {"t": 0.096, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [6.3, 35.8, 0]}}},
+    {"t": 0.116, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [52.2, -4.3, -12.3]},
+      "RightLowerArm": {"r": [48.3, 0, 0]},
+      "RightHand": {"r": [78.4, 90.3, 34.8]},
+      "LeftUpperArm": {"r": [62.9, -22, 37.3]},
+      "LeftLowerArm": {"r": [74.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.14, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [0, 26.5, 0], "p": [0, -0.274, 0]},
+      "RightUpperLeg": {"r": [-22.5, 0, 6.1]},
+      "RightLowerLeg": {"r": [-15.6, 0, 0]},
+      "RightFoot": {"r": [36.9, -12.9, -5.7]},
+      "LeftUpperLeg": {"r": [35.3, 0, -3.8]},
+      "LeftLowerLeg": {"r": [-12.7, 0, 0]},
+      "LeftFoot": {"r": [-22, -12.8, 3.2]}}},
+    {"t": 0.146, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-4.2, -50.6, -0.2]}}},
+    {"t": 0.155, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [7.02, 36.16, -0.6]}}},
+    {"t": 0.175, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [53.4, -4.3, -11.46]},
+      "RightLowerArm": {"r": [48.3, 0, 0]},
+      "RightHand": {"r": [78.4, 90.3, 34.8]},
+      "LeftUpperArm": {"r": [64.1, -22, 36.46]},
+      "LeftLowerArm": {"r": [74.7, 0, 0]},
+      "LeftHand": {"r": [0, 0, 0]}}},
+    {"t": 0.205, "ease": "Linear", "pose": {
+      "Head": {"r": [-4.2, -50.6, -0.2]}}},
+    {"t": 0.21, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4.715, -35.19, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35.6, 0, 24.1]},
+      "RightLowerLeg": {"r": [-63.1, 0, 0]},
+      "RightFoot": {"r": [38.5, 23.7, -24.4]},
+      "LeftUpperLeg": {"r": [35.9, 0, -29.9]},
+      "LeftLowerLeg": {"r": [-67.6, 0, 0]},
+      "LeftFoot": {"r": [33.9, -4.3, 23]}}},
+    {"t": 0.21, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [127.4, 39.1, 55.7]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-4.485, -47.84, 0]}}},
+    {"t": 0.245, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [81.9, -7.4, 2.8]},
+      "RightLowerArm": {"r": [18.1, 0, 0]},
+      "RightHand": {"r": [54.4, 90.8, -35.4]},
+      "LeftUpperArm": {"r": [190.7, 100.2, 75]},
+      "LeftLowerArm": {"r": [71.2, 0, 0]},
+      "LeftHand": {"r": [-0.4, 0.6, 9.9]}}},
+    {"t": 0.275, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [1.7, 50.3, -0.2]}}},
+    {"t": 0.295, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-4.1, -30.6, 0], "p": [0, -0.4, 0]},
+      "RightUpperLeg": {"r": [35.6, 0, 24.1]},
+      "RightLowerLeg": {"r": [-63.1, 0, 0]},
+      "RightFoot": {"r": [38.5, 23.7, -24.4]},
+      "LeftUpperLeg": {"r": [35.9, 0, -29.9]},
+      "LeftLowerLeg": {"r": [-67.6, 0, 0]},
+      "LeftFoot": {"r": [33.9, -4.3, 23]},
+      "UpperTorso": {"r": [-3.9, -41.6, 0]},
+      "Head": {"r": [1.7, 50.3, -0.2]},
+      "RightUpperArm": {"r": [81.9, -7.4, 2.8]},
+      "RightLowerArm": {"r": [18.1, 0, 0]},
+      "RightHand": {"r": [54.4, 90.8, -35.4]},
+      "LeftUpperArm": {"r": [190.7, 100.2, 75]},
+      "LeftLowerArm": {"r": [71.2, 0, 0]},
+      "LeftHand": {"r": [-0.4, 0.6, 9.9]}}},
+    {"t": 0.458, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-4.1, -30.6, 0], "p": [0, -0.412, 0]},
+      "RightUpperLeg": {"r": [35.6, 0, 24.1]},
+      "RightLowerLeg": {"r": [-63.1, 0, 0]},
+      "RightFoot": {"r": [38.5, 23.7, -24.4]},
+      "LeftUpperLeg": {"r": [35.9, 0, -29.9]},
+      "LeftLowerLeg": {"r": [-67.6, 0, 0]},
+      "LeftFoot": {"r": [33.9, -4.3, 23]}}},
+    {"t": 0.473, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-3.54, -41.42, -0.3]}}},
+    {"t": 0.493, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [82.5, -7.4, 3.22]},
+      "RightLowerArm": {"r": [18.1, 0, 0]},
+      "RightHand": {"r": [54.4, 90.8, -35.4]},
+      "LeftUpperArm": {"r": [191.3, 100.2, 74.58]},
+      "LeftLowerArm": {"r": [71.2, 0, 0]},
+      "LeftHand": {"r": [-0.4, 0.6, 9.9]}}},
+    {"t": 0.523, "ease": "Linear", "pose": {
+      "Head": {"r": [1.7, 50.3, -0.2]}}},
+    {"t": 0.601, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-2, -16.3, 0], "p": [0, -0.36, 0]},
+      "RightUpperLeg": {"r": [26.1, 0, 22]},
+      "RightLowerLeg": {"r": [-64.5, 0, 0]},
+      "RightFoot": {"r": [44.2, 14.9, -21.3]},
+      "LeftUpperLeg": {"r": [39.3, 0, -22.2]},
+      "LeftLowerLeg": {"r": [-65.9, 0, 0]},
+      "LeftFoot": {"r": [28.7, -7, 17]}}},
+    {"t": 0.616, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-0.8, -19.2, 0]}}},
+    {"t": 0.636, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [51.9, -49.4, 59]},
+      "RightLowerArm": {"r": [14.3, 0, 0]},
+      "RightHand": {"r": [82.6, 90.5, -7.9]},
+      "LeftUpperArm": {"r": [162.4, 150.8, 157]},
+      "LeftLowerArm": {"r": [32.5, 0, 0]},
+      "LeftHand": {"r": [-67.3, -46.1, 49.9]}}},
+    {"t": 0.666, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-0.4, 22.8, -0.2]}}},
+    {"t": 0.878, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [47.3, -82.9, 54]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [76.1, 10.9, -19.9]},
+      "LeftUpperArm": {"r": [168.6, 167.2, 167.2]},
+      "LeftLowerArm": {"r": [29.9, 0, 0]},
+      "LeftHand": {"r": [-40.9, -12, 17.5]}}}
+  ],
+  "notes": "Cinderella Z 'Lentils in the Ashes' (aoe) | base SWEEP_ARC (Sweeping Arc) | Sweep a 25-stud cone of ash and lentils; two white doves dive after it, pecking each enemy hit twice more and picking off one buff each. BALL: the cone becomes a 32-stud fan of silver and gold sparkle | hold: (up to 2 s) The whole flock circles her at 12 studs, catching up to 2 projectiles aimed at her and pecking anyone inside 4 times; at the Ball they also carry he | TAP"
+}

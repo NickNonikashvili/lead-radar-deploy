@@ -1,0 +1,97 @@
+{
+  "name": "Anansi_Z_Charge", "length": 0.4, "loop": true, "priority": "Action", "mask": "full",
+  "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_ChargeLoop"}],
+  "keys": [
+    {"t": 0, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.1, 16.3, 0], "p": [0, -0.47, 0]},
+      "LeftUpperLeg": {"r": [13.7, 0, -24]},
+      "LeftLowerLeg": {"r": [-74.7, 0, 0]},
+      "LeftFoot": {"r": [61, -13.1, 22.3]},
+      "RightUpperLeg": {"r": [44.9, 0, 18.9]},
+      "RightLowerLeg": {"r": [-73.1, 0, 0]},
+      "RightFoot": {"r": [24.3, 7.8, -13.5]},
+      "UpperTorso": {"r": [6.2, 15.8, 0]},
+      "Head": {"r": [-6.9, -21.6, -0.1]},
+      "LeftUpperArm": {"r": [-80, 65, -70.3]},
+      "LeftLowerArm": {"r": [60.8, 0, 0]},
+      "LeftHand": {"r": [75.3, 34.4, 23.4]},
+      "RightUpperArm": {"r": [22.6, 5.3, 45.3]},
+      "RightLowerArm": {"r": [60.3, 0, 0]},
+      "RightHand": {"r": [25.4, 42, 27.3]}}},
+    {"t": 0.065, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.1, 16.3, 0], "p": [0, -0.514, 0]},
+      "LeftUpperLeg": {"r": [13.7, 0, -24]},
+      "LeftLowerLeg": {"r": [-74.7, 0, 0]},
+      "LeftFoot": {"r": [61, -13.1, 22.3]},
+      "RightUpperLeg": {"r": [44.9, 0, 18.9]},
+      "RightLowerLeg": {"r": [-73.1, 0, 0]},
+      "RightFoot": {"r": [24.3, 7.8, -13.5]}}},
+    {"t": 0.08, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [7.52, 16.46, -1.1]}}},
+    {"t": 0.1, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-77.8, 65, -71.84]},
+      "LeftLowerArm": {"r": [60.8, 0, 0]},
+      "LeftHand": {"r": [75.3, 34.4, 23.4]},
+      "RightUpperArm": {"r": [24.8, 5.3, 46.84]},
+      "RightLowerArm": {"r": [60.3, 0, 0]},
+      "RightHand": {"r": [25.4, 42, 27.3]}}},
+    {"t": 0.13, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.9, -21.6, -0.1]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.1, 16.3, 0], "p": [0, -0.47, 0]},
+      "LeftUpperLeg": {"r": [13.7, 0, -24]},
+      "LeftLowerLeg": {"r": [-74.7, 0, 0]},
+      "LeftFoot": {"r": [61, -13.1, 22.3]},
+      "RightUpperLeg": {"r": [44.9, 0, 18.9]},
+      "RightLowerLeg": {"r": [-73.1, 0, 0]},
+      "RightFoot": {"r": [24.3, 7.8, -13.5]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6.2, 15.8, 0]}}},
+    {"t": 0.2, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-80, 65, -70.3]},
+      "LeftLowerArm": {"r": [60.8, 0, 0]},
+      "LeftHand": {"r": [75.3, 34.4, 23.4]},
+      "RightUpperArm": {"r": [22.6, 5.3, 45.3]},
+      "RightLowerArm": {"r": [60.3, 0, 0]},
+      "RightHand": {"r": [25.4, 42, 27.3]}}},
+    {"t": 0.23, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.9, -21.6, -0.1]}}},
+    {"t": 0.265, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.1, 16.3, 0], "p": [0, -0.426, 0]},
+      "LeftUpperLeg": {"r": [13.7, 0, -24]},
+      "LeftLowerLeg": {"r": [-74.7, 0, 0]},
+      "LeftFoot": {"r": [61, -13.1, 22.3]},
+      "RightUpperLeg": {"r": [44.9, 0, 18.9]},
+      "RightLowerLeg": {"r": [-73.1, 0, 0]},
+      "RightFoot": {"r": [24.3, 7.8, -13.5]}}},
+    {"t": 0.28, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [4.88, 15.14, 1.1]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "LeftUpperArm": {"r": [-82.2, 65, -68.76]},
+      "LeftLowerArm": {"r": [60.8, 0, 0]},
+      "LeftHand": {"r": [75.3, 34.4, 23.4]},
+      "RightUpperArm": {"r": [20.4, 5.3, 43.76]},
+      "RightLowerArm": {"r": [60.3, 0, 0]},
+      "RightHand": {"r": [25.4, 42, 27.3]}}},
+    {"t": 0.33, "ease": "Linear", "pose": {
+      "Head": {"r": [-6.9, -21.6, -0.1]}}},
+    {"t": 0.4, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [4.1, 16.3, 0], "p": [0, -0.47, 0]},
+      "LeftUpperLeg": {"r": [13.7, 0, -24]},
+      "LeftLowerLeg": {"r": [-74.7, 0, 0]},
+      "LeftFoot": {"r": [61, -13.1, 22.3]},
+      "RightUpperLeg": {"r": [44.9, 0, 18.9]},
+      "RightLowerLeg": {"r": [-73.1, 0, 0]},
+      "RightFoot": {"r": [24.3, 7.8, -13.5]},
+      "UpperTorso": {"r": [6.2, 15.8, 0]},
+      "Head": {"r": [-6.9, -21.6, -0.1]},
+      "LeftUpperArm": {"r": [-80, 65, -70.3]},
+      "LeftLowerArm": {"r": [60.8, 0, 0]},
+      "LeftHand": {"r": [75.3, 34.4, 23.4]},
+      "RightUpperArm": {"r": [22.6, 5.3, 45.3]},
+      "RightLowerArm": {"r": [60.3, 0, 0]},
+      "RightHand": {"r": [25.4, 42, 27.3]}}}
+  ],
+  "notes": "Anansi Z 'Strings to Every Feast' (grab) | base GRAB_HAUL (Grab and Haul) | Three silk strings fan out 40 studs and tie to the first enemy or surface each touches. Press Z within 3 s and all three pull at once: tied enemies are yanked 12 studs toward the middle of the strings | hold: Tie all three strings to the ground around him and draw back like a slingshot (up to 1 s), then release to fling himself 50 studs in the aim direction, leaving  | HOLD: loop while the key is held (charging pose, trembling)."
+}

@@ -1,0 +1,155 @@
+{
+  "name": "Boudica_C", "length": 1.02, "loop": false, "priority": "Action", "mask": "full",
+  "weapon": "spear", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_Windup"}, {"t": 0.41, "name": "Release"}, {"t": 0.41, "name": "VFX_Erupt"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-8.3, -18.6, 6.8]},
+      "RightLowerArm": {"r": [4.1, 0, 0]},
+      "RightHand": {"r": [73.1, -9.6, 26.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.075, "ease": "Linear", "pose": {
+      "RightHand": {"r": [-59.6, 10.2, 47]}}},
+    {"t": 0.115, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [-24, 0, 0], "p": [0, -0.79, 0]},
+      "RightUpperLeg": {"r": [55.1, 0, 35]},
+      "RightLowerLeg": {"r": [-101.5, 0, 0]},
+      "RightFoot": {"r": [75.2, 17.2, -30.9]},
+      "LeftUpperLeg": {"r": [86.5, 0, -34.8]},
+      "LeftLowerLeg": {"r": [-101.3, 0, 0]},
+      "LeftFoot": {"r": [43.7, -30.4, 17.8]}}},
+    {"t": 0.13, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-17.7, 5, 0]}}},
+    {"t": 0.15, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [64.1, 41.7, 21.4]},
+      "RightLowerArm": {"r": [1.3, 0, 0]},
+      "RightHand": {"r": [-78.5, 13, 49.9]},
+      "LeftUpperArm": {"r": [51.5, -21.9, -24.4]},
+      "LeftLowerArm": {"r": [23.2, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]}}},
+    {"t": 0.18, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [22.5, -7.4, -4.1]}}},
+    {"t": 0.235, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [-24, 0, 0], "p": [0, -0.826, 0]},
+      "RightUpperLeg": {"r": [55.1, 0, 35]},
+      "RightLowerLeg": {"r": [-101.5, 0, 0]},
+      "RightFoot": {"r": [75.2, 17.2, -30.9]},
+      "LeftUpperLeg": {"r": [86.5, 0, -34.8]},
+      "LeftLowerLeg": {"r": [-101.3, 0, 0]},
+      "LeftFoot": {"r": [43.7, -30.4, 17.8]}}},
+    {"t": 0.25, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-16.62, 5.54, -0.9]}}},
+    {"t": 0.27, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [65.9, 41.7, 22.66]},
+      "RightLowerArm": {"r": [1.3, 0, 0]},
+      "RightHand": {"r": [-78.5, 13, 49.9]},
+      "LeftUpperArm": {"r": [53.3, -21.9, -25.66]},
+      "LeftLowerArm": {"r": [23.2, 0, 0]},
+      "LeftHand": {"r": [60, 0, 0]}}},
+    {"t": 0.3, "ease": "Linear", "pose": {
+      "Head": {"r": [22.5, -7.4, -4.1]}}},
+    {"t": 0.325, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [8.96, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-6, 0, 17.6]},
+      "RightLowerLeg": {"r": [-35.2, 0, 0]},
+      "RightFoot": {"r": [33.3, 0.6, -17.6]},
+      "LeftUpperLeg": {"r": [17.1, 0, -18.2]},
+      "LeftLowerLeg": {"r": [-42.1, 0, 0]},
+      "LeftFoot": {"r": [18.1, -7.6, 16.6]}}},
+    {"t": 0.34, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [11.536, 5.6, 0]}}},
+    {"t": 0.36, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [98, 59.9, 37.3]},
+      "RightLowerArm": {"r": [1.2, 0, 0]},
+      "RightHand": {"r": [-79.8, 10.1, 49.9]},
+      "LeftUpperArm": {"r": [86, -42.8, -50.2]},
+      "LeftLowerArm": {"r": [19.8, 0, 0]},
+      "LeftHand": {"r": [-0.6, 0.2, -4.8]}}},
+    {"t": 0.39, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [2.7, -7.4, -4.1]}}},
+    {"t": 0.41, "ease": "Cubic", "dir": "Out", "pose": {
+      "LowerTorso": {"r": [8, 0, 0], "p": [0, -0.2, 0]},
+      "RightUpperLeg": {"r": [-6, 0, 17.6]},
+      "RightLowerLeg": {"r": [-35.2, 0, 0]},
+      "RightFoot": {"r": [33.3, 0.6, -17.6]},
+      "LeftUpperLeg": {"r": [17.1, 0, -18.2]},
+      "LeftLowerLeg": {"r": [-42.1, 0, 0]},
+      "LeftFoot": {"r": [18.1, -7.6, 16.6]},
+      "UpperTorso": {"r": [10.3, 5, 0]},
+      "Head": {"r": [2.7, -7.4, -4.1]},
+      "RightUpperArm": {"r": [98, 59.9, 37.3]},
+      "RightLowerArm": {"r": [1.2, 0, 0]},
+      "RightHand": {"r": [-79.8, 10.1, 49.9]},
+      "LeftUpperArm": {"r": [86, -42.8, -50.2]},
+      "LeftLowerArm": {"r": [19.8, 0, 0]},
+      "LeftHand": {"r": [-0.6, 0.2, -4.8]}}},
+    {"t": 0.615, "ease": "Linear", "pose": {
+      "LowerTorso": {"r": [8, 0, 0], "p": [0, -0.22, 0]},
+      "RightUpperLeg": {"r": [-6, 0, 17.6]},
+      "RightLowerLeg": {"r": [-35.2, 0, 0]},
+      "RightFoot": {"r": [33.3, 0.6, -17.6]},
+      "LeftUpperLeg": {"r": [17.1, 0, -18.2]},
+      "LeftLowerLeg": {"r": [-42.1, 0, 0]},
+      "LeftFoot": {"r": [18.1, -7.6, 16.6]}}},
+    {"t": 0.63, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [10.9, 5.3, -0.5]}}},
+    {"t": 0.65, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [99, 59.9, 38]},
+      "RightLowerArm": {"r": [1.2, 0, 0]},
+      "RightHand": {"r": [-79.8, 10.1, 49.9]},
+      "LeftUpperArm": {"r": [87, -42.8, -50.9]},
+      "LeftLowerArm": {"r": [19.8, 0, 0]},
+      "LeftHand": {"r": [-0.6, 0.2, -4.8]}}},
+    {"t": 0.68, "ease": "Linear", "pose": {
+      "Head": {"r": [2.7, -7.4, -4.1]}}},
+    {"t": 0.765, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [-2, 0, 0], "p": [0, -0.44, 0]},
+      "RightUpperLeg": {"r": [21.8, 0, 21.1]},
+      "RightLowerLeg": {"r": [-73.4, 0, 0]},
+      "RightFoot": {"r": [54.8, 7, -19.9]},
+      "LeftUpperLeg": {"r": [44.1, 0, -21.5]},
+      "LeftLowerLeg": {"r": [-75.1, 0, 0]},
+      "LeftFoot": {"r": [35, -14.2, 16.3]}}},
+    {"t": 0.78, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0.3, 5, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [58.6, 28.6, 28.3]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-82.6, -0.7, 42.2]},
+      "LeftUpperArm": {"r": [55.4, -26.9, -24.8]},
+      "LeftLowerArm": {"r": [0, 0, 0]},
+      "LeftHand": {"r": [-52.2, 36.4, -44.8]}}},
+    {"t": 0.83, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-4, -7.4, -4.1]}}},
+    {"t": 0.91, "ease": "Linear", "pose": {
+      "RightHand": {"r": [-2.6, -6.7, 45.8]}}},
+    {"t": 1.02, "ease": "Cubic", "dir": "InOut", "pose": {
+      "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
+      "RightUpperLeg": {"r": [13.5, 0, 4.4]},
+      "RightLowerLeg": {"r": [-41.5, 0, 0]},
+      "RightFoot": {"r": [28.1, 1, -4.3]},
+      "LeftUpperLeg": {"r": [21.9, 0, -4.4]},
+      "LeftLowerLeg": {"r": [-41.5, 0, 0]},
+      "LeftFoot": {"r": [19.7, -1.6, 4.1]},
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-7.4, -2.7, 6.5]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [77.4, -12.6, 49.3]},
+      "LeftUpperArm": {"r": [0.9, -8.3, -8.8]},
+      "LeftLowerArm": {"r": [0, 0, 0]},
+      "LeftHand": {"r": [-38.4, 34.7, -27.2]}}}
+  ],
+  "notes": "Boudica C 'Andraste's Grove' (zone) | base EARTH_RAISE (Raise from the Earth) | A 26-stud grove of blue-burning trees bursts up around a point within 35 studs (0.8 s) and burns for 5 s: every enemy inside is Foretold and every hit she lands there Erupts for double Rebellion. When | hold: Offer your Rebellion to Andraste: spend all of it; the closing blaze gains +10% per point spent and she heals 1.5% max health per point. | TAP"
+}
