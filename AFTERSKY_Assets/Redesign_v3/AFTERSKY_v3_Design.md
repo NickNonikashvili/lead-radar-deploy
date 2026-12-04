@@ -107,10 +107,10 @@ requires `confirm = true` (see `ConstellationService`).
 window. Permanent stars never trade. If you enable it, log trades, add a confirmation timer, and enforce Roblox's
 rule against real-money trading.
 
-### 3.2 The kits (56 constellations, all in `data/constellations_v3.json`)
+### 3.2 The kits (56 constellations + the ???, all in `data/constellations_v3.json`)
 Every kit has:
 - a **type**: `Valor` (weapons and martial arts), `Element` (become or command an element), or `Form` (transform).
-  There are 20 Valor, 20 Element and 16 Form kits.
+  There are 20 Valor, 20 Element and 16 Form kits, plus the ??? (Element: he is the night itself; section 3.3).
 - a **signature color** on top of its grade **rim color** (Historical amber, Fable silver-blue, God Tier white-gold).
 - a **legend** (the story the star remembers) and a **signature mechanic** taken from that story that **no other
   star has** (Musashi's Five Rings cycle, Medusa's facing-based gaze, the Little Match Girl's dwindling matches, the
@@ -126,7 +126,8 @@ The full kits are also printed in `AFTERSKY_Constellation_Abilities.pdf` (and `.
 **Mastery unlocks** (gain mastery by landing the constellation's moves and M1s): Z at 1, X at 25, C at 75, V at
 150, F at 300, Awakening at 500, cap 600. At 600 the star's light in the Living Sky gains a ring.
 
-**Power budget by grade:** Historical 100, Fable 130, God Tier 170 (damage multipliers x1.0, x1.3, x1.7). God
+**Power budget by grade:** Historical 100, Fable 130, God Tier 170 (damage multipliers x1.0, x1.3, x1.7; the
+Outer God x2.2, section 3.3). God
 Tier F moves are true screen-filling ultimates.
 
 **Power per slot** (raised in the abilities rework; holds may go one tier higher, within the slot's max):
@@ -144,16 +145,61 @@ Element user a little stamina each time). Moves always hit. This makes Will matt
 
 **Rules every kit already respects** (keep them when tuning): max hard stun 1.2 s (an F may reach 1.5 s), max root
 2 s, every big move has a telegraph that matches its power, every kit has a mobility move and a combo starter, an F
-deals at most 55% (Historical), 60% (Fable) or 65% (God Tier) of a same-level player's max health per cast
+deals at most 55% (Historical), 60% (Fable), 65% (God Tier) or 70% (Outer God) of a same-level player's max health per cast
 (`Progression.ClampUltimateVsPlayer`), and nothing one-shots a same-level player at full health.
 
 **VFX:** use the grade rim color for outlines and the signature color for the body of the effect. Build from the
 existing `Animations/` pack (combat and constellation animations) and `Constellations/` models.
 
-### 3.3 Grade ???
-The ??? constellation is **not** part of the Star Seer pool, the Codex or any list. The v2 hidden ending (GDD
-section 18) doesn't conflict with v3 and can stay exactly as written, or be cut. **Ask the designer before
-building it.**
+### 3.3 Grade Outer God: the ???
+One constellation stands outside the grades and outside the sky: **the ???, the Emperor of the Outer Night**, grade
+**Outer God**. Full kit in `data/constellations/outer_god.json` (merged last into `constellations_v3.json`) and on the
+??? page of `AFTERSKY_Constellation_Abilities.pdf`. Server code: `Luau/Server/OuterGodService.lua`.
+
+**Who he is.** Before the first story there was no sky, only the Outer Night, and it had an emperor. Every star is a
+lamp people pinned over his dark; when Wren began to forget and stars fell, the holes let him look in. He is not the
+Unwritten (it hungers for lost stories; he hungers for nothing). Nobody ever named him, so the sky lists him as ???.
+This **replaces** the v2 idea that the ??? is Wren's own star; Wren stays the story's Last Witness.
+
+**The kit (completely different from the other 56: no shared mechanic):**
+
+| Slot | Name | What it does |
+|---|---|---|
+| Signature | Dominion of the Unlit | Darkness (night, caves, the Underway, Ash Storms, unlit interiors, his own night) is his: +20% damage, 1% health regen/s, off enemy minimaps beyond 30 studs, every move gains a Dominion effect. Light (lamps, Signal Flares, fire and sun moves) carves 12-stud holes in it |
+| Passive | Eyes Older Than Light | **Night Vision** (darkness, smoke and every blind never dim his screen; hidden or invisible enemies within 40 studs show as white outlines) and **x1.3 to all five stats** (final values, after soft caps) |
+| M1 | Scepter of the Starless Court | 5 hits; the last makes the target's star flicker (+1 s on their next move cooldown) |
+| Z | **Emperor's Night** | 0.5 s gutter, then every enemy within **100 studs** loses sight for **6 s** (black beyond 4 studs; nameplates, health bars, minimap, lock-on and damage numbers hidden). **Cooldown 90 s.** Hold: a 60-stud night follows him for 8 s |
+| X | The Door Behind the Stars | Blink into any shadow within 60 studs (120 in Dominion), arriving behind an enemy. Hold: leave the door open 8 s and step back through it |
+| C | Tithe of Light | 30-stud grab: lift 1 s and take 15% of each of the target's stats for 12 s (up to 3 tributes). Hold: 8% from everyone in a cone |
+| V | Every Lamp Goes Out | 50-stud cone: silence constellation moves 2.5 s and put their last move back on full cooldown; their star goes dark in the sky |
+| F | The Eye Behind the Sky | A 150-stud eye opens in the sky for 8 s: its gaze crushes the healthiest enemy under open sky every second, nobody under it can cast an F, and it ends in a tier 6 weight (cap 70%) |
+| Awakening | The Night Unmasked | Mastery 500: Emperor's Night lasts 8 s and catches latecomers, 2 Door charges, 20% tithes x4, the Eye stays 10 s |
+
+**Grade rules.** Grade multiplier **x2.2** (`Progression.GradeMult["Outer God"]`), F tier 6, F cap **70%** of a
+same-level player's health. The x1.3 stats are applied by `Progression.FinalStat`. Emperor's Night's 90 s cooldown is
+the designer's call and overrides the Z range in the slot table. **All five moves are usable from the moment the
+throne is taken** (no mastery gates); the Awakening still needs Mastery 500. Lockout caps still apply: blindness and
+silence aren't stuns, so everyone can always move, attack and dodge.
+
+**Getting him.** Never sold, never rumored by the Star Seer (`Unlisted = true` in the catalog), never in the Codex
+lists or the Star Shop. **One holder across every server** (a cross-server DataStore claim). The v2 hidden ending
+stays (GDD section 18) with v3 wording:
+1. Level 2,500+, all 24 Fable Codex pages, at least 8 of the 12 God Tier Codex pages.
+2. Sit in the driver's seat of the exact truck you woke up in, at night, while the hidden **Final Condition** is true
+   (pool of 8 in the data; it re-rolls whenever the star returns). Press the horn.
+3. The Firmament Observatory: The Last Night, as written, including the Unwritten wearing your own build. **New
+   ending:** the dome splits, the Outer Night looks in, and a voice says "Someone has to sit where the lamps can't
+   reach. I'm tired of watching alone." The crown is yours.
+4. Anyone after the first finds the throne taken and earns **Worthy**. A Worthy player can challenge the holder to a
+   **Throne Duel** (the v2 Witness Duel, renamed) once per real week with the Bow emote, at Even Ground levels. The
+   winner takes the ???; the old holder earns **Rested**. Ordinary deaths never transfer him.
+
+**The burden.** Nameless (others see ??? for name, level, star and stats; no leaderboards, no Inspect), log in every
+7 real days or the star falls for everyone to see, and the server's sky holds a lightless star while he's in it.
+Design option: switch the global lock to one holder per server if it proves too punishing.
+
+**New consumable for counterplay:** the **Signal Flare** (Star Shop, 500 Star Dust, stack of 5): thrown, it lights a
+12-stud circle for 8 s. Light is the answer to the whole kit, so every player must be able to carry some.
 
 ---
 
@@ -169,7 +215,8 @@ Pay Star Dust for a **rumor**. Code: `Luau/Server/StarSeerService.lua`.
 | 700-1,499 | 250,000 | 70% | 26% | 4% |
 | 1,500+ | 600,000 | 70% | 26% | 4% |
 
-- Every star within a grade is equally likely. You can't roll a star you already hold a rumor for.
+- Every star within a grade is equally likely. You can't roll a star you already hold a rumor for. The ??? (Outer
+  God) is never rumored (section 3.3).
 - **Pity:** a Fable-or-better rumor within 12 purchases (once Fable is unlocked); a God Tier within 80 (once unlocked).
 - **Rumor slots:** 3 (+1 with the "Seer's Favor" gamepass). Rumors don't expire; you can abandon one.
 - **Odds are shown before every purchase** (it's a paid random item: Star Dust can be bought with Robux).
@@ -294,7 +341,8 @@ arts), slot 2 your constellation (its moves), slots 3-4 consumables. Code: `Luau
 `damage = BaseHit(level) x moveTier x (1 + stat bonus) x gradeMult x gapMult x resistances`
 - `BaseHit(L) = 10 + L`. Move tier multipliers: tier 1 x1.0, 2 x1.8, 3 x2.8, 4 x4.0, 5 x5.5, 6 x7.5 (God Tier
   ultimates only). All in `Progression.lua` (`MoveTierMult`, `GradeMult`, `MoveDamage`).
-- `gradeMult`: Historical 1.0, Fable 1.3, God Tier 1.7 (constellation moves only).
+- `gradeMult`: Historical 1.0, Fable 1.3, God Tier 1.7, Outer God 2.2 (constellation moves only). The ??? also
+  multiplies all five final stats by 1.3 (`Progression.FinalStat`).
 - `gapMult`: only against monsters (section 9). PvP uses levels through stats and health, not gap multipliers.
 
 ### 7.3 Will (the second layer of PvP)
@@ -513,10 +561,10 @@ and never rebuild the whole grid on each item change.
 | "Nothing is marked", no clues | Replaced by rumors and clues. The world still hides plenty (rifts, hidden classes, secrets) |
 | Fixed secret constellation triggers | Replaced by 4 randomized missions per star, unlocked by rumors |
 | Fallen Shelf (buy a Historical for Star Dust) | Removed: physical stars come from missions; permanent stars are Robux |
-| Star Shop | Stays (consumables, rotating rare items, Lantern Oil, Rebirth Ember for Star Dust) |
+| Star Shop | Stays (consumables, rotating rare items, Lantern Oil, Rebirth Ember for Star Dust; new: Signal Flare) |
 | Skill trees | Removed; folded into class passives and evolutions |
 | Constellation Bonded x3 / Channeled x1 | Replaced: one equipped star at a time, a 3-slot Star Pouch, the permanent Vault |
 | The Count, the Living Sky, the Ledger | Stay. Bonding a star still lights it in your server's sky |
 | Story (Wren, Pages, Margin Notes) | Stays, delivered through the Fable missions |
-| Grade ??? | Out of the lists and the Seer. The hidden ending can stay or be cut: ask the designer |
+| Grade ??? | Becomes grade **Outer God**: the Emperor of the Outer Night (section 3.3). Out of the lists and the Seer; the hidden ending stays with a new last scene |
 | Colosseum of Ash (Kindle) | Becomes the gate to the Colosseum place |

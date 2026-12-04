@@ -18,7 +18,9 @@ os.makedirs(WORK, exist_ok=True)
 PDF = R + "AFTERSKY_Constellation_Abilities.pdf"
 MD = R + "AFTERSKY_Constellation_Abilities.md"
 
-GRADE = {"Historical": ("#ffb347", "#3a2a14"), "Fable": ("#9cc7ff", "#16253d"), "God Tier": ("#fff1c1", "#3b3318")}
+GRADE = {"Historical": ("#ffb347", "#3a2a14"), "Fable": ("#9cc7ff", "#16253d"), "God Tier": ("#fff1c1", "#3b3318"),
+         "Outer God": ("#f0f0ff", "#000000")}
+GRADES = ["Historical", "Fable", "God Tier", "Outer God"]
 TIERS = {1: "x1.0", 2: "x1.8", 3: "x2.8", 4: "x4.0", 5: "x5.5", 6: "x7.5"}
 UNLOCK = {"Z": "Mastery 1", "X": "Mastery 25", "C": "Mastery 75", "V": "Mastery 150", "F": "Mastery 300"}
 e = html.escape
@@ -26,7 +28,7 @@ e = html.escape
 
 def glyph(name):
     """Living Sky glyph -> transparent PNG (glow kept, grey backdrop removed)."""
-    src = GLYPHS + name.replace(" ", "_").replace("-", "_") + ".png"
+    src = GLYPHS + ("Unknown" if name == "???" else name.replace(" ", "_").replace("-", "_")) + ".png"
     if not os.path.exists(src):
         return ""
     dst = os.path.join(WORK, "g_" + os.path.basename(src))
@@ -46,15 +48,32 @@ def chip(text, cls=""):
     return '<span class="chip %s">%s</span>' % (cls, e(str(text)))
 
 
+def ul(items):
+    return "<ul>%s</ul>" % "".join("<li>%s</li>" % e(x) for x in items)
+
+
+def acquisition_html(a):
+    """The ??? has no missions: print how he is earned, held and lost instead."""
+    return ('<div class="box acq"><div class="lbl">How he is earned &middot; one holder in the whole game</div><p>%s</p>'
+            '<p>%s</p><div class="two"><div><h4>Hidden requirements (all at once)</h4>%s</div>'
+            '<div><h4>Final Condition pool (one active, never shown)</h4>%s</div></div>'
+            '<h4>The Last Night</h4><p>%s</p><div class="two"><div><h4>Succession</h4>%s</div>'
+            '<div><h4>The burden</h4>%s<p class="story">Design option: %s</p></div></div></div>'
+            % (e(a["summary"]), e(a.get("unlocks", "")), ul(a["requirements"]), ul(a["final_condition_pool"]),
+               e(a["final_mission"]), ul(a["succession"]), ul(a["burden"]), e(a.get("design_option", ""))))
+
+
 def kit_html(c):
     col, deep = GRADE[c["grade"]]
+    og = c["grade"] == "Outer God"
     sig, pas, aw = c["signature"], c["passive"], c["awakening"]
     g = glyph(c["name"])
-    h = ['<section class="kit" style="--rim:%s;--deep:%s">' % (col, deep)]
-    h.append('<header class="kh">%s<div class="kt"><div class="pills">%s%s</div><h2>%s</h2>'
+    h = ['<section class="kit%s" style="--rim:%s;--deep:%s">' % (" og" if og else "", col, deep)]
+    h.append('<header class="kh">%s<div class="kt"><div class="pills">%s%s</div><h2>%s</h2>%s'
              '<div class="color">%s</div></div></header>'
              % ('<img class="glyph" src="%s">' % g if g else "", chip(c["grade"], "grade"), chip(c["type"], "type"),
-                e(c["name"]), e(c["signature_color"])))
+                e(c["name"]), '<div class="epi">%s</div>' % e(c["epithet"]) if c.get("epithet") else "",
+                e(c["signature_color"])))
     h.append('<p class="legend">%s</p><p class="fantasy">%s</p>' % (e(c["legend"]), e(c["fantasy"])))
     h.append('<div class="two"><div class="box sig"><div class="lbl">Signature mechanic</div><h4>%s</h4><p>%s</p>'
              '<p class="story">From the story: %s</p></div>'
@@ -64,7 +83,8 @@ def kit_html(c):
                 e(pas["story_link"]), e(c["m1"])))
     for m in c["moves"]:
         stats = "".join([chip("Tier %s" % m["damage_tier"]), chip("%s s" % m["cooldown_s"]),
-                         chip("%s studs" % m["range_studs"]), chip(m["kind"]), chip(UNLOCK[m["key"]], "dim")])
+                         chip("%s studs" % m["range_studs"]), chip(m["kind"]),
+                         chip("Unlocked" if og else UNLOCK[m["key"]], "dim")])
         hold = m.get("hold") or ""
         h.append('<div class="move"><div class="key">%s</div><div class="mb"><div class="mh"><h3>%s</h3>%s</div>'
                  '<p class="story">%s</p><p><b>Tap.</b> %s</p>%s<p class="small"><b>CC:</b> %s &nbsp;&middot;&nbsp; '
@@ -73,7 +93,10 @@ def kit_html(c):
                     '<p><b>Hold.</b> %s</p>' % e(hold) if hold else "", e(m["cc"]), e(m["counter"]), e(m["vfx"])))
     h.append('<div class="box awk"><div class="lbl">Awakening &middot; Mastery 500</div><h4>%s</h4><p>%s</p>'
              '<p class="story">From the story: %s</p></div>' % (e(aw["name"]), e(aw["effect"]), e(aw["story_link"])))
-    h.append('<p class="combo"><b>Sample combo:</b> %s</p></section>' % e(c["combo"]))
+    h.append('<p class="combo"><b>Sample combo:</b> %s</p>' % e(c["combo"]))
+    if og:
+        h.append(acquisition_html(c["acquisition"]))
+    h.append("</section>")
     return "\n".join(h)
 
 
@@ -137,13 +160,33 @@ table.t tr:nth-child(even) td { background: #fbf8f2; }
 .box.awk { margin-top: 5pt; background: linear-gradient(160deg, #f4f1ff, #ece8fb); border-color: #c8bdf0; }
 .box.awk .lbl { color: #6a55b5; }
 .combo { margin-top: 5pt; font-size: 8pt; color: #3d3a33; }
+/* The ??? (Outer God): a hole cut in the page. Starless black, hairline white rim, no warm tones. */
+.og .kh { background: radial-gradient(ellipse at 18% 50%, #15151c 0%, #000 55%); border: 0.8pt solid #f0f0ff;
+  box-shadow: 0 0 0 2.5pt #000, 0 0 0 3.2pt #d9d9e6; padding: 14pt 14pt; }
+.og .kh h2 { font-size: 34pt; letter-spacing: 6pt; color: #fff; }
+.og .kh .epi { font-family: 'Caladea', serif; font-style: italic; font-size: 12pt; color: #e6e6f2; margin-bottom: 2pt; }
+.og .kh .glyph { width: 84pt; height: 84pt; filter: drop-shadow(0 0 8pt rgba(255,255,255,0.45)); }
+.og .chip.grade { background: #fff; color: #000; }
+.og .legend { color: #22222b; }
+.og .box { background: #f6f6f9; border-color: #cfd0db; }
+.og .box.sig { background: #0b0b10; border-color: #f0f0ff; color: #e9e9f2; }
+.og .box.sig h4 { color: #fff; } .og .box.sig .lbl { color: #b9b9cc; } .og .box.sig .story { color: #a5a5b8; }
+.og .lbl { color: #55556a; } .og .story { color: #6b6b7d; }
+.og .key { background: #000; color: #fff; border-color: #f0f0ff; }
+.og .move:first-of-type .mh h3 { letter-spacing: 1pt; }
+.og .box.awk { background: linear-gradient(160deg, #f2f2f6, #e6e6ee); border-color: #b9b9c9; }
+.og .box.awk .lbl { color: #3d3d52; }
+.box.acq { margin-top: 7pt; break-inside: auto; }
+.box.acq h4 { font-size: 9pt; margin-top: 4pt; }
+.box.acq ul { margin: 1pt 0 3pt; padding-left: 12pt; } .box.acq li { margin-bottom: 1.5pt; }
+.box.acq .two { margin: 0; }
 """
 
 
 def intro(cons):
     rows = "".join("<tr><td>%d</td><td>%s</td></tr>" % (t, m) for t, m in TIERS.items())
     idx = []
-    for g in ("Historical", "Fable", "God Tier"):
+    for g in GRADES:
         idx.append('<div class="gh">%s</div>' % g)
         for c in cons:
             if c["grade"] == g:
@@ -155,13 +198,18 @@ story. Each move says which moment of the legend it comes from. Every move has a
 version (the hold is a charged or different form). Moves unlock with Mastery: Z 1, X 25, C 75, V 150, F 300, and
 the kit <b>Awakens</b> at 500.</p>
 <h3>Damage</h3><p><code>damage = BaseHit(level) x tier multiplier x grade multiplier</code>, BaseHit = 10 + level,
-grade multiplier Historical x1.0, Fable x1.3, God Tier x1.7. Tier 6 is reserved for God Tier ultimates.</p>
+grade multiplier Historical x1.0, Fable x1.3, God Tier x1.7, Outer God x2.2. Tier 6 is reserved for God Tier and
+Outer God ultimates.</p>
 <table class="t"><tr><th>Tier</th><th>Multiplier</th></tr>%s</table>
 <h3>PvP limits (stronger, still fair)</h3>
 <p>Hard stun at most 1.2 s (an ultimate may reach 1.5 s), root at most 2 s, every big move has a telegraph that
-matches its power, and an ultimate deals at most 55%% (Historical), 60%% (Fable) or 65%% (God Tier) of a same-level
-player's max health in one cast. Nothing one-shots a same-level player at full health.</p>
-<h3>The 56 stars and their signature mechanics</h3><div class="idx">%s</div></section>""" % (rows, "".join(idx))
+matches its power, and an ultimate deals at most 55%% (Historical), 60%% (Fable), 65%% (God Tier) or 70%% (Outer God)
+of a same-level player's max health in one cast. Nothing one-shots a same-level player at full health.</p>
+<h3>Grade Outer God: the ???</h3>
+<p>One star is not a star. The <b>???</b>, the Emperor of the Outer Night, is the darkness the sky was painted on. He
+has no missions and is never sold or rumored: exactly one player in the whole game holds him, through the hidden
+ending or a Throne Duel. His kit shares no mechanic with any other star. His page is the last in this book.</p>
+<h3>The 56 stars, the ??? and their signature mechanics</h3><div class="idx">%s</div></section>""" % (rows, "".join(idx))
 
 
 def write_md(cons):
@@ -170,7 +218,8 @@ def write_md(cons):
          "unique signature mechanic from its story; every move lists its story link, a tap and a hold version.", ""]
     for c in cons:
         s, p, a = c["signature"], c["passive"], c["awakening"]
-        L += ["## %s (%s, %s)" % (c["name"], c["grade"], c["type"]), "", "*%s*" % c["legend"], "", c["fantasy"], "",
+        L += ["## %s%s (%s, %s)" % (c["name"], ": " + c["epithet"] if c.get("epithet") else "", c["grade"], c["type"]),
+              "", "*%s*" % c["legend"], "", c["fantasy"], "",
               "**Signature: %s.** %s *(Story: %s)*" % (s["name"], s["effect"], s["story_link"]), "",
               "**Passive: %s.** %s *(Story: %s)*" % (p["name"], p["effect"], p["story_link"]), "",
               "**M1:** %s" % c["m1"], ""]
@@ -183,6 +232,14 @@ def write_md(cons):
             L += ["  - CC: %s. Counter: %s" % (m["cc"], m["counter"]), "  - Looks like: %s" % m["vfx"]]
         L += ["", "**Awakening: %s.** %s *(Story: %s)*" % (a["name"], a["effect"], a["story_link"]), "",
               "**Combo:** %s" % c["combo"], ""]
+        q = c.get("acquisition")
+        if q:
+            L += ["### How he is earned", "", q["summary"], "", q.get("unlocks", ""), "", "**Hidden requirements:**"]
+            L += ["%d. %s" % (i + 1, x) for i, x in enumerate(q["requirements"])]
+            L += ["", "**Final Condition pool** (one active, never shown):"] + ["- " + x for x in q["final_condition_pool"]]
+            L += ["", "**The Last Night:** " + q["final_mission"], "", "**Succession:**"] + ["- " + x for x in q["succession"]]
+            L += ["", "**The burden:**"] + ["- " + x for x in q["burden"]]
+            L += ["", "*Design option:* " + q.get("design_option", ""), ""]
     open(MD, "w").write("\n".join(L))
 
 
@@ -192,7 +249,8 @@ def main():
     sky = "".join('<img src="%s">' % glyph(c["name"]) for c in cons[:49])
     cover = ("<section class='cover'><div class='sky'>%s</div><div class='t'><div class='k'>AFTERSKY &middot; v3</div>"
              "<h1>Constellation Abilities</h1><div class='s'>56 stars, each with its own story-born mechanic, "
-             "five moves with tap and hold versions, a passive and an awakening</div></div></section>" % sky)
+             "five moves with tap and hold versions, a passive and an awakening. And one Outer God: the ???.</div>"
+             "</div></section>" % sky)
     body = cover + intro(cons) + "\n".join(kit_html(c) for c in cons)
     page = os.path.join(WORK, "abilities.html")
     open(page, "w").write("<!doctype html><html><head><meta charset='utf-8'><title>AFTERSKY Constellation Abilities"

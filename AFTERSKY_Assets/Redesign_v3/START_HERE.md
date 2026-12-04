@@ -20,7 +20,7 @@ place where duelists fight and spectators bet. Who you are is three things: your
 | The whole world is ashy and dark | Only Kindle and the Graveyard of Trucks stay ashy. Every other region is vivid (see `Art/Regions`) |
 | Constellations are permanent once earned | **Physical** stars (from missions) are lost when you bond another. **Permanent** stars are Robux-only and live in a Vault |
 | Fixed secret triggers, no clues anywhere | The **Star Seer** sells random rumors (Star Dust, odds shown); each star has **4 random mission variants** with **3 clues** |
-| Powers: passive + 3-4 abilities | Full kits built on a **unique signature mechanic** from each star's story: passive, M1 combo, **Z X C V F** with tap and hold versions, mastery unlocks, an **Awakening** (56 kits in `data/`, printed in `AFTERSKY_Constellation_Abilities.pdf`) |
+| Powers: passive + 3-4 abilities | Full kits built on a **unique signature mechanic** from each star's story: passive, M1 combo, **Z X C V F** with tap and hold versions, mastery unlocks, an **Awakening** (56 kits plus the ???, an **Outer God** with his own grade, in `data/`, printed in `AFTERSKY_Constellation_Abilities.pdf`) |
 | Titles | **Removed**. The three pillars are Race, Class, Constellation (stats matter less) |
 | No races | **8 races** (Human, Elf, Dwarf, Wildkin, Tideborn, Sylph, Ashen, Starborn), each evolving V1 to V4 |
 | Forge is a menu | Forge is a **place**: walk to an anvil, choose items, heat, hammer, quench |
@@ -43,11 +43,11 @@ place where duelists fight and spectators bet. Who you are is three things: your
 | `AFTERSKY_v3_Design.md` | **The spec.** Every system, rule and number |
 | `BUILD_ORDER.md` | Milestones with acceptance checks, in order |
 | `BUG_FIXES.md` | The playtester's 34 bugs (translated) with a fix for each. Fix them in milestone 1 |
-| `data/constellations_v3.json` | All 56 constellation kits + 224 missions (4 per star) with rumors and clues |
+| `data/constellations_v3.json` | All 56 constellation kits + 224 missions (4 per star) with rumors and clues, and the ??? (Outer God, earned through the hidden ending: spec 3.3) |
 | `AFTERSKY_Constellation_Abilities.pdf` / `.md` | Every kit, readable: legend, signature mechanic, passive, moves (tap and hold, story link), awakening |
 | `data/races.json`, `data/region_palettes.json` | The 8 races; lighting presets for every region |
 | `Luau/Shared/` | `Progression` (levels, XP, level-gap damage), `ConstellationCatalog` + `Constellations/` (the kits as ModuleScripts), `Races`, `RegionPalettes`, `Theme` (UI tokens and builders) |
-| `Luau/Server/` | `ConstellationService` (physical/permanent stars, pouch, vault, bonding, Robux), `StarSeerService` (rumors, odds, pity), `MissionDirector` (vicinity, clues, triggers, templates), `ForgeStationService`, `RaceService` |
+| `Luau/Server/` | `ConstellationService` (physical/permanent stars, pouch, vault, bonding, Robux), `StarSeerService` (rumors, odds, pity), `MissionDirector` (vicinity, clues, triggers, templates), `ForgeStationService`, `RaceService`, `OuterGodService` (the ???: one holder in the whole game, hidden ending, Throne Duel) |
 | `Luau/Client/` | `InputController` (every key bound: fixes "keys do nothing"), `RegionLighting` (ash vs color per region) |
 | `Luau/Colosseum/` | `ColosseumService` for the separate Colosseum place (queue, pool betting, prizes, rating) |
 | `Art/Regions/` | Colorful concept art for 10 regions, made from the existing renders (same composition) |

@@ -73,6 +73,12 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
 - The remaining 50 kits and 200 missions from the catalog; T8 raids; the Endless Descent place; more items through
   the Forge.
 - [ ] All 56 stars are obtainable through all 4 of their variants.
+- The ??? (Outer God, spec 3.3): `OuterGodService` (cross-server claim, Nameless, 7-day fall, Throne Duel), the truck
+  horn, the Firmament Observatory place with The Last Night and its new ending, the Signal Flare consumable.
+- [ ] Emperor's Night blinds every enemy within 100 studs for 6 s (HUD hidden, sound kept) and its holder sees
+  through it; a Signal Flare cuts a 12-stud hole of sight. Cooldown 90 s.
+- [ ] Two test servers can't both claim the ??? (UpdateAsync race); other players see ??? for the holder's name,
+  level, star and stats; the Star Seer never rolls it.
 
 ## M11. Polish and live operations
 - Anti-cheat (speed, teleport and damage sanity checks), analytics events (rumor buys, mission funnels, deaths by

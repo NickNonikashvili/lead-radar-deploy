@@ -2318,3 +2318,85 @@ Carry a whole day in your hands: burn like noon, then sail into the night and wr
 **Awakening: Boat of a Million Years.** His crown is a sun disc wrapped by a coiled cobra, and he glows gold by Day and lapis by Night. The Twelve Hours: Sunrise heals 15% and its flare is tier 3. Spear at the Prow's Night harpoon tethers two enemies. Barque of Morning, Barque of Night carries five allies. The Eye Sent Forth's lioness pounces four times. Through the Twelve Gates lasts 14 s. *(Story: His boat sails forever: a million years of mornings and nights, and the sun always comes back.)*
 
 **Combo:** Day: Z spear > X Barque of Night at Sunset (launch) > M1 x4 (pulls) > V (Night: pin) > C hold (red beer) > Z harpoon.
+
+## ???: The Emperor of the Outer Night (Outer God, Element)
+
+*Before anyone told the first story there was no sky at all: only the Outer Night, endless and patient, and it had an emperor. He was not cruel and he was not kind. He was simply there first. People were afraid of the dark, so they told stories, and every story they loved enough became a lamp they pinned over the night: a star. Lamp on lamp, ten thousand of them, until the night was hidden behind a sky and the Emperor stayed outside it. Then the people were gone, the Last Witness began to forget, and every star that fell left a hole. Through the holes, for the first time, the Emperor looked in. He is not the Unwritten: the Unwritten hungers for lost stories, and he hungers for nothing. He is what was there before the first lamp and what will still be there after the last. No one ever gave him a name, because naming him would mean admitting he was there. So the sky lists him only as ???.*
+
+You are the night the sky was painted on: you put the lights out, you see everything, and in the dark nobody else can.
+
+**Signature: Dominion of the Unlit.** Darkness is his empire. In-game night, caves, tunnels and the Underway, Ash Storms, unlit interiors and the inside of his own Emperor's Night all count as Dominion (a thin white crown flickers on his HUD portrait while he stands in it). In Dominion he deals +20% damage, regenerates 1% of his max health per second, disappears from enemy minimaps and lock-on beyond 30 studs, and every move gains its Dominion effect. Light breaks it: lamps, a thrown Signal Flare, fire and sun moves carve a 12-stud circle of ordinary ground out of any Dominion while they burn, and outdoors in full daylight he has none. *(Story: The stars were lamps pinned over his empire to keep him out. Wherever their light doesn't reach, it is still his.)*
+
+**Passive: Eyes Older Than Light.** Night Vision: he sees in total darkness as clearly as at noon. Night, caves, the Underway, Ash Storms, smoke and every blind or darkness effect in the game (his own Emperor's Night included) never dim his screen, and enemies who are invisible or hidden in darkness within 40 studs show to him as thin white outlines. Emperor's Stature: while he is equipped, the final value of all five stats (Strength, Vitality, Stellar, Agility, Will, after gear, titles and buffs) is multiplied by 1.3. The boost is applied after soft caps, so it is always a true x1.3. *(Story: He was there before the first lamp was lit. He never needed one, and he was always larger than anything standing inside the sky.)*
+
+**M1:** Five-hit string with a black iron scepter crowned by an empty ring where a star should be: two wide sweeps, a thrust, an overhead that leaves a 1 s black afterimage of the swing, and a last tap of the empty ring on the target's chest that makes their star flicker (their next constellation move's cooldown +1 s; once per target every 6 s).
+
+- **Z: Emperor's Night** (zone, tier 2, 90 s, 100 studs). *When the last star over a land goes out, the night that comes isn't the ordinary kind. It's his: the first night, the one that was there before anyone lit a lamp. The old astronomers called it the Emperor's Night and would not look up while it lasted.*
+  - Tap: Raise the scepter: for 0.5 s every light within 100 studs gutters and a cold wind blows, then night falls on everything within 100 studs of where you stand, anchored there for 6 s. Every enemy inside loses sight: their screen goes black beyond 4 studs around them, and their nameplates, health bars, minimap, lock-on and damage numbers vanish (they still hear everything). Monsters inside lose track of every target and wander; bosses and world bosses recover after 3 s. Lamps and torches inside go out. The first breath of night chills every enemy inside (tier 2). The dome is Dominion, and you see perfectly through it. Allies keep their sight. Enemies who leave the dome see again 1 s after crossing its edge.
+  - Hold: (up to 1 s) The night follows its emperor: instead of staying where you cast it, a 60-stud dome moves with you for 8 s.
+  - CC: lose sight 6 s (vision 4 studs, HUD hidden) for every enemy within 100 studs; hold: 8 s within 60 studs of him. Not a stun: everyone can still move, attack and use moves.. Counter: The night is anchored where he cast it: sprint straight out and your sight returns 1 s after you cross the edge (the hold version is smaller but follows him). Sound still works: his footsteps and the tap of the scepter play at normal volume, so listen and swing. Any light cuts a 12-stud hole of sight in the dark (a Signal Flare, a fire or sun move). Landing any hit on him outlines him in white for 1 s. It comes back only once every 90 s.
+  - Looks like: Every light in range gutters, then the world goes starless black in a perfect dome with a hairline white rim. From inside, enemies see only a 4-stud pool around their feet and the sound of a scepter tapping the ground. From outside, the dome is a black hemisphere that reflects nothing.
+- **X: The Door Behind the Stars** (dash, tier 3, 9 s, 60 studs). *The stars were never lamps hanging in front of nothing; they are holes in a curtain, and the one who lives behind the curtain knows where every door is.*
+  - Tap: Fold into your own shadow and unfold from another: blink to any point in sight within 60 studs, or into the shadow of an enemy there, arriving behind them and facing their back. Your first hit within 1 s of arriving deals tier 3 and staggers. Dominion: the range doubles to 120 studs and you don't need line of sight to an enemy's shadow.
+  - Hold: Leave the door open: the shadow you stepped out of stays behind as a 3-stud black disc with a white rim for 8 s. Press X again within 8 s to step back through it from anywhere within 150 studs, shaking off slows and roots on the way.
+  - CC: stagger 0.4 s on the first hit after arriving. Counter: A black pinhole opens at his exit point 0.3 s before he arrives: turn around and swing into it. Standing in light (a lamp, a Signal Flare, fire) makes your shadow too thin to use as a door, so he has to land in front of you. The open door breaks after 3 hits.
+  - Looks like: He creases flat like folded paper and slides into his shadow; at the exit a pinhole of black opens, faint stars visible on the far side, and he unfolds out of it with no sound. The open door is a perfect black disc rimmed with a hairline of white.
+- **C: Tithe of Light** (grab, tier 3, 14 s, 30 studs). *Every lamp pinned over the night was paid for with the dark it pushed back. In the end an emperor always collects what he is owed.*
+  - Tap: A hand of night unrolls along a 30-stud line (0.35 s windup; a black thread draws toward you first). On hit, the target is lifted and held for 1 s (tier 3) while the light is drawn out of their star: for 12 s, 15% of each of their five stats moves to you (they lose it, you gain it; stolen stats are added after Emperor's Stature, not multiplied by it). You can hold tribute from up to 3 enemies at once, and each one's star dims in the server's sky while you hold it. Dominion: tributes last 20 s.
+  - Hold: Collect from the whole court: every enemy in a 25-stud cone in front of you pays 8% of each stat for 8 s (tier 3, no lift).
+  - CC: tap: suspended 1 s (hard stun); hold: none. Counter: It is one line after a 0.35 s windup: strafe the black thread. Every hit you land on him while you are tithed takes back 3% of your stats, so land 5 and it's all yours again. The hold has no lift, so you can fight straight through it.
+  - Looks like: A long hand of starless black with a white hairline outline; threads of the target's own signature color stream out of them into his empty scepter ring, which glows faintly while he holds their light.
+- **V: Every Lamp Goes Out** (aoe, tier 5, 18 s, 50 studs). *Each star that fell was a lamp he never had to put out himself. This is what it looks like when he stops waiting.*
+  - Tap: Raise the scepter to the sky (0.6 s windup; the stars above the cone visibly gutter) and sweep a 50-stud, 70-degree cone of absolute black in front of you (tier 5). Every enemy hit has their star put out: their constellation moves are silenced for 2.5 s and the move they used most recently goes back on full cooldown. Their star goes dark in the server's sky until the silence ends. Dominion: silenced enemies also lose sight for 1.5 s.
+  - Hold: (up to 1.5 s) Narrow it to a single 100-stud line of black that puts out one star for 4 s (tier 5).
+  - CC: silence 2.5 s (hold: 4 s); not a stun. Counter: 0.6 s windup with the scepter raised and the stars above the cone guttering: dodge sideways or roll behind him, since the cone only reaches 50 studs in front. Silence stops constellation moves only: M1s, weapon arts, items and the dodge all still work. The hold is a thin line you can strafe.
+  - Looks like: Above him, real stars in the skybox wink out one after another along the cone; the sweep itself is a fan of pure black with a hairline white leading edge. Each target's constellation aura snuffs out like a candle with a thin curl of white smoke.
+- **F: The Eye Behind the Sky** (zone, tier 6, 100 s, 150 studs). *In every old story about the end of the world, the stars go out one by one, and then something in the dark opens its eye.*
+  - Tap: After a 2 s windup (the sky over 150 studs goes starless and a vast closed eye made of night forms in it, its edge drawn on the ground in white), the eye opens for 8 s. Everything under it is Dominion. Every second its gaze falls on the enemy under open sky with the most current health (a white ring shows 0.5 s first) and crushes them with a column of night (tier 4). Enemies under the eye can't cast their own F. When it closes, every enemy still under open sky beneath it takes the whole weight of the night (tier 6). Caps at 70% of a same-level player's max health.
+  - Hold: (optional) Keep the eye on yourself: an 80-stud eye follows you for 6 s and its gaze falls every 0.75 s.
+  - CC: no F while under the eye; final weight: 1.5 s stun at its center. Counter: The gaze needs open sky: get under a roof, a bridge or into a cave. Light makes a blind spot: a Signal Flare or any fire or sun move keeps the gaze off a 12-stud circle while it burns. The white edge on the ground shows all 150 studs for the whole 2 s windup, and the final weight is the part that hurts, so be out before the eye closes.
+  - Looks like: The real sky over the area goes black, every star in it winks out, and an eye the size of a mountain, made of a deeper black with a white hairline rim, slowly opens; inside it, faint unknown stars turn. Each gaze is a silent column of black with a white edge. The final weight drops like the whole night landing at once, followed by 1 s of total silence.
+
+**Awakening: The Night Unmasked.** His silhouette loses its edges, a crown of seven black stars circles his head, and his name tag flickers between ??? and nothing at all. Dominion also covers 20 studs around him in daylight. Emperor's Night lasts 8 s, and enemies who walk into it after it falls lose sight too (still once every 90 s). The Door Behind the Stars holds 2 charges. Tithe of Light takes 20% of each stat and can hold 4 tributes. The Eye Behind the Sky stays open for 10 s. *(Story: When the last lamp goes out there is nothing left to hide behind, and he no longer has to look in through holes.)*
+
+**Combo:** Z (night falls: they can't see you) > X into the strongest one's shadow > C (lift and tithe) > M1 x4 > V (put out their star) > M1 x5, with Dominion's +20% the whole way.
+
+### How he is earned
+
+Never sold for Robux, never in the Star Seer, never in the Codex lists or the Star Shop. Exactly one player across every server holds him at a time (The Only One). He is earned through the hidden ending, or taken from the current holder in a Throne Duel.
+
+All five moves are usable the moment you take the throne (no mastery gates). The Awakening still needs Mastery 500.
+
+**Hidden requirements:**
+1. You are Level 2,500 or higher.
+2. You have unlocked all 24 Fable Codex pages (you have held every Fable star at least once).
+3. You have unlocked at least 8 of the 12 God Tier Codex pages.
+4. You are sitting in the driver's seat of the exact truck you woke up in, at night.
+5. The current Final Condition is true (one hidden condition at a time; it re-rolls whenever the star returns to the world).
+6. You press the horn.
+
+**Final Condition pool** (one active, never shown):
+- A Starshower is happening.
+- An Ash Storm is happening.
+- It is exactly in-game midnight.
+- You have no constellation equipped.
+- You have not dealt damage for a full in-game day.
+- Your Ember Flask is completely empty.
+- You have not died for 3 real days.
+- No other player is anywhere in the Graveyard.
+
+**The Last Night:** If everything is true, the horn sounds like the very first sound in the game, long and low, and the player is taken to the Firmament Observatory (a separate reserved place). The Last Night plays as written in GDD section 18, including the Unwritten wearing the player's own build; one death anywhere sends them back to the truck. New ending: when the Unwritten goes quiet, the observatory dome splits open and the Outer Night looks in. A voice from no direction says: "Someone has to sit where the lamps can't reach. I'm tired of watching alone." A black crown settles on the player, and the sky gains one star with no light.
+
+**Succession:**
+- The first player to finish the final mission takes the throne.
+- Anyone after who meets every requirement plays the whole final mission and wins the same fight, but the dome opens on an empty sky and a note: "The night already has an emperor. It will remember that you came. - ???" They earn the title Worthy.
+- Worthy players sense the holder: when he is in their server, the lightless star pulses for them. They still have to work out which player it is.
+- Throne Duel: once per real week, a Worthy player can challenge the holder with the Bow emote. Both go to a private arena under the broken moon at Even Ground levels. If the challenger wins, the ??? passes to them and the old holder becomes Rested. The holder can't decline.
+- Ordinary deaths in open-world PvP never transfer him. Only the Throne Duel does.
+
+**The burden:**
+- Nameless: your name, level, constellation and stats show as ??? to everyone else. You don't appear on leaderboards and can't be inspected.
+- Log in at least once every 7 real days or the star falls: every player in every server sees a single long line of black light fall from the sky, the star returns to the world and the Final Condition re-rolls.
+- Whenever you are in a server, its sky holds one extra star with no light, a black pinhole with a white rim.
+
+*Design option:* If one holder in the whole game proves too punishing, switch the global lock to one holder per server. Everything else still works.
