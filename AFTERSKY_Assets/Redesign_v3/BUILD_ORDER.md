@@ -14,6 +14,7 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
 
 ## M1. Core feel and bug fixes (sections 6.3, 7.1, 7.5; `BUG_FIXES.md`)
 - `InputController` for PC, gamepad and mobile; the held-slot model (1 weapon, 2 constellation, 3-4 items).
+- Install the animation pack and start `AnimationReplication` and `PowerVFX` (`BUILD_POWER_ANIMATIONS.md`, step 1).
 - M1 strings, dash with i-frames, block and parry, hit-stop, screen shake, damage numbers, Breakaway.
 - Server hit detection with lag compensation. A parkour rework (shapecasts, `Climbable` tags).
 - Monster leash, dormancy and streaming; network ownership.
@@ -29,7 +30,11 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
 - `ConstellationService` (Star Pouch, Vault, bonding, loss warning, auto-bond, mastery unlocks).
 - Implement **6 kits end to end** from the catalog: Musashi and Tesla (Historical), The Snow Queen and The Big Bad
   Wolf (Fable), The Thunder Sovereign and The Broken Moon (God Tier). Use the existing animations and models.
+- Build `PowerCombat` (input, tap/hold, hits from marker times, knock, CC, movement, M1 strings, Awakenings) as in
+  `BUILD_POWER_ANIMATIONS.md`, steps 2-5. Each of the 6 kits must match its pages in `AFTERSKY_Power_Animations.pdf`.
 - Robux developer products for permanent stars (test in Studio with test purchases).
+- [ ] Every move of the 6 kits passes the checklist in `BUILD_POWER_ANIMATIONS.md`, step 7 (clip, effects, set-piece,
+  hit shape, knock, movement, tap and hold) against the design file and the kit's showcase reel.
 - [ ] Bonding a physical star while holding another physical star loses the old one (after a confirmation);
   permanent stars swap freely; mastery is kept after a loss; X/C/V/F unlock at 25/75/150/300 mastery.
 
@@ -73,6 +78,7 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
 - The remaining 50 kits and 200 missions from the catalog; T8 raids; the Endless Descent place; more items through
   the Forge.
 - [ ] All 56 stars are obtainable through all 4 of their variants.
+- [ ] All 57 kits (the ??? included) pass the `BUILD_POWER_ANIMATIONS.md` step 7 checklist.
 - The ??? (Outer God, spec 3.3): `OuterGodService` (cross-server claim, Nameless, 7-day fall, Throne Duel), the truck
   horn, the Firmament Observatory place with The Last Night and its new ending, the Signal Flare consumable.
 - [ ] Emperor's Night blinds every enemy within 100 studs for 6 s (HUD hidden, sound kept) and its holder sees

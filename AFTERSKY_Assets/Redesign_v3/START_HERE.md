@@ -3,7 +3,9 @@
 You are building **AFTERSKY v3** in Roblox Studio. The designer liked the world, the map, the models and the
 renders, but found the gameplay boring. v3 keeps all of that, and rebuilds the game around a fast, flashy loop,
 the kind that makes Roblox hits like Blox Fruits work, with this game's own world, story and identity. Read this page,
-then `AFTERSKY_v3_Design.md` (the full spec), then `BUILD_ORDER.md` (what to build first).
+then `AFTERSKY_v3_Design.md` (the full spec), then `BUILD_ORDER.md` (what to build first). Before
+building combat, read `BUILD_POWER_ANIMATIONS.md` (how to wire every constellation move's animation, effects, hit and
+movement) with its design file `AFTERSKY_Power_Animations.pdf`.
 
 ## The game in one paragraph
 You wake up in the ash around Kindle, the last town, and step out into a vivid, colorful world. You level up by
@@ -45,6 +47,8 @@ place where duelists fight and spectators bet. Who you are is three things: your
 | `BUG_FIXES.md` | The playtester's 34 bugs (translated) with a fix for each. Fix them in milestone 1 |
 | `data/constellations_v3.json` | All 56 constellation kits + 224 missions (4 per star) with rumors and clues, and the ??? (Outer God, earned through the hidden ending: spec 3.3) |
 | `AFTERSKY_Constellation_Abilities.pdf` / `.md` | Every kit, readable: legend, signature mechanic, passive, moves (tap and hold, story link), awakening |
+| **`BUILD_POWER_ANIMATIONS.md`** | **How to build the constellation moves in Roblox**: install, the PowerCombat service you write (input, tap/hold, hits, knock, CC, movement), M1 strings, Awakenings, the ???, per-kit checks, known issues |
+| `AFTERSKY_Power_Animations.pdf` / `.md` | The design file of every power animation (399): 3 reel frames per move plus clips, markers, hit, movement, set-piece and effects; the data is `data/power_animations.json`, the frames `Power_Animations/stills/` |
 | `data/races.json`, `data/region_palettes.json` | The 8 races; lighting presets for every region |
 | `Luau/Shared/` | `Progression` (levels, XP, level-gap damage), `ConstellationCatalog` + `Constellations/` (the kits as ModuleScripts), `Races`, `RegionPalettes`, `Theme` (UI tokens and builders) |
 | `Luau/Server/` | `ConstellationService` (physical/permanent stars, pouch, vault, bonding, Robux), `StarSeerService` (rumors, odds, pity), `MissionDirector` (vicinity, clues, triggers, templates), `ForgeStationService`, `RaceService`, `OuterGodService` (the ???: one holder in the whole game, hidden ending, Throne Duel) |

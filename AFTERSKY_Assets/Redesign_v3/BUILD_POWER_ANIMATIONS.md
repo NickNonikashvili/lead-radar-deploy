@@ -1,0 +1,242 @@
+# Build the power animations (for the Claude session building the game)
+
+Every constellation move in v3 already has its animation clips, its particles and effects, and data for its hit
+and its movement. This page is how to turn that into working combat in Roblox. Read it before milestone **M3**
+(`BUILD_ORDER.md`); the core animation install belongs to **M1**.
+
+## What you have
+| File | What it is | Use it for |
+|---|---|---|
+| `AFTERSKY_Power_Animations.pdf` | **The design file.** One row per move (57 kits x Z X C V F, the M1 string, the Awakening = 399 animations): 3 frames from the showcase reel (wind-up, impact, aftermath) plus clips, markers, hit, movement, set-piece and effects | What each move must look like and do |
+| `AFTERSKY_Power_Animations.md` | The same spec as text, plus the hold version and design text of every move | Reading and grepping while you code |
+| `data/power_animations.json` | The same spec as data (one record per move, with clip lengths and every marker time) | Tests and tools |
+| `Power_Animations/stills/<Kit>_<Key>.jpg` | The 3-frame strip of every move | Side-by-side checks in Studio |
+| `../Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Showcase.mp4` | Each kit's showcase reel: every move in an arena with training dummies at real range (floor grid 10 studs, rings 25 studs apart). Chapter times in `Showcase_Chapters.json` | The reference for timing, scale and hit reactions |
+| `../Animations/AFTERSKY_Animations.rbxmx` | The runtime and all 1,538 animations (1,077 of them power clips) | Drag into Studio |
+| `../Animations/README.md` | Runtime manual: DataAnimator, AnimationReplication, PowerVFX (sections 2, 3, 6) | API details |
+| `../Animations/Spec/Constellation_Powers.md`, `Powers_VFX.md` | Base type of every move; every effect recipe in full | Deep detail |
+
+The design file covers how a move **looks, moves and connects**. The kit rules (signature mechanics, exact CC,
+mastery effects, counters) are in `data/constellations_v3.json`, `Luau/Shared/Constellations/<Kit>.lua` and
+`AFTERSKY_Constellation_Abilities.pdf`. When the two disagree, **the kit text wins** for gameplay, the design file
+wins for presentation.
+
+## How the pieces fit
+```
+InputController (client) --Action "Move" {Key, Slot, State, Aim}--> PowerCombat (server, YOU BUILD THIS)
+   PowerCombat: checks unlock + cooldown + busy, picks the clip (PowerAnimationMap),
+                Rep.Server.Play(character, clip)  -------------------> every client plays the clip (DataAnimator)
+                schedules the hit at marker times (DataAnimator.GetMarkerTimes + Strike from PowerVFXMap)
+                applies damage (Progression), knock and CC; tells clients where hits landed
+   every client: PowerVFX (auto mode) sees the clip's markers and spawns its effects and set-piece
+```
+Nothing about effects is networked: they ride on the replicated animation. The server never creates effect parts.
+
+## Step 1. Install (M1)
+1. Drag `Animations/AFTERSKY_Animations.rbxmx` into **ReplicatedStorage** (README section 2). Inside:
+   `AnimationIndex`, `DataAnimator`, `AnimationReplication`, `PowerAnimationMap`, `PowerVFXMap`, `PowerVFX`,
+   `Data/...` (one ModuleScript per clip).
+2. Server bootstrap: `Rep.Server.Start({ Validate = validate })`. `validate(player, name)` must return **false for
+   every power clip** (any name in `PowerAnimationMap`, `Map.Kits[kit].M1` or `.Awaken`): only PowerCombat starts
+   power clips, so an exploiter can't play them. Weapon and locomotion clips can stay client-requested.
+3. Client (StarterPlayerScripts): `Rep.Client.Start()`, then
+   ```lua
+   local PowerVFX = require(RS.AFTERSKY_Animations.PowerVFX)
+   PowerVFX.Start({
+       GetTarget = function(character, kitName, key, phase)
+           return character:GetAttribute("PowerAim")      -- Vector3 set by PowerCombat; nil = the root's look
+       end,
+   })
+   ```
+   Set `PowerVFX.Quality` (0.5 on phones, 1 on PC), `PowerVFX.MaxDistance` (about 350 studs) and
+   `PowerVFX.MaxPartsPerHero` (32 on phones, 64 on PC) right after `Start`.
+4. Check: in Play mode, run `Rep.Server.Play(workspace.YourName, "Musashi_Z")` from the server command bar. Your
+   character swings and two white crescents with red maple leaves appear (PDF page "Musashi", row Z).
+
+## Step 2. PowerCombat (server, new module)
+Put it in `ServerScriptService/Services/` next to `ConstellationService`. It listens to the existing `Action`
+remote (`Action:FireServer("Move", {Key, Slot, State = "down"|"up", Aim, Mouse})` from `InputController`) and to
+`"Attack"` for the M1 string. Handle a Move only while the **constellation slot (2)** is held; in slot 1, Z X C V
+are the class arts.
+
+**Look-ups:**
+- Kit name: `player:GetAttribute("ConstellationId")` (set by `ConstellationService`). It is the display name, the
+  same key used by `ConstellationCatalog`, `PowerAnimationMap` and `PowerVFXMap` (`"Musashi"`, `"The Snow Queen"`,
+  `"???"`).
+- Clips: `AnimMap.Get(kit, key)` gives `{ Name, Base, Tap, Charge, Release, ReleaseAt }`. `Charge`/`Release` are
+  **nil for 35 F moves** that have no hold version (the hold then plays `Tap`).
+- Hit and movement: `FxMap.Get(kit, key).Strike` and `.Motion`; for the M1 string `FxMap.M1(kit, i).Strike`.
+  Require `PowerVFXMap` (pure data) on the server, not `PowerVFX`.
+- Numbers: `Catalog[kit].Moves[key]` gives `DamageTier`, `Cooldown`, `Range`, `CC`, `Hold` (text).
+- Marker times: `DataAnimator.GetMarkerTimes(DataAnimator.Resolve(clip), markerName)` gives `{ {t = ...} }`
+  (pass the resolved table, not the name). Every `Strike.at` marker exists in its Tap and Release clips, and every
+  `Motion.from`/`.to` marker exists in the Tap clip (checked for all 399 moves).
+
+**The flow of one move:**
+1. **"down":** refuse if `ConstellationService.CanUse(player, key)` is false, the move is on cooldown, the player is
+   stunned, or another move is still in its active frames (allow dash-cancelling recovery, spec 7.1). Mark the key
+   pressed and note the time.
+2. **Tap or hold.** If "up" comes within **0.2 s**, it's a tap: play `Tap`. Otherwise play `Charge` (it loops; its
+   `VFX_ChargeLoop` marker makes PowerVFX start the hold aura) and wait for "up" or the maximum hold (the kit's
+   `Hold` text gives it, "up to 3 s"; use 2 s when it doesn't), then play `Release`. With no `Charge` clip, play
+   `Tap` on "down" straight away.
+3. **Start the cooldown** when the clip starts (hold versions: when `Release` starts). Set
+   `character:SetAttribute("PowerAim", aimPoint)` first, where `aimPoint` is the payload's `Aim` ray clamped to the
+   move's `Range`.
+4. **Play it:** `Rep.Server.Play(character, clip, { fadeTime = 0.05 })`. Everyone, the caster included, plays it.
+   (Later polish: predict on the caster's client with `Rep.Client.PlayLocal` after a local cooldown check, and pass
+   the caster as `exceptPlayer`; on refusal, fire the client a "MoveDenied" so it calls `StopLocal`.)
+5. **Schedule the hits:** `tHit = markerTime(clip, strike.at) + strike.times[i]` for each entry of `times`
+   (multi-hit moves list several offsets). At each `tHit`, resolve the shape from the caster's root at that moment
+   (see Hits below).
+6. **Movement:** if `Motion` is set, move the caster (see Movement below).
+7. **Busy until** the clip's `HitEnd` (or the last hit + 0.15 s); the rest is recovery.
+
+**Sketch** (untested reference; wire it into your framework):
+```lua
+local RS = game:GetService("ReplicatedStorage")
+local Pack = RS:WaitForChild("AFTERSKY_Animations")
+local Rep = require(Pack.AnimationReplication)
+local DataAnimator = require(Pack.DataAnimator)
+local AnimMap = require(Pack.PowerAnimationMap)
+local FxMap = require(Pack.PowerVFXMap)
+local Catalog = require(RS.Shared.ConstellationCatalog)
+
+local function markerTime(clip, marker)
+    local anim = DataAnimator.Resolve(clip)
+    local m = marker and DataAnimator.GetMarkerTimes(anim, marker)[1]
+    return m and m.t or 0, anim.length
+end
+
+local function cast(player, kit, key, clip, holdVersion)
+    local char = player.Character
+    local recipe = FxMap.Get(kit, key)
+    local strike, motion = recipe.Strike, recipe.Motion
+    Rep.Server.Play(char, clip, { fadeTime = 0.05 })
+    if motion then PowerMotion.Start(player, clip, motion) end
+    local t0 = markerTime(clip, strike.at)
+    for i, dt in ipairs(strike.times or { 0 }) do
+        task.delay(t0 + dt, function()
+            PowerHits.Resolve(player, kit, key, strike, i, #strike.times, holdVersion)
+        end)
+    end
+end
+```
+
+## Step 3. Hits
+`Strike = { at, times, shape, reach | radius, angle, width, centre, knock, power }`, all in studs and seconds:
+| Shape | Who is hit (from the caster's root at hit time, flattened to the ground plane) |
+|---|---|
+| `cone` | distance <= `reach` and angle from the look vector <= `angle` / 2 |
+| `line` | 0 <= distance along the look vector <= `reach`, sideways distance <= `width` / 2 |
+| `circle` | distance <= `radius` around the caster |
+| `point` | distance <= `radius` around the point `centre` studs ahead (or the aim point, if closer) |
+
+- Vertical band: +-10 studs, +-20 for circles of radius 40 or more, so launched targets still get juggled.
+- **Travel time** (the reels do this; keep it so hits land with the visuals): circles reach a target after
+  0.2 s x distance / radius, cones after 0.08 s x distance / reach, projectile lines after distance / the
+  projectile layer's `speed` (in the recipe's `Layers`), dash lines when the caster passes the target (check during
+  the dash every Heartbeat).
+- **Lag compensation:** keep 1 s of position history for every character root (20 Hz); test targets where they
+  were `min(ping / 2, 0.25)` s ago. Each target is hit at most once per entry of `times`.
+- Use `workspace:GetPartBoundsInRadius` with an `OverlapParams` filter on character roots to gather candidates,
+  then the table above to filter. NPCs and monsters use the same code.
+
+**Damage:** per target per cast, `Progression.MoveDamage(casterLevel, tier, grade)` x `Progression.DamageOutMult(gap)`
+(then stats and resistances, spec 7.2). `tier` = `DamageTier`, or for the hold version the tier its `Hold` text
+names ("(tier 3)"; same as the tap if none). Multi-hit moves split it: the last hit has weight 1, the others 0.6.
+F moves against players go through `Progression.ClampUltimateVsPlayer`. M1 hits use the core M1 numbers (spec 7.1).
+
+**Knock** (`power` = strength; the reels used these launch velocities in studs/s, scale them to your gravity):
+| knock | Velocity on the target |
+|---|---|
+| `back` | away from the caster x `power` x 1.6, plus up 6 + `power` x 0.5 |
+| `up` | straight up, enough to rise about `power` x 0.8 studs, plus 4 away |
+| `pull` | toward the caster x `power` x 1.7, plus up 9 |
+| `down` | knocked flat (ragdoll or Knockdown state, small hop of 7 up) |
+| `none` | a flinch only |
+
+Only the **last** hit of a multi-hit move uses the full knock; earlier hits use no knock (or a 0.4 x launch for
+`up` moves, so juggles hold). Apply knock with `AssemblyLinearVelocity` on the target's root on the machine that
+owns it (the player's client for players; the server for NPCs), for example through a "Knock" remote the target
+client obeys and the server checks.
+
+**CC** comes from the move's `CC` text: build a status system once (Stun, Stagger, Root, Slow, Silence, Disarm,
+Blind, Launch, Knockdown, Pull, Mark) and give each kit a small table that maps its moves to statuses as you
+implement it. The caps are absolute: hard stun at most 1.2 s (an F may reach 1.5 s), root at most 2 s, Breakaway
+(spec 7.1) ends chains.
+
+**Show the hit:** fire all clients a `PowerHit` event `{ position, kit, key, damage, big }`. Each client calls
+`PowerVFX.HitSpark(position, FxMap.Get(kit, key))` (or `FxMap.M1(kit, i)`) and shows the damage number. On
+`big` hits (tier 4+), each client also adds 60-80 ms of hit-stop: `Rep.Client.GetAnimator(c):SetSpeedMultiplier(0)`
+on the caster and the target, then back to 1.
+
+## Step 4. Movement
+`Motion = { type, from, to, dist, height, hold }`. The clips are keyed in place; you move the HumanoidRootPart.
+| type | What happens |
+|---|---|
+| `dash` (21 moves) | move `dist` studs along the look vector between markers `from` and `to` |
+| `teleport` (7) | blink `dist` studs forward (or to the aim point, if closer) on the `from` marker |
+| `leap` (11) | jump forward `dist` studs in an arc `height` high, from `from`, landing on `to` |
+| `hop` (6) | a small hop forward `dist` studs, `height` high, starting at `from` |
+| `rise` (64, mostly F and Awakenings) | lift `height` studs from `from`, hang for `hold` s after `to`, then settle |
+
+A player's character is owned by their client, so run the motion **on the caster's client** (it knows the clip
+and the marker times; listen with `Rep.Client.GetAnimator(character)` and the track's `GetMarkerReachedSignal`).
+Shapecast ahead every frame and stop at walls, so there are no flings into props (BUG_FIXES). The server expects the
+same path: it lets that displacement through its speed checks for the length of the motion window, and it
+resolves dash hits along that path. NPCs move on the server the same way.
+
+## Step 5. The M1 string and the Awakening
+- **M1 string** (slot 2 held, `Attack`): hit `i` plays `AnimMap.M1(kit, i)`, strike `FxMap.M1(kit, i).Strike` at
+  its `HitStart`. Rules from spec 7.1: about 0.32 s between hits, reset after 0.8 s without input, 0.35 s stun
+  per hit, the last hit knocks back 8 studs. The strike data already makes the last hit the finisher.
+- **Awakening** (Mastery 500): `AnimMap.Awaken(kit)` (one clip, about 2.7 s). At its `ModelSwap` marker,
+  switch the character to the awakened look the kit text describes (recolours, a Highlight, worn parts); PowerVFX
+  plays the burst and starts the kit's **persistent aura** on `VFX_Awaken`. Hits: the Awakening `Strike` (a
+  circle around the caster). While awakened, set `character:SetAttribute("Awakened", true)` and apply the kit's
+  Awakening upgrades. When it ends, set it to false; each client then calls `PowerVFX.StopAura(character)` and
+  restores the look.
+- **To decide with the designer** (the spec doesn't say yet): the Awakening key (suggestion: `Y` on PC, L1 + R1
+  together on gamepad, a button on the constellation ring on mobile), how long it lasts and its cooldown
+  (suggestion: 40 s, cooldown 150 s). The ???'s Awakening rules are in the spec, section 3.3.
+
+## Step 6. The ??? (Outer God)
+Same pipeline (kit name `"???"`, clips `Outer_God_*`), with the grade rules from spec 3.3: no mastery gates
+(`CanUse` already handles it), x2.2 damage, F cap 70%. Emperor's Night (Z) blinds every enemy within 100 studs:
+the clip and its darkening effect come from this pack, but the blindness is gameplay you build (each affected
+client blacks out its screen and hides its HUD for 6 s; sound stays; the holder's Night Vision ignores it; a
+Signal Flare cuts a 12-stud hole). Acceptance boxes are in `BUILD_ORDER.md`, M10. His effects are "inverted"
+(black cores, white rim): PowerVFX does that from the recipe, so don't recolour them.
+
+## Step 7. Check every kit against the design file
+For each kit you finish (M3: Musashi, Tesla, The Snow Queen, The Big Bad Wolf, The Thunder Sovereign,
+The Broken Moon; M10: the rest), open its two PDF pages and its reel, put training dummies at 10, 25, 50 and 90
+studs, and tick:
+- [ ] Every move plays its clip, and its effects fire on the right marker (compare with the three frames; the
+  reel time under the frames jumps straight to it).
+- [ ] The set-piece appears at the size and distance the card gives (a 60-stud sword lands 24 studs ahead...).
+- [ ] The hit matches the card's Hit row: dummies inside the shape are hit, the ones outside aren't, the knock
+  goes the right way, multi-hit moves hit the right number of times.
+- [ ] Movement covers the listed distance and stops at walls.
+- [ ] Tap and hold both work; a hold auto-releases at its maximum; moves with no hold version still fire.
+- [ ] Cooldowns and mastery gates match the catalog; CC respects the caps.
+- [ ] The M1 string chains and resets; the Awakening transforms, keeps its aura, and ends cleanly.
+- [ ] 4 players casting F moves at once stay at 60 fps on PC and 30+ fps on a mid-range phone.
+
+## Known issues (fix as you meet them)
+- **PowerVFX.lua has never run inside Roblox.** It is 5,870 lines, syntax-checked only. Expect first-run errors;
+  fix them in `Animations/Roblox/PowerVFX.lua` (the source of truth) and rebuild the rbxmx with
+  `python3 _Source/animation/json2luau.py`. Keep it client-only.
+- A few set-pieces don't match their move's text (The Monkey King's "A Hundred Thousand Heavenly Soldiers" shows a
+  pillar of light, not an army). The text wins: change the recipe's `hero` layer (shape and species) in
+  `_Source/animation/authoring/powers_vfx_build.py` and regenerate.
+- Some ultimates wash the whole floor in one colour; tone the `field` layer down if it hides the telegraph.
+- The reels come from our own preview renderer with block dummies, not from Roblox: match their timing, sizes and
+  reactions, not their pixels. Their damage numbers are illustrative, not the Progression formulas.
+
+## Changing a move
+The pipeline is data-first: `data/constellations_v3.json` -> `_Source/animation/authoring/powers_v3_build.py`
+(clips) -> `powers_vfx_build.py` (effect recipes, Strike, Motion) -> `_Source/animation/json2luau.py` (rbxmx) ->
+`_Source/animation/vfx_reel.py` (reels) -> `_Source/redesign/make_power_animations.py` (this design file). Change
+the earliest step that owns the thing, re-run the steps after it, and never hand-edit generated Luau.
