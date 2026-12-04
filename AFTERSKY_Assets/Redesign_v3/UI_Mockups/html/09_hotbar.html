@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.sheet { position: absolute; inset: 0; padding: 40px 56px; display: grid; grid-template-columns: 1.08fr 1fr; grid-template-rows: auto 1fr; gap: 22px 48px; }
+.head { grid-column: 1 / 3; display: flex; align-items: baseline; gap: 18px; }
+.head .h { font-size: 30px; } .head .small { font-size: 15px; }
+.sec { position: relative; }
+.sec > .t { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.stage { position: relative; }
+.stage .hb { position: relative; left: 0; bottom: 0; transform: none; display: inline-flex; }
+.z2 { transform-origin: 0 0; transform: scale(2); }
+.row { display: flex; gap: 26px 22px; align-items: flex-start; flex-wrap: wrap; }
+.cell { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.cap { font-size: 12.5px; color: var(--muted); line-height: 1.35; max-width: 170px; }
+.cap b { color: var(--text); }
+.specs { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; font-size: 13px; color: var(--muted); margin-top: 14px; }
+.specs b { color: var(--text); font-weight: 700; }
+.bars { display: flex; flex-direction: column; gap: 34px; padding-top: 18px; }
+.bars .line { display: flex; align-items: center; gap: 18px; }
+.bars .line .cap { max-width: 230px; }
+.phone { position: relative; width: 760px; height: 352px; border-radius: 40px; border: 8px solid #1b1d24; overflow: hidden;
+  background: url(../../Art/Regions/The_Rootwild.png) center / cover; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.phone .hb { transform: none; }
+.phone .hb.t-items { left: 230px; bottom: 12px; }
+.phone .hb.t-moves { left: auto; right: 16px; bottom: 140px; }
+.phone .hb.t-moves .hb-label { font-size: 9.5px; }
+.stick { position: absolute; left: 34px; bottom: 34px; width: 104px; height: 104px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); }
+.stick::after { content: ""; position: absolute; left: 32px; top: 32px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.tb { position: absolute; border-radius: 50%; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: rgba(255,255,255,.8); }
+.note { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 12px; max-width: 760px; }
+.note b { color: var(--text); }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Regions/Old_Babel.png)"></div>
+<div class="sheet">
+  <div class="head"><span class="h">Hotbar</span><span class="small">v3.1, slim: one 60 px rail and a 3 px XP line, about 90 px tall in all (the old two-panel bar was about 250 px). Built by <b style="color:var(--text)">Luau/Client/Hotbar.lua</b>; sizes at 1080p.</span></div>
+
+  <div>
+    <div class="sec"><div class="t">Anatomy (1.6x)</div>
+      <div class="stage" style="height:190px;margin-top:26px"><div class="z2" id="anat" style="transform:scale(1.6)"></div></div>
+      <div class="specs">
+        <span>Rail</span><b>60 px tall, radius 16, padding 6, glass 55%, 1 px stroke at 8% white</b>
+        <span>Slots</span><b>48 x 48, radius 12, gap 6; F is 56 wide with a 1.5 px grade border</b>
+        <span>Groups</span><b>items 1-4, a 1 px divider, moves Z X C V F (10 px between groups)</b>
+        <span>Key labels</span><b>10 px, inside the top-left corner (none on touch)</b>
+        <span>Star line</span><b>above the moves: kit name in its grade colour, mastery, a 2 px mastery line</b>
+        <span>XP</span><b>3 px line under the rail, same width</b>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:30px"><div class="t">States (2x)</div>
+      <div class="row" id="states"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec"><div class="t">Grades and modes</div><div class="bars" id="grades"></div></div>
+    <div class="sec" style="margin-top:34px"><div class="t">Mobile (split for thumbs)</div>
+      <div class="phone"><div class="stick"></div>
+        <div class="tb" style="right:28px;bottom:26px;width:96px;height:96px">ATTACK</div>
+        <div class="tb" style="right:140px;bottom:26px;width:56px;height:56px">DASH</div>
+        <div class="tb" style="right:140px;bottom:92px;width:44px;height:44px;font-size:10px">JUMP</div>
+        <div id="mobile"></div></div>
+      <div class="note"><b>Touch:</b> the bar splits in two. Items stay at the bottom centre; the five moves get their own rail above the attack button, where the right thumb already is. Tap a move = quick press, keep the finger down = hold version (lift to release); tap an item to hold it. Key labels hide. <b>Gamepad:</b> labels switch to the pad buttons from InputController (Z <b>X</b>, X <b>Y</b>, C <b>RB</b>, V <b>LB</b>, F <b>R3</b>).</div>
+    </div>
+  </div>
+</div>
+<script>
+const I = {
+  sword: '<path d="M4 20 15 9M13 4h7v7M6 14l4 4"/>', flag: '<path d="M6 21V4h11l-3 4 3 4H6"/>',
+  shield: '<path d="M12 3 19 6v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>', bell: '<path d="M7 17v-6a5 5 0 0 1 10 0v6l2 2H5zM10 21h4M12 3v3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  flake: '<path d="M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2"/>', shard: '<path d="M8 3h8l3 6-7 12L5 9z M5 9h14"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>', crown: '<path d="M3 18h18M4 16l2-9 4 4 2-6 2 6 4-4 2 9z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', cloud: '<path d="M7 17h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 17zM10 21l1-3M14 21l1-3"/>',
+  hammer: '<path d="M14 4l6 6-3 3-6-6zM12 9 3 18l3 3 9-9"/>', eye: '<path d="M2 12c4-7 16-7 20 0-4 7-16 7-20 0z"/><circle cx="12" cy="12" r="3"/>',
+  moon: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>', door: '<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="14.5" cy="12" r="1"/>',
+  hand: '<path d="M7 12V5a1.5 1.5 0 0 1 3 0v6V3.5a1.5 1.5 0 0 1 3 0V11V5a1.5 1.5 0 0 1 3 0v8c0 4-3 8-7 8s-6-3-7-6l-1-3a1.5 1.5 0 0 1 3-1z"/>',
+  dash: '<path d="M4 12h13M13 6l6 6-6 6"/>', cross: '<path d="M4 4l16 16M20 4 4 20"/>', spin: '<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',
+  draw: '<path d="M3 21 21 3M3 21l4-1M3 21l1-4M15 3h6v6"/>'
+};
+const K = '../../../UI/Kit/', A = '../../Art/';
+const ITEMS = { katana: ['wpn', K + 'ItemIcons/Weapons/Katanas/Moonwater_Katana.png'], flask: ['', A + 'Icons/raw/Greater_Ember_Flask.png'],
+  jar: ['', A + 'Icons/raw/Thunder_Jar.png'], bomb: ['', A + 'Icons/raw/Glass_Bomb.png'], tonic: ['', A + 'Icons/raw/Starlit_Tonic.png'] };
+const PAD = { Z: 'X', X: 'Y', C: 'RB', V: 'LB', F: 'R3' };
+function kc(k, input) { if (input === 'touch') return ''; return input === 'pad' ? (PAD[k] ? `<i class="kc pad">${PAD[k]}</i>` : '') : `<i class="kc">${k}</i>`; }
+function slot(it, i, held, input) {
+  if (!it) return `<div class="hs empty">${kc(i, input)}</div>`;
+  let img;
+  if (it.outer) img = '<span class="star" style="width:26px;height:26px;background:#05050a;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,.5))"></span>';
+  else if (it.star) img = `<img class="line" src="${K}Constellations/${it.star}.png">`;
+  else img = `<img class="${ITEMS[it.i][0]}" src="${ITEMS[it.i][1]}">`;
+  return `<div class="hs${held === i ? ' held' : ''}">${img}${kc(String(i), input)}${it.n ? `<b class="ct">x${it.n}</b>` : ''}</div>`;
+}
+function move(m, key, input) {
+  let cls = 'ms' + (key === 'F' ? ' f' : '') + (m.s ? ' ' + m.s : ''), extra = '', style = '';
+  if (m.s === 'locked') return `<div class="${cls}"><svg viewBox="0 0 24 24">${I.lock}</svg>${kc(key, input)}<span class="unl">${m.unl}</span></div>`;
+  if (m.cd) { style = `--r:${m.r}`; extra = `<div class="cdv"></div><span class="cdn">${m.cd}</span>`; }
+  let pre = '';
+  if (m.s === 'charging') { style = `--c:${m.c}`; pre = '<div class="chg"></div>'; }
+  return `<div class="${cls}" style="${style}">${pre}<svg viewBox="0 0 24 24">${I[m.i]}</svg>${extra}${kc(key, input)}</div>`;
+}
+function bar(o) {
+  const input = o.input || 'pc', keys = ['Z', 'X', 'C', 'V', 'F'];
+  if (input === 'touch') {
+    const it = [1, 2, 3, 4].map(i => slot(o.items[i - 1], i, o.held, input)).join('');
+    const mv = keys.map((k, j) => move(o.moves[j], k, input)).join('');
+    return `<div class="hb t-items"><div class="hb-rail"><div class="hb-grp">${it}</div></div><div class="hb-xp"><b style="width:${o.xp || 63}%"></b></div></div>` +
+      `<div class="hb t-moves"><div class="hb-rail"><div class="hb-grp ${o.g}"><div class="hb-label"><span class="star"></span>${o.kit}<em>${o.mastery || ''}</em><i class="mb"><b style="width:${o.mp || 0}%"></b></i></div>${mv}</div></div></div>`;
+  }
+  const items = [1, 2, 3, 4].map(i => slot(o.items[i - 1], i, o.held, input)).join('');
+  const label = o.label !== false ? `<div class="hb-label"><span class="star"></span>${o.kit}<em>${o.mastery || ''}</em><i class="mb"><b style="width:${o.mp || 0}%"></b></i></div>` : '';
+  const moves = keys.map((k, j) => move(o.moves[j], k, input)).join('');
+  return `<div class="hb"><div class="hb-rail"><div class="hb-grp">${items}</div><div class="hb-div"></div><div class="hb-grp ${o.g}">${label}${moves}</div></div><div class="hb-xp"><b style="width:${o.xp || 63}%"></b></div></div>`;
+}
+const JOAN_ITEMS = [{ i: 'katana' }, { star: 'Joan_of_Arc' }, { i: 'flask', n: 3 }, { i: 'jar', n: 5 }];
+const JOAN = { g: 'hist', kit: 'Joan of Arc', mastery: 'Mastery 212 / 300', mp: 71, held: 2, items: JOAN_ITEMS,
+  moves: [{ i: 'sword' }, { i: 'flag', cd: 4, r: .45 }, { i: 'shield', s: 'charging', c: .6 }, { i: 'bell', cd: 11, r: .8 }, { s: 'locked', unl: 300 }] };
+document.getElementById('anat').innerHTML = bar(JOAN);
+// states
+const st = [
+  ['<div class="hb-grp hist">' + move({ i: 'sword' }, 'Z', 'pc') + '</div>', '<b>Ready</b>: grade border at 38%, a hairline on top, a soft glow from below'],
+  ['<div class="hb-grp hist">' + move({ i: 'flag', cd: 4, r: .45 }, 'X', 'pc') + '</div>', '<b>Cooldown</b>: dark shade drains top to bottom, whole seconds (one decimal under 1 s)'],
+  ['<div class="hb-grp hist">' + move({ i: 'shield', s: 'charging', c: .6 }, 'C', 'pc') + '</div>', '<b>Holding</b>: grade fill rises with the charge, full border and glow'],
+  ['<div class="hb-grp hist">' + move({ i: 'sword', s: 'flash' }, 'Z', 'pc') + '</div>', '<b>Ready again</b>: white border for 0.25 s, then back to Ready'],
+  ['<div class="hb-grp hist">' + move({ s: 'locked', unl: 300 }, 'F', 'pc') + '</div>', '<b>Locked</b>: grey lock, the mastery it unlocks at'],
+  ['<div class="hb-grp">' + slot({ star: 'Joan_of_Arc' }, 2, 2, 'pc') + '</div>', '<b>Held slot</b>: gold border and a 2 px gold underline'],
+];
+document.getElementById('states').innerHTML = st.map(([h, c]) => `<div class="cell"><div style="height:112px;width:124px"><div class="z2">${h}</div></div><div class="cap">${c}</div></div>`).join('');
+// grades and modes
+const G = [
+  [{ g: 'fable', kit: 'The Snow Queen', mastery: 'Mastery 88 / 150', mp: 59, held: 2, items: [{ i: 'katana' }, { star: 'The_Snow_Queen' }, { i: 'tonic', n: 2 }, null],
+     moves: [{ i: 'flake' }, { i: 'shard' }, { i: 'wind', cd: 6, r: .5 }, { s: 'locked', unl: 150 }, { s: 'locked', unl: 300 }] }, '<b>Fable</b>: ice blue. Empty item slots are dashed'],
+  [{ g: 'god', kit: 'The Thunder Sovereign', mastery: 'Mastery 412 / 500', mp: 82, held: 2, items: [{ i: 'katana' }, { star: 'The_Thunder_Sovereign' }, { i: 'flask', n: 1 }, { i: 'bomb', n: 4 }],
+     moves: [{ i: 'bolt' }, { i: 'cloud' }, { i: 'hammer', s: 'flash' }, { i: 'eye', cd: 2, r: .15 }, { i: 'crown' }] }, '<b>God Tier</b>: white gold; the ready F glows'],
+  [{ g: 'outer', kit: '???', mastery: 'The Emperor of the Outer Night', mp: 100, held: 2, items: [{ i: 'katana' }, { outer: 1 }, { i: 'flask', n: 3 }, null],
+     moves: [{ i: 'moon', cd: 74, r: .82 }, { i: 'door' }, { i: 'hand' }, { i: 'eye' }, { i: 'crown', cd: 41, r: .4 }] }, '<b>Outer God</b>: starless black slots, white hairline (the ??? holder only)'],
+  [{ g: 'arts', kit: 'Swordmaster arts', mastery: 'weapon held', mp: 0, held: 1, items: JOAN_ITEMS,
+     moves: [{ i: 'draw' }, { i: 'cross' }, { i: 'spin', cd: 3, r: .35 }, { i: 'dash' }, { s: 'locked', unl: 300 }] }, '<b>Weapon held (slot 1)</b>: Z X C V become the class arts in steel grey'],
+];
+document.getElementById('grades').innerHTML = G.map(([o, c]) => `<div class="line"><div class="stage">${bar(o)}</div><div class="cap">${c}</div></div>`).join('');
+document.getElementById('mobile').innerHTML = bar(Object.assign({}, JOAN, { input: 'touch' }));
+</script>
+</body></html>

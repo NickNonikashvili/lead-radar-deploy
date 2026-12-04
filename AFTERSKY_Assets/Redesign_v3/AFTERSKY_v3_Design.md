@@ -487,13 +487,13 @@ The client only sends button timestamps; the server simulates the heat and score
 ## 11. UI, inventory and icons
 
 The v3 UI is **rounded, modern and fantasy**: glass panels with soft blur, gold hairlines with a diamond, pill
-buttons, big readable icons, rarity and grade colors. **Visual spec:** `UI_Mockups/png/` (8 screens, built in HTML so
+buttons, big readable icons, rarity and grade colors. **Visual spec:** `UI_Mockups/png/` (9 screens, built in HTML so
 the layout is exact). **Roblox implementation:** `Luau/Shared/Theme.lua` (colors, radii, fonts, and Panel, Button,
 KeyCap and ItemCard builders). Fonts: Merriweather (headings, uppercase) and Builder Sans (body), both in Roblox.
 
 | Screen | Mockup | Must have |
 |---|---|---|
-| HUD | `01_hud.png` | Player plate (avatar, level, race and class chips, health, energy and Will bars), Star Dust, region banner, minimap with rumor circles, mission tracker with clue progress, move bar for the held slot (cooldown sweeps, mastery locks), hotbar 1-4, XP bar, control hints, toasts and pickup feed |
+| HUD | `01_hud.png` | Player plate (avatar, level, race and class chips, health, energy and Will bars), Star Dust, region banner, minimap with rumor circles, mission tracker with clue progress, the slim hotbar (see `09_hotbar.png`), control hints, toasts and pickup feed |
 | Bag | `02_inventory.png` | Category tabs, a rarity-card grid, an equipped paper doll, quick slots, a detail pane with Use / Quick slot / Drop |
 | Constellations | `03_constellations.png` | The equipped star (moves, mastery, physical or permanent), the Star Pouch with Bond and Drop, the loss warning, the Vault with Robux prices |
 | Star Seer | `04_star_seer.png` | NPC dialog, buy button with price, **the odds table**, pity progress, the reveal card, the vicinity map, clue list, held rumors |
@@ -501,6 +501,7 @@ KeyCap and ItemCard builders). Fonts: Merriweather (headings, uppercase) and Bui
 | Character | `06_character.png` | The three pillars (Race, Class, Constellation) as cards, race evolution, stats with + buttons |
 | Colosseum | `07_colosseum.png` | Countdown, two fighter cards (race, class, constellation, record, pool), VS, bet panel, spectator feed |
 | Map | `08_map.png` | Painted map, fog over undiscovered regions, rumor circles, campfires, player arrow, tracked rumors, fast travel |
+| Hotbar | `09_hotbar.png` | One 60 px rail: items 1-4, a divider, moves Z X C V F (F wider). The star line above the moves (kit name in its grade colour, mastery and a mastery line), a 3 px XP line under it. Cooldown shade with seconds, the hold fill, a white flash when ready, mastery locks, the held-slot underline. Grade colours, Outer God black, steel grey class arts when the weapon is held. Splits in two on touch. Built by `Luau/Client/Hotbar.lua` |
 
 **Inventory icons:** every item gets a rounded **rarity card** rendered from its real model.
 `_Source/redesign/render_icons.py` (Blender) renders the transparent icon, and `make_icon_cards.py` frames it. The 18

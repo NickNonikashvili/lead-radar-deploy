@@ -54,8 +54,11 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
 ## M6. The UI overhaul and the map (sections 11, 12)
 - Build every screen from `UI_Mockups/png` with `Theme.lua`: HUD, Bag (rarity cards), Constellations, Star Seer,
   Character, Map.
+- The hotbar is `Luau/Client/Hotbar.lua` (drop-in, spec `09_hotbar.png`): feed it from the held slot, the bonded star's
+  moves and mastery, and the server's cooldowns; send its taps through the same `Move` remote as InputController.
 - Render rarity cards for all remaining items with the icon scripts. The map from tiles + `map_labels.json`, with
   fog, rumor circles and campfire fast travel.
+- [ ] The hotbar is about 90 px tall at 1080p and splits for thumbs on a phone; cooldowns and holds show on the right slot.
 - [ ] Every screen matches its mockup on PC and phone; the Bag opens in under 100 ms with 60 items.
 
 ## M7. The Forge (section 10)

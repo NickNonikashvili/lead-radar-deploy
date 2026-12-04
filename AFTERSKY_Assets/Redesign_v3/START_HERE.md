@@ -52,13 +52,13 @@ place where duelists fight and spectators bet. Who you are is three things: your
 | `data/races.json`, `data/region_palettes.json` | The 8 races; lighting presets for every region |
 | `Luau/Shared/` | `Progression` (levels, XP, level-gap damage), `ConstellationCatalog` + `Constellations/` (the kits as ModuleScripts), `Races`, `RegionPalettes`, `Theme` (UI tokens and builders) |
 | `Luau/Server/` | `ConstellationService` (physical/permanent stars, pouch, vault, bonding, Robux), `StarSeerService` (rumors, odds, pity), `MissionDirector` (vicinity, clues, triggers, templates), `ForgeStationService`, `RaceService`, `OuterGodService` (the ???: one holder in the whole game, hidden ending, Throne Duel) |
-| `Luau/Client/` | `InputController` (every key bound: fixes "keys do nothing"), `RegionLighting` (ash vs color per region) |
+| `Luau/Client/` | `InputController` (every key bound: fixes "keys do nothing"), `RegionLighting` (ash vs color per region), `Hotbar` (the slim hotbar UI) |
 | `Luau/Colosseum/` | `ColosseumService` for the separate Colosseum place (queue, pool betting, prizes, rating) |
 | `Art/Regions/` | Colorful concept art for 10 regions, made from the existing renders (same composition) |
 | `Art/Map/` | `AFTERSKY_World_Map_v3.png` (labelled), `tiles/` (3x2 Roblox tiles, 1024 each), `map_labels.json` |
 | `Art/Races/` | Concept portraits of the 8 races; `cutout/` has transparent versions for the UI |
 | `Art/Icons/` | `cards/`: inventory icons for the 18 consumables (rarity cards); `raw/`: transparent renders |
-| `UI_Mockups/png/` | 8 screens: HUD, Bag, Constellations, Star Seer, Forge, Character, Colosseum, Map. `html/` is their source |
+| `UI_Mockups/png/` | 9 screens: HUD, Bag, Constellations, Star Seer, Forge, Character, Colosseum, Map, and the Hotbar spec sheet. `html/` is their source |
 
 The Luau modules are **reference implementations**: complete and syntax-checked, but they expect a profile store,
 an economy and remotes to be passed into `Init`. Wire them into your own framework (ProfileService or similar).
