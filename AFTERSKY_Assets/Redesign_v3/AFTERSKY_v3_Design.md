@@ -310,7 +310,7 @@ Reaper and Chronicler). Chosen at Lv 10 in the Hall of Classes.
 | Attack (M1 string) | Left mouse | R2 | Attack button |
 | Block / parry | Right mouse (hold) | L2 | Block button |
 | Dash | Q | B | Dash button |
-| Moves of the held slot | Z X C V F | X, Y, R1, L1, R3 | Two arcs around Attack |
+| Moves of the held slot | Z X C V F | X, Y, R1, L1, R3 | The hotbar's move rail above Attack (`09_hotbar.png`) |
 | Race skill | T | D-pad up | T button |
 | Iron Will (toggle) | G | D-pad left | G button |
 | Foresight (hold) | H | D-pad right | H button |
@@ -318,6 +318,7 @@ Reaper and Chronicler). Chosen at Lv 10 in the Hall of Classes.
 | Interact | E | A | Tap prompt |
 | Hotbar: weapon / constellation / quick items | 1 / 2 / 3, 4 | (radial) | Hotbar taps |
 | Bag / Map / Journal | B / M / J | Select / D-pad down / menu | HUD buttons |
+| Fold or open the mission tracker | Click its header | (none: it folds itself in fights) | Tap its header |
 
 **The held slot** (Blox Fruits style): M1 and Z X C V F always act on what you hold. Slot 1 is your weapon (class
 arts), slot 2 your constellation (its moves), slots 3-4 consumables. Code: `Luau/Client/InputController.client.lua`.
@@ -487,13 +488,13 @@ The client only sends button timestamps; the server simulates the heat and score
 ## 11. UI, inventory and icons
 
 The v3 UI is **rounded, modern and fantasy**: glass panels with soft blur, gold hairlines with a diamond, pill
-buttons, big readable icons, rarity and grade colors. **Visual spec:** `UI_Mockups/png/` (9 screens, built in HTML so
+buttons, big readable icons, rarity and grade colors. **Visual spec:** `UI_Mockups/png/` (10 screens, built in HTML so
 the layout is exact). **Roblox implementation:** `Luau/Shared/Theme.lua` (colors, radii, fonts, and Panel, Button,
 KeyCap and ItemCard builders). Fonts: Merriweather (headings, uppercase) and Builder Sans (body), both in Roblox.
 
 | Screen | Mockup | Must have |
 |---|---|---|
-| HUD | `01_hud.png` | Player plate (avatar, level, race and class chips, health, energy and Will bars), Star Dust, region banner, minimap with rumor circles, mission tracker with clue progress, the slim hotbar (see `09_hotbar.png`), control hints, toasts and pickup feed |
+| HUD | `01_hud.png` | Player plate (avatar, level, race and class chips, health, energy and Will bars), Star Dust, region banner, minimap with rumor circles, the collapsible mission tracker (see `10_tracker.png`), the slim hotbar (see `09_hotbar.png`), control hints, toasts and pickup feed |
 | Bag | `02_inventory.png` | Category tabs, a rarity-card grid, an equipped paper doll, quick slots, a detail pane with Use / Quick slot / Drop |
 | Constellations | `03_constellations.png` | The equipped star (moves, mastery, physical or permanent), the Star Pouch with Bond and Drop, the loss warning, the Vault with Robux prices |
 | Star Seer | `04_star_seer.png` | NPC dialog, buy button with price, **the odds table**, pity progress, the reveal card, the vicinity map, clue list, held rumors |
@@ -502,6 +503,7 @@ KeyCap and ItemCard builders). Fonts: Merriweather (headings, uppercase) and Bui
 | Colosseum | `07_colosseum.png` | Countdown, two fighter cards (race, class, constellation, record, pool), VS, bet panel, spectator feed |
 | Map | `08_map.png` | Painted map, fog over undiscovered regions, rumor circles, campfires, player arrow, tracked rumors, fast travel |
 | Hotbar | `09_hotbar.png` | One 60 px rail: items 1-4, a divider, moves Z X C V F (F wider). The star line above the moves (kit name in its grade colour, mastery and a mastery line), a 3 px XP line under it. Cooldown shade with seconds, the hold fill, a white flash when ready, mastery locks, the held-slot underline. Grade colours, Outer God black, steel grey class arts when the weapon is held. Splits in two on touch. Built by `Luau/Client/Hotbar.lua` |
+| Mission tracker | `10_tracker.png` | Open: grade line, title, rumor quote, objectives, clue bar, next-clue note. Folded: one 56 px pill (gem, title, next objective, clue or step dots). Tap or click the header to fold or open (no key); the choice is saved. Folds itself while fighting and opens 6 s after the last hit; news glows on the folded pill; a newly tracked rumor opens for 6 s; on phones it starts folded beside the minimap. Built by `Luau/Client/MissionTracker.lua` |
 
 **Inventory icons:** every item gets a rounded **rarity card** rendered from its real model.
 `_Source/redesign/render_icons.py` (Blender) renders the transparent icon, and `make_icon_cards.py` frames it. The 18

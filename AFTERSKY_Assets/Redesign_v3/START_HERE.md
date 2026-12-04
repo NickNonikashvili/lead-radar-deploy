@@ -48,17 +48,18 @@ place where duelists fight and spectators bet. Who you are is three things: your
 | `data/constellations_v3.json` | All 56 constellation kits + 224 missions (4 per star) with rumors and clues, and the ??? (Outer God, earned through the hidden ending: spec 3.3) |
 | `AFTERSKY_Constellation_Abilities.pdf` / `.md` | Every kit, readable: legend, signature mechanic, passive, moves (tap and hold, story link), awakening |
 | **`BUILD_POWER_ANIMATIONS.md`** | **How to build the constellation moves in Roblox**: install, the PowerCombat service you write (input, tap/hold, hits, knock, CC, movement), M1 strings, Awakenings, the ???, per-kit checks, known issues |
+| `BUILDER_PROMPT_HUD.md` | Install the slim hotbar and the collapsible mission tracker: wiring, removing the old ones, checks |
 | `AFTERSKY_Power_Animations.pdf` / `.md` | The design file of every power animation (399): 3 reel frames per move plus clips, markers, hit, movement, set-piece and effects; the data is `data/power_animations.json`, the frames `Power_Animations/stills/` |
 | `data/races.json`, `data/region_palettes.json` | The 8 races; lighting presets for every region |
 | `Luau/Shared/` | `Progression` (levels, XP, level-gap damage), `ConstellationCatalog` + `Constellations/` (the kits as ModuleScripts), `Races`, `RegionPalettes`, `Theme` (UI tokens and builders) |
 | `Luau/Server/` | `ConstellationService` (physical/permanent stars, pouch, vault, bonding, Robux), `StarSeerService` (rumors, odds, pity), `MissionDirector` (vicinity, clues, triggers, templates), `ForgeStationService`, `RaceService`, `OuterGodService` (the ???: one holder in the whole game, hidden ending, Throne Duel) |
-| `Luau/Client/` | `InputController` (every key bound: fixes "keys do nothing"), `RegionLighting` (ash vs color per region), `Hotbar` (the slim hotbar UI) |
+| `Luau/Client/` | `InputController` (every key bound: fixes "keys do nothing"), `RegionLighting` (ash vs color per region), `Hotbar` (the slim hotbar UI), `MissionTracker` (the collapsible mission tracker) |
 | `Luau/Colosseum/` | `ColosseumService` for the separate Colosseum place (queue, pool betting, prizes, rating) |
 | `Art/Regions/` | Colorful concept art for 10 regions, made from the existing renders (same composition) |
 | `Art/Map/` | `AFTERSKY_World_Map_v3.png` (labelled), `tiles/` (3x2 Roblox tiles, 1024 each), `map_labels.json` |
 | `Art/Races/` | Concept portraits of the 8 races; `cutout/` has transparent versions for the UI |
 | `Art/Icons/` | `cards/`: inventory icons for the 18 consumables (rarity cards); `raw/`: transparent renders |
-| `UI_Mockups/png/` | 9 screens: HUD, Bag, Constellations, Star Seer, Forge, Character, Colosseum, Map, and the Hotbar spec sheet. `html/` is their source |
+| `UI_Mockups/png/` | 10 screens: HUD, Bag, Constellations, Star Seer, Forge, Character, Colosseum, Map, and the Hotbar and Mission tracker spec sheets. `html/` is their source |
 
 The Luau modules are **reference implementations**: complete and syntax-checked, but they expect a profile store,
 an economy and remotes to be passed into `Init`. Wire them into your own framework (ProfileService or similar).

@@ -134,7 +134,7 @@ const G = [
   [{ g: 'outer', kit: '???', mastery: 'The Emperor of the Outer Night', mp: 100, held: 2, items: [{ i: 'katana' }, { outer: 1 }, { i: 'flask', n: 3 }, null],
      moves: [{ i: 'moon', cd: 74, r: .82 }, { i: 'door' }, { i: 'hand' }, { i: 'eye' }, { i: 'crown', cd: 41, r: .4 }] }, '<b>Outer God</b>: starless black slots, white hairline (the ??? holder only)'],
   [{ g: 'arts', kit: 'Swordmaster arts', mastery: 'weapon held', mp: 0, held: 1, items: JOAN_ITEMS,
-     moves: [{ i: 'draw' }, { i: 'cross' }, { i: 'spin', cd: 3, r: .35 }, { i: 'dash' }, { s: 'locked', unl: 300 }] }, '<b>Weapon held (slot 1)</b>: Z X C V become the class arts in steel grey'],
+     moves: [{ i: 'draw' }, { i: 'cross' }, { i: 'spin', cd: 3, r: .35 }, { i: 'dash' }, { s: 'locked', unl: 'Lv 2500' }] }, '<b>Weapon held (slot 1)</b>: Z X C V become the class arts in steel grey (unlocked by weapon mastery); F is the Starborn Art, locked until Lv 2,500'],
 ];
 document.getElementById('grades').innerHTML = G.map(([o, c]) => `<div class="line"><div class="stage">${bar(o)}</div><div class="cap">${c}</div></div>`).join('');
 document.getElementById('mobile').innerHTML = bar(Object.assign({}, JOAN, { input: 'touch' }));

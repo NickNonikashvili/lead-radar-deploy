@@ -56,9 +56,13 @@ moving on. Section numbers refer to `AFTERSKY_v3_Design.md`.
   Character, Map.
 - The hotbar is `Luau/Client/Hotbar.lua` (drop-in, spec `09_hotbar.png`): feed it from the held slot, the bonded star's
   moves and mastery, and the server's cooldowns; send its taps through the same `Move` remote as InputController.
+- The mission tracker is `Luau/Client/MissionTracker.lua` (spec `10_tracker.png`): feed it the tracked rumor from
+  `RumorsChanged`, call `Combat()` on every hit dealt or taken, and save its `Toggled` choice with the player's settings.
 - Render rarity cards for all remaining items with the icon scripts. The map from tiles + `map_labels.json`, with
   fog, rumor circles and campfire fast travel.
 - [ ] The hotbar is about 90 px tall at 1080p and splits for thumbs on a phone; cooldowns and holds show on the right slot.
+- [ ] The mission tracker folds and opens from its header, remembers the choice after a rejoin, folds in a fight and
+  comes back 6 s after it.
 - [ ] Every screen matches its mockup on PC and phone; the Bag opens in under 100 ms with 60 items.
 
 ## M7. The Forge (section 10)

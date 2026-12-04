@@ -20,11 +20,11 @@ local MAP = {
 	{ "Attack",       { Enum.UserInputType.MouseButton1 },          { Enum.KeyCode.ButtonR2 }, true },
 	{ "Block",        { Enum.UserInputType.MouseButton2 },          { Enum.KeyCode.ButtonL2 }, true },
 	{ "Dash",         { Enum.KeyCode.Q },                           { Enum.KeyCode.ButtonB },  true },
-	{ "MoveZ",        { Enum.KeyCode.Z },                           { Enum.KeyCode.ButtonX },  true },
-	{ "MoveX",        { Enum.KeyCode.X },                           { Enum.KeyCode.ButtonY },  true },
-	{ "MoveC",        { Enum.KeyCode.C },                           { Enum.KeyCode.ButtonR1 }, true },
-	{ "MoveV",        { Enum.KeyCode.V },                           { Enum.KeyCode.ButtonL1 }, true },
-	{ "MoveF",        { Enum.KeyCode.F },                           { Enum.KeyCode.ButtonR3 }, true },
+	{ "MoveZ",        { Enum.KeyCode.Z },                           { Enum.KeyCode.ButtonX },  false },
+	{ "MoveX",        { Enum.KeyCode.X },                           { Enum.KeyCode.ButtonY },  false },
+	{ "MoveC",        { Enum.KeyCode.C },                           { Enum.KeyCode.ButtonR1 }, false },
+	{ "MoveV",        { Enum.KeyCode.V },                           { Enum.KeyCode.ButtonL1 }, false },
+	{ "MoveF",        { Enum.KeyCode.F },                           { Enum.KeyCode.ButtonR3 }, false },
 	{ "RaceSkill",    { Enum.KeyCode.T },                           { Enum.KeyCode.DPadUp },   true },
 	{ "IronWill",     { Enum.KeyCode.G },                           { Enum.KeyCode.DPadLeft }, true },
 	{ "Foresight",    { Enum.KeyCode.H },                           { Enum.KeyCode.DPadRight },true },
@@ -100,4 +100,5 @@ for _, row in ipairs(MAP) do
 		CAS:SetTitle(name, ({ MoveZ = "Z", MoveX = "X", MoveC = "C", MoveV = "V", MoveF = "F", RaceSkill = "T", IronWill = "G" })[name] or name)
 	end
 end
--- Mobile: Roblox places the touch buttons; the UI module repositions them into two arcs around Attack.
+-- Mobile: Roblox places the touch buttons for Attack, Block, Dash, T and G. Z X C V F have none here: the slim
+-- Hotbar (Luau/Client/Hotbar.lua) is their touch button, a rail of five slots above Attack.

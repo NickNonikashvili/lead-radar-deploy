@@ -100,3 +100,32 @@ body { font-family: "Inter", sans-serif; color: var(--text); background: #0b0c10
 .hb-label .mb b { display: block; height: 100%; background: var(--g); }
 .hb-xp { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .10); overflow: hidden; }
 .hb-xp b { display: block; height: 100%; background: linear-gradient(90deg, #FFB447, var(--xp)); }
+
+/* ---- Mission tracker (collapsible, v3.1): open panel or a folded 56 px pill. Mirrors Luau/Client/MissionTracker.lua ---- */
+.trk { width: 360px; padding: 16px 20px 18px; }
+.trk .top { display: flex; align-items: center; gap: 8px; }
+.trk .grade { flex: 1; color: var(--g); font-weight: 800; font-size: 12px; letter-spacing: .12em; }
+.chev { width: 26px; height: 26px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .08); border: 1px solid var(--stroke-strong); }
+.chev svg { width: 12px; height: 12px; fill: none; stroke: var(--text); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.trk .ttl { font-size: 20px; margin-top: 2px; }
+.trk .quote { margin-top: 4px; }
+.trk ul { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.trk li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.trk li b { color: var(--text); font-weight: 600; }
+.trk .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--gold); flex: none; margin-top: 2px; }
+.trk .dot.done { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.trk .clues { display: flex; gap: 6px; margin-top: 12px; }
+.trk .clues i { flex: 1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); }
+.trk .clues i.on { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
+.trk .cn { margin-top: 8px; }
+.trk.min { height: 56px; padding: 0 12px 0 18px; display: flex; align-items: center; gap: 12px; }
+.trk .gem { width: 10px; height: 10px; flex: none; transform: rotate(45deg); border-radius: 2px; background: var(--g); box-shadow: 0 0 10px var(--g); }
+.trk .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.trk .mt { font-family: "Merriweather", serif; font-weight: 900; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk .mo { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk .pips { display: flex; gap: 4px; flex: none; }
+.trk .pips i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.trk .pips i.on { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.trk.min.pulse { border-color: var(--gold-soft); box-shadow: var(--shadow), 0 0 0 1px var(--gold-soft), 0 0 26px rgba(243, 196, 110, .55); }
+.trk.min.pulse .mo { color: var(--gold-soft); }

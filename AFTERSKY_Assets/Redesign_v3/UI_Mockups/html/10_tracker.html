@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.sheet { position: absolute; inset: 0; padding: 40px 56px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 22px 56px; }
+.head { grid-column: 1 / 3; display: flex; align-items: baseline; gap: 18px; }
+.head .h { font-size: 30px; } .head .small { font-size: 15px; }
+.sec { position: relative; }
+.sec > .t { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.stage .panel { position: relative; }
+.pair { display: flex; align-items: flex-start; gap: 0; }
+.swap { width: 150px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 6px; }
+.swap svg { width: 96px; height: 22px; fill: none; stroke: var(--gold-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.swap .cap { text-align: center; max-width: 130px; }
+.cap { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.cap b { color: var(--text); }
+.specs { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; font-size: 13px; color: var(--muted); margin-top: 22px; }
+.specs b { color: var(--text); font-weight: 700; }
+.states { display: grid; grid-template-columns: 360px 360px; gap: 20px 36px; }
+.states .cell { display: flex; flex-direction: column; gap: 8px; }
+.flow { display: flex; align-items: center; gap: 0; }
+.mini { transform-origin: 0 0; transform: scale(.55); }
+.mbox { position: relative; width: 198px; height: 172px; flex: none; }
+.pbox { position: relative; width: 198px; height: 31px; flex: none; }
+.step { width: 94px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.step svg { width: 70px; height: 16px; fill: none; stroke: var(--gold-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.step .cap { text-align: center; font-size: 11.5px; }
+.rules { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: var(--muted); line-height: 1.42; }
+.rules div { display: flex; gap: 10px; }
+.rules i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--stroke-strong); font-style: normal; font-size: 11px; font-weight: 800;
+  color: var(--gold-soft); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.rules b { color: var(--text); }
+.phone { position: relative; width: 760px; height: 352px; border-radius: 40px; border: 8px solid #1b1d24; overflow: hidden;
+  background: url(../../Art/Regions/Old_Babel.png) center 40% / cover; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.phone .hb { transform: none; }
+.phone .hb.t-items { left: 230px; bottom: 12px; }
+.phone .hb.t-moves { left: auto; right: 16px; bottom: 140px; }
+.phone .hb.t-moves .hb-label { font-size: 9.5px; }
+.phone .trk.min { right: 122px; top: 14px; transform: scale(.85); transform-origin: 100% 0; }
+.phone .mm { position: absolute; right: 16px; top: 14px; width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold);
+  background: url(../../Art/Map/map_painted.png) 36.5% 52% / 620% no-repeat; }
+.phone .plate { position: absolute; left: 70px; top: 12px; width: 190px; height: 44px; border-radius: 22px; background: var(--glass); border: 1px solid var(--stroke);
+  display: flex; align-items: center; gap: 8px; padding: 0 10px 0 5px; }
+.phone .plate .av { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold); background: url(../../Art/Races/Elf.png) center 12% / 210% no-repeat #222; flex: none; }
+.phone .plate .bs { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.phone .plate .bs i { display: block; height: 6px; border-radius: 6px; }
+.stick { position: absolute; left: 34px; bottom: 34px; width: 104px; height: 104px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); }
+.stick::after { content: ""; position: absolute; left: 32px; top: 32px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.tb { position: absolute; border-radius: 50%; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: rgba(255,255,255,.8); }
+.tap { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: rgba(255,255,255,.22); box-shadow: 0 0 0 6px rgba(255,255,255,.12); }
+.note { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 12px; max-width: 760px; }
+.note b { color: var(--text); }
+</style></head><body>
+<div class="bg dim" style="background-image:url(../../Art/Regions/Old_Babel.png)"></div>
+<div class="sheet">
+  <div class="head"><span class="h">Mission tracker</span><span class="small">v3.1, collapsible: tap or click its header to fold it into one 56 px line (360 x 56 instead of about 360 x 300); it also folds itself in a fight. Built by <b style="color:var(--text)">Luau/Client/MissionTracker.lua</b>; sizes at 1080p.</span></div>
+
+  <div>
+    <div class="sec"><div class="t">Open and folded (actual size)</div>
+      <div class="pair stage">
+        <div class="panel ornate trk hist">
+          <div class="top"><span class="grade">RUMOR · HISTORICAL</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 8 6 4l4 4"/></svg></span></div>
+          <div class="h ttl">Joan of Arc</div>
+          <div class="small quote">"Where the bells drowned, a banner still waits."</div>
+          <ul>
+            <li><span class="dot done"></span><span>Reach the vicinity in <b>Old Babel</b></span></li>
+            <li><span class="dot done"></span><span>Find the flooded cathedral</span></li>
+            <li><span class="dot"></span><span><b>Ring the sunken bell</b> to begin</span></li>
+          </ul>
+          <div class="clues"><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="small cn">Clue 2 of 3 · next clue in 6:40 inside the circle</div>
+        </div>
+        <div class="swap">
+          <svg viewBox="0 0 96 22"><path d="M4 7h86M82 2l7 5-7 5"/></svg>
+          <div class="cap"><b>Tap or click the header</b><br>the chevron flips; 0.22 s</div>
+          <svg viewBox="0 0 96 22"><path d="M92 15H6M14 10l-7 5 7 5"/></svg>
+        </div>
+        <div class="panel trk min hist">
+          <span class="gem"></span>
+          <div class="mid"><span class="mt">Joan of Arc</span><span class="mo"><b style="color:var(--text);font-weight:600">Ring the sunken bell</b> to begin</span></div>
+          <span class="pips"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span>
+        </div>
+      </div>
+      <div class="specs">
+        <span>Open</span><b>360 wide, padding 16 / 20 / 18, radius 28, glass panel with the gold hairline; height follows the content</b>
+        <span>Folded</span><b>360 x 56 pill: grade gem, title, the next objective (one line, cut with ...), clue or step dots, chevron</b>
+        <span>Toggle</span><b>the whole header row is the button (chevron 26 px, flips 180°); height tweens in 0.22 s, Quad Out</b>
+        <span>Anchor</span><b>its top edge stays put under the minimap (right 28, top 300), so nothing else on screen moves</b>
+        <span>Saved</span><b>the player's choice (open or folded) is saved with their settings</b>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:30px"><div class="t">Folded states</div>
+      <div class="states">
+        <div class="cell stage">
+          <div class="panel trk min hist"><span class="gem"></span><div class="mid"><span class="mt">Joan of Arc</span><span class="mo"><b style="color:var(--text);font-weight:600">Ring the sunken bell</b> to begin</span></div><span class="pips"><i class="on"></i><i class="on"></i><i></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div>
+          <div class="cap"><b>Rumor</b>: the next objective; dots are the clues found (2 of 3)</div>
+        </div>
+        <div class="cell stage">
+          <div class="panel trk min hist"><span class="gem"></span><div class="mid"><span class="mt">Joan of Arc</span><span class="mo">Step 2 of 3 · <b style="color:var(--text);font-weight:600">Plant the standard</b></span></div><span class="pips"><i class="on"></i><i></i><i></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div>
+          <div class="cap"><b>Mission started</b>: the current step; dots are the steps done</div>
+        </div>
+        <div class="cell stage">
+          <div class="panel trk min hist pulse"><span class="gem"></span><div class="mid"><span class="mt">Joan of Arc</span><span class="mo">&#10003; New clue: dive to the sunken bell at night</span></div><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div>
+          <div class="cap"><b>News while folded</b>: gold glow for 1.5 s and the news on the second line; it stays folded</div>
+        </div>
+        <div class="cell stage">
+          <div class="panel trk min fable"><span class="gem"></span><div class="mid"><span class="mt">The Snow Queen</span><span class="mo">Reach the vicinity in <b style="color:var(--text);font-weight:600">the Frostbound Reach</b></span></div><span class="pips"><i class="on"></i><i></i><i></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div>
+          <div class="cap"><b>Grade colour</b>: the gem and the open panel's grade line follow the star's grade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec"><div class="t">In a fight it folds itself</div>
+      <div class="flow">
+        <div class="mbox"><div class="mini"><div class="panel ornate trk hist" style="position:relative">
+          <div class="top"><span class="grade">RUMOR · HISTORICAL</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 8 6 4l4 4"/></svg></span></div>
+          <div class="h ttl">Joan of Arc</div>
+          <div class="small quote">"Where the bells drowned, a banner still waits."</div>
+          <ul><li><span class="dot done"></span><span>Reach the vicinity in <b>Old Babel</b></span></li><li><span class="dot done"></span><span>Find the flooded cathedral</span></li><li><span class="dot"></span><span><b>Ring the sunken bell</b> to begin</span></li></ul>
+          <div class="clues"><i class="on"></i><i class="on"></i><i></i></div><div class="small cn">Clue 2 of 3 · next clue in 6:40 inside the circle</div></div></div></div>
+        <div class="step"><svg viewBox="0 0 70 16"><path d="M3 8h60M57 3l7 5-7 5"/></svg><div class="cap"><b>you hit or get hit</b></div></div>
+        <div class="pbox"><div class="mini"><div class="panel trk min hist" style="position:relative"><span class="gem"></span><div class="mid"><span class="mt">Joan of Arc</span><span class="mo"><b style="color:var(--text);font-weight:600">Ring the sunken bell</b> to begin</span></div><span class="pips"><i class="on"></i><i class="on"></i><i></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div></div></div>
+        <div class="step"><svg viewBox="0 0 70 16"><path d="M3 8h60M57 3l7 5-7 5"/></svg><div class="cap"><b>6 s with no hits</b></div></div>
+        <div class="mbox"><div class="mini"><div class="panel ornate trk hist" style="position:relative">
+          <div class="top"><span class="grade">RUMOR · HISTORICAL</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 8 6 4l4 4"/></svg></span></div>
+          <div class="h ttl">Joan of Arc</div>
+          <div class="small quote">"Where the bells drowned, a banner still waits."</div>
+          <ul><li><span class="dot done"></span><span>Reach the vicinity in <b>Old Babel</b></span></li><li><span class="dot done"></span><span>Find the flooded cathedral</span></li><li><span class="dot"></span><span><b>Ring the sunken bell</b> to begin</span></li></ul>
+          <div class="clues"><i class="on"></i><i class="on"></i><i></i></div><div class="small cn">Clue 2 of 3 · next clue in 6:40 inside the circle</div></div></div></div>
+      </div>
+      <div class="rules">
+        <div><i>1</i><span><b>Your choice sticks.</b> Folded stays folded, open stays open, saved between sessions. The fight rule below only ever folds an open tracker and gives it back.</span></div>
+        <div><i>2</i><span><b>Fights.</b> Dealing or taking damage (players or monsters) folds it; it opens again 6 s after the last hit. Opening it by hand mid-fight keeps it open until that fight ends.</span></div>
+        <div><i>3</i><span><b>News.</b> A clue unlocked, a step done or a mission failed glows on the folded pill (above). It never opens by itself for news.</span></div>
+        <div><i>4</i><span><b>A new rumor tracked</b> (Star Seer or the map) opens it for 6 s so it can be read, then it goes back to the player's choice. Not during a fight.</span></div>
+        <div><i>5</i><span><b>Nothing tracked:</b> hidden. <b>Gamepad:</b> no button of its own (every button is taken); it keeps the saved choice and the fight rule.</span></div>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:28px"><div class="t">Mobile (starts folded, beside the minimap)</div>
+      <div class="phone"><div class="stick"></div>
+        <div class="plate"><span class="av"></span><span class="bs"><i style="background:linear-gradient(90deg,var(--hp1),var(--hp2));width:78%"></i><i style="background:linear-gradient(90deg,var(--en1),var(--en2));width:62%"></i></span></div>
+        <div class="mm"></div>
+        <div class="panel trk min hist"><span class="gem"></span><div class="mid"><span class="mt">Joan of Arc</span><span class="mo"><b style="color:var(--text);font-weight:600">Ring the sunken bell</b> to begin</span></div><span class="pips"><i class="on"></i><i class="on"></i><i></i></span><span class="chev"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span></div>
+        <span class="tap" style="left:595px;top:21px"></span>
+        <div class="tb" style="right:28px;bottom:26px;width:96px;height:96px">ATTACK</div>
+        <div class="tb" style="right:140px;bottom:26px;width:56px;height:56px">DASH</div>
+        <div class="tb" style="right:140px;bottom:92px;width:44px;height:44px;font-size:10px">JUMP</div>
+        <div class="hb t-items"><div class="hb-rail"><div class="hb-grp">
+          <div class="hs"><img class="wpn" src="../../../UI/Kit/ItemIcons/Weapons/Katanas/Moonwater_Katana.png"></div>
+          <div class="hs held"><img class="line" src="../../../UI/Kit/Constellations/Joan_of_Arc.png"></div>
+          <div class="hs"><img src="../../Art/Icons/raw/Greater_Ember_Flask.png"><b class="ct">x3</b></div>
+          <div class="hs"><img src="../../Art/Icons/raw/Thunder_Jar.png"><b class="ct">x5</b></div>
+        </div></div><div class="hb-xp"><b style="width:63%"></b></div></div>
+        <div class="hb t-moves"><div class="hb-rail"><div class="hb-grp hist">
+          <div class="hb-label"><span class="star"></span>Joan of Arc<em>Mastery 212 / 300</em><i class="mb"><b style="width:71%"></b></i></div>
+          <div class="ms"><svg viewBox="0 0 24 24"><path d="M4 20 15 9M13 4h7v7M6 14l4 4"/></svg></div>
+          <div class="ms" style="--r:.45"><svg viewBox="0 0 24 24"><path d="M6 21V4h11l-3 4 3 4H6"/></svg><div class="cdv"></div><span class="cdn">4</span></div>
+          <div class="ms"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div>
+          <div class="ms" style="--r:.8"><svg viewBox="0 0 24 24"><path d="M7 17v-6a5 5 0 0 1 10 0v6l2 2H5zM10 21h4M12 3v3"/></svg><div class="cdv"></div><span class="cdn">11</span></div>
+          <div class="ms f locked"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="unl">300</span></div>
+        </div></div></div>
+      </div>
+      <div class="note"><b>Phones:</b> the right side belongs to the hotbar's move rail, so the tracker sits at the top, left of the minimap. It starts folded and opens downward over the world when tapped.</div>
+    </div>
+  </div>
+</div>
+</body></html>

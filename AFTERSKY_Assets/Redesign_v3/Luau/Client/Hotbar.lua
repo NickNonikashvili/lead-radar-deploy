@@ -15,13 +15,17 @@
 	bar:SetItem(4, nil)                                                -- empty
 	bar:SetHeld(2)                                                     -- 1 weapon, 2 constellation, 3-4 items
 	bar:SetStar({ Name = "Joan of Arc", Grade = "Historical", Mastery = 212, Next = 300 })
-	bar:SetMove("Z", { Image = iconId, UnlockAt = 1 })                -- locked while Mastery < UnlockAt
-	bar:SetArts({ Name = "Swordmaster arts", Moves = { Z = {...}, X = {...}, C = {...}, V = {...} } })
-	                                                                   -- Z X C V while the weapon (slot 1) is held
+	bar:SetMove("Z", { Name = "Jacquard Cards", Image = iconId, UnlockAt = 1 })
+	                                                                   -- locked while Mastery < UnlockAt; no Image
+	                                                                   -- = the name's first two letters
+	bar:SetArts({ Name = "Swordmaster arts", Mastery = 120, Next = 150, Moves = { Z = {...}, ..., F = {...} } })
+	                                                                   -- Z X C V F while the weapon (slot 1) is held
+	                                                                   -- (F = the Starborn Art)
 	bar:StartCooldown("X", 9)                                          -- seconds; ends with a 0.25 s white flash
 	bar:SetCharge("C", 0.6)                                            -- hold progress 0..1; nil when released
 	bar:SetXp(0.63)
 	bar:SetInput("Auto")                                               -- or "KeyboardMouse" | "Gamepad" | "Touch"
+	bar:SetScale(1)                                                    -- sizes are at 1080p
 	bar:Forget(4)                                                      -- move icons and timers vanish for 4 s
 	                                                                   -- (the Snow Queen's Second Kiss); keys still work
 	bar.Activated:Connect(function(kind, id, state) end)              -- clicks and taps: ("Item", 2, "down"),
@@ -234,6 +238,7 @@ function Hotbar.new(parent)
 		Position = UDim2.new(0.5, 0, 1, -Hotbar.Bottom), Size = UDim2.fromOffset(railW, RAIL_H + 9),
 		BackgroundTransparency = 1 }, parent)
 	self.Instance = root
+	self._scales = { new("UIScale", { Scale = 1 }, root) }
 	self._rail = rail(root, railW, "Rail")
 	self._itemsGroup = new("Frame", { Name = "Items", BackgroundTransparency = 1, Position = UDim2.fromOffset(PAD, PAD),
 		Size = UDim2.fromOffset(ITEMS_W, SLOT) }, self._rail)
@@ -273,8 +278,8 @@ function Hotbar.new(parent)
 end
 
 -- ------------------------------------------------------------------------------------------------ state
-function Hotbar:_setOf(key)
-	if key ~= "F" and self._held == 1 and self._arts then
+function Hotbar:_setOf(_key)
+	if self._held == 1 and self._arts then
 		return "arts"
 	end
 	return "star"
@@ -293,7 +298,8 @@ function Hotbar:_refreshMove(key)
 	local d = self._data[set][key] or {}
 	local outer = set == "star" and self._star.Grade == "Outer God"
 	local g = self:_color(set)
-	local locked = set == "star" and (d.UnlockAt or 1) > (self._star.Mastery or 0)
+	local mastery = set == "star" and self._star.Mastery or (self._arts and self._arts.Mastery)
+	local locked = d.Locked == true or (d.UnlockAt ~= nil and d.UnlockAt > (mastery or 0))
 	local charge = self._charge[key]
 	local flashing = self._flash[key] ~= nil
 	local forgotten = self._forget ~= nil
@@ -304,7 +310,7 @@ function Hotbar:_refreshMove(key)
 	s.initials.TextColor3 = outer and WHITE or g
 	s.lock.Visible = locked
 	s.unlock.Visible = locked
-	s.unlock.Text = locked and tostring(d.UnlockAt) or ""
+	s.unlock.Text = locked and (d.LockText or tostring(d.UnlockAt or "")) or ""
 	s.hair.Visible = not locked
 	s.charge.Visible = charge ~= nil and not locked
 	s.charge.Size = UDim2.fromScale(1, math.clamp(charge or 0, 0, 1))
@@ -388,9 +394,15 @@ function Hotbar:_refreshStar()
 	self._name.TextColor3 = g
 	self._masteryFill.BackgroundColor3 = g
 	if arts then
-		self._name.Text = string.upper(self._arts.Name or "Class arts")
-		self._mastery.Text = "WEAPON HELD"
-		self._masteryTrack.Visible = false
+		local a = self._arts
+		self._name.Text = string.upper(a.Name or "Class arts")
+		self._masteryTrack.Visible = a.Next ~= nil
+		if a.Next then
+			self._mastery.Text = string.format("WEAPON MASTERY %d / %d", a.Mastery or 0, a.Next)
+			self._masteryFill.Size = UDim2.fromScale(math.clamp((a.Mastery or 0) / a.Next, 0, 1), 1)
+		else
+			self._mastery.Text = "WEAPON HELD"
+		end
 	else
 		local st = self._star
 		self._name.Text = string.upper(st.Name or "")
@@ -444,13 +456,16 @@ function Hotbar:SetStar(star)
 	self:_refreshStar()
 end
 
--- move: { Image = id?, Name = string?, UnlockAt = mastery } for the bonded star's Z X C V F
+-- move: { Name, Image = id?, UnlockAt = mastery?, Locked = bool?, LockText = string? } for the bonded star's Z X C V F
+-- (nil = an empty slot). Locked when Mastery < UnlockAt, or when Locked is true (LockText then shows in the corner).
 function Hotbar:SetMove(key, move)
 	self._data.star[key] = move
 	self:_refreshMove(key)
 end
 
--- arts: { Name = "Swordmaster arts", Moves = { Z = { Image, Name }, ... } } or nil; shown while slot 1 is held
+-- arts: { Name = "Swordmaster arts", Mastery = weapon mastery, Next = next unlock?, Moves = { Z = { Name, Image,
+-- UnlockAt }, ..., F = { Name = "Starborn Art", Locked = level < 2500, LockText = "Lv 2500" } } } or nil.
+-- Shown while slot 1 (the weapon) is held: all five keys switch, in steel grey.
 function Hotbar:SetArts(arts)
 	self._arts = arts
 	self._data.arts = arts and arts.Moves or {}
@@ -485,6 +500,13 @@ function Hotbar:Forget(seconds)
 				self:_refreshStar()
 			end
 		end)
+	end
+end
+
+-- sizes are at 1080p: scales both rails about their anchors (bottom centre; bottom right for the touch move rail)
+function Hotbar:SetScale(scale)
+	for _, u in ipairs(self._scales) do
+		u.Scale = scale
 	end
 end
 
@@ -534,6 +556,7 @@ function Hotbar:_applyInput(kind)
 		self._moveRail = rail(self._parent, PAD + MOVES_W + PAD, "HotbarMoves")
 		self._moveRail.AnchorPoint = Vector2.new(1, 1)
 		self._moveRail.Position = Hotbar.TouchMovesPosition
+		table.insert(self._scales, new("UIScale", { Scale = self._scales[1].Scale }, self._moveRail))
 	end
 	if touch then
 		self._movesGroup.Parent = self._moveRail
