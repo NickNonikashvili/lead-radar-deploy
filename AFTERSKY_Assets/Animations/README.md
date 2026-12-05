@@ -235,7 +235,7 @@ effect cues its choreographer staged on the clip's own beats (a ring where the f
 cut, the set-piece where the arms fling it out, a camera shake on the landing), coloured from the ability's
 identity (`v4/vfx_identity.json`: palette, element, particle motif such as maple leaves, feathers, coins or notes).
 Hold releases get their own, 35% bigger layers (`ReleaseLayers`, `ReleaseStrike`) that `PowerVFX` plays when the
-`_Release` clip runs. 27 effect types, 399 recipes, about 6,000 staged cues and 210 set-pieces.
+`_Release` clip runs. 27 effect types, 399 recipes, about 6,000 staged cues and 210 set-pieces spread over 198 moves.
 
 Recipes v2 (big, full-range effects):
 - **Hero set-pieces** (`fx = "hero"`): each ability gets one, drawn from its description: a dragon arcing over and
