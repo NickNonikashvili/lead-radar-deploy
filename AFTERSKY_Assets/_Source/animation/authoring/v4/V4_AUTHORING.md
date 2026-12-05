@@ -259,6 +259,27 @@ The kit's weapon is in the right hand (`WEAPON` in powers_v4_lib.py). Spear, sta
 two-handed automatically. Pass `one_hand=True` in a pose to free the left hand: spear thrown one-handed, staff
 raised in one hand. Unarmed kits use both hands freely and can use wrists (`rw`/`lw`).
 
+## Known limits (found while writing the 57 kits)
+
+- **Flips.** A `flip=` beat pitches the body during its travel; a finished +-360 flip now leaves later poses grounded
+  and floor-checked (before this fix every later pose stayed tucked and airborne, so older kits build rolls by hand
+  with helpers such as `planted()` / `roll()` and `end_rest=False`; both ways work).
+- **Previews vs the game.** Contact sheets, `uniq.py` and the floor check blend raw Euler angles; Roblox blends
+  rotations (shortest arc). Keep every joint under about 135 degrees between keys and keep flip angles running one
+  way, and the two agree.
+- **Arm IK twist.** Near-straight arms (`ext` above about 0.93), weapon aims parallel to the forearm, straight-up or
+  straight-down aims, and big swings under a still arm can flip the wrist or elbow ("slerp hazard"). Tilt aims off
+  vertical, keep `ext` at 0.95 or less, add an in-between beat.
+- **In-between keys.** Where the straight blend would push a foot through the floor, the compiler adds an IK
+  in-between; it samples the middle of the segment, so a dip right at the start of a fast `out`/snap beat can slip
+  past. Prefer `inout` on take-offs and let the torso lead big hip turns on planted feet.
+- **Arm directions are in character space**, not relative to the torso; the head counter-turns 75% of the body yaw on
+  its own, so keep extra head yaw small in turned poses.
+- **Explicit legs vs IK feet.** Sitting, kneeling or lying (`legs=`) blended straight into standing can dip a foot;
+  pass through a squat or knees-up beat. A `feet` dict must name both feet even when `legs=` poses one.
+- **Hands meeting.** Shoulders sit at +-1.5 and arm reach is about 1.93 studs: hands at the face or chest need inward
+  x and `ext` 0.8-0.9; two hands cannot meet overhead or at full arm's length in front.
+
 ## Done means
 
 - `check_kit.py <Slug>` prints `OK: no hard errors`, and every clip length is inside the target, or there is a

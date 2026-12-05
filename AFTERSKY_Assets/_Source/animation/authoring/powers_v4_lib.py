@@ -325,6 +325,15 @@ def _splay(P):
     return m
 
 
+def _wrap180(a):
+    a = math.fmod(a, 360.0)
+    if a > 180.0:
+        a -= 360.0
+    elif a <= -180.0:
+        a += 360.0
+    return 0.0 if abs(a) < 1e-6 else a
+
+
 def solve(spec, ctx, spin=0.0, flip=0.0):
     """Spec -> full pose dict (core_lib format) and whether it is airborne.
     spin / flip: extra whole-body yaw / pitch in degrees (the travel of a spinning or flipping beat)."""
@@ -337,7 +346,8 @@ def solve(spec, ctx, spin=0.0, flip=0.0):
     hover = 0.0
     if ctx.outer and not spec.get("ground"):
         hover = 0.45
-    air = bool(spec.get("air")) or lt_p[1] + hover > 0.3 or abs(flip) > 20
+    fm = _wrap180(flip)         # mid-flip only while the body is actually turned over: a finished +-360 flip leaves
+    air = bool(spec.get("air")) or lt_p[1] + hover > 0.3 or abs(fm) > 20     # later poses grounded and floor-checked
     lt_p[1] += hover
     lt0 = tuple(lt)
     lt[1] += spin
@@ -385,7 +395,7 @@ def solve(spec, ctx, spin=0.0, flip=0.0):
     if both and (spec.get("one_hand") or ctx.one_hand):
         two, both = False, False
     legs = spec.get("legs")
-    if abs(flip) > 30 and not legs:
+    if abs(fm) > 30 and not legs:
         legs = TUCK
     P = None
     point_toes = air and not legs and lt_p[1] > 0.55
@@ -396,7 +406,7 @@ def solve(spec, ctx, spin=0.0, flip=0.0):
         if point_toes:                      # high in the air the toes point along the shin instead of staying level
             for S_ in ("Right", "Left"):
                 P[S_ + "Foot"] = {"r": [-22.0, 0.0, 0.0]}
-        if abs(flip) > 30:
+        if abs(fm) > 30:
             break
         lo, _ = lowest(fk(strip(P)))
         if lo < FLOOR - 0.06:
