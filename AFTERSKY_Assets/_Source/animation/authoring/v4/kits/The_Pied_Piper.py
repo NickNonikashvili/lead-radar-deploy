@@ -5,7 +5,7 @@ march or a courtly bow, with the long pipe held steeply down from his lips whene
   M1   four dance steps (6 to 14 studs): a conductor's downbeat with a stamp, a jig kick with the pipe raised
        overhead, a skipping spin that sweeps the pipe out flat, and a shrill note blown from tiptoe (a 25-stud dart).
   Z    Three Shrill Notes: pipes two notes swaying left and right, arches back for breath, then blows the shrill
-       third note pipe-up on tiptoe (70 studs); skips backward beckoning as the rats drag the target in, and bows.
+       third note on tiptoe, pipe raised level (70 studs); skips backward beckoning as the rats drag the target in, and bows.
   X    The Children Followed, Skipping: a jig with alternating kicks while he plays, a crouch, a heel-click leap
        (the 25-stud cone of ribbons), a twirl, and a dancer's pose with a pointed toe.
   C    Down into the Weser: marches backward on high knees playing as the rat tide pours in from 50 studs, stops and
