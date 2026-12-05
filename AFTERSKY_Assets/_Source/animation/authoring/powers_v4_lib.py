@@ -899,7 +899,8 @@ def compile_kit(kit, data, quiet=True):
                             hits=[m["t"] for m in d["markers"] if m["name"] == "HitStart"]))
     if len(kit.M1) != m1_hits(data):
         out.warnings.append(f"{sl}: M1 has {len(kit.M1)} clips but the kit's M1 text describes {m1_hits(data)} hits")
-    man["moves"]["M1"] = {"name": "M1 string", "kind": "m1", "hits": len(m1_names), "clips": m1_names}
+    man["moves"]["M1"] = {"name": "M1 string", "kind": "m1", "hits": len(m1_names), "clips": m1_names,
+                          "choreo": [c.notes for c in kit.M1]}
     rec["M1"] = {"name": "M1 string", "clips": m1_names, "hits": m1_hit_list}
     # ---- Z X C V F
     for key, mv in kit.moves.items():
@@ -908,7 +909,7 @@ def compile_kit(kit, data, quiet=True):
         nm = f"{sl}_{key}"
         d, cues = write(nm, mv.tap, kind, {"damaging": md.get("damage_tier", 0) > 0})
         entry = {"name": md["name"], "kind": md["kind"], "tap": nm, "charge": None, "release": None,
-                 "length": d["length"]}
+                 "length": d["length"], "choreo": mv.tap.notes or mv.notes}
         has_hold = bool((md.get("hold") or "").strip())
         r = {"name": md["name"], "clip": nm, "layers": cues, "hold": [], "length": d["length"],
              "markers": d["markers"]}
@@ -945,7 +946,8 @@ def compile_kit(kit, data, quiet=True):
     # ---- Awakening
     nm = f"{sl}_Awaken"
     d, cues = write(nm, kit.Awaken, "Awaken", {})
-    man["moves"]["Awaken"] = {"name": data["awakening"]["name"], "kind": "awaken", "tap": nm, "length": d["length"]}
+    man["moves"]["Awaken"] = {"name": data["awakening"]["name"], "kind": "awaken", "tap": nm, "length": d["length"],
+                                "choreo": kit.Awaken.notes}
     rec["Awaken"] = {"name": data["awakening"]["name"], "clip": nm, "layers": cues, "length": d["length"],
                      "markers": d["markers"]}
     if not any(m["name"] == "ModelSwap" for m in d["markers"]):
