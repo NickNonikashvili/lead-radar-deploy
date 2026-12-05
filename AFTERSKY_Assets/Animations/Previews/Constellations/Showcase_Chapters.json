@@ -2,7 +2,7 @@
  "Musashi": {
   "slug": "Musashi",
   "file": "Musashi_Showcase.mp4",
-  "duration": 28.79,
+  "duration": 45.54,
   "chapters": [
    {
     "key": "Z",
@@ -12,123 +12,39 @@
    {
     "key": "X",
     "name": "Spark from the Flint",
-    "t": 4.04
+    "t": 6.12
    },
    {
     "key": "C",
     "name": "Mountain-Sea Change",
-    "t": 6.29
+    "t": 9.88
    },
    {
     "key": "V",
     "name": "The Hanging Pine of Ichijoji",
-    "t": 9.83
+    "t": 14.67
    },
    {
     "key": "F",
     "name": "The Oar at Ganryujima",
-    "t": 13.46
+    "t": 19.46
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.92
+    "t": 27.75
    },
    {
     "key": "AWAKEN",
     "name": "Reigando: The Way of the Void",
-    "t": 22.75
-   }
-  ]
- },
- "Tesla": {
-  "slug": "Tesla",
-  "file": "Tesla_Showcase.mp4",
-  "duration": 28.79,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "War of the Currents",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Earthquake Machine",
-    "t": 4.25
-   },
-   {
-    "key": "C",
-    "name": "Rotating Magnetic Field",
-    "t": 6.58
-   },
-   {
-    "key": "V",
-    "name": "World Wireless System",
-    "t": 10.33
-   },
-   {
-    "key": "F",
-    "name": "Teleforce",
-    "t": 13.75
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.42
-   },
-   {
-    "key": "AWAKEN",
-    "name": "The White Pigeon's Light",
-    "t": 22.75
-   }
-  ]
- },
- "Joan of Arc": {
-  "slug": "Joan_Of_Arc",
-  "file": "Joan_Of_Arc_Showcase.mp4",
-  "duration": 29.0,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Jhesus Maria",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "All Is Yours, Go In!",
-    "t": 4.04
-   },
-   {
-    "key": "C",
-    "name": "The Bolt at Les Tourelles",
-    "t": 6.21
-   },
-   {
-    "key": "V",
-    "name": "The Bells of Orleans",
-    "t": 10.42
-   },
-   {
-    "key": "F",
-    "name": "Crowned at Reims",
-    "t": 14.17
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.62
-   },
-   {
-    "key": "AWAKEN",
-    "name": "The Heart That Would Not Burn",
-    "t": 22.96
+    "t": 34.25
    }
   ]
  },
  "Leonidas": {
   "slug": "Leonidas",
   "file": "Leonidas_Showcase.mp4",
-  "duration": 30.08,
+  "duration": 45.96,
   "chapters": [
    {
     "key": "Z",
@@ -138,39 +54,123 @@
    {
     "key": "X",
     "name": "Molon Labe",
-    "t": 5.5
+    "t": 6.25
    },
    {
     "key": "C",
     "name": "Fight in the Shade",
-    "t": 9.0
+    "t": 10.5
    },
    {
     "key": "V",
     "name": "Spear, Sword, Bare Hands",
-    "t": 12.46
+    "t": 15.58
    },
    {
     "key": "F",
     "name": "Go Tell the Spartans",
-    "t": 15.79
+    "t": 20.75
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.71
+    "t": 30.46
    },
    {
     "key": "AWAKEN",
     "name": "The Stone Lion of Thermopylae",
-    "t": 24.04
+    "t": 35.83
+   }
+  ]
+ },
+ "Joan of Arc": {
+  "slug": "Joan_Of_Arc",
+  "file": "Joan_Of_Arc_Showcase.mp4",
+  "duration": 46.71,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Jhesus Maria",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "All Is Yours, Go In!",
+    "t": 6.88
+   },
+   {
+    "key": "C",
+    "name": "The Bolt at Les Tourelles",
+    "t": 11.42
+   },
+   {
+    "key": "V",
+    "name": "The Bells of Orleans",
+    "t": 16.38
+   },
+   {
+    "key": "F",
+    "name": "Crowned at Reims",
+    "t": 22.21
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 31.0
+   },
+   {
+    "key": "AWAKEN",
+    "name": "The Heart That Would Not Burn",
+    "t": 36.62
+   }
+  ]
+ },
+ "Tesla": {
+  "slug": "Tesla",
+  "file": "Tesla_Showcase.mp4",
+  "duration": 43.5,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "War of the Currents",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Earthquake Machine",
+    "t": 5.79
+   },
+   {
+    "key": "C",
+    "name": "Rotating Magnetic Field",
+    "t": 9.92
+   },
+   {
+    "key": "V",
+    "name": "World Wireless System",
+    "t": 14.92
+   },
+   {
+    "key": "F",
+    "name": "Teleforce",
+    "t": 20.5
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 28.67
+   },
+   {
+    "key": "AWAKEN",
+    "name": "The White Pigeon's Light",
+    "t": 34.12
    }
   ]
  },
  "Archimedes": {
   "slug": "Archimedes",
   "file": "Archimedes_Showcase.mp4",
-  "duration": 28.25,
+  "duration": 44.83,
   "chapters": [
    {
     "key": "Z",
@@ -180,39 +180,39 @@
    {
     "key": "X",
     "name": "The Iron Hand",
-    "t": 4.04
+    "t": 6.17
    },
    {
     "key": "C",
     "name": "Noli Turbare Circulos Meos",
-    "t": 7.08
+    "t": 11.0
    },
    {
     "key": "V",
     "name": "Mirrors of Syracuse",
-    "t": 10.83
+    "t": 15.83
    },
    {
     "key": "F",
     "name": "Move the Earth",
-    "t": 13.42
+    "t": 21.67
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.88
+    "t": 29.75
    },
    {
     "key": "AWAKEN",
     "name": "The Sphere and the Cylinder",
-    "t": 22.21
+    "t": 35.21
    }
   ]
  },
  "Boudica": {
   "slug": "Boudica",
   "file": "Boudica_Showcase.mp4",
-  "duration": 27.17,
+  "duration": 46.58,
   "chapters": [
    {
     "key": "Z",
@@ -222,39 +222,39 @@
    {
     "key": "X",
     "name": "Tribe After Tribe",
-    "t": 4.75
+    "t": 6.12
    },
    {
     "key": "C",
     "name": "Andraste's Grove",
-    "t": 7.75
+    "t": 10.33
    },
    {
     "key": "V",
     "name": "Londinium Burns",
-    "t": 10.33
+    "t": 15.79
    },
    {
     "key": "F",
     "name": "Win or Perish",
-    "t": 12.88
+    "t": 22.29
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 17.79
+    "t": 31.12
    },
    {
     "key": "AWAKEN",
     "name": "Andraste Answers",
-    "t": 21.12
+    "t": 36.62
    }
   ]
  },
  "Sun Tzu": {
   "slug": "Sun_Tzu",
   "file": "Sun_Tzu_Showcase.mp4",
-  "duration": 28.0,
+  "duration": 48.25,
   "chapters": [
    {
     "key": "Z",
@@ -264,39 +264,39 @@
    {
     "key": "X",
     "name": "Fall Like a Thunderbolt",
-    "t": 4.21
+    "t": 6.88
    },
    {
     "key": "C",
     "name": "Half Across the River",
-    "t": 6.38
+    "t": 10.96
    },
    {
     "key": "V",
     "name": "Gongs, Drums, Banners and Flags",
-    "t": 10.12
+    "t": 16.46
    },
    {
     "key": "F",
     "name": "The Thirteen Chapters",
-    "t": 13.17
+    "t": 21.88
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.62
+    "t": 31.38
    },
    {
     "key": "AWAKEN",
     "name": "The Fall of Ying",
-    "t": 21.96
+    "t": 37.21
    }
   ]
  },
  "Hannibal": {
   "slug": "Hannibal",
   "file": "Hannibal_Showcase.mp4",
-  "duration": 29.96,
+  "duration": 48.42,
   "chapters": [
    {
     "key": "Z",
@@ -306,123 +306,39 @@
    {
     "key": "X",
     "name": "Torches on the Horns",
-    "t": 5.33
+    "t": 7.71
    },
    {
     "key": "C",
     "name": "Find a Way or Make One",
-    "t": 8.08
+    "t": 13.42
    },
    {
     "key": "V",
     "name": "Cannae",
-    "t": 11.88
+    "t": 18.08
    },
    {
     "key": "F",
     "name": "Hannibal at the Gates",
-    "t": 15.67
+    "t": 23.38
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.58
+    "t": 30.83
    },
    {
     "key": "AWAKEN",
     "name": "The Oath at the Altar",
-    "t": 23.92
-   }
-  ]
- },
- "Nzinga": {
-  "slug": "Nzinga",
-  "file": "Nzinga_Showcase.mp4",
-  "duration": 28.0,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "The Seat at Luanda",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Two Axes, One River",
-    "t": 4.38
-   },
-   {
-    "key": "C",
-    "name": "A Mat for the Governor",
-    "t": 6.62
-   },
-   {
-    "key": "V",
-    "name": "Kindonga Islands",
-    "t": 8.92
-   },
-   {
-    "key": "F",
-    "name": "Queen of Ndongo and Matamba",
-    "t": 12.67
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 18.12
-   },
-   {
-    "key": "AWAKEN",
-    "name": "Ngola of Two Kingdoms",
-    "t": 21.96
-   }
-  ]
- },
- "Alexander": {
-  "slug": "Alexander",
-  "file": "Alexander_Showcase.mp4",
-  "duration": 28.42,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Gordian Cut",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Ox-Head's Charge",
-    "t": 4.29
-   },
-   {
-    "key": "C",
-    "name": "Barley-Meal City",
-    "t": 6.83
-   },
-   {
-    "key": "V",
-    "name": "The Gap at Gaugamela",
-    "t": 10.58
-   },
-   {
-    "key": "F",
-    "name": "To the Strongest",
-    "t": 13.58
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.04
-   },
-   {
-    "key": "AWAKEN",
-    "name": "Lord of Asia",
-    "t": 22.37
+    "t": 36.42
    }
   ]
  },
  "Spartacus": {
   "slug": "Spartacus",
   "file": "Spartacus_Showcase.mp4",
-  "duration": 29.33,
+  "duration": 44.46,
   "chapters": [
    {
     "key": "Z",
@@ -432,39 +348,123 @@
    {
     "key": "X",
     "name": "Kitchen Knives and Spits",
-    "t": 6.17
+    "t": 6.96
    },
    {
     "key": "C",
     "name": "Vines of Vesuvius",
-    "t": 8.42
+    "t": 11.0
    },
    {
     "key": "V",
     "name": "The Fasces of Varinius",
-    "t": 12.17
+    "t": 15.92
    },
    {
     "key": "F",
     "name": "The Charge at the Silarus",
-    "t": 14.5
+    "t": 20.62
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.96
+    "t": 29.12
    },
    {
     "key": "AWAKEN",
     "name": "The Army of the Unchained",
-    "t": 23.29
+    "t": 34.75
+   }
+  ]
+ },
+ "Nzinga": {
+  "slug": "Nzinga",
+  "file": "Nzinga_Showcase.mp4",
+  "duration": 46.25,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "The Seat at Luanda",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Two Axes, One River",
+    "t": 6.5
+   },
+   {
+    "key": "C",
+    "name": "A Mat for the Governor",
+    "t": 10.88
+   },
+   {
+    "key": "V",
+    "name": "Kindonga Islands",
+    "t": 15.54
+   },
+   {
+    "key": "F",
+    "name": "Queen of Ndongo and Matamba",
+    "t": 21.04
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 29.54
+   },
+   {
+    "key": "AWAKEN",
+    "name": "Ngola of Two Kingdoms",
+    "t": 36.04
+   }
+  ]
+ },
+ "Alexander": {
+  "slug": "Alexander",
+  "file": "Alexander_Showcase.mp4",
+  "duration": 46.5,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Gordian Cut",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Ox-Head's Charge",
+    "t": 6.58
+   },
+   {
+    "key": "C",
+    "name": "Barley-Meal City",
+    "t": 11.25
+   },
+   {
+    "key": "V",
+    "name": "The Gap at Gaugamela",
+    "t": 16.83
+   },
+   {
+    "key": "F",
+    "name": "To the Strongest",
+    "t": 22.0
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 31.25
+   },
+   {
+    "key": "AWAKEN",
+    "name": "Lord of Asia",
+    "t": 36.71
    }
   ]
  },
  "Cleopatra": {
   "slug": "Cleopatra",
   "file": "Cleopatra_Showcase.mp4",
-  "duration": 28.33,
+  "duration": 47.25,
   "chapters": [
    {
     "key": "Z",
@@ -474,39 +474,39 @@
    {
     "key": "X",
     "name": "Basket of Figs",
-    "t": 4.12
+    "t": 6.58
    },
    {
     "key": "C",
     "name": "Pearl in Vinegar",
-    "t": 7.04
+    "t": 11.75
    },
    {
     "key": "V",
     "name": "Purple Sails at Tarsus",
-    "t": 11.25
+    "t": 17.38
    },
    {
     "key": "F",
     "name": "Queen of Kings",
-    "t": 14.04
+    "t": 22.75
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.96
+    "t": 31.54
    },
    {
     "key": "AWAKEN",
     "name": "Descended of So Many Kings",
-    "t": 22.29
+    "t": 37.0
    }
   ]
  },
  "Rasputin": {
   "slug": "Rasputin",
   "file": "Rasputin_Showcase.mp4",
-  "duration": 28.21,
+  "duration": 49.67,
   "chapters": [
    {
     "key": "Z",
@@ -516,39 +516,39 @@
    {
     "key": "X",
     "name": "The Torn Epaulette",
-    "t": 4.08
+    "t": 7.0
    },
    {
     "key": "C",
     "name": "Hole in the Ice",
-    "t": 7.12
+    "t": 11.5
    },
    {
     "key": "V",
     "name": "Letter to the Tsar",
-    "t": 10.75
+    "t": 16.58
    },
    {
     "key": "F",
     "name": "The Raised Hand",
-    "t": 13.38
+    "t": 22.04
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.83
+    "t": 32.0
    },
    {
     "key": "AWAKEN",
     "name": "The Fourth Death",
-    "t": 22.17
+    "t": 37.71
    }
   ]
  },
  "Houdini": {
   "slug": "Houdini",
   "file": "Houdini_Showcase.mp4",
-  "duration": 28.96,
+  "duration": 48.0,
   "chapters": [
    {
     "key": "Z",
@@ -558,39 +558,39 @@
    {
     "key": "X",
     "name": "The Mirror Cuffs",
-    "t": 5.17
+    "t": 6.75
    },
    {
     "key": "C",
     "name": "Walking Through a Brick Wall",
-    "t": 8.08
+    "t": 11.75
    },
    {
     "key": "V",
     "name": "Overboard Box",
-    "t": 10.46
+    "t": 18.04
    },
    {
     "key": "F",
     "name": "Rosabelle, Believe",
-    "t": 14.12
+    "t": 23.58
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.58
+    "t": 33.25
    },
    {
     "key": "AWAKEN",
     "name": "The Handcuff King",
-    "t": 22.92
+    "t": 38.71
    }
   ]
  },
  "Leonardo": {
   "slug": "Leonardo",
   "file": "Leonardo_Showcase.mp4",
-  "duration": 29.17,
+  "duration": 46.25,
   "chapters": [
    {
     "key": "Z",
@@ -600,39 +600,39 @@
    {
     "key": "X",
     "name": "Carro Armato",
-    "t": 4.75
+    "t": 6.54
    },
    {
     "key": "C",
     "name": "Ornithopter",
-    "t": 8.54
+    "t": 11.29
    },
    {
     "key": "V",
     "name": "Balestra Gigante",
-    "t": 11.08
+    "t": 16.88
    },
    {
     "key": "F",
     "name": "Lion of Lilies",
-    "t": 14.87
+    "t": 21.79
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.79
+    "t": 31.46
    },
    {
     "key": "AWAKEN",
     "name": "The Vitruvian Man",
-    "t": 23.12
+    "t": 37.17
    }
   ]
  },
  "Galileo": {
   "slug": "Galileo",
   "file": "Galileo_Showcase.mp4",
-  "duration": 27.54,
+  "duration": 48.88,
   "chapters": [
    {
     "key": "Z",
@@ -642,39 +642,39 @@
    {
     "key": "X",
     "name": "Pendulum of Pisa",
-    "t": 6.08
+    "t": 7.0
    },
    {
     "key": "C",
     "name": "Inclined Plane",
-    "t": 8.17
+    "t": 12.08
    },
    {
     "key": "V",
     "name": "Projecting the Sun",
-    "t": 10.33
+    "t": 17.46
    },
    {
     "key": "F",
     "name": "Jupiter Descends",
-    "t": 12.71
+    "t": 23.08
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.17
+    "t": 32.38
    },
    {
     "key": "AWAKEN",
     "name": "The Sun at the Center",
-    "t": 21.5
+    "t": 38.04
    }
   ]
  },
  "Ada Lovelace": {
   "slug": "Ada_Lovelace",
   "file": "Ada_Lovelace_Showcase.mp4",
-  "duration": 27.67,
+  "duration": 46.54,
   "chapters": [
    {
     "key": "Z",
@@ -684,39 +684,39 @@
    {
     "key": "X",
     "name": "Flyology",
-    "t": 5.62
+    "t": 7.08
    },
    {
     "key": "C",
     "name": "No Pretensions to Originate",
-    "t": 8.38
+    "t": 11.42
    },
    {
     "key": "V",
     "name": "Twenty-Four Thousand Cards",
-    "t": 10.46
+    "t": 16.25
    },
    {
     "key": "F",
     "name": "Note G",
-    "t": 12.83
+    "t": 22.21
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.29
+    "t": 31.21
    },
    {
     "key": "AWAKEN",
     "name": "The Engine That Was Built",
-    "t": 21.62
+    "t": 36.75
    }
   ]
  },
  "Mansa Musa": {
   "slug": "Mansa_Musa",
   "file": "Mansa_Musa_Showcase.mp4",
-  "duration": 28.42,
+  "duration": 47.62,
   "chapters": [
    {
     "key": "Z",
@@ -726,39 +726,39 @@
    {
     "key": "X",
     "name": "Staffs of Gold Before Him",
-    "t": 4.21
+    "t": 7.42
    },
    {
     "key": "C",
     "name": "The Cairo Market",
-    "t": 6.25
+    "t": 12.33
    },
    {
     "key": "V",
     "name": "The Caravan Circles the King",
-    "t": 9.75
+    "t": 17.42
    },
    {
     "key": "F",
     "name": "Twelve Years of Cheap Gold",
-    "t": 13.38
+    "t": 23.71
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.04
+    "t": 32.0
    },
    {
     "key": "AWAKEN",
     "name": "The King on the Catalan Atlas",
-    "t": 22.38
+    "t": 37.46
    }
   ]
  },
  "Ching Shih": {
   "slug": "Ching_Shih",
   "file": "Ching_Shih_Showcase.mp4",
-  "duration": 27.71,
+  "duration": 46.88,
   "chapters": [
    {
     "key": "Z",
@@ -768,39 +768,39 @@
    {
     "key": "X",
     "name": "Grapnels from the Rail",
-    "t": 5.17
+    "t": 6.54
    },
    {
     "key": "C",
     "name": "Taken for Ransom",
-    "t": 7.46
+    "t": 11.08
    },
    {
     "key": "V",
     "name": "Battle of the Tiger's Mouth",
-    "t": 9.87
+    "t": 16.21
    },
    {
     "key": "F",
     "name": "Six Flags of the Confederation",
-    "t": 12.87
+    "t": 22.21
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.33
+    "t": 31.0
    },
    {
     "key": "AWAKEN",
     "name": "Retired Undefeated",
-    "t": 21.67
+    "t": 36.42
    }
   ]
  },
  "Tomoe Gozen": {
   "slug": "Tomoe_Gozen",
   "file": "Tomoe_Gozen_Showcase.mp4",
-  "duration": 28.04,
+  "duration": 47.17,
   "chapters": [
    {
     "key": "Z",
@@ -810,39 +810,39 @@
    {
     "key": "X",
     "name": "Down the Steepest Slope",
-    "t": 5.17
+    "t": 6.62
    },
    {
     "key": "C",
     "name": "Against the Saddle",
-    "t": 8.17
+    "t": 11.67
    },
    {
     "key": "V",
     "name": "Ikki Tosen",
-    "t": 10.58
+    "t": 17.08
    },
    {
     "key": "F",
     "name": "The Charge at Awazu",
-    "t": 13.21
+    "t": 23.21
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.67
+    "t": 31.79
    },
    {
     "key": "AWAKEN",
     "name": "The Pine Grove at Awazu",
-    "t": 22.0
+    "t": 37.21
    }
   ]
  },
  "The Tortoise": {
   "slug": "The_Tortoise",
   "file": "The_Tortoise_Showcase.mp4",
-  "duration": 27.88,
+  "duration": 51.54,
   "chapters": [
    {
     "key": "Z",
@@ -852,39 +852,39 @@
    {
     "key": "X",
     "name": "The Fox Drops the Flag",
-    "t": 4.33
+    "t": 7.21
    },
    {
     "key": "C",
     "name": "Never Once Stopped",
-    "t": 7.12
+    "t": 12.58
    },
    {
     "key": "V",
     "name": "The Hare Wakes Too Late",
-    "t": 9.67
+    "t": 18.42
    },
    {
     "key": "F",
     "name": "The Winning Post",
-    "t": 13.29
+    "t": 24.37
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.25
+    "t": 34.67
    },
    {
     "key": "AWAKEN",
     "name": "The One Who Won Slowly",
-    "t": 21.75
+    "t": 40.75
    }
   ]
  },
  "Icarus": {
   "slug": "Icarus",
   "file": "Icarus_Showcase.mp4",
-  "duration": 29.25,
+  "duration": 48.75,
   "chapters": [
    {
     "key": "Z",
@@ -894,39 +894,39 @@
    {
     "key": "X",
     "name": "Wax Softened by His Thumb",
-    "t": 4.92
+    "t": 7.75
    },
    {
     "key": "C",
     "name": "Neither Sea Nor Sun",
-    "t": 7.21
+    "t": 13.17
    },
    {
     "key": "V",
     "name": "Drawn to the Open Sky",
-    "t": 11.42
+    "t": 18.33
    },
    {
     "key": "F",
     "name": "The Wax Gives Way",
-    "t": 13.83
+    "t": 24.63
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.62
+    "t": 33.25
    },
    {
     "key": "AWAKEN",
     "name": "The Boy Who Touched the Sun",
-    "t": 23.12
+    "t": 39.12
    }
   ]
  },
  "The Big Bad Wolf": {
   "slug": "The_Big_Bad_Wolf",
   "file": "The_Big_Bad_Wolf_Showcase.mp4",
-  "duration": 28.12,
+  "duration": 50.46,
   "chapters": [
    {
     "key": "Z",
@@ -936,39 +936,39 @@
    {
     "key": "X",
     "name": "Down the Chimney",
-    "t": 4.54
+    "t": 6.88
    },
    {
     "key": "C",
     "name": "Little Pig, Let Me Come In",
-    "t": 8.08
+    "t": 12.04
    },
    {
     "key": "V",
     "name": "All the Better to Eat You With",
-    "t": 10.67
+    "t": 18.04
    },
    {
     "key": "F",
     "name": "Then I'll Blow Your House In",
-    "t": 13.54
+    "t": 23.42
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.5
+    "t": 33.33
    },
    {
     "key": "AWAKEN",
     "name": "The Wolf Who Blew Down Brick",
-    "t": 22.0
+    "t": 38.83
    }
   ]
  },
  "The Monkey King": {
   "slug": "The_Monkey_King",
   "file": "The_Monkey_King_Showcase.mp4",
-  "duration": 30.88,
+  "duration": 46.21,
   "chapters": [
    {
     "key": "Z",
@@ -978,39 +978,39 @@
    {
     "key": "X",
     "name": "The Sea-Stilling Pillar",
-    "t": 5.62
+    "t": 6.46
    },
    {
     "key": "C",
     "name": "A Mouthful of Plucked Hairs",
-    "t": 8.54
+    "t": 10.88
    },
    {
     "key": "V",
     "name": "A Hundred Thousand Heavenly Soldiers",
-    "t": 11.33
+    "t": 14.92
    },
    {
     "key": "F",
     "name": "The Great Sage Was Here",
-    "t": 14.92
+    "t": 19.12
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.71
+    "t": 29.38
    },
    {
     "key": "AWAKEN",
     "name": "Victorious Fighting Buddha",
-    "t": 24.75
+    "t": 35.88
    }
   ]
  },
  "The Boy Who Cried Wolf": {
   "slug": "The_Boy_Who_Cried_Wolf",
   "file": "The_Boy_Who_Cried_Wolf_Showcase.mp4",
-  "duration": 29.08,
+  "duration": 45.88,
   "chapters": [
    {
     "key": "Z",
@@ -1020,39 +1020,39 @@
    {
     "key": "X",
     "name": "The Villagers Come Running",
-    "t": 4.58
+    "t": 6.17
    },
    {
     "key": "C",
     "name": "This Time It's Real",
-    "t": 7.38
+    "t": 10.54
    },
    {
     "key": "V",
     "name": "The Wolf Scatters the Flock",
-    "t": 11.12
+    "t": 15.04
    },
    {
     "key": "F",
     "name": "Nobody Came",
-    "t": 13.92
+    "t": 19.71
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.46
+    "t": 29.33
    },
    {
     "key": "AWAKEN",
     "name": "The Warning Heard",
-    "t": 22.96
+    "t": 34.75
    }
   ]
  },
  "Baba Yaga": {
   "slug": "Baba_Yaga",
   "file": "Baba_Yaga_Showcase.mp4",
-  "duration": 27.79,
+  "duration": 50.33,
   "chapters": [
    {
     "key": "Z",
@@ -1062,39 +1062,39 @@
    {
     "key": "X",
     "name": "Three Pairs of Hands",
-    "t": 4.54
+    "t": 6.62
    },
    {
     "key": "C",
     "name": "The Skull Lantern",
-    "t": 7.25
+    "t": 11.08
    },
    {
     "key": "V",
     "name": "Little Hut, Turn Around",
-    "t": 9.83
+    "t": 16.17
    },
    {
     "key": "F",
     "name": "My Bright Day, My Red Sun, My Dark Night",
-    "t": 12.62
+    "t": 23.25
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.17
+    "t": 33.83
    },
    {
     "key": "AWAKEN",
     "name": "The Bone Mother",
-    "t": 21.67
+    "t": 39.37
    }
   ]
  },
  "The Snow Queen": {
   "slug": "The_Snow_Queen",
   "file": "The_Snow_Queen_Showcase.mp4",
-  "duration": 29.08,
+  "duration": 46.92,
   "chapters": [
    {
     "key": "Z",
@@ -1104,39 +1104,39 @@
    {
     "key": "X",
     "name": "The Great White Sleigh",
-    "t": 4.29
+    "t": 6.83
    },
    {
     "key": "C",
     "name": "It Slipped and Shattered",
-    "t": 7.54
+    "t": 11.33
    },
    {
     "key": "V",
     "name": "The Word Was Eternity",
-    "t": 11.75
+    "t": 16.5
    },
    {
     "key": "F",
     "name": "A Hundred Halls of Drifted Snow",
-    "t": 13.92
+    "t": 21.67
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.46
+    "t": 30.71
    },
    {
     "key": "AWAKEN",
     "name": "Queen of the Mirror of Reason",
-    "t": 22.96
+    "t": 36.25
    }
   ]
  },
  "The Headless Horseman": {
   "slug": "The_Headless_Horseman",
   "file": "The_Headless_Horseman_Showcase.mp4",
-  "duration": 27.71,
+  "duration": 46.92,
   "chapters": [
    {
     "key": "Z",
@@ -1146,39 +1146,39 @@
    {
     "key": "X",
     "name": "Gallop for the Church Bridge",
-    "t": 4.54
+    "t": 6.5
    },
    {
     "key": "C",
     "name": "Something Huge in the Gloom",
-    "t": 7.21
+    "t": 11.12
    },
    {
     "key": "V",
     "name": "The Shattered Pumpkin",
-    "t": 9.79
+    "t": 16.33
    },
    {
     "key": "F",
     "name": "Every Night He Rides",
-    "t": 12.58
+    "t": 21.21
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 17.54
+    "t": 30.38
    },
    {
     "key": "AWAKEN",
     "name": "The Rider Without a Name",
-    "t": 21.58
+    "t": 36.96
    }
   ]
  },
  "The Pied Piper": {
   "slug": "The_Pied_Piper",
   "file": "The_Pied_Piper_Showcase.mp4",
-  "duration": 27.62,
+  "duration": 44.42,
   "chapters": [
    {
     "key": "Z",
@@ -1188,39 +1188,39 @@
    {
     "key": "X",
     "name": "The Children Followed, Skipping",
-    "t": 4.46
+    "t": 6.29
    },
    {
     "key": "C",
     "name": "Down into the Weser",
-    "t": 7.04
+    "t": 10.33
    },
    {
     "key": "V",
     "name": "The Door in the Koppen Hill",
-    "t": 10.04
+    "t": 14.33
    },
    {
     "key": "F",
     "name": "The Day of Saints John and Paul",
-    "t": 12.46
+    "t": 19.25
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.0
+    "t": 28.62
    },
    {
     "key": "AWAKEN",
     "name": "The Piper Who Was Never Paid",
-    "t": 21.5
+    "t": 34.17
    }
   ]
  },
  "Rip Van Winkle": {
   "slug": "Rip_Van_Winkle",
   "file": "Rip_Van_Winkle_Showcase.mp4",
-  "duration": 28.12,
+  "duration": 48.79,
   "chapters": [
    {
     "key": "Z",
@@ -1230,39 +1230,39 @@
    {
     "key": "X",
     "name": "The Stranger's Keg",
-    "t": 4.17
+    "t": 7.0
    },
    {
     "key": "C",
     "name": "Asleep in the Glen",
-    "t": 6.42
+    "t": 11.96
    },
    {
     "key": "V",
     "name": "Hudson's Crew at Ninepins",
-    "t": 10.17
+    "t": 17.5
    },
    {
     "key": "F",
     "name": "The Sign Over the Inn",
-    "t": 12.96
+    "t": 22.79
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.5
+    "t": 32.21
    },
    {
     "key": "AWAKEN",
     "name": "Patriarch of the Village",
-    "t": 22.0
+    "t": 37.79
    }
   ]
  },
  "The Kitsune": {
   "slug": "The_Kitsune",
   "file": "The_Kitsune_Showcase.mp4",
-  "duration": 29.21,
+  "duration": 46.5,
   "chapters": [
    {
     "key": "Z",
@@ -1272,39 +1272,39 @@
    {
     "key": "X",
     "name": "The Lamps Go Out",
-    "t": 4.25
+    "t": 7.17
    },
    {
     "key": "C",
     "name": "Rain from a Clear Sky",
-    "t": 8.46
+    "t": 12.08
    },
    {
     "key": "V",
     "name": "The Killing Stone",
-    "t": 12.21
+    "t": 17.5
    },
    {
     "key": "F",
     "name": "Golden Fur, White Face",
-    "t": 14.62
+    "t": 22.79
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.58
+    "t": 31.0
    },
    {
     "key": "AWAKEN",
     "name": "Tenko, the Heavenly Fox",
-    "t": 23.08
+    "t": 36.67
    }
   ]
  },
  "The Little Match Girl": {
   "slug": "The_Little_Match_Girl",
   "file": "The_Little_Match_Girl_Showcase.mp4",
-  "duration": 28.62,
+  "duration": 46.46,
   "chapters": [
    {
     "key": "Z",
@@ -1314,39 +1314,39 @@
    {
     "key": "X",
     "name": "The Great Iron Stove",
-    "t": 4.46
+    "t": 6.5
    },
    {
     "key": "C",
     "name": "The Goose with Knife and Fork",
-    "t": 7.04
+    "t": 11.29
    },
    {
     "key": "V",
     "name": "Candles That Became Stars",
-    "t": 9.83
+    "t": 15.83
    },
    {
     "key": "F",
     "name": "The Whole Bundle at Once",
-    "t": 13.46
+    "t": 21.25
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.0
+    "t": 30.42
    },
    {
     "key": "AWAKEN",
     "name": "No Cold, No Hunger, No Fear",
-    "t": 22.5
+    "t": 35.79
    }
   ]
  },
  "King Arthur": {
   "slug": "King_Arthur",
   "file": "King_Arthur_Showcase.mp4",
-  "duration": 28.83,
+  "duration": 47.08,
   "chapters": [
    {
     "key": "Z",
@@ -1356,39 +1356,39 @@
    {
     "key": "X",
     "name": "Kneel, Rise a Knight",
-    "t": 4.25
+    "t": 7.25
    },
    {
     "key": "C",
     "name": "The Grail Comes to Camelot",
-    "t": 7.12
+    "t": 11.42
    },
    {
     "key": "V",
     "name": "The Table with No Head",
-    "t": 10.58
+    "t": 16.67
    },
    {
     "key": "F",
     "name": "Thrice Brandished Above the Mere",
-    "t": 13.67
+    "t": 21.92
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.21
+    "t": 31.0
    },
    {
     "key": "AWAKEN",
     "name": "Rex Quondam, Rexque Futurus",
-    "t": 22.71
+    "t": 36.46
    }
   ]
  },
  "Anansi": {
   "slug": "Anansi",
   "file": "Anansi_Showcase.mp4",
-  "duration": 27.12,
+  "duration": 46.0,
   "chapters": [
    {
     "key": "Z",
@@ -1398,39 +1398,39 @@
    {
     "key": "X",
     "name": "Osebo's Covered Pit",
-    "t": 4.29
+    "t": 6.62
    },
    {
     "key": "C",
     "name": "The Gum Doll and the Yam Bowl",
-    "t": 6.5
+    "t": 12.29
    },
    {
     "key": "V",
     "name": "Shelter in My Calabash",
-    "t": 10.25
+    "t": 17.67
    },
    {
     "key": "F",
     "name": "Nyame's Box of Stories",
-    "t": 12.54
+    "t": 23.08
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 17.5
+    "t": 31.08
    },
    {
     "key": "AWAKEN",
     "name": "Anansesem",
-    "t": 21.0
+    "t": 36.79
    }
   ]
  },
  "Scheherazade": {
   "slug": "Scheherazade",
   "file": "Scheherazade_Showcase.mp4",
-  "duration": 30.12,
+  "duration": 47.62,
   "chapters": [
    {
     "key": "Z",
@@ -1440,39 +1440,39 @@
    {
     "key": "X",
     "name": "The Ebony Horse",
-    "t": 5.5
+    "t": 6.71
    },
    {
     "key": "C",
     "name": "Morning Overtook Her",
-    "t": 8.5
+    "t": 12.29
    },
    {
     "key": "V",
     "name": "The Palace Built in a Night",
-    "t": 11.92
+    "t": 17.5
    },
    {
     "key": "F",
     "name": "Dawn After the Thousand and First Night",
-    "t": 14.96
+    "t": 23.46
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.5
+    "t": 31.92
    },
    {
     "key": "AWAKEN",
     "name": "Queen of a Thousand and One Nights",
-    "t": 24.0
+    "t": 37.58
    }
   ]
  },
  "Medusa": {
   "slug": "Medusa",
   "file": "Medusa_Showcase.mp4",
-  "duration": 28.96,
+  "duration": 44.5,
   "chapters": [
    {
     "key": "Z",
@@ -1482,39 +1482,39 @@
    {
     "key": "X",
     "name": "Every Strand a Serpent",
-    "t": 4.96
+    "t": 6.88
    },
    {
     "key": "C",
     "name": "Golden Wings of the Gorgons",
-    "t": 8.33
+    "t": 11.38
    },
    {
     "key": "V",
     "name": "The Road of Statues",
-    "t": 12.08
+    "t": 16.5
    },
    {
     "key": "F",
     "name": "Seen Only in the Mirrored Shield",
-    "t": 14.38
+    "t": 22.0
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.33
+    "t": 29.58
    },
    {
     "key": "AWAKEN",
     "name": "The Face on Every Shield",
-    "t": 22.83
+    "t": 35.21
    }
   ]
  },
  "Jack and the Beanstalk": {
   "slug": "Jack_And_The_Beanstalk",
   "file": "Jack_And_The_Beanstalk_Showcase.mp4",
-  "duration": 28.08,
+  "duration": 46.83,
   "chapters": [
    {
     "key": "Z",
@@ -1524,39 +1524,39 @@
    {
     "key": "X",
     "name": "Bags of the Giant's Gold",
-    "t": 4.38
+    "t": 7.42
    },
    {
     "key": "C",
     "name": "Under the Copper Lid",
-    "t": 6.62
+    "t": 12.08
    },
    {
     "key": "V",
     "name": "Master! Master!",
-    "t": 8.96
+    "t": 16.08
    },
    {
     "key": "F",
     "name": "Give Me an Axe!",
-    "t": 12.71
+    "t": 22.25
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.46
+    "t": 32.04
    },
    {
     "key": "AWAKEN",
     "name": "Lord of the Castle in the Clouds",
-    "t": 21.96
+    "t": 37.46
    }
   ]
  },
  "Hansel and Gretel": {
   "slug": "Hansel_And_Gretel",
   "file": "Hansel_And_Gretel_Showcase.mp4",
-  "duration": 27.96,
+  "duration": 42.92,
   "chapters": [
    {
     "key": "Z",
@@ -1566,81 +1566,39 @@
    {
     "key": "X",
     "name": "Pebbles Like Silver Coins",
-    "t": 4.08
+    "t": 6.21
    },
    {
     "key": "C",
     "name": "One at a Time on the White Duck",
-    "t": 7.08
+    "t": 10.71
    },
    {
     "key": "V",
     "name": "Nibble, Nibble, Little Mouse",
-    "t": 9.75
+    "t": 14.96
    },
    {
     "key": "F",
     "name": "The Iron Door Slams Shut",
-    "t": 12.79
+    "t": 20.42
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.33
+    "t": 28.08
    },
    {
     "key": "AWAKEN",
     "name": "Home with Pockets Full of Pearls",
-    "t": 21.83
-   }
-  ]
- },
- "The Frog Prince": {
-  "slug": "The_Frog_Prince",
-  "file": "The_Frog_Prince_Showcase.mp4",
-  "duration": 29.5,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Plitsch, Platsch Up the Marble Stairs",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Her Favorite Plaything",
-    "t": 4.5
-   },
-   {
-    "key": "C",
-    "name": "Wait! Take Me With You!",
-    "t": 7.46
-   },
-   {
-    "key": "V",
-    "name": "So Deep No One Could See the Bottom",
-    "t": 11.17
-   },
-   {
-    "key": "F",
-    "name": "Henry, the Carriage Is Breaking!",
-    "t": 14.92
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.88
-   },
-   {
-    "key": "AWAKEN",
-    "name": "Home in the Carriage of Eight White Horses",
-    "t": 23.38
+    "t": 33.54
    }
   ]
  },
  "Rumpelstiltskin": {
   "slug": "Rumpelstiltskin",
   "file": "Rumpelstiltskin_Showcase.mp4",
-  "duration": 30.5,
+  "duration": 45.04,
   "chapters": [
    {
     "key": "Z",
@@ -1650,81 +1608,81 @@
    {
     "key": "X",
     "name": "A Bigger Room Every Night",
-    "t": 5.79
+    "t": 6.17
    },
    {
     "key": "C",
     "name": "Give Me What You Promised",
-    "t": 9.33
+    "t": 11.46
    },
    {
     "key": "V",
     "name": "By Morning, All Was Gold",
-    "t": 11.71
+    "t": 16.29
    },
    {
     "key": "F",
     "name": "Little Does My Lady Dream",
-    "t": 15.33
+    "t": 21.46
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.88
+    "t": 29.62
    },
    {
     "key": "AWAKEN",
     "name": "The Name Nobody Guessed",
-    "t": 24.38
+    "t": 35.08
    }
   ]
  },
- "Momotaro": {
-  "slug": "Momotaro",
-  "file": "Momotaro_Showcase.mp4",
-  "duration": 29.0,
+ "The Frog Prince": {
+  "slug": "The_Frog_Prince",
+  "file": "The_Frog_Prince_Showcase.mp4",
+  "duration": 47.33,
   "chapters": [
    {
     "key": "Z",
-    "name": "Donburako, Donburako",
+    "name": "Plitsch, Platsch Up the Marble Stairs",
     "t": 2.0
    },
    {
     "key": "X",
-    "name": "The Iron Gate of Onigashima",
-    "t": 4.29
+    "name": "Her Favorite Plaything",
+    "t": 7.0
    },
    {
     "key": "C",
-    "name": "Strength of a Hundred",
-    "t": 6.83
+    "name": "Wait! Take Me With You!",
+    "t": 12.0
    },
    {
     "key": "V",
-    "name": "The Ogre Chief Bows",
-    "t": 11.04
+    "name": "So Deep No One Could See the Bottom",
+    "t": 17.42
    },
    {
     "key": "F",
-    "name": "Storming Onigashima",
-    "t": 13.83
+    "name": "Henry, the Carriage Is Breaking!",
+    "t": 23.21
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.37
+    "t": 32.33
    },
    {
     "key": "AWAKEN",
-    "name": "Home with the Ogres' Treasure",
-    "t": 22.87
+    "name": "Home in the Carriage of Eight White Horses",
+    "t": 37.83
    }
   ]
  },
  "Cinderella": {
   "slug": "Cinderella",
   "file": "Cinderella_Showcase.mp4",
-  "duration": 30.62,
+  "duration": 47.88,
   "chapters": [
    {
     "key": "Z",
@@ -1734,39 +1692,81 @@
    {
     "key": "X",
     "name": "It Would Not Fit the Sisters",
-    "t": 5.17
+    "t": 7.21
    },
    {
     "key": "C",
     "name": "You Shall Go to the Ball!",
-    "t": 7.42
+    "t": 11.67
    },
    {
     "key": "V",
     "name": "Twelve Strokes of the Palace Clock",
-    "t": 12.29
+    "t": 16.12
    },
    {
     "key": "F",
     "name": "If the Slipper Fits",
-    "t": 16.04
+    "t": 21.96
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 21.0
+    "t": 33.12
    },
    {
     "key": "AWAKEN",
     "name": "Kind as She Was Beautiful",
-    "t": 24.5
+    "t": 38.58
+   }
+  ]
+ },
+ "Momotaro": {
+  "slug": "Momotaro",
+  "file": "Momotaro_Showcase.mp4",
+  "duration": 48.25,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Donburako, Donburako",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "The Iron Gate of Onigashima",
+    "t": 6.96
+   },
+   {
+    "key": "C",
+    "name": "Strength of a Hundred",
+    "t": 11.75
+   },
+   {
+    "key": "V",
+    "name": "The Ogre Chief Bows",
+    "t": 19.04
+   },
+   {
+    "key": "F",
+    "name": "Storming Onigashima",
+    "t": 24.88
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 33.17
+   },
+   {
+    "key": "AWAKEN",
+    "name": "Home with the Ogres' Treasure",
+    "t": 38.88
    }
   ]
  },
  "John Henry": {
   "slug": "John_Henry",
   "file": "John_Henry_Showcase.mp4",
-  "duration": 27.92,
+  "duration": 46.04,
   "chapters": [
    {
     "key": "Z",
@@ -1776,39 +1776,39 @@
    {
     "key": "X",
     "name": "Shaker, Hold That Steel",
-    "t": 4.25
+    "t": 6.29
    },
    {
     "key": "C",
     "name": "The Steam Drill Busted",
-    "t": 6.5
+    "t": 11.25
    },
    {
     "key": "V",
     "name": "Through the Big Bend Mountain",
-    "t": 10.0
+    "t": 15.96
    },
    {
     "key": "F",
     "name": "Fifteen Feet to the Drill's Nine",
-    "t": 12.75
+    "t": 21.25
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 18.29
+    "t": 31.29
    },
    {
     "key": "AWAKEN",
     "name": "The Steel-Driving Legend",
-    "t": 21.79
+    "t": 36.5
    }
   ]
  },
  "The Firebird": {
   "slug": "The_Firebird",
   "file": "The_Firebird_Showcase.mp4",
-  "duration": 28.71,
+  "duration": 46.63,
   "chapters": [
    {
     "key": "Z",
@@ -1818,39 +1818,39 @@
    {
     "key": "X",
     "name": "Take the Bird, Not the Cage",
-    "t": 5.17
+    "t": 6.62
    },
    {
     "key": "C",
     "name": "Every Feather Flies Home",
-    "t": 8.12
+    "t": 11.54
    },
    {
     "key": "V",
     "name": "Dance of the Enchanted Court",
-    "t": 10.96
+    "t": 16.0
    },
    {
     "key": "F",
     "name": "Lullaby for the Deathless Court",
-    "t": 13.29
+    "t": 21.5
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.08
+    "t": 30.21
    },
    {
     "key": "AWAKEN",
     "name": "Dawn over the Thrice-Tenth Kingdom",
-    "t": 22.58
+    "t": 35.79
    }
   ]
  },
  "The Thunder Sovereign": {
   "slug": "Thunder_Sovereign",
   "file": "Thunder_Sovereign_Showcase.mp4",
-  "duration": 30.38,
+  "duration": 49.5,
   "chapters": [
    {
     "key": "Z",
@@ -1860,81 +1860,39 @@
    {
     "key": "X",
     "name": "Down from the High Summit",
-    "t": 5.12
+    "t": 6.5
    },
    {
     "key": "C",
     "name": "Three Hundred Stones",
-    "t": 7.75
+    "t": 11.0
    },
    {
     "key": "V",
     "name": "Mountain on the Storm-Giant",
-    "t": 11.25
+    "t": 16.46
    },
    {
     "key": "F",
     "name": "Thunder That Ended the Titans",
-    "t": 14.08
+    "t": 23.38
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.25
+    "t": 33.17
    },
    {
     "key": "AWAKEN",
     "name": "Victor of the Titans",
-    "t": 24.04
-   }
-  ]
- },
- "The Weigher of Hearts": {
-  "slug": "Weigher_Of_Hearts",
-  "file": "Weigher_Of_Hearts_Showcase.mp4",
-  "duration": 29.75,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Feather of Truth",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Between the Gates of the Dead",
-    "t": 5.54
-   },
-   {
-    "key": "C",
-    "name": "The Forty-Two Judges",
-    "t": 8.08
-   },
-   {
-    "key": "V",
-    "name": "Jaws of the Devourer",
-    "t": 11.92
-   },
-   {
-    "key": "F",
-    "name": "Hall of Two Truths",
-    "t": 14.54
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.62
-   },
-   {
-    "key": "AWAKEN",
-    "name": "Guardian of the Scales",
-    "t": 23.42
+    "t": 38.38
    }
   ]
  },
  "The One-Eyed Wanderer": {
   "slug": "One_Eyed_Wanderer",
   "file": "One_Eyed_Wanderer_Showcase.mp4",
-  "duration": 31.25,
+  "duration": 50.17,
   "chapters": [
    {
     "key": "Z",
@@ -1944,39 +1902,81 @@
    {
     "key": "X",
     "name": "Eight Hooves Over the Gate",
-    "t": 4.5
+    "t": 7.21
    },
    {
     "key": "C",
     "name": "Nine Nights on the Windy Tree",
-    "t": 7.58
+    "t": 12.08
    },
    {
     "key": "V",
     "name": "Choosers of the Slain",
-    "t": 11.29
+    "t": 17.79
    },
    {
     "key": "F",
     "name": "Song of the Eighteen Charms",
-    "t": 14.58
+    "t": 23.54
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.5
+    "t": 32.83
    },
    {
     "key": "AWAKEN",
     "name": "The Allfather on the High Seat",
-    "t": 24.92
+    "t": 39.21
+   }
+  ]
+ },
+ "The Weigher of Hearts": {
+  "slug": "Weigher_Of_Hearts",
+  "file": "Weigher_Of_Hearts_Showcase.mp4",
+  "duration": 50.08,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Feather of Truth",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Between the Gates of the Dead",
+    "t": 6.83
+   },
+   {
+    "key": "C",
+    "name": "The Forty-Two Judges",
+    "t": 11.67
+   },
+   {
+    "key": "V",
+    "name": "Jaws of the Devourer",
+    "t": 17.46
+   },
+   {
+    "key": "F",
+    "name": "Hall of Two Truths",
+    "t": 22.92
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 33.29
+   },
+   {
+    "key": "AWAKEN",
+    "name": "Guardian of the Scales",
+    "t": 38.96
    }
   ]
  },
  "The World Serpent": {
   "slug": "World_Serpent",
   "file": "World_Serpent_Showcase.mp4",
-  "duration": 30.58,
+  "duration": 49.92,
   "chapters": [
    {
     "key": "Z",
@@ -1986,81 +1986,39 @@
    {
     "key": "X",
     "name": "Cast into the Deep",
-    "t": 5.54
+    "t": 7.42
    },
    {
     "key": "C",
     "name": "The Giant-King's Grey Cat",
-    "t": 8.46
+    "t": 11.71
    },
    {
     "key": "V",
     "name": "Hooked on the Ox-Head",
-    "t": 11.67
+    "t": 17.62
    },
    {
     "key": "F",
     "name": "Girdle of the World",
-    "t": 15.38
+    "t": 24.17
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.46
+    "t": 34.62
    },
    {
     "key": "AWAKEN",
     "name": "Risen at the World's End",
-    "t": 24.25
-   }
-  ]
- },
- "The Lord Below": {
-  "slug": "Lord_Below",
-  "file": "Lord_Below_Showcase.mp4",
-  "duration": 27.83,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Six Seeds Eaten Below",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Helm of the Unseen",
-    "t": 4.38
-   },
-   {
-    "key": "C",
-    "name": "The Narcissus Meadow",
-    "t": 6.62
-   },
-   {
-    "key": "V",
-    "name": "The Earth Gaped Open",
-    "t": 9.12
-   },
-   {
-    "key": "F",
-    "name": "Where the Five Rivers Meet",
-    "t": 11.79
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 17.71
-   },
-   {
-    "key": "AWAKEN",
-    "name": "King in the Halls of the Earth",
-    "t": 21.5
+    "t": 40.21
    }
   ]
  },
  "The Broken Moon": {
   "slug": "Broken_Moon",
   "file": "Broken_Moon_Showcase.mp4",
-  "duration": 32.67,
+  "duration": 51.62,
   "chapters": [
    {
     "key": "Z",
@@ -2070,39 +2028,39 @@
    {
     "key": "X",
     "name": "The Pieces Fell Upward",
-    "t": 5.5
+    "t": 7.75
    },
    {
     "key": "C",
     "name": "Turn Your Face",
-    "t": 8.75
+    "t": 12.96
    },
    {
     "key": "V",
     "name": "Belt of Broken Light",
-    "t": 13.08
+    "t": 18.29
    },
    {
     "key": "F",
     "name": "The Night She Broke",
-    "t": 16.62
+    "t": 24.62
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 22.54
+    "t": 34.92
    },
    {
     "key": "AWAKEN",
     "name": "Whole for One Night",
-    "t": 26.33
+    "t": 40.42
    }
   ]
  },
  "The Fire-Thief": {
   "slug": "Fire_Thief",
   "file": "Fire_Thief_Showcase.mp4",
-  "duration": 29.21,
+  "duration": 49.12,
   "chapters": [
    {
     "key": "Z",
@@ -2112,39 +2070,81 @@
    {
     "key": "X",
     "name": "Down from the Hearth of Heaven",
-    "t": 5.12
+    "t": 7.71
    },
    {
     "key": "C",
     "name": "Fire for the Clay-Born",
-    "t": 7.83
+    "t": 12.17
    },
    {
     "key": "V",
     "name": "Chained on the Caucasus",
-    "t": 10.21
+    "t": 17.54
    },
    {
     "key": "F",
     "name": "Torch Lit at the Sun's Wheel",
-    "t": 13.17
+    "t": 23.42
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.08
+    "t": 33.58
    },
    {
     "key": "AWAKEN",
     "name": "Unchained by the Hero's Arrow",
-    "t": 22.88
+    "t": 39.21
+   }
+  ]
+ },
+ "The Lord Below": {
+  "slug": "Lord_Below",
+  "file": "Lord_Below_Showcase.mp4",
+  "duration": 50.92,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Six Seeds Eaten Below",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Helm of the Unseen",
+    "t": 6.38
+   },
+   {
+    "key": "C",
+    "name": "The Narcissus Meadow",
+    "t": 11.42
+   },
+   {
+    "key": "V",
+    "name": "The Earth Gaped Open",
+    "t": 16.96
+   },
+   {
+    "key": "F",
+    "name": "Where the Five Rivers Meet",
+    "t": 23.21
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 33.67
+   },
+   {
+    "key": "AWAKEN",
+    "name": "King in the Halls of the Earth",
+    "t": 39.29
    }
   ]
  },
  "The Grey-Eyed Strategist": {
   "slug": "Grey_Eyed_Strategist",
   "file": "Grey_Eyed_Strategist_Showcase.mp4",
-  "duration": 30.0,
+  "duration": 46.5,
   "chapters": [
    {
     "key": "Z",
@@ -2154,81 +2154,39 @@
    {
     "key": "X",
     "name": "The Sky Trembled at Her Birth",
-    "t": 4.71
+    "t": 6.25
    },
    {
     "key": "C",
     "name": "The Polished Shield",
-    "t": 7.62
+    "t": 10.71
    },
    {
     "key": "V",
     "name": "The Horse Left at the Gates",
-    "t": 10.42
+    "t": 14.67
    },
    {
     "key": "F",
     "name": "Victory in Her Right Hand",
-    "t": 13.33
+    "t": 20.83
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.25
+    "t": 29.75
    },
    {
     "key": "AWAKEN",
     "name": "Guardian of the City",
-    "t": 23.67
-   }
-  ]
- },
- "The Feathered Serpent": {
-  "slug": "Feathered_Serpent",
-  "file": "Feathered_Serpent_Showcase.mp4",
-  "duration": 29.17,
-  "chapters": [
-   {
-    "key": "Z",
-    "name": "Sweeping the Road for the Rain",
-    "t": 2.0
-   },
-   {
-    "key": "X",
-    "name": "Raft of Serpents",
-    "t": 4.96
-   },
-   {
-    "key": "C",
-    "name": "Bones from the Dead Land",
-    "t": 8.46
-   },
-   {
-    "key": "V",
-    "name": "The Pyre by the Eastern Sea",
-    "t": 11.12
-   },
-   {
-    "key": "F",
-    "name": "The Promised Return",
-    "t": 13.96
-   },
-   {
-    "key": "M1",
-    "name": "M1 string",
-    "t": 19.04
-   },
-   {
-    "key": "AWAKEN",
-    "name": "Dawn of the Fifth Sun",
-    "t": 22.83
+    "t": 36.5
    }
   ]
  },
  "The Smith of the Burning Mountain": {
   "slug": "Smith_Of_The_Burning_Mountain",
   "file": "Smith_Of_The_Burning_Mountain_Showcase.mp4",
-  "duration": 31.75,
+  "duration": 48.04,
   "chapters": [
    {
     "key": "Z",
@@ -2238,39 +2196,81 @@
    {
     "key": "X",
     "name": "A Whole Day Falling",
-    "t": 4.46
+    "t": 7.12
    },
    {
     "key": "C",
     "name": "The Shield with the World on It",
-    "t": 7.54
+    "t": 12.67
    },
    {
     "key": "V",
     "name": "A Throne for the Queen of Heaven",
-    "t": 11.83
+    "t": 17.46
    },
    {
     "key": "F",
     "name": "The Bronze Giant of Crete",
-    "t": 15.71
+    "t": 22.92
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 21.63
+    "t": 31.83
    },
    {
     "key": "AWAKEN",
     "name": "Brought Back to Heaven",
-    "t": 25.42
+    "t": 37.54
+   }
+  ]
+ },
+ "The Feathered Serpent": {
+  "slug": "Feathered_Serpent",
+  "file": "Feathered_Serpent_Showcase.mp4",
+  "duration": 48.12,
+  "chapters": [
+   {
+    "key": "Z",
+    "name": "Sweeping the Road for the Rain",
+    "t": 2.0
+   },
+   {
+    "key": "X",
+    "name": "Raft of Serpents",
+    "t": 6.71
+   },
+   {
+    "key": "C",
+    "name": "Bones from the Dead Land",
+    "t": 11.75
+   },
+   {
+    "key": "V",
+    "name": "The Pyre by the Eastern Sea",
+    "t": 17.08
+   },
+   {
+    "key": "F",
+    "name": "The Promised Return",
+    "t": 22.83
+   },
+   {
+    "key": "M1",
+    "name": "M1 string",
+    "t": 32.46
+   },
+   {
+    "key": "AWAKEN",
+    "name": "Dawn of the Fifth Sun",
+    "t": 38.46
    }
   ]
  },
  "The Shapeshifting Trickster": {
   "slug": "Shapeshifting_Trickster",
   "file": "Shapeshifting_Trickster_Showcase.mp4",
-  "duration": 30.46,
+  "duration": 46.0,
   "chapters": [
    {
     "key": "Z",
@@ -2280,39 +2280,39 @@
    {
     "key": "X",
     "name": "Skin After Skin",
-    "t": 4.38
+    "t": 6.33
    },
    {
     "key": "C",
     "name": "Insults at the Sea-Giant's Feast",
-    "t": 9.33
+    "t": 10.88
    },
    {
     "key": "V",
     "name": "The Net He Wove",
-    "t": 11.96
+    "t": 15.92
    },
    {
     "key": "F",
     "name": "Bound Beneath the Serpent",
-    "t": 14.42
+    "t": 20.38
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.33
+    "t": 29.58
    },
    {
     "key": "AWAKEN",
     "name": "Unbound at the World's End",
-    "t": 24.12
+    "t": 35.29
    }
   ]
  },
  "The Sun Who Sails": {
   "slug": "Sun_Who_Sails",
   "file": "Sun_Who_Sails_Showcase.mp4",
-  "duration": 29.54,
+  "duration": 47.58,
   "chapters": [
    {
     "key": "Z",
@@ -2322,39 +2322,39 @@
    {
     "key": "X",
     "name": "Barque of Morning, Barque of Night",
-    "t": 4.42
+    "t": 6.62
    },
    {
     "key": "C",
     "name": "The Eye Sent Forth",
-    "t": 7.5
+    "t": 11.75
    },
    {
     "key": "V",
     "name": "Knives in the Seventh Hour",
-    "t": 11.17
+    "t": 16.75
    },
    {
     "key": "F",
     "name": "Through the Twelve Gates",
-    "t": 14.33
+    "t": 22.0
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 19.42
+    "t": 31.12
    },
    {
     "key": "AWAKEN",
     "name": "Boat of a Million Years",
-    "t": 23.21
+    "t": 37.08
    }
   ]
  },
  "???": {
   "slug": "Outer_God",
   "file": "Outer_God_Showcase.mp4",
-  "duration": 31.08,
+  "duration": 55.29,
   "chapters": [
    {
     "key": "Z",
@@ -2364,32 +2364,32 @@
    {
     "key": "X",
     "name": "The Door Behind the Stars",
-    "t": 6.17
+    "t": 9.62
    },
    {
     "key": "C",
     "name": "Tithe of Light",
-    "t": 8.33
+    "t": 13.88
    },
    {
     "key": "V",
     "name": "Every Lamp Goes Out",
-    "t": 11.42
+    "t": 19.92
    },
    {
     "key": "F",
     "name": "The Eye Behind the Sky",
-    "t": 14.38
+    "t": 25.04
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 20.71
+    "t": 35.79
    },
    {
     "key": "AWAKEN",
     "name": "The Night Unmasked",
-    "t": 24.83
+    "t": 43.42
    }
   ]
  }
