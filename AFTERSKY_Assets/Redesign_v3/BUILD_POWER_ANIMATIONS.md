@@ -1,7 +1,9 @@
 # Build the power animations (for the Claude session building the game)
 
 Every constellation move in v3 already has its animation clips, its particles and effects, and data for its hit
-and its movement. This page is how to turn that into working combat in Roblox. Read it before milestone **M3**
+and its movement. The clips are the **v4 animation pack**: every move is individually choreographed (no shared base
+animations), long and big (quick presses 2.5-4.5 s, F ultimates 5-9 s, Awakenings 6-10 s), with its effects staged
+on its own beats. This page is how to turn that into working combat in Roblox. Read it before milestone **M3**
 (`BUILD_ORDER.md`); the core animation install belongs to **M1**.
 
 ## What you have
@@ -12,9 +14,10 @@ and its movement. This page is how to turn that into working combat in Roblox. R
 | `data/power_animations.json` | The same spec as data (one record per move, with clip lengths and every marker time) | Tests and tools |
 | `Power_Animations/stills/<Kit>_<Key>.jpg` | The 3-frame strip of every move | Side-by-side checks in Studio |
 | `../Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Showcase.mp4` | Each kit's showcase reel: every move in an arena with training dummies at real range (floor grid 10 studs, rings 25 studs apart). Chapter times in `Showcase_Chapters.json` | The reference for timing, scale and hit reactions |
-| `../Animations/AFTERSKY_Animations.rbxmx` | The runtime and all 1,538 animations (1,077 of them power clips) | Drag into Studio |
+| `../Animations/AFTERSKY_Animations.rbxmx` | The runtime and all 1,452 animations (1,077 of them power clips) | Drag into Studio |
 | `../Animations/README.md` | Runtime manual: DataAnimator, AnimationReplication, PowerVFX (sections 2, 3, 6) | API details |
-| `../Animations/Spec/Constellation_Powers.md`, `Powers_VFX.md` | Base type of every move; every effect recipe in full | Deep detail |
+| `../Animations/Spec/Constellation_Powers.md`, `Powers_VFX.md` | What every clip does (the choreographer's note), its length and markers; every effect recipe in full | Deep detail |
+| `../Animations/Previews/Constellations/<Grade>/<Kit>/` | `<Clip>.jpg` contact sheet of every tap, M1 hit and Awakening (14 frames, times and markers); `<Kit>_Abilities.gif` all moves side by side | Pose-by-pose checks |
 
 The design file covers how a move **looks, moves and connects**. The kit rules (signature mechanics, exact CC,
 mastery effects, counters) are in `data/constellations_v3.json`, `Luau/Shared/Constellations/<Kit>.lua` and
@@ -63,13 +66,14 @@ are the class arts.
 - Kit name: `player:GetAttribute("ConstellationId")` (set by `ConstellationService`). It is the display name, the
   same key used by `ConstellationCatalog`, `PowerAnimationMap` and `PowerVFXMap` (`"Musashi"`, `"The Snow Queen"`,
   `"???"`).
-- Clips: `AnimMap.Get(kit, key)` gives `{ Name, Base, Tap, Charge, Release, ReleaseAt }`. `Charge`/`Release` are
+- Clips: `AnimMap.Get(kit, key)` gives `{ Name, Tap, Charge, Release, ReleaseAt, Length }`. `Charge`/`Release` are
   **nil for 35 F moves** that have no hold version (the hold then plays `Tap`).
-- Hit and movement: `FxMap.Get(kit, key).Strike` and `.Motion`; for the M1 string `FxMap.M1(kit, i).Strike`.
+- Hit and movement: `FxMap.Get(kit, key).Strike` and `.Motion`; the hold version hits with `.ReleaseStrike`
+  (marker and times of the `_Release` clip); for the M1 string `FxMap.M1(kit, i).Strike`.
   Require `PowerVFXMap` (pure data) on the server, not `PowerVFX`.
 - Numbers: `Catalog[kit].Moves[key]` gives `DamageTier`, `Cooldown`, `Range`, `CC`, `Hold` (text).
 - Marker times: `DataAnimator.GetMarkerTimes(DataAnimator.Resolve(clip), markerName)` gives `{ {t = ...} }`
-  (pass the resolved table, not the name). Every `Strike.at` marker exists in its Tap and Release clips, and every
+  (pass the resolved table, not the name). Every `Strike.at` marker exists in its Tap clip and every `ReleaseStrike.at` in its Release clip, and every
   `Motion.from`/`.to` marker exists in the Tap clip (checked for all 399 moves).
 
 **The flow of one move:**
@@ -90,7 +94,9 @@ are the class arts.
    (multi-hit moves list several offsets). At each `tHit`, resolve the shape from the caster's root at that moment
    (see Hits below).
 6. **Movement:** if `Motion` is set, move the caster (see Movement below).
-7. **Busy until** the clip's `HitEnd` (or the last hit + 0.15 s); the rest is recovery.
+7. **Busy until** the clip's last `HitEnd` (or the last hit + 0.15 s); the rest is recovery. v4 moves are long
+   (several strikes and a held finish), so let a dash or the next move cancel that recovery (spec 7.1) and keep the
+   caster rooted only while a `Motion` or a `SuperArmor` window says so.
 
 **Sketch** (untested reference; wire it into your framework):
 ```lua
@@ -111,7 +117,7 @@ end
 local function cast(player, kit, key, clip, holdVersion)
     local char = player.Character
     local recipe = FxMap.Get(kit, key)
-    local strike, motion = recipe.Strike, recipe.Motion
+    local strike, motion = (holdVersion and recipe.ReleaseStrike) or recipe.Strike, recipe.Motion
     Rep.Server.Play(char, clip, { fadeTime = 0.05 })
     if motion then PowerMotion.Start(player, clip, motion) end
     local t0 = markerTime(clip, strike.at)
@@ -175,11 +181,14 @@ on the caster and the target, then back to 1.
 `Motion = { type, from, to, dist, height, hold }`. The clips are keyed in place; you move the HumanoidRootPart.
 | type | What happens |
 |---|---|
-| `dash` (21 moves) | move `dist` studs along the look vector between markers `from` and `to` |
-| `teleport` (7) | blink `dist` studs forward (or to the aim point, if closer) on the `from` marker |
-| `leap` (11) | jump forward `dist` studs in an arc `height` high, from `from`, landing on `to` |
-| `hop` (6) | a small hop forward `dist` studs, `height` high, starting at `from` |
-| `rise` (64, mostly F and Awakenings) | lift `height` studs from `from`, hang for `hold` s after `to`, then settle |
+| `dash` (34 moves) | move `dist` studs along the look vector between markers `from` and `to` |
+| `teleport` (6) | blink `dist` studs forward (or to the aim point, if closer) on the `from` marker |
+| `leap` (21) | jump forward `dist` studs in an arc `height` high, from `from`, landing on `to` |
+| `hop` (2) | a small hop forward `dist` studs, `height` high, starting at `from` |
+| `rise` (12, mostly F and Awakenings) | lift `height` studs from `from`, hang for `hold` s after `to`, then settle |
+
+Airtime inside a clip (jumps up to about 4 studs, somersaults) is keyed into the animation itself; `Motion` is only
+the travel the game must apply to the root.
 
 A player's character is owned by their client, so run the motion **on the caster's client** (it knows the clip
 and the marker times; listen with `Rep.Client.GetAnimator(character)` and the track's `GetMarkerReachedSignal`).
@@ -189,11 +198,16 @@ resolves dash hits along that path. NPCs move on the server the same way.
 
 ## Step 5. The M1 string and the Awakening
 - **M1 string** (slot 2 held, `Attack`): hit `i` plays `AnimMap.M1(kit, i)`, strike `FxMap.M1(kit, i).Strike` at
-  its `HitStart`. Rules from spec 7.1: about 0.32 s between hits, reset after 0.8 s without input, 0.35 s stun
-  per hit, the last hit knocks back 8 studs. The strike data already makes the last hit the finisher.
-- **Awakening** (Mastery 500): `AnimMap.Awaken(kit)` (one clip, about 2.7 s). At its `ModelSwap` marker,
-  switch the character to the awakened look the kit text describes (recolours, a Highlight, worn parts); PowerVFX
-  plays the burst and starts the kit's **persistent aura** on `VFX_Awaken`. Hits: the Awakening `Strike` (a
+  its `HitStart` (0.16-0.69 s in, median 0.3). Each M1 clip is about 1 s with its follow-through and recovery: chain
+  the next hit from the clip's `ComboWindow` marker (most have one, median 0.41 s; else the hit + 0.15 s) by fading
+  into the next clip, so the follow-through only plays in full when the string stops. Rules from spec 7.1: reset after
+  0.8 s without input, 0.35 s stun per hit, the last hit knocks back 8 studs. The strike data already makes the last
+  hit the finisher.
+- **Awakening** (Mastery 500): `AnimMap.Awaken(kit)` (one clip, 6-10 s: a whole transformation scene). At its
+  `ModelSwap` marker, switch the character to the awakened look the kit text describes (recolours, a Highlight, worn
+  parts); PowerVFX plays the burst and starts the kit's **persistent aura** (the recipe's `persist` aura layer, on
+  its own cue near the end of the clip; every Awakening has one). Give the caster super armour for the clip, or let
+  damage interrupt it before `ModelSwap`, as the designer prefers. Hits: the Awakening `Strike` (a
   circle around the caster). While awakened, set `character:SetAttribute("Awakened", true)` and apply the kit's
   Awakening upgrades. When it ends, set it to false; each client then calls `PowerVFX.StopAura(character)` and
   restores the look.
@@ -228,15 +242,21 @@ studs, and tick:
 - **PowerVFX.lua has never run inside Roblox.** It is 5,870 lines, syntax-checked only. Expect first-run errors;
   fix them in `Animations/Roblox/PowerVFX.lua` (the source of truth) and rebuild the rbxmx with
   `python3 _Source/animation/json2luau.py`. Keep it client-only.
-- A few set-pieces don't match their move's text (The Monkey King's "A Hundred Thousand Heavenly Soldiers" shows a
-  pillar of light, not an army). The text wins: change the recipe's `hero` layer (shape and species) in
-  `_Source/animation/authoring/powers_vfx_build.py` and regenerate.
+- If a set-piece doesn't match its move's text, the text wins: change that beat's `FX("hero", ...)` cue in
+  `_Source/animation/authoring/v4/kits/<Kit>.py` and rebuild (see "Changing a move"). PowerVFX has no cat beast
+  (the Grey Cat uses `fox`), no wheel emblem (the Sun's Wheel uses `gear`), and a `peak` tower falls back to the
+  default tower: add those species to PowerVFX if the art direction wants them.
 - Some ultimates wash the whole floor in one colour; tone the `field` layer down if it hides the telegraph.
 - The reels come from our own preview renderer with block dummies, not from Roblox: match their timing, sizes and
   reactions, not their pixels. Their damage numbers are illustrative, not the Progression formulas.
 
 ## Changing a move
-The pipeline is data-first: `data/constellations_v3.json` -> `_Source/animation/authoring/powers_v3_build.py`
-(clips) -> `powers_vfx_build.py` (effect recipes, Strike, Motion) -> `_Source/animation/json2luau.py` (rbxmx) ->
-`_Source/animation/vfx_reel.py` (reels) -> `_Source/redesign/make_power_animations.py` (this design file). Change
-the earliest step that owns the thing, re-run the steps after it, and never hand-edit generated Luau.
+The pipeline is data-first. Gameplay text: `data/constellations_v3.json`. Animation and staged effects: one
+choreography file per kit, `_Source/animation/authoring/v4/kits/<Kit>.py` (format and rules in
+`v4/V4_AUTHORING.md`; `python3 v4/check_kit.py <Kit> --sheet` compiles it to a scratch folder with contact sheets,
+`v4/uniq.py --kit <Kit>` checks it moves unlike every other clip). Then:
+`_Source/animation/authoring/powers_v4_build.py` (clips, manifest, `PowerAnimationMap`, effect recipes, `Strike`,
+`Motion`, `PowerVFXMap`) -> `_Source/animation/json2luau.py` (rbxmx) -> `v4/render_previews.py` and
+`v4/render_gifs.py` (previews) -> `_Source/animation/vfx_reel.py` (reels) ->
+`_Source/redesign/make_power_animations.py` (this design file). Change the earliest step that owns the thing,
+re-run the steps after it, and never hand-edit generated Luau or JSON.

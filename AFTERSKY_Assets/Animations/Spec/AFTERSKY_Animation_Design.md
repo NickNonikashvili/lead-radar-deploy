@@ -129,10 +129,12 @@ The base kit everyone uses is **grounded and martial**, and it is the reference 
 The grade changes the feel, never the counterplay. A God Tier power still opens its hit at a readable
 moment, and a ??? stutter never hides when `HitStart` fires.
 
-The v3 constellation powers apply these grade rules on top of 25 shared base animation types (Blox Fruits-like
-snap: anticipation, trembling hold, instant release with overshoot, held release pose, quick recovery). Which
-base every ability uses, and the clip names, are in [Constellation_Powers.md](Constellation_Powers.md); the
-generator is `_Source/animation/authoring/powers_v3_build.py`; `Powers_Showcase.gif` shows all 25 bases moving. The v2 kit specs moved to `../_Legacy_v2/Spec/`.
+The constellation powers (v4) apply these grade rules inside every ability's own choreography: no shared base
+animations; each move is a small scene of gather, build, strikes and a held finish, written per ability in
+`_Source/animation/authoring/v4/kits/<Kit>.py` (rules: `v4/V4_AUTHORING.md`). Historical kits keep grounded footwork,
+Fables float and bounce, God Tier moves are heavy with long hit-stops, and the ??? hovers, never trembles and moves
+in skipped frames ("const" ease). Clip names, lengths, markers and each move's choreography note are in
+[Constellation_Powers.md](Constellation_Powers.md); the build is `_Source/animation/authoring/powers_v4_build.py`. The v2 kit specs moved to `../_Legacy_v2/Spec/`.
 
 ### 2.3 Per class
 | Class | Weapon sets | Body language |
