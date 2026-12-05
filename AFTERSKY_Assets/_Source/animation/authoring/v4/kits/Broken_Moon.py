@@ -5,7 +5,7 @@ upward, then sudden heavy drops. Her hands trace crescents and circles; her gest
 high, a pointing arm, a beckon home) and a shield-bearer's (arms flung wide in front of the people behind her).
   M1   moon-palm string: a crescent swipe with the body bent like a crescent, a low crescent with the other palm
        (one arm curved overhead), a rising palm that lifts her weightless off the ground, and a gravity press: she
-       floats up with her arms high and drops heavy onto one knee, both palms pressing down.
+       floats up curled small and sinks like a stone into a deep horse stance, both palms pressing down.
   Z    Light on the Lost Road: a lantern hand held high, the other shading her eyes, she scans the horizon, finds the
        lost, points, and the column of moonlight falls; then she beckons them home twice and clasps her hands.
   X    The Pieces Fell Upward: crouched, she falls UP, tumbling backward head over heels to hang upside down at the
@@ -100,22 +100,23 @@ M1 = [
                  rw=(-50, 0, 0), L=(-0.55, -0.55, 0.2, 0.85), feet=air(0.3, 0.1), legs=POINTED, air=True),
           ease="inout", hold=0.08),
     ], notes="Down low, then a rising palm that lifts her weightless off the ground for a moment."),
-    # 4. the gravity press: she floats up with arms high and drops heavy onto one knee, both palms pressing the air
-    #    down and forward like a weight
+    # 4. the gravity press: she floats up curled small, hands crossed at her chest, then sinks like a stone into a
+    #    deep upright horse stance, both palms pressing down at her sides as if pushing the air into the ground
     Clip([
-        K(0.15, S(lt=(10, 0, 0), lt_p=(0, 0.6, 0), ut=(10, 0, 0), head=(-4, 0, 0), R=(0.35, 0.9, 0.1, 0.9),
-                  L=(-0.35, 0.9, 0.1, 0.9), feet=air(0.4, 0.3), legs=POINTED, air=True), ease="out", hold=0.06),
-        K(0.09, S(lt=(-34, 0, 0), lt_p=(0, -0.92, 0), ut=(-12, 0, 0), head=(18, 0, 0), R=(0.3, -0.6, -0.75, 0.95),
-                  rw=(-80, 0, 0), L=(-0.3, -0.6, -0.75, 0.95), lw=(-80, 0, 0), feet=kneel("L")),
+        K(0.15, S(lt=(-6, 0, 0), lt_p=(0, 0.8, 0), ut=(-6, 0, 0), head=(-10, 0, 0), R=(-0.3, 0.3, -0.5, 0.42),
+                  L=(0.3, 0.3, -0.5, 0.42), feet=air(0.4, 0.8), legs=TUCK, air=True), ease="out", hold=0.06,
+          tremble=1.0),
+        K(0.09, S(lt=(6, 0, 0), lt_p=(0, -0.95, 0), ut=(6, 0, 0), head=(-6, 0, 0), R=(0.65, -0.72, -0.15, 0.9),
+                  rw=(-80, 0, 0), L=(-0.65, -0.72, -0.15, 0.9), lw=(-80, 0, 0), feet=wide(1.3)),
           ease="in", snap=0.15, hitstop=0.12, hit=True,
           fx=[FX("ring", anchor="feet", radius=10, dur=0.5, width=1.6, count=2, color="second"),
               FX("cone", anchor="front", dist=1, length=14, angle=50, dur=0.4, color="main"),
-              FX("cracks", anchor="front", dist=6, radius=9, dur=1.2, color="second"),
+              FX("cracks", anchor="feet", radius=9, dur=1.2, color="second"),
               FX("shake", intensity=0.4, dur=0.25)]),
-        K(0.2, S(lt=(-28, 0, 0), lt_p=(0, -0.88, 0), ut=(-8, 0, 0), head=(14, 0, 0), R=(0.3, -0.62, -0.7, 0.92),
-                 rw=(-70, 0, 0), L=(-0.3, -0.62, -0.7, 0.92), lw=(-70, 0, 0), feet=kneel("L")), hold=0.24),
-    ], notes="Floats up with her arms high, then drops heavy onto one knee, both palms pressing down and forward, "
-             "shoving 10 studs; 0.35 s stagger."),
+        K(0.2, S(lt=(4, 0, 0), lt_p=(0, -0.9, 0), ut=(4, 0, 0), head=(-4, 0, 0), R=(0.65, -0.7, -0.2, 0.88),
+                 rw=(-70, 0, 0), L=(-0.65, -0.7, -0.2, 0.88), lw=(-70, 0, 0), feet=wide(1.3)), hold=0.24),
+    ], notes="Floats up curled small, then sinks like a stone into a deep upright horse stance, both palms pressing "
+             "down at her sides, shoving 10 studs; 0.35 s stagger."),
 ]
 
 # =========================================================================================== Z: Light on the Lost Road
