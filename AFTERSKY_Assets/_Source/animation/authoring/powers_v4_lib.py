@@ -770,11 +770,15 @@ def _compile_clip(ctx, group, name, clip, kind, flags, start=REST):
     # resolve fx cue markers
     cues = []
     auto = 0
+    named = {}                                  # cues at the same moment share one marker
     for ct, c in sorted(b.cues, key=lambda x: x[0]):
         at = c.pop("at", None)
         if not at:
-            auto += 1
-            at = "VFX_%s_%d" % (re.sub(r"[^A-Za-z0-9]", "", kind), auto)
+            key_t = round(ct, 3)
+            if key_t not in named:
+                auto += 1
+                named[key_t] = "VFX_%s_%d" % (re.sub(r"[^A-Za-z0-9]", "", kind), auto)
+            at = named[key_t]
         if not any(abs(mt - ct) < 1e-4 and mn == at for mt, mn in b.markers):
             b.markers.append((ct, at))
         c["at"] = at

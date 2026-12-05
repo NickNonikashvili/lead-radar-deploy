@@ -1,5 +1,5 @@
 --[[
-	AFTERSKY v3 PowerVFX (ModuleScript, ReplicatedStorage.AFTERSKY_Animations.PowerVFX)
+	AFTERSKY v4 PowerVFX (ModuleScript, ReplicatedStorage.AFTERSKY_Animations.PowerVFX)
 
 	Client-side particles and effects for the constellation powers. Plays the generated recipes in PowerVFXMap
 	(Spec/Powers_VFX.md: one recipe per ability, a list of layers, each an effect type `fx` fired on an animation
@@ -29,6 +29,7 @@
 	  PowerVFX.GetStrike("Musashi", "Z")       -- { at, times, shape = cone|line|circle|point, reach/radius/angle/
 	                                            --   width/centre, knock = back|up|down|pull|none, power }
 	  PowerVFX.GetStrike("Musashi", "M1", 5)   -- one hit of the M1 string
+	  PowerVFX.GetStrike("Musashi", "Z", nil, "Release")   -- the hold version's hit timing
 	  PowerVFX.GetMotion("Musashi", "X")       -- { type = dash|teleport|leap|hop|rise, from, to, dist, height, ... }
 	  PowerVFX.HitSpark(hitPos, PowerVFX.Map.Get("Musashi", "Z"))   -- small impact burst where a target was hit
 
@@ -2512,6 +2513,14 @@ SCREEN.flash = function(layer, recipe, pos)
 		tweenProps(cc, dur * 1.4, { Brightness = 0, Contrast = 0, Saturation = 0 })
 		tempScreenItem(cc, dur * 1.4 + 0.05)
 	end
+end
+
+-- v4: the hold version of a move (its _Release clip) has its own, bigger layers on its own markers.
+local function layersFor(recipe, phase)
+	if phase == "Release" and type(recipe.ReleaseLayers) == "table" then
+		return recipe.ReleaseLayers
+	end
+	return recipe.Layers or {}
 end
 
 local function zoneReach(recipe)
@@ -5454,7 +5463,7 @@ local function onMarker(animator, track, markerName)
 		startHold(character, track, info.recipe, opts, markerName)
 		return
 	end
-	for i, layer in ipairs(info.recipe.Layers or {}) do
+	for i, layer in ipairs(layersFor(info.recipe, info.phase)) do
 		if layer.at == markerName then
 			spawnLayer(character, layer, info.recipe, opts, i)
 		end
@@ -5700,7 +5709,7 @@ function PowerVFX.Play(character, kitName, key, opts)
 		return pb
 	end
 	local times = markerTimes(kitName, key, opts)
-	for i, layer in ipairs(recipe.Layers or {}) do
+	for i, layer in ipairs(layersFor(recipe, opts.Phase)) do
 		local t = times[layer.at]
 		if t == nil then
 			t = DEFAULT_TIMES[layer.at] or 0.3
@@ -5759,13 +5768,17 @@ local function recipeFor(kitName, key, hitIndex)
 	return Map.Get(kitName, key)
 end
 
---[[ GetStrike(kitName, key, hitIndex?) -> table?   what the hit does to targets (generated, read-only data):
-	{ at = marker, times = { seconds after `at`, ... }, shape = "cone" | "line" | "circle" | "point", reach / radius /
-	angle / width / centre (studs, degrees), knock = "back" | "up" | "down" | "pull" | "none", power }.
-	key "M1" reads hit `hitIndex` (default 1, wraps) of the M1 string. Nil when the recipe has none. ]]
-function PowerVFX.GetStrike(kitName, key, hitIndex)
+--[[ GetStrike(kitName, key, hitIndex?, phase?) -> table?   what the hit does to targets (generated, read-only data):
+	{ at = marker, times = { seconds after `at`, one per hit window }, shape = "cone" | "line" | "circle" | "point",
+	reach / radius / angle / width / centre (studs, degrees), knock = "back" | "up" | "down" | "pull" | "none", power }.
+	key "M1" reads hit `hitIndex` (default 1, wraps) of the M1 string. phase "Release": the hold version's timing
+	(ReleaseStrike). Nil when the recipe has none. ]]
+function PowerVFX.GetStrike(kitName, key, hitIndex, phase)
 	local ok, recipe = pcall(recipeFor, kitName, key, hitIndex)
 	if ok and type(recipe) == "table" then
+		if phase == "Release" and recipe.ReleaseStrike then
+			return recipe.ReleaseStrike
+		end
 		return recipe.Strike
 	end
 	return nil
