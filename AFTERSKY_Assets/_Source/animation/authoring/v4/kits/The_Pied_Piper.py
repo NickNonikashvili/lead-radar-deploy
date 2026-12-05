@@ -20,18 +20,18 @@ march or a courtly bow, with the long pipe held steeply down from his lips whene
 """
 from powers_v4_lib import *  # noqa: F401,F403
 
-PIPE_R = (-0.3, 0.35, -0.8, 0.55)         # the right hand at his chin, the pipe running steeply down in front
-PIPE_AIM = (0.05, -0.75, -0.65)
-PIPE_L = (0.7, 0.1, -0.7, 0.9)            # the left hand fingering lower down the pipe
-UP_AIM = (0.05, 0.35, -0.95)              # the pipe tipped up for a shrill note (one hand)
+# playing: the mouthpiece end of the long pipe at his lips, both hands down its length, the pipe running steeply
+# down in front of him (the right hand low, the left just under his chin)
+PIPE_R = (-0.38, -0.31, -0.87, 1.0)
+PIPE_AIM = (0.02, -0.7, -0.7)
+BLAST_R = (-0.3, -0.05, -0.95, 1.0)       # the pipe raised level for a shrill note
+BLAST_AIM = (0.02, -0.45, -0.9)
 HAT_L = (0.3, 0.85, -0.3, 0.55)           # left hand at his hat brim
 
 
 def piping(**kw):
     kw.setdefault("R", PIPE_R)
     kw.setdefault("aim", PIPE_AIM)
-    kw.setdefault("L", PIPE_L)
-    kw.setdefault("one_hand", True)
     return S(**kw)
 
 
@@ -81,13 +81,13 @@ M1 = [
     # 4. the shrill note: pipe to his lips in a crouch, then blown tipped up from tiptoe, arched back
     Clip([
         K(0.15, piping(lt=(-12, 0, 0), lt_p=(0, -0.45, 0), ut=(-10, 0, 0), head=(4, 0, 0), feet=wide(0.85))),
-        K(0.1, S(lt=(10, 0, 0), lt_p=(0, -0.05, 0), ut=(14, 0, 0), head=(10, 0, 0), R=PIPE_R, aim=UP_AIM,
+        K(0.1, S(lt=(10, 0, 0), lt_p=(0, -0.05, 0), ut=(14, 0, 0), head=(10, 0, 0), R=BLAST_R, aim=BLAST_AIM,
                  one_hand=True, L=(-0.8, 0.3, 0.2, 0.9), feet=tiptoe(0.6)), snap=0.15, hitstop=0.08, hit=True,
           mark="Release",
           fx=[FX("projectile", anchor="tip", size=2.8, range=25, speed=160, trail=True, impact=True, color="main",
                  motif="note"),
               FX("ring", anchor="tip", radius=5, dur=0.4, width=0.8, air=True, color="second")]),
-        K(0.2, S(lt=(8, 0, 0), lt_p=(0, -0.06, 0), ut=(12, 0, 0), head=(8, 0, 0), R=PIPE_R, aim=UP_AIM,
+        K(0.2, S(lt=(8, 0, 0), lt_p=(0, -0.06, 0), ut=(12, 0, 0), head=(8, 0, 0), R=BLAST_R, aim=BLAST_AIM,
                  one_hand=True, L=(-0.8, 0.35, 0.2, 0.9), feet=tiptoe(0.6)), hold=0.3, tremble=1.4,
           fx=[FX("burst", anchor="tip", size=1.6, count=14, dur=0.8, color="second", motif="note")]),
     ], notes="Pipe to his lips in a crouch, then a shrill note blown pipe-up from tiptoe, arched back, trilling."),
@@ -111,7 +111,7 @@ Z = Move(
           ease="inout", label="gather", hold=0.3, tremble=1.6,
           fx=[FX("charge", anchor="head", size=2.4, dur=0.6, color="main")]),
         # the shrill third note, pipe up, on tiptoe: 70 studs
-        K(0.1, S(lt=(-6, 0, 0), lt_p=(0, -0.05, 0), ut=(-2, 0, 0), head=(6, 0, 0), R=PIPE_R, aim=UP_AIM,
+        K(0.1, S(lt=(-6, 0, 0), lt_p=(0, -0.05, 0), ut=(-2, 0, 0), head=(6, 0, 0), R=BLAST_R, aim=BLAST_AIM,
                  one_hand=True, L=(-0.85, 0.35, 0.2, 0.95), feet=tiptoe(0.6)), snap=0.2, hitstop=0.1, hit=True,
           mark="Release", label="release",
           fx=[FX("projectile", anchor="tip", size=3.4, range=70, speed=200, trail=True, impact=True, color="main",
@@ -322,7 +322,7 @@ F = Move(
                        legs=knee_lift("L", 95, -100)), ease="inout",
           fx=[FX("ring", anchor="feet", radius=70, dur=0.45, width=2.0, color="accent")]),
         # the crescendo: arched back on tiptoe, the pipe tipped to the sky
-        K(0.3, S(lt=(14, 0, 0), lt_p=(0, -0.05, 0), ut=(18, 0, 0), head=(22, 0, 0), R=PIPE_R, aim=(0.05, 0.7, -0.7),
+        K(0.3, S(lt=(14, 0, 0), lt_p=(0, -0.05, 0), ut=(18, 0, 0), head=(22, 0, 0), R=(-0.25, 0.2, -0.95, 1.0), aim=(0.02, -0.2, -0.98),
                  one_hand=True, L=(-0.85, 0.4, 0.2, 0.95), feet=tiptoe(0.55)), ease="inout", hold=0.5, tremble=2.4,
           fx=[FX("rays", anchor="feet", radius=40, count=9, height=160, dur=2.0, color="main"),
               FX("lift", anchor="feet", radius=50, count=34, dur=1.4, color="second"),
