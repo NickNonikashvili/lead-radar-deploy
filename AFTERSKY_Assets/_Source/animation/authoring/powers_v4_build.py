@@ -332,8 +332,11 @@ def write_docs(kits, results, man, rec, uniq_pairs, n_bad):
                 d, _w = files[n]
                 md.append("| `%s` | %.2f s | %s | %s |" % (n, d["length"], d["notes"].replace("|", "/"), _marks(d)))
             md.append("")
-    with open(os.path.join(SPEC, "Constellation_Powers.md"), "w") as f:
-        f.write("\n".join(md))
+    if len(by) == len(kits):        # a partial (--only) build would drop the other kits' tables: keep the old file
+        with open(os.path.join(SPEC, "Constellation_Powers.md"), "w") as f:
+            f.write("\n".join(md))
+    else:
+        print("partial build: Spec/Constellation_Powers.md left as it was (run a full build to refresh it)")
     # effects doc
     v = ["# Constellation powers: effects (v4)", "",
          "Every ability's effects are written into its own choreography: each beat of the animation can carry effect "
@@ -440,8 +443,9 @@ def main():
     report = OrderedDict(kits=len(results), clips=sum(len(r["files"]) for r in results.values()),
                          warnings=warnings, closest_pairs=[[round(d, 1), a, b] for d, a, b in pairs[:40]],
                          pairs_under_threshold=[[round(d, 1), a, b] for d, a, b in bad])
-    with open(os.path.join(SPEC, "powers_v4_report.json"), "w") as f:
-        json.dump(report, f, indent=1)
+    if len(results) == len(kits):   # the pack-wide report only comes from a full build
+        with open(os.path.join(SPEC, "powers_v4_report.json"), "w") as f:
+            json.dump(report, f, indent=1)
     print(f"{report['clips']} clips; {len(warnings)} warnings; {len(bad)} clip pairs under {uniq.MIN_DIST:.0f} deg; "
           f"closest {pairs[0][0]:.1f} ({pairs[0][1]} / {pairs[0][2]})" if pairs else "")
     for w in warnings[:40]:

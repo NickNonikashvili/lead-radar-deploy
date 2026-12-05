@@ -975,6 +975,10 @@ def _strike_times(st, d):
     at = st.get("at") or ("HitStart" if hits else None)
     if at is None:
         return None
+    if hits and not any(m["name"] == at for m in d["markers"]):
+        # e.g. a hold release that starts after the tap's strike marker: hit on the release clip's own HitStarts
+        at = "HitStart"
+        st.pop("times", None)
     st["at"] = at
     if "times" not in st:
         t0 = min((m["t"] for m in d["markers"] if m["name"] == at), default=None)
