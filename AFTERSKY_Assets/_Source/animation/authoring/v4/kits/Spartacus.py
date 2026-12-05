@@ -18,6 +18,27 @@ Every Chain Is Mine.
        gauntlets, he hammers the gauntlets together like an anvil twice, a fist raised over his army.
 """
 from powers_v4_lib import *  # noqa: F401,F403
+from powers_v4_lib import _auto_release
+
+# ---- flip workaround ------------------------------------------------------------------------------------------------
+# After a flip=-360 beat the library keeps a -360 pitch offset, so solve() treats every later pose (and the closing
+# REST) as airborne: tucked legs, no floor pass. planted() bakes the grounded IK legs and root height into a pose so
+# it lands correctly after a flip; clips with a flip end on planted(REST) themselves (end_rest=False).
+_CTX = Ctx("Historical", "sword")
+_LEGJ = ("RightUpperLeg", "RightLowerLeg", "RightFoot", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot")
+
+
+def planted(spec):
+    P, _ = solve(spec, _CTX)
+    out = dict(spec, legs={j: tuple(P[j]["r"]) for j in _LEGJ})
+    out["lt_p"] = tuple(P["LowerTorso"].get("p", (0, 0, 0)))
+    return out
+
+
+def release_planted(tap):
+    rl = _auto_release(tap)
+    rl.end_rest = False
+    return rl
 
 # ---- the one recurring stance: thracian guard, sica low and forward, parmula arm high -------------------------------
 GUARD = S(lt=(-8, -14, 0), lt_p=(0, -0.55, 0), ut=(-2, -6, 0),
@@ -87,8 +108,10 @@ M1 = [
 Z = Move(
     tap=Clip([
         # wrists bound together low in front, head bowed, straining against the chain
-        K(0.35, S(lt=(-14, 0, 0), lt_p=(0, -0.85, 0), ut=(-10, 0, 0), head=(-16, 0, 0), R=(0.12, -0.55, -0.6, 0.55),
-                  aim=(0.1, -1, 0.1), L=(-0.12, -0.55, -0.6, 0.55), feet=wide(1.1)), ease="inout", label="gather",
+        K(0.2, S(lt=(-6, 0, 0), lt_p=(0, -0.5, 0), ut=(-4, 0, 0), head=(-10, 0, 0), R=(0.3, -0.75, -0.35, 0.75),
+                 aim=(0.4, -0.6, -0.7), L=(-0.3, -0.75, -0.35, 0.75), feet=wide(1.0)), ease="inout"),
+        K(0.2, S(lt=(-14, 0, 0), lt_p=(0, -0.85, 0), ut=(-10, 0, 0), head=(-16, 0, 0), R=(0.12, -0.55, -0.6, 0.55),
+                  aim=(0.35, -0.5, -0.8), L=(-0.12, -0.55, -0.6, 0.55), feet=wide(1.1)), ease="inout", label="gather",
           hold=0.4, tremble=2.2,
           fx=[FX("charge", anchor="hands", size=2.6, dur=0.8, color="main"),
               FX("ring", anchor="feet", radius=8, dur=0.6, width=0.9, color="dark")]),
@@ -134,11 +157,11 @@ X = Move(
         K(0.2, S(lt=(-10, 22, 0), lt_p=(0, -0.55, 0), ut=(-6, 12, 0), head=(-8, -10, 0), L=(-0.4, -0.85, 0.35, 0.72),
                  R=(0.4, -0.2, -0.8, 0.7), aim=(0, 0.2, -1), feet=stand(0.8))),
         # a crossover hop, the spit already drawn back
-        K(0.18, S(lt=(-4, 50, 0), lt_p=(0, 0.8, 0), ut=(0, 24, 0), L=(-0.2, 0.25, 1, 0.95),
+        K(0.18, S(lt=(-4, 34, 0), lt_p=(0, 0.8, 0), ut=(0, 20, 0), L=(-0.2, 0.25, 1, 0.95),
                   R=(0.25, 0.25, -1, 0.8), aim=(0, 0.2, -1), feet=air(0.5, 0.5), air=True)),
         # plant: the javelin wind-up, right shoulder at the target, sica pointing the way, back arched
-        K(0.14, S(lt=(10, 58, -6), lt_p=(0, -0.6, 0), ut=(14, 22, 0), head=(0, -10, 0), L=(0.05, 0.35, 1, 1),
-                  R=(0.2, 0.1, -1, 0.9), aim=(0, 0.1, -1), feet=lunge("R", 1.5)), ease="in", label="gather",
+        K(0.16, S(lt=(10, 46, -6), lt_p=(0, -0.6, 0), ut=(14, 28, 0), head=(0, -10, 0), L=(0.05, 0.35, 1, 1),
+                  R=(0.2, 0.1, -1, 0.9), aim=(0, 0.1, -1), feet=lunge("R", 1.5)), ease="out", label="gather",
           hold=0.3, tremble=1.6,
           fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.5, color="main"),
               FX("burst", anchor="hand_l", size=0.8, count=6, dur=0.4, color="second", motif="ember")]),
@@ -200,20 +223,23 @@ C = Move(
                   L=(-0.5, 0.5, -0.3, 0.8), feet=air(0.5, 0.8), air=True), flip=-360,
           fx=[FX("burst", anchor="root", size=2.2, count=16, dur=1.0, color="accent", motif="dust")]),
         # the falling sica strike behind them, to one knee
-        K(0.13, S(lt=(-30, 0, 0), lt_p=(0, -1.1, 0), ut=(-14, 0, 0), head=(14, 0, 0), R=(0.1, -0.6, -0.8, 1),
-                  aim=(0, -0.9, -0.4), L=(-0.6, -0.4, 0.2, 0.8), feet=kneel("L")),
+        K(0.13, planted(S(lt=(-30, 0, 0), lt_p=(0, -1.1, 0), ut=(-14, 0, 0), head=(14, 0, 0),
+                          R=(0.1, -0.6, -0.8, 1), aim=(0, -0.9, -0.4), L=(-0.6, -0.4, 0.2, 0.8), feet=kneel("L"))),
           ease="in", hitstop=0.18, hit=True, mark=["Land", "Impact"],
           fx=[FX("ring", anchor="feet", radius=12, width=2.2, dur=0.6, color="main"),
               FX("cracks", anchor="front", dist=3, radius=12, dur=1.2, color="second"),
               FX("burst", anchor="front", dist=3, size=2.6, count=26, dur=0.8, color="main", motif="leaf"),
               FX("shake", intensity=0.6, dur=0.3)]),
         # rise to a low guard while leaves and ash come down
-        K(0.3, S(lt=(-8, -14, 0), lt_p=(0, -0.6, 0), ut=(-2, -6, 0), R=(0.45, -0.4, -0.75, 0.8), aim=(0.1, 0.1, -1),
-                 L=(-0.15, 0.15, -0.85, 0.62), feet=lunge("R", 1.1)), ease="inout", hold=0.5,
+        K(0.3, planted(S(lt=(-10, -10, 0), lt_p=(0, -0.65, 0), ut=(-2, -6, 0), R=(0.45, -0.4, -0.75, 0.8),
+                         aim=(0.1, 0.1, -1), L=(-0.15, 0.15, -0.85, 0.62), feet=wide(0.95))), ease="inout", hold=0.5,
           fx=[FX("burst", anchor="root", size=3.6, count=26, dur=1.8, color="main", motif="leaf")]),
-    ], notes="Vine whirled overhead and cast, a crouch on the taut rope, a long swing, a front flip, a falling strike."),
+        K(0.38, planted(REST), ease="inout"),
+    ], end_rest=False,
+        notes="Vine whirled overhead and cast, a crouch on the taut rope, a long swing, a front flip, a falling strike."),
     strike=strike("circle", knock="none", power=10, radius=12),
     motion=leap("VFX_Swing", "Land", 40, 12),
+    release=None,  # set below (post-flip landing)
     hold_fx=[FX("tether", anchor="hand_l", dist=12, width=0.8, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="leaf")],
 )
@@ -299,7 +325,7 @@ F = Move(
                  particles=True),
               FX("burst", anchor="front", dist=4, size=1.6, count=14, dur=0.5, color="second", motif="spark")]),
         K(0.14, S(lt=(-30, -30, 0), lt_p=(0, -0.6, 0), ut=(-8, -25, 0), L=(0.8, 0.0, -0.5, 1),
-                  R=(0.6, -0.4, 0.6, 0.9), aim=(0.4, -0.2, 0.9), feet=lunge("L", 1.5)), snap=0.15, hitstop=0.07,
+                  R=(0.3, -0.6, -0.4, 0.8), aim=(0.2, -0.2, -1), feet=lunge("R", 1.5)), snap=0.15, hitstop=0.07,
           hit=True,
           fx=[FX("slash", anchor="root", radius=10, arc=200, tilt=-10, spin=-1, width=2.0, dur=0.25, color="second",
                  particles=True),
@@ -330,12 +356,12 @@ F = Move(
               FX("zone", anchor="front", dist=4, radius=20, dur=2.2, dome=True, color="second"),
               FX("shake", intensity=1.2, dur=0.9)]),
         # down on one knee in the blow, breathing
-        K(0.2, S(lt=(-20, 0, 0), lt_p=(0, -1.3, 0), ut=(-8, 0, 0), head=(-6, 0, 0), R=(0.2, -0.8, -0.5, 0.9),
-                 aim=(0, -1, -0.1), L=(-0.3, -0.4, -0.5, 0.6), feet=kneel("R")), ease="inout", hold=0.6,
+        K(0.2, S(lt=(-20, 0, 0), lt_p=(0, -1.3, 0), ut=(-8, 0, 0), head=(-6, 0, 0), R=(0.3, -0.7, -0.6, 0.9),
+                 aim=(0.1, -0.7, -0.7), L=(-0.3, -0.4, -0.5, 0.6), feet=kneel("R")), ease="inout", hold=0.6,
           tremble=0.8),
         # he rises, left fist in the air, broken chains falling around him
         K(0.5, S(lt=(4, 0, 0), lt_p=(0, -0.2, 0), ut=(8, 0, 0), head=(8, 0, 0), L=(-0.25, 1, -0.1, 1),
-                 R=(0.4, -0.8, 0.1, 0.9), aim=(0.3, -0.9, 0.1), feet=stand(0.7)), ease="inout", hold=0.7,
+                 R=(0.45, -0.75, -0.25, 0.9), aim=(0.4, -0.5, -0.75), feet=stand(0.7)), ease="inout", hold=0.7,
           fx=[FX("burst", anchor="root", size=4.0, count=30, dur=2.0, color="second", motif="spark")]),
     ], notes="Waves off the horse, fist into the earth, chains erupt, a charge with three cuts, a leaping blow, a fist."),
     strike=strike("line", knock="down", power=14, reach=70, width=10),
@@ -348,7 +374,7 @@ F = Move(
 AWAKEN = Clip([
     # kneeling, wrists shackled together before him, head bowed
     K(0.6, S(lt=(-6, 0, 0), lt_p=(0, -1.3, 0), ut=(-8, 0, 0), head=(-20, 0, 0), R=(0.1, -0.6, -0.55, 0.55),
-             aim=(0.1, -1, 0.1), L=(-0.1, -0.6, -0.55, 0.55), feet=kneel("L")), ease="inout", hold=0.6,
+             aim=(0.35, -0.5, -0.8), L=(-0.1, -0.6, -0.55, 0.55), feet=kneel("L")), ease="inout", hold=0.6,
       fx=[FX("darken", intensity=0.45, dur=7.5), FX("aura", anchor="root", size=1.4, dur=1.6, color="dark")]),
     # he strains: the chain creaks, sparks gather at the cuffs
     K(0.6, S(lt=(4, 0, 0), lt_p=(0, -1.1, 0), ut=(10, 0, 0), head=(6, 0, 0), R=(0.28, -0.25, -0.6, 0.6),
@@ -395,5 +421,7 @@ AWAKEN = Clip([
     # landing ready in the thracian guard
     K(0.6, GUARD, ease="inout", hold=0.5),
 ], notes="Kneeling in shackles, strains them apart, stands, they burst into molten gauntlets, the anvil, a raised fist.")
+
+C.release = release_planted(C.tap)       # the auto hold version would close on a tucked REST after the flip
 
 KIT = Kit("Spartacus", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN)
