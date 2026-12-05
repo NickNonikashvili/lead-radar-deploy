@@ -18,7 +18,17 @@ Her whole kit is ballet and wing-beats: arabesques, pirouettes, fouettes, a gran
        rises with palms joined in a flame point, bursts into the bird-woman, turns in the air beating her wings and
        lands in an arabesque.
 """
+import math
+
 from powers_v4_lib import *  # noqa: F401,F403
+
+
+def turned(yaw, d):
+    """An arm direction written relative to a chest turned `yaw` degrees (lt y + ut y), in character space."""
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    x, y, z = d[:3]
+    return (x * c + z * s, y, -x * s + z * c) + tuple(d[3:])
+
 
 def toe_l(lift=0.2):
     """Standing on the left foot (on the toes when lift > 0); the right leg is posed by `legs`."""
@@ -102,18 +112,22 @@ M1 = [
 # =========================================================================================== Z: Ivan Caught Only a Feather
 Z = Move(
     tap=Clip([
-        # she turns her back, folded in her wings, crouched like a bird on a branch
-        K(0.3, S(lt=(-10, 105, 0), lt_p=(0, -0.6, 0), ut=(-8, 25, 0), **WRAPPED, feet=wide(0.75, 0.2)),
+        # she turns her back, folded in her wings, crouched like a bird on a branch, peeking over her shoulder
+        K(0.3, S(lt=(-10, 105, 0), lt_p=(0, -0.6, 0), ut=(-8, 25, 0), head=(0, 60, 0),
+                 R=turned(130, (-0.1, 0.05, -0.85, 0.6)), L=turned(130, (0.1, 0.05, -0.85, 0.6)),
+                 feet=wide(0.75, 0.2)),
           ease="inout", label="gather", hold=0.35, tremble=1.3,
           fx=[FX("charge", anchor="root", size=2.6, dur=0.6, color="second"),
               FX("aura", anchor="root", size=1.5, dur=0.9, color="main")]),
-        # she straightens on the left foot, still turned away, the right knee cocked and the wings opening
-        K(0.12, S(lt=(-6, 160, 0), lt_p=(0, 0.05, 0), ut=(4, 10, 0), R=(0.8, 0.3, -0.3, 0.9),
-                  L=(-0.8, 0.3, -0.3, 0.9), feet=toe_l(0.0), legs=knee_lift("R", 80, -110)), ease="inout"),
+        # she straightens on the left foot, back fully turned, the right knee cocked and the wings opening
+        K(0.12, S(lt=(-6, 160, 0), lt_p=(0, 0.05, 0), ut=(4, 10, 0), head=(0, 110, 0),
+                  R=turned(170, (0.8, 0.3, -0.3, 0.9)), L=turned(170, (-0.8, 0.3, -0.3, 0.9)),
+                  feet=toe_l(0.0), legs=knee_lift("R", 80, -110)), ease="inout"),
         # the tail-flick: she pitches forward with her back to them, the right leg kicked high back at the target,
-        # wings flung out behind her; three feathers fan out
-        K(0.1, S(lt=(-42, 178, 0), lt_p=(0, -0.2, 0), ut=(-10, 0, 0), R=(0.75, 0.1, 0.65, 1),
-                 L=(-0.75, 0.1, 0.65, 1), feet=toe_l(0.0), legs=ARABESQUE_R),
+        # wings flung out behind her toward them; three feathers fan out
+        K(0.1, S(lt=(-52, 178, 0), lt_p=(0, -0.15, 0), ut=(-8, 0, 0), head=(0, 120, 0),
+                 R=turned(178, (0.75, 0.15, 0.65, 1)), L=turned(178, (-0.75, 0.15, 0.65, 1)),
+                 feet=toe_l(0.0), legs=ARABESQUE_R),
           snap=0.22, hitstop=0.14, hold=0.2, hit=(0.12, 0.5), mark=["Release", "VFX_Dash"], label="release",
           fx=[FX("projectile", anchor="root", size=3.0, range=45, speed=150, trail=True,
                  impact=True, color="main"),
@@ -125,8 +139,8 @@ Z = Move(
               FX("burst", anchor="root", size=2.2, count=22, dur=0.6, color="main", motif="feather"),
               FX("shake", intensity=0.35, dur=0.2)]),
         # up and round in the air to face them again, wings wide
-        K(0.36, S(lt=(8, 0, 0), lt_p=(0, 2.0, 0), ut=(8, 0, 0), R=(1, 0.3, 0.1, 1), L=(-1, 0.3, 0.1, 1),
-                  feet=air(0.4, 0.8), air=True), spin=180,
+        K(0.36, S(lt=(8, 0, 0), lt_p=(0, 2.0, 0), ut=(8, 0, 0), R=(1, 0.3, 0.1, 0.92), L=(-1, 0.3, 0.1, 0.92),
+                  feet=air(0.4, 0.8), air=True), spin=360,
           fx=[FX("trail", anchor="root", dur=0.4, width=2.4, afterimages=4, color="main", delay=-0.3)]),
         # a curtsy to the planted feathers: one knee down, wings spread low
         K(0.22, S(lt=(-16, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(8, 0, 0), R=(0.85, -0.4, 0.15, 1),
@@ -134,7 +148,8 @@ Z = Move(
           fx=[FX("burst", anchor="front", dist=36, size=3.0, count=26, dur=1.2, color="second", motif="feather"),
               FX("ring", anchor="front", dist=36, radius=8, dur=0.7, width=1.2, color="main"),
               FX("pillar", anchor="front", dist=36, radius=2.5, height=30, dur=1.0, color="accent")]),
-        K(0.32, S(lt=(-6, 0, 0), lt_p=(0, -0.7, 0), head=(-4, 0, 0), R=(0.7, -0.1, 0.4, 1), L=(-0.7, -0.1, 0.4, 1),
+        K(0.32, S(lt=(-6, 0, 0), lt_p=(0, -0.7, 0), head=(-4, 0, 0), R=(0.7, -0.35, 0.35, 0.9),
+                  L=(-0.7, -0.35, 0.35, 0.9),
                   feet=kneel("L")), ease="inout", hold=0.55,
           fx=[FX("burst", anchor="root", size=2.6, count=18, dur=1.6, color="second", motif="ember")]),
     ], notes="Back turned in her wings, a tail-flick back-kick fans three feathers, an airborne half-turn, a curtsy."),

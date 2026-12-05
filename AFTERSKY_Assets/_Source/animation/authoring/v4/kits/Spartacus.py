@@ -224,7 +224,8 @@ C = Move(
           fx=[FX("burst", anchor="root", size=2.2, count=16, dur=1.0, color="accent", motif="dust")]),
         # the falling sica strike behind them, to one knee
         K(0.13, planted(S(lt=(-30, 0, 0), lt_p=(0, -1.1, 0), ut=(-14, 0, 0), head=(14, 0, 0),
-                          R=(0.1, -0.6, -0.8, 1), aim=(0, -0.9, -0.4), L=(-0.6, -0.4, 0.2, 0.8), feet=kneel("L"))),
+                          R=(0.1, -0.6, -0.8, 1), aim=(0, -0.9, -0.4), L=(-0.6, -0.4, 0.2, 0.8),
+                          feet=wide(1.05, 0.25))),
           ease="in", hitstop=0.18, hit=True, mark=["Land", "Impact"],
           fx=[FX("ring", anchor="feet", radius=12, width=2.2, dur=0.6, color="main"),
               FX("cracks", anchor="front", dist=3, radius=12, dur=1.2, color="second"),
@@ -232,7 +233,7 @@ C = Move(
               FX("shake", intensity=0.6, dur=0.3)]),
         # rise to a low guard while leaves and ash come down
         K(0.3, planted(S(lt=(-10, -10, 0), lt_p=(0, -0.65, 0), ut=(-2, -6, 0), R=(0.45, -0.4, -0.75, 0.8),
-                         aim=(0.1, 0.1, -1), L=(-0.15, 0.15, -0.85, 0.62), feet=wide(0.95))), ease="inout", hold=0.5,
+                         aim=(0.1, 0.1, -1), L=(-0.15, 0.15, -0.85, 0.62), feet=wide(0.9, 0.1))), ease="inout", hold=0.5,
           fx=[FX("burst", anchor="root", size=3.6, count=26, dur=1.8, color="main", motif="leaf")]),
         K(0.38, planted(REST), ease="inout"),
     ], end_rest=False,

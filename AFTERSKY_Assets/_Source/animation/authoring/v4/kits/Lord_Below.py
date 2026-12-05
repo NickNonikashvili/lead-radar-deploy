@@ -18,6 +18,47 @@ everything he does ends with something sinking. Every clip is its own scene:
        the helm of darkness, brings it down (the change), strikes the bident's butt on the floor and winter spreads.
 """
 from powers_v4_lib import *  # noqa: F401,F403
+import math as _m
+
+
+def _rx(v, deg):
+    a = _m.radians(deg)
+    c, s = _m.cos(a), _m.sin(a)
+    return (v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c) + tuple(v[3:])
+
+
+def _wrap(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def somersault(spec, total, dt, steps=4, bump=0.35, **kw):
+    """A somersault written as pitch keys (total=+360 a back flip, -360 a forward one), landing in `spec`.
+    Written by hand because the library's flip= keeps its pitch offset for the rest of the clip (every later pose
+    is then solved tucked and skips the floor check). The pitch climbs monotonically (the previews lerp Euler
+    numbers), then a 0.012 s key writes the same rotation back at its natural angle: Roblox slerps CFrames, so
+    that key is invisible. `spec` must be airborne; extra K arguments (hold, hitstop, mark, fx...) go on it."""
+    lt = spec.get("lt", (0, 0, 0))
+    ut = spec.get("ut", (0, 0, 0))
+    hd = spec.get("head", (0, 0, 0))
+    base = _wrap(lt[0] + ut[0])
+    out = []
+    for k in range(1, steps + 1):
+        ang = total * k / steps
+        s = dict(spec)
+        s["lt"] = (lt[0] + ang, lt[1], lt[2])
+        s["head"] = (hd[0] + 0.41 * (_wrap(lt[0] + ang + ut[0]) - base), hd[1], hd[2])
+        for side in ("R", "L", "aim"):
+            if s.get(side):
+                s[side] = _rx(s[side], ang)
+        p = s.get("lt_p", (0, 2, 0))
+        s["lt_p"] = (p[0], p[1] + bump * _m.sin(_m.pi * k / steps), p[2])
+        if k < steps:
+            s["legs"] = TUCK
+        s["air"] = True
+        out.append(K(dt / steps, s, ease="linear"))
+    out.append(K(0.012, spec, ease="linear", **kw))
+    return out
+
 
 # ---- recurring stances --------------------------------------------------------------------------------------------
 # the king's guard: upright, bident held low across the body with its forks toward the floor ahead
@@ -29,18 +70,18 @@ SUNK = S(lt=(-30, 0, 0), lt_p=(0, -1.6, 0), ut=(-24, 0, 0), head=(-20, 0, 0), R=
 
 # =========================================================================================== M1: four bident hits
 M1 = [
-    # 1. a level forked thrust: bident drawn back at the hip, then driven straight out on a long step
+    # 1. an overhand forked thrust: bident lifted level above his head, then driven down at the chest on a cross-step
     Clip([
-        K(0.15, S(lt=(4, -30, 0), lt_p=(0, -0.45, 0), ut=(6, -18, 0), head=(0, 20, 0), R=(0.55, -0.35, 0.45, 0.7),
-                  aim=(-0.1, 0, -1), feet=lunge("L", 0.9))),
-        K(0.08, S(lt=(-20, 10, 0), lt_p=(0, -0.7, 0), ut=(-8, -6, 0), head=(10, -4, 0), R=(0.15, -0.1, -1, 1),
-                  aim=(0, 0, -1), feet=lunge("L", 1.6)),
+        K(0.15, S(lt=(10, -16, 0), lt_p=(0, -0.15, 0), ut=(10, -10, 0), head=(-6, 14, 0), R=(0.35, 0.95, 0.2, 0.9),
+                  aim=(0, 0.15, -1), feet=stand(0.6))),
+        K(0.08, S(lt=(-32, 34, 0), lt_p=(0, -0.95, 0), ut=(-12, 16, 0), head=(20, -24, 0), R=(0.0, 0.1, -1, 1),
+                  aim=(-0.05, -0.55, -1), feet=lunge("R", 1.55)),
           snap=0.2, hitstop=0.06, hit=True, mark="ComboWindow@+0.1",
           fx=[FX("cone", anchor="front", length=11, angle=24, dur=0.25, color="main"),
               FX("burst", anchor="tip", size=1.0, count=10, dur=0.35, color="main", motif="spark")]),
-        K(0.18, S(lt=(-14, 6, 0), lt_p=(0, -0.6, 0), ut=(-4, -4, 0), R=(0.2, -0.15, -0.9, 0.95), aim=(0, -0.1, -1),
-                  feet=lunge("L", 1.5)), hold=0.1),
-    ], notes="A level forked thrust from the hip on a long left step."),
+        K(0.18, S(lt=(-24, 28, 0), lt_p=(0, -0.85, 0), ut=(-8, 12, 0), head=(14, -20, 0), R=(0.05, 0.0, -0.95, 0.95),
+                  aim=(-0.05, -0.5, -1), feet=lunge("R", 1.5)), hold=0.1),
+    ], notes="An overhand forked thrust driven down at the chest from above the head, on a right cross-step."),
     # 2. the second fork rises from below: squat low, then an underhand thrust up to face height, right foot leading
     Clip([
         K(0.14, S(lt=(-22, 0, 0), lt_p=(0, -1.1, 0), ut=(-10, 14, 0), head=(18, 0, 0), R=(0.5, -0.85, 0.1, 0.85),
@@ -155,10 +196,11 @@ X = Move(
               FX("debris", anchor="feet", count=14, size=1.6, dur=1.0),
               FX("shake", intensity=0.5, dur=0.3)]),
         # a back somersault over the launched enemies
-        K(0.34, S(lt=(10, 0, 0), lt_p=(0, 3.0, 0), R=(0.3, 0.2, -0.6, 0.8), aim=(0, 1, -0.3),
-                  feet=air(0.5, 1.0), air=True), flip=360,
-          fx=[FX("slash", anchor="root", radius=7, arc=330, tilt=88, spin=1, width=1.2, dur=0.3, color="second",
-                 delay=-0.28)]),
+        K(0.08, S(lt=(14, 0, 0), lt_p=(0, 2.7, 0), ut=(8, 0, 0), head=(-14, 0, 0), R=(0.2, 0.9, -0.3, 0.95),
+                  aim=(0, 1, -0.2), feet=air(0.4, 0.6), legs=TUCK, air=True),
+          fx=[FX("slash", anchor="root", radius=7, arc=330, tilt=88, spin=1, width=1.2, dur=0.3, color="second")]),
+        *somersault(S(lt=(-6, 0, 0), lt_p=(0, 2.6, 0), R=(0.3, -0.2, -0.8, 0.85), aim=(0, 0.6, -0.8),
+                      feet=air(0.5, 1.0), legs=TUCK, air=True), 360, 0.36),
         # land on guard, forks up at the enemies still in the air
         K(0.2, S(lt=(-12, 18, 0), lt_p=(0, -1.0, 0), ut=(-2, -8, 0), head=(-14, -8, 0), R=(0.25, 0.3, -0.85, 0.9),
                  aim=(0, 0.75, -0.65), feet=lunge("L", 1.3)), ease="in", mark="Land",
@@ -190,8 +232,8 @@ C = Move(
               FX("tether", anchor="front", dist=12, width=0.7, dur=0.5, color="second"),
               FX("shake", intensity=0.25, dur=0.3)]),
         # the fist closes and he yanks it to his hip, dropping to a knee: the ground swallows them
-        K(0.1, S(lt=(10, -20, 0), lt_p=(0, -1.4, 0), ut=(12, -14, 0), head=(-14, 10, 0), R=(0.55, -0.85, -0.2, 0.95),
-                 aim=(0.1, -1, -0.15), L=(-0.45, -0.7, 0.35, 0.7), lw=(-10, 0, 0), one_hand=True, feet=kneel("R")),
+        K(0.1, S(lt=(18, -30, 6), lt_p=(0, -1.4, 0), ut=(16, -20, 0), head=(-18, 16, 0), R=(0.55, -0.85, -0.2, 0.95),
+                 aim=(0.1, -1, -0.15), L=(-0.5, -0.45, 0.75, 0.9), lw=(-10, 0, 0), one_hand=True, feet=kneel("R")),
           ease="in", hitstop=0.16, hit=True, mark="GrabStart", label="release",
           fx=[FX("tether", anchor="front", dist=12, width=1.4, dur=0.6, hand=True, color="second"),
               FX("burst", anchor="front", dist=12, size=2.8, count=30, dur=1.2, color="main", motif="petal"),
@@ -273,14 +315,15 @@ V = Move(
 
 # =========================================================================================== F: Where the Five Rivers Meet
 def _river(stab_r, stab_aim, lt, lt_p, ut, head, feet, fx_color, motif):
-    """One river named: a slow fifth of a turn into a one-handed stab at the ground in a new direction."""
+    """One river named: a slow fifth of a turn into a one-handed stab at the ground in a new direction. The feet keep
+    their layout through the turn (a foot changing places mid-spin drags through the floor)."""
     return [
-        K(0.36, S(lt=lt, lt_p=lt_p, ut=ut, head=head, R=stab_r, aim=stab_aim, L=(-0.85, 0.2, 0.25, 0.85),
-                  one_hand=True, feet=feet), spin=72, ease="inout"),
+        K(0.3, S(lt=lt, lt_p=lt_p, ut=ut, head=head, R=stab_r, aim=stab_aim, L=(-0.85, 0.2, 0.25, 0.85),
+                 one_hand=True, feet=feet), spin=72, ease="inout"),
         K(0.1, S(lt=(lt[0] - 10, lt[1], lt[2]), lt_p=(lt_p[0], lt_p[1] - 0.25, lt_p[2]), ut=(ut[0] - 8, ut[1], ut[2]),
                  head=head, R=(stab_r[0], stab_r[1] - 0.3, stab_r[2], 1.0), aim=(stab_aim[0], stab_aim[1] - 0.4,
                                                                                  stab_aim[2]),
-                 L=(-0.9, 0.35, 0.3, 0.9), one_hand=True, feet=feet), snap=0.18, hitstop=0.1, hit=True, hold=0.12,
+                 L=(-0.9, 0.35, 0.3, 0.9), one_hand=True, feet=feet), snap=0.18, hitstop=0.1, hit=True, hold=0.04,
           fx=[FX("cracks", anchor="front", dist=36, radius=44, dur=2.4, color=fx_color),
               FX("burst", anchor="front", dist=22, size=3.0, count=22, dur=1.4, color=fx_color, motif=motif),
               FX("shake", intensity=0.3, dur=0.2)]),
@@ -291,44 +334,46 @@ F = Move(
     tap=Clip([
         # he kneels and drives the forks into the earth with both hands: violet cracks split 120 studs
         K(0.5, S(lt=(-12, 0, 0), lt_p=(0, -1.6, 0), ut=(-10, 0, 0), head=(-16, 0, 0), R=(0.1, -0.2, -0.75, 0.85),
-                 aim=(0, -1, -0.1), feet=kneel("R")), ease="inout", hold=0.6, tremble=1.0, label="gather",
+                 aim=(0, -1, -0.1), feet=kneel("R")), ease="inout", hold=0.45, tremble=1.0, label="gather",
           fx=[FX("darken", intensity=0.65, dur=8.0),
               FX("cracks", anchor="feet", radius=60, dur=2.4, color="accent"),
               FX("field", anchor="feet", radius=120, dur=7.5, color="dark"),
               FX("charge", anchor="tip", size=4.0, dur=1.2, color="accent")]),
         # the realm rises: he stands slowly, arms opening, the black sun hanging above
-        K(0.6, S(lt=(8, 0, 0), lt_p=(0, -0.1, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.9, 0.1, -0.1, 0.85),
-                 aim=(0.05, 1, 0), L=(-0.9, 0.2, -0.1, 0.9), one_hand=True, feet=stand(0.75)), ease="inout",
-          hold=0.25, label="release",
+        K(0.55, S(lt=(8, 0, 0), lt_p=(0, -0.1, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.9, 0.1, -0.1, 0.85),
+                  aim=(0.05, 1, 0), L=(-0.9, 0.2, -0.1, 0.9), one_hand=True, feet=wide(0.95)), ease="inout",
+          hold=0.15, label="release",
           fx=[FX("lift", anchor="feet", radius=60, count=34, dur=2.0, color="accent"),
               FX("burst", anchor="head", dist=0, size=8.0, count=20, dur=2.0, color="dark", motif="star"),
               FX("ring", anchor="feet", radius=120, dur=1.2, width=3.0, color="accent")]),
         # the five rivers, named one by one as he turns a slow circle: fire, wailing, woe, oaths, forgetting
         *_river((0.5, -0.5, -0.8, 0.95), (0.2, -0.7, -0.7), (-14, 0, 0), (0, -0.55, 0), (-6, 0, 0), (6, 0, 0),
-                lunge("L", 1.3), "main", "ember"),
+                wide(1.0, 0.25), "main", "ember"),
         *_river((0.6, -0.2, -0.8, 0.95), (0.3, -0.5, -0.8), (-8, 20, 6), (0, -0.4, 0), (-2, 10, 0), (0, -20, 0),
-                lunge("R", 1.2), "second", "smoke"),
-        *_river((0.4, -0.6, -0.7, 0.95), (0, -0.85, -0.5), (-24, -10, 0), (0, -0.95, 0), (-10, -6, 0), (14, 0, 0),
-                kneel("L"), "accent", "drop"),
+                wide(0.95, -0.2), "second", "smoke"),
+        *_river((0.4, -0.6, -0.7, 0.95), (0, -0.85, -0.5), (-26, -10, 0), (0, -1.0, 0), (-10, -6, 0), (14, 0, 0),
+                wide(1.15, 0.1), "accent", "drop"),
         *_river((0.7, -0.3, -0.6, 0.95), (0.4, -0.6, -0.7), (-10, -20, -6), (0, -0.6, 0), (-4, -14, 0), (4, 24, 0),
-                wide(1.1), "dark", "shard"),
+                wide(1.05, -0.25), "dark", "shard"),
         *_river((0.5, -0.4, -0.85, 0.95), (0.1, -0.6, -0.8), (-16, 6, 0), (0, -0.7, 0), (-6, 4, 0), (8, -6, 0),
-                lunge("L", 1.45), "core", "star"),
+                wide(1.0, 0.3), "core", "star"),
         # he steps Below, anywhere inside his realm
         K(0.28, SUNK, ease="in", mark=["Teleport", "IFrameStart"],
           fx=[FX("burst", anchor="feet", size=3.0, count=26, dur=0.8, color="dark", motif="drop"),
               FX("ring", anchor="feet", radius=10, dur=0.5, width=1.4, color="accent")]),
-        K(0.1, tweak(SUNK, lt_p=(0, -1.7, 0)), hold=0.3, tremble=1.2),
+        K(0.1, tweak(SUNK, lt_p=(0, -1.7, 0)), hold=0.2, tremble=1.2),
         # and rises out of the floor above them all, bident lifted point-down in both hands
         K(0.5, S(lt=(14, 0, 0), lt_p=(0, 3.6, 0), ut=(12, 0, 0), head=(-14, 0, 0), R=(0.12, 1, -0.2, 0.92),
                  aim=(0, -0.7, -0.7), feet=air(0.4, 1.0), legs=TUCK, air=True),
-          ease="out", mark=["VFX_Rise", "IFrameEnd"], hold=0.45, tremble=1.6,
+          ease="out", mark=["VFX_Rise", "IFrameEnd"], hold=0.4, tremble=1.6,
           fx=[FX("hero", shape="hand", species="hand", anchor="feet", dist=12, size=90, strike=0.75, dur=3.0,
                  color="dark", color2="accent"),
               FX("rays", anchor="feet", radius=40, count=9, height=160, dur=2.0, color="accent"),
               FX("flash", intensity=0.3, dur=0.2, color="accent")]),
         # the earth closes over everyone: the bident buried from the air, down on one knee
-        K(0.16, S(lt=(-40, 0, 0), lt_p=(0, -1.6, 0), ut=(-18, 0, 0), head=(18, 0, 0), R=(0.1, -0.55, -0.9, 1),
+        K(0.07, S(lt=(-10, 0, 0), lt_p=(0, 2.2, 0), ut=(-6, 0, 0), head=(4, 0, 0), R=(0.12, 0.35, -0.85, 1),
+                  aim=(0, -0.9, -0.4), feet=air(0.4, 0.7), air=True), ease="in"),
+        K(0.1, S(lt=(-40, 0, 0), lt_p=(0, -1.6, 0), ut=(-18, 0, 0), head=(18, 0, 0), R=(0.1, -0.55, -0.9, 1),
                   aim=(0, -1, -0.3), feet=kneel("L")),
           ease="in", hitstop=0.32, hit=True, mark=["Impact", "VFX_Ultimate"],
           fx=[FX("flash", intensity=0.85, dur=0.3, color="core"),
@@ -340,10 +385,10 @@ F = Move(
               FX("zone", anchor="feet", radius=60, dur=2.6, dome=True, color="dark"),
               FX("shake", intensity=1.2, dur=0.9)]),
         K(0.1, S(lt=(-36, 0, 0), lt_p=(0, -1.55, 0), ut=(-16, 0, 0), head=(16, 0, 0), R=(0.1, -0.55, -0.88, 1),
-                 aim=(0, -1, -0.3), feet=kneel("L")), hold=0.6, tremble=0.8),
+                 aim=(0, -1, -0.3), feet=kneel("L")), hold=0.4, tremble=0.8),
         # he stands, leaves the bident upright beside him and looks over the closed earth
         K(0.5, S(lt=(4, 10, 0), lt_p=(0, -0.3, 0), ut=(6, 4, 0), head=(-8, -10, 0), R=(0.55, -0.3, -0.1, 0.75),
-                 aim=(0, 1, 0), L=(-0.3, -0.85, 0.15, 0.9), one_hand=True, feet=stand(0.7)), ease="inout", hold=0.5,
+                 aim=(0, 1, 0), L=(-0.3, -0.85, 0.15, 0.9), one_hand=True, feet=stand(0.7)), ease="inout", hold=0.4,
           fx=[FX("burst", anchor="root", size=4.0, count=30, dur=2.0, color="accent", motif="shard")]),
     ], notes="Kneels with the forks in the earth, stands as the realm rises, names five rivers in a slow circle, "
              "steps Below, rises above them and buries the bident: the earth closes."),
@@ -367,8 +412,11 @@ AWAKEN = Clip([
              legs=SEATED), ease="inout", hold=0.6,
       fx=[FX("burst", anchor="hand_l", size=1.6, count=14, dur=1.6, color="main", motif="snow"),
           FX("ring", anchor="feet", radius=14, dur=1.2, width=1.0, color="core")]),
-    # he rises from the throne, the helm of darkness lifted over his head in his left hand
-    K(0.7, S(lt=(8, 0, 0), lt_p=(0, 0.0, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.6, -0.4, -0.15, 0.72),
+    # he leans forward to rise from the throne, feet drawn under him...
+    K(0.4, S(lt=(-26, 0, 0), lt_p=(0, -0.95, 0), ut=(-8, 0, 0), head=(10, 0, 0), R=(0.6, -0.35, -0.3, 0.75),
+             aim=(0, 1, -0.05), L=(-0.4, 0.3, -0.4, 0.6), one_hand=True, feet=stand(0.7)), ease="inout"),
+    # ...and stands, the helm of darkness lifted over his head in his left hand
+    K(0.5, S(lt=(8, 0, 0), lt_p=(0, 0.0, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.6, -0.4, -0.15, 0.72),
              aim=(0, 1, -0.05), L=(-0.08, 1, 0.1, 0.9), one_hand=True, feet=stand(0.65)),
       ease="inout", hold=0.5, tremble=1.0, mark="VFX_Windup",
       fx=[FX("hero", shape="emblem", species="crown", anchor="feet", dist=0, size=14, strike=0.65, dur=4.5,
@@ -387,17 +435,22 @@ AWAKEN = Clip([
           FX("shake", intensity=1.1, dur=0.7)]),
     K(0.1, S(lt=(-2, 0, 0), lt_p=(0, -0.35, 0), ut=(-4, 0, 0), head=(-12, 0, 0), R=(0.6, -0.4, -0.15, 0.72),
              aim=(0, 1, -0.05), L=(0.2, 0.4, -0.35, 0.42), one_hand=True, feet=stand(0.65)), hold=0.45, tremble=1.4),
-    # he lifts the bident and strikes its butt on the floor: winter spreads from where it lands
-    K(0.3, S(lt=(10, 0, 0), lt_p=(0, 0.0, 0), ut=(10, 0, 0), head=(-8, 0, 0), R=(0.3, 0.6, -0.5, 0.75),
-             aim=(0, 1, -0.05), L=(-0.4, -0.7, -0.2, 0.75), one_hand=True, feet=one_leg("L")), ease="inout",
-      hold=0.15),
-    K(0.12, S(lt=(-10, 0, 0), lt_p=(0, -0.6, 0), ut=(-8, 0, 0), head=(4, 0, 0), R=(0.35, -0.4, -0.55, 0.8),
-              aim=(0, 1, -0.05), L=(-0.6, -0.6, -0.2, 0.85), one_hand=True, feet=wide(1.0)),
-      ease="in", hitstop=0.18, mark="Impact",
+    # he lifts the bident level over his head in both hands, offering his realm to the sky
+    K(0.45, S(lt=(14, 0, 0), lt_p=(0, 0.05, 0), ut=(14, 0, 0), head=(-18, 0, 0), R=(0.45, 0.85, -0.15, 0.95),
+              aim=(-1, 0.05, 0), feet=tiptoe(0.6)), ease="inout", hold=0.35, tremble=1.6,
+      fx=[FX("lift", anchor="feet", radius=36, count=30, dur=1.2, color="core"),
+          FX("charge", anchor="hands", size=3.0, dur=0.8, color="main")]),
+    # ...and drives the butt down into the floor from a deep horse stance: winter spreads where it lands
+    K(0.12, S(lt=(-16, 0, 0), lt_p=(0, -1.0, 0), ut=(-10, 0, 0), head=(8, 0, 0), R=(0.3, -0.3, -0.6, 0.8),
+              aim=(0, 1, -0.05), L=(-0.85, -0.4, -0.2, 0.9), one_hand=True, feet=wide(1.15)),
+      ease="in", hitstop=0.22, mark="Impact",
       fx=[FX("ring", anchor="feet", radius=40, dur=1.1, width=3.0, count=2, color="core"),
           FX("zone", anchor="feet", radius=36, dur=3.0, runes=True, color="main"),
           FX("burst", anchor="feet", size=4.0, count=40, dur=1.8, color="core", motif="snow"),
-          FX("shake", intensity=0.6, dur=0.4)]),
+          FX("cracks", anchor="feet", radius=24, dur=2.0, color="main"),
+          FX("shake", intensity=0.7, dur=0.45)]),
+    K(0.1, S(lt=(-14, 0, 0), lt_p=(0, -0.95, 0), ut=(-8, 0, 0), head=(6, 0, 0), R=(0.3, -0.3, -0.6, 0.8),
+             aim=(0, 1, -0.05), L=(-0.85, -0.4, -0.2, 0.9), one_hand=True, feet=wide(1.15)), hold=0.3, tremble=0.8),
     # the king of the halls of the earth: frost on his shoulders, bident at his side, left hand out over his realm
     K(0.6, S(lt=(4, 14, 0), lt_p=(0, -0.3, 0), ut=(6, 8, 0), head=(-6, -10, 0), R=(0.5, -0.3, -0.3, 0.75),
              aim=(0, 1, -0.05), L=(-0.9, -0.35, -0.4, 0.95), lw=(20, 0, 0), one_hand=True, feet=stand(0.8)),

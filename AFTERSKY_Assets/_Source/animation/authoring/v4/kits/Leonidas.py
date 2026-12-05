@@ -312,12 +312,12 @@ F = Move(
               FX("rays", anchor="feet", radius=30, count=9, height=160, dur=2.0, color="accent"),
               FX("lift", anchor="feet", radius=36, count=34, dur=1.6, color="second"),
               FX("flash", intensity=0.7, dur=0.3, color="core")]),
-        # down onto one leg, the other knee hauled high...
-        K(0.3, S(lt=(4, -10, 0), lt_p=(0, -0.1, 0), ut=(6, 6, 0), R=(0.4, 0.85, 0.1, 0.9), aim=(0, -0.1, -1),
+        # down onto one leg, the other knee hauled high, the spear held out to his right...
+        K(0.3, S(lt=(4, -10, 0), lt_p=(0, -0.1, 0), ut=(6, 6, 0), R=(0.6, 0.55, -0.4, 0.88), aim=(0.3, -0.1, -1),
                  one_hand=True, L=(-0.3, 0.3, -0.9, 0.7), feet=one_leg("L"), legs=knee_lift("R")),
           ease="inout", hold=0.15, tremble=1.0),
         # ...and THE STAMP: a 50-stud shockwave of frost and ash
-        K(0.14, S(lt=(-16, -16, 0), lt_p=(0, -0.95, 0), ut=(-8, 8, 0), R=(0.4, 0.6, 0.0, 0.85), aim=(0, -0.3, -1),
+        K(0.14, S(lt=(-16, -22, 0), lt_p=(0, -0.95, 0), ut=(-8, 0, 0), R=(0.8, 0.2, -0.3, 0.92), aim=(0.75, -0.2, -0.6),
                   one_hand=True, L=(0.1, 0.1, -1, 0.7), feet=wide(1.2)),
           ease="in", hitstop=0.3, hit=True, mark=["Impact", "VFX_Ultimate"],
           fx=[FX("ring", anchor="feet", radius=50, width=6.0, count=3, dur=1.1, color="main"),
@@ -326,16 +326,17 @@ F = Move(
               FX("burst", anchor="feet", size=6.0, count=50, dur=1.2, color="core", motif="snow"),
               FX("flash", intensity=0.8, dur=0.3, color="core"),
               FX("shake", intensity=1.2, dur=0.9)]),
-        # the colossus sweeps his spear across the whole front
-        K(0.12, S(lt=(-6, -40, 0), lt_p=(0, -0.7, 0), ut=(0, -14, 0), R=(0.85, 0.1, 0.4, 0.95), aim=(0.8, 0.0, 0.5),
-                  one_hand=True, L=(-0.3, 0.2, -0.9, 0.7), feet=wide(1.15))),
-        K(0.14, S(lt=(-18, 40, 0), lt_p=(0, -0.8, 0), ut=(-6, 16, 0), R=(-0.75, 0.0, -0.6, 1), aim=(-0.85, 0.0, -0.5),
-                  one_hand=True, L=(-0.6, -0.2, 0.5, 0.7), feet=wide(1.15)),
+        # the colossus sweeps his spear across the whole front, right to left
+        K(0.16, S(lt=(-18, 36, 0), lt_p=(0, -0.85, 0), ut=(-6, 14, 0), R=(-0.75, 0.0, -0.6, 1), aim=(-0.85, 0.0, -0.5),
+                  one_hand=True, L=(-0.6, -0.2, 0.5, 0.7), feet=wide(1.2)),
           snap=0.15, hitstop=0.14, hit=True,
           fx=[FX("slash", anchor="root", radius=26, arc=220, tilt=4, spin=1, width=3.6, dur=0.45, color="main",
                  particles=True),
               FX("burst", anchor="front", dist=14, size=4.0, count=34, dur=1.0, color="second", motif="dust"),
               FX("shake", intensity=0.6, dur=0.35)]),
+        # the spear comes up through the front...
+        K(0.2, S(lt=(-6, 10, 0), lt_p=(0, -0.65, 0), ut=(2, 6, 0), R=(-0.1, 0.65, -0.75, 0.9), aim=(-0.1, 0.7, -0.7),
+                 one_hand=True, L=(-0.1, 0.2, -0.9, 0.65), feet=wide(1.1)), ease="inout"),
         # the bronze king roars, spear high, shield forward, crest streaming
         K(0.35, S(lt=(6, -20, 0), lt_p=(0, -0.45, 0), ut=(14, 8, 0), head=(16, 0, 0), R=(0.3, 0.95, 0.1, 1),
                   aim=(0, 0.6, -0.8), one_hand=True, L=(0.1, 0.3, -0.95, 0.7), feet=lunge("L", 1.3)),
@@ -389,11 +390,13 @@ AWAKEN = Clip([
               one_hand=True, L=(-0.3, 0.35, -1, 1), feet=air(0.6, 0.9), air=True), ease="out",
       fx=[FX("trail", anchor="root", dur=0.6, width=3.0, afterimages=4, color="main")]),
     # lands in the hoplite guard, the lion's roar rolling under his feet
-    K(0.24, S(lt=(-14, -30, 0), lt_p=(0, -0.95, 0), ut=(-6, 12, 0), R=(0.4, 0.7, 0.15, 0.8), aim=(-0.05, -0.2, -1),
-              one_hand=True, L=(0.15, 0.05, -1, 0.6), feet=lunge("L", 1.4)), ease="in", mark="Land", hitstop=0.1,
+    K(0.24, S(lt=(-26, -16, 0), lt_p=(0, -0.95, 0), ut=(-8, 8, 0), R=(0.3, 0.2, -0.95, 0.95), aim=(0, -0.35, -1),
+              one_hand=True, L=(-0.15, 0.2, -1, 0.8), feet=lunge("L", 1.4)), ease="in", mark="Land", hitstop=0.1,
       fx=[FX("ring", anchor="feet", radius=24, width=2.4, dur=0.8, color="main"),
           FX("debris", anchor="feet", dist=0, count=14, size=1.6, dur=1.2)]),
-    K(0.4, GUARD, ease="inout", hold=0.7,
+    K(0.25, S(lt=(-14, -24, 0), lt_p=(0, -0.75, 0), ut=(-4, 10, 0), R=(0.35, 0.75, -0.35, 0.85), aim=(0, -0.15, -1),
+              one_hand=True, L=(0.1, 0.1, -1, 0.6), feet=lunge("L", 1.3)), ease="inout"),
+    K(0.3, GUARD, ease="inout", hold=0.7,
       fx=[FX("burst", anchor="root", size=3.0, count=24, dur=1.6, color="second", motif="rock")]),
 ], notes="At attention, sinks into a lion's crouch, prowls, rears roaring with a mane of light, pounces, lands in guard.")
 
