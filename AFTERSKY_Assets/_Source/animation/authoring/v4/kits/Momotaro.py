@@ -43,6 +43,9 @@ IAI = dict(R=(-0.5, -0.8, -0.2, 0.62), aim=(0.3, -0.25, 1), L=(-0.35, -0.75, 0.0
 HASSO = S(lt=(-4, -16, 0), lt_p=(0, -0.5, 0), ut=(0, -10, 0), R=(0.4, 0.35, -0.5, 0.5), aim=(0.05, 1, 0.12),
           L=(0.65, 0.25, -0.6, 0.6), lw=(0, 0, 0), feet=lunge("L", 1.0))
 
+_FLIP_LAND = planted(S(lt=(-26, 0, 0), lt_p=(0, -0.9, 0), ut=(-10, 0, 0), head=(14, 0, 0), R=(0.15, -0.35, -0.9, 1),
+                       aim=(0.0, -0.55, -0.85), L=(-0.7, -0.1, 0.4, 0.95), lw=(0, 0, 0), feet=lunge("L", 1.45)))
+
 # =========================================================================================== M1: peach-steel cuts
 M1 = [
     # 1. two-handed hopping thrust
@@ -80,7 +83,9 @@ M1 = [
     ], notes="Springs up from a crouch and cuts flat left to right in the air, landing low."),
     # 3. jump-down cut onto one knee
     Clip([
-        K(0.13, S(lt=(8, 0, 0), lt_p=(0, 1.3, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.3, 0.85, 0.1, 0.85),
+        K(0.07, S(lt=(-12, 0, 0), lt_p=(0, -0.7, 0), ut=(-4, 0, 0), R=(0.3, 0.1, -0.85, 0.8), aim=(0.0, 0.7, -0.6),
+                  L=(0.1, 0.1, -0.9, 0.75), lw=(0, 0, 0), feet=squat(0.85))),
+        K(0.12, S(lt=(8, 0, 0), lt_p=(0, 1.3, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.3, 0.85, 0.1, 0.85),
                   aim=(0.05, 0.5, 0.85), L=(0.15, 0.85, 0.05, 0.8), lw=(0, 0, 0), feet=air(0.5, 0.6), legs=TUCK,
                   air=True), ease="inout"),
         K(0.04, S(lt=(-4, 0, 0), lt_p=(0, 0.9, 0), ut=(0, 0, 0), R=(0.2, 0.5, -0.8, 0.9), aim=(0.0, 0.6, -0.8),
@@ -104,11 +109,10 @@ M1 = [
                   L=(-0.6, 0.3, -0.2, 0.8), lw=(0, 0, 0), feet=air(0.5, 1.0), legs=TUCK, air=True),
           flip=-360, ease="linear",
           fx=[FX("trail", anchor="tip", dur=0.4, width=2.0, afterimages=3, color="main")]),
-        K(0.04, S(lt=(-6, 0, 0), lt_p=(0, 1.6, 0), ut=(-2, 0, 0), R=(0.2, 0.5, -0.8, 0.9), aim=(0.0, 0.6, -0.8),
-                  L=(-0.6, 0.2, -0.3, 0.8), lw=(0, 0, 0), feet=air(0.5, 0.6), legs=TUCK, air=True), ease="linear"),
-        K(0.07, planted(S(lt=(-26, 0, 0), lt_p=(0, -0.9, 0), ut=(-10, 0, 0), head=(14, 0, 0),
-                          R=(0.15, -0.35, -0.9, 1), aim=(0.0, -0.55, -0.85), L=(-0.7, -0.1, 0.4, 0.95), lw=(0, 0, 0),
-                          feet=lunge("L", 1.45))),
+        K(0.05, dict(_FLIP_LAND, lt=(-8, 0, 0), lt_p=(0, 1.0, 0), ut=(-2, 0, 0), head=(4, 0, 0),
+                     R=(0.2, 0.5, -0.8, 0.9), aim=(0.0, 0.6, -0.8), L=(-0.6, 0.2, -0.3, 0.8), air=True),
+          ease="linear"),
+        K(0.08, _FLIP_LAND,
           ease="in", snap=0.18, hitstop=0.09, hit=True, mark=["ComboWindow@+0.1", "Land"],
           fx=[FX("slash", anchor="root", radius=10, arc=180, tilt=85, spin=-1, width=1.6, dur=0.25, color="main",
                  particles=True),
@@ -117,8 +121,11 @@ M1 = [
               FX("shake", intensity=0.3, dur=0.15)]),
         K(0.14, planted(S(lt=(-22, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(12, 0, 0),
                           R=(0.15, -0.4, -0.85, 0.98), aim=(0.0, -0.6, -0.8), L=(-0.7, -0.15, 0.4, 0.95),
-                          lw=(0, 0, 0), feet=lunge("L", 1.4))), hold=0.1),
-        K(0.38, END, ease="inout"),
+                          lw=(0, 0, 0), feet=lunge("L", 1.4))), hold=0.06),
+        K(0.16, planted(S(lt=(-8, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), R=(0.3, -0.6, -0.45, 0.9),
+                          aim=(0.2, -0.4, -0.9), L=(-0.4, -0.7, 0.2, 0.9), lw=(0, 0, 0), feet=lunge("L", 0.8))),
+          ease="inout"),
+        K(0.26, END, ease="inout"),
     ], end_rest=False, notes="A forward somersault from a crouch, landing in a falling vertical cut."),
 ]
 
@@ -186,14 +193,14 @@ X = Move(
               FX("aura", anchor="root", size=1.6, dur=1.0, color="second")]),
         # the right knee comes up for the stomp
         K(0.14, S(lt=(10, -4, 0), lt_p=(0, -0.2, 0), ut=(10, -4, 0), head=(-8, 0, 0), feet=one_leg("L", 1.0),
-                  legs=knee_lift("R", 95, -95), **JODAN), ease="inout", hold=0.05),
+                  legs=knee_lift("R", 95, -95), **JODAN), ease="inout", hold=0.05, label="release"),
         K(0.05, S(lt=(-4, 0, 0), lt_p=(0, -0.35, 0), ut=(0, 0, 0), R=(0.15, 0.45, -0.85, 0.9), aim=(0.0, 0.5, -0.85),
                   L=(0.0, 0.42, -0.85, 0.85), lw=(0, 0, 0), feet=one_leg("L", 0.7), legs=knee_lift("R", 80, -70)),
           ease="linear"),
         # STOMP: the overhead cut into the ground splits a line of force
         K(0.07, S(lt=(-28, 0, 0), lt_p=(0, -0.95, 0), ut=(-10, 0, 0), head=(16, 0, 0), R=(0.1, -0.5, -0.85, 1),
                   aim=(0.0, -0.8, -0.6), L=(-0.05, -0.52, -0.85, 0.94), lw=(0, 0, 0), feet=lunge("R", 1.45)),
-          ease="in", snap=0.15, hitstop=0.16, hit=True, label="release",
+          ease="in", snap=0.15, hitstop=0.16, hit=True,
           fx=[FX("hero", shape="wall", anchor="front", dist=18, size=30, strike=0.1, dur=3.0, color="main",
                  color2="second"),
               FX("spikes", anchor="front", dist=2, pattern="line", length=32, count=10, height=8, dur=1.2,
@@ -370,8 +377,10 @@ F = Move(
                                            color="second"), FX("shake", intensity=0.25, dur=0.12)]),
         K(0.12, _DRUM_B, ease="in", fx=[FX("ring", anchor="front", dist=2, radius=14, dur=0.4, width=1.4,
                                            color="second"), FX("shake", intensity=0.3, dur=0.12)]),
-        K(0.12, _DRUM_A, ease="in", fx=[FX("ring", anchor="front", dist=2, radius=18, dur=0.45, width=1.8,
-                                           color="second"), FX("shake", intensity=0.35, dur=0.15)]),
+        K(0.12, _DRUM_A, ease="in", fx=[FX("ring", anchor="front", dist=2, radius=16, dur=0.45, width=1.6,
+                                           color="second"), FX("shake", intensity=0.3, dur=0.12)]),
+        K(0.12, _DRUM_B, ease="in", fx=[FX("ring", anchor="front", dist=2, radius=20, dur=0.5, width=2.0,
+                                           color="second"), FX("shake", intensity=0.4, dur=0.15)]),
         # three ways the sword points: the pheasant, the monkey, the dog
         K(0.2, S(lt=(-6, 30, 0), lt_p=(0, -0.55, 0), ut=(-2, 26, 0), head=(-10, -10, 0), R=(-0.45, 0.45, -0.75, 0.9),
                  aim=(-0.55, 0.55, -0.6), L=(-0.6, -0.4, 0.3, 0.8), lw=(0, 0, 0), feet=lunge("L", 1.2)),

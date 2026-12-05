@@ -25,7 +25,7 @@ from powers_v4_lib import *  # noqa: F401,F403
 
 FOLDED_R = (-0.25, -0.6, -0.4, 0.6)       # hands folded at the waist
 FOLDED_L = (0.25, -0.6, -0.4, 0.6)
-ARABESQUE = {"RightUpperLeg": (-55, 0, 0), "RightLowerLeg": (-5, 0, 0)}
+ARABESQUE = {"RightUpperLeg": (-65, 0, 0), "RightLowerLeg": (-5, 0, 0)}
 PASSE = knee_lift("R", 55, -115)
 CURTSY = {"R": (-0.05, 0.45, 0), "L": (-0.25, -0.1, 0)}
 
@@ -107,16 +107,16 @@ Z = Move(
           fx=[FX("ring", anchor="feet", radius=7, dur=0.5, width=0.8, color="second"),
               FX("trail", anchor="hand_r", dur=0.4, width=1.5, afterimages=2, color="main")]),
         # the arabesque: the sliver flicked away 80 studs
-        K(0.12, S(lt=(-22, 0, 0), lt_p=(0, -0.12, 0), ut=(-6, 0, 0), head=(20, 0, 0), R=(0.1, 0.15, -1, 1),
-                  rw=(0, 0, -25), L=(-0.5, 0.4, 0.7, 0.95), lw=(0, 0, 0), feet=one_leg("L", 0.3), legs=ARABESQUE),
+        K(0.12, S(lt=(-32, 0, 0), lt_p=(0, -0.15, 0), ut=(-6, 0, 0), head=(24, 0, 0), R=(0.3, 0.25, -0.95, 1),
+                  rw=(0, 0, -25), L=(-0.45, 0.7, 0.55, 0.95), lw=(0, 0, 0), feet=one_leg("L", 0.3), legs=ARABESQUE),
           snap=0.2, hitstop=0.1, hit=True, mark="Release", label="release",
           fx=[FX("projectile", anchor="hand_r", size=3.0, range=80, speed=225, trail=True, impact=True,
                  color="main", motif="shard"),
               FX("ring", anchor="hand_r", radius=5, dur=0.4, width=0.8, air=True, color="second"),
               FX("burst", anchor="hand_r", size=1.4, count=14, dur=0.5, color="second", motif="spark")]),
         # held, watching it go
-        K(0.3, S(lt=(-20, 0, 0), lt_p=(0, -0.12, 0), ut=(-4, 0, 0), head=(18, 0, 0), R=(0.12, 0.18, -0.98, 0.98),
-                 rw=(0, 0, -15), L=(-0.5, 0.45, 0.7, 0.95), lw=(0, 0, 0), feet=one_leg("L", 0.3), legs=ARABESQUE),
+        K(0.3, S(lt=(-30, 0, 0), lt_p=(0, -0.15, 0), ut=(-4, 0, 0), head=(22, 0, 0), R=(0.32, 0.28, -0.92, 0.98),
+                 rw=(0, 0, -15), L=(-0.45, 0.72, 0.55, 0.95), lw=(0, 0, 0), feet=one_leg("L", 0.3), legs=ARABESQUE),
           ease="inout", hold=0.45,
           fx=[FX("burst", anchor="front", dist=80, size=2.4, count=20, dur=0.8, color="main", motif="shard")]),
         # and a curtsy
@@ -284,9 +284,9 @@ V = Move(
 # =========================================================================================== F: A Hundred Halls of Drifted Snow
 F = Move(
     tap=Clip([
-        # arms crossed low, then one slow arc of both arms to the sky: the aurora flares
-        K(0.25, S(lt=(-4, 0, 0), lt_p=(0, -0.3, 0), ut=(-6, 0, 0), head=(-10, 0, 0), R=(-0.3, -0.6, -0.5, 0.6),
-                  rw=(0, 0, 0), L=(0.3, -0.6, -0.5, 0.6), lw=(0, 0, 0), feet=stand(0.5)), ease="inout",
+        # arms low, then one slow arc of both arms out and up to the sky: the aurora flares
+        K(0.25, S(lt=(-4, 0, 0), lt_p=(0, -0.3, 0), ut=(-6, 0, 0), head=(-10, 0, 0), R=(0.35, -0.85, -0.25, 0.9),
+                  rw=(0, 0, 0), L=(-0.35, -0.85, -0.25, 0.9), lw=(0, 0, 0), feet=stand(0.5)), ease="inout",
           fx=[FX("darken", intensity=0.5, dur=8.0)]),
         K(0.8, S(lt=(10, 0, 0), lt_p=(0, -0.05, 0), ut=(14, 0, 0), head=(22, 0, 0), R=(0.3, 1, 0.1, 1), rw=(0, 0, 0),
                  L=(-0.3, 1, 0.1, 1), lw=(0, 0, 0), feet=tiptoe(0.5)), ease="inout", hold=0.3, tremble=1.0,

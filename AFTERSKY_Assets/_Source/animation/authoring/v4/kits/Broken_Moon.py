@@ -120,7 +120,7 @@ M1 = [
 ]
 
 # =========================================================================================== Z: Light on the Lost Road
-LANTERN = dict(R=(0.3, 0.95, -0.1, 0.6), L=(-0.05, 0.55, -0.45, 0.35))       # lantern held high, a hand shading the eyes
+LANTERN = dict(R=(0.3, 0.95, -0.1, 0.85), L=(-0.05, 0.55, -0.45, 0.35))       # lantern held high, a hand shading the eyes
 Z = Move(
     tap=Clip([
         # the lantern raised, a hand shading her eyes, looking far off to her right...
