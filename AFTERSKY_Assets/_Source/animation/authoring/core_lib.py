@@ -91,6 +91,9 @@ MARKERS = {"HitStart", "HitEnd", "ParryStart", "ParryEnd", "IFrameStart", "IFram
            "ChargeHold", "ChargeFull", "BlockStart", "BlockEnd", "GrabStart", "GrabEnd", "SuperArmorStart",
            "SuperArmorEnd", "CancelWindow", "RecoverWindow", "Impact", "Land",
            "AmmoLoaded", "InteractComplete", "Throw", "Exposed", "ExposedEnd",
+           # v5 power stages and contact hitstop (Spec/Ability_Upgrades.md)
+           "StageEnd", "RecastOpen", "RecastClose", "TailStart", "Payoff",
+           "Hitstop_Light", "Hitstop_Medium", "Hitstop_Heavy", "Hitstop_Ultimate",
            # FORMAT.md additions
            "PropDetach", "PropAttach", "ModelSwap", "Teleport"}
 

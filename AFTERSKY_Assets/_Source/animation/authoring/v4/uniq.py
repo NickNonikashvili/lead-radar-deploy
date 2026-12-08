@@ -12,6 +12,7 @@ import glob
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -64,22 +65,33 @@ def load(root):
     return out
 
 
-def family(name):
-    """Clips of one move (tap, its _Charge and _Release) are allowed to share poses."""
+def family(name, kit=None):
+    """Clips of one move (tap, its _Charge and _Release, v5 variants and extras tied to it) may share poses. M1 hits
+    and extras without a key are their own family."""
     for suf in ("_Charge", "_Release"):
         if name.endswith(suf):
             return name[: -len(suf)]
+    if kit and name.startswith(kit + "_"):
+        key = name[len(kit) + 1:].split("_")[0]
+        if key in ("Z", "X", "C", "V", "F"):
+            return kit + "_" + key
     return name
+
+
+def _skip(name, d):
+    """Charge loops (small breathing loops), v5 stage clips (slices of the full tap, which is compared) and
+    upper-body overlays are not compared."""
+    return name.endswith("_Charge") or re.search(r"_S\d+$", name) is not None or d.get("mask") == "upper"
 
 
 def report(root, kit=None, top=30, min_dist=MIN_DIST, quiet=False):
     clips = load(root)
-    names = [n for n in clips if not n.endswith("_Charge")]        # hold loops: small breathing loops, skip
+    names = [n for n in clips if not _skip(n, clips[n][1])]
     desc = {n: descriptor(clips[n][1]) for n in names}
     pairs = []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if family(a) == family(b):
+            if family(a, clips[a][0]) == family(b, clips[b][0]):
                 continue
             if kit and kit not in (clips[a][0], clips[b][0]):
                 continue

@@ -1,0 +1,59 @@
+{
+  "kit": "Musashi",
+  "identity": "A patient duelist turning a five-ring dial: every swing sets up the next, and waiting makes it worse for them.",
+  "signature": {
+    "name": "The Five Rings",
+    "rule": "Each move takes the lit ring's bonus and turns the dial Earth > Water > Fire > Wind > Void. 2.5 s without a move Ripens the lit ring (double bonus).",
+    "hud": "A five-ring dial beside the health bar; the lit ring glows, a Ripened ring pulses gold.",
+    "body_tell": "His katana edge glows in the lit ring's colour (Earth ochre, Water blue, Fire orange, Wind pale jade, Void black with a white edge); all his slashes take that colour (PowerVFX palette override: a 'ring' colour slot). Ripened: the katana sits half in its sheath (Ripen overlay) and the ring's glyph is painted on the ground under him.",
+    "marks": "Disarmed targets carry a falling-leaf icon with a 1.5 s ring (2 s on hold).",
+    "sound": "A wooden clack per dial step (two clacks when C jumps two rings); one temple-bell note when a ring Ripens, audible to enemies."
+  },
+  "passive": "Jujidome: the crossed-blades block (CrossBlock loop) and the perfect-block catch (CrossCatch: the attacker's weapon locks in the cross, a 0.5 s 'caught' stagger, the dial steps once for free).",
+  "m1": "The five-hit Two Heavens string is kept. New M1 hold: a quick-draw lunge from the sheath, 12 studs (M1Hold).",
+  "moves": {
+    "Z": {"stage1": "Iai crouch (the guard's click is the warning), both swords drawn up, crossed down onto the weapons, ripped outward: two disarming hits, lock ends 1.1 s.", "recasts": [], "tail": "Red leaves fall while he holds zanshin, then he resheathes.", "hitstop": "Medium x2", "warning": "The click and a sharp breath as he crouches, audible at 40 studs."},
+    "X": {"stage1": "0.25 s crouch, the 18-stud lunge, the rising launch, down into a low crouch watching the target: lock ends 1.0 s.", "recasts": [{"name": "Chasing Spark", "desc": "On hit only, 0.6 s window: he springs after the launched target for one airborne spin cut that keeps them up. On Wind it reaches 27 studs.", "new": true}], "tail": "He rises from the low landing.", "hitstop": "Medium; launch Heavy; chase Medium + Payoff", "warning": "The 0.25 s crouch with both blades at the hip."},
+    "C": {"stage1": "The brush circle (0.6 s, shows which ring is lit), then that ring's own technique: Earth crater cut (tap), Water three flowing cuts on a 20-stud dash (new), Fire five burning cuts in a whirl, Wind an airborne whirl into a 40-stud cyclone slash, Void a slow sheathe and a click, the cut landing 0.6 s later (new). Every ring locks 1.5 s or less.", "recasts": [], "tail": "Each ring has its own: cross-guard, a slow arc to guard, embers, the cyclone tearing away, stillness.", "hitstop": "Earth Heavy, Water Medium x3, Fire Light x5, Wind Heavy, Void Heavy + Payoff", "warning": "The brush circle in the lit ring's colour."},
+    "V": {"stage1": "Blades into the earth (root-spread warning), the pine bursts up and its branches sweep everyone into a line: lock ends 1.1 s.", "recasts": [{"name": "String of Fish", "desc": "0.8 s window: he blurs down the line with i-frames, four cuts on everyone in it and a launch. Without the recast the pine stays 3 s as cover that blocks projectiles (new).", "new": true}], "tail": "Chiburi: the ink flicked off both blades.", "hitstop": "Sweep Light; cuts Light x4; launch Heavy", "warning": "Wood creaking as the roots spread for 0.6 s."},
+    "F": {"stage1": "Bow, the phantom boat (he is untargetable; the boat is steered with the move stick; holding rows on for up to 3 s more), carving the oar, the rise, one blow at 4.3 s carrying all five rings.", "recasts": [], "tail": "He stands up out of the blow and sheathes.", "hitstop": "Ultimate", "warning": "The ink sea and its tide line spreading 60 studs; an oar splash on every stroke."},
+    "Awaken": {"stage1": "Seiza, three brush strokes, the five rings light one by one (a clack each, then the bell), he floats up and draws both blades: the change at the model swap.", "recasts": [], "tail": "Floating, the blades ripped apart, the landing in two-sword guard.", "hitstop": "none", "warning": "The darkening cave and the bell."}
+  },
+  "pairs": [
+    {"setup": "Wait 2.5 s without a move (Ripen)", "payoff": "Any move", "result": "The ring's bonus doubles; the ring colour flares twice as bright; Payoff hitstop; bell and brush-crack sting."},
+    {"setup": "X launch", "payoff": "X recast: Chasing Spark", "result": "A hit-confirmed juggle in the air."},
+    {"setup": "V lines them up", "payoff": "V recast (String of Fish) or Z on the line", "result": "The whole row is cut, or disarmed together."},
+    {"setup": "Z disarm", "payoff": "His M1 string", "result": "For 1.5 s they cannot M1 back, so his string wins every trade."},
+    {"setup": "Perfect cross-block (CrossCatch)", "payoff": "C on the ring he chose", "result": "The free dial step lets him skip a ring he doesn't want."},
+    {"setup": "Earth guard break", "payoff": "Anything", "result": "The target is Exposed for 1.2 s."}
+  ],
+  "status": [
+    {"id": "Musashi_Ring", "on": "self", "icon": "A five-segment dial; the lit ring in its colour", "duration_s": null, "sound": "musashi/clack", "desc": "Which ring the next move takes."},
+    {"id": "Musashi_Ripened", "on": "self", "icon": "The lit ring pulsing gold", "duration_s": null, "sound": "musashi/bell", "desc": "The next move's ring bonus is doubled."},
+    {"id": "Disarmed", "on": "target", "icon": "A falling red leaf", "duration_s": 1.5, "sound": "musashi/leaves", "desc": "No M1s (2 s from the hold)."},
+    {"id": "Exposed", "on": "target", "icon": "A cracked shield", "duration_s": 1.2, "sound": "shared/impact_heavy", "desc": "Guard broken by Earth."}
+  ],
+  "sounds": [
+    {"id": "musashi/brush", "group": "swing", "desc": "Brush-stroke swish on every ink slash."},
+    {"id": "musashi/draw", "group": "swing", "desc": "Katana draw: a bright 'shing'."},
+    {"id": "musashi/tsuba_click", "group": "telegraph", "desc": "The sword guard clicking as he crouches into iai (heard at 40 studs)."},
+    {"id": "musashi/breath", "group": "telegraph", "desc": "A sharp breath before the draw."},
+    {"id": "musashi/clack", "group": "state", "desc": "Wooden clack: one dial step (and the carving of the oar)."},
+    {"id": "musashi/bell", "group": "state", "desc": "A single temple-bell note: Ripen, the Z hold, the F blow."},
+    {"id": "musashi/drip", "group": "impact", "desc": "Water ring: a drip and a splash on each flowing cut."},
+    {"id": "musashi/crackle", "group": "impact", "desc": "Fire ring: a crackle on the burning cuts."},
+    {"id": "musashi/gust", "group": "swing", "desc": "Wind ring: a rushing gust."},
+    {"id": "musashi/void_ting", "group": "payoff", "desc": "Void ring: silence, then one high 'ting' as the late cut lands."},
+    {"id": "musashi/creak", "group": "telegraph", "desc": "Wood creaking as the pine's roots spread (the V warning)."},
+    {"id": "musashi/oar_splash", "group": "telegraph", "desc": "An oar splash on every stroke of the phantom boat."},
+    {"id": "musashi/leaves", "group": "state", "desc": "Maple leaves falling: a dry rustle."},
+    {"id": "musashi/chiburi", "group": "swing", "desc": "A wet flick: ink shaken off the blades."},
+    {"id": "musashi/catch", "group": "impact", "desc": "Steel locking in the cross: a scrape and a clang."},
+    {"id": "musashi/payoff", "group": "payoff", "desc": "Payoff sting: the bell struck hard plus a brush crack."},
+    {"id": "musashi/hero_C", "group": "state", "desc": "The brush circle painting itself: a long ink swish."},
+    {"id": "musashi/hero_V", "group": "impact", "desc": "The ink pine bursting out of the ground: a deep wooden crack."},
+    {"id": "musashi/hero_F", "group": "impact", "desc": "The giant oar coming down: a ship's timber groan into a boom."},
+    {"id": "musashi/hero_Awaken", "group": "state", "desc": "The Void sigil: a low drone with a bell over it."},
+    {"id": "musashi/hero_Ripen", "group": "state", "desc": "The ring glyph painting itself under him: a soft ink swish."}
+  ]
+}
