@@ -73,8 +73,10 @@ class Clip:
         a = json.load(open(os.path.join(DATA, folder, name + ".json")))
         self.name, self.length = name, float(a["length"])
         self.marks = {}
+        self.mark_list = []     # every marker in order (marks keeps the first of each name)
         for m in a.get("markers", []):
             self.marks.setdefault(m["name"], float(m["t"]))
+            self.mark_list.append((m["name"], float(m["t"])))
         self.tr = {}
         for k in sorted(a["keys"], key=lambda k: k["t"]):
             for j, v in (k.get("pose") or {}).items():

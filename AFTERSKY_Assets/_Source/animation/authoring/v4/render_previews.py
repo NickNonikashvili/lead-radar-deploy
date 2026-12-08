@@ -1,4 +1,5 @@
-"""Per-clip previews of the v4 constellation powers: one contact sheet per tap, M1 and Awakening clip.
+"""Per-clip previews of the v5 constellation powers: one contact sheet per tap, stage, variant, M1, Awakening
+and extra clip.
 
   python3 _Source/animation/authoring/v4/render_previews.py [--jobs 2] [--only Musashi,Tesla]
 
@@ -27,11 +28,18 @@ QUALITY = 82
 
 
 def clips_of(e):
+    """Every clip a player sees: taps, v5 stage clips (stage i of a move with recasts), variants, M1 hits, the
+    Awakening and the v5 extras (M1 holds, passives, overlays, forms)."""
     names = []
-    for key in ("Z", "X", "C", "V", "F"):
-        names.append(e["moves"][key]["tap"])
-    names += e["moves"]["M1"]["clips"]
-    names.append(e["moves"]["Awaken"]["tap"])
+    for key in ("Z", "X", "C", "V", "F", "Awaken"):
+        mv = e["moves"][key]
+        for n in [mv["tap"]] + [st["clip"] for st in mv.get("stages") or []] + \
+                [v["clip"] for v in (mv.get("variants") or {}).values()]:
+            if n not in names:
+                names.append(n)
+        if key == "F":
+            names += [n for n in e["moves"]["M1"]["clips"] if n not in names]
+    names += [x["clip"] for x in (e.get("extras") or {}).values() if x["clip"] not in names]
     return names
 
 

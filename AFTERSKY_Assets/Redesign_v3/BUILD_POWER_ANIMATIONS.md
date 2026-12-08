@@ -1,7 +1,7 @@
 # Build the power animations (for the Claude session building the game)
 
 Every constellation move in v3 already has its animation clips, its particles and effects, and data for its hit
-and its movement. The clips are the **v4 animation pack**: every move is individually choreographed (no shared base
+and its movement. The clips are the **v5 animation pack** (v4's choreography plus stages, recasts, hitstop, sound and status; see the next section): every move is individually choreographed (no shared base
 animations), long and big (quick presses 2.5-4.5 s, F ultimates 5-9 s, Awakenings 6-10 s), with its effects staged
 on its own beats. This page is how to turn that into working combat in Roblox. Read it before milestone **M3**
 (`BUILD_ORDER.md`); the core animation install belongs to **M1**.
@@ -35,9 +35,68 @@ InputController (client) --Action "Move" {Key, Slot, State, Aim}--> PowerCombat 
 ```
 Nothing about effects is networked: they ride on the replicated animation. The server never creates effect parts.
 
+## v5: what changed (read this first)
+The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-kit design in
+`../Animations/Spec/Ability_Upgrades.md`). The steps below still hold; v5 adds five things on top:
+
+| What | Data | Runtime module | What to do |
+|---|---|---|---|
+| **Staged moves.** Stage 1 on the press, a recast window, the next stage on a second press, a tail any input cancels | `AnimMap.Get(kit, key).Stages` (`Clip, Lock, Window, RecastOpen, RecastClose, OnHit, RefundIfStopped, TailAt`) | `PowerStages` (client chain + server `Validate`) | Play `Stages[1].Clip` instead of `Tap` on a quick press; the second press inside the window plays `Stages[2].Clip`. A move with one stage behaves like v4 |
+| **Variants.** One key, one clip per kit state (Musashi's C per ring) | `AnimMap.Get(kit, key).Selector`, `.Variants[state]`; recipe `FxMap.Get(kit, "C_Water")` | `AnimMap.Variant(kit, key, state)` | Pick the clip from the kit's state (the ring, the form) |
+| **Extras.** M1 holds, passives, block/catch loops, upper-body overlays, forms, outcomes | `AnimMap.Extra(kit, name)` (`Clip, Role, Length, Loop, Mask, Key`) | DataAnimator (`mask = "upper"` for overlays) | Play them from the kit's rules (`Role` says when) |
+| **Contact hitstop.** `Hitstop_<Tier>` markers at contact, `Payoff` where a setup is cashed in | `PowerHitstop.Schedule(clip)` | `PowerHitstop` (`Confirm` on the server, `Start` on clients) | Call `Confirm(caster, victims, tier, payoff)` when a hit lands; whiffs never freeze |
+| **Sound cue sheet** and **status marks** | `Spec/Powers_SFX.json`, `Spec/Powers_Status.json` | `PowerSFX` (+`PowerSFXMap`), `PowerStatus` (+`PowerStatusMap`) | `PowerSFX.Start()` on clients and fill `PowerSFX.Assets` as audio arrives; apply and consume marks with `PowerStatus` on the server |
+
+**Rules decided for every kit:**
+- **Locks:** stage 1 holds the player at most 1.3 s on Z/X and 1.5 s on C/V (F and Awakenings are longer). After the
+  lock (`TailAt`, or `RecastOpen` while a recast is open) a dash, a move or an M1 cancels the rest of the clip.
+- **Cooldown starts when the chain ends** (after the last stage, or when a window closes unused). Stopping after a
+  stage with `RefundIfStopped = 0.2` refunds 20% of the cooldown. This replaces step 2.3 below.
+- **OnHit recasts** (e.g. Musashi's Chasing Spark) open only if the stage before them hit: the server calls
+  `ConfirmHit` on the caster's `PowerStages` (fire it to the caster's client) and checks it again in `Validate`.
+- **Hits per stage:** `FxMap.Get(kit, key).Stages[i].Strike` / `.Motion` (or `PowerVFX.GetStageStrike(kit, key, i)`);
+  schedule them from the stage clip's own markers exactly as in step 2.5.
+- **Voice lines:** none recorded; kits show their lines as text cues. **Audio:** none shipped yet; every sound has an
+  id and a description for the sound designer.
+
+**Server flow of a staged move** (replaces step 2.2-2.5 for quick presses):
+```lua
+local Stages = require(Pack.PowerStages)
+local Hitstop = require(Pack.PowerHitstop)
+-- "down" on key, quick press:
+local chain = chains[player]                                   -- { key, index, startedAt, hit }
+if chain and chain.key == key then                             -- a recast
+    local ok = Stages.Validate(kit, key, chain.index + 1, os.clock() - chain.startedAt, chain.hit)
+    if not ok then return end
+    chain.index += 1
+else
+    if onCooldown(player, key) then return end
+    chain = { key = key, index = 1 }
+    chains[player] = chain
+end
+chain.startedAt, chain.hit = os.clock(), false
+local st = Stages.StagesFor(kit, key, kitState(player, key))[chain.index]
+Rep.Server.Play(char, st.Clip, { fadeTime = 0.05 })
+local strike = (FxMap.Get(kit, key).Stages or {})[chain.index]
+strike = strike and strike.Strike or FxMap.Get(kit, key).Strike
+local schedule = Hitstop.Schedule(st.Clip)                     -- contact times and tiers, in order
+for i, dt in ipairs(strike.times or { 0 }) do
+    task.delay(markerTime(st.Clip, strike.at) + dt, function()
+        local victims = PowerHits.Resolve(player, kit, key, strike, i, #strike.times)
+        if #victims > 0 then
+            chain.hit = true
+            local h = schedule[math.min(i, #schedule)]
+            if h then Hitstop.Confirm(char, victims, h.tier, h.payoff) end
+        end
+    end)
+end
+-- end of chain (last stage's length, or RecastClose with no recast): start the cooldown, x0.8 if it stopped early
+```
+
 ## Step 1. Install (M1)
 1. Drag `Animations/AFTERSKY_Animations.rbxmx` into **ReplicatedStorage** (README section 2). Inside:
    `AnimationIndex`, `DataAnimator`, `AnimationReplication`, `PowerAnimationMap`, `PowerVFXMap`, `PowerVFX`,
+   v5: `PowerStages`, `PowerHitstop`, `PowerSFX`, `PowerSFXMap`, `PowerStatus`, `PowerStatusMap`,
    `Data/...` (one ModuleScript per clip).
 2. Server bootstrap: `Rep.Server.Start({ Validate = validate })`. `validate(player, name)` must return **false for
    every power clip** (any name in `PowerAnimationMap`, `Map.Kits[kit].M1` or `.Awaken`): only PowerCombat starts
@@ -53,6 +112,9 @@ Nothing about effects is networked: they ride on the replicated animation. The s
    ```
    Set `PowerVFX.Quality` (0.5 on phones, 1 on PC), `PowerVFX.MaxDistance` (about 350 studs) and
    `PowerVFX.MaxPartsPerHero` (32 on phones, 64 on PC) right after `Start`.
+   v5, same LocalScript: `require(Pack.PowerHitstop).Start()` and `require(Pack.PowerSFX).Start()`; on the server
+   `require(Pack.PowerStatus).Start()`. A kit state that recolours the kit (Musashi's lit ring) calls
+   `PowerVFX.SetPaletteOverride(character, { main = color })` on every client.
 4. Check: in Play mode, run `Rep.Server.Play(workspace.YourName, "Musashi_Z")` from the server command bar. Your
    character swings and two white crescents with red maple leaves appear (PDF page "Musashi", row Z).
 

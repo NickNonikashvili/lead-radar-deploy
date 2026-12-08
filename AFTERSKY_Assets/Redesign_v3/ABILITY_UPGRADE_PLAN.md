@@ -1,6 +1,6 @@
 # Ability upgrade plan: prototype on Musashi, Tesla and The Big Bad Wolf
 
-Status: **proposal, nothing generated yet.** Approve or change the decisions in section 6, then the prototype gets built.
+Status: **built, and applied to all 57 kits (v5).** The decisions in section 6 were taken with the defaults listed there. The per-kit designs are in `Animations/Spec/Ability_Upgrades.md`; how it was rolled out is section 7.
 
 ## 1. What this plan does
 
@@ -352,7 +352,18 @@ What's added so you can see it:
 
 **Then:** turn this into a per-kit template, and convert the other 54 kits in batches of about 10 with the same stage table, signature visuals, pairs and sound palette.
 
-## 6. Decisions needed before building
+## 6. Decisions (taken)
+
+Taken as follows for every kit; each can still be changed per kit later:
+
+| # | Decision | Taken |
+|---|---|---|
+| 1 | Cooldown rule | The cooldown starts when the chain ends; stopping after stage 1 refunds 20%. |
+| 2 | New mechanics | All **(new)** items approved, in the three prototype kits and in the other 54. |
+| 3 | Voice lines | None recorded: kits show their lines as text cues. |
+| 4 | Sounds | A sound cue sheet now (`Spec/Powers_SFX.json`: every sound with an id, group and description, on every clip's markers); the audio itself comes later. |
+
+The questions as they were asked:
 
 1. **Cooldown rule:** cooldown starts when the chain ends, and stopping after stage 1 refunds 20%. OK, or prefer the cooldown always starting at stage 1?
 2. **New mechanics:** approve all the **(new)** items, or pick:

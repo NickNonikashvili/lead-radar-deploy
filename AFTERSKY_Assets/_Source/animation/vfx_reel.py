@@ -3227,7 +3227,21 @@ def kit_segments(kit_name, rk, mk, kd):
         mv = moves[key]
         schedule_hits(shot, dummies, a.get("strike"), tier=int(mv["damage_tier"]), big=key == "F")
         info = "Range %d studs  ·  Tier %d  ·  %s" % (mv["range_studs"], mv["damage_tier"], KIND_LABEL.get(mv["kind"], mv["kind"]))
+        stg = mk["moves"][key].get("stages") or []
+        if len(stg) > 1:
+            info += "  ·  %d stages" % len(stg)
         segs.append((key, a["name"], info, shot, dummies, a.get("strike")))
+        # v5: a key with one clip per kit state (Musashi's rings) shows every state
+        for vname, v in (mk["moves"][key].get("variants") or {}).items():
+            vk = "%s_%s" % (key, vname)
+            if v["clip"] == mk["moves"][key]["tap"] or vk not in rk["abilities"]:
+                continue
+            va = dict(rk["abilities"][vk], grade=rk["grade"])
+            vshot = Shot(kit_name, key, va, [(Clip(folder, v["clip"]), va["layers"], va.get("strike"))], folder,
+                         weapon, colours, va["seed"])
+            vd = place_dummies(va.get("strike"), vshot)
+            schedule_hits(vshot, vd, va.get("strike"), tier=int(mv["damage_tier"]), big=False)
+            segs.append((vk, va["name"], "%s  ·  %s" % (info.split("  ·  ")[0], vname), vshot, vd, va.get("strike")))
     # M1 string
     a = dict(rk["abilities"]["M1"], grade=rk["grade"])
     m1 = mk["moves"]["M1"]
@@ -3296,6 +3310,38 @@ def title_card(kit_name, rk, kd, colours, mk):
     return shot, plan, draw
 
 
+HITSTOP_SECONDS = {"Light": 0.04, "Medium": 0.07, "Heavy": 0.10, "Ultimate": 0.16}
+
+
+def hitstop_holds(shot):
+    """v5: (segment time, seconds) of every contact freeze in the shot: Hitstop_<Tier> markers, +0.04 s with a Payoff
+    marker at the same moment. The reel shows them as if every hit landed."""
+    if os.environ.get("AK_NO_HITSTOP"):
+        return []
+    out = []
+    for i, (c, _, _) in enumerate(shot.clips):
+        ml = getattr(c, "mark_list", [])
+        pay = [t for nm, t in ml if nm == "Payoff"]
+        for nm, t in ml:
+            if nm.startswith("Hitstop_") and nm[8:] in HITSTOP_SECONDS:
+                sec = HITSTOP_SECONDS[nm[8:]] + (0.04 if any(abs(pt - t) < 0.03 for pt in pay) else 0.0)
+                out.append((shot.pre + shot.starts[i] + t, sec))
+    out.sort()
+    return out
+
+
+def warp_time(u, holds):
+    """Output time -> shot time with the holds inserted (inside a hold the shot time stands still)."""
+    acc = 0.0
+    for at, sec in holds:
+        if u - acc < at:
+            break
+        if u - acc < at + sec:
+            return at
+        acc += sec
+    return u - acc
+
+
 def render_kit(kit_name, out_path, stills_dir=None, only=None):
     rk = json.load(open(VC.VFX))["kits"][kit_name]
     mk = json.load(open(MANIFEST))["kits"][kit_name]
@@ -3328,12 +3374,15 @@ def render_kit(kit_name, out_path, stills_dir=None, only=None):
         lab = segment_labels(kit_name, rk["grade"], key if key != "AWAKEN" else "AWAKEN", name, info, rk["palette"],
                              rk["grade"] == "Outer God")
         chapters.append({"key": key, "name": name, "t": round(tcur, 2)})
-        n = int(shot.length * FPS)
+        holds = hitstop_holds(shot) if dummies else []
+        n = int((shot.length + sum(h for _, h in holds)) * FPS)
         stride = int(os.environ.get("AK_STRIDE", 1))
+        t_prev = 0.0
         for f in range(n):
-            t = f / FPS
+            t = warp_time(f / FPS, holds)       # v5: the contact hitstop holds everything still for a few frames
             for dm in dummies:
-                dm.step(t, 1.0 / FPS)
+                dm.step(t, max(t - t_prev, 0.0))
+            t_prev = t
             if stride > 1 and f % stride:
                 fi += 1
                 continue
