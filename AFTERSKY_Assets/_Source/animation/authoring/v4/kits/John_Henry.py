@@ -154,7 +154,7 @@ Z_AHEAD = Move(tap=Clip(_z_spins() + [
           FX("debris", anchor="front", dist=4, count=16, size=1.8, dur=1.0),
           FX("shake", intensity=0.6, dur=0.3)]),
     K(0.06, S(lt=(-28, 0, 0), lt_p=(0, -0.88, 0), ut=(-10, 0, 0), head=(14, 0, 0), feet=lunge("L", 1.45),
-              R=(0.15, -0.47, -0.87, 1), aim=(0.0, -0.82, -0.57))),
+              R=(0.15, -0.5, -0.8, 0.9), aim=(0.0, -0.82, -0.57))),
 ] + _z_breather(), notes="AHEAD: the discus wind, two whirling turns, then a third overhead blow into the ground "
                          "(0.4 s stagger); tail: leaning on the handle."),
     strike=strike("circle", knock="pull", power=4, radius=14))
@@ -222,7 +222,7 @@ X = Move(
               FX("ring", anchor="front", dist=35, radius=12, dur=0.6, width=2.4, count=2, color="main"),
               FX("shake", intensity=0.5, dur=0.25)]),
         K(0.12, S(lt=(-24, 0, 0), lt_p=(0, -0.85, 0), ut=(-10, 0, 0), head=(12, 0, 0), feet=wide(1.1),
-                  R=(0.15, -0.47, -0.87, 1), aim=(0.0, -0.82, -0.57)), hold=0.05),
+                  R=(0.15, -0.5, -0.8, 0.9), aim=(0.0, -0.82, -0.57)), hold=0.05),
         Tail("He cups an ear toward the steel to hear it ring."),
         K(0.35, S(lt=(-6, -10, 6), lt_p=(0, -0.45, 0), ut=(0, -10, 6), head=(4, -10, 18), R=(0.4, -0.75, -0.25, 0.9),
                   aim=(0.15, -0.9, -0.4), one_hand=True, L=(-0.45, 0.75, 0.1, 0.42), lw=(0, 0, 0), feet=stand(0.7)),
@@ -243,7 +243,7 @@ X = Move(
 _TAP = dict(one_hand=True, lw=(0, 0, 90), feet=stand(0.75))
 
 
-def _c_windup(first=0.22):
+def _c_windup(first=0.22, taps=True):
     return [
         # the ghostly steam drill looms up beside him; he taps the hammer head on his palm
         K(first, S(lt=(-4, 10, 0), lt_p=(0, -0.4, 0), ut=(-2, 12, 0), head=(4, -16, 0), R=(0.35, -0.1, -0.6, 0.55),
@@ -251,11 +251,13 @@ def _c_windup(first=0.22):
           sfx=["john_henry/palm_tap"],
           fx=[FX("summon", anchor="front", dist=6, count=1, size=9, dur=2.0, color="main"),
               FX("burst", anchor="front", dist=6, size=3.0, count=24, dur=1.4, color="accent", motif="smoke")]),
+    ] + ([
         K(0.12, S(lt=(-4, 10, 0), lt_p=(0, -0.4, 0), ut=(-2, 12, 0), head=(4, -16, 0), R=(0.35, 0.05, -0.6, 0.55),
                   aim=(-0.8, 0.3, -0.3), L=(-0.2, -0.15, -0.65, 0.6), **_TAP), ease="inout"),
         K(0.1, S(lt=(-4, 10, 0), lt_p=(0, -0.4, 0), ut=(-2, 12, 0), head=(4, -16, 0), R=(0.35, -0.1, -0.6, 0.55),
                  aim=(-0.8, 0.15, -0.3), L=(-0.2, -0.15, -0.65, 0.6), **_TAP), ease="in",
           fx=[FX("burst", anchor="hand_l", size=1.0, count=8, dur=0.35, color="second", motif="spark")]),
+    ] if taps else []) + [
         # gather: the huge wind-up, hammer cocked high behind his right shoulder
         K(0.22, S(lt=(4, -24, 0), lt_p=(0, -0.65, 0), ut=(4, -46, 0), head=(0, 44, 0), R=(0.65, 0.65, 0.3, 0.75),
                   aim=(0.3, 0.6, 0.75), feet=wide(1.15)), ease="inout", label="gather", hold=0.12, tremble=1.6,
@@ -265,7 +267,7 @@ def _c_windup(first=0.22):
     ]
 
 
-C_BEHIND = Move(tap=Clip(_c_windup(0.18) + [
+C_BEHIND = Move(tap=Clip(_c_windup(0.24, taps=False) + [
     # BEHIND: the hammer rings off the drill, which doesn't budge...
     K(0.08, S(lt=(-6, 6, 0), lt_p=(0, -0.75, 0), ut=(-2, 12, 0), head=(6, -12, 0), R=(0.05, 0.05, -0.95, 0.9),
               aim=(-0.45, 0.2, -0.85), feet=wide(1.15)), snap=0.1, sfx=["john_henry/bust", "john_henry/behind"],
@@ -389,7 +391,7 @@ V = Move(
               FX("burst", anchor="front", dist=55, size=6.0, count=46, dur=1.4, color="accent", motif="rock"),
               FX("shake", intensity=0.75, dur=0.35)]),
         K(0.12, S(lt=(-28, 0, 0), lt_p=(0, -0.95, 0), ut=(-10, 0, 0), head=(14, 0, 0), feet=wide(1.15),
-                  R=(0.15, -0.47, -0.87, 1), aim=(0.0, -0.82, -0.57)), hold=0.05),
+                  R=(0.15, -0.5, -0.8, 0.9), aim=(0.0, -0.82, -0.57)), hold=0.05),
         Tail("He straightens and wipes his brow with his forearm."),
         K(0.4, S(lt=(6, 0, 0), lt_p=(0, -0.35, 0), ut=(8, 0, 0), head=(-10, 0, 6), R=(0.4, -0.7, -0.2, 0.85),
                  aim=(0.1, -0.9, -0.4), one_hand=True, L=(0.3, 0.75, -0.4, 0.45), lw=(0, 0, 0), feet=stand(0.7)),
@@ -434,7 +436,7 @@ F = Move(
           fx=[FX("burst", anchor="hands", size=1.2, count=10, dur=0.5, color="second", motif="spark")]),
     ] + _BLOWS + [
         K(0.12, S(lt=(-22, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(12, 0, 0), feet=wide(1.12),
-                  R=(0.15, -0.47, -0.87, 1), aim=(0.0, -0.82, -0.57)), hold=0.05, mark="SuperArmorEnd@+0.05"),
+                  R=(0.15, -0.5, -0.8, 0.9), aim=(0.0, -0.82, -0.57)), hold=0.05, mark="SuperArmorEnd@+0.05"),
         Tail("Hammer up to his shoulder, he eyes the giant gauge, rolls his shoulders and squares up for the race."),
         K(0.4, S(lt=(6, 0, 0), lt_p=(0, -0.4, 0), ut=(10, 6, 0), head=(-18, 16, 0), L=(-0.5, -0.6, -0.2, 0.8),
                  lw=(0, 0, 0), feet=stand(0.75), **ON_SHOULDER), ease="inout", hold=0.35),
@@ -545,7 +547,7 @@ FINALE = Extra("Finale", Clip([
     # and raises a fist, a winner
     K(0.36, S(lt=(8, 0, 0), lt_p=(0, -0.35, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.4, -0.75, -0.2, 0.9),
               aim=(0.1, -0.9, -0.4), one_hand=True, L=(-0.25, 0.88, -0.1, 0.85), lw=(0, 0, 0), feet=stand(0.7)),
-      ease="inout", hold=0.3,
+      ease="inout", hold=0.22,
       fx=[FX("aura", anchor="root", size=2.2, dur=5.0, persist=True, color="main"),
           FX("rays", anchor="root", radius=30, count=8, height=160, dur=2.0, color="second"),
           FX("burst", anchor="hand_l", size=2.4, count=20, dur=1.4, color="second", motif="star")]),
@@ -567,13 +569,15 @@ BARE_FISTS = Extra("BareFists", Clip([
     K(0.08, S(lt=(-6, 14, 0), lt_p=(0, -0.55, 0), ut=(-4, 8, 0), head=(4, -10, 0), R=(0.15, 0.35, -0.6, 0.5),
               L=(-0.1, 0.4, -0.65, 0.55), feet=lunge("L", 1.2), **_GUARD_UP), ease="inout"),
     # the right cross, the hips turning through
-    K(0.08, S(lt=(-16, -22, 0), lt_p=(0, -0.65, 0), ut=(-8, -26, 0), head=(8, 24, 0), R=(-0.1, 0.25, -1, 0.95),
-              L=(-0.2, 0.4, -0.5, 0.5), feet=lunge("L", 1.45), **_GUARD_UP), snap=0.2, hit=True, tier="Medium",
+    K(0.08, S(lt=(-16, -22, 0), lt_p=(0, -0.65, 0), ut=(-8, -26, 0), head=(8, 24, 0), R=(-0.05, 0.25, -1, 0.88),
+              L=(-0.2, 0.4, -0.5, 0.5), feet=lunge("L", 1.45), **_GUARD_UP), snap=0.15, hit=True, tier="Medium",
       sfx=["john_henry/clang"],
       fx=[FX("burst", anchor="hand_r", size=1.6, count=14, dur=0.45, color="second", motif="spark"),
           FX("cone", anchor="front", dist=1, length=8, angle=30, dur=0.3, color="main")]),
-    K(0.2, S(lt=(-8, -10, 0), lt_p=(0, -0.55, 0), ut=(-4, -12, 0), head=(4, 10, 0), R=(0.15, 0.35, -0.6, 0.55),
-             L=(-0.1, 0.4, -0.65, 0.55), feet=lunge("L", 1.2), **_GUARD_UP), ease="inout", hold=0.1),
+    K(0.12, S(lt=(-12, -16, 0), lt_p=(0, -0.6, 0), ut=(-6, -18, 0), head=(6, 16, 0), R=(0.05, 0.3, -0.85, 0.75),
+              L=(-0.15, 0.4, -0.6, 0.55), feet=lunge("L", 1.3), **_GUARD_UP), ease="inout"),
+    K(0.16, S(lt=(-8, -10, 0), lt_p=(0, -0.55, 0), ut=(-4, -12, 0), head=(4, 10, 0), R=(0.15, 0.35, -0.65, 0.6),
+              L=(-0.1, 0.4, -0.65, 0.55), feet=lunge("L", 1.2), **_GUARD_UP), ease="inout", hold=0.1),
 ], notes="Bare-fisted M1 while the hammers rest in the monument: a left jab and a right cross."),
     role="form", key="F", strike=strike("cone", knock="back", power=3, reach=8, angle=40))
 

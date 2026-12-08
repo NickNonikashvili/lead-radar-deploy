@@ -1,0 +1,107 @@
+{
+  "kit": "The Pied Piper",
+  "identity": "A dancing stranger who plays the fight like a song: hit your moves on his public beat, string them into a melody, and everything that hears him follows where the music leads.",
+  "signature": {
+    "name": "The Tune",
+    "rule": "A public metronome pulses every 0.75 s. Moves cast within 0.12 s of a beat are In Tune: +30% damage, they lure (enemies hit drawn 5 studs toward him) and add a note to his Melody (max 4). An off-beat cast drops every note. C and the V hold spend the Melody. A hard stun or an explosion on him skips the tune for 2 beats.",
+    "hud": "A short music staff beside the health bar with 4 note slots and a swinging metronome needle; the press window (0.12 s either side of the beat) glows gold on the needle's arc, so players learn the rhythm.",
+    "body_tell": "He always sways to his own beat (Tempo overlay: one lean per 0.75 s), and on every beat his pipe tip and a ring under his feet flash gold, readable from any angle. His Melody floats as 0-4 golden notes on a staff over his head, visible to everyone. Skipped: the staff shatters and the ring goes grey for 2 beats.",
+    "marks": "In Step targets carry a small golden metronome with a 3 s ring (8 s during F). Debtors carry 1-3 gold coins over their heads (no timer; they wait to be collected). Enemies being dragged by rats show grey rat glyphs at their feet.",
+    "sound": "A woodblock tick on every beat, heard by everyone (the public metronome). An In Tune cast adds a bright pipe note that climbs a step per note in the Melody; an off-beat cast is a sour squeak as the notes tumble; a skip is a snapped-string twang."
+  },
+  "passive": "The Unpaid Fee: enemy M1s pass through him as a scatter of golden notes (PassThrough passive clip: his body ripples aside and back, a glissando sound). Each 10% of his HP an enemy deals hangs a Debt coin over them (coin chink). His next In Tune move on a debtor collects: the Collect overlay plays (palm out, the coins fly into it, the fist closes), +20% damage and 4% max HP healed per coin.",
+  "m1": "The four dance steps are kept (conductor's downbeat, jig kick, skipping spin, the shrill 25-stud note). On-beat M1s ring brighter (effects only) but add no notes. The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "A swaying trill (the warning), an arched breath, the shrill note-dart fired 70 studs from tiptoe at 0.74 s; he settles with the pipe still raised. Lock 1.0 s. In Tune, the rats boil up under the target and drag it 10 studs toward him.",
+      "recasts": [{"name": "Come Along", "desc": "On hit only, a one-beat window (0.75 s): he skips back beckoning and the rats drag the target 8 studs more and nip it (tier 1), on or off the beat; recast on the beat it adds a note. The choice: pull them into X's 25-stud cone, or keep the 20% refund and the range.", "new": true}],
+      "tail": "A courtly bow, right foot back, the pipe across his belly, then upright.",
+      "hitstop": "Dart Medium; Come Along Light + Payoff",
+      "warning": "A piercing rising trill as he sways (heard at 40 studs), then the note's golden streak."
+    },
+    "X": {
+      "stage1": "A two-hop jig while he plays (the warning), a crouch, the heel-click leap: the 25-stud cone of ribbons at 0.93 s (tier 3, 0.6 s stagger, In Step 3 s); he lands with the pipe at his lips. Lock 1.18 s.",
+      "recasts": [{"name": "Follow the Leader", "desc": "On hit only, a one-beat window (0.75 s): he skips 8 studs backward playing and stamps a note on the beat; everyone In Step skips 6 studs after him and is staggered again for 0.3 s. The choice: drag the group where he wants it (into the Door, into C's lane), or keep the 20% refund.", "new": true}],
+      "tail": "A twirl as the children dance in, then a dancer's pose with a pointed toe.",
+      "hitstop": "Cone Medium; stamp Light + Payoff",
+      "warning": "A jaunty two-bar jig and clicking heels (heard at 40 studs) before the ribbons."
+    },
+    "C": {
+      "stage1": "Spends the Melody. At the press the rats boil out 50 studs ahead and flood back to him over two beats (1.45 s) in a 16-stud band, carrying enemies up to 20 studs; he marches backward on high knees playing, raises the pipe, leaps the tide and slams the pipe into the splash at his feet exactly as it arrives (12-stud burst, tier 3, tier 4 with 3+ notes, knockback 15). Lock 1.45 s.",
+      "recasts": [],
+      "tail": "Up on one foot, shaking the river water off the other.",
+      "hitstop": "Splash Heavy; Payoff with 3+ notes spent",
+      "warning": "The tide itself: a rushing wall of squeaks and rising river water, 1.45 s of travel to step sideways out of."
+    },
+    "V": {
+      "stage1": "Two strokes of the pipe trace the arch; the stone doors are flung open 45 studs away on a beat (0.55 s); he plays them exactly one beat (0.75 s, the pull at 10 studs/s within 20 studs) and claps them shut with a stamp on the next beat (1.30 s): tier 4, tier 5 In Tune, 1.0 s stun within 8 studs. Lock 1.42 s.",
+      "recasts": [],
+      "tail": "He tips his hat to the closed hill and lowers the pipe.",
+      "hitstop": "Slam Heavy; Payoff on In Step targets",
+      "warning": "Grinding stone and a warm far-off melody as the arch opens, one beat before it slams."
+    },
+    "F": {
+      "stage1": "Super armour for the 1.2 s telegraph: he spins into the huntsman's green coat holding the strange red hat on while a hunting horn sounds; then the first bar on the quickened 0.5 s beat, a giant metronome face over the field and everyone within 70 studs In Step. Lock 1.45 s; then he plays for 8 s walking at half speed (HuntsmanPlay overlay), his on-beat moves free.",
+      "recasts": [{"name": "The Last Note", "desc": "Recast F during the 8 s song to end it early: the crescendo, a leap and the stamped last note (40-stud shockwave, 1.5 s stun, every Debt coin collected) play now (LastNote clip). Otherwise it plays when the song ends. The choice: cash in the coins now, or keep the free on-beat moves for the rest of the song.", "new": true}],
+      "tail": "He marches in place playing on the 0.5 s beat (any input breaks into the song).",
+      "hitstop": "Pull Light per beat; last note Ultimate + Payoff (it collects the coins)",
+      "warning": "The hunting horn and the 1.2 s costume change, heard across the arena; the beat ring floods 70 studs."
+    },
+    "Awaken": {
+      "stage1": "He holds out his palm for the fee (a coin chink), clenches it on nothing, plays slowly, swaying, and whirls up in a double turn as the ghost rats rise behind him like a cape (model swap).",
+      "recasts": [],
+      "tail": "Hanging in the air with the pipe at his lips, then landing ready.",
+      "hitstop": "none",
+      "warning": "The darkening sky and the slow tune."
+    }
+  },
+  "extras": [
+    {"clip": "The_Pied_Piper_Tempo", "role": "overlay", "desc": "Upper-body loop over everything: swaying to the 0.75 s beat, the pipe tip and the foot ring flashing."},
+    {"clip": "The_Pied_Piper_Collect", "role": "overlay", "desc": "Palm out for the fee, the Debt coins fly in, the fist closes (when an In Tune move collects)."},
+    {"clip": "The_Pied_Piper_PassThrough", "role": "passive", "desc": "An enemy M1 passes through him as golden notes; he ripples aside and back."},
+    {"clip": "The_Pied_Piper_F_HuntsmanPlay", "role": "overlay", "desc": "The 8 s song: piping march over walking at half speed on the 0.5 s beat."},
+    {"clip": "The_Pied_Piper_F_LastNote", "role": "form", "desc": "The song's end (or the F recast): crescendo, leap, the stamped last note, a kneeling bow."}
+  ],
+  "pairs": [
+    {"setup": "In Tune casts build the Melody (3+ notes)", "payoff": "C: Down into the Weser", "result": "The splash goes from tier 3 to tier 4: Payoff hitstop, the payoff sting, and the notes over his head burst into the water."},
+    {"setup": "X In Step (3 s)", "payoff": "V on the beat", "result": "In Step enemies can only dash on his beat, so the door's one-beat pull holds them; the In Tune slam is tier 5 with Payoff."},
+    {"setup": "Z hit", "payoff": "Z recast: Come Along", "result": "The rats drag the target 8 studs more, into X's 25-stud cone: the designed combo opener."},
+    {"setup": "X hit (In Step)", "payoff": "X recast: Follow the Leader", "result": "The whole group skips after him and is staggered again: a stamped Payoff on the beat."},
+    {"setup": "Enemies hit him and carry Debt coins", "payoff": "His next In Tune move on a debtor", "result": "Collect plays: +20% damage and 4% max HP healed per coin, Payoff hitstop and the sting with a shower of coins."},
+    {"setup": "F song (everyone within 70 studs In Step, debts piling up)", "payoff": "The Last Note (end of the song or the F recast)", "result": "A 40-stud shockwave that collects every Debt coin at once: Ultimate hitstop plus Payoff."}
+  ],
+  "status": [
+    {"id": "Piper_Melody", "on": "self", "icon": "A staff over his head with 0-4 golden notes", "duration_s": null, "sound": "the_pied_piper/note_in", "desc": "Notes from In Tune casts; C spends them; an off-beat cast drops them all."},
+    {"id": "Piper_Skipped", "on": "self", "icon": "A broken staff, greyed beat ring, 2-beat ring", "duration_s": 1.5, "sound": "the_pied_piper/skip", "desc": "A hard stun or explosion skipped his tune: no In Tune casts for 2 beats."},
+    {"id": "In_Step", "on": "target", "icon": "A small golden metronome with a 3 s ring", "duration_s": 3, "sound": "the_pied_piper/tick", "desc": "Attacks and dashes only start on his beat; drawn 2 studs toward him each beat."},
+    {"id": "Debt", "on": "target", "icon": "1-3 gold coins stacked over the head", "duration_s": null, "sound": "the_pied_piper/coin", "desc": "Each 10% of his HP they dealt; his next In Tune move on them collects."},
+    {"id": "Rat_Dragged", "on": "target", "icon": "Grey rat glyphs at the feet with a 0.6 s ring", "duration_s": 0.6, "sound": "the_pied_piper/rats", "desc": "Being dragged toward him by the rats (Z In Tune, Come Along, the C tide)."},
+    {"id": "Koppen_Door", "on": "zone", "icon": "A glowing stone arch with a one-beat ring", "duration_s": 0.75, "sound": "the_pied_piper/door_open", "desc": "The open door pulling at 10 studs/s; it slams on the next beat."},
+    {"id": "Huntsman_Song", "on": "self", "icon": "A red huntsman's hat with an 8 s ring", "duration_s": 8, "sound": "the_pied_piper/huntsman_horn", "desc": "F: beat 0.5 s, everyone within 70 studs In Step, on-beat moves free."}
+  ],
+  "sounds": [
+    {"id": "the_pied_piper/tick", "group": "state", "desc": "A dry woodblock tick on every beat, heard by everyone: the public metronome."},
+    {"id": "the_pied_piper/note_in", "group": "state", "desc": "A bright pipe note when an In Tune cast adds to the Melody; it climbs a step per note."},
+    {"id": "the_pied_piper/off_key", "group": "state", "desc": "A sour squeak and tumbling notes: an off-beat cast drops the Melody."},
+    {"id": "the_pied_piper/skip", "group": "state", "desc": "A snapped-string twang: the tune skipped for 2 beats."},
+    {"id": "the_pied_piper/trill", "group": "telegraph", "desc": "A piercing rising trill as he sways (the Z warning, heard at 40 studs)."},
+    {"id": "the_pied_piper/shrill", "group": "swing", "desc": "The shrill note-dart leaving the pipe: a needle-thin whistle."},
+    {"id": "the_pied_piper/rats", "group": "loop", "desc": "A scurrying, squeaking swarm of ghost rats boiling up and dragging."},
+    {"id": "the_pied_piper/jig", "group": "telegraph", "desc": "Two bars of a jaunty jig and clicking heels (the X warning)."},
+    {"id": "the_pied_piper/ribbons", "group": "swing", "desc": "Ribbons whipping out in a fan with a bright flourish."},
+    {"id": "the_pied_piper/stamp", "group": "impact", "desc": "A sharp heel stamp landing a note on the beat."},
+    {"id": "the_pied_piper/tide", "group": "telegraph", "desc": "The rat tide rushing in: thousands of squeaks over rising river water (the C warning)."},
+    {"id": "the_pied_piper/splash", "group": "impact", "desc": "A deep river plunge as the tide dives into the Weser."},
+    {"id": "the_pied_piper/door_open", "group": "telegraph", "desc": "Stone grinding open and a warm, far-off melody from inside the hill (the V warning)."},
+    {"id": "the_pied_piper/door_slam", "group": "impact", "desc": "The stone door booming shut with a rumble."},
+    {"id": "the_pied_piper/huntsman_horn", "group": "telegraph", "desc": "A hunting-horn call across the arena as he changes into the huntsman (1.2 s before the song)."},
+    {"id": "the_pied_piper/crescendo", "group": "state", "desc": "The tune climbing to a held high note: the last note is coming."},
+    {"id": "the_pied_piper/coin", "group": "state", "desc": "Coins chinking: a Debt coin hung over an attacker, or collected."},
+    {"id": "the_pied_piper/note_scatter", "group": "state", "desc": "A quick glissando as an M1 passes through him and he scatters into notes."},
+    {"id": "the_pied_piper/payoff", "group": "payoff", "desc": "Payoff sting: a cymbal crash under a bright pipe flourish, with a coin chink."},
+    {"id": "the_pied_piper/hero_C", "group": "impact", "desc": "The grey wave of rats cresting: a rolling rush of squeaks and water."},
+    {"id": "the_pied_piper/hero_V", "group": "state", "desc": "The carved stone arch splitting open with golden light: a deep stone groan."},
+    {"id": "the_pied_piper/hero_F", "group": "state", "desc": "The giant metronome face ticking over the field, and the rain of coins at the last note."},
+    {"id": "the_pied_piper/hero_Awaken", "group": "state", "desc": "The ghost-rat cape rising: a swirling chorus of squeaks into a pipe chord."}
+  ]
+}

@@ -6,8 +6,8 @@ everything he does ends with something sinking. v5: staged moves, tails, recasts
        arc on a full turn to the left, and a leaping two-handed stab down into the ground that sinks the target.
   Z    Six Seeds Eaten Below: he weighs six garnet seeds in his palm, flicks them in a wide backhand fan, points the
        forks and closes his fist on the last | recast on hit: The Kept Seed (flicked off the thumb) | tail: cold stare.
-  X    Helm of the Unseen: the helm is lowered over his face and he melts into a pool of shadow (Below) | recast:
-       Surface (bursts up in a vertical upthrust, back somersault) | tail: on guard.
+  X    Helm of the Unseen: the helm is lowered over his face, he melts into a pool of shadow, travels Below and
+       bursts up through the floor in a vertical upthrust, dropping back on guard | tail: forks raised.
   C    The Narcissus Meadow: he reaches for a narcissus, stabs the forks into the earth (0.4 s crack), closes his fist
        and drags the target down; both sink in a slow turn | tail: he rises Below into a duelling stance.
   V    The Earth Gaped Open: bident raised on tiptoe, plunged in (0.8 s cracks), levered and ripped open | recast:
@@ -142,10 +142,11 @@ Z = Move(
           fx=[FX("charge", anchor="hand_l", size=1.8, dur=0.4, color="main"),
               FX("burst", anchor="hand_l", size=0.6, count=6, dur=0.5, color="main", motif="star")]),
         # cocked across the chest: the seeds held at his right shoulder, body wound to the right
-        K(0.16, S(lt=(-4, -36, 0), lt_p=(0, -0.55, 0), ut=(-2, -28, 0), head=(4, 34, 0), R=(0.5, -0.5, 0.2, 0.72),
-                  aim=(0, 1, 0.1), L=(0.75, 0.25, -0.15, 0.55), one_hand=True, feet=lunge("L", 1.1))),
+        K(0.16, S(lt=(-4, -24, 0), lt_p=(0, -0.55, 0), ut=(-2, -40, 0), head=(4, 34, 0), R=(0.5, -0.5, 0.2, 0.72),
+                  aim=(0, 1, 0.1), L=(0.75, 0.25, -0.15, 0.55), one_hand=True, feet=lunge("L", 1.2)),
+          ease="inout"),
         # the flick: a wide backhand fan, arm flung out to the left, six seeds leaving one after another
-        K(0.08, S(lt=(-10, 30, 0), lt_p=(0, -0.65, 0), ut=(2, 30, 0), head=(4, -36, 0), R=(0.5, -0.45, 0.15, 0.72),
+        K(0.08, S(lt=(-10, 20, 0), lt_p=(0, -0.62, 0), ut=(2, 40, 0), head=(4, -36, 0), R=(0.5, -0.45, 0.15, 0.72),
                   aim=(0, 1, 0.1), L=(-0.85, 0.12, -0.55, 0.95), lw=(-40, 0, 0), one_hand=True, feet=lunge("L", 1.45)),
           snap=0.22, hitstop=0.12, hit=True, mark="Release", label="release", sfx=["lord_below/seed_flick"],
           fx=[FX("cone", anchor="front", length=50, angle=40, dur=0.45, color="main"),
@@ -156,9 +157,10 @@ Z = Move(
               FX("projectile", anchor="hand_l", size=2.8, range=50, speed=150, color="main", delay=0.16),
               FX("projectile", anchor="hand_l", size=2.8, range=50, speed=150, color="main", delay=0.2),
               FX("burst", anchor="hand_l", size=1.4, count=14, dur=0.4, color="main", motif="spark")]),
-        # he turns the forks on where they stuck: a short, cold point of the bident, now in both hands
-        K(0.2, S(lt=(-14, 4, 0), lt_p=(0, -0.6, 0), ut=(-4, -2, 0), head=(6, 0, 0), R=(0.2, -0.1, -0.95, 0.95),
-                 aim=(0, -0.05, -1), feet=lunge("L", 1.4)), snap=0.1, sfx=["lord_below/seed_stick"],
+        # he turns the forks on where they stuck: a short, cold one-handed point of the bident
+        K(0.2, S(lt=(-14, 4, 0), lt_p=(0, -0.6, 0), ut=(-4, -2, 0), head=(6, 0, 0), R=(0.35, -0.1, -0.9, 0.92),
+                 aim=(0, -0.05, -1), L=(-0.7, -0.2, -0.3, 0.8), one_hand=True, feet=lunge("L", 1.4)), snap=0.1,
+          sfx=["lord_below/seed_stick"],
           fx=[FX("burst", anchor="front", dist=30, size=3.0, count=24, dur=1.6, color="main", motif="star"),
               FX("ring", anchor="front", dist=30, radius=8, dur=0.6, width=1.0, color="accent")]),
         # the last seed, kept: the left fist closes and comes to his chest
@@ -196,38 +198,34 @@ Z = Move(
 )
 
 # =========================================================================================== X: Helm of the Unseen
-# Stage 1 (lock 0.85 s): the helm lifted and closed over his face (the warning), he melts into the floor: Below. The
-# ready pose is the sunk coil, invisible under the ripple while he moves (60% speed).
-# Recast (1.5 s, while Below): Surface - he bursts up wherever the ripple is in a vertical upthrust that launches
-# everyone within 10 studs, a back somersault, landing on guard. Skip it and he surfaces quietly with no attack when
-# the window runs out (an escape), keeping the 20% refund.
+# One committed stage (lock 1.3 s): the helm lifted and closed over his face (the warning), he melts into the floor
+# and travels Below (the ripple), then bursts up in a vertical upthrust that launches everyone within 10 studs and
+# drops straight back to the floor on guard. Tail: forks raised at the enemies still in the air.
+# (A player-timed surface - sink, then press X again - would need a stage with no hit; see the plan's notes.)
 X = Move(
     tap=Clip([
         # the helm is lifted over his head in his left hand
-        K(0.2, S(lt=(6, 0, 0), lt_p=(0, -0.2, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.45, -0.45, -0.1, 0.72),
-                 aim=(0, 1, 0), L=(-0.1, 0.95, 0.1, 0.85), one_hand=True, feet=stand(0.65)), ease="inout", hold=0.08,
+        K(0.18, S(lt=(6, 0, 0), lt_p=(0, -0.2, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.45, -0.45, -0.1, 0.72),
+                  aim=(0, 1, 0), L=(-0.1, 0.95, 0.1, 0.85), one_hand=True, feet=stand(0.65)), ease="inout",
           fx=[FX("charge", anchor="head", size=2.0, dur=0.4, color="second")]),
         # ...and closed down over his face
-        K(0.14, S(lt=(-2, 0, 0), lt_p=(0, -0.35, 0), ut=(-6, 0, 0), head=(-14, 0, 0), R=(0.45, -0.45, -0.1, 0.72),
+        K(0.12, S(lt=(-2, 0, 0), lt_p=(0, -0.35, 0), ut=(-6, 0, 0), head=(-14, 0, 0), R=(0.45, -0.45, -0.1, 0.72),
                   aim=(0, 1, 0), L=(0.2, 0.45, -0.35, 0.42), one_hand=True, feet=stand(0.65)), snap=0.15,
           sfx=["lord_below/helm_close"],
           fx=[FX("burst", anchor="head", size=1.6, count=16, dur=0.5, color="second", motif="drop"),
               FX("flash", intensity=0.2, dur=0.12, color="second")]),
         # he melts down into a pool of violet-black shadow
-        K(0.26, SUNK, ease="in", mark=["IFrameStart", "VFX_Sink"], sfx=["lord_below/sink"],
-          fx=[FX("zone", anchor="feet", radius=6, dur=2.0, color="dark"),
+        K(0.22, SUNK, ease="in", mark=["IFrameStart", "VFX_Sink"], sfx=["lord_below/sink"],
+          fx=[FX("zone", anchor="feet", radius=6, dur=1.0, color="dark"),
               FX("ring", anchor="feet", radius=8, dur=0.6, width=1.2, color="accent"),
               FX("burst", anchor="feet", size=2.2, count=20, dur=0.7, color="dark", motif="drop")]),
-        # Below: coiled, ready to rise
-        K(0.1, tweak(SUNK, lt_p=(0, -1.7, 0.3), ut=(-28, 0, 0)), ease="inout", label="gather",
-          sfx=["lord_below/below_hum"],
-          fx=[FX("trail", anchor="feet", dur=1.5, width=3.0, afterimages=0, color="dark")]),
-        Cut("Surface", window=1.5,
-            notes="While Below (1.5 s, the ripple moving at 60% speed): burst up through the floor in a vertical "
-                  "upthrust that launches everyone within 10 studs 10 studs up. Skip it and he surfaces quietly."),
+        # travelling Below under the ripple: coiled, trembling with the rise to come
+        K(0.1, tweak(SUNK, lt_p=(0, -1.7, 0.3), ut=(-28, 0, 0)), ease="inout", label="gather", hold=0.25,
+          tremble=1.6, sfx=["lord_below/below_hum"],
+          fx=[FX("trail", anchor="feet", dur=0.5, width=3.0, afterimages=0, color="dark")]),
         # the upthrust: out of the floor straight up, both hands on the bident, forks at the sky
-        K(0.12, S(lt=(4, 0, 0), lt_p=(0, 2.4, 0), ut=(6, 0, 0), head=(-14, 0, 0), R=(0.1, 0.95, -0.25, 0.95),
-                  aim=(0, 1, -0.15), feet=air(0.3, 0.2), legs=DIVE_AIR, air=True),
+        K(0.1, S(lt=(4, 0, 0), lt_p=(0, 2.4, 0), ut=(6, 0, 0), head=(-14, 0, 0), R=(0.1, 0.95, -0.25, 0.95),
+                 aim=(0, 1, -0.15), feet=air(0.3, 0.2), legs=DIVE_AIR, air=True),
           snap=0.15, tier="Heavy", hit=True, mark=["IFrameEnd", "VFX_Surface"], label="release",
           sfx=["lord_below/surface"],
           fx=[FX("pillar", anchor="feet", radius=5, height=40, dur=0.6, color="main"),
@@ -235,22 +233,19 @@ X = Move(
               FX("ring", anchor="feet", radius=10, dur=0.5, width=2.0, color="accent"),
               FX("debris", anchor="feet", count=14, size=1.6, dur=1.0),
               FX("shake", intensity=0.5, dur=0.3)]),
-        # a back somersault over the launched enemies
-        K(0.08, S(lt=(14, 0, 0), lt_p=(0, 2.7, 0), ut=(8, 0, 0), head=(-14, 0, 0), R=(0.2, 0.9, -0.3, 0.95),
-                  aim=(0, 1, -0.2), feet=air(0.4, 0.6), legs=TUCK, air=True),
-          fx=[FX("slash", anchor="root", radius=7, arc=330, tilt=88, spin=1, width=1.2, dur=0.3, color="second")]),
-        *somersault(S(lt=(-6, 0, 0), lt_p=(0, 2.6, 0), R=(0.3, -0.2, -0.8, 0.85), aim=(0, 0.6, -0.8),
-                      feet=air(0.5, 1.0), legs=TUCK, air=True), 360, 0.36),
-        # land on guard, forks up at the enemies still in the air
-        K(0.2, S(lt=(-12, 18, 0), lt_p=(0, -1.0, 0), ut=(-2, -8, 0), head=(-14, -8, 0), R=(0.25, 0.3, -0.85, 0.9),
-                 aim=(0, 0.75, -0.65), feet=lunge("L", 1.3)), ease="in", mark="Land",
-          fx=[FX("ring", anchor="feet", radius=7, dur=0.4, width=1.0, color="dark")]),
+        # he drops straight back to the floor in a low guard, forks up at the launched enemies
+        K(0.17, S(lt=(-12, 18, 0), lt_p=(0, -1.0, 0), ut=(-2, -8, 0), head=(-14, -8, 0), R=(0.25, 0.3, -0.85, 0.9),
+                  aim=(0, 0.75, -0.65), feet=lunge("L", 1.3)), ease="in", mark="Land",
+          fx=[FX("ring", anchor="feet", radius=7, dur=0.4, width=1.0, color="dark"),
+              FX("slash", anchor="root", radius=7, arc=200, tilt=88, spin=1, width=1.2, dur=0.3, color="second")]),
         Tail("On guard, forks raised at the enemies still in the air, the helm's crest smoking."),
         K(0.3, S(lt=(-6, 18, 0), lt_p=(0, -0.65, 0), ut=(0, -8, 0), head=(-16, -8, 0), R=(0.25, 0.4, -0.8, 0.9),
                  aim=(0, 0.85, -0.55), feet=lunge("L", 1.2)), ease="inout", hold=0.4,
           fx=[FX("burst", anchor="root", size=2.6, count=18, dur=1.4, color="main", motif="star")]),
-    ], notes="Helm lowered over his face, he melts into shadow (stage 1, 0.85 s); recast while Below: Surface, the "
-             "vertical upthrust and a back somersault; tail: on guard."),
+        K(0.3, S(lt=(2, 10, 0), lt_p=(0, -0.35, 0), ut=(4, -4, 0), head=(-6, -4, 0), R=(0.45, -0.45, -0.1, 0.75),
+                 aim=(0, 1, 0), L=(-0.3, -0.8, 0.1, 0.85), one_hand=True, feet=stand(0.7)), ease="inout", hold=0.2),
+    ], notes="Helm lowered over his face, he melts into shadow, travels Below, bursts up in a vertical upthrust and "
+             "drops back on guard (stage 1, 1.3 s); tail: forks raised, then upright."),
     strike=strike("circle", knock="up", power=10, radius=10),
     motion=dash("VFX_Sink", "VFX_Surface", 45),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="dark"),
@@ -579,4 +574,4 @@ FORCED_SURFACE = Extra("ForcedSurface", Clip([
 KIT = Kit("The Lord Below", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
           extras=[SHADOW_PASS, GARNET, FORCED_SURFACE],
           notes="God Tier, Element: the bident, the helm of darkness, the realm under the floor. v5: Z with the "
-                "Kept Seed, X Below with the Surface recast, V with the Black Horses.")
+                "Kept Seed recast, V with the Black Horses recast.")

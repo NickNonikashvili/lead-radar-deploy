@@ -70,9 +70,9 @@ STRAIGHT_LEGS = {"RightUpperLeg": (0, 0, 2), "RightLowerLeg": (0, 0, 0), "RightF
 M1 = [
     # 1. the right cuff chain lashed flat from right to left (10 studs)
     Clip([
-        K(0.13, S(lt=(2, -34, 0), lt_p=(0, -0.45, 0), ut=(0, -20, 0), R=(0.9, 0.1, -0.3, 1), rw=(0, 0, -30),
+        K(0.13, S(lt=(2, -20, 0), lt_p=(0, -0.45, 0), ut=(0, -32, 0), R=(0.9, 0.1, -0.3, 0.95), rw=(0, 0, -30),
                   L=(0.1, 0.0, -0.55, 0.5), feet=lunge("L", 1.0))),
-        K(0.09, S(lt=(-10, 34, 0), lt_p=(0, -0.6, 0), ut=(-4, 22, 0), head=(4, 0, 0), R=(-0.6, 0.1, -0.75, 1),
+        K(0.09, S(lt=(-10, 22, 0), lt_p=(0, -0.6, 0), ut=(-4, 32, 0), head=(4, 0, 0), R=(-0.6, 0.1, -0.75, 0.95),
                   rw=(0, 0, 30), L=(0.15, -0.1, -0.5, 0.5), feet=lunge("L", 1.3)),
           snap=0.2, hitstop=0.06, hit=True, mark="ComboWindow@+0.12",
           fx=[FX("slash", anchor="root", radius=10, arc=160, tilt=6, spin=1, width=0.9, dur=0.22, color="main",
@@ -83,9 +83,9 @@ M1 = [
     ], notes="The right cuff chain lashed flat from right to left; 10 studs."),
     # 2. crouched low with the left chain at his right hip, he springs up and lashes it rising across to the left
     Clip([
-        K(0.13, S(lt=(-14, -30, 0), lt_p=(0, -0.75, 0), ut=(-8, -20, 0), head=(6, 10, 0), L=(0.55, -0.45, -0.55, 0.9),
-                  lw=(0, 0, 30), R=(0.35, -0.3, -0.4, 0.5), feet=squat(0.9)), tremble=1.0),
-        K(0.1, S(lt=(6, 30, 0), lt_p=(0, 0.9, 0), ut=(8, 20, 0), head=(-6, 0, 0), L=(-0.75, 0.65, -0.4, 1),
+        K(0.13, S(lt=(-14, -18, 0), lt_p=(0, -0.75, 0), ut=(-8, -30, 0), head=(6, 10, 0), L=(0.55, -0.45, -0.55, 0.9),
+                  lw=(0, 0, 30), R=(0.35, -0.3, -0.4, 0.5), feet=squat(0.9)), ease="inout", tremble=1.0),
+        K(0.1, S(lt=(6, 20, 0), lt_p=(0, 0.9, 0), ut=(8, 30, 0), head=(-6, 0, 0), L=(-0.75, 0.65, -0.4, 0.95),
                  lw=(0, 0, -30), R=(0.5, -0.2, -0.4, 0.6), feet=air(0.5, 0.6), air=True),
           snap=0.2, hitstop=0.07, hit=True, mark="ComboWindow@+0.12",
           fx=[FX("slash", anchor="root", radius=10, arc=160, tilt=-50, spin=1, width=0.9, dur=0.22, color="main",
@@ -153,7 +153,7 @@ Z = Move(
               FX("burst", anchor="front", dist=40, size=2.4, count=18, dur=0.7, color="accent", motif="spark",
                  delay=0.36)]),
         K(0.16, S(lt=(-10, 6, 0), lt_p=(0, -0.55, 0), ut=(-4, 4, 0), head=(4, 0, 0), R=(0.15, 0.05, -0.9, 0.9),
-                  rw=(-30, 0, 0), L=(-0.5, -0.35, -0.25, 0.6), feet=lunge("L", 1.3)), ease="inout"),
+                  rw=(-30, 0, 0), L=(-0.5, -0.35, -0.25, 0.6), feet=lunge("L", 1.3)), ease="inout", hold=0.24),
         Cut("Swap", window=1.0,
             strike=strike("point", knock="none", power=4, radius=5),
             motion=teleport("Teleport", 40),
@@ -229,27 +229,27 @@ Z = Move(
 X = Move(
     tap=Clip([
         # the cuffs twirled on one finger beside his face, other hand on the hip
-        K(0.2, S(lt=(2, -10, 0), lt_p=(0, -0.3, 0), ut=(4, -6, 0), head=(4, 0, -8), R=(0.35, 0.55, -0.4, 0.6),
-                 L=(-0.45, -0.45, -0.3, 0.55), feet=lunge("L", 0.8)), ease="inout", hold=0.1,
+        K(0.16, S(lt=(2, -10, 0), lt_p=(0, -0.3, 0), ut=(4, -6, 0), head=(4, 0, -8), R=(0.35, 0.55, -0.4, 0.6),
+                 L=(-0.45, -0.45, -0.3, 0.55), feet=lunge("L", 0.8)), ease="inout", hold=0.06,
           sfx=["houdini/chain_rattle"],
           fx=[FX("ring", anchor="hand_r", radius=6, width=0.8, dur=0.4, air=True, color="accent")]),
         # coiled for a discus throw, the cuffs low and wide
-        K(0.18, S(lt=(-6, -50, 0), lt_p=(0, -0.65, 0), ut=(-4, -26, 0), head=(0, 20, 0), R=(0.9, -0.15, -0.1, 0.95),
-                  L=(-0.3, 0.1, -0.5, 0.5), feet=lunge("L", 1.2)), ease="out", label="gather", hold=0.12,
+        K(0.15, S(lt=(-6, -50, 0), lt_p=(0, -0.65, 0), ut=(-4, -26, 0), head=(0, 20, 0), R=(0.9, -0.15, -0.1, 0.95),
+                  L=(-0.3, 0.1, -0.5, 0.5), feet=lunge("L", 1.2)), ease="out", label="gather", hold=0.08,
           tremble=1.2, fx=[FX("charge", anchor="hand_r", size=1.8, dur=0.35, color="accent")]),
         # a full turn and LET FLY: the cuffs arc 40 studs and snap shut with a click
         K(0.3, S(lt=(-14, 30, 0), lt_p=(0, -0.65, 0), ut=(-6, 20, 0), head=(6, 0, 0), R=(-0.5, 0.05, -0.85, 0.95),
                  rw=(-40, 0, 0), L=(-0.6, -0.2, -0.3, 0.7), feet=lunge("L", 1.45)),
-          spin=360, ease="in", label="release", mark="Release", hit=(0.45, 0.6), tier="Medium",
-          sfx=[SFX("houdini/cuffs_snap", delay=0.45)],
+          spin=360, ease="in", label="release", mark="Release", hit=(0.42, 0.57), tier="Medium",
+          sfx=[SFX("houdini/cuffs_snap", delay=0.42)],
           fx=[FX("projectile", anchor="hand_r", size=3.2, range=40, speed=80, lob=True, trail=True, impact=True,
                  color="accent"),
               FX("slash", anchor="root", radius=8, arc=300, tilt=4, spin=1, width=1.0, dur=0.3, color="main",
                  delay=-0.2),
               FX("burst", anchor="front", dist=40, size=2.6, count=22, dur=0.7, color="accent", motif="spark",
-                 delay=0.45)]),
+                 delay=0.42)]),
         K(0.16, S(lt=(-10, 20, 0), lt_p=(0, -0.6, 0), ut=(-4, 14, 0), head=(4, 0, 0), R=(-0.3, 0.0, -0.85, 0.9),
-                  rw=(-30, 0, 0), L=(-0.55, -0.2, -0.35, 0.7), feet=lunge("L", 1.35)), ease="inout"),
+                  rw=(-30, 0, 0), L=(-0.55, -0.2, -0.35, 0.7), feet=lunge("L", 1.35)), ease="inout", hold=0.3),
         Cut("Yank", window=0.7, on_hit=True,
             strike=strike("point", knock="pull", power=6, radius=6, centre=40),
             notes="Hit-confirm (0.7 s): two hand-over-hand hauls on the chain drag the cuffed target 10 studs toward "
@@ -314,7 +314,7 @@ C = Move(
                   "(knockdown 0.6 s). He loses the cover and the Trunk. Open while the wall stands in game code."),
         # he turns away, unbothered, and snaps his fingers over his shoulder: the creak...
         K(0.14, S(lt=(2, 24, 0), lt_p=(0, -0.35, 0), ut=(4, 16, 0), head=(0, -30, 0), R=(-0.1, 0.6, -0.5, 0.6),
-                  rw=(-30, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.7)), snap=0.2, hit=(0.4, 0.55),
+                  rw=(-30, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.7)), snap=0.2, hit=(0.4, 0.5),
           tier="Heavy", mark="VFX_Topple", sfx=["houdini/snap", "houdini/wall_creak"],
           fx=[FX("cracks", anchor="front", dist=6, radius=8, dur=0.5, color="second"),
               FX("debris", anchor="front", dist=8, count=24, size=2.4, dur=1.4, color="main", delay=0.4),
@@ -324,8 +324,8 @@ C = Move(
               FX("shake", intensity=0.7, dur=0.4, delay=0.4)]),
         # ...he doesn't look while it falls (0.4 s later, the crash)
         K(0.28, S(lt=(0, 20, 0), lt_p=(0, -0.3, 0), ut=(2, 14, 0), head=(-4, -20, 0), R=(-0.15, 0.35, -0.5, 0.5),
-                  rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.7)), ease="inout", hold=0.1,
-          sfx=["houdini/brick_crash"]),
+                  rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.7)), ease="inout", hold=0.25,
+          sfx=[SFX("houdini/brick_crash", delay=-0.12)]),
         Tail("He dusts off his hands."),
         K(0.16, S(lt=(-6, 6, 0), lt_p=(0, -0.3, 0), ut=(-4, 4, 0), head=(-10, 0, 0), R=(-0.1, -0.1, -0.55, 0.5),
                   rw=(-60, 0, 0), L=(0.15, -0.05, -0.55, 0.5), lw=(60, 0, 0), feet=stand(0.7)), ease="inout"),
@@ -516,14 +516,14 @@ F = Move(
         # he wriggles in the water
         K(0.28, S(lt=(6, 0, 12), lt_p=(0, 1.8, 0), ut=(4, 0, -14), head=(upside(6, 4), 0, 0),
                   legs={"RightUpperLeg": (8, 0, 2), "RightLowerLeg": (-12, 0, 0), "LeftUpperLeg": (-4, 0, -2),
-                        "LeftLowerLeg": (0, 0, 0)}, air=True, **STRAIT), ease="inout", hold=0.1, tremble=2.4,
+                        "LeftLowerLeg": (0, 0, 0)}, air=True, **STRAIT), ease="inout", hold=0.15, tremble=2.4,
           fx=[FX("burst", anchor="root", size=1.6, count=10, dur=0.6, color="accent", motif="bubble")]),
         K(0.28, S(lt=(6, 0, -12), lt_p=(0, 1.8, 0), ut=(4, 0, 14), head=(upside(6, 4), 0, 0),
                   legs={"RightUpperLeg": (-4, 0, 2), "RightLowerLeg": (0, 0, 0), "LeftUpperLeg": (8, 0, -2),
-                        "LeftLowerLeg": (-12, 0, 0)}, air=True, **STRAIT), ease="inout", hold=0.1, tremble=2.4,
+                        "LeftLowerLeg": (-12, 0, 0)}, air=True, **STRAIT), ease="inout", hold=0.15, tremble=2.4,
           fx=[FX("burst", anchor="root", size=1.6, count=10, dur=0.6, color="accent", motif="bubble")]),
         K(0.24, S(lt=(16, 0, 0), lt_p=(0, 1.7, 0), ut=(10, 0, 0), head=(upside(16, 10), 0, 0), legs=STRAIGHT_LEGS,
-                  air=True, **STRAIT), ease="inout", hold=0.2, tremble=3.0),
+                  air=True, **STRAIT), ease="inout", hold=0.23, tremble=3.0),
         # the arms burst free
         K(0.1, S(lt=(4, 0, 0), lt_p=(0, 1.8, 0), ut=(-4, 0, 0), head=(upside(4, -4), 0, 0), R=(0.9, 0.25, -0.2, 0.95),
                  rw=(0, 0, -30), L=(-0.9, 0.25, -0.2, 0.95), lw=(0, 0, 30), legs=STRAIGHT_LEGS, air=True),
@@ -595,18 +595,18 @@ AWAKEN = Clip([
       fx=[FX("darken", intensity=0.45, dur=8.0), FX("aura", anchor="root", size=1.6, dur=1.6, color="dark")]),
     # he contorts: one shoulder up, then the other...
     K(0.3, S(lt=(-8, 24, 20), lt_p=(0, -0.4, 0), ut=(-10, 16, -26), head=(-14, 0, 20), feet=stand(0.4), **STRAIT),
-      ease="inout", hold=0.15, tremble=2.5),
+      ease="inout", hold=0.15, tremble=2.5, sfx=["houdini/chain_rattle"]),
     K(0.3, S(lt=(-8, -24, -20), lt_p=(0, -0.4, 0), ut=(-10, -16, 26), head=(-14, 0, -20), feet=stand(0.4), **STRAIT),
       ease="inout", hold=0.15, tremble=2.5),
     # ...hunches double, straining
     K(0.3, S(lt=(-30, 0, 0), lt_p=(0, -0.6, 0), ut=(-18, 0, 0), head=(-10, 0, 0), feet=wide(0.8), **STRAIT),
-      ease="inout", hold=0.3, tremble=3.0,
+      ease="inout", hold=0.3, tremble=3.0, sfx=["houdini/drumroll"],
       fx=[FX("charge", anchor="root", size=4.0, dur=0.8, color="accent"),
           FX("lift", anchor="feet", radius=30, count=30, dur=1.2, color="accent")]),
     # FREE: arms flung up, the chains burst into a golden halo (the change)
     K(0.14, S(lt=(14, 0, 0), lt_p=(0, 0.1, 0), ut=(14, 0, 0), head=(14, 0, 0), R=(0.6, 0.85, -0.1, 1),
               rw=(0, 0, -30), L=(-0.6, 0.85, -0.1, 1), lw=(0, 0, 30), feet=tiptoe(0.55), air=True),
-      snap=0.2, hitstop=0.2, mark=["ModelSwap", "VFX_Awaken"],
+      snap=0.2, hitstop=0.2, mark=["ModelSwap", "VFX_Awaken"], sfx=["houdini/padlock_open"],
       fx=[FX("flash", intensity=0.85, dur=0.3, color="core"),
           FX("hero", shape="emblem", species="halo", anchor="root", dist=0, size=12, strike=0.0, dur=5.0,
              color="accent", color2="main"),
@@ -634,4 +634,38 @@ AWAKEN = Clip([
 ], notes="Bound and bowed, he contorts and strains, bursts free with arms flung up (the change, the chain halo), "
          "snatches the cuffs, pirouettes twirling them, a rolling flourish into a deep bow.")
 
-KIT = settle_floor(Kit("Houdini", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN))
+
+# =========================================================================================== v5 extras
+# Passive, Medium Exposed (upper body, over walking): two fingers to his eyes, then pointed straight at the illusion,
+# clone or hidden enemy he has spotted within 40 studs; a little chime, and the fake is outlined in lilac.
+EXPOSE = Extra("Expose", Clip([
+    K(0.16, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(4, 0, 0), R=(-0.3, 0.6, -0.5, 0.45),
+              rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.62)), ease="inout", hold=0.18,
+      sfx=["houdini/expose_chime"],
+      fx=[FX("burst", anchor="head", size=1.0, count=8, dur=0.4, color="main", motif="glyph")]),
+    K(0.1, S(lt=(-4, -10, 0), lt_p=(0, -0.25, 0), ut=(-2, -8, 0), head=(0, -6, 0), R=(0.2, 0.15, -1, 0.95),
+             rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.62)), snap=0.15, mark="VFX_Expose",
+      fx=[FX("tether", anchor="hand_r", dist=30, width=0.6, dur=0.6, color="main"),
+          FX("burst", anchor="front", dist=30, size=2.4, count=20, dur=0.6, color="main", motif="smoke")]),
+    K(0.24, S(lt=(-2, -8, 0), lt_p=(0, -0.22, 0), ut=(0, -6, 0), head=(0, -6, 0), R=(0.2, 0.1, -0.95, 0.9),
+              rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.62)), ease="inout", hold=0.15),
+], mask="upper", notes="Passive (upper body): two fingers to his eyes, then pointed at the illusion he has spotted: "
+                       "it is outlined in lilac; hitting it pops it and tags its caster as a Trunk."), role="passive")
+
+# Body tell while he holds a Trunk (upper body loop, over walking): he twirls the padlock key round one finger at
+# shoulder height, chain glinting; enemies read "he can swap any moment" from any angle.
+KEY_TWIRL = Extra("KeyTwirl", Clip([
+    K(0, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, -4, 0), head=(-2, 0, 0), R=(0.45, 0.45, -0.35, 0.6),
+           rw=(0, 0, -20), L=(-0.3, -0.5, -0.4, 0.5), feet=stand(0.62))),
+    K(0.2, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, -6, 0), head=(-2, 0, 0), R=(0.6, 0.55, -0.15, 0.62),
+             rw=(0, 0, 20), L=(-0.3, -0.5, -0.4, 0.5), feet=stand(0.62)), ease="linear"),
+    K(0.2, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, -4, 0), head=(-2, 0, 0), R=(0.5, 0.7, -0.35, 0.6),
+             rw=(0, 0, -20), L=(-0.3, -0.5, -0.4, 0.5), feet=stand(0.62)), ease="linear",
+      fx=[FX("burst", anchor="hand_r", size=0.6, count=4, dur=0.3, color="accent", motif="spark")]),
+    K(0.2, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, -2, 0), head=(-2, 0, 0), R=(0.35, 0.55, -0.5, 0.6),
+             rw=(0, 0, -40), L=(-0.3, -0.5, -0.4, 0.5), feet=stand(0.62)), ease="linear"),
+], loop=True, mask="upper", notes="Body tell (upper body loop): the padlock key twirled on one finger while he holds "
+                                  "a Trunk."), role="overlay")
+
+KIT = settle_floor(Kit("Houdini", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
+                      extras=[EXPOSE, KEY_TWIRL]))

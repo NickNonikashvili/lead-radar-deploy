@@ -352,7 +352,7 @@ F = Move(
         # a spin into the huntsman's green coat, holding the strange red hat on
         K(0.6, S(lt=(2, 0, 0), lt_p=(0, -0.1, 0), ut=(4, 0, 0), head=(6, 0, 0), R=(0.9, 0.1, -0.2, 0.95),
                  aim=(0.7, -0.6, -0.2), one_hand=True, L=HAT_L, feet=tiptoe(0.5)), ease="inout", spin=360,
-          hold=0.6, mark="SuperArmorStart", sfx=[SFX(KID + "huntsman_horn", delay=-0.6)],
+          hold=0.6, mark="SuperArmorStart@-0.6", sfx=[SFX(KID + "huntsman_horn", delay=-0.6)],
           fx=[FX("darken", intensity=0.45, dur=8.0, delay=-0.6),
               FX("cyclone", anchor="feet", radius=8, height=14, dur=1.0, color="second", delay=-0.5),
               FX("burst", anchor="root", size=4.0, count=40, dur=1.2, color="second", motif="spark"),

@@ -4,8 +4,8 @@ A composed scholar-general. He barely moves until he moves completely: still pos
 still again. Every big clip has a lie in it (a fake stagger, a frozen stroke, a drumbeat that never falls). v5: staged
 moves, feints and Deceived marks made visible, contact hitstop and sound cues.
   M1   war fan: an outward flat cut, a falling cut onto one knee, a rising cut onto one leg, a whirl and smoke shove.
-  Z    Feign Inability: the fake posture break and the 0.8 s reel (the act) | tail: he drops the act, fan to face.
-       Struck during the act: the Husk extra (smoke, out behind them, the rising cut).
+  Z    Feign Inability: the fake posture break and the 0.8 s reel (the act: its hit window is the catch) | recast if
+       struck: Out of the Smoke, the husk bursts, out behind them, the rising cut | tail: the act dropped, fan to face.
   X    Fall Like a Thunderbolt: a 0.2 s coil, the flat dart, two cuts and the thunderclap launch (a Deceived target
        takes all three) | tail: still again on one leg.
   C    Half Across the River: one huge brush stroke lays the river, he waits with the fan at his face | recast: The
@@ -15,7 +15,7 @@ moves, feints and Deceived marks made visible, contact hitstop and sound cues.
   F    The Thirteen Chapters: unrolls the scroll, flings it to the sky, writes six strokes (twelve slips, one stroke
        frozen as a feint), peeks over the fan for The Use of Spies, the last slip | tail: rolls it up and bows.
   Awaken  The Fall of Ying: hands behind his back, the seal of Wu stamped into his palm, robe of smoke, five battles.
-  Extras  M1Hold (a bamboo slip flicked from the sleeve, 25 studs); Husk (Z struck: smoke, behind them, rising cut);
+  Extras  M1Hold (a bamboo slip flicked from the sleeve, 25 studs);
           Feint (any move released early: the fan snaps shut, the act dropped); KnowingLook (upper-body loop: the
           fan open across his lower face at full Advantage).
 """
@@ -96,8 +96,10 @@ M1 = [
 
 # =========================================================================================== Z: Feign Inability
 # Stage 1 (ends 0.97 s): the fake posture break (a perfect red flash, but its smoke edges flicker jade: the tell) and
-# the 0.8 s reel (ParryStart-ParryEnd: the act). Whoever attacks him in it strikes a husk: the Husk extra plays.
-# Tail: he drops the act. Hold: the act goes on for up to 2.5 s, then the fan snaps open in a 14-stud smoke burst.
+# the 0.8 s reel - the act. Its hit window IS the catch: whoever strikes him in it hits a husk of smoke and is Deceived.
+# Recast, only if the act was struck (0.6 s): Out of the Smoke - he steps out 6 studs behind them with the rising cut.
+# Without it he reforms where he stood and keeps the Deceive (and 20% of the cooldown) for another move.
+# Hold: the act goes on for up to 2.5 s, then the fan snaps open in a 14-stud smoke burst.
 _REEL = S(lt=(-12, -14, 6), lt_p=(0, -0.85, 0), ut=(-12, -6, 8), head=(-18, 10, 10), R=(0.45, -0.85, -0.15, 0.8),
           rw=(-30, 0, 0), L=(0.3, 0.05, -0.4, 0.42), lw=(0, 0, 0), feet=lunge("L", 0.95))
 Z = Move(
@@ -105,21 +107,58 @@ Z = Move(
         # the fake: he jolts as if his posture just broke - head snapped back, arms flung, the usual red flash
         K(0.1, S(lt=(16, 10, 0), lt_p=(0, -0.3, 0), ut=(14, 6, 0), head=(18, 8, 0), R=(0.8, 0.2, 0.3, 0.9),
                  rw=(0, 0, 0), L=(-0.8, 0.35, 0.3, 0.9), feet=stand(0.7)),
-          snap=0.15, hitstop=0.08, mark="ParryStart", sfx=["suntzu/fake_break"],
+          snap=0.15, hitstop=0.1, hit=(0.0, 0.8), mark=["ParryStart", "ParryEnd@+0.8"], sfx=["suntzu/fake_break"],
           fx=[FX("flash", intensity=0.35, dur=0.12, color="main"),
               FX("burst", anchor="root", size=2.6, count=26, dur=0.5, color="main", motif="shard")]),
         # and he sells it: knees buckled, one hand at his chest, the fan hand dangling, swaying - the bait
-        K(0.3, _REEL, ease="out", label="gather", hold=0.42, tremble=2.2, mark="ParryEnd@+0.42",
+        K(0.3, _REEL, ease="out", label="gather", hold=0.5, tremble=2.2,
           fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.8, color="second", motif="smoke"),
               FX("charge", anchor="root", size=2.4, dur=0.7, color="second")]),
-        Tail("Nobody bit: he drops the act, the fan snapping shut upright before his face, the hand back in its sleeve."),
-        K(0.22, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(4, 0, 0), R=FAN_FACE, rw=(0, 0, 0),
+        Cut("Out of the Smoke", window=0.6, on_hit=True,
+            strike=strike("cone", knock="up", power=8, reach=14, angle=70),
+            motion=teleport("Teleport", 6),
+            notes="Only if the act was struck (0.6 s): the husk bursts and he steps out 6 studs behind the attacker "
+                  "with a rising fan cut (spend 1 Advantage: it launches 8 studs). Skip it to keep the refund and "
+                  "save the Deceive for X."),
+        # struck: he folds into a puff of jade smoke and ink - the husk - and is gone
+        K(0.07, S(lt=(-30, 0, 0), lt_p=(0, -1.0, 0), ut=(-10, 0, 0), head=(-10, 0, 0), R=(-0.3, -0.2, -0.4, 0.4),
+                  rw=(0, 0, 0), L=(0.3, -0.2, -0.4, 0.4), feet=squat(0.9)),
+          mark=["Teleport", "IFrameStart", "VFX_Smoke"], sfx=["suntzu/smoke_puff"],
+          fx=[FX("burst", anchor="root", size=5.0, count=44, dur=0.9, color="second", motif="smoke"),
+              FX("burst", anchor="root", size=3.0, count=20, dur=0.7, color="dark", motif="ink"),
+              FX("flash", intensity=0.2, dur=0.1, color="second")]),
+        # out of the smoke behind them, low and wound, the fan cocked at his left hip
+        K(0.14, S(lt=(-12, 24, 0), lt_p=(0, -0.75, 0), ut=(-6, 10, 0), head=(4, -6, 0), R=(-0.5, -0.55, -0.2, 0.75),
+                  rw=(0, 0, -30), L=(-0.4, 0.1, -0.5, 0.7), lw=(-40, 0, 0), feet=lunge("L", 1.2)),
+          mark="IFrameEnd",
+          fx=[FX("burst", anchor="root", size=3.0, count=24, dur=0.6, color="second", motif="smoke")]),
+        # the rising cut, the fan snapping open on the way up
+        K(0.08, S(lt=(10, -22, 0), lt_p=(0, -0.2, 0), ut=(10, -10, 0), head=(8, 0, 0), R=(0.65, 0.75, -0.35, 0.95),
+                  rw=(40, 0, 30), L=(-0.6, -0.25, 0.1, 0.7), lw=(0, 0, 0), feet=lunge("L", 1.3)),
+          snap=0.2, tier="Heavy", hit=True, payoff=True, label="release", sfx=["suntzu/fan_snap"],
+          fx=[FX("cone", anchor="front", length=14, angle=70, dur=0.45, color="second"),
+              FX("slash", anchor="root", radius=12, arc=200, tilt=-55, spin=1, width=2.0, dur=0.3, color="second",
+                 particles=True),
+              FX("burst", anchor="front", dist=6, size=3.4, count=34, dur=0.7, color="second", motif="smoke"),
+              FX("burst", anchor="front", dist=6, size=2.0, count=16, dur=0.6, color="dark", motif="ink"),
+              FX("flash", intensity=0.25, dur=0.1, color="accent"),
+              FX("shake", intensity=0.4, dur=0.25)]),
+        # the follow-through carries him round once, fan held out, smoke spiralling off it
+        K(0.3, S(lt=(-4, 0, 0), lt_p=(0, -0.4, 0), ut=(0, 0, 0), R=(0.9, 0.3, -0.3, 0.95), rw=(0, 0, 20),
+                 L=(-0.85, 0.1, 0.1, 0.9), feet=stand(0.7)), spin=-360,
+          fx=[FX("slash", anchor="root", radius=10, arc=360, tilt=8, spin=-1, width=1.2, dur=0.35, color="second",
+                 particles=True, delay=-0.22)]),
+        Tail("The act is dropped: the fan snaps shut upright before his face, the left hand back in its sleeve."),
+        K(0.14, S(lt=(0, 0, 0), lt_p=(0, -0.3, 0), ut=(0, 0, 0), head=(4, 0, 0), R=(0.3, 0.3, -0.75, 0.75),
+                  rw=(0, 0, 0), L=(-0.2, -0.3, -0.3, 0.6), feet=stand(0.65)), ease="inout"),
+        K(0.18, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(4, 0, 0), R=FAN_FACE, rw=(0, 0, 0),
                   L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), snap=0.12, sfx=["suntzu/fan_shut"]),
         K(0.35, S(lt=(3, 0, 0), lt_p=(0, -0.12, 0), ut=(4, 0, 0), head=(8, 0, 0), R=(-0.02, 0.32, -0.52, 0.5),
                   rw=(0, 0, 0), L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), ease="inout", hold=0.5,
-          fx=[FX("burst", anchor="root", size=2.4, count=18, dur=1.4, color="second", motif="smoke")]),
-    ], notes="The fake posture break and the 0.8 s reel: the act (stage 1, 0.97 s); tail: the act dropped, fan to face. "
-             "Struck during the act: Husk."),
+          fx=[FX("burst", anchor="root", size=2.4, count=18, dur=1.4, color="second", motif="smoke"),
+              FX("burst", anchor="feet", size=2.0, count=12, dur=1.2, color="dark", motif="ink")]),
+    ], notes="The fake posture break and the 0.8 s reel, the act (stage 1, 0.97 s); recast if struck: Out of the "
+             "Smoke, out behind them with a rising cut; tail: the act dropped, fan to face."),
     release=Clip([
         # Appear Weak When Strong: the act ends in the fan snapping open, a 14-stud smoke burst
         K(0.1, S(lt=(-10, 0, 0), lt_p=(0, -0.7, 0), ut=(-4, 0, 0), head=(6, 0, 0), R=(0.9, 0.1, -0.35, 0.95),
@@ -135,7 +174,7 @@ Z = Move(
                  L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), ease="inout", hold=0.45, sfx=["suntzu/fan_shut"]),
     ], notes="Hold version: the act kept up, then the fan snaps open in a 14-stud smoke burst that Deceives everyone "
              "who attacked him during it."),
-    strike=strike("circle", knock="back", power=8, radius=14),
+    strike=strike("circle", knock="none", power=0, radius=14),
     hold_fx=[FX("burst", anchor="root", size=2.0, count=10, dur=0.4, loop=True, color="second", motif="smoke"),
              FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -162,18 +201,22 @@ X = Move(
         # cut one, landing: across to the left
         K(0.08, S(lt=(-12, 26, 0), lt_p=(0, -0.55, 0), ut=(-6, 10, 0), head=(4, 0, 0), R=(-0.6, 0.1, -0.75, 0.95),
                   rw=(0, 0, -50), L=(-0.4, -0.2, 0.3, 0.6), feet=lunge("L", 1.45)),
-          hitstop=0.1, hit=True, mark="Impact",
+          hitstop=0.1, hit=True, mark="Impact", hold=0.05,
           fx=[FX("slash", anchor="root", radius=10, arc=170, tilt=10, spin=1, width=1.6, dur=0.25, color="main",
                  particles=True),
               FX("lightning", anchor="front", dist=8, count=3, dur=0.3, color="second")]),
-        # cut two: backhand to the right (Deceived targets only)
-        K(0.08, S(lt=(-8, -22, 0), lt_p=(0, -0.48, 0), ut=(-4, -10, 0), head=(4, 0, 0), R=(0.85, 0.0, -0.45, 0.95),
+        # cut two: backhand to the right (Deceived targets only) - through the fan held straight out
+        K(0.04, S(lt=(-10, 2, 0), lt_p=(0, -0.52, 0), ut=(-5, 0, 0), head=(4, 0, 0), R=(0.15, 0.05, -1, 0.9),
+                  rw=(0, 0, 0), L=(-0.38, -0.2, 0.25, 0.6), feet=lunge("L", 1.42)), ease="linear"),
+        K(0.05, S(lt=(-8, -22, 0), lt_p=(0, -0.48, 0), ut=(-4, -10, 0), head=(4, 0, 0), R=(0.85, 0.0, -0.45, 0.95),
                   rw=(0, 0, 50), L=(-0.35, -0.2, 0.2, 0.6), feet=lunge("L", 1.4)),
-          hitstop=0.06, hit=True,
+          hitstop=0.06, hit=True, hold=0.05,
           fx=[FX("slash", anchor="root", radius=10, arc=170, tilt=-10, spin=-1, width=1.6, dur=0.25, color="main",
                  particles=True)]),
         # cut three: the fan flung straight up, he rises on his toes - thunderclap, the target launched
-        K(0.09, S(lt=(10, -6, 0), lt_p=(0, 0.0, 0), ut=(8, 0, 0), head=(15, 0, 0), R=(0.25, 1, -0.2, 0.95),
+        K(0.04, S(lt=(0, -14, 0), lt_p=(0, -0.3, 0), ut=(2, -5, 0), head=(8, 0, 0), R=(0.6, 0.55, -0.45, 0.9),
+                  rw=(30, 0, 0), L=(-0.45, -0.3, 0.15, 0.65), feet=lunge("L", 1.2)), ease="linear"),
+        K(0.06, S(lt=(10, -6, 0), lt_p=(0, 0.0, 0), ut=(8, 0, 0), head=(15, 0, 0), R=(0.25, 1, -0.2, 0.95),
                   rw=(60, 0, 0), L=(-0.6, -0.4, 0.1, 0.7), feet=tiptoe(0.6)),
           snap=0.18, tier="Heavy", hit=True, payoff=True, sfx=["suntzu/thunderclap"],
           fx=[FX("lightning", anchor="front", dist=6, count=5, dur=0.45, sky=True, color="main"),
@@ -211,7 +254,7 @@ C = Move(
         # one huge brush stroke along the ground ahead, right to left: the river of jade ink is laid
         K(0.22, S(lt=(-26, 0, 0), lt_p=(0, -0.9, 0), ut=(-12, 0, 0), head=(12, 0, 0), R=(0.05, -0.72, -0.72, 0.95),
                   rw=(-10, 0, 30), L=(-0.85, 0.3, 0.1, 0.9), lw=(0, 0, 0), feet=wide(1.25)), ease="linear",
-          sfx=["suntzu/river"],
+          hitstop=0.1, hit=True, sfx=["suntzu/river"],
           fx=[FX("zone", anchor="front", dist=22, radius=24, dur=6.0, color="main", at="VFX_River"),
               FX("slash", anchor="root", radius=18, arc=170, tilt=0, spin=1, width=3.0, dur=0.5, color="main",
                  particles=True, at="VFX_River")]),
@@ -317,7 +360,7 @@ V = Move(
         # BOOM: the left
         K(0.1, S(lt=(-12, 0, 0), lt_p=(0, -0.8, 0), ut=(-6, 0, 0), head=(-4, 0, 0), R=(0.35, 0.85, -0.2, 0.9),
                  rw=(30, 0, 0), L=(-0.25, -0.15, -0.75, 0.9), lw=(-20, 0, 0), feet=wide(1.15)),
-          snap=0.2, hitstop=0.1, hit=True, sfx=["suntzu/drum"], fx=_volley()),
+          snap=0.2, hitstop=0.1, hit=True, mark="Release", sfx=["suntzu/drum"], fx=_volley()),
         # the right rises... and stops. He holds it there, head turned, watching who flinches. The flags snap; nothing.
         K(0.12, S(lt=(2, 0, 0), lt_p=(0, -0.7, 0), ut=(4, 0, 0), head=(0, -22, 6), R=(0.4, 0.95, -0.1, 0.95),
                   rw=(30, 0, 0), L=(-0.3, 0.3, -0.6, 0.7), lw=(0, 0, 0), feet=wide(1.15)), hold=0.4, tremble=0.6,
@@ -326,7 +369,7 @@ V = Move(
         # and then it does fall - both fists together: the heaviest beat, the last volley
         K(0.08, S(lt=(-18, 0, 0), lt_p=(0, -0.9, 0), ut=(-10, 0, 0), head=(-6, 0, 0), R=(0.2, -0.25, -0.75, 0.9),
                   rw=(-20, 0, 0), L=(-0.2, -0.25, -0.75, 0.9), lw=(-20, 0, 0), feet=wide(1.2)),
-          snap=0.22, tier="Heavy", hit=True, payoff=True, sfx=["suntzu/drum"],
+          snap=0.22, tier="Heavy", hit=True, payoff=True, mark="Release", sfx=["suntzu/drum"],
           fx=_volley() + [FX("ring", anchor="front", dist=20, radius=22, width=3.0, count=2, dur=0.8, color="main"),
                           FX("flash", intensity=0.25, dur=0.1, color="accent")]),
         K(0.12, S(lt=(-12, 0, 0), lt_p=(0, -0.8, 0), ut=(-6, 0, 0), head=(-4, 0, 0), R=(0.25, -0.2, -0.7, 0.85),
@@ -539,9 +582,11 @@ M1_HOLD = Extra("M1Hold", Clip([
     K(0.14, S(lt=(0, 30, 0), lt_p=(0, -0.4, 0), ut=(2, 18, 0), head=(0, -16, 0), R=(-0.05, 0.3, -0.5, 0.48),
               rw=(0, 0, 0), L=(0.55, -0.15, -0.35, 0.5), lw=(0, 0, -30), feet=lunge("R", 1.0)), ease="inout",
       hold=0.08, tremble=0.6),
-    K(0.08, S(lt=(-10, -22, 0), lt_p=(0, -0.5, 0), ut=(-4, -16, 0), head=(0, 10, 0), R=(0.3, -0.35, 0.2, 0.6),
+    K(0.05, S(lt=(-4, 4, 0), lt_p=(0, -0.45, 0), ut=(-1, -2, 0), head=(0, 0, 0), R=(0.1, -0.1, -0.3, 0.55),
+              rw=(0, 0, 0), L=(0.25, -0.05, -0.85, 0.8), lw=(-30, 0, 0), feet=lunge("R", 1.15)), ease="linear"),
+    K(0.06, S(lt=(-10, -22, 0), lt_p=(0, -0.5, 0), ut=(-4, -16, 0), head=(0, 10, 0), R=(0.3, -0.35, 0.2, 0.6),
               rw=(0, 0, 0), L=(-0.15, 0.08, -1, 0.95), lw=(-60, 0, 0), feet=lunge("R", 1.35)),
-      snap=0.2, mark="Release", sfx=["suntzu/slip_flick"],
+      snap=0.2, mark="Release", hit=(0.2, 0.3), hitstop=0.05, sfx=["suntzu/slip_flick"],
       fx=[FX("projectile", anchor="hand_l", size=2.8, range=25, speed=120, trail=True, impact=True, color="main"),
           FX("burst", anchor="hand_l", size=1.2, count=10, dur=0.35, color="dark", motif="glyph")]),
     K(0.2, S(lt=(-6, -18, 0), lt_p=(0, -0.45, 0), ut=(-2, -12, 0), head=(0, 8, 0), R=(0.3, -0.35, 0.15, 0.6),
@@ -550,43 +595,6 @@ M1_HOLD = Extra("M1Hold", Clip([
               lw=(-10, 0, 0), feet=stand(0.6)), ease="inout"),
 ], notes="Hold M1: a bamboo slip drawn from the sleeve and flicked 25 studs sidearm; it staggers 0.3 s."),
     role="m1_hold", strike=strike("line", knock="none", power=4, reach=25, width=4, at="Release"))
-
-# Z struck during the act: the attacker hits a husk of smoke; he steps out 6 studs behind them with a rising fan cut
-# (spend 1 Advantage: it launches 8 studs).
-HUSK = Extra("Husk", Clip([
-    # struck: he folds into a puff of jade smoke and ink - the husk - and is gone
-    K(0.07, S(lt=(-30, 0, 0), lt_p=(0, -1.0, 0), ut=(-10, 0, 0), head=(-10, 0, 0), R=(-0.3, -0.2, -0.4, 0.4),
-              rw=(0, 0, 0), L=(0.3, -0.2, -0.4, 0.4), feet=squat(0.9)),
-      mark=["Teleport", "IFrameStart", "VFX_Smoke"], sfx=["suntzu/smoke_puff", "suntzu/deceive"],
-      fx=[FX("burst", anchor="root", size=5.0, count=44, dur=0.9, color="second", motif="smoke"),
-          FX("burst", anchor="root", size=3.0, count=20, dur=0.7, color="dark", motif="ink"),
-          FX("flash", intensity=0.2, dur=0.1, color="second")]),
-    # out of the smoke behind them, low and wound, the fan cocked at his left hip
-    K(0.14, S(lt=(-12, 24, 0), lt_p=(0, -0.75, 0), ut=(-6, 10, 0), head=(4, -6, 0), R=(-0.5, -0.55, -0.2, 0.75),
-              rw=(0, 0, -30), L=(-0.4, 0.1, -0.5, 0.7), lw=(-40, 0, 0), feet=lunge("L", 1.2)),
-      mark="IFrameEnd", fx=[FX("burst", anchor="root", size=3.0, count=24, dur=0.6, color="second", motif="smoke")]),
-    # the rising cut, the fan snapping open on the way up
-    K(0.08, S(lt=(10, -22, 0), lt_p=(0, -0.2, 0), ut=(10, -10, 0), head=(8, 0, 0), R=(0.65, 0.75, -0.35, 0.95),
-              rw=(40, 0, 30), L=(-0.6, -0.25, 0.1, 0.7), lw=(0, 0, 0), feet=lunge("L", 1.3)),
-      snap=0.2, tier="Heavy", hit=True, payoff=True, sfx=["suntzu/fan_snap"],
-      fx=[FX("cone", anchor="front", length=14, angle=70, dur=0.45, color="second"),
-          FX("slash", anchor="root", radius=12, arc=200, tilt=-55, spin=1, width=2.0, dur=0.3, color="second",
-             particles=True),
-          FX("burst", anchor="front", dist=6, size=3.4, count=34, dur=0.7, color="second", motif="smoke"),
-          FX("flash", intensity=0.25, dur=0.1, color="accent"),
-          FX("shake", intensity=0.4, dur=0.25)]),
-    # the follow-through carries him round once, fan held out, smoke spiralling off it
-    K(0.3, S(lt=(-4, 0, 0), lt_p=(0, -0.4, 0), ut=(0, 0, 0), R=(0.9, 0.3, -0.3, 0.95), rw=(0, 0, 20),
-             L=(-0.85, 0.1, 0.1, 0.9), feet=stand(0.7)), spin=-360,
-      fx=[FX("slash", anchor="root", radius=10, arc=360, tilt=8, spin=-1, width=1.2, dur=0.35, color="second",
-             particles=True, delay=-0.22)]),
-    K(0.2, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(4, 0, 0), R=FAN_FACE, rw=(0, 0, 0),
-             L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), snap=0.12, sfx=["suntzu/fan_shut"]),
-    K(0.3, S(lt=(3, 0, 0), lt_p=(0, -0.12, 0), ut=(4, 0, 0), head=(8, 0, 0), R=(-0.02, 0.32, -0.52, 0.5),
-             rw=(0, 0, 0), L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), ease="inout", hold=0.3),
-], notes="Z struck during the act: he puffs into smoke and ink, steps out 6 studs behind the attacker and cuts up "
-         "with the fan snapping open (launches 8 studs with 1 Advantage)."), role="outcome", key="Z",
-    strike=strike("cone", knock="up", power=8, reach=14, angle=70), motion=teleport("Teleport", 6))
 
 # Any move released early (its key pressed again during the telegraph): nothing fires; the act is dropped.
 FEINT = Extra("Feint", Clip([
@@ -612,6 +620,6 @@ KNOWING_LOOK = Extra("KnowingLook", Clip([
                                     "over it from one enemy to the next."), role="overlay")
 
 KIT = Kit("Sun Tzu", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
-          extras=[M1_HOLD, HUSK, FEINT, KNOWING_LOOK],
+          extras=[M1_HOLD, FEINT, KNOWING_LOOK],
           notes="Scholar-general: still, then one decisive gesture, then still. Fan in the right hand, left hand in "
                 "sleeve. v5: staged moves, feints, Deceived marks and Advantage made visible, contact hitstop, sound.")

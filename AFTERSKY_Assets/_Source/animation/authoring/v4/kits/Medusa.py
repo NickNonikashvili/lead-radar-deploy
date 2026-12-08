@@ -124,7 +124,7 @@ Z = Move(
         K(0.22, S(lt=(-10, -20, 0), lt_p=(0, -0.5, 0), ut=(2, -12, 0), head=(-4, -16, 0), R=(0.8, 0.3, 0.4, 0.88),
                   L=(-0.8, 0.3, 0.4, 0.88), feet=lunge("L", 1.3)), ease="inout"),
         K(0.25, S(lt=(-10, 20, 0), lt_p=(0, -0.5, 0), ut=(2, 12, 0), head=(-4, 16, 0), R=(0.8, 0.3, 0.4, 0.88),
-                  L=(-0.8, 0.3, 0.4, 0.88), feet=lunge("L", 1.3)), ease="inout",
+                  L=(-0.8, 0.3, 0.4, 0.88), feet=lunge("L", 1.3)), ease="inout", hold=0.06,
           fx=[FX("cracks", anchor="front", dist=20, radius=30, dur=1.6, color="second")]),
         Cut("Second Glance", window=0.6,
             strike=strike("cone", knock="none", power=4, reach=40, angle=60),
@@ -170,8 +170,11 @@ X = Move(
           tremble=1.4,
           fx=[FX("charge", anchor="hand_r", size=2.4, dur=0.3, color="main"),
               FX("ring", anchor="feet", radius=8, width=0.9, dur=0.4, color="second")]),
-        # the whip-cast: overhand, through a long lunge, the serpent darts off hissing (30 studs in 0.27 s)
-        K(0.1, S(lt=(-22, 24, 0), lt_p=(0, -0.7, 0), ut=(-10, 16, 0), head=(10, -14, 0), R=(-0.1, -0.15, -0.95, 0.92),
+        # the whip-cast: the arm comes over the top...
+        K(0.05, S(lt=(-6, -14, 0), lt_p=(0, -0.55, 0), ut=(-2, -6, 0), head=(4, 18, 0), R=(0.3, 0.85, 0.05, 0.9),
+                  rw=(0, 0, 0), L=(-0.45, -0.1, -0.2, 0.8), feet=lunge("L", 1.5)), ease="linear"),
+        # ...and down through a long lunge, the serpent darting off hissing (30 studs in 0.27 s)
+        K(0.07, S(lt=(-22, 24, 0), lt_p=(0, -0.7, 0), ut=(-10, 16, 0), head=(10, -14, 0), R=(-0.1, -0.15, -0.95, 0.92),
                  rw=(-60, 0, 0), L=(-0.55, -0.45, 0.6, 0.85), feet=lunge("L", 1.7)), snap=0.2,
           mark="Release", label="release", sfx=["medusa/serpent_dart"],
           fx=[FX("projectile", anchor="hand_r", size=3.0, range=30, speed=110, trail=True, impact=True,
