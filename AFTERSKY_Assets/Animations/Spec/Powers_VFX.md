@@ -1,4 +1,4 @@
-# Constellation powers: effects (v4)
+# Constellation powers: effects (v5)
 
 Every ability's effects are written into its own choreography: each beat of the animation can carry effect cues (`FX(...)`), which become a marker on the clip plus a layer in the recipe. So the effects are staged with the motion: a gather cue on the wind-up, the burst on the hit, follow-ups on later hits, an aftermath during the held finish. Palette, element and motif per ability carry over from v3 (picked from the ability's own VFX description).
 
@@ -12,10 +12,19 @@ Effect types and their parameters: `_Source/animation/authoring/v4/V4_AUTHORING.
 | Kit | Key | Ability | Layers | Effects |
 |---|---|---|---|---|
 | Musashi | Z | Red Leaves Cut | 12 | charge, ring, slash, shake, burst, cone |
-| Musashi | X | Spark from the Flint | 9 | charge, trail, burst, flash, shake, slash, ring |
-| Musashi | C | Mountain-Sea Change | 10 | hero(sigil), ring, slash, cyclone, cracks, debris, burst, shake |
+| Musashi | X | Spark from the Flint | 12 | charge, trail, burst, flash, shake, slash, ring |
+| Musashi | C | Mountain-Sea Change | 7 | hero(sigil), ring, cracks, debris, burst, shake |
 | Musashi | V | The Hanging Pine of Ichijoji | 18 | cracks, hero(pine), shake, tether, cone, trail, slash, burst |
 | Musashi | F | The Oar at Ganryujima | 22 | darken, field, ring, summon, trail, burst, hero(oar), rays, lift, flash, pillar, cracks, debris, zone, shake |
+| Musashi | C_Water | Mountain-Sea Change (Water) | 10 | hero(sigil), ring, trail, slash, burst |
+| Musashi | C_Fire | Mountain-Sea Change (Fire) | 11 | hero(sigil), ring, slash, cyclone, burst |
+| Musashi | C_Wind | Mountain-Sea Change (Wind) | 6 | hero(sigil), ring, cyclone, slash, cone, shake |
+| Musashi | C_Void | Mountain-Sea Change (Void) | 7 | hero(sigil), ring, darken, slash, flash |
+| Musashi | M1Hold | M1Hold | 2 | trail, slash |
+| Musashi | CrossBlock | CrossBlock | 0 |  |
+| Musashi | CrossCatch | CrossCatch | 3 | burst, flash, slash |
+| Musashi | Ripen | Ripen | 2 | hero(sigil), ring |
+| Musashi | RipenIdle | RipenIdle | 0 |  |
 | Musashi | M1 | M1 string | 12 | slash, burst, shake |
 | Musashi | Awaken | Reigando: The Way of the Void | 19 | darken, aura, hero(sigil), ring, lift, rays, flash, pillar, burst, shake, field |
 | Leonidas | Z | Othismos | 15 | charge, ring, hero(army), trail, burst, shake, debris, flash |

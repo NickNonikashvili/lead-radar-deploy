@@ -1,0 +1,47 @@
+{
+  "name": "Musashi_RipenIdle", "length": 1.4, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "katana", "style": "Historical",
+  "markers": [],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 10, 0]},
+      "Head": {"r": [-10, -13.5, 0]},
+      "RightUpperArm": {"r": [-43.9, -16, -65.2]},
+      "RightLowerArm": {"r": [73, 0, 0]},
+      "RightHand": {"r": [95, -56.7, 19.4]},
+      "LeftUpperArm": {"r": [-32.8, 9.6, -6.2]},
+      "LeftLowerArm": {"r": [78.6, 0, 0]},
+      "LeftHand": {"r": [77, -35, -22.7]}}},
+    {"t": 0.685, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2, 12, 0]}}},
+    {"t": 0.7, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-49.4, -17.3, -70.3]},
+      "RightLowerArm": {"r": [74.3, 0, 0]},
+      "RightHand": {"r": [95, -59.4, 22.6]},
+      "LeftUpperArm": {"r": [-34.4, 9.7, -6]},
+      "LeftLowerArm": {"r": [79.2, 0, 0]},
+      "LeftHand": {"r": [78.7, -35.6, -23.6]}}},
+    {"t": 0.725, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-12.8, -17, 0]}}},
+    {"t": 1.385, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 10, 0]}}},
+    {"t": 1.388, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-10, -13.5, 0]},
+      "RightUpperArm": {"r": [-47.4, -16.6, -69]},
+      "RightLowerArm": {"r": [74, 0, 0]},
+      "RightHand": {"r": [94.9, -59.9, 21.6]},
+      "LeftUpperArm": {"r": [-33.3, 9.6, -6.1]},
+      "LeftLowerArm": {"r": [79.5, 0, 0]},
+      "LeftHand": {"r": [78.1, -35.4, -23.1]}}},
+    {"t": 1.4, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [0, 10, 0]},
+      "Head": {"r": [-10, -13.5, 0]},
+      "RightUpperArm": {"r": [-43.9, -16, -65.2]},
+      "RightLowerArm": {"r": [73, 0, 0]},
+      "RightHand": {"r": [95, -56.7, 19.4]},
+      "LeftUpperArm": {"r": [-32.8, 9.6, -6.2]},
+      "LeftLowerArm": {"r": [78.6, 0, 0]},
+      "LeftHand": {"r": [77, -35, -22.7]}}}
+  ],
+  "notes": "Ripened (upper body loop): hand on the half-drawn hilt, waiting."
+}

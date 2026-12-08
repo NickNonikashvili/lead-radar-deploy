@@ -1,7 +1,7 @@
 {
   "name": "Musashi_M1_4", "length": 1.07, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "katana", "style": "Historical",
-  "markers": [{"t": 0.16, "name": "VFX_M1_1"}, {"t": 0.18, "name": "HitStart"}, {"t": 0.38, "name": "HitEnd"}, {"t": 0.44, "name": "ComboWindow"}, {"t": 0.44, "name": "VFX_M1_2"}],
+  "markers": [{"t": 0.16, "name": "VFX_M1_1"}, {"t": 0.18, "name": "Hitstop_Light"}, {"t": 0.18, "name": "HitStart"}, {"t": 0.38, "name": "HitEnd"}, {"t": 0.44, "name": "ComboWindow"}, {"t": 0.44, "name": "VFX_M1_2"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

@@ -87,7 +87,7 @@
        "at": "VFX_tap_1",
        "anchor": "hand_r",
        "size": 2.2,
-       "dur": 0.55,
+       "dur": 0.5,
        "color": "main"
       },
       {
@@ -338,7 +338,7 @@
       "at": "HitStart",
       "times": [
        0.0,
-       0.37
+       0.23
       ],
       "shape": "cone",
       "reach": 14,
@@ -350,7 +350,7 @@
       "at": "HitStart",
       "times": [
        0.0,
-       0.454
+       0.23
       ],
       "shape": "cone",
       "reach": 14,
@@ -407,7 +407,7 @@
        "at": "VFX_tap_1",
        "anchor": "tip",
        "size": 1.8,
-       "dur": 0.4,
+       "dur": 0.35,
        "color": "second"
       },
       {
@@ -467,20 +467,50 @@
        "motif": "spark"
       },
       {
-       "fx": "slash",
+       "fx": "ring",
        "at": "VFX_tap_4",
-       "anchor": "root",
-       "radius": 8,
-       "arc": 330,
-       "tilt": 10,
-       "spin": -1,
-       "width": 1.2,
-       "dur": 0.3,
+       "anchor": "feet",
+       "radius": 6,
+       "dur": 0.35,
+       "width": 0.8,
        "color": "second"
       },
       {
-       "fx": "ring",
+       "fx": "trail",
        "at": "VFX_tap_5",
+       "anchor": "root",
+       "dur": 0.3,
+       "width": 1.6,
+       "afterimages": 3,
+       "color": "second"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_6",
+       "anchor": "root",
+       "radius": 9,
+       "arc": 340,
+       "tilt": 10,
+       "spin": -1,
+       "width": 1.6,
+       "dur": 0.3,
+       "color": "second",
+       "particles": true
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_7",
+       "anchor": "front",
+       "dist": 3,
+       "size": 1.8,
+       "count": 16,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "spark"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_8",
        "anchor": "feet",
        "radius": 7,
        "dur": 0.4,
@@ -568,20 +598,50 @@
        "motif": "spark"
       },
       {
-       "fx": "slash",
+       "fx": "ring",
        "at": "VFX_release_3",
-       "anchor": "root",
-       "radius": 10.8,
-       "arc": 330,
-       "tilt": 10,
-       "spin": -1,
-       "width": 1.62,
-       "dur": 0.38,
+       "anchor": "feet",
+       "radius": 8.1,
+       "dur": 0.44,
+       "width": 1.08,
        "color": "second"
       },
       {
-       "fx": "ring",
+       "fx": "trail",
        "at": "VFX_release_4",
+       "anchor": "root",
+       "dur": 0.38,
+       "width": 2.16,
+       "afterimages": 3,
+       "color": "second"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_release_5",
+       "anchor": "root",
+       "radius": 12.15,
+       "arc": 340,
+       "tilt": 10,
+       "spin": -1,
+       "width": 2.16,
+       "dur": 0.38,
+       "color": "second",
+       "particles": true
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_release_6",
+       "anchor": "front",
+       "dist": 3,
+       "size": 2.43,
+       "count": 16,
+       "dur": 0.62,
+       "color": "accent",
+       "motif": "spark"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_release_7",
        "anchor": "feet",
        "radius": 9.45,
        "dur": 0.5,
@@ -593,7 +653,8 @@
       "at": "HitStart",
       "times": [
        0.0,
-       0.37
+       0.19,
+       0.81
       ],
       "shape": "line",
       "reach": 18,
@@ -605,7 +666,8 @@
       "at": "HitStart",
       "times": [
        0.0,
-       0.466
+       0.19,
+       0.81
       ],
       "shape": "line",
       "reach": 18,
@@ -618,7 +680,51 @@
       "from": "VFX_Dash",
       "to": "HitEnd",
       "dist": 18.0
-     }
+     },
+     "stages": [
+      {
+       "clip": "Musashi_X_S1",
+       "strike": {
+        "at": "HitStart",
+        "times": [
+         0.0,
+         0.19
+        ],
+        "shape": "line",
+        "reach": 18,
+        "width": 8,
+        "knock": "up",
+        "power": 9.0
+       },
+       "motion": {
+        "type": "dash",
+        "from": "VFX_Dash",
+        "to": "HitEnd",
+        "dist": 18.0
+       }
+      },
+      {
+       "clip": "Musashi_X_S2",
+       "strike": {
+        "at": "HitStart",
+        "times": [
+         0.0
+        ],
+        "shape": "circle",
+        "radius": 9,
+        "centre": 5,
+        "knock": "up",
+        "power": 6.0
+       },
+       "motion": {
+        "type": "leap",
+        "from": "VFX_Jump",
+        "to": "Land",
+        "dist": 9.0,
+        "height": 6.0
+       }
+      }
+     ]
     },
     "C": {
      "name": "Mountain-Sea Change",
@@ -671,8 +777,8 @@
        "anchor": "feet",
        "dist": -4,
        "size": 26,
-       "strike": 0.8,
-       "dur": 2.4,
+       "strike": 0.5,
+       "dur": 2.0,
        "color": "main",
        "color2": "second"
       },
@@ -687,43 +793,8 @@
        "color": "second"
       },
       {
-       "fx": "slash",
-       "at": "VFX_tap_3",
-       "anchor": "root",
-       "radius": 12,
-       "arc": 360,
-       "tilt": 4,
-       "spin": -1,
-       "width": 2.2,
-       "dur": 0.4,
-       "color": "accent",
-       "particles": true
-      },
-      {
-       "fx": "cyclone",
-       "at": "VFX_tap_3",
-       "anchor": "root",
-       "radius": 7,
-       "height": 10,
-       "dur": 0.7,
-       "color": "second"
-      },
-      {
-       "fx": "slash",
-       "at": "VFX_tap_4",
-       "anchor": "root",
-       "radius": 14,
-       "arc": 360,
-       "tilt": 22,
-       "spin": -1,
-       "width": 2.6,
-       "dur": 0.4,
-       "color": "main",
-       "particles": true
-      },
-      {
        "fx": "ring",
-       "at": "VFX_tap_5",
+       "at": "VFX_tap_3",
        "anchor": "feet",
        "radius": 16,
        "dur": 0.6,
@@ -733,36 +804,36 @@
       },
       {
        "fx": "cracks",
-       "at": "VFX_tap_5",
+       "at": "VFX_tap_3",
        "anchor": "front",
        "dist": 3,
-       "radius": 12,
+       "radius": 16,
        "dur": 1.4,
        "color": "second"
       },
       {
        "fx": "debris",
-       "at": "VFX_tap_5",
+       "at": "VFX_tap_3",
        "anchor": "front",
        "dist": 3,
-       "count": 14,
-       "size": 1.4,
+       "count": 16,
+       "size": 1.6,
        "dur": 1.2
       },
       {
        "fx": "burst",
-       "at": "VFX_tap_5",
+       "at": "VFX_tap_3",
        "anchor": "front",
        "dist": 3,
        "size": 3.0,
        "count": 26,
        "dur": 0.8,
        "color": "accent",
-       "motif": "ember"
+       "motif": "rock"
       },
       {
        "fx": "shake",
-       "at": "VFX_tap_5",
+       "at": "VFX_tap_3",
        "intensity": 0.8,
        "dur": 0.45
       }
@@ -791,43 +862,8 @@
      "text": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
      "release_layers": [
       {
-       "fx": "slash",
-       "at": "VFX_release_1",
-       "anchor": "root",
-       "radius": 16.2,
-       "arc": 360,
-       "tilt": 4,
-       "spin": -1,
-       "width": 2.97,
-       "dur": 0.5,
-       "color": "accent",
-       "particles": true
-      },
-      {
-       "fx": "cyclone",
-       "at": "VFX_release_1",
-       "anchor": "root",
-       "radius": 9.45,
-       "height": 13.5,
-       "dur": 0.88,
-       "color": "second"
-      },
-      {
-       "fx": "slash",
-       "at": "VFX_release_2",
-       "anchor": "root",
-       "radius": 18.9,
-       "arc": 360,
-       "tilt": 22,
-       "spin": -1,
-       "width": 3.51,
-       "dur": 0.5,
-       "color": "main",
-       "particles": true
-      },
-      {
        "fx": "ring",
-       "at": "VFX_release_3",
+       "at": "VFX_release_1",
        "anchor": "feet",
        "radius": 21.6,
        "dur": 0.75,
@@ -837,36 +873,36 @@
       },
       {
        "fx": "cracks",
-       "at": "VFX_release_3",
+       "at": "VFX_release_1",
        "anchor": "front",
        "dist": 3,
-       "radius": 16.2,
+       "radius": 21.6,
        "dur": 1.75,
        "color": "second"
       },
       {
        "fx": "debris",
-       "at": "VFX_release_3",
+       "at": "VFX_release_1",
        "anchor": "front",
        "dist": 3,
-       "count": 14,
-       "size": 1.89,
+       "count": 16,
+       "size": 2.16,
        "dur": 1.5
       },
       {
        "fx": "burst",
-       "at": "VFX_release_3",
+       "at": "VFX_release_1",
        "anchor": "front",
        "dist": 3,
        "size": 4.05,
        "count": 26,
        "dur": 1.0,
        "color": "accent",
-       "motif": "ember"
+       "motif": "rock"
       },
       {
        "fx": "shake",
-       "at": "VFX_release_3",
+       "at": "VFX_release_1",
        "intensity": 0.8,
        "dur": 0.56
       }
@@ -874,9 +910,7 @@
      "strike": {
       "at": "HitStart",
       "times": [
-       0.0,
-       0.34,
-       1.05
+       0.0
       ],
       "shape": "circle",
       "radius": 16,
@@ -886,9 +920,7 @@
      "release_strike": {
       "at": "HitStart",
       "times": [
-       0.0,
-       0.34,
-       1.11
+       0.0
       ],
       "shape": "circle",
       "radius": 16,
@@ -956,8 +988,8 @@
        "anchor": "feet",
        "dist": 20,
        "size": 34,
-       "strike": 0.6,
-       "dur": 3.4,
+       "strike": 0.45,
+       "dur": 3.6,
        "color": "dark",
        "color2": "main"
       },
@@ -965,7 +997,7 @@
        "fx": "shake",
        "at": "VFX_tap_1",
        "intensity": 0.3,
-       "dur": 0.6
+       "dur": 0.5
       },
       {
        "fx": "tether",
@@ -1314,38 +1346,80 @@
       "at": "HitStart",
       "times": [
        0.0,
-       0.15,
-       0.3,
-       0.45,
-       0.7
+       0.28,
+       0.38,
+       0.48,
+       0.58,
+       0.78
       ],
       "shape": "line",
       "reach": 26,
-      "width": 8,
-      "knock": "up",
-      "power": 10.0
+      "width": 10,
+      "knock": "pull",
+      "power": 4.0
      },
      "release_strike": {
       "at": "HitStart",
       "times": [
        0.0,
-       0.18,
-       0.36,
-       0.54,
-       0.82
+       0.28,
+       0.38,
+       0.48,
+       0.58,
+       0.78
       ],
       "shape": "line",
       "reach": 26,
-      "width": 8,
-      "knock": "up",
-      "power": 10.0
+      "width": 10,
+      "knock": "pull",
+      "power": 4.0
      },
      "motion": {
       "type": "dash",
       "from": "VFX_Dash",
       "to": "IFrameEnd",
       "dist": 26.0
-     }
+     },
+     "stages": [
+      {
+       "clip": "Musashi_V_S1",
+       "strike": {
+        "at": "HitStart",
+        "times": [
+         0.0
+        ],
+        "shape": "line",
+        "reach": 26,
+        "width": 10,
+        "knock": "pull",
+        "power": 4.0
+       }
+      },
+      {
+       "clip": "Musashi_V_S2",
+       "strike": {
+        "at": "HitStart",
+        "times": [
+         0.0,
+         0.1,
+         0.2,
+         0.3,
+         0.5
+        ],
+        "shape": "line",
+        "reach": 26,
+        "width": 8,
+        "knock": "up",
+        "power": 10.0
+       },
+       "motion": {
+        "type": "dash",
+        "from": "VFX_Dash",
+        "to": "IFrameEnd",
+        "dist": 26.0
+       }
+      }
+     ]
     },
     "F": {
      "name": "The Oar at Ganryujima",
@@ -1478,7 +1552,7 @@
        "anchor": "feet",
        "dist": 10,
        "size": 48,
-       "strike": 0.75,
+       "strike": 0.7,
        "dur": 2.6,
        "color": "main",
        "color2": "second"
@@ -1641,7 +1715,7 @@
        "anchor": "feet",
        "dist": 10,
        "size": 64.8,
-       "strike": 0.75,
+       "strike": 0.7,
        "dur": 3.25,
        "color": "main",
        "color2": "second"
@@ -1783,6 +1857,939 @@
       "dist": 30.0,
       "height": 18.0
      }
+    },
+    "C_Water": {
+     "name": "Mountain-Sea Change (Water)",
+     "base": "v5",
+     "clip": "Musashi_C_Water",
+     "element": "earth",
+     "palette": {
+      "main": [
+       150,
+       95,
+       50
+      ],
+      "second": [
+       60,
+       130,
+       255
+      ],
+      "accent": [
+       255,
+       130,
+       30
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       224,
+       207,
+       194
+      ],
+      "dark": [
+       14,
+       12,
+       20
+      ]
+     },
+     "inverted": false,
+     "motif": "glyph",
+     "motif2": "dust",
+     "seed": 60196,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "hero",
+       "at": "VFX_tap_1",
+       "shape": "emblem",
+       "species": "sigil",
+       "anchor": "feet",
+       "dist": -4,
+       "size": 26,
+       "strike": 0.5,
+       "dur": 2.0,
+       "color": "main",
+       "color2": "second"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_2",
+       "anchor": "feet",
+       "radius": 8,
+       "dur": 0.5,
+       "width": 1.0,
+       "count": 5,
+       "color": "second"
+      },
+      {
+       "fx": "trail",
+       "at": "VFX_tap_3",
+       "anchor": "root",
+       "dur": 0.6,
+       "width": 2.0,
+       "afterimages": 6,
+       "color": "main"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_3",
+       "anchor": "root",
+       "radius": 10,
+       "arc": 170,
+       "tilt": 20,
+       "spin": -1,
+       "width": 1.6,
+       "dur": 0.3,
+       "color": "main",
+       "particles": true
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_3",
+       "anchor": "front",
+       "dist": 3,
+       "size": 1.4,
+       "count": 14,
+       "dur": 0.5,
+       "color": "second",
+       "motif": "drop"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_4",
+       "anchor": "root",
+       "radius": 10,
+       "arc": 170,
+       "tilt": -25,
+       "spin": 1,
+       "width": 1.6,
+       "dur": 0.3,
+       "color": "second",
+       "particles": true
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_4",
+       "anchor": "front",
+       "dist": 3,
+       "size": 1.4,
+       "count": 14,
+       "dur": 0.5,
+       "color": "second",
+       "motif": "drop"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_5",
+       "anchor": "root",
+       "radius": 11,
+       "arc": 180,
+       "tilt": 75,
+       "spin": -1,
+       "width": 2.0,
+       "dur": 0.35,
+       "color": "main",
+       "particles": true
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_5",
+       "anchor": "front",
+       "dist": 4,
+       "radius": 10,
+       "dur": 0.7,
+       "width": 2.0,
+       "color": "second"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_5",
+       "anchor": "front",
+       "dist": 4,
+       "size": 2.0,
+       "count": 22,
+       "dur": 0.8,
+       "color": "second",
+       "motif": "drop"
+      }
+     ],
+     "text": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
+     "strike": {
+      "at": "HitStart",
+      "times": [
+       0.0,
+       0.19,
+       0.38
+      ],
+      "shape": "line",
+      "reach": 20,
+      "width": 8,
+      "knock": "back",
+      "power": 6.0
+     },
+     "motion": {
+      "type": "dash",
+      "from": "VFX_Dash",
+      "to": "HitEnd",
+      "dist": 20.0
+     }
+    },
+    "C_Fire": {
+     "name": "Mountain-Sea Change (Fire)",
+     "base": "v5",
+     "clip": "Musashi_C_Fire",
+     "element": "earth",
+     "palette": {
+      "main": [
+       150,
+       95,
+       50
+      ],
+      "second": [
+       60,
+       130,
+       255
+      ],
+      "accent": [
+       255,
+       130,
+       30
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       224,
+       207,
+       194
+      ],
+      "dark": [
+       14,
+       12,
+       20
+      ]
+     },
+     "inverted": false,
+     "motif": "glyph",
+     "motif2": "dust",
+     "seed": 60179,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "hero",
+       "at": "VFX_tap_1",
+       "shape": "emblem",
+       "species": "sigil",
+       "anchor": "feet",
+       "dist": -4,
+       "size": 26,
+       "strike": 0.5,
+       "dur": 2.0,
+       "color": "main",
+       "color2": "second"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_2",
+       "anchor": "feet",
+       "radius": 8,
+       "dur": 0.5,
+       "width": 1.0,
+       "count": 5,
+       "color": "second"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_3",
+       "anchor": "root",
+       "radius": 12,
+       "arc": 360,
+       "tilt": 4,
+       "spin": -1,
+       "width": 2.2,
+       "dur": 0.5,
+       "color": "accent",
+       "particles": true
+      },
+      {
+       "fx": "cyclone",
+       "at": "VFX_tap_3",
+       "anchor": "root",
+       "radius": 12,
+       "height": 10,
+       "dur": 0.8,
+       "color": "second"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_4",
+       "anchor": "front",
+       "dist": 4,
+       "size": 1.4,
+       "count": 12,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "ember"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_5",
+       "anchor": "front",
+       "dist": 4,
+       "size": 1.4,
+       "count": 12,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "ember"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_6",
+       "anchor": "front",
+       "dist": 4,
+       "size": 1.4,
+       "count": 12,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "ember"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_7",
+       "anchor": "front",
+       "dist": 4,
+       "size": 1.4,
+       "count": 12,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "ember"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_8",
+       "anchor": "front",
+       "dist": 4,
+       "size": 1.4,
+       "count": 12,
+       "dur": 0.5,
+       "color": "accent",
+       "motif": "ember"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_9",
+       "anchor": "feet",
+       "radius": 12,
+       "dur": 0.6,
+       "width": 2.0,
+       "color": "accent"
+      },
+      {
+       "fx": "burst",
+       "at": "VFX_tap_10",
+       "anchor": "root",
+       "size": 3.0,
+       "count": 24,
+       "dur": 1.6,
+       "color": "accent",
+       "motif": "ember"
+      }
+     ],
+     "text": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
+     "strike": {
+      "at": "HitStart",
+      "times": [
+       0.0,
+       0.1,
+       0.2,
+       0.3,
+       0.4
+      ],
+      "shape": "circle",
+      "radius": 12,
+      "knock": "none",
+      "power": 4.0
+     }
+    },
+    "C_Wind": {
+     "name": "Mountain-Sea Change (Wind)",
+     "base": "v5",
+     "clip": "Musashi_C_Wind",
+     "element": "earth",
+     "palette": {
+      "main": [
+       150,
+       95,
+       50
+      ],
+      "second": [
+       60,
+       130,
+       255
+      ],
+      "accent": [
+       255,
+       130,
+       30
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       224,
+       207,
+       194
+      ],
+      "dark": [
+       14,
+       12,
+       20
+      ]
+     },
+     "inverted": false,
+     "motif": "glyph",
+     "motif2": "dust",
+     "seed": 60179,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "hero",
+       "at": "VFX_tap_1",
+       "shape": "emblem",
+       "species": "sigil",
+       "anchor": "feet",
+       "dist": -4,
+       "size": 26,
+       "strike": 0.5,
+       "dur": 2.0,
+       "color": "main",
+       "color2": "second"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_2",
+       "anchor": "feet",
+       "radius": 8,
+       "dur": 0.5,
+       "width": 1.0,
+       "count": 5,
+       "color": "second"
+      },
+      {
+       "fx": "cyclone",
+       "at": "VFX_tap_3",
+       "anchor": "root",
+       "radius": 8,
+       "height": 14,
+       "dur": 0.8,
+       "color": "second"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_4",
+       "anchor": "root",
+       "radius": 14,
+       "arc": 200,
+       "tilt": 6,
+       "spin": 1,
+       "width": 3.0,
+       "dur": 0.6,
+       "color": "main",
+       "particles": true,
+       "fly": 40
+      },
+      {
+       "fx": "cone",
+       "at": "VFX_tap_4",
+       "anchor": "front",
+       "length": 40,
+       "angle": 30,
+       "dur": 0.6,
+       "color": "second"
+      },
+      {
+       "fx": "shake",
+       "at": "VFX_tap_4",
+       "intensity": 0.5,
+       "dur": 0.3
+      }
+     ],
+     "text": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
+     "strike": {
+      "at": "HitStart",
+      "times": [
+       0.0
+      ],
+      "shape": "line",
+      "reach": 40,
+      "width": 10,
+      "knock": "back",
+      "power": 15.0
+     }
+    },
+    "C_Void": {
+     "name": "Mountain-Sea Change (Void)",
+     "base": "v5",
+     "clip": "Musashi_C_Void",
+     "element": "earth",
+     "palette": {
+      "main": [
+       150,
+       95,
+       50
+      ],
+      "second": [
+       60,
+       130,
+       255
+      ],
+      "accent": [
+       255,
+       130,
+       30
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       224,
+       207,
+       194
+      ],
+      "dark": [
+       14,
+       12,
+       20
+      ]
+     },
+     "inverted": false,
+     "motif": "glyph",
+     "motif2": "dust",
+     "seed": 60179,
+     "hit": "VFX_Void",
+     "layers": [
+      {
+       "fx": "hero",
+       "at": "VFX_tap_1",
+       "shape": "emblem",
+       "species": "sigil",
+       "anchor": "feet",
+       "dist": -4,
+       "size": 26,
+       "strike": 0.5,
+       "dur": 2.0,
+       "color": "main",
+       "color2": "second"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_2",
+       "anchor": "feet",
+       "radius": 8,
+       "dur": 0.5,
+       "width": 1.0,
+       "count": 5,
+       "color": "second"
+      },
+      {
+       "fx": "darken",
+       "at": "VFX_tap_3",
+       "intensity": 0.35,
+       "dur": 1.0
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_4",
+       "anchor": "root",
+       "radius": 18,
+       "arc": 360,
+       "tilt": 2,
+       "spin": -1,
+       "width": 0.8,
+       "dur": 0.4,
+       "color": "dark"
+      },
+      {
+       "fx": "flash",
+       "at": "VFX_tap_4",
+       "intensity": 0.5,
+       "dur": 0.12,
+       "color": "rim"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_tap_4",
+       "anchor": "feet",
+       "radius": 18,
+       "dur": 0.7,
+       "width": 1.2,
+       "color": "rim"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_tap_5",
+       "anchor": "root",
+       "radius": 18,
+       "arc": 360,
+       "tilt": -2,
+       "spin": 1,
+       "width": 0.5,
+       "dur": 0.4,
+       "color": "rim"
+      }
+     ],
+     "text": "The lit ring's glyph flares behind him in giant brush calligraphy: a brown dust crater, a blue ripple trail, orange petals of flame, a white gale crescent, or a silent black slash that leaves the air cracked.",
+     "strike": {
+      "at": "VFX_Void",
+      "times": [
+       0.6
+      ],
+      "shape": "circle",
+      "radius": 18,
+      "knock": "none",
+      "power": 8.0
+     }
+    },
+    "M1Hold": {
+     "name": "M1Hold",
+     "base": "v5",
+     "role": "m1_hold",
+     "clip": "Musashi_M1Hold",
+     "element": "shadow",
+     "palette": {
+      "main": [
+       246,
+       246,
+       255
+      ],
+      "second": [
+       240,
+       40,
+       40
+      ],
+      "accent": [
+       255,
+       196,
+       64
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       252,
+       252,
+       255
+      ],
+      "dark": [
+       22,
+       20,
+       30
+      ]
+     },
+     "inverted": false,
+     "motif": "leaf",
+     "motif2": "spark",
+     "seed": 59665,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "trail",
+       "at": "VFX_m1hold_1",
+       "anchor": "root",
+       "dur": 0.3,
+       "width": 1.6,
+       "afterimages": 4,
+       "color": "main"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_m1hold_1",
+       "anchor": "root",
+       "radius": 12,
+       "arc": 160,
+       "tilt": 4,
+       "spin": 1,
+       "width": 1.8,
+       "dur": 0.28,
+       "color": "main",
+       "particles": true
+      }
+     ],
+     "text": "",
+     "strike": {
+      "at": "HitStart",
+      "times": [
+       0.0
+      ],
+      "shape": "line",
+      "reach": 12,
+      "width": 5,
+      "knock": "back",
+      "power": 6.0
+     },
+     "motion": {
+      "type": "dash",
+      "from": "VFX_Dash",
+      "to": "HitEnd",
+      "dist": 12.0
+     }
+    },
+    "CrossBlock": {
+     "name": "CrossBlock",
+     "base": "v5",
+     "role": "passive",
+     "clip": "Musashi_CrossBlock",
+     "element": "shadow",
+     "palette": {
+      "main": [
+       246,
+       246,
+       255
+      ],
+      "second": [
+       240,
+       40,
+       40
+      ],
+      "accent": [
+       255,
+       196,
+       64
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       252,
+       252,
+       255
+      ],
+      "dark": [
+       22,
+       20,
+       30
+      ]
+     },
+     "inverted": false,
+     "motif": "leaf",
+     "motif2": "spark",
+     "seed": 59665,
+     "hit": "HitStart",
+     "layers": [],
+     "text": ""
+    },
+    "CrossCatch": {
+     "name": "CrossCatch",
+     "base": "v5",
+     "role": "passive",
+     "clip": "Musashi_CrossCatch",
+     "element": "shadow",
+     "palette": {
+      "main": [
+       246,
+       246,
+       255
+      ],
+      "second": [
+       240,
+       40,
+       40
+      ],
+      "accent": [
+       255,
+       196,
+       64
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       252,
+       252,
+       255
+      ],
+      "dark": [
+       22,
+       20,
+       30
+      ]
+     },
+     "inverted": false,
+     "motif": "leaf",
+     "motif2": "spark",
+     "seed": 59665,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "burst",
+       "at": "VFX_passive_1",
+       "anchor": "hands",
+       "size": 1.6,
+       "count": 18,
+       "dur": 0.4,
+       "color": "core",
+       "motif": "spark"
+      },
+      {
+       "fx": "flash",
+       "at": "VFX_passive_1",
+       "intensity": 0.25,
+       "dur": 0.1,
+       "color": "core"
+      },
+      {
+       "fx": "slash",
+       "at": "VFX_passive_2",
+       "anchor": "root",
+       "radius": 7,
+       "arc": 120,
+       "tilt": -20,
+       "spin": -1,
+       "width": 1.0,
+       "dur": 0.25,
+       "color": "main"
+      }
+     ],
+     "text": "",
+     "strike": {
+      "at": "HitStart",
+      "times": [
+       0.0
+      ],
+      "shape": "point",
+      "knock": "none",
+      "power": 0.0
+     }
+    },
+    "Ripen": {
+     "name": "Ripen",
+     "base": "v5",
+     "role": "overlay",
+     "clip": "Musashi_Ripen",
+     "element": "shadow",
+     "palette": {
+      "main": [
+       246,
+       246,
+       255
+      ],
+      "second": [
+       240,
+       40,
+       40
+      ],
+      "accent": [
+       255,
+       196,
+       64
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       252,
+       252,
+       255
+      ],
+      "dark": [
+       22,
+       20,
+       30
+      ]
+     },
+     "inverted": false,
+     "motif": "leaf",
+     "motif2": "spark",
+     "seed": 59665,
+     "hit": "HitStart",
+     "layers": [
+      {
+       "fx": "hero",
+       "at": "VFX_overlay_1",
+       "shape": "emblem",
+       "species": "sigil",
+       "anchor": "feet",
+       "dist": 0,
+       "size": 10,
+       "strike": 0.3,
+       "dur": 2.0,
+       "color": "main",
+       "color2": "rim"
+      },
+      {
+       "fx": "ring",
+       "at": "VFX_overlay_1",
+       "anchor": "feet",
+       "radius": 9,
+       "dur": 0.9,
+       "width": 0.7,
+       "color": "main"
+      }
+     ],
+     "text": ""
+    },
+    "RipenIdle": {
+     "name": "RipenIdle",
+     "base": "v5",
+     "role": "overlay",
+     "clip": "Musashi_RipenIdle",
+     "element": "shadow",
+     "palette": {
+      "main": [
+       246,
+       246,
+       255
+      ],
+      "second": [
+       240,
+       40,
+       40
+      ],
+      "accent": [
+       255,
+       196,
+       64
+      ],
+      "rim": [
+       255,
+       168,
+       40
+      ],
+      "core": [
+       252,
+       252,
+       255
+      ],
+      "dark": [
+       22,
+       20,
+       30
+      ]
+     },
+     "inverted": false,
+     "motif": "leaf",
+     "motif2": "spark",
+     "seed": 59665,
+     "hit": "HitStart",
+     "layers": [],
+     "text": ""
     },
     "M1": {
      "name": "M1 string",

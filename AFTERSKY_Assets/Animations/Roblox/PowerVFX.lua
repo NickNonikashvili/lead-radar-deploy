@@ -1,5 +1,5 @@
 --[[
-	AFTERSKY v4 PowerVFX (ModuleScript, ReplicatedStorage.AFTERSKY_Animations.PowerVFX)
+	AFTERSKY v5 PowerVFX (ModuleScript, ReplicatedStorage.AFTERSKY_Animations.PowerVFX)
 
 	Client-side particles and effects for the constellation powers. Plays the generated recipes in PowerVFXMap
 	(Spec/Powers_VFX.md: one recipe per ability, a list of layers, each an effect type `fx` fired on an animation
@@ -31,6 +31,15 @@
 	  PowerVFX.GetStrike("Musashi", "M1", 5)   -- one hit of the M1 string
 	  PowerVFX.GetStrike("Musashi", "Z", nil, "Release")   -- the hold version's hit timing
 	  PowerVFX.GetMotion("Musashi", "X")       -- { type = dash|teleport|leap|hop|rise, from, to, dist, height, ... }
+	  PowerVFX.GetStageStrike("Musashi", "X", 2)   -- v5: the hits of stage 2 (the recast) of a multi-stage move
+	  PowerVFX.GetStageMotion("Musashi", "V", 2)   -- v5: how stage 2 moves the caster
+	  PowerVFX.SetPaletteOverride(character, { main = Color3.fromRGB(60, 140, 255) })   -- v5: a kit state's colour
+	                                            --   (Musashi's lit ring); nil clears it
+
+	v5 clips: stage clips (<Kit>_<Key>_S<i>) fire the move's own Layers on their markers; variant clips
+	(<Kit>_<Key>_<Variant>) and extra clips (M1 holds, passives, forms) have their own recipes. A "Payoff" marker
+	flashes a white outline on the caster (Highlights setting). Hitstop and sound are separate modules:
+	PowerHitstop.lua and PowerSFX.lua.
 	  PowerVFX.HitSpark(hitPos, PowerVFX.Map.Get("Musashi", "Z"))   -- small impact burst where a target was hit
 
 	Effect types (PowerVFX.FX): charge, projectile, beam, cone, slash (`fly` = the crescent travels forward), ring,
@@ -5422,10 +5431,10 @@ local startOptions = {}
 local function lookupClip(name)
 	local info = clipCache[name]
 	if info == nil then
-		local recipe, kit, key, phase = Map_ForClip(name)
+		local recipe, kit, key, phase, index = Map_ForClip(name)
 		info = false
 		if recipe then
-			info = { recipe = recipe, kit = kit, key = key, phase = phase }
+			info = { recipe = recipe, kit = kit, key = key, phase = phase, index = index }
 		end
 		clipCache[name] = info
 	end
@@ -5444,6 +5453,52 @@ local function autoOptions(character, info)
 	return o
 end
 
+-- v5: a per-character palette override (a kit state's colour, e.g. Musashi's lit ring). Recipes are shared
+-- tables, so the override makes a cached shallow copy with the palette merged in.
+local paletteOverride = setmetatable({}, { __mode = "k" }) -- [character] = palette table
+local overrideCache = setmetatable({}, { __mode = "k" }) -- [recipe] = { [palette] = recipe copy }
+
+local function withOverride(character, recipe)
+	local pal = character and paletteOverride[character]
+	if not pal or type(recipe) ~= "table" then
+		return recipe
+	end
+	local byPal = overrideCache[recipe]
+	if not byPal then
+		byPal = setmetatable({}, { __mode = "k" })
+		overrideCache[recipe] = byPal
+	end
+	local copy = byPal[pal]
+	if not copy then
+		copy = table.clone(recipe)
+		local merged = table.clone(recipe.Palette or DEFAULT_PALETTE)
+		for k, v in pairs(pal) do
+			merged[k] = v
+		end
+		copy.Palette = merged
+		byPal[pal] = copy
+	end
+	return copy
+end
+
+-- v5: a setup was cashed in. A short white outline on the caster, on top of the clip's own effects.
+local function payoffFlash(character)
+	if not PowerVFX.Highlights or not character or not character.Parent then
+		return
+	end
+	local h = Instance.new("Highlight")
+	h.Name = "PowerVFX_Payoff"
+	h.FillTransparency = 1
+	h.OutlineColor = WHITE
+	h.OutlineTransparency = 0
+	h.DepthMode = Enum.HighlightDepthMode.Occluded
+	h.Adornee = character
+	h.Parent = character
+	TweenService:Create(h, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ OutlineTransparency = 1 }):Play()
+	Debris:AddItem(h, 0.3)
+end
+
 local function onMarker(animator, track, markerName)
 	if not PowerVFX.Enabled or type(track) ~= "table" then
 		return
@@ -5458,14 +5513,18 @@ local function onMarker(animator, track, markerName)
 	if not info or not character or not character.Parent then
 		return
 	end
+	if markerName == "Payoff" then
+		payoffFlash(character)
+	end
 	local opts = autoOptions(character, info)
+	local recipe = withOverride(character, info.recipe)
 	if markerName == "VFX_ChargeLoop" and info.phase == "Charge" then
-		startHold(character, track, info.recipe, opts, markerName)
+		startHold(character, track, recipe, opts, markerName)
 		return
 	end
-	for i, layer in ipairs(layersFor(info.recipe, info.phase)) do
+	for i, layer in ipairs(layersFor(recipe, info.phase)) do
 		if layer.at == markerName then
-			spawnLayer(character, layer, info.recipe, opts, i)
+			spawnLayer(character, layer, recipe, opts, i)
 		end
 	end
 end
@@ -5679,7 +5738,7 @@ local function newPlayback()
 end
 
 --[[ Play(character, kitName, key, opts) -> playback { Stop(fade?) }
-	key "Z" "X" "C" "V" "F" "Awaken" or "M1" (opts.Hit = hit index). opts: Target (Vector3), Phase ("Tap" default,
+	key "Z" "X" "C" "V" "F" "Awaken", a v5 variant ("C_Water") or extra ("M1Hold"), or "M1" (opts.Hit = hit index). opts: Target (Vector3), Phase ("Tap" default,
 	"Release", or "Charge" = start the Hold layers until playback.Stop()), MarkerTimes ({ name = seconds } or a
 	GetMarkerTimes list), Clip (clip name to read marker times from), Speed (clip speed). ]]
 function PowerVFX.Play(character, kitName, key, opts)
@@ -5699,6 +5758,7 @@ function PowerVFX.Play(character, kitName, key, opts)
 		warnOnce("recipe:" .. what, "no recipe for " .. what)
 		return pb
 	end
+	recipe = withOverride(character, recipe)
 	if opts.Phase == "Charge" then
 		for i, layer in ipairs(recipe.Hold or {}) do
 			local h = spawnNow(character, layer, recipe, opts, 100 + i, true)
@@ -5793,6 +5853,43 @@ function PowerVFX.GetMotion(kitName, key)
 		return recipe.Motion
 	end
 	return nil
+end
+
+--[[ GetStageStrike(kitName, key, stage) -> table?   v5: the hits of one stage of a multi-stage move (stage 1 = the
+	first press, 2+ = recasts; see PowerAnimationMap Stages). Falls back to the move's Strike. ]]
+function PowerVFX.GetStageStrike(kitName, key, stage)
+	local ok, recipe = pcall(recipeFor, kitName, key)
+	if ok and type(recipe) == "table" then
+		local st = type(recipe.Stages) == "table" and recipe.Stages[tonumber(stage) or 1]
+		if st and st.Strike then
+			return st.Strike
+		end
+		return recipe.Strike
+	end
+	return nil
+end
+
+--[[ GetStageMotion(kitName, key, stage) -> table?   v5: how one stage moves the caster (nil: it stays put). ]]
+function PowerVFX.GetStageMotion(kitName, key, stage)
+	local ok, recipe = pcall(recipeFor, kitName, key)
+	if ok and type(recipe) == "table" then
+		local st = type(recipe.Stages) == "table" and recipe.Stages[tonumber(stage) or 1]
+		if st then
+			return st.Motion
+		end
+		return recipe.Motion
+	end
+	return nil
+end
+
+--[[ SetPaletteOverride(character, palette?)   v5: every effect this character plays from now on uses these colours
+	({ main = Color3, core = Color3?, rim = Color3?, dark = Color3? }, merged over the recipe's palette). Use it for a
+	kit state that recolours the kit (Musashi's lit ring, a form). nil clears it. Call it on every client (e.g. from
+	an attribute changed signal) so everyone sees the same colour. ]]
+function PowerVFX.SetPaletteOverride(character, palette)
+	if character then
+		paletteOverride[character] = type(palette) == "table" and table.clone(palette) or nil
+	end
 end
 
 --[[ HitSpark(position, recipe?, size?) -> boolean   a small impact burst (flash, motif spray, chunks, flat ring)

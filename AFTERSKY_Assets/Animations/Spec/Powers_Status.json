@@ -1,0 +1,39 @@
+{
+ "about": "AFTERSKY v5 status marks: every buff, debuff and stack a kit puts on itself or a target, with its icon, duration and sound. From v4/plans/<Slug>.json 'status'. Shared ids (Stunned, Burning, ...) mean the same thing in every kit.",
+ "kits": {
+  "Musashi": [
+   {
+    "id": "Musashi_Ring",
+    "on": "self",
+    "icon": "A five-segment dial; the lit ring in its colour",
+    "duration_s": null,
+    "sound": "musashi/clack",
+    "desc": "Which ring the next move takes."
+   },
+   {
+    "id": "Musashi_Ripened",
+    "on": "self",
+    "icon": "The lit ring pulsing gold",
+    "duration_s": null,
+    "sound": "musashi/bell",
+    "desc": "The next move's ring bonus is doubled."
+   },
+   {
+    "id": "Disarmed",
+    "on": "target",
+    "icon": "A falling red leaf",
+    "duration_s": 1.5,
+    "sound": "musashi/leaves",
+    "desc": "No M1s (2 s from the hold)."
+   },
+   {
+    "id": "Exposed",
+    "on": "target",
+    "icon": "A cracked shield",
+    "duration_s": 1.2,
+    "sound": "shared/impact_heavy",
+    "desc": "Guard broken by Earth."
+   }
+  ]
+ }
+}

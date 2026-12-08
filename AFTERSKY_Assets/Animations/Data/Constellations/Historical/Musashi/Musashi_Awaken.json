@@ -1,7 +1,7 @@
 {
   "name": "Musashi_Awaken", "length": 8.2, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "katana", "style": "Historical",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.84, "name": "VFX_Awaken_2"}, {"t": 2.92, "name": "VFX_Awaken_3"}, {"t": 3.22, "name": "VFX_Awaken_4"}, {"t": 3.52, "name": "VFX_Awaken_5"}, {"t": 3.82, "name": "VFX_Awaken_6"}, {"t": 4.12, "name": "VFX_Awaken_7"}, {"t": 5.02, "name": "VFX_Windup"}, {"t": 5.02, "name": "VFX_Awaken_8"}, {"t": 5.29, "name": "ModelSwap"}, {"t": 5.29, "name": "VFX_Awaken"}, {"t": 5.29, "name": "VFX_Awaken_9"}, {"t": 5.39, "name": "VFX_Awaken_10"}, {"t": 5.52, "name": "VFX_Awaken_11"}, {"t": 7.22, "name": "Land"}, {"t": 7.22, "name": "VFX_Awaken_12"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.84, "name": "VFX_Awaken_2"}, {"t": 2.92, "name": "VFX_Awaken_3"}, {"t": 3.22, "name": "VFX_Awaken_4"}, {"t": 3.52, "name": "VFX_Awaken_5"}, {"t": 3.82, "name": "VFX_Awaken_6"}, {"t": 4.12, "name": "VFX_Awaken_7"}, {"t": 5.02, "name": "VFX_Windup"}, {"t": 5.02, "name": "VFX_Awaken_8"}, {"t": 5.29, "name": "ModelSwap"}, {"t": 5.29, "name": "VFX_Awaken"}, {"t": 5.29, "name": "VFX_Awaken_9"}, {"t": 5.29, "name": "StageEnd"}, {"t": 5.29, "name": "TailStart"}, {"t": 5.39, "name": "VFX_Awaken_10"}, {"t": 5.52, "name": "VFX_Awaken_11"}, {"t": 7.22, "name": "Land"}, {"t": 7.22, "name": "VFX_Awaken_12"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
