@@ -1,0 +1,99 @@
+{
+  "kit": "Medusa",
+  "identity": "The Gorgon who makes every enemy choose between watching her and fighting her: one look turns them to marble, and her serpents never stop watching.",
+  "signature": {
+    "name": "The Gaze",
+    "rule": "Her gaze is a 70-degree cone 40 studs ahead. Enemies in it whose camera or body faces her build Stone (1 per 0.4 s, max 5, -6% speed each); at 5 they Petrify for 1.0 s, then are immune 6 s. Looking away sheds 2 per second; a Mirror Shield bounces the build-up back onto her.",
+    "hud": "A small emerald eye beside her health bar that opens wider the more enemies are building Stone in her gaze; under it, a count of enemies at 3+ Stone (petrify-ready for V).",
+    "body_tell": "Her eyes glow emerald and her gaze cone is painted on the ground as a faint green fan (70 degrees, 40 studs), visible to everyone from any angle; her serpent hair always faces backward, its heads turning toward whoever is closest behind her.",
+    "marks": "Each target shows a marble eye with 1-5 pips over its head and marble creeping up its legs (knees at 2, waist at 4); the pips drain visibly while they look away. Petrified targets are glossy white statues with a 1.0 s ring; afterwards a greyed, cracked eye shows the 6 s immunity.",
+    "sound": "A soft marble tick per Stone stack, rising in pitch from 1 to 5; a stone grinding shut at Petrify; a dry crumble as stacks shed; her serpents hiss whenever an enemy within 30 studs reaches 3 Stone (passive)."
+  },
+  "passive": "While the Serpents Wake: hits from behind deal 25% less, and the attacker meets a serpent's eyes (+1 Stone): BackGlare, an upper-body overlay where her head and chest snap round over her shoulder with a hooded hand reared, plus a hiss-crack. The serpents also hiss (no clip) whenever an enemy within 30 studs reaches 3 Stone, whichever way she faces.",
+  "m1": "The four serpent-hair lashes are kept; each hit on an enemy facing her plays the stone tick (+1 Stone). No M1 hold in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "The serpents rear and hiss 0.3 s before the flash, her hands frame her eyes, the FLASH at 0.58 s, then the 0.5 s surge (90 degrees, 50 studs) as her gaze sweeps right to left: tier 2 and +2 Stone on anyone facing her, a hiss (tier 1) on those looking away. Lock 1.11 s.",
+      "recasts": [{"name": "Second Glance", "desc": "0.6 s window: a stamp and a second, narrower flash (60 degrees, 40 studs): +1 Stone and tier 1 on anyone who turned back to face her too soon. Costs the 20% refund and keeps her rooted in place another 0.4 s.", "new": true}],
+      "tail": "She sways like a serpent, chest one way and hips the other.",
+      "hitstop": "Flash Medium; Second Glance Medium + Payoff",
+      "warning": "Her serpents rear and hiss 0.3 s before the flash (heard at 50 studs): look away or turn your back."
+    },
+    "X": {
+      "stage1": "She plucks one serpent from her hair (its rattle-hiss is the warning), lays it along her arm, whip-casts it 30 studs (0.63 s); as it strikes at 0.90 s her two fingers flip from her eyes to the target: tier 3, +1 Stone and the 1.0 s facing lock. Lock 1.14 s.",
+      "recasts": [{"name": "Come Closer", "desc": "On hit, 0.6 s window: she beckons twice and the serpent reels the locked enemy 10 studs toward her, still facing her: into M1 range and deep in her gaze. Costs the 20% refund and spends 0.4 s of the lock on the reel instead of her own attacks.", "new": true}],
+      "tail": "She strokes the serpent back into her hair.",
+      "hitstop": "The lock Heavy; the reel Medium + Payoff",
+      "warning": "A single serpent's rattle-hiss as she plucks it; the cast is a fast straight line (sidestep or block)."
+    },
+    "C": {
+      "stage1": "A short folded-wing crouch, the gold wings snap open in a leap (16-stud buffet at 0.33 s, tier 3, knockback 12), then the 1 s flight (18 up, 45 forward: two wing beats and a glide), landing with wings spread facing the nearest enemy. Enemies below who look up build Stone twice as fast. Lock 1.38 s.",
+      "recasts": [],
+      "tail": "She rises and folds the wings away.",
+      "hitstop": "Buffet Medium",
+      "warning": "The wings snapping open with a feathered whump: back off 16 studs."
+    },
+    "V": {
+      "stage1": "Her open palm carries her gaze across the 90-degree fan while marble veins race through it for 1 s (the warning); palms to the ground; the statues surge up at 1.01 s (tier 4, +10% per Stone, facing or not) and her hands snap to frame her face for the petrifying flash (3+ Stone: 1.2 s statue). Lock 1.44 s.",
+      "recasts": [],
+      "tail": "She stands as a statue herself, hip cocked, a hand behind her head.",
+      "hitstop": "Surge Heavy; petrifying flash Heavy + Payoff",
+      "warning": "Marble veins racing through the fan with a stony crackle, 1 s ahead of the surge."
+    },
+    "F": {
+      "stage1": "Under super armour: veiled behind her crossed arms, a raised knee, the stamp, and eight bronze shields burst up in a 60-stud ring over 1.5 s; she rises unveiled as the Gorgon (form swap, 1.2x, 80-stud gaze; i-frames in the air) and lands. For 10 s every shield carries her gaze (Stone builds twice as fast in the ring).",
+      "recasts": [{"name": "The Last Reflection", "desc": "The design's own recast, any time in the 10 s: four quarter-turns under super armour, a flash at every pair of shields (tier 5 to all inside), petrifying anyone at 3+ Stone for 1.5 s. Waiting lets the shields stack more Stone; waiting too long lets enemies smash the shields in front of them.", "new": false}],
+      "tail": "She sinks into a cobra coil.",
+      "hitstop": "Flashes 1-3 Medium; the last Ultimate + Payoff",
+      "warning": "Eight bronze shields clanging up out of the ground in a ring (leave during the 1.5 s rise)."
+    },
+    "Awaken": {
+      "stage1": "A stone guardian with crossed arms trembles and cracks (stone_crack), bursts free into the air flinging her arms wide: the change at the model swap.",
+      "recasts": [],
+      "tail": "Three golden wing beats, a glide down, her face framed like the emblem on a shield, the cobra coil.",
+      "hitstop": "none",
+      "warning": "Stone cracking under a darkening sky."
+    }
+  },
+  "pairs": [
+    {"setup": "X facing lock (they cannot look away for 1.0 s)", "payoff": "Z flash", "result": "The flash cannot be dodged by looking away: tier 2 and +2 Stone guaranteed, Payoff hitstop."},
+    {"setup": "M1 x3 on a facing enemy plus the gaze (Stone 3-4)", "payoff": "V The Road of Statues", "result": "They petrify for 1.2 s as statues on her road; the petrify flash hits with Payoff hitstop and the stone sting."},
+    {"setup": "Z flash makes them turn away to shed Stone", "payoff": "Z recast: Second Glance", "result": "Anyone who turned back too soon eats a second flash and +1 Stone."},
+    {"setup": "X lock", "payoff": "X recast: Come Closer, then M1 x3", "result": "Reeled 10 studs into M1 range still facing her: every lash adds Stone."},
+    {"setup": "C flight: enemies below who look up build Stone twice as fast", "payoff": "Landing facing the nearest enemy, then Z", "result": "She lands with a fresh target already at 2-3 Stone."},
+    {"setup": "F shields: Stone builds twice as fast in the ring", "payoff": "The Last Reflection", "result": "Everyone at 3+ Stone petrifies for 1.5 s at once (Ultimate + Payoff)."},
+    {"setup": "Enemies hitting her back (passive: +1 Stone each)", "payoff": "She turns and Z", "result": "The ambusher is already stacked when the flash lands."}
+  ],
+  "status": [
+    {"id": "Stone", "on": "target", "icon": "A marble eye with 1-5 pips; the pips drain while they look away", "duration_s": null, "sound": "medusa/stone_tick", "desc": "-6% speed per stack; at 5 they Petrify. Sheds 2 per second while looking away."},
+    {"id": "Petrified", "on": "target", "icon": "A white statue silhouette with a timer ring", "duration_s": 1.0, "sound": "medusa/stone_crack", "desc": "A statue: can't act, takes 20% less damage (1.2 s from V, 1.5 s from The Last Reflection)."},
+    {"id": "Stone_Immune", "on": "target", "icon": "A greyed, cracked marble eye", "duration_s": 6, "sound": "medusa/shed", "desc": "Just broke free of Petrify: no Stone for 6 s."},
+    {"id": "Facing_Lock", "on": "target", "icon": "A green serpent coiled under a chin, with a thread to her eyes", "duration_s": 1.0, "sound": "medusa/coil", "desc": "Camera and body locked on her; they can still move and attack (0.5 s from the X hold)."},
+    {"id": "Monument", "on": "target", "icon": "A statue on a plinth", "duration_s": 4, "sound": "medusa/stone_crack", "desc": "V hold: their statue holds her gaze; teammates who face it build Stone."},
+    {"id": "Gorgon_Unveiled", "on": "self", "icon": "A gold-winged Gorgon face", "duration_s": 10, "sound": "medusa/eye_flash", "desc": "F: 1.2x size, 80-stud gaze; The Last Reflection is ready."},
+    {"id": "Mirrored_Shields", "on": "zone", "icon": "Eight bronze shields in a ring", "duration_s": 10, "sound": "medusa/shields_rise", "desc": "Each shield carries her gaze; each breaks after 3 hits or one move."}
+  ],
+  "sounds": [
+    {"id": "medusa/payoff", "group": "payoff", "desc": "Payoff sting: a ringing crack of marble with a serpent's hiss on top."},
+    {"id": "medusa/stone_tick", "group": "state", "desc": "One Stone stack: a soft marble tick, pitch rising from 1 to 5."},
+    {"id": "medusa/stone_crack", "group": "state", "desc": "Petrify: stone grinding shut with a dull crunch (also the Awakening's cracking statue)."},
+    {"id": "medusa/shed", "group": "state", "desc": "Stone shedding while they look away, or a statue breaking free: a dry crumble of marble dust."},
+    {"id": "medusa/hiss", "group": "telegraph", "desc": "Her serpents rearing and hissing: 0.3 s before the Z flash, and whenever an enemy within 30 studs reaches 3 Stone (heard at 50 studs)."},
+    {"id": "medusa/eye_flash", "group": "impact", "desc": "The emerald flash: a glassy 'shing' over a deep hum."},
+    {"id": "medusa/stamp", "group": "swing", "desc": "A sharp heel stamp on stone before the Second Glance."},
+    {"id": "medusa/pluck", "group": "telegraph", "desc": "One serpent plucked from her hair: a dry rattle-hiss (the X warning)."},
+    {"id": "medusa/serpent_dart", "group": "swing", "desc": "The serpent zipping out: a long hiss that falls away."},
+    {"id": "medusa/coil", "group": "impact", "desc": "The serpent coiling under a chin: a leathery squeeze and a soft hiss."},
+    {"id": "medusa/beckon", "group": "state", "desc": "Come Closer: a taut, rising hiss as the serpent reels them in."},
+    {"id": "medusa/wings", "group": "telegraph", "desc": "Gold wings snapping open: a big feathered whump and a gust."},
+    {"id": "medusa/wingbeat", "group": "swing", "desc": "One wing beat: a deep feathered 'whoomph' (flight, the hover, the Awakening)."},
+    {"id": "medusa/veins", "group": "telegraph", "desc": "Marble veins racing through the ground: a stony, frosty crackle spreading out (1 s)."},
+    {"id": "medusa/shields_rise", "group": "telegraph", "desc": "Eight bronze shields bursting up: rolling temple-gong clangs over 1.5 s."},
+    {"id": "medusa/reflection", "group": "impact", "desc": "A shield flashing her reflection: a bright mirror ring."},
+    {"id": "medusa/back_glare", "group": "state", "desc": "The serpents snapping round at an attacker behind her: a whip-crack hiss."},
+    {"id": "medusa/mirror_bounce", "group": "state", "desc": "Her gaze bounced back by a Mirror Shield: a metallic twang and a gasp of wind."},
+    {"id": "medusa/hero_V", "group": "impact", "desc": "Statues of ancient heroes grinding up out of the earth."},
+    {"id": "medusa/hero_F", "group": "impact", "desc": "The giant Gorgon eye opening over the ring: a low, swelling drone and a bright chime."},
+    {"id": "medusa/hero_Awaken", "group": "state", "desc": "The face on every shield: a bronze shimmer and a crown of hissing serpents."}
+  ]
+}

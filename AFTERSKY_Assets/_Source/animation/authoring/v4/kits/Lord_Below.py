@@ -137,17 +137,17 @@ Z = Move(
     tap=Clip([
         # he weighs six seeds in his open left palm, the bident upright at his right side
         K(0.25, S(lt=(4, 30, 0), lt_p=(0, -0.35, 0), ut=(4, 10, 0), head=(-18, -20, 0), R=(0.5, -0.45, 0.05, 0.72),
-                  aim=(0, 1, 0.05), L=(0.1, 0.25, -0.75, 0.6), lw=(20, 0, 0), one_hand=True, feet=stand(0.7)),
+                  aim=(0.2, 0.9, -0.35), L=(0.1, 0.25, -0.75, 0.6), lw=(20, 0, 0), one_hand=True, feet=stand(0.7)),
           ease="inout", label="gather", hold=0.15, tremble=0.8, sfx=["lord_below/seed_glint"],
           fx=[FX("charge", anchor="hand_l", size=1.8, dur=0.4, color="main"),
               FX("burst", anchor="hand_l", size=0.6, count=6, dur=0.5, color="main", motif="star")]),
         # cocked across the chest: the seeds held at his right shoulder, body wound to the right
         K(0.16, S(lt=(-4, -24, 0), lt_p=(0, -0.55, 0), ut=(-2, -40, 0), head=(4, 34, 0), R=(0.5, -0.5, 0.2, 0.72),
-                  aim=(0, 1, 0.1), L=(0.75, 0.25, -0.15, 0.55), one_hand=True, feet=lunge("L", 1.2)),
+                  aim=(0.2, 0.9, -0.35), L=(0.75, 0.25, -0.15, 0.55), one_hand=True, feet=lunge("L", 1.2)),
           ease="inout"),
         # the flick: a wide backhand fan, arm flung out to the left, six seeds leaving one after another
         K(0.08, S(lt=(-10, 20, 0), lt_p=(0, -0.62, 0), ut=(2, 40, 0), head=(4, -36, 0), R=(0.5, -0.45, 0.15, 0.72),
-                  aim=(0, 1, 0.1), L=(-0.85, 0.12, -0.55, 0.95), lw=(-40, 0, 0), one_hand=True, feet=lunge("L", 1.45)),
+                  aim=(0.2, 0.9, -0.35), L=(-0.85, 0.12, -0.55, 0.95), lw=(-40, 0, 0), one_hand=True, feet=lunge("L", 1.45)),
           snap=0.22, hitstop=0.12, hit=True, mark="Release", label="release", sfx=["lord_below/seed_flick"],
           fx=[FX("cone", anchor="front", length=50, angle=40, dur=0.45, color="main"),
               FX("projectile", anchor="hand_l", size=2.8, range=50, speed=150, color="main", trail=True),
