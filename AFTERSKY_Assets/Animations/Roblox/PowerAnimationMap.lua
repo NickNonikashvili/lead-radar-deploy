@@ -7,7 +7,7 @@
 --   Map.Awaken(kitName)              -> the kit's Awakening clip
 --   Map.Clip(kitName, key, phase)    -> phase "Tap" | "Charge" | "Release" (falls back to Tap)
 --   Map.Stage(kitName, key, i)       -> v5 stage i: { Clip, Lock, Window, OnHit, RefundIfStopped, TailAt }
---   Map.Variant(kitName, key, state) -> v5 the clip for a kit state (Musashi's rings), else Tap
+--   Map.Variant(kitName, key, state) -> v5 clip, { Clip, Length, Lock, TailAt } for a kit state, else Tap
 --   Map.Extra(kitName, name)         -> v5 { Clip, Role, Length, Loop, Mask, Key }
 -- Quick press: play Stage 1 (see PowerStages). Hold: play Charge (looped) while held, then Release on key-up.
 local Map = {}
@@ -18,7 +18,7 @@ Map.Kits = {
 		Awaken = "Musashi_Awaken", AwakenLength = 8.2,
 		Z = { Name = "Red Leaves Cut", Tap = "Musashi_Z", Length = 2.72, Charge = "Musashi_Z_Charge", Release = "Musashi_Z_Release", ReleaseAt = 0.72, TailAt = 1.14, Stages = { {Clip="Musashi_Z",Name="Red Leaves Cut",Length=2.72,Lock=1.14,TailAt=1.14} } },
 		X = { Name = "Spark from the Flint", Tap = "Musashi_X", Length = 2.58, Charge = "Musashi_X_Charge", Release = "Musashi_X_Release", ReleaseAt = 0.5, TailAt = 1.65, Stages = { {Clip="Musashi_X_S1",Name="Spark from the Flint",Length=1.97,Lock=0.99,Window=0.6,RecastOpen=0.99,RecastClose=1.59,RefundIfStopped=0.2}, {Clip="Musashi_X_S2",Name="Chasing Spark",Length=1.59,Lock=0.66,OnHit=true,TailAt=0.66} } },
-		C = { Name = "Mountain-Sea Change", Tap = "Musashi_C", Length = 2.28, Charge = "Musashi_C_Charge", Release = "Musashi_C_Release", ReleaseAt = 1.02, TailAt = 1.2, Stages = { {Clip="Musashi_C",Name="Mountain-Sea Change",Length=2.28,Lock=1.2,TailAt=1.2} }, Selector = "ring", Variants = {Earth="Musashi_C",Water="Musashi_C_Water",Fire="Musashi_C_Fire",Wind="Musashi_C_Wind",Void="Musashi_C_Void"} },
+		C = { Name = "Mountain-Sea Change", Tap = "Musashi_C", Length = 2.28, Charge = "Musashi_C_Charge", Release = "Musashi_C_Release", ReleaseAt = 1.02, TailAt = 1.2, Stages = { {Clip="Musashi_C",Name="Mountain-Sea Change",Length=2.28,Lock=1.2,TailAt=1.2} }, Selector = "ring", Variants = {Earth={Clip="Musashi_C",Length=2.28,Lock=1.2,TailAt=1.2},Water={Clip="Musashi_C_Water",Length=2.48,Lock=1.4,TailAt=1.4},Fire={Clip="Musashi_C_Fire",Length=2.41,Lock=1.33,TailAt=1.33},Wind={Clip="Musashi_C_Wind",Length=2.51,Lock=1.38,TailAt=1.38},Void={Clip="Musashi_C_Void",Length=2.88,Lock=1.45,TailAt=1.45}} },
 		V = { Name = "The Hanging Pine of Ichijoji", Tap = "Musashi_V", Length = 3.13, Charge = "Musashi_V_Charge", Release = "Musashi_V_Release", ReleaseAt = 0.89, TailAt = 1.89, Stages = { {Clip="Musashi_V_S1",Name="The Hanging Pine of Ichijoji",Length=2.25,Lock=1.07,Window=0.8,RecastOpen=1.07,RecastClose=1.87,RefundIfStopped=0.2}, {Clip="Musashi_V_S2",Name="String of Fish",Length=2.06,Lock=0.82,OnHit=false,TailAt=0.82} } },
 		F = { Name = "The Oar at Ganryujima", Tap = "Musashi_F", Length = 6.29, Charge = "Musashi_F_Charge", Release = "Musashi_F_Release", ReleaseAt = 4.31, TailAt = 4.91, Stages = { {Clip="Musashi_F",Name="The Oar at Ganryujima",Length=6.29,Lock=4.91,TailAt=4.91} } },
 		Extras = {
@@ -624,13 +624,18 @@ function Map.Stage(kitName, key, i)
 	return m and m.Stages and m.Stages[i or 1] or nil
 end
 
--- v5: the clip for a move in a kit state (e.g. Musashi's C on the "Water" ring); falls back to Tap.
+-- v5: the clip for a move in a kit state (e.g. Musashi's C on the "Water" ring) and its
+-- { Clip, Length, Lock, TailAt }; falls back to Tap (and stage 1).
 function Map.Variant(kitName, key, state)
 	local m = Map.Get(kitName, key)
 	if not m then
 		return nil
 	end
-	return (m.Variants and state and m.Variants[state]) or m.Tap
+	local v = m.Variants and state and m.Variants[state]
+	if v then
+		return v.Clip, v
+	end
+	return m.Tap, m.Stages and m.Stages[1]
 end
 
 -- v5: an extra clip by name ({ Clip, Role, Length, Loop, Mask, Key }): M1 holds, passives, overlays,

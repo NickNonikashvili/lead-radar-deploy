@@ -349,6 +349,15 @@ Publish (Animation Editor):
 Stance overlays (*_Stance_Idle, *_Style_Stance) fade to weight 0 (0.08 s) while any Action+ track plays.
 Markers: HitStart/HitEnd, ParryStart/ParryEnd, IFrameStart/IFrameEnd, ComboWindow, Release, Footstep,
 FeintWindowEnd, PropDetach/PropAttach, ModelSwap (VFX_Transform is an alias), Teleport, VFX_*, SFX_* ...
+
+Constellation powers (v5), all on the clips' markers:
+  PowerAnimationMap  which clip each ability plays: Get / Clip / M1 / Awaken, Stage(kit, key, i), Variant, Extra
+  PowerStages        multi-stage moves: recast windows, locks, tail cancels, cooldown refunds
+  PowerVFX (+Map)    effects; PowerVFX.Start() on each client
+  PowerHitstop       contact hitstop (Hitstop_Light/Medium/Heavy/Ultimate, Payoff); Confirm on the server,
+                     Start() on clients
+  PowerSFX (+Map)    the sound cue sheet; fill PowerSFX.Assets with rbxassetid strings, then PowerSFX.Start()
+v5 markers: StageEnd, RecastOpen/RecastClose, TailStart, Hitstop_*, Payoff.
 ]==]
 '''
 
