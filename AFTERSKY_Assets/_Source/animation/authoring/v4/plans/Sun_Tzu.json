@@ -1,0 +1,105 @@
+{
+  "kit": "Sun_Tzu",
+  "identity": "A still scholar-general whose every windup might be a lie: fake the telegraph, punish whoever flinches, spend the Advantage you stole.",
+  "signature": {
+    "name": "All Warfare Is Deception",
+    "rule": "Pressing a move's key again during its windup turns it into a feint: the telegraph plays exactly, nothing fires, 70% of the cooldown comes back. Anyone who reacts to that telegraph (block, sidestep, dash, cast) is Deceived for 3 s: his next hit on them is unblockable and +30%. Each Deceive gives 1 Advantage (max 3), which his moves spend.",
+    "hud": "Three red seal stamps beside the health bar, one inked in per Advantage; while a move's windup can still be feinted, its hotbar key shows a thin jade outline (the feint window), separate from the gold recast pulse that comes after stage 1.",
+    "body_tell": "One ribbon of jade war-smoke circles his waist per Advantage (1-3), visible from any angle; at 3 he walks with the fan open across his lower face, looking over it (KnowingLook overlay). His posture-break flash in Z is a perfect red copy, but its smoke edges flicker jade, the fair tell.",
+    "marks": "Deceived enemies carry an ink eye split by a brush crack, with a 3 s timer ring (4 s Awakened), visible to everyone. Enemies he has 'read' (passive) carry a small closed-fan glyph for the rest of the fight, so they know he sees their stamina and cooldowns.",
+    "sound": "A wooden clapper 'tok' and a brush flick when someone is Deceived; a seal-stamp thunk for each Advantage banked; the fan clacking shut on every feint (the sound of nothing firing)."
+  },
+  "passive": "Know the Enemy and Know Yourself. M1s from players without Iron Will pass through him as jade smoke (effects and sound only, no clip: his body puffs to smoke around the blow with a soft paper whump). Once he has Deceived an enemy, the closed-fan glyph sits over their head for the rest of the fight and he sees their stamina, posture and last cooldown.",
+  "m1": "The four-hit war-fan string is kept (outward cut, falling cut onto a knee, rising cut onto one leg, the whirl and smoke shove). New M1 hold: M1Hold, a bamboo slip of The Art of War drawn from the sleeve and flicked sidearm 25 studs (0.3 s stagger).",
+  "feint": "Any move can be feinted while its windup plays: Z during the jolt, X during the 0.2 s coil, C while the fan dips, V while the banners fly, F on any stroke (the next slip becomes a feint). The move's clip is cut where the windup ends and the Feint outcome clip plays: the fan snaps shut before his face and he half-bows, head tilted at whoever flinched. A feint is a press during the windup; a recast is a press after stage 1 ends: the HUD shows them in different colours.",
+  "moves": {
+    "Z": {
+      "stage1": "The fake posture break (0.17 s: the red flash with jade-flickering smoke) and the reel, knees buckled, hand at his chest: the act lasts exactly 0.8 s (ParryStart-ParryEnd, which is also its hit window: the catch). Whoever strikes him in it hits a husk of smoke and is Deceived. Lock ends 0.97 s.",
+      "recasts": [
+        {"name": "Out of the Smoke", "desc": "Only if the act was struck, 0.6 s window: the husk bursts and he steps out 6 studs behind the attacker with a rising fan cut (Payoff; spend 1 Advantage and it launches 8 studs). Skip it and he reforms where he stood, keeps the 20% refund and saves the Deceive for something bigger, like X's triple thunderbolt.", "new": true}
+      ],
+      "tail": "The act dropped: the fan snaps shut upright before his face, the left hand back in its sleeve.",
+      "hitstop": "The catch Medium (on the attacker's blow); the rising cut Heavy + Payoff",
+      "warning": "The posture-break flash itself, with a glassy crack that is a little too clean; the jade flicker is the tell."
+    },
+    "X": {
+      "stage1": "A 0.2 s coil (the design's warning: a dry crackle of ink lightning), the flat dart 22 studs, a cut as he lands, a backhand, and the thunderclap with the fan flung up: lock ends 0.78 s. A normal target takes the landing cut and is launched 8 studs; a Deceived target takes all three strikes and the thunderclap launches it (Payoff).",
+      "recasts": [],
+      "tail": "Still again, on one leg: the fan high behind, the left palm out.",
+      "hitstop": "Landing cut Medium, backhand Light, thunderclap launch Heavy + Payoff",
+      "warning": "The 0.2 s coil with lightning crackling around him, then a dead-straight line."
+    },
+    "C": {
+      "stage1": "The fan dips to the ground like a loaded brush, one huge stroke lays the 45-by-10-stud river of jade ink (0.5 s; anyone already standing mid-stream is struck at once), and he straightens to wait with the fan before his face: lock ends 1.22 s. Each enemy who first reaches the middle is struck by the ink wave and Deceived (game code, from VFX_River).",
+      "recasts": [
+        {"name": "The Current", "desc": "0.8 s window, spends 1 Advantage (the design's Advantage option, now on a press): one flick at mid-stream, the black wave crests and the whole river flows, carrying everyone in it 12 studs along its length (Payoff on the first wave), into V's square or away from their team. Without Advantage the recast isn't offered; without the recast the river just waits.", "new": true}
+      ],
+      "tail": "The fan shut and tapped into his left palm while reeds drift on the ink.",
+      "hitstop": "Mid-stream strike Medium; the Current's wave Medium + Payoff, then Light x2",
+      "warning": "The giant brush stroke on the ground (a long brush-on-paper sound) and the river visible for its whole 6 s."
+    },
+    "V": {
+      "stage1": "Four banners flung to the corners of the 36-stud square, one every 0.21 s (the last lands at 0.84 s: the design's 0.8 s), both fists raised like drumsticks, and the first drum beat fires volley 1: lock ends 1.41 s. The drum then plays on by itself every 1 s for the remaining volleys while he is free, each telegraphed by its flags snapping 0.5 s before.",
+      "recasts": [
+        {"name": "The Withheld Beat", "desc": "0.7 s window: he stays and takes the drum himself: one honest beat (volley 2), then the right fist rises and stops: the flags snap and nothing flies (a feint: whoever dodges is Deceived and gives him Advantage), then both fists fall together for the heaviest volley (Payoff). Costs standing still in the open for a second and the refund; without it the drum plays honest volleys and he is free to move.", "new": true}
+      ],
+      "tail": "Commanding: the fan points at the square, the left hand back in its sleeve.",
+      "hitstop": "Volleys Medium; the both-fists volley Heavy + Payoff",
+      "warning": "Silk banners slamming into the ground, then a war-drum boom per volley, and the flags snapping 0.5 s before each one."
+    },
+    "F": {
+      "stage1": "Under super armour: the bound scroll drawn from his sleeve (bamboo clatter) and unrolled, flung into the sky at 1.63 s, six brush strokes with the closed fan drop twelve slips over 2.4 s (each slip's stripe paints 0.5 s early), the fourth stroke frozen in the air as a feint (its stripe paints, nothing falls), then The Use of Spies: the fan opened across his face, a long look, and the thirteenth slip at 4.55 s strikes every Deceived enemy.",
+      "recasts": [],
+      "tail": "He rolls the scroll up, hands circling at his chest, and bows from the waist.",
+      "hitstop": "Slips Light; The Use of Spies Ultimate + Payoff",
+      "warning": "The darkening sky, the scroll unrolling across it, and every stripe painted 0.5 s before its slip lands."
+    },
+    "Awaken": {
+      "stage1": "Hands clasped behind his back he surveys the field one way, then the other; the seal of Wu is stamped into his palm and the change comes at the model swap.",
+      "recasts": [],
+      "tail": "His robe turns to living smoke, one slow turn, five commands on five drum beats (the five battles), then still again with his hands behind his back.",
+      "hitstop": "none",
+      "warning": "The darkened field and his slow survey."
+    }
+  },
+  "pairs": [
+    {"setup": "A feint of any move: they react to a telegraph that never fires", "payoff": "His next hit on them", "result": "Deceived: unblockable and +30%, with the Payoff hitstop and the clapper-and-gong sting; +1 Advantage."},
+    {"setup": "Z: the act is struck (the husk catches the blow)", "payoff": "Z recast: Out of the Smoke", "result": "He appears behind them with the rising cut (Payoff); 1 Advantage turns it into an 8-stud launch."},
+    {"setup": "Any Deceived target", "payoff": "X: Fall Like a Thunderbolt", "result": "The bolt strikes three times and the thunderclap launches them (Payoff): the designed combo starter."},
+    {"setup": "V recast: the withheld beat (flags snap, nothing flies)", "payoff": "The both-fists volley, or X onto whoever dodged", "result": "The dodgers are Deceived just as the heaviest volley lands."},
+    {"setup": "C: the river slows them 30% and stops sidesteps", "payoff": "C recast: The Current (1 Advantage)", "result": "The river carries everyone in it 12 studs, into V's square or away from their healer."},
+    {"setup": "F: the frozen stroke and the feinted slips", "payoff": "The Use of Spies, the thirteenth slip", "result": "It strikes only the Deceived: Ultimate hitstop, a 1.2 s stun."},
+    {"setup": "Advantage banked (smoke ribbons, the fan across his face at 3)", "payoff": "Z's launch or C's Current", "result": "Spending it turns a stagger into a launch, or a slow into a carry."}
+  ],
+  "status": [
+    {"id": "SunTzu_Advantage", "on": "self", "icon": "Three red seal stamps; inked ones glow", "duration_s": null, "sound": "suntzu/advantage", "desc": "1 per Deceive, max 3 (5 Awakened); spent by Z's launch and C's Current."},
+    {"id": "SunTzu_Act", "on": "self", "icon": "A cracked posture bar edged in jade", "duration_s": 0.8, "sound": "suntzu/fake_break", "desc": "Z's act: blows on him hit a husk of smoke and Deceive the attacker."},
+    {"id": "Deceived", "on": "target", "icon": "An ink eye split by a brush crack", "duration_s": 3, "sound": "suntzu/deceive", "desc": "His next hit on them can't be blocked and deals +30% (4 s while he is Awakened)."},
+    {"id": "SunTzu_Read", "on": "target", "icon": "A small closed war fan", "duration_s": null, "sound": "suntzu/deceive", "desc": "Passive: once Deceived, he sees their stamina, posture and last cooldown for the rest of the fight."},
+    {"id": "SunTzu_River", "on": "zone", "icon": "A ribbon of jade ink with reeds", "duration_s": 6, "sound": "suntzu/river", "desc": "30% slow and no sidestep inside; the middle line strikes and Deceives once per enemy."},
+    {"id": "SunTzu_Banners", "on": "zone", "icon": "Four jade banners at the corners", "duration_s": 4, "sound": "suntzu/drum", "desc": "Volleys between banner pairs every 1 s; 20% slow inside; each banner breaks in two hits."},
+    {"id": "SunTzu_CoiledBolt", "on": "zone", "icon": "A coiled brushstroke of lightning", "duration_s": 4, "sound": "suntzu/crackle", "desc": "X hold: the first enemy to step on it is struck and launched."}
+  ],
+  "sounds": [
+    {"id": "suntzu/fake_break", "group": "telegraph", "desc": "The fake posture break: a glassy crack, a shade too clean (the Z warning)."},
+    {"id": "suntzu/smoke_puff", "group": "swing", "desc": "The husk bursting: a soft whump of smoke and rustling paper."},
+    {"id": "suntzu/fan_snap", "group": "swing", "desc": "The war fan snapping open: a crisp silk-and-bamboo snap."},
+    {"id": "suntzu/fan_shut", "group": "state", "desc": "The fan clacking shut: every feint, every act dropped."},
+    {"id": "suntzu/deceive", "group": "state", "desc": "A wooden clapper 'tok' and a brush flick: someone was Deceived."},
+    {"id": "suntzu/advantage", "group": "state", "desc": "A red seal stamped onto paper: +1 Advantage."},
+    {"id": "suntzu/crackle", "group": "telegraph", "desc": "A dry crackle of ink lightning through his 0.2 s coil (the X warning)."},
+    {"id": "suntzu/thunderclap", "group": "impact", "desc": "The X launch: one sharp thunderclap."},
+    {"id": "suntzu/brush", "group": "telegraph", "desc": "A giant brush dragged across paper: the river laid (C) and each stroke of the Thirteen Chapters."},
+    {"id": "suntzu/river", "group": "loop", "desc": "Ink water running with reeds rustling, while the river lasts."},
+    {"id": "suntzu/banner", "group": "telegraph", "desc": "A silk banner slamming into the ground; its flag snapping 0.5 s before a volley."},
+    {"id": "suntzu/drum", "group": "telegraph", "desc": "A war-drum boom: each volley, and the five commands of the Awakening."},
+    {"id": "suntzu/scroll", "group": "telegraph", "desc": "Bamboo slips clattering as the great scroll unrolls (the F warning)."},
+    {"id": "suntzu/slip", "group": "impact", "desc": "The Use of Spies: a bamboo slip slamming down as a wall of light, with a deep gong."},
+    {"id": "suntzu/seal", "group": "state", "desc": "The seal of Wu pressed into his palm: a stone stamp and a low hum."},
+    {"id": "suntzu/slip_flick", "group": "swing", "desc": "A bamboo slip whirring off his fingers (M1 hold)."},
+    {"id": "suntzu/payoff", "group": "payoff", "desc": "Payoff sting: the clapper 'tok' into a struck gong."},
+    {"id": "suntzu/hero_C", "group": "impact", "desc": "The black ink wave cresting at mid-stream: a deep watery roar."},
+    {"id": "suntzu/hero_F", "group": "state", "desc": "The great eye of The Use of Spies opening over the field: a low drone and a paper rustle."},
+    {"id": "suntzu/hero_Awaken", "group": "state", "desc": "The ghost army of Wu rising behind him: marching feet and banners in the wind."}
+  ]
+}
