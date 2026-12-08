@@ -1,0 +1,101 @@
+{
+  "kit": "John Henry",
+  "identity": "The steel-driving man racing a ghost machine: every blow counts, and when he's ahead nothing made of iron can stand in his way.",
+  "signature": {
+    "name": "Race the Steam Drill",
+    "rule": "A spectral steam drill keeps pace at his side (6 hits per 10 s, +1 every 10 s in combat, max 12). His count is the hits he landed in the last 10 s (moves 2, M1s 1, constructs and summons double). Ahead: +20% damage, +10% speed and the AHEAD moves. Behind: moves recharge 25% faster but deal 10% less.",
+    "hud": "A brass race gauge beside the health bar with two needles: his count (orange) and the drill's pace (steel blue). The word AHEAD or BEHIND sits under it, and the gauge face flashes on each change.",
+    "body_tell": "The spectral steam drill chugs at his side where enemies can see it: when he is AHEAD it falls behind his shoulder, puffing; when he is BEHIND it pulls in front of him and its whistle tube glows. AHEAD also lights his hammer head white-hot orange and throws sparks from every step. Pulling ahead plays the GoAhead flourish (the hammer flipped up and caught on his shoulder).",
+    "marks": "A target hit by the X steel has a glowing steel spike at its feet with three notches (two when he's Ahead) that fill as his hits drive it; it carries a 1 s root ring, then a 5 s ring until the steel fades. Targets dumped at the end of the V tunnel carry a cracked-rock icon for the 0.8 s knockdown.",
+    "sound": "A bright anvil chord when he pulls AHEAD; two short whistle toots and a hiss when he drops BEHIND; the gauge needle clacks each time the drill's pace rises."
+  },
+  "passive": "Polly Ann Drove Steel: while he's stunned, rooted or knocked down, a spectral Polly Ann appears beside him and keeps swinging (the PollyAnn loop: one drive every 0.5 s, each +1 to his count, with her softer hammer ring). The +50% to summons, constructs, vehicles, shields and Myth Engines shows as an extra steel-blue spark burst on those hits.",
+  "m1": "The four-hit twin-hammer string is kept (left fist-hammer, right slam, ducking uppercut, both together in a 12-stud cone); every blow rings and counts 1. No M1 hold in the design. After the F finale his M1 is BareFists (a jab and a cross) for 8 s while the hammers rest.",
+  "moves": {
+    "Z": {
+      "stage1": "A short discus wind (the hammer heads clang together: the warning), two whirling turns with both arms out: two 14-stud sweeps that drag enemies 4 studs inward. Lock ends 1.06 s. AHEAD variant: a third overhead blow follows into the ground (0.4 s stagger); lock 1.28 s.",
+      "recasts": [],
+      "tail": "He leans on the hammer handle catching his breath, steam curling off his shoulders.",
+      "hitstop": "Sweeps Medium x2; AHEAD third blow Heavy",
+      "warning": "The double clang as he coils into the discus wind (0.3 s before the first sweep)."
+    },
+    "X": {
+      "stage1": "He eyes the steel drill in his left hand (it rings: the warning) and hurls it like a javelin at 0.75 s, slow and straight (70 studs/s, 35 studs); it drives into the ground at the first enemy's feet (root 1 s). He squares up. Lock ends 0.95 s.",
+      "recasts": [
+        {"name": "Drive It Home", "desc": "0.8 s window: from where he stands he hammers the ground twice, each blow driving the steel a notch; the 3rd drive bursts it (0.8 s stun, launch 8 studs, Payoff) and the 2nd does when he's Ahead. If it missed, it bursts where it stuck, like a trap. Without the recast he keeps the 20% refund and drives it with his own hits (M1s count), which also counts for the race.", "new": true}
+      ],
+      "tail": "He cups an ear toward the steel to hear it ring.",
+      "hitstop": "Steel lands Medium; first drive Light; the burst Heavy + Payoff",
+      "warning": "The steel humming in his raised left hand, and its slow, straight flight."
+    },
+    "C": {
+      "stage1": "The ghostly drill looms up and he taps the hammer on his palm (the warning), the huge baseball swing at 0.98 s sends the drill 40 studs like a whistling iron cannonball; it bursts in a 16-stud cloud of gears and steam (knockback 15; +7% per hit he's ahead). Lock ends 1.26 s. BEHIND variant: the hammer rings off the drill, which won't budge, and its steam shoves him 35 studs forward, crouched low (new: anyone in his path is bowled aside); lock under 1.5 s.",
+      "recasts": [],
+      "tail": "He shades his eyes to watch it fly and goes up on his toes as it bursts (Behind: he shakes the hammer back at the puffing drill).",
+      "hitstop": "Cannonball Heavy (Payoff at 4+ hits ahead, game code); Behind bowl-over Light",
+      "warning": "The palm tap beside the looming drill, then the drill's whistle as it flies."
+    },
+    "V": {
+      "stage1": "The lean-back wind-up on his toes while the drill whistles (the design's 0.9 s: the slam lands at 0.96 s), a jumping slam bores a 55-stud, 10-stud-wide tunnel through walls and cover (70 Ahead); everyone in it is dragged to the far end and knocked down 0.8 s. Lock ends 1.2 s.",
+      "recasts": [
+        {"name": "Drive On", "desc": "0.8 s window: two more driving blows slam the tunnel's far end where everyone was dumped and is still knocked down (Medium, then Heavy + Payoff); each blow counts 2 for the race, enough to pull him ahead. The cost: he stands still in the open for 0.9 s more and gives up the refund.", "new": true}
+      ],
+      "tail": "He straightens and wipes his brow with his forearm.",
+      "hitstop": "Tunnel slam Heavy; Drive On Medium, then Heavy + Payoff",
+      "warning": "The 0.9 s lean-back wind-up and the drill's long whistle; the tunnel follows the way he faces."
+    },
+    "F": {
+      "stage1": "He rubs his hands as the 30-stud spectral steam drill roars up (the design's 1.0 s), then six rapid driving blows open the race, each digging one foot on the giant gauge (super armour through the blows; lock 2.31 s). He is then free for the rest of the 8 s race, immune to knockback (game code). When the race ends, game code plays the Finale extra: the whistle, a high leap, both hammers fall in a 60-stud shockwave (full power at 15 feet, half if he lost; 1.5 s stun within 15 studs), and he lays the hammer down for 8 s of BareFists beside the monument.",
+      "recasts": [],
+      "tail": "Hammer up to his shoulder, he eyes the gauge, rolls his shoulders and squares up for the race.",
+      "hitstop": "Opening blows Light x6; the Finale crash Ultimate",
+      "warning": "The drill roaring up with its whistle (1.0 s), and the whistle shrieking again before the finale slam."
+    },
+    "Awaken": {
+      "stage1": "Kneeling on his hammer, swaying to the work rhythm (a ring of steel on each sway), rising into a slow windmill wind-up with the whistle, and the slam: the change at the model swap.",
+      "recasts": [],
+      "tail": "Hammer to the shoulder, two stomps throwing blue steel sparks, and his ready stance.",
+      "hitstop": "none",
+      "warning": "The darkening sky and the drill's whistle on the wind-up."
+    }
+  },
+  "pairs": [
+    {"setup": "X steel at their feet (root 1 s)", "payoff": "M1 x2 then Z, or the X recast Drive It Home", "result": "The third drive (second when Ahead) bursts the steel: 0.8 s stun and an 8-stud launch, with Payoff hitstop and the railroad-spike sting."},
+    {"setup": "Get AHEAD (hold Z's five blows, the V recast, M1 strings)", "payoff": "C The Steam Drill Busted", "result": "Each hit he's ahead adds 7% to the cannonball (up to tier 4); at 4+ ahead it's a Payoff, and the drill rebuilds with its pace lowered by 3."},
+    {"setup": "V tunnel drags everyone to the far end (0.8 s knockdown)", "payoff": "V recast Drive On", "result": "Two blows land on the dumped targets while they're down: Payoff on the second, and +4 to his count."},
+    {"setup": "Fall BEHIND", "payoff": "C BEHIND (the steam shove)", "result": "35 studs of free mobility to reach the fight, and faster recharges to catch the drill back up."},
+    {"setup": "F race: land hits for 8 s (each digs a foot)", "payoff": "The Finale", "result": "At 15 feet the 60-stud shockwave hits at full power with a 1.5 s stun in the middle; kite him and it lands at half."},
+    {"setup": "V hold (crater): counts as Ahead for 4 s", "payoff": "Z or C in those 4 s", "result": "Z gets its AHEAD third blow and C flies at full Ahead bonus even if his real count is low."}
+  ],
+  "status": [
+    {"id": "JohnHenry_Race", "on": "self", "icon": "A brass gauge with two needles (his count, the drill's pace)", "duration_s": null, "sound": "john_henry/gauge", "desc": "His hits in the last 10 s against the drill's pace."},
+    {"id": "JohnHenry_Ahead", "on": "self", "icon": "The gauge glowing orange with AHEAD under it", "duration_s": null, "sound": "john_henry/ahead", "desc": "+20% damage, +10% speed, the AHEAD moves."},
+    {"id": "JohnHenry_Behind", "on": "self", "icon": "The gauge glowing steel blue with BEHIND under it", "duration_s": null, "sound": "john_henry/behind", "desc": "Moves recharge 25% faster but deal 10% less; C becomes the steam shove."},
+    {"id": "JohnHenry_Steel", "on": "target", "icon": "A steel spike with three notches (two when Ahead)", "duration_s": 5, "sound": "john_henry/ting", "desc": "Rooted 1 s; each of his hits drives the steel a notch, and the last bursts it (0.8 s stun, launch 8)."},
+    {"id": "JohnHenry_Dumped", "on": "target", "icon": "A cracked rock", "duration_s": 0.8, "sound": "john_henry/tunnel", "desc": "Dragged down the Big Bend tunnel and knocked down at its end."},
+    {"id": "JohnHenry_PollyAnn", "on": "self", "icon": "A small hammer in a ring of rim-light", "duration_s": null, "sound": "john_henry/polly_ann", "desc": "While he's stunned, rooted or knocked down, Polly Ann keeps swinging: +1 to his count every 0.5 s."},
+    {"id": "JohnHenry_RaceF", "on": "zone", "icon": "A giant gauge: feet dug against the drill's nine", "duration_s": 8, "sound": "john_henry/gauge", "desc": "The last race: every hit digs a foot; the finale's power depends on the feet."},
+    {"id": "JohnHenry_Monument", "on": "zone", "icon": "Two hammers crossed in the earth", "duration_s": 8, "sound": "john_henry/lay_down", "desc": "Allies within 20 studs deal +15% damage; he fights bare-fisted until it fades."},
+    {"id": "JohnHenry_Tunnel", "on": "zone", "icon": "A glowing tunnel lane", "duration_s": 6, "sound": "john_henry/tunnel", "desc": "Awakened only: the Big Bend tunnel stays open, allies run 25% faster in it."}
+  ],
+  "sounds": [
+    {"id": "john_henry/clang", "group": "telegraph", "desc": "Both hammer heads knocked together, a double clang-clang (the Z warning, heard at 40 studs)."},
+    {"id": "john_henry/ting", "group": "impact", "desc": "A bell-bright ting as the steel is driven a notch deeper."},
+    {"id": "john_henry/steel_ring", "group": "telegraph", "desc": "The steel bit humming in his raised hand before the throw (the X warning)."},
+    {"id": "john_henry/drill_chug", "group": "loop", "desc": "The spectral steam drill chugging at his side; the beat speeds up with its pace."},
+    {"id": "john_henry/whistle", "group": "telegraph", "desc": "The steam drill's long whistle: the V wind-up, the C cannonball in flight, F's drill rising and the finale."},
+    {"id": "john_henry/ahead", "group": "state", "desc": "A bright anvil chord: he pulls AHEAD of the drill."},
+    {"id": "john_henry/behind", "group": "state", "desc": "Two short whistle toots and a hiss: he drops BEHIND."},
+    {"id": "john_henry/gauge", "group": "state", "desc": "The brass gauge needle clacking a notch: the drill's pace rises, or a foot is dug in the F race."},
+    {"id": "john_henry/palm_tap", "group": "telegraph", "desc": "The hammer head slapped into his open palm beside the looming drill (the C warning)."},
+    {"id": "john_henry/bust", "group": "impact", "desc": "The drill struck like a giant iron bell: one huge CLANG."},
+    {"id": "john_henry/gears", "group": "impact", "desc": "The drill bursting into spinning gears, bolts and a gush of white steam."},
+    {"id": "john_henry/steam_shove", "group": "swing", "desc": "A roaring blast of steam that shoves him forward (C behind)."},
+    {"id": "john_henry/tunnel", "group": "impact", "desc": "A train roaring through a tunnel as the force bores through stone."},
+    {"id": "john_henry/polly_ann", "group": "loop", "desc": "Polly Ann's steady, softer hammer ring, once every 0.5 s."},
+    {"id": "john_henry/lay_down", "group": "state", "desc": "The hammers set crossed in the earth, ringing like silver."},
+    {"id": "john_henry/payoff", "group": "payoff", "desc": "Payoff sting: a hammer on a railroad spike, a huge KA-TING with a whistle flourish."},
+    {"id": "john_henry/hero_F", "group": "impact", "desc": "Both giant hammers crashing down in the finale: a mountain-deep boom with a long ringing tail."},
+    {"id": "john_henry/hero_Awaken", "group": "state", "desc": "The giant spectral steel-driver rising behind him: a deep anvil chord."}
+  ]
+}
