@@ -1,0 +1,318 @@
+{
+  "kit": "Scheherazade",
+  "identity": "A storyteller who starts every tale, stops at the best part, and finishes them all at once from somewhere nobody expected.",
+  "signature": {
+    "name": "To Be Continued",
+    "rule": "Every move plays its opening (stage 1) and holds its finale as a Cliffhanger for up to 6 s; pressing the key again tells it from wherever she is. She holds up to 3; an untold finale tells itself at 6 s; finales told within 1 s of each other nest (+20% each after the first).",
+    "hud": "Three bookmark slots beside the health bar, each showing the key it holds (Z X C V) with a 6 s timer ring; a gold '1 s' nesting bar fills after each finale is told.",
+    "body_tell": "A brass lamp in her raised left hand with one gold bookmark circling it per held finale (Cliffhanger overlay loop), visible from any angle; each bookmark carries its key's letter. With none held she fights with both hands free.",
+    "marks": "Hooked targets (hit by an opening) carry a gold hook-and-open-book icon with a ring that runs until that finale is told (max 6 s); a target wearing the jar carries a rattling brass-jar icon; a target with a gold word carries a small gold glyph.",
+    "sound": "A paper slip and a tiny bell as each finale is banked; a page-flip whoosh as each one is told; a second, higher page-flip chime when finales nest; a guttering lamp and a flip when an untold finale tells itself."
+  },
+  "passive": "The King Had to Know the Ending: enemy M1s pass through her as lamp smoke (SmokeSlip, an upper-body overlay: her torso ripples aside and a hand waves the smoke back together, with a soft smoke 'fwoof'). Hooked targets show the hook icon to everyone and are outlined to her through walls; a stun never drops a held finale (the bookmarks keep circling).",
+  "m1": "The four ribbon lashes are kept. The 4th writes a gold word on the target (gold_word sound and a glyph mark) that pops for a small extra hit the next time she tells a finale. No M1 hold in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "Opening: one haul of the net, the jar hefted and rattled at her shoulder, the two-handed hurl at 0.77 s, the bonk 35 studs off at 1.16 s (0.3 s stagger, the jar clamps on), a finger raised 'not yet'. Lock 1.27 s.",
+      "recasts": [
+        {
+          "name": "The Seal Pops",
+          "desc": "On hit (the jar clamped on someone). Press Z again now or within 6 s, from anywhere: a finger-snap, both arms flung up, and the jinni bursts out of the jar on its wearer wherever they are, launching them 12 studs (enemies within 8 studs thrown 4). She times the launch herself.",
+          "new": false
+        }
+      ],
+      "tail": "She lowers her arms and dusts her palms together.",
+      "hitstop": "Bonk Medium; jinni launch Heavy + Payoff",
+      "warning": "The jar rattles as she hefts it; the clamped jar keeps rattling on its wearer (heard at 40 studs)."
+    },
+    "X": {
+      "stage1": "Opening: a coiled step, the vault astride, the rising pin's loud click at 0.28 s, then the fixed 1 s flight (20 up, 40 forward, steerable, i-frames against M1s), hopping down into a wide crouch at 1.28 s.",
+      "recasts": [
+        {
+          "name": "The Second Pin",
+          "desc": "Press X again now or within 6 s, from wherever she is: she turns the second pin, the spectral ebony horse rears beside her and its hooves strike a 20-stud cone ahead twice (knockback 14). Fly over their heads, then kick back the way she came.",
+          "new": false
+        }
+      ],
+      "tail": "She rises and strokes the fading horse's neck, a hand on her hip.",
+      "hitstop": "First hoof Medium; second hoof Heavy",
+      "warning": "The loud clockwork click of the rising pin at take-off; the same click before the finale's kick."
+    },
+    "C": {
+      "stage1": "Opening: a finger to her lips for the 0.8 s hush (parry window 0.0-0.8 s, the lamps dim). If it catches an attack, the attack freezes as a gold sketch (a rooster crows), the attacker is frozen 0.8 s and she traces the sketch's outline. Lock 1.24 s. If nothing touched her, the Unheard outcome plays at 0.8 s instead and 60% of the cooldown returns.",
+      "recasts": [
+        {
+          "name": "The Sketch Bursts",
+          "desc": "Only after a catch. Press C again now or within 6 s: she blows the pages off her palm and stirs the whirl; the sketch bursts into whirling pages round the attacker wherever they are (16 studs, tier 3).",
+          "new": false
+        }
+      ],
+      "tail": "A curtsy, both hands lifting her skirts, as the last pages flutter down.",
+      "hitstop": "The catch (freeze) Heavy; pages Medium + Payoff, whirl Medium",
+      "warning": "The hush: every lamp near her gutters low and the sound ducks for 0.8 s; her lamp is visibly dim."
+    },
+    "V": {
+      "stage1": "Opening: kneeling, she rubs the lamp for 0.6 s, springs up holding it high as the jinni bursts out, and sweeps her arms open as the six-arched palace blooms 40 studs off (26 studs, tier 4, 30% slow inside). Lock 1.37 s.",
+      "recasts": [
+        {
+          "name": "New Lamps for Old!",
+          "desc": "Press V again now or within 6 s, from wherever she is: she holds the lamp out like a merchant (a gold arrow shows on the palace roof for 0.5 s), flings her arm the way she aims, and the jinni carries the palace and everyone still inside 40 studs and crashes it down (0.8 s knockdown).",
+          "new": false
+        }
+      ],
+      "tail": "The salaam: her hand touches her brow and sweeps down as she bows deep.",
+      "hitstop": "Bloom Medium; crash Heavy + Payoff",
+      "warning": "The squeak of the lamp being rubbed and a rising shimmer (0.6 s); the finale's stone groan with the 0.5 s roof arrow."
+    },
+    "F": {
+      "stage1": "Opening, under super armour: palms pressed like a closed book, she opens it vast and night falls over a 70-stud dome in 1.2 s; she reads and lights three sky lamps (2.68 s), then is free for the 10 s night (cooldowns recover twice as fast, unlimited finales that never tell themselves, a sky lamp per held finale).",
+      "recasts": [
+        {
+          "name": "Dawn",
+          "desc": "Press F again during the night (or it breaks by itself at 10 s): the sky lamps flare as she sinks hugging the book (0.5 s), then she springs up into the gold dawn wave (tier 5, knock-up 8), telling every held finale at once, nested. Breaking dawn early trades the rest of the fast cooldowns for the timing she wants.",
+          "new": false
+        }
+      ],
+      "tail": "The queen's curtsy while the fireworks fall.",
+      "hitstop": "Dawn wave Ultimate (each nested finale keeps its own tier, +Payoff)",
+      "warning": "Ink draining the sky inward for 1.2 s (leave the dome); the sky lamps flare 0.5 s before dawn."
+    },
+    "Awaken": {
+      "stage1": "Lounging on her cushions she tells the last tale with both hands, closes it (a bookmark sound), rises in a slow turn as the lamps light round her, and is crowned in the air: the change at the model swap.",
+      "recasts": [],
+      "tail": "Holding court on a floating throne, stepping down, the ready stance.",
+      "hitstop": "none",
+      "warning": "The sky darkens and three lamps chime as she rises."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Z opening: the jar clamps on a target",
+      "payoff": "Z finale (The Seal Pops), timed by her",
+      "result": "A launch 12 studs up from any distance, exactly when her follow-up is ready (after M1 x4, or as she lands from X). Heavy + Payoff, the jinni's boom and the payoff sting."
+    },
+    {
+      "setup": "M1 4th hit writes a gold word on the target",
+      "payoff": "Any finale she tells",
+      "result": "The word pops for a small extra hit with the payoff sting."
+    },
+    {
+      "setup": "Hold two or three finales (bookmarks circling the lamp)",
+      "payoff": "Tell them within 1 s of each other (or C hold: all at once)",
+      "result": "A tale within a tale: each finale after the first deals +20% (+30% from the C hold or Awakened) with Payoff hitstop and the nest chime."
+    },
+    {
+      "setup": "Any opening hits (Hooked)",
+      "payoff": "That move's finale",
+      "result": "+10% damage, and she can see the Hooked target through walls to pick her moment."
+    },
+    {
+      "setup": "C catches an attack (attacker frozen 0.8 s)",
+      "payoff": "C finale or Z finale on the frozen attacker",
+      "result": "The pages burst round them, or the jinni launches a target that cannot dodge the jar loose."
+    },
+    {
+      "setup": "V palace traps and slows them (30%)",
+      "payoff": "X out, then tell X and V together",
+      "result": "She flies clear, kicks the doorway and carries the palace 40 studs away, nested."
+    },
+    {
+      "setup": "F night: unlimited finales, a sky lamp each",
+      "payoff": "Dawn",
+      "result": "Every held finale told at once in one nested tale behind the dawn wave."
+    }
+  ],
+  "status": [
+    {
+      "id": "Scheherazade_Cliffhanger",
+      "on": "self",
+      "icon": "A gold bookmark with the key's letter, circling the lamp",
+      "duration_s": 6,
+      "sound": "scheherazade/bookmark",
+      "desc": "A held finale (up to 3; unlimited and untimed during the F night)."
+    },
+    {
+      "id": "Scheherazade_Nesting",
+      "on": "self",
+      "icon": "A gold bar filling under the bookmarks",
+      "duration_s": 1,
+      "sound": "scheherazade/nest",
+      "desc": "The next finale told inside this second nests (+20%)."
+    },
+    {
+      "id": "Hooked",
+      "on": "target",
+      "icon": "A gold hook over an open book, with a timer ring",
+      "duration_s": 6,
+      "sound": "scheherazade/bookmark",
+      "desc": "Hit by an opening: seen through walls by her, +10% from that finale."
+    },
+    {
+      "id": "Jinni_Jar",
+      "on": "target",
+      "icon": "A rattling brass jar with a gold seal",
+      "duration_s": 6,
+      "sound": "scheherazade/jar_rattle",
+      "desc": "The Z finale launches the wearer; a dash roll shakes it loose after 0.5 s."
+    },
+    {
+      "id": "Gold_Word",
+      "on": "target",
+      "icon": "A small gold glyph",
+      "duration_s": 6,
+      "sound": "scheherazade/gold_word",
+      "desc": "Pops for a small extra hit on her next finale."
+    },
+    {
+      "id": "Frozen_Sketch",
+      "on": "target",
+      "icon": "A gold-ink outline of the frozen pose",
+      "duration_s": 0.8,
+      "sound": "scheherazade/rooster",
+      "desc": "Caught by the hush: frozen mid-swing."
+    },
+    {
+      "id": "Palace_Inside",
+      "on": "zone",
+      "icon": "Six gold arches on the ground",
+      "duration_s": 6,
+      "sound": "scheherazade/hero_V",
+      "desc": "26-stud palace: 30% slow inside until the finale carries it off."
+    },
+    {
+      "id": "Thousand_Nights",
+      "on": "zone",
+      "icon": "A crescent moon over a 70-stud dome; a sky lamp per held finale",
+      "duration_s": 10,
+      "sound": "scheherazade/book_open",
+      "desc": "Her cooldowns recover twice as fast; finales never tell themselves until dawn."
+    }
+  ],
+  "sounds": [
+    {
+      "id": "scheherazade/payoff",
+      "group": "payoff",
+      "desc": "Payoff sting: a page snapped over and a bright gold chime, 'and then...'"
+    },
+    {
+      "id": "scheherazade/bookmark",
+      "group": "state",
+      "desc": "A finale banked: a paper slip and one tiny lamp-bell."
+    },
+    {
+      "id": "scheherazade/tell",
+      "group": "state",
+      "desc": "A finale told: a heavy book flipped open with a whoosh of pages."
+    },
+    {
+      "id": "scheherazade/nest",
+      "group": "state",
+      "desc": "Nesting: a second, higher page-flip chime layered over the first."
+    },
+    {
+      "id": "scheherazade/gold_word",
+      "group": "state",
+      "desc": "A quill scratch and a soft chime as the gold word is written on the target."
+    },
+    {
+      "id": "scheherazade/smoke_slip",
+      "group": "state",
+      "desc": "An M1 passing through her: a soft 'fwoof' of lamp smoke."
+    },
+    {
+      "id": "scheherazade/jar_rattle",
+      "group": "telegraph",
+      "desc": "The brass jar rattling: on the heft, and while it is clamped to someone (heard at 40 studs)."
+    },
+    {
+      "id": "scheherazade/jinni_boom",
+      "group": "impact",
+      "desc": "The jinni pouring out: a rushing column of smoke and a deep, rolling boom."
+    },
+    {
+      "id": "scheherazade/pin_click",
+      "group": "telegraph",
+      "desc": "The ebony horse's clockwork pin: a loud ratcheting click (take-off, and before the kick)."
+    },
+    {
+      "id": "scheherazade/hooves",
+      "group": "impact",
+      "desc": "A double clap of hooves on stone."
+    },
+    {
+      "id": "scheherazade/hush",
+      "group": "telegraph",
+      "desc": "The hush: lamps guttering low, a breath of wind, all nearby sound ducking for 0.8 s."
+    },
+    {
+      "id": "scheherazade/rooster",
+      "group": "state",
+      "desc": "A rooster crowing as the caught attack freezes into a gold sketch."
+    },
+    {
+      "id": "scheherazade/pages",
+      "group": "impact",
+      "desc": "A whirl of book pages fluttering and slapping."
+    },
+    {
+      "id": "scheherazade/unheard",
+      "group": "state",
+      "desc": "The hush catching nothing: the lamps flicker back up with a soft paper sigh."
+    },
+    {
+      "id": "scheherazade/lamp_rub",
+      "group": "telegraph",
+      "desc": "Brass being rubbed: a squeak and a rising shimmer (0.6 s)."
+    },
+    {
+      "id": "scheherazade/palace_lift",
+      "group": "telegraph",
+      "desc": "'New lamps for old': stone groaning and wind rising as the roof arrow shows (0.5 s before the lift)."
+    },
+    {
+      "id": "scheherazade/palace_crash",
+      "group": "impact",
+      "desc": "The palace set down: gold domes landing with a crash and a jingle of jewels."
+    },
+    {
+      "id": "scheherazade/book_open",
+      "group": "telegraph",
+      "desc": "The vast book thumping open and the ink sky rushing in from the edges (1.2 s)."
+    },
+    {
+      "id": "scheherazade/sky_lamp",
+      "group": "state",
+      "desc": "A sky lamp lighting: a small bright 'ting' high overhead (one per held finale; they flare together before dawn)."
+    },
+    {
+      "id": "scheherazade/dawn",
+      "group": "impact",
+      "desc": "Dawn breaking: a rush of doves' wings and fireworks crackling over a gold chord."
+    },
+    {
+      "id": "scheherazade/hero_Z",
+      "group": "impact",
+      "desc": "The towering smoke jinni with gold cuffs rising: a swelling whoosh."
+    },
+    {
+      "id": "scheherazade/hero_X",
+      "group": "state",
+      "desc": "The ebony horse appearing: clockwork whirring and a stamp of hooves."
+    },
+    {
+      "id": "scheherazade/hero_V",
+      "group": "impact",
+      "desc": "The palace blooming out of the sand: a rising chime over a roar of sand."
+    },
+    {
+      "id": "scheherazade/hero_F",
+      "group": "impact",
+      "desc": "The dawn sun: a long swelling brass-and-strings chord."
+    },
+    {
+      "id": "scheherazade/hero_Awaken",
+      "group": "state",
+      "desc": "The crowning: a moonlit chime echoing like a crowded hall."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kit": "Fire_Thief",
+  "identity": "A sly titan who robs enemies of time and hands it to his friends: every hit steals, every gift makes someone else faster.",
+  "signature": {
+    "name": "Steal and Give",
+    "rule": "Every hit steals 0.4 s of the target's cooldowns for him and banks 1 Fire (max 10); giving Fire takes 1 s per Fire off an ally's cooldowns and lights their next hit. While stunned, rooted, grabbed or slowed he regrows 3% health per second.",
+    "hud": "A row of ten ember pips beside the health bar; the fifth pip has a stalk icon that lights when Kindled (5+ Fire). Allies see a small 'gift ready' ember over his head at 5+.",
+    "body_tell": "Banked Fire glows as embers in his chest, brighter per Fire (visible from any angle). At 5+ Fire he carries the fennel stalk smouldering on his shoulder (Kindle, KindledIdle). While stunned or rooted his wrists strain apart against gold chain-light and his chest embers pulse (Regrow).",
+    "marks": "Robbed targets carry a small ember with a downward arrow and a 3 s ring (their cooldowns were lengthened). Chained targets show a chain-link icon with the root's ring. Gifted allies show a gold open hand until their lit hit lands.",
+    "sound": "A quick ember suck ('fff-tk') each time Fire is stolen and banked; a warm rising chime when Fire is given; a soft whoomp when the stalk kindles at 5 Fire, audible to enemies."
+  },
+  "passive": "Fire in a Hollow Stalk: at 5+ Fire the stalk is drawn, blown alight and carried on his shoulder (Kindle once, then KindledIdle over walking); his M1 lashes leave ember trails and a crackle while it lasts. Banked Fire never drops on a knockdown (the chest embers stay lit). Each Fire given flashes a thin gold shield ring on him.",
+  "m1": "The four-hit chain-and-stalk string is kept (backhand lash, rising crack, stalk swing, chain haul of 6 studs). Every hit plays the steal sound on contact (game code). Chain rattles added to the lashes. No hold M1 in the design, so none added.",
+  "moves": {
+    "Z": {"stage1": "One tiptoe step, the palm cocked back and flaring blue-white (0.35 s warning), the 15-stud lunge that closes on the target's chest (grab), the thread of fire yanked home and tucked into the stalk: lock 1.17 s.", "recasts": [], "tail": "He looks left, looks right and rocks on his heels, all innocence.", "hitstop": "Grab Heavy", "warning": "His palm flares and crackles at the hip before the lunge (fire_thief/palm_flare), heard at 40 studs."},
+    "X": {"stage1": "Sprinter's start on one knee (fists glowing: the warning), the 55-stud comet run that steals 1 Fire from everyone passed, the flying front kick that launches the last one 10 studs, landing low: lock 1.28 s.", "recasts": [{"name": "Chain-Down", "desc": "On hit only, 0.6 s window: the forearm chain is cast up at the launched target, hauled over his shoulder and slammed at his feet (0.5 s knockdown, steals 1 Fire, Payoff). Skip it and the target stays 10 studs up for an ally's air follow-up or his V chains, and he keeps the 20% refund.", "new": true}], "tail": "He straightens as the chain coils back round his forearm.", "hitstop": "Pass-through Light; kick Heavy; chain bite Medium; slam Heavy + Payoff", "warning": "A fire hiss as his knuckles touch the ground for the sprinter's start (fire_thief/sprint_start)."},
+    "C": {"stage1": "He cups the ember and blows on it (it blazes up), winds back and tosses it underhand: lock 1.36 s. The gift lands 0.75 s after Release and blooms 12 studs round the ally (tier 3 to enemies).", "recasts": [], "tail": "A deep courtier's bow, hand on heart, while the gift blooms on his friend.", "hitstop": "Bloom Medium (to enemies)", "warning": "The breath on the ember and the ember flaring in his hands (fire_thief/blow)."},
+    "V": {"stage1": "A sumo stamp cracks the ground at the target point (the 0.8 s warning); as the peak rises both arms cast the chains and the three nearest within 20 studs are bound (root 1.5 s): lock 1.41 s.", "recasts": [{"name": "Eagle from the Peak", "desc": "0.7 s window: he hauls the chains taut, points up, and follows the bronze eagle's dive onto everyone bound (0.6 s stun, Payoff). Skip it and the chains hold the full 1.5 s root and steal 1 Fire from each bound enemy every 0.5 s, and he keeps the 20% refund.", "new": true}], "tail": "He straightens and dusts the rock grit off his hands.", "hitstop": "Bind Heavy; eagle dive Heavy + Payoff", "warning": "Rock cracking at the target point 0.8 s before the peak (fire_thief/rock_crack); the eagle's scream before the dive."},
+    "F": {"stage1": "Under super armour: he climbs the sky hand over hand for the 1.5 s windup while the sun's wheel kindles over 120 studs, thrusts the torch into it (each wall's line shows 0.8 s before it), three torch swings send three walls of sunfire, then he springs up throwing the Gift open (40 studs, 1.2 s stun). Lock 4.31 s.", "recasts": [], "tail": "The torch-bearer's stance, arms open and palms up, while his allies glow.", "hitstop": "Walls Medium, Medium, Heavy; Gift Ultimate", "warning": "A wide rising hum from the sun's wheel (fire_thief/wheel_hum) and a hiss along each wall's line."},
+    "Awaken": {"stage1": "Kneeling with his wrists chained above his head, he strains twice, flinches from the eagle; the arrow strikes and he wrenches free at the model swap.", "recasts": [], "tail": "He rises, pushes the chain-ring onto his finger and raises the fist to the sky.", "hitstop": "none", "warning": "Chains clanking, the eagle's scream, then the chain snapping."}
+  },
+  "pairs": [
+    {"setup": "Steal Fire (every M1 hit, Z steals 3, X steals 1 per enemy passed)", "payoff": "C: throw all of it to an ally", "result": "Each Fire takes 1 s off the ally's cooldowns and shields them 3%; a 10-Fire gift gets the Payoff sting and a gold flower twice the size."},
+    {"setup": "X kick launches the last enemy 10 studs", "payoff": "X recast: Chain-Down", "result": "A hit-confirmed slam at his feet (Payoff hitstop), straight into M1 range for more steals."},
+    {"setup": "V chains bind up to three enemies to the peak", "payoff": "V recast: Eagle from the Peak", "result": "The eagle dives on everyone bound: 0.6 s stun and Payoff hitstop on each."},
+    {"setup": "Z steals 3 Fire, crossing 5", "payoff": "His next M1 string", "result": "Kindled: the stalk lights on his shoulder and every M1 ignites for 2 s."},
+    {"setup": "X launch (target in the air)", "payoff": "V: the chains bind them as they land", "result": "The designed combo: M1 x3 > Z > X > V > C."},
+    {"setup": "Enemies stun or root him (Regrow shows)", "payoff": "V hold: chained to the rock", "result": "Unstoppable regrowth of 6% a second; everyone who hits him feeds him Fire for the gift that follows."}
+  ],
+  "status": [
+    {"id": "FireThief_Fire", "on": "self", "icon": "Ember pips (0-10) beside the health bar; embers in his chest", "duration_s": null, "sound": "fire_thief/steal", "desc": "Banked Fire; never lost on a knockdown."},
+    {"id": "FireThief_Kindled", "on": "self", "icon": "The fennel stalk, lit", "duration_s": null, "sound": "fire_thief/kindle", "desc": "5+ Fire: his M1s ignite for 2 s."},
+    {"id": "FireThief_Regrow", "on": "self", "icon": "A broken chain link with a green pulse", "duration_s": null, "sound": "fire_thief/regrow", "desc": "While stunned, rooted, grabbed or slowed: 3% health per second."},
+    {"id": "Robbed", "on": "target", "icon": "An ember with a downward arrow", "duration_s": 3, "sound": "fire_thief/steal", "desc": "Their running cooldowns were lengthened (0.4 s per hit, 1.2 s from Z)."},
+    {"id": "Chained", "on": "target", "icon": "A chain link", "duration_s": 1.5, "sound": "fire_thief/chain_clank", "desc": "Rooted to the peak; loses 1 Fire every 0.5 s if he doesn't call the eagle."},
+    {"id": "Ignited", "on": "target", "icon": "A small orange flame", "duration_s": 2, "sound": "fire_thief/kindle", "desc": "Burning from a Kindled M1 (3 s from the Z hold stream)."},
+    {"id": "Gifted", "on": "target", "icon": "A gold open hand (shown on the ally)", "duration_s": 6, "sound": "fire_thief/give", "desc": "On the ally he gave Fire to: their next hits ignite and they carry the shield."}
+  ],
+  "sounds": [
+    {"id": "fire_thief/palm_flare", "group": "telegraph", "desc": "Z warning: a palm catching blue-white fire with a sharp crackle, heard at 40 studs."},
+    {"id": "fire_thief/steal", "group": "state", "desc": "A quick ember suck 'fff-tk': one Fire stolen and banked."},
+    {"id": "fire_thief/give", "group": "state", "desc": "A warm rising chime: Fire given to an ally."},
+    {"id": "fire_thief/kindle", "group": "state", "desc": "A soft whoomp as the fennel stalk catches at 5 Fire."},
+    {"id": "fire_thief/stalk_tap", "group": "state", "desc": "A hollow wooden tap: the ember hidden in the stalk."},
+    {"id": "fire_thief/chain_rattle", "group": "swing", "desc": "Chain links rattling through the air on a lash or a cast."},
+    {"id": "fire_thief/chain_clank", "group": "impact", "desc": "Iron chains snapping taut with a heavy clank."},
+    {"id": "fire_thief/stalk_swing", "group": "swing", "desc": "A hollow reed whoosh trailing ember crackle."},
+    {"id": "fire_thief/sprint_start", "group": "telegraph", "desc": "X warning: a fire hiss as his knuckles touch the ground, heard at 50 studs."},
+    {"id": "fire_thief/comet", "group": "swing", "desc": "A comet roar with chain links rattling behind him."},
+    {"id": "fire_thief/blow", "group": "telegraph", "desc": "A breath on cupped coals that flare up: the C cue and the F gift gather."},
+    {"id": "fire_thief/toss", "group": "swing", "desc": "An underhand whoomph as the burning gift leaves his hands."},
+    {"id": "fire_thief/bloom", "group": "impact", "desc": "A gift opening like a flower: a soft fiery bloom with a bright top note."},
+    {"id": "fire_thief/rock_crack", "group": "telegraph", "desc": "V warning: rock splitting at the target point 0.8 s before the peak, heard at 60 studs."},
+    {"id": "fire_thief/eagle_scream", "group": "telegraph", "desc": "A bronze eagle's metallic scream before its dive."},
+    {"id": "fire_thief/dust_off", "group": "swing", "desc": "Two dry palm claps with rock grit falling."},
+    {"id": "fire_thief/wheel_hum", "group": "telegraph", "desc": "F warning: a wide, rising hum from the sun's wheel, heard across the arena."},
+    {"id": "fire_thief/firewall", "group": "loop", "desc": "A hissing line of sunfire that swells into a roaring wall as it sweeps."},
+    {"id": "fire_thief/chain_snap", "group": "impact", "desc": "An arrow's thunk and a chain bursting apart (Awakening)."},
+    {"id": "fire_thief/regrow", "group": "loop", "desc": "A slow ember heartbeat while he regrows under crowd control."},
+    {"id": "fire_thief/payoff", "group": "payoff", "desc": "Payoff sting: a chain snapping taut into a roaring flame burst."},
+    {"id": "fire_thief/hero_V", "group": "impact", "desc": "The peak bursting from the ground, the chains lashing, the eagle's dive: rock, iron, wings."},
+    {"id": "fire_thief/hero_F", "group": "state", "desc": "The sun's wheel spinning up: a deep whirring blaze."},
+    {"id": "fire_thief/hero_Awaken", "group": "state", "desc": "Chains rattling against rock, then an eagle's wingbeat overhead."}
+  ]
+}

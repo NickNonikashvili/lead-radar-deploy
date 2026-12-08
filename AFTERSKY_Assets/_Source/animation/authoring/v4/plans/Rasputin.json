@@ -1,0 +1,69 @@
+{
+  "kit": "Rasputin",
+  "identity": "The man they could not kill: every way they try to finish him only leaves him angrier, colder and holding a grudge.",
+  "signature": {
+    "name": "The Three Deaths",
+    "rule": "Three Deaths (Poisoned, Shot, Drowned) each save him once per life: he drops to 15% health inside 0.6 s of black river ice (invulnerable), at most one save per 60 s, and the killer gets a Grudge (max 3): +15% damage from him per Grudge, seen through walls, spent by moves for stronger versions.",
+    "hud": "Three candles beside the health bar: violet (Poisoned), gold (Shot), teal (Drowned). A used Death is a snuffed black wick with a curl of smoke. While the 60 s lockout runs, a frost ring closes around the candles; when it is full they can save him again.",
+    "body_tell": "Three small candle flames circle his shoulders in a slow orbit, in the same three colours, one per unused Death; a used one is a dark wick that trails smoke. During the 60 s lockout the flames burn low and blue. Readable from any angle by size and colour, not by text.",
+    "marks": "Grudge: a black candle over the killer's head with 1-3 wax drips (one per Grudge); it lasts until spent, so its ring is split into three segments that fill instead of a timer. Cyanide: a pink rose cake with 1-3 pips and a 4 s ring. Prophesied: a violet scroll with a 5 s ring and the payback number counting up. Dunked: a teal ripple with a 1 s ring. Chilled (M1 4): a snowflake with a 1.5 s ring.",
+    "sound": "A candle snuffed ('fft') when a Death is used, black ice snapping shut and then shattering for the save, a low wax-drip chime when a Grudge is laid (the marked player hears it loudest), a candle flaring when a move spends one."
+  },
+  "passive": "The Little One Will Not Die: enemy M1s without Iron Will splash through him as river water (effects and the splash sound, no clip). Once per 40 s the telegram: an upper-body overlay (Telegram) of two fingers at his temple, then the hand flung toward the ally; a gold paper telegram flutters to them while Morse taps play. The ally gets a telegram icon for the 3 s heal.",
+  "m1": "Kept: icy left palm, palm slapped down on the crown, low staff sweep in a full turn, the staff shoved forward as a wall of river water (Chilled 15% for 1.5 s). No hold attack in the design, so no M1 hold.",
+  "moves": {
+    "Z": {"stage1": "Three cakes fanned and cocked by his ear, flicked in a fan right, centre, left (35 studs; each hit is a Cyanide stack; against a Grudge target they curve). Lock 1.0 s, so it stays a combo starter.", "recasts": [], "tail": "He pops the last cake himself, chews, shrugs (nothing happened, as in the cellar) and pats his belly.", "hitstop": "Light per cake (ticks); the hold's spit Medium", "warning": "The china plate's clink as he fans the cakes."},
+    "X": {"stage1": "He drops limp as if dead, the eyes snap open with a hiss of frost, the 0.3 s lurch (the window to hit him), the seize (0.8 s stun, Heavy) and the epaulette torn away (one buff ripped off, Medium). Lock 1.29 s.", "recasts": [{"name": "Into the Snow", "desc": "On hit only, 0.6 s window: he hauls them round his hip by the collar and slings them 12 studs behind him into the snow (knockdown). Skip it to chase the stunned target with M1s where they stand; take it to put them in one of C's holes or against a wall.", "new": true}], "tail": "He turns back and holds the torn epaulette up to the light: a trophy.", "hitstop": "Seize Heavy; tear Medium; throw Medium", "warning": "The frost hiss as his candle-gold eyes snap open (0.15 s before the lurch)."},
+    "C": {"stage1": "One knee down, the hole punched (crunch and glug), the dive, two breaststrokes 40 studs under the ice (untargetable; the crack line shows the path), the geyser launching everyone within 8 studs 10 studs up. He ends riding the top of the spout. Lock 1.47 s.", "recasts": [{"name": "Back Under", "desc": "On hit only, 0.6 s window: he drops onto the launched target and drives the staff down through them into the exit hole: Dunked (root 1 s), Payoff hitstop. The cost: that hole is spent, so it no longer waits 5 s as a trap.", "new": true}], "tail": "He pulls the staff out of the hole and rises dripping into his guard.", "hitstop": "Geyser launch Heavy; Back Under Heavy + Payoff", "warning": "The fist punching through ice (crunch, then a glug of black water), then the crack line racing to the exit."},
+    "V": {"stage1": "The letter drawn and read; at 0.8 s it is turned outward and the violet handwriting coils round everyone within 30 studs and every Grudge target within 90 (Prophesied 5 s); he turns slowly with it raised. Lock 1.37 s.", "recasts": [{"name": "Sealed in Ice", "desc": "0.8 s window: the staff butt slammed down as the seal. Every Prophesied target within 30 studs takes a ring of ice spikes now (tier 3, knockback) and the prophecy ends. Waiting gambles on the 5 s payback (60% of what they hit him for, tier 4-5) instead.", "new": true}], "tail": "The letter folded back to his chest, head bowed, while the writing ticks down.", "hitstop": "Coil Light (a touch, no damage); seal Heavy + Payoff", "warning": "A quill scratching as he reads (0.8 s), then the slow tick of the writing on every Prophesied target."},
+    "F": {"stage1": "Staff raised and stamped at 1.2 s: 45 studs of black river ice. 4 s under it (1.2-5.2 s) gliding and striking up three times. The frozen hand rises at 5.2 s; the sign of the cross: each 70-stud line glows as he draws it and bursts 0.6 s later (6.5 s and 6.85 s). Super armour from 0.5 s to the last burst (area attacks on the ice still hurt him, as the design's counter says).", "recasts": [], "tail": "The frozen hand raised again while frost falls, then his guard.", "hitstop": "Under-ice strikes Medium x3; first cross line Heavy; second line Ultimate", "warning": "The staff lifted with cracks spreading over 45 studs (1.2 s); each cross line glows and hums 0.6 s before it bursts."},
+    "Awaken": {"stage1": "He goes rigid, topples back like a plank (a candle snuffs), lies dead, the eyes open with the frost hiss, rises stiff on his heels in jerks, shakes off meltwater, raises his hand: the fourth black candle flares over his head (model swap).", "recasts": [], "tail": "A crooked blessing, head tilted, meltwater dripping; his guard.", "hitstop": "none", "warning": "The darkening sky and the snuff of the candle as he falls."}
+  },
+  "pairs": [
+    {"setup": "A Death saves him (the killer gets a Grudge)", "payoff": "Any move on that Grudge target", "result": "+15% per Grudge. X spends one for a 1.2 s stun and +1 tier, Z's cakes curve onto them, V reaches them at 90 studs, F's cross always hits them. Spending plays the candle flare and gets the Payoff hitstop."},
+    {"setup": "C geyser launch", "payoff": "C recast: Back Under", "result": "A hit-confirmed juggle: the launched target is driven back into the hole, Dunked (root 1 s), Payoff hitstop."},
+    {"setup": "X seize and the Into the Snow throw", "payoff": "A C hole already on the ground (or a wall)", "result": "Thrown into an open hole they are Dunked (root 1 s) by the hole itself; the combo's 'C hole in the ice behind them' becomes a guaranteed launch."},
+    {"setup": "Dunked or seized (they cannot leave)", "payoff": "V: Letter to the Tsar", "result": "Rooted targets panic-swing at him while Prophesied; at 5 s 60% of every swing comes back as river ice (Payoff hitstop on the burst)."},
+    {"setup": "V: Prophesied", "payoff": "V recast Sealed in Ice, or wait 5 s", "result": "Cash in now for a sure tier 3 ring, or gamble on the bigger payback if they keep hitting him."},
+    {"setup": "Z: Cyanide stacks (they cleanse or pop a heal-over-time)", "payoff": "X: The Torn Epaulette", "result": "The grab rips the heal-over-time buff off, so the Cyanide keeps ticking to the end."},
+    {"setup": "F: the sign of the cross on Grudge targets", "payoff": "His next fatal hit", "result": "Each cross hit on a Grudge target refreshes one used Death (its candle relights on his shoulder with the flare sound)."}
+  ],
+  "status": [
+    {"id": "Rasputin_Deaths", "on": "self", "icon": "Three candles (violet, gold, teal); used ones snuffed", "duration_s": null, "sound": "rasputin/candle_snuff", "desc": "Which Deaths can still save him this life."},
+    {"id": "Rasputin_SaveLockout", "on": "self", "icon": "A frost ring closing around the three candles", "duration_s": 60, "sound": "rasputin/candle_flare", "desc": "No save can trigger until it is full (40 s when Awakened)."},
+    {"id": "Rasputin_IceSealed", "on": "self", "icon": "Black ice over the health bar", "duration_s": 0.6, "sound": "rasputin/death_save", "desc": "Invulnerable inside the river ice after a save (DeathSave clip)."},
+    {"id": "Grudge", "on": "target", "icon": "A black candle with 1-3 wax drips; three-segment ring that fills per Grudge", "duration_s": null, "sound": "rasputin/grudge", "desc": "+15% damage from Rasputin per Grudge (max 3); he sees them through walls; moves spend them."},
+    {"id": "Cyanide", "on": "target", "icon": "A pink rose cake with 1-3 pips", "duration_s": 4, "sound": "rasputin/cake_flick", "desc": "2% max health per second per stack (max 3)."},
+    {"id": "Prophesied", "on": "target", "icon": "A violet scroll; the payback number counts up inside the ring", "duration_s": 5, "sound": "rasputin/prophecy_tick", "desc": "At the end, 60% of the damage they dealt him comes back as river ice (tier 4-5; +1 on Grudge targets)."},
+    {"id": "Dunked", "on": "target", "icon": "A teal ripple", "duration_s": 1, "sound": "rasputin/splash", "desc": "Rooted in a hole in the ice (stepped in, thrown in, or Back Under)."},
+    {"id": "Chilled", "on": "target", "icon": "A violet snowflake", "duration_s": 1.5, "sound": "rasputin/splash", "desc": "15% slow from the M1 river-water shove."},
+    {"id": "Telegram", "on": "target", "icon": "A gold telegram slip (on an ally)", "duration_s": 3, "sound": "rasputin/telegraph_key", "desc": "Heals 15% max health over 3 s and ends their damage-over-time."}
+  ],
+  "sounds": [
+    {"id": "rasputin/payoff", "group": "payoff", "desc": "Payoff sting: a sheet of river ice splitting with a deep boom, then a candle flaring."},
+    {"id": "rasputin/death_save", "group": "state", "desc": "Black ice snapping shut over him: a sharp freezing crackle that stops dead."},
+    {"id": "rasputin/ice_break", "group": "state", "desc": "The ice seal shattering like glass as he gets up."},
+    {"id": "rasputin/candle_snuff", "group": "state", "desc": "A candle snuffed: a soft 'fft' and a wisp. A Death used."},
+    {"id": "rasputin/grudge", "group": "state", "desc": "A Grudge laid: a low wax-drip chime with a cold undertone, loudest for the marked player."},
+    {"id": "rasputin/candle_flare", "group": "state", "desc": "A candle flaring bright: a Grudge spent, a Death refreshed, the fourth candle lit."},
+    {"id": "rasputin/plate_clink", "group": "telegraph", "desc": "China plate and cake fork clinking as he fans the cakes (heard at 40 studs)."},
+    {"id": "rasputin/cake_flick", "group": "swing", "desc": "A sugary flick: a spinning cake with a sprinkle of glitter."},
+    {"id": "rasputin/gulp", "group": "state", "desc": "The Madeira drunk: a long glug from the bottle."},
+    {"id": "rasputin/spit", "group": "impact", "desc": "The violet mist spray: a fizzing spray that bubbles."},
+    {"id": "rasputin/eyes_hiss", "group": "telegraph", "desc": "The eyes snapping open: a hiss of frost (the grab warning)."},
+    {"id": "rasputin/cloth_rip", "group": "impact", "desc": "The epaulette torn off: a cloth rip with a tinkle of gold braid."},
+    {"id": "rasputin/ice_punch", "group": "telegraph", "desc": "A fist through ice: a crunch, then black water glugging up."},
+    {"id": "rasputin/under_ice", "group": "loop", "desc": "Muffled swimming under the ice with a creaking crack racing along the path."},
+    {"id": "rasputin/geyser", "group": "impact", "desc": "A black-water geyser erupting through ice; also the plunge back into the hole."},
+    {"id": "rasputin/quill", "group": "telegraph", "desc": "A quill scratching quickly across paper while he reads (the V windup)."},
+    {"id": "rasputin/prophecy_tick", "group": "loop", "desc": "A slow, frozen clock tick on every Prophesied target, once a second."},
+    {"id": "rasputin/seal_stamp", "group": "impact", "desc": "The staff butt as a wax seal: a heavy thunk into ice."},
+    {"id": "rasputin/prophecy_shatter", "group": "payoff", "desc": "The prophecy coming due: script freezing into icicles that burst like glass."},
+    {"id": "rasputin/staff_stamp", "group": "telegraph", "desc": "The F windup: the staff lifted while the ground groans and cracks spread across 45 studs."},
+    {"id": "rasputin/cross_glow", "group": "telegraph", "desc": "A cross line lighting up: a rising icy hum, 0.6 s before it bursts."},
+    {"id": "rasputin/telegraph_key", "group": "state", "desc": "The passive telegram: a short run of Morse-key taps and a paper flutter."},
+    {"id": "rasputin/splash", "group": "impact", "desc": "River water splashing: M1s passing through him, a body thrown into the snow, a dunk."},
+    {"id": "rasputin/hero_F", "group": "impact", "desc": "The frozen hand bursting out of the ice: a deep crack and a ringing, glassy swell."},
+    {"id": "rasputin/hero_Awaken", "group": "state", "desc": "The fourth black candle over his head: a low hum with a flame catching."}
+  ]
+}

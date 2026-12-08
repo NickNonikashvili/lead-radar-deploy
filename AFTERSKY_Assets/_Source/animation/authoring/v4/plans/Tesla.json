@@ -1,0 +1,111 @@
+{
+  "kit": "Tesla",
+  "identity": "Paint the field in plus and minus, then close the circuit: lightning leaps through every opposite charge in a chain.",
+  "signature": {
+    "name": "Alternating Current",
+    "rule": "His hits charge targets + (cyan) or - (violet) for 6 s and his polarity flips after every move (hold M1 0.3 s to flip by hand). Hitting an opposite charge completes a circuit: +30% damage and lightning chains to every charged enemy within 20 studs. Hitting the same charge repels the target 14 studs.",
+    "hud": "A polarity switch beside the health bar: a + (cyan) or - (violet) lamp, flipping with a click after every move.",
+    "body_tell": "His gloves glow cyan (+) or violet (-), visible from any angle, with a faint arc between his fingers. Every flip is a quick shake of both hands, palms turning over (the FlipTell overlay), and the glove colour swaps.",
+    "marks": "Charged targets carry a + (cyan) or - (violet) glyph over the head with a 6 s timer ring, in his glove colours, visible to everyone (counterplay: spread out from charged allies).",
+    "sound": "A soft 60 Hz mains hum on the gloves; a relay click on every flip; arc crackle on each bolt; 'CLACK-ZZT' (a switch slamming shut) on every circuit; a magnetic 'thoom' on a repel."
+  },
+  "passive": "Lamps in His Hands (effects and sound only, no clip): enemy M1s pass through him as sparks with a 'bzzt' (tesla/passthrough) and the attacker takes his opposite charge, so his next hit is a circuit. Water and metal he hits stay live for 2 s with a crackling glow.",
+  "m1": "The four arc jabs are kept (palm, rising palm, double palm, forked spark), each with an arc crackle. New M1 hold (M1Hold): the polarity snap - right hand up by the ear, a bright finger snap at 0.3 s, both palms turn over and the gloves swap colour.",
+  "moves": {
+    "Z": {
+      "stage1": "Finger to the sky (lightning finds it: the warning), the arm whips down and the 45-stud bolt leaves at 0.8 s, the recoil, then a ready stance as his polarity flips (relay click). Lock 1.0 s.",
+      "recasts": [
+        {"name": "Alternate", "desc": "On hit only, 0.6 s window: the violet flick of the left fingers throws a small bolt (tier 1) of his new, flipped polarity, so it completes a circuit on the target stage 1 just charged. Skipping it keeps the 20% refund.", "new": true}
+      ],
+      "tail": "He tugs his lapels straight, chin up, as the sparks die.",
+      "hitstop": "Bolt Medium; Alternate Medium + Payoff (the circuit).",
+      "warning": "The raised finger with lightning crawling down to it from the sky, and its crackle (heard at 40 studs)."
+    },
+    "X": {
+      "stage1": "Hoists the brass oscillator overhead (a brass clank), slams it into the floor: pulse 1 at 0.67 s, then up into a crouch with a hand on the crank. Lock 0.85 s: he's free after. The machine fires pulses 2 and 3 by itself at +0.4 s and +0.8 s (strike times from Impact; game code replays the pulse ring with each), its thrum rising in pitch to the third, which launches 10 studs.",
+      "recasts": [
+        {"name": "Ride the Pulse", "desc": "Before the 3rd pulse (0.6 s window): he hops onto the drum, crouches on it, and the 3rd pulse fires under him (at S2's hit) launching him 10 studs with everyone it throws, for air M1s. The cost: he gives up the refund and ends in the air.", "new": true}
+      ],
+      "tail": "He drops into a crouch and claps both hands over his ears while the floor hums.",
+      "hitstop": "Medium per pulse; the 3rd-pulse launch Heavy.",
+      "warning": "The oscillator hoisted overhead, then its thrum rising in pitch over 0.8 s to the 3rd pulse (leave the 22 studs)."
+    },
+    "C": {
+      "stage1": "The raised forefinger draws a circle in the air (a squeal of current traces it), both palms frame it and the 24-stud field snaps on at 0.7 s, charging the uncharged (a Light tick) and starting to sort: + spirals to the centre, - is flung to the edge. Lock 0.75 s: he's free while it spins 3 s.",
+      "recasts": [
+        {"name": "Yank", "desc": "Any time while the field spins (the clip's window is 1.5 s; game code keeps the recast open for the whole 3 s): two motor rolls of the forearms and a yank of both fists to the chest fire the final strike now (0.4 s after the press), when + and - are paired, and arcs jump between opposite charges. Without the recast the field fires the same strike by itself at 3 s.", "new": true}
+      ],
+      "tail": "A short one (0.5 s): fists held at his chest while the arcs fade, then lowered.",
+      "hitstop": "Field tick Light; final strike Medium; arcs between opposite charges Payoff.",
+      "warning": "The fingertip drawing the circle, and the iron-filing gear ring painting itself on the ground 0.4 s before the field snaps on."
+    },
+    "V": {
+      "stage1": "Down on one knee, palm flat on the earth (the plate glows with a rising hum: the warning), he lifts the lattice tower out of the ground and presses it into place: up at 1.4 s with its first pulse. Lock 1.45 s: he's free while it stands 3 s, pulsing every 0.5 s by itself (game code), a high tick 0.1 s before each pulse.",
+      "recasts": [
+        {"name": "Conduct", "desc": "0.8 s window (game code keeps it open while the tower stands): he raises his hands and conducts for 1.5 s, standing still; the pulses come every 0.25 s instead of 0.5 s, each flipping polarity on everyone on the plate. Letting go of V ends it early into the tail. The cost: he is rooted and open while he conducts.", "new": true}
+      ],
+      "tail": "He folds his arms, quite satisfied, while the tower buzzes on.",
+      "hitstop": "Light per pulse (pulses are frequent).",
+      "warning": "The ground glowing cyan-violet as his palm touches it; the tower's high tick 0.1 s before every pulse (the cue to jump)."
+    },
+    "F": {
+      "stage1": "Palms out, he rises 10 studs on a column of current and cups the charge for 1.5 s (the transformer whine rises and a cyan dot paints the target), then fires the 90-stud beam at 2.77 s and leans into it. Super armour from the press to the end of stage 1 (2.89 s). The beam pours for 2 s, aimed by the player (F_BeamAim loop), flipping polarity every 0.25 s; its ticks carry no hitstop.",
+      "recasts": [
+        {"name": "Rip it apart", "desc": "During the beam: he rips his hands apart and ends it now with the final flip's 15-stud knockback. Without the recast the same rip comes by itself when the beam's 2 s run out (game code plays S2). Ending early trades damage ticks for a well-timed knockback.", "new": true}
+      ],
+      "tail": "He sinks back down the column, dusts off his hands and straightens his lapels.",
+      "hitstop": "No hitstop on beam ticks; the final rip Ultimate.",
+      "warning": "The column of current, the transformer whine rising over the 1.5 s charge (heard across the arena) and the cyan dot on the target."
+    },
+    "Awaken": {
+      "stage1": "The white pigeon settles into his cupped hand (a coo), he lifts her into the light, arcs crawl over him and his coat becomes filaments: the change at the model swap.",
+      "recasts": [],
+      "tail": "He floats up, turns once with arcs strung between his fingertips, lands, and the pigeon perches on his shoulder.",
+      "hitstop": "none",
+      "warning": "The pillar of light from the pigeon and a rising chime."
+    }
+  },
+  "pairs": [
+    {"setup": "Opposite charge (M1 x3 charges +, hold M1 flips to -)", "payoff": "Z War of the Currents (or any hit of the other polarity)", "result": "Circuit: +30% damage, arcs chain to every charged enemy within 20 studs, Payoff hitstop on each, 'CLACK-ZZT'."},
+    {"setup": "Z bolt charges the target", "payoff": "Z recast: Alternate", "result": "The flick is already the flipped polarity, so it completes a circuit on that same target: a hit-confirmed payoff."},
+    {"setup": "Same charge on a target near a wall", "payoff": "Any hit of the same polarity", "result": "Repel 14 studs into the wall: wall-splat, 0.5 s stun, then a free follow-up."},
+    {"setup": "C sorts the field: + to the centre, - to the edge", "payoff": "C recast: Yank, when a + and a - touch", "result": "The final strike lands on paired opposite charges: arcs jump between them as circuits (Payoff)."},
+    {"setup": "V's live plate (and C pulling + targets onto it)", "payoff": "Every pulse, faster with Conduct", "result": "Each pulse flips their polarity, so every pulse completes circuits. Jumping skips a pulse: that's the counter."},
+    {"setup": "Being hit (passive charges the attacker with his opposite polarity)", "payoff": "His next hit on that attacker", "result": "A circuit on them: he is rewarded for being hit."}
+  ],
+  "status": [
+    {"id": "Tesla_Polarity", "on": "self", "icon": "A switch lamp: + cyan or - violet", "duration_s": null, "sound": "tesla/relay_click", "desc": "His current polarity; flips after every move or by the M1 hold."},
+    {"id": "Charge_Plus", "on": "target", "icon": "A cyan + glyph with a timer ring", "duration_s": 6, "sound": "tesla/arc", "desc": "Charged +: a - hit completes a circuit, a + hit repels."},
+    {"id": "Charge_Minus", "on": "target", "icon": "A violet - glyph with a timer ring", "duration_s": 6, "sound": "tesla/arc", "desc": "Charged -: a + hit completes a circuit, a - hit repels."},
+    {"id": "Wall_Splat", "on": "target", "icon": "A cracked-wall star", "duration_s": 0.5, "sound": "tesla/repel", "desc": "Repelled into a wall: stunned."},
+    {"id": "Magnetic_Field", "on": "zone", "icon": "A turning iron-filing ring", "duration_s": 3, "sound": "tesla/field_whum", "desc": "C's 24-stud field: sorts by charge, fires its final strike at 3 s or on the Yank."},
+    {"id": "Live_Plate", "on": "zone", "icon": "A cyan-violet grid that flips colour", "duration_s": 3, "sound": "tesla/tower_buzz", "desc": "V's plate: a pulse every 0.5 s (0.25 s while he conducts) flips everyone on it."},
+    {"id": "Live_Metal", "on": "zone", "icon": "A crackling glow on water or metal", "duration_s": 2, "sound": "tesla/arc", "desc": "Passive: water and metal he hits charge anyone touching them."}
+  ],
+  "sounds": [
+    {"id": "tesla/hum", "group": "loop", "desc": "A soft 60 Hz mains hum on his gloves, pitched up for + and down for -."},
+    {"id": "tesla/relay_click", "group": "state", "desc": "A relay clicking over: every polarity flip."},
+    {"id": "tesla/snap", "group": "state", "desc": "A bright finger snap with a spark: the M1-hold flip."},
+    {"id": "tesla/arc", "group": "impact", "desc": "Arc crackle: every palm jab and charge landing."},
+    {"id": "tesla/sky_crackle", "group": "telegraph", "desc": "Lightning crawling down to his raised finger (Z warning, heard at 40 studs)."},
+    {"id": "tesla/bolt_crack", "group": "swing", "desc": "The sharp crack of a bolt leaving his fingertip."},
+    {"id": "tesla/repel", "group": "impact", "desc": "A magnetic 'thoom' on a same-charge repel, with a crunch if it ends in a wall."},
+    {"id": "tesla/passthrough", "group": "state", "desc": "A 'bzzt': an enemy M1 passing through him as sparks."},
+    {"id": "tesla/clank", "group": "impact", "desc": "The brass oscillator: a hammered drum clank when hoisted and slammed."},
+    {"id": "tesla/thrum", "group": "telegraph", "desc": "The oscillator's thrum, rising in pitch over 0.8 s to its 3rd pulse."},
+    {"id": "tesla/draw", "group": "telegraph", "desc": "A squeal of current tracing the circle at his fingertip (C warning)."},
+    {"id": "tesla/field_whum", "group": "loop", "desc": "The magnetic field's 'whum-whum' while it spins."},
+    {"id": "tesla/plate_hum", "group": "telegraph", "desc": "The ground glowing under his palm: a rising electrical hum (V warning)."},
+    {"id": "tesla/tower_tick", "group": "telegraph", "desc": "A high tick 0.1 s before each tower pulse: the cue to jump."},
+    {"id": "tesla/tower_buzz", "group": "loop", "desc": "The lattice tower's buzz while it stands."},
+    {"id": "tesla/whine", "group": "telegraph", "desc": "A transformer whine rising over Teleforce's 1.5 s charge, heard across the arena."},
+    {"id": "tesla/beam", "group": "loop", "desc": "The Teleforce beam: a braided roar that flips pitch every 0.25 s."},
+    {"id": "tesla/rip", "group": "impact", "desc": "The beam ripped apart: a glassy shatter into a thunderclap."},
+    {"id": "tesla/coo", "group": "state", "desc": "The white pigeon's coo, opening into a bright chime."},
+    {"id": "tesla/payoff", "group": "payoff", "desc": "Payoff sting: 'CLACK-ZZT', a knife switch slamming shut and the arc racing down the chain."},
+    {"id": "tesla/hero_C", "group": "state", "desc": "The iron-filing gear ring painting itself and starting to turn."},
+    {"id": "tesla/hero_V", "group": "impact", "desc": "The lattice tower punching up out of the ground: a steel groan and a deep thrum."},
+    {"id": "tesla/hero_F", "group": "telegraph", "desc": "The cyan eye painting the target: a high lock-on hum."},
+    {"id": "tesla/hero_Awaken", "group": "state", "desc": "The pigeon of light: soft wingbeats into a chime."}
+  ]
+}

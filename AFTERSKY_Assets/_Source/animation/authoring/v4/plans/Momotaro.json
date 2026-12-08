@@ -1,0 +1,109 @@
+{
+  "kit": "Momotaro",
+  "identity": "A cheerful Peach Boy who wins a tiny army with millet dumplings: feed the dog, the monkey and the pheasant, then storm the island together.",
+  "signature": {
+    "name": "Kibi Dango, Best in Japan",
+    "rule": "A pouch of 3 millet dumplings (one regrows every 10 s). Holding Z, X or C feeds one to that move's companion (Dog, Monkey, Pheasant), who strikes and then follows him 12 s, joining every hit; aimed at an ally, the hold tosses the dumpling to them instead.",
+    "hud": "A cloth pouch beside the health bar with 3 dumpling slots; an empty slot refills behind a 10 s ring. Above it, three companion portraits (white Dog, gold Monkey, copper Pheasant) light while that companion follows him, each with its own 12 s ring.",
+    "body_tell": "Three glowing millet-yellow dumplings on a skewer at his left hip, readable from any angle; one goes dark for each eaten or fed. Each fed companion trots, swings or flies at his heels in its colour trail. When a dumpling grows back he pats the pouch (PouchPat overlay) with a soft pop. Peach-Strong: a peach-pink blossom aura and falling petals for 6 s.",
+    "marks": "Dog-bitten targets carry a paw print (root 0.8 s, then revealed 5 s, the ring counts the 5 s); Pheasant-revealed targets carry a feather (4 s); targets the Monkey robbed carry a small gold hand (until the buff would have ended); a kneeling target (V) carries a bowing-head icon with a 1.0 s ring; an ally Companion carries a dumpling icon with a 12 s ring.",
+    "sound": "A soft pop and a tiny chime when a dumpling grows back or is tossed; a happy chomp when he eats one; the companion's own call (bark, chatter, cry) when it is fed and joins."
+  },
+  "passive": "Born from the Peach: hit by anything bigger than him, he takes half the knockback - the PeachBrace clip (heels dug in, blade flat across, a short skid, then he holds) with a heel-skid sound. Each companion within 20 studs gives 5% damage reduction (max 15%): a thin colour thread from each companion to his belt shows who counts.",
+  "m1": "The four peach-steel cuts are kept (hopping thrust, jumping flat cut, jump-down cut to one knee, somersault cut). Every hit calls his following companions onto the same target. While Peach-Strong his next M1 is replaced by the stored blossom smash (StrongSmash) and the others cleave 14 studs. No M1 hold in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "One sway with an ear to the river (the river swell and a drum beat are the warning), the low skimming slash at 0.72 s sends the man-tall peach bobbing off at a slow 36 studs/s, then two bobs to the drum as it bumps the first enemies (light hit, 0.2 s flinch). Lock ends 1.19 s.",
+      "recasts": [
+        {"name": "Blossom Burst", "desc": "0.8 s window: a chiburi flick bursts the peach wherever it is now - a 12-stud blossom shower that pops everyone up 6 studs (Payoff). Without the recast it rolls the full 40 studs, bumping everyone on the way, and bursts there by itself, and he keeps the 20% refund. The design already names this recast.", "new": false}
+      ],
+      "tail": "Petals come down while the sword goes back on his shoulder and he bobs once more to the drum.",
+      "hitstop": "Slash Light; bumps Light x2; burst Heavy + Payoff",
+      "warning": "A river swell and one drum beat while he sways with an ear cupped to the water (0.5 s before the slash)."
+    },
+    "X": {
+      "stage1": "The two-handed jodan raise with the right knee coming up (iron chains rattle: the design's 0.35 s raise), the stomping overhead cut lands at 0.37 s and splits a 6-stud-wide line 32 studs ahead: guard break, 0.7 s stun, double to shields, constructs and summons. He holds the cut low. Lock ends 0.76 s.",
+      "recasts": [
+        {"name": "Throw Open the Gate", "desc": "On hit, 0.7 s window: he grips the gate's two doors and flings them wide - a blast down the same line knocks the stunned targets 14 studs back (a wall-splat into walls) for a Payoff hit. It trades the 0.7 s stun (time for M1s or the C smash) for damage and distance.", "new": true}
+      ],
+      "tail": "Arms still flung wide while the gate's light fades, then the sword back up into hasso.",
+      "hitstop": "Line cut Heavy; gate Medium + Payoff",
+      "warning": "The 0.35 s jodan raise with the knee up and the iron-chain rattle; the line follows the way he faces."
+    },
+    "C": {
+      "stage1": "A dumpling from the pouch, eaten at 0.4 s (the design's eat: Peach-Strong starts, the blossom aura flares, +30% damage, 14-stud cleaving M1s, no knockback or grabs for 6 s), one sumo shiko stomp that shoves off anyone within 6 studs (new, so nobody stays hugging him). Lock ends 1.07 s.",
+      "recasts": [
+        {"name": "Blossom Smash", "desc": "0.7 s window: spend the stored smash now - he springs 10 studs out of the squat and brings the blade down two-handed, a 12-stud blossom smash with a 0.8 s knockdown. Without the recast the smash waits on his next hit for 6 s (StrongSmash) and he keeps the 20% refund.", "new": true}
+      ],
+      "tail": "He rises out of the smash and stamps the second shiko while the petals settle.",
+      "hitstop": "Stomp Light; smash Heavy (Payoff when it lands on a stunned or kneeling target, game code)",
+      "warning": "The chomp and the blossom flare: everyone can see the pink aura go up."
+    },
+    "V": {
+      "stage1": "The sword levelled at the target for the design's 0.6 s (three companion icons circle them, a ringing blade and three chimes), then three signals: the Dog tugs a sleeve (pull 4 studs), the Pheasant flaps in their face (no casting 0.6 s), the Monkey tangles their legs (root 0.6 s), and 'kneel!' - the sword snapped down: they kneel and bow (1.0 s stun) and drop a Treasure. Lock ends 1.43 s.",
+      "recasts": [],
+      "tail": "While they kneel he bows in return, the blade lowered at his side, and comes up as the treasure chest pops open.",
+      "hitstop": "Companion pins Light x3; the kneel Heavy",
+      "warning": "The levelled sword and the three companion icons circling the target for 0.6 s."
+    },
+    "F": {
+      "stage1": "The 'Best in Japan' banner raised and planted (the design's 1.0 s tell; super armour from the plant), a rolling war drum, the sword pointed three ways as the Pheasant, the Monkey and the Dog raid the 50-stud circle, sheathe and crouch, then the leaping spinning draw-cut across the whole circle at 4.0 s (super armour ends 0.2 s after the landing).",
+      "recasts": [],
+      "tail": "Chiburi, then the blade slid home as petals fall over the circle.",
+      "hitstop": "Companion strikes Light x3; the draw-cut Ultimate",
+      "warning": "The banner snapping open and planted, then the war drum (heard across the arena)."
+    },
+    "Awaken": {
+      "stage1": "Curled up inside the giant peach, the river and the drum, it rocks and trembles, and he bursts out in a star jump: the change at the model swap.",
+      "recasts": [],
+      "tail": "He lands, hauls the treasure cart's rope two steps, raises the katana to the dawn and settles into hasso.",
+      "hitstop": "none",
+      "warning": "The giant peach creaking and rocking for 1.5 s."
+    }
+  },
+  "pairs": [
+    {"setup": "Hold Z: the Dog bites and roots the target 0.8 s", "payoff": "X Iron Gate", "result": "A rooted target cannot strafe the line: the guard-break stun is guaranteed, with Payoff hitstop and the taiko sting."},
+    {"setup": "X line cut (0.7 s stun)", "payoff": "X recast: Throw Open the Gate", "result": "Everyone stunned in the line is blasted 14 studs back; into a wall it is a wall-splat. Payoff hitstop."},
+    {"setup": "X stun or V kneel", "payoff": "C Blossom Smash (the recast, or the stored smash on his next M1)", "result": "The 12-stud smash lands on a target that cannot move: Payoff hitstop, a double petal burst, 0.8 s knockdown."},
+    {"setup": "Feed all three companions (hold Z, X and C)", "payoff": "V The Ogre Chief Bows", "result": "Each fed companion adds 15% damage and a Treasure: with all three, +45% and three Treasures, and the Payoff sting on the kneel."},
+    {"setup": "Z peach bumps (0.2 s flinch on everyone it passes)", "payoff": "Z recast: Blossom Burst right on top of them", "result": "The burst pops the flinched targets up 6 studs, ready for his M1s and the following companions."},
+    {"setup": "V Treasure (a dumpling)", "payoff": "Another hold Z, X or C", "result": "The pouch refills early, so he can feed a fourth companion strike within the same fight."}
+  ],
+  "status": [
+    {"id": "Momotaro_Dumplings", "on": "self", "icon": "A cloth pouch with 3 dumpling pips; an empty pip refills behind a ring", "duration_s": 10, "sound": "momotaro/dumpling_pop", "desc": "Dumplings left to feed or eat; one regrows every 10 s, all refill out of combat (4 when Awakened)."},
+    {"id": "Momotaro_Dog", "on": "self", "icon": "A white dog's head in a peach-pink scarf", "duration_s": 12, "sound": "momotaro/bark", "desc": "The Dog follows him and joins every hit (20 s when Awakened)."},
+    {"id": "Momotaro_Monkey", "on": "self", "icon": "A gold monkey's face", "duration_s": 12, "sound": "momotaro/chatter", "desc": "The Monkey follows him, joins every hit and steals one buff per enemy it scratches."},
+    {"id": "Momotaro_Pheasant", "on": "self", "icon": "A copper-and-green pheasant in flight", "duration_s": 12, "sound": "momotaro/cry", "desc": "The Pheasant follows him and joins every hit."},
+    {"id": "Peach_Strong", "on": "self", "icon": "An open peach blossom", "duration_s": 6, "sound": "momotaro/blossom_flare", "desc": "+30% damage, 14-stud cleaving M1s, no knockback or grabs; the next hit is the blossom smash."},
+    {"id": "Momotaro_Companion", "on": "target", "icon": "A dumpling on a skewer (allies only)", "duration_s": 12, "sound": "momotaro/dumpling_pop", "desc": "An ally fed a dumpling: +15% damage and the animal's gift (speed and reveal, wall-climb and a stolen buff, or a double jump and sight through walls)."},
+    {"id": "Momotaro_Bitten", "on": "target", "icon": "A paw print", "duration_s": 5, "sound": "momotaro/bark", "desc": "Rooted 0.8 s by the Dog, then revealed through walls for 5 s."},
+    {"id": "Momotaro_Spotted", "on": "target", "icon": "A copper feather", "duration_s": 4, "sound": "momotaro/cry", "desc": "Revealed by the Pheasant's cry."},
+    {"id": "Momotaro_Kneeling", "on": "target", "icon": "A small bowing head", "duration_s": 1.0, "sound": "momotaro/bow", "desc": "Stunned, kneeling and bowing to Momotaro (V)."},
+    {"id": "Momotaro_Treasure", "on": "zone", "icon": "A tiny glittering chest on the ground", "duration_s": 8, "sound": "momotaro/treasure", "desc": "Pick up: heal 6% or a dumpling."}
+  ],
+  "sounds": [
+    {"id": "momotaro/river", "group": "telegraph", "desc": "A river babbling up as he cups an ear to it (the Z warning; the Awakening's peach)."},
+    {"id": "momotaro/drum", "group": "telegraph", "desc": "A cheerful two-stroke taiko beat: the Z sway and bobs, the F war drum."},
+    {"id": "momotaro/peach_bump", "group": "impact", "desc": "A soft rubbery boing each time the bobbing peach bumps someone."},
+    {"id": "momotaro/peach_burst", "group": "impact", "desc": "A juicy pop and a rush of petals as a peach splits open."},
+    {"id": "momotaro/gate_raise", "group": "telegraph", "desc": "Iron chains rattling as the blade goes up in jodan (the X warning, 40 studs)."},
+    {"id": "momotaro/gate_swing", "group": "impact", "desc": "Two iron doors flung open: a long groan and a clang."},
+    {"id": "momotaro/chomp", "group": "state", "desc": "A happy chomp and a gulp: a dumpling eaten."},
+    {"id": "momotaro/blossom_flare", "group": "state", "desc": "Blossoms bursting open, a bright airy swell: Peach-Strong on."},
+    {"id": "momotaro/shiko", "group": "impact", "desc": "A deep sumo stomp that thuds through the ground."},
+    {"id": "momotaro/dumpling_pop", "group": "state", "desc": "A soft pop and a tiny chime: a dumpling grows back in the pouch, or is tossed to an ally."},
+    {"id": "momotaro/bark", "group": "state", "desc": "The Dog's eager bark: fed, joining, or tugging a sleeve."},
+    {"id": "momotaro/chatter", "group": "state", "desc": "The Monkey's quick chatter: fed, joining, or tangling legs."},
+    {"id": "momotaro/cry", "group": "state", "desc": "The Pheasant's sharp cry: fed, joining, or diving."},
+    {"id": "momotaro/point", "group": "telegraph", "desc": "The blade levelled with a ring, three soft chimes circling the target (the V warning)."},
+    {"id": "momotaro/bow", "group": "state", "desc": "Two wooden clappers struck once as the target kneels."},
+    {"id": "momotaro/treasure", "group": "state", "desc": "A little chest popping open, coins jingling (the V Treasure, the Awakening's cart)."},
+    {"id": "momotaro/banner", "group": "telegraph", "desc": "A tall banner snapping open in the wind (the F tell, heard across the arena)."},
+    {"id": "momotaro/draw", "group": "swing", "desc": "The katana's bright draw: the F draw-cut, the blade raised to the dawn."},
+    {"id": "momotaro/brace", "group": "impact", "desc": "Heels skidding on stone and stopping hard (passive brace)."},
+    {"id": "momotaro/payoff", "group": "payoff", "desc": "Payoff sting: one big taiko DON with a shower of blossom chimes."},
+    {"id": "momotaro/hero_X", "group": "impact", "desc": "The wall of pink force splitting the ground: a taiko boom and a stone crack running away."},
+    {"id": "momotaro/hero_F", "group": "impact", "desc": "The great dawn-gold slash across the circle: a ringing blade over a rolling drum."},
+    {"id": "momotaro/hero_Awaken", "group": "state", "desc": "The giant peach: a deep wooden creak, then it splits with a bright chime."}
+  ]
+}

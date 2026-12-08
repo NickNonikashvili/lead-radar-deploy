@@ -1,0 +1,108 @@
+{
+  "kit": "Boudica",
+  "identity": "A war-queen who looses the hare, rides its blue trail and turns every Foretold enemy into an eruption of wildfire as the rebellion grows.",
+  "signature": {
+    "name": "The Hare of Andraste",
+    "rule": "Z's spirit hare Foretells every enemy it passes (8 s) and leaves a blue trail (6 s). Her moves on Foretold enemies Erupt (an extra 10-stud fire burst) and give 1 Rebellion (max 10, +3% damage each, fading 1 per 3 s out of combat). On the trail she is 25% faster and her fire spreads 50% wider.",
+    "hud": "Beside the health bar, a gold torc with 10 notches that light as Rebellion builds (it pulses orange at 10); a small blue pawprint lights while she stands on the hare's trail.",
+    "body_tell": "Her torch flame grows with Rebellion: a candle-sized flame at 0, a tall roaring blue-and-orange flame streaming sparks at 10, and at 10 she carries the torch thrust high over her head (RebellionHigh overlay). The woad spirals on her arms glow brighter per point. On the hare's trail her feet leave glowing blue pawprints.",
+    "marks": "Foretold enemies carry a woad-blue running-hare icon with an 8 s timer ring (12 s while she is Awakened), visible to everyone. The hare's trail is a glowing blue line of pawprints on the ground for 6 s; Red Layer ground glows dull red under drifting ash.",
+    "sound": "A bright harp pluck and a thump each time a target is Foretold; one war-drum hit per Rebellion point (a deeper double hit at 10); the boar-headed carnyx blares every time a hare is loosed."
+  },
+  "passive": "The Red Layer. When an M1 from a player without Iron Will passes through her, she bursts into embers and reforms (EmberPass clip, ember hiss). Ground her fire burns glows red under drifting ash for 8 s (a low crackle loop): she is 15% faster on it, enemies on it heal 50% less. The torch arc (M1 3), V's block and C's collapse all leave it.",
+  "m1": "The four-hit spear-and-torch string is kept: underarm thrust, overhead stab, the torch arc that lights the grass (Red Layer), the spear-butt shove (0.4 s stagger, Erupts on Foretold). The m1 text has no hold attack, so none is added.",
+  "moves": {
+    "Z": {
+      "stage1": "Cloak swept open low, the hare flung out to a carnyx blare (0.51 s), her spear point tracking its zig-zag as it nips and Foretells up to three enemies along 60 studs: lock ends 1.15 s.",
+      "recasts": [],
+      "tail": "The war-cry: she rises with spear and torch thrust up, head back, while the hare runs on.",
+      "hitstop": "Nips Light x3",
+      "warning": "The cloak flung open low and the carnyx blare as the hare leaves her hand (heard at 50 studs); the hare itself is bright and only swerves 10 studs."
+    },
+    "X": {
+      "stage1": "A leap onto the fire chariot as it bursts into being (hooves thunder), braced on the reins, the 40-stud trampling charge, then the horses rear at its end and launch everything in front 8 studs: lock ends 1.13 s.",
+      "recasts": [
+        {"name": "Over the Rail", "desc": "On hit only, 0.6 s window: she leans over the rail and spears the launched target twice as it drops, the second thrust slamming it into the ground (Payoff; Erupts if Foretold). The price is the 20% refund and staying parked where the charge ended instead of following up with M1s.", "new": true}
+      ],
+      "tail": "The car fades under her; she stands with the spear high, the reins still in her fist.",
+      "hitstop": "Trample Medium; rear launch Heavy; recast thrust Medium, slam Heavy + Payoff",
+      "warning": "Thunder of hooves and the fire horses appearing under her 0.4 s before the charge."
+    },
+    "C": {
+      "stage1": "Down on one knee she presses the torch to the earth: the 26-stud ring of blue fire runs out (0.8 s of warning), then she flings both arms up as the grove bursts and Foretells everyone inside: lock ends 1.31 s.",
+      "recasts": [
+        {"name": "Bring It Down", "desc": "1.0 s window: the rite turn (the burning trees visibly lean inward) and both arms crash down: the grove collapses now on everyone still inside (tier 3, Payoff, Foretold enemies Erupt). Without the recast the grove burns its full 5 s, keeps Foretelling and doubles the Rebellion of every hit she lands inside it, then collapses by itself. Now = sure damage; later = more Rebellion.", "new": true}
+      ],
+      "tail": "She rises with the torch held high while the grove's ash drifts down.",
+      "hitstop": "Grove burst Medium; collapse Heavy + Payoff",
+      "warning": "Wood creaking up out of the fire and the blue ring spreading 0.8 s before the trees burst; the trees lean inward (and groan) before the collapse."
+    },
+    "V": {
+      "stage1": "Fire runs down the crossed spear (the hiss is the warning), two crossover strides, the hurl onto her front leg (0.85 s); the spear lands 50 studs out and four streets of fire race 30 studs in a cross while she raises her torch: lock ends 1.42 s. The block collapses 0.8 s after the streets (2.1 s), timed by game code from VFX_Streets, so cancelling the tail never cancels it.",
+      "recasts": [],
+      "tail": "Her raised fist closes as the block folds in on itself, then the torch held high over the red ash.",
+      "hitstop": "Collapse Heavy (Payoff on Foretold Erupts, decided by game code)",
+      "warning": "Fire hissing down the spear during the run-up; the spear's arc; the four streets roaring outward 0.8 s before the collapse."
+    },
+    "F": {
+      "stage1": "The oath: the spear held up level over her head while the 70-stud ring draws itself and the carnyx sounds long (1.2 s), three poundings of the spear butt send out nine hares (everyone inside is Foretold), and she ignites into the Queen in Flame. Super armour from the press to 3.19 s.",
+      "recasts": [
+        {"name": "Win or Perish (call the ending)", "desc": "Recast F at any time during the 10 s Queen in Flame to play the Finale now: she leaps and drives the spear down and every enemy still Foretold Erupts at once (+5% per Rebellion spent). Otherwise the Finale plays when the 10 s run out. Early = they can't wait out Foretold; late = 10 s of doubled fire first.", "new": true}
+      ],
+      "tail": "She rises out of the fire, spear and torch high, as the hares run the field.",
+      "hitstop": "Hare volleys Light; the Finale Ultimate + Payoff",
+      "warning": "The darkening sky, the 70-stud ring of woad fire drawing itself and the long carnyx note for 1.2 s."
+    },
+    "Awaken": {
+      "stage1": "On one knee she paints woad spirals across both cheeks, prays with both hands raised, and fire crashes out of the sky onto her: the change at the model swap (3.55 s).",
+      "recasts": [],
+      "tail": "Arms wide in the fire, then the war-horn stance (spear and torch thrust out, the carnyx answering), risen with spear and torch high.",
+      "hitstop": "none",
+      "warning": "The darkening sky, the woad brush strokes and the god-rays over her prayer."
+    }
+  },
+  "pairs": [
+    {"setup": "Z: the hare Foretells up to three enemies", "payoff": "Any move or the 4th M1 on a Foretold enemy", "result": "Erupt: an extra 10-stud fire burst, Payoff hitstop and the carnyx-and-fire sting, +1 Rebellion."},
+    {"setup": "Z: the hare's blue trail (6 s)", "payoff": "X started on the trail", "result": "The chariot follows the trail's shape for 50% more distance and every Foretold enemy it tramples Erupts."},
+    {"setup": "X: the horses rear and launch 8 studs", "payoff": "X recast: Over the Rail", "result": "A hit-confirmed juggle: thrust into them, slam them down (Payoff)."},
+    {"setup": "C: the grove Foretells everyone inside and burns 5 s", "payoff": "M1s and V on enemies inside it, or the C recast Bring It Down", "result": "Double Rebellion per Erupt while it burns, or the collapse cashed in early on everyone still inside (Payoff)."},
+    {"setup": "V: the block collapses into Red Layer ground (10 s)", "payoff": "Fighting on it", "result": "She is 15% faster and they heal 50% less: the arena turns hers."},
+    {"setup": "Rebellion banked (up to 10; the torch held high at 10)", "payoff": "C hold (spend all) or the F Finale", "result": "C's closing blaze +10% per point and she heals 1.5% per point; the Finale +5% per point."},
+    {"setup": "F: nine hares Foretell the whole 70-stud ring", "payoff": "The Finale (or recast F to call it early)", "result": "Every enemy still Foretold Erupts at once: Ultimate hitstop plus the Payoff sting."}
+  ],
+  "status": [
+    {"id": "Boudica_Rebellion", "on": "self", "icon": "A gold torc with 10 notches; lit notches glow orange", "duration_s": null, "sound": "boudica/rebellion", "desc": "+3% damage per point, max 10 (15 Awakened); fades 1 per 3 s out of combat."},
+    {"id": "Boudica_OnTrail", "on": "self", "icon": "A blue pawprint", "duration_s": null, "sound": "boudica/hare_patter", "desc": "Standing on the hare's trail: +25% speed, her fire spreads 50% wider."},
+    {"id": "Boudica_QueenInFlame", "on": "self", "icon": "A burning crown of flame over the torc", "duration_s": 10, "sound": "boudica/ignite", "desc": "F: 1.5x size, fire spreading double, every hit Erupts; ends in the Finale."},
+    {"id": "Foretold", "on": "target", "icon": "A woad-blue running hare", "duration_s": 8, "sound": "boudica/foretold", "desc": "Her moves on this target Erupt and give her Rebellion (12 s while she is Awakened)."},
+    {"id": "Boudica_HareTrail", "on": "zone", "icon": "Glowing blue pawprints on the ground", "duration_s": 6, "sound": "boudica/hare_patter", "desc": "The hare's path: speeds her up and lets X follow its shape."},
+    {"id": "Boudica_Grove", "on": "zone", "icon": "A ring of blue-burning trees", "duration_s": 5, "sound": "boudica/grove_rise", "desc": "Everyone inside is Foretold; her hits inside give double Rebellion; collapses at the end (or on the recast)."},
+    {"id": "Boudica_RedLayer", "on": "zone", "icon": "Dull red ground under drifting ash", "duration_s": 8, "sound": "boudica/red_layer", "desc": "She moves 15% faster on it; enemies on it heal 50% less (10 s from V)."}
+  ],
+  "sounds": [
+    {"id": "boudica/carnyx", "group": "telegraph", "desc": "The boar-headed carnyx: a short brassy blare when a hare is loosed (Z), the long note over F's 1.2 s oath; heard at 50 studs."},
+    {"id": "boudica/hare_patter", "group": "loop", "desc": "The fire hare's quick padding feet and a crackle, while it runs and while she stands on its trail."},
+    {"id": "boudica/foretold", "group": "state", "desc": "A bright harp pluck and a soft thump: a target becomes Foretold."},
+    {"id": "boudica/erupt", "group": "impact", "desc": "A wildfire whumpf with a crackling tail: a Foretold enemy Erupts."},
+    {"id": "boudica/rebellion", "group": "state", "desc": "One war-drum hit per Rebellion point; a deeper double hit at 10 when the torch goes up."},
+    {"id": "boudica/hooves", "group": "telegraph", "desc": "Thunder of hooves as the fire chariot bursts into being under her (the X warning)."},
+    {"id": "boudica/wheels", "group": "swing", "desc": "Scythe wheels grinding through grass, fire hissing off them."},
+    {"id": "boudica/whinny", "group": "swing", "desc": "The fire horses rearing: a crackling whinny and a flare of flame."},
+    {"id": "boudica/grove_rise", "group": "telegraph", "desc": "Wood creaking up out of a spreading ring of blue fire (0.8 s before the trees burst)."},
+    {"id": "boudica/grove_lean", "group": "telegraph", "desc": "Burning trees groaning as they lean inward: the collapse is coming."},
+    {"id": "boudica/spear_hiss", "group": "telegraph", "desc": "Fire running down the spear shaft to the head: the V warning."},
+    {"id": "boudica/streets", "group": "telegraph", "desc": "Four streets of fire roaring outward from where the spear lands, 0.8 s before the collapse."},
+    {"id": "boudica/collapse", "group": "impact", "desc": "Timber and stone folding in on itself into one roaring blaze."},
+    {"id": "boudica/ignite", "group": "state", "desc": "Fire roaring up over her: the Queen in Flame, and the Awakening's sky-fire."},
+    {"id": "boudica/woad", "group": "state", "desc": "Two fingers drawing woad: a soft wet stroke over a low drum."},
+    {"id": "boudica/ember_pass", "group": "state", "desc": "A blow passing through her: a hiss and a scatter of embers."},
+    {"id": "boudica/red_layer", "group": "loop", "desc": "A low crackle of burning red ash while Red Layer ground lasts."},
+    {"id": "boudica/payoff", "group": "payoff", "desc": "Payoff sting: a short carnyx stab on top of a fire whumpf."},
+    {"id": "boudica/hero_Z", "group": "swing", "desc": "The spirit hare leaping out of her cloak: a crackling bound."},
+    {"id": "boudica/hero_X", "group": "swing", "desc": "The two fire horses bursting into being: a roaring snort of flame."},
+    {"id": "boudica/hero_C", "group": "impact", "desc": "The blue-fire trees bursting up: a deep woody whoomph."},
+    {"id": "boudica/hero_V", "group": "impact", "desc": "Roman rooftops and colonnades flickering up out of the flames: a rush of fire through timber."},
+    {"id": "boudica/hero_F", "group": "state", "desc": "The Queen in Flame rising and the nine hares: a roaring column of fire."},
+    {"id": "boudica/hero_Awaken", "group": "state", "desc": "Andraste's fire crashing out of the sky: a sky-roar into a bright crackle."}
+  ]
+}

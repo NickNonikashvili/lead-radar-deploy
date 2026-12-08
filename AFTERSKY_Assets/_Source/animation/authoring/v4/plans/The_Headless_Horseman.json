@@ -1,0 +1,111 @@
+{
+  "kit": "The Headless Horseman",
+  "identity": "A rider with no head on his shoulders: he throws his burning head across the field as his eye and his bomb, then rides out of the dark to wherever it lies.",
+  "signature": {
+    "name": "The Detached Head",
+    "rule": "His pumpkin head is a separate object: thrown or placed it stays 12 s, shows him enemies within 30 studs of it, and moves marked From the Head (C, V) strike from where it lies. Recall pulls it home, scorching the line. It has 15% of his HP; broken, it regrows in 8 s. He can't cross running water.",
+    "hud": "A jack-o'-lantern icon beside the health bar: lit on his shoulders; out on the field it shows a 12 s ring, its own small HP bar and an arrow to it; broken, it is cracked and dark with an 8 s regrow ring.",
+    "body_tell": "While the head is away, green fire pours out of his empty collar like a torch (HeadAway overlay, collar cocked toward the head), readable from any angle; the head on the field burns with green eyes under a faint green column of light. When it comes home the fire sinks back and the head grins again (Regrow).",
+    "marks": "Enemies within 30 studs of the head carry a green open-eye icon (Revealed) for as long as they stay near it. The X quarry carries a green lantern with a 4 s ring (Hunted). Z's burst leaves an orange flame with a 2 s ring (Burning). C's Terror shows a white-eyed pumpkin with a 0.8 s ring.",
+    "sound": "The head lands with a hollow thunk and a fire whoomph; while it is out the collar crackles softly; recall is a rushing whistle and a slap into his glove; a broken head is a hollow crack; a new head kindles with a crackle."
+  },
+  "passive": "The Hessian's Black Charger: he always rides (every clip is played astride; 1.3x sprint and 18-stud vaults are locomotion). A tier 4+ hit throws him from the saddle: Unhorsed (outcome clip: thrown up and back, lands crouched, comes up in a saber guard on foot for 3 s; armour clatter and a whinny), then Remount (passive clip: the charger thunders back and he vaults up). While the head is away, lock-on slides off him after 0.5 s (effects only: his outline smokes).",
+  "m1": "The five cavalry cuts are kept (forehand, backhand, standing chop, moulinet, the rearing hoof stamp, which now has its own stamp sound). The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "Up in the stirrups the head is lifted high and its fire roars up (the warning), a left-handed pitcher's wind-up, the 80-stud lob leaves at 0.81 s, and he sits back pointing the saber at the landing. Lock 1.15 s. The head's shadow marks the landing the whole flight.",
+      "recasts": [{"name": "Call It Home", "desc": "0.7 s window: he throws his open hand at the head and it flies straight back along the line into his glove, scorching everyone it passes (tier 1, Payoff on anyone still burning from the landing). The choice: two hits now and the head safe on his shoulders, or leave it out for 12 s as his eye and the source of C and V.", "new": true}],
+      "tail": "He pats the collar where the head sits again, tilts it straight and takes up the reins.",
+      "hitstop": "Burst Medium (on landing); recall Light + Payoff on burning targets; hold bowl Light per bounce",
+      "warning": "The head's fire roaring up as it is lifted overhead, heard at 40 studs; then the shadow on the ground."
+    },
+    "X": {
+      "stage1": "The saber points out the quarry (a green lantern lights over them with a hollow toll), four posting strides that get faster, and the passing cut at the catch (knockdown 0.8 s); he is carried past looking back. Lock 1.2 s. If the quarry flees, game code loops the posting strides for up to 4 s until the catch; any other input breaks off the chase.",
+      "recasts": [{"name": "Wheel About", "desc": "On hit only, 0.6 s window: the charger rears round over the downed quarry and he chops down backhand from the saddle: a second hit that keeps them down 0.5 s more. Without it he rides on clear of them and keeps the 20% refund.", "new": true}],
+      "tail": "A saber salute, the hilt raised to the empty collar, then the blade lowered.",
+      "hitstop": "Catch Heavy (knockdown); Wheel About Heavy + Payoff",
+      "warning": "The hollow toll and the green lantern over the quarry, then hoofbeats that quicken (heard 50 studs away)."
+    },
+    "C": {
+      "stage1": "From the Head. Hunched over the horse's neck, he unfolds tall in the stirrups while the head's eyes flash white exactly 0.4 s before it erupts, then flings his arms wide: the 20-stud ring of green fire around the head and the Terror (enemies bolt 8 studs away from it). Lock 1.27 s. No head out: the ring is around himself.",
+      "recasts": [],
+      "tail": "The charger pirouettes with the saber out flat (no hit), then he sits dead still while green fire spills over the ground.",
+      "hitstop": "Ring Medium",
+      "warning": "The pumpkin's eyes flash white with a sharp hiss 0.4 s before the eruption."
+    },
+    "V": {
+      "stage1": "From the Head. His open left hand reaches at the head and it starts to swell; the fist is raised and trembles while it glows white-hot for exactly 1.0 s; he smashes the fist down and the head shatters in a 30-stud blast (tier 5 if he is within 20 studs). Lock 1.37 s.",
+      "recasts": [],
+      "tail": "A cut up through the falling shards (no hit), both hands at the empty collar as a new head kindles, back to the reins.",
+      "hitstop": "Blast Heavy; Payoff when it catches feared (C) targets",
+      "warning": "A rising kettle-whistle hiss for the whole 1 s swell, heard 60 studs away; the head glowing white."
+    },
+    "F": {
+      "stage1": "Saber raised (super armour from here to the landing), the cannon booms at 0.57 s, and 1.2 s later the charger leaps and horse and rider fuse into the 24-stud Galloping Hessian (model swap 1.77 s); a bounding gallop, two huge 18-stud arcs, rearing at the sky, the trampling landing at 3.66 s. Lock 4.08 s.",
+      "recasts": [{"name": "Back Before Daybreak", "desc": "During the 16 s form, recast F: couched low like a lance he gallops 90 studs through every head on the field in turn, each bursting 25 studs wide (Daybreak form clip); the first burst stuns 1.4 s. Designed recast, not new.", "new": false}],
+      "tail": "The Galloping Hessian settles into its riding guard while embers fall.",
+      "hitstop": "Arcs Medium x2; landing Ultimate; Daybreak bursts Heavy + Payoff, the last Ultimate + Payoff",
+      "warning": "The cannon boom, heard across the whole arena, 1.2 s before the fusion."
+    },
+    "Awaken": {
+      "stage1": "On foot at the grave as the midnight bell strikes, he lifts the head out of the earth and sets it on his shoulders: the skull ignites (model swap).",
+      "recasts": [],
+      "tail": "He vaults into the saddle, the charger rears with the saber high, two stamps leave fire hoofprints, the riding guard.",
+      "hitstop": "none",
+      "warning": "The midnight bell."
+    }
+  },
+  "extras": [
+    {"clip": "The_Headless_Horseman_HeadAway", "role": "overlay", "desc": "Upper-body loop while the head is out: collar fire, collar cocked toward the head, saber across the pommel."},
+    {"clip": "The_Headless_Horseman_Regrow", "role": "overlay", "desc": "Both hands at the collar as a new head kindles (after V, a recall, or 8 s after a break)."},
+    {"clip": "The_Headless_Horseman_Unhorsed", "role": "outcome", "desc": "A tier 4+ hit throws him from the saddle; he lands crouched and rises on foot in a guard."},
+    {"clip": "The_Headless_Horseman_Remount", "role": "passive", "desc": "After 3 s the charger returns and he vaults into the saddle."},
+    {"clip": "The_Headless_Horseman_F_HessianCut", "role": "form", "desc": "The Galloping Hessian's M1: one huge 18-stud saber arc from high in the stirrups."},
+    {"clip": "The_Headless_Horseman_F_Daybreak", "role": "form", "desc": "Back Before Daybreak: the 90-stud lance-couched gallop through every head, three bursts."}
+  ],
+  "pairs": [
+    {"setup": "Z lands the head behind them (burning 2 s, Revealed)", "payoff": "Z recast: Call It Home", "result": "The head flies back through them: a second hit with Payoff hitstop and the payoff sting, and the head is safe again."},
+    {"setup": "X catch (knockdown 0.8 s)", "payoff": "X recast: Wheel About", "result": "A hit-confirmed second chop on the downed quarry, Payoff, and they stay down 0.5 s longer."},
+    {"setup": "Z head lands behind them", "payoff": "C Terror", "result": "They bolt 8 studs away from the head, which is straight toward him: an X catch or his M1 string meets them."},
+    {"setup": "C Terror (feared 0.8 s)", "payoff": "V within the fear", "result": "Feared targets can't get 30 studs clear of the 1 s swell: the shatter lands with Payoff hitstop and the sting."},
+    {"setup": "Head and body within 20 studs (ride up to it)", "payoff": "V", "result": "The shatter is tier 5 instead of 4: the blast flashes double and the payoff sting plays."},
+    {"setup": "Z during the F form (up to 3 heads burn at once, no cooldown)", "payoff": "F recast: Back Before Daybreak", "result": "Each head bursts as he gallops through it, Payoff on each; the last at dawn is Ultimate."}
+  ],
+  "status": [
+    {"id": "Horseman_Head", "on": "zone", "icon": "A grinning jack-o'-lantern with green eyes, a 12 s ring and a small HP bar", "duration_s": 12, "sound": "the_headless_horseman/head_land", "desc": "His head on the field: his eye, and the source of C and V."},
+    {"id": "Horseman_HeadBroken", "on": "self", "icon": "A cracked, dark pumpkin with an 8 s regrow ring", "duration_s": 8, "sound": "the_headless_horseman/head_break", "desc": "No head: C and V can't be cast until it regrows."},
+    {"id": "Revealed", "on": "target", "icon": "A green open eye", "duration_s": null, "sound": null, "desc": "Within 30 studs of his head: shown to him through walls (45 studs while Awakened)."},
+    {"id": "Hunted", "on": "target", "icon": "A green lantern with a 4 s ring", "duration_s": 4, "sound": "the_headless_horseman/hunt_toll", "desc": "X's quarry: the charger gains speed while they flee."},
+    {"id": "Burning", "on": "target", "icon": "An orange flame with a 2 s ring", "duration_s": 2, "sound": null, "desc": "Z's pumpkin fire; a recall through them is a Payoff."},
+    {"id": "Terror", "on": "target", "icon": "A white-eyed pumpkin with a 0.8 s ring", "duration_s": 0.8, "sound": "the_headless_horseman/shadow_neigh", "desc": "Feared: bolting 8 studs away from the head."},
+    {"id": "Unhorsed", "on": "self", "icon": "An empty saddle with a 3 s ring", "duration_s": 3, "sound": "the_headless_horseman/unhorsed", "desc": "Thrown from the saddle by a tier 4+ hit: on foot at normal speed."},
+    {"id": "Galloping_Hessian", "on": "self", "icon": "A burning horse's head with a 16 s ring", "duration_s": 16, "sound": "the_headless_horseman/cannon", "desc": "The F form: +40% max HP, 18-stud arcs, Z has no cooldown, recast for Back Before Daybreak."}
+  ],
+  "sounds": [
+    {"id": "the_headless_horseman/head_flare", "group": "telegraph", "desc": "The head's fire roaring up as he lifts it (the Z warning, heard at 40 studs); also the bowl."},
+    {"id": "the_headless_horseman/head_land", "group": "state", "desc": "A hollow pumpkin thunk and a fire whoomph as the head lands and becomes his eye."},
+    {"id": "the_headless_horseman/recall", "group": "swing", "desc": "A rushing, rising whistle as the head flies home along the line."},
+    {"id": "the_headless_horseman/head_catch", "group": "state", "desc": "A dull slap of the pumpkin into his glove and the collar fire relighting."},
+    {"id": "the_headless_horseman/head_break", "group": "state", "desc": "A hollow crack and a fizzle: his head on the field is broken."},
+    {"id": "the_headless_horseman/regrow", "group": "state", "desc": "A crackle as a new head kindles on his shoulders."},
+    {"id": "the_headless_horseman/collar_flame", "group": "loop", "desc": "A soft torch crackle from the empty collar while the head is away."},
+    {"id": "the_headless_horseman/hunt_toll", "group": "telegraph", "desc": "A single hollow church-bell toll as the green lantern lights over the quarry (heard 50 studs away)."},
+    {"id": "the_headless_horseman/hoofbeats", "group": "loop", "desc": "Heavy galloping hoofbeats that quicken as the charger gains."},
+    {"id": "the_headless_horseman/saber_ring", "group": "swing", "desc": "A long cavalry-saber ring on the passing cut and the big arcs."},
+    {"id": "the_headless_horseman/neigh", "group": "swing", "desc": "The black charger's whinny as it rears."},
+    {"id": "the_headless_horseman/hoof_stamp", "group": "impact", "desc": "Iron-shod hooves slamming down: the M1 stamp, the F landing, the fire hoofprints."},
+    {"id": "the_headless_horseman/eyes_flash", "group": "telegraph", "desc": "A sharp high hiss as the head's eyes flash white, 0.4 s before C erupts."},
+    {"id": "the_headless_horseman/shadow_neigh", "group": "impact", "desc": "A ghostly, echoing neigh as the shadow-rider rears and the fire ring spills."},
+    {"id": "the_headless_horseman/swell", "group": "telegraph", "desc": "A rising kettle-whistle hiss for the 1 s white-hot swell (the V warning, heard 60 studs away)."},
+    {"id": "the_headless_horseman/shatter", "group": "impact", "desc": "A hollow boom and a spray of rind: the head bursting."},
+    {"id": "the_headless_horseman/cannon", "group": "telegraph", "desc": "A distant cannon boom rolling over the whole arena: 1.2 s until the fusion."},
+    {"id": "the_headless_horseman/rooster", "group": "state", "desc": "A far-off rooster crow: Back Before Daybreak begins (and the form running out)."},
+    {"id": "the_headless_horseman/unhorsed", "group": "impact", "desc": "Armour clattering to the ground and a startled whinny: thrown from the saddle."},
+    {"id": "the_headless_horseman/midnight_bell", "group": "state", "desc": "A churchyard bell striking midnight: the Awakening begins."},
+    {"id": "the_headless_horseman/skull_ignite", "group": "state", "desc": "A deep whump as the skull inside the pumpkin catches fire."},
+    {"id": "the_headless_horseman/payoff", "group": "payoff", "desc": "Payoff sting: a hollow pumpkin BONK under a burst of green fire."},
+    {"id": "the_headless_horseman/hero_C", "group": "impact", "desc": "The towering shadow-rider rearing out of the head's glow: a low roar of fire."},
+    {"id": "the_headless_horseman/hero_F", "group": "state", "desc": "The burning giant horse rising out of the fusion: a deep rumbling gallop swelling up."},
+    {"id": "the_headless_horseman/hero_Awaken", "group": "state", "desc": "The moon over the grave: a low hum with the bell's last note ringing into it."}
+  ]
+}

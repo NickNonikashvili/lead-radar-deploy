@@ -1,0 +1,105 @@
+{
+  "kit": "Tomoe Gozen",
+  "identity": "A rider worth a thousand: the more enemies crowd her, the stronger she gets; alone with one, she calls her name and duels.",
+  "signature": {
+    "name": "Worth a Thousand",
+    "rule": "Each enemy within 20 studs gives a Thousand stack (max 6: +5% damage, +4% damage reduction, +1 stud reach each) and her moves use their Crowd version; exactly one enemy within 40 studs is Challenged (+20% damage to them) and her moves use their Duel version.",
+    "hud": "Six small crimson banner pips beside the health bar that fill one per stack; at 4+ the row gets a gold edge (Demon or God). In a Duel the pips fold into one crossed-naginata icon.",
+    "body_tell": "One small crimson war banner (sashimono) rises on her back per stack, up to six, readable from any angle; at 4+ stacks they flare gold at the tips. In a Duel the banners fold away and her naginata blade glows white along its whole edge (PowerVFX: a 'worth' state on the back-banner and blade-edge layers).",
+    "marks": "The Challenged foe carries a white crossed-naginata icon over the head (6 s ring after the Nanori hold, no ring while it is a natural duel). A Kabura-pinned foe carries a red-fletched arrow icon with a 4 s ring (her next hit +15%). Foes pierced by the Z hold carry a small crimson banner with a 5 s ring (they count toward her stacks).",
+    "sound": "A taiko hit per stack gained, rising in pitch; a deep double drum at 4 stacks; wooden hyoshigi clappers when a Challenge begins and one falling clack when a second enemy breaks it."
+  },
+  "passive": "Demon or God: at 4+ stacks a knockdown on her becomes the Unbroken clip (she plants the naginata's butt and stays up: a 0.3 s stagger, a wooden thock). In a Duel the first hit of each move ignores half the foe's block: that hit flashes white on the block and plays the white-line ring.",
+  "m1": "The four-hit naginata string is kept (two wide slashes, the pole-butt jab, the rising arc). New: at 3+ stacks the finisher is CrowdSweep, a full circle at knee height that pops everyone round her up lightly. X hold adds the mounted form: MountedRide (the riding loop) and MountedSweep (the mounted M1, a 14-stud sweep).",
+  "moves": {
+    "Z": {
+      "stage1": "The naginata raised upright as a bow stave, a quick full draw (bowstring creak), the whistling arrow loosed at 0.69 s, the archer's follow-through while it splits (Crowd) or pins (Duel) 60 studs off: lock 1.1 s.",
+      "recasts": [],
+      "tail": "She holds the follow-through, twirls the naginata flat and sinks into a low guard.",
+      "hitstop": "Medium on the arrow; Duel pin Heavy (game code); split arrows Light.",
+      "warning": "The bowstring creak on the draw, then the hawk-like shriek of the arrow itself, loud at 60 studs."
+    },
+    "X": {
+      "stage1": "A hand raised and the warhorse bursts from a petal swirl (hoofbeats), the vault into the saddle, a 45-stud charge, then the ending her state picks: Crowd, the horse rears into a wide sweep that launches 8 studs; Duel (variant X_Duel), a couched straight thrust that knocks down. Lock 1.2 s either way.",
+      "recasts": [],
+      "tail": "She leaps down from the saddle into guard while the horse dissolves into petals.",
+      "hitstop": "Trampling Light; rearing sweep Heavy (launch); Duel thrust Heavy (knockdown).",
+      "warning": "Hoofbeats thundering in as the horse bursts out of the petals behind her."
+    },
+    "C": {
+      "stage1": "Crouched with the gauntlet flaring crimson, the 15-stud lunge, the seize (0.44 s), hoisted against the ghostly saddle and crushed there (the 1.0 s stun): lock 1.2 s. Duel (variant C_Duel): after the crush she swings down off the horse and slams the foe at her feet (+1 tier), lock 1.5 s, no recast.",
+      "recasts": [
+        {"name": "Hurl", "desc": "Crowd, on hit, 0.6 s window: she twists in the saddle and hurls the foe into the densest group within 25 studs, knocking down everyone they hit. If she doesn't recast she drops them stunned at her feet: the rest of the stun is hers for M1s, and she keeps the 20% refund.", "new": true}
+      ],
+      "tail": "Guard, while the petals settle over the pack she threw them into.",
+      "hitstop": "Seize Heavy; crush Medium; throw Medium; the pack landing Heavy + Payoff; Duel slam Heavy.",
+      "warning": "Her gauntlet flashes crimson with a creak of armour lacing as she crouches (a grab: hit her during the lunge)."
+    },
+    "V": {
+      "stage1": "She plants the naginata and roars her name (a text cue over her head; the war conch sounds) while the banner ring flares: the design's 0.8 s windup, first hit at 0.8 s. Crowd: two whirling turns, a 25-stud storm that strikes each enemy once per enemy caught (max 6): lock 1.3 s. Duel (variant V_Duel): the white-line dash-cut 30 studs through the Challenged foe at 0.8 s and three returning cuts, the last stunning 0.8 s: lock 1.2 s.",
+      "recasts": [
+        {"name": "Leaping Wheel", "desc": "Crowd, 0.7 s window: one leaping turn over the crowd, the storm's last hit on everyone within 25 studs with a 0.6 s knockdown. Without it the banner ring stands 3 s and every enemy inside it keeps counting toward her Thousand stacks, even past 20 studs.", "new": true}
+      ],
+      "tail": "Upright again, the naginata planted, petals falling round the banner ring (Duel: while the white line fades).",
+      "hitstop": "Storm ticks Light; Leaping Wheel Heavy (knockdown); Duel dash-cut Medium, returning cuts Light, Light, Heavy.",
+      "warning": "The war conch and her name in large text over her head, with the banner ring flaring 25 studs wide: back out during the 0.8 s."
+    },
+    "F": {
+      "stage1": "Under super armour: she ties back her hair while a taiko roll rises and the 50-stud ring of thirty spectral riders forms; the horse rears under her at 1.2 s (the design's windup); three passes through the ring, one per inward wave of riders; she leaps off, seizes the healthiest foe and slams them down at 3.4 s.",
+      "recasts": [],
+      "tail": "She rises with the naginata planted, petals falling, while the riders ride on for the rest of the 6 s.",
+      "hitstop": "Passes Medium; the seize Heavy; the slam Ultimate.",
+      "warning": "A rising taiko roll heard across the arena and the riders' ring drawing itself 50 studs wide during the 1.2 s."
+    },
+    "Awaken": {
+      "stage1": "Kneeling in the pine grove with the naginata across her lap as petals fall, rising with it upright before her face, the leap onto the white spectral horse: the change at the model swap.",
+      "recasts": [],
+      "tail": "The horse rears with her blade high (the war conch) and the Kiso ghost army behind her, the charge, down into guard.",
+      "hitstop": "none",
+      "warning": "Wind through pines, then the taiko roll as she rises."
+    }
+  },
+  "pairs": [
+    {"setup": "Z Duel: the Kabura pin (her next hit on that foe +15%, 4 s)", "payoff": "X Duel thrust or V Duel dash-cut", "result": "Payoff hitstop and sting on the first hit; the pin's arrow icon bursts into petals."},
+    {"setup": "C Crowd: Hurl them into the densest group (everyone hit is knocked down)", "payoff": "V Crowd storm", "result": "The downed group can't back out of 25 studs during the 0.8 s roar, so the storm hits each of them once per enemy caught (up to 6)."},
+    {"setup": "V hold Nanori: the strongest foe is Challenged for 6 s even in a crowd, plus a 15% shield", "payoff": "Her next X, C or V on them", "result": "The Duel version fires in the middle of a crowd, +20% on that foe, and its first hit ignores half their block."},
+    {"setup": "F: the thirty riders count as 6 enemies for 6 s, even in a duel", "payoff": "V Crowd storm", "result": "Max stacks (Demon or God on) and the full six storm hits on everyone in 25 studs."},
+    {"setup": "Z hold: the pierce marks everyone on a 100-stud line as counted (5 s)", "payoff": "Any Crowd move from range", "result": "Her stacks jump without anyone near her: Crowd versions and the +5% per stack, and 4+ stacks turns on Demon or God."},
+    {"setup": "C without the recast: the foe dropped stunned at her feet", "payoff": "Her M1 string (CrowdSweep at 3+ stacks)", "result": "The rest of the 1.0 s stun is free hits, and the 20% refund brings C back sooner."},
+    {"setup": "V without the recast: the banner ring stands 3 s", "payoff": "Any move inside the ring", "result": "Enemies who flee past 20 studs still count, so her stacks don't drop while she chases."}
+  ],
+  "status": [
+    {"id": "Tomoe_Thousand", "on": "self", "icon": "A row of six crimson banner pips, filled per stack", "duration_s": null, "sound": "tomoe_gozen/taiko", "desc": "Stacks from enemies within 20 studs (max 6, 8 awakened): damage, reduction, reach."},
+    {"id": "Tomoe_DemonOrGod", "on": "self", "icon": "The banner pips with a gold edge", "duration_s": null, "sound": "tomoe_gozen/demon_or_god", "desc": "4+ stacks: knockdowns on her become 0.3 s staggers (Unbroken)."},
+    {"id": "Challenged", "on": "target", "icon": "White crossed naginata", "duration_s": 6, "sound": "tomoe_gozen/challenge", "desc": "Her Duel target: +20% from her, Duel versions of her moves. 6 s from the Nanori hold; otherwise while it stays one-on-one."},
+    {"id": "Kabura_Pinned", "on": "target", "icon": "A red-fletched arrow", "duration_s": 4, "sound": "tomoe_gozen/petal_split", "desc": "Z Duel: 0.4 s stagger, then her next hit on them deals +15%."},
+    {"id": "Kabura_Counted", "on": "target", "icon": "A small crimson banner", "duration_s": 5, "sound": "tomoe_gozen/taiko", "desc": "Z hold: pierced foes count toward her stacks however far away."},
+    {"id": "Tomoe_BannerRing", "on": "zone", "icon": "A ring of crimson war banners on the ground (25 studs)", "duration_s": 3, "sound": "tomoe_gozen/banners", "desc": "V without the recast: enemies inside keep counting toward her stacks."},
+    {"id": "Tomoe_RidersRing", "on": "zone", "icon": "Ghost riders circling a 50-stud ring", "duration_s": 6, "sound": "tomoe_gozen/riders", "desc": "F: the riders count as 6 enemies and push 8 studs inward per wave."}
+  ],
+  "sounds": [
+    {"id": "tomoe_gozen/bowstring", "group": "telegraph", "desc": "A long bowstring creak as she draws the naginata-bow (Z), heard at 40 studs."},
+    {"id": "tomoe_gozen/kabura_whistle", "group": "telegraph", "desc": "The turnip-headed arrow's shriek, like a hawk, following it for its whole flight."},
+    {"id": "tomoe_gozen/petal_split", "group": "impact", "desc": "A silvery chime and a rush of petals: the arrow splitting (Crowd) or pinning (Duel)."},
+    {"id": "tomoe_gozen/hooves", "group": "telegraph", "desc": "Hoofbeats thundering in on hard ground (X, the mounted form, the Awakening charge)."},
+    {"id": "tomoe_gozen/naginata_sweep", "group": "swing", "desc": "A long naginata whoosh that ends in a ring of the blade."},
+    {"id": "tomoe_gozen/gauntlet", "group": "telegraph", "desc": "Armour lacing creaking tight and a metallic flare as the gauntlet glows (C warning)."},
+    {"id": "tomoe_gozen/saddle_crush", "group": "impact", "desc": "Lacquered saddle leather creaking under weight, then a heavy thud."},
+    {"id": "tomoe_gozen/conch", "group": "telegraph", "desc": "A horagai war-conch blast over one drum hit while her name appears in text (V warning, 60 studs)."},
+    {"id": "tomoe_gozen/banners", "group": "state", "desc": "War banners snapping open in the wind (the V ring, a new back banner)."},
+    {"id": "tomoe_gozen/taiko", "group": "state", "desc": "One taiko hit per Thousand stack gained, pitch rising with the count."},
+    {"id": "tomoe_gozen/demon_or_god", "group": "state", "desc": "A deep double drum: 4 stacks reached, she can no longer be knocked down."},
+    {"id": "tomoe_gozen/challenge", "group": "state", "desc": "Hyoshigi wooden clappers, a sharp double clack: a Challenge begins (Nanori)."},
+    {"id": "tomoe_gozen/challenge_end", "group": "state", "desc": "One falling clack: a second enemy broke the Challenge."},
+    {"id": "tomoe_gozen/white_line", "group": "impact", "desc": "The duel cut: a single long, high ring of steel."},
+    {"id": "tomoe_gozen/taiko_roll", "group": "telegraph", "desc": "A rising taiko roll heard across the arena (F windup, the Awakening rising)."},
+    {"id": "tomoe_gozen/riders", "group": "loop", "desc": "Thirty spectral riders' hooves circling the ring, a ghostly rumble."},
+    {"id": "tomoe_gozen/unbroken", "group": "impact", "desc": "The naginata's butt slammed into the ground: a wooden thock and an armour rattle."},
+    {"id": "tomoe_gozen/pines", "group": "state", "desc": "Wind through a pine grove and falling petals (Awakening opening)."},
+    {"id": "tomoe_gozen/payoff", "group": "payoff", "desc": "Payoff sting: a taiko double strike under a bright biwa pluck."},
+    {"id": "tomoe_gozen/hero_X", "group": "impact", "desc": "The warhorse bursting out of the petal swirl: a rush of petals and a neigh."},
+    {"id": "tomoe_gozen/hero_C", "group": "impact", "desc": "The ghostly horse rising under her saddle: a hollow whinny and creaking leather."},
+    {"id": "tomoe_gozen/hero_F", "group": "impact", "desc": "Onda's thirty ghost riders: a distant thunder of hooves and clattering armour."},
+    {"id": "tomoe_gozen/hero_Awaken", "group": "state", "desc": "The white spectral horse: a bright, bell-like whinny and a gust of petals."}
+  ]
+}
