@@ -1,0 +1,331 @@
+{
+ "kit": "The Firebird",
+ "identity": "Living flame with wings and a dancer's poise: she scatters burning feathers across the field, calls them home through her enemies and dances a whole court off its feet before she sings it to sleep.",
+ "signature": {
+  "name": "Feathers of Flame",
+  "rule": "She sheds a burning feather when she dashes or flies (one per 15 studs), when she's hit (max one per 0.5 s) and with her moves (M1 4, Z x3, X burst x3, V one per dancer, F x12). Each feather stands in the ground for 15 s (max 12; awakened 25 s, max 18) with a 6-stud glow: enemies in it are revealed and burn lightly each second, allies heal 1% per second (2% awakened). Enemies stand on a feather for 1 s to stamp it out. Every Feather Flies Home (C) recalls them all through her enemies, or its hold gives three to an ally.",
+  "hud": "A fan of 12 feather pips arched over her health bar (18 when awakened), one lit for each feather on the field, each pip dimming as its 15 s runs out. The C icon shows how many feathers it would call home and turns gold at 4 or more (the stun count). Under the fan, a gold wing-arc is the 4 s flight meter.",
+  "body_tell": "Each feather on the field is a missing plume in her tail of flame, so enemies can count how big the next recall will be: a full tail means nothing to call home, a tail of bare glowing quills means a field full of feathers. When the field is full (12, or 18 awakened) she shakes out her wings (the WingShake overlay). In flight her wings beat every 0.5 s and drop embers, so a flying Firebird is easy to spot.",
+  "marks": "Feathers stand upright like candles, each with a 6-stud glow ring on the ground. An enemy hit by all three Z feathers is Aglow: a gold outline with flame wisps for 4 s. A caged enemy sits in a golden birdcage hung with bells (root ring, then a 4 s bell icon while revealed). A small feather pip stacks over anyone a recalled feather passes through; at 4 (3 awakened) they flash and are stunned. Dancers spin inside the firelight ring, then carry dizzy stars for 2 s; Lullaby targets show a slow drifting 'z' (drowsy), then sparkling 'z's (asleep).",
+  "sound": "A soft bright plink each time a feather is shed, a little hiss when one is stamped out, a rising chime when she calls them home, a bright plumage flourish when the field is full, and a warm bell when an enemy becomes Aglow."
+ },
+ "passive": "No Guard Could Catch Her: an M1 from a player without Iron Will passes through her flame (the Flicker clip: she sways aside like a candle flame in a draught and re-forms, with a flicker sound; the attacker loses 5 stamina). Hold jump in the air to fly at sprint speed for up to 4 s (the Flight loop: stretched out like a diving bird, a wingbeat every 0.5 s, a feather shed every 15 studs; the wing-arc meter drains and refills on landing). A water or ice hit ends her flight at once.",
+ "m1": "The four flame-wing slashes are kept: a backhand wing sweep, a rising arabesque cut, a pirouette with both wings out, and a hop and wing-clap down that sheds a feather at the target's feet (the shed plink). Hits 1-3 Light, hit 4 Medium. No M1 hold in the design.",
+ "moves": {
+  "Z": {
+   "stage1": "She turns her back, folded in her wings, crouched like a bird on a branch: a bright chime is the warning. The tail-flick back-kick at 0.63 s fans three feathers 35 studs (each hits the first enemy in its path: 0.3 s flinch; all three on one enemy: Aglow 4 s). Up and round in the air, she lands facing them at 1.19 s as the feathers plant like candles (three shed plinks). Lock ends 1.23 s.",
+   "recasts": [
+    {
+     "name": "Light the Candles",
+     "desc": "0.8 s window: she curtsies and the three planted feathers flare as candle pillars (6 studs each, Medium, Payoff on an Aglow target) and are spent. The choice: damage now, or leave the three feathers on the field for their glow, the C recall, the V hold and the F pillars, and keep the 20% refund.",
+     "new": true
+    }
+   ],
+   "tail": "She stays low in the curtsy, wings spread, while embers drift up from the candles.",
+   "hitstop": "Feather fan Medium; Light the Candles Medium + Payoff.",
+   "warning": "The bright chime and her back turned, folded in her wings; the fan spreads 40 degrees, so close in or slip between the feathers."
+  },
+  "X": {
+   "stage1": "The golden cage held high on one leg, its bells jingling (the warning). A two-handed heave at 0.69 s; the cage arcs 40 studs in 0.5 s and she claps at 1.16 s as it snaps shut on the first enemy (root 1.2 s, they can still attack out of it; the bells ring and reveal them for 4 s). Lock ends 1.28 s.",
+   "recasts": [
+    {
+     "name": "Burst the Cage",
+     "desc": "0.8 s window, only if the cage caught someone: she jingles the bells by her ear and the cage bursts at once (launch 8 studs, 3 feathers shed around them, Heavy + Payoff). The choice: burst it early to launch them into her next move, or leave them rooted the full 1.2 s for an M1 string (it bursts by itself when the root ends) and keep the 20% refund. The design names this recast.",
+     "new": false
+    }
+   ],
+   "tail": "Arms flung wide on one toe, the other leg back, while the feathers drift down around them.",
+   "hitstop": "Cage shut Heavy (a root); the burst Heavy + Payoff.",
+   "warning": "The bells jingling on the cage held high, then its slow visible arc: sidestep it."
+  },
+  "C": {
+   "stage1": "She reaches out palms-up as every feather on the field lifts (a rising chime: the warning), hauls them home hand over hand through her foes (Light at 0.59 s and 0.78 s; each feather deals a sixth of the damage, full at 6) and arches back as they strike her wings at 0.95 s (Heavy; an enemy pierced by 4 or more is stunned 0.8 s, 3 when awakened; she heals 2% per feather caught). She folds them to her chest, poised on her toes. Lock ends 1.27 s.",
+   "recasts": [
+    {
+     "name": "Fan Them Out",
+     "desc": "0.7 s window: she whirls and throws the caught feathers straight back out as a 14-stud fan of flame (Medium) that re-plants up to 6 of them in a ring round her. The choice: the heal (2% per feather), or a fresh ring of feathers around her plus the hit, ready for the V hold or the F pillars.",
+     "new": true
+    }
+   ],
+   "tail": "The fan of flame held open behind her, up on her toes, as the embers settle.",
+   "hitstop": "Hauls Light; the arrival Heavy; Fan Them Out Medium.",
+   "warning": "Every feather on the field lifts with a rising chime: never stand between a feather and her. Her bare tail shows how many will come."
+  },
+  "V": {
+   "stage1": "Arms rise into fifth position on one toe while the 30-stud ring of firelight flares for 0.8 s (a crashing chord: the warning). At 0.8 s the court is swept into the whirl (unable to attack or cast) and she whips three fouette turns (flame hits Light at 0.87, 1.09 and 1.29 s; the ring adds the fourth), shedding a feather on every dancer. Lock ends 1.44 s. Left alone, the whirl ends at 2.0 s and flings them 12 studs outward, dizzy (20% slow, 2 s).",
+   "recasts": [
+    {
+     "name": "Grand Jete",
+     "desc": "0.6 s window (it closes as the whirl ends): a split-leap ends the dance at once and flings the whole court inward to her feet (0.6 s knockdown, Heavy + Payoff) instead of 12 studs outward and dizzy. The choice: a heap at her feet for M1s, C or F, or the space, the slow and the 20% refund.",
+     "new": true
+    }
+   ],
+   "tail": "She lands and sinks into a deep reverence, wings swept low behind her.",
+   "hitstop": "Fouettes Light x3; the jete Heavy + Payoff.",
+   "warning": "The ring of firelight shows on the ground for 0.8 s before the dance takes anyone: get out of 30 studs."
+  },
+  "F": {
+   "stage1": "Super armour from 0.3 s. She bows in her wings and floats up singing (the lullaby is the warning, 0-1.2 s) while 12 feathers shower into the 60-stud circle (18 awakened). 1.2-3.2 s she rocks the song while the court grows drowsy (35% slow); 3.2-4.7 s they sleep (an ally's hit wakes them) while she cradles the glowing egg overhead; at 4.73 s she tears it open (the crack) and dives to one knee as every feather in the circle erupts in a 6-stud pillar of dawn (Ultimate), with a second wave just after. Super armour ends 4.93 s; lock ends 5.18 s. Max 60% of a same-level player's health.",
+   "recasts": [],
+   "tail": "Still on one knee, she raises both wings to the sunrise.",
+   "hitstop": "Egg pillars Ultimate; the second pillar wave Light.",
+   "warning": "The soft lullaby and golden embers falling like snow over 60 studs; stamp out feathers near you before the egg breaks."
+  },
+  "Awaken": {
+   "stage1": "Curled on the ground in her wings like an egg, two heartbeats (the heartbeat sound), she unfurls, rises with palms joined in a point of flame (the lullaby's opening phrase) and bursts into the blazing bird-woman with a tail of twelve white-hot feathers: the change at the model swap.",
+   "recasts": [],
+   "tail": "She turns in the air beating her new wings (wingbeats), then glides down into an arabesque with a shed plink.",
+   "hitstop": "none",
+   "warning": "The darkening sky and the slow double heartbeat."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z fan: three feathers planted 35 studs out, behind the target",
+   "payoff": "C Every Feather Flies Home",
+   "result": "The feathers fly home straight back through the target; with the M1 4 feather and any shed nearby that's 4+, a 0.8 s stun (state payoff decided by game code, Payoff sting)."
+  },
+  {
+   "setup": "X cage (root 1.2 s, revealed)",
+   "payoff": "M1 x4, then the recast Burst the Cage",
+   "result": "Launch 8 studs with Heavy + Payoff hitstop; the 3 feathers it sheds sit right round the target for a C recall while they're in the air."
+  },
+  {
+   "setup": "Z three feathers on one enemy (Aglow 4 s)",
+   "payoff": "The Z recast Light the Candles",
+   "result": "The candle pillars on an Aglow target take the Payoff: bonus damage and the payoff sting."
+  },
+  {
+   "setup": "V dance (a feather shed on every dancer)",
+   "payoff": "F Lullaby",
+   "result": "Every dancer ends up asleep on their own feather, so the egg raises a pillar of dawn under each of them (Payoff)."
+  },
+  {
+   "setup": "V recast Grand Jete (the court in a heap at her feet, knocked down 0.6 s)",
+   "payoff": "C recast Fan Them Out or F",
+   "result": "The 14-stud fan of flame hits the whole heap at once and re-plants feathers under them."
+  },
+  {
+   "setup": "Feathers lying around the field (any source)",
+   "payoff": "V hold Dance on the Feathers",
+   "result": "Every feather flares into an 8-stud dance circle: enemies standing in one are whirled 0.8 s (2 hits) and that feather is spent."
+  }
+ ],
+ "status": [
+  {
+   "id": "Firebird_Feathers",
+   "on": "self",
+   "icon": "A fan of feather pips over her health bar, one lit per feather on the field",
+   "duration_s": null,
+   "sound": "the_firebird/shed",
+   "desc": "Feathers on the field (max 12, 18 awakened); C calls them all home."
+  },
+  {
+   "id": "Firebird_Feather",
+   "on": "zone",
+   "icon": "An upright burning feather with a 6-stud glow ring",
+   "duration_s": 15,
+   "sound": "the_firebird/stamp",
+   "desc": "Reveals and burns enemies, heals allies 1%/s; 1 s standing on it stamps it out (the hiss)."
+  },
+  {
+   "id": "Firebird_Flight",
+   "on": "self",
+   "icon": "A gold wing-arc under the feather fan",
+   "duration_s": 4,
+   "sound": "the_firebird/wingbeat",
+   "desc": "Flying at sprint speed; refills on landing; water or ice hits end it."
+  },
+  {
+   "id": "Firebird_Aglow",
+   "on": "target",
+   "icon": "A gold outline with flame wisps",
+   "duration_s": 4,
+   "sound": "the_firebird/aglow",
+   "desc": "Hit by all three Z feathers: revealed and burning; Light the Candles pays off on it."
+  },
+  {
+   "id": "Firebird_Caged",
+   "on": "target",
+   "icon": "A golden birdcage hung with bells",
+   "duration_s": 1.2,
+   "sound": "the_firebird/cage_shut",
+   "desc": "Rooted (can still attack out); revealed 4 s; bursts when it ends or on recast."
+  },
+  {
+   "id": "Firebird_Pierced",
+   "on": "target",
+   "icon": "Small feather pips stacking over the head",
+   "duration_s": 1,
+   "sound": "the_firebird/catch",
+   "desc": "Feathers recalled through them; at 4 (3 awakened) a 0.8 s stun."
+  },
+  {
+   "id": "Firebird_Dancing",
+   "on": "target",
+   "icon": "A spinning firelight ring at their feet",
+   "duration_s": 1.2,
+   "sound": "the_firebird/court_chord",
+   "desc": "Whirled along the ring, can't attack or cast (counts as a stun), then flung 12 studs."
+  },
+  {
+   "id": "Firebird_Dizzy",
+   "on": "target",
+   "icon": "Dizzy stars circling the head",
+   "duration_s": 2,
+   "sound": "the_firebird/court_chord",
+   "desc": "20% slow after the dance."
+  },
+  {
+   "id": "Firebird_Drowsy",
+   "on": "target",
+   "icon": "A slow drifting 'z'",
+   "duration_s": 2,
+   "sound": "the_firebird/lullaby",
+   "desc": "35% slow, then asleep."
+  },
+  {
+   "id": "Firebird_Asleep",
+   "on": "target",
+   "icon": "Sparkling 'z's",
+   "duration_s": 1.5,
+   "sound": "the_firebird/lullaby",
+   "desc": "Asleep until an ally's hit wakes them; the egg breaks as it ends."
+  },
+  {
+   "id": "Firebird_Gifted",
+   "on": "target",
+   "icon": "Three feathers circling an ally",
+   "duration_s": 10,
+   "sound": "the_firebird/answer",
+   "desc": "C hold: +10% damage, their hits burn; once, they can wave them and she comes (the Answer clip)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "the_firebird/shed",
+   "group": "state",
+   "desc": "A soft, bright plink as a burning feather drops and stands in the ground."
+  },
+  {
+   "id": "the_firebird/stamp",
+   "group": "state",
+   "desc": "A small hiss and puff as an enemy stamps a feather out."
+  },
+  {
+   "id": "the_firebird/flick_chime",
+   "group": "telegraph",
+   "desc": "A bright, high chime as she turns her back for the tail-flick (Z warning)."
+  },
+  {
+   "id": "the_firebird/feather_fan",
+   "group": "swing",
+   "desc": "Three feathers whistling out in a fan, each a slightly different pitch."
+  },
+  {
+   "id": "the_firebird/candles",
+   "group": "impact",
+   "desc": "Three soft whumps of candle flame catching, one after another (Z recast)."
+  },
+  {
+   "id": "the_firebird/cage_bells",
+   "group": "telegraph",
+   "desc": "Tiny bells jingling on the golden cage (X warning; also the recast's jingle)."
+  },
+  {
+   "id": "the_firebird/cage_shut",
+   "group": "impact",
+   "desc": "The cage slamming shut with a crash of bells (X catch)."
+  },
+  {
+   "id": "the_firebird/cage_burst",
+   "group": "impact",
+   "desc": "The cage bursting open in a flutter of feathers and a last bell chime (X recast)."
+  },
+  {
+   "id": "the_firebird/recall",
+   "group": "telegraph",
+   "desc": "A rising chime as every feather on the field lifts at once (C warning)."
+  },
+  {
+   "id": "the_firebird/catch",
+   "group": "impact",
+   "desc": "A rush of feathers striking her wings, ending on a warm chord as she catches them."
+  },
+  {
+   "id": "the_firebird/fan_flame",
+   "group": "swing",
+   "desc": "A fan of flame snapping open with a rustle of feathers (C recast)."
+  },
+  {
+   "id": "the_firebird/court_chord",
+   "group": "telegraph",
+   "desc": "A crashing orchestral chord as the ring of firelight flares (V warning)."
+  },
+  {
+   "id": "the_firebird/jete",
+   "group": "swing",
+   "desc": "A harp glissando sweeping up as she leaps (V recast)."
+  },
+  {
+   "id": "the_firebird/lullaby",
+   "group": "telegraph",
+   "desc": "A soft, shimmering lullaby that carries across the 60-stud circle (F warning)."
+  },
+  {
+   "id": "the_firebird/egg_crack",
+   "group": "impact",
+   "desc": "A bright glassy crack as the glowing egg breaks."
+  },
+  {
+   "id": "the_firebird/heartbeat",
+   "group": "state",
+   "desc": "A slow, warm heartbeat inside the egg of wings (Awaken)."
+  },
+  {
+   "id": "the_firebird/wingbeat",
+   "group": "loop",
+   "desc": "A deep whoomp of wings of flame on each downstroke (flight)."
+  },
+  {
+   "id": "the_firebird/flicker",
+   "group": "state",
+   "desc": "A soft fluttering crackle as an M1 passes through her flame."
+  },
+  {
+   "id": "the_firebird/full_plumage",
+   "group": "state",
+   "desc": "A bright rising flourish of chimes as she shakes out her wings: the field is full."
+  },
+  {
+   "id": "the_firebird/answer",
+   "group": "state",
+   "desc": "A distant bird-call rising as she answers a waved feather."
+  },
+  {
+   "id": "the_firebird/aglow",
+   "group": "state",
+   "desc": "A warm bell as an enemy is set Aglow."
+  },
+  {
+   "id": "the_firebird/payoff",
+   "group": "payoff",
+   "desc": "The Firebird's sting: a ringing bird-cry over a bright bell chord."
+  },
+  {
+   "id": "the_firebird/hero_X",
+   "group": "impact",
+   "desc": "The ornate cage of flame landing: a deep gong under jingling bells."
+  },
+  {
+   "id": "the_firebird/hero_F",
+   "group": "payoff",
+   "desc": "The egg of dawn: a swelling choir that bursts into a bright major chord."
+  },
+  {
+   "id": "the_firebird/hero_Awaken",
+   "group": "payoff",
+   "desc": "The phoenix spreading: a soaring cry over a sunrise swell."
+  }
+ ]
+}

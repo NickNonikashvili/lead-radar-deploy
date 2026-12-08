@@ -1,0 +1,298 @@
+{
+ "kit": "Leonardo",
+ "identity": "The man who drew the future: every move is a quick ink Sketch that leaves a blueprint, and casting it again on that blueprint Builds the real machine.",
+ "signature": {
+  "name": "From Sketch to Machine",
+  "rule": "A move's first cast does its light Sketch version and leaves a glowing blueprint on the ground for 20 s; casting it again within 12 studs of that blueprint Builds the real invention (a machine with its own health). Holding a move casts its Mirror Writing version: built backward, doing something reversed, needing no blueprint but lasting half as long.",
+  "hud": "Four small notebook pages beside the cooldowns, one per move (Z X C V). A blank page: no blueprint. A sepia sketch with a 20 s ring draining round it: a blueprint is on the field. The page glows blueprint-blue when he stands within 12 studs of it (the next cast Builds). A brass page with a health sliver: that machine is standing. Mirror Writing shows the page's lettering flipped while a hold charges.",
+  "body_tell": "When he stands within 12 studs of one of his blueprints, his notebook is open at his chest and the quill scribbles fast on a glowing blue page (the Scribble upper-body overlay, with a scratching loop): his next cast there is a Build. Away from blueprints the notebook is shut under his arm. The blueprints themselves lie on the ground in sepia lines that everyone can see, each shaped like its machine (a triangle of barrels, a ring, a pair of wings, a giant bow).",
+  "marks": "On the ground: each blueprint is a sepia diagram with a 20 s ring (visible to enemies, so they can stand on or break it before he returns). Each built machine has a brass gear icon and its own health bar (organ 8 s, car 6 s, ornithopter 6 s, crossbow 10 s). On targets: Popped (X Sketch, cannon icon, 0.6 s), Knocked Down (C drop, 0.6 s), Pinned (V Build near a wall, a bolt icon with a 0.8 s ring), Winched (V hold, a rope icon), Lily Stunned (F, a lily with a 1.0 s ring). Allies healed by the lilies get a white lily icon for 1 s.",
+  "sound": "Blueprint laid: quill_scratch. Build: build_clockwork (gears ratcheting into place and a brass clank). Mirror Writing release: mirror_page (a page riffled backward). A machine breaks or a blueprint fades: gear_spill."
+ },
+ "passive": "Seven Thousand Pages: machines get +30% health and every Build takes 1.5 s off his other cooldowns (the HUD pages tick). He sees enemy traps, constructs and invisible players within 40 studs as sepia outlines through walls (an outline effect only, no clip). Form bonus: +10% max health.",
+ "m1": "Kept: the great diagonal quill stroke onto one knee, the pirouette drawing an ink circle, the stroke rising from floor to sky (pop-up), the inkpot flicked in a sepia splash (6-stud knockback). No hold attack in the design, so no M1 hold. While flying the ornithopter, M1 drops ink bombs from the frame (an effect over the Pilot loop).",
+ "moves": {
+  "Z": {
+   "stage1": "Sketch: one quill stroke from left to right lays a rank of eleven ink barrels, the quill cocked by his ear and flicked out like a dart at 0.71 s: one rank fires, 11 pellets in a 40-stud fan (Light, 0.2 s flinch), and the triangle blueprint stays where he stood. Lock 0.95 s.",
+   "recasts": [
+    {
+     "name": "Build",
+     "desc": "Within 12 studs of the blueprint: three strokes draw the triangle frame, the quill rises like a conductor's baton (the tap of the baton is the warning) and comes down; the real 33-barrel organ gun fires its first rank 0.97 s in (Medium, Payoff) and he steps aside presenting it. It stands 8 s, firing a rank of 11 at the nearest enemy within 45 studs every 1.2 s. The chained clip opens a 1.5 s window; game code keeps the recast offered while the blueprint lasts and he is near it. Build now to zone the spot, or save the blueprint for F's roar.",
+     "new": true
+    }
+   ],
+   "hold": "Mirror Writing: from the cocked quill straight into the downbeat: the ranks fold together and all 33 barrels fire at once in a 50-stud fan (8-stud knockback), then the organ crumples into ink.",
+   "tail": "He leans back from the smoke with an arm across his face, then a hand on his chin, admiring the machine.",
+   "hitstop": "Sketch rank Light; Build first rank Medium (Payoff)",
+   "warning": "The quill scratch of the stroke, then the quill cocked by his ear; for the Build, the baton raised high with a tap."
+  },
+  "X": {
+   "stage1": "Sketch: crouched, he spins once tracing a 14-stud blueprint ring with the quill, crosses his arms on his chest and punches them out at 0.87 s: eight ink cannon puffs burst in a ring and pop enemies 6 studs up (Medium). Lock 1.13 s, a combo starter.",
+   "recasts": [
+    {
+     "name": "Build",
+     "desc": "Within 12 studs of the ring: his hands meet over his head as the riveted turtle shell folds up round him, he drops into the driver's crouch and shoves the cranks: the first cannon volley rings out to 20 studs (Medium, Payoff; knockback 10). For 6 s he drives it (the Pilot loop): 40% damage reduction, rams for 10-stud knockback, a ring every 1 s. Take it at once to catch the popped-up enemies as they land, or keep the ring for later.",
+     "new": true
+    }
+   ],
+   "hold": "Mirror Writing: the shell folds up backward, the gears turn the wrong way and he whirls in place like a top for four volleys (every 0.45 s; the game loops the spin to 3 s), flinging everyone within 8 studs outward 10 studs, then wobbles dizzy with a hand to his head.",
+   "tail": "He leans up out of the hatch and ticks it off in the air.",
+   "hitstop": "Sketch ring Medium; Build volley Medium (Payoff); hold volleys Medium x3, last Heavy",
+   "warning": "The quill scratching the ring on the floor during the spin, then the arms crossed tight."
+  },
+  "C": {
+   "stage1": "Sketch: a wing drawn along each arm, the wings snap open (wing_snap), one beat down into a crouch and LEAP at 0.77 s, 25 studs up (the downdraft gives anyone at his feet a Light shove), then he glides banked for 3 s. A small wing blueprint stays at the take-off spot. Lock 1.19 s.",
+   "recasts": [
+    {
+     "name": "Pyramid Drop",
+     "desc": "While gliding (1.5 s window): the wings fold over his head into the cream linen pyramid and he drifts straight down into a blueprint crater, no fall damage, knocking down everyone within 10 studs for 0.6 s (Heavy). The pyramid's shadow marks the landing. Keep gliding to escape, or drop on the crowd below.",
+     "new": true
+    }
+   ],
+   "variants": "Build (selector 'blueprint'): cast on the ground within 12 studs of a C blueprint, Leonardo_C_Build plays instead of the Sketch: brass ribs rise along his arms, two wing beats and lift-off at 0.76 s (Light downdraft); then 6 s of free flight at 40 studs/s with 3 climbs (the Pilot loop), M1 dropping 8-stud ink bombs. Lock 1.16 s.",
+   "hold": "Mirror Writing: the auto release plays the leap straight into the fold and the pyramid drop onto the same area (the landing should use the Pyramid Drop's knockdown: see the report).",
+   "tail": "He stands and brushes the ink feathers off his sleeve.",
+   "hitstop": "Take-off downdraft Light; pyramid landing Heavy",
+   "warning": "The parchment wings snapping open, then the crouch; for the drop, the folding linen and its shadow on the ground."
+  },
+  "V": {
+   "stage1": "Sketch: one great arc over his head draws a 40-stud crossbow outline, both hands thrust out the stock (a sepia aim line shows), the string is drawn back to his chest (a deep creak) and TWANG at 1.24 s: one ink bolt flies 80 studs, piercing everything in line (Medium, one tier lower than the Build). The outline stays as the blueprint. Lock 1.38 s.",
+   "recasts": [
+    {
+     "name": "Build",
+     "desc": "Within 12 studs of the outline: his hands slam down on the stock as it hardens into oak and brass on six wheels, three turns of the windlass crank, the trigger lever yanked: the massive bolt flies 120 studs, piercing, 0.98 s in (Heavy, Payoff); anyone within 10 studs of a wall is pinned to it (0.8 s stun), others knocked back 10. The bow stays 10 s and he or an ally can crank it again every 2.5 s (each shot replays this clip). Build it at once while they are lined up, or wait until they back toward a wall.",
+     "new": true
+    }
+   ],
+   "hold": "Mirror Writing: strung backward, the bolt flies out trailing a rope and hooks the first enemy; three reverse turns of the windlass winch them 40 studs back to the bow, landing at 1.0 s (Medium).",
+   "tail": "He shades his eyes to watch the bolt fly.",
+   "hitstop": "Sketch bolt Medium; Build bolt Heavy (Payoff); hold hook and catch Medium",
+   "warning": "The sepia aim line and the creak of the string drawn back (0.26 s before the Sketch bolt); for the Build, three ratchets of the windlass."
+  },
+  "F": {
+   "stage1": "The notebook presented, a page flung up, the lion sketched in strokes (a pirouette for the mane, the legs stabbed in) while a blueprint circle spins over 45 studs; at 1.18 s the brass plates, gears and copper mane assemble a 28-stud clockwork lion round him (the change, super armour on). Its first roar at 1.77 s (Heavy, 20-stud cone, knockback 20) Builds every blueprint he has on the field. Super armour ends 2.07 s. Lock 2.27 s. For 20 s: +50% max health, LionSwipe M1s (15 studs), Z becomes LionPounce (40 studs, knockdown) and X becomes LionRoar (20 studs, knockback 20).",
+   "recasts": [
+    {
+     "name": "Lilies",
+     "desc": "Any time in the form (the chained clip opens 1.5 s; game code keeps it offered for the 20 s): arms crossed on his chest while the lion's chest glows and creaks (0.5 s), then flung open like cathedral doors: lilies pour out in a 45-stud cone, healing allies 15% and striking enemies with a 1.0 s stun (Ultimate, Payoff), and the form ends. Open early to save an ally, or stay a lion for the full 20 s.",
+     "new": false
+    }
+   ],
+   "tail": "Proud, a hand on his chest while lilies drift down, then the notebook back up.",
+   "hitstop": "First roar Heavy; lilies Ultimate (Payoff); LionSwipe Light then Medium; LionPounce Heavy; LionRoar Heavy",
+   "warning": "The blueprint circle spinning out for 1.2 s before the lion stands (break his blueprints before it roars); the chest glows and creaks before the lilies."
+  },
+  "Awaken": {
+   "stage1": "He draws a circle round himself (quill scratch), stands in the square with arms level, then steps into the circle with arms raised (the change); the two poses strobe like four arms sketching at once (a page riffled), a slow turn inside the gold circle, the notebook closed, head bowed.",
+   "recasts": [],
+   "tail": "The notebook held closed, then his guard.",
+   "hitstop": "The circle pose freeze (non-contact)",
+   "warning": "The gold ink circle spinning out round him."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X Sketch: the cannon ring pops them 6 studs up",
+   "payoff": "X Build at once (the car's first volley as they land), then Z Sketch as they fall",
+   "result": "The design combo: the Build volley gets the Payoff hitstop on targets still in the air, the car rams them 10 studs, and the Z rank catches them on the way down."
+  },
+  {
+   "setup": "Blueprints left on the field by Z, X, C and V Sketches",
+   "payoff": "F: the lion's first roar",
+   "result": "Every blueprint Builds at once with no recast needed (organ, car shell, ornithopter frame, crossbow) while the roar knocks enemies back 20 studs; each Build ticks 1.5 s off his cooldowns."
+  },
+  {
+   "setup": "V Build's bolt sends an enemy flying near a wall",
+   "payoff": "M1 x3 or Z Sketch on the pinned target",
+   "result": "Pinned 0.8 s: the bolt's Payoff hitstop, then a free string while they hang on the wall."
+  },
+  {
+   "setup": "V hold (Mirror) hooks an enemy 40 studs away",
+   "payoff": "Winched into the Z organ's fan or the X car's ring",
+   "result": "They land in front of a standing machine: the next rank or volley hits them point blank."
+  },
+  {
+   "setup": "C Sketch glide over a crowd",
+   "payoff": "C recast Pyramid Drop",
+   "result": "Knockdown 0.6 s on everyone within 10 studs of the landing, then X Sketch's ring pops them back up."
+  }
+ ],
+ "status": [
+  {
+   "id": "Leonardo_Blueprint",
+   "on": "zone",
+   "icon": "Sepia diagram of the machine on the ground",
+   "duration_s": 20,
+   "sound": "leonardo/quill_scratch",
+   "desc": "A Sketch's blueprint: cast the same move within 12 studs to Build. Enemies can see it."
+  },
+  {
+   "id": "Leonardo_Machine",
+   "on": "zone",
+   "icon": "Brass gear with a health bar",
+   "duration_s": null,
+   "sound": "leonardo/build_clockwork",
+   "desc": "A built invention: organ 8 s, car 6 s, ornithopter 6 s, crossbow 10 s (Mirror builds half as long). Breaks with gear_spill."
+  },
+  {
+   "id": "Leonardo_NearBlueprint",
+   "on": "self",
+   "icon": "Glowing blue notebook page",
+   "duration_s": null,
+   "sound": "leonardo/scribble",
+   "desc": "Within 12 studs of a blueprint: the next cast of that move Builds (the Scribble overlay)."
+  },
+  {
+   "id": "Leonardo_Popped",
+   "on": "target",
+   "icon": "Little ink cannon",
+   "duration_s": 0.6,
+   "sound": "leonardo/cannon_ring",
+   "desc": "X Sketch: popped 6 studs up."
+  },
+  {
+   "id": "Leonardo_Pinned",
+   "on": "target",
+   "icon": "Crossbow bolt with a 0.8 s ring",
+   "duration_s": 0.8,
+   "sound": "leonardo/twang",
+   "desc": "V Build within 10 studs of a wall: stunned against it."
+  },
+  {
+   "id": "Leonardo_Winched",
+   "on": "target",
+   "icon": "Coiled rope",
+   "duration_s": 1.0,
+   "sound": "leonardo/windlass",
+   "desc": "V hold: being winched 40 studs to the bow."
+  },
+  {
+   "id": "Leonardo_LionForm",
+   "on": "self",
+   "icon": "Brass lion head with a 20 s ring",
+   "duration_s": 20,
+   "sound": "leonardo/lion_roar",
+   "desc": "F: +50% max health, lion attacks; recast opens the chest."
+  },
+  {
+   "id": "Leonardo_LilyStun",
+   "on": "target",
+   "icon": "White lily with a 1.0 s ring",
+   "duration_s": 1.0,
+   "sound": "leonardo/lilies",
+   "desc": "F Lilies: stunned (allies in the cone heal 15% instead)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "leonardo/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a clockwork chime that winds up and rings like a little brass bell tower."
+  },
+  {
+   "id": "leonardo/quill_scratch",
+   "group": "telegraph",
+   "desc": "A quick quill scratching across parchment: a blueprint being drawn."
+  },
+  {
+   "id": "leonardo/build_clockwork",
+   "group": "state",
+   "desc": "Gears ratcheting into place and a heavy brass clank: a Build."
+  },
+  {
+   "id": "leonardo/mirror_page",
+   "group": "state",
+   "desc": "A notebook page riffled backward with a shimmer: Mirror Writing."
+  },
+  {
+   "id": "leonardo/gear_spill",
+   "group": "state",
+   "desc": "Springs and cogs spilling with a clatter: a machine breaks or a blueprint fades."
+  },
+  {
+   "id": "leonardo/scribble",
+   "group": "loop",
+   "desc": "Fast, busy quill scribbling on a page: he is beside a blueprint."
+  },
+  {
+   "id": "leonardo/baton_tap",
+   "group": "telegraph",
+   "desc": "The quill tapped on the notebook's spine like a conductor's baton."
+  },
+  {
+   "id": "leonardo/organ_fire",
+   "group": "impact",
+   "desc": "A rolling ripple of small cannon puffs and a clockwork clatter: one rank firing."
+  },
+  {
+   "id": "leonardo/cannon_ring",
+   "group": "impact",
+   "desc": "Eight cannon puffs in a turning ring, a deep pop-pop-pop."
+  },
+  {
+   "id": "leonardo/shell_fold",
+   "group": "swing",
+   "desc": "Riveted brass and oak plates folding up with a creak and a clunk."
+  },
+  {
+   "id": "leonardo/wing_snap",
+   "group": "telegraph",
+   "desc": "Parchment wings snapping open with a ratcheting whir."
+  },
+  {
+   "id": "leonardo/wing_beat",
+   "group": "swing",
+   "desc": "A big leathery wing beat with a rush of air."
+  },
+  {
+   "id": "leonardo/parachute",
+   "group": "swing",
+   "desc": "Linen snapping taut into a pyramid, then a soft flutter."
+  },
+  {
+   "id": "leonardo/bow_draw",
+   "group": "telegraph",
+   "desc": "The deep wooden creak of a huge bow string drawn back."
+  },
+  {
+   "id": "leonardo/windlass",
+   "group": "telegraph",
+   "desc": "A worm-gear windlass ratcheting, three clicks per turn."
+  },
+  {
+   "id": "leonardo/twang",
+   "group": "impact",
+   "desc": "A deep TWANG that shakes the ground and a bolt whistling away."
+  },
+  {
+   "id": "leonardo/page_flip",
+   "group": "telegraph",
+   "desc": "A notebook flung open and a page torn out."
+  },
+  {
+   "id": "leonardo/lion_roar",
+   "group": "impact",
+   "desc": "A clockwork lion's roar: brass horns, grinding gears and a rumble."
+  },
+  {
+   "id": "leonardo/chest_creak",
+   "group": "telegraph",
+   "desc": "Great brass doors creaking and a warm glow humming (0.5 s before the lilies)."
+  },
+  {
+   "id": "leonardo/lilies",
+   "group": "impact",
+   "desc": "A soft whoosh of a storm of petals with a bright choir chord."
+  },
+  {
+   "id": "leonardo/hero_F",
+   "group": "impact",
+   "desc": "The clockwork lion assembling: plates clanging, gears spinning up, a copper mane springing out."
+  },
+  {
+   "id": "leonardo/hero_Awaken",
+   "group": "payoff",
+   "desc": "The Vitruvian circle and square ringing out in gold, a sustained chord."
+  }
+ ]
+}

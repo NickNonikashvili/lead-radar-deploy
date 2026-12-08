@@ -1,0 +1,110 @@
+{
+  "kit": "Grey_Eyed_Strategist",
+  "identity": "A hoplite who learns you as you fight: every move she beats gets weaker against her, until her mirror shield hands it straight back. A held read, then one exact strike.",
+  "signature": {
+    "name": "Studied",
+    "rule": "Every enemy move she blocks, parries (C) or dodges so it misses is Studied for that enemy for the rest of the fight: -25% damage to her, -40% once studied twice, and its hitbox shows to her as a silver outline 0.3 s before it fires. C turns a Studied move back on its user. X's war cry Studies every move it interrupts; inside F's field her allies share her Studied list.",
+    "hud": "A silver owl-eye badge beside her health bar that blinks on each new study. Under every enemy's name: a row of small move icons (Z X C V F) with one or two silver ticks for each Studied move; a move at two ticks gets a grey-gold frame.",
+    "body_tell": "Her eyes glow storm-blue and the small owl on her left shoulder snaps its head toward whoever she has studied most. Each time a move is Studied her eyes and the shield's rim flash silver (Study sidestep, C_Studied brace), readable from 40 studs. While F is up, Victory's laurel ring hovers over allies who share the list.",
+    "marks": "On the enemy: a small silver owl-eye glyph over the head for 1 s after one of their moves is Studied (two glyphs at the second study). For her only: the silver hitbox outline 0.3 s before a Studied move fires. Z adds the guided mark (an owl-eye glyph with a thin silver thread back to her, 4 s, 6 s if they last cast a Studied move).",
+    "sound": "A quill-scratch and a clear silver chime when a move is Studied (grey_eyed_strategist/studied), a lower double chime at the second study; the mirror ring when C catches a move; a hollow silver echo when it is turned back. Everyone near hears the chime, so enemies know a move has just been learned."
+  },
+  "passive": "Sprang Forth Armed: she starts every fight with Armor worth 15% of max health; when it rebuilds after 8 s out of combat she rolls her shoulders and draws the shield across her chest as the bronze locks on (Rearmed, upper body, a bronze click). Her owl turns its head toward any hidden or invisible enemy within 30 studs and she glances the same way, the spear point tipping after it (OwlWatch, upper body, a soft hoot) - the tell her team reads.",
+  "m1": "The five-hit spear-and-shield drill is kept (whirling thrust, low thrust from behind the shield, shoulder-led shield bash that staggers, flat ankle sweep, two-handed long lunge pushing 10 studs). The bash now rings bronze (grey_eyed_strategist/shield_bash); the low thrust's hip turn moved into the chest to keep her feet on the floor. No hold M1 in the design, so none added.",
+  "moves": {
+    "Z": {
+      "stage1": "Two fingers to her brow (the owl-eye chime: the warning), the small slow silver glint flicked 90 studs (tier 2), and her left hand traces the curve the next guided blow will take: lock 1.03 s.",
+      "recasts": [
+        {"name": "Spear Home", "desc": "On hit only, 0.8 s window: she cocks the spear javelin-high and levels it at the mark; a silver phantom spear flies the curve she traced and is the guided attack itself (+25%, pierces shields and damage reduction, Payoff), spending the mark. Skip it and the mark waits 4 s (6 s) for an ally's big hit or her M1 drill, with the 20% refund.", "new": true}
+      ],
+      "tail": "The spear is lifted off the line and grounded upright at her side while she watches the mark.",
+      "hitstop": "Glint Light; Spear Home Medium + Payoff",
+      "warning": "The owl-eye chime as her fingers touch her brow (grey_eyed_strategist/owl_glint), 0.4 s before the slow glint leaves."
+    },
+    "X": {
+      "stage1": "Curled under the golden dome (it shows for 0.3 s: the warning), the dome splits like a brow and she bursts out in the air with the war cry (interrupts every cast, hold and channel within 30 studs; interrupted moves are Studied), flies 25 studs spear-first under super armour and lands in a lunge (stagger, tier 3): lock 1.23 s.",
+      "recasts": [
+        {"name": "The Clouds Stood Still", "desc": "0.6 s window: she plants and cries again from the ground: everyone within 30 studs is pushed 10 studs and slowed 40% for 2 s while the clouds stall overhead. A real choice: peel and buy space, or skip it to keep the staggered enemies close for the M1 drill (the combo route) and take the 20% refund.", "new": true}
+      ],
+      "tail": "She settles into the hoplite guard while the stalled clouds start to move again.",
+      "hitstop": "Burst cry Medium; landing Heavy; second cry Medium",
+      "warning": "The dome's rising golden hum (grey_eyed_strategist/dome) for 0.3 s, then the thunderclap cry."
+    },
+    "C": {
+      "stage1": "Side-on behind the raised mirror shield for exactly 0.8 s (ParryStart to ParryEnd), then the shield sweeps aside and she thrusts through the gap (15 studs): lock 1.47 s. A move that touches the shield inside the window plays an outcome instead: C_Studied (driven into a pike brace, the move is Studied) or C_TurnedBack (already Studied: the shield turns outward and the move flies home as a silver echo at its own tier, max 4, without its CC; Payoff).",
+      "recasts": [],
+      "tail": "The shield comes back to her face and the spear is recocked.",
+      "hitstop": "Thrust Medium; TurnedBack echo Heavy + Payoff",
+      "warning": "The mirror ring as the shield comes up (grey_eyed_strategist/shield_up): attackers know the window is open for 0.8 s."
+    },
+    "V": {
+      "stage1": "Three knocks of the spear butt on the floor (the herald's knock: the warning), an open-armed presentation as the 30-stud wooden horse rolls 60 studs along her aim (knockdown, tier 4); it then stands as cover: lock 1.48 s.",
+      "recasts": [
+        {"name": "The Hatch Bursts", "desc": "1.5 s window (the longest a recast window can be): she raises her left fist for the signal and drops the spear point at the horse; its hatch bursts and bronze warriors pour out in a 25-stud ring (tier 5, knockback 15). Skip it and the horse stands 6 s as climbable cover for her team, and still bursts on its own when it is broken.", "new": false}
+      ],
+      "tail": "Spear raised overhead in triumph while the warriors fan out.",
+      "hitstop": "Roll Heavy (knockdown); hatch burst Heavy",
+      "warning": "Three spear-butt knocks (grey_eyed_strategist/knock), then wooden wheels on stone; the raised fist is a 0.4 s tell before the hatch."
+    },
+    "F": {
+      "stage1": "Under super armour: the statue's pose while silver light floods 120 studs, Victory lifts from her raised hand at 1.5 s, three commanded dives (ahead, left, behind her right shoulder; Medium each), the crowning whirl overhead (the return is called 1 s before it lands) and the final dive received on one knee (Ultimate, Payoff: only enemies with a Studied move are struck). Super armour ends 0.3 s after the final dive; lock 4.49 s.",
+      "recasts": [],
+      "tail": "She rises with Victory back in her hand: the statue again, held.",
+      "hitstop": "Dives Medium x3; final dive Ultimate + Payoff",
+      "warning": "Silver light flooding 120 studs with a rising choir of wings, a whistle on each dive marker (0.6 s), and a long call 1 s before the final dive."
+    },
+    "Awaken": {
+      "stage1": "Kneeling in the ashes, the olive shoot rises into her cupped hands, she stands as the tree grows, whirls in the leaves and the crested helm flashes on: the change at the model swap.",
+      "recasts": [],
+      "tail": "She settles into the guard with the owl hooting on her crest and olive leaves drifting round her.",
+      "hitstop": "none",
+      "warning": "The olive shoot's creak and rustle, then the helm's bright flash."
+    }
+  },
+  "pairs": [
+    {"setup": "C tap: a move touches the mirror and is Studied (C_Studied)", "payoff": "C again when that move comes back", "result": "C_TurnedBack: it flies home as a silver echo at its own tier with the Payoff sting."},
+    {"setup": "X war cry interrupts a cast within 30 studs (the move is Studied, the caster staggered)", "payoff": "C or the Study sidestep against that move", "result": "It is already Studied: -25% at once, the silver outline warns her 0.3 s early, and C turns it straight back."},
+    {"setup": "Z: the guided mark on a target", "payoff": "Z recast Spear Home, or any ally attack within 20 studs", "result": "It curves home, pierces shields and damage reduction and deals +25% (Payoff)."},
+    {"setup": "Z mark on a target who last cast a Studied move", "payoff": "M1 drill after the X stagger", "result": "The mark lasts 6 s, long enough for the full X > M1 x5 route; the first drill hit is guided (+25%, pierce)."},
+    {"setup": "V: the horse rolls through them (knockdown) and stands", "payoff": "V recast: The Hatch Bursts", "result": "Knocked-down enemies are still beside the horse when the 25-stud ring of warriors lands (tier 5)."},
+    {"setup": "Studied moves gathered over the fight (Study sidesteps, C, X)", "payoff": "F: Victory's dives and final dive", "result": "She dives on anyone who casts a Studied move, and the final dive only strikes enemies with one: the Ultimate Payoff."}
+  ],
+  "status": [
+    {"id": "Studied", "on": "target", "icon": "A small move icon (Z X C V F) with one or two silver ticks under the enemy's name", "duration_s": null, "sound": "grey_eyed_strategist/studied", "desc": "That enemy move deals 25% less to her (40% at two ticks) and shows its hitbox to her 0.3 s early; C turns it back."},
+    {"id": "GuidedHome", "on": "target", "icon": "A silver owl-eye glyph with a thin thread", "duration_s": 4, "sound": "grey_eyed_strategist/mark", "desc": "The next attack aimed within 20 studs curves to them, pierces and deals +25% (6 s if they last cast a Studied move)."},
+    {"id": "GreyEyed_Dome", "on": "self", "icon": "A golden dome", "duration_s": 1.5, "sound": "grey_eyed_strategist/dome", "desc": "X hold: rooted inside the dome, -50% damage taken; every move that strikes it is Studied."},
+    {"id": "Stalled", "on": "target", "icon": "A grey cloud", "duration_s": 2, "sound": "grey_eyed_strategist/stall", "desc": "X recast: pushed 10 studs and slowed 40%."},
+    {"id": "GreyEyed_Mirror", "on": "self", "icon": "A round bronze mirror", "duration_s": 0.8, "sound": "grey_eyed_strategist/shield_up", "desc": "C: guarding from the front; the first move to touch it is Studied or turned back."},
+    {"id": "WoodenHorse", "on": "zone", "icon": "A wooden horse", "duration_s": 6, "sound": "grey_eyed_strategist/wheels", "desc": "V: climbable cover with 25% of her max health; bursts (25-stud ring) on recast or when broken."},
+    {"id": "Victory", "on": "zone", "icon": "A winged figure in a laurel ring", "duration_s": 10, "sound": "grey_eyed_strategist/victory_wings", "desc": "F: allies inside share Studied; Victory dives on casters of Studied moves."},
+    {"id": "Laurel", "on": "target", "icon": "A laurel crown (ally)", "duration_s": 2, "sound": "grey_eyed_strategist/laurel", "desc": "F: an ally crowned every 2 s deals +20% damage."},
+    {"id": "GreyEyed_Armor", "on": "self", "icon": "A bronze plate over the health bar", "duration_s": null, "sound": "grey_eyed_strategist/rearm", "desc": "Armor worth 15% of max health that absorbs damage first; rebuilds after 8 s out of combat."}
+  ],
+  "sounds": [
+    {"id": "grey_eyed_strategist/owl_glint", "group": "telegraph", "desc": "Z warning: a soft owl-eye chime as two fingers touch her brow, heard at 40 studs."},
+    {"id": "grey_eyed_strategist/mark", "group": "state", "desc": "The owl-eye glyph blinking onto the target: a tiny bell and a thread drawn taut."},
+    {"id": "grey_eyed_strategist/spear_home", "group": "impact", "desc": "The phantom spear bending home: a rising whistle into a bronze ping and a pierce crack."},
+    {"id": "grey_eyed_strategist/dome", "group": "telegraph", "desc": "X warning: a golden dome closing with a rising hum for 0.3 s."},
+    {"id": "grey_eyed_strategist/war_cry", "group": "voice", "desc": "The war cry: a ringing shout with a thunderclap under it (family-friendly, no words)."},
+    {"id": "grey_eyed_strategist/stall", "group": "state", "desc": "Wind dying away as the clouds stall: a long falling whoosh."},
+    {"id": "grey_eyed_strategist/shield_up", "group": "telegraph", "desc": "C warning: the mirror shield raised with a bright ringing shimmer for the 0.8 s window."},
+    {"id": "grey_eyed_strategist/studied", "group": "state", "desc": "Signature: a quill scratch and a clear silver chime when a move is Studied (a lower double chime at the second study)."},
+    {"id": "grey_eyed_strategist/echo", "group": "impact", "desc": "A Studied move turned back: a hollow silver echo of its own sound flying home."},
+    {"id": "grey_eyed_strategist/shield_bash", "group": "impact", "desc": "M1 3: the shield driven out with the shoulder, a deep bronze bong."},
+    {"id": "grey_eyed_strategist/knock", "group": "telegraph", "desc": "V warning: the spear butt rapped on stone three times like a herald at the gates."},
+    {"id": "grey_eyed_strategist/wheels", "group": "loop", "desc": "The wooden horse rolling on bronze wheels: creaking timber and grinding rims."},
+    {"id": "grey_eyed_strategist/hatch", "group": "impact", "desc": "The hatch bursting open: splintering wood, a silver flash and a crowd's shout."},
+    {"id": "grey_eyed_strategist/silver_flood", "group": "telegraph", "desc": "F warning: silver light flooding 120 studs with a rising choir."},
+    {"id": "grey_eyed_strategist/victory_wings", "group": "loop", "desc": "Victory's wings: soft gold feather beats that circle the field."},
+    {"id": "grey_eyed_strategist/dive", "group": "swing", "desc": "A dive marker whistle and a rush of wings on each commanded dive."},
+    {"id": "grey_eyed_strategist/dive_call", "group": "telegraph", "desc": "F: a long clear call 1 s before the final dive lands."},
+    {"id": "grey_eyed_strategist/laurel", "group": "state", "desc": "Laurel leaves settling into a crown with a light rustle."},
+    {"id": "grey_eyed_strategist/owl_hoot", "group": "state", "desc": "Passive: a soft owl hoot as the owl turns toward a hidden enemy."},
+    {"id": "grey_eyed_strategist/rearm", "group": "state", "desc": "Passive: bronze plates locking on with a firm click as the armour rebuilds."},
+    {"id": "grey_eyed_strategist/helm_flash", "group": "impact", "desc": "Awakening: the crested helm flashing on with a bright ringing strike."},
+    {"id": "grey_eyed_strategist/payoff", "group": "payoff", "desc": "Payoff sting: a silver owl-eye chime over a deep bronze gong."},
+    {"id": "grey_eyed_strategist/hero_V", "group": "loop", "desc": "The wooden horse and the warriors: a great creaking roll, then a shout as they pour out."},
+    {"id": "grey_eyed_strategist/hero_F", "group": "state", "desc": "Victory lifting from her hand: wings unfolding with a bright choir note."},
+    {"id": "grey_eyed_strategist/hero_Awaken", "group": "state", "desc": "The olive tree growing: a rising rustle of leaves and wood."}
+  ]
+}

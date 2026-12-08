@@ -2,9 +2,9 @@
 
   M1   chain patter: a flat right-to-left lash of the right cuff chain, a springing rising lash of the left chain
        across to the left, a rising padlock jab from the hip (pops them up), then a magician's smoke palm (6-stud shove).
-  Z    Bess on the Trunk: the padlock whirled overhead on its chain and thrown 40 studs, then three claps - the third
-       above his head - and he swaps away in a curtain of smoke, arriving arms flung wide, then a hand on his heart.
-       Hold: just the three claps and the swap.
+  Z    Bess on the Trunk: the padlock whirled on its chain and thrown 40 studs (stage 1); recast Swap: a snap overhead,
+       the curtain flash, and he arrives arms flung wide, then a hand on his heart. Hold: three claps, the third above
+       his head, and his two Trunks trade places.
   X    The Mirror Cuffs: wrists raised to show the cuffs, snapped apart (escaped), the cuffs twirled on a finger, then
        a full-turn discus throw in a slow arc; two hand-over-hand yanks on the chain; he tips an imaginary hat.
   C    Walking Through a Brick Wall: he scoops the bricks up out of the ground, mimes pressing his palms on the wall,
@@ -153,7 +153,7 @@ Z = Move(
               FX("burst", anchor="front", dist=40, size=2.4, count=18, dur=0.7, color="accent", motif="spark",
                  delay=0.36)]),
         K(0.16, S(lt=(-10, 6, 0), lt_p=(0, -0.55, 0), ut=(-4, 4, 0), head=(4, 0, 0), R=(0.15, 0.05, -0.9, 0.9),
-                  rw=(-30, 0, 0), L=(-0.5, -0.35, -0.25, 0.6), feet=lunge("L", 1.3)), ease="inout", hold=0.24),
+                  rw=(-30, 0, 0), L=(-0.5, -0.35, -0.25, 0.6), feet=lunge("L", 1.3)), ease="inout", hold=0.36),
         Cut("Swap", window=1.0,
             strike=strike("point", knock="none", power=4, radius=5),
             motion=teleport("Teleport", 40),
@@ -240,16 +240,16 @@ X = Move(
         # a full turn and LET FLY: the cuffs arc 40 studs and snap shut with a click
         K(0.3, S(lt=(-14, 30, 0), lt_p=(0, -0.65, 0), ut=(-6, 20, 0), head=(6, 0, 0), R=(-0.5, 0.05, -0.85, 0.95),
                  rw=(-40, 0, 0), L=(-0.6, -0.2, -0.3, 0.7), feet=lunge("L", 1.45)),
-          spin=360, ease="in", label="release", mark="Release", hit=(0.42, 0.57), tier="Medium",
-          sfx=[SFX("houdini/cuffs_snap", delay=0.42)],
+          spin=360, ease="in", label="release", mark="Release", hit=(0.38, 0.46), tier="Medium",
+          sfx=[SFX("houdini/cuffs_snap", delay=0.38)],
           fx=[FX("projectile", anchor="hand_r", size=3.2, range=40, speed=80, lob=True, trail=True, impact=True,
                  color="accent"),
               FX("slash", anchor="root", radius=8, arc=300, tilt=4, spin=1, width=1.0, dur=0.3, color="main",
                  delay=-0.2),
               FX("burst", anchor="front", dist=40, size=2.6, count=22, dur=0.7, color="accent", motif="spark",
-                 delay=0.42)]),
+                 delay=0.38)]),
         K(0.16, S(lt=(-10, 20, 0), lt_p=(0, -0.6, 0), ut=(-4, 14, 0), head=(4, 0, 0), R=(-0.3, 0.0, -0.85, 0.9),
-                  rw=(-30, 0, 0), L=(-0.55, -0.2, -0.35, 0.7), feet=lunge("L", 1.35)), ease="inout", hold=0.3),
+                  rw=(-30, 0, 0), L=(-0.55, -0.2, -0.35, 0.7), feet=lunge("L", 1.35)), ease="inout", hold=0.35),
         Cut("Yank", window=0.7, on_hit=True,
             strike=strike("point", knock="pull", power=6, radius=6, centre=40),
             notes="Hit-confirm (0.7 s): two hand-over-hand hauls on the chain drag the cuffed target 10 studs toward "
@@ -639,11 +639,11 @@ AWAKEN = Clip([
 # Passive, Medium Exposed (upper body, over walking): two fingers to his eyes, then pointed straight at the illusion,
 # clone or hidden enemy he has spotted within 40 studs; a little chime, and the fake is outlined in lilac.
 EXPOSE = Extra("Expose", Clip([
-    K(0.16, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(4, 0, 0), R=(-0.3, 0.6, -0.5, 0.45),
+    K(0.16, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 0, 0), head=(2, 0, 0), R=(-0.35, 0.8, -0.45, 0.62),
               rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.62)), ease="inout", hold=0.18,
       sfx=["houdini/expose_chime"],
       fx=[FX("burst", anchor="head", size=1.0, count=8, dur=0.4, color="main", motif="glyph")]),
-    K(0.1, S(lt=(-4, -10, 0), lt_p=(0, -0.25, 0), ut=(-2, -8, 0), head=(0, -6, 0), R=(0.2, 0.15, -1, 0.95),
+    K(0.1, S(lt=(-4, -10, 0), lt_p=(0, -0.25, 0), ut=(-2, -8, 0), head=(0, -6, 0), R=(0.15, 0.3, -1, 0.95),
              rw=(-20, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.62)), snap=0.15, mark="VFX_Expose",
       fx=[FX("tether", anchor="hand_r", dist=30, width=0.6, dur=0.6, color="main"),
           FX("burst", anchor="front", dist=30, size=2.4, count=20, dur=0.6, color="main", motif="smoke")]),

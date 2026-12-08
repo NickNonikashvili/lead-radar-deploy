@@ -1,0 +1,112 @@
+{
+  "kit": "Rip Van Winkle",
+  "identity": "A lazy, good-natured giant of a man for whom time does the work: every blow puts Years on what it touches, the fight ages around him while he naps, and once his enemies are Grey-Bearded, Hudson's crew bowls them over like ninepins.",
+  "signature": {
+    "name": "Twenty Years Pass",
+    "rule": "His hits add Years (max 20): each Year slows the target's attacks and casts by 1.5% (30% at 20); Years fade 2 per second after 4 s without a hit. Buffs, shields, summons and constructs his moves hit lose 50% of their remaining duration. At 20 Years an enemy is Grey-Bearded: their next dash goes half as far, and V hits them a tier harder. M1 +2, Z +4, X +6, C +12, V +2 per ball, F to 20.",
+    "hud": "An hourglass beside his health bar fills grey with the Years on his current target (0-20, notches at 5/10/15) and turns into a silver beard icon at Grey-Bearded; a thin ring round it shows the 4 s fade timer. Under it, three small pips light for each enemy within 35 studs who is Grey-Bearded (V's bonus targets).",
+    "body_tell": "When an enemy near him turns Grey-Bearded he gives a huge yawn with the gun held high and pats his mouth (Yawn overlay), the cue everyone can read that V now hits that enemy a tier harder. While C or F is running he is visibly asleep on the ground under amber light, the obvious 'hit him to wake him' window; when Hudson's crew are about to bowl (passive) he cocks an ear to the sky and points the gun (CrewBall overlay).",
+    "marks": "Years show on the target as frost-grey streaks in the hair and a small hourglass over the head with the count (0-20). At 20 a long silver beard glyph hangs from the chin and their dash leaves a grey, half-length trail. A buff or shield he ages flashes an amber clock hand sweeping round it.",
+    "sound": "A soft wooden clock tick on every Year he adds (pitched lower as the Years climb); at Grey-Bearded a long cuckoo-clock chime with a creak of old bones, heard by the target and his own team. A buff he ages makes a quick rewinding whirr (shared with the chime family)."
+  },
+  "passive": "Thunder in the Catskills. Element body: M1s from players without Iron Will pass through him as drifting mountain mist (MistBody passive clip: he billows aside trailing wisps and drifts back together, a soft mist whoosh). Every 10 s in combat thunder rolls and one of Hudson's ghostly crew bowls a ninepin ball from 60 studs at the enemy with the most Years (tier 1, 0.4 s topple, +4 Years); he cocks an ear to the sky and points the gun at that enemy as it comes (CrewBall overlay, thunder roll sound, so the target gets a 1 s warning).",
+  "m1": "The four v4 swings are kept (the woodsman's overhead bonk, the golf-swing sweep, the hop and butt-stamp, the stock shove); each hit adds 2 Years, the butt-stamp thuds into the turf. The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "He eyes the lane while thunder mutters (the warning), a push-away, a trembling backswing, and the slide-and-roll at 0.83 s: the thundering ball runs 70 studs along the ground (tier 2, +4 Years) and topples the first enemy into anyone within 10 studs (tier 1, +4 Years, 0.5 s knockdown each). He holds the one-legged bowler's finish. Lock 1.13 s.",
+      "recasts": [{"name": "Echo Down the Hollow", "desc": "On hit only, a 0.7 s window: he cups an ear to the far end of the lane and stamps the gun butt; the thunder echoes back up the 70-stud line and strikes everyone the ball toppled again (tier 1, +4 Years, topple refreshed 0.5 s). The choice: push the toppled group 4 Years closer to Grey-Bearded and keep them down for X or C, or skip it and keep the 20% cooldown refund.", "new": true}],
+      "tail": "A pleased little skip, and the gun goes up on his shoulder.",
+      "hitstop": "Roll Medium; Echo Light + Payoff (it cashes in the topple)",
+      "warning": "A low thunder mutter as he eyes the lane, then the ball's rumble along the ground: it rolls, so it can be jumped.",
+      "hold": "Spun ball (hand-authored release): released with a hard twist of the wrist; he leans to coax the hook and wheels to watch it thunder back past him after 50 studs (two passes, each Medium, +6 Years and constructs/shields lose 50% per pass)."
+    },
+    "X": {
+      "stage1": "A creaking deadlift, the keg cleaned to his chest and tottering overhead left then right (the warning), and the heave at 0.95 s: the keg lobs 50 studs and bursts in a 14-stud splash of Hollands (tier 3, +6 Years, 0.8 s doze stun) about 0.7 s later. He holds the bent-over follow-through watching it fly. Lock 1.19 s.",
+      "recasts": [{"name": "Hic!", "desc": "On hit only (the splash drenched someone), a 0.7 s window: he hiccups up onto his toes, hand over his mouth, and the spilled Hollands bubbles up again under everyone it drenched (tier 1, +4 Years, the doze stretched 0.4 s, so the stun runs 1.2 s). The choice: a longer stun that guarantees Z or C lands, or the 20% refund.", "new": true}],
+      "tail": "He sways and leans on the gun like a walking stick, bubbles drifting off him.",
+      "hitstop": "Heave Medium (contact on the splash); Hic! Light + Payoff",
+      "warning": "Wood and iron hoops creaking as he lifts; the keg wobbles overhead for half a second, then lobs slowly with its landing shadow showing.",
+      "hold": "Explicit charge and release: the keg on his right shoulder, bent double, he scrambles knees-up along any slope or wall (charge loop, game code moves him up to 40 studs); on release he hoists it and slams it down where he stopped (16-stud splash, Medium, +6 Years, 0.8 s stun)."
+    },
+    "C": {
+      "stage1": "The doze starts at the press: a jaw-cracking yawn, he flops onto the knoll, legs out, and snores the seasons by for exactly 1.2 s (spring leaves, winter snow; 50% less damage, every enemy within 35 studs +12 Years and their buffs/summons/shields -10 s, his own cooldowns tick 4 s). At 1.2 s he wakes with a start, comes up through a crouch into the great stretch, and the 15-stud mist ring bursts off him at 1.49 s (tier 3, knockback). Lock 1.49 s.",
+      "recasts": [],
+      "tail": "He scratches his head with the gun on his shoulder while leaves drift down.",
+      "hitstop": "Mist ring Medium",
+      "warning": "The yawn and the amber 35-stud glen spreading at the press; he is visibly asleep for 1.2 s, the window to hit him.",
+      "hold": "Sleeps on up to 3 s (explicit snore loop, a snore every 1.2 s): the glen grows to 50 studs, each extra second +4 Years and 5 s of aging. A tier 3+ hit wakes him early (WokenUp outcome) and ends the aging. Release: the wake and stretch (auto, bigger ring)."
+    },
+    "V": {
+      "stage1": "A long pull at the flagon while the 1 s amber marker spreads where the hollow will open, 40 studs wide up to 60 studs away; the captain's signal with the gun hoisted high on one leg as Hudson's ghostly crew rise on the rim; 'Bowl!' at exactly 1.0 s (the gun swept down to point), and the nine balls thunder across the hollow over the next 2 s (tier 4 total, +2 Years and a 0.4 s topple per hit, max 4 hits per target, Grey-Bearded +1 tier). He stamps the time once and holds the stamp. Lock 1.38 s.",
+      "recasts": [{"name": "Crash the Pins", "desc": "A 0.8 s window while the balls are still rolling: a cheering hop and a two-handed butt-slam; nine giant pins crash down across the hollow and topple everyone in it at once (tier 1, 0.6 s knockdown, Grey-Bearded +1 tier), ending the barrage early. The choice: a sure knockdown on the whole group now, or let the balls keep rolling for up to 4 hits each (and keep the 20% refund).", "new": true}],
+      "tail": "He leans on the gun and laughs, a hand on his belly, while the ghostly crew fade from the rim.",
+      "hitstop": "Balls Light per tick; Crash the Pins Heavy + Payoff",
+      "warning": "The amber ground marker (1 s) with a deep stone rumble and ghostly wind as the hollow opens, and the flagon's glug: leave the hollow.",
+      "hold": "The captain's giant ball (hand-authored release): the gun swung back like a bowler's arm and swept low; one giant ball thunders down a 70-stud lane, 16 studs wide (Heavy; tier 5 to Grey-Bearded, tier 4 to others, knockdown 1 s, +10 Years); the pins fall at the far end."
+    },
+    "F": {
+      "stage1": "Super armour from the press. The 1.2 s roll of thunder: he looks up with a hand cupped to his ear, lowers himself and sits (leave the circle now). From 1.2 s he lies down with the gun for a pillow and twenty years pass in three snores across a 70-stud circle (3 s: leaves, brambles, snow; a giant clock face turns overhead; 60% less damage). At exactly 4.2 s he sits bolt upright, springs up, leaps with the gun thrust at the sky and lands into the gold thunderclap at 4.83 s (Ultimate, every enemy inside to 20 Years, all their buffs/shields/summons expire, 1.2 s stun, then +25% damage for 8 s). Super armour ends 0.3 s after the clap. Lock 5.23 s.",
+      "recasts": [],
+      "tail": "Nobody knows him: he looks left, then right stroking his chin, then puffs out his chest with the gun on his shoulder.",
+      "hitstop": "Thunderclap Ultimate + Payoff (it lands on targets just made Grey-Bearded)",
+      "warning": "The rolling thunder and the 70-stud ring, then he is visibly asleep for 3 s: deal 20% of his max HP to wake him early (WokenUp outcome) and stop the aging where it is."
+    },
+    "Awaken": {
+      "stage1": "On the inn bench with his pipe (a puff of amber smoke), he tells the tale to a ghostly crowd: the mountains (thunder), the bowling (a ball rolled from the bench), a slap of the knee; he rises on his gun like a staff, and the sky cracks as the change comes (model swap): a waist-long silver beard.",
+      "recasts": [],
+      "tail": "He strokes the long beard down to his belt with the gun held high (the Grey-Bearded chime), then brings the gun down to port arms.",
+      "hitstop": "none",
+      "warning": "The darkening sky and the ghostly crowd gathering round the bench."
+    }
+  },
+  "extras": [
+    {"clip": "Rip_Van_Winkle_MistBody", "role": "passive", "desc": "An M1 passes through him: he billows aside like mountain mist, trailing wisps, and drifts back together."},
+    {"clip": "Rip_Van_Winkle_CrewBall", "role": "overlay", "desc": "Every 10 s: thunder rolls, he cocks an ear to the sky and points the gun at the oldest enemy as Hudson's crew bowl at them (upper body)."},
+    {"clip": "Rip_Van_Winkle_Yawn", "role": "overlay", "desc": "The Grey-Bearded tell: a huge yawn with the gun held high and a pat on the mouth when an enemy near him reaches 20 Years (upper body)."},
+    {"clip": "Rip_Van_Winkle_WokenUp", "role": "outcome", "desc": "His sleep is broken (a tier 3+ hit in the C hold, or 20% of his max HP during F): jolted awake flailing, he scrambles up and looks about, scratching his head."}
+  ],
+  "pairs": [
+    {"setup": "X splash (0.8 s doze stun, +6 Years)", "payoff": "Z: Thunder Down the Hollow", "result": "The ball can't be jumped by a sleeping target, so the topple chain is guaranteed and runs through the drenched group: the designed opener after M1 x3."},
+    {"setup": "X hit", "payoff": "X recast: Hic!", "result": "The splash bubbles up again: +4 Years and the stun stretched to 1.2 s, with the Payoff sting; enough time to walk C's doze onto them."},
+    {"setup": "Z topple chain", "payoff": "Z recast: Echo Down the Hollow", "result": "Everyone the ball toppled is struck again on the way back (+4 Years, topple refreshed): Payoff hitstop on the stamp."},
+    {"setup": "M1 (+2 each), X (+6), Z (+4/+4), C doze (+12): Grey-Bearded at 20 (the Yawn tell plays, the beard glyph appears)", "payoff": "V: Hudson's Crew at Ninepins", "result": "Every ball hits a Grey-Bearded enemy a tier harder, and Crash the Pins lands as a Heavy Payoff slam on the whole hollow; the V hold's giant ball is tier 5 on them."},
+    {"setup": "Enemy buffs, shields, summons and constructs", "payoff": "C doze, the Z hook ball, F", "result": "C strips 10 s from each, every hook pass halves them, and F's twenty years expire them all: the amber clock-hand sweep and the rewinding whirr."},
+    {"setup": "F: twenty years pass (everyone inside at 20 Years, buffs expired)", "payoff": "The wake thunderclap, then 8 s of +25% damage", "result": "An Ultimate Payoff clap with a 1.2 s stun on a whole team of Grey-Bearded enemies; the next V in the 8 s window hits every one of them a tier harder."}
+  ],
+  "status": [
+    {"id": "Years", "on": "target", "icon": "A small hourglass over the head with the count 0-20, frost-grey streaks in the hair", "duration_s": null, "sound": "rip_van_winkle/year_tick", "desc": "+1.5% slower attacks and casts per Year; fade 2 per second after 4 s without a hit."},
+    {"id": "Grey_Bearded", "on": "target", "icon": "A long silver beard glyph at the chin, a half-length grey dash trail", "duration_s": null, "sound": "rip_van_winkle/grey_beard", "desc": "At 20 Years: the next dash goes half as far; V hits a tier harder. Lasts until Years fall below 20."},
+    {"id": "Drenched", "on": "target", "icon": "Amber bubbles and a nodding head with a 0.8 s ring", "duration_s": 0.8, "sound": "rip_van_winkle/keg_burst", "desc": "X: dozing (stunned); Hic! stretches it 0.4 s."},
+    {"id": "Toppled", "on": "target", "icon": "A small spinning ninepin with a 0.5 s ring", "duration_s": 0.5, "sound": "rip_van_winkle/ball_roll", "desc": "Knocked down by a ball (Z, V, the passive's crew ball)."},
+    {"id": "Dozing", "on": "self", "icon": "Zzz over his head with a ring for the doze (1.2 s tap, up to 3 s hold)", "duration_s": 1.2, "sound": "rip_van_winkle/snore", "desc": "C: 50% less damage, can't act; the glen ages everything around him."},
+    {"id": "Twenty_Years", "on": "self", "icon": "A clock face with hands spinning, a 3 s ring", "duration_s": 3, "sound": "rip_van_winkle/seasons", "desc": "F: asleep, 60% less damage; 20% of his max HP wakes him early."},
+    {"id": "Wide_Awake", "on": "self", "icon": "A gold thunderbolt over a silver beard, an 8 s ring", "duration_s": 8, "sound": "rip_van_winkle/sky_crack", "desc": "After F's thunderclap: +25% damage."}
+  ],
+  "sounds": [
+    {"id": "rip_van_winkle/year_tick", "group": "state", "desc": "A soft wooden clock tick on every Year he adds, pitched lower as the Years climb."},
+    {"id": "rip_van_winkle/grey_beard", "group": "state", "desc": "A long cuckoo-clock chime with a creak of old bones: an enemy turned Grey-Bearded (also the Awakening's beard stroke)."},
+    {"id": "rip_van_winkle/thunder_roll", "group": "telegraph", "desc": "Distant thunder rolling round the mountains: the Z and F warnings and the passive's crew ball (heard at 60 studs)."},
+    {"id": "rip_van_winkle/ball_roll", "group": "swing", "desc": "A heavy wooden ball rumbling over stone with a crackle of lightning."},
+    {"id": "rip_van_winkle/echo", "group": "state", "desc": "The thunder echoing back up the hollow, rolling toward him."},
+    {"id": "rip_van_winkle/butt_stamp", "group": "impact", "desc": "The gun butt thudding into the turf with a wooden knock."},
+    {"id": "rip_van_winkle/keg_creak", "group": "telegraph", "desc": "Iron hoops and old oak staves creaking under the weight (the X warning)."},
+    {"id": "rip_van_winkle/keg_burst", "group": "impact", "desc": "Staves bursting and a great slosh of Hollands with fizzing bubbles (played on the keg's landing)."},
+    {"id": "rip_van_winkle/hiccup", "group": "state", "desc": "A comic hiccup with a pop of bubbles (non-verbal)."},
+    {"id": "rip_van_winkle/yawn", "group": "state", "desc": "A huge, creaking, jaw-cracking yawn (non-verbal): the C start and the Grey-Bearded tell."},
+    {"id": "rip_van_winkle/snore", "group": "loop", "desc": "A slow, rumbling comic snore with a little whistle on the out-breath (non-verbal)."},
+    {"id": "rip_van_winkle/snort", "group": "state", "desc": "A startled snort as his sleep is broken (non-verbal)."},
+    {"id": "rip_van_winkle/mist_ring", "group": "impact", "desc": "A cool whoosh of mountain mist bursting outward from the stretch."},
+    {"id": "rip_van_winkle/flagon", "group": "state", "desc": "A long glug from the flagon and a satisfied clink of pewter."},
+    {"id": "rip_van_winkle/hollow_open", "group": "telegraph", "desc": "A deep stone rumble and ghostly mountain wind as the hollow opens (the V warning, heard at 60 studs)."},
+    {"id": "rip_van_winkle/pins_crash", "group": "impact", "desc": "Nine giant wooden pins clattering down in a rolling crash."},
+    {"id": "rip_van_winkle/seasons", "group": "loop", "desc": "Time-lapse: birdsong, summer wind, rain and snow rushing past in three breaths."},
+    {"id": "rip_van_winkle/sky_crack", "group": "impact", "desc": "The sky splitting with a golden thunderclap and a long ringing tail."},
+    {"id": "rip_van_winkle/mist_pass", "group": "state", "desc": "A soft whoosh as a blow passes through drifting mist."},
+    {"id": "rip_van_winkle/pipe_puff", "group": "state", "desc": "A gentle puff on the clay pipe and a sigh of smoke."},
+    {"id": "rip_van_winkle/knee_slap", "group": "state", "desc": "A hearty slap on the knee."},
+    {"id": "rip_van_winkle/payoff", "group": "payoff", "desc": "Payoff sting: a cuckoo-clock chime over a thunder crack, with a clatter of ninepins."},
+    {"id": "rip_van_winkle/hero_V", "group": "state", "desc": "Hudson's ghostly crew rising on the rim: a hollow wind and the rumble of nine balls set rolling."},
+    {"id": "rip_van_winkle/hero_F", "group": "state", "desc": "The giant clock face over the field: ticking that speeds into a whirr of spinning hands, then a great bell stroke."},
+    {"id": "rip_van_winkle/hero_Awaken", "group": "state", "desc": "The ghostly crowd gathering round the bench: a hush of wind, the creak of the inn sign swinging."}
+  ]
+}

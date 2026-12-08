@@ -1,0 +1,64 @@
+{
+  "kit": "Lord_Below",
+  "identity": "A king who never hurries: he marks you with seeds, steps under the floor, and takes you down into his realm one at a time.",
+  "signature": {
+    "name": "Two Realms",
+    "rule": "His moves can step him Below (untargetable, 60% speed, up to 3 s) under a visible ripple, or drag one foe Below for a duel (+25% dealt, -15% taken, ends early at 15% of his health dealt to him); both surface where they went down.",
+    "hud": "A two-layer badge beside the health bar: the upper half (Above) or the lower half (Below) lit, with a draining 3 s bar while Below; three garnet slots in a small crown above it.",
+    "body_tell": "Above, he wears a crown whose garnets glow one by one (0-3) and frost-white embers on the bident's forks. Below, he is gone: a violet-black ripple with garnet glints slides along the floor where he is, visible to everyone from any angle. In a duel, both duellists vanish and a glassy violet dome marks the spot they went down.",
+    "marks": "Seeded targets carry a garnet seed icon with a count (1-6) and an 8 s ring; at six it turns into a split pomegranate (Bound Below). Duelling targets show a dark glass icon with the 4 s duel ring.",
+    "sound": "A deep stone gulp when he steps Below, a muffled heartbeat drum near the ripple while he is under, and earth cracking upward when he surfaces; a glassy tick each time a seed sticks, rising in pitch toward six."
+  },
+  "passive": "Wealth Under the Earth: an M1 from a player without Iron Will passes through him as shadow (ShadowPass: he gives it a shoulder and smokes apart, a soft smoky whoosh). Every 4 s Below or out of combat a garnet grows in his crown (Garnet: two fingers to the crown, a crystal tick); each garnet that absorbs a hit cracks with a small red flash.",
+  "m1": "The four-hit bident string is kept (forked thrust, rising thrust, shadow arc, sinking stab). The sinking stab now plays the Below gulp as the target sinks ankle-deep. No hold M1 in the design, so none added.",
+  "moves": {
+    "Z": {"stage1": "Seeds glint in his palm (warning), arm cocked across the chest, the six-seed backhand fan (50 studs), a one-handed point at where they stuck, the last seed kept in his fist: lock 1.16 s.", "recasts": [{"name": "The Kept Seed", "desc": "On hit only, 0.6 s window: the fist opens and he flicks the seed he kept off his thumb at the target carrying the most seeds; it can complete six (Bound Below, Payoff). Skip it and he keeps the 20% refund.", "new": true}], "tail": "The bident tips down to the earth while he watches the seeds glint on them.", "hitstop": "Fan Medium; kept seed Light + Payoff", "warning": "Seeds clicking in his palm (lord_below/seed_glint), heard at 40 studs."},
+    "X": {"stage1": "The helm lifted and closed over his face (warning), he melts into a pool of shadow, travels Below under the ripple (45 studs), bursts up in a vertical upthrust that launches everyone within 10 studs 10 studs up, and drops back on guard: lock 1.28 s.", "recasts": [], "tail": "On guard, forks raised at the enemies still in the air, then upright.", "hitstop": "Upthrust Heavy (launch)", "warning": "The bronze helm closing with a hollow clang (lord_below/helm_close), then the ripple and its heartbeat."},
+    "C": {"stage1": "He reaches for a narcissus 12 studs away (40 on a Bound Below target), stabs the forks into the earth (the crack runs out: 0.4 s warning), closes his fist and drags the target down (0.5 s stun), and both sink in a slow turn: lock 1.35 s.", "recasts": [], "tail": "Below, on dark glass, he rises into the duelling stance.", "hitstop": "Drag Heavy", "warning": "Earth tearing along the crack (lord_below/ground_tear) 0.4 s before the drag."},
+    "V": {"stage1": "Bident raised on tiptoe, plunged into the earth (the cracks run 60 studs: the 0.8 s warning), levered, ripped up: the earth gapes and starts pulling at 4 studs/s: lock 1.47 s.", "recasts": [{"name": "The Black Horses", "desc": "0.7 s window: he steps into the phantom chariot and cracks the bident twice; the four black horses gallop the rim, kicking everyone they pass toward the chasm. Skip it and the rift pulls alone while he is free to act (X Below to the rim, or C) with the 20% refund.", "new": true}], "tail": "He reins in, leaning back, while the horses circle the chasm.", "hitstop": "Rift Medium; whip-cracks Medium x2", "warning": "The ground groaning along the 60-stud line (lord_below/rift_groan); hooves when the horses come."},
+    "F": {"stage1": "Under super armour: kneeling with the forks in the earth (violet cracks split 120 studs), he stands as the realm rises at 1.5 s, names the five rivers with five stabs in a slow circle (each glows 0.8 s before it flows), steps Below (i-frames, the closing toll 1.2 s before), rises above them and buries the bident: the earth closes.", "recasts": [], "tail": "He stands, leaves the bident upright beside him and looks over the closed earth.", "hitstop": "Rivers Medium x5; the closing Ultimate", "warning": "The rift groan across 120 studs, a rush of water on each river, and a deep bell toll 1.2 s before the earth closes."},
+    "Awaken": {"stage1": "Seated on an unseen throne, he offers his queen his hand, rises with the helm lifted and brings it down: the change at the model swap.", "recasts": [], "tail": "The bident lifted level to the sky, its butt struck on the floor, winter spreading.", "hitstop": "none", "warning": "Narcissus chime, the garnet tick, the helm's clang."}
+  },
+  "pairs": [
+    {"setup": "Z: six seeds on one target (the fan, or the Kept Seed recast)", "payoff": "C from 40 studs", "result": "Bound Below: the crack opens under them from 40 studs instead of 12 and the drag gets the Payoff sting (pomegranate burst under the floor)."},
+    {"setup": "Z: six seeds (Bound Below)", "payoff": "Surfacing next to them (X)", "result": "They are pulled half under: root 1 s, Payoff hitstop on the upthrust."},
+    {"setup": "Z fan lands five of six", "payoff": "Z recast: The Kept Seed", "result": "The sixth seed completes Bound Below on the target carrying the most."},
+    {"setup": "V: the gaping rift pulls them toward the edge", "payoff": "V recast: The Black Horses", "result": "The horses kick them in: dropped Below 1 s and spat out at the far end launched 10 studs."},
+    {"setup": "Z hold: the pomegranate stain on the floor", "payoff": "Surfacing on the stain (X)", "result": "His next hit deals +20% with the Payoff sting."},
+    {"setup": "Garnets grown while Below or out of combat", "payoff": "The C duel", "result": "Each garnet absorbs one hit, so the duel's 15% break-out takes longer."}
+  ],
+  "status": [
+    {"id": "LordBelow_Below", "on": "self", "icon": "The lower half of the two-layer badge lit", "duration_s": 3, "sound": "lord_below/below_hum", "desc": "Below: untargetable, 60% speed; the ripple shows where he is."},
+    {"id": "LordBelow_Garnet", "on": "self", "icon": "Garnet slots in a small crown (0-3)", "duration_s": null, "sound": "lord_below/garnet", "desc": "Each garnet absorbs one hit of up to 8% of his max health."},
+    {"id": "Seeded", "on": "target", "icon": "A garnet seed with a count (1-6)", "duration_s": 8, "sound": "lord_below/seed_stick", "desc": "Seeds from Z; six makes Bound Below."},
+    {"id": "BoundBelow", "on": "target", "icon": "A split pomegranate", "duration_s": 8, "sound": "lord_below/bound", "desc": "C reaches them from 40 studs; surfacing beside them roots them half under for 1 s."},
+    {"id": "Duel", "on": "target", "icon": "A dark glass pane", "duration_s": 4, "sound": "lord_below/duel_glass", "desc": "Dragged Below: no one above can touch either duellist."},
+    {"id": "Chasm", "on": "zone", "icon": "A violet rift line on the ground", "duration_s": 4, "sound": "lord_below/rift_groan", "desc": "Pulls everyone within 12 studs of the edge at 4 studs/s."}
+  ],
+  "sounds": [
+    {"id": "lord_below/seed_glint", "group": "telegraph", "desc": "Z warning: six seeds clicking together in his palm, heard at 40 studs."},
+    {"id": "lord_below/seed_flick", "group": "swing", "desc": "Quick 'tk-tk-tk' flicks as the seeds leave his fingers."},
+    {"id": "lord_below/seed_stick", "group": "state", "desc": "A glassy tick as a seed sticks, rising in pitch with the count."},
+    {"id": "lord_below/bound", "group": "state", "desc": "A pomegranate splitting with a wet crack: Bound Below."},
+    {"id": "lord_below/helm_close", "group": "telegraph", "desc": "X warning: a bronze helm closing with a hollow clang."},
+    {"id": "lord_below/sink", "group": "state", "desc": "A deep stone gulp as he (or a target) goes under."},
+    {"id": "lord_below/below_hum", "group": "loop", "desc": "A muffled heartbeat drum under the floor while he is Below, audible near the ripple."},
+    {"id": "lord_below/surface", "group": "impact", "desc": "Floor cracking upward as he bursts out."},
+    {"id": "lord_below/narcissus", "group": "state", "desc": "Petals opening and wilting with a faint glass chime."},
+    {"id": "lord_below/ground_tear", "group": "telegraph", "desc": "C warning: earth tearing along the crack, 0.4 s before the drag."},
+    {"id": "lord_below/drag_under", "group": "impact", "desc": "A fist of earth closing with a muffled thump."},
+    {"id": "lord_below/duel_glass", "group": "loop", "desc": "A low resonance of dark glass for the length of the duel."},
+    {"id": "lord_below/rift_groan", "group": "telegraph", "desc": "V and F warning: the ground groaning along the line, heard at 60 studs."},
+    {"id": "lord_below/hooves", "group": "loop", "desc": "Four black horses galloping the rim, with snorting."},
+    {"id": "lord_below/whip", "group": "swing", "desc": "The bident cracked like a whip."},
+    {"id": "lord_below/river_rush", "group": "telegraph", "desc": "A river glowing and rushing in: one per named river."},
+    {"id": "lord_below/closing_toll", "group": "telegraph", "desc": "A deep bell toll 1.2 s before the earth closes, heard across the arena."},
+    {"id": "lord_below/garnet", "group": "state", "desc": "A small crystal tick as a garnet grows in his crown."},
+    {"id": "lord_below/shadow_pass", "group": "state", "desc": "A soft smoky whoosh as an M1 passes through him."},
+    {"id": "lord_below/frost", "group": "impact", "desc": "Frost crackling outward across the floor (Awakening)."},
+    {"id": "lord_below/payoff", "group": "payoff", "desc": "Payoff sting: a pomegranate bursting over a deep gong under the floor."},
+    {"id": "lord_below/hero_V", "group": "loop", "desc": "The phantom horses: a neigh and a gallop that circles the listener."},
+    {"id": "lord_below/hero_F", "group": "impact", "desc": "The giant hand of earth closing: a grinding rumble into a slam."},
+    {"id": "lord_below/hero_Awaken", "group": "state", "desc": "The garnet crown forming: a ring of crystal chimes."}
+  ]
+}

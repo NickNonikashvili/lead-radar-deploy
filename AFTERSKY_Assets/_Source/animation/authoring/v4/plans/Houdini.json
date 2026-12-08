@@ -1,0 +1,311 @@
+{
+ "kit": "Houdini",
+ "identity": "The Handcuff King on stage: nothing holds him, and whatever was aimed at him lands on whoever he just traded places with. Every move is a trick shown to a crowd: the set-up, the curtain, the ta-da.",
+ "signature": {
+  "name": "Metamorphosis, the Trunk Swap",
+  "rule": "Z, X, C, V and F lock a brass padlock on what they tag, making it a Trunk (enemy, ally, object, wall or construct; max 2, 3 when Awakened; each lasts 12 s). Swapping with a Trunk is instant (a 0.1 s red curtain flash) and uses up its tag. Whatever was flying or swinging at him when he swaps (projectiles, beams, melee, grabs) hits whatever now stands in his place. A swapped enemy is cuffed 0.5 s (can't attack).",
+  "hud": "Two brass padlock slots beside the health bar (a third appears when Awakened). A filled slot shows the Trunk's kind (enemy, ally, object, wall) with a 12 s gold ring draining round it; the newest Trunk's slot is larger and has a red curtain tab, because Z's recast swaps to it. A swap flashes the slot with a red curtain and empties it; an expired or broken Trunk drops its padlock open with a clink.",
+  "body_tell": "While he holds a Trunk, a gold padlock key twirls on his right finger at shoulder height (the KeyTwirl upper-body overlay) and his wrist cuffs glow gold, one cuff per Trunk. With no Trunk his hands are empty and the cuffs are dull steel. A spinning gold glint at his hand reads from any angle as 'he can swap right now'.",
+  "marks": "Trunk: a brass padlock icon over the target with a 12 s gold ring; the newest has a red tab. Everyone sees it (the design's counter: break the object or step away from the spot). Cuffed: silver cuffs with a 0.5 s (swap) or 1.5 s (X) ring. Chained (X hold): a lilac chain drawn between the two foes with a 3 s ring. Nailed In (V): a pine crate icon with a 1.2 s ring. Straitjacket (V hold): 1.0 s. During F, a gold spotlight cone lands on each Trunk 0.3 s before he arrives there.",
+  "sound": "A Trunk is locked: padlock_click. A swap: curtain_swap (a velvet whoosh and a puff of smoke at both spots). A Trunk expires or is broken: padlock_open. A target is cuffed: cuffs_snap."
+ },
+ "passive": "Medium Exposed: enemy M1s without Iron Will pass through him as a puff of lilac smoke (effects and the smoke_puff sound, no clip; 6 stamina each). When he spots an illusion, clone or invisible enemy within 40 studs, the Expose upper-body overlay plays over whatever he is doing: two fingers to his eyes, then a point straight at it, with a lilac tether and the expose_chime. The fake keeps a lilac outline while it is in range; popping it tags its caster as a Trunk (padlock_click).",
+ "m1": "Kept: the right cuff chain lashed flat 10 studs, a springing rising lash of the left chain, the rising padlock jab that pops them up, the smoke palm that shoves 6 studs. The first two re-balanced (the chest leads the hip turn) so the planted foot no longer dips through the floor. No hold attack in the design, so no M1 hold.",
+ "moves": {
+  "Z": {
+   "stage1": "The padlock whirled on its chain round his hand (chain_whirl, gather at 0.16 s) and thrown 40 studs at 0.52 s; the first thing it meets takes a small hit and becomes a Trunk (padlock_click as it lands at 0.87 s). He watches it land. Lock 1.04 s, so it stays a mobility and combo starter.",
+   "recasts": [
+    {
+     "name": "Swap",
+     "desc": "One overhead finger snap: a 0.1 s red curtain flash and he stands where his newest Trunk stood, arms flung wide in a ta-da (Payoff, Medium); the Trunk stands where he stood and takes whatever was coming at him. An enemy swapped is cuffed 0.5 s. The chained clip opens a 1.0 s window; game code keeps the recast offered for the Trunk's 12 s and plays Houdini_Z_S2 whenever it is used. The choice: swap at once to close 40 studs, or wait with the key twirling until their big projectile is in the air.",
+     "new": false
+    }
+   ],
+   "hold": "Three claps at 0.3, 0.6 and 0.9 s, the last overhead: his two Trunks trade places with each other (two enemies swap, or an enemy is swapped onto the wall padlock and takes what was aimed there). Third clap Medium, Payoff.",
+   "tail": "A hand on his heart and a little nod to the crowd.",
+   "hitstop": "Padlock Light; Swap ta-da Medium (Payoff); the hold's third clap Medium (Payoff)",
+   "warning": "The chain whirling at his hand (0.16 s), then a gold padlock arc; on the recast, the snap overhead and a curtain flicker at both spots."
+  },
+  "X": {
+   "stage1": "He twirls the Mirror cuffs on a finger, coils, and throws them in a full-turn discus spin at 0.75 s; they fly a slow gold arc and snap shut at 1.13 s (cuffs_snap, Medium): cuffed 1.5 s (can move, can't M1 or use moves) and a Trunk. He watches them land. Lock 1.26 s.",
+   "recasts": [
+    {
+     "name": "Yank",
+     "desc": "On hit only, 0.7 s window: two hand-over-hand hauls on the chain drag the cuffed foe 10 studs to him (Medium, then Heavy with the Payoff). Take it to pull them into M1 range or off a ledge; skip it to leave them at range as a Trunk and swap with them instead when they shoot.",
+     "new": false
+    }
+   ],
+   "hold": "The auto release of the throw: two enemies within 20 studs of each other are chained together for 3 s (10 studs apart at most, 30% of damage shared, both Trunks).",
+   "tail": "He tips an imaginary hat.",
+   "hitstop": "Cuffs Medium; first haul Medium; second haul Heavy (Payoff)",
+   "warning": "The cuffs twirling on his finger and a full-turn wind-up; they fly in a slow, visible arc with a rattle."
+  },
+  "C": {
+   "stage1": "He scoops the wall up out of the ground (trowel clink): a 14 x 10 brick wall rises in front of him for 6 s (25% of his max health, blocks projectiles, a Trunk; a Light shove to anyone it rises under), then he mimes pressing both palms on its face. Lock 1.03 s.",
+   "recasts": [
+    {
+     "name": "Topple",
+     "desc": "A finger snap over his shoulder: the wall creaks for 0.4 s and falls forward over 14 x 10 studs (Heavy, knockdown 0.6 s, a crash of bricks). The chained clip opens 1.5 s after the wall rises; game code keeps the recast offered for the wall's 6 s. The choice: topple it on the enemies in front, or leave it standing as a shield and a Trunk to swap to.",
+     "new": false
+    }
+   ],
+   "hold": "Walk Through: he turns sideways and slips straight through up to 30 studs of walls, terrain and enemies, untargetable for the first 0.5 s, every enemy passed becomes a Trunk (Light tag). The 30-stud move is game-driven between the release clip's VFX_Through and VFX_Out markers (the library gives a Move one motion, so the release can't carry its own).",
+   "tail": "He dusts off his hands.",
+   "hitstop": "Wall rising Light; topple Heavy",
+   "warning": "Bricks stacking with mortar puffs; before the topple the wall creaks and tilts for 0.4 s."
+  },
+  "V": {
+   "stage1": "He chalks a square 40 studs out at 0.2 s under a sweeping spotlight, stands and points up into the light, and hammers his fist down as the crate slams at 0.9 s, 0.7 s after the mark (Heavy, nailed in for 1.2 s, crate_slam with a splash). Lock 1.09 s.",
+   "recasts": [
+    {
+     "name": "Swap In",
+     "desc": "On hit only, 1.0 s window while the crate holds them: a snap and they trade places. He is crammed inside the crate and bursts it in a 15-stud chain blast with a star jump (full tier 5, Heavy, Payoff, nails popping like firecrackers); they appear where he stood, in whatever was coming at him. Skip it to keep the stun for allies and spend the swap elsewhere.",
+     "new": false
+    }
+   ],
+   "hold": "The crane: he hauls on a crane chain, the hook buckles the first enemy on the mark into a straitjacket (Heavy, 1.0 s stun), three hauls hoist them 20 studs upside down, and he lets go. A finger to his lips.",
+   "tail": "A finger to his lips: a magician never tells.",
+   "hitstop": "Crate Heavy; chain blast Heavy (Payoff); crane hook Heavy",
+   "warning": "The white chalk square and the spotlight sweep for 0.7 s before the crate falls."
+  },
+  "F": {
+   "stage1": "Arms raised to the crowd (super armour from 0.5 s, drumroll), swept down as the red curtain falls in a 50-stud ring at 1.2 s and padlocks every enemy inside. Bound, he half-flips into the water torture cell and hangs upside down, wriggling, invulnerable 1.98-3.48 s (1.5 s). His arms burst free, he flips down and swaps through the Trunks 0.3 s apart, striking each from behind (4.27, 4.57, 4.87 s, Medium, 1.0 s stun each; a spotlight lands on each 0.3 s before he does; game code repeats the swap strike for more than three Trunks). Back in the cell, it bursts in a 20-stud wave at 5.53 s (Ultimate, 15-stud knockback). Super armour ends 5.73 s. Lock 5.77 s.",
+   "recasts": [],
+   "tail": "He presents himself to the applause: arms wide, palms up, chin high, then his guard.",
+   "hitstop": "Swap strikes Medium x3; cell wave Ultimate",
+   "warning": "The curtain ring shows for 1.2 s; each gold spotlight lands 0.3 s before he arrives."
+  },
+  "Awaken": {
+   "stage1": "Bound with head bowed, he contorts side to side and hunches, then bursts free with arms flung up (chains rattle, the model swaps to spotlight gold and the chain halo appears), snatches the falling cuffs and pirouettes twirling them overhead, then a rolling-hand flourish into a deep showman's bow.",
+   "recasts": [],
+   "tail": "The bow held, then his guard.",
+   "hitstop": "none",
+   "warning": "A drumroll under the chain rattle as he strains against the bonds."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X cuffs a target (a Trunk, disarmed 1.5 s)",
+   "payoff": "X Yank, then M1 chain patter",
+   "result": "The Yank's second haul gets the Payoff hitstop and lands them in M1 range while they still can't attack: a free 4-hit string."
+  },
+  {
+   "setup": "Z padlocks a wall point behind him",
+   "payoff": "V crate, V Swap In, then Z recast Swap to the wall",
+   "result": "The design combo: the crate holds them, he swaps in and bursts it (Payoff), they stand where he was, and Z pulls him back to safety at the wall while the burst's knockback lands; each swap plays the curtain and cuffs them 0.5 s."
+  },
+  {
+   "setup": "A fresh Trunk on an enemy (Z, X or the passive's clone pop) while their big projectile or beam is wound up",
+   "payoff": "Z recast Swap as it fires",
+   "result": "Their own attack hits them (or their teammate) where he stood; the Swap ta-da gets the Payoff hitstop and they are cuffed 0.5 s, so they can't answer."
+  },
+  {
+   "setup": "C wall raised (a Trunk that blocks projectiles)",
+   "payoff": "C Topple, or a Z/V swap to the wall",
+   "result": "Topple knocks down everything in front (Heavy); or he swaps to the wall while the enemy stands in front of it, then topples it onto them."
+  },
+  {
+   "setup": "F's curtain padlocks every enemy in 50 studs",
+   "payoff": "The chain of swap strikes, then the cell wave",
+   "result": "Each Trunk is struck from behind with a 1.0 s stun; the stunned crowd is still inside 20 studs when the cell bursts (Ultimate)."
+  },
+  {
+   "setup": "X hold chains two enemies together",
+   "payoff": "V crate on one of them",
+   "result": "The other can't get more than 10 studs away and shares 30% of the crate and the chain blast."
+  }
+ ],
+ "status": [
+  {
+   "id": "Houdini_Trunk",
+   "on": "enemy, ally, object or construct",
+   "icon": "Brass padlock; the newest has a red curtain tab",
+   "duration_s": 12,
+   "sound": "houdini/padlock_click",
+   "desc": "A Trunk he can swap with (max 2, 3 Awakened). Swapping uses it up; breaking the object removes it (padlock_open)."
+  },
+  {
+   "id": "Houdini_SwapCuffed",
+   "on": "enemy",
+   "icon": "Silver cuffs, small",
+   "duration_s": 0.5,
+   "sound": "houdini/cuffs_snap",
+   "desc": "Swapped with Houdini: can't attack."
+  },
+  {
+   "id": "Houdini_MirrorCuffs",
+   "on": "enemy",
+   "icon": "Silver cuffs with a mirror crest",
+   "duration_s": 1.5,
+   "sound": "houdini/cuffs_snap",
+   "desc": "Hit by X: can move and dash, but can't M1 or use moves. Also a Trunk."
+  },
+  {
+   "id": "Houdini_Chained",
+   "on": "two enemies",
+   "icon": "Lilac chain link, with a line between the pair",
+   "duration_s": 3,
+   "sound": "houdini/chain_rattle",
+   "desc": "X hold: the pair can't be more than 10 studs apart and share 30% of damage."
+  },
+  {
+   "id": "Houdini_NailedIn",
+   "on": "enemy",
+   "icon": "Pine crate",
+   "duration_s": 1.2,
+   "sound": "houdini/crate_slam",
+   "desc": "V: stunned inside the crate; allies can break it early with a heavy hit."
+  },
+  {
+   "id": "Houdini_Straitjacket",
+   "on": "enemy",
+   "icon": "Buckled straitjacket, upside down",
+   "duration_s": 1.0,
+   "sound": "houdini/crane",
+   "desc": "V hold: stunned and hoisted 20 studs, then dropped (a landing roll halves the drop)."
+  },
+  {
+   "id": "Houdini_Spotlight",
+   "on": "enemy",
+   "icon": "Gold spotlight cone",
+   "duration_s": 0.3,
+   "sound": "houdini/spotlight",
+   "desc": "F: he arrives behind this target in 0.3 s."
+  },
+  {
+   "id": "Houdini_Exposed",
+   "on": "illusion, clone or invisible enemy",
+   "icon": "Lilac outline and an eye",
+   "duration_s": null,
+   "sound": "houdini/expose_chime",
+   "desc": "Passive: outlined while within 40 studs; hitting a fake pops it and tags its caster."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "houdini/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a theatre cymbal crash and a short brass 'ta-da' over applause."
+  },
+  {
+   "id": "houdini/padlock_click",
+   "group": "state",
+   "desc": "A heavy brass padlock clicking shut: a Trunk is locked."
+  },
+  {
+   "id": "houdini/padlock_open",
+   "group": "state",
+   "desc": "A padlock springing open with a clink: a Trunk expires or breaks; also his escapes."
+  },
+  {
+   "id": "houdini/curtain_swap",
+   "group": "state",
+   "desc": "A velvet curtain whoosh and a soft puff of smoke: a swap."
+  },
+  {
+   "id": "houdini/cuffs_snap",
+   "group": "impact",
+   "desc": "Steel cuffs snapping shut, crisp and bright."
+  },
+  {
+   "id": "houdini/chain_whirl",
+   "group": "telegraph",
+   "desc": "A chain whirling round a hand, a rising whoosh."
+  },
+  {
+   "id": "houdini/chain_rattle",
+   "group": "swing",
+   "desc": "A loose chain rattling as it is thrown or hauled."
+  },
+  {
+   "id": "houdini/clap",
+   "group": "telegraph",
+   "desc": "One sharp stage clap (three in Z's hold, the last louder)."
+  },
+  {
+   "id": "houdini/snap",
+   "group": "telegraph",
+   "desc": "A magician's finger snap, close and dry."
+  },
+  {
+   "id": "houdini/trowel",
+   "group": "telegraph",
+   "desc": "A bricklayer's trowel clink on brick with a mortar puff."
+  },
+  {
+   "id": "houdini/wall_creak",
+   "group": "telegraph",
+   "desc": "Bricks grinding and the wall creaking as it tilts (the 0.4 s topple warning)."
+  },
+  {
+   "id": "houdini/brick_crash",
+   "group": "impact",
+   "desc": "A brick wall crashing flat, bricks tumbling, a dust thump."
+  },
+  {
+   "id": "houdini/chalk",
+   "group": "telegraph",
+   "desc": "Chalk scraping a square on the floor."
+  },
+  {
+   "id": "houdini/spotlight",
+   "group": "telegraph",
+   "desc": "A big stage lamp switching on with a hum."
+  },
+  {
+   "id": "houdini/crate_slam",
+   "group": "impact",
+   "desc": "A weighted pine crate slamming down with a splash of river water."
+  },
+  {
+   "id": "houdini/nails_pop",
+   "group": "impact",
+   "desc": "Nails popping out of planks like a string of firecrackers as the crate bursts."
+  },
+  {
+   "id": "houdini/crane",
+   "group": "swing",
+   "desc": "A crane hook clanking down and a ratchet hauling up."
+  },
+  {
+   "id": "houdini/curtain_fall",
+   "group": "telegraph",
+   "desc": "A huge red stage curtain dropping with a deep theatre gong."
+  },
+  {
+   "id": "houdini/cell_water",
+   "group": "loop",
+   "desc": "Muffled bubbling inside the water torture cell, glass resonance."
+  },
+  {
+   "id": "houdini/drumroll",
+   "group": "loop",
+   "desc": "A snare drumroll, building (hold loops, F windup)."
+  },
+  {
+   "id": "houdini/smoke_puff",
+   "group": "state",
+   "desc": "A soft lilac smoke puff: an enemy M1 passes through him (passive)."
+  },
+  {
+   "id": "houdini/expose_chime",
+   "group": "state",
+   "desc": "A bright little chime and a shimmer: an illusion or hidden enemy exposed."
+  },
+  {
+   "id": "houdini/hero_C",
+   "group": "impact",
+   "desc": "The wall rising: bricks stacking fast with mortar puffs."
+  },
+  {
+   "id": "houdini/hero_F",
+   "group": "impact",
+   "desc": "The water torture cell appearing: glass, a rush of water and a gong."
+  },
+  {
+   "id": "houdini/hero_Awaken",
+   "group": "payoff",
+   "desc": "Chains bursting free and a spotlight slam: the Handcuff King."
+  }
+ ]
+}

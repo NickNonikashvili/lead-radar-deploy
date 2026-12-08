@@ -553,7 +553,10 @@ GARNET = Extra("Garnet", Clip([
     K(0.25, S(lt=(4, 6, 0), lt_p=(0, -0.15, 0), ut=(6, 8, 0), head=(4, -10, 0), R=(0.5, -0.45, -0.1, 0.72),
               aim=(0, 1, 0), L=(0.3, 0.75, -0.4, 0.72), lw=(-20, 0, 0), one_hand=True, feet=stand(0.65)),
       ease="inout", hold=0.15),
-], mask="upper", notes="Garnet (upper body): two fingers to the crown as a garnet grows in it."), role="overlay")
+    K(0.3, S(lt=(2, 6, 0), lt_p=(0, -0.15, 0), ut=(4, 8, 0), head=(-2, -8, 0), R=(0.5, -0.45, -0.1, 0.72),
+             aim=(0, 1, 0), L=(-0.3, -0.8, 0.1, 0.85), one_hand=True, feet=stand(0.65)), ease="inout"),
+], mask="upper", end_rest=False, notes="Garnet (upper body): two fingers to the crown as a garnet grows in it, then "
+                                         "the hand lowers; the bident stays upright."), role="overlay")
 
 # Outcome (X): an area move lands on his ripple and he is spat out of the floor somewhere else, off balance.
 FORCED_SURFACE = Extra("ForcedSurface", Clip([

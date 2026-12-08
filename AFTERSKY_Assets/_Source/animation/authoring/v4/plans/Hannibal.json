@@ -1,0 +1,106 @@
+{
+  "kit": "Hannibal",
+  "identity": "A heavy campaigner who fights like a general and an elephant at once: put a beast behind them, hit them from the front, and the pocket snaps shut.",
+  "signature": {
+    "name": "Double Envelopment",
+    "rule": "A target hit from two sides at least 120 degrees apart (90 Awakened) within 2 s, by Hannibal, Surus, the torch-oxen, the cavalry or a thrown force, is Encircled: the closing hit deals +35% and the target is Pocketed for 2 s inside a 12-stud purple ring it can't dash or move-cast out of (walking out is slowed 50%). Each target can be Encircled once per 8 s.",
+    "hud": "A small compass ring beside his health bar for his current target: the side that hit them lights as a purple arc and drains over 2 s, and the opposite 120-degree arc glows amber (close from here). On an Encirclement the ring snaps shut with a gold flash; a grey sector shows the 8 s before that target can be Encircled again.",
+    "body_tell": "While any enemy within 30 studs is Flanked he carries the PincerGuard: shield raised high with its rim at his eyes, burning amber, the falcata cocked low at the hip, his eyes going between the enemy and the beast closing on them. Surus and the herd carry the same amber glow on their tusks and horns while they are the second side.",
+    "marks": "Flanked: a purple half-ring on the ground at the target's feet on the side they were hit from, draining over 2 s, so they know where the second hit must come from. Pocketed: a 12-stud ring of ghost shields around them for 2 s. After it, a faint grey ring for 8 s (they can't be Encircled again yet).",
+    "sound": "A single bronze shield tap when someone is Flanked; two bronze shields clashing shut with a short horn blast on Encircled; the shields of the Pocket grinding on ice while it lasts."
+  },
+  "passive": "Over the Alps. Heavy: +15% max health and 1.5x mass. Snow, ice, rubble and slopes never slow him and climbing costs half stamina. When he walks or charges into a destructible wall, ice or an enemy construct he shoulders straight through it without stopping (the OverTheAlps clip: shoulder dropped behind the shield, a burst of glacier shards, the wall's full hit dealt to it).",
+  "m1": "Falcata string kept from v4: an overhead chop, a backhand diagonal, a flat waist cut and the rising shield-rim bash (knocks back 6 studs, toward Surus if she's out). On a slope the 4th hit is replaced by the SlopeSlam extra: he drops behind the shield, slides down, and slams the rim down at the bottom (knockdown).",
+  "moves": {
+    "Z": {
+      "stage1": "Two fingers to his lips and the long whistle (0.7 s: the telegraph), the falcata points the charge and Surus thunders past from behind him (40 studs, launch 6), he plants behind the shield: lock 1.23 s. Surus then guards for 6 s and stomps by herself every 1.5 s.",
+      "recasts": [
+        {"name": "In Step", "desc": "0.8 s window: he stamps twice and Surus stomps with him, now, wherever she stands (two 12-stud stomps, the second Heavy + Payoff on a Flanked target), instead of on her own beat. Each stamp spends 1 s of her 6 s guard, so it is timing now against a longer guard later.", "new": true}
+      ],
+      "tail": "Guard: shield up, falcata cocked, he and Surus have them from both sides.",
+      "hitstop": "Charge Medium; In Step stomps Medium then Heavy + Payoff",
+      "warning": "The long whistle and Surus's trumpet behind him; the elephant is visible the whole charge."
+    },
+    "X": {
+      "stage1": "The falcata twirled overhead like a burning brand (0.42 s), held high and trembling, flung forward: four torch-oxen stampede out from behind him to 40 studs (launch 7, burning hoofprints 3 s); he points after them. Lock 1.24 s.",
+      "recasts": [
+        {"name": "Turn the Herd", "desc": "0.7 s window: the brand wheeled overhead and brought down to the snow - the herd turns at the end of its run and thunders back through the target from the far side (Heavy, a second side by itself: Encircled, Payoff), past him as he kneels under the shield. The return pass leaves no hoofprints and he is kneeling, so it trades the burning ground and his freedom for the pocket.", "new": true}
+      ],
+      "tail": "Under the shield while the last of the herd passes, then he rises into his guard.",
+      "hitstop": "Stampede Medium; the return pass Heavy + Payoff",
+      "warning": "The torch twirl over his head and the herd's rumble; Night March (hold) shows its arc of torches 0.8 s early."
+    },
+    "C": {
+      "stage1": "Head down behind the shield with steam hissing off the road (0.47 s), two long strides, the overhead smash through whatever stands in the way (launch 6), the slide on the purple ice lane he leaves (6 s; he and Surus +40% speed, enemies -25%). Lock 1.2 s.",
+      "recasts": [
+        {"name": "Back Down the Road", "desc": "0.7 s window: a skid-turn on the ice and a charge back along the lane, ending in a shield-rim bash (Heavy, Payoff): anyone the first pass launched is hit again from behind, a second side, Encircled. Running it back melts the lane, so the choice is the pocket now or the 6 s ice road for Surus and the team.", "new": true}
+      ],
+      "tail": "He straightens, the falcata on his shoulder, looking back down the road he made.",
+      "hitstop": "Wall smash Medium; the bash back Heavy + Payoff",
+      "warning": "The hissing steam and shield-down crouch; it only goes straight. Fire and Vinegar (hold) steams for 1.2 s on its line before the fissure splits."
+    },
+    "V": {
+      "stage1": "Arms flung wide: the 40-stud crescent of purple shields rises (it shows 1 s before the wings close), the centre bows as he steps back (drawing them 10 studs deeper), the left wing slams with the shield, the right wing with the falcata, and the cavalry thrust seals the open side: three sides, everyone inside Encircled at once. Lock 1.44 s.",
+      "recasts": [],
+      "tail": "Sword and shield crossed before his chest: the pocket is shut.",
+      "hitstop": "Wings Medium; cavalry seal Heavy + Payoff",
+      "warning": "The crescent of ghost shields on the ground for 1 s with its open side toward him."
+    },
+    "F": {
+      "stage1": "He rears on one leg, sword and shield up as forelegs, trumpeting for 1.5 s (a grab interrupts it), crashes down as the 30-stud war elephant with its fortress tower (Ultimate, super armour, 18 s form), and stomps twice: lock 2.25 s. In the form: M1 = TuskSweep (18-stud sweep), Z = TrunkToss (30 studs), X = Stampede (60 studs, launch 10); the tower's archers arc volleys onto his targets from behind (a second side).",
+      "recasts": [],
+      "tail": "Hannibal ad portas: the falcata levelled at Rome, the shield at his chest.",
+      "hitstop": "Crash Ultimate; stomps Medium; TuskSweep Medium; TrunkToss and Stampede Heavy",
+      "warning": "The darkened field, the 1.5 s rear-up and the trumpet."
+    },
+    "Awaken": {
+      "stage1": "On one knee at his father's altar, the sword offered across both hands, the oath with the blade upright, he rises in a wheeling snowstorm, touches the eye he will lose, then flings his arm wide: the cloak becomes a storm of snow and torch sparks (model swap).",
+      "recasts": [],
+      "tail": "A full spinning cut through the snow, then his guard as the storm settles on his shoulders.",
+      "hitstop": "none",
+      "warning": "The darkened field and the altar fire."
+    }
+  },
+  "pairs": [
+    {"setup": "Z: Surus charges past and stands behind them", "payoff": "His M1s or X from the front", "result": "Two sides: Encircled, the closing hit +35% (Payoff) and Pocketed 2 s."},
+    {"setup": "X: the herd's first pass (side one)", "payoff": "X recast: Turn the Herd from the far side", "result": "The herd closes the pocket by itself (Heavy, Payoff)."},
+    {"setup": "C: the charge launches them as he passes", "payoff": "C recast: Back Down the Road", "result": "The shield-rim bash from behind is the second side (Encircled, Payoff); costs the ice lane."},
+    {"setup": "Pocketed (they can't dash out)", "payoff": "V: Cannae", "result": "No escape through the open side before the wings and cavalry close: three hits."},
+    {"setup": "M1 4: the shield-rim bash knocks them back toward Surus", "payoff": "Z recast: In Step", "result": "Surus stomps on his beat as they land at her feet: front and back, Encircled into the stagger."},
+    {"setup": "F: the tower archers volley from behind", "payoff": "TuskSweep or TrunkToss from the front", "result": "The form closes pockets by itself."},
+    {"setup": "C: the ice lane (+40% for him and Surus)", "payoff": "Z or X across the lane", "result": "Surus and the herd reach the far side faster, before they can turn."}
+  ],
+  "status": [
+    {"id": "Flanked", "on": "target", "icon": "A purple half-ring on the side they were hit from", "duration_s": 2, "sound": "hannibal/flanked", "desc": "One side has hit them; a second hit from at least 120 degrees away within 2 s Encircles them."},
+    {"id": "Pocketed", "on": "target", "icon": "A ring of ghost shields", "duration_s": 2, "sound": "hannibal/pocket", "desc": "Inside a 12-stud purple ring: no dash or move-cast out, walking out slowed 50%; +15% damage taken while he is Awakened."},
+    {"id": "Encircled", "on": "target", "icon": "A shut crescent, greyed", "duration_s": 8, "sound": "hannibal/encircled", "desc": "The closing hit dealt +35%; they can't be Encircled again for 8 s."},
+    {"id": "Hannibal_Surus", "on": "self", "icon": "A one-tusked elephant head", "duration_s": 6, "sound": "hannibal/trumpet", "desc": "Surus guards, stomping a 12-stud circle every 1.5 s (10 s while Awakened); 20% of his max health."},
+    {"id": "Hannibal_Riding", "on": "self", "icon": "A howdah", "duration_s": 4, "sound": "hannibal/trumpet", "desc": "Z hold: 40% faster, immune to knockback, Surus's tusk sweeping 14 studs."},
+    {"id": "Hannibal_Hoofprints", "on": "zone", "icon": "Burning hoofprints", "duration_s": 3, "sound": "hannibal/herd", "desc": "The herd's trail burns for 3 s."},
+    {"id": "Hannibal_IceLane", "on": "zone", "icon": "A lane of purple-veined ice", "duration_s": 6, "sound": "hannibal/ice_lane", "desc": "He and Surus +40% speed, enemies -25%; melted by Back Down the Road."},
+    {"id": "Hannibal_AtTheGates", "on": "self", "icon": "An elephant with a fortress tower", "duration_s": 18, "sound": "hannibal/trumpet", "desc": "The war-elephant form: bonus health 60% of max, immune to knockback, tower archers."}
+  ],
+  "sounds": [
+    {"id": "hannibal/whistle", "group": "telegraph", "desc": "A long two-finger whistle that carries over the field (the Z warning)."},
+    {"id": "hannibal/trumpet", "group": "telegraph", "desc": "An elephant's trumpet: Surus's charge, the rear-up of F, the trunk toss."},
+    {"id": "hannibal/stomp", "group": "impact", "desc": "A huge foot coming down on frozen ground: a deep thud with ice cracking."},
+    {"id": "hannibal/torch_whirl", "group": "telegraph", "desc": "A burning brand whirled overhead: a roaring flutter of fire (the X warning)."},
+    {"id": "hannibal/herd", "group": "swing", "desc": "The torch-oxen stampede: a rolling rumble of hooves and crackling horn-fire."},
+    {"id": "hannibal/hiss", "group": "telegraph", "desc": "Vinegar on hot stone: a long hiss of steam (the C warning)."},
+    {"id": "hannibal/wall_break", "group": "impact", "desc": "Stone and ice giving way: a crack, a crash and shards skittering."},
+    {"id": "hannibal/ice_lane", "group": "loop", "desc": "The purple ice lane crackling and creaking under him while it lasts; his skid on it."},
+    {"id": "hannibal/shields_rise", "group": "telegraph", "desc": "Rows of bronze shields rising out of the ground in a crescent: a rattling clank (the V warning)."},
+    {"id": "hannibal/bronze_clash", "group": "impact", "desc": "A wing of shields slamming shut: a big bronze clash."},
+    {"id": "hannibal/cavalry", "group": "swing", "desc": "A white gust of galloping horses sealing the rear."},
+    {"id": "hannibal/flanked", "group": "state", "desc": "A single bronze tap on a shield rim: someone is Flanked."},
+    {"id": "hannibal/encircled", "group": "state", "desc": "Two shields clashing shut and a short horn blast: Encircled."},
+    {"id": "hannibal/pocket", "group": "loop", "desc": "Ghost shields grinding on ice around a Pocketed target."},
+    {"id": "hannibal/oath", "group": "state", "desc": "The altar fire flaring and a low choir of wind (the Awakening)."},
+    {"id": "hannibal/payoff", "group": "payoff", "desc": "Payoff sting: a bronze clash into a ringing horn note."},
+    {"id": "hannibal/hero_Z", "group": "impact", "desc": "Surus herself: heavy footfalls and armour plates clanking as she charges."},
+    {"id": "hannibal/hero_X", "group": "impact", "desc": "The burning herd passing close: hooves, bellows and fire."},
+    {"id": "hannibal/hero_V", "group": "impact", "desc": "The crescent of shields and the cavalry: a wall of bronze and a thunder of hooves."},
+    {"id": "hannibal/hero_F", "group": "impact", "desc": "The war elephant landing: a ground-shaking boom and the tower's timbers creaking."},
+    {"id": "hannibal/hero_Awaken", "group": "state", "desc": "The storm of snow and torch sparks: a howling wind full of embers."}
+  ]
+}

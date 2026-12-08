@@ -1,0 +1,105 @@
+{
+  "kit": "Jack_And_The_Beanstalk",
+  "identity": "A cheeky thief who steals from everyone, makes the sky angrier with every hit, and is forty-five studs up a beanstalk when the Giant's boot comes down on his foes.",
+  "signature": {
+    "name": "Fee-Fi-Fo-Fum",
+    "rule": "Every move hit is a theft: +15 Anger (+5 per M1 hit). At 25, 50 and 75 the Giant grumbles (Fee, Fi, Fo). At 100, Fum: a cloud shadow swells over the enemy Jack hit most recently for 1.2 s, then a giant boot stomps a 20-stud circle there (tier 4, 0.8 s knockdown) and Anger resets. Jack is never stomped. Anger fades 5 per second after 6 s without a theft.",
+    "hud": "An Anger gauge shaped like the Giant's frowning face behind a cloud, 0-100, with notches at 25, 50 and 75 marked Fee, Fi and Fo; the face turns redder as it fills and flashes FUM at 100.",
+    "body_tell": "A storm cloud gathers above Jack's head that everyone can see: a grey wisp at 25 Anger, darker at 50, rumbling with gold lightning glints at 75. Every theft knocks a gold coin glint out of the target.",
+    "marks": "The enemy Jack hit most recently wears a small gold coin with a boot print above its head (the Giant's target; it moves to whoever he hits next). At Fum a cloud shadow swells on the ground under them with a 1.2 s timer ring. Blamed enemies (X recast) keep the coin, outlined in red, until the next Fum.",
+    "sound": "A bright coin clink on every theft; a distant thunder grumble rising in pitch at Fee, Fi and Fo; a huge sniff as the Fum shadow swells; the boot coming down with a colossal soft THOOM."
+  },
+  "passive": "Small Enough to Hide: +15% damage against anything bigger than Jack; climbing is free, and 20+ studs above an enemy (on his beanstalk or a roof) he drops out of their lock-on and his name tag hides: Hidden, an upper-body overlay where he hunches small with a finger to his lips and peers down, with a soft rustle.",
+  "m1": "The four v4 hits are kept (forehand chop, low woodcutter's chop, log-splitter, bean-shooter flick to 20 studs); every hit knocks loose a glint of stolen gold with a coin clink (+5 Anger). No M1 hold in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "He eyes the bean, crouches as green shoots crackle at his feet (0.3 s warning), spikes it into the dirt (0.48 s: tier 2, knockback 10 within 8 studs), the stalk erupts and carries him 45 studs up, he whirls and lands on the leafy crown shading his eyes. Lock 1.22 s.",
+      "recasts": [{"name": "Slide Down", "desc": "Any time while the stalk stands (game code keeps the recast open for its 10 s): he slides the 45 studs down in 0.5 s (the design's slide) and lands with a hatchet chop at the base (new: tier 1, 8 studs). Staying up keeps him out of lock-on with +25% range; sliding down brings him straight back into the fight.", "new": true}],
+      "tail": "He plucks a leaf out of his hair and flicks it away, hatchet back on his shoulder.",
+      "hitstop": "Spike Medium; the Slide Down chop Light",
+      "warning": "Green shoots crackle at his feet 0.3 s before the stalk erupts (hit him then and it fizzles)."
+    },
+    "X": {
+      "stage1": "The sack over his shoulder with a rustle and a jangle of coins, one stagger, one swing round, a high heave (0.85 s); the bag CLONKS down 35 studs away at 1.07 s as he catches his balance: tier 3, 0.6 s flatten, Weighed Down 2 s, +25 Anger. Lock 1.23 s.",
+      "recasts": [{"name": "That's the Thief!", "desc": "Only if the bag flattened someone, 0.6 s window: he points the hatchet at them and whistles up at the clouds. They are Blamed: the next Fum stomps them whoever Jack hits after, and +15 Anger. Costs the 20% refund and 0.46 s of action.", "new": true}],
+      "tail": "Hatchet back on his shoulder, he cups an ear to the sky for the Giant's 'Fee!'.",
+      "hitstop": "The clonk Heavy; the Blame Light",
+      "warning": "The sack's rustle and coin jangle as he hoists it; the bag's high, slow lob (the dropped hold version paints a gold circle 0.6 s ahead)."
+    },
+    "C": {
+      "stage1": "He ducks into the copper pot and the lid clangs shut over him (no damage for up to 1.5 s; each hit on the pot BONGs: the attacker is dazed 0.4 s and +15 Anger); he peeks out once and ducks back down. Lock 0.79 s, then the pot holds through the 0.7 s window.",
+      "recasts": [{"name": "Pop Out", "desc": "The design's own: press C again while in the pot and he springs out with the frisbee backhand lid swat (14 studs, tier 3, knockback 10). Left alone he climbs out, and 40% of the cooldown returns if nobody struck the pot.", "new": false}],
+      "tail": "He straightens up and watches the lid sail away.",
+      "hitstop": "Lid shut Light; the swat Medium + Payoff; hold: the pot slam Medium, bongs Medium, Medium + Payoff",
+      "warning": "The lid's clang and the gleaming pot: don't hit it, walk away and punish him as he pops out."
+    },
+    "V": {
+      "stage1": "Down on one knee he sets the golden harp 35 studs away (everyone in its 26-stud ring is Heard for 2 s while it rings: the warning), 'shh' with a finger to his lips, and two tiptoes backward. Lock 1.22 s.",
+      "recasts": [{"name": "Master! Master!", "desc": "1.0 s window (the harp cries on its own when its 2 s ring ends, and Jack plays the Earmuffs overlay): press V to make it cry now. A flick of his fingers, the golden shriek (tier 4, knock-up 6) and his hands clapped over his ears; Anger jumps to Fum and the boot falls on the ring 1.2 s later. Crying early leaves less time to walk out, but cuts the Heard time short.", "new": true}],
+      "tail": "The storm rolls in; he grins up at it and points the hatchet at the sky.",
+      "hitstop": "Harp set Light; the shriek Heavy + Payoff",
+      "warning": "The harp rings gold staves for 2 s before it cries: walk out of the 26-stud ring. The Giant's shadow swells 1.2 s before the boot lands."
+    },
+    "F": {
+      "stage1": "Under super armour: the last bean held up to the darkening sky as green shoots crackle 20 studs ahead (1 s warning), hurled down, the 100-stud stalk erupts and blows him back (launch 15 studs at its base, 1.32 s), and he shouts up for the axe as the Giant's boots climb down. For 6 s the boot stomps the enemy he hit most recently every 1.5 s (18 studs, shadowed 1 s ahead). Lock 2.4 s.",
+      "recasts": [{"name": "Chop It Down!", "desc": "The design's own: press F again any time in the 6 s (it fires by itself at 6 s): two chops (the 0.6 s swing a stagger can stop), then under super armour a leaping full-turn chop; the Giant topples back and the cloudbank crashes over 60 studs (tier 5, knockback 20).", "new": false}],
+      "tail": "He straightens out of the crouch: hatchet on his shoulder, fist on his hip, leaves drifting down.",
+      "hitstop": "Stalk eruption Heavy; chops Medium, Medium, the leaping chop Heavy; the cloudbank Ultimate + Payoff",
+      "warning": "Green shoots 1 s before the stalk; each stomp's shadow 1 s ahead; the axe ringing like a bell before the crash."
+    },
+    "Awaken": {
+      "stage1": "Hand on his heart under a grumbling sky, he climbs hand over hand into the clouds and whirls the new cloud-silk cape round him at the top (the change at the model swap).",
+      "recasts": [],
+      "tail": "He floats down beside the castle as the harp on his back strikes up, twirls the hatchet and settles into his ready stance.",
+      "hitstop": "none",
+      "warning": "The Giant's grumble and a darkening sky."
+    }
+  },
+  "pairs": [
+    {"setup": "X bag (flattened, then Weighed Down 2 s: no jump or dash)", "payoff": "M1 x4 and C bongs to Fum", "result": "The boot's 1.2 s shadow lands on someone who can't dash out of it."},
+    {"setup": "X recast That's the Thief! (Blamed)", "payoff": "Fum while Jack fights someone else", "result": "The boot still comes down on the Blamed thief: he picks the stomp's target."},
+    {"setup": "Z up on the crown (+25% range, +5 Anger per hit, hidden from lock-on)", "payoff": "X from 15+ studs above (the dropped bag)", "result": "A 16-stud crash at tier 4 that flattens and Weighs Down everyone inside."},
+    {"setup": "C in the pot: each bong dazes the attacker and adds +15 Anger", "payoff": "C recast Pop Out", "result": "The lid swat hits dazed attackers point-blank (Payoff) and often tips Anger into Fum."},
+    {"setup": "V harp: everyone in the ring is Heard, and their hits on Jack add +10 Anger", "payoff": "V recast Master! Master!", "result": "The shriek knocks them up and jumps Anger to Fum: the boot falls on the same ring 1.2 s later."},
+    {"setup": "F: the Giant stomps his latest target every 1.5 s for 6 s", "payoff": "F recast Chop It Down!", "result": "Enemies knocked down by stomps are still in the 60-stud ring when the cloudbank crashes (Ultimate + Payoff)."},
+    {"setup": "Z: enemies waiting at the stalk's base for him to come down", "payoff": "Z recast Slide Down", "result": "He drops on them in 0.5 s with the landing chop, a theft that keeps Anger climbing."}
+  ],
+  "status": [
+    {"id": "Anger", "on": "self", "icon": "The Giant's frowning face behind a cloud, filling 0-100", "duration_s": null, "sound": "jack_and_the_beanstalk/grumble", "desc": "+15 per move hit, +5 per M1 hit; Fee, Fi, Fo at 25, 50, 75; Fum at 100 (80 when Awakened). Fades 5/s after 6 s without a theft."},
+    {"id": "Giants_Target", "on": "target", "icon": "A gold coin with a boot print", "duration_s": null, "sound": "jack_and_the_beanstalk/coin", "desc": "The enemy Jack hit most recently: where the next Fum lands."},
+    {"id": "Fum_Shadow", "on": "target", "icon": "A swelling cloud shadow with a timer ring", "duration_s": 1.2, "sound": "jack_and_the_beanstalk/sniff", "desc": "The boot comes down here: 20-stud circle, tier 4, 0.8 s knockdown (26 studs when Awakened)."},
+    {"id": "Weighed_Down", "on": "target", "icon": "A patched gold sack on their back", "duration_s": 2, "sound": "jack_and_the_beanstalk/clonk", "desc": "After a 0.6 s flatten: no jumping or dashing, 25% slower."},
+    {"id": "Blamed", "on": "target", "icon": "The gold coin outlined in red, a pointing hatchet", "duration_s": 6, "sound": "jack_and_the_beanstalk/whistle", "desc": "X recast: the next Fum stomps them whoever Jack hits after."},
+    {"id": "Heard", "on": "target", "icon": "A gold outline and a little harp", "duration_s": 2, "sound": "jack_and_the_beanstalk/harp", "desc": "Revealed (no invisibility or disguise); every hit they land on Jack adds +10 Anger."},
+    {"id": "In_The_Pot", "on": "self", "icon": "A copper pot with its lid", "duration_s": 1.5, "sound": "jack_and_the_beanstalk/lid", "desc": "No damage; each hit on the pot bongs (attacker dazed 0.4 s, max 1.2 s; +15 Anger)."},
+    {"id": "Hidden", "on": "self", "icon": "A tiny Jack with a finger to his lips", "duration_s": null, "sound": "jack_and_the_beanstalk/hide", "desc": "20+ studs above an enemy: out of their lock-on, name tag hidden."},
+    {"id": "Beanstalk", "on": "zone", "icon": "A twisting green stalk", "duration_s": 10, "sound": "jack_and_the_beanstalk/thwump", "desc": "45 studs tall; falls after 3 hits or one move, bringing him down with it."},
+    {"id": "Giant_Climbing", "on": "zone", "icon": "A pair of patched boots on a stalk", "duration_s": 6, "sound": "jack_and_the_beanstalk/boot", "desc": "F: the boot stomps his latest target every 1.5 s (every 1 s when Awakened)."}
+  ],
+  "sounds": [
+    {"id": "jack_and_the_beanstalk/payoff", "group": "payoff", "desc": "Payoff sting: a bright jangle of stolen coins over a deep, cheerful brass hit."},
+    {"id": "jack_and_the_beanstalk/coin", "group": "state", "desc": "A theft: a single bright gold-coin clink (every hit that adds Anger)."},
+    {"id": "jack_and_the_beanstalk/grumble", "group": "state", "desc": "The Giant's anger: a distant thunder grumble, rising in pitch at 25, 50 and 75 (Fee, Fi, Fo)."},
+    {"id": "jack_and_the_beanstalk/sniff", "group": "telegraph", "desc": "Fum: an enormous sniff from the clouds as the shadow swells for 1.2 s."},
+    {"id": "jack_and_the_beanstalk/boot", "group": "impact", "desc": "The Giant's boot landing: a colossal, soft THOOM with a puff of cloud."},
+    {"id": "jack_and_the_beanstalk/shoots", "group": "telegraph", "desc": "Green shoots cracking up through the ground: a crisp, crackling sprout sound (Z 0.3 s, F 1 s warning)."},
+    {"id": "jack_and_the_beanstalk/thwump", "group": "impact", "desc": "The beanstalk erupting: a rubbery 'thwump' and a burst of leaves."},
+    {"id": "jack_and_the_beanstalk/slide", "group": "swing", "desc": "Sliding down the stalk: a squeaky, leafy zip."},
+    {"id": "jack_and_the_beanstalk/sack", "group": "telegraph", "desc": "Hoisting the giant's sack: a heavy rustle and a jangle of coins (the X warning)."},
+    {"id": "jack_and_the_beanstalk/clonk", "group": "impact", "desc": "The bag landing: a cartoon 'clonk' and a fountain of coins."},
+    {"id": "jack_and_the_beanstalk/whistle", "group": "state", "desc": "That's the Thief!: a sharp two-finger whistle up at the clouds."},
+    {"id": "jack_and_the_beanstalk/lid", "group": "state", "desc": "The copper lid clanging shut (or the pot heaved over an enemy)."},
+    {"id": "jack_and_the_beanstalk/bong", "group": "impact", "desc": "A hit on the pot: a deep copper BONG that rings like a bell."},
+    {"id": "jack_and_the_beanstalk/swat", "group": "swing", "desc": "The lid swatted away like a frisbee: a ringing metallic whirr."},
+    {"id": "jack_and_the_beanstalk/harp", "group": "telegraph", "desc": "The golden harp ringing its gold staves for 2 s (the V warning); the harp on his back when Awakened."},
+    {"id": "jack_and_the_beanstalk/shriek", "group": "impact", "desc": "Master! Master!: a piercing golden shriek of harp strings (no words)."},
+    {"id": "jack_and_the_beanstalk/storm", "group": "state", "desc": "Storm clouds rolling in overhead: a deep rolling rumble."},
+    {"id": "jack_and_the_beanstalk/axe_ring", "group": "swing", "desc": "The hatchet biting the giant stalk: a chop that rings like a bell."},
+    {"id": "jack_and_the_beanstalk/cloudfall", "group": "impact", "desc": "The cloudbank tumbling down: a soft, enormous whumpf with rolling thunder."},
+    {"id": "jack_and_the_beanstalk/hide", "group": "state", "desc": "Small Enough to Hide: a soft leafy rustle and a tiny tinkle as his name tag fades."},
+    {"id": "jack_and_the_beanstalk/hero_Z", "group": "impact", "desc": "The stalk twisting up 45 studs: creaking, unfurling leaves and a little cloud puff at the top."},
+    {"id": "jack_and_the_beanstalk/hero_V", "group": "impact", "desc": "The singing harp's face appearing in gold, then the storm cloud rolling over."},
+    {"id": "jack_and_the_beanstalk/hero_F", "group": "impact", "desc": "Enormous patched boots climbing down out of the storm: creaking stalk and heavy, slow footfalls."},
+    {"id": "jack_and_the_beanstalk/hero_Awaken", "group": "state", "desc": "The castle in the clouds rising behind him: a bright fanfare swell and the whoosh of the cloud-silk cape."}
+  ]
+}
