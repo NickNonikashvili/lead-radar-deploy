@@ -117,6 +117,8 @@ AURA_RAMPS = {
     "Toxic":  [(0.10, 0.36, 0.06), (0.46, 0.96, 0.22), (0.86, 1.00, 0.56)],
     "Void":   [(0.10, 0.04, 0.18), (0.38, 0.14, 0.64), (0.88, 0.50, 1.00)],
     "Cosmic": [(0.08, 0.08, 0.30), (0.40, 0.32, 0.95), (0.62, 0.95, 1.00)],
+    "Diamond": [(0.16, 0.40, 0.58), (0.52, 0.86, 1.00), (0.94, 1.00, 1.00)],
+    "Shadow": [(0.05, 0.04, 0.11), (0.29, 0.20, 0.50), (0.72, 0.60, 0.95)],
 }
 
 
@@ -130,7 +132,7 @@ def aura_color(rgb, aura, frame=0, name=""):
     return _ramp(AURA_RAMPS[aura], 0.18 + 0.82 * L)
 
 
-AURA_TEXTURES = ["Normal", "Gold", "Toxic", "Void", "Cosmic"] + ["Rainbow%d" % i for i in range(1, 7)]
+AURA_TEXTURES = ["Normal", "Gold", "Diamond", "Shadow", "Toxic", "Void", "Cosmic"] + ["Rainbow%d" % i for i in range(1, 7)]
 
 
 def palette_pixels(aura="Normal"):

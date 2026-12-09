@@ -108,7 +108,7 @@ def mutant(body, traits, aura, loc, rz=0.0, s=1.0):
     if aura != "Normal":
         mat = aura_material(aura)
         for ob in vis:
-            if ob["sam_cls"] == "paint" and not ob["sam_group"].startswith("Aura_"):
+            if ob["sam_cls"] == "paint" and not ob["sam_group"].startswith(("Aura_", "Element_")):
                 ob.data.materials[0] = mat
     return place(vis, loc, rz, s)
 

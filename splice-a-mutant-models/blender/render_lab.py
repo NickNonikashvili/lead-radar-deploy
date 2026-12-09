@@ -31,23 +31,23 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "previews", "lab"))
 # where the splicer sits on each pad: rotate it so its front faces the centre aisle
 SPLICER_RZ = (90.0, -90.0)
 
-ROAMERS = [  # body, traits, aura, x, y, rz
-    ("Blob", ["Horns", "Wings"], "Normal", -4.0, -12.0, 20),
-    ("Frog", ["ExtraEyes"], "Toxic", 9.0, -8.0, -40),
-    ("Axolotl", ["Glow"], "Rainbow", -15.0, -4.0, 60),
-    ("Slug", ["Fungus"], "Normal", 20.0, 2.0, -120),
-    ("Crab", ["Spikes"], "Gold", -24.0, 12.0, 150),
-    ("Yeti", ["Horns"], "Normal", 2.0, 8.0, 200),
-    ("Kitsune", ["Crown"], "Normal", 17.0, 25.0, -160),
-    ("Bat", ["Halo"], "Normal", -10.0, 24.0, 110),
-    ("Griffin", [], "Normal", 23.0, 34.0, -150),
-    ("Kraken", ["Crystal"], "Cosmic", -20.0, 36.0, 160),
-    ("Worm", ["Slime"], "Normal", 0.0, 38.0, 180),
-    ("Dragon", ["Flame"], "Normal", -12.0, -16.0, 30),
+ROAMERS = [  # body, traits (+ Element_<E>), aura, x, y, rz   (zone: x -24..24, y -10..30); v0.2 bodies only
+    ("Blob", ["Horns", "Element_Water"], "Normal", -4.0, 0.0, 20),
+    ("Frog", ["ExtraEyes", "Element_Lightning"], "Gold", 7.0, 2.0, -40),
+    ("Slug", ["Glow"], "Rainbow", -13.0, 5.0, 60),
+    ("Slug", ["Fungus", "Element_Acid"], "Normal", 15.0, 8.0, -120),
+    ("Crab", ["Spikes", "Element_Fire"], "Diamond", -18.0, 14.0, 150),
+    ("Bat", ["Horns"], "Normal", 2.0, 11.0, 200),
+    ("Worm", ["Crystal", "Element_Water"], "Normal", 13.0, 18.0, -160),
+    ("Bat", ["Void", "Element_Fire"], "Shadow", -8.0, 19.0, 110),
+    ("Frog", ["Wings"], "Normal", 18.0, 25.0, -150),
+    ("Blob", ["Crystal", "Element_Acid"], "Cosmic", -16.0, 24.5, 160),
+    ("Worm", ["Slime"], "Normal", 1.0, 25.0, 180),
+    ("Crab", ["Tail", "Element_Lightning"], "Normal", -17.0, -4.0, 30),
 ]
 
-PODS = (("Dragon", ["Crown"], "Gold"), ("Unicorn", [], "Normal"),     # pad 1: two parents
-        ("Demon", ["DemonHorns"], "Normal"), ("Angel", ["Cloud"], "Normal"))  # pad 2
+PODS = (("Frog", ["Wings"], "Gold"), ("Bat", [], "Normal"),          # pad 1: two parents
+        ("Worm", ["Glow"], "Normal"), ("Crab", ["Horns"], "Diamond"))  # pad 2
 
 
 def local_to_world(pad, rz, p):
@@ -74,8 +74,8 @@ def furnish():
 
 def plan(w, h, samples):
     cam = mk.RIG["cam"]
-    ortho = 118.0
-    cy = -3.4
+    ortho = 84.0
+    cy = -3.6
     cam.location = (0, cy, 80)
     cam.rotation_euler = (0, 0, math.pi)      # image up = world -Y (entrance at the top)
     cam.data.type = "ORTHO"
@@ -100,15 +100,15 @@ def plan(w, h, samples):
         sw = sw or max(3, font.size // 7)
         d.text(px(wx, wy), text, font=font, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke)
 
-    tag("ENTRANCE", 0, -53.0, mid, "#FFE36A")
+    tag("ENTRANCE", 0, mb.Y0 - mb.T - 4.6, mid, "#FFE36A")
     p1, p2 = mb.PADS
-    tag("SPLICER", p1[0], p1[1] + 7.6, mid, "#9CF3FF")
-    tag("SPLICER 2", p2[0], p2[1] + 7.6, mid, "#9CF3FF")
-    tag("(Extra Splicer pass)", p2[0], p2[1] + 11.4, small, "#FFFFFF")
-    tag("gate", 0, mb.YD - 3.2, small, "#FFFFFF")
-    tag("spawn", 0, -13.0, small, "#FFFFFF")
-    tag("MUTANT ZONE", 0, 12.0, big, "#C8FF6A")
-    tag("mutants walk around freely", 0, 18.0, small, "#FFFFFF")
+    tag("SPLICER", p1[0], p1[1] + 6.4, mid, "#9CF3FF")
+    tag("SPLICER 2", p2[0], p2[1] + 6.4, mid, "#9CF3FF")
+    tag("(Triple Splicer pass)", p2[0], p2[1] + 9.2, small, "#FFFFFF")
+    tag("gate", 0, mb.YD - 2.4, small, "#FFFFFF")
+    tag("spawn", mb.SPAWN[0], mb.SPAWN[1] + 4.2, small, "#FFFFFF")
+    tag("MUTANT ZONE", 0, 14.5, big, "#C8FF6A")
+    tag("mutants walk around freely", 0, 18.5, small, "#FFFFFF")
     bg.alpha_composite(mk.drop_shadow(lab, (0, 5), 5, 90))
     bg.alpha_composite(lab)
     return bg.convert("RGB")
@@ -137,13 +137,13 @@ def main():
     s = 16 if quick else 64
     f = 0.5 if quick else 1.0
 
-    plan(int(1100 * f), int(1700 * f), s).save(os.path.join(OUT, "Lab_Plan.png"), optimize=True)
+    plan(int(1200 * f), int(1600 * f), s).save(os.path.join(OUT, "Lab_Plan.png"), optimize=True)
     print("wrote Lab_Plan.png")
     hero("furnished.png", int(1920 * f), int(1200 * f), s,
-         (-62, -118, 74), (6, -13, 1), 45).save(os.path.join(OUT, "Lab_Furnished.png"), optimize=True)
+         (-44, -80, 52), (4, -7, 1), 45).save(os.path.join(OUT, "Lab_Furnished.png"), optimize=True)
     print("wrote Lab_Furnished.png")
     hero("zone.png", int(1920 * f), int(1080 * f), s,
-         (34, 78, 34), (-2, 4, 0), 34).save(os.path.join(OUT, "Lab_MutantZone.png"), optimize=True)
+         (28, 64, 30), (-1, 8, 0), 34).save(os.path.join(OUT, "Lab_MutantZone.png"), optimize=True)
     print("wrote Lab_MutantZone.png")
     shutil.rmtree(mk.TMP, ignore_errors=True)
 

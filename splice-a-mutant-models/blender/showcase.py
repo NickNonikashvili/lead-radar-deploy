@@ -80,10 +80,32 @@ def set_palette(aura, frame=1):
     tex.image = img
 
 
-def visible_parts(objs, traits, aura):
-    """The kit parts a mutant shows - same rules as MutantKits.Build in Roblox."""
-    traits = mm.visible_traits(traits)  # one trait per slot
+def pin_normal_palette(objs):
+    """Aura_* and Element_* parts keep the Normal palette under an aura palette swap
+    (same rule as MutantKits.Build in Roblox). Call right after building, while the
+    palette is still Normal."""
+    src = bpy.data.materials.get("SAM_Palette")
+    if not src:
+        return
+    fixed = bpy.data.materials.get("SAM_Palette_Fixed")
+    if fixed is None:
+        fixed = src.copy()
+        fixed.name = "SAM_Palette_Fixed"
+    for ob in objs:
+        if str(ob.get("sam_group", "")).startswith(("Aura_", "Element_")):
+            for slot in ob.material_slots:
+                if slot.material == src:
+                    slot.material = fixed
+
+
+def visible_parts(objs, traits, aura, element=None, feral=False):
+    """The kit parts a mutant shows - same rules as MutantKits.Build in Roblox.
+    `traits` may also hold "Feral" and "Element_<Name>" as shorthands for the two keyword arguments."""
+    feral = feral or "Feral" in traits
+    element = element or next((t[len("Element_"):] for t in traits if t.startswith("Element_")), None)
+    traits = mm.visible_traits([t for t in traits if t != "Feral" and not t.startswith("Element_")])
     keep = {"Body"} | {"Trait_" + t for t in traits} | ({"Aura_" + aura} if aura != "Normal" else set())
+    keep |= ({"Feral"} if feral else set()) | ({"Element_" + element} if element else set())
     used = {mm.TRAIT_INFO[t][0] for t in traits if t in mm.TRAIT_INFO}
     keep |= {g for g in {ob["sam_group"] for ob in objs}
              if g.startswith("BodySlot_") and g[len("BodySlot_"):] not in used}
@@ -102,6 +124,7 @@ def main():
         b = core.Builder("Kit_" + body, coll)
         core.MODELS["Kit_" + body]["fn"](b)
         objs = b.finalize()
+        pin_normal_palette(objs)
         combos = (COMBOS_CHECK if o["combos"] == "all" else COMBOS_DEBUG if o["combos"] == "debug"
                   else COMBOS_MYTHIC if o["combos"] == "mythic"
                   else [("", ) + COMBOS_DEMO.get(body, (["Horns"], "Normal"))])

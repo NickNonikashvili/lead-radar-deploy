@@ -1,8 +1,8 @@
 """Lab machines and furniture inside each player's lab.
 
 Parts meant for scripting are split into their own MeshPart via groups:
-    <Model>_Screen     flat screen, put a SurfaceGui on its Front face
-    <Model>_Nameplate  flat plate, SurfaceGui on its Front face
+    <Model>_Screen     flat screen, put a SurfaceGui on its front side
+    <Model>_Nameplate  flat plate, SurfaceGui on its front side
     <Model>_Button     the thing to press (ClickDetector / ProximityPrompt)
     <Model>_Pad        step-on pad (Touched)
     <Model>_Liquid     liquid you may scale to show a fill level
@@ -146,7 +146,7 @@ def lab_tank_slot_locked(m):
 
 @model("Lab_Splicer", CAT, "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, "
        "right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). "
-       "Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui Face=Front). "
+       "Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui on its front side). "
        "Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). "
        "Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).")
 def lab_splicer(m):
@@ -321,7 +321,7 @@ def lab_shard_crafter(m):
 
 
 @model("Lab_DexTerminal", CAT, "Dex (collection) computer kiosk. Lab_DexTerminal_Screen is the big flat screen "
-       "(SurfaceGui Face=Front, ~4.4 x 3 studs). The keyboard shelf is decorative.")
+       "(SurfaceGui on its front side, ~4.4 x 3 studs). The keyboard shelf is decorative.")
 def lab_dex_terminal(m):
     # foot + column
     m.extrude(rounded_rect_poly(4.2, 2.6, 0.9), 0.45, "LabTealDark", loc=(0, 0.2, 0.22), bevel=0.14, bseg=2)
@@ -359,7 +359,7 @@ def lab_dex_terminal(m):
 
 
 @model("Lab_Pedestal", CAT, "Show-off pedestal for the player's best mutant (top surface ~5 studs wide at z=3.12). "
-       "Lab_Pedestal_Nameplate = flat plate on the front (SurfaceGui Face=Front for the owner / mutant name).")
+       "Lab_Pedestal_Nameplate = flat plate on the front (SurfaceGui on its front side for the owner / mutant name).")
 def lab_pedestal(m):
     m.cyl((0, 0, 0), 3.1, 0.5, "LabWhite", bevel=0.18, segs=40)
     m.torus((0, 0, 0.5), 2.62, 0.13, "Gold", segs=40, rsegs=8)

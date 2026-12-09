@@ -9,13 +9,18 @@ import os
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 CAT_ORDER = ["MutantBodies", "MutantTraits", "MutantAuras", "MutantKits", "Lab", "Shop", "Items", "PassIcons",
-             "Plot", "Plaza", "Decor"]
+             "Plot", "Plaza", "LabIsland", "SimIsland", "Breakables", "Wilds", "UIIcons", "Decor"]
 CAT_TITLE = {
     "MutantBodies": "Mutant bodies", "MutantTraits": "Mutant traits", "MutantAuras": "Mutant auras",
     "MutantKits": "Mutant kits (body + every trait + every aura, pre-fitted)", "Lab": "Lab machines & lab decor",
     "Shop": "Specimen shop", "Items": "Items, currencies & developer products",
     "PassIcons": "Game-pass icon props", "Plot": "Player lab plot pieces", "Plaza": "Lobby / plaza / social",
     "Decor": "Environment decor",
+    "LabIsland": "v0.2 Lab island plaza (spin wheel, dealer, travel pads, quest board, signs)",
+    "SimIsland": "v0.2 Mutant Simulator island (zone gates, fences, unlock kiosks)",
+    "Breakables": "v0.2 breakables (crystals, goo, coins, vault chest)",
+    "Wilds": "v0.2 Wilds island (area signs, boss arenas)",
+    "UIIcons": "v0.2 UI icon props (stats, elements)",
 }
 
 

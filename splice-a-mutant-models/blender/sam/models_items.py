@@ -151,7 +151,7 @@ BOLT = [(0.18, 1.0), (-0.5, -0.1), (-0.06, -0.1), (-0.22, -1.0), (0.5, 0.12), (0
 @model("Shop_Stall", "Shop",
        "Specimen Shop stall (~14.5 x 5.4 x 10.3). 6 display spots on the counter (spot-top positions in "
        "manifest meta 'slots', left to right). Shop_Stall_Screen = restock-timer strip under SHOP on the roof sign "
-       "(SurfaceGui Face=Front). Shop_Stall_Tag1..6 = price tags in front of each spot (SurfaceGui Face=Front). "
+       "(SurfaceGui on its front side). Shop_Stall_Tag1..6 = price tags in front of each spot (SurfaceGui on its front side). "
        "Shop_Stall_Sign = the SHOP sign board. Decorative restock clock on the back wall.")
 def shop_stall(m):
     W = 13.0

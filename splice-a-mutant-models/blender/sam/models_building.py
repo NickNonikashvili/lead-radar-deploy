@@ -9,11 +9,12 @@
     |                                  |
     +----------------------------------+
 
+Sized for v0.2: 8 of these stand in a ring around the Splice Lab plaza (see design/specs/World_Layout.md).
 Blender coordinates (1 unit = 1 stud, Z up, the entrance faces -Y):
-  inside of the walls   x -32..32, y -48..48, floor top z = 0.6
-  splicer room          y -48..-24       mutant zone   y -24..48
-  splicer pads          centres (-21, -36) and (21, -36), radius 10, top z = 1.2
-  divider               y = -24, gate opening x -5..5
+  inside of the walls   x -24..24, y -31..30, floor top z = 0.6
+  splicer room          y -31..-10       mutant zone   y -10..30 (48 x 40 lawn)
+  splicer pads          centres (-13.6, -20.5) and (13.6, -20.5), radius 8.6, top z = 1.2
+  divider               y = -10, gate opening x -4..4
 """
 import math
 import os
@@ -30,16 +31,17 @@ FONT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
                          "TitanOne-Regular.ttf")
 
 # layout (studs)
-X0, X1 = -32.0, 32.0          # inner faces of the side walls
-Y0, Y1 = -48.0, 48.0          # inner faces of the front / back walls
-YD = -24.0                    # divider line (splicer room | mutant zone)
+X0, X1 = -24.0, 24.0          # inner faces of the side walls
+Y0, Y1 = -31.0, 30.0          # inner faces of the front / back walls
+YD = -10.0                    # divider line (splicer room | mutant zone)
 FLOOR = 0.6                   # floor top
 T = 1.6                       # wall thickness
 H = 6.0                       # wall height above the floor
-DOOR = 7.0                    # half width of the entrance opening
-GATE = 5.0                    # half width of the divider gate opening
-PADS = ((-21.0, -36.0), (21.0, -36.0))
-PAD_R = 10.0
+DOOR = 4.5                    # half width of the entrance opening
+GATE = 4.0                    # half width of the divider gate opening
+PADS = ((-13.6, -20.5), (13.6, -20.5))
+PAD_R = 8.6
+SPAWN = (0.0, -5.0)           # where new mutants appear (just inside the gate)
 
 
 def _font():
@@ -113,13 +115,14 @@ def bush(m, x, y, s=1.0):
 
 # --------------------------------------------------------------------------
 @model("Plot_Lab", PLOT,
-       "The player's lab: entrance porch at the front (-Y), a splicer room with two round Splicer pads "
-       "(Plot_Lab_SplicerPad1 at (-21,-36), Plot_Lab_SplicerPad2 at (21,-36), r 10, top z 1.2: put a Lab_Splicer "
-       "on each, turned to face the middle aisle; pad 2 suits the Extra Splicer game pass), a glass divider "
-       "at y=-24 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the "
-       "open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -32..32, y -24..48, top z 0.6) where mutants walk around "
-       "on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-17). "
-       "Plot_Lab_Sign = owner name board (SurfaceGui, Front); Plot_Lab_ZoneSign = MUTANT ZONE lettering.")
+       "The player's lab (8 per server, in a ring around the Splice Lab plaza): entrance porch at the front (-Y), "
+       "a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-13.6,-20.5), Plot_Lab_SplicerPad2 "
+       "at (13.6,-20.5), r 8.6, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is "
+       "the Triple Splicer pass), a glass divider at y=-10 with a MUTANT ZONE gate (Plot_Lab_GateLeft / "
+       "_GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -24..24, "
+       "y -10..30, top z 0.6) where the mutants in the player's zone slots walk around on their own "
+       "(roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-5). "
+       "Plot_Lab_Sign = owner name board (SurfaceGui on its front side); Plot_Lab_ZoneSign = MUTANT ZONE lettering.")
 def plot_lab(m):
     G = "Plot_Lab"
 
@@ -127,15 +130,18 @@ def plot_lab(m):
     m.set_group(G + "_Floor")
     room_d = YD - Y0
     m.box((0, (Y0 + YD) / 2, FLOOR / 2), (X1 - X0 + 0.2, room_d + 0.2, FLOOR), "LabTealLight", bevel=0.1, bseg=1)
-    for i in range(8):
-        for j in range(3):
-            x = X0 + 4 + 8 * i
-            y = Y0 + 4 + 8 * j
+    nx, ny = int(round((X1 - X0) / 8.0)), max(1, int(round(room_d / 8.0)))
+    tx, ty = (X1 - X0) / nx, room_d / ny
+    for i in range(nx):
+        for j in range(ny):
+            x = X0 + tx * (i + 0.5)
+            y = Y0 + ty * (j + 0.5)
             col = "LabWhite" if (i + j) % 2 == 0 else "Ice"
-            m.box((x, y, FLOOR - 0.03), (7.7, 7.7, 0.14), col, bevel=0.05, bseg=1)
+            m.box((x, y, FLOOR - 0.03), (tx - 0.3, ty - 0.3, 0.14), col, bevel=0.05, bseg=1)
     # walkway from the door to the gate, with arrows
     m.box((0, (Y0 + YD) / 2, FLOOR + 0.03), (2 * GATE + 1.0, room_d, 0.12), "LabTeal", bevel=0.05, bseg=1)
-    for y in (-43.0, -36.0, -29.0):
+    n_ar = max(2, int(room_d / 7.0))
+    for y in [Y0 + room_d * (k + 0.5) / n_ar for k in range(n_ar)]:
         m.extrude(arrow_poly(3.2, 0.9, 2.4, 1.3), 0.1, "LabWhite", loc=(0, y, FLOOR + 0.1), rot=(0, 0, 90))
 
     # ---------------- mutant zone lawn ----------------
@@ -151,10 +157,10 @@ def plot_lab(m):
 
     # ---------------- spawn pad for new mutants ----------------
     m.set_group(G + "_MutantSpawn")
-    m.cyl((0, -17.0, FLOOR - 0.02), 3.2, 0.16, "LabWhite", segs=40, bevel=0.06)
-    m.extrude(star_poly(1.6, 0.75, 5), 0.06, "Yellow", loc=(0, -17.0, FLOOR + 0.16), rot=(0, 0, 0))
+    m.cyl((SPAWN[0], SPAWN[1], FLOOR - 0.02), 2.8, 0.16, "LabWhite", segs=40, bevel=0.06)
+    m.extrude(star_poly(1.4, 0.65, 5), 0.06, "Yellow", loc=(SPAWN[0], SPAWN[1], FLOOR + 0.16), rot=(0, 0, 0))
     m.set_group(G + "_MutantSpawn")
-    m.torus((0, -17.0, FLOOR + 0.12), 3.2, 0.14, "Biomass", segs=48, rsegs=8, cls="neon")
+    m.torus((SPAWN[0], SPAWN[1], FLOOR + 0.12), 2.8, 0.14, "Biomass", segs=48, rsegs=8, cls="neon")
 
     # ---------------- outer walls ----------------
     m.set_group(G)
@@ -167,8 +173,10 @@ def plot_lab(m):
     wall(m, (xo, YD), (xo, yo))
     wall(m, (-xo, yo), (xo, yo))                                 # back
     # slime oozing over the mutant-zone walls (inner side)
-    drips = [(-xo, y, 1, 0) for y in (-14, -1, 12, 27, 40)] + [(xo, y, -1, 0) for y in (-9, 5, 19, 33, 44)]
-    drips += [(x, yo, 0, -1) for x in (-24, -10, 3, 17, 27)]
+    zd = Y1 - YD
+    drips = [(-xo, YD + zd * f, 1, 0) for f in (0.12, 0.4, 0.68, 0.9)]
+    drips += [(xo, YD + zd * f, -1, 0) for f in (0.22, 0.5, 0.78)]
+    drips += [(X0 + (X1 - X0) * f, yo, 0, -1) for f in (0.12, 0.38, 0.6, 0.85)]
     m.set_group(G + "_Slime")
     for x, y, nx, ny in drips:
         z = FLOOR + H + 0.15
@@ -187,7 +195,7 @@ def plot_lab(m):
 
     # ---------------- entrance porch (the box sticking out at the front) ----------------
     m.set_group(G + "_Entrance")
-    py0, py1 = Y0 - T, Y0 - T - 6.4             # porch from the front wall out to y = -56
+    py0, py1 = Y0 - T, Y0 - T - 6.4             # porch from the front wall out 6.4 studs
     pcy = (py0 + py1) / 2
     m.box((0, pcy, FLOOR / 2), (2 * DOOR + 2 * T + 1.0, py0 - py1 + 0.2, FLOOR), "LabTealLight", bevel=0.1)
     m.extrude(rounded_rect_poly(9.0, 3.6, 1.0), 0.08, "Lilac", loc=(0, pcy - 0.4, FLOOR + 0.04))
@@ -210,14 +218,15 @@ def plot_lab(m):
                  segs=16, rings=8)
     # owner name board + lamps + DNA ornament
     sz = rz + 2.3
-    m.box((0, py1 - 0.6, sz), (13.0, 0.8, 3.4), "LabTeal", bevel=0.3)
+    bw = max(13.0, 2 * DOOR + 2 * T + 1.0)
+    m.box((0, py1 - 0.6, sz), (bw, 0.8, 3.4), "LabTeal", bevel=0.3)
     for sx in (-1, 1):
         m.cyl((sx * 4.5, py1 - 0.6, rz + 0.4), 0.22, 0.6, "Steel", segs=10)
     m.set_group(G + "_Entrance")
     helix(m, (0, py1 - 0.6, sz + 1.7), (0, py1 - 0.6, sz + 4.4), 0.7, 1.2, 0.2, rungs=4)
     for sx in (-1, 1):
-        m.sphere((sx * 7.2, py1 - 0.6, sz + 0.2), 0.7, "Biomass", cls="neon", segs=16, rings=10)
-    panel(m, G + "_Sign", (0, py1 - 1.05, sz), (11.6, 0.2, 2.6), "LabWhite")
+        m.sphere((sx * (bw / 2 + 0.7), py1 - 0.6, sz + 0.2), 0.7, "Biomass", cls="neon", segs=16, rings=10)
+    panel(m, G + "_Sign", (0, py1 - 1.05, sz), (bw - 1.4, 0.2, 2.6), "LabWhite")
 
     # ---------------- splicer pads ----------------
     for k, (px, py) in enumerate(PADS):
@@ -251,7 +260,8 @@ def plot_lab(m):
     m.box((0, YD, FLOOR + gh + 1.75), (2 * GATE + 6.0, 1.0, 3.0), "LabTeal", bevel=0.35)
     m.box((0, YD - 0.2, FLOOR + gh + 1.75), (2 * GATE + 5.0, 0.9, 2.3), "LabWhite", bevel=0.25)
     m.set_group(G + "_ZoneSign")
-    m.text("MUTANT ZONE", (0, YD - 0.72, FLOOR + gh + 1.7), 1.45, 0.3, "GreenDark", font=_font(), bevel=0.04)
+    m.text("MUTANT ZONE", (0, YD - 0.72, FLOOR + gh + 1.7), 1.45 * min(1.0, (2 * GATE + 5.0) / 15.0), 0.3,
+           "GreenDark", font=_font(), bevel=0.04)
     m.set_group(G + "_Divider")
     for sx in (-1, 1):
         m.cyl((sx * (GATE + 2.4), YD, FLOOR + gh + 3.2), 0.25, 0.4, "Steel", segs=10)
@@ -276,7 +286,7 @@ def plot_lab(m):
     m.set_group(G + "_Decor")
     for sx in (-1, 1):
         potted_plant(m, sx * (DOOR + 3.2), Y0 + 2.4)
-        potted_plant(m, sx * 29.4, Y0 + 2.6, 0.9)
+        potted_plant(m, sx * (X1 - 2.6), Y0 + 2.6, 0.9)
     for cx, cy in ((X0 + 2.6, Y1 - 2.6), (X1 - 2.6, Y1 - 2.6)):
         bush(m, cx, cy, 1.2)
     cols = ("Pink", "Violet", "Sky", "HotPink", "Orange", "LilacLight")

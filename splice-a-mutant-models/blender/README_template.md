@@ -4,6 +4,12 @@ Every model the *Splice a Mutant* GDD needs (%MODEL_COUNT% models), built in Ble
 style similar to Grow a Garden and made for young players: big shiny eyes, blush cheeks, rounded shapes, candy colours, nothing
 scary. Even the demons and dragons are cute.
 
+**New for v0.2:** the [`design/`](design/README.md) folder explains the whole v0.2 game: how every system works
+(`design/logic/`), how every model, screen and sound should look and where it goes (`design/specs/`), and the
+island maps. It also adds the v0.2 models (breakables, zone gates, the Mutant Wheel, the Dealer, boss arenas,
+island decor, items and icons), Diamond and Shadow auras, element badges and feral brows on every kit, and
+two scripts that plug the art into the v0.2 code (`roblox/v02/`).
+
 ![Showcase](previews/showcase/showcase.png)
 
 ## What's in this folder
@@ -12,7 +18,8 @@ scary. Even the demons and dragons are cute.
 |---|---|
 | `fbx/<Category>/<Model>.fbx` | Roblox-ready FBX files, palette texture embedded |
 | `SpliceAMutant_AllModels.blend` | Every model in one Blender file (one collection per category) |
-| `textures/Palette_*.png` | The shared 512 px colour palette + aura variants (Gold, Toxic, Void, Cosmic, Rainbow1–6) |
+| `design/` | **v0.2 design folder**: game logic, specs (world layout, integration, mutants, art style, UI, audio), model catalog, maps |
+| `textures/Palette_*.png` | The shared 512 px colour palette + aura variants (Gold, Diamond, Shadow, Cosmic, Rainbow1–6, and the spares Toxic, Void) |
 | `previews/icons/<Model>.png` | 512 px transparent render of every model (use as Dex / shop / pass icons) |
 | `previews/sheets/*.png` | Contact sheet per category |
 | `previews/showcase/*.png` | Example mutants assembled from the kits with an aura |
@@ -23,6 +30,8 @@ scary. Even the demons and dragons are cute.
 | `roblox/ImportFixup.lua` | Command Bar script: sets Neon / Glass / SmoothPlastic after import |
 | `roblox/MutantKits.lua` | ModuleScript: builds a mutant from DNA (Body + Traits + Aura) using the kits |
 | `roblox/MutantWander.lua` | ModuleScript: lets mutants roam the lab's Mutant Zone on their own (hop, turn, rest) |
+| `roblox/v02/MutantFactory_KitBuild.lua` | v0.2: makes the game's `MutantFactory.build` use the kits (built-in shapes stay as the fallback) |
+| `roblox/v02/WorldProps.lua` | v0.2: every prop position on the three islands, a `place()` helper, sign labels |
 | `blender/` | The Python generator that builds all of the above (edit and re-run) |
 | `manifest.json` | Machine-readable list: sizes, triangle counts, part names |
 
@@ -40,8 +49,8 @@ scary. Even the demons and dragons are cute.
   * `Name__Glass_<Colour>_<NN>`: glass, jars, domes, bubbles. Set to Glass at NN % opacity.
   * Everything else is SmoothPlastic with the palette texture.
 * **Parts for scripting** are also split out: `*_Screen`, `*_Nameplate`, `*_Sign`, `*_Tag1..6` (flat faces for a
-  SurfaceGui on the **Front** face), `*_Button`, `*_Pad`, `*_Lock`, `*_Doors`, `*_Liquid`, `*_Portal`, `*_Helix`,
-  `*_Specimen`. Each model's extra parts are listed in the tables below.
+  SurfaceGui on the model's **front side**, see *Facing* below), `*_Button`, `*_Pad`, `*_Lock`, `*_Doors`, `*_Liquid`,
+  `*_Portal`, `*_Helix`, `*_Specimen`, `*_Main`, `*_Timer`, `*_Slot1..4`. Each model's extra parts are listed in the tables below.
 * **Triangle budgets:** props are mostly 1–8k triangles, and no single MeshPart is over 10k (Roblox allows 20k).
 
 ## Importing into Roblox Studio
@@ -53,8 +62,11 @@ scary. Even the demons and dragons are cute.
 2. **Fix materials:** select the imported model(s), paste `roblox/ImportFixup.lua` into the **Command Bar**, and press Enter.
    If a model comes in without its texture, upload `textures/Palette_Normal.png` once, paste its id into
    `PALETTE_TEXTURE` at the top of the script, and run it again.
-3. **Facing:** if a model faces the wrong way after import, rotate it 180°. All models share the same convention, so
-   once you know the rotation it's the same for everything.
+3. **Facing:** the models are exported to come in facing **+Z**, so a SurfaceGui for a board goes on the part's
+   `Back` face (`NormalId.Back`). Check once with `World_IslandSign`: its cream board should be on the +Z side.
+   If it is on the −Z side, every model came in turned round: flip the three switches listed in
+   `design/specs/Integration_Spec.md` (section 1) and use `NormalId.Front` instead.
+4. **v0.2 game:** `design/specs/Integration_Spec.md` says where each model goes and what code to change.
 
 ## The lab (`Plot_Lab`)
 
@@ -62,36 +74,41 @@ scary. Even the demons and dragons are cute.
 
 ![Furnished lab](previews/lab/Lab_Furnished.png)
 
-`Plot_Lab` is the player's whole lab in one model (about 68 × 108 studs). The entrance is at the front. Behind it is
-the **splicer room** with two round Splicer pads. A glass divider with a gate separates that room from the big
-**Mutant Zone** lawn behind it. **There are no tanks:** mutants live loose in the zone and walk around on their own.
+`Plot_Lab` is the player's whole lab in one model (about 53 × 73 studs, so eight fit around the Splice Lab plaza).
+The entrance is at the front. Behind it is the **splicer room** with two round Splicer pads. A glass divider with a
+gate separates that room from the **Mutant Zone** lawn behind it. **There are no tanks:** mutants live loose in the
+zone and walk around on their own.
 
 | Part | Where (Blender x, y, z; the entrance faces −Y) | Use |
 |---|---|---|
-| `Plot_Lab_SplicerPad1` | centre (−21, −36), radius 10, top z = 1.2 | Stand a `Lab_Splicer` on it, turned 90° so it faces the centre aisle |
-| `Plot_Lab_SplicerPad2` | centre (21, −36), same size | The second Splicer, e.g. for the Extra Splicer pass. Leave it empty until it is bought |
-| `Plot_Lab_MutantZone` | x −32..32, y −24..48, top z = 0.6 | The lawn. `MutantWander` picks random spots on it |
-| `Plot_Lab_MutantSpawn` | (0, −17), just inside the gate | New mutants (fresh from the Splicer) appear here |
-| `Plot_Lab_GateLeft`, `Plot_Lab_GateRight` | the 10-stud gate in the divider at y = −24 | Saloon doors. Turn off CanCollide, or swing them open with a Tween when a player is near |
-| `Plot_Lab_Sign` | board over the entrance | Owner's name (SurfaceGui on the Front face) |
+| `Plot_Lab_SplicerPad1` | centre (−13.6, −20.5), radius 8.6, top z = 1.2 | Stand a `Lab_Splicer` on it, turned so it faces the centre aisle (splice slot 1) |
+| `Plot_Lab_SplicerPad2` | centre (13.6, −20.5), same size | The second Splicer: splice slots 2 and 3 with the **Triple Splicer** pass. Show it see-through until bought |
+| `Plot_Lab_MutantZone` | x −24..24, y −10..30, top z = 0.6 | The lawn. `MutantWander` picks random spots on it |
+| `Plot_Lab_MutantSpawn` | (0, −5), just inside the gate | New mutants (fresh from the Splicer) appear here |
+| `Plot_Lab_GateLeft`, `Plot_Lab_GateRight` | the 8-stud gate in the divider at y = −10 | Saloon doors. Turn off CanCollide, or swing them open with a Tween when a player is near |
+| `Plot_Lab_Sign` | board over the entrance | Owner's name (SurfaceGui on its front side) |
 | `Plot_Lab_ZoneSign` | over the gate | The "MUTANT ZONE" lettering |
 
-* **Making mutants walk:** build one with `MutantKits.Build(dna)`, then call `MutantWander.Spawn(mutant, lab)` and
+* **Making mutants walk:** build one (v0.2: `Factory.build(m, { scale = 0.75, weld = true })`), then call `MutantWander.Spawn(mutant, lab)` and
   `MutantWander.Start(mutant, lab)`. Each mutant turns, hops to a random spot on the lawn, rests a few seconds and
   repeats. It always picks targets inside the zone, so it never wanders out through the gate.
   Call `MutantWander.Stop(mutant)` before the player picks it up or puts it in the Splicer.
   Speed, hop height, rest time and the distance kept from the walls are settings at the top of the file.
-* **Tanks are no longer used.** `Lab_Tank`, `Lab_TankSlot_Locked` and the `+12 Tank Slots` pass icon (`Icon_ExtraTanks`)
-  are still in the kit from the first design. Delete them, use them as decoration, or reuse the icon for a
-  "bigger Mutant Zone" pass.
+* **Tanks are no longer used.** The code's "tank slots" are **zone slots**: each filled slot is one mutant walking in
+  the zone. `Lab_Tank`, `Lab_TankSlot_Locked` and `Icon_ExtraTanks` are left over from the first design; the v0.2
+  "+4 Tanks" pass uses `Icon_ExtraZoneSlots`.
 * The modular plot pieces (`Plot_FloorTile`, `Plot_Fence`, `Plot_Gate`, `Plot_NameSign`) are still there for building
   other areas.
 * `blender/render_lab.py` renders the pictures above, with Splicers on both pads and mutants in the zone.
 
 ## Mutants: bodies, traits, auras and kits
 
-The GDD's DNA system is *Body + up to 4 Traits + Aura*. Each mutant body gets a **kit** (`fbx/MutantKits/Kit_<Body>.fbx`):
-the body with **every trait and every aura already fitted to that body**, each as its own named part:
+The DNA system is *Body + up to 4 Traits + Aura + Element*. Each mutant body gets a **kit** (`fbx/MutantKits/Kit_<Body>.fbx`):
+the body with **every trait, aura and element badge already fitted to that body**, each as its own named part.
+The full visual rules are in `design/specs/Mutant_Visual_Spec.md`.
+
+![Example mutants](design/images/Mutant_Examples.png)
+
 
 ```
 Kit_Crab
@@ -101,17 +118,24 @@ Kit_Crab
 │  Trait_Pumpkin, Trait_Frostbite, Trait_Cosmic (+ __Neon_Star)          ← event traits
 ├─ Trait_Halo, Trait_AngelWings, Trait_DemonHorns, Trait_DevilTail, Trait_DragonWings, Trait_UnicornHorn,
 │  Trait_Flame, Trait_Crown, Trait_FoxTails, Trait_Mane, Trait_Tentacles, Trait_Cloud   ← mythic traits
-└─ Aura_Gold, Aura_Rainbow, Aura_Toxic, Aura_Void, Aura_Cosmic (rings, sparkles, bubbles, shards)
+├─ Aura_Gold, Aura_Diamond, Aura_Rainbow, Aura_Shadow, Aura_Cosmic     ← the v0.2 auras
+│  Aura_Toxic, Aura_Void                                                ← spares
+├─ Element_Water, Element_Fire, Element_Acid, Element_Lightning         ← badge beside the head
+└─ Feral                                                               ← grumpy brows for wild enemies
 ```
 
-To build a mutant, clone its body's kit and **delete every `Trait_*` / `Aura_*` part its DNA doesn't have**.
-`roblox/MutantKits.lua` does exactly that:
+To build a mutant, clone its body's kit and **delete every part its DNA doesn't have**. In the v0.2 game,
+`roblox/v02/MutantFactory_KitBuild.lua` does this inside the game's own `Factory.build`. For other tools,
+`roblox/MutantKits.lua` does the same from a plain table:
 
 ```lua
 local MutantKits = require(ReplicatedStorage.SpliceShared.MutantKits)
-local m = MutantKits.Build({ Body = "Frog", Traits = { "Wings", "ExtraEyes", "Giant" }, Aura = "Rainbow" })
+local m = MutantKits.Build({ Body = "Frog", Traits = { "Wings", "ExtraEyes", "Giant" }, Aura = "Rainbow",
+                             Element = "Water", Feral = false })
 m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 ```
+
+Both expect the kits in `ReplicatedStorage.MutantAssets.Kits`.
 
 * **One trait per slot is shown.** Every trait sits in a slot (head top, wings, tail, ...). If a mutant has two traits in the
   same slot, they would overlap, so `Build` only shows the better one: higher rarity first, then higher bonus. Both still
@@ -119,12 +143,13 @@ m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 * **Body features that sit in a slot** (the Angel's halo and little wings, the Demon's horns and tail, the Dragon's wings, ...)
   are separate `BodySlot_<slot>` parts. They are shown unless a trait takes that slot, so an Angel with Angel Wings
   doesn't get four wings. `Build` handles this.
-* **Tiny / Giant** are scale traits and have no mesh: `Model:ScaleTo(0.75 / 1.35)`.
-* **Aura colour = texture swap.** Gold, Toxic, Void and Cosmic mutants use the matching `Palette_<Aura>.png`; eyes and mouths
-  keep their colours. Rainbow cycles `Palette_Rainbow1..6`. Upload the textures and paste their ids into `PALETTE_IDS`.
-* **Rare auras are huge:** `AURA_SCALE` grows the mutant with its aura (×1.1 Gold up to ×1.6 Cosmic), and a Highlight adds a
-  glow outline. For extra sparkle, spin the `Aura_*` parts and add ParticleEmitters. `MutantKits.StartEffects` shows the
-  pattern.
+* **Tiny / Giant** are scale traits and have no mesh: × 0.7 / × 1.45, as in the v0.2 code.
+* **Aura colour = texture swap.** Gold, Diamond, Shadow and Cosmic mutants use the matching `Palette_<Aura>.png`; eyes,
+  mouths, the aura ring and the element badge keep their colours. Rainbow cycles `Palette_Rainbow1..6`. Upload the
+  textures and paste their ids into `PALETTE_IDS`.
+* **Element badge:** a round coin beside the head, showing the mutant's element (drop, flame, bubbling splat, bolt).
+* **Feral brows** turn a pet into a wild enemy: same kit, grumpy face. The v0.2 drop-in shows them with `opts.feral`.
+* `MutantKits.lua` can also grow mutants with their aura (`AURA_SCALE`); the v0.2 game keeps every aura the same size.
 * The stand-alone `Body_*`, `Trait_*` and `Aura_*` files are the same parts (traits and auras fitted to the Blob). Use them for
   icons or for your own assembly code.
 * A kit's lowest point is at z = 0, so a mutant stands straight on the Mutant Zone lawn. The Splicer's pod floors are
@@ -132,8 +157,9 @@ m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 
 ## Bodies and traits at a glance
 
-The first 7 bodies and 13 traits come from the GDD. The **mythic pack** adds 9 bodies (angels, demons and mythic animals)
-and 12 traits. How to get them, rarities and bonuses are **suggestions**; tune them to your economy.
+The v0.2 game uses the first **6 bodies** (Blob to Worm) and **10 mesh traits** (Horns to Void, plus the scale traits
+Tiny and Giant). The first 7 bodies and 13 traits come from the first GDD. The **mythic pack** adds 9 bodies (angels,
+demons and mythic animals) and 12 traits, ready for later updates. How to get them, rarities and bonuses are **suggestions**; tune them to your economy.
 `Epic` is a new rarity between Rare and Legendary. Every value lives in `MutantKits.TraitInfo` in `roblox/MutantKits.lua`.
 
 ![Mythic bodies](previews/showcase/showcase_mythic.png)
@@ -151,11 +177,15 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 * **From a terminal:** run `blender -b -P blender/build.py -- --render`. Useful options:
   `--only Plot_Lab,Kit_Blob`, `--modules mutants,lab`, `--no-export`, `--blend out.blend`, `--list`.
 * **Other scripts:** `blender/showcase.py` renders example mutants, `blender/make_roblox.py` rewrites the Lua helpers,
+  `blender/make_design_maps.py` draws the island maps and writes `roblox/v02/WorldProps.lua`,
+  `blender/make_catalog.py` writes `design/specs/Model_Catalog.md`,
   `blender/make_marketing.py` renders the icon, thumbnail and logo, `blender/render_lab.py` renders the lab pictures, and `blender/make_docs.py` rewrites this README and the
   contact sheets. The logo font is Titan One (`blender/fonts`, SIL Open Font License, free for commercial use).
 * **Where things live:** `sam/core.py` holds the palette, primitives and export code. The models are in
   `sam/models_mutants.py`, `models_lab.py`, `models_items.py`, `models_world.py` and `models_decor.py`. The lab building
-  (`Plot_Lab`) is in `sam/models_building.py`.
+  (`Plot_Lab`) is in `sam/models_building.py`. The v0.2 models are in `sam/models_v02_sim.py` (breakables, Sim gates,
+  items, icons) and `sam/models_v02_world.py` (plaza, Wilds, decor, pass icons); `sam/elements.py` draws the element
+  symbols for badges, flasks and icons.
   The mythic pack is in `sam/bodies_angelic.py`, `bodies_mythic_a.py`, `bodies_mythic_b.py` and `traits_mythic.py`.
 * **Adding a body or trait:** `sam/mutant_base.py` explains what a body must report (head position, wing and tail anchors,
   footprint, ...) so that every trait fits it. Put new ones in a `bodies_*.py` / `traits_*.py` module, list it in
@@ -167,6 +197,7 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
   add TweenService squash and stretch, which suits this style and costs nothing.
 * **Player characters and NPCs.** Use normal Roblox avatars.
 * **2D UI art, particle textures, sounds and music.** The renders in `previews/icons` work fine as first-pass UI icons.
+  `design/specs/UI_Spec.md` (section 22) lists the 2D art still to make and `design/specs/Audio_Spec.md` every sound.
 
 ## Every model
 

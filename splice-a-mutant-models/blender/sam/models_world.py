@@ -2,7 +2,7 @@
 
 Parts meant for a SurfaceGui (name signs, screens, nameplates) are built as
 their OWN mesh part (group "<Model>_Sign" / "_Screen" / "_Nameplate") that is a
-plain box, so a SurfaceGui can be put straight on its Front face in Roblox.
+plain box, so a SurfaceGui can be put straight on its front side in Roblox.
 """
 import math
 from mathutils import Vector
@@ -166,7 +166,7 @@ def plot_fence_corner(m):
 
 
 @model("Plot_Gate", PLOT, "Lab entrance arch (12.7 wide, opening 8.8 x 7.6). Plot_Gate_Sign is a flat board "
-       "part: put a SurfaceGui on its Front face for the owner's name.")
+       "part: put a SurfaceGui on its front side for the owner's name.")
 def plot_gate(m):
     H = 7.6           # opening height (under the beam)
     for sx in (-1, 1):
@@ -202,7 +202,7 @@ def plot_gate(m):
 
 
 @model("Plot_NameSign", PLOT, "Standalone sign post. Plot_NameSign_Sign is a flat board part: SurfaceGui "
-       "on its Front face (player name, lab rank...).")
+       "on its front side (player name, lab rank...).")
 def plot_name_sign(m):
     for sx in (-1, 1):
         x = 2.1 * sx
@@ -276,7 +276,7 @@ def plaza_trade_booth(m):
 
 
 @model("Plaza_Leaderboard", PLAZA, "Big leaderboard (12.4 wide). Plaza_Leaderboard_Screen is a flat dark board part: "
-       "SurfaceGui on its Front face for the top-10 list.")
+       "SurfaceGui on its front side for the top-10 list.")
 def plaza_leaderboard(m):
     for sx in (-1, 1):
         x = 4.9 * sx
@@ -320,7 +320,7 @@ def plaza_podium(m):
 
 
 @model("Plaza_ShowcasePedestal", PLAZA, "Showcase Arena pedestal for places 4-10 (top at 3.45). "
-       "Plaza_ShowcasePedestal_Nameplate is a flat part: SurfaceGui on its Front face.")
+       "Plaza_ShowcasePedestal_Nameplate is a flat part: SurfaceGui on its front side.")
 def plaza_showcase_pedestal(m):
     m.box((0, 0, 0.3), (4.8, 4.8, 0.6), "PurpleDark", bevel=0.22)
     m.box((0, 0, 1.7), (3.8, 3.8, 2.2), "Purple", bevel=0.32)
@@ -431,7 +431,7 @@ def plaza_velvet_rope(m):
 
 
 @model("Plaza_CodesTerminal", PLAZA, "Friendly 'CODES' redeem kiosk with a gift on top. "
-       "Plaza_CodesTerminal_Screen is a flat part: SurfaceGui (or ProximityPrompt + GUI) on its Front face.")
+       "Plaza_CodesTerminal_Screen is a flat part: SurfaceGui (or ProximityPrompt + GUI) on its front side.")
 def plaza_codes_terminal(m):
     m.box((0, 0, 0.2), (3.8, 2.8, 0.4), "LabTealDark", bevel=0.15)
     m.box((0, 0, 2.7), (3.2, 2.2, 4.6), "LabTeal", bevel=0.45)

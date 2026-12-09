@@ -17,12 +17,14 @@ from mathutils import Vector, Matrix
 from .core import (model, align, catmull, bezier, star_poly, circle_poly, heart_poly, lerp,
                    smoothstep)
 
+from .elements import ELEMENTS, emblem
 from .mutant_base import *  # noqa: F401,F403  (UP, FWD, SIDE, Ctx, surf, ...)
 
 BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl"]
 TRAIT_ORDER = ["Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings",
                "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic"]
-AURA_ORDER = ["Gold", "Rainbow", "Toxic", "Void", "Cosmic"]
+# v0.2 auras in rank order (Config.Auras), then the two spares from the first GDD
+AURA_ORDER = ["Gold", "Diamond", "Rainbow", "Shadow", "Cosmic", "Toxic", "Void"]
 
 
 
@@ -358,12 +360,12 @@ def body_axolotl(m):
 BODIES = dict(Blob=body_blob, Slug=body_slug, Crab=body_crab, Frog=body_frog, Bat=body_bat,
               Worm=body_worm, Axolotl=body_axolotl)
 BODY_DESC = dict(
-    Blob="Tier 1 body (shop 10 Biomass) - mint gumdrop slime",
-    Slug="Tier 2 body (shop 60) - lilac slug with eye stalks",
-    Crab="Tier 3 body (shop 400) - coral crab with big mitten claws",
-    Frog="Tier 4 body (shop 2,500) - chubby green frog",
-    Bat="Tier 5 body (shop 15,000) - round plum bat with tiny fangs",
-    Worm="Tier 6 body (shop 90,000) - pink banded worm rising up",
+    Blob="v0.2 body 1 (power 1) - mint gumdrop slime",
+    Slug="v0.2 body 2 (power 2.5) - lilac slug with eye stalks",
+    Crab="v0.2 body 3 (power 6) - coral crab with big mitten claws",
+    Frog="v0.2 body 4 (power 15) - chubby green frog",
+    Bat="v0.2 body 5 (power 40) - round plum bat with tiny fangs",
+    Worm="v0.2 body 6 (power 100) - pink banded worm rising up",
     Axolotl="VIP Lab exclusive body - pink axolotl with feathery gills",
 )
 
@@ -741,10 +743,106 @@ def aura_cosmic(m, ctx):
         m.torus(p, 0.42, 0.075, rc, rot=(65, 15, a), scale=(1, 1, 0.6), segs=24, rsegs=6)
 
 
-AURAS = dict(Gold=aura_gold, Rainbow=aura_rainbow, Toxic=aura_toxic, Void=aura_void, Cosmic=aura_cosmic)
-AURA_DESC = dict(Gold="x2.5 - gold sparkle ring", Rainbow="x6 - rainbow ring with hearts and stars",
-                 Toxic="x14 - toxic bubble ring", Void="x35 - void ring with floating shards",
-                 Cosmic="x90 - cosmic ring with stars and planets")
+def _gem(m, p, r, color, spin=0.0, cls="paint"):
+    """Brilliant-cut gem, point down."""
+    m.lathe([(0, -r * 1.15), (r, 0), (r * 0.62, r * 0.42), (0, r * 0.42)], color, loc=p, rot=(0, 0, spin),
+            segs=8, smooth=False, cls=cls)
+
+
+def aura_diamond(m, ctx):
+    cx, cy, rx, ry = ctx.foot
+    rx, ry = rx * 1.3, ry * 1.3
+    m.tube(ring_pts(cx, cy, rx, ry, 0.12), 0.11, "Ice", sides=10, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx * 0.88, ry * 0.88, 0.07), 0.05, "EyeWhite", sides=8, caps=False, cls="neon")
+    for i in range(8):     # small gems sitting on the ring
+        a = math.radians(i * 45 + 22.5)
+        _gem(m, (cx + math.cos(a) * rx, cy + math.sin(a) * ry, 0.34), 0.17, "IceBlue", spin=i * 17)
+    for i, (a, z, r) in enumerate(((35, 1.3, 0.28), (110, 2.6, 0.2), (190, 1.8, 0.26), (260, 3.0, 0.18),
+                                   (330, 2.2, 0.24))):
+        ang = math.radians(a)
+        p = (cx + math.cos(ang) * rx * 0.98, cy + math.sin(ang) * ry * 0.98, z)
+        _gem(m, p, r, "Ice" if i % 2 else "Crystal", spin=a)
+        _sparkle(m, (p[0], p[1], p[2] + r * 1.1), r * 0.55, "EyeWhite")
+
+
+def _flame(m, p, h, color, core=None, tilt=(0.0, 0.0)):
+    prof = [(0, 0), (0.2, 0.12), (0.25, 0.32), (0.2, 0.55), (0.1, 0.8), (0, 1.0)]
+    m.lathe([(x * h, z * h) for x, z in prof], color, loc=p, rot=(tilt[0], tilt[1], 0), segs=10)
+    if core:
+        q = (p[0], p[1], p[2] + 0.04 * h)
+        m.lathe([(x * h * 0.55, z * h * 0.62) for x, z in prof], core, loc=q, rot=(tilt[0], tilt[1], 0),
+                segs=8, cls="neon")
+
+
+def aura_shadow(m, ctx):
+    cx, cy, rx, ry = ctx.foot
+    rx, ry = rx * 1.3, ry * 1.3
+    m.tube(ring_pts(cx, cy, rx, ry, 0.1), 0.13, "VoidBlack", sides=10, caps=False)
+    m.tube(ring_pts(cx, cy, rx * 0.88, ry * 0.88, 0.06), 0.05, "Purple", sides=8, caps=False, cls="neon")
+    for i in range(10):     # ring of purple "shadow fire"
+        a = math.radians(i * 36 + 18)
+        h = (0.95, 1.35, 0.8, 1.15, 1.5)[i % 5]
+        p = (cx + math.cos(a) * rx, cy + math.sin(a) * ry, 0.02)
+        out = Vector((math.cos(a), math.sin(a), 0))
+        tilt = (-out.y * 12, out.x * 12)      # lean a little outward
+        _flame(m, p, h, "PurpleDark", core="Violet", tilt=tilt)
+
+
+AURAS = dict(Gold=aura_gold, Diamond=aura_diamond, Rainbow=aura_rainbow, Shadow=aura_shadow,
+             Cosmic=aura_cosmic, Toxic=aura_toxic, Void=aura_void)
+AURA_DESC = dict(Gold="v0.2 aura 2 (power x1.8) - gold sparkle ring",
+                 Diamond="v0.2 aura 3 (power x3) - ice ring with floating diamonds",
+                 Rainbow="v0.2 aura 4 (power x5) - rainbow ring with hearts and stars",
+                 Shadow="v0.2 aura 5 (power x8) - dark ring with purple flames",
+                 Cosmic="v0.2 aura 6 (power x13) - cosmic ring with stars and planets",
+                 Toxic="Spare aura from the first GDD (not in v0.2) - toxic bubble ring",
+                 Void="Spare aura from the first GDD (not in v0.2) - void ring with floating shards")
+
+
+# ==========================================================================
+# FERAL - grumpy brows for wild enemies (Feral Wilds), so they don't read as pets
+# ==========================================================================
+class eye_recorder:
+    """Records every m.eye() call made while building a body: [(centre, r, look), ...]."""
+
+    def __init__(self, m):
+        self.m, self.eyes = m, []
+
+    def __enter__(self):
+        orig = self.orig = self.m.eye
+
+        def rec(center, r, look=(0, -1, 0), *a, **kw):
+            self.eyes.append((Vector(center), r, Vector(look).normalized()))
+            return orig(center, r, look, *a, **kw)
+        self.m.eye = rec
+        return self
+
+    def __exit__(self, *exc):
+        self.m.eye = self.orig
+        return False
+
+
+def feral_brows(m, ctx, eyes):
+    """Thick slanted brows over the two biggest eyes (inner ends low = grumpy)."""
+    if not eyes:
+        return
+    main = sorted(eyes, key=lambda e: -e[1])[:2]
+    mid_x = sum(e[0].x for e in main) / len(main)
+    for c, r, L in main:
+        u = (Vector((0, 0, 1)) - L * L.z).normalized()
+        sd = L.cross(u).normalized()
+        inner = -1.0 if c.x > mid_x else 1.0         # which end of the brow points to the face centre
+        if len(main) == 1:
+            inner = 1.0
+        if (sd.x > 0) != (inner > 0):
+            sd = -sd                                  # +sd now points to the inner end
+        pts = []
+        for k in range(6):
+            t = -1.0 + 2.0 * k / 5.0                  # -1 outer .. +1 inner
+            q = c + u * (r * (1.22 - 0.3 * t + 0.07 * (1 - t * t))) + sd * (t * r * 0.78)
+            hit = ctx.bvh.ray_cast(q + L * 6.0, -L, 12.0)[0] if ctx.bvh else None
+            pts.append((hit if hit is not None else q + L * r * 0.5) + L * (r * 0.1))
+        m.tube(pts, [r * w for w in (0.1, 0.16, 0.19, 0.19, 0.17, 0.12)], "Charcoal", sides=8)
 
 
 # ==========================================================================
@@ -787,6 +885,22 @@ def _load_extras():
 _load_extras()
 
 
+def element_badge(m, ctx, element):
+    """v0.2 element badge: a small coin floating beside the head (model's right = +X),
+    a bit in front, turned 20 degrees toward the front-right so it reads in 3/4 views.
+    The server shows only the mutant's own element (Water / Fire / Acid / Lightning)."""
+    S = ctx.head_r
+    size = 0.4 + 0.08 * S
+    c = ctx.head_c + Vector((1.12 * S + 0.55, -0.45 * S, 0.55 * S))
+    if ctx.bvh:
+        # keep clear of wide bodies (crab shell, slug back): find the shell's side at this height
+        hit = ctx.bvh.ray_cast(Vector((c.x + 12.0, c.y, c.z)), Vector((-1, 0, 0)), 24.0)[0]
+        if hit is not None:
+            c.x = max(c.x, hit.x + size + 0.4)
+    rot = Matrix.Rotation(math.radians(-20), 3, "Z")
+    emblem(m, element, c, size=size, rot=rot, lowpoly=True)
+
+
 # ==========================================================================
 # Registration
 # ==========================================================================
@@ -821,17 +935,25 @@ def _register():
     for b in BODY_ORDER:
         def make_kit(m, b=b):
             m.set_group("Body")
-            ctx = BODIES[b](m)
+            with eye_recorder(m) as rec:
+                ctx = BODIES[b](m)
+            m.set_group("Feral")
+            feral_brows(m, ctx, rec.eyes)
             for t in TRAIT_ORDER:
                 m.set_group("Trait_" + t)
                 TRAITS[t](m, ctx)
             for a in AURA_ORDER:
                 m.set_group("Aura_" + a)
                 AURAS[a](m, ctx)
-            m.meta["kit"] = dict(body=b, traits=TRAIT_ORDER, auras=AURA_ORDER)
+            for e in ELEMENTS:
+                m.set_group("Element_" + e)
+                element_badge(m, ctx, e)
+            m.meta["kit"] = dict(body=b, traits=TRAIT_ORDER, auras=AURA_ORDER, elements=list(ELEMENTS))
             m.meta["render"] = dict(view=(0.75, -0.85, 0.5))
         model("Kit_" + b, "MutantKits",
-              "%s with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)" % b)(make_kit)
+              "%s with every trait, aura and element badge pre-fitted as separate named parts (delete what "
+              "the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). "
+              "Feral = grumpy brows, shown only on wild enemies and bosses." % b)(make_kit)
 
 
 _register()
