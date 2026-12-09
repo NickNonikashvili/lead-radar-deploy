@@ -17,107 +17,13 @@ from mathutils import Vector, Matrix
 from .core import (model, align, catmull, bezier, star_poly, circle_poly, heart_poly, lerp,
                    smoothstep)
 
-UP = Vector((0, 0, 1))
-FWD = Vector((0, -1, 0))
-SIDE = Vector((1, 0, 0))
+from .mutant_base import *  # noqa: F401,F403  (UP, FWD, SIDE, Ctx, surf, ...)
 
 BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl"]
 TRAIT_ORDER = ["Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings",
                "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic"]
 AURA_ORDER = ["Gold", "Rainbow", "Toxic", "Void", "Cosmic"]
 
-
-# ==========================================================================
-# helpers
-# ==========================================================================
-class Ctx(dict):
-    __getattr__ = dict.get
-
-
-def surf(ctx, core, d):
-    """Outermost body-surface point along ray core -> d, and its normal."""
-    core = Vector(core)
-    d = Vector(d).normalized()
-    hit, nrm, _, _ = ctx.bvh.ray_cast(core + d * 40.0, -d, 80.0)
-    if hit is None:
-        return core + d, d
-    if nrm.dot(d) < 0:
-        nrm = -nrm
-    return hit, nrm.normalized()
-
-
-def front_hit(ctx, x, z):
-    """Surface point seen from the front at (x, z)."""
-    hit, nrm, _, _ = ctx.bvh.ray_cast(Vector((x, -40.0, z)), Vector((0, 1, 0)), 80.0)
-    if hit is None:
-        return Vector((x, -1, z)), FWD.copy()
-    if nrm.y > 0:
-        nrm = -nrm
-    return hit, nrm.normalized()
-
-
-def head_dir(theta, phi):
-    """Direction on the head: theta from straight up, phi 0=front, 90=right(+X), 180=back."""
-    t, p = math.radians(theta), math.radians(phi)
-    return (UP * math.cos(t) + (FWD * math.cos(p) + SIDE * math.sin(p)) * math.sin(t)).normalized()
-
-
-def head_anchor(ctx, theta, phi):
-    return surf(ctx, ctx.head_c, head_dir(theta, phi))
-
-
-def tangent_frame(n):
-    n = Vector(n).normalized()
-    ref = UP if abs(n.dot(UP)) < 0.9 else FWD
-    t1 = n.cross(ref).normalized()
-    t2 = n.cross(t1).normalized()
-    return t1, t2
-
-
-def clamp_z(ob, zmin):
-    for v in ob.data.vertices:
-        if v.co.z < zmin:
-            v.co.z = zmin
-
-
-def face_eye(m, ctx, x, z, r, sink=0.38, look_up=0.06, spread=0.3):
-    P, N = front_hit(ctx, x, z)
-    c = P - N * (r * sink)
-    look = (N * spread + FWD * (1 - spread) + UP * look_up).normalized()
-    m.eye(c, r, look=look)
-    return c
-
-
-def decal(m, ctx, P, N, r, color, flat=0.16, lift=0.01, segs=16, cls="paint"):
-    """Flattened ellipsoid lying on the surface (cheeks, spots, highlights)."""
-    rr = r if hasattr(r, "__len__") else (r, r)
-    return m.sphere(P + N * lift, (rr[0], rr[1], max(rr[0], rr[1]) * flat), color, rot=align(N),
-                    segs=segs, rings=max(6, segs // 2), cls=cls)
-
-
-def cheeks(m, ctx, x, z, r=0.2):
-    for sx in (-1, 1):
-        P, N = front_hit(ctx, sx * x, z)
-        decal(m, ctx, P, N, (r, r * 0.72), "Blush", flat=0.22, lift=0.0)
-
-
-def smile(m, ctx, cz, half_w, depth, r=0.06, color="Mouth", n=9, cx=0.0):
-    pts = []
-    for i in range(n):
-        u = -1 + 2 * i / (n - 1)
-        x = cx + u * half_w
-        z = cz - depth * (1 - u * u)
-        P, N = front_hit(ctx, x, z)
-        pts.append(P + N * (r * 0.25))
-    radii = [r * (0.55 + 0.45 * math.sin(math.pi * (i / (n - 1)) ** 1.0)) for i in range(n)]
-    m.tube(pts, radii, color, sides=8)
-    return pts
-
-
-def soft_spike(m, base, d, r, h, color, segs=12):
-    prof = [(r, -0.1 * h), (r * 0.95, h * 0.12), (r * 0.6, h * 0.55), (r * 0.28, h * 0.86),
-            (r * 0.1, h * 0.98), (0, h)]
-    m.lathe(prof, color, loc=base, rot=align(d), segs=segs)
 
 
 # ==========================================================================
@@ -590,15 +496,6 @@ def trait_fungus(m, ctx):
         _mushroom(m, Q - NQ * 0.05, dd, s * S * 1.05)
 
 
-def _leaf_poly(L, w_up, w_dn, n=14):
-    up, dn = [], []
-    for i in range(n + 1):
-        s = i / n
-        x = L * s
-        up.append((x, w_up * math.sin(math.pi * s ** 0.75) * (1 - 0.15 * s)))
-        dn.append((x, -w_dn * math.sin(math.pi * s ** 0.75)))
-    return up + list(reversed(dn[1:-1]))
-
 
 def trait_wings(m, ctx):
     S = ctx.s
@@ -607,7 +504,7 @@ def trait_wings(m, ctx):
     for sx in (-1, 1):
         root = P + Vector((sx * 0.18 * S, 0, 0)) + N * 0.05
         for ang, L, wu, wd in ((38, 1.55, 0.5, 0.32), (-22, 1.0, 0.3, 0.22)):
-            poly = _leaf_poly(L * S, wu * S, wd * S)
+            poly = leaf_poly(L * S, wu * S, wd * S)
             Rl = Matrix.Rotation(math.radians(ang), 3, "Z")
             poly = [tuple((Rl @ Vector((x, y, 0)))[:2]) for x, y in poly]
             if sx < 0:
@@ -671,7 +568,7 @@ def trait_pumpkin(m, ctx):
     m.tube(catmull([stem_base, stem_base + R @ Vector((0.05, 0, 0.35)) * s,
                     stem_base + R @ Vector((0.25, 0, 0.55)) * s], 3),
            [0.16 * s, 0.14 * s, 0.12 * s, 0.11 * s, 0.1 * s, 0.09 * s, 0.08 * s], "Stem", sides=8)
-    leaf = _leaf_poly(0.75 * s, 0.3 * s, 0.3 * s, 10)
+    leaf = leaf_poly(0.75 * s, 0.3 * s, 0.3 * s, 10)
     m.extrude(leaf, 0.06 * s, "Leaf", loc=stem_base + R @ Vector((-0.05, 0, 0.1)) * s,
               rot=R @ Matrix.Rotation(math.radians(160), 3, "Z") @ Matrix.Rotation(math.radians(-25), 3, "Y"))
     vine = [stem_base + R @ Vector((0.1 + 0.25 * math.cos(t), 0.25 * math.sin(t), 0.15 + 0.05 * t)) * s
@@ -705,10 +602,6 @@ def trait_frostbite(m, ctx):
                rot=look_rot_face(n))
 
 
-def look_rot_face(n):
-    """Rotation whose local +Z points along n (for flat shapes facing outward)."""
-    return align(n)
-
 
 def trait_cosmic(m, ctx):
     S = ctx.head_r
@@ -739,16 +632,39 @@ TRAIT_DESC = dict(
 )
 
 
+# Where each trait sits and how rare it is. Two traits in the same SLOT would
+# overlap, so a mutant only SHOWS the highest-ranked one per slot (rarity, then
+# bonus); every trait still counts for income. Bonus = suggested income bonus.
+RARITY_RANK = dict(common=1, uncommon=2, rare=3, epic=4, legendary=5, event=6)
+TRAIT_INFO = dict(  # name: (slot, rarity, bonus %)
+    Horns=("horns", "common", 15), ExtraEyes=("eyes", "common", 20), Tail=("tail", "common", 22),
+    Slime=("ground", "common", 25), Glow=("forehead", "uncommon", 30), Spikes=("spine", "uncommon", 35),
+    Fungus=("back_left", "uncommon", 40), Wings=("wings", "rare", 45), Crystal=("back_right", "rare", 60),
+    Void=("halo", "legendary", 120), Pumpkin=("hat", "event", 0), Frostbite=("waist", "event", 0),
+    Cosmic=("orbit", "event", 0),
+)
+
+
+def trait_rank(t):
+    slot, rarity, bonus = TRAIT_INFO[t]
+    return (RARITY_RANK[rarity], bonus, -TRAIT_ORDER.index(t) if t in TRAIT_ORDER else 0)
+
+
+def visible_traits(traits):
+    """The traits a mutant actually shows: the best one per slot (keeps input order)."""
+    best = {}
+    for t in traits:
+        if t not in TRAIT_INFO:
+            continue
+        slot = TRAIT_INFO[t][0]
+        if slot not in best or trait_rank(t) > trait_rank(best[slot]):
+            best[slot] = t
+    shown = set(best.values())
+    return [t for t in traits if t in shown or t not in TRAIT_INFO]
+
 # ==========================================================================
 # AURAS - effect rings at the feet (spin them + add ParticleEmitters in Roblox)
 # ==========================================================================
-def _ring_pts(cx, cy, rx, ry, z, n=48, a0=0.0, a1=360.0):
-    out = []
-    for i in range(n + 1):
-        a = math.radians(a0 + (a1 - a0) * i / n)
-        out.append(Vector((cx + math.cos(a) * rx, cy + math.sin(a) * ry, z)))
-    return out
-
 
 def _sparkle(m, p, r, color, cls="neon", facing=None):
     rot = Matrix.Rotation(math.radians(90), 3, "X") if facing is None else align(facing)
@@ -758,8 +674,8 @@ def _sparkle(m, p, r, color, cls="neon", facing=None):
 def aura_gold(m, ctx):
     cx, cy, rx, ry = ctx.foot
     rx, ry = rx * 1.3, ry * 1.3
-    m.tube(_ring_pts(cx, cy, rx, ry, 0.12), 0.12, "Gold", sides=10, caps=False, cls="neon")
-    m.tube(_ring_pts(cx, cy, rx * 0.86, ry * 0.86, 0.06), 0.06, "GoldLight", sides=8, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx, ry, 0.12), 0.12, "Gold", sides=10, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx * 0.86, ry * 0.86, 0.06), 0.06, "GoldLight", sides=8, caps=False, cls="neon")
     for i, (a, z, s) in enumerate(((20, 0.9, 0.32), (95, 2.3, 0.24), (160, 1.4, 0.3), (225, 3.0, 0.2),
                                    (318, 1.9, 0.26), (345, 0.6, 0.2))):
         ang = math.radians(a)
@@ -771,7 +687,7 @@ def aura_rainbow(m, ctx):
     rx, ry = rx * 1.3, ry * 1.3
     cols = ["Red", "Orange", "Yellow", "Green", "Blue", "Purple"]
     for i, col in enumerate(cols):
-        m.tube(_ring_pts(cx, cy, rx, ry, 0.12, 8, i * 60 + 2, i * 60 + 58), 0.13, col, sides=10, cls="neon")
+        m.tube(ring_pts(cx, cy, rx, ry, 0.12, 8, i * 60 + 2, i * 60 + 58), 0.13, col, sides=10, cls="neon")
     for i, (a, z) in enumerate(((20, 1.0), (95, 2.4), (165, 1.6), (220, 2.9), (330, 1.3))):
         ang = math.radians(a)
         p = (cx + math.cos(ang) * rx * 0.95, cy + math.sin(ang) * ry * 0.95, z)
@@ -784,7 +700,7 @@ def aura_rainbow(m, ctx):
 def aura_toxic(m, ctx):
     cx, cy, rx, ry = ctx.foot
     rx, ry = rx * 1.3, ry * 1.3
-    m.tube(_ring_pts(cx, cy, rx, ry, 0.12), 0.13, "ToxicGreen", sides=10, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx, ry, 0.12), 0.13, "ToxicGreen", sides=10, caps=False, cls="neon")
     for i, (a, z, r) in enumerate(((15, 0.5, 0.22), (60, 1.6, 0.15), (110, 0.9, 0.18), (165, 2.4, 0.12),
                                    (205, 1.2, 0.2), (255, 2.0, 0.14), (300, 0.7, 0.24), (340, 2.8, 0.11))):
         ang = math.radians(a)
@@ -796,9 +712,9 @@ def aura_toxic(m, ctx):
 def aura_void(m, ctx):
     cx, cy, rx, ry = ctx.foot
     rx, ry = rx * 1.3, ry * 1.3
-    m.tube(_ring_pts(cx, cy, rx, ry, 0.12), 0.16, "VoidBlack", sides=10, caps=False)
-    m.tube(_ring_pts(cx, cy, rx * 0.9, ry * 0.9, 0.08), 0.07, "Magenta", sides=8, caps=False, cls="neon")
-    m.tube(_ring_pts(cx, cy, rx * 1.1, ry * 1.1, 0.06), 0.05, "Purple", sides=8, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx, ry, 0.12), 0.16, "VoidBlack", sides=10, caps=False)
+    m.tube(ring_pts(cx, cy, rx * 0.9, ry * 0.9, 0.08), 0.07, "Magenta", sides=8, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx * 1.1, ry * 1.1, 0.06), 0.05, "Purple", sides=8, caps=False, cls="neon")
     for i in range(5):
         a = math.radians(i * 72 + 30)
         z = 1.2 + (i % 3) * 0.75
@@ -811,8 +727,8 @@ def aura_void(m, ctx):
 def aura_cosmic(m, ctx):
     cx, cy, rx, ry = ctx.foot
     rx, ry = rx * 1.3, ry * 1.3
-    m.tube(_ring_pts(cx, cy, rx, ry, 0.12), 0.16, "Navy", sides=10, caps=False)
-    m.tube(_ring_pts(cx, cy, rx * 0.9, ry * 0.9, 0.08), 0.07, "Cyan", sides=8, caps=False, cls="neon")
+    m.tube(ring_pts(cx, cy, rx, ry, 0.12), 0.16, "Navy", sides=10, caps=False)
+    m.tube(ring_pts(cx, cy, rx * 0.9, ry * 0.9, 0.08), 0.07, "Cyan", sides=8, caps=False, cls="neon")
     for i, (a, z, s) in enumerate(((10, 1.0, 0.3), (75, 2.6, 0.22), (140, 1.6, 0.26), (200, 3.1, 0.2),
                                    (232, 0.9, 0.28), (325, 2.2, 0.24))):
         ang = math.radians(a)
@@ -829,6 +745,41 @@ AURAS = dict(Gold=aura_gold, Rainbow=aura_rainbow, Toxic=aura_toxic, Void=aura_v
 AURA_DESC = dict(Gold="x2.5 - gold sparkle ring", Rainbow="x6 - rainbow ring with hearts and stars",
                  Toxic="x14 - toxic bubble ring", Void="x35 - void ring with floating shards",
                  Cosmic="x90 - cosmic ring with stars and planets")
+
+
+# ==========================================================================
+# Extension modules: extra bodies (bodies_*.py) and extra traits (traits_*.py)
+# Each may define BODIES / BODY_DESC or TRAITS / TRAIT_DESC / TRAIT_ORDER.
+# ==========================================================================
+import importlib  # noqa: E402
+
+EXTRA_MODULES = ["bodies_angelic", "bodies_mythic_a", "bodies_mythic_b", "traits_mythic"]
+FULL_BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl",
+                   "Angel", "Demon", "Dragon", "Unicorn", "Phoenix", "Kitsune", "Griffin", "Kraken", "Yeti"]
+
+
+def _load_extras():
+    for name in EXTRA_MODULES:
+        full = "%s.%s" % (__package__, name)
+        try:
+            mod = importlib.import_module(full)
+        except ModuleNotFoundError as e:
+            if e.name == full:
+                continue
+            raise
+        mod = importlib.reload(mod)
+        BODIES.update(getattr(mod, "BODIES", {}))
+        BODY_DESC.update(getattr(mod, "BODY_DESC", {}))
+        TRAITS.update(getattr(mod, "TRAITS", {}))
+        TRAIT_DESC.update(getattr(mod, "TRAIT_DESC", {}))
+        TRAIT_INFO.update(getattr(mod, "TRAIT_INFO", {}))
+        for t in getattr(mod, "TRAIT_ORDER", []):
+            if t not in TRAIT_ORDER:
+                TRAIT_ORDER.append(t)
+    BODY_ORDER[:] = [b for b in FULL_BODY_ORDER if b in BODIES] + [b for b in BODIES if b not in FULL_BODY_ORDER]
+
+
+_load_extras()
 
 
 # ==========================================================================

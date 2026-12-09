@@ -94,6 +94,7 @@ FACTORY = r'''--[[
 	Usage
 	  local MutantKits = require(ReplicatedStorage.SpliceShared.MutantKits)
 	  local model = MutantKits.Build({ Body = "Crab", Traits = {"Horns", "Wings", "Giant"}, Aura = "Gold" })
+	  -- {"Wings", "AngelWings"} share the "wings" slot: only AngelWings (Epic) is shown
 	  model:PivotTo(CFrame.new(0, 5, 0))
 	  model.Parent = workspace
 ]]
@@ -106,6 +107,15 @@ local KIT_FOLDER = ReplicatedStorage:WaitForChild("SpliceShared"):WaitForChild("
 
 MutantKits.Bodies = { %BODIES% }
 MutantKits.MeshTraits = { %TRAITS% }
+
+-- Slot = where the trait sits on the body. Two traits in the same slot would overlap,
+-- so a mutant only SHOWS the best one per slot (higher rarity, then higher bonus).
+-- Every trait still counts for income. Bonus = suggested income bonus (0.5 = +50%);
+-- tune Rarity/Bonus to your economy.
+MutantKits.RarityRank = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Event = 6 }
+MutantKits.TraitInfo = {
+%TRAITINFO%
+}
 MutantKits.ScaleTraits = { Tiny = 0.75, Giant = 1.35 }
 MutantKits.Auras = { "Normal", %AURAS% }
 
@@ -132,6 +142,31 @@ local function isPaint(part)
 	return not part.Name:find("__", 1, true)
 end
 
+local function beats(a, b)
+	local A, B = MutantKits.TraitInfo[a], MutantKits.TraitInfo[b]
+	local ra, rb = MutantKits.RarityRank[A.Rarity] or 0, MutantKits.RarityRank[B.Rarity] or 0
+	if ra ~= rb then return ra > rb end
+	return A.Bonus > B.Bonus
+end
+
+-- The traits a mutant actually shows: the best one per slot (+ Tiny/Giant etc. pass through).
+function MutantKits.VisibleTraits(traits)
+	local best = {}
+	for _, t in ipairs(traits) do
+		local info = MutantKits.TraitInfo[t]
+		if info then
+			local cur = best[info.Slot]
+			if not cur or beats(t, cur) then best[info.Slot] = t end
+		end
+	end
+	local out = {}
+	for _, t in ipairs(traits) do
+		local info = MutantKits.TraitInfo[t]
+		if not info or best[info.Slot] == t then table.insert(out, t) end
+	end
+	return out
+end
+
 function MutantKits.Build(dna)
 	local kit = KIT_FOLDER:FindFirstChild("Kit_" .. dna.Body)
 	assert(kit, "No kit for body " .. tostring(dna.Body))
@@ -140,8 +175,10 @@ function MutantKits.Build(dna)
 
 	local keep = { Body = true }
 	local scale = 1
-	for _, t in ipairs(dna.Traits or {}) do
+	for _, t in ipairs(MutantKits.VisibleTraits(dna.Traits or {})) do
 		keep["Trait_" .. t] = true
+	end
+	for _, t in ipairs(dna.Traits or {}) do
 		scale *= MutantKits.ScaleTraits[t] or 1
 	end
 	local aura = dna.Aura or "Normal"
@@ -228,8 +265,11 @@ def main():
         f.write(FIXUP.replace("%PALETTE%", palette_lua()))
     q = lambda xs: ", ".join('"%s"' % x for x in xs)  # noqa: E731
     with open(os.path.join(OUT, "MutantKits.lua"), "w") as f:
+        info = "\n".join('\t%s = { Slot = "%s", Rarity = "%s", Bonus = %s },'
+                         % (t, mm.TRAIT_INFO[t][0], mm.TRAIT_INFO[t][1].capitalize(),
+                            ("%g" % (mm.TRAIT_INFO[t][2] / 100.0))) for t in mm.TRAIT_ORDER)
         f.write(FACTORY.replace("%BODIES%", q(mm.BODY_ORDER)).replace("%TRAITS%", q(mm.TRAIT_ORDER))
-                .replace("%AURAS%", q(mm.AURA_ORDER)))
+                .replace("%AURAS%", q(mm.AURA_ORDER)).replace("%TRAITINFO%", info))
     print("wrote", OUT)
 
 

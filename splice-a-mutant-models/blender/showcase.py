@@ -2,7 +2,7 @@
 Render example mutants from the kits (body + chosen traits + aura, with the
 aura's palette texture applied) - handy for checking fit and for marketing.
 
-    python showcase.py [--out DIR] [--bodies Blob,Crab] [--combos all|demo] [--res 512]
+    python showcase.py [--out DIR] [--bodies Blob,Crab] [--combos all|demo|mythic|debug] [--res 512]
 """
 import os
 import sys
@@ -21,6 +21,12 @@ COMBOS_CHECK = [
     ("C", ["Void", "Slime", "Pumpkin"], "Void"),
     ("D", ["Frostbite", "Cosmic"], "Cosmic"),
     ("E", [], "Rainbow"),
+]
+COMBOS_MYTHIC = [
+    ("M1", ["Halo", "AngelWings", "Cloud"], "Gold"),
+    ("M2", ["DemonHorns", "DevilTail", "Flame"], "Void"),
+    ("M3", ["UnicornHorn", "Mane", "Crown"], "Rainbow"),
+    ("M4", ["DragonWings", "FoxTails", "Tentacles"], "Toxic"),
 ]
 COMBOS_DEBUG = [("F", ["Frostbite"], "Normal"), ("G", ["Cosmic"], "Normal")]
 COMBOS_DEMO = {
@@ -78,8 +84,10 @@ def main():
         core.MODELS["Kit_" + body]["fn"](b)
         objs = b.finalize()
         combos = (COMBOS_CHECK if o["combos"] == "all" else COMBOS_DEBUG if o["combos"] == "debug"
-                  else [("", ) + COMBOS_DEMO[body]])
+                  else COMBOS_MYTHIC if o["combos"] == "mythic"
+                  else [("", ) + COMBOS_DEMO.get(body, (["Horns"], "Normal"))])
         for tag, traits, aura in combos:
+            traits = mm.visible_traits(traits)  # one trait per slot, like the game
             keep = {"Body"} | {"Trait_" + t for t in traits} | ({"Aura_" + aura} if aura != "Normal" else set())
             vis = [ob for ob in objs if ob["sam_group"] in keep]
             for ob in objs:
