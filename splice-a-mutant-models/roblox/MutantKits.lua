@@ -3,7 +3,8 @@
 
 	Drop-in helper for MutantFactory: builds a mutant model from DNA using the
 	imported Kit_<Body> models (every trait and aura is already fitted to the body,
-	each as its own named MeshPart).
+	each as its own named MeshPart). Some bodies have BodySlot_<slot> parts (the Angel's
+	own halo, the Demon's horns, ...) that are removed when a trait takes that slot.
 
 	Setup
 	  * Import every fbx/MutantKits/Kit_*.fbx, run ImportFixup on them, and put the
@@ -13,6 +14,7 @@
 	Usage
 	  local MutantKits = require(ReplicatedStorage.SpliceShared.MutantKits)
 	  local model = MutantKits.Build({ Body = "Crab", Traits = {"Horns", "Wings", "Giant"}, Aura = "Gold" })
+	  -- {"Wings", "AngelWings"} share the "wings" slot: only AngelWings (Epic) is shown
 	  model:PivotTo(CFrame.new(0, 5, 0))
 	  model.Parent = workspace
 ]]
@@ -23,8 +25,41 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CollectionService = game:GetService("CollectionService")
 local KIT_FOLDER = ReplicatedStorage:WaitForChild("SpliceShared"):WaitForChild("MutantKits")
 
-MutantKits.Bodies = { "Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl" }
-MutantKits.MeshTraits = { "Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings", "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic" }
+MutantKits.Bodies = { "Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl", "Yeti", "Kraken", "Griffin", "Kitsune", "Dragon", "Unicorn", "Phoenix", "Angel", "Demon" }
+MutantKits.MeshTraits = { "Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings", "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic", "DevilTail", "DemonHorns", "Mane", "Tentacles", "Halo", "Cloud", "DragonWings", "Flame", "FoxTails", "UnicornHorn", "AngelWings", "Crown" }
+
+-- Slot = where the trait sits on the body. Two traits in the same slot would overlap,
+-- so a mutant only SHOWS the best one per slot (higher rarity, then higher bonus).
+-- Every trait still counts for income. Bonus = suggested income bonus (0.5 = +50%);
+-- tune Rarity/Bonus to your economy.
+MutantKits.RarityRank = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Event = 6 }
+MutantKits.TraitInfo = {
+	Horns = { Slot = "horns", Rarity = "Common", Bonus = 0.15 },
+	ExtraEyes = { Slot = "eyes", Rarity = "Common", Bonus = 0.2 },
+	Tail = { Slot = "tail", Rarity = "Common", Bonus = 0.22 },
+	Slime = { Slot = "ground", Rarity = "Common", Bonus = 0.25 },
+	Glow = { Slot = "forehead", Rarity = "Uncommon", Bonus = 0.3 },
+	Spikes = { Slot = "spine", Rarity = "Uncommon", Bonus = 0.35 },
+	Fungus = { Slot = "back_left", Rarity = "Uncommon", Bonus = 0.4 },
+	Wings = { Slot = "wings", Rarity = "Rare", Bonus = 0.45 },
+	Crystal = { Slot = "back_right", Rarity = "Rare", Bonus = 0.6 },
+	Void = { Slot = "halo", Rarity = "Legendary", Bonus = 1.2 },
+	Pumpkin = { Slot = "hat", Rarity = "Event", Bonus = 0 },
+	Frostbite = { Slot = "waist", Rarity = "Event", Bonus = 0 },
+	Cosmic = { Slot = "orbit", Rarity = "Event", Bonus = 0 },
+	DevilTail = { Slot = "tail", Rarity = "Common", Bonus = 0.18 },
+	DemonHorns = { Slot = "horns", Rarity = "Uncommon", Bonus = 0.32 },
+	Mane = { Slot = "spine", Rarity = "Uncommon", Bonus = 0.38 },
+	Tentacles = { Slot = "ground", Rarity = "Uncommon", Bonus = 0.34 },
+	Halo = { Slot = "halo", Rarity = "Rare", Bonus = 0.5 },
+	Cloud = { Slot = "ground", Rarity = "Rare", Bonus = 0.48 },
+	DragonWings = { Slot = "wings", Rarity = "Rare", Bonus = 0.55 },
+	Flame = { Slot = "hat", Rarity = "Rare", Bonus = 0.5 },
+	FoxTails = { Slot = "tail", Rarity = "Epic", Bonus = 0.75 },
+	UnicornHorn = { Slot = "forehead", Rarity = "Epic", Bonus = 0.85 },
+	AngelWings = { Slot = "wings", Rarity = "Epic", Bonus = 0.9 },
+	Crown = { Slot = "hat", Rarity = "Legendary", Bonus = 1.1 },
+}
 MutantKits.ScaleTraits = { Tiny = 0.75, Giant = 1.35 }
 MutantKits.Auras = { "Normal", "Gold", "Rainbow", "Toxic", "Void", "Cosmic" }
 
@@ -42,13 +77,43 @@ MutantKits.AURA_HIGHLIGHT = {
 	Cosmic = Color3.fromRGB(92, 242, 242),
 }
 
+local function baseName(part)
+	return (part.Name:gsub("%.%d+$", "")) -- ignore Blender-style ".001" suffixes
+end
+
 local function groupOf(part)
 	-- "Trait_Glow__Neon_Star" -> "Trait_Glow"
-	return part.Name:match("^(.-)__") or part.Name
+	local name = baseName(part)
+	return name:match("^(.-)__") or name
 end
 
 local function isPaint(part)
-	return not part.Name:find("__", 1, true)
+	return not baseName(part):find("__", 1, true)
+end
+
+local function beats(a, b)
+	local A, B = MutantKits.TraitInfo[a], MutantKits.TraitInfo[b]
+	local ra, rb = MutantKits.RarityRank[A.Rarity] or 0, MutantKits.RarityRank[B.Rarity] or 0
+	if ra ~= rb then return ra > rb end
+	return A.Bonus > B.Bonus
+end
+
+-- The traits a mutant actually shows: the best one per slot (+ Tiny/Giant etc. pass through).
+function MutantKits.VisibleTraits(traits)
+	local best = {}
+	for _, t in ipairs(traits) do
+		local info = MutantKits.TraitInfo[t]
+		if info then
+			local cur = best[info.Slot]
+			if not cur or beats(t, cur) then best[info.Slot] = t end
+		end
+	end
+	local out = {}
+	for _, t in ipairs(traits) do
+		local info = MutantKits.TraitInfo[t]
+		if not info or best[info.Slot] == t then table.insert(out, t) end
+	end
+	return out
 end
 
 function MutantKits.Build(dna)
@@ -58,9 +123,14 @@ function MutantKits.Build(dna)
 	model.Name = "Mutant_" .. dna.Body
 
 	local keep = { Body = true }
+	local usedSlots = {}
 	local scale = 1
-	for _, t in ipairs(dna.Traits or {}) do
+	for _, t in ipairs(MutantKits.VisibleTraits(dna.Traits or {})) do
 		keep["Trait_" .. t] = true
+		local info = MutantKits.TraitInfo[t]
+		if info then usedSlots[info.Slot] = true end
+	end
+	for _, t in ipairs(dna.Traits or {}) do
 		scale *= MutantKits.ScaleTraits[t] or 1
 	end
 	local aura = dna.Aura or "Normal"
@@ -71,7 +141,9 @@ function MutantKits.Build(dna)
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") then
 			local g = groupOf(d)
-			if not keep[g] then
+			-- BodySlot_<slot>: a body's own halo / horns / wings / tail, replaced by a trait in that slot
+			local bodySlot = g:match("^BodySlot_(.+)$")
+			if (bodySlot and usedSlots[bodySlot]) or (not bodySlot and not keep[g]) then
 				d:Destroy()
 			elseif g == "Body" and isPaint(d) then
 				body = d

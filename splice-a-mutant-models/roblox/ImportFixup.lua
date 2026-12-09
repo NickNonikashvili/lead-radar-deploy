@@ -132,7 +132,7 @@ local Selection = game:GetService("Selection")
 local count = 0
 local function fix(part)
 	if not part:IsA("MeshPart") then return end
-	local name = part.Name
+	local name = part.Name:gsub("%.%d+$", "") -- ignore Blender-style ".001" suffixes
 	local neon = name:match("__Neon_(%w+)$")
 	local glassColour, glassPct = name:match("__Glass_(%w+)_(%d+)$")
 	if neon then

@@ -1,8 +1,8 @@
 # Splice a Mutant – 3D model kit
 
-Every model the *Splice a Mutant* GDD needs (92 models), built in Blender in a chunky, bright, toy-like
+Every model the *Splice a Mutant* GDD needs (122 models), built in Blender in a chunky, bright, toy-like
 style similar to Grow a Garden and made for young players: big shiny eyes, blush cheeks, rounded shapes, candy colours, nothing
-scary.
+scary. Even the demons and dragons are cute.
 
 ![Showcase](previews/showcase/showcase.png)
 
@@ -62,6 +62,8 @@ Kit_Crab
 ├─ Trait_Horns, Trait_ExtraEyes, Trait_Tail, Trait_Slime, Trait_Glow (+ Trait_Glow__Neon_Star),
 │  Trait_Spikes, Trait_Fungus, Trait_Wings (+ __Glass_Sky_50), Trait_Crystal, Trait_Void (+ __Neon_Magenta),
 │  Trait_Pumpkin, Trait_Frostbite, Trait_Cosmic (+ __Neon_Star)          ← event traits
+├─ Trait_Halo, Trait_AngelWings, Trait_DemonHorns, Trait_DevilTail, Trait_DragonWings, Trait_UnicornHorn,
+│  Trait_Flame, Trait_Crown, Trait_FoxTails, Trait_Mane, Trait_Tentacles, Trait_Cloud   ← mythic traits
 └─ Aura_Gold, Aura_Rainbow, Aura_Toxic, Aura_Void, Aura_Cosmic (rings, sparkles, bubbles, shards)
 ```
 
@@ -74,6 +76,12 @@ local m = MutantKits.Build({ Body = "Frog", Traits = { "Wings", "ExtraEyes", "Gi
 m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 ```
 
+* **One trait per slot is shown.** Every trait sits in a slot (head top, wings, tail, ...). If a mutant has two traits in the
+  same slot, they would overlap, so `Build` only shows the better one: higher rarity first, then higher bonus. Both still
+  count for income. Use `MutantKits.VisibleTraits(traits)` if your UI needs the same list. See the trait table below.
+* **Body features that sit in a slot** (the Angel's halo and little wings, the Demon's horns and tail, the Dragon's wings, ...)
+  are separate `BodySlot_<slot>` parts. They are shown unless a trait takes that slot, so an Angel with Angel Wings
+  doesn't get four wings. `Build` handles this.
 * **Tiny / Giant** are scale traits and have no mesh: `Model:ScaleTo(0.75 / 1.35)`.
 * **Aura colour = texture swap.** Gold, Toxic, Void and Cosmic mutants use the matching `Palette_<Aura>.png`; eyes and mouths
   keep their colours. Rainbow cycles `Palette_Rainbow1..6`. Upload the textures and paste their ids into `PALETTE_IDS`.
@@ -83,6 +91,63 @@ m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 * The stand-alone `Body_*`, `Trait_*` and `Aura_*` files are the same parts (traits and auras fitted to the Blob). Use them for
   icons or for your own assembly code.
 * Each tank's mutant floor is at z ≈ 1.07 inside `Lab_Tank`. The Splicer's pod floors are listed in its description below.
+
+## Bodies and traits at a glance
+
+The first 7 bodies and 13 traits come from the GDD. The **mythic pack** adds 9 bodies (angels, demons and mythic animals)
+and 12 traits. How to get them, rarities and bonuses are **suggestions**; tune them to your economy.
+`Epic` is a new rarity between Rare and Legendary. Every value lives in `MutantKits.TraitInfo` in `roblox/MutantKits.lua`.
+
+![Mythic bodies](previews/showcase/showcase_mythic.png)
+
+| Body | How to get it (suggested) | Looks |
+|---|---|---|
+| **Blob** | Tier 1 body (shop 10 Biomass) | mint gumdrop slime |
+| **Slug** | Tier 2 body (shop 60) | lilac slug with eye stalks |
+| **Crab** | Tier 3 body (shop 400) | coral crab with big mitten claws |
+| **Frog** | Tier 4 body (shop 2,500) | chubby green frog |
+| **Bat** | Tier 5 body (shop 15,000) | round plum bat with tiny fangs |
+| **Worm** | Tier 6 body (shop 90,000) | pink banded worm rising up |
+| **Axolotl** | VIP Lab exclusive body | pink axolotl with feathery gills |
+| **Yeti** (mythic pack) | Tier 7 body (shop 550,000) | fluffy ice-blue snow buddy with a big white face patch and round feet |
+| **Kraken** (mythic pack) | Tier 8 body (shop 3.3M) | round little kraken with eight curly tentacles |
+| **Griffin** (mythic pack) | Tier 9 body (shop 20M) | chubby baby griffin: feathery head, round beak, lion body, folded wings |
+| **Kitsune** (mythic pack) | Tier 10 body (shop 120M) | white spirit fox with pink markings and three fluffy tails |
+| **Dragon** (mythic pack) | Tier 11 body (shop 700M) | chubby teal baby dragon with nub horns, little wings and a curled tail |
+| **Unicorn** (mythic pack) | MYTHIC body (rare shop restock or Robux) | pastel unicorn pony with a rainbow mane and tail and a golden horn |
+| **Phoenix** (mythic pack) | MYTHIC body (rare shop restock or Robux) | round orange firebird chick with a flame crest and flame tail fan |
+| **Angel** (mythic pack) | EVENT body (limited-time event, pairs with the Demon) | chubby cream cherub with golden curls, a floating halo and feathered flank wings |
+| **Demon** (mythic pack) | EVENT body (limited-time event, pairs with the Angel) | cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail |
+
+Traits sorted by slot; within a slot the last one listed wins.
+
+| Trait | Slot | Rarity | Bonus (suggested) | Looks |
+|---|---|---|---|---|
+| **Fungus** | back_left | Uncommon | +40% | three red mushrooms |
+| **Crystal** | back_right | Rare | +60% | crystal cluster |
+| **ExtraEyes** | eyes | Common | +20% | three extra eyes on stalks |
+| **Glow** | forehead | Uncommon | +30% | glowing angler lure and glowing freckles (Neon) |
+| **UnicornHorn** (mythic pack) | forehead | Epic | +85% | golden spiral unicorn horn |
+| **Slime** | ground | Common | +25% | slime puddle, drips and bubbles |
+| **Tentacles** (mythic pack) | ground | Uncommon | +34% | four curly tentacles |
+| **Cloud** (mythic pack) | ground | Rare | +48% | sits on a fluffy cloud |
+| **Halo** (mythic pack) | halo | Rare | +50% | glowing golden halo (Neon) |
+| **Void** | halo | Legendary | +120% | floating void halo with shards |
+| **Flame** (mythic pack) | hat | Rare | +50% | flame hair (Neon core) |
+| **Crown** (mythic pack) | hat | Legendary | +110% | golden jewelled crown |
+| **Pumpkin** | hat | Event | event | pumpkin hat |
+| **Horns** | horns | Common | +15% | ivory horns |
+| **DemonHorns** (mythic pack) | horns | Uncommon | +32% | curled little demon horns |
+| **Cosmic** | orbit | Event | event | orbiting mini planet and stars |
+| **Spikes** | spine | Uncommon | +35% | soft yellow back spikes |
+| **Mane** (mythic pack) | spine | Uncommon | +38% | rainbow pony mane |
+| **DevilTail** (mythic pack) | tail | Common | +18% | thin devil tail with a heart tip |
+| **Tail** | tail | Common | +22% | curly tail with a tuft |
+| **FoxTails** (mythic pack) | tail | Epic | +75% | three fluffy fox tails |
+| **Frostbite** | waist | Event | event | snowy icicle ring |
+| **Wings** | wings | Rare | +45% | fairy wings (Glass membrane) |
+| **DragonWings** (mythic pack) | wings | Rare | +55% | violet dragon wings |
+| **AngelWings** (mythic pack) | wings | Epic | +90% | fluffy feathered angel wings |
 
 ## Regenerating or changing models in Blender
 
@@ -96,6 +161,10 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
   `blender/make_docs.py` rewrites this README and the contact sheets.
 * **Where things live:** `sam/core.py` holds the palette, primitives and export code. The models are in
   `sam/models_mutants.py`, `models_lab.py`, `models_items.py`, `models_world.py` and `models_decor.py`.
+  The mythic pack is in `sam/bodies_angelic.py`, `bodies_mythic_a.py`, `bodies_mythic_b.py` and `traits_mythic.py`.
+* **Adding a body or trait:** `sam/mutant_base.py` explains what a body must report (head position, wing and tail anchors,
+  footprint, ...) so that every trait fits it. Put new ones in a `bodies_*.py` / `traits_*.py` module, list it in
+  `EXTRA_MODULES` in `models_mutants.py`, and give traits a `TRAIT_INFO` entry (slot, rarity, bonus).
 
 ## Not included (on purpose)
 
@@ -106,7 +175,7 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 
 ## Every model
 
-### Mutant bodies (7)
+### Mutant bodies (16)
 
 ![MutantBodies](previews/sheets/MutantBodies.png)
 
@@ -119,8 +188,17 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 | `Body_Bat` | 4.57 × 2.31 × 3.21 | 4,480 | – | Tier 5 body (shop 15,000) - round plum bat with tiny fangs |
 | `Body_Worm` | 2 × 3.86 × 3.61 | 5,922 | – | Tier 6 body (shop 90,000) - pink banded worm rising up |
 | `Body_Axolotl` | 4.16 × 5 × 2.89 | 9,394 | – | VIP Lab exclusive body - pink axolotl with feathery gills |
+| `Body_Yeti` | 3.24 × 3.24 × 3.3 | 8,636 | – | Tier 7 body (shop 550,000) - fluffy ice-blue snow buddy with a big white face patch and round feet |
+| `Body_Kraken` | 3.87 × 3.74 × 3.14 | 8,172 | – | Tier 8 body (shop 3.3M) - round little kraken with eight curly tentacles |
+| `Body_Griffin` | 2.87 × 3.77 × 3.11 | 8,298 | `BodySlot_wings`, `BodySlot_tail` | Tier 9 body (shop 20M) - chubby baby griffin: feathery head, round beak, lion body, folded wings |
+| `Body_Kitsune` | 3.71 × 4.17 × 3.9 | 7,342 | `BodySlot_tail` | Tier 10 body (shop 120M) - white spirit fox with pink markings and three fluffy tails |
+| `Body_Dragon` | 3.12 × 3.02 × 3.56 | 8,106 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_spine` | Tier 11 body (shop 700M) - chubby teal baby dragon with nub horns, little wings and a curled tail |
+| `Body_Unicorn` | 2.52 × 4.31 × 3.43 | 8,724 | `BodySlot_forehead`, `BodySlot_spine`, `BodySlot_tail` | MYTHIC body (rare shop restock or Robux) - pastel unicorn pony with a rainbow mane and tail and a golden horn |
+| `Body_Phoenix` | 2.8 × 3.07 × 3.38 | 6,918 | `BodySlot_hat`, `BodySlot_hat__Neon_Yellow`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_tail__Neon_Yellow` | MYTHIC body (rare shop restock or Robux) - round orange firebird chick with a flame crest and flame tail fan |
+| `Body_Angel` | 3.42 × 2.43 × 4.03 | 8,356 | `BodySlot_halo__Neon_Gold`, `BodySlot_wings` | EVENT body (limited-time event, pairs with the Demon) - chubby cream cherub with golden curls, a floating halo and feathered flank wings |
+| `Body_Demon` | 3.32 × 2.77 × 3.4 | 5,510 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail` | EVENT body (limited-time event, pairs with the Angel) - cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail |
 
-### Mutant traits (13)
+### Mutant traits (25)
 
 ![MutantTraits](previews/sheets/MutantTraits.png)
 
@@ -139,6 +217,18 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 | `Trait_Pumpkin` | 1.24 × 1.24 × 1.25 | 2,880 | – | EVENT - pumpkin hat (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
 | `Trait_Frostbite` | 3.8 × 3.78 × 0.99 | 2,742 | – | EVENT - snowy icicle ring (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
 | `Trait_Cosmic` | 5.18 × 1.01 × 1.56 | 940 | `Trait_Cosmic__Neon_Star` | EVENT - orbiting mini planet and stars (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DevilTail` | 1.66 × 0.87 × 1.85 | 748 | – | common +18% - thin devil tail with a heart tip (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DemonHorns` | 2.05 × 0.58 × 1.32 | 920 | – | uncommon +32% - curled little demon horns (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Mane` | 0.7 × 2.76 × 2.53 | 1,848 | – | uncommon +38% - rainbow pony mane (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Tentacles` | 4.32 × 3.92 × 0.76 | 2,384 | – | uncommon +34% - four curly tentacles (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Halo` | 2.05 × 2.01 × 0.85 | 948 | `Trait_Halo__Neon_Gold`, `Trait_Halo__Neon_GoldLight` | rare +50% - glowing golden halo (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Cloud` | 4.68 × 4.73 × 0.62 | 2,896 | – | rare +48% - sits on a fluffy cloud (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DragonWings` | 3.99 × 1.08 × 1.76 | 1,220 | – | rare +55% - violet dragon wings (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Flame` | 1.47 × 1.05 × 1.46 | 468 | `Trait_Flame__Neon_Yellow` | rare +50% - flame hair (Neon core) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_FoxTails` | 2.56 × 1.73 × 2.37 | 1,488 | – | epic +75% - three fluffy fox tails (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_UnicornHorn` | 0.55 × 0.96 × 1.77 | 458 | `Trait_UnicornHorn__Neon_EyeWhite` | epic +85% - golden spiral unicorn horn (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_AngelWings` | 5.91 × 1.26 × 1.49 | 5,832 | – | epic +90% - fluffy feathered angel wings (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Crown` | 1.31 × 1.31 × 0.85 | 1,262 | – | legendary +110% - golden jewelled crown (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
 
 ### Mutant auras (5)
 
@@ -152,19 +242,28 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 | `Aura_Void` | 4.79 × 4.79 × 3.16 | 2,936 | `Aura_Void__Neon_Magenta`, `Aura_Void__Neon_Purple` | x35 - void ring with floating shards (sized for the Blob) |
 | `Aura_Cosmic` | 4.58 × 4.58 × 3.33 | 3,096 | `Aura_Cosmic__Neon_Cyan`, `Aura_Cosmic__Neon_Star` | x90 - cosmic ring with stars and planets (sized for the Blob) |
 
-### Mutant kits (body + every trait + every aura, pre-fitted) (7)
+### Mutant kits (body + every trait + every aura, pre-fitted) (16)
 
 ![MutantKits](previews/sheets/MutantKits.png)
 
 | Model | Size W×D×H (studs) | Tris | Extra parts | What it is |
 |---|---|---|---|---|
-| `Kit_Blob` | 5.34 × 5.21 × 4.01 | 40,156 | 36 parts: Body, Trait_*, Aura_* | Blob with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Slug` | 3.73 × 6.96 × 3.83 | 40,750 | 36 parts: Body, Trait_*, Aura_* | Slug with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Crab` | 5.82 × 4.77 × 3.34 | 44,742 | 36 parts: Body, Trait_*, Aura_* | Crab with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Frog` | 4.97 × 4.68 × 3.47 | 43,382 | 36 parts: Body, Trait_*, Aura_* | Frog with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Bat` | 4.78 × 3.77 × 3.77 | 40,898 | 36 parts: Body, Trait_*, Aura_* | Bat with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Worm` | 3.87 × 6.39 × 4.62 | 42,340 | 36 parts: Body, Trait_*, Aura_* | Worm with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
-| `Kit_Axolotl` | 4.39 × 5.96 × 3.45 | 45,812 | 36 parts: Body, Trait_*, Aura_* | Axolotl with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Blob` | 5.91 × 5.57 × 4.01 | 60,628 | 51 parts: Body, Trait_*, Aura_* | Blob with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Slug` | 5.62 × 6.96 × 3.83 | 61,222 | 51 parts: Body, Trait_*, Aura_* | Slug with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Crab` | 5.91 × 5.13 × 3.48 | 65,214 | 51 parts: Body, Trait_*, Aura_* | Crab with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Frog` | 5.91 × 4.87 × 3.54 | 63,854 | 51 parts: Body, Trait_*, Aura_* | Frog with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Bat` | 5.91 × 4.18 × 3.78 | 61,370 | 51 parts: Body, Trait_*, Aura_* | Bat with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Worm` | 5.62 × 6.39 × 4.66 | 62,812 | 51 parts: Body, Trait_*, Aura_* | Worm with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Axolotl` | 5.62 × 5.96 × 3.45 | 66,284 | 51 parts: Body, Trait_*, Aura_* | Axolotl with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Yeti` | 6.21 × 5.2 × 4.4 | 65,526 | 51 parts: Body, Trait_*, Aura_* | Yeti with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Kraken` | 6.21 × 5.6 × 4.41 | 65,062 | 51 parts: Body, Trait_*, Aura_* | Kraken with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Griffin` | 5.62 × 5.1 × 3.89 | 65,188 | 53 parts: Body, Trait_*, Aura_* | Griffin with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Kitsune` | 5.62 × 4.89 × 4.16 | 64,232 | 52 parts: Body, Trait_*, Aura_* | Kitsune with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Dragon` | 5.62 × 4.91 × 4.35 | 64,996 | 55 parts: Body, Trait_*, Aura_* | Dragon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Unicorn` | 5.62 × 5.39 × 3.84 | 65,614 | 54 parts: Body, Trait_*, Aura_* | Unicorn with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Phoenix` | 5.91 × 4.48 × 3.68 | 63,808 | 56 parts: Body, Trait_*, Aura_* | Phoenix with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Angel` | 5.44 × 4.45 × 4.32 | 65,246 | 53 parts: Body, Trait_*, Aura_* | Angel with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
+| `Kit_Demon` | 5.2 × 4.04 × 4.18 | 62,400 | 54 parts: Body, Trait_*, Aura_* | Demon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks) |
 
 ### Lab machines & lab decor (13)
 

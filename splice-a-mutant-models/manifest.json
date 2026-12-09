@@ -189,6 +189,349 @@
   }
  },
  {
+  "name": "Body_Yeti",
+  "category": "MutantBodies",
+  "desc": "Tier 7 body (shop 550,000) - fluffy ice-blue snow buddy with a big white face patch and round feet",
+  "dims": [
+   3.24,
+   3.24,
+   3.3
+  ],
+  "tris": 8636,
+  "parts": [
+   {
+    "name": "Body_Yeti",
+    "cls": "paint",
+    "tris": 8636
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Kraken",
+  "category": "MutantBodies",
+  "desc": "Tier 8 body (shop 3.3M) - round little kraken with eight curly tentacles",
+  "dims": [
+   3.87,
+   3.74,
+   3.14
+  ],
+  "tris": 8172,
+  "parts": [
+   {
+    "name": "Body_Kraken",
+    "cls": "paint",
+    "tris": 8172
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Griffin",
+  "category": "MutantBodies",
+  "desc": "Tier 9 body (shop 20M) - chubby baby griffin: feathery head, round beak, lion body, folded wings",
+  "dims": [
+   2.87,
+   3.77,
+   3.11
+  ],
+  "tris": 8298,
+  "parts": [
+   {
+    "name": "Body_Griffin",
+    "cls": "paint",
+    "tris": 6522
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 1160
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 616
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Kitsune",
+  "category": "MutantBodies",
+  "desc": "Tier 10 body (shop 120M) - white spirit fox with pink markings and three fluffy tails",
+  "dims": [
+   3.71,
+   4.17,
+   3.9
+  ],
+  "tris": 7342,
+  "parts": [
+   {
+    "name": "Body_Kitsune",
+    "cls": "paint",
+    "tris": 6208
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 1134
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Dragon",
+  "category": "MutantBodies",
+  "desc": "Tier 11 body (shop 700M) - chubby teal baby dragon with nub horns, little wings and a curled tail",
+  "dims": [
+   3.12,
+   3.02,
+   3.56
+  ],
+  "tris": 8106,
+  "parts": [
+   {
+    "name": "Body_Dragon",
+    "cls": "paint",
+    "tris": 6456
+   },
+   {
+    "name": "BodySlot_horns",
+    "cls": "paint",
+    "tris": 196
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 272
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 790
+   },
+   {
+    "name": "BodySlot_spine",
+    "cls": "paint",
+    "tris": 392
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Unicorn",
+  "category": "MutantBodies",
+  "desc": "MYTHIC body (rare shop restock or Robux) - pastel unicorn pony with a rainbow mane and tail and a golden horn",
+  "dims": [
+   2.52,
+   4.31,
+   3.43
+  ],
+  "tris": 8724,
+  "parts": [
+   {
+    "name": "Body_Unicorn",
+    "cls": "paint",
+    "tris": 6028
+   },
+   {
+    "name": "BodySlot_forehead",
+    "cls": "paint",
+    "tris": 366
+   },
+   {
+    "name": "BodySlot_spine",
+    "cls": "paint",
+    "tris": 1440
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 890
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Phoenix",
+  "category": "MutantBodies",
+  "desc": "MYTHIC body (rare shop restock or Robux) - round orange firebird chick with a flame crest and flame tail fan",
+  "dims": [
+   2.8,
+   3.07,
+   3.38
+  ],
+  "tris": 6918,
+  "parts": [
+   {
+    "name": "Body_Phoenix",
+    "cls": "paint",
+    "tris": 3398
+   },
+   {
+    "name": "BodySlot_hat",
+    "cls": "paint",
+    "tris": 708
+   },
+   {
+    "name": "BodySlot_hat__Neon_Yellow",
+    "cls": "neon",
+    "tris": 348
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 936
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 1180
+   },
+   {
+    "name": "BodySlot_tail__Neon_Yellow",
+    "cls": "neon",
+    "tris": 348
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Angel",
+  "category": "MutantBodies",
+  "desc": "EVENT body (limited-time event, pairs with the Demon) - chubby cream cherub with golden curls, a floating halo and feathered flank wings",
+  "dims": [
+   3.42,
+   2.43,
+   4.03
+  ],
+  "tris": 8356,
+  "parts": [
+   {
+    "name": "Body_Angel",
+    "cls": "paint",
+    "tris": 5524
+   },
+   {
+    "name": "BodySlot_halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 336
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 2496
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Demon",
+  "category": "MutantBodies",
+  "desc": "EVENT body (limited-time event, pairs with the Angel) - cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail",
+  "dims": [
+   3.32,
+   2.77,
+   3.4
+  ],
+  "tris": 5510,
+  "parts": [
+   {
+    "name": "Body_Demon",
+    "cls": "paint",
+    "tris": 4650
+   },
+   {
+    "name": "BodySlot_horns",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 136
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 488
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
   "name": "Trait_Horns",
   "category": "MutantTraits",
   "desc": "common +15% - ivory horns (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
@@ -604,6 +947,381 @@
   }
  },
  {
+  "name": "Trait_DevilTail",
+  "category": "MutantTraits",
+  "desc": "common +18% - thin devil tail with a heart tip (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.66,
+   0.87,
+   1.85
+  ],
+  "tris": 748,
+  "parts": [
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_DemonHorns",
+  "category": "MutantTraits",
+  "desc": "uncommon +32% - curled little demon horns (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.05,
+   0.58,
+   1.32
+  ],
+  "tris": 920,
+  "parts": [
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Mane",
+  "category": "MutantTraits",
+  "desc": "uncommon +38% - rainbow pony mane (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   0.7,
+   2.76,
+   2.53
+  ],
+  "tris": 1848,
+  "parts": [
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Tentacles",
+  "category": "MutantTraits",
+  "desc": "uncommon +34% - four curly tentacles (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   4.32,
+   3.92,
+   0.76
+  ],
+  "tris": 2384,
+  "parts": [
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Halo",
+  "category": "MutantTraits",
+  "desc": "rare +50% - glowing golden halo (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.05,
+   2.01,
+   0.85
+  ],
+  "tris": 948,
+  "parts": [
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Cloud",
+  "category": "MutantTraits",
+  "desc": "rare +48% - sits on a fluffy cloud (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   4.68,
+   4.73,
+   0.62
+  ],
+  "tris": 2896,
+  "parts": [
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_DragonWings",
+  "category": "MutantTraits",
+  "desc": "rare +55% - violet dragon wings (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   3.99,
+   1.08,
+   1.76
+  ],
+  "tris": 1220,
+  "parts": [
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Flame",
+  "category": "MutantTraits",
+  "desc": "rare +50% - flame hair (Neon core) (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.47,
+   1.05,
+   1.46
+  ],
+  "tris": 468,
+  "parts": [
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_FoxTails",
+  "category": "MutantTraits",
+  "desc": "epic +75% - three fluffy fox tails (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.56,
+   1.73,
+   2.37
+  ],
+  "tris": 1488,
+  "parts": [
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_UnicornHorn",
+  "category": "MutantTraits",
+  "desc": "epic +85% - golden spiral unicorn horn (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   0.55,
+   0.96,
+   1.77
+  ],
+  "tris": 458,
+  "parts": [
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_AngelWings",
+  "category": "MutantTraits",
+  "desc": "epic +90% - fluffy feathered angel wings (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   5.91,
+   1.26,
+   1.49
+  ],
+  "tris": 5832,
+  "parts": [
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Crown",
+  "category": "MutantTraits",
+  "desc": "legendary +110% - golden jewelled crown (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.31,
+   1.31,
+   0.85
+  ],
+  "tris": 1262,
+  "parts": [
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
   "name": "Aura_Gold",
   "category": "MutantAuras",
   "desc": "x2.5 - gold sparkle ring (sized for the Blob)",
@@ -783,11 +1501,11 @@
   "category": "MutantKits",
   "desc": "Blob with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   5.34,
-   5.21,
+   5.91,
+   5.57,
    4.01
   ],
-  "tris": 40156,
+  "tris": 60628,
   "parts": [
    {
     "name": "Body",
@@ -795,177 +1513,252 @@
     "tris": 3738
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -986,7 +1779,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -1010,11 +1815,11 @@
   "category": "MutantKits",
   "desc": "Slug with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   3.73,
+   5.62,
    6.96,
    3.83
   ],
-  "tris": 40750,
+  "tris": 61222,
   "parts": [
    {
     "name": "Body",
@@ -1022,177 +1827,252 @@
     "tris": 4332
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -1213,7 +2093,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -1237,11 +2129,11 @@
   "category": "MutantKits",
   "desc": "Crab with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   5.82,
-   4.77,
-   3.34
+   5.91,
+   5.13,
+   3.48
   ],
-  "tris": 44742,
+  "tris": 65214,
   "parts": [
    {
     "name": "Body",
@@ -1249,177 +2141,252 @@
     "tris": 8324
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -1440,7 +2407,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -1464,11 +2443,11 @@
   "category": "MutantKits",
   "desc": "Frog with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   4.97,
-   4.68,
-   3.47
+   5.91,
+   4.87,
+   3.54
   ],
-  "tris": 43382,
+  "tris": 63854,
   "parts": [
    {
     "name": "Body",
@@ -1476,177 +2455,252 @@
     "tris": 6964
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -1667,7 +2721,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -1691,11 +2757,11 @@
   "category": "MutantKits",
   "desc": "Bat with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   4.78,
-   3.77,
-   3.77
+   5.91,
+   4.18,
+   3.78
   ],
-  "tris": 40898,
+  "tris": 61370,
   "parts": [
    {
     "name": "Body",
@@ -1703,177 +2769,252 @@
     "tris": 4480
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -1894,7 +3035,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -1918,11 +3071,11 @@
   "category": "MutantKits",
   "desc": "Worm with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   3.87,
+   5.62,
    6.39,
-   4.62
+   4.66
   ],
-  "tris": 42340,
+  "tris": 62812,
   "parts": [
    {
     "name": "Body",
@@ -1930,177 +3083,252 @@
     "tris": 5922
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -2121,7 +3349,19 @@
      "Void",
      "Pumpkin",
      "Frostbite",
-     "Cosmic"
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
@@ -2145,11 +3385,11 @@
   "category": "MutantKits",
   "desc": "Axolotl with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
   "dims": [
-   4.39,
+   5.62,
    5.96,
    3.45
   ],
-  "tris": 45812,
+  "tris": 66284,
   "parts": [
    {
     "name": "Body",
@@ -2157,177 +3397,252 @@
     "tris": 9394
    },
    {
-    "name": "Trait_Horns.001",
+    "name": "Trait_Horns",
     "cls": "paint",
     "tris": 1816
    },
    {
-    "name": "Trait_ExtraEyes.001",
+    "name": "Trait_ExtraEyes",
     "cls": "paint",
     "tris": 2496
    },
    {
-    "name": "Trait_Tail.001",
+    "name": "Trait_Tail",
     "cls": "paint",
     "tris": 788
    },
    {
-    "name": "Trait_Slime.001",
+    "name": "Trait_Slime",
     "cls": "paint",
     "tris": 3836
    },
    {
-    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "name": "Trait_Slime__Glass_Bubble_45",
     "cls": "glass",
     "tris": 504
    },
    {
-    "name": "Trait_Glow.001",
+    "name": "Trait_Glow",
     "cls": "paint",
     "tris": 360
    },
    {
-    "name": "Trait_Glow__Neon_Star.001",
+    "name": "Trait_Glow__Neon_Star",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Trait_Spikes.001",
+    "name": "Trait_Spikes",
     "cls": "paint",
     "tris": 472
    },
    {
-    "name": "Trait_Fungus.001",
+    "name": "Trait_Fungus",
     "cls": "paint",
     "tris": 1908
    },
    {
-    "name": "Trait_Wings__Glass_Sky_50.001",
+    "name": "Trait_Wings__Glass_Sky_50",
     "cls": "glass",
     "tris": 432
    },
    {
-    "name": "Trait_Wings.001",
+    "name": "Trait_Wings",
     "cls": "paint",
     "tris": 2176
    },
    {
-    "name": "Trait_Crystal.001",
+    "name": "Trait_Crystal",
     "cls": "paint",
     "tris": 170
    },
    {
-    "name": "Trait_Void.001",
+    "name": "Trait_Void",
     "cls": "paint",
     "tris": 1086
    },
    {
-    "name": "Trait_Void__Neon_Magenta.001",
+    "name": "Trait_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 672
    },
    {
-    "name": "Trait_Pumpkin.001",
+    "name": "Trait_Pumpkin",
     "cls": "paint",
     "tris": 2880
    },
    {
-    "name": "Trait_Frostbite.001",
+    "name": "Trait_Frostbite",
     "cls": "paint",
     "tris": 2742
    },
    {
-    "name": "Trait_Cosmic.001",
+    "name": "Trait_Cosmic",
     "cls": "paint",
     "tris": 832
    },
    {
-    "name": "Trait_Cosmic__Neon_Star.001",
+    "name": "Trait_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 108
    },
    {
-    "name": "Aura_Gold__Neon_Gold.001",
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
     "cls": "neon",
-    "tris": 960
+    "tris": 864
    },
    {
-    "name": "Aura_Gold__Neon_GoldLight.001",
+    "name": "Trait_Halo__Neon_GoldLight",
     "cls": "neon",
-    "tris": 936
+    "tris": 84
    },
    {
-    "name": "Aura_Rainbow__Neon_Red.001",
-    "cls": "neon",
-    "tris": 284
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
    },
    {
-    "name": "Aura_Rainbow__Neon_Orange.001",
-    "cls": "neon",
-    "tris": 212
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
    },
    {
-    "name": "Aura_Rainbow__Neon_Yellow.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Green.001",
-    "cls": "neon",
-    "tris": 212
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Blue.001",
-    "cls": "neon",
-    "tris": 284
-   },
-   {
-    "name": "Aura_Rainbow__Neon_Purple.001",
-    "cls": "neon",
-    "tris": 176
-   },
-   {
-    "name": "Aura_Toxic__Neon_ToxicGreen.001",
-    "cls": "neon",
-    "tris": 960
-   },
-   {
-    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
-    "cls": "glass",
-    "tris": 1344
-   },
-   {
-    "name": "Aura_Toxic.001",
+    "name": "Trait_Flame",
     "cls": "paint",
     "tris": 288
    },
    {
-    "name": "Aura_Void.001",
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
     "cls": "paint",
     "tris": 1000
    },
    {
-    "name": "Aura_Void__Neon_Magenta.001",
+    "name": "Aura_Void__Neon_Magenta",
     "cls": "neon",
     "tris": 1168
    },
    {
-    "name": "Aura_Void__Neon_Purple.001",
+    "name": "Aura_Void__Neon_Purple",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic.001",
+    "name": "Aura_Cosmic",
     "cls": "paint",
     "tris": 2112
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "name": "Aura_Cosmic__Neon_Cyan",
     "cls": "neon",
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic__Neon_Star.001",
+    "name": "Aura_Cosmic__Neon_Star",
     "cls": "neon",
     "tris": 216
    }
@@ -2348,7 +3663,2945 @@
      "Void",
      "Pumpkin",
      "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
      "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Yeti",
+  "category": "MutantKits",
+  "desc": "Yeti with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   6.21,
+   5.2,
+   4.4
+  ],
+  "tris": 65526,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 8636
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Yeti",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Kraken",
+  "category": "MutantKits",
+  "desc": "Kraken with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   6.21,
+   5.6,
+   4.41
+  ],
+  "tris": 65062,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 8172
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Kraken",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Griffin",
+  "category": "MutantKits",
+  "desc": "Griffin with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.62,
+   5.1,
+   3.89
+  ],
+  "tris": 65188,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 6522
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 1160
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 616
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Griffin",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Kitsune",
+  "category": "MutantKits",
+  "desc": "Kitsune with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.62,
+   4.89,
+   4.16
+  ],
+  "tris": 64232,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 6208
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 1134
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Kitsune",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Dragon",
+  "category": "MutantKits",
+  "desc": "Dragon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.62,
+   4.91,
+   4.35
+  ],
+  "tris": 64996,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 6456
+   },
+   {
+    "name": "BodySlot_horns",
+    "cls": "paint",
+    "tris": 196
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 272
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 790
+   },
+   {
+    "name": "BodySlot_spine",
+    "cls": "paint",
+    "tris": 392
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Dragon",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Unicorn",
+  "category": "MutantKits",
+  "desc": "Unicorn with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.62,
+   5.39,
+   3.84
+  ],
+  "tris": 65614,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 6028
+   },
+   {
+    "name": "BodySlot_forehead",
+    "cls": "paint",
+    "tris": 366
+   },
+   {
+    "name": "BodySlot_spine",
+    "cls": "paint",
+    "tris": 1440
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 890
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Unicorn",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Phoenix",
+  "category": "MutantKits",
+  "desc": "Phoenix with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.91,
+   4.48,
+   3.68
+  ],
+  "tris": 63808,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 3398
+   },
+   {
+    "name": "BodySlot_hat",
+    "cls": "paint",
+    "tris": 708
+   },
+   {
+    "name": "BodySlot_hat__Neon_Yellow",
+    "cls": "neon",
+    "tris": 348
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 936
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 1180
+   },
+   {
+    "name": "BodySlot_tail__Neon_Yellow",
+    "cls": "neon",
+    "tris": 348
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Phoenix",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Angel",
+  "category": "MutantKits",
+  "desc": "Angel with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.44,
+   4.45,
+   4.32
+  ],
+  "tris": 65246,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 5524
+   },
+   {
+    "name": "BodySlot_halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 336
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Angel",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Demon",
+  "category": "MutantKits",
+  "desc": "Demon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.2,
+   4.04,
+   4.18
+  ],
+  "tris": 62400,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 4650
+   },
+   {
+    "name": "BodySlot_horns",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "BodySlot_wings",
+    "cls": "paint",
+    "tris": 136
+   },
+   {
+    "name": "BodySlot_tail",
+    "cls": "paint",
+    "tris": 488
+   },
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Trait_DevilTail",
+    "cls": "paint",
+    "tris": 748
+   },
+   {
+    "name": "Trait_DemonHorns",
+    "cls": "paint",
+    "tris": 920
+   },
+   {
+    "name": "Trait_Mane",
+    "cls": "paint",
+    "tris": 1848
+   },
+   {
+    "name": "Trait_Tentacles",
+    "cls": "paint",
+    "tris": 2384
+   },
+   {
+    "name": "Trait_Halo__Neon_Gold",
+    "cls": "neon",
+    "tris": 864
+   },
+   {
+    "name": "Trait_Halo__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Trait_Cloud",
+    "cls": "paint",
+    "tris": 2896
+   },
+   {
+    "name": "Trait_DragonWings",
+    "cls": "paint",
+    "tris": 1220
+   },
+   {
+    "name": "Trait_Flame",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Trait_Flame__Neon_Yellow",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Trait_FoxTails",
+    "cls": "paint",
+    "tris": 1488
+   },
+   {
+    "name": "Trait_UnicornHorn",
+    "cls": "paint",
+    "tris": 430
+   },
+   {
+    "name": "Trait_UnicornHorn__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 28
+   },
+   {
+    "name": "Trait_AngelWings",
+    "cls": "paint",
+    "tris": 5832
+   },
+   {
+    "name": "Trait_Crown",
+    "cls": "paint",
+    "tris": 1262
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Demon",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic",
+     "DevilTail",
+     "DemonHorns",
+     "Mane",
+     "Tentacles",
+     "Halo",
+     "Cloud",
+     "DragonWings",
+     "Flame",
+     "FoxTails",
+     "UnicornHorn",
+     "AngelWings",
+     "Crown"
     ],
     "auras": [
      "Gold",
