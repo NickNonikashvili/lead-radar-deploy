@@ -8502,5 +8502,138 @@
     ]
    }
   }
+ },
+ {
+  "name": "Plot_Lab",
+  "category": "Plot",
+  "desc": "The player's lab: entrance porch at the front (-Y), a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-21,-36), Plot_Lab_SplicerPad2 at (21,-36), r 10, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 suits the Extra Splicer game pass), a glass divider at y=-24 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -32..32, y -24..48, top z 0.6) where mutants walk around on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-17). Plot_Lab_Sign = owner name board (SurfaceGui, Front); Plot_Lab_ZoneSign = MUTANT ZONE lettering.",
+  "dims": [
+   68.7,
+   107.95,
+   15.1
+  ],
+  "tris": 52676,
+  "parts": [
+   {
+    "name": "Plot_Lab_Floor",
+    "cls": "paint",
+    "tris": 1216
+   },
+   {
+    "name": "Plot_Lab_MutantZone",
+    "cls": "paint",
+    "tris": 440
+   },
+   {
+    "name": "Plot_Lab_MutantSpawn",
+    "cls": "paint",
+    "tris": 512
+   },
+   {
+    "name": "Plot_Lab_MutantSpawn__Neon_Biomass",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Plot_Lab",
+    "cls": "paint",
+    "tris": 3024
+   },
+   {
+    "name": "Plot_Lab_Slime",
+    "cls": "paint",
+    "tris": 4980
+   },
+   {
+    "name": "Plot_Lab_Pillars",
+    "cls": "paint",
+    "tris": 3768
+   },
+   {
+    "name": "Plot_Lab_Pillars__Neon_Biomass",
+    "cls": "neon",
+    "tris": 2376
+   },
+   {
+    "name": "Plot_Lab_Entrance",
+    "cls": "paint",
+    "tris": 5496
+   },
+   {
+    "name": "Plot_Lab_Entrance__Neon_Biomass",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Plot_Lab_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Plot_Lab_SplicerPad1",
+    "cls": "paint",
+    "tris": 1780
+   },
+   {
+    "name": "Plot_Lab_SplicerPad1__Neon_DNA",
+    "cls": "neon",
+    "tris": 1152
+   },
+   {
+    "name": "Plot_Lab_SplicerPad2",
+    "cls": "paint",
+    "tris": 1780
+   },
+   {
+    "name": "Plot_Lab_SplicerPad2__Neon_DNA",
+    "cls": "neon",
+    "tris": 1152
+   },
+   {
+    "name": "Plot_Lab_Divider",
+    "cls": "paint",
+    "tris": 3516
+   },
+   {
+    "name": "Plot_Lab_Divider__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 216
+   },
+   {
+    "name": "Plot_Lab_ZoneSign",
+    "cls": "paint",
+    "tris": 8176
+   },
+   {
+    "name": "Plot_Lab_Divider__Neon_Biomass",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Plot_Lab_GateLeft",
+    "cls": "paint",
+    "tris": 916
+   },
+   {
+    "name": "Plot_Lab_GateRight",
+    "cls": "paint",
+    "tris": 916
+   },
+   {
+    "name": "Plot_Lab_Decor",
+    "cls": "paint",
+    "tris": 9296
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     1.05
+    ],
+    "margin": 1.0
+   }
+  }
  }
 ]

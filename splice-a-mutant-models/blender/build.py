@@ -10,7 +10,7 @@ or inside Blender: open this file in the Scripting workspace and press Run
 
 Options
     --only A,B,C        build only these models (names from the model list)
-    --modules a,b       only these modules (mutants, lab, items, world)
+    --modules a,b       only these modules (mutants, lab, items, world, decor, building)
     --render            render a transparent 512px preview/icon per model
     --no-export         skip FBX export
     --blend PATH        save the resulting .blend
@@ -36,7 +36,7 @@ if not HERE or not os.path.exists(os.path.join(HERE, "sam")):
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-MODULES = ["mutants", "lab", "items", "world", "decor"]
+MODULES = ["mutants", "lab", "items", "world", "decor", "building"]
 
 
 def parse_args():
