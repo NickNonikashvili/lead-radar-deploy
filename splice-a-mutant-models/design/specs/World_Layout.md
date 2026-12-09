@@ -104,14 +104,14 @@ points at that island's arrival point. `WorldProps.lua` holds the same numbers.
   street (89, 0) facing west, the **Robux Store** (`Shop_StoreStall`, opens the Store panel) on the north side
   (79, -24) and the **Codes terminal** on the south side (79, 24).
 * **Walking times** at the default WalkSpeed 16: spawn to any lab entrance 47 studs or less (3 seconds), spawn to
-  the Specimen Shop or the Mutant Wheel 86 studs (about 5 seconds), one end of the street to the other 178 studs
+  the Specimen Shop or the Mutant Wheel 86 studs (about 5 seconds), one end of the street to the other 172 studs
   (11 seconds).
 * **Free labs** show "Free Lab" on `Plot_Lab_Sign`, the gate closed and an empty zone. When a player joins,
   `World.assignPlot` writes their name on the sign.
 * **Decor** (keep it light, the island is small): `Decor_LampPost` at the 4 alley mouths (x = +-22.25,
   z = +-17) and on the 4 outer corners of the courts; `Decor_Flowers` along both street edges between the
   porches; `Decor_Bush` in the alleys and behind the labs (too narrow for trees); in each of the 4 island corners
-  beside the courts, 2 `Decor_TreeRound` and a `Decor_Bench`. `Plaza_Fountain` is not used (no room at the
+  beside the courts, 2 or 3 `Decor_TreeRound` and a `Decor_Bench`. `Plaza_Fountain` is not used (no room at the
   spawn). Keep 4 studs clear around every stall, pad and lab entrance.
 
 ### Player lab (`Plot_Lab`)
