@@ -90,8 +90,9 @@ def body_angel(m):
     k = len(curl) - 1
     m.tube(curl, [0.22 - 0.2 * i / k for i in range(k + 1)], "GoldLight", sides=12)
     # floating halo, tilted back a little so it reads from the front
-    Rh = Matrix.Rotation(math.radians(16), 3, "X")
-    m.torus(top + Vector((0, 0.1, 0.5)), 0.46, 0.075, "Gold", rot=Rh, segs=28, rsegs=6, cls="neon")
+    with body_slot(m, "halo"):
+        Rh = Matrix.Rotation(math.radians(16), 3, "X")
+        m.torus(top + Vector((0, 0.1, 0.5)), 0.46, 0.075, "Gold", rot=Rh, segs=28, rsegs=6, cls="neon")
     # tummy: a little gold heart
     P, N = front_hit(ctx, 0, 0.82)
     m.extrude(heart_poly(0.3), 0.08, "GoldLight", loc=P + N * 0.01, rot=_heart_rot(UP, N), bevel=0.025, bseg=1)
@@ -105,9 +106,10 @@ def body_angel(m):
     for sx in (-1, 1):
         m.sphere((sx * 0.46, -0.52, 0.13), (0.27, 0.34, 0.16), col, segs=14, rings=8)
     # feathered flank wings (the back stays free for the Wings / AngelWings traits)
-    for sx in (-1, 1):
-        P, N = surf(ctx, (0, 0.1, 1.12), (sx, 0.3, 0.22))
-        _feather_wing(m, P - N * 0.1, (sx, 0.1, 0.0), "Snow", scale=1.3)
+    with body_slot(m, "wings"):
+        for sx in (-1, 1):
+            P, N = surf(ctx, (0, 0.1, 1.12), (sx, 0.3, 0.22))
+            _feather_wing(m, P - N * 0.1, (sx, 0.1, 0.0), "Snow", scale=1.3)
 
     ctx.spine = [((0, 0, 2.0), (0, 0.55, 0.85)), ((0, 0, 1.45), (0, 0.95, 0.3)), ((0, 0, 1.0), (0, 1, 0.05)),
                  ((0, 0, 0.7), (0, 1, -0.15))]
@@ -153,10 +155,11 @@ def body_demon(m):
         mid, _ = front_hit(ctx, sx * 0.41, 2.71)
         m.tube([a + Nb * 0.03, mid + Nb * 0.05, b + Nb * 0.03], [0.045, 0.055, 0.04], "VelvetDark", sides=8)
     # tiny stubby horns
-    for sx in (-1, 1):
-        P, N = head_anchor(ctx, 24, sx * 36)
-        d = (N + UP * 0.9 + SIDE * sx * 0.25).normalized()
-        soft_spike(m, P - N * 0.06, d, 0.17, 0.42, "VelvetDark", segs=12)
+    with body_slot(m, "horns"):
+        for sx in (-1, 1):
+            P, N = head_anchor(ctx, 24, sx * 36)
+            d = (N + UP * 0.9 + SIDE * sx * 0.25).normalized()
+            soft_spike(m, P - N * 0.06, d, 0.17, 0.42, "VelvetDark", segs=12)
     # pointy ears
     for sx in (-1, 1):
         P, N = head_anchor(ctx, 82, sx * 92)
@@ -177,21 +180,23 @@ def body_demon(m):
         m.sphere(hand, 0.16, col, segs=12, rings=8)
         m.sphere((sx * 0.42, -0.45, 0.12), (0.25, 0.32, 0.15), "RedDark", segs=14, rings=8)
     # bat-wing nubs on the shoulders
-    for sx in (-1, 1):
-        P, N = surf(ctx, (0, 0, 1.15), (sx * 0.65, 1.0, 0.3))
-        poly = [(x * sx, y) for x, y in _bat_nub_poly(1.15)]
-        R = Matrix.Rotation(math.radians(sx * 52), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
-        R = Matrix.Rotation(math.radians(-12), 3, "X") @ R
-        m.extrude(poly, 0.1, "RedDark", loc=P - N * 0.04, rot=R, bevel=0.03)
+    with body_slot(m, "wings"):
+        for sx in (-1, 1):
+            P, N = surf(ctx, (0, 0, 1.15), (sx * 0.65, 1.0, 0.3))
+            poly = [(x * sx, y) for x, y in _bat_nub_poly(1.15)]
+            R = Matrix.Rotation(math.radians(sx * 52), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
+            R = Matrix.Rotation(math.radians(-12), 3, "X") @ R
+            m.extrude(poly, 0.1, "RedDark", loc=P - N * 0.04, rot=R, bevel=0.03)
     # thin tail with a heart tip, curling out to the right
-    tail = catmull([Vector((0.25, 0.7, 0.42)), Vector((0.45, 1.2, 0.3)), Vector((0.95, 1.45, 0.45)),
-                    Vector((1.35, 1.2, 0.85)), Vector((1.42, 0.9, 1.25))], 4)
-    m.tube(tail, 0.075, col, sides=8)
-    tip = tail[-1]
-    tdir = (tail[-1] - tail[-2]).normalized()
-    face = Vector((0.55, -1.0, 0.0)).normalized()
-    m.extrude(heart_poly(0.42), 0.12, "RedDark", loc=tip + tdir * 0.17, rot=_heart_rot(tdir, face),
-              bevel=0.035, bseg=1)
+    with body_slot(m, "tail"):
+        tail = catmull([Vector((0.25, 0.7, 0.42)), Vector((0.45, 1.2, 0.3)), Vector((0.95, 1.45, 0.45)),
+                        Vector((1.35, 1.2, 0.85)), Vector((1.42, 0.9, 1.25))], 4)
+        m.tube(tail, 0.075, col, sides=8)
+        tip = tail[-1]
+        tdir = (tail[-1] - tail[-2]).normalized()
+        face = Vector((0.55, -1.0, 0.0)).normalized()
+        m.extrude(heart_poly(0.42), 0.12, "RedDark", loc=tip + tdir * 0.17, rot=_heart_rot(tdir, face),
+                  bevel=0.035, bseg=1)
 
     ctx.spine = [((0, 0, 1.85), (0, 0.6, 0.8)), ((0, 0, 1.3), (0, 0.95, 0.25)), ((0, 0, 0.9), (0, 1, 0.05)),
                  ((0, 0, 0.6), (0, 1, -0.15))]
@@ -232,15 +237,17 @@ def body_yeti(m):
               waist_c=(0, 0))
     # face patch + face (built on the inner shell)
     P, N = front_hit(ctx, 0, 1.92)
-    decal(m, ctx, P - N * 0.05, N, (0.92, 0.78), "Snow", flat=0.2, segs=24)
-    face_eye(m, ctx, -0.38, 2.08, 0.35, sink=0.3)
-    face_eye(m, ctx, 0.38, 2.08, 0.35, sink=0.3)
+    patch = decal(m, ctx, P - N * 0.05, N, (0.92, 0.78), "Snow", flat=0.2, segs=24)
+    ctx.bvh = m.bvh([inner, patch])  # face features sit on the patch
+    face_eye(m, ctx, -0.38, 2.08, 0.35)
+    face_eye(m, ctx, 0.38, 2.08, 0.35)
     P, N = front_hit(ctx, 0, 1.78)
-    m.sphere(P + N * 0.1, (0.15, 0.1, 0.11), "Blue", segs=12, rings=8)
-    pts = smile(m, ctx, 1.62, 0.26, 0.12, r=0.065)
+    m.sphere(P + N * 0.02, (0.15, 0.1, 0.11), "Blue", segs=12, rings=8)
+    pts = smile(m, ctx, 1.6, 0.26, 0.12, r=0.065)
     tq = pts[len(pts) // 2]
     m.sphere(tq + Vector((0.03, -0.02, -0.07)), (0.12, 0.06, 0.1), "Tongue", segs=10, rings=6)
     cheeks(m, ctx, 0.68, 1.7, 0.18)
+    ctx.bvh = m.bvh([inner])
     # fur puffs all over (skip the face and the very bottom)
     core = Vector((0, 0, 1.45))
     n = 40
@@ -296,7 +303,7 @@ def body_yeti(m):
 
 BODIES = dict(Angel=body_angel, Demon=body_demon, Yeti=body_yeti)
 BODY_DESC = dict(
-    Angel="Mythic body - chubby cream cherub with golden curls, a floating halo and feathered flank wings",
-    Demon="Mythic body - cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail",
-    Yeti="Mythic body - fluffy ice-blue snow buddy with a big white face patch and round feet",
+    Angel="EVENT body (limited-time event, pairs with the Demon) - chubby cream cherub with golden curls, a floating halo and feathered flank wings",
+    Demon="EVENT body (limited-time event, pairs with the Angel) - cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail",
+    Yeti="Tier 7 body (shop 550,000) - fluffy ice-blue snow buddy with a big white face patch and round feet",
 )

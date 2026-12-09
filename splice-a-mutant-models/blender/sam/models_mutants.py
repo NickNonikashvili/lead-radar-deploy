@@ -755,7 +755,7 @@ import importlib  # noqa: E402
 
 EXTRA_MODULES = ["bodies_angelic", "bodies_mythic_a", "bodies_mythic_b", "traits_mythic"]
 FULL_BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl",
-                   "Angel", "Demon", "Dragon", "Unicorn", "Phoenix", "Kitsune", "Griffin", "Kraken", "Yeti"]
+                   "Yeti", "Kraken", "Griffin", "Kitsune", "Dragon", "Unicorn", "Phoenix", "Angel", "Demon"]
 
 
 EXTRA_BODIES, EXTRA_TRAITS = set(), set()   # names that came from extension modules

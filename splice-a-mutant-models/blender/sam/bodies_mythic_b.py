@@ -24,16 +24,18 @@ def _frame(x_dir, z_dir):
 def _fox_tail(m, base, fan, length=1.0):
     """Fluffy tail rising behind the body; fan = sideways lean in degrees."""
     R = Matrix.Rotation(math.radians(fan), 3, "Y")
-    rel = [(0, 0, 0), (0, 0.55, 0.1), (0, 0.98, 0.55), (0, 1.12, 1.22), (0, 1.0, 1.88), (0, 0.72, 2.28)]
+    o = 1 if fan > 0 else -1 if fan < 0 else 0
+    rel = [(0, 0, 0), (0, 0.55, 0.1), (0, 0.98, 0.55), (0.06 * o, 1.12, 1.22), (0.22 * o, 1.08, 1.86),
+           (0.5 * o, 0.92, 2.22)]
     pts = catmull([Vector(base) + R @ (Vector(p) * length) for p in rel], 3)
     n = len(pts) - 1
     radii = []
     for i in range(n + 1):
         t = i / n
-        r = 0.5 * math.sin(math.pi * t ** 0.72) ** 0.8 + 0.1 * (1 - t)
+        r = 0.5 * math.sin(math.pi * t ** 1.15) ** 0.7 + 0.1 * (1 - t)
         radii.append(r * length)
     radii[-1] = 0.0
-    split = int(n * 0.74)
+    split = int(n * 0.7)
     m.tube(pts[:split + 1], radii[:split + 1], "OffWhite", sides=12, caps=True)
     m.tube(pts[split:], radii[split:], "Pink", sides=12, caps=True)
 
@@ -96,8 +98,9 @@ def body_kitsune(m):
         m.sphere((sx * 0.78, 0.3, 0.48), (0.42, 0.62, 0.45), "OffWhite", segs=16, rings=8)
         m.sphere((sx * 0.78, -0.32, 0.1), (0.24, 0.36, 0.11), "OffWhite", segs=12, rings=6)
     # three fanned fluffy tails
-    for fan, ln in ((-54, 0.92), (54, 0.92), (0, 1.02)):
-        _fox_tail(m, (0, 0.95, 0.42), fan, ln)
+    with body_slot(m, "tail"):
+        for fan, ln in ((-42, 1.0), (42, 1.0), (0, 1.2)):
+            _fox_tail(m, (0, 0.95, 0.42), fan, ln)
 
     ctx.spine = [((0, 0.3, 1.0), (0, math.sin(math.radians(t)), math.cos(math.radians(t))))
                  for t in (40, 55, 70, 85)]
@@ -123,16 +126,16 @@ def _baby_wing(m, root, sx):
     X = Vector((sx * 0.62, 0.6, 0.5))
     R = _frame(X, Vector((0.0, -sx, 0.15)))
     out = R @ Vector((0, 0, sx))           # wing face pointing front/out on both sides
-    for i, (ang, L, w) in enumerate(((34, 0.7, 0.19), (14, 0.92, 0.21), (-6, 1.0, 0.21), (-26, 0.86, 0.19))):
+    for i, (ang, L, w) in enumerate(((34, 0.88, 0.23), (14, 1.15, 0.26), (-6, 1.25, 0.26), (-26, 1.08, 0.23))):
         poly = leaf_poly(L, w, w * 0.8, 8)
         Rl = Matrix.Rotation(math.radians(ang), 3, "Z")
         poly = [tuple((Rl @ Vector((x, y, 0)))[:2]) for x, y in poly]
-        m.extrude(poly, 0.08, "OffWhite", loc=root - out * 0.03 * i, rot=R, bevel=0.03)
+        m.extrude(poly, 0.07, "OffWhite", loc=root - out * 0.03 * i, rot=R)
     # covert feathers over the root
-    m.sphere(root + R @ Vector((0.22, 0.04, 0)) + out * 0.08, (0.36, 0.26, 0.1), "GoldLight", rot=R,
+    m.sphere(root + R @ Vector((0.26, 0.04, 0)) + out * 0.08, (0.44, 0.3, 0.11), "GoldLight", rot=R,
              segs=14, rings=6)
-    for x, y in ((0.48, 0.16), (0.5, -0.1)):
-        m.sphere(root + R @ Vector((x, y, 0)) + out * 0.08, (0.2, 0.12, 0.08), "GoldLight", rot=R,
+    for x, y in ((0.58, 0.18), (0.6, -0.12)):
+        m.sphere(root + R @ Vector((x, y, 0)) + out * 0.08, (0.24, 0.14, 0.08), "GoldLight", rot=R,
                  segs=10, rings=6)
 
 
@@ -160,24 +163,27 @@ def body_griffin(m):
         dd = Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), -0.9))
         Q, NQ = surf(ctx, ctx.head_c, dd)
         m.sphere(Q - NQ * 0.02 + Vector((0, 0, -0.06)), (0.27, 0.27, 0.12), "Cream", rot=align(NQ),
-                 segs=12, rings=6)
+                 segs=10, rings=5)
     # ear tufts + crest
     for sx in (-1, 1):
         Q, NQ = head_anchor(ctx, 52, sx * 84)
         dd = (NQ + UP * 1.4 + Vector((0, 0.3, 0))).normalized()
         m.lathe([(0.2, -0.1), (0.18, 0.12), (0.1, 0.32), (0.03, 0.46), (0, 0.5)], "Cream",
                 loc=Q - NQ * 0.04, rot=align(dd), scale=(1, 0.55, 1), segs=12)
-    for ph, ln in ((158, 0.8), (180, 1.0), (202, 0.8)):
-        Q, NQ = head_anchor(ctx, 50, ph)
+    BACK = Vector((0, 1, 0))
+    for ph, ln in ((150, 0.75), (180, 1.0), (210, 0.75)):
+        Q, NQ = head_anchor(ctx, 42, ph)
         side = Vector((math.sin(math.radians(ph)), 0, 0))
-        crest = catmull([Q - NQ * 0.08, Q + NQ * 0.3 * ln + UP * 0.12 + side * 0.1,
-                         Q + NQ * 0.5 * ln + UP * 0.42 * ln + side * 0.2, Q + NQ * 0.78 * ln + UP * 0.5 * ln + side * 0.3], 3)
+        crest = catmull([Q - NQ * 0.08, Q + NQ * 0.2 * ln + BACK * 0.1 * ln,
+                         Q + NQ * 0.3 * ln + BACK * 0.38 * ln + side * 0.1,
+                         Q + NQ * 0.26 * ln + BACK * 0.68 * ln + UP * 0.12 * ln + side * 0.2], 3)
         k = len(crest) - 1
         m.tube(crest, [0.13 * (1 - 0.85 * (i / k) ** 1.2) for i in range(k + 1)], "GoldLight", sides=8)
     # folded wings on the body sides
-    for sx in (-1, 1):
-        Q, NQ = surf(ctx, (0, 0.25, 1.2), (sx, 0.0, 0.6))
-        _baby_wing(m, Q - NQ * 0.05, sx)
+    with body_slot(m, "wings"):
+        for sx in (-1, 1):
+            Q, NQ = surf(ctx, (0, 0.25, 1.2), (sx, 0.0, 0.6))
+            _baby_wing(m, Q - NQ * 0.05, sx)
     # paws
     for sx in (-1, 1):
         m.cyl((sx * 0.48, -0.32, 0.05), 0.22, 0.5, "Tan", r2=0.24, segs=12)
@@ -187,12 +193,13 @@ def body_griffin(m):
         for a in (-0.1, 0.0, 0.1):
             m.sphere((sx * 0.48 + a, -0.72, 0.11), 0.055, "Tan", segs=8, rings=4)
     # lion tail with a brown tuft
-    tail = catmull([(0, 1.45, 0.95), (0, 1.85, 1.0), (0, 2.08, 1.4), (0, 1.95, 1.85)], 4)
-    m.tube(tail, [0.11 - 0.03 * i / (len(tail) - 1) for i in range(len(tail))], "Tan", sides=10)
-    tip = tail[-1]
-    m.sphere(tip + Vector((0, -0.02, 0.1)), (0.22, 0.2, 0.26), "Brown", segs=14, rings=8)
-    for off in ((0.1, 0.05, 0.28), (-0.1, 0.06, 0.26), (0, -0.05, 0.36)):
-        m.sphere(tip + Vector(off), 0.12, "Brown", segs=10, rings=6)
+    with body_slot(m, "tail"):
+        tail = catmull([(0, 1.45, 0.95), (0, 1.85, 1.0), (0, 2.08, 1.4), (0, 1.95, 1.85)], 4)
+        m.tube(tail, [0.11 - 0.03 * i / (len(tail) - 1) for i in range(len(tail))], "Tan", sides=10)
+        tip = tail[-1]
+        m.sphere(tip + Vector((0, -0.02, 0.1)), (0.22, 0.2, 0.26), "Brown", segs=12, rings=8)
+        for off in ((0.1, 0.05, 0.28), (-0.1, 0.06, 0.26), (0, -0.05, 0.36)):
+            m.sphere(tip + Vector(off), 0.12, "Brown", segs=8, rings=5)
     # belly patch
     P, N = surf(ctx, (0, 0.4, 0.95), (0, -0.25, -1))
     decal(m, ctx, P, N, (0.55, 0.7), "Cream", flat=0.2, lift=0.0, segs=12)
@@ -236,7 +243,7 @@ def _tentacle(m, ang, length, cy):
         if nrm.z < -0.3:
             continue
         rr = radii[i] * 0.42
-        m.sphere(pts[i] + nrm * radii[i] * 0.92, (rr, rr, rr * 0.4), "Sky", rot=align(nrm), segs=8, rings=4)
+        m.sphere(pts[i] + nrm * radii[i] * 0.92, (rr, rr, rr * 0.4), "Sky", rot=align(nrm), segs=8, rings=3)
 
 
 def body_kraken(m):
@@ -281,7 +288,7 @@ def body_kraken(m):
 
 BODIES = dict(Kitsune=body_kitsune, Griffin=body_griffin, Kraken=body_kraken)
 BODY_DESC = dict(
-    Kitsune="Mythic body - white spirit fox with pink markings and three fluffy tails",
-    Griffin="Mythic body - chubby baby griffin: feathery head, round beak, lion body, folded wings",
-    Kraken="Mythic body - round little kraken with eight curly tentacles",
+    Kitsune="Tier 10 body (shop 120M) - white spirit fox with pink markings and three fluffy tails",
+    Griffin="Tier 9 body (shop 20M) - chubby baby griffin: feathery head, round beak, lion body, folded wings",
+    Kraken="Tier 8 body (shop 3.3M) - round little kraken with eight curly tentacles",
 )

@@ -79,6 +79,9 @@ m:PivotTo(CFrame.new(0, 3, 0)); m.Parent = workspace
 * **One trait per slot is shown.** Every trait sits in a slot (head top, wings, tail, ...). If a mutant has two traits in the
   same slot, they would overlap, so `Build` only shows the better one: higher rarity first, then higher bonus. Both still
   count for income. Use `MutantKits.VisibleTraits(traits)` if your UI needs the same list. See the trait table below.
+* **Body features that sit in a slot** (the Angel's halo and little wings, the Demon's horns and tail, the Dragon's wings, ...)
+  are separate `BodySlot_<slot>` parts. They are shown unless a trait takes that slot, so an Angel with Angel Wings
+  doesn't get four wings. `Build` handles this.
 * **Tiny / Giant** are scale traits and have no mesh: `Model:ScaleTo(0.75 / 1.35)`.
 * **Aura colour = texture swap.** Gold, Toxic, Void and Cosmic mutants use the matching `Palette_<Aura>.png`; eyes and mouths
   keep their colours. Rainbow cycles `Palette_Rainbow1..6`. Upload the textures and paste their ids into `PALETTE_IDS`.

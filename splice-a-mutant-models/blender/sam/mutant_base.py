@@ -17,6 +17,9 @@ a Ctx that tells the traits where to go:
 optional head angles (theta from up, phi: 0 front, +90 right, 180 back):
   horn_ang=(th, ph)  eyes3=[(th, ph) x3]  antenna_ang  hat_ang  unicorn_ang  cosmic_side=+-1
 Rays are cast from far outside back toward `core`, so they land on the outer surface.
+
+Body features that sit where a trait goes (own halo, horns, wings, tail) are built inside
+`with body_slot(m, "<slot>"):` so a trait in that slot replaces them (slots: see TRAIT_INFO).
 """
 import math
 from mathutils import Vector, Matrix
@@ -30,6 +33,24 @@ SIDE = Vector((1, 0, 0))
 # ==========================================================================
 # helpers
 # ==========================================================================
+class body_slot:
+    """`with body_slot(m, "halo"): ...` builds a body feature (the Angel's own halo,
+    the Demon's tiny horns, ...) as its own part, BodySlot_<slot>. It is shown unless
+    the mutant has a trait in that slot, so traits replace it instead of doubling up."""
+
+    def __init__(self, m, slot):
+        self.m, self.slot = m, slot
+
+    def __enter__(self):
+        self.old = self.m.group
+        self.m.set_group("BodySlot_" + self.slot)
+        return self
+
+    def __exit__(self, *exc):
+        self.m.set_group(self.old)
+        return False
+
+
 class Ctx(dict):
     __getattr__ = dict.get
 

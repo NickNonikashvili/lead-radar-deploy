@@ -37,6 +37,15 @@ COMBOS_DEMO = {
     "Bat": (["Void", "Horns"], "Void"),
     "Worm": (["Cosmic", "Glow", "Wings"], "Cosmic"),
     "Axolotl": (["Pumpkin", "Slime"], "Toxic"),
+    "Yeti": (["Frostbite", "Cosmic"], "Cosmic"),
+    "Kraken": (["ExtraEyes", "Glow"], "Toxic"),
+    "Griffin": (["Crown", "Cloud"], "Normal"),
+    "Kitsune": (["Glow", "Crown"], "Cosmic"),
+    "Dragon": (["Crown", "Glow"], "Gold"),
+    "Unicorn": (["Halo", "Wings"], "Rainbow"),
+    "Phoenix": (["Halo"], "Normal"),
+    "Angel": (["AngelWings", "Cloud"], "Normal"),
+    "Demon": (["Flame", "DragonWings"], "Normal"),
 }
 
 
@@ -71,6 +80,16 @@ def set_palette(aura, frame=1):
     tex.image = img
 
 
+def visible_parts(objs, traits, aura):
+    """The kit parts a mutant shows - same rules as MutantKits.Build in Roblox."""
+    traits = mm.visible_traits(traits)  # one trait per slot
+    keep = {"Body"} | {"Trait_" + t for t in traits} | ({"Aura_" + aura} if aura != "Normal" else set())
+    used = {mm.TRAIT_INFO[t][0] for t in traits if t in mm.TRAIT_INFO}
+    keep |= {g for g in {ob["sam_group"] for ob in objs}
+             if g.startswith("BodySlot_") and g[len("BodySlot_"):] not in used}
+    return [ob for ob in objs if ob["sam_group"] in keep]
+
+
 def main():
     global TEX
     o = args()
@@ -87,9 +106,7 @@ def main():
                   else COMBOS_MYTHIC if o["combos"] == "mythic"
                   else [("", ) + COMBOS_DEMO.get(body, (["Horns"], "Normal"))])
         for tag, traits, aura in combos:
-            traits = mm.visible_traits(traits)  # one trait per slot, like the game
-            keep = {"Body"} | {"Trait_" + t for t in traits} | ({"Aura_" + aura} if aura != "Normal" else set())
-            vis = [ob for ob in objs if ob["sam_group"] in keep]
+            vis = visible_parts(objs, traits, aura)
             for ob in objs:
                 ob.hide_render = ob not in vis
             set_palette(aura)

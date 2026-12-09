@@ -84,7 +84,8 @@ FACTORY = r'''--[[
 
 	Drop-in helper for MutantFactory: builds a mutant model from DNA using the
 	imported Kit_<Body> models (every trait and aura is already fitted to the body,
-	each as its own named MeshPart).
+	each as its own named MeshPart). Some bodies have BodySlot_<slot> parts (the Angel's
+	own halo, the Demon's horns, ...) that are removed when a trait takes that slot.
 
 	Setup
 	  * Import every fbx/MutantKits/Kit_*.fbx, run ImportFixup on them, and put the
@@ -174,9 +175,12 @@ function MutantKits.Build(dna)
 	model.Name = "Mutant_" .. dna.Body
 
 	local keep = { Body = true }
+	local usedSlots = {}
 	local scale = 1
 	for _, t in ipairs(MutantKits.VisibleTraits(dna.Traits or {})) do
 		keep["Trait_" .. t] = true
+		local info = MutantKits.TraitInfo[t]
+		if info then usedSlots[info.Slot] = true end
 	end
 	for _, t in ipairs(dna.Traits or {}) do
 		scale *= MutantKits.ScaleTraits[t] or 1
@@ -189,7 +193,9 @@ function MutantKits.Build(dna)
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") then
 			local g = groupOf(d)
-			if not keep[g] then
+			-- BodySlot_<slot>: a body's own halo / horns / wings / tail, replaced by a trait in that slot
+			local bodySlot = g:match("^BodySlot_(.+)$")
+			if (bodySlot and usedSlots[bodySlot]) or (not bodySlot and not keep[g]) then
 				d:Destroy()
 			elseif g == "Body" and isPaint(d) then
 				body = d
