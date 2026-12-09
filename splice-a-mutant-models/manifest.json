@@ -1,0 +1,4253 @@
+[
+ {
+  "name": "Body_Blob",
+  "category": "MutantBodies",
+  "desc": "Tier 1 body (shop 10 Biomass) - mint gumdrop slime",
+  "dims": [
+   3.3,
+   3.34,
+   3.09
+  ],
+  "tris": 3738,
+  "parts": [
+   {
+    "name": "Body_Blob",
+    "cls": "paint",
+    "tris": 3738
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Slug",
+  "category": "MutantBodies",
+  "desc": "Tier 2 body (shop 60) - lilac slug with eye stalks",
+  "dims": [
+   2.1,
+   4.57,
+   3.76
+  ],
+  "tris": 4332,
+  "parts": [
+   {
+    "name": "Body_Slug",
+    "cls": "paint",
+    "tris": 4332
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Crab",
+  "category": "MutantBodies",
+  "desc": "Tier 3 body (shop 400) - coral crab with big mitten claws",
+  "dims": [
+   5.1,
+   3.54,
+   3.08
+  ],
+  "tris": 8324,
+  "parts": [
+   {
+    "name": "Body_Crab",
+    "cls": "paint",
+    "tris": 8324
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Frog",
+  "category": "MutantBodies",
+  "desc": "Tier 4 body (shop 2,500) - chubby green frog",
+  "dims": [
+   3.2,
+   2.68,
+   2.58
+  ],
+  "tris": 6964,
+  "parts": [
+   {
+    "name": "Body_Frog",
+    "cls": "paint",
+    "tris": 6964
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Bat",
+  "category": "MutantBodies",
+  "desc": "Tier 5 body (shop 15,000) - round plum bat with tiny fangs",
+  "dims": [
+   4.57,
+   2.31,
+   3.21
+  ],
+  "tris": 4480,
+  "parts": [
+   {
+    "name": "Body_Bat",
+    "cls": "paint",
+    "tris": 4480
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Worm",
+  "category": "MutantBodies",
+  "desc": "Tier 6 body (shop 90,000) - pink banded worm rising up",
+  "dims": [
+   2.0,
+   3.86,
+   3.61
+  ],
+  "tris": 5922,
+  "parts": [
+   {
+    "name": "Body_Worm",
+    "cls": "paint",
+    "tris": 5922
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Body_Axolotl",
+  "category": "MutantBodies",
+  "desc": "VIP Lab exclusive body - pink axolotl with feathery gills",
+  "dims": [
+   4.16,
+   5.0,
+   2.89
+  ],
+  "tris": 9394,
+  "parts": [
+   {
+    "name": "Body_Axolotl",
+    "cls": "paint",
+    "tris": 9394
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Horns",
+  "category": "MutantTraits",
+  "desc": "common +15% - ivory horns (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   3.63,
+   0.69,
+   1.68
+  ],
+  "tris": 1816,
+  "parts": [
+   {
+    "name": "Trait_Horns",
+    "cls": "paint",
+    "tris": 1816
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_ExtraEyes",
+  "category": "MutantTraits",
+  "desc": "common +20% - three extra eyes on stalks (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.06,
+   0.87,
+   1.11
+  ],
+  "tris": 2496,
+  "parts": [
+   {
+    "name": "Trait_ExtraEyes",
+    "cls": "paint",
+    "tris": 2496
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Tail",
+  "category": "MutantTraits",
+  "desc": "common +22% - curly tail with a tuft (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   0.47,
+   1.34,
+   1.35
+  ],
+  "tris": 788,
+  "parts": [
+   {
+    "name": "Trait_Tail",
+    "cls": "paint",
+    "tris": 788
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     0.9,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Slime",
+  "category": "MutantTraits",
+  "desc": "common +25% - slime puddle, drips and bubbles (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   4.46,
+   4.43,
+   1.81
+  ],
+  "tris": 4340,
+  "parts": [
+   {
+    "name": "Trait_Slime",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45",
+    "cls": "glass",
+    "tris": 504
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Glow",
+  "category": "MutantTraits",
+  "desc": "uncommon +30% - glowing angler lure and glowing freckles (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   3.25,
+   2.9,
+   2.92
+  ],
+  "tris": 1528,
+  "parts": [
+   {
+    "name": "Trait_Glow",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star",
+    "cls": "neon",
+    "tris": 1168
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Spikes",
+  "category": "MutantTraits",
+  "desc": "uncommon +35% - soft yellow back spikes (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   0.48,
+   1.28,
+   1.92
+  ],
+  "tris": 472,
+  "parts": [
+   {
+    "name": "Trait_Spikes",
+    "cls": "paint",
+    "tris": 472
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     0.9,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Fungus",
+  "category": "MutantTraits",
+  "desc": "uncommon +40% - three red mushrooms (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.41,
+   1.28,
+   1.27
+  ],
+  "tris": 1908,
+  "parts": [
+   {
+    "name": "Trait_Fungus",
+    "cls": "paint",
+    "tris": 1908
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     0.9,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Wings",
+  "category": "MutantTraits",
+  "desc": "rare +45% - fairy wings (Glass membrane) (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.73,
+   0.9,
+   1.39
+  ],
+  "tris": 2608,
+  "parts": [
+   {
+    "name": "Trait_Wings__Glass_Sky_50",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings",
+    "cls": "paint",
+    "tris": 2176
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     0.9,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Crystal",
+  "category": "MutantTraits",
+  "desc": "rare +60% - crystal cluster (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.12,
+   1.2,
+   1.32
+  ],
+  "tris": 170,
+  "parts": [
+   {
+    "name": "Trait_Crystal",
+    "cls": "paint",
+    "tris": 170
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     0.9,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Void",
+  "category": "MutantTraits",
+  "desc": "legendary +120% - floating void halo with shards (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   2.44,
+   1.85,
+   1.1
+  ],
+  "tris": 1758,
+  "parts": [
+   {
+    "name": "Trait_Void",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 672
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Pumpkin",
+  "category": "MutantTraits",
+  "desc": "EVENT - pumpkin hat (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   1.24,
+   1.24,
+   1.25
+  ],
+  "tris": 2880,
+  "parts": [
+   {
+    "name": "Trait_Pumpkin",
+    "cls": "paint",
+    "tris": 2880
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Frostbite",
+  "category": "MutantTraits",
+  "desc": "EVENT - snowy icicle ring (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   3.8,
+   3.78,
+   0.99
+  ],
+  "tris": 2742,
+  "parts": [
+   {
+    "name": "Trait_Frostbite",
+    "cls": "paint",
+    "tris": 2742
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Trait_Cosmic",
+  "category": "MutantTraits",
+  "desc": "EVENT - orbiting mini planet and stars (fitted to the Blob; use the Kit_* files to get it fitted to every body)",
+  "dims": [
+   5.18,
+   1.01,
+   1.56
+  ],
+  "tris": 940,
+  "parts": [
+   {
+    "name": "Trait_Cosmic",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 108
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ],
+   "render": {
+    "view": [
+     0.75,
+     -0.75,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Aura_Gold",
+  "category": "MutantAuras",
+  "desc": "x2.5 - gold sparkle ring (sized for the Blob)",
+  "dims": [
+   4.5,
+   4.5,
+   3.2
+  ],
+  "tris": 1896,
+  "parts": [
+   {
+    "name": "Aura_Gold__Neon_Gold",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight",
+    "cls": "neon",
+    "tris": 936
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Aura_Rainbow",
+  "category": "MutantAuras",
+  "desc": "x6 - rainbow ring with hearts and stars (sized for the Blob)",
+  "dims": [
+   4.52,
+   4.52,
+   3.2
+  ],
+  "tris": 1452,
+  "parts": [
+   {
+    "name": "Aura_Rainbow__Neon_Red",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple",
+    "cls": "neon",
+    "tris": 176
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Aura_Toxic",
+  "category": "MutantAuras",
+  "desc": "x14 - toxic bubble ring (sized for the Blob)",
+  "dims": [
+   4.52,
+   4.52,
+   2.91
+  ],
+  "tris": 2592,
+  "parts": [
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic",
+    "cls": "paint",
+    "tris": 288
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Aura_Void",
+  "category": "MutantAuras",
+  "desc": "x35 - void ring with floating shards (sized for the Blob)",
+  "dims": [
+   4.79,
+   4.79,
+   3.16
+  ],
+  "tris": 2936,
+  "parts": [
+   {
+    "name": "Aura_Void",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Aura_Cosmic",
+  "category": "MutantAuras",
+  "desc": "x90 - cosmic ring with stars and planets (sized for the Blob)",
+  "dims": [
+   4.58,
+   4.58,
+   3.33
+  ],
+  "tris": 3096,
+  "parts": [
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Kit_Blob",
+  "category": "MutantKits",
+  "desc": "Blob with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.34,
+   5.21,
+   4.01
+  ],
+  "tris": 40156,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 3738
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Blob",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Slug",
+  "category": "MutantKits",
+  "desc": "Slug with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   3.73,
+   6.96,
+   3.83
+  ],
+  "tris": 40750,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 4332
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Slug",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Crab",
+  "category": "MutantKits",
+  "desc": "Crab with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   5.82,
+   4.77,
+   3.34
+  ],
+  "tris": 44742,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 8324
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Crab",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Frog",
+  "category": "MutantKits",
+  "desc": "Frog with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   4.97,
+   4.68,
+   3.47
+  ],
+  "tris": 43382,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 6964
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Frog",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Bat",
+  "category": "MutantKits",
+  "desc": "Bat with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   4.78,
+   3.77,
+   3.77
+  ],
+  "tris": 40898,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 4480
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Bat",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Worm",
+  "category": "MutantKits",
+  "desc": "Worm with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   3.87,
+   6.39,
+   4.62
+  ],
+  "tris": 42340,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 5922
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Worm",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Kit_Axolotl",
+  "category": "MutantKits",
+  "desc": "Axolotl with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "dims": [
+   4.39,
+   5.96,
+   3.45
+  ],
+  "tris": 45812,
+  "parts": [
+   {
+    "name": "Body",
+    "cls": "paint",
+    "tris": 9394
+   },
+   {
+    "name": "Trait_Horns.001",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Trait_ExtraEyes.001",
+    "cls": "paint",
+    "tris": 2496
+   },
+   {
+    "name": "Trait_Tail.001",
+    "cls": "paint",
+    "tris": 788
+   },
+   {
+    "name": "Trait_Slime.001",
+    "cls": "paint",
+    "tris": 3836
+   },
+   {
+    "name": "Trait_Slime__Glass_Bubble_45.001",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Trait_Glow.001",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Trait_Glow__Neon_Star.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Trait_Spikes.001",
+    "cls": "paint",
+    "tris": 472
+   },
+   {
+    "name": "Trait_Fungus.001",
+    "cls": "paint",
+    "tris": 1908
+   },
+   {
+    "name": "Trait_Wings__Glass_Sky_50.001",
+    "cls": "glass",
+    "tris": 432
+   },
+   {
+    "name": "Trait_Wings.001",
+    "cls": "paint",
+    "tris": 2176
+   },
+   {
+    "name": "Trait_Crystal.001",
+    "cls": "paint",
+    "tris": 170
+   },
+   {
+    "name": "Trait_Void.001",
+    "cls": "paint",
+    "tris": 1086
+   },
+   {
+    "name": "Trait_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 672
+   },
+   {
+    "name": "Trait_Pumpkin.001",
+    "cls": "paint",
+    "tris": 2880
+   },
+   {
+    "name": "Trait_Frostbite.001",
+    "cls": "paint",
+    "tris": 2742
+   },
+   {
+    "name": "Trait_Cosmic.001",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Trait_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Aura_Gold__Neon_Gold.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Gold__Neon_GoldLight.001",
+    "cls": "neon",
+    "tris": 936
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Red.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Orange.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Yellow.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Green.001",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Blue.001",
+    "cls": "neon",
+    "tris": 284
+   },
+   {
+    "name": "Aura_Rainbow__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 176
+   },
+   {
+    "name": "Aura_Toxic__Neon_ToxicGreen.001",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Toxic__Glass_ToxicGreen_40.001",
+    "cls": "glass",
+    "tris": 1344
+   },
+   {
+    "name": "Aura_Toxic.001",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Aura_Void.001",
+    "cls": "paint",
+    "tris": 1000
+   },
+   {
+    "name": "Aura_Void__Neon_Magenta.001",
+    "cls": "neon",
+    "tris": 1168
+   },
+   {
+    "name": "Aura_Void__Neon_Purple.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic.001",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan.001",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star.001",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "kit": {
+    "body": "Axolotl",
+    "traits": [
+     "Horns",
+     "ExtraEyes",
+     "Tail",
+     "Slime",
+     "Glow",
+     "Spikes",
+     "Fungus",
+     "Wings",
+     "Crystal",
+     "Void",
+     "Pumpkin",
+     "Frostbite",
+     "Cosmic"
+    ],
+    "auras": [
+     "Gold",
+     "Rainbow",
+     "Toxic",
+     "Void",
+     "Cosmic"
+    ]
+   },
+   "render": {
+    "view": [
+     0.75,
+     -0.85,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_Tank",
+  "category": "Lab",
+  "desc": "Glass mutant tank - holds one mutant that produces Biomass. Mutant floor is at z=1.07 (top of the inner disc). Glass is a separate Glass part; the neon pipe/gauge/top light can pulse when Biomass is produced.",
+  "dims": [
+   6.5,
+   7.2,
+   8.68
+  ],
+  "tris": 5030,
+  "parts": [
+   {
+    "name": "Lab_Tank",
+    "cls": "paint",
+    "tris": 3578
+   },
+   {
+    "name": "Lab_Tank__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 124
+   },
+   {
+    "name": "Lab_Tank__Neon_Biomass",
+    "cls": "neon",
+    "tris": 1328
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Lab_TankSlot_Locked",
+  "category": "Lab",
+  "desc": "Empty / locked tank slot (same footprint as Lab_Tank). Swap for a Lab_Tank when bought. The padlock is its own part (Lab_TankSlot_Locked_Lock) so it can bob/spin; add a ProximityPrompt for 'Buy tank slot'.",
+  "dims": [
+   6.46,
+   6.46,
+   4.27
+  ],
+  "tris": 4396,
+  "parts": [
+   {
+    "name": "Lab_TankSlot_Locked",
+    "cls": "paint",
+    "tris": 3384
+   },
+   {
+    "name": "Lab_TankSlot_Locked_Lock",
+    "cls": "paint",
+    "tris": 1012
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.65
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_Splicer",
+  "category": "Lab",
+  "desc": "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui Face=Front). Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).",
+  "dims": [
+   16.2,
+   8.88,
+   11.87
+  ],
+  "tris": 12204,
+  "parts": [
+   {
+    "name": "Lab_Splicer",
+    "cls": "paint",
+    "tris": 8478
+   },
+   {
+    "name": "Lab_Splicer__Neon_ScreenGlow",
+    "cls": "neon",
+    "tris": 600
+   },
+   {
+    "name": "Lab_Splicer__Glass_GlassTint_28",
+    "cls": "glass",
+    "tris": 512
+   },
+   {
+    "name": "Lab_Splicer_Helix",
+    "cls": "paint",
+    "tris": 1768
+   },
+   {
+    "name": "Lab_Splicer_Screen",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Lab_Splicer_Button",
+    "cls": "paint",
+    "tris": 738
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_Dissolver",
+  "category": "Lab",
+  "desc": "Dissolver: drop a spare mutant into the funnel, DNA Shards come out of the chute into the tray on the right. Lab_Dissolver_Liquid is the bubbling goo behind the window.",
+  "dims": [
+   7.35,
+   5.16,
+   6.08
+  ],
+  "tris": 7454,
+  "parts": [
+   {
+    "name": "Lab_Dissolver",
+    "cls": "paint",
+    "tris": 6810
+   },
+   {
+    "name": "Lab_Dissolver__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 108
+   },
+   {
+    "name": "Lab_Dissolver_Liquid__Neon_Biomass",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Lab_Dissolver__Neon_Biomass",
+    "cls": "neon",
+    "tris": 260
+   },
+   {
+    "name": "Lab_Dissolver__Neon_Hazard",
+    "cls": "neon",
+    "tris": 168
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_ShardCrafter",
+  "category": "Lab",
+  "desc": "Shard Crafter workbench: shards go in the tray (left), the alembic bubbles, a Catalyst / Rainbow Serum pops out on the output pedestal (right, top at z~4.35). Lab_ShardCrafter_Button = craft button.",
+  "dims": [
+   7.2,
+   3.35,
+   7.4
+  ],
+  "tris": 6292,
+  "parts": [
+   {
+    "name": "Lab_ShardCrafter",
+    "cls": "paint",
+    "tris": 5110
+   },
+   {
+    "name": "Lab_ShardCrafter__Neon_Orange",
+    "cls": "neon",
+    "tris": 22
+   },
+   {
+    "name": "Lab_ShardCrafter__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 812
+   },
+   {
+    "name": "Lab_ShardCrafter__Neon_Magenta",
+    "cls": "neon",
+    "tris": 64
+   },
+   {
+    "name": "Lab_ShardCrafter_Button",
+    "cls": "paint",
+    "tris": 284
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_DexTerminal",
+  "category": "Lab",
+  "desc": "Dex (collection) computer kiosk. Lab_DexTerminal_Screen is the big flat screen (SurfaceGui Face=Front, ~4.4 x 3 studs). The keyboard shelf is decorative.",
+  "dims": [
+   5.97,
+   2.89,
+   8.22
+  ],
+  "tris": 4816,
+  "parts": [
+   {
+    "name": "Lab_DexTerminal",
+    "cls": "paint",
+    "tris": 4708
+   },
+   {
+    "name": "Lab_DexTerminal_Screen",
+    "cls": "paint",
+    "tris": 108
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_Pedestal",
+  "category": "Lab",
+  "desc": "Show-off pedestal for the player's best mutant (top surface ~5 studs wide at z=3.12). Lab_Pedestal_Nameplate = flat plate on the front (SurfaceGui Face=Front for the owner / mutant name).",
+  "dims": [
+   6.2,
+   6.2,
+   3.15
+  ],
+  "tris": 4112,
+  "parts": [
+   {
+    "name": "Lab_Pedestal",
+    "cls": "paint",
+    "tris": 4004
+   },
+   {
+    "name": "Lab_Pedestal_Nameplate",
+    "cls": "paint",
+    "tris": 108
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_PrestigePortal",
+  "category": "Lab",
+  "desc": "Prestige portal (reset tanks, keep Dex, +25% forever). The inner disc (Lab_PrestigePortal_Portal, Neon) can spin / be semi-transparent; walk-through Touched trigger.",
+  "dims": [
+   9.72,
+   9.03,
+   9.45
+  ],
+  "tris": 7716,
+  "parts": [
+   {
+    "name": "Lab_PrestigePortal",
+    "cls": "paint",
+    "tris": 7084
+   },
+   {
+    "name": "Lab_PrestigePortal_Portal__Neon_Violet",
+    "cls": "neon",
+    "tris": 156
+   },
+   {
+    "name": "Lab_PrestigePortal__Neon_Magenta",
+    "cls": "neon",
+    "tris": 476
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_BiomassCollector",
+  "category": "Lab",
+  "desc": "Biomass silo + collect pad. Lab_BiomassCollector_Liquid (Neon) can be scaled in Y (Roblox up) to show how full it is. Lab_BiomassCollector_Pad = step-on collect pad (Touched). Pipes at the back are the Auto-Collect look.",
+  "dims": [
+   4.84,
+   8.15,
+   7.34
+  ],
+  "tris": 6626,
+  "parts": [
+   {
+    "name": "Lab_BiomassCollector",
+    "cls": "paint",
+    "tris": 5434
+   },
+   {
+    "name": "Lab_BiomassCollector__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 128
+   },
+   {
+    "name": "Lab_BiomassCollector_Liquid__Neon_Biomass",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Lab_BiomassCollector__Neon_Biomass",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Lab_BiomassCollector_Pad",
+    "cls": "paint",
+    "tris": 380
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_BeakerTable",
+  "category": "Lab",
+  "desc": "Decor: small lab table with colourful flasks and a test-tube rack.",
+  "dims": [
+   4.0,
+   2.2,
+   4.31
+  ],
+  "tris": 2572,
+  "parts": [
+   {
+    "name": "Lab_BeakerTable",
+    "cls": "paint",
+    "tris": 1840
+   },
+   {
+    "name": "Lab_BeakerTable__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 732
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_GooBarrel",
+  "category": "Lab",
+  "desc": "Decor: cute barrel of glowing green goo with drips and a drop sticker.",
+  "dims": [
+   2.92,
+   2.93,
+   2.46
+  ],
+  "tris": 3746,
+  "parts": [
+   {
+    "name": "Lab_GooBarrel",
+    "cls": "paint",
+    "tris": 2378
+   },
+   {
+    "name": "Lab_GooBarrel__Neon_Biomass",
+    "cls": "neon",
+    "tris": 1368
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.7
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_PipeSet",
+  "category": "Lab",
+  "desc": "Decor: modular pipe run with an elbow, a red valve wheel and a pressure gauge. Butt several together along walls.",
+  "dims": [
+   4.93,
+   1.61,
+   6.38
+  ],
+  "tris": 3080,
+  "parts": [
+   {
+    "name": "Lab_PipeSet",
+    "cls": "paint",
+    "tris": 3080
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_FloorLamp",
+  "category": "Lab",
+  "desc": "Decor: chunky standing lab lamp. The bulb (Neon) can hold a PointLight.",
+  "dims": [
+   2.2,
+   2.2,
+   6.69
+  ],
+  "tris": 2172,
+  "parts": [
+   {
+    "name": "Lab_FloorLamp",
+    "cls": "paint",
+    "tris": 1548
+   },
+   {
+    "name": "Lab_FloorLamp__Neon_Yellow",
+    "cls": "neon",
+    "tris": 624
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shop_Stall",
+  "category": "Shop",
+  "desc": "Specimen Shop stall (~14.5 x 5.4 x 10.3). 6 display spots on the counter (spot-top positions in manifest meta 'slots', left to right). Shop_Stall_Screen = restock-timer strip under SHOP on the roof sign (SurfaceGui Face=Front). Shop_Stall_Tag1..6 = price tags in front of each spot (SurfaceGui Face=Front). Shop_Stall_Sign = the SHOP sign board. Decorative restock clock on the back wall.",
+  "dims": [
+   14.54,
+   5.44,
+   11.25
+  ],
+  "tris": 10040,
+  "parts": [
+   {
+    "name": "Shop_Stall",
+    "cls": "paint",
+    "tris": 7616
+   },
+   {
+    "name": "Shop_Stall_Tag1",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Tag2",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Tag3",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Tag4",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Tag5",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Tag6",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_Stall_Sign",
+    "cls": "paint",
+    "tris": 2116
+   },
+   {
+    "name": "Shop_Stall_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "slots": [
+    [
+     -5.25,
+     -0.35,
+     3.72
+    ],
+    [
+     -3.15,
+     -0.35,
+     3.72
+    ],
+    [
+     -1.05,
+     -0.35,
+     3.72
+    ],
+    [
+     1.05,
+     -0.35,
+     3.72
+    ],
+    [
+     3.15,
+     -0.35,
+     3.72
+    ],
+    [
+     5.25,
+     -0.35,
+     3.72
+    ]
+   ],
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shop_SpecimenJar",
+  "category": "Shop",
+  "desc": "Display jar for a shop slot (~2x3 studs). The cute blob inside is a separate placeholder part (Shop_SpecimenJar_Specimen) - delete it and put the real specimen (scaled ~0.35) inside. Glass part = Glass material.",
+  "dims": [
+   2.12,
+   2.12,
+   3.13
+  ],
+  "tris": 3626,
+  "parts": [
+   {
+    "name": "Shop_SpecimenJar",
+    "cls": "paint",
+    "tris": 1408
+   },
+   {
+    "name": "Shop_SpecimenJar__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 306
+   },
+   {
+    "name": "Shop_SpecimenJar_Specimen",
+    "cls": "paint",
+    "tris": 1912
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Catalyst",
+  "category": "Items",
+  "desc": "Catalyst vial (dev product: guaranteed new trait). Neon magenta liquid; glass vial; DNA wrap.",
+  "dims": [
+   2.2,
+   1.59,
+   2.88
+  ],
+  "tris": 2518,
+  "parts": [
+   {
+    "name": "Item_Catalyst__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 306
+   },
+   {
+    "name": "Item_Catalyst",
+    "cls": "paint",
+    "tris": 2212
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_RainbowSerum",
+  "category": "Items",
+  "desc": "Rainbow Serum flask (dev product: aura up one tier). Rainbow liquid is palette-painted, star stopper.",
+  "dims": [
+   2.73,
+   2.3,
+   4.0
+  ],
+  "tris": 2130,
+  "parts": [
+   {
+    "name": "Item_RainbowSerum__Glass_GlassTint_28",
+    "cls": "glass",
+    "tris": 474
+   },
+   {
+    "name": "Item_RainbowSerum",
+    "cls": "paint",
+    "tris": 1656
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_SpecimenCrate",
+  "category": "Items",
+  "desc": "Specimen Crate (dev product: random specimen). Wooden crate, purple '?' badge, slime drips.",
+  "dims": [
+   2.58,
+   2.78,
+   2.56
+  ],
+  "tris": 3488,
+  "parts": [
+   {
+    "name": "Item_SpecimenCrate",
+    "cls": "paint",
+    "tris": 3488
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_InstantSplice",
+  "category": "Items",
+  "desc": "Instant Splice (dev product: finish the current splice). Teal battery with a big lightning bolt.",
+  "dims": [
+   2.73,
+   2.02,
+   2.58
+  ],
+  "tris": 1104,
+  "parts": [
+   {
+    "name": "Item_InstantSplice",
+    "cls": "paint",
+    "tris": 1104
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_ShopReroll",
+  "category": "Items",
+  "desc": "Shop Reroll (dev product: new stock now). Chunky dice inside a green refresh arrow.",
+  "dims": [
+   3.25,
+   1.94,
+   3.54
+  ],
+  "tris": 3190,
+  "parts": [
+   {
+    "name": "Item_ShopReroll",
+    "cls": "paint",
+    "tris": 3190
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Boost2x",
+  "category": "Items",
+  "desc": "2x Boost potion (dev product: double income 30 min). Neon orange liquid, '2X' label band.",
+  "dims": [
+   2.34,
+   2.21,
+   2.8
+  ],
+  "tris": 2766,
+  "parts": [
+   {
+    "name": "Item_Boost2x__Glass_GlassTint_18",
+    "cls": "glass",
+    "tris": 418
+   },
+   {
+    "name": "Item_Boost2x",
+    "cls": "paint",
+    "tris": 2348
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_DNAShard",
+  "category": "Items",
+  "desc": "DNA Shard currency (dissolve spares -> shards; 150 = Catalyst). Glass crystal with a pink helix inside.",
+  "dims": [
+   2.26,
+   1.41,
+   2.5
+  ],
+  "tris": 1056,
+  "parts": [
+   {
+    "name": "Item_DNAShard__Glass_Crystal_50",
+    "cls": "glass",
+    "tris": 34
+   },
+   {
+    "name": "Item_DNAShard",
+    "cls": "paint",
+    "tris": 1022
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Biomass",
+  "category": "Items",
+  "desc": "Biomass currency glob (~2 studs). Happy slime droplet; use as pickup / currency icon.",
+  "dims": [
+   2.48,
+   2.07,
+   2.09
+  ],
+  "tris": 2836,
+  "parts": [
+   {
+    "name": "Item_Biomass",
+    "cls": "paint",
+    "tris": 2836
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_DNAHelix",
+  "category": "Items",
+  "desc": "Chunky DNA helix on a stand - logo / branding / decor (~3.6 studs tall).",
+  "dims": [
+   1.9,
+   1.9,
+   3.6
+  ],
+  "tris": 2580,
+  "parts": [
+   {
+    "name": "Item_DNAHelix",
+    "cls": "paint",
+    "tris": 2580
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_ExtraSplicer",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: Extra Splicer (twin splice pods + x2 badge).",
+  "dims": [
+   4.06,
+   2.17,
+   3.01
+  ],
+  "tris": 3564,
+  "parts": [
+   {
+    "name": "Icon_ExtraSplicer",
+    "cls": "paint",
+    "tris": 2976
+   },
+   {
+    "name": "Icon_ExtraSplicer__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 336
+   },
+   {
+    "name": "Icon_ExtraSplicer__Neon_Biomass",
+    "cls": "neon",
+    "tris": 252
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_AutoCollect",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: Auto-Collect (magnet pulling Biomass globs).",
+  "dims": [
+   2.38,
+   1.04,
+   3.46
+  ],
+  "tris": 2780,
+  "parts": [
+   {
+    "name": "Icon_AutoCollect",
+    "cls": "paint",
+    "tris": 2780
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_OfflineStorage",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: 24h Offline Storage (big biomass jar + sleepy moon + Zz, '24H' label).",
+  "dims": [
+   4.06,
+   2.25,
+   4.21
+  ],
+  "tris": 3314,
+  "parts": [
+   {
+    "name": "Icon_OfflineStorage",
+    "cls": "paint",
+    "tris": 3064
+   },
+   {
+    "name": "Icon_OfflineStorage__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 250
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_2xBiomass",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: 2x Biomass (biomass glob + big 2X).",
+  "dims": [
+   3.49,
+   2.54,
+   2.4
+  ],
+  "tris": 2720,
+  "parts": [
+   {
+    "name": "Icon_2xBiomass",
+    "cls": "paint",
+    "tris": 2720
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_ExtraTanks",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: +12 Tank Slots (mini tank with creature + '+12').",
+  "dims": [
+   3.77,
+   2.91,
+   3.54
+  ],
+  "tris": 4146,
+  "parts": [
+   {
+    "name": "Icon_ExtraTanks",
+    "cls": "paint",
+    "tris": 3870
+   },
+   {
+    "name": "Icon_ExtraTanks__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 108
+   },
+   {
+    "name": "Icon_ExtraTanks__Neon_Biomass",
+    "cls": "neon",
+    "tris": 168
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_VIP",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: VIP Lab (gold crown on a velvet pillow + VIP plate).",
+  "dims": [
+   2.87,
+   3.26,
+   2.5
+  ],
+  "tris": 4576,
+  "parts": [
+   {
+    "name": "Icon_VIP",
+    "cls": "paint",
+    "tris": 4576
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plot_FloorTile",
+  "category": "Plot",
+  "desc": "8x8 stud lab floor tile, top surface at 0.6 studs. Tile on an 8-stud grid to build each player's lab floor. Anchored, CanCollide on.",
+  "dims": [
+   8.0,
+   8.0,
+   0.6
+  ],
+  "tris": 600,
+  "parts": [
+   {
+    "name": "Plot_FloorTile",
+    "cls": "paint",
+    "tris": 600
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.9
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plot_Fence",
+  "category": "Plot",
+  "desc": "8-stud lab fence segment (along X), ~3.4 tall. Posts sit exactly on both ends, so tiled segments share posts; cap a run with Plot_FenceCorner.",
+  "dims": [
+   8.9,
+   0.9,
+   3.68
+  ],
+  "tris": 3216,
+  "parts": [
+   {
+    "name": "Plot_Fence",
+    "cls": "paint",
+    "tris": 3216
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plot_FenceCorner",
+  "category": "Plot",
+  "desc": "Corner / end post for Plot_Fence with a glowing Biomass lamp on top.",
+  "dims": [
+   1.1,
+   1.1,
+   4.13
+  ],
+  "tris": 656,
+  "parts": [
+   {
+    "name": "Plot_FenceCorner",
+    "cls": "paint",
+    "tris": 368
+   },
+   {
+    "name": "Plot_FenceCorner__Neon_Biomass",
+    "cls": "neon",
+    "tris": 288
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plot_Gate",
+  "category": "Plot",
+  "desc": "Lab entrance arch (12.7 wide, opening 8.8 x 7.6). Plot_Gate_Sign is a flat board part: put a SurfaceGui on its Front face for the owner's name.",
+  "dims": [
+   13.0,
+   2.66,
+   11.7
+  ],
+  "tris": 8744,
+  "parts": [
+   {
+    "name": "Plot_Gate",
+    "cls": "paint",
+    "tris": 7908
+   },
+   {
+    "name": "Plot_Gate__Neon_Biomass",
+    "cls": "neon",
+    "tris": 792
+   },
+   {
+    "name": "Plot_Gate_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plot_NameSign",
+  "category": "Plot",
+  "desc": "Standalone sign post. Plot_NameSign_Sign is a flat board part: SurfaceGui on its Front face (player name, lab rank...).",
+  "dims": [
+   5.6,
+   1.0,
+   6.62
+  ],
+  "tris": 1528,
+  "parts": [
+   {
+    "name": "Plot_NameSign",
+    "cls": "paint",
+    "tris": 1288
+   },
+   {
+    "name": "Plot_NameSign__Neon_Biomass",
+    "cls": "neon",
+    "tris": 196
+   },
+   {
+    "name": "Plot_NameSign_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_SpawnPad",
+  "category": "Plaza",
+  "desc": "Round spawn platform (16 wide, 1 tall) with a DNA logo inlay and a glowing ring. Put the SpawnLocation (invisible) on top.",
+  "dims": [
+   16.0,
+   16.0,
+   1.79
+  ],
+  "tris": 5316,
+  "parts": [
+   {
+    "name": "Plaza_SpawnPad",
+    "cls": "paint",
+    "tris": 4068
+   },
+   {
+    "name": "Plaza_SpawnPad__Neon_Cyan",
+    "cls": "neon",
+    "tris": 1248
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.95
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_TradeBooth",
+  "category": "Plaza",
+  "desc": "Trading table for two players (stand at the front and back). Each player's offer is shown on a pedestal on the table (left = player A, right = player B).",
+  "dims": [
+   8.9,
+   5.9,
+   10.35
+  ],
+  "tris": 7060,
+  "parts": [
+   {
+    "name": "Plaza_TradeBooth",
+    "cls": "paint",
+    "tris": 7060
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_Leaderboard",
+  "category": "Plaza",
+  "desc": "Big leaderboard (12.4 wide). Plaza_Leaderboard_Screen is a flat dark board part: SurfaceGui on its Front face for the top-10 list.",
+  "dims": [
+   12.4,
+   2.5,
+   13.61
+  ],
+  "tris": 2052,
+  "parts": [
+   {
+    "name": "Plaza_Leaderboard",
+    "cls": "paint",
+    "tris": 2008
+   },
+   {
+    "name": "Plaza_Leaderboard_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_Podium",
+  "category": "Plaza",
+  "desc": "Showcase Arena top-3 podium: 1st centre (top at 4.3), 2nd left, 3rd right. Each step is 5.6 wide for a mutant on display.",
+  "dims": [
+   17.6,
+   6.4,
+   4.68
+  ],
+  "tris": 4236,
+  "parts": [
+   {
+    "name": "Plaza_Podium",
+    "cls": "paint",
+    "tris": 4236
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_ShowcasePedestal",
+  "category": "Plaza",
+  "desc": "Showcase Arena pedestal for places 4-10 (top at 3.45). Plaza_ShowcasePedestal_Nameplate is a flat part: SurfaceGui on its Front face.",
+  "dims": [
+   5.0,
+   5.0,
+   3.61
+  ],
+  "tris": 1736,
+  "parts": [
+   {
+    "name": "Plaza_ShowcasePedestal",
+    "cls": "paint",
+    "tris": 1212
+   },
+   {
+    "name": "Plaza_ShowcasePedestal__Neon_Violet",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Plaza_ShowcasePedestal_Nameplate",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_ShowcaseArch",
+  "category": "Plaza",
+  "desc": "Showcase Arena entrance arch (16.6 wide, 14 tall, walk-through opening 13 wide x 8.4 tall under the banner). Yellow marquee bulbs are Neon.",
+  "dims": [
+   17.4,
+   2.5,
+   16.5
+  ],
+  "tris": 7304,
+  "parts": [
+   {
+    "name": "Plaza_ShowcaseArch",
+    "cls": "paint",
+    "tris": 5120
+   },
+   {
+    "name": "Plaza_ShowcaseArch__Neon_Yellow",
+    "cls": "neon",
+    "tris": 2184
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_VIPDoor",
+  "category": "Plaza",
+  "desc": "VIP Lab entrance with crown sign and red carpet. Plaza_VIPDoor_Doors is its own part so a script can open it (CanCollide off / tween) for VIP pass owners.",
+  "dims": [
+   12.2,
+   7.63,
+   14.9
+  ],
+  "tris": 7094,
+  "parts": [
+   {
+    "name": "Plaza_VIPDoor",
+    "cls": "paint",
+    "tris": 4670
+   },
+   {
+    "name": "Plaza_VIPDoor_Doors",
+    "cls": "paint",
+    "tris": 2424
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_VelvetRope",
+  "category": "Plaza",
+  "desc": "Two gold stanchions with a sagging velvet rope (posts 5.2 apart). Chain several for queues around the VIP door or showcase.",
+  "dims": [
+   6.8,
+   1.6,
+   3.73
+  ],
+  "tris": 1908,
+  "parts": [
+   {
+    "name": "Plaza_VelvetRope",
+    "cls": "paint",
+    "tris": 1908
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_CodesTerminal",
+  "category": "Plaza",
+  "desc": "Friendly 'CODES' redeem kiosk with a gift on top. Plaza_CodesTerminal_Screen is a flat part: SurfaceGui (or ProximityPrompt + GUI) on its Front face.",
+  "dims": [
+   3.9,
+   2.8,
+   7.65
+  ],
+  "tris": 4176,
+  "parts": [
+   {
+    "name": "Plaza_CodesTerminal",
+    "cls": "paint",
+    "tris": 4132
+   },
+   {
+    "name": "Plaza_CodesTerminal_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_Fountain",
+  "category": "Plaza",
+  "desc": "Lobby centrepiece: slime fountain (15 wide) with the mascot blob statue. Slime water is Glass; the streams and bubbles are Neon.",
+  "dims": [
+   15.4,
+   15.4,
+   8.7
+  ],
+  "tris": 10844,
+  "parts": [
+   {
+    "name": "Plaza_Fountain",
+    "cls": "paint",
+    "tris": 8800
+   },
+   {
+    "name": "Plaza_Fountain__Glass_SlimeGreen_45",
+    "cls": "glass",
+    "tris": 268
+   },
+   {
+    "name": "Plaza_Fountain__Neon_Biomass",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Plaza_Fountain__Neon_Bubble",
+    "cls": "neon",
+    "tris": 1008
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_TreeRound",
+  "category": "Decor",
+  "desc": "Round cloud tree (~11 studs) with chunky trunk and a few apples",
+  "dims": [
+   9.0,
+   6.9,
+   11.2
+  ],
+  "tris": 2254,
+  "parts": [
+   {
+    "name": "Decor_TreeRound",
+    "cls": "paint",
+    "tris": 2254
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_TreePine",
+  "category": "Decor",
+  "desc": "Stylised stacked-cone pine tree (~12 studs)",
+  "dims": [
+   6.8,
+   6.63,
+   11.32
+  ],
+  "tris": 838,
+  "parts": [
+   {
+    "name": "Decor_TreePine",
+    "cls": "paint",
+    "tris": 838
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_MutantTree",
+  "category": "Decor",
+  "desc": "Whimsical mutated tree: curly purple trunk, mint canopy, glowing bulbs (neon)",
+  "dims": [
+   7.27,
+   4.8,
+   11.38
+  ],
+  "tris": 4014,
+  "parts": [
+   {
+    "name": "Decor_MutantTree",
+    "cls": "paint",
+    "tris": 3006
+   },
+   {
+    "name": "Decor_MutantTree__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Decor_MutantTree__Neon_Cyan",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Decor_MutantTree__Neon_Magenta",
+    "cls": "neon",
+    "tris": 252
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Bush",
+  "category": "Decor",
+  "desc": "Round bush cluster with red berries",
+  "dims": [
+   5.5,
+   3.85,
+   3.2
+  ],
+  "tris": 2400,
+  "parts": [
+   {
+    "name": "Decor_Bush",
+    "cls": "paint",
+    "tris": 2400
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Rocks",
+  "category": "Decor",
+  "desc": "Cluster of three chunky faceted rocks with a moss cap",
+  "dims": [
+   4.62,
+   3.07,
+   1.98
+  ],
+  "tris": 248,
+  "parts": [
+   {
+    "name": "Decor_Rocks",
+    "cls": "paint",
+    "tris": 248
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Flowers",
+  "category": "Decor",
+  "desc": "Flower patch: six cartoon flowers on a little grass mound",
+  "dims": [
+   4.8,
+   4.8,
+   2.23
+  ],
+  "tris": 2554,
+  "parts": [
+   {
+    "name": "Decor_Flowers",
+    "cls": "paint",
+    "tris": 2554
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_GrassTuft",
+  "category": "Decor",
+  "desc": "Small grass tuft clump",
+  "dims": [
+   1.67,
+   1.35,
+   1.54
+  ],
+  "tris": 452,
+  "parts": [
+   {
+    "name": "Decor_GrassTuft",
+    "cls": "paint",
+    "tris": 452
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_MushroomBig",
+  "category": "Decor",
+  "desc": "Giant cute mushroom (~6 studs) with a smiley stem, plus a small one",
+  "dims": [
+   7.46,
+   6.13,
+   6.15
+  ],
+  "tris": 2536,
+  "parts": [
+   {
+    "name": "Decor_MushroomBig",
+    "cls": "paint",
+    "tris": 2536
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_LampPost",
+  "category": "Decor",
+  "desc": "Teal lamppost (~9 studs) with a glowing bulb (neon)",
+  "dims": [
+   2.72,
+   2.0,
+   9.53
+  ],
+  "tris": 2218,
+  "parts": [
+   {
+    "name": "Decor_LampPost",
+    "cls": "paint",
+    "tris": 1822
+   },
+   {
+    "name": "Decor_LampPost__Neon_Star",
+    "cls": "neon",
+    "tris": 396
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Bench",
+  "category": "Decor",
+  "desc": "Park bench: wooden planks on a teal metal frame",
+  "dims": [
+   5.0,
+   2.3,
+   3.47
+  ],
+  "tris": 1700,
+  "parts": [
+   {
+    "name": "Decor_Bench",
+    "cls": "paint",
+    "tris": 1700
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Signpost",
+  "category": "Decor",
+  "desc": "Wooden signpost with three arrow boards (flat fronts for SurfaceGui: SHOP / LABS / PLAZA)",
+  "dims": [
+   6.26,
+   1.8,
+   7.7
+  ],
+  "tris": 460,
+  "parts": [
+   {
+    "name": "Decor_Signpost",
+    "cls": "paint",
+    "tris": 460
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_Crate",
+  "category": "Decor",
+  "desc": "Wooden lab supply crate (3x3x3)",
+  "dims": [
+   3.04,
+   3.07,
+   3.0
+  ],
+  "tris": 2068,
+  "parts": [
+   {
+    "name": "Decor_Crate",
+    "cls": "paint",
+    "tris": 2068
+   }
+  ],
+  "meta": {}
+ },
+ {
+  "name": "Decor_SlimePuddle",
+  "category": "Decor",
+  "desc": "Glowing green slime puddle with bubbles (flat ground decal)",
+  "dims": [
+   5.74,
+   4.82,
+   0.65
+  ],
+  "tris": 1460,
+  "parts": [
+   {
+    "name": "Decor_SlimePuddle",
+    "cls": "paint",
+    "tris": 848
+   },
+   {
+    "name": "Decor_SlimePuddle__Neon_Biomass",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Decor_SlimePuddle__Glass_SlimeMintLight_60",
+    "cls": "glass",
+    "tris": 504
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     1.1
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_PathTile",
+  "category": "Decor",
+  "desc": "8x8 path tile with rounded stepping stones (tiles seamlessly)",
+  "dims": [
+   8.0,
+   8.0,
+   0.4
+  ],
+  "tris": 2056,
+  "parts": [
+   {
+    "name": "Decor_PathTile",
+    "cls": "paint",
+    "tris": 2056
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     1.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_Cloud",
+  "category": "Decor",
+  "desc": "Puffy floating cloud for the sky (~16 wide, flat bottom at z=0)",
+  "dims": [
+   16.5,
+   7.2,
+   5.9
+  ],
+  "tris": 2216,
+  "parts": [
+   {
+    "name": "Decor_Cloud",
+    "cls": "paint",
+    "tris": 2216
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ }
+]
