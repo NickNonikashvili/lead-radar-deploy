@@ -774,6 +774,13 @@ class Builder:
             mod = ob.modifiers.new("Triangulate", "TRIANGULATE")
             mod.quad_method = "BEAUTY"
             result.append(ob)
+        bake = self.meta.get("bake_scale")
+        if bake and bake != 1.0:          # shrink / grow the whole model about its origin (on z = 0)
+            M = Matrix.Scale(bake, 4)
+            for ob in result:
+                ob.data.transform(M)
+                ob.data.update()
+            bpy.context.view_layer.update()      # refresh the cached bounding boxes
         self.objects = result
         self.parts = []
         return result

@@ -9,12 +9,16 @@
     |                                  |
     +----------------------------------+
 
-Sized for v0.2: 8 of these stand in a ring around the Splice Lab plaza (see design/specs/World_Layout.md).
-Blender coordinates (1 unit = 1 stud, Z up, the entrance faces -Y):
+Sized for v0.2: 6 of these stand on the Splice Lab island, 3 on each long side of the street
+(see design/specs/World_Layout.md). The layout below is drawn in design units; the export is
+shrunk by LAB_SCALE (0.75) so the island stays small: every number times 0.75 = studs in Roblox.
+Blender coordinates (design units, Z up, the entrance faces -Y):
   inside of the walls   x -24..24, y -31..30, floor top z = 0.6
   splicer room          y -31..-10       mutant zone   y -10..30 (48 x 40 lawn)
   splicer pads          centres (-13.6, -20.5) and (13.6, -20.5), radius 8.6, top z = 1.2
   divider               y = -10, gate opening x -4..4
+In studs (x 0.75): lab 39.5 x 54.7 x 11.3, zone lawn 36 x 30, pads at (-10.2, -15.4) and (10.2, -15.4),
+radius 6.45, top z = 0.9; the Lab_Splicer is shrunk by the same LAB_SCALE so it still fits its pad.
 """
 import math
 import os
@@ -42,6 +46,15 @@ GATE = 4.0                    # half width of the divider gate opening
 PADS = ((-13.6, -20.5), (13.6, -20.5))
 PAD_R = 8.6
 SPAWN = (0.0, -5.0)           # where new mutants appear (just inside the gate)
+
+# The exported lab (and the Lab_Splicer that stands in it) is this size of the design above, so that six
+# labs fit on a small Splice Lab island. Change it here and rebuild; every number in the descriptions follows.
+LAB_SCALE = 0.75
+
+
+def st(v):
+    """design units -> studs, as a short string"""
+    return ("%.2f" % (v * LAB_SCALE)).rstrip("0").rstrip(".")
 
 
 def _font():
@@ -115,14 +128,17 @@ def bush(m, x, y, s=1.0):
 
 # --------------------------------------------------------------------------
 @model("Plot_Lab", PLOT,
-       "The player's lab (8 per server, in a ring around the Splice Lab plaza): entrance porch at the front (-Y), "
-       "a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-13.6,-20.5), Plot_Lab_SplicerPad2 "
-       "at (13.6,-20.5), r 8.6, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is "
-       "the Triple Splicer pass), a glass divider at y=-10 with a MUTANT ZONE gate (Plot_Lab_GateLeft / "
-       "_GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -24..24, "
-       "y -10..30, top z 0.6) where the mutants in the player's zone slots walk around on their own "
-       "(roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-5). "
-       "Plot_Lab_Sign = owner name board (SurfaceGui on its front side); Plot_Lab_ZoneSign = MUTANT ZONE lettering.")
+       "The player's lab (6 per server: 3 on each long side of the Splice Lab street), about 39.5 wide x 54.7 "
+       "deep x 11.3 tall (studs; built at LAB_SCALE %s of the design): entrance porch at the front (-Y), a splicer "
+       "room with two round Splicer pads (Plot_Lab_SplicerPad1 at (%s,%s), Plot_Lab_SplicerPad2 at (%s,%s), r %s, "
+       "top z %s: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is the Triple Splicer pass), a "
+       "glass divider at y=%s with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), "
+       "and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x %s..%s, y %s..%s, top z %s) where the mutants in the "
+       "player's zone slots walk around on their own (roblox/MutantWander.lua). New mutants appear on "
+       "Plot_Lab_MutantSpawn (%s,%s). Plot_Lab_Sign = owner name board (SurfaceGui on its front side); "
+       "Plot_Lab_ZoneSign = MUTANT ZONE lettering."
+       % (LAB_SCALE, st(PADS[0][0]), st(PADS[0][1]), st(PADS[1][0]), st(PADS[1][1]), st(PAD_R), st(FLOOR + 0.6),
+          st(YD), st(X0), st(X1), st(YD), st(Y1), st(FLOOR), st(SPAWN[0]), st(SPAWN[1])))
 def plot_lab(m):
     G = "Plot_Lab"
 
@@ -301,3 +317,4 @@ def plot_lab(m):
 
     m.set_group(G)
     m.meta["render"] = dict(view=(0.55, -1.0, 1.05), margin=1.0)
+    m.meta["bake_scale"] = LAB_SCALE

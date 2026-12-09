@@ -27,11 +27,12 @@ from mathutils import Vector  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "previews", "lab"))
+S = mb.LAB_SCALE        # the lab and the Splicer are built at this size; positions below are in design units
 
 # where the splicer sits on each pad: rotate it so its front faces the centre aisle
 SPLICER_RZ = (90.0, -90.0)
 
-ROAMERS = [  # body, traits (+ Element_<E>), aura, x, y, rz   (zone: x -24..24, y -10..30); v0.2 bodies only
+ROAMERS = [  # body, traits (+ Element_<E>), aura, x, y, rz   (zone: x -24..24, y -10..30 design units); v0.2
     ("Blob", ["Horns", "Element_Water"], "Normal", -4.0, 0.0, 20),
     ("Frog", ["ExtraEyes", "Element_Lightning"], "Gold", 7.0, 2.0, -40),
     ("Slug", ["Glow"], "Rainbow", -13.0, 5.0, 60),
@@ -54,28 +55,29 @@ def local_to_world(pad, rz, p):
     """A point given in Lab_Splicer space to world space for the splicer standing on a pad."""
     a = math.radians(rz)
     x, y, z = p
-    return (pad[0] + x * math.cos(a) - y * math.sin(a), pad[1] + x * math.sin(a) + y * math.cos(a),
-            mb.FLOOR + 0.6 + z)
+    x, y, z = x * S, y * S, z * S
+    return (pad[0] * S + x * math.cos(a) - y * math.sin(a), pad[1] * S + x * math.sin(a) + y * math.cos(a),
+            (mb.FLOOR + 0.6) * S + z)
 
 
 def furnish():
     mk.prop("Plot_Lab", (0, 0, 0))
-    pad_top = mb.FLOOR + 0.6
+    pad_top = (mb.FLOOR + 0.6) * S
     for k, pad in enumerate(mb.PADS):
         rz = SPLICER_RZ[k]
-        mk.prop("Lab_Splicer", (pad[0], pad[1], pad_top), rz)
+        mk.prop("Lab_Splicer", (pad[0] * S, pad[1] * S, pad_top), rz)
         for j, px in enumerate((-5.2, 5.2)):
             body, traits, aura = PODS[2 * k + j]
             loc = local_to_world(pad, rz, (px, 0, 1.9))
-            mk.mutant(body, traits, aura, loc, rz, 0.76)
-    for body, traits, aura, x, y, rz in ROAMERS:
-        mk.mutant(body, traits, aura, (x, y, mb.FLOOR), rz, 1.0)
+            mk.mutant(body, traits, aura, loc, rz, 0.76 * S)
+    for body, traits, aura, x, y, rz in ROAMERS:     # mutants keep their size; only the building shrinks
+        mk.mutant(body, traits, aura, (x * S, y * S, mb.FLOOR * S), rz, 1.0)
 
 
 def plan(w, h, samples):
     cam = mk.RIG["cam"]
-    ortho = 84.0
-    cy = -3.6
+    ortho = 84.0 * S
+    cy = -3.6 * S
     cam.location = (0, cy, 80)
     cam.rotation_euler = (0, 0, math.pi)      # image up = world -Y (entrance at the top)
     cam.data.type = "ORTHO"
@@ -96,9 +98,9 @@ def plan(w, h, samples):
     mid = ImageFont.truetype(mk.FONT_PATH, int(w * 0.034))
     small = ImageFont.truetype(mk.FONT_PATH, int(w * 0.024))
 
-    def tag(text, wx, wy, font, fill="#FFFFFF", stroke="#2A1450", sw=None):
+    def tag(text, wx, wy, font, fill="#FFFFFF", stroke="#2A1450", sw=None):   # wx, wy in design units
         sw = sw or max(3, font.size // 7)
-        d.text(px(wx, wy), text, font=font, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke)
+        d.text(px(wx * S, wy * S), text, font=font, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke)
 
     tag("ENTRANCE", 0, mb.Y0 - mb.T - 4.6, mid, "#FFE36A")
     p1, p2 = mb.PADS
@@ -140,10 +142,10 @@ def main():
     plan(int(1200 * f), int(1600 * f), s).save(os.path.join(OUT, "Lab_Plan.png"), optimize=True)
     print("wrote Lab_Plan.png")
     hero("furnished.png", int(1920 * f), int(1200 * f), s,
-         (-44, -80, 52), (4, -7, 1), 45).save(os.path.join(OUT, "Lab_Furnished.png"), optimize=True)
+         (-44 * S, -80 * S, 52 * S), (4 * S, -7 * S, 1), 45).save(os.path.join(OUT, "Lab_Furnished.png"), optimize=True)
     print("wrote Lab_Furnished.png")
     hero("zone.png", int(1920 * f), int(1080 * f), s,
-         (28, 64, 30), (-1, 8, 0), 34).save(os.path.join(OUT, "Lab_MutantZone.png"), optimize=True)
+         (28 * S, 64 * S, 30 * S), (-1 * S, 8 * S, 0), 34).save(os.path.join(OUT, "Lab_MutantZone.png"), optimize=True)
     print("wrote Lab_MutantZone.png")
     shutil.rmtree(mk.TMP, ignore_errors=True)
 

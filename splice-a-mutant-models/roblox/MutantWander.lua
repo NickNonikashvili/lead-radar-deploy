@@ -26,7 +26,7 @@ MutantWander.HopHeight = 0.7      -- studs
 MutantWander.HopLength = 2.2      -- studs per hop
 MutantWander.TurnTime = 0.35      -- seconds to turn toward the next spot
 MutantWander.Rest = { 1.5, 5 }    -- seconds of rest between walks (min, max)
-MutantWander.Margin = 5           -- keep this far from the zone's walls and the divider
+MutantWander.Margin = 3.5         -- keep this far from the zone's walls and the divider (zone is 36 x 30)
 MutantWander.FacingOffset = 0     -- degrees; set to 180 if your mutants walk backwards
 
 local states = {}   -- [model] = state

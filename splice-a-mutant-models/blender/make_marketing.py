@@ -411,7 +411,7 @@ def render_icon_scene(px, samples, framing):
 
 def render_banner_scene(w, h, samples):
     clear_shot()
-    prop("Lab_Splicer", (0, 7.5, 0), 0, 0.82)
+    prop("Lab_Splicer", (0, 7.5, 0), 0, 0.82 / 0.75)   # the model is built at LAB_SCALE 0.75; same look as before
     mutant("Dragon", ["Crown"], "Gold", (-4.26, 7.5, 1.56), 15, 0.62)
     mutant("Unicorn", [], "Normal", (4.26, 7.5, 1.56), -15, 0.62)
     lineup = [  # body, traits, aura, x, y, rz, scale

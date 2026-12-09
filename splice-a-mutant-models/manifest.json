@@ -7758,11 +7758,11 @@
  {
   "name": "Lab_Splicer",
   "category": "Lab",
-  "desc": "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui on its front side). Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).",
+  "desc": "The Splicer, about 12.2 wide x 6.7 deep x 8.9 tall (built at the lab's LAB_SCALE 0.75 so it fits a Plot_Lab Splicer pad). Parent mutants stand in the two pods (floors: left (-3.9,0,1.43) pink, right (3.9,0,1.43) blue); the child appears in the centre chamber (floor (0,0.45,1.58)). Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui on its front side). Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).",
   "dims": [
-   16.2,
-   8.88,
-   11.87
+   12.15,
+   6.66,
+   8.9
   ],
   "tris": 12204,
   "parts": [
@@ -7804,7 +7804,8 @@
      -1.0,
      0.45
     ]
-   }
+   },
+   "bake_scale": 0.75
   }
  },
  {
@@ -9580,11 +9581,11 @@
  {
   "name": "Plot_Lab",
   "category": "Plot",
-  "desc": "The player's lab (8 per server, in a ring around the Splice Lab plaza): entrance porch at the front (-Y), a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-13.6,-20.5), Plot_Lab_SplicerPad2 at (13.6,-20.5), r 8.6, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is the Triple Splicer pass), a glass divider at y=-10 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -24..24, y -10..30, top z 0.6) where the mutants in the player's zone slots walk around on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-5). Plot_Lab_Sign = owner name board (SurfaceGui on its front side); Plot_Lab_ZoneSign = MUTANT ZONE lettering.",
+  "desc": "The player's lab (6 per server: 3 on each long side of the Splice Lab street), about 39.5 wide x 54.7 deep x 11.3 tall (studs; built at LAB_SCALE 0.75 of the design): entrance porch at the front (-Y), a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-10.2,-15.38), Plot_Lab_SplicerPad2 at (10.2,-15.38), r 6.45, top z 0.9: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is the Triple Splicer pass), a glass divider at y=-7.5 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -18..18, y -7.5..22.5, top z 0.45) where the mutants in the player's zone slots walk around on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-3.75). Plot_Lab_Sign = owner name board (SurfaceGui on its front side); Plot_Lab_ZoneSign = MUTANT ZONE lettering.",
   "dims": [
-   52.7,
-   72.95,
-   15.1
+   39.52,
+   54.71,
+   11.32
   ],
   "tris": 50300,
   "parts": [
@@ -9707,7 +9708,8 @@
      1.05
     ],
     "margin": 1.0
-   }
+   },
+   "bake_scale": 0.75
   }
  },
  {
@@ -11045,6 +11047,120 @@
      0.35,
      -1.0,
      0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shop_StoreStall",
+  "category": "LabIsland",
+  "desc": "The Robux Store booth for the Lucky Plaza (east end of the Splice Lab island), ~15.8 wide x 7.2 deep x 13.6 tall: blue-and-white awning, a big faceted gem on the STORE sign, and three counter displays: a gift box (game passes), a potion (boosts) and a mini wheel (spins). Opens the Store panel. Shop_StoreStall_Sign = the STORE sign board. Shop_StoreStall_Screen = the screen on the back wall (SurfaceGui on its front side: today's featured deal). Shop_StoreStall_Tag1..Tag3 = labels in front of the three displays, left to right (SurfaceGui on its front side: 'Passes', 'Boosts', 'Spins'). Shop_StoreStall_Counter = the counter top (put the ProximityPrompt 'Store' here).",
+  "dims": [
+   15.8,
+   7.19,
+   13.6
+  ],
+  "tris": 12614,
+  "parts": [
+   {
+    "name": "Shop_StoreStall",
+    "cls": "paint",
+    "tris": 9690
+   },
+   {
+    "name": "Shop_StoreStall_Counter",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Shop_StoreStall_Tag1",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_StoreStall_Tag2",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_StoreStall_Tag3",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_StoreStall_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_StoreStall__Neon_Cyan",
+    "cls": "neon",
+    "tris": 256
+   },
+   {
+    "name": "Shop_StoreStall__Neon_Star",
+    "cls": "neon",
+    "tris": 256
+   },
+   {
+    "name": "Shop_StoreStall_Sign",
+    "cls": "paint",
+    "tris": 2128
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Plaza_MarketArch",
+  "category": "LabIsland",
+  "desc": "Entrance arch over the street at each short end of the Splice Lab island, ~36.8 wide x 4.7 deep x 20.7 tall, opening 29 studs wide and 9.8 clear under the flags: two lab pillars topped with glowing goo orbs, rarity-coloured bunting, a DNA ornament on top. One model, two texts: 'MUTANT MARKET' (west end) and 'LUCKY PLAZA' (east end). Plaza_MarketArch_Sign = the cream board on the front, 22.6 x 3.4, centre z = 15.4 (SurfaceGui on its front side); Plaza_MarketArch_SignBack = the same board on the back (SurfaceGui on its back side), so the name reads from both directions.",
+  "dims": [
+   36.8,
+   4.71,
+   20.7
+  ],
+  "tris": 9864,
+  "parts": [
+   {
+    "name": "Plaza_MarketArch",
+    "cls": "paint",
+    "tris": 8320
+   },
+   {
+    "name": "Plaza_MarketArch__Glass_GlassTint_45",
+    "cls": "glass",
+    "tris": 880
+   },
+   {
+    "name": "Plaza_MarketArch__Neon_SlimeMint",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Plaza_MarketArch_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Plaza_MarketArch_SignBack",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.22
     ]
    }
   }

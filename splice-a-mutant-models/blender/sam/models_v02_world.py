@@ -455,6 +455,180 @@ def world_island_sign(m):
     m.meta["render"] = dict(view=(0.35, -1.0, 0.25))
 
 
+@model("Shop_StoreStall", LAB,
+       "The Robux Store booth for the Lucky Plaza (east end of the Splice Lab island), ~15.8 wide x 7.2 deep x "
+       "13.6 tall: blue-and-white awning, a big faceted gem on the STORE sign, and three counter displays: a gift "
+       "box (game passes), a potion (boosts) and a mini wheel (spins). Opens the Store panel. "
+       "Shop_StoreStall_Sign = the STORE sign board. Shop_StoreStall_Screen = the screen on the back wall "
+       "(SurfaceGui on its front side: today's featured deal). Shop_StoreStall_Tag1..Tag3 = labels in front of the "
+       "three displays, left to right (SurfaceGui on its front side: 'Passes', 'Boosts', 'Spins'). "
+       "Shop_StoreStall_Counter = the counter top (put the ProximityPrompt 'Store' here).")
+def shop_store_stall(m):
+    G = "Shop_StoreStall"
+    W = 13.0
+    # deck and counter
+    m.box((0, 0.1, 0.2), (15.0, 6.6, 0.4), "WoodDark", bevel=0.12)
+    for x in range(-7, 8, 2):
+        m.box((x, -3.22, 0.2), (1.8, 0.08, 0.3), "Wood", bevel=0.02)
+    m.box((0, -0.7, 1.95), (W, 3.0, 3.1), "Blue", bevel=0.2)
+    for x in (-4.3, 0.0, 4.3):
+        m.box((x, -2.22, 1.9), (3.7, 0.2, 2.2), "Sky", bevel=0.12)
+    for x in (-4.3, 4.3):
+        m.star((x, -2.36, 1.9), 0.6, 0.14, "Yellow", rot=(90, 0, 0))
+    # gem emblem on the middle panel
+    gem = [(0, 0.95), (0.7, 0.45), (0.45, -0.7), (-0.45, -0.7), (-0.7, 0.45)]
+    m.extrude(gem, 0.16, "Cyan", loc=(0, -2.36, 1.85), rot=(90, 0, 0), bevel=0.04)
+    m.set_group(G + "_Counter")
+    m.box((0, -0.75, 3.7), (W + 0.6, 3.6, 0.42), "Cream", bevel=0.16)
+    m.set_group(G)
+    # three displays on the counter
+    for i, x in enumerate((-4.3, 0.0, 4.3)):
+        m.cyl((x, -0.9, 3.9), 1.05, 0.3, "Gold", segs=24, bevel=0.08)
+        m.torus((x, -0.9, 4.2), 1.0, 0.08, "GoldLight", segs=24, rsegs=5)
+        m.set_group(G + "_Tag%d" % (i + 1))
+        m.box((x, -2.62, 3.45), (2.0, 0.1, 0.55), "OffWhite", bevel=0.04, bseg=1)
+        m.set_group(G)
+    # 1: gift box (passes)
+    m.box((-4.3, -0.9, 4.95), (1.6, 1.6, 1.4), "HotPink", bevel=0.12)
+    m.box((-4.3, -0.9, 4.95), (0.32, 1.66, 1.46), "Gold", bevel=0.05)
+    m.box((-4.3, -0.9, 4.95), (1.66, 0.32, 1.46), "Gold", bevel=0.05)
+    for sx in (-1, 1):
+        m.torus((-4.3 + sx * 0.38, -0.9, 5.88), 0.36, 0.1, "Gold", rot=(90, 0, sx * 25), segs=16, rsegs=6)
+    m.sphere((-4.3, -0.9, 5.78), 0.16, "GoldLight", segs=10, rings=6)
+    # 2: boost potion
+    m.lathe([(0, 4.2), (0.55, 4.22), (0.92, 4.6), (0.98, 5.1), (0.8, 5.55), (0.36, 5.8), (0.3, 6.25),
+             (0.0, 6.25)], "Purple", loc=(0, -0.9, 0), segs=24)
+    m.sphere((0, -1.55, 5.05), (0.38, 0.12, 0.3), "Violet", segs=12, rings=6)
+    m.cyl((0, -0.9, 6.2), 0.34, 0.42, "Wood", segs=12, bevel=0.06)
+    m.extrude(star_poly(0.36, 0.16, 5), 0.1, "Star", loc=(0, -1.86, 5.0), rot=(90, 0, 0))
+    _sparkle(m, (0.9, -1.1, 6.3), 0.2)
+    # 3: mini spin wheel
+    for k, (_, col) in enumerate(RARITY_COLS):
+        a0, a1 = 60 * k + 1, 60 * (k + 1) - 1
+        m.extrude(pie_poly(0.12, 1.0, a0, a1, 8), 0.16, col, loc=(4.3, -0.9, 5.45), rot=(90, 0, 0))
+    m.torus((4.3, -0.9, 5.45), 1.05, 0.09, "Gold", rot=(90, 0, 0), segs=28, rsegs=6)
+    m.cyl((4.3, -0.82, 5.45), 0.2, 0.3, "Gold", rot=(90, 0, 0), segs=12)
+    m.box((4.3, -0.75, 4.32), (0.7, 0.5, 0.3), "Gold", bevel=0.08)
+    m.cone((4.3, -1.08, 6.58), 0.18, 0.4, "Red", rot=(180, 0, 0), segs=10)
+    # posts: candy-striped fronts, plain backs
+    for sx in (-1, 1):
+        x = sx * 6.75
+        m.cyl((x, -2.4, 3.9), 0.3, 4.15, "EyeWhite", segs=16)
+        pts = [(x + 0.31 * math.cos(a * 0.7854), -2.4 + 0.31 * math.sin(a * 0.7854), 4.0 + a * 0.125)
+               for a in range(34)]
+        m.tube(pts, 0.09, "Blue", sides=5)
+        m.cyl((x, 2.3, 0.4), 0.3, 8.8, "BlueDark", segs=16)
+    # back wall with shelves of little gifts and the featured-deal screen
+    m.box((0, 2.5, 4.6), (13.8, 0.4, 8.4), "Sky", bevel=0.14)
+    m.box((0, 2.28, 0.75), (13.8, 0.12, 0.7), "BlueDark", bevel=0.05)
+    m.box((0, 2.24, 6.2), (8.0, 0.3, 3.4), "Gold", bevel=0.12)
+    m.set_group(G + "_Screen")
+    m.box((0, 2.06, 6.2), (7.3, 0.1, 2.75), "Screen", bevel=0.03, bseg=1)
+    m.set_group(G)
+    rnd = random.Random(11)
+    cols = ("HotPink", "Lime", "Yellow", "Violet", "Orange", "Cyan")
+    for sx in (-1, 1):
+        for z in (4.6, 6.6):
+            m.box((sx * 5.6, 2.05, z), (2.4, 0.6, 0.14), "WoodLight", bevel=0.04, bseg=1)
+            for j in range(2):
+                c = cols[rnd.randrange(len(cols))]
+                s = rnd.uniform(0.5, 0.7)
+                bx = sx * 5.6 - 0.55 + j * 1.1
+                m.box((bx, 2.0, z + 0.07 + s / 2), (s, s, s), c, bevel=0.06)
+                m.box((bx, 2.0, z + 0.07 + s / 2), (0.12, s + 0.03, s + 0.03), "EyeWhite", bevel=0.02, bseg=1)
+    # awning (blue and white stripes, tilted down to the front) with a scalloped edge and bulbs
+    for i in range(7):
+        x = -6.0 + i * 2.0
+        col = "Blue" if i % 2 == 0 else "EyeWhite"
+        m.box((x, -0.6, 8.55), (2.0, 6.0, 0.25), col, rot=(14, 0, 0), bevel=0.06)
+        half = [(math.cos(a) * 1.0, math.sin(a) * 0.62) for a in [math.pi + math.pi * k / 12 for k in range(13)]]
+        m.extrude(half, 0.2, col, loc=(x, -3.48, 7.83), rot=(90, 0, 0))
+    m.tube([(-7.05, -3.5, 7.82), (7.05, -3.5, 7.82)], 0.17, "Gold", sides=12)
+    for k in range(8):
+        x = -6.1 + k * 1.74
+        m.sphere((x, -3.65, 7.18 + 0.1 * math.cos(k * 1.4)), 0.15, "Star" if k % 2 else "Cyan", cls="neon",
+                 segs=8, rings=5)
+    # STORE sign with a big faceted gem on top
+    m.set_group(G + "_Sign")
+    m.extrude(rounded_rect_poly(6.6, 2.6, 0.7), 0.32, "BlueDark", loc=(0, -1.2, 10.25), rot=(90, 0, 0),
+              bevel=0.08, bseg=2)
+    m.extrude(rounded_rect_poly(6.05, 2.1, 0.55), 0.2, "Cream", loc=(0, -1.4, 10.25), rot=(90, 0, 0),
+              bevel=0.05, bseg=2)
+    _text(m, "STORE", (0, -1.56, 10.25), 1.15, 0.28, "Blue", bevel=0.03)
+    m.set_group(G)
+    for sx in (-1, 1):
+        m.star((sx * 3.75, -1.35, 10.95), 0.45, 0.18, "Yellow", rot=(90, 0, sx * -12))
+        m.box((sx * 2.2, -1.1, 8.75), (0.28, 0.28, 0.75), "Gold", bevel=0.06)
+    m.cyl((0, -1.1, 11.55), 0.9, 0.3, "Gold", segs=20, bevel=0.08)
+    m.lathe([(0.0, 11.85), (0.95, 12.75), (1.25, 13.15), (0.85, 13.55), (0.0, 13.6)], "Cyan",
+            loc=(0, -1.1, 0), segs=8, smooth=False)
+    _sparkle(m, (1.45, -1.5, 13.3), 0.28)
+    _sparkle(m, (-1.3, -1.5, 12.4), 0.2)
+    m.meta["render"] = dict(view=(0.5, -1.0, 0.3))
+
+
+@model("Plaza_MarketArch", LAB,
+       "Entrance arch over the street at each short end of the Splice Lab island, ~36.8 wide x 4.7 deep x 20.7 "
+       "tall, opening 29 studs wide and 9.8 clear under the flags: two lab pillars topped with glowing goo orbs, "
+       "rarity-coloured "
+       "bunting, a DNA ornament on top. One model, two texts: 'MUTANT MARKET' (west end) and 'LUCKY PLAZA' (east "
+       "end). Plaza_MarketArch_Sign = the cream board on the front, 22.6 x 3.4, centre z = 15.4 (SurfaceGui on its "
+       "front side); Plaza_MarketArch_SignBack = the same board on the back (SurfaceGui on its back side), so the "
+       "name reads from both directions.")
+def plaza_market_arch(m):
+    G = "Plaza_MarketArch"
+    X = 16.0
+    for sx in (-1, 1):
+        x = sx * X
+        m.extrude(flower_poly(2.4, 6, 30), 0.4, "GrassDark", loc=(x, 0, 0.2), bevel=0.1)
+        m.box((x, 0, 0.75), (3.6, 3.6, 1.5), "LabTeal", bevel=0.35)
+        m.cyl((x, 0, 1.5), 1.25, 11.4, "LabWhite", segs=24)
+        for z in (3.4, 6.6, 9.8):
+            m.torus((x, 0, z), 1.3, 0.2, "LabTeal", segs=24, rsegs=6)
+        m.cyl((x, 0, 12.9), 1.7, 0.6, "LabTeal", segs=24, bevel=0.15)
+        m.sphere((x, 0, 14.8), 1.35, "GlassTint", cls="glass", alpha=0.45, segs=20, rings=12)
+        m.sphere((x, 0, 14.6), 0.95, "SlimeMint", cls="neon", segs=16, rings=10)
+        m.torus((x, 0, 13.55), 1.25, 0.14, "Gold", segs=24, rsegs=6)
+        for k, col in enumerate(("Pink", "Yellow", "Violet", "Sky", "Pink", "Yellow")):
+            a = math.radians(30 + k * 60)
+            p = (x + math.cos(a) * 2.05, math.sin(a) * 2.05, 0.62)
+            m.cyl((p[0], p[1], 0.35), 0.05, 0.3, "Leaf", segs=6)
+            m.extrude(flower_poly(0.32, 5, 20), 0.1, col, loc=p)
+            m.sphere((p[0], p[1], 0.7), 0.1, "Yellow", segs=8, rings=5)
+    # beam between the pillars, behind the board
+    m.box((0, 0.35, 13.1), (2 * X - 2.0, 1.0, 0.9), "LabTeal", bevel=0.3)
+    # board (front and back faces take the name)
+    m.extrude(rounded_rect_poly(24.2, 4.8, 1.0), 0.7, "LabTeal", loc=(0, 0, 15.4), rot=(90, 0, 0),
+              bevel=0.15, bseg=2)
+    m.set_group(G + "_Sign")
+    m.box((0, -0.4, 15.4), (22.6, 0.1, 3.4), "Cream", bevel=0.03, bseg=1)
+    m.set_group(G + "_SignBack")
+    m.box((0, 0.4, 15.4), (22.6, 0.1, 3.4), "Cream", bevel=0.03, bseg=1)
+    m.set_group(G)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m.sphere((sx * 11.6, sy * 0.38, 15.4), 0.16, "LabWhite", segs=8, rings=5)
+        m.star((sx * 11.0, -0.1, 18.1), 0.6, 0.22, "Yellow", rot=(90, 0, sx * -15))
+    # DNA ornament on top
+    m.lathe([(0.0, 17.75), (1.3, 17.75), (1.15, 18.0), (0.0, 18.05)], "LabWhite", segs=24)
+    helix(m, (0, 0, 18.05), (0, 0, 20.0), 0.42, 1.1, 0.11, rungs=4, steps=24)
+    m.star((0, 0, 20.25), 0.45, 0.18, "Star", rot=(90, 0, 0))
+    # bunting under the beam: a sagging string with rarity-coloured flags
+    n = 15
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        x = -X + 1.4 + (2 * X - 2.8) * t
+        pts.append((x, -0.25, 12.3 - 1.4 * math.sin(math.pi * t)))
+    m.tube(pts, 0.05, "OffWhite", sides=6)
+    flag_cols = ("Red", "Orange", "Yellow", "Green", "Blue", "Purple", "HotPink")
+    for i in range(1, n):
+        x, y, z = pts[i]
+        m.extrude([(-0.55, 0.0), (0.55, 0.0), (0.0, -1.1)], 0.06, flag_cols[i % len(flag_cols)],
+                  loc=(x, y - 0.06, z), rot=(90, 0, 0))
+    m.meta["render"] = dict(view=(0.35, -1.0, 0.22))
+
+
 # ==========================================================================
 # FERAL WILDS
 # ==========================================================================

@@ -7,6 +7,11 @@ from `Config` and the modules.
 
 ![World map](images/World_Map.png)
 
+The Splice Lab, where players spawn, is a small rectangle: one street, 3 labs on each long side, the shops on both
+short ends (layout: `specs/World_Layout.md`).
+
+![Splice Lab island](../previews/lab/Lab_Island_Overview.png)
+
 ## Start here
 
 | You are... | Read |
@@ -57,7 +62,8 @@ The lab building: `../previews/lab/`.
 
 * `MutantFactory_KitBuild.lua`: the game's `Factory.build` returns the mesh mutants; the built-in shapes stay as the
   fallback. Tested against a mock of the Roblox API (31 checks).
-* `WorldProps.lua`: every prop position from the World Layout, a `place()` helper and sign labels.
+* `WorldProps.lua`: every prop position from the World Layout, the 6 labs, the street floors, a `place()` helper and
+  sign labels. Tested against a mock of the Roblox API (89 checks).
 
 ## New models for v0.2
 
@@ -65,8 +71,9 @@ The lab building: `../previews/lab/`.
 
 * **Mutants:** Diamond and Shadow auras; an **element badge** (Water, Fire, Acid, Lightning) and **feral brows** for wild
   enemies on every kit; all kits rebuilt.
-* **Splice Lab:** Mutant Wheel, Mutant Dealer stall, travel pad, quest board, island sign; the lab building resized so
-  eight fit around the plaza.
+* **Splice Lab:** Mutant Wheel, Mutant Dealer stall, **Robux Store stall**, **market arch** (one model for both street
+  ends), travel pad, quest board, island sign; the lab building and its Splicers built at 0.75 size so three fit
+  along each side of a short street.
 * **Mutant Simulator:** six breakables (crystals, goo, coin pile, vault chest), zone gate arch, fence, unlock kiosk,
   zone decor.
 * **Feral Wilds:** area level signs, Big Goo and Abomination boss arenas, beach, jungle and crater decor.
@@ -83,9 +90,12 @@ These go beyond the v0.2 code. Each is small to build and listed with the code t
 1. **No tanks.** Mutants in zone slots (tank slots in code) walk around the lab's **Mutant Zone**. Income and slot
    rules stay exactly the same; the UI words change ("Send to Zone", "IN ZONE", "+ Zone Slot").
 2. **Every lab has its own Splicer.** Pad 1 = splice slot 1; pad 2 = slots 2 and 3 with the Triple Splicer pass.
-3. **The Splice Lab island grows** from radius 95 to 150 so eight full lab buildings fit in a ring around the plaza.
-4. **The plaza** gets the Dealer stall, the Mutant Wheel, a quest board, a codes terminal and a leaderboard, all
-   facing the centre; travel pads move into the plaza.
+3. **The Splice Lab island is a small rectangle** (212 x 168 studs, about the size of the old island): one street,
+   **6 labs** (3 on each long side, entrances facing the street), so **6 players per server**. Everything is a short
+   walk: spawn to the furthest shop is about 5 seconds.
+4. **Shops on the short ends:** the **Mutant Market** in the west (Specimen Shop, Mutant Dealer, Leaderboard) and the
+   **Lucky Plaza** in the east (Mutant Wheel, Robux Store, Codes), each behind an arch with its name. Spawn, travel
+   pads and the quest board stand in the middle of the street.
 5. **Simulator gates** become arches with fences (the invisible collision wall stays) and unlock kiosks.
 6. **The Wilds** get level signs per area and a boss arena where each boss appears.
 7. **Mutant colours:** `Config.Bodies` colours change to the model colours (`specs/Mutant_Visual_Spec.md`).
@@ -112,8 +122,8 @@ The docs mark **Code vs handoff** differences and **Check** items (possible bugs
 
 1. **Mutants** (biggest win, smallest change): import the six v0.2 kits and install the Factory drop-in
    (`Integration_Spec.md` 1–2). Every pet, enemy and card becomes a mesh at once.
-2. **Labs:** island radius, `Plot_Lab` x 8, Splicers on pads, roaming zone mutants (section 3).
-3. **Plaza and islands:** `WorldProps.placeAll`, hook the prompts (section 4), Sim gates (5), breakables (6), Wilds
+2. **Labs:** the rectangle island, server size 6, `Plot_Lab` x 6, Splicers on pads, roaming zone mutants (section 3).
+3. **Street, shops and islands:** `WorldProps.placeAll`, hook the prompts (section 4), Sim gates (5), breakables (6), Wilds
    arenas (7), decor.
 4. **UI art pass:** `UI_Spec.md` section 21 (phone-first layout, toy-style panels, rendered icons, zone wording).
 5. **Audio:** `Audio_Spec.md`.
@@ -127,5 +137,6 @@ your importer.
 
 * Models, icons, FBX: `blender/build.py` (see `../README.md`).
 * Island maps and `roblox/v02/WorldProps.lua`: `blender/make_design_maps.py` (`--table` prints the placement table).
+* Splice Lab island overview (`previews/lab/Lab_Island_Overview.png`): `blender/render_hub.py`.
 * Model catalog: `blender/make_catalog.py` after a build.
 * Lua helpers: `blender/make_roblox.py`.

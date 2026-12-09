@@ -2,7 +2,7 @@
 
 How the three islands of v0.2 are laid out, where every model stands, and what changes from the
 map that `World.lua` builds today. The maps are drawn to scale by `blender/make_design_maps.py`;
-change a number there and run it again to redraw them and reprint the placement table.
+change a number there and run it again to redraw them, reprint the placement table and rewrite `WorldProps.lua`.
 
 ![World map](../images/World_Map.png)
 
@@ -14,8 +14,9 @@ change a number there and run it again to redraw them and reprint the placement 
   "Stand a model at (x, z)" means: bottom of its bounding box on `y = 4`, centre of its footprint at (x, z).
 * **Facing:** every model is built facing its "front". Each row below says which way the front points.
   `WorldProps.place(model, x, z, faceX, faceZ)` in `roblox/v02/WorldProps.lua` does both (see `Integration_Spec.md`).
-* **Island centres and sizes** come from `Config.Islands`. The only size change is the Splice Lab
-  (radius 95 to 150) so that eight full player labs fit.
+* **Island centres and sizes** come from `Config.Islands`. The only change is the Splice Lab: it becomes a
+  **212 x 168 rectangle** (it was a circle of radius 95, so it stays about the same size). It is small on purpose:
+  kids lose interest on long walks, so nothing is more than about 5 seconds from the spawn.
 
 ## What changes from the v0.2 code
 
@@ -24,39 +25,41 @@ the game rules in `logic/` do not change.
 
 | # | Change | Why | Code to touch |
 |---|---|---|---|
-| 1 | Splice Lab island radius 95 to **150** | Eight `Plot_Lab` buildings (52.7 x 73 studs each) need the room. Gaps to the other islands stay above 40 studs of sea. | `Config.Islands.Lab.radius` |
-| 2 | Player labs become the **`Plot_Lab` building**: entrance, splicer room, divider with gate, Mutant Zone | The owner's lab sketch: the Mutant Zone is separate from the splicers. | `World.buildLab` (replace the 22 x 22 slab and 16 pedestals) |
-| 3 | **No tanks.** Mutants in zone slots (tank slots in code) **walk around in the lab's Mutant Zone** | Owner's direction: mutants live free, they don't need tanks. Income and slot rules stay exactly the same. | `World.refreshPlot` (spawn/remove roaming mutants instead of filling pedestals); `roblox/MutantWander.lua` moves them |
-| 4 | Each lab has **its own Splicer** on pad 1; pad 2 holds a second Splicer for the **Triple Splicer** pass (slots 2 and 3) | Splicing becomes a "my lab" activity, and the pass is visible in the world (a locked pad sells it). | `World.buildLab` (the plaza Splicer machine moves into the labs) |
-| 5 | The plaza gets its own **Mutant Dealer stall**, the **Mutant Wheel**, a quest board, a codes terminal and a leaderboard | Each panel has a place to walk to; the Dealer's four stock mutants stand on display. | `World.buildLab` |
-| 6 | Travel pads move **into the plaza** (radius 30) | Radius 82 is now inside the ring of labs. | `World.buildLab` pad positions |
-| 7 | Mutant Simulator gates become **arches plus fence lines**; unlock kiosks move beside the arch | The 350-stud ForceField wall reads as a bug. Keep an invisible collision wall where it is now. | `World.buildSim` |
-| 8 | Feral Wilds gets an island sign, **level signs** for each area and a **boss arena** at each boss spawn | Kids need to see "Lv. 10-25" before they walk in, and where a boss will appear. | `World.buildWilds` |
+| 1 | Splice Lab island becomes a **212 x 168 rectangle**: one street through the middle, 3 labs on each long side, shops on both short ends | The owner's map. Small so every lab and shop is a short walk from the spawn (5 seconds or less at WalkSpeed 16). | `Config.Islands.Lab.size`, `buildTerrain`, `World.islandOf`, `World.arrival` (`Integration_Spec.md` section 3) |
+| 2 | **6 player labs** instead of 8, so **6 players per server** | 3 per long side. Every player needs a lab, so the server must not hold more players than labs. | `Config.LAB_PLOTS = 6`; Studio: Game Settings > Places > Server size = 6 |
+| 3 | Player labs become the **`Plot_Lab` building** (39.5 x 54.7 studs, built at 0.75 of the first design): entrance, splicer room, divider with gate, Mutant Zone | The owner's lab sketch (the Mutant Zone is separate from the splicers), shrunk so 3 fit along a short street. | `World.buildLab` (replace the 22 x 22 slab and 16 pedestals) |
+| 4 | **No tanks.** Mutants in zone slots (tank slots in code) **walk around in the lab's Mutant Zone** | Owner's direction: mutants live free, they don't need tanks. Income and slot rules stay exactly the same. | `World.refreshPlot` (spawn/remove roaming mutants instead of filling pedestals); `roblox/MutantWander.lua` moves them |
+| 5 | Each lab has **its own Splicer** on pad 1; pad 2 holds a second Splicer for the **Triple Splicer** pass (slots 2 and 3) | Splicing becomes a "my lab" activity, and the pass is visible in the world (a locked pad sells it). | `World.buildLab` (the plaza Splicer machine moves into the labs) |
+| 6 | **Shops on the short ends.** West: the **Mutant Market** (Specimen Shop, Mutant Dealer, Leaderboard). East: the **Lucky Plaza** (Mutant Wheel, Robux Store, Codes terminal). An arch with the name stands over each end of the street. | Owner's map: shop stuff on each short side. Buying mutants on one end, spins and Robux on the other. | `World.buildLab`, `WorldProps.placeAll` |
+| 7 | **Spawn, both travel pads and the quest board** stand in the middle of the street | The first things a new player needs, all within 25 studs of where they appear. | `World.buildLab` pad positions |
+| 8 | Mutant Simulator gates become **arches plus fence lines**; unlock kiosks move beside the arch | The 350-stud ForceField wall reads as a bug. Keep an invisible collision wall where it is now. | `World.buildSim` |
+| 9 | Feral Wilds gets an island sign, **level signs** for each area and a **boss arena** at each boss spawn | Kids need to see "Lv. 10-25" before they walk in, and where a boss will appear. | `World.buildWilds` |
 
 ## Placement table
 
-Positions are footprint centres in studs. "Faces the plaza" means the model's front points at the plaza
-centre (0, 0); "faces the arrival point" means it points at that island's arrival point.
+Positions are footprint centres in studs. "Faces the street" means the model's front points straight at the
+street's centre line (z = 0); "faces the spawn" means it points at (0, 0); "faces the arrival point" means it
+points at that island's arrival point. `WorldProps.lua` holds the same numbers.
 | Island | What | Model | x | z | Notes |
 |---|---|---|---|---|---|
-| Lab | Spawn | `Plaza_SpawnPad` | 0.0 | 12.0 | players spawn here, facing -Z |
-| Lab | Fountain | `Plaza_Fountain` | 0.0 | 0.0 | centre piece |
-| Lab | Travel pad to Mutant Simulator | `World_TravelPad` | 0.0 | -30.0 | towards the Sim island |
-| Lab | Travel pad to Feral Wilds | `World_TravelPad` | 27.1 | -12.8 | towards the Wilds; sign shows Lv. 5+ |
-| Lab | Specimen Shop | `Shop_Stall` | 28.2 | 10.3 | opens the Shop panel (Specimens tab) |
-| Lab | Mutant Dealer | `Shop_DealerStall` | 0.0 | 30.0 | opens the Shop panel (Dealer tab); 4 stock pedestals |
-| Lab | Mutant Wheel | `Lab_SpinWheel` | -28.2 | 10.3 | opens the Spin panel |
-| Lab | Quest board | `World_QuestBoard` | -24.6 | -17.2 | Lab quests (splice3) |
-| Lab | Codes terminal | `Plaza_CodesTerminal` | -17.2 | 24.6 | opens the Codes panel |
-| Lab | Leaderboard | `Plaza_Leaderboard` | 17.2 | 24.6 | optional: top coins / level on this server |
-| Lab | Player lab 1 | `Plot_Lab` | 88.6 | 36.7 | angle 22.5 deg, entrance faces the plaza |
-| Lab | Player lab 2 | `Plot_Lab` | 36.7 | 88.6 | angle 67.5 deg, entrance faces the plaza |
-| Lab | Player lab 3 | `Plot_Lab` | -36.7 | 88.6 | angle 112.5 deg, entrance faces the plaza |
-| Lab | Player lab 4 | `Plot_Lab` | -88.6 | 36.7 | angle 157.5 deg, entrance faces the plaza |
-| Lab | Player lab 5 | `Plot_Lab` | -88.6 | -36.7 | angle 202.5 deg, entrance faces the plaza |
-| Lab | Player lab 6 | `Plot_Lab` | -36.7 | -88.6 | angle 247.5 deg, entrance faces the plaza |
-| Lab | Player lab 7 | `Plot_Lab` | 36.7 | -88.6 | angle 292.5 deg, entrance faces the plaza |
-| Lab | Player lab 8 | `Plot_Lab` | 88.6 | -36.7 | angle 337.5 deg, entrance faces the plaza |
+| Lab | Spawn | `Plaza_SpawnPad` | 0.0 | 0.0 | players spawn here, facing north |
+| Lab | Travel pad to Mutant Simulator | `World_TravelPad` | -24.0 | 0.0 | faces the spawn |
+| Lab | Travel pad to Feral Wilds | `World_TravelPad` | 24.0 | 0.0 | faces the spawn; sign shows Lv. 5+ |
+| Lab | Quest board | `World_QuestBoard` | -14.0 | -10.5 | faces the street, next to the spawn |
+| Lab | Mutant Market arch | `Plaza_MarketArch` | -68.0 | 0.0 | over the street, name on both sides |
+| Lab | Specimen Shop | `Shop_Stall` | -89.0 | 0.0 | end of the street, faces east |
+| Lab | Mutant Dealer | `Shop_DealerStall` | -79.0 | -24.0 | faces the street axis; 4 stock pedestals |
+| Lab | Leaderboard | `Plaza_Leaderboard` | -79.0 | 24.0 | optional: top coins / level on this server |
+| Lab | Lucky Plaza arch | `Plaza_MarketArch` | 68.0 | 0.0 | over the street, name on both sides |
+| Lab | Mutant Wheel | `Lab_SpinWheel` | 89.0 | 0.0 | end of the street, faces west |
+| Lab | Robux Store | `Shop_StoreStall` | 79.0 | -24.0 | faces the street axis; opens the Store panel |
+| Lab | Codes terminal | `Plaza_CodesTerminal` | 79.0 | 24.0 | faces the street axis; opens the Codes panel |
+| Lab | Player lab 1 | `Plot_Lab` | -44.5 | -43.4 | north side, entrance faces the street |
+| Lab | Player lab 2 | `Plot_Lab` | 0.0 | -43.4 | north side, entrance faces the street |
+| Lab | Player lab 3 | `Plot_Lab` | 44.5 | -43.4 | north side, entrance faces the street |
+| Lab | Player lab 4 | `Plot_Lab` | -44.5 | 43.4 | south side, entrance faces the street |
+| Lab | Player lab 5 | `Plot_Lab` | 0.0 | 43.4 | south side, entrance faces the street |
+| Lab | Player lab 6 | `Plot_Lab` | 44.5 | 43.4 | south side, entrance faces the street |
 | Sim | Arrival point | `-` | 0.0 | -220.0 | World.arrival('Sim') |
 | Sim | Travel pad to Splice Lab | `World_TravelPad` | -14.0 | -214.0 | as in World.lua |
 | Sim | Travel pad to Feral Wilds | `World_TravelPad` | 14.0 | -214.0 | as in World.lua |
@@ -81,42 +84,61 @@ centre (0, 0); "faces the arrival point" means it points at that island's arriva
 
 ![Splice Lab layout](../images/Lab_Island_Layout.png)
 
-* **Plaza:** a round floor of radius 44 around the centre, with the fountain in the middle and the spawn pad just
-  south of it. Every plaza machine stands on a ring of radius 30 and faces the centre, so a player who spawns
-  sees the Dealer behind them, the Shop on the right and the Wheel on the left.
-* **Eight player labs** stand on a ring around the plaza at the same angles `World.lua` uses today:
-  `(i - 0.5) / 8 * 360` degrees for lab `i`. Each lab's origin is 100 studs from the centre (its footprint
-  centre 95.9 studs), with the **entrance facing the plaza**. The porch starts 59 studs out, so every lab has
-  15 studs of open lawn between it and the plaza.
-* **Alleys:** eight sand paths, 7 studs wide, run outward between the labs at 0, 45, 90 ... degrees.
-  The path at 270 degrees points at the Mutant Simulator. No lab blocks the view across the sea to it.
+![Splice Lab island in 3D](../../previews/lab/Lab_Island_Overview.png)
+
+* **Shape:** a 212 x 168 rectangle, long side east-west, centred on (0, 0). 8 studs of sand around the edge,
+  grass inside. North (-Z) looks across the sea at the Mutant Simulator.
+* **The street** (28 wide, x -66 to 66) runs through the middle. It is the only path a player needs: spawn in
+  the middle, labs on both sides, shops at both ends. Floor parts: `WorldProps.FLOORS` / `WorldProps.buildFloors`.
+* **Middle of the street:** `Plaza_SpawnPad` at (0, 0); players spawn facing north. The travel pads stand 24
+  studs west (to the Mutant Simulator) and 24 studs east (to the Feral Wilds), both turned towards the spawn.
+  The quest board stands just north-west of the spawn, facing the street.
+* **Six player labs:** labs 1-3 on the north side, 4-6 on the south side, numbered west to east, centres at
+  x = -44.5, 0 and 44.5. Every **entrance faces the street**; porches start 2 studs from the street edge.
+  5-stud alleys between labs, 5 studs of lawn behind them.
+* **Mutant Market (west end):** a `Plaza_MarketArch` over the street at x = -68 with "MUTANT MARKET" on both
+  sides of its board. Behind it a cream court (x -94 to -66, 60 wide): the **Specimen Shop** at the end of the
+  street (-89, 0) facing east, the **Mutant Dealer** on the north side (-79, -24) and the **Leaderboard** on the
+  south side (-79, 24), both facing the middle of the court.
+* **Lucky Plaza (east end):** the same arch at x = 68 with "LUCKY PLAZA", the **Mutant Wheel** at the end of the
+  street (89, 0) facing west, the **Robux Store** (`Shop_StoreStall`, opens the Store panel) on the north side
+  (79, -24) and the **Codes terminal** on the south side (79, 24).
+* **Walking times** at the default WalkSpeed 16: spawn to any lab entrance 47 studs or less (3 seconds), spawn to
+  the Specimen Shop or the Mutant Wheel 86 studs (about 5 seconds), one end of the street to the other 178 studs
+  (11 seconds).
 * **Free labs** show "Free Lab" on `Plot_Lab_Sign`, the gate closed and an empty zone. When a player joins,
   `World.assignPlot` writes their name on the sign.
-* **Decor:** `Decor_LampPost` at each alley mouth (radius 46, 8 total), two `Decor_Bench` facing the
-  fountain, `Decor_TreeRound` and `Decor_Bush` in the outer ends of the alleys (radius 125 to 140, 2 per alley),
-  `Decor_Flowers` along the plaza edge. Keep 6 studs clear around every machine, pad and lab entrance.
+* **Decor** (keep it light, the island is small): `Decor_LampPost` at the 4 alley mouths (x = +-22.25,
+  z = +-17) and on the 4 outer corners of the courts; `Decor_Flowers` along both street edges between the
+  porches; `Decor_Bush` in the alleys and behind the labs (too narrow for trees); in each of the 4 island corners
+  beside the courts, 2 `Decor_TreeRound` and a `Decor_Bench`. `Plaza_Fountain` is not used (no room at the
+  spawn). Keep 4 studs clear around every stall, pad and lab entrance.
 
 ### Player lab (`Plot_Lab`)
 
 ![Lab plan](../../previews/lab/Lab_Plan.png)
 
+The lab is 39.5 x 54.7 studs and 11.3 tall (the design shrunk to 0.75 so three fit along the street). The
+`Lab_Splicer` is shrunk by the same amount (12.2 x 6.7, 8.9 tall) so it still fits its pad.
+
 | Part | Where (lab space, studs; entrance = front) | Use |
 |---|---|---|
 | `Plot_Lab_Sign` | board over the entrance | Owner's name (SurfaceGui on its front side) |
-| `Plot_Lab_SplicerPad1` | left of the walkway, radius 8.6, top 1.2 above the floor | A `Lab_Splicer`, turned 90 degrees to face the walkway. Opens the Splicer panel (slot 1). |
+| `Plot_Lab_SplicerPad1` | left of the walkway, radius 6.45, top 0.9 above the floor | A `Lab_Splicer`, turned 90 degrees to face the walkway. Opens the Splicer panel (slot 1). |
 | `Plot_Lab_SplicerPad2` | right of the walkway | Second `Lab_Splicer` for slots 2 and 3 when the player owns **Triple Splicer**. Without the pass: show a locked hologram (semi-transparent Splicer + padlock) and a ProximityPrompt that offers the pass. |
-| `Plot_Lab_GateLeft`, `Plot_Lab_GateRight` | the 8-stud gate in the divider | Saloon doors. CanCollide off for players. They swing open (Tween, 0.25 s) when the owner comes within 8 studs. |
+| `Plot_Lab_GateLeft`, `Plot_Lab_GateRight` | the 6-stud gate in the divider | Saloon doors. CanCollide off for players. They swing open (Tween, 0.25 s) when the owner comes within 8 studs. |
 | `Plot_Lab_ZoneSign` | over the gate | "MUTANT ZONE". Add a BillboardGui under it with the slot count, e.g. `7 / 9`. |
 | `Plot_Lab_MutantSpawn` | just inside the gate | A newly placed mutant appears here with a sparkle, then starts wandering. |
-| `Plot_Lab_MutantZone` | the 48 x 40 lawn | The only area mutants walk in. `MutantWander` picks targets 5 studs or more from its edges. |
+| `Plot_Lab_MutantZone` | the 36 x 30 lawn | The only area mutants walk in. `MutantWander` picks targets 3.5 studs or more from its edges. |
 
 * **Zone slots (tank slots in code):** every mutant the player puts in a slot walks around the zone.
-  Up to 16 at once fit comfortably. Each shows a small nameplate: name, then `+12.5/s` in its rarity colour
+  Up to 16 at once fit. Each shows a small nameplate: name, then `+12.5/s` in its rarity colour
   (the same text `World.refreshPlot` puts on pedestals today). Locked slots are not shown in the world;
   the counter on the zone sign and the Mutants panel show them.
 * **Pets vs zone:** equipped pets follow the player everywhere; zone mutants stay home. A mutant is never
   in both places (the code already prevents tanking an equipped mutant).
-* **Scale:** zone mutants use `Factory.build(m, { scale = 0.75 })` as pedestals do now.
+* **Scale:** zone mutants use `Factory.build(m, { scale = 0.75 })` as pedestals do now. Mutants keep their
+  size; only the building got smaller, so the zone looks busy and cosy rather than empty.
 
 ## Island 2: Mutant Simulator
 
@@ -168,12 +190,12 @@ centre (0, 0); "faces the arrival point" means it points at that island's arriva
 
 | Item | Budget | Notes |
 |---|---|---|
-| Triangles visible at once | 400k or less | One `Plot_Lab` is 50k; 8 labs + plaza about 500k on the Lab island, so turn on **StreamingEnabled** (radius 256) and let far labs stream out. |
+| Triangles visible at once | 400k or less | One `Plot_Lab` is 50k; 6 labs + the shops about 400k. The Lab island is small, so most of it is in view at once: keep **StreamingEnabled** on (radius 256) so the other islands stream out, and on slow phones drop the decor first. |
 | Parts per model | 30 or less | The FBX models are already joined by material. |
 | Decor instances per island | 120 or less | Reuse the same MeshId; Roblox instances share the mesh. |
 | Neon parts | keep small | Neon is cheap but bright; it is the "glow" of the style. |
 | Point lights | 0 per decor, 1 per machine | Phones pay for every light. |
-| Roaming mutants | 16 per lab, 128 per server | Animate them on the client (MutantWander from a LocalScript) so nothing replicates per frame. |
+| Roaming mutants | 16 per lab, 96 per server | Animate them on the client (MutantWander from a LocalScript) so nothing replicates per frame. |
 
 ## Lighting and sky
 

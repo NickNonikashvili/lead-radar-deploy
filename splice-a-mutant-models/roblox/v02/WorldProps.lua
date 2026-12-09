@@ -9,7 +9,9 @@
 		-- placed["Lab_MutantWheel"] is the spin wheel model: hook its ProximityPrompt etc.
 
 	Player labs (Plot_Lab) are not placed by placeAll: World.buildLab places one per lab
-	slot with WorldProps.place(lab, L.x, L.z, L.faceX, L.faceZ) for L in WorldProps.LABS.
+	slot with WorldProps.place(lab, L.x, L.z, L.faceX, L.faceZ) for L in WorldProps.LABS
+	(6 labs: 1-3 on the north side of the street, 4-6 on the south side, west to east).
+	WorldProps.buildFloors(parent) lays the street and the two shop-court floors.
 
 	Positions are Roblox studs (x, z): footprint centres on the island top (y = GROUND_Y).
 	"face" is the point the model's front turns towards.
@@ -25,16 +27,18 @@ WorldProps.GROUND_Y = 4   -- Config.ISLAND_TOP: the grass top of every island
 WorldProps.FRONT_IS_PLUS_Z = true
 
 WorldProps.PLACEMENTS = {
-	{ id = "Lab_Spawn", model = "Plaza_SpawnPad", x = 0.00, z = 12.00, faceX = 0.00, faceZ = -88.00 },
-	{ id = "Lab_Fountain", model = "Plaza_Fountain", x = 0.00, z = 0.00, faceX = 0.00, faceZ = -100.00 },
-	{ id = "Lab_TravelPadToMutantSimulator", model = "World_TravelPad", x = 0.00, z = -30.00, faceX = 0.00, faceZ = 0.00, text = "Mutant Simulator", board = "World_TravelPad_Sign" },
-	{ id = "Lab_TravelPadToFeralWilds", model = "World_TravelPad", x = 27.13, z = -12.81, faceX = 0.00, faceZ = 0.00, text = "Feral Wilds  Lv. 5+", board = "World_TravelPad_Sign" },
-	{ id = "Lab_SpecimenShop", model = "Shop_Stall", x = 28.19, z = 10.26, faceX = 0.00, faceZ = 0.00 },
-	{ id = "Lab_MutantDealer", model = "Shop_DealerStall", x = 0.00, z = 30.00, faceX = 0.00, faceZ = 0.00 },
-	{ id = "Lab_MutantWheel", model = "Lab_SpinWheel", x = -28.19, z = 10.26, faceX = 0.00, faceZ = 0.00 },
-	{ id = "Lab_QuestBoard", model = "World_QuestBoard", x = -24.57, z = -17.21, faceX = 0.00, faceZ = 0.00 },
-	{ id = "Lab_CodesTerminal", model = "Plaza_CodesTerminal", x = -17.21, z = 24.57, faceX = 0.00, faceZ = 0.00 },
-	{ id = "Lab_Leaderboard", model = "Plaza_Leaderboard", x = 17.21, z = 24.57, faceX = 0.00, faceZ = 0.00 },
+	{ id = "Lab_Spawn", model = "Plaza_SpawnPad", x = 0.00, z = 0.00, faceX = 0.00, faceZ = -100.00 },
+	{ id = "Lab_TravelPadToMutantSimulator", model = "World_TravelPad", x = -24.00, z = 0.00, faceX = 0.00, faceZ = 0.00, text = "Mutant Simulator", board = "World_TravelPad_Sign" },
+	{ id = "Lab_TravelPadToFeralWilds", model = "World_TravelPad", x = 24.00, z = 0.00, faceX = 0.00, faceZ = 0.00, text = "Feral Wilds  Lv. 5+", board = "World_TravelPad_Sign" },
+	{ id = "Lab_QuestBoard", model = "World_QuestBoard", x = -14.00, z = -10.50, faceX = -14.00, faceZ = 0.00 },
+	{ id = "Lab_MutantMarketArch", model = "Plaza_MarketArch", x = -68.00, z = 0.00, faceX = 0.00, faceZ = 0.00, text = "MUTANT MARKET", board = "Plaza_MarketArch_Sign", back = "Plaza_MarketArch_SignBack" },
+	{ id = "Lab_SpecimenShop", model = "Shop_Stall", x = -89.00, z = 0.00, faceX = 0.00, faceZ = 0.00 },
+	{ id = "Lab_MutantDealer", model = "Shop_DealerStall", x = -79.00, z = -24.00, faceX = -79.00, faceZ = 0.00 },
+	{ id = "Lab_Leaderboard", model = "Plaza_Leaderboard", x = -79.00, z = 24.00, faceX = -79.00, faceZ = 0.00 },
+	{ id = "Lab_LuckyPlazaArch", model = "Plaza_MarketArch", x = 68.00, z = 0.00, faceX = 0.00, faceZ = 0.00, text = "LUCKY PLAZA", board = "Plaza_MarketArch_Sign", back = "Plaza_MarketArch_SignBack" },
+	{ id = "Lab_MutantWheel", model = "Lab_SpinWheel", x = 89.00, z = 0.00, faceX = 0.00, faceZ = 0.00 },
+	{ id = "Lab_RobuxStore", model = "Shop_StoreStall", x = 79.00, z = -24.00, faceX = 79.00, faceZ = 0.00 },
+	{ id = "Lab_CodesTerminal", model = "Plaza_CodesTerminal", x = 79.00, z = 24.00, faceX = 79.00, faceZ = 0.00 },
 	{ id = "Sim_TravelPadToSpliceLab", model = "World_TravelPad", x = -14.00, z = -214.00, faceX = 0.00, faceZ = -220.00, text = "Splice Lab", board = "World_TravelPad_Sign" },
 	{ id = "Sim_TravelPadToFeralWilds", model = "World_TravelPad", x = 14.00, z = -214.00, faceX = 0.00, faceZ = -220.00, text = "Feral Wilds  Lv. 5+", board = "World_TravelPad_Sign" },
 	{ id = "Sim_QuestBoard", model = "World_QuestBoard", x = 30.00, z = -220.00, faceX = 0.00, faceZ = -228.00 },
@@ -55,14 +59,22 @@ WorldProps.PLACEMENTS = {
 }
 
 WorldProps.LABS = {
-	{ index = 1, x = 88.58, z = 36.69, faceX = 0.0, faceZ = 0.0 },
-	{ index = 2, x = 36.69, z = 88.58, faceX = 0.0, faceZ = 0.0 },
-	{ index = 3, x = -36.69, z = 88.58, faceX = 0.0, faceZ = 0.0 },
-	{ index = 4, x = -88.58, z = 36.69, faceX = 0.0, faceZ = 0.0 },
-	{ index = 5, x = -88.58, z = -36.69, faceX = 0.0, faceZ = 0.0 },
-	{ index = 6, x = -36.69, z = -88.58, faceX = 0.0, faceZ = 0.0 },
-	{ index = 7, x = 36.69, z = -88.58, faceX = 0.0, faceZ = 0.0 },
-	{ index = 8, x = 88.58, z = -36.69, faceX = 0.0, faceZ = 0.0 },
+	{ index = 1, x = -44.50, z = -43.36, faceX = -44.5, faceZ = 0.0 },
+	{ index = 2, x = 0.00, z = -43.36, faceX = 0.0, faceZ = 0.0 },
+	{ index = 3, x = 44.50, z = -43.36, faceX = 44.5, faceZ = 0.0 },
+	{ index = 4, x = -44.50, z = 43.36, faceX = -44.5, faceZ = 0.0 },
+	{ index = 5, x = 0.00, z = 43.36, faceX = 0.0, faceZ = 0.0 },
+	{ index = 6, x = 44.50, z = 43.36, faceX = 44.5, faceZ = 0.0 },
+}
+
+-- Splice Lab island: a 212 x 168 rectangle (Config.Islands.Lab.size); the street runs east-west.
+WorldProps.LAB_ISLAND = { sizeX = 212, sizeZ = 168 }
+
+-- Flat floors on the Lab island grass, centred at (x, z); their tops sit 0.1 above GROUND_Y.
+WorldProps.FLOORS = {
+	{ name = "Street", x = 0.0, z = 0.0, sizeX = 132.0, sizeZ = 28.0, color = Color3.fromRGB(235, 215, 169) },
+	{ name = "MutantMarketFloor", x = -80.0, z = 0.0, sizeX = 28.0, sizeZ = 60.0, color = Color3.fromRGB(255, 244, 220) },
+	{ name = "LuckyPlazaFloor", x = 80.0, z = 0.0, sizeX = 28.0, sizeZ = 60.0, color = Color3.fromRGB(255, 244, 220) },
 }
 
 -- The face of a part that looks out of the model's front (for SurfaceGuis).
@@ -89,11 +101,23 @@ function WorldProps.place(model, x, z, faceX, faceZ, groundY)
 	return model
 end
 
--- Big rounded words on a flat board part (sign boards, kiosk screens).
-function WorldProps.label(part, text, color)
+-- The opposite face (boards that face out of the model's back, like Plaza_MarketArch_SignBack).
+function WorldProps.backFace()
+	if WorldProps.FRONT_IS_PLUS_Z then
+		return Enum.NormalId.Front
+	end
+	return Enum.NormalId.Back
+end
+
+-- Big rounded words on a flat board part (sign boards, kiosk screens). onBack: the board faces backwards.
+function WorldProps.label(part, text, color, onBack)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Label"
-	gui.Face = WorldProps.frontFace()
+	if onBack then
+		gui.Face = WorldProps.backFace()
+	else
+		gui.Face = WorldProps.frontFace()
+	end
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	gui.PixelsPerStud = 50
 	gui.LightInfluence = 0
@@ -130,6 +154,10 @@ function WorldProps.placeAll(props, parent)
 				if board then
 					WorldProps.label(board, p.text)
 				end
+				local back = p.back and m:FindFirstChild(p.back, true)
+				if back then
+					WorldProps.label(back, p.text, nil, true)
+				end
 			end
 			m.Parent = parent
 			placed[p.id] = m
@@ -138,6 +166,26 @@ function WorldProps.placeAll(props, parent)
 		end
 	end
 	return placed
+end
+
+-- Lay the street and shop-court floors (anchored, no shadows) under `parent`.
+function WorldProps.buildFloors(parent)
+	local made = {}
+	for _, f in ipairs(WorldProps.FLOORS) do
+		local part = Instance.new("Part")
+		part.Name = f.name
+		part.Anchored = true
+		part.CastShadow = false
+		part.Material = Enum.Material.SmoothPlastic
+		part.Color = f.color
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Size = Vector3.new(f.sizeX, 0.4, f.sizeZ)
+		part.CFrame = CFrame.new(f.x, WorldProps.GROUND_Y - 0.1, f.z)
+		part.Parent = parent
+		made[f.name] = part
+	end
+	return made
 end
 
 return WorldProps

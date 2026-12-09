@@ -24,7 +24,7 @@ the end.
 
 1. **File → Import 3D**, pick the `.fbx`. For many files use the Asset Manager's **Bulk Import**.
    * Keep each file as a **Model** (do not merge into one part).
-   * Size check: `Lab_Splicer` must come in about **16.2 studs wide and 11.9 tall**. If not, set
+   * Size check: `Lab_Splicer` must come in about **12.2 studs wide and 8.9 tall**. If not, set
      *File Dimensions → Studs* before importing. Every model uses the same scale, so check once.
    * Keep the importer's *World Forward / World Up* settings the same for every file.
 2. Select the imported models and run **`roblox/ImportFixup.lua`** in the Command Bar. It reads the part names
@@ -116,8 +116,49 @@ What each part looks like and which DNA shows which part: `Mutant_Visual_Spec.md
 
 ## 3. Player labs (`World.buildLab`, `World.refreshPlot`)
 
-The Splice Lab island grows to radius 150 (`Config.Islands.Lab.radius`) and the eight 22 × 22 floors with
-16 pedestals become eight `Plot_Lab` buildings. Positions and facing: `WorldProps.LABS`.
+The Splice Lab island becomes a small 212 × 168 rectangle with one street, and the eight 22 × 22 floors with
+16 pedestals become six `Plot_Lab` buildings, three on each side of the street. Positions and facing:
+`WorldProps.LABS` (layout and reasons: `World_Layout.md`).
+
+### Island shape (Config and World)
+
+```lua
+-- Config.lua
+Config.Islands.Lab.size = Vector3.new(212, 0, 168)   -- rectangle, long side east-west (keep center)
+Config.LAB_PLOTS = 6
+```
+
+In Studio set **Game Settings → Places → Server size = 6**: every player gets a lab, so a server must never hold
+more players than labs (`World.assignPlot` returns nil when all six are taken).
+
+```lua
+-- World.lua: buildTerrain, inside the island loop (other islands stay round)
+if isl.size then
+	t:FillBlock(CFrame.new(c.X, TOP - 8, c.Z), Vector3.new(isl.size.X, 16, isl.size.Z), Enum.Material.Sand)
+	t:FillBlock(CFrame.new(c.X, TOP - 4, c.Z), Vector3.new(isl.size.X - 16, 8, isl.size.Z - 16), Enum.Material.Grass)
+else
+	t:FillCylinder(CFrame.new(c.X, TOP - 8, c.Z), 16, isl.radius, Enum.Material.Sand)
+	t:FillCylinder(CFrame.new(c.X, TOP - 4, c.Z), 8, isl.radius - 10, Enum.Material.Grass)
+end
+
+-- World.islandOf: a rectangle test for the Lab
+local dx, dz = position.X - isl.center.X, position.Z - isl.center.Z
+local inside
+if isl.size then
+	inside = math.abs(dx) <= isl.size.X * 0.5 + 12 and math.abs(dz) <= isl.size.Z * 0.5 + 12
+else
+	inside = dx * dx + dz * dz <= (isl.radius + 12) * (isl.radius + 12)
+end
+if inside then
+	return key
+end
+
+-- World.arrival("Lab"): on the spawn pad in the middle of the street
+return Vector3.new(c.X, TOP + 4, c.Z)
+```
+
+`World.buildLab` also lays the street and the two court floors: `WorldProps.buildFloors(folder)`. Remove the
+old `LabFloor` / `LabRing` discs and the plaza `Splicer`, `Shop` and `Spin` machines (the models replace them).
 
 ### Build (once, at server start)
 
@@ -225,7 +266,7 @@ end
 
 ---
 
-## 4. Plaza and island props (`World.buildLab`, `buildSim`, `buildWilds`)
+## 4. Street, shop and island props (`World.buildLab`, `buildSim`, `buildWilds`)
 
 Call once, after the islands are built:
 
@@ -245,7 +286,9 @@ models by id. Then hook them up. The old placeholder machines, pads and boards a
 | `Lab_CodesTerminal` | prompt on `Plaza_CodesTerminal_Screen`: open the Codes panel. |
 | `Lab_Leaderboard` | optional: top coins / level on `Plaza_Leaderboard_Screen` (SurfaceGui, refresh every 60 s). |
 | `*_TravelPad*` | the `travelPad` touch logic the code makes today, now on `World_TravelPad_Pad` (its top is 0.8 above the ground). The Wilds pads keep their level check. |
-| `Lab_Spawn` | make `Plaza_SpawnPad` the SpawnLocation's position: keep the existing invisible `SpawnLocation` and move it on top of the pad. |
+| `Lab_Spawn` | make `Plaza_SpawnPad` the SpawnLocation's position: keep the existing invisible `SpawnLocation` and move it on top of the pad, turned to face north (-Z). |
+| `Lab_RobuxStore` | prompt on `Shop_StoreStall_Counter`: `ctx.open(player, "Store")`. Labels on `Shop_StoreStall_Tag1..3`: "Passes", "Boosts", "Spins"; the featured deal on `_Screen`. |
+| `Lab_MutantMarketArch`, `Lab_LuckyPlazaArch` | nothing to hook: `placeAll` already writes the name on both sides of the board. |
 | `Sim_*GateArch`, `Sim_*UnlockKiosk` | section 5 |
 | `Wilds_*Arena` | section 6 |
 
@@ -336,7 +379,7 @@ The models are made at `Config.Breakables[key].size`, so no scaling is needed. `
 
 ## 9. Test checklist (first import)
 
-1. Import `Lab_Splicer`: 16.2 × 11.9 studs. Run ImportFixup: glass is see-through, neon glows.
+1. Import `Lab_Splicer`: 12.2 × 8.9 studs. Run ImportFixup: glass is see-through, neon glows.
 2. Facing check (section 1, step 4).
 3. Kits: put `Kit_Blob` in `ReplicatedStorage.MutantAssets.Kits`, start Play. The Blob pet must be the mesh, a Slug
    (no kit yet) the old shapes. The output shows no `[MutantFactory] kit` warning.
@@ -348,4 +391,6 @@ The models are made at `Config.Breakables[key].size`, so no scaling is needed. `
    leave when taken out.
 7. Sim: unlock Goo Marsh. The arch barrier disappears for you only.
 8. Wilds: wait for Big Goo. Its timer flips to "BIG GOO IS HERE!" and the boss stands in the arena with brows.
-9. Phone: the Lab island with 8 labs and roaming mutants keeps 30+ FPS on a mid phone with StreamingEnabled on.
+9. Phone: the Lab island with 6 labs and roaming mutants keeps 30+ FPS on a mid phone with StreamingEnabled on.
+10. Walk from the spawn to the Specimen Shop and to the Mutant Wheel: about 5 seconds each. A 7th player is
+    sent to another server (server size 6).

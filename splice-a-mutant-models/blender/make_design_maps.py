@@ -2,7 +2,7 @@
 Top-down layout maps for the design docs (Pillow only, no Blender needed):
 
     ../design/images/World_Map.png           the three islands, travel pads, zones, areas
-    ../design/images/Lab_Island_Layout.png   Splice Lab plaza + the 8 player labs
+    ../design/images/Lab_Island_Layout.png   Splice Lab: the street, 6 player labs, the two shop ends
     ../design/images/Sim_Island_Layout.png   Mutant Simulator zones, gates, kiosks, decor bands
     ../design/images/Wilds_Island_Layout.png Feral Wilds areas, boss arenas, signs
 
@@ -10,6 +10,7 @@ Top-down layout maps for the design docs (Pillow only, no Blender needed):
 
 All positions are Roblox studs (x, z) with y up; north on the maps = -Z (towards the Mutant Simulator).
 The numbers mirror Config.lua v0.2 plus the layout changes proposed in design/specs/World_Layout.md.
+It also writes ../roblox/v02/WorldProps.lua (positions, facing and floors for World.buildLab).
 """
 import math
 import os
@@ -23,20 +24,34 @@ TITAN = os.path.join(HERE, "fonts", "TitanOne-Regular.ttf")
 INTER = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 
 # ---------------------------------------------------------------- layout (Roblox x, z)
-LAB_C, LAB_R = (0.0, 0.0), 150.0           # proposed: radius 95 -> 150 so 8 full labs fit
+# Splice Lab: a small rectangle. One street runs east-west through the middle; 3 labs on each long side
+# face it; the short ends are the two shop courts (west: Mutant Market, east: Lucky Plaza).
+# Kept small on purpose: everything is a short walk from the spawn (WalkSpeed 16 = 16 studs a second).
+LAB_C = (0.0, 0.0)
+LAB_HALF = (106.0, 84.0)                   # sand edge: the island is 212 x 168 studs
+GRASS_IN = 8.0                             # grass starts 8 studs inside the sand edge
+STREET_HALF = 14.0                         # the street is 28 wide (z -14..14) ...
+STREET_END = 68.0                          # ... and runs x -66..66; the arches stand at x = +-68
+COURT_X = (66.0, 94.0)                     # shop courts: |x| 66..94, |z| <= 30
+COURT_HALF_Z = 30.0
 SIM_C, SIM_R = (0.0, -330.0), 130.0
 WILDS_C, WILDS_R = (360.0, -170.0), 150.0
-PLAZA_R = 44.0
-LAB_RING = 100.0                           # distance from island centre to each lab's origin
-LAB_ANGLES = [(i + 0.5) / 8 * 360.0 for i in range(8)]   # same as World.lua: (i - 0.5) / 8 * 2pi, i = 1..8
-# Plot_Lab footprint in its own frame (x across, d = distance towards the plaza from the lab origin)
+
+LAB_SCALE = 0.75                            # = sam/models_building.LAB_SCALE (Plot_Lab is built at this size)
+LAB_XS = (-44.5, 0.0, 44.5)                 # lab centres along the street (39.5 wide + 5 stud alleys)
+PORCH_Z = 16.0                              # porch fronts stand 2 studs back from the street edge
+# Plot_Lab footprint in its own frame, design units (x 0.75 = studs): across, and "towards" = distance towards
+# the street from the lab origin
 LAB_HALF_W = 26.35
-LAB_FRONT, LAB_BACK = 40.6, -32.35          # porch front / back wall (studs from the lab origin)
+LAB_FRONT, LAB_BACK = 40.6, -32.35          # porch front / back wall
 LAB_WALL_FRONT = 32.6
-LAB_DIVIDER = 10.0                          # divider is 10 studs towards the plaza from the origin
-LAB_PADS = ((-13.6, 20.5), (13.6, 20.5))    # (across, towards plaza)
+LAB_DIVIDER = 10.0
+LAB_PADS = ((-13.6, 20.5), (13.6, 20.5))
 LAB_PAD_R = 8.6
-LAB_BOX_R = LAB_RING - (LAB_FRONT + LAB_BACK) / 2   # 95.9: footprint (bounding box) centre of each lab
+LAB_DEPTH = (LAB_FRONT - LAB_BACK) * LAB_SCALE          # 54.7 studs
+LAB_BOX_Z = PORCH_Z + LAB_DEPTH / 2                    # 43.4: footprint (bounding box) centre, from the street axis
+LAB_ORIGIN_Z = PORCH_Z + LAB_FRONT * LAB_SCALE          # 46.5: the model's origin
+LABS = [(x, -LAB_BOX_Z, -1) for x in LAB_XS] + [(x, LAB_BOX_Z, 1) for x in LAB_XS]   # (x, z, side) 1-3 north
 
 
 def unit(a_deg):
@@ -57,30 +72,28 @@ def wpt(along, side=0.0):
     return (WILDS_C[0] + d[0] * along + p[0] * side, WILDS_C[1] + d[1] * along + p[1] * side)
 
 
-def plaza_pt(a_deg, r=30.0):
-    u = unit(a_deg)
-    return (LAB_C[0] + u[0] * r, LAB_C[1] + u[1] * r)
-
-
 WILDS_DIR = math.degrees(math.atan2(wilds_axis()[0][1] * -1, wilds_axis()[0][0] * -1))  # Lab -> Wilds
 
 # name, model, (x, z), note
 PLACEMENTS = [
-    # Splice Lab plaza (all face the plaza centre)
-    ("Lab", "Spawn", "Plaza_SpawnPad", (0.0, 12.0), "players spawn here, facing -Z"),
-    ("Lab", "Fountain", "Plaza_Fountain", (0.0, 0.0), "centre piece"),
-    ("Lab", "Travel pad to Mutant Simulator", "World_TravelPad", plaza_pt(-90), "towards the Sim island"),
-    ("Lab", "Travel pad to Feral Wilds", "World_TravelPad", plaza_pt(WILDS_DIR), "towards the Wilds; sign shows Lv. 5+"),
-    ("Lab", "Specimen Shop", "Shop_Stall", plaza_pt(20), "opens the Shop panel (Specimens tab)"),
-    ("Lab", "Mutant Dealer", "Shop_DealerStall", plaza_pt(90), "opens the Shop panel (Dealer tab); 4 stock pedestals"),
-    ("Lab", "Mutant Wheel", "Lab_SpinWheel", plaza_pt(160), "opens the Spin panel"),
-    ("Lab", "Quest board", "World_QuestBoard", plaza_pt(215), "Lab quests (splice3)"),
-    ("Lab", "Codes terminal", "Plaza_CodesTerminal", plaza_pt(125), "opens the Codes panel"),
-    ("Lab", "Leaderboard", "Plaza_Leaderboard", plaza_pt(55), "optional: top coins / level on this server"),
+    # the middle of the street
+    ("Lab", "Spawn", "Plaza_SpawnPad", (0.0, 0.0), "players spawn here, facing north"),
+    ("Lab", "Travel pad to Mutant Simulator", "World_TravelPad", (-24.0, 0.0), "faces the spawn"),
+    ("Lab", "Travel pad to Feral Wilds", "World_TravelPad", (24.0, 0.0), "faces the spawn; sign shows Lv. 5+"),
+    ("Lab", "Quest board", "World_QuestBoard", (-14.0, -10.5), "faces the street, next to the spawn"),
+    # west end: Mutant Market (buy mutants)
+    ("Lab", "Mutant Market arch", "Plaza_MarketArch", (-STREET_END, 0.0), "over the street, name on both sides"),
+    ("Lab", "Specimen Shop", "Shop_Stall", (-89.0, 0.0), "end of the street, faces east"),
+    ("Lab", "Mutant Dealer", "Shop_DealerStall", (-79.0, -24.0), "faces the street axis; 4 stock pedestals"),
+    ("Lab", "Leaderboard", "Plaza_Leaderboard", (-79.0, 24.0), "optional: top coins / level on this server"),
+    # east end: Lucky Plaza (spins, Robux store, codes)
+    ("Lab", "Lucky Plaza arch", "Plaza_MarketArch", (STREET_END, 0.0), "over the street, name on both sides"),
+    ("Lab", "Mutant Wheel", "Lab_SpinWheel", (89.0, 0.0), "end of the street, faces west"),
+    ("Lab", "Robux Store", "Shop_StoreStall", (79.0, -24.0), "faces the street axis; opens the Store panel"),
+    ("Lab", "Codes terminal", "Plaza_CodesTerminal", (79.0, 24.0), "faces the street axis; opens the Codes panel"),
 ] + [
-    ("Lab", "Player lab %d" % (i + 1), "Plot_Lab",
-     (LAB_C[0] + unit(a)[0] * LAB_BOX_R, LAB_C[1] + unit(a)[1] * LAB_BOX_R),
-     "angle %.1f deg, entrance faces the plaza" % a) for i, a in enumerate(LAB_ANGLES)
+    ("Lab", "Player lab %d" % (i + 1), "Plot_Lab", (x, z),
+     "%s side, entrance faces the street" % ("north" if side < 0 else "south")) for i, (x, z, side) in enumerate(LABS)
 ] + [
     # Mutant Simulator
     ("Sim", "Arrival point", "-", (0.0, -220.0), "World.arrival('Sim')"),
@@ -168,11 +181,13 @@ class Canvas:
 
 
 def lab_footprint(cv, origin, a_deg, detail=True, n=None):
-    """Plot_Lab seen from above. `a_deg` = direction from the plaza centre to the lab (outward)."""
+    """Plot_Lab seen from above (built at LAB_SCALE). `a_deg` = direction from the street to the lab (outward);
+    the numbers inside are design units."""
     u = unit(a_deg)              # outward
     t = (-u[1], u[0])            # across
-    def P(across, towards):      # towards = distance towards the plaza from the lab origin
-        return (origin[0] + t[0] * across - u[0] * towards, origin[1] + t[1] * across - u[1] * towards)
+    S = LAB_SCALE
+    def P(across, towards):      # towards = distance towards the street from the lab origin
+        return (origin[0] + (t[0] * across - u[0] * towards) * S, origin[1] + (t[1] * across - u[1] * towards) * S)
     W = LAB_HALF_W
     cv.poly([P(-W, LAB_WALL_FRONT), P(W, LAB_WALL_FRONT), P(W, LAB_BACK), P(-W, LAB_BACK)], (78, 214, 214), INK)
     cv.poly([P(-6.2, LAB_FRONT), P(6.2, LAB_FRONT), P(6.2, LAB_WALL_FRONT), P(-6.2, LAB_WALL_FRONT)], (78, 214, 214), INK)
@@ -181,39 +196,72 @@ def lab_footprint(cv, origin, a_deg, detail=True, n=None):
     if detail:
         cv.poly([P(-4.5, 31), P(4.5, 31), P(4.5, LAB_DIVIDER), P(-4.5, LAB_DIVIDER)], (60, 190, 196))
         for k, (ax, tw) in enumerate(LAB_PADS):
-            cv.circle(P(ax, tw), LAB_PAD_R, (255, 255, 255), (60, 190, 196), 3)
+            cv.circle(P(ax, tw), LAB_PAD_R * S, (255, 255, 255), (60, 190, 196), 3)
         cv.line(P(-24, LAB_DIVIDER), P(-4, LAB_DIVIDER), (40, 140, 160), 4)
         cv.line(P(4, LAB_DIVIDER), P(24, LAB_DIVIDER), (40, 140, 160), 4)
-        cv.circle(P(0, 5), 2.8, (255, 240, 150), INK, 1)
+        cv.circle(P(0, 5), 2.8 * S, (255, 240, 150), INK, 1)
     if n is not None:
-        cv.label(P(0, -12), "Lab %d" % n, 18 if detail else 13, bold=True)
+        cv.label(P(0, -12), "Lab %d" % n, 20 if detail else 11, bold=True)
+        if detail:
+            cv.label(P(0, -22), "Mutant Zone", 14)
+            cv.label(P(0, 26), "Splicers", 13, fill=(40, 90, 120), stroke=WHITE)
     return P
 
 
-def plaza(cv, big=True):
-    cv.circle(LAB_C, PLAZA_R, (232, 238, 246), (60, 190, 196), 4)
-    for name, label_, model, pos, note in PLACEMENTS:
-        if name != "Lab" or model == "Plot_Lab":
+FLOORS = [  # name, centre (x, z), size (x, z), RGB: flat floor parts on the grass (top 0.1 above it)
+    # the street stops where the court floors start: overlapping floors with the same top flicker (z-fighting)
+    ("Street", (0.0, 0.0), (2 * COURT_X[0], 2 * STREET_HALF), (235, 215, 169)),
+    ("MutantMarketFloor", (-(COURT_X[0] + COURT_X[1]) / 2, 0.0), (COURT_X[1] - COURT_X[0], 2 * COURT_HALF_Z),
+     (255, 244, 220)),
+    ("LuckyPlazaFloor", ((COURT_X[0] + COURT_X[1]) / 2, 0.0), (COURT_X[1] - COURT_X[0], 2 * COURT_HALF_Z),
+     (255, 244, 220)),
+]
+
+
+def rect(cx, cz, hx, hz):
+    return [(cx - hx, cz - hz), (cx + hx, cz - hz), (cx + hx, cz + hz), (cx - hx, cz + hz)]
+
+
+def street_props(cv, big=True):
+    for name, label_, model_, pos, note in PLACEMENTS:
+        if name != "Lab" or model_ == "Plot_Lab":
             continue
-        col = {"World_TravelPad": (120, 230, 190), "Plaza_SpawnPad": (255, 236, 120)}.get(model, (255, 160, 200))
-        r = 4.5 if model in ("World_TravelPad", "Plaza_SpawnPad", "Plaza_Fountain") else 3.4
+        if model_ == "Plaza_MarketArch":
+            cv.line((pos[0], -18.4), (pos[0], 18.4), (60, 190, 196), max(3, int(2.0 * cv.ppu)))
+            for sz in (-16.0, 16.0):
+                cv.circle((pos[0], sz), 2.0, (255, 255, 255), INK, 2)
+            if big:
+                cv.label((pos[0] - math.copysign(7.0, pos[0]), -10.5), "arch", 14)
+            continue
+        col = {"World_TravelPad": (120, 230, 190), "Plaza_SpawnPad": (255, 236, 120),
+               "Shop_StoreStall": (120, 190, 255), "Lab_SpinWheel": (255, 150, 220)}.get(model_, (255, 160, 200))
+        r = {"Plaza_SpawnPad": 8.0, "World_TravelPad": 4.7, "Shop_DealerStall": 4.5, "Shop_Stall": 4.0,
+             "Shop_StoreStall": 4.0, "Lab_SpinWheel": 4.0}.get(model_, 2.6)
         cv.circle(pos, r, col, INK, 2)
         if big:
-            below = pos[1] > 5.0
-            cv.label(pos, label_.replace("Travel pad to ", "To "), 15,
-                     dy=(r * cv.ppu + 12) if below else -(r * cv.ppu + 12))
+            txt = label_.replace("Travel pad to ", "To ")
+            if model_ == "Plaza_SpawnPad":
+                cv.label(pos, "SPAWN", 18, bold=True)
+            elif abs(pos[1]) < 1.0 and abs(pos[0]) > 80:          # the two stalls at the street ends
+                cv.label(pos, txt, 14, dy=-(r * cv.ppu + 12))
+            else:
+                below = pos[1] > 0.0 or model_ == "World_TravelPad"
+                cv.label(pos, txt, 14, dy=(r * cv.ppu + 12) if below else -(r * cv.ppu + 12))
 
 
 def draw_lab_island(cv, detail=True):
-    cv.island(LAB_C, LAB_R)
-    for a in range(0, 360, 45):            # alleys between labs
-        u = unit(a)
-        cv.line((u[0] * PLAZA_R, u[1] * PLAZA_R), (u[0] * (LAB_R - 12), u[1] * (LAB_R - 12)), (214, 196, 150),
-                int(7 * cv.ppu))
-    for i, a in enumerate(LAB_ANGLES):
-        u = unit(a)
-        lab_footprint(cv, (u[0] * LAB_RING, u[1] * LAB_RING), a, detail, i + 1)
-    plaza(cv, detail)
+    hx, hz = LAB_HALF
+    cv.poly(rect(LAB_C[0], LAB_C[1], hx, hz), SAND)
+    cv.poly(rect(LAB_C[0], LAB_C[1], hx - GRASS_IN, hz - GRASS_IN), GRASS)
+    for name, c, size, col in FLOORS:
+        cv.poly(rect(c[0], c[1], size[0] / 2, size[1] / 2), col, (200, 180, 130) if detail else None, 2)
+    for i, (x, z, side) in enumerate(LABS):
+        lab_footprint(cv, (x, side * LAB_ORIGIN_Z), 90.0 * side, detail, i + 1)
+    street_props(cv, detail)
+    if detail:
+        cv.label((-80.0, 36.5), "MUTANT MARKET", 20, (255, 236, 120), True)
+        cv.label((80.0, 36.5), "LUCKY PLAZA", 20, (255, 236, 120), True)
+        cv.label((0.0, 10.5), "the street", 14, (120, 90, 40), stroke=WHITE)
 
 
 def draw_sim(cv, detail=True):
@@ -269,12 +317,12 @@ def draw_wilds(cv, detail=True):
 
 def world_map():
     cv = Canvas(-180, -500, 540, 180, 1.9, "Splice a Mutant - world map (v0.2)")
-    for c, r in ((LAB_C, LAB_R), (SIM_C, SIM_R), (WILDS_C, WILDS_R)):
+    for c, r in ((SIM_C, SIM_R), (WILDS_C, WILDS_R)):
         cv.island(c, r)
     draw_lab_island(cv, False)
     draw_sim(cv, False)
     draw_wilds(cv, False)
-    cv.label((LAB_C[0], LAB_C[1] + LAB_R + 14), "SPLICE LAB (spawn)", 24, (255, 236, 120), True)
+    cv.label((LAB_C[0], LAB_C[1] + LAB_HALF[1] + 14), "SPLICE LAB (spawn)", 24, (255, 236, 120), True)
     cv.label((SIM_C[0], SIM_C[1] - SIM_R - 12), "MUTANT SIMULATOR", 24, (255, 236, 120), True)
     cv.label((WILDS_C[0], WILDS_C[1] + WILDS_R + 14), "FERAL WILDS (Lv. 5+)", 24, (255, 236, 120), True)
     cv.compass()
@@ -283,10 +331,12 @@ def world_map():
 
 
 def lab_map():
-    cv = Canvas(-165, -165, 165, 165, 4.2, "Splice Lab island - plaza + 8 player labs")
+    cv = Canvas(-114, -92, 114, 92, 6.6, "Splice Lab island - 6 labs on one street, shops at both ends")
     draw_lab_island(cv, True)
     cv.compass()
     cv.scalebar(20)
+    walk = "Spawn to the furthest shop: about 85 studs, 5 seconds at WalkSpeed 16. Island 212 x 168 studs."
+    cv.d.text((cv.W - 24, cv.H - 22), walk, font=cv.f(17), fill=WHITE, anchor="rs", stroke_width=3, stroke_fill=INK)
     cv.save("Lab_Island_Layout.png")
 
 
@@ -326,7 +376,10 @@ BOARD_TEXT = {
     "Crater sign (Lv. 25-40)": ("Crater  Lv. 25-40", "_Sign"),
     "Goo Marsh gate arch": ("Goo Marsh", "_Sign"),
     "Treasure Vault gate arch": ("Treasure Vault", "_Sign"),
+    "Mutant Market arch": ("MUTANT MARKET", "_Sign"),
+    "Lucky Plaza arch": ("LUCKY PLAZA", "_Sign"),
 }
+BACK_BOARD = {"Plaza_MarketArch": "Plaza_MarketArch_SignBack"}   # boards whose name also goes on the back
 ISLAND_TITLE = {"Sim": "Mutant Simulator", "Wilds": "Feral Wilds"}
 
 
@@ -336,7 +389,10 @@ def face_point(isl, what, model_, pos):
     if isl == "Lab":
         if model_ in ("Plaza_Fountain", "Plaza_SpawnPad"):
             return (x, z - 100.0)            # north, towards the Mutant Simulator
-        return LAB_C                         # everything else (labs too) faces the plaza centre
+        if model_ in ("Plot_Lab", "World_QuestBoard", "Shop_DealerStall", "Plaza_Leaderboard",
+                      "Shop_StoreStall", "Plaza_CodesTerminal"):
+            return (x, 0.0)                  # straight at the street
+        return LAB_C                         # travel pads, arches and the stalls at the street ends: the middle
     if isl == "Sim":
         if model_ in ("Sim_ZoneGate", "Sim_UnlockKiosk"):
             return (x, z + 100.0)            # +Z: the side the player comes from
@@ -370,9 +426,15 @@ def write_lua():
         extra = ""
         if text:
             extra = ', text = "%s", board = "%s"' % (text, model_ + suffix)
+            if model_ in BACK_BOARD:
+                extra += ', back = "%s"' % BACK_BOARD[model_]
         rows.append('\t{ id = "%s", model = "%s", x = %.2f, z = %.2f, faceX = %.2f, faceZ = %.2f%s },'
                     % (ident, model_, pos[0], pos[1], fx, fz, extra))
-    src = LUA_TEMPLATE.replace("%PLACEMENTS%", "\n".join(rows)).replace("%LABS%", "\n".join(labs))
+    floors = ["\t{ name = \"%s\", x = %.1f, z = %.1f, sizeX = %.1f, sizeZ = %.1f, color = Color3.fromRGB(%d, %d, %d) },"
+              % ((n, c[0], c[1], sz[0], sz[1]) + col) for n, c, sz, col in FLOORS]
+    src = (LUA_TEMPLATE.replace("%PLACEMENTS%", "\n".join(rows)).replace("%LABS%", "\n".join(labs))
+           .replace("%FLOORS%", "\n".join(floors))
+           .replace("%ISLAND%", "sizeX = %d, sizeZ = %d" % (2 * LAB_HALF[0], 2 * LAB_HALF[1])))
     os.makedirs(os.path.dirname(LUA_OUT), exist_ok=True)
     with open(LUA_OUT, "w") as f:
         f.write(src)
@@ -390,7 +452,9 @@ LUA_TEMPLATE = r"""--[[
 		-- placed["Lab_MutantWheel"] is the spin wheel model: hook its ProximityPrompt etc.
 
 	Player labs (Plot_Lab) are not placed by placeAll: World.buildLab places one per lab
-	slot with WorldProps.place(lab, L.x, L.z, L.faceX, L.faceZ) for L in WorldProps.LABS.
+	slot with WorldProps.place(lab, L.x, L.z, L.faceX, L.faceZ) for L in WorldProps.LABS
+	(6 labs: 1-3 on the north side of the street, 4-6 on the south side, west to east).
+	WorldProps.buildFloors(parent) lays the street and the two shop-court floors.
 
 	Positions are Roblox studs (x, z): footprint centres on the island top (y = GROUND_Y).
 	"face" is the point the model's front turns towards.
@@ -411,6 +475,14 @@ WorldProps.PLACEMENTS = {
 
 WorldProps.LABS = {
 %LABS%
+}
+
+-- Splice Lab island: a 212 x 168 rectangle (Config.Islands.Lab.size); the street runs east-west.
+WorldProps.LAB_ISLAND = { %ISLAND% }
+
+-- Flat floors on the Lab island grass, centred at (x, z); their tops sit 0.1 above GROUND_Y.
+WorldProps.FLOORS = {
+%FLOORS%
 }
 
 -- The face of a part that looks out of the model's front (for SurfaceGuis).
@@ -437,11 +509,23 @@ function WorldProps.place(model, x, z, faceX, faceZ, groundY)
 	return model
 end
 
--- Big rounded words on a flat board part (sign boards, kiosk screens).
-function WorldProps.label(part, text, color)
+-- The opposite face (boards that face out of the model's back, like Plaza_MarketArch_SignBack).
+function WorldProps.backFace()
+	if WorldProps.FRONT_IS_PLUS_Z then
+		return Enum.NormalId.Front
+	end
+	return Enum.NormalId.Back
+end
+
+-- Big rounded words on a flat board part (sign boards, kiosk screens). onBack: the board faces backwards.
+function WorldProps.label(part, text, color, onBack)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Label"
-	gui.Face = WorldProps.frontFace()
+	if onBack then
+		gui.Face = WorldProps.backFace()
+	else
+		gui.Face = WorldProps.frontFace()
+	end
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	gui.PixelsPerStud = 50
 	gui.LightInfluence = 0
@@ -478,6 +562,10 @@ function WorldProps.placeAll(props, parent)
 				if board then
 					WorldProps.label(board, p.text)
 				end
+				local back = p.back and m:FindFirstChild(p.back, true)
+				if back then
+					WorldProps.label(back, p.text, nil, true)
+				end
 			end
 			m.Parent = parent
 			placed[p.id] = m
@@ -486,6 +574,26 @@ function WorldProps.placeAll(props, parent)
 		end
 	end
 	return placed
+end
+
+-- Lay the street and shop-court floors (anchored, no shadows) under `parent`.
+function WorldProps.buildFloors(parent)
+	local made = {}
+	for _, f in ipairs(WorldProps.FLOORS) do
+		local part = Instance.new("Part")
+		part.Name = f.name
+		part.Anchored = true
+		part.CastShadow = false
+		part.Material = Enum.Material.SmoothPlastic
+		part.Color = f.color
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Size = Vector3.new(f.sizeX, 0.4, f.sizeZ)
+		part.CFrame = CFrame.new(f.x, WorldProps.GROUND_Y - 0.1, f.z)
+		part.Parent = parent
+		made[f.name] = part
+	end
+	return made
 end
 
 return WorldProps

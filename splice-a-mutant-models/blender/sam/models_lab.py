@@ -144,8 +144,9 @@ def lab_tank_slot_locked(m):
     m.meta["render"] = dict(view=(0.5, -1.0, 0.65))
 
 
-@model("Lab_Splicer", CAT, "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, "
-       "right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). "
+@model("Lab_Splicer", CAT, "The Splicer, about 12.2 wide x 6.7 deep x 8.9 tall (built at the lab's LAB_SCALE 0.75 "
+       "so it fits a Plot_Lab Splicer pad). Parent mutants stand in the two pods (floors: left (-3.9,0,1.43) pink, "
+       "right (3.9,0,1.43) blue); the child appears in the centre chamber (floor (0,0.45,1.58)). "
        "Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui on its front side). "
        "Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). "
        "Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).")
@@ -220,6 +221,7 @@ def lab_splicer(m):
              segs=12, rings=8)
     m.set_group(m.name)
     m.meta["render"] = dict(view=(0.45, -1.0, 0.45))
+    m.meta["bake_scale"] = 0.75      # = models_building.LAB_SCALE: fits the Plot_Lab Splicer pads
 
 
 @model("Lab_Dissolver", CAT, "Dissolver: drop a spare mutant into the funnel, DNA Shards come out of the chute "

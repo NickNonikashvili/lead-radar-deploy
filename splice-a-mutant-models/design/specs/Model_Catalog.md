@@ -10,10 +10,10 @@ Sizes are W × D × H in studs at kit scale (mutants are scaled in game: see `Mu
 
 | Status | Models |
 |---|---|
-| needed for v0.2 | 99 |
-| optional | 17 |
+| needed for v0.2 | 100 |
+| optional | 18 |
 | later / spare | 61 |
-| **total** | **177** (1,771,788 triangles) |
+| **total** | **179** (1,794,266 triangles) |
 
 ## Mutants
 
@@ -55,15 +55,17 @@ Placed by `WorldProps.placeAll` and `World.buildLab`.
 
 | | Model | Status | Use in v0.2 | Size (studs) | Tris | Script parts |
 |---|---|---|---|---|---|---|
-| <img src="../../previews/icons/Plot_Lab.png" width="64"> | `Plot_Lab` | **needed** | each player's lab: splicer room + Mutant Zone (8 per server) | 52.7 × 72.95 × 15.1 | 50,300 | `…_Floor`, `…_MutantZone`, `…_MutantSpawn`, `…_Slime`, `…_Pillars`, `…_Entrance`, `…_Sign`, `…_SplicerPad1`, `…_SplicerPad2`, `…_Divider`, `…_ZoneSign`, `…_GateLeft`, `…_GateRight`, `…_Decor` |
-| <img src="../../previews/icons/Lab_Splicer.png" width="64"> | `Lab_Splicer` | **needed** | two per lab, on the Splicer pads (pad 2 = Triple Splicer) | 16.2 × 8.88 × 11.87 | 12,204 | `…_Helix`, `…_Screen`, `…_Button` |
+| <img src="../../previews/icons/Plot_Lab.png" width="64"> | `Plot_Lab` | **needed** | each player's lab: splicer room + Mutant Zone (6 per server, 3 each side of the street) | 39.52 × 54.71 × 11.32 | 50,300 | `…_Floor`, `…_MutantZone`, `…_MutantSpawn`, `…_Slime`, `…_Pillars`, `…_Entrance`, `…_Sign`, `…_SplicerPad1`, `…_SplicerPad2`, `…_Divider`, `…_ZoneSign`, `…_GateLeft`, `…_GateRight`, `…_Decor` |
+| <img src="../../previews/icons/Lab_Splicer.png" width="64"> | `Lab_Splicer` | **needed** | two per lab, on the Splicer pads (pad 2 = Triple Splicer) | 12.15 × 6.66 × 8.9 | 12,204 | `…_Helix`, `…_Screen`, `…_Button` |
 | <img src="../../previews/icons/Lab_SpinWheel.png" width="64"> | `Lab_SpinWheel` | **needed** | Mutant Wheel, opens the Spin panel | 10.1 × 6.13 × 13.38 | 12,984 | `…_Wheel`, `…_Pointer`, `…_Sign`, `…_Button` |
 | <img src="../../previews/icons/Shop_Stall.png" width="64"> | `Shop_Stall` | **needed** | Specimen Shop, opens the Shop panel | 14.54 × 5.44 × 11.25 | 10,040 | `…_Tag1`, `…_Tag2`, `…_Tag3`, `…_Tag4`, `…_Tag5`, `…_Tag6`, `…_Sign`, `…_Screen` |
 | <img src="../../previews/icons/Shop_DealerStall.png" width="64"> | `Shop_DealerStall` | **needed** | Mutant Dealer, 4 stock mutants on display | 19.23 × 7.19 × 11.3 | 18,124 | `…_Slot1`, `…_Tag1`, `…_Slot2`, `…_Tag2`, `…_Slot3`, `…_Tag3`, `…_Slot4`, `…_Tag4`, `…_Sign`, `…_Timer` |
+| <img src="../../previews/icons/Shop_StoreStall.png" width="64"> | `Shop_StoreStall` | **needed** | Robux Store booth in the Lucky Plaza, opens the Store panel | 15.8 × 7.19 × 13.6 | 12,614 | `…_Counter`, `…_Tag1`, `…_Tag2`, `…_Tag3`, `…_Screen`, `…_Sign` |
+| <img src="../../previews/icons/Plaza_MarketArch.png" width="64"> | `Plaza_MarketArch` | **needed** | arch at each end of the street: MUTANT MARKET / LUCKY PLAZA | 36.8 × 4.71 × 20.7 | 9,864 | `…_Sign`, `…_SignBack` |
 | <img src="../../previews/icons/World_TravelPad.png" width="64"> | `World_TravelPad` | **needed** | travel pads on all three islands (6) | 9.34 × 10.27 × 7.85 | 4,756 | `…_Pad`, `…_Sign` |
 | <img src="../../previews/icons/World_QuestBoard.png" width="64"> | `World_QuestBoard` | **needed** | quest boards on all three islands (3) | 9.71 × 3.25 × 9.33 | 9,862 | `…_Board` |
 | <img src="../../previews/icons/Plaza_SpawnPad.png" width="64"> | `Plaza_SpawnPad` | **needed** | spawn point | 16 × 16 × 1.79 | 5,316 |  |
-| <img src="../../previews/icons/Plaza_Fountain.png" width="64"> | `Plaza_Fountain` | **needed** | plaza centre piece | 15.4 × 15.4 × 8.7 | 10,844 |  |
+| <img src="../../previews/icons/Plaza_Fountain.png" width="64"> | `Plaza_Fountain` | optional | decoration; the compact street has no room for it at the spawn | 15.4 × 15.4 × 8.7 | 10,844 |  |
 | <img src="../../previews/icons/Plaza_CodesTerminal.png" width="64"> | `Plaza_CodesTerminal` | **needed** | opens the Codes panel | 3.9 × 2.8 × 7.65 | 4,176 | `…_Screen` |
 | <img src="../../previews/icons/Plaza_Leaderboard.png" width="64"> | `Plaza_Leaderboard` | optional | top coins / level on the server | 12.4 × 2.5 × 13.61 | 2,052 | `…_Screen` |
 | <img src="../../previews/icons/Shop_SpecimenJar.png" width="64"> | `Shop_SpecimenJar` | optional | jar for the Specimen Shop counter spots | 2.12 × 2.12 × 3.13 | 3,626 | `…_Specimen` |

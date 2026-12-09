@@ -151,7 +151,7 @@ stat points in Power, punches alone take about 3.5–10 s on the Lv 5–38 enemi
 | Code key | `Lab` | `Sim` | `Wilds` |
 | Centre / radius | (0, 0, 0) / 95 | (0, 0, -330) / 130 | (360, 0, -170) / 150 |
 | Travel from level | 1 | 1 | 5 |
-| What is there | Spawn, Splicer, Shop, Spin wheel, 8 player labs with 16 zone-slot spots each, travel pads | 3 zones in a row along -Z: Crystal Field (free), Goo Marsh (2,500), Treasure Vault (60,000); a quest board; travel pads | 3 areas: Shore (Lv 1–10), Jungle (10–25), Crater (25–40); 9 enemy types × 4; 2 timed bosses; a quest board; travel pads |
+| What is there | Spawn, Splicer, Shop, Spin wheel, 8 player labs with 16 zone-slot spots each, travel pads (v0.2 code; the art pass makes it 6 labs on one street with the shops at both ends: `specs/World_Layout.md`) | 3 zones in a row along -Z: Crystal Field (free), Goo Marsh (2,500), Treasure Vault (60,000); a quest board; travel pads | 3 areas: Shore (Lv 1–10), Jungle (10–25), Crater (25–40); 9 enemy types × 4; 2 timed bosses; a quest board; travel pads |
 | Borrowed from | Grow a Garden (idle income that grows offline, rotating stock) plus our own Splicer | Pet Simulator (pets that smash objects for coins, zones you buy open) | Blox Fruits (level-gated areas, "Lv. N Name" enemies, quests, bosses) |
 | Why it exists | The home base: the money engine and the place where mutants get stronger | The early-game XP and the steady coin farm; gives pets a job | The XP engine after Lv 10, the source of essences and Catalysts, and the place where element choice matters |
 | Main modules | `World.buildLab`, `Shop`, `Spin`, `Actions.StartSplice` | `World.buildSim`, `Breakables`, `Pets` | `World.buildWilds`, `Combat` |
