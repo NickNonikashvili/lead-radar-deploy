@@ -25,6 +25,8 @@ scary.
 
 * **Units:** 1 Blender unit = 1 stud. A Roblox character is about 5 studs tall; a tank is 8.7 studs tall.
 * **Orientation:** every model faces Blender's front view (−Y), stands on the ground (z = 0) and is centred.
+  Positions quoted in the model descriptions (pod floors, slots) are Blender coordinates (x, y, z with Z up). In Roblox,
+  height is Y.
 * **One palette texture for the whole game.** Every face's UVs point at a flat colour swatch in
   `textures/Palette_Normal.png`. All models share that single tiny image. To change a colour, edit the swatch,
   or edit `PALETTE` in `blender/sam/core.py` and rebuild.
