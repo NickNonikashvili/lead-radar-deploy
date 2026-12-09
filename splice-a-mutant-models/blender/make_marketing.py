@@ -275,10 +275,12 @@ def title(lines, center_z=0.0, seed=7, line_gap=0.16, outline="#3A1B6E"):
                 tilt = rnd.uniform(-7, 7)
                 bob = rnd.uniform(-0.05, 0.05) * size
                 depth = size * 0.22
-                _letter(ch, size, depth, 0.0, mat, (cx, 0, z + bob), tilt)
-                # outline layer sits well behind the front letters so it never pokes through a neighbour
+                # neighbours are staggered in depth so tilted letters overlap instead of cutting into
+                # each other; the outline layer sits behind every front letter
+                stag = depth * 1.2 * (k % 2)
+                _letter(ch, size, depth, 0.0, mat, (cx, -stag, z + bob), tilt)
                 _letter(ch, size, depth, size * 0.085, out_mat,
-                        (cx + size * 0.02, depth * 1.6, z + bob - size * 0.03), tilt)
+                        (cx + size * 0.02, depth * 1.6 + stag, z + bob - size * 0.03), tilt)
                 if k in drips:
                     dx, ln = drips[k]
                     _drip(cx + dx * w, z + bob + size * 0.1, size * 0.15, ln * size, mat, out_mat,
