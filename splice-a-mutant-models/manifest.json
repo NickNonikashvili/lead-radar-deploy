@@ -2,7 +2,7 @@
  {
   "name": "Body_Blob",
   "category": "MutantBodies",
-  "desc": "Tier 1 body (shop 10 Biomass) - mint gumdrop slime",
+  "desc": "v0.2 body 1 (power 1) - mint gumdrop slime",
   "dims": [
    3.3,
    3.34,
@@ -29,7 +29,7 @@
  {
   "name": "Body_Slug",
   "category": "MutantBodies",
-  "desc": "Tier 2 body (shop 60) - lilac slug with eye stalks",
+  "desc": "v0.2 body 2 (power 2.5) - lilac slug with eye stalks",
   "dims": [
    2.1,
    4.57,
@@ -56,7 +56,7 @@
  {
   "name": "Body_Crab",
   "category": "MutantBodies",
-  "desc": "Tier 3 body (shop 400) - coral crab with big mitten claws",
+  "desc": "v0.2 body 3 (power 6) - coral crab with big mitten claws",
   "dims": [
    5.1,
    3.54,
@@ -83,7 +83,7 @@
  {
   "name": "Body_Frog",
   "category": "MutantBodies",
-  "desc": "Tier 4 body (shop 2,500) - chubby green frog",
+  "desc": "v0.2 body 4 (power 15) - chubby green frog",
   "dims": [
    3.2,
    2.68,
@@ -110,7 +110,7 @@
  {
   "name": "Body_Bat",
   "category": "MutantBodies",
-  "desc": "Tier 5 body (shop 15,000) - round plum bat with tiny fangs",
+  "desc": "v0.2 body 5 (power 40) - round plum bat with tiny fangs",
   "dims": [
    4.57,
    2.31,
@@ -137,7 +137,7 @@
  {
   "name": "Body_Worm",
   "category": "MutantBodies",
-  "desc": "Tier 6 body (shop 90,000) - pink banded worm rising up",
+  "desc": "v0.2 body 6 (power 100) - pink banded worm rising up",
   "dims": [
    2.0,
    3.86,
@@ -1324,7 +1324,7 @@
  {
   "name": "Aura_Gold",
   "category": "MutantAuras",
-  "desc": "x2.5 - gold sparkle ring (sized for the Blob)",
+  "desc": "v0.2 aura 2 (power x1.8) - gold sparkle ring (sized for the Blob)",
   "dims": [
    4.5,
    4.5,
@@ -1350,9 +1350,42 @@
   }
  },
  {
+  "name": "Aura_Diamond",
+  "category": "MutantAuras",
+  "desc": "v0.2 aura 3 (power x3) - ice ring with floating diamonds (sized for the Blob)",
+  "dims": [
+   4.56,
+   4.48,
+   3.28
+  ],
+  "tris": 2284,
+  "parts": [
+   {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
   "name": "Aura_Rainbow",
   "category": "MutantAuras",
-  "desc": "x6 - rainbow ring with hearts and stars (sized for the Blob)",
+  "desc": "v0.2 aura 4 (power x5) - rainbow ring with hearts and stars (sized for the Blob)",
   "dims": [
    4.52,
    4.52,
@@ -1398,9 +1431,75 @@
   }
  },
  {
+  "name": "Aura_Shadow",
+  "category": "MutantAuras",
+  "desc": "v0.2 aura 5 (power x8) - dark ring with purple flames (sized for the Blob)",
+  "dims": [
+   4.98,
+   4.74,
+   1.51
+  ],
+  "tris": 3168,
+  "parts": [
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
+  "name": "Aura_Cosmic",
+  "category": "MutantAuras",
+  "desc": "v0.2 aura 6 (power x13) - cosmic ring with stars and planets (sized for the Blob)",
+  "dims": [
+   4.58,
+   4.58,
+   3.33
+  ],
+  "tris": 3096,
+  "parts": [
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "_ref_body"
+   ]
+  }
+ },
+ {
   "name": "Aura_Toxic",
   "category": "MutantAuras",
-  "desc": "x14 - toxic bubble ring (sized for the Blob)",
+  "desc": "Spare aura from the first GDD (not in v0.2) - toxic bubble ring (sized for the Blob)",
   "dims": [
    4.52,
    4.52,
@@ -1433,7 +1532,7 @@
  {
   "name": "Aura_Void",
   "category": "MutantAuras",
-  "desc": "x35 - void ring with floating shards (sized for the Blob)",
+  "desc": "Spare aura from the first GDD (not in v0.2) - void ring with floating shards (sized for the Blob)",
   "dims": [
    4.79,
    4.79,
@@ -1464,53 +1563,25 @@
   }
  },
  {
-  "name": "Aura_Cosmic",
-  "category": "MutantAuras",
-  "desc": "x90 - cosmic ring with stars and planets (sized for the Blob)",
-  "dims": [
-   4.58,
-   4.58,
-   3.33
-  ],
-  "tris": 3096,
-  "parts": [
-   {
-    "name": "Aura_Cosmic",
-    "cls": "paint",
-    "tris": 2112
-   },
-   {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
-   },
-   {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
-   }
-  ],
-  "meta": {
-   "export_exclude_groups": [
-    "_ref_body"
-   ]
-  }
- },
- {
   "name": "Kit_Blob",
   "category": "MutantKits",
-  "desc": "Blob with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Blob with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.91,
    5.57,
    4.01
   ],
-  "tris": 60628,
+  "tris": 67720,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 3738
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -1688,6 +1759,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -1716,6 +1802,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -1748,19 +1864,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -1795,10 +1916,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -1813,18 +1942,23 @@
  {
   "name": "Kit_Slug",
   "category": "MutantKits",
-  "desc": "Slug with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Slug with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    6.96,
-   3.83
+   4.06
   ],
-  "tris": 61222,
+  "tris": 68314,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 4332
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -2002,6 +2136,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -2030,6 +2179,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -2062,19 +2241,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -2109,10 +2293,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -2127,18 +2319,23 @@
  {
   "name": "Kit_Crab",
   "category": "MutantKits",
-  "desc": "Crab with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Crab with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.91,
    5.13,
    3.48
   ],
-  "tris": 65214,
+  "tris": 72306,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 8324
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -2316,6 +2513,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -2344,6 +2556,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -2376,19 +2618,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -2423,10 +2670,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -2441,18 +2696,23 @@
  {
   "name": "Kit_Frog",
   "category": "MutantKits",
-  "desc": "Frog with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Frog with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.91,
    4.87,
    3.54
   ],
-  "tris": 63854,
+  "tris": 70946,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 6964
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -2630,6 +2890,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -2658,6 +2933,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -2690,19 +2995,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -2737,10 +3047,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -2755,18 +3073,23 @@
  {
   "name": "Kit_Bat",
   "category": "MutantKits",
-  "desc": "Bat with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Bat with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.91,
    4.18,
    3.78
   ],
-  "tris": 61370,
+  "tris": 68462,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 4480
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -2944,6 +3267,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -2972,6 +3310,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -3004,19 +3372,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -3051,10 +3424,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -3069,18 +3450,23 @@
  {
   "name": "Kit_Worm",
   "category": "MutantKits",
-  "desc": "Worm with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Worm with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    6.39,
    4.66
   ],
-  "tris": 62812,
+  "tris": 69904,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 5922
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -3258,6 +3644,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -3286,6 +3687,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -3318,19 +3749,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -3365,10 +3801,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -3383,18 +3827,23 @@
  {
   "name": "Kit_Axolotl",
   "category": "MutantKits",
-  "desc": "Axolotl with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Axolotl with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    5.96,
    3.45
   ],
-  "tris": 66284,
+  "tris": 73376,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 9394
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -3572,6 +4021,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -3600,6 +4064,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -3632,19 +4126,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -3679,10 +4178,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -3697,18 +4204,23 @@
  {
   "name": "Kit_Yeti",
   "category": "MutantKits",
-  "desc": "Yeti with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Yeti with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    6.21,
    5.2,
    4.4
   ],
-  "tris": 65526,
+  "tris": 72618,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 8636
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -3886,6 +4398,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -3914,6 +4441,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -3946,19 +4503,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -3993,10 +4555,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -4011,18 +4581,23 @@
  {
   "name": "Kit_Kraken",
   "category": "MutantKits",
-  "desc": "Kraken with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Kraken with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    6.21,
    5.6,
    4.41
   ],
-  "tris": 65062,
+  "tris": 72154,
   "parts": [
    {
     "name": "Body",
     "cls": "paint",
     "tris": 8172
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -4200,6 +4775,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -4228,6 +4818,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -4260,19 +4880,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -4307,10 +4932,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -4325,13 +4958,13 @@
  {
   "name": "Kit_Griffin",
   "category": "MutantKits",
-  "desc": "Griffin with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Griffin with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    5.1,
    3.89
   ],
-  "tris": 65188,
+  "tris": 72280,
   "parts": [
    {
     "name": "Body",
@@ -4347,6 +4980,11 @@
     "name": "BodySlot_tail",
     "cls": "paint",
     "tris": 616
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -4524,6 +5162,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -4552,6 +5205,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -4584,19 +5267,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -4631,10 +5319,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -4649,13 +5345,13 @@
  {
   "name": "Kit_Kitsune",
   "category": "MutantKits",
-  "desc": "Kitsune with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Kitsune with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    4.89,
    4.16
   ],
-  "tris": 64232,
+  "tris": 71324,
   "parts": [
    {
     "name": "Body",
@@ -4666,6 +5362,11 @@
     "name": "BodySlot_tail",
     "cls": "paint",
     "tris": 1134
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -4843,6 +5544,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -4871,6 +5587,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -4903,19 +5649,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -4950,10 +5701,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -4968,13 +5727,13 @@
  {
   "name": "Kit_Dragon",
   "category": "MutantKits",
-  "desc": "Dragon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Dragon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    4.91,
    4.35
   ],
-  "tris": 64996,
+  "tris": 72088,
   "parts": [
    {
     "name": "Body",
@@ -5000,6 +5759,11 @@
     "name": "BodySlot_spine",
     "cls": "paint",
     "tris": 392
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -5177,6 +5941,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -5205,6 +5984,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -5237,19 +6046,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -5284,10 +6098,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -5302,13 +6124,13 @@
  {
   "name": "Kit_Unicorn",
   "category": "MutantKits",
-  "desc": "Unicorn with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Unicorn with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.62,
    5.39,
    3.84
   ],
-  "tris": 65614,
+  "tris": 72706,
   "parts": [
    {
     "name": "Body",
@@ -5329,6 +6151,11 @@
     "name": "BodySlot_tail",
     "cls": "paint",
     "tris": 890
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -5506,6 +6333,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -5534,6 +6376,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -5566,19 +6438,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -5613,10 +6490,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -5631,13 +6516,13 @@
  {
   "name": "Kit_Phoenix",
   "category": "MutantKits",
-  "desc": "Phoenix with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Phoenix with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.91,
    4.48,
    3.68
   ],
-  "tris": 63808,
+  "tris": 70900,
   "parts": [
    {
     "name": "Body",
@@ -5668,6 +6553,11 @@
     "name": "BodySlot_tail__Neon_Yellow",
     "cls": "neon",
     "tris": 348
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -5845,6 +6735,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -5873,6 +6778,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -5905,19 +6840,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -5952,10 +6892,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -5970,13 +6918,13 @@
  {
   "name": "Kit_Angel",
   "category": "MutantKits",
-  "desc": "Angel with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Angel with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.44,
    4.45,
    4.32
   ],
-  "tris": 65246,
+  "tris": 72338,
   "parts": [
    {
     "name": "Body",
@@ -5992,6 +6940,11 @@
     "name": "BodySlot_wings",
     "cls": "paint",
     "tris": 2496
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -6169,6 +7122,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -6197,6 +7165,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -6229,19 +7227,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -6276,10 +7279,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -6294,13 +7305,13 @@
  {
   "name": "Kit_Demon",
   "category": "MutantKits",
-  "desc": "Demon with every trait and aura pre-fitted as separate named parts (delete what the DNA lacks)",
+  "desc": "Demon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses.",
   "dims": [
    5.2,
    4.04,
    4.18
   ],
-  "tris": 62400,
+  "tris": 69492,
   "parts": [
    {
     "name": "Body",
@@ -6321,6 +7332,11 @@
     "name": "BodySlot_tail",
     "cls": "paint",
     "tris": 488
+   },
+   {
+    "name": "Feral",
+    "cls": "paint",
+    "tris": 184
    },
    {
     "name": "Trait_Horns",
@@ -6498,6 +7514,21 @@
     "tris": 936
    },
    {
+    "name": "Aura_Diamond__Neon_Ice",
+    "cls": "neon",
+    "tris": 960
+   },
+   {
+    "name": "Aura_Diamond__Neon_EyeWhite",
+    "cls": "neon",
+    "tris": 908
+   },
+   {
+    "name": "Aura_Diamond",
+    "cls": "paint",
+    "tris": 416
+   },
+   {
     "name": "Aura_Rainbow__Neon_Red",
     "cls": "neon",
     "tris": 284
@@ -6526,6 +7557,36 @@
     "name": "Aura_Rainbow__Neon_Purple",
     "cls": "neon",
     "tris": 176
+   },
+   {
+    "name": "Aura_Shadow",
+    "cls": "paint",
+    "tris": 1760
+   },
+   {
+    "name": "Aura_Shadow__Neon_Purple",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Shadow__Neon_Violet",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Aura_Cosmic",
+    "cls": "paint",
+    "tris": 2112
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Cyan",
+    "cls": "neon",
+    "tris": 768
+   },
+   {
+    "name": "Aura_Cosmic__Neon_Star",
+    "cls": "neon",
+    "tris": 216
    },
    {
     "name": "Aura_Toxic__Neon_ToxicGreen",
@@ -6558,19 +7619,24 @@
     "tris": 768
    },
    {
-    "name": "Aura_Cosmic",
+    "name": "Element_Water",
     "cls": "paint",
-    "tris": 2112
+    "tris": 344
    },
    {
-    "name": "Aura_Cosmic__Neon_Cyan",
-    "cls": "neon",
-    "tris": 768
+    "name": "Element_Fire",
+    "cls": "paint",
+    "tris": 336
    },
    {
-    "name": "Aura_Cosmic__Neon_Star",
-    "cls": "neon",
-    "tris": 216
+    "name": "Element_Acid",
+    "cls": "paint",
+    "tris": 552
+   },
+   {
+    "name": "Element_Lightning",
+    "cls": "paint",
+    "tris": 224
    }
   ],
   "meta": {
@@ -6605,10 +7671,18 @@
     ],
     "auras": [
      "Gold",
+     "Diamond",
      "Rainbow",
+     "Shadow",
+     "Cosmic",
      "Toxic",
-     "Void",
-     "Cosmic"
+     "Void"
+    ],
+    "elements": [
+     "Water",
+     "Fire",
+     "Acid",
+     "Lightning"
     ]
    },
    "render": {
@@ -6684,7 +7758,7 @@
  {
   "name": "Lab_Splicer",
   "category": "Lab",
-  "desc": "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui Face=Front). Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).",
+  "desc": "The Splicer. Parent mutants stand in the two pods (floors: left (-5.2,0,1.9) pink, right (5.2,0,1.9) blue); the child appears in the centre chamber (floor (0,0.6,2.1)). Lab_Splicer_Screen = flat timer screen high on the front (SurfaceGui on its front side). Lab_Splicer_Button = the big red button on the console (ClickDetector / ProximityPrompt). Lab_Splicer_Helix = DNA helix + star on top (spin it while a splice is running).",
   "dims": [
    16.2,
    8.88,
@@ -6830,7 +7904,7 @@
  {
   "name": "Lab_DexTerminal",
   "category": "Lab",
-  "desc": "Dex (collection) computer kiosk. Lab_DexTerminal_Screen is the big flat screen (SurfaceGui Face=Front, ~4.4 x 3 studs). The keyboard shelf is decorative.",
+  "desc": "Dex (collection) computer kiosk. Lab_DexTerminal_Screen is the big flat screen (SurfaceGui on its front side, ~4.4 x 3 studs). The keyboard shelf is decorative.",
   "dims": [
    5.97,
    2.89,
@@ -6862,7 +7936,7 @@
  {
   "name": "Lab_Pedestal",
   "category": "Lab",
-  "desc": "Show-off pedestal for the player's best mutant (top surface ~5 studs wide at z=3.12). Lab_Pedestal_Nameplate = flat plate on the front (SurfaceGui Face=Front for the owner / mutant name).",
+  "desc": "Show-off pedestal for the player's best mutant (top surface ~5 studs wide at z=3.12). Lab_Pedestal_Nameplate = flat plate on the front (SurfaceGui on its front side for the owner / mutant name).",
   "dims": [
    6.2,
    6.2,
@@ -7101,7 +8175,7 @@
  {
   "name": "Shop_Stall",
   "category": "Shop",
-  "desc": "Specimen Shop stall (~14.5 x 5.4 x 10.3). 6 display spots on the counter (spot-top positions in manifest meta 'slots', left to right). Shop_Stall_Screen = restock-timer strip under SHOP on the roof sign (SurfaceGui Face=Front). Shop_Stall_Tag1..6 = price tags in front of each spot (SurfaceGui Face=Front). Shop_Stall_Sign = the SHOP sign board. Decorative restock clock on the back wall.",
+  "desc": "Specimen Shop stall (~14.5 x 5.4 x 10.3). 6 display spots on the counter (spot-top positions in manifest meta 'slots', left to right). Shop_Stall_Screen = restock-timer strip under SHOP on the roof sign (SurfaceGui on its front side). Shop_Stall_Tag1..6 = price tags in front of each spot (SurfaceGui on its front side). Shop_Stall_Sign = the SHOP sign board. Decorative restock clock on the back wall.",
   "dims": [
    14.54,
    5.44,
@@ -7773,7 +8847,7 @@
  {
   "name": "Plot_Gate",
   "category": "Plot",
-  "desc": "Lab entrance arch (12.7 wide, opening 8.8 x 7.6). Plot_Gate_Sign is a flat board part: put a SurfaceGui on its Front face for the owner's name.",
+  "desc": "Lab entrance arch (12.7 wide, opening 8.8 x 7.6). Plot_Gate_Sign is a flat board part: put a SurfaceGui on its front side for the owner's name.",
   "dims": [
    13.0,
    2.66,
@@ -7810,7 +8884,7 @@
  {
   "name": "Plot_NameSign",
   "category": "Plot",
-  "desc": "Standalone sign post. Plot_NameSign_Sign is a flat board part: SurfaceGui on its Front face (player name, lab rank...).",
+  "desc": "Standalone sign post. Plot_NameSign_Sign is a flat board part: SurfaceGui on its front side (player name, lab rank...).",
   "dims": [
    5.6,
    1.0,
@@ -7906,7 +8980,7 @@
  {
   "name": "Plaza_Leaderboard",
   "category": "Plaza",
-  "desc": "Big leaderboard (12.4 wide). Plaza_Leaderboard_Screen is a flat dark board part: SurfaceGui on its Front face for the top-10 list.",
+  "desc": "Big leaderboard (12.4 wide). Plaza_Leaderboard_Screen is a flat dark board part: SurfaceGui on its front side for the top-10 list.",
   "dims": [
    12.4,
    2.5,
@@ -7965,7 +9039,7 @@
  {
   "name": "Plaza_ShowcasePedestal",
   "category": "Plaza",
-  "desc": "Showcase Arena pedestal for places 4-10 (top at 3.45). Plaza_ShowcasePedestal_Nameplate is a flat part: SurfaceGui on its Front face.",
+  "desc": "Showcase Arena pedestal for places 4-10 (top at 3.45). Plaza_ShowcasePedestal_Nameplate is a flat part: SurfaceGui on its front side.",
   "dims": [
    5.0,
    5.0,
@@ -8093,7 +9167,7 @@
  {
   "name": "Plaza_CodesTerminal",
   "category": "Plaza",
-  "desc": "Friendly 'CODES' redeem kiosk with a gift on top. Plaza_CodesTerminal_Screen is a flat part: SurfaceGui (or ProximityPrompt + GUI) on its Front face.",
+  "desc": "Friendly 'CODES' redeem kiosk with a gift on top. Plaza_CodesTerminal_Screen is a flat part: SurfaceGui (or ProximityPrompt + GUI) on its front side.",
   "dims": [
    3.9,
    2.8,
@@ -8506,23 +9580,23 @@
  {
   "name": "Plot_Lab",
   "category": "Plot",
-  "desc": "The player's lab: entrance porch at the front (-Y), a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-21,-36), Plot_Lab_SplicerPad2 at (21,-36), r 10, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 suits the Extra Splicer game pass), a glass divider at y=-24 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -32..32, y -24..48, top z 0.6) where mutants walk around on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-17). Plot_Lab_Sign = owner name board (SurfaceGui, Front); Plot_Lab_ZoneSign = MUTANT ZONE lettering.",
+  "desc": "The player's lab (8 per server, in a ring around the Splice Lab plaza): entrance porch at the front (-Y), a splicer room with two round Splicer pads (Plot_Lab_SplicerPad1 at (-13.6,-20.5), Plot_Lab_SplicerPad2 at (13.6,-20.5), r 8.6, top z 1.2: put a Lab_Splicer on each, turned to face the middle aisle; pad 2 is the Triple Splicer pass), a glass divider at y=-10 with a MUTANT ZONE gate (Plot_Lab_GateLeft / _GateRight swing on the gate pillars), and the open MUTANT ZONE lawn (Plot_Lab_MutantZone, x -24..24, y -10..30, top z 0.6) where the mutants in the player's zone slots walk around on their own (roblox/MutantWander.lua). New mutants appear on Plot_Lab_MutantSpawn (0,-5). Plot_Lab_Sign = owner name board (SurfaceGui on its front side); Plot_Lab_ZoneSign = MUTANT ZONE lettering.",
   "dims": [
-   68.7,
-   107.95,
+   52.7,
+   72.95,
    15.1
   ],
-  "tris": 52676,
+  "tris": 50300,
   "parts": [
    {
     "name": "Plot_Lab_Floor",
     "cls": "paint",
-    "tris": 1216
+    "tris": 952
    },
    {
     "name": "Plot_Lab_MutantZone",
     "cls": "paint",
-    "tris": 440
+    "tris": 264
    },
    {
     "name": "Plot_Lab_MutantSpawn",
@@ -8542,7 +9616,7 @@
    {
     "name": "Plot_Lab_Slime",
     "cls": "paint",
-    "tris": 4980
+    "tris": 3652
    },
    {
     "name": "Plot_Lab_Pillars",
@@ -8592,7 +9666,7 @@
    {
     "name": "Plot_Lab_Divider",
     "cls": "paint",
-    "tris": 3516
+    "tris": 2908
    },
    {
     "name": "Plot_Lab_Divider__Glass_GlassTint_35",
@@ -8633,6 +9707,1859 @@
      1.05
     ],
     "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Breakable_Crystal",
+  "category": "Breakables",
+  "desc": "Crystal Field breakable (Config.Breakables.Crystal: hp 8, size 2.6). Three chunky ice-blue crystals on a little rock, ~2.7 tall, 2.4 wide. Breakable_Crystal_Main = the crystals (flash / shake on hit; Material Glass like the code); the rock base is Breakable_Crystal. Pivot: base centre.",
+  "dims": [
+   2.42,
+   1.58,
+   2.52
+  ],
+  "tris": 198,
+  "parts": [
+   {
+    "name": "Breakable_Crystal",
+    "cls": "paint",
+    "tris": 96
+   },
+   {
+    "name": "Breakable_Crystal_Main",
+    "cls": "paint",
+    "tris": 102
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Breakable_BigCrystal",
+  "category": "Breakables",
+  "desc": "Crystal Field big breakable (Config.Breakables.BigCrystal: hp 70, size 4.5). Geode: a split rock bowl with five blue crystals, ~4.6 tall, 4.2 wide. Breakable_BigCrystal_Main = the crystals (flash on hit, Material Glass); the rock is Breakable_BigCrystal; a glowing core sits in the middle (Neon).",
+  "dims": [
+   4.41,
+   3.76,
+   5.03
+  ],
+  "tris": 666,
+  "parts": [
+   {
+    "name": "Breakable_BigCrystal",
+    "cls": "paint",
+    "tris": 300
+   },
+   {
+    "name": "Breakable_BigCrystal__Neon_Cyan",
+    "cls": "neon",
+    "tris": 196
+   },
+   {
+    "name": "Breakable_BigCrystal_Main",
+    "cls": "paint",
+    "tris": 170
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Breakable_GooPod",
+  "category": "Breakables",
+  "desc": "Goo Marsh breakable (Config.Breakables.GooPod: hp 220, size 3). A wobbly see-through green goo bulb with bubbles inside and a curly tip, on a goo puddle, ~3.1 tall, 3.2 wide. Breakable_GooPod_Main is the bulb (Glass part, ~45% see-through); the glowing core inside is Neon; puddle = Breakable_GooPod.",
+  "dims": [
+   3.56,
+   3.0,
+   3.22
+  ],
+  "tris": 1788,
+  "parts": [
+   {
+    "name": "Breakable_GooPod",
+    "cls": "paint",
+    "tris": 1216
+   },
+   {
+    "name": "Breakable_GooPod__Neon_Biomass",
+    "cls": "neon",
+    "tris": 236
+   },
+   {
+    "name": "Breakable_GooPod_Main__Glass_SlimeGreen_55",
+    "cls": "glass",
+    "tris": 336
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Breakable_GooMound",
+  "category": "Breakables",
+  "desc": "Goo Marsh big breakable (Config.Breakables.GooMound: hp 1500, size 5.5). Big blobby goo mound with bubbles on its skin and three goo sprouts on top, ~5.4 tall, 6.2 wide. Breakable_GooMound_Main = the mound (flash on hit); bubbles are Glass; glowing sprout tips are Neon.",
+  "dims": [
+   7.35,
+   6.06,
+   6.04
+  ],
+  "tris": 5636,
+  "parts": [
+   {
+    "name": "Breakable_GooMound",
+    "cls": "paint",
+    "tris": 1920
+   },
+   {
+    "name": "Breakable_GooMound_Main",
+    "cls": "paint",
+    "tris": 2288
+   },
+   {
+    "name": "Breakable_GooMound__Glass_SlimeMintLight_55",
+    "cls": "glass",
+    "tris": 840
+   },
+   {
+    "name": "Breakable_GooMound__Neon_Biomass",
+    "cls": "neon",
+    "tris": 588
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Breakable_CoinPile",
+  "category": "Breakables",
+  "desc": "Treasure Vault breakable (Config.Breakables.CoinPile: hp 3500, size 3.5). Heap of chunky gold coins with a big pink gem on top, ~3.5 tall, 4.2 wide. Breakable_CoinPile_Main = the heap and coins (flash on hit, Material Metal like the code); the gem is a separate part (Breakable_CoinPile).",
+  "dims": [
+   4.27,
+   4.52,
+   3.49
+  ],
+  "tris": 6236,
+  "parts": [
+   {
+    "name": "Breakable_CoinPile_Main",
+    "cls": "paint",
+    "tris": 6112
+   },
+   {
+    "name": "Breakable_CoinPile",
+    "cls": "paint",
+    "tris": 124
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Breakable_VaultChest",
+  "category": "Breakables",
+  "desc": "Treasure Vault big breakable (Config.Breakables.VaultChest: hp 22000, size 5). Treasure chest with gold trim, a padlock and coins peeking out, ~5.0 wide, 3.4 deep, 4.6 tall. Breakable_VaultChest_Main = the box (flash on hit). Breakable_VaultChest_Lid = the lid: its hinge is the back top edge of the box (Blender y = +1.7, z = 2.6); rotate it about that edge (up to ~110 degrees) to pop it open when it breaks.",
+  "dims": [
+   5.36,
+   4.45,
+   4.59
+  ],
+  "tris": 4820,
+  "parts": [
+   {
+    "name": "Breakable_VaultChest_Main",
+    "cls": "paint",
+    "tris": 2848
+   },
+   {
+    "name": "Breakable_VaultChest_Lid",
+    "cls": "paint",
+    "tris": 1436
+   },
+   {
+    "name": "Breakable_VaultChest",
+    "cls": "paint",
+    "tris": 536
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Sim_ZoneGate",
+  "category": "SimIsland",
+  "desc": "Mutant Simulator zone entrance arch (~25 wide, 18 tall, opening 19 x 13). Put one at each paid zone border (Goo Marsh at z=-300, Treasure Vault at z=-385) in place of the code's plain wall; line the rest of the border with Sim_ZoneFence. Parts: Sim_ZoneGate_Barrier = the panel filling the opening (Glass in the FBX; set Material ForceField, CanCollide on until the zone is bought, then hide it). Sim_ZoneGate_Sign = flat board, SurfaceGui on Front (\"Goo Marsh - 2,500\"). Sim_ZoneGate_Lock = big padlock in front of the barrier: hide it on unlock (or tween it away). The crystals on the pillars are Neon.",
+  "dims": [
+   25.2,
+   3.2,
+   18.4
+  ],
+  "tris": 3928,
+  "parts": [
+   {
+    "name": "Sim_ZoneGate",
+    "cls": "paint",
+    "tris": 2560
+   },
+   {
+    "name": "Sim_ZoneGate__Neon_Crystal",
+    "cls": "neon",
+    "tris": 68
+   },
+   {
+    "name": "Sim_ZoneGate_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Sim_ZoneGate__Neon_Cyan",
+    "cls": "neon",
+    "tris": 324
+   },
+   {
+    "name": "Sim_ZoneGate_Barrier__Glass_Cyan_35",
+    "cls": "glass",
+    "tris": 108
+   },
+   {
+    "name": "Sim_ZoneGate_Lock",
+    "cls": "paint",
+    "tris": 824
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Sim_ZoneFence",
+  "category": "SimIsland",
+  "desc": "16-stud Mutant Simulator border fence along X (~4.3 tall). Posts sit exactly on both ends, so segments tile end to end; use it to line zone borders and the island edge, with Sim_ZoneGate at the openings. Small crystals on the posts (Neon tips).",
+  "dims": [
+   17.5,
+   1.5,
+   4.7
+  ],
+  "tris": 3772,
+  "parts": [
+   {
+    "name": "Sim_ZoneFence",
+    "cls": "paint",
+    "tris": 3704
+   },
+   {
+    "name": "Sim_ZoneFence__Neon_Crystal",
+    "cls": "neon",
+    "tris": 68
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.3,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Sim_UnlockKiosk",
+  "category": "SimIsland",
+  "desc": "Zone unlock pay terminal (~4.2 wide, 5.6 tall, 2.4 deep), placed just outside each zone gate (the code puts its kiosk at the gate's z + 4). Sim_UnlockKiosk_Screen = flat screen, SurfaceGui on Front (zone name and price). Sim_UnlockKiosk_Button = big green button: put the ProximityPrompt (\"Unlock\") on it. A gold coin sits half-way into the coin slot; the coin on top is decoration (spin it).",
+  "dims": [
+   4.2,
+   2.85,
+   6.65
+  ],
+  "tris": 3984,
+  "parts": [
+   {
+    "name": "Sim_UnlockKiosk",
+    "cls": "paint",
+    "tris": 3372
+   },
+   {
+    "name": "Sim_UnlockKiosk_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Sim_UnlockKiosk_Button",
+    "cls": "paint",
+    "tris": 568
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_CrystalRock",
+  "category": "Decor",
+  "desc": "Crystal Field decor (not breakable): mossy rock with a big blue and pink crystal cluster, ~4.4 tall, 4.6 wide. Scatter around the Crystal Field edges.",
+  "dims": [
+   4.78,
+   3.03,
+   4.37
+  ],
+  "tris": 344,
+  "parts": [
+   {
+    "name": "Decor_CrystalRock",
+    "cls": "paint",
+    "tris": 344
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_GooLily",
+  "category": "Decor",
+  "desc": "Goo Marsh decor: a bulb flower on a curly stem dripping goo over lily pads in a small goo pool, ~4.2 tall. Bulb glow is Neon.",
+  "dims": [
+   4.38,
+   4.25,
+   4.54
+  ],
+  "tris": 2556,
+  "parts": [
+   {
+    "name": "Decor_GooLily",
+    "cls": "paint",
+    "tris": 2388
+   },
+   {
+    "name": "Decor_GooLily__Neon_Biomass",
+    "cls": "neon",
+    "tris": 168
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_TreasurePillar",
+  "category": "Decor",
+  "desc": "Treasure Vault decor: sandstone column with gold bands and a bowl of coins and a gem on top, ~7.6 tall. Line the vault path with them.",
+  "dims": [
+   3.2,
+   3.2,
+   7.7
+  ],
+  "tris": 2872,
+  "parts": [
+   {
+    "name": "Decor_TreasurePillar",
+    "cls": "paint",
+    "tris": 2872
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_GemPile",
+  "category": "Decor",
+  "desc": "Treasure Vault floor scatter: a few gems and coins, ~0.9 tall, 3.2 wide. Sprinkle on the vault floor.",
+  "dims": [
+   1.74,
+   2.21,
+   0.87
+  ],
+  "tris": 1416,
+  "parts": [
+   {
+    "name": "Decor_GemPile",
+    "cls": "paint",
+    "tris": 1416
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.7
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Essence_Water",
+  "category": "Items",
+  "desc": "Water Essence (~2.4 tall): round glass flask of water-coloured liquid with glowing bubbles (Neon) and a droplet badge. Dropped by Water enemies; put into a splice it forces the Water element. Use as the world drop and the inventory icon.",
+  "dims": [
+   2.3,
+   2.19,
+   2.4
+  ],
+  "tris": 2036,
+  "parts": [
+   {
+    "name": "Item_Essence_Water__Glass_GlassTint_15",
+    "cls": "glass",
+    "tris": 360
+   },
+   {
+    "name": "Item_Essence_Water",
+    "cls": "paint",
+    "tris": 1484
+   },
+   {
+    "name": "Item_Essence_Water__Neon_Sky",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Essence_Fire",
+  "category": "Items",
+  "desc": "Fire Essence (~2.4 tall): round glass flask of fire-coloured liquid with glowing bubbles (Neon) and a flame badge. Dropped by Fire enemies; put into a splice it forces the Fire element. Use as the world drop and the inventory icon.",
+  "dims": [
+   2.3,
+   2.23,
+   2.4
+  ],
+  "tris": 1968,
+  "parts": [
+   {
+    "name": "Item_Essence_Fire__Glass_GlassTint_15",
+    "cls": "glass",
+    "tris": 360
+   },
+   {
+    "name": "Item_Essence_Fire",
+    "cls": "paint",
+    "tris": 1416
+   },
+   {
+    "name": "Item_Essence_Fire__Neon_Yellow",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Essence_Acid",
+  "category": "Items",
+  "desc": "Acid Essence (~2.4 tall): round glass flask of acid-coloured liquid with glowing bubbles (Neon) and a acid splat badge. Dropped by Acid enemies; put into a splice it forces the Acid element. Use as the world drop and the inventory icon.",
+  "dims": [
+   2.3,
+   2.2,
+   2.4
+  ],
+  "tris": 2516,
+  "parts": [
+   {
+    "name": "Item_Essence_Acid__Glass_GlassTint_15",
+    "cls": "glass",
+    "tris": 360
+   },
+   {
+    "name": "Item_Essence_Acid",
+    "cls": "paint",
+    "tris": 1964
+   },
+   {
+    "name": "Item_Essence_Acid__Neon_Bubble",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Essence_Lightning",
+  "category": "Items",
+  "desc": "Lightning Essence (~2.4 tall): round glass flask of lightning-coloured liquid with glowing bubbles (Neon) and a lightning bolt badge. Dropped by Lightning enemies; put into a splice it forces the Lightning element. Use as the world drop and the inventory icon.",
+  "dims": [
+   2.3,
+   2.19,
+   2.4
+  ],
+  "tris": 1692,
+  "parts": [
+   {
+    "name": "Item_Essence_Lightning__Glass_GlassTint_15",
+    "cls": "glass",
+    "tris": 360
+   },
+   {
+    "name": "Item_Essence_Lightning",
+    "cls": "paint",
+    "tris": 1140
+   },
+   {
+    "name": "Item_Essence_Lightning__Neon_Star",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_EssencePack",
+  "category": "Items",
+  "desc": "Essence Pack (dev product: 3 random essences): open wooden crate with three essence flasks and an 'x3' badge, ~3 tall. Store icon.",
+  "dims": [
+   3.24,
+   2.44,
+   2.02
+  ],
+  "tris": 7380,
+  "parts": [
+   {
+    "name": "Item_EssencePack",
+    "cls": "paint",
+    "tris": 5724
+   },
+   {
+    "name": "Item_EssencePack__Glass_GlassTint_15",
+    "cls": "glass",
+    "tris": 1080
+   },
+   {
+    "name": "Item_EssencePack__Neon_Sky",
+    "cls": "neon",
+    "tris": 192
+   },
+   {
+    "name": "Item_EssencePack__Neon_Yellow",
+    "cls": "neon",
+    "tris": 192
+   },
+   {
+    "name": "Item_EssencePack__Neon_Star",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_Coin",
+  "category": "Items",
+  "desc": "Coin, the v0.2 currency (~2 studs across): chunky gold coin with a DNA-helix emblem on both faces. Use for the HUD coin icon, coin pickups / burst effects from breakables (spin it) and price tags.",
+  "dims": [
+   2.17,
+   0.85,
+   2.12
+  ],
+  "tris": 4128,
+  "parts": [
+   {
+    "name": "Item_Coin",
+    "cls": "paint",
+    "tris": 4128
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_CoinBag",
+  "category": "Items",
+  "desc": "Sack of coins (~2.8 tall): tied cloth bag with a coin badge and coins spilling out. Use for coin rewards, the 2x Coins boost product and quest coin rewards.",
+  "dims": [
+   3.23,
+   3.15,
+   2.85
+  ],
+  "tris": 6032,
+  "parts": [
+   {
+    "name": "Item_CoinBag",
+    "cls": "paint",
+    "tris": 6032
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_SpinTicket",
+  "category": "Items",
+  "desc": "Spin ticket (dev product '1 Spin', also the free daily spin / spin credit icon): pink ticket with a rarity-colour wheel and 'SPIN', ~2.7 wide.",
+  "dims": [
+   2.95,
+   0.73,
+   1.72
+  ],
+  "tris": 1708,
+  "parts": [
+   {
+    "name": "Item_SpinTicket",
+    "cls": "paint",
+    "tris": 1708
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_SpinTicket10",
+  "category": "Items",
+  "desc": "Ten spins bundle (dev product '10 Spins'): fanned stack of spin tickets with a big 'x10', ~3.4 wide.",
+  "dims": [
+   3.54,
+   1.83,
+   1.57
+  ],
+  "tris": 5342,
+  "parts": [
+   {
+    "name": "Item_SpinTicket10",
+    "cls": "paint",
+    "tris": 5342
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_StatReset",
+  "category": "Items",
+  "desc": "Stat Reset potion (dev product: re-spend every stat point): swirly violet potion with a circular 'rewind' arrow badge, ~2.6 tall.",
+  "dims": [
+   2.27,
+   2.44,
+   2.5
+  ],
+  "tris": 1862,
+  "parts": [
+   {
+    "name": "Item_StatReset__Glass_GlassTint_28",
+    "cls": "glass",
+    "tris": 358
+   },
+   {
+    "name": "Item_StatReset",
+    "cls": "paint",
+    "tris": 1504
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_XPBoost",
+  "category": "Items",
+  "desc": "2x XP boost potion (dev product '2x XP (30m)', also the code reward WILDS): same bottle as Item_Boost2x so they read as a pair, blue glowing liquid, '2X' label band and a gold XP star. ~3.4 tall.",
+  "dims": [
+   2.63,
+   2.21,
+   2.93
+  ],
+  "tris": 3026,
+  "parts": [
+   {
+    "name": "Item_XPBoost__Glass_GlassTint_18",
+    "cls": "glass",
+    "tris": 418
+   },
+   {
+    "name": "Item_XPBoost__Neon_Blue",
+    "cls": "neon",
+    "tris": 240
+   },
+   {
+    "name": "Item_XPBoost",
+    "cls": "paint",
+    "tris": 2368
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Stat_Power",
+  "category": "UIIcons",
+  "desc": "Stat icon: Power (+punch, +pet damage). A chunky red boxing glove punching out of an impact star. For the Stats panel (Config.Stats.Power is coral red).",
+  "dims": [
+   3.79,
+   2.06,
+   3.2
+  ],
+  "tris": 2288,
+  "parts": [
+   {
+    "name": "Icon_Stat_Power",
+    "cls": "paint",
+    "tris": 2288
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Stat_Vitality",
+  "category": "UIIcons",
+  "desc": "Stat icon: Vitality (+max health). A big glossy red heart with a green plus badge (Config.Stats.Vitality green).",
+  "dims": [
+   2.67,
+   1.14,
+   2.29
+  ],
+  "tris": 1288,
+  "parts": [
+   {
+    "name": "Icon_Stat_Vitality",
+    "cls": "paint",
+    "tris": 1288
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Stat_Fortune",
+  "category": "UIIcons",
+  "desc": "Stat icon: Fortune (+coins, +luck). A four-leaf clover with a gold coin in front (Config.Stats.Fortune gold).",
+  "dims": [
+   2.82,
+   1.0,
+   2.49
+  ],
+  "tris": 5956,
+  "parts": [
+   {
+    "name": "Icon_Stat_Fortune",
+    "cls": "paint",
+    "tris": 5956
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Element_Water",
+  "category": "UIIcons",
+  "desc": "Element badge: Water (round badge with its symbol, ~2.6 across). Use in the UI next to a mutant's name, on enemy nameplates and in the element-cycle help. Same geometry as the badges fitted to the mutant kits (sam/elements.py).",
+  "dims": [
+   2.6,
+   0.66,
+   2.6
+  ],
+  "tris": 760,
+  "parts": [
+   {
+    "name": "Icon_Element_Water",
+    "cls": "paint",
+    "tris": 760
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.2,
+     -1.0,
+     0.15
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Element_Fire",
+  "category": "UIIcons",
+  "desc": "Element badge: Fire (round badge with its symbol, ~2.6 across). Use in the UI next to a mutant's name, on enemy nameplates and in the element-cycle help. Same geometry as the badges fitted to the mutant kits (sam/elements.py).",
+  "dims": [
+   2.6,
+   0.75,
+   2.6
+  ],
+  "tris": 692,
+  "parts": [
+   {
+    "name": "Icon_Element_Fire",
+    "cls": "paint",
+    "tris": 692
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.2,
+     -1.0,
+     0.15
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Element_Acid",
+  "category": "UIIcons",
+  "desc": "Element badge: Acid (round badge with its symbol, ~2.6 across). Use in the UI next to a mutant's name, on enemy nameplates and in the element-cycle help. Same geometry as the badges fitted to the mutant kits (sam/elements.py).",
+  "dims": [
+   2.6,
+   0.67,
+   2.6
+  ],
+  "tris": 1240,
+  "parts": [
+   {
+    "name": "Icon_Element_Acid",
+    "cls": "paint",
+    "tris": 1240
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.2,
+     -1.0,
+     0.15
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_Element_Lightning",
+  "category": "UIIcons",
+  "desc": "Element badge: Lightning (round badge with its symbol, ~2.6 across). Use in the UI next to a mutant's name, on enemy nameplates and in the element-cycle help. Same geometry as the badges fitted to the mutant kits (sam/elements.py).",
+  "dims": [
+   2.6,
+   0.64,
+   2.6
+  ],
+  "tris": 416,
+  "parts": [
+   {
+    "name": "Icon_Element_Lightning",
+    "cls": "paint",
+    "tris": 416
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.2,
+     -1.0,
+     0.15
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lab_SpinWheel",
+  "category": "LabIsland",
+  "desc": "The Mutant Wheel (spin / gacha machine) for the Splice Lab plaza, ~10.1 wide x 6.1 deep x 13.4 tall; replaces World.buildLab's 'Spin' machine (Config.Islands.Lab, c + (-17, 0, 6), facing the plaza centre). Six equal segments in the rarity colours (Common grey, Uncommon green, Rare blue, Epic purple, Legendary gold, Mythic pink) - decorative, the real odds are on the Sign. Lab_SpinWheel_Wheel (+ its __Neon_Star bulb ring) = the wheel: hub at (0, -0.5, 6.5), symmetric about the hub so the MeshPart pivot IS the axle; weld the neon part to it and rotate about the part's LookVector axis (Blender Y). Lab_SpinWheel_Pointer = the flapper at the top (wobble it as segments pass). Lab_SpinWheel_Sign = flat screen on the console front (SurfaceGui on its front side: odds with luck applied, price, free-spin timer). Lab_SpinWheel_Button = big red button on the console (ProximityPrompt 'Spin').",
+  "dims": [
+   10.1,
+   6.13,
+   13.38
+  ],
+  "tris": 12984,
+  "parts": [
+   {
+    "name": "Lab_SpinWheel",
+    "cls": "paint",
+    "tris": 7424
+   },
+   {
+    "name": "Lab_SpinWheel__Neon_Star",
+    "cls": "neon",
+    "tris": 400
+   },
+   {
+    "name": "Lab_SpinWheel__Neon_HotPink",
+    "cls": "neon",
+    "tris": 300
+   },
+   {
+    "name": "Lab_SpinWheel_Wheel",
+    "cls": "paint",
+    "tris": 2492
+   },
+   {
+    "name": "Lab_SpinWheel_Wheel__Neon_Star",
+    "cls": "neon",
+    "tris": 1800
+   },
+   {
+    "name": "Lab_SpinWheel_Pointer",
+    "cls": "paint",
+    "tris": 68
+   },
+   {
+    "name": "Lab_SpinWheel_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Lab_SpinWheel_Button",
+    "cls": "paint",
+    "tris": 356
+   },
+   {
+    "name": "Lab_SpinWheel__Neon_Cyan",
+    "cls": "neon",
+    "tris": 100
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shop_DealerStall",
+  "category": "LabIsland",
+  "desc": "The Mutant Dealer booth (Config.Dealer: 4 slots, same stock on every server, new stock every hour), ~19.2 wide x 7.2 deep x 11.3 tall. Goes next to the Specimen Shop in the Splice Lab plaza. Shop_DealerStall_Slot1..Slot4 = the velvet pedestal tops, left to right, top surface at z = 2.14, centres x = -5.7, -1.9, 1.9, 5.7, y = -0.4 (stand the stock mutants there, scale ~0.75; positions also in manifest meta 'slots'). Shop_DealerStall_Tag1..Tag4 = price tags on the pedestal fronts (SurfaceGui on the front side). Shop_DealerStall_Timer = screen strip under the sign (SurfaceGui on its front side: 'New stock in 23:10'). Shop_DealerStall_Sign = the DEALER sign board with the top-hat emblem.",
+  "dims": [
+   19.23,
+   7.19,
+   11.3
+  ],
+  "tris": 18124,
+  "parts": [
+   {
+    "name": "Shop_DealerStall",
+    "cls": "paint",
+    "tris": 9568
+   },
+   {
+    "name": "Shop_DealerStall__Neon_Star",
+    "cls": "neon",
+    "tris": 1272
+   },
+   {
+    "name": "Shop_DealerStall_Slot1",
+    "cls": "paint",
+    "tris": 332
+   },
+   {
+    "name": "Shop_DealerStall_Tag1",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_DealerStall_Slot2",
+    "cls": "paint",
+    "tris": 332
+   },
+   {
+    "name": "Shop_DealerStall_Tag2",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_DealerStall_Slot3",
+    "cls": "paint",
+    "tris": 332
+   },
+   {
+    "name": "Shop_DealerStall_Tag3",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_DealerStall_Slot4",
+    "cls": "paint",
+    "tris": 332
+   },
+   {
+    "name": "Shop_DealerStall_Tag4",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Shop_DealerStall__Glass_Crystal_45",
+    "cls": "glass",
+    "tris": 440
+   },
+   {
+    "name": "Shop_DealerStall__Neon_Violet",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Shop_DealerStall__Neon_HotPink",
+    "cls": "neon",
+    "tris": 320
+   },
+   {
+    "name": "Shop_DealerStall_Sign",
+    "cls": "paint",
+    "tris": 4876
+   },
+   {
+    "name": "Shop_DealerStall_Timer",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "slots": [
+    [
+     -5.7,
+     -0.4,
+     2.14
+    ],
+    [
+     -1.9,
+     -0.4,
+     2.14
+    ],
+    [
+     1.9,
+     -0.4,
+     2.14
+    ],
+    [
+     5.7,
+     -0.4,
+     2.14
+    ]
+   ],
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "World_TravelPad",
+  "category": "LabIsland",
+  "desc": "Travel pad (disc radius 4.5, like World.travelPad) with a glowing ring, swirl chevrons, two hovering rings and a sign post behind it. ~9.3 wide x 10.3 deep x 7.9 tall; one per destination on every island (Lab: to Sim / Wilds; Sim: to Lab / Wilds; Wilds: to Lab / Sim). World_TravelPad_Pad (+ __Neon ring) = the pad top at z = 0.8 (put the ProximityPrompt 'Travel' here; tint the neon part per destination). World_TravelPad_Sign = destination board on the post (SurfaceGui on its front side: '-> Feral Wilds (Lv. 5+)'). World_TravelPad_Rings = two hovering neon rings (bob / spin them).",
+  "dims": [
+   9.34,
+   10.27,
+   7.85
+  ],
+  "tris": 4756,
+  "parts": [
+   {
+    "name": "World_TravelPad",
+    "cls": "paint",
+    "tris": 1728
+   },
+   {
+    "name": "World_TravelPad__Neon_Star",
+    "cls": "neon",
+    "tris": 512
+   },
+   {
+    "name": "World_TravelPad_Pad",
+    "cls": "paint",
+    "tris": 732
+   },
+   {
+    "name": "World_TravelPad_Pad__Neon_SlimeMint",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "World_TravelPad_Pad__Neon_Star",
+    "cls": "neon",
+    "tris": 36
+   },
+   {
+    "name": "World_TravelPad_Rings__Neon_SlimeMint",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "World_TravelPad_Rings__Neon_Cyan",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "World_TravelPad_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "World_TravelPad__Neon_SlimeMint",
+    "cls": "neon",
+    "tris": 168
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "World_QuestBoard",
+  "category": "LabIsland",
+  "desc": "Quest board (Blox Fruits style) for the Mutant Simulator and the Feral Wilds (World.questBoard), ~9.7 wide x 3.3 deep x 9.3 tall: wooden notice board on two posts under a little roof, pinned notes, QUESTS header and a lantern. World_QuestBoard_Board = the clean cream poster in the middle, 4.6 x 3.4 (SurfaceGui on its front side, and the ProximityPrompt 'Quests'); the notes around it are decoration.",
+  "dims": [
+   9.71,
+   3.25,
+   9.33
+  ],
+  "tris": 9862,
+  "parts": [
+   {
+    "name": "World_QuestBoard",
+    "cls": "paint",
+    "tris": 9774
+   },
+   {
+    "name": "World_QuestBoard_Board",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "World_QuestBoard__Neon_Star",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "World_IslandSign",
+  "category": "LabIsland",
+  "desc": "Big welcome sign for an island arrival point (one per island: 'SPLICE LAB', 'MUTANT SIMULATOR', 'FERAL WILDS'), ~15.8 wide x 3.1 deep x 11.9 tall: two lab pillars with glowing tops, a framed board, a DNA ornament and flower beds. World_IslandSign_Sign = the flat cream board, 11 x 3, centre z = 6.6 (SurfaceGui on its front side for the island name and its level range).",
+  "dims": [
+   15.79,
+   3.11,
+   11.9
+  ],
+  "tris": 5456,
+  "parts": [
+   {
+    "name": "World_IslandSign",
+    "cls": "paint",
+    "tris": 4836
+   },
+   {
+    "name": "World_IslandSign__Neon_SlimeMint",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "World_IslandSign_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wilds_AreaSign",
+  "category": "Wilds",
+  "desc": "Rustic area signpost for the Feral Wilds areas (Config.Areas: 'Shore \u00b7 Lv. 1\u201310', 'Jungle \u00b7 Lv. 10\u201325', 'Crater \u00b7 Lv. 25\u201340'); stand one at the edge of each area facing the path from the Lab. ~6.7 wide x 1.2 deep x 5.9 tall. Wilds_AreaSign_Sign = the plank board, 5.6 x 2.0, centre z = 4.2 (SurfaceGui on its front side).",
+  "dims": [
+   6.74,
+   1.2,
+   5.92
+  ],
+  "tris": 1204,
+  "parts": [
+   {
+    "name": "Wilds_AreaSign",
+    "cls": "paint",
+    "tris": 1160
+   },
+   {
+    "name": "Wilds_AreaSign_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wilds_BossAltar_BigGoo",
+  "category": "Wilds",
+  "desc": "Boss arena marker for Big Goo (Config.Bosses.BigGoo: Shore, Lv. 12, every 6 min, lives 4 min), radius ~14 (~30 wide x 31 deep x 6.7 tall): a ring of goo puddles, six slimy stone pillars and a countdown board at the back. Wilds_BossAltar_BigGoo_Spawn = the bubbling centre disc (radius 4, top z = 0.22): the boss spawns here. Wilds_BossAltar_BigGoo_Timer = board behind the arena (SurfaceGui on its front side: 'Big Goo in 2:41' / 'BOSS FIGHT!'). Floor parts are thin (<= 0.25) so players and the boss walk over them; CanCollide off except pillars.",
+  "dims": [
+   30.31,
+   30.91,
+   6.7
+  ],
+  "tris": 11072,
+  "parts": [
+   {
+    "name": "Wilds_BossAltar_BigGoo",
+    "cls": "paint",
+    "tris": 8632
+   },
+   {
+    "name": "Wilds_BossAltar_BigGoo__Neon_Biomass",
+    "cls": "neon",
+    "tris": 1080
+   },
+   {
+    "name": "Wilds_BossAltar_BigGoo_Spawn",
+    "cls": "paint",
+    "tris": 476
+   },
+   {
+    "name": "Wilds_BossAltar_BigGoo__Glass_SlimeMintLight_55",
+    "cls": "glass",
+    "tris": 840
+   },
+   {
+    "name": "Wilds_BossAltar_BigGoo_Timer",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.9
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Wilds_BossAltar_Abomination",
+  "category": "Wilds",
+  "desc": "Boss arena for The Abomination (Config.Bosses.Abomination: Crater, Lv. 40, every 12 min, lives 5 min), radius ~16 (~34 wide x 36 deep x 6.8 tall): a cracked stone ring with glowing purple runes, spiky rock clusters and a countdown board at the back. Wilds_BossAltar_Abomination_Spawn = centre disc (radius 4.5, top z = 0.25). Wilds_BossAltar_Abomination_Timer = board behind the arena (SurfaceGui on its front side). Runes and cracks are Neon (pulse them while the boss is up).",
+  "dims": [
+   34.47,
+   36.4,
+   6.78
+  ],
+  "tris": 4612,
+  "parts": [
+   {
+    "name": "Wilds_BossAltar_Abomination",
+    "cls": "paint",
+    "tris": 2268
+   },
+   {
+    "name": "Wilds_BossAltar_Abomination__Neon_Violet",
+    "cls": "neon",
+    "tris": 1488
+   },
+   {
+    "name": "Wilds_BossAltar_Abomination__Neon_Purple",
+    "cls": "neon",
+    "tris": 336
+   },
+   {
+    "name": "Wilds_BossAltar_Abomination_Spawn",
+    "cls": "paint",
+    "tris": 476
+   },
+   {
+    "name": "Wilds_BossAltar_Abomination_Timer",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.9
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Decor_PalmTree",
+  "category": "Decor",
+  "desc": "Shore palm tree (~9 studs tall, ~8 wide): curved ringed trunk, eight drooping fronds, coconuts, on a little sand mound. Feral Wilds Shore (and any beach).",
+  "dims": [
+   7.94,
+   8.04,
+   8.96
+  ],
+  "tris": 2996,
+  "parts": [
+   {
+    "name": "Decor_PalmTree",
+    "cls": "paint",
+    "tris": 2996
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_BeachShells",
+  "category": "Decor",
+  "desc": "Shore ground decor (~3.7 x 3.0): sand patch with a scallop shell, a spiral conch, two starfish and pebbles.",
+  "dims": [
+   3.71,
+   3.0,
+   1.27
+  ],
+  "tris": 1398,
+  "parts": [
+   {
+    "name": "Decor_BeachShells",
+    "cls": "paint",
+    "tris": 1398
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.9
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_JungleTree",
+  "category": "Decor",
+  "desc": "Jungle tree (~16 studs tall, ~13 wide): thick trunk with buttress roots, layered leaf canopy, big drooping leaves and hanging vines. Feral Wilds Jungle.",
+  "dims": [
+   12.99,
+   13.33,
+   16.62
+  ],
+  "tris": 3858,
+  "parts": [
+   {
+    "name": "Decor_JungleTree",
+    "cls": "paint",
+    "tris": 3858
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_Fern",
+  "category": "Decor",
+  "desc": "Jungle fern (~1.8 studs tall, ~5 wide): nine arching fronds from a small mound.",
+  "dims": [
+   5.08,
+   5.01,
+   1.76
+  ],
+  "tris": 732,
+  "parts": [
+   {
+    "name": "Decor_Fern",
+    "cls": "paint",
+    "tris": 732
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_VolcanicRock",
+  "category": "Decor",
+  "desc": "Crater boulder (~4.6 x 3.2 x 2.8): dark faceted rock with glowing orange cracks (Neon) and a small rock beside it. Feral Wilds Crater.",
+  "dims": [
+   4.64,
+   3.2,
+   2.8
+  ],
+  "tris": 270,
+  "parts": [
+   {
+    "name": "Decor_VolcanicRock",
+    "cls": "paint",
+    "tris": 100
+   },
+   {
+    "name": "Decor_VolcanicRock__Neon_OrangeDark",
+    "cls": "neon",
+    "tris": 170
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_LavaPool",
+  "category": "Decor",
+  "desc": "Crater lava pool (~7.9 x 6.5, 0.8 tall): glowing lava (Neon) inside a rim of dark rocks, with two lava bubbles. Damage-free decor; make it CanCollide off.",
+  "dims": [
+   7.85,
+   6.45,
+   0.84
+  ],
+  "tris": 788,
+  "parts": [
+   {
+    "name": "Decor_LavaPool__Neon_OrangeDark",
+    "cls": "neon",
+    "tris": 116
+   },
+   {
+    "name": "Decor_LavaPool__Neon_Orange",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Decor_LavaPool",
+    "cls": "paint",
+    "tris": 260
+   },
+   {
+    "name": "Decor_LavaPool__Neon_Yellow",
+    "cls": "neon",
+    "tris": 336
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.9
+    ]
+   }
+  }
+ },
+ {
+  "name": "Decor_SmokingVent",
+  "category": "Decor",
+  "desc": "Crater steam vent (~3 wide, ~5.5 tall): rocky cone with a glowing mouth (Neon) and puffs of smoke. Add a Smoke/ParticleEmitter at the mouth (top z ~1.6) for motion.",
+  "dims": [
+   2.95,
+   2.84,
+   5.5
+  ],
+  "tris": 1506,
+  "parts": [
+   {
+    "name": "Decor_SmokingVent",
+    "cls": "paint",
+    "tris": 1462
+   },
+   {
+    "name": "Decor_SmokingVent__Neon_Orange",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_TripleSplicer",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: Triple Splicer (Config.Passes ExtraSplicer, 199 R$: run 3 splices at once) - three splice pods + x3 badge.",
+  "dims": [
+   5.85,
+   2.17,
+   3.2
+  ],
+  "tris": 4908,
+  "parts": [
+   {
+    "name": "Icon_TripleSplicer",
+    "cls": "paint",
+    "tris": 4068
+   },
+   {
+    "name": "Icon_TripleSplicer__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 504
+   },
+   {
+    "name": "Icon_TripleSplicer__Neon_Biomass",
+    "cls": "neon",
+    "tris": 336
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_AutoTarget",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: Auto Target (Config.Passes AutoTarget, 349 R$: pets pick their own targets) - red crosshair with a paw print.",
+  "dims": [
+   3.54,
+   2.4,
+   3.97
+  ],
+  "tris": 2636,
+  "parts": [
+   {
+    "name": "Icon_AutoTarget",
+    "cls": "paint",
+    "tris": 2636
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_ExtraEquip",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: +1 Equip Slot (Config.Passes ExtraEquip, 249 R$) - happy mutant with a collar and tag + '+1'.",
+  "dims": [
+   3.84,
+   2.97,
+   2.61
+  ],
+  "tris": 3600,
+  "parts": [
+   {
+    "name": "Icon_ExtraEquip",
+    "cls": "paint",
+    "tris": 3600
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_ExtraZoneSlots",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: +4 Zone Slots (Config.Passes ExtraTanks, 199 R$: four more earning slots in the lab's Mutant Zone; replaces the old +12 tanks icon) - grass patch, white fence, happy mutant + '+4'.",
+  "dims": [
+   4.47,
+   2.84,
+   2.22
+  ],
+  "tris": 4412,
+  "parts": [
+   {
+    "name": "Icon_ExtraZoneSlots",
+    "cls": "paint",
+    "tris": 4412
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_2xCoins",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: 2x Coins (Config.Passes DoubleCoins, 399 R$) - two chunky gold coins + '2X'.",
+  "dims": [
+   3.79,
+   2.39,
+   2.53
+  ],
+  "tris": 2860,
+  "parts": [
+   {
+    "name": "Icon_2xCoins",
+    "cls": "paint",
+    "tris": 2860
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Icon_2xXP",
+  "category": "PassIcons",
+  "desc": "Game-pass icon prop: 2x XP (Config.Passes DoubleXP, 299 R$) - chunky blue XP star + '2X'.",
+  "dims": [
+   4.01,
+   1.62,
+   2.93
+  ],
+  "tris": 1828,
+  "parts": [
+   {
+    "name": "Icon_2xXP",
+    "cls": "paint",
+    "tris": 1828
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
    }
   }
  }
