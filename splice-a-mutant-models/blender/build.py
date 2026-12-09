@@ -152,8 +152,9 @@ def main():
             core.render_objects(all_objs, os.path.join(out, "previews", "icons", name + ".png"),
                                 **b.meta.get("render", {}))
         # free generic names (Body, Trait_*, Aura_*) so the next kit exports them cleanly
+        # (the stand-alone Trait_X / Aura_X models use the same names as the kit parts)
         for o in all_objs:
-            if not o.name.startswith(name):
+            if not o.name.startswith(name) or cat in ("MutantBodies", "MutantTraits", "MutantAuras"):
                 o.name = "%s.%s" % (name, o.name)
                 o.data.name = o.name
         # lay the model out in a grid, one row per category

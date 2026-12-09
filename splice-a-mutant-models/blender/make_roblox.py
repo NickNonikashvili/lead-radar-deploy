@@ -48,7 +48,7 @@ local Selection = game:GetService("Selection")
 local count = 0
 local function fix(part)
 	if not part:IsA("MeshPart") then return end
-	local name = part.Name
+	local name = part.Name:gsub("%.%d+$", "") -- ignore Blender-style ".001" suffixes
 	local neon = name:match("__Neon_(%w+)$")
 	local glassColour, glassPct = name:match("__Glass_(%w+)_(%d+)$")
 	if neon then
@@ -134,13 +134,18 @@ MutantKits.AURA_HIGHLIGHT = {
 	Cosmic = Color3.fromRGB(92, 242, 242),
 }
 
+local function baseName(part)
+	return (part.Name:gsub("%.%d+$", "")) -- ignore Blender-style ".001" suffixes
+end
+
 local function groupOf(part)
 	-- "Trait_Glow__Neon_Star" -> "Trait_Glow"
-	return part.Name:match("^(.-)__") or part.Name
+	local name = baseName(part)
+	return name:match("^(.-)__") or name
 end
 
 local function isPaint(part)
-	return not part.Name:find("__", 1, true)
+	return not baseName(part):find("__", 1, true)
 end
 
 local function beats(a, b)
