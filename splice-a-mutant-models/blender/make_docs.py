@@ -65,6 +65,31 @@ def sheets(manifest):
     return made
 
 
+def mutant_tables():
+    """Body / trait tables from sam.models_mutants (needs Blender's Python: bpy or the bpy module)."""
+    try:
+        import sys
+        import bpy  # noqa: F401
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from sam import models_mutants as mm
+    except ImportError:
+        return "*(run make_docs.py with Blender's Python to fill in the body table)*", ""
+    rows = ["| Body | How to get it (suggested) | Looks |", "|---|---|---|"]
+    for b in mm.BODY_ORDER:
+        how, _, looks = mm.BODY_DESC[b].partition(" - ")
+        rows.append("| %s%s | %s | %s |" % ("**%s**" % b, " (mythic pack)" if b in mm.EXTRA_BODIES else "",
+                                          how, looks))
+    trows = ["| Trait | Slot | Rarity | Bonus (suggested) | Looks |", "|---|---|---|---|---|"]
+    order = sorted(mm.TRAIT_ORDER, key=lambda t: (mm.TRAIT_INFO[t][0], mm.trait_rank(t)))
+    for t in order:
+        slot, rarity, bonus = mm.TRAIT_INFO[t]
+        looks = mm.TRAIT_DESC[t].partition(" - ")[2] or mm.TRAIT_DESC[t]
+        trows.append("| **%s**%s | %s | %s | %s | %s |" % (
+            t, " (mythic pack)" if t in mm.EXTRA_TRAITS else "", slot, rarity.capitalize(),
+            ("+%d%%" % bonus) if bonus else "event", looks))
+    return "\n".join(rows), "Traits sorted by slot; within a slot the last one listed wins.\n\n" + "\n".join(trows)
+
+
 def main():
     with open(os.path.join(ROOT, "manifest.json")) as f:
         manifest = json.load(f)
@@ -95,7 +120,9 @@ def main():
     tmpl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "README_template.md")
     with open(tmpl_path) as f:
         tmpl = f.read()
-    readme = tmpl.replace("%MODEL_TABLES%", table).replace("%MODEL_COUNT%", str(len(manifest)))
+    body_t, trait_t = mutant_tables()
+    readme = (tmpl.replace("%MODEL_TABLES%", table).replace("%MODEL_COUNT%", str(len(manifest)))
+              .replace("%BODY_TABLE%", body_t).replace("%TRAIT_TABLE%", trait_t))
     with open(os.path.join(ROOT, "README.md"), "w") as f:
         f.write(readme)
     print("README.md written: %d models" % len(manifest))

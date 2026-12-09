@@ -758,6 +758,9 @@ FULL_BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl",
                    "Angel", "Demon", "Dragon", "Unicorn", "Phoenix", "Kitsune", "Griffin", "Kraken", "Yeti"]
 
 
+EXTRA_BODIES, EXTRA_TRAITS = set(), set()   # names that came from extension modules
+
+
 def _load_extras():
     for name in EXTRA_MODULES:
         full = "%s.%s" % (__package__, name)
@@ -768,6 +771,8 @@ def _load_extras():
                 continue
             raise
         mod = importlib.reload(mod)
+        EXTRA_BODIES.update(getattr(mod, "BODIES", {}))
+        EXTRA_TRAITS.update(getattr(mod, "TRAITS", {}))
         BODIES.update(getattr(mod, "BODIES", {}))
         BODY_DESC.update(getattr(mod, "BODY_DESC", {}))
         TRAITS.update(getattr(mod, "TRAITS", {}))

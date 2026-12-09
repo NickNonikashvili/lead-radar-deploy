@@ -100,7 +100,13 @@ def main():
             bpy.data.objects.remove(ob)
         set_palette("Normal")
     if o["combos"] == "demo":
-        strip([os.path.join(o["out"], b + ".png") for b in o["bodies"]], os.path.join(o["out"], "showcase.png"))
+        # banners from every demo render in the folder: GDD bodies, then the mythic pack
+        for names, fn in (([b for b in mm.BODY_ORDER if b not in mm.EXTRA_BODIES], "showcase.png"),
+                          ([b for b in mm.BODY_ORDER if b in mm.EXTRA_BODIES], "showcase_mythic.png")):
+            files = [os.path.join(o["out"], b + ".png") for b in names]
+            files = [f for f in files if os.path.exists(f)]
+            if files:
+                strip(files, os.path.join(o["out"], fn))
 
 
 def strip(files, out):
