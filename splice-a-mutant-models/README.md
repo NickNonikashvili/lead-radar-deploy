@@ -31,6 +31,7 @@ two scripts that plug the art into the v0.2 code (`roblox/v02/`).
 | `roblox/MutantKits.lua` | ModuleScript: builds a mutant from DNA (Body + Traits + Aura) using the kits |
 | `roblox/MutantWander.lua` | ModuleScript: lets mutants roam the lab's Mutant Zone on their own (hop, turn, rest) |
 | `roblox/ui/UIAnim.lua` | ModuleScript: every UI animation of the redesign (panel open, button press, count-up, badges, toasts, pop-up line, reveals); see `design/specs/UI_Redesign.md` |
+| `UI_Design_Package/` | **The UI redesign in one folder**: every board as a picture, clips of the animations, the intro video, `UIAnim.lua`, the icons and step-by-step Roblox Studio build notes ([README](UI_Design_Package/README.md)) |
 | `roblox/v02/MutantFactory_KitBuild.lua` | v0.2: makes the game's `MutantFactory.build` use the kits (built-in shapes stay as the fallback) |
 | `roblox/v02/WorldProps.lua` | v0.2: every prop position on the three islands, a `place()` helper, sign labels |
 | `blender/` | The Python generator that builds all of the above (edit and re-run) |

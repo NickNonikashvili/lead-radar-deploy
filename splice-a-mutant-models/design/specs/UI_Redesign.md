@@ -4,8 +4,10 @@ The new look for every HUD item, panel, small window, pop-up, reward screen, toa
 one moves. It turns `UI_Spec.md` section 21 (the recommended art pass) into finished designs, and replaces it where
 the two differ.
 
-- **Design canvas:** <https://claude.ai/artifact/UstqiYPgcqavdsVey9FPUx>. It has 8 boards, and most of them animate.
+- **Design canvas:** <https://claude.ai/artifact/UstqiYPgcqavdsVey9FPUx>. It has 8 boards, and they all animate.
   It is private to its owner until shared.
+- **Download folder:** [`UI_Design_Package/`](../../UI_Design_Package/README.md) has every board as a picture, short
+  clips of the animations, the intro video, the code, the icons and step-by-step build notes.
 - **Animation code:** `roblox/ui/UIAnim.lua`, a ModuleScript with every animation below (section 12).
 
 Sizes are in **pt on a phone in landscape** (844×390 pt, `UIScale` about 1, see `UI_Spec.md` 21.5). The canvas
@@ -18,7 +20,7 @@ draws the phone at 1266×585, so 1 pt = 1.5 canvas px.
 | **HUD** (`Main`) | The whole HUD on the lab street at phone size, kept small so the game shows: top bar, bonus chips, travel buttons, banners, toast, quest tracker, side menu, storage strip, bottom-left row, Splicer dock, SMASH and AUTO | Biomass counts up, badges bounce, CLAIM! wobbles, banners shine. Travel buttons, menu tiles and AUTO can be clicked. Tweaks: safe zones on/off, storage strip "count" or "garden" |
 | **HUD moments** | The "only in certain situations" items: hit flash and sprint, sky climb timer, trade pill, fishing reel, tutorial hint, egg stand card, placement mode | All loop. TAP! reels and Turn rotates |
 | **Panel kit** | My Mutants as the model panel (header, tabs, card grid, detail pane), then every shared part: buttons in all states, 6 rarity cards, toggle, badge, timer, progress bar | Open animation (with a replay button), tabs filter, cards can be selected, close and reopen |
-| **Panels** | All 27 panels at half size, each with its own header colour, icon and content | |
+| **Panels** | All 27 panels at half size, each with its own header colour, icon and content | The Mutant Wheel strip drifts |
 | **Pop-ups** | The automatic pop-up line (Daily Reward, Welcome back, Gift from a player) with its rules, 14 small windows, 4 odds tables | Click to move through the line; the small windows loop their animation |
 | **Rewards** (`Celebrations`) | 10 reward screens: splice reveal, crate reveal, prestige, rebirth, egg hatch, the Mutant Wheel reveal (case style), fish catch, thank you card, LEVEL N!, QUEST COMPLETE! | Each loops every 5 s; "Replay all" |
 | **Toasts and world** | Banners (4 kinds × countdown and active) and toasts at the real HUD size (a live stack and all 10 kinds), world labels in the lab and the Wilds, 13 Press-E prompts | Timers tick, toasts stack, the boss bar drains, the Like Lab ring fills |
@@ -293,7 +295,9 @@ open with a quick fade. The module does this by itself.
 ## 12. Building it in Roblox
 
 1. **ScreenGui order.** HUD (DisplayOrder 1), panels and small windows (2), pop-up line (3), toasts and banners (4),
-   reward screens (5), fade (10). This fixes the old bug where toasts and banners drew behind panels.
+   reward screens (5), fade (10). This fixes the old bug where toasts and banners drew behind panels. Set
+   `IgnoreGuiInset = true` on each: the HUD positions in section 4 are measured from the very top of the screen,
+   beside Roblox's own buttons. One `UIScale` per ScreenGui, `clamp(viewportY / 390, 0.9, 1.2)`.
 2. **Panels as CanvasGroups** so one `GroupTransparency` fades the whole panel. Put a full-screen ink Frame behind
    each as the backdrop; tapping it closes the panel.
 3. **Faces and lips.** Each button is a lip Frame with the face Frame inside, 3 pt higher. `UIAnim.press(button, face)`
