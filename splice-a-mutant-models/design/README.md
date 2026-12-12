@@ -18,7 +18,7 @@ short ends (layout: `specs/World_Layout.md`).
 |---|---|
 | the game owner | this page, then `specs/Story_and_Intro.md`, `logic/01_Core_Loop.md`, `specs/World_Layout.md`, `specs/Mutant_Visual_Spec.md` |
 | the scripter putting the art in | `specs/Integration_Spec.md` (step by step, with code), then `specs/World_Layout.md` |
-| making new models or UI | `specs/Art_Style_Guide.md`, `specs/UI_Spec.md`, `specs/Model_Catalog.md` |
+| making new models or UI | `specs/Art_Style_Guide.md`, `specs/UI_Redesign.md` (the new UI and its motion), `specs/UI_Spec.md`, `specs/Model_Catalog.md` |
 | balancing or fixing bugs | `logic/00_Index.md` (every Check note in one table), then the system's doc |
 
 ## What's in this folder
@@ -49,6 +49,7 @@ short ends (layout: `specs/World_Layout.md`).
 | [Mutant Visual Spec](specs/Mutant_Visual_Spec.md) | what every body, trait, aura, element and the feral look show; scales; readability rules |
 | [Art Style Guide](specs/Art_Style_Guide.md) | the toy look: shapes, palette, materials, faces, light, icons, effects, technical rules, do and don't |
 | [UI Spec](specs/UI_Spec.md) | every screen today (wireframes, colours, sizes) and the recommended art pass; the 2D asset list |
+| [UI Redesign](specs/UI_Redesign.md) | the new design for every HUD item, panel, pop-up, reward screen, toast and world label (with a link to the design canvas), and the motion for each, with `roblox/ui/UIAnim.lua` |
 | [Story and Intro](specs/Story_and_Intro.md) | the story ("The Mutant Revolution"), Professor Helix, the 20-second first-join intro, one-time story lines, boss lines, loading tips |
 | [Audio Spec](specs/Audio_Spec.md) | about 90 sound moments, music per island, mixing and delivery |
 | [Model Catalog](specs/Model_Catalog.md) | every model with its v0.2 status, size, triangles and script parts |
@@ -126,7 +127,7 @@ The docs mark **Code vs handoff** differences and **Check** items (possible bugs
 2. **Labs:** the rectangle island, server size 6, `Plot_Lab` x 6, Splicers on pads, roaming zone mutants (section 3).
 3. **Street, shops and islands:** `WorldProps.placeAll`, hook the prompts (section 4), Sim gates (5), breakables (6), Wilds
    arenas (7), decor.
-4. **UI art pass:** `UI_Spec.md` section 21 (phone-first layout, toy-style panels, rendered icons, zone wording).
+4. **UI art pass:** `UI_Redesign.md` (the finished designs and motion) and `UI_Spec.md` section 21 (phone-first layout, zone wording).
 5. **Audio:** `Audio_Spec.md`.
 6. **Fixes:** the table above, then the rest of the Check notes.
 
