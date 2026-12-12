@@ -789,7 +789,7 @@ def overlay(frame_img, t, assets):
         k = _pop(lt - 0.35, 0.4)
         fade = 1.0 - ease((lt - 2.65) / 0.35)
         if k > 0 and fade > 0:
-            f = _font(int(84 * max(k, 0.01)))
+            f = _font(max(8, int(84 * k)))
             tl = Image.new("RGBA", img.size, (0, 0, 0, 0))
             lines = _wrap_segments(segs, f, 2000, ImageDraw.Draw(tl))
             wob = math.sin(lt * 9) * 3 * (1 - min(lt / 2, 1))
@@ -865,7 +865,7 @@ def end_card(last, t, logo):
     bg = last.filter(ImageFilter.GaussianBlur(10 * k))
     bg = ImageEnhance.Brightness(bg).enhance(1.0 - 0.35 * k).convert("RGBA")
     s = _pop(t - 0.2, 0.45)
-    if s > 0:
+    if s > 0.02:
         lw = int(760 * s)
         lg = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
         bg.alpha_composite(lg, (int(W / 2 - lg.width / 2), int(300 - lg.height / 2)))

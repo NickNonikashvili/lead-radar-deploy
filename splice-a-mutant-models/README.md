@@ -1,6 +1,6 @@
 # Splice a Mutant – 3D model kit
 
-Every model the *Splice a Mutant* GDD needs (179 models), built in Blender in a chunky, bright, toy-like
+Every model the *Splice a Mutant* GDD needs (180 models), built in Blender in a chunky, bright, toy-like
 style similar to Grow a Garden and made for young players: big shiny eyes, blush cheeks, rounded shapes, candy colours, nothing
 scary. Even the demons and dragons are cute.
 

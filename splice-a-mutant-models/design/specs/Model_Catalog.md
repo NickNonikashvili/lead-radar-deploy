@@ -11,9 +11,9 @@ Sizes are W × D × H in studs at kit scale (mutants are scaled in game: see `Mu
 | Status | Models |
 |---|---|
 | needed for v0.2 | 100 |
-| optional | 18 |
+| optional | 19 |
 | later / spare | 61 |
-| **total** | **179** (1,794,266 triangles) |
+| **total** | **180** (1,815,542 triangles) |
 
 ## Mutants
 
@@ -102,6 +102,14 @@ Signs and boss arenas (`Integration_Spec.md` section 7).
 | <img src="../../previews/icons/Wilds_AreaSign.png" width="64"> | `Wilds_AreaSign` | **needed** | Shore / Jungle / Crater level signs | 6.74 × 1.2 × 5.92 | 1,204 | `…_Sign` |
 | <img src="../../previews/icons/Wilds_BossAltar_BigGoo.png" width="64"> | `Wilds_BossAltar_BigGoo` | **needed** | Big Goo arena at the Shore anchor | 30.31 × 30.91 × 6.7 | 11,072 | `…_Spawn`, `…_Timer` |
 | <img src="../../previews/icons/Wilds_BossAltar_Abomination.png" width="64"> | `Wilds_BossAltar_Abomination` | **needed** | Abomination arena at the Crater anchor | 34.47 × 36.4 × 6.78 | 4,612 | `…_Spawn`, `…_Timer` |
+
+## Story
+
+Characters from `Story_and_Intro.md`.
+
+| | Model | Status | Use in v0.2 | Size (studs) | Tris | Script parts |
+|---|---|---|---|---|---|---|
+| <img src="../../previews/icons/NPC_ProfessorHelix.png" width="64"> | `NPC_ProfessorHelix` | optional | Professor Helix: intro and story toasts use his portrait (`marketing/intro/`); stand the 3D model by the Lab Quest Board | 4.54 × 2.98 × 7.47 | 21,276 | `…_Mouth` |
 
 ## Decor
 

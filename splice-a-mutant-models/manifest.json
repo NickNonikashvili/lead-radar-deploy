@@ -11678,5 +11678,49 @@
     ]
    }
   }
+ },
+ {
+  "name": "NPC_ProfessorHelix",
+  "category": "Story",
+  "desc": "Professor Helix, the head scientist who tells the story (Story_and_Intro.md): big head, round teal goggles over big eyes, fluffy white hair with a DNA-twist curl on top, white lab coat with a pink bow tie, a slime stain and a test-tube pocket, waving with his right hand and holding a glowing goo flask in his left. ~4.9 wide x 3.3 deep x 7.4 tall. NPC_ProfessorHelix_Mouth = the smile, a separate part so a talking mouth can replace it. Stand him next to the Quest Board on the Splice Lab, facing the street.",
+  "dims": [
+   4.54,
+   2.98,
+   7.47
+  ],
+  "tris": 21276,
+  "parts": [
+   {
+    "name": "NPC_ProfessorHelix",
+    "cls": "paint",
+    "tris": 19832
+   },
+   {
+    "name": "NPC_ProfessorHelix__Glass_GlassTint_45",
+    "cls": "glass",
+    "tris": 116
+   },
+   {
+    "name": "NPC_ProfessorHelix__Glass_GlassTint_40",
+    "cls": "glass",
+    "tris": 396
+   },
+   {
+    "name": "NPC_ProfessorHelix__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "NPC_ProfessorHelix__Glass_GlassTint_25",
+    "cls": "glass",
+    "tris": 184
+   },
+   {
+    "name": "NPC_ProfessorHelix_Mouth",
+    "cls": "paint",
+    "tris": 460
+   }
+  ],
+  "meta": {}
  }
 ]
