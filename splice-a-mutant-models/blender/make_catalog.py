@@ -59,6 +59,9 @@ SECTIONS = [
      [("Wilds_AreaSign", "v0.2", "Shore / Jungle / Crater level signs"),
       ("Wilds_BossAltar_BigGoo", "v0.2", "Big Goo arena at the Shore anchor"),
       ("Wilds_BossAltar_Abomination", "v0.2", "Abomination arena at the Crater anchor")]),
+    ("Story", "Characters from `Story_and_Intro.md`.",
+     [("NPC_ProfessorHelix", "optional", "Professor Helix: intro and story toasts use his portrait "
+       "(`marketing/intro/`); stand the 3D model by the Lab Quest Board")]),
     ("Decor", "Counts and places per island: `World_Layout.md`.",
      [("Decor_LampPost", "v0.2", "Lab: alley mouths"), ("Decor_Bench", "v0.2", "Lab: by the fountain"),
       ("Decor_TreeRound", "v0.2", "Lab: outer alleys"), ("Decor_Bush", "v0.2", "Lab alleys, Wilds Jungle"),

@@ -36,7 +36,7 @@ if not HERE or not os.path.exists(os.path.join(HERE, "sam")):
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-MODULES = ["mutants", "lab", "items", "world", "decor", "building", "v02_sim", "v02_world"]
+MODULES = ["mutants", "lab", "items", "world", "decor", "building", "v02_sim", "v02_world", "story"]
 
 
 def parse_args():

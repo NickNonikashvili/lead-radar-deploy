@@ -67,7 +67,7 @@ This is the line for the loading screen, the game page and the trailer.
 
 | Character | Who | How they appear |
 |---|---|---|
-| **Professor Helix** | The friendly head scientist. Huge round goggles, a lab coat with slime stains, a hair curl shaped like a DNA twist. Excited, kind, talks in short bursts. Catchphrase: **"Splice-tastic!"** | A **portrait** in the intro and in story toasts (2D, no 3D model needed). Optional later: a 3D NPC next to the Quest Board. |
+| **Professor Helix** | The friendly head scientist. Huge round goggles, a lab coat with slime stains, a hair curl shaped like a DNA twist. Excited, kind, talks in short bursts. Catchphrase: **"Splice-tastic!"** | A **portrait** in the intro and in story toasts: `marketing/intro/Professor_Helix_Portrait.png` and `_Talk.png` (mouth open, swap them while he talks). 3D model: `NPC_ProfessorHelix` (`fbx/Story/`), optional, next to the Quest Board. |
 | **The player** | The newest **Splicer** | Called "Splicer" in every line, never by a role like "soldier". |
 | **Your starter Blob and Slug** | Your first two friends | "your Slug", "your Blob" |
 | **Big Goo** | General of the revolution, guards the Shore (Lv 12 boss) | Boss announcements |
@@ -117,11 +117,19 @@ against `Config` when the elements are final.
 Lab centres come from `WorldProps.lua` (labs at x = -44.5, 0, 44.5; north labs have negative z). Arena and
 island positions are from `World_Layout.md`. Tweens are 1.2 s, `Quad` / `InOut`.
 
+![Intro storyboard](../../marketing/intro/Intro_Storyboard.png)
+
+**The intro as a video:** `marketing/intro/Intro_Revolution.mp4` (1280×720, 21.6 s with sound) shows all five
+cards and a logo card, rendered from the real models (`blender/make_intro_video.py`). Use it as the reference
+for the in-game cutscene, as a trailer, or upload it and play it in a `VideoFrame` instead of building the
+camera cutscene. The in-game version should still be a live camera cutscene if you can: it's sharper,
+it shows the player's own avatar and lab, and it costs nothing to load.
+
 ### 4.3 What it needs
 
 | Item | Status | Notes |
 |---|---|---|
-| Professor Helix portrait | **needed** | 512×512 PNG, transparent background, toy style from `Art_Style_Guide.md`. Two expressions: happy, excited. |
+| Professor Helix portrait | **done** | `marketing/intro/Professor_Helix_Portrait.png` (smile) and `Professor_Helix_Portrait_Talk.png` (open mouth), 720×720, transparent. |
 | Intro LocalScript | **needed** | Plays the 5 cards with `Camera.CameraType = Scriptable`, then `Custom`. |
 | Gene Shield | optional | A big dome of `ForceField` material, transparency 0.85, `CanCollide = false`, `CanQuery = false`, over the 212×168 island. Shown only during card 3, or always if it looks good. |
 | 3 sounds | **needed** | Revolution drum hit, silly roar (also usable for the boss), Professor talk "blip". Add them to `Audio_Spec.md`. |
