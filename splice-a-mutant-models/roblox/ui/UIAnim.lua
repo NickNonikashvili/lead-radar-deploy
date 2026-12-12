@@ -34,8 +34,8 @@ local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 
-local Back, Quad, Sine, Quart, Linear =
-	Enum.EasingStyle.Back, Enum.EasingStyle.Quad, Enum.EasingStyle.Sine, Enum.EasingStyle.Quart, Enum.EasingStyle.Linear
+local Back, Quad, Sine, Quint, Linear =
+	Enum.EasingStyle.Back, Enum.EasingStyle.Quad, Enum.EasingStyle.Sine, Enum.EasingStyle.Quint, Enum.EasingStyle.Linear
 local Out, In, InOut = Enum.EasingDirection.Out, Enum.EasingDirection.In, Enum.EasingDirection.InOut
 
 local UIAnim = {}
@@ -68,6 +68,7 @@ UIAnim.Info = {
 	Letter = TweenInfo.new(0.35, Back, Out),
 	Placement = TweenInfo.new(0.8, Sine, InOut, -1, true),
 	Turn = TweenInfo.new(0.25, Back, Out),
+	Reel = TweenInfo.new(3.5, Quint, Out),
 }
 
 UIAnim.CountTime = 0.4 -- seconds for a number to roll to its new value
@@ -75,6 +76,9 @@ UIAnim.PopScale = 1.18 -- how far a counter pill bumps
 UIAnim.ToastLife = 3 -- seconds a toast stays
 UIAnim.ToastMax = 3 -- toasts on screen at once
 UIAnim.PopupGap = 0.4 -- seconds between queued pop-ups
+UIAnim.BannerDrop = -30 -- pt a banner drops in from
+UIAnim.ToastDrop = -20 -- pt a toast drops in from
+UIAnim.ToastFloat = 11 -- pt a toast floats up as it leaves
 
 ----------------------------------------------------------------------------------------------------------------
 -- Helpers
@@ -532,7 +536,7 @@ end
 ----------------------------------------------------------------------------------------------------------------
 -- Moving in and out
 
--- Drops in from `dy` pt above its resting place (banners -46, toasts -30) with a bounce.
+-- Drops in from `dy` pt above its resting place (banners -30, toasts -20) with a bounce.
 function UIAnim.dropIn(gui: GuiObject, dy: number?, info: TweenInfo?)
 	local home = homeOf(gui)
 	gui.Visible = true
@@ -542,15 +546,15 @@ function UIAnim.dropIn(gui: GuiObject, dy: number?, info: TweenInfo?)
 		gui.Position = home
 		return
 	end
-	gui.Position = home + UDim2.fromOffset(0, dy or -46)
+	gui.Position = home + UDim2.fromOffset(0, dy or UIAnim.BannerDrop)
 	play(gui, info or UIAnim.Info.Banner, { Position = home })
 end
 
--- Floats up `dy` pt (default 16) while fading, then hides (or destroys, if destroy is true).
+-- Floats up `dy` pt (default 11) while fading, then hides (or destroys, if destroy is true).
 function UIAnim.floatOut(gui: GuiObject, destroy: boolean?, dy: number?)
 	local home = homeOf(gui)
 	setFade(gui, 1, UIAnim.Info.ToastOut)
-	play(gui, UIAnim.Info.ToastOut, { Position = home - UDim2.fromOffset(0, dy or 16) }).Completed:Once(function()
+	play(gui, UIAnim.Info.ToastOut, { Position = home - UDim2.fromOffset(0, dy or UIAnim.ToastFloat) }).Completed:Once(function()
 		if destroy then
 			gui:Destroy()
 		else
@@ -609,13 +613,84 @@ function UIAnim.flash(gui: GuiObject, peak: number?)
 	})
 end
 
--- Wheel: turns `turns` full circles and lands with `angle` degrees at the pointer (Quart Out, 2.5 s).
--- Start it when the player taps; pass the server's slice angle as soon as the answer arrives.
-function UIAnim.spinTo(wheel: GuiObject, angle: number, turns: number?, time: number?): Tween
-	local now = wheel.Rotation % 360
-	wheel.Rotation = now
-	local target = now + 360 * (turns or 5) + ((angle - now) % 360)
-	return play(wheel, TweenInfo.new(time or 2.5, Quart, Out), { Rotation = target })
+----------------------------------------------------------------------------------------------------------------
+-- Mutant Wheel, case style: a strip of cards slides past a centre line, slows down and stops on the prize.
+--
+--   window (Frame, ClipsDescendants = true, offset width)   <- the centre line is drawn on top of it
+--     strip (Frame, Position X = 0, cards side by side, `pitch` pt apart, first card's left edge at x = 0)
+--       card 1 .. card N (each with a dark "Shade" Frame inside, BackgroundTransparency 1, for the dim)
+--
+-- 1. Ask the server first; it picks the prize. 2. Build the strip with reelList. 3. reel(). 4. prize().
+
+export type ReelOptions = {
+	width: number?, -- card width in pt (default: pitch - 8)
+	center: number?, -- x of the centre line in the window, in pt (default: half the window's offset width)
+	time: number?, -- seconds (default 3.5)
+	jitter: number?, -- 0..1, how far from the card's middle it may stop (default 0.7), so it is not always dead centre
+	onTick: ((index: number) -> ())?, -- each time a new card reaches the line: play the tick sound here
+}
+
+-- The cards for the strip: `count` cards with the prize at `prizeAt`; every other card comes from roll(i), which
+-- must draw by the odds the player is shown. Never put rare cards next to the prize to fake a near miss.
+function UIAnim.reelList<T>(count: number, prizeAt: number, prize: T, roll: (index: number) -> T): { T }
+	local list = table.create(count)
+	for i = 1, count do
+		list[i] = if i == prizeAt then prize else roll(i)
+	end
+	return list
+end
+
+-- Slides `strip` so card `index` stops under the centre line, at a random point inside that card (Quint Out).
+function UIAnim.reel(strip: GuiObject, index: number, pitch: number, opts: ReelOptions?): Tween
+	local o: ReelOptions = opts or {}
+	local width = o.width or (pitch - 8)
+	local window = strip.Parent :: GuiObject
+	local center = o.center or window.Size.X.Offset / 2
+	local reach = (if o.jitter == nil then 0.7 else o.jitter :: number) * math.max(width / 2 - 4, 0)
+	local landAt = (math.random() * 2 - 1) * reach
+	local y = strip.Position.Y
+	local startX = strip.Position.X.Offset
+	strip.Position = UDim2.new(0, startX, y.Scale, y.Offset)
+	local targetX = center - ((index - 1) * pitch + width / 2) - landAt
+	local info = if reducedMotion() then TweenInfo.new(0.6, Quad, Out) else TweenInfo.new(o.time or 3.5, Quint, Out)
+	local tween = play(strip, info, { Position = UDim2.new(0, targetX, y.Scale, y.Offset) })
+	local onTick = o.onTick
+	if onTick then
+		local function cardAtLine(x: number): number
+			return math.floor((center - x) / pitch) + 1
+		end
+		local last = cardAtLine(startX)
+		local conn = RunService.Heartbeat:Connect(function()
+			local n = cardAtLine(strip.Position.X.Offset)
+			if n ~= last then
+				last = n
+				onTick(n)
+			end
+		end)
+		tween.Completed:Once(function()
+			conn:Disconnect()
+			local n = cardAtLine(strip.Position.X.Offset)
+			if n ~= last then
+				onTick(n)
+			end
+		end)
+	end
+	return tween
+end
+
+-- After the strip stops: the prize lifts to 1.12 and settles at 1.08; every other card's "Shade" darkens.
+function UIAnim.prize(card: GuiObject, cards: { GuiObject }?)
+	local scale, base = scaleOf(card)
+	sequence(scale, {
+		{ TweenInfo.new(0.15, Quad, Out), { Scale = base * 1.12 } },
+		{ UIAnim.Info.CardSelect, { Scale = base * 1.08 } },
+	})
+	for _, other in ipairs(cards or {}) do
+		local shade = other ~= card and other:FindFirstChild("Shade")
+		if shade and shade:IsA("GuiObject") then
+			play(shade, UIAnim.Info.Fade, { BackgroundTransparency = 0.4 })
+		end
+	end
 end
 
 -- Placement: Turn rotates the arrow (or the preview) by 90 degrees.
@@ -717,7 +792,7 @@ function ToastStackClass.push(self: ToastStack, toast: GuiObject, life: number?)
 	toast.Parent = self.holder
 	table.insert(self.live, toast)
 	toast:SetAttribute("AnimHome", ToastStackClass.slot(self, #self.live))
-	UIAnim.dropIn(toast, -30, UIAnim.Info.ToastIn)
+	UIAnim.dropIn(toast, UIAnim.ToastDrop, UIAnim.Info.ToastIn)
 	task.delay(life or UIAnim.ToastLife, function()
 		ToastStackClass.remove(self, toast)
 	end)

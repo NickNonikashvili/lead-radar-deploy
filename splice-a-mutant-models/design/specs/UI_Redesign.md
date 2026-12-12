@@ -15,13 +15,13 @@ draws the phone at 1266×585, so 1 pt = 1.5 canvas px.
 
 | Board | What's on it | Moves on the canvas |
 |---|---|---|
-| **HUD** (`Main`) | The whole HUD on the lab street at phone size: top bar, bonus chips, travel buttons, banners, toast, quest tracker, side menu, storage strip, bottom-left row, Splicer dock, SMASH and AUTO | Biomass counts up, badges bounce, CLAIM! wobbles, banners shine. Travel buttons, menu tiles and AUTO can be clicked. Tweaks: safe zones on/off, storage strip "count" or "garden" |
+| **HUD** (`Main`) | The whole HUD on the lab street at phone size, kept small so the game shows: top bar, bonus chips, travel buttons, banners, toast, quest tracker, side menu, storage strip, bottom-left row, Splicer dock, SMASH and AUTO | Biomass counts up, badges bounce, CLAIM! wobbles, banners shine. Travel buttons, menu tiles and AUTO can be clicked. Tweaks: safe zones on/off, storage strip "count" or "garden" |
 | **HUD moments** | The "only in certain situations" items: hit flash and sprint, sky climb timer, trade pill, fishing reel, tutorial hint, egg stand card, placement mode | All loop. TAP! reels and Turn rotates |
 | **Panel kit** | My Mutants as the model panel (header, tabs, card grid, detail pane), then every shared part: buttons in all states, 6 rarity cards, toggle, badge, timer, progress bar | Open animation (with a replay button), tabs filter, cards can be selected, close and reopen |
 | **Panels** | All 27 panels at half size, each with its own header colour, icon and content | |
 | **Pop-ups** | The automatic pop-up line (Daily Reward, Welcome back, Gift from a player) with its rules, 14 small windows, 4 odds tables | Click to move through the line; the small windows loop their animation |
-| **Rewards** (`Celebrations`) | 10 reward screens: splice reveal, crate reveal, prestige, rebirth, egg hatch, wheel result, fish catch, thank you card, LEVEL N!, QUEST COMPLETE! | Each loops every 5 s; "Replay all" |
-| **Toasts and world** | Banners (4 kinds × countdown and active), toasts (a live stack and all 10 kinds), world labels in the lab and the Wilds, 13 Press-E prompts | Timers tick, toasts stack, the boss bar drains, the Like Lab ring fills |
+| **Rewards** (`Celebrations`) | 10 reward screens: splice reveal, crate reveal, prestige, rebirth, egg hatch, the Mutant Wheel reveal (case style), fish catch, thank you card, LEVEL N!, QUEST COMPLETE! | Each loops every 5 s; "Replay all" |
+| **Toasts and world** | Banners (4 kinds × countdown and active) and toasts at the real HUD size (a live stack and all 10 kinds), world labels in the lab and the Wilds, 13 Press-E prompts | Timers tick, toasts stack, the boss bar drains, the Like Lab ring fills |
 | **Motion and tokens** | Colours, rarity frames, type and shape rules, the 4 easings side by side, and the motion table (section 10) | The easing balls |
 
 ## 2. Look
@@ -62,7 +62,7 @@ Panel headers take the colour of their panel (section 5), so each panel is easy 
 | Corners | panels 20, cards 12, buttons full pill or 14 |
 | Lip | a 3 pt darker band under each face; pressed, the face moves down 3 pt onto it |
 | Icons | the 3D renders in `previews/icons/` (512×512), or white line icons with an ink outline. No emoji |
-| Tap targets | 44 pt minimum; the close button is 36 pt plus padding |
+| Tap targets | 44 pt in panels and pop-ups (the close button is 36 pt plus padding). The HUD is kept small so the game stays in view: HUD buttons are 25–48 pt (menu tiles 32 pt, SMASH 48 pt). A HUD button's tap area can be a few pt bigger than its art (a transparent button around it) |
 
 ## 3. Shared parts
 
@@ -81,25 +81,26 @@ Panel headers take the colour of their panel (section 5), so each panel is easy 
 
 ## 4. HUD
 
-Positions are from the HUD board.
+Positions are from the HUD board. The HUD is about two-thirds of the size of the first version, so more of the
+game shows: the top bar is 27 pt tall, the menu tiles 32 pt, and the smallest text 6.5 pt (labels under icons).
 
 | Item | Where (pt) | Design | Moves |
 |---|---|---|---|
-| Level | top bar, from x 156 (clear of the Roblox buttons) | Gold badge "Lv. 42", striped XP bar with "1,240 / 2,000", "+3 pts" tag when there are stat points. Tap: Level & Stats | XP fills; "+N pts" bounces |
-| Biomass | top bar | Biomass render, amount, "+3,400/s"; green wrench "+" chip when an upgrade is affordable. Tap: Lab Upgrades | Counts up to each new value and the pill bumps; the "+" chip breathes |
-| DNA Shards, Best Rank | top bar | Shard render and number; crown and "#12" | Count up |
-| Bonus chips | under Biomass (x 343, y 53) | Small ink chips with an icon and colour each: ONLINE ×2 (green), friends +20 %, pets +10 %, decor +5 %, night +15 % (only at night), rebirth ×2 | Pop in when they appear |
-| Travel buttons | top centre, y 80 | Shop, My Lab, Showcase, Visit, Travel. Round icon buttons with a label; the place you are in is gold with a pin | Press; the gold and the pin move to the new place |
-| Banners | under the travel buttons, y 133, 280 wide | Meteor Shower, Lab Event, Mutation Event, 2x Biomass Boost or Community 2x. Countdown first ("in 0:42"), then the active state ("6 meteors left") | Drop in with a bounce; shine every 3 s |
-| Toasts | under the banners, y 208 | See section 9 | |
-| Quest tracker | top right (8 from the edge, y 56, 167 wide) | Board icon, quest text, bar "18/25". Tap: Quest Board | "+1" floats up on progress; flashes green when done |
-| Side menu | left, from y 61: 3 × 4 grid of 47 pt tiles | Mutants, Stats, Recycle, Dex, Store, Quests, Codes, Gifts, Wheel, Board, Orders, Rebirth (from Lv 40). Coloured icon tiles; Gifts and Wheel carry a countdown pill. Splicer and Trips stay hidden, as in the code | Red badges bounce; the open panel's tile stays lit |
-| Storage strip | bottom left, y 304 | "18 / 30 in storage", or green "3 empty garden slots! Tap to fill" | The green state breathes |
-| Bottom-left row | bottom left | Music, Sound (each shows a slash when off), Invite with a "+10%" tag, Ride | Press |
-| Splicer dock | bottom centre, from x 288 | One chip per splicer: a progress bar and time, or a green CLAIM!; then a purple "Splice!" chip | CLAIM! wobbles and shines |
-| SMASH [F] | right, 69 pt circle, above-left of Jump | Fist icon with a halo, key hint on PC | Press; halo pulses when a target is in range |
-| AUTO [G] | right, 52 pt, above Jump | Target icon; on = green with a turning dashed ring | Ring turns while on |
-| Combat hint | next to SMASH | "Click crystals · F to smash" | |
+| Level | top bar, from x 156 (clear of the Roblox buttons), y 5; 117 × 27 | Gold badge "Lv. 42" (32 pt), striped XP bar with "1,240 / 2,000", "+3 pts" tag when there are stat points. Tap: Level & Stats | XP fills; "+N pts" bounces |
+| Biomass | top bar; 115 × 27 | Biomass render, amount, "+3,400/s"; green wrench "+" chip when an upgrade is affordable. Tap: Lab Upgrades | Counts up to each new value and the pill bumps; the "+" chip breathes |
+| DNA Shards, Best Rank | top bar; 27 tall | Shard render and number; crown and "#12" | Count up |
+| Bonus chips | under Biomass (x 279, y 37); 13 tall | Small chips with an icon and colour each: ONLINE ×2 (green), friends +20 %, pets +10 %, decor +5 %, night +15 % (only at night), rebirth ×2 | Pop in when they appear |
+| Travel buttons | top centre, y 59; 40 × 29 each | Shop, My Lab, Showcase, Visit, Travel. Icon buttons with a label; the place you are in is teal with a pin | Press; the colour and the pin move to the new place |
+| Banners | under the travel buttons, y 99, 200 × 20 | Meteor Shower, Lab Event, Mutation Event, 2x Biomass Boost or Community 2x. Countdown first ("in 0:42"), then the active state ("6 meteors left") | Drop in with a bounce; shine every 3 s |
+| Toasts | under the banners, y 149, 180 × 20 | See section 9 | |
+| Quest tracker | top right, 5 from the edges, 113 wide | Board icon, quest text, bar "18/25". Tap: Quest Board | "+1" floats up on progress; flashes green when done |
+| Side menu | left, from y 57: 3 × 4 grid of 32 × 31 pt tiles | Mutants, Stats, Recycle, Dex, Store, Quests, Codes, Gifts, Wheel, Board, Orders, Rebirth (from Lv 40). Coloured icon tiles; Gifts and Wheel carry a countdown pill. Splicer and Trips stay hidden, as in the code | Red badges bounce; the open panel's tile stays lit |
+| Storage strip | bottom left, 40 above the bottom edge; 20 tall | "18 / 30 in storage", or green "3 empty garden slots! Tap to fill" | The green state breathes |
+| Bottom-left row | bottom left; 25 pt buttons | Music, Sound (each shows a slash when off), Invite with a "+10%" tag, Ride | Press |
+| Splicer dock | bottom centre, from x 319; chips 63 × 31 | One chip per splicer: a progress bar and time, or a gold CLAIM!; then a purple "Splice!" chip | CLAIM! wobbles and shines |
+| SMASH [F] | right, 48 pt circle, left of Jump | Burst icon with a halo, key hint on PC | Press; halo pulses when a target is in range |
+| AUTO [G] | right, 36 pt, above Jump | Target icon; on = teal with a turning dashed ring | Ring turns while on |
+| Combat hint | above SMASH | "Tap a feral to aim · F smash · G auto" | |
 
 Safe zones (switch them on with the HUD board's tweak): Roblox buttons top left, thumbstick bottom left, Jump at
 about x 749–819, y 300–370. SMASH and AUTO stay clear of Jump. The storage strip, the bottom-left row and the lower
@@ -140,7 +141,7 @@ All 27 share the panel frame (section 3). Header colours and content:
 | 13 | VIP Lab | night blue | +10 % luck on spins, +10 % Biomass forever, VIP tag and lab door, R$ 499 |
 | 14 | Level & Stats | red | Power, Vitality, Fortune with bars and "+1" |
 | 15 | Quest Board | purple | Board quests with bars |
-| 16 | Mutant Wheel | yellow | Wheel with slices sized by the odds, "1 spin · R$ 49", odds list |
+| 16 | Mutant Wheel | yellow | A strip of prize cards drifting under a gold centre line, the 6 tier odds as chips (45 / 27 / 16 / 8 / 3.2 / 0.8 %), "Free spin!" and "1 spin · R$ 49" |
 | 17 | Mutant Dealer | brown | Rare offers, "Leaves in 12:00" |
 | 18 | Travel | blue | Island cards with a level chip or "You are here" |
 | 19 | Feeding Boxes | orange | Feeders with fill bars; Move or Refill |
@@ -193,17 +194,35 @@ Full screen, above panels and toasts, tap to skip. Times are in section 10.
 | Prestige | Stars twinkle, the portal turns, "PRESTIGE!" drops in, reward chips rise |
 | Rebirth | A rainbow ring turns, "REBIRTH!" drops in, "×2 Biomass, forever" |
 | Egg hatch | The egg wiggles harder, a crack, the top flies off, the mutant rises |
-| Wheel spin result | The wheel spins and slows (Quart Out), then the result card pops |
+| Mutant Wheel reveal (case style) | See 8.1 |
 | Fish catch | Splash, the fish jumps out, a card with its name and a NEW! tag on a first catch |
 | Thank you card | Slides in from the right after any purchase, the heart beats, slides out after 3 s |
 | LEVEL N! | Letters pop in one by one, a ribbon stretches in, "+1 stat point" chip, confetti |
 | QUEST COMPLETE! | Ribbon, a DONE! stamp slams down, the reward chips fly to their HUD counters, which pop |
 
+### 8.1 Mutant Wheel reveal
+
+The wheel opens like a case: a strip of about 40 mutant cards (render, rarity colour, rarity bar) slides left
+under a gold centre line, fast at first, then slower and slower, and stops on the prize. Each card that crosses the
+line plays a tick.
+
+1. The player taps Spin. The server picks the prize first (as today, `Spin.spin`).
+2. The client builds the strip: the prize goes at card 34; every other card is drawn by the same odds the panel
+   shows. No rare cards are placed next to the prize to fake a near miss.
+3. The strip slides for 3.5 s (Quint Out) and stops at a random point inside the prize card, not always dead
+   centre.
+4. The prize lifts to 1.12, settles at 1.08 and glows in its rarity colour; the other cards dim.
+5. A plate rises under the strip: the rarity word ("EPIC!"), "Wiggles the Frog joined your lab", Keep and Spin again.
+   Legendary and Mythic add confetti and the server shout-out toast.
+
+Tap to skip jumps straight to step 4. With Reduced Motion the strip slides for 0.6 s.
+`UIAnim.reelList`, `UIAnim.reel` and `UIAnim.prize` do steps 2–4.
+
 ## 9. Toasts and banners
 
 Toasts are short cream pills under the banners: an icon in a circle of the kind's colour, the kind in small
-letters and one line of text. Up to 3 on screen. Each drops in, stays 3 s, then floats up and fades while the
-others slide up. The 10 kinds, with the board's example text:
+letters and one line of text, 20 pt tall and as wide as the text (about 180–250 pt). Up to 3 on screen. Each
+drops in, stays 3 s, then floats up and fades while the others slide up. The 10 kinds, with the board's example text:
 
 | Kind | Example | Icon colour |
 |---|---|---|
@@ -237,14 +256,14 @@ Every value here is `UIAnim.Info` in the module. "Back Out" is `Enum.EasingStyle
 | Red badge | Scale 1 → 1.35 → 1 with a ±12° wiggle | 0.5 s every 2.2 s | Back Out | |
 | Affordable chip | Wrench "+" breathes 1 ↔ 1.12 | 0.6 s each way | Sine InOut | Loops while affordable |
 | Countdown pill | Last 10 s turns red and pulses | 0.25 s each way | Sine InOut | Gifts, Wheel, events |
-| Banner | Drops in from −46 pt with overshoot; shine sweeps across | 0.35 s; shine 0.9 s | Back Out; Sine InOut | Shine every 3 s |
-| Toast | Drops in from −30 pt, stays 3 s, floats up 16 pt and fades | 0.3 / 0.25 s | Back Out / Quad In | At most 3 |
+| Banner | Drops in from −30 pt with overshoot; shine sweeps across | 0.35 s; shine 0.9 s | Back Out; Sine InOut | Shine every 3 s |
+| Toast | Drops in from −20 pt, stays 3 s, floats up 11 pt and fades | 0.3 / 0.25 s | Back Out / Quad In | At most 3 |
 | Pop-up line | The next opens after the last one closes | 0.4 s gap | — | Paused while a panel is open |
 | CLAIM! chip | Wobble ±5° with a 1.06 bump, shine | 0.6 s every 2.4 s | Sine InOut | Also on the egg's "Hatch!" |
 | Splice reveal | Parents together, flash, card pops with a twist, rarity word last, rays turn | 2.2 s | Quad In; Back Out | Confetti for Epic and up |
 | Crate reveal | 3 shakes, flash, item rises with a glow | 1.8 s | Sine; Back Out | |
 | Egg hatch | Wiggle grows, crack, top flies off, mutant rises | 2.2 s | Sine; Back Out | |
-| Wheel spin | 5 turns plus the slice angle, then the card | 2.5 s + 0.4 s | Quart Out; Back Out | Tick sound per slice |
+| Wheel reveal | Strip of 40 cards slides left and stops on the prize under the centre line; the prize lifts and glows, the rest dim | 3.5 s + 0.4 s | Quint Out; Back Out | Tick per card at the line |
 | Prestige / Rebirth | Title drops, portal or ring turns, chips rise | 1.2 s | Back Out | |
 | LEVEL N! | Letters 0.06 s apart, ribbon stretches | 1.0 s | Back Out | Stays 1.5 s |
 | QUEST COMPLETE! | Ribbon, stamp from 2.6×, rewards fly to the counters | 1.6 s | Back Out; Quad In | Counters pop when they land |
@@ -309,14 +328,19 @@ end, 1, "daily")
 popups:setPaused(true) -- while a panel, a reward screen or the tutorial is open
 
 -- rewards
-UIAnim.spinTo(wheel, sliceAngle)               -- 5 turns, lands on the slice
+local result = App.request("Spin", {})                       -- the server picks the prize first
+local cards = UIAnim.reelList(40, 34, result.tier, rollByShownOdds)
+fillStrip(wheelUI.Strip, cards)                              -- cards 92 pt wide, 8 pt apart
+UIAnim.reel(wheelUI.Strip, 34, 100, { width = 92, onTick = playTick }).Completed:Wait()
+UIAnim.prize(wheelUI.Strip.Card34, wheelUI.Strip:GetChildren())
 UIAnim.letters(banner.Letters, letterTemplate, "LEVEL 43!")
 UIAnim.health(enemyBar.Fill, enemyBar.Lag, hp / maxHp)
 UIAnim.flash(hitVignette)
 ```
 
-The module was tested in plain Luau against a mock of the Roblox classes it uses (47 checks: open and close,
-press, counting, the loops and their stop functions, toast slots, the pop-up order, pause and gap). It has not been
+The module was tested in plain Luau against a mock of the Roblox classes it uses (52 checks: open and close,
+press, counting, the loops and their stop functions, toast slots, the pop-up order, pause and gap, where the
+wheel strip stops). It has not been
 run in Studio yet.
 
 ## 13. Values still to fill in
@@ -337,7 +361,9 @@ The odds, prices and VIP perks that are shown come from `logic/03_Splicing.md`, 
 |---|---|---|
 | Lip and press | 6 px lip, down 4 px | 3 pt lip, down 3 pt (in pt on the phone, so it reads the same) |
 | Panel open | 0.22 s | 0.26 s Back Out (the bounce needs the extra time to read) |
-| Toasts | slide 20 pt, fade 0.18 s | drop 30 pt with a bounce, float up 16 pt to leave, at most 3 |
-| Side menu | 3 × 3 grid, 48 pt | 3 × 4 grid, 47 pt, to fit the 12 buttons in the current game |
+| Toasts | slide 20 pt, fade 0.18 s | drop 20 pt with a bounce, float up 11 pt to leave, at most 3 |
+| Side menu | 3 × 3 grid, 48 pt | 3 × 4 grid, 32 pt, to fit the 12 buttons in the current game |
+| HUD size | 44 pt targets everywhere | HUD about two-thirds of that (buttons 25–48 pt) so the game stays in view; panels keep 44 pt |
+| Spin | a real wheel with wedges | a case-style strip of cards that stops on the prize (8.1) |
 | Currency | coins | Biomass, as in the current game |
 | Panel corners | 24 | 20 |
