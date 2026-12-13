@@ -136,8 +136,8 @@ Every **Code vs handoff** (CvH) and **Check** line in these documents, in order:
 |---|---|---|
 | **Mutant** | A creature the player owns: a body, 0–4 traits, an aura and maybe an element. | 02 |
 | **Power** | A mutant's single strength number: body power × (1 + trait mults) × aura mult × 1.25 if it has an element. Drives damage, income, price, splice time and rarity. | 02 |
-| **Rarity** | Common, Uncommon, Rare, Epic, Legendary, Mythic. Always derived from power (3, 12, 45, 150, 500), so labels never lie. | 02 |
-| **Body** | Blob, Slug, Crab, Frog, Bat or Worm; power 1 to 100. | 02 |
+| **Rarity** | 12 tiers: Common, Uncommon, Rare, Epic, Legendary, Mythic, Secret, Divine, Celestial, Cosmic, Eternal and Glitched (shown as a scrambling `?@$73.gndkx!`). Always derived from power (3, 12, 45, 150, 500, 1.5K, 4.5K, 12K, 30K, 75K, 200K), so labels never lie. | 02 |
+| **Body** | One of 32 creatures, from Blob (power 1) to Glitch (250,000). At least one per tier. Splices can mutate a body one tier up. | 02, 03 |
 | **Trait** | One of 12 extras (Tiny … Void) that add +10% to +120% power and give an equip buff. Max 4. | 02 |
 | **Aura** | Normal, Gold, Diamond, Rainbow, Shadow, Cosmic; power ×1 to ×13. Never drops in a splice. | 02, 03 |
 | **Element** | Water, Fire, Acid or Lightning. +25% power, an equip buff, and ×1.5 / ×0.75 pet damage in the cycle Water > Fire > Acid > Lightning > Water. | 02, 08 |

@@ -11,16 +11,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT = os.path.join(ROOT, "design", "specs", "Model_Catalog.md")
 
-V02_BODIES = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm"]
+# v0.3: all 32 bodies by tier (sam/models_mutants.py FULL_BODY_ORDER; this script runs without Blender)
+BODY_TIERS = [
+    ("Common", ["Blob", "Beetle", "Rat", "Slug"]),
+    ("Uncommon", ["Scorpion", "Crab", "Axolotl", "Spider"]),
+    ("Rare", ["Frog", "Mantis", "Shark", "Bat"]),
+    ("Epic", ["Wolf", "Worm", "Yeti"]),
+    ("Legendary", ["Kraken", "Griffin", "Hydra"]),
+    ("Mythic", ["Kitsune", "Unicorn", "Dragon"]),
+    ("Secret", ["Reaper", "Golem", "Demon"]),
+    ("Divine", ["Angel", "Phoenix"]),
+    ("Celestial", ["Moonmoth", "Starwhale"]),
+    ("Cosmic", ["Leviathan", "Sentinel"]),
+    ("Eternal", ["Ouroboros"]),
+    ("Glitched", ["Glitch"]),
+]
+GAME_BODIES = [(b, t) for t, bs in BODY_TIERS for b in bs]
 V02_TRAITS = ["Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings", "Crystal", "Void"]
 V02_AURAS = ["Gold", "Diamond", "Rainbow", "Shadow", "Cosmic"]
 
 # (section title, intro, [(model, status, v0.2 use)])   status: "v0.2" | "optional" | "later"
 SECTIONS = [
-    ("Mutants", "One kit per body builds every mutant (`Integration_Spec.md` section 2). The stand-alone body, "
-     "trait and aura models are the same parts fitted to the Blob: use their renders as UI icons.",
-     [("Kit_" + b, "v0.2", "builds every %s mutant (pets, zone, enemies, UI)" % b) for b in V02_BODIES]
-     + [("Body_" + b, "v0.2", "icon of the body") for b in V02_BODIES]
+    ("Mutants", "One kit per body builds every mutant (`Integration_Spec.md` section 2). The 32 bodies and their "
+     "tiers are in `Rarity_Tiers_and_Bodies.md`. The stand-alone body, trait and aura models are the same parts "
+     "fitted to the Blob: use their renders as UI icons.",
+     [("Kit_" + b, "v0.2", "builds every %s mutant (%s)" % (b, t)) for b, t in GAME_BODIES]
+     + [("Body_" + b, "v0.2", "icon of the body (%s)" % t) for b, t in GAME_BODIES]
      + [("Trait_" + t, "v0.2", "icon of the trait") for t in V02_TRAITS]
      + [("Aura_" + a, "v0.2", "icon of the aura") for a in V02_AURAS]),
     ("Splice Lab island", "Placed by `WorldProps.placeAll` and `World.buildLab`.",

@@ -1,6 +1,10 @@
 """
-Mutants: 7 bodies (6 shop bodies + the VIP-exclusive Axolotl), 13 trait parts
-(10 core + 3 event traits), 5 aura effects, and one "kit" per body.
+Mutants (v0.3): 32 bodies in 12 rarity tiers (design/specs/Rarity_Tiers_and_Bodies.md), the trait
+parts (10 core + 3 event + 12 mythic-pack traits), 7 aura effects, and one "kit" per body.
+
+The bodies live in bodies_tier_a..e.py (Common/Uncommon, Rare/Epic, Legendary/Mythic,
+Secret/Divine, Celestial..Glitched), the mythic-pack traits in traits_mythic.py; this file
+loads them, keeps the core traits and auras, and registers every model.
 
 A KIT is the body with every trait and every aura already fitted to it, each
 as its own named MeshPart:
@@ -10,7 +14,7 @@ Aura_* part the mutant's DNA does not have. Tiny / Giant are scale traits
 (Model:ScaleTo), so they have no mesh.
 
 Traits are fitted procedurally: anchor points are found by ray-casting onto
-each body's surface, so the same trait hugs a blob, a crab or a worm.
+each body's surface, so the same trait hugs a slug, a spider or a leviathan.
 """
 import math
 from mathutils import Vector, Matrix
@@ -20,7 +24,7 @@ from .core import (model, align, catmull, bezier, star_poly, circle_poly, heart_
 from .elements import ELEMENTS, emblem
 from .mutant_base import *  # noqa: F401,F403  (UP, FWD, SIDE, Ctx, surf, ...)
 
-BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl"]
+BODY_ORDER = []   # filled by _load_extras() from FULL_BODY_ORDER
 TRAIT_ORDER = ["Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings",
                "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic"]
 # v0.2 auras in rank order (Config.Auras), then the two spares from the first GDD
@@ -29,398 +33,80 @@ AURA_ORDER = ["Gold", "Diamond", "Rainbow", "Shadow", "Cosmic", "Toxic", "Void"]
 
 
 # ==========================================================================
-# BODIES  - each returns a Ctx describing where traits go
+# BODIES - v0.3: 32 bodies in the cool-creature style, one file per pair of tiers
+# (bodies_tier_a.py ... bodies_tier_e.py). Each builder returns a Ctx (see mutant_base.py).
 # ==========================================================================
-def body_blob(m):
-    shell = []
-    prof = [(0, 0.03), (1.2, 0.03), (1.5, 0.12), (1.64, 0.42), (1.62, 0.85), (1.5, 1.35),
-            (1.27, 1.85), (0.95, 2.25), (0.57, 2.52), (0.22, 2.66), (0, 2.69)]
-    shell.append(m.lathe(prof, "SlimeMint", segs=28))
-    # soft-serve curl on top
-    curl = catmull([(0, 0, 2.5), (0.05, 0, 2.82), (0.28, 0, 3.02), (0.48, 0, 2.95)], 5)
-    m.tube(curl, [0.3, 0.24, 0.16, 0.08, 0.0][:1] + [0.3 - 0.3 * i / (len(curl) - 1) for i in range(1, len(curl))],
-           "SlimeMint", sides=12)
-    ctx = Ctx(bvh=m.bvh(shell), color="SlimeMint", dark="SlimeMintDark", light="SlimeMintLight",
-              head_c=Vector((0, 0, 1.45)), head_r=1.3, s=1.0, foot=(0, 0, 1.64, 1.64), waist_z=0.62,
-              waist_c=(0, 0))
-    face_eye(m, ctx, -0.55, 1.6, 0.44)
-    face_eye(m, ctx, 0.55, 1.6, 0.44)
-    smile(m, ctx, 1.12, 0.3, 0.14, r=0.075)
-    cheeks(m, ctx, 0.98, 1.18, 0.22)
-    # glossy slime highlight + little drips at the base
-    P, N = surf(ctx, ctx.head_c, (-0.55, -0.5, 0.8))
-    decal(m, ctx, P, N, (0.34, 0.17), "SlimeMintLight", flat=0.25)
-    for a in (205, 250, 300, 335):
-        d = Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
-        P, N = surf(ctx, (0, 0, 0.75), d)
-        m.sphere(P + N * 0.02 + Vector((0, 0, -0.08)), (0.16, 0.16, 0.3), "SlimeMintDark", segs=12, rings=8)
-    ctx.spine = [((0, 0, 1.1), (0, math.sin(math.radians(t)), math.cos(math.radians(t))))
-                 for t in (30, 50, 70, 90)]
-    ctx.back_l = ((0, 0, 1.2), (-0.8, 0.75, 0.6))
-    ctx.back_r = ((0, 0, 1.2), (0.8, 0.75, 0.6))
-    ctx.wings = ((0, 0, 1.55), (0, 1, 0.3))
-    ctx.tail = ((0, 0, 0.55), (0, 1, 0.0))
-    ctx.glow_spots = [((0, 0, 0.9), (-1, 0.25, 0.1)), ((0, 0, 0.9), (1, 0.25, 0.1)),
-                      ((0, 0, 1.2), (-0.8, 0.6, 0.2)), ((0, 0, 1.2), (0.8, 0.6, 0.2))]
-    return ctx
-
-
-def body_slug(m):
-    shell = []
-    path = catmull([(0, 2.35, 0.32), (0, 1.5, 0.48), (0, 0.45, 0.68), (0, -0.55, 0.95),
-                    (0, -1.15, 1.5), (0, -1.25, 2.05), (0, -1.2, 2.32)], 4)
-    n = len(path)
-    radii = []
-    for i in range(n):
-        t = i / (n - 1)
-        r = 0.2 + 0.85 * smoothstep(t / 0.55) if t < 0.55 else 1.05 - 0.15 * (t - 0.55) / 0.3
-        if t > 0.85:
-            r = (1.0 - 0.15) * math.sqrt(max(0.0, 1 - ((t - 0.85) / 0.15) ** 2)) * 1.0
-        radii.append(r)
-    radii[-1] = 0.0
-    radii[0] = 0.0
-    body = m.tube(path, radii, "Lilac", sides=24)
-    clamp_z(body, 0.04)
-    shell.append(body)
-    ctx = Ctx(bvh=m.bvh(shell), color="Lilac", dark="LilacDark", light="LilacLight",
-              head_c=Vector((0, -1.12, 1.55)), head_r=0.9, s=0.95, foot=(0, 0.45, 1.15, 2.4),
-              waist_z=0.55, waist_c=(0, 0.3))
-    # eye stalks
-    for sx in (-1, 1):
-        P, N = surf(ctx, ctx.head_c, head_dir(28, sx * 38))
-        tip = P + N * 0.55 + UP * 0.45 + FWD * 0.05
-        m.tube(catmull([P - N * 0.1, P + N * 0.35 + UP * 0.2, tip], 4), 0.14, "Lilac", sides=10)
-        m.eye(tip + UP * 0.1, 0.36, look=(FWD + UP * 0.05 + SIDE * sx * 0.12).normalized())
-    smile(m, ctx, 1.45, 0.28, 0.12, r=0.07)
-    cheeks(m, ctx, 0.62, 1.55, 0.17)
-    # back spots
-    for core, d, r in (((0, 0.2, 0.6), (-0.4, 0.1, 1), 0.22), ((0, 1.1, 0.5), (0.4, 0.1, 1), 0.18),
-                       ((0, 0.7, 0.6), (-0.7, 0, 0.7), 0.15), ((0, -0.3, 0.8), (0.6, -0.1, 0.8), 0.17)):
-        P, N = surf(ctx, core, d)
-        decal(m, ctx, P, N, r, "LilacDark", flat=0.2)
-    ctx.spine = [((0, y, 0.55), (0, 0.15, 1)) for y in (-0.25, 0.35, 0.95, 1.5)]
-    ctx.back_l = ((0, 0.6, 0.5), (-0.85, 0.1, 0.6))
-    ctx.back_r = ((0, 0.6, 0.5), (0.85, 0.1, 0.6))
-    ctx.wings = ((0, -0.35, 0.95), (0, 0.45, 1))
-    ctx.tail = ((0, 2.0, 0.35), (0, 1, 0.25))
-    ctx.glow_spots = [((0, 0.3, 0.6), (-1, 0, 0.3)), ((0, 0.3, 0.6), (1, 0, 0.3)),
-                      ((0, 1.2, 0.45), (-1, 0, 0.3)), ((0, 1.2, 0.45), (1, 0, 0.3))]
-    ctx.horn_ang = (40, 70)
-    ctx.eyes3 = [(62, 0), (55, -28), (55, 28)]
-    ctx.antenna_ang = (12, 0)
-    ctx.hat_ang = (25, 180)
-    return ctx
-
-
-def body_crab(m):
-    shell = [m.sphere((0, 0.1, 1.22), (1.58, 1.28, 0.98), "Coral", segs=28, rings=14)]
-    belly = m.sphere((0, 0.05, 0.9), (1.36, 1.08, 0.55), "Peach", segs=24, rings=10)
-    ctx = Ctx(bvh=m.bvh(shell), color="Coral", dark="CoralDark", light="Peach",
-              head_c=Vector((0, 0.05, 1.25)), head_r=1.12, s=1.0, foot=(0, 0, 2.0, 1.6),
-              waist_z=1.0, waist_c=(0, 0.1))
-    # eye stalks
-    for sx in (-1, 1):
-        P, N = surf(ctx, ctx.head_c, head_dir(42, sx * 28))
-        tip = P + UP * 0.55 + FWD * 0.08 + SIDE * sx * 0.1
-        m.tube(catmull([P - N * 0.1, P + UP * 0.25, tip], 3), 0.13, "Coral", sides=10)
-        m.eye(tip + UP * 0.12, 0.36, look=(FWD + UP * 0.08 + SIDE * sx * 0.1).normalized())
-    smile(m, ctx, 1.08, 0.3, 0.13, r=0.07)
-    cheeks(m, ctx, 0.78, 1.15, 0.19)
-    # shell spots
-    for d, r in (((-0.45, 0.1, 1), 0.24), ((0.5, 0.35, 1), 0.2), ((0.1, 0.8, 0.8), 0.18), ((-0.7, 0.6, 0.6), 0.15)):
-        P, N = surf(ctx, ctx.head_c, d)
-        decal(m, ctx, P, N, r, "Peach", flat=0.2)
-    # claws
-    for sx in (-1, 1):
-        arm = catmull([(sx * 1.2, -0.35, 1.0), (sx * 1.85, -0.65, 1.15), (sx * 2.05, -1.2, 1.4)], 4)
-        m.tube(arm, [0.22, 0.2, 0.18, 0.17, 0.16, 0.15, 0.15, 0.15, 0.15], "Coral", sides=12)
-        base = Vector((sx * 2.05, -1.38, 1.5))
-        m.sphere(base, (0.5, 0.46, 0.42), "Coral", segs=20, rings=12)
-        m.sphere(base + Vector((sx * 0.05, -0.38, -0.12)), (0.34, 0.42, 0.24), "Coral",
-                 rot=(-18, 0, 0), segs=18, rings=10)
-        m.sphere(base + Vector((sx * 0.05, -0.35, 0.3)), (0.3, 0.42, 0.22), "CoralDark",
-                 rot=(28, 0, 0), segs=18, rings=10)
-    # legs
-    for sx in (-1, 1):
-        for y in (-0.15, 0.35, 0.85):
-            leg = catmull([(sx * 1.15, y, 0.85), (sx * 1.75, y + 0.1, 0.75), (sx * 1.95, y + 0.2, 0.12)], 3)
-            m.tube(leg, [0.15, 0.14, 0.13, 0.12, 0.11, 0.1, 0.1], "CoralDark", sides=10)
-            m.sphere((sx * 1.97, y + 0.2, 0.1), 0.13, "CoralDark", segs=10, rings=6)
-    ctx.spine = [((0, 0.1, 0.9), (0, math.sin(math.radians(t)), math.cos(math.radians(t))))
-                 for t in (20, 42, 64, 86)]
-    ctx.back_l = ((0, 0.1, 1.0), (-0.75, 0.65, 0.6))
-    ctx.back_r = ((0, 0.1, 1.0), (0.75, 0.65, 0.6))
-    ctx.wings = ((0, 0.1, 1.3), (0, 0.85, 0.55))
-    ctx.tail = ((0, 0.1, 0.85), (0, 1, -0.05))
-    ctx.glow_spots = [((0, 0.1, 1.1), (-1, 0.2, 0.15)), ((0, 0.1, 1.1), (1, 0.2, 0.15)),
-                      ((0, 0.1, 1.1), (-0.6, 0.8, 0.2)), ((0, 0.1, 1.1), (0.6, 0.8, 0.2))]
-    ctx.horn_ang = (40, 62)
-    ctx.eyes3 = [(58, 0), (62, -50), (62, 50)]
-    ctx.antenna_ang = (18, 0)
-    ctx.hat_ang = (14, 180)
-    return ctx
-
-
-def body_frog(m):
-    shell = [m.sphere((0, 0.15, 1.22), (1.36, 1.2, 1.15), "Frog", segs=28, rings=14)]
-    bumps = []
-    for sx in (-1, 1):
-        bumps.append(m.sphere((sx * 0.62, -0.35, 2.05), 0.52, "Frog", segs=20, rings=12))
-    ctx = Ctx(bvh=m.bvh(shell), color="Frog", dark="FrogDark", light="FrogBelly",
-              head_c=Vector((0, 0.0, 1.5)), head_r=1.1, s=1.0, foot=(0, 0.1, 1.7, 1.6),
-              waist_z=0.85, waist_c=(0, 0.15))
-    for sx in (-1, 1):
-        m.eye((sx * 0.64, -0.62, 2.12), 0.4, look=(FWD + UP * 0.12 + SIDE * sx * 0.12).normalized())
-    P, N = front_hit(ctx, 0, 0.78)
-    decal(m, ctx, P - N * 0.05, N, (0.78, 0.52), "FrogBelly", flat=0.35)
-    smile(m, ctx, 1.55, 0.72, 0.22, r=0.075)
-    cheeks(m, ctx, 0.95, 1.5, 0.2)
-    for d, r in (((-0.5, 0.6, 0.8), 0.22), ((0.55, 0.45, 0.85), 0.18), ((0.2, 0.9, 0.4), 0.2), ((-0.85, 0.3, 0.3), 0.15)):
-        P, N = surf(ctx, (0, 0.15, 1.2), d)
-        decal(m, ctx, P, N, r, "FrogDark", flat=0.2)
-    # front legs + toes
-    for sx in (-1, 1):
-        leg = catmull([(sx * 0.68, -0.55, 0.85), (sx * 0.8, -0.9, 0.45), (sx * 0.85, -1.0, 0.14)], 3)
-        m.tube(leg, 0.19, "Frog", sides=12)
-        for a in (-35, 0, 35):
-            d = Matrix.Rotation(math.radians(a), 3, "Z") @ Vector((0, -1, 0))
-            m.sphere(Vector((sx * 0.85, -1.0, 0.1)) + d * 0.2, (0.13, 0.13, 0.09), "FrogDark", segs=10, rings=6)
-    # haunches + back feet
-    for sx in (-1, 1):
-        m.sphere((sx * 1.05, 0.45, 0.6), (0.55, 0.82, 0.5), "Frog", segs=20, rings=12)
-        m.sphere((sx * 1.18, -0.3, 0.1), (0.38, 0.55, 0.11), "FrogDark", segs=16, rings=8)
-    ctx.spine = [((0, 0.15, 1.1), (0, math.sin(math.radians(t)), math.cos(math.radians(t))))
-                 for t in (35, 55, 75, 95)]
-    ctx.back_l = ((0, 0.15, 1.1), (-0.8, 0.75, 0.55))
-    ctx.back_r = ((0, 0.15, 1.1), (0.8, 0.75, 0.55))
-    ctx.wings = ((0, 0.15, 1.6), (0, 1, 0.4))
-    ctx.tail = ((0, 0.15, 0.6), (0, 1, -0.1))
-    ctx.glow_spots = [((0, 0.15, 1.0), (-1, 0.3, 0.2)), ((0, 0.15, 1.0), (1, 0.3, 0.2)),
-                      ((0, 0.15, 1.4), (-0.6, 0.8, 0.3)), ((0, 0.15, 1.4), (0.6, 0.8, 0.3))]
-    ctx.horn_ang = (50, 95)
-    ctx.eyes3 = [(30, 0), (40, -30), (40, 30)]
-    ctx.antenna_ang = (8, 0)
-    ctx.hat_ang = (20, 180)
-    return ctx
-
-
-def _bat_wing_poly():
-    pts = [(0.0, 0.42), (0.55, 0.62), (1.15, 0.9), (1.55, 0.72)]
-    # scalloped trailing edge back to the body
-    sc = [(1.55, 0.72), (1.3, 0.05), (1.0, 0.28), (0.72, -0.18), (0.42, 0.05), (0.12, -0.35), (0.0, -0.3)]
-    return pts + sc[1:]
-
-
-def body_bat(m):
-    shell = [m.sphere((0, 0, 1.55), (1.15, 1.05, 1.1), "Plum", segs=28, rings=14)]
-    ctx = Ctx(bvh=m.bvh(shell), color="Plum", dark="PlumDark", light="PlumLight",
-              head_c=Vector((0, 0, 1.6)), head_r=1.1, s=1.0, foot=(0, 0, 1.35, 1.25),
-              waist_z=1.1, waist_c=(0, 0))
-    P, N = front_hit(ctx, 0, 1.2)
-    decal(m, ctx, P - N * 0.04, N, (0.72, 0.62), "PlumLight", flat=0.3)
-    face_eye(m, ctx, -0.44, 1.78, 0.38)
-    face_eye(m, ctx, 0.44, 1.78, 0.38)
-    pts = smile(m, ctx, 1.4, 0.24, 0.1, r=0.06)
-    for i in (2, len(pts) - 3):
-        p = pts[i]
-        m.cone(p + Vector((0, -0.02, 0.02)), 0.075, 0.2, "EyeWhite", rot=(180, 0, 0), segs=8)
-    cheeks(m, ctx, 0.75, 1.45, 0.17)
-    # ears
-    for sx in (-1, 1):
-        base = Vector((sx * 0.58, 0.05, 2.3))
-        rot = Matrix.Rotation(math.radians(-sx * 24), 3, "Y")
-        m.lathe([(0.48, -0.3), (0.46, 0.1), (0.32, 0.55), (0.12, 0.92), (0, 1.02)], "Plum", loc=base,
-                rot=rot, scale=(1, 0.5, 1), segs=16)
-        m.lathe([(0.3, -0.1), (0.28, 0.15), (0.18, 0.5), (0.05, 0.78), (0, 0.84)], "Pink",
-                loc=base + rot @ Vector((0, -0.17, 0.02)), rot=rot, scale=(1, 0.3, 1), segs=14)
-    # folded bat wings
-    for sx in (-1, 1):
-        poly = [(x * sx, y) for x, y in _bat_wing_poly()]
-        R = Matrix.Rotation(math.radians(sx * 28), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
-        m.extrude(poly, 0.12, "PlumDark", loc=(sx * 0.9, 0.25, 1.55), rot=R, bevel=0.03)
-    # feet
-    for sx in (-1, 1):
-        m.sphere((sx * 0.42, -0.25, 0.32), (0.24, 0.3, 0.3), "PlumDark", segs=14, rings=8)
-    # head tuft
-    for x, z, r in ((-0.12, 2.62, 0.16), (0.1, 2.66, 0.18), (0.0, 2.75, 0.13)):
-        m.sphere((x, -0.15, z), r, "PlumLight", segs=12, rings=8)
-    ctx.spine = [((0, 0, 1.5), (0, math.sin(math.radians(t)), math.cos(math.radians(t))))
-                 for t in (50, 70, 90, 110)]
-    ctx.back_l = ((0, 0, 1.5), (-0.6, 0.8, 0.45))
-    ctx.back_r = ((0, 0, 1.5), (0.6, 0.8, 0.45))
-    ctx.wings = ((0, 0, 1.75), (0, 1, 0.35))
-    ctx.tail = ((0, 0, 0.95), (0, 1, -0.2))
-    ctx.glow_spots = [((0, 0, 1.3), (-1, 0.1, -0.3)), ((0, 0, 1.3), (1, 0.1, -0.3)),
-                      ((0, 0, 1.9), (-0.5, 0.85, 0.1)), ((0, 0, 1.9), (0.5, 0.85, 0.1))]
-    ctx.horn_ang = (30, 62)
-    ctx.eyes3 = [(48, 0), (52, -34), (52, 34)]
-    ctx.antenna_ang = (24, 0)
-    ctx.hat_ang = (8, 180)
-    return ctx
-
-
-def body_worm(m):
-    shell = []
-    path = catmull([(0, 2.35, 0.3), (0, 1.55, 0.36), (0, 0.75, 0.45), (0, 0.05, 0.75),
-                    (0, -0.32, 1.4), (0, -0.4, 2.1), (0, -0.35, 2.55)], 4)
-    n = len(path)
-    radii = [0.0] + [lerp(0.2, 0.62, smoothstep(i / (n - 1) / 0.75)) for i in range(1, n)]
-    shell.append(m.tube(path, radii, "Worm", sides=20))
-    shell.append(m.sphere((0, -0.38, 2.72), (1.0, 0.92, 0.92), "Worm", segs=28, rings=16))
-    for o in shell:
-        clamp_z(o, 0.03)
-    ctx = Ctx(bvh=m.bvh(shell), color="Worm", dark="WormDark", light="WormLight",
-              head_c=Vector((0, -0.38, 2.75)), head_r=0.96, s=0.95, foot=(0, 0.9, 1.15, 2.2),
-              waist_z=1.45, waist_c=(0, -0.3))
-    # rings around the body
-    for i in (5, 9, 13, 17, 20):
-        if i >= n - 1:
-            continue
-        t = (path[i + 1] - path[i - 1]).normalized()
-        m.torus(path[i], radii[i] * 0.98, 0.075, "WormDark", rot=align(t), segs=24, rsegs=8)
-    face_eye(m, ctx, -0.36, 2.92, 0.36)
-    face_eye(m, ctx, 0.36, 2.92, 0.36)
-    smile(m, ctx, 2.48, 0.26, 0.1, r=0.065)
-    cheeks(m, ctx, 0.66, 2.55, 0.17)
-    P, N = surf(ctx, ctx.head_c, (-0.5, -0.45, 0.75))
-    decal(m, ctx, P, N, (0.26, 0.13), "WormLight", flat=0.25)
-    ctx.spine = [((0, 0.05, 0.55), (0, 0.3, 1)), ((0, 0.7, 0.4), (0, 0.1, 1)),
-                 ((0, 1.35, 0.35), (0, 0.05, 1)), ((0, 1.9, 0.3), (0, 0.05, 1))]
-    ctx.back_l = ((0, 0.4, 0.5), (-1, 0.15, 0.7))
-    ctx.back_r = ((0, 0.4, 0.5), (1, 0.15, 0.7))
-    ctx.wings = ((0, -0.3, 1.7), (0, 1, 0.15))
-    ctx.tail = ((0, 2.15, 0.3), (0, 1, 0.3))
-    ctx.glow_spots = [((0, 0.6, 0.45), (-1, 0, 0.4)), ((0, 0.6, 0.45), (1, 0, 0.4)),
-                      ((0, -0.2, 1.1), (-1, 0.3, 0.2)), ((0, -0.2, 1.1), (1, 0.3, 0.2))]
-    ctx.horn_ang = (45, 72)
-    ctx.eyes3 = [(42, 0), (48, -36), (48, 36)]
-    ctx.antenna_ang = (14, 0)
-    ctx.hat_ang = (16, 180)
-    return ctx
-
-
-def body_axolotl(m):
-    shell = [m.sphere((0, -0.5, 1.45), (1.22, 1.0, 0.92), "Axo", segs=28, rings=14),
-             m.sphere((0, 0.65, 0.82), (0.86, 1.15, 0.7), "Axo", segs=22, rings=12)]
-    ctx = Ctx(bvh=m.bvh(shell), color="Axo", dark="AxoDark", light="WormLight",
-              head_c=Vector((0, -0.5, 1.5)), head_r=1.0, s=0.95, foot=(0, 0.3, 1.45, 2.0),
-              waist_z=0.85, waist_c=(0, 0.5))
-    P, N = surf(ctx, (0, 0.6, 0.8), (0, -0.1, -1))
-    face_eye(m, ctx, -0.5, 1.62, 0.32, spread=0.45)
-    face_eye(m, ctx, 0.5, 1.62, 0.32, spread=0.45)
-    smile(m, ctx, 1.22, 0.55, 0.16, r=0.07)
-    cheeks(m, ctx, 0.82, 1.25, 0.18)
-    # gills - three feathery fronds per side
-    for sx in (-1, 1):
-        root = Vector((sx * 0.95, -0.35, 1.75))
-        for tip, ln in (((sx * 1.55, -0.25, 2.75), 1.0), ((sx * 1.95, -0.3, 2.2), 0.95), ((sx * 1.9, -0.35, 1.55), 0.85)):
-            tip = Vector(tip)
-            mid = root.lerp(tip, 0.5) + Vector((0, 0, 0.15))
-            pts = catmull([root, mid, tip], 4)
-            m.tube(pts, [0.15 - 0.07 * i / (len(pts) - 1) for i in range(len(pts))], "Gill", sides=10)
-            m.sphere(tip, 0.13, "Gill", segs=12, rings=8)
-            for k in (0.4, 0.7):
-                p = root.lerp(tip, k) + Vector((0, 0, 0.1))
-                d = (tip - root).normalized()
-                side = d.cross(FWD).normalized()
-                for s in (-1, 1):
-                    m.sphere(p + side * s * 0.13, (0.1, 0.1, 0.16), "Gill", rot=align(side * s + d * 0.6),
-                             segs=10, rings=6)
-    # tail fin
-    fin = [(0.0, 0.25), (0.6, 0.4), (1.3, 0.55), (1.8, 0.45), (2.0, 0.15), (1.7, -0.1), (1.0, -0.25), (0.0, -0.2)]
-    R = Matrix.Rotation(math.radians(90), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
-    m.extrude(fin, 0.22, "Axo", loc=(0, 1.35, 0.85), rot=R, bevel=0.06, bseg=2)
-    m.tube(catmull([(0, 1.3, 1.25), (0, 2.1, 1.38), (0, 3.15, 1.15)], 4),
-           [0.08, 0.1, 0.11, 0.1, 0.09, 0.07, 0.05, 0.03, 0.0], "AxoDark", sides=8)
-    # stubby legs
-    for sx in (-1, 1):
-        for y in (-0.05, 1.05):
-            m.cyl((sx * 0.72, y, 0.0), 0.2, 0.5, "Axo", r2=0.24, segs=12, bevel=0.08)
-            for a in (-30, 0, 30):
-                d = Matrix.Rotation(math.radians(a + sx * 20), 3, "Z") @ Vector((sx * 0.4, -1, 0)).normalized()
-                m.sphere(Vector((sx * 0.72, y, 0.07)) + d * 0.2, 0.08, "AxoDark", segs=8, rings=6)
-    # belly
-    P, N = surf(ctx, (0, 0.5, 0.8), (0, -0.2, -1))
-    ctx.spine = [((0, -0.4, 1.4), (0, 0.6, 1)), ((0, 0.3, 0.8), (0, 0.2, 1)), ((0, 0.75, 0.8), (0, 0.1, 1)),
-                 ((0, 1.2, 0.8), (0, 0.2, 1))]
-    ctx.back_l = ((0, 0.6, 0.8), (-0.85, 0.1, 0.65))
-    ctx.back_r = ((0, 0.6, 0.8), (0.85, 0.1, 0.65))
-    ctx.wings = ((0, 0.25, 0.9), (0, 0.25, 1))
-    ctx.tail = ((0, 2.0, 1.1), (0, 1, 0.5))
-    ctx.glow_spots = [((0, 0.6, 0.8), (-1, 0.2, 0.2)), ((0, 0.6, 0.8), (1, 0.2, 0.2)),
-                      ((0, -0.5, 1.5), (-0.4, 0.2, 1)), ((0, -0.5, 1.5), (0.4, 0.2, 1))]
-    ctx.horn_ang = (28, 42)
-    ctx.eyes3 = [(30, 0), (40, -24), (40, 24)]
-    ctx.antenna_ang = (8, 0)
-    ctx.hat_ang = (28, 180)
-    ctx.cosmic_side = -1
-    return ctx
-
-
-BODIES = dict(Blob=body_blob, Slug=body_slug, Crab=body_crab, Frog=body_frog, Bat=body_bat,
-              Worm=body_worm, Axolotl=body_axolotl)
-BODY_DESC = dict(
-    Blob="v0.2 body 1 (power 1) - mint gumdrop slime",
-    Slug="v0.2 body 2 (power 2.5) - lilac slug with eye stalks",
-    Crab="v0.2 body 3 (power 6) - coral crab with big mitten claws",
-    Frog="v0.2 body 4 (power 15) - chubby green frog",
-    Bat="v0.2 body 5 (power 40) - round plum bat with tiny fangs",
-    Worm="v0.2 body 6 (power 100) - pink banded worm rising up",
-    Axolotl="VIP Lab exclusive body - pink axolotl with feathery gills",
-)
+BODIES = {}
+BODY_DESC = {}
 
 
 # ==========================================================================
 # TRAITS - each fits itself to the body described by ctx
 # ==========================================================================
 def trait_horns(m, ctx):
+    """Swept-back ridged horns: black with bone tips."""
     S = ctx.head_r
     th, ph = ctx.horn_ang or (48, 72)
     for sx in (-1, 1):
         P, N = head_anchor(ctx, th, sx * ph)
         out = Vector((sx, 0, 0))
-        pts = catmull([P - N * 0.12 * S, P + N * 0.3 * S, P + N * 0.5 * S + out * 0.2 * S + UP * 0.25 * S,
-                       P + N * 0.48 * S + out * 0.42 * S + UP * 0.62 * S], 5)
-        k = len(pts) - 1
-        m.tube(pts, [0.24 * S * (1 - 0.82 * (i / k) ** 1.1) for i in range(k + 1)], "Cream", sides=14)
-        m.sphere(pts[-1], 0.045 * S, "Cream", segs=8, rings=6)
-        for i in (2, 5):
-            t = (pts[i + 1] - pts[i - 1]).normalized()
-            r = 0.24 * S * (1 - 0.82 * (i / k) ** 1.1)
-            m.torus(pts[i], r * 0.98, 0.04 * S, "Tan", rot=align(t), segs=16, rsegs=6)
+        d = (N * 0.6 + UP * 0.65 + out * 0.15).normalized()
+        pts = horn(m, P - N * 0.06 * S, d, 0.95 * S, 0.2 * S, "Claw",
+                   curl=(out * 0.45 + Vector((0, 1, 0)) * 0.7 - UP * 0.15), amount=0.6, ridges=3,
+                   ridge_color="Ash")
+        m.tube(pts[-5:], taper(5, 0.072 * S, 0.0), "Bone", sides=10)
 
 
 def trait_extra_eyes(m, ctx):
+    """Three extra glowing eyes opened in the head: a vertical third eye and two side eyes."""
     S = ctx.head_r
     for i, (th, ph) in enumerate(ctx.eyes3 or [(44, 0), (50, -38), (50, 38)]):
         P, N = head_anchor(ctx, th, ph)
-        r = (0.2 if i == 0 else 0.17) * S
-        tip = P + N * (0.32 * S) + UP * 0.12 * S
-        m.tube(catmull([P - N * 0.1 * S, P + N * 0.18 * S, tip], 3), 0.075 * S, ctx.color, sides=10)
-        look = (FWD * 0.75 + N * 0.25 + UP * 0.1).normalized()
-        m.eye(tip + N * r * 0.6, r, look=look)
+        r = (0.16 if i == 0 else 0.12) * S
+        sx = 1 if ph >= 0 else -1
+        m.sphere(P - N * r * 0.12, (r * 1.45, r * 1.45, r * 0.4), ctx.dark, rot=align(N), segs=14, rings=6)
+        fierce_eye(m, ctx, P + N * r * 0.05, N, r, sx, iris="NeonMagenta", style="slit",
+                   tilt=90 if i == 0 else 18, fwd=0.35, sink=0.3)
 
 
 def trait_tail(m, ctx):
+    """Armoured tail: plated segments, a ridge of bone spikes and a blade tip."""
     S = ctx.s
     core, d = ctx.tail
     P, N = surf(ctx, core, d)
     back = Vector((N.x * 0.3, max(N.y, 0.4), 0)).normalized()
-    pts = catmull([P - back * 0.15 * S, P + back * 0.55 * S + UP * 0.05 * S, P + back * 1.0 * S + UP * 0.45 * S,
-                   P + back * 0.85 * S + UP * 0.95 * S, P + back * 0.5 * S + UP * 0.85 * S], 5)
-    k = len(pts) - 1
-    m.tube(pts, [0.22 * S * (1 - 0.45 * i / k) for i in range(k + 1)], ctx.color, sides=12)
-    m.sphere(pts[-1] + Vector((0, -0.05, 0.05)) * S, 0.23 * S, ctx.dark, segs=16, rings=10)
+    pts = catmull([P - back * 0.15 * S, P + back * 0.6 * S + UP * 0.08 * S, P + back * 1.05 * S + UP * 0.45 * S,
+                   P + back * 1.2 * S + UP * 0.95 * S], 4)
+    k = len(pts)
+    rad = taper(k, 0.22 * S, 0.07 * S)
+    m.tube(pts, rad, ctx.color, sides=12)
+    for i in range(2, k - 2, 3):
+        t = (pts[i + 1] - pts[i - 1]).normalized()
+        m.torus(pts[i], rad[i] * 1.0, rad[i] * 0.24, ctx.dark, rot=align(t), segs=14, rsegs=5)
+        upn = (UP - t * UP.dot(t)).normalized()
+        out = t.cross(upn).normalized()
+        spike(m, pts[i] + (upn - out * 0.0) * rad[i] * 0.75, (upn * 0.6 + t * 0.55).normalized(), rad[i] * 0.45,
+              rad[i] * 1.9, "Bone")
+    t = (pts[-1] - pts[-2]).normalized()
+    upn = (UP - t * UP.dot(t)).normalized()
+    side = t.cross(upn).normalized()
+    M = Matrix((t, upn, side)).transposed()
+    L = 0.62 * S
+    m.extrude([(0, 0), (L * 0.3, L * 0.34), (L, 0), (L * 0.3, -L * 0.34)], 0.07 * S, "Bone",
+              loc=pts[-1] - t * 0.06 * S, rot=M, bevel=0.015 * S)
 
 
 def trait_slime(m, ctx):
+    """Toxic acid pool with glowing bubbles and drips running down the body."""
     cx, cy, rx, ry = ctx.foot
     blobs = [(0, 0, 1.18, 1.18)] + [(math.cos(a) * 1.0, math.sin(a) * 1.0, 0.42, 0.42)
                                     for a in [math.radians(x) for x in (20, 95, 160, 230, 300)]]
     for bx, by, sx, sy in blobs:
-        m.sphere((cx + bx * rx, cy + by * ry, 0.0), (sx * rx * 1.0, sy * ry * 1.0, 0.16), "SlimeGreen",
+        m.sphere((cx + bx * rx, cy + by * ry, 0.0), (sx * rx * 1.0, sy * ry * 1.0, 0.12), "OozeDark",
                  segs=24, rings=8, cut_below=0.0)
-    # short drips hugging the body
+    for bx, by, sx, sy in blobs[1:]:
+        m.sphere((cx + bx * rx * 1.02, cy + by * ry * 1.02, 0.0), (sx * rx * 0.55, sy * ry * 0.55, 0.14), "Ooze",
+                 segs=16, rings=6, cut_below=0.0)
     for a, ln in ((215, 0.42), (262, 0.55), (318, 0.38), (40, 0.45), (140, 0.5)):
         d = Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), 0.55))
         P, N = surf(ctx, (cx, cy, ctx.waist_z + 0.35), d)
@@ -430,61 +116,70 @@ def trait_slime(m, ctx):
         for k in range(5):
             Q, NQ = surf(ctx, (cx, cy, P.z - ln * k / 4), Vector((d.x, d.y, 0.0)))
             pts.append(Q + NQ * 0.04)
-        m.tube(pts, [0.09, 0.1, 0.11, 0.12, 0.13], "SlimeGreen", sides=10)
-        m.sphere(pts[0], 0.09, "SlimeGreen", segs=10, rings=6)
-        m.sphere(pts[-1] + Vector((0, 0, -0.06)), (0.16, 0.16, 0.2), "SlimeGreen", segs=12, rings=8)
-    for i, a in enumerate((40, 140, 260)):
-        r = (0.18, 0.12, 0.15)[i]
-        m.sphere((cx + math.cos(math.radians(a)) * rx * 1.15, cy + math.sin(math.radians(a)) * ry * 1.15, 0.15 + r * 0.6),
-                 r, "Bubble", cls="glass", alpha=0.45, segs=12, rings=8)
+        m.tube(pts, [0.07, 0.08, 0.09, 0.1, 0.11], "Ooze", sides=10)
+        m.sphere(pts[0], 0.07, "Ooze", segs=10, rings=6)
+        m.cone(pts[-1] + Vector((0, 0, 0.02)), 0.12, 0.26, "Ooze", rot=(180, 0, 0), segs=10)
+    for i, a in enumerate((40, 140, 260, 330, 200)):
+        r = (0.13, 0.09, 0.11, 0.07, 0.08)[i]
+        m.sphere((cx + math.cos(math.radians(a)) * rx * 1.05, cy + math.sin(math.radians(a)) * ry * 1.05,
+                  0.12 + r * 0.5), r, "NeonGreen", cls="neon", segs=10, rings=6)
 
 
 def trait_glow(m, ctx):
+    """Angler lure: a jointed stalk ending in a glowing bulb with a hook, plus glowing spots."""
     S = ctx.head_r
     th, ph = ctx.antenna_ang or (22, 0)
     P, N = head_anchor(ctx, th, ph)
-    pts = catmull([P - N * 0.1 * S, P + N * 0.35 * S, P + UP * 0.78 * S + FWD * 0.3 * S,
-                   P + UP * 0.72 * S + FWD * 0.68 * S], 5)
-    m.tube(pts, [0.075 * S] * (len(pts) - 1) + [0.06 * S], ctx.dark, sides=10)
+    pts = catmull([P - N * 0.1 * S, P + N * 0.35 * S, P + UP * 0.8 * S + FWD * 0.3 * S,
+                   P + UP * 0.74 * S + FWD * 0.7 * S], 5)
+    m.tube(pts, taper(len(pts), 0.07 * S, 0.045 * S), ctx.dark, sides=8)
+    for i in (5, 10):
+        m.sphere(pts[i], 0.075 * S, ctx.dark, segs=8, rings=6)
     bulb = pts[-1] + Vector((0, -0.05, -0.18)) * S
-    m.sphere(bulb, 0.2 * S, "Star", cls="neon", segs=16, rings=10)
-    m.cyl(pts[-1] + Vector((0, 0, -0.08)) * S, 0.1 * S, 0.1 * S, ctx.dark, rot=(180, 0, 0), segs=12)
-    # glowing freckles on the body
+    m.sphere(bulb, 0.17 * S, "NeonCyan", cls="neon", segs=14, rings=10)
+    m.cyl(pts[-1] + Vector((0, 0, -0.06)) * S, 0.09 * S, 0.08 * S, ctx.dark, rot=(180, 0, 0), segs=8)
+    claw(m, bulb - UP * 0.15 * S, (0, -0.4, -1), 0.2 * S, 0.035 * S, "Bone", bend=(0, -1, 0.3))
     for core, d in ctx.glow_spots or []:
         P, N = surf(ctx, core, d)
-        decal(m, ctx, P, N, 0.14 * ctx.s, "Star", flat=0.3, cls="neon", segs=12)
+        decal(m, ctx, P, N, 0.11 * ctx.s, "NeonCyan", flat=0.3, cls="neon", segs=10)
         t1, t2 = tangent_frame(N)
-        P2, N2 = surf(ctx, core, Vector(d).normalized() + t1 * 0.28 + t2 * 0.12)
-        decal(m, ctx, P2, N2, 0.09 * ctx.s, "Star", flat=0.3, cls="neon", segs=10)
+        for a, b, r in ((0.26, 0.1, 0.07), (-0.2, 0.2, 0.05)):
+            P2, N2 = surf(ctx, core, Vector(d).normalized() + t1 * a + t2 * b)
+            decal(m, ctx, P2, N2, r * ctx.s, "NeonCyan", flat=0.3, cls="neon", segs=8)
 
 
 def trait_spikes(m, ctx):
+    """Row of big bone spikes down the back, each on a dark collar, with smaller side spikes."""
     S = ctx.s
-    n = len(ctx.spine)
     for i, (core, d) in enumerate(ctx.spine):
         P, N = surf(ctx, core, d)
-        f = 1.0 - 0.18 * i
-        soft_spike(m, P - N * 0.06, (N + UP * 0.35).normalized(), 0.24 * S * f, 0.62 * S * f, "Yellow")
+        f = 1.0 - 0.15 * i
+        dd = (N + UP * 0.25 + Vector((0, 1, 0)) * 0.4).normalized()
+        m.cyl(P - N * 0.06, 0.2 * S * f, 0.12 * S * f, "Claw", r2=0.15 * S * f, rot=align(N), segs=6,
+              smooth=False)
+        spike(m, P - N * 0.02, dd, 0.16 * S * f, 0.85 * S * f, "Bone", sides=5)
+        for sgn in (-1, 1):
+            Q, NQ = surf(ctx, core, (Vector(d).normalized() + SIDE * sgn * 0.45).normalized())
+            spike(m, Q - NQ * 0.03, (NQ + Vector((0, 1, 0)) * 0.5 + UP * 0.2).normalized(), 0.07 * S * f,
+                  0.36 * S * f, "BoneDark", sides=4)
 
 
 def _mushroom(m, base, d, s):
+    """Pointed toadstool with a dark cap, glowing spots and glowing gills."""
     R = align(d)
     stem_h = 0.45 * s
-    m.lathe([(0.15 * s, -0.08 * s), (0.17 * s, 0.0), (0.13 * s, stem_h * 0.7), (0.15 * s, stem_h)], "Cream",
-            loc=base, rot=R, segs=12)
+    m.lathe([(0.13 * s, -0.08 * s), (0.15 * s, 0.0), (0.1 * s, stem_h * 0.7), (0.12 * s, stem_h)], "Bone",
+            loc=base, rot=R, segs=10)
     top = base + R @ Vector((0, 0, stem_h * 0.92))
-    m.lathe([(0.0, -0.02 * s), (0.36 * s, 0.0), (0.42 * s, 0.08 * s), (0.38 * s, 0.2 * s), (0.25 * s, 0.33 * s),
-             (0.0, 0.38 * s)], "MushroomRed", loc=top, rot=R, segs=18)
-    for a, rr in ((30, 0.22), (150, 0.24), (260, 0.2), (0, 0.0)):
-        if rr == 0:
-            p = top + R @ Vector((0, 0, 0.375 * s))
-            n = R @ Vector((0, 0, 1))
-        else:
-            ang = math.radians(a)
-            loc = Vector((math.cos(ang) * rr * s, math.sin(ang) * rr * s, 0.3 * s))
-            p = top + R @ loc
-            n = (R @ Vector((math.cos(ang) * 0.6, math.sin(ang) * 0.6, 1))).normalized()
-        m.sphere(p, (0.075 * s, 0.075 * s, 0.025 * s), "EyeWhite", rot=align(n), segs=10, rings=6)
+    m.torus(top + R @ Vector((0, 0, 0.02 * s)), 0.22 * s, 0.05 * s, "NeonCyan", rot=R, segs=16, rsegs=5,
+            cls="neon")
+    m.lathe([(0.0, -0.02 * s), (0.36 * s, 0.0), (0.4 * s, 0.06 * s), (0.3 * s, 0.18 * s), (0.17 * s, 0.34 * s),
+             (0.06 * s, 0.5 * s), (0.0, 0.58 * s)], "Nudi", loc=top, rot=R, segs=14)
+    for a, rr, z in ((30, 0.27, 0.13), (150, 0.27, 0.13), (260, 0.26, 0.13), (90, 0.15, 0.33), (210, 0.14, 0.34)):
+        ang = math.radians(a)
+        p = top + R @ Vector((math.cos(ang) * rr * s, math.sin(ang) * rr * s, z * s))
+        n = (R @ Vector((math.cos(ang) * 0.8, math.sin(ang) * 0.8, 0.6))).normalized()
+        m.sphere(p, (0.06 * s, 0.06 * s, 0.022 * s), "NeonCyan", rot=align(n), segs=8, rings=5, cls="neon")
 
 
 def trait_fungus(m, ctx):
@@ -498,39 +193,51 @@ def trait_fungus(m, ctx):
         _mushroom(m, Q - NQ * 0.05, dd, s * S * 1.05)
 
 
-
 def trait_wings(m, ctx):
+    """Two pairs of long, pointed insect wings: smoky glass with dark veins."""
     S = ctx.s
     core, d = ctx.wings
     P, N = surf(ctx, core, d)
     for sx in (-1, 1):
-        root = P + Vector((sx * 0.18 * S, 0, 0)) + N * 0.05
-        for ang, L, wu, wd in ((38, 1.55, 0.5, 0.32), (-22, 1.0, 0.3, 0.22)):
+        root = P + Vector((sx * 0.16 * S, 0, 0)) + N * 0.05
+        for ang, L, wu, wd in ((30, 1.75, 0.3, 0.2), (-16, 1.3, 0.24, 0.16)):
             poly = leaf_poly(L * S, wu * S, wd * S)
             Rl = Matrix.Rotation(math.radians(ang), 3, "Z")
             poly = [tuple((Rl @ Vector((x, y, 0)))[:2]) for x, y in poly]
             if sx < 0:
                 poly = [(-x, y) for x, y in poly]
-            R = Matrix.Rotation(math.radians(sx * 22), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
-            R = Matrix.Rotation(math.radians(-14), 3, "X") @ R
-            m.extrude(poly, 0.07 * S, "Sky", loc=root, rot=R, cls="glass", alpha=0.5)
+            R = Matrix.Rotation(math.radians(sx * 26), 3, "Z") @ Matrix.Rotation(math.radians(90), 3, "X")
+            R = Matrix.Rotation(math.radians(-18), 3, "X") @ R
+            m.extrude(poly, 0.05 * S, "GlassTint", loc=root, rot=R, cls="glass", alpha=0.35)
             outline = [root + R @ Vector((x, y, 0)) for x, y in poly] + [root + R @ Vector((poly[0][0], poly[0][1], 0))]
-            m.tube(outline, 0.065 * S, "EyeWhite", sides=8, caps=True)
-        m.sphere(root, 0.16 * S, "EyeWhite", segs=12, rings=8)
+            m.tube(outline, 0.03 * S, "Claw", sides=6, caps=True)
+            tip = Rl @ Vector((L * S, 0, 0))
+            for f, yo in ((0.95, 0.0), (0.6, 0.4), (0.55, -0.35)):
+                end = Vector((tip.x * f, tip.y * f + yo * wu * S, 0))
+                if sx < 0:
+                    end.x = -end.x
+                m.tube([root, root + R @ end], 0.018 * S, "Claw", sides=5)
+            m.sphere(root + R @ Vector((tip.x * 0.92 * (1 if sx > 0 else -1), tip.y * 0.92, 0)), 0.05 * S,
+                     "NeonCyan", cls="neon", segs=8, rings=6)
+        m.sphere(root, 0.14 * S, "Claw", segs=12, rings=8)
 
 
 def trait_crystal(m, ctx):
+    """Cluster of long dark crystals growing out of the back, one with a glowing core."""
     S = ctx.s
     core, d = ctx.back_r
     P, N = surf(ctx, core, d)
     t1, t2 = tangent_frame(N)
-    spec = [((0, 0), 0.24, 1.0, "Crystal", (0, 0)), ((0.3, 0.1), 0.17, 0.7, "CrystalPink", (0.45, 0.1)),
-            ((-0.25, 0.2), 0.15, 0.62, "Crystal", (-0.45, 0.15)), ((0.05, -0.3), 0.13, 0.5, "CrystalPink", (0.1, -0.5)),
-            ((-0.1, 0.38), 0.11, 0.42, "Crystal", (-0.2, 0.5))]
-    for off, r, h, col, tilt in spec:
+    spec = [((0, 0), 0.24, 1.2, "CrystalDark", (0, 0)), ((0.3, 0.1), 0.17, 0.85, "Crystal", (0.45, 0.1)),
+            ((-0.25, 0.2), 0.15, 0.75, "CrystalDark", (-0.45, 0.15)), ((0.05, -0.3), 0.13, 0.6, "Crystal", (0.1, -0.5)),
+            ((-0.1, 0.38), 0.11, 0.52, "CrystalDark", (-0.2, 0.5))]
+    for i, (off, r, h, col, tilt) in enumerate(spec):
         Q, NQ = surf(ctx, core, (Vector(d).normalized() + t1 * off[0] + t2 * off[1]).normalized())
         dd = (NQ + UP * 0.5 + t1 * tilt[0] + t2 * tilt[1]).normalized()
-        m.crystal(Q - NQ * 0.08, r * S, h * S, col, rot=align(dd, roll=17))
+        m.crystal(Q - NQ * 0.08, r * S, h * S, col, rot=align(dd, roll=17), tip=0.4)
+        if i == 0:
+            m.crystal(Q - NQ * 0.02 + dd * 0.15 * S, r * S * 0.5, h * S * 0.75, "NeonCyan", rot=align(dd, roll=47),
+                      tip=0.4, cls="neon")
 
 
 def trait_void(m, ctx):
@@ -553,6 +260,7 @@ def trait_void(m, ctx):
 
 
 def trait_pumpkin(m, ctx):
+    """Jack-o'-lantern helmet with a carved, glowing face."""
     S = ctx.head_r
     th, ph = ctx.hat_ang or (14, 180)
     P, N = head_anchor(ctx, th, ph)
@@ -563,19 +271,26 @@ def trait_pumpkin(m, ctx):
     for i in range(8):
         a = math.radians(i * 45)
         loc = c + R @ Vector((math.cos(a) * 0.42 * s, math.sin(a) * 0.42 * s, 0))
-        m.sphere(loc, (0.55 * s, 0.55 * s, 0.68 * s), "Pumpkin" if i % 2 == 0 else "PumpkinDark",
-                 rot=R @ Matrix.Rotation(a, 3, "Z"), segs=16, rings=10)
-    m.sphere(c, (0.62 * s, 0.62 * s, 0.7 * s), "Pumpkin", rot=R, segs=16, rings=10)
+        m.sphere(loc, (0.55 * s, 0.55 * s, 0.66 * s), "Pumpkin" if i % 2 == 0 else "PumpkinDark",
+                 rot=R @ Matrix.Rotation(a, 3, "Z"), segs=14, rings=10)
+    m.sphere(c, (0.62 * s, 0.62 * s, 0.68 * s), "Pumpkin", rot=R, segs=14, rings=10)
+    # carved face toward the front: two slanted eyes and a jagged grin, glowing from inside
+    F = Matrix.Rotation(math.radians(90), 3, "X")
+    face = c + FWD * 0.93 * s
+    for sx in (-1, 1):
+        tri = [(-0.17 * s, -0.08 * s), (0.17 * s, -0.08 * s), (sx * 0.12 * s, 0.13 * s)]
+        m.extrude([(x + sx * 0.25 * s, y + 0.14 * s) for x, y in tri], 0.12 * s, "NeonOrange", loc=face, rot=F,
+                  cls="neon")
+    grin = [(-0.42, 0.0), (-0.3, -0.08), (-0.22, 0.02), (-0.12, -0.1), (0.0, 0.0), (0.12, -0.1), (0.22, 0.02),
+            (0.3, -0.08), (0.42, 0.0), (0.3, -0.24), (0.0, -0.3), (-0.3, -0.24)]
+    m.extrude([(x * s, y * s - 0.12 * s) for x, y in grin], 0.12 * s, "NeonOrange", loc=face + UP * -0.02 * s,
+              rot=F, cls="neon")
     stem_base = c + R @ Vector((0, 0, 0.6 * s))
-    m.tube(catmull([stem_base, stem_base + R @ Vector((0.05, 0, 0.35)) * s,
-                    stem_base + R @ Vector((0.25, 0, 0.55)) * s], 3),
-           [0.16 * s, 0.14 * s, 0.12 * s, 0.11 * s, 0.1 * s, 0.09 * s, 0.08 * s], "Stem", sides=8)
-    leaf = leaf_poly(0.75 * s, 0.3 * s, 0.3 * s, 10)
-    m.extrude(leaf, 0.06 * s, "Leaf", loc=stem_base + R @ Vector((-0.05, 0, 0.1)) * s,
-              rot=R @ Matrix.Rotation(math.radians(160), 3, "Z") @ Matrix.Rotation(math.radians(-25), 3, "Y"))
+    st = catmull([stem_base, stem_base + R @ Vector((0.05, 0, 0.35)) * s, stem_base + R @ Vector((0.28, 0, 0.6)) * s], 3)
+    m.tube(st, taper(len(st), 0.15 * s, 0.05 * s), "Claw", sides=6)
     vine = [stem_base + R @ Vector((0.1 + 0.25 * math.cos(t), 0.25 * math.sin(t), 0.15 + 0.05 * t)) * s
             for t in [i * 0.6 for i in range(9)]]
-    m.tube(vine, 0.035 * s * 2, "Leaf", sides=6)
+    m.tube(vine, 0.035 * s * 2, "LeafDark", sides=6)
 
 
 def trait_frostbite(m, ctx):
@@ -623,13 +338,18 @@ TRAITS = dict(Horns=trait_horns, ExtraEyes=trait_extra_eyes, Tail=trait_tail, Sl
               Crystal=trait_crystal, Void=trait_void, Pumpkin=trait_pumpkin, Frostbite=trait_frostbite,
               Cosmic=trait_cosmic)
 TRAIT_DESC = dict(
-    Horns="common +15% - ivory horns", ExtraEyes="common +20% - three extra eyes on stalks",
-    Tail="common +22% - curly tail with a tuft", Slime="common +25% - slime puddle, drips and bubbles",
-    Glow="uncommon +30% - glowing angler lure and glowing freckles (Neon)",
-    Spikes="uncommon +35% - soft yellow back spikes", Fungus="uncommon +40% - three red mushrooms",
-    Wings="rare +45% - fairy wings (Glass membrane)", Crystal="rare +60% - crystal cluster",
+    Horns="common +15% - swept-back black ridged horns with bone tips",
+    ExtraEyes="common +20% - three extra glowing eyes opened in the head (a vertical third eye)",
+    Tail="common +22% - armoured tail with bone spikes and a blade tip",
+    Slime="common +25% - toxic acid pool, drips and glowing bubbles",
+    Glow="uncommon +30% - angler lure with a glowing hooked bulb and glowing spots (Neon)",
+    Spikes="uncommon +35% - big bone spikes down the back",
+    Fungus="uncommon +40% - three dark toadstools with glowing spots and gills",
+    Wings="rare +45% - two pairs of pointed insect wings (smoky Glass, dark veins)",
+    Crystal="rare +60% - dark crystal cluster with a glowing core",
     Void="legendary +120% - floating void halo with shards",
-    Pumpkin="EVENT - pumpkin hat", Frostbite="EVENT - snowy icicle ring",
+    Pumpkin="EVENT - jack-o'-lantern helmet with a glowing carved face",
+    Frostbite="EVENT - snowy icicle ring",
     Cosmic="EVENT - orbiting mini planet and stars",
 )
 
@@ -670,7 +390,7 @@ def visible_traits(traits):
 
 def _sparkle(m, p, r, color, cls="neon", facing=None):
     rot = Matrix.Rotation(math.radians(90), 3, "X") if facing is None else align(facing)
-    m.extrude(star_poly(r, r * 0.3, 4, rot=90), r * 0.35, color, loc=p, rot=rot, cls=cls)
+    m.extrude(star_poly(r, r * 0.2, 4, rot=90), r * 0.3, color, loc=p, rot=rot, cls=cls)
 
 
 def aura_gold(m, ctx):
@@ -693,10 +413,9 @@ def aura_rainbow(m, ctx):
     for i, (a, z) in enumerate(((20, 1.0), (95, 2.4), (165, 1.6), (220, 2.9), (330, 1.3))):
         ang = math.radians(a)
         p = (cx + math.cos(ang) * rx * 0.95, cy + math.sin(ang) * ry * 0.95, z)
-        if i % 2 == 0:
-            m.extrude(heart_poly(0.3), 0.16, cols[(i * 2) % 6], loc=p, rot=(90, 0, a + 90), cls="neon")
-        else:
-            m.star(p, 0.3, 0.16, cols[(i * 2 + 1) % 6], rot=(90, 0, a + 90), cls="neon")
+        # prism shards: long thin crystals tumbling around the mutant
+        m.crystal(p, 0.11, 0.62, cols[(i * 2 + i % 2) % 6], rot=(25 * (1 if i % 2 else -1), 15, a), sides=4,
+                  tip=0.4, cls="neon")
 
 
 def aura_toxic(m, ctx):
@@ -708,7 +427,7 @@ def aura_toxic(m, ctx):
         ang = math.radians(a)
         p = (cx + math.cos(ang) * rx * 0.92, cy + math.sin(ang) * ry * 0.92, z)
         m.sphere(p, r, "ToxicGreen", cls="glass", alpha=0.4, segs=12, rings=8)
-        m.sphere(Vector(p) + Vector((-0.3, -0.3, 0.45)) * r, r * 0.22, "EyeWhite", segs=6, rings=4)
+        m.sphere(p, r * 0.45, "NeonGreen", cls="neon", segs=8, rings=6)
 
 
 def aura_void(m, ctx):
@@ -734,8 +453,7 @@ def aura_cosmic(m, ctx):
     for i, (a, z, s) in enumerate(((10, 1.0, 0.3), (75, 2.6, 0.22), (140, 1.6, 0.26), (200, 3.1, 0.2),
                                    (232, 0.9, 0.28), (325, 2.2, 0.24))):
         ang = math.radians(a)
-        m.star((cx + math.cos(ang) * rx * 0.95, cy + math.sin(ang) * ry * 0.95, z), s, s * 0.5, "Star",
-               rot=(90, 0, a + 90), cls="neon")
+        _sparkle(m, (cx + math.cos(ang) * rx * 0.95, cy + math.sin(ang) * ry * 0.95, z), s * 1.2, "Star")
     for a, z, col, rc in ((145, 2.0, "Orange", "Star"), (35, 1.5, "Blue", "EyeWhite")):
         ang = math.radians(a)
         p = Vector((cx + math.cos(ang) * rx * 1.05, cy + math.sin(ang) * ry * 1.05, z))
@@ -792,7 +510,7 @@ AURAS = dict(Gold=aura_gold, Diamond=aura_diamond, Rainbow=aura_rainbow, Shadow=
              Cosmic=aura_cosmic, Toxic=aura_toxic, Void=aura_void)
 AURA_DESC = dict(Gold="v0.2 aura 2 (power x1.8) - gold sparkle ring",
                  Diamond="v0.2 aura 3 (power x3) - ice ring with floating diamonds",
-                 Rainbow="v0.2 aura 4 (power x5) - rainbow ring with hearts and stars",
+                 Rainbow="v0.2 aura 4 (power x5) - rainbow ring with tumbling prism shards",
                  Shadow="v0.2 aura 5 (power x8) - dark ring with purple flames",
                  Cosmic="v0.2 aura 6 (power x13) - cosmic ring with stars and planets",
                  Toxic="Spare aura from the first GDD (not in v0.2) - toxic bubble ring",
@@ -851,12 +569,37 @@ def feral_brows(m, ctx, eyes):
 # ==========================================================================
 import importlib  # noqa: E402
 
-EXTRA_MODULES = ["bodies_angelic", "bodies_mythic_a", "bodies_mythic_b", "traits_mythic"]
-FULL_BODY_ORDER = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl",
-                   "Yeti", "Kraken", "Griffin", "Kitsune", "Dragon", "Unicorn", "Phoenix", "Angel", "Demon"]
+EXTRA_MODULES = ["bodies_tier_a", "bodies_tier_b", "bodies_tier_c", "bodies_tier_d", "bodies_tier_e",
+                 "traits_mythic"]
+# v0.3: all 32 bodies, weakest first (body power; tier in brackets)
+FULL_BODY_ORDER = [
+    "Blob", "Beetle", "Rat", "Slug",                 # Common     1 / 1.5 / 2 / 2.5
+    "Scorpion", "Crab", "Axolotl", "Spider",         # Uncommon   4 / 6 / 8 / 10
+    "Frog", "Mantis", "Shark", "Bat",                # Rare       15 / 22 / 30 / 40
+    "Wolf", "Worm", "Yeti",                          # Epic       60 / 100 / 130
+    "Kraken", "Griffin", "Hydra",                    # Legendary  180 / 280 / 420
+    "Kitsune", "Unicorn", "Dragon",                  # Mythic     600 / 850 / 1,200
+    "Reaper", "Golem", "Demon",                      # Secret     1,800 / 2,600 / 3,600
+    "Angel", "Phoenix",                              # Divine     5,500 / 8,000
+    "Moonmoth", "Starwhale",                         # Celestial  14,000 / 20,000
+    "Leviathan", "Sentinel",                         # Cosmic     35,000 / 50,000
+    "Ouroboros",                                     # Eternal    90,000
+    "Glitch",                                        # Glitched   250,000 (shown as ?@$73.gndkx!)
+]
+TIERS = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret", "Divine", "Celestial",
+         "Cosmic", "Eternal", "Glitched"]
+_TIER_SIZES = [4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1]          # bodies per tier, in FULL_BODY_ORDER
+BODY_TIER = {}
+_i = 0
+for _tier, _n in zip(TIERS, _TIER_SIZES):
+    for _b in FULL_BODY_ORDER[_i:_i + _n]:
+        BODY_TIER[_b] = _tier
+    _i += _n
+assert _i == len(FULL_BODY_ORDER)
 
 
 EXTRA_BODIES, EXTRA_TRAITS = set(), set()   # names that came from extension modules
+LOAD_ERRORS = []                             # extension modules that failed to load (build.py refuses a full build)
 
 
 def _load_extras():
@@ -864,11 +607,17 @@ def _load_extras():
         full = "%s.%s" % (__package__, name)
         try:
             mod = importlib.import_module(full)
+            mod = importlib.reload(mod)
         except ModuleNotFoundError as e:
             if e.name == full:
                 continue
             raise
-        mod = importlib.reload(mod)
+        except Exception as e:  # a half-written body file must not stop every other build
+            import traceback
+            print("!!! SAM: could not load %s: %s" % (name, e))
+            traceback.print_exc()
+            LOAD_ERRORS.append(name)
+            continue
         EXTRA_BODIES.update(getattr(mod, "BODIES", {}))
         EXTRA_TRAITS.update(getattr(mod, "TRAITS", {}))
         BODIES.update(getattr(mod, "BODIES", {}))

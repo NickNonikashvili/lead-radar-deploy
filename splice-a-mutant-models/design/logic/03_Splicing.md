@@ -51,6 +51,14 @@ The child takes the body with the higher **body** power (Blob 1 … Worm 100). O
 
 This never lowers power, because the body multiplier can only go up.
 
+**Body mutation (v0.3).** After the body is picked, one roll may swap it for a random body of the
+next tier up. The base chance is 6% for Common–Epic bodies, 4% for Legendary–Mythic, 2.5% for
+Secret–Divine, 1.5% for Celestial–Cosmic and 1% for Eternal (which mutates into the Glitch body). It
+doubles when both parents have the same body. A Catalyst adds 4%. Luck adds half its value. The cap
+is 25%. Separately, any splice has a 1-in-250,000 chance to give a Glitch body. The roll is made in
+`StartSplice` with the rest of the child, so it can't be re-rolled. It sets `info.bodyMutated`, and
+the reveal plays its big version. Full rules: `design/specs/Rarity_Tiers_and_Bodies.md` section 4.
+
 ### 3.2 Traits: the union of both parents
 
 All traits of both parents, without duplicates, in order (A's first, then B's new ones).
@@ -162,7 +170,8 @@ claimed: the state sends only `{ index, a, b, finish }`, and the panel shows "Sl
 4. XP: `15 + sqrt(childPower) × 4` before XP multipliers (22 XP for a Horns Slug, 104 for a power-500 child).
 5. The child goes into the first free unlocked zone slot, so it starts earning. If all are full it
    stays idle in the inventory.
-6. A Legendary or Mythic child is announced to the whole server.
+6. A Legendary, Mythic or Secret child is announced to the whole server. Divine and up are announced
+   to every server.
 
 The client shows a banner with the rarity and a toast "Born: <name> (power)" plus "New trait!",
 "Aura up!" and "New element!" when the flags are set.

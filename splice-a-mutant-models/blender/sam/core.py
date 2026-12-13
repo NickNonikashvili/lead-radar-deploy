@@ -67,6 +67,41 @@ PALETTE = [
     ("Navy", "#2A3670"), ("NavyDark", "#151B3D"), ("Star", "#FFF3A6"), ("Bubble", "#A8FF7A"),
     ("GlassTint", "#D6F7FF"), ("SlimeGreen", "#9DF26B"), ("Biomass", "#7DFF6A"), ("BiomassDark", "#3CC24A"),
     ("DNA", "#6FE7FF"), ("DNAPink", "#FF7AD9"), ("Velvet", "#D2304F"), ("VelvetDark", "#9E1F3A"),
+    # v0.3 cool-creature style: deep body colours (main / dark / light) + bone, claw and neon accents
+    ("Bone", "#E9E2CF"), ("BoneDark", "#B8AC8E"), ("Claw", "#2B2633"), ("Gum", "#7A1F35"),
+    ("Maw", "#2A0D18"), ("Obsidian", "#17151C"), ("ObsidianLight", "#34303D"), ("Ash", "#4A4552"),
+    ("NeonGreen", "#39FF88"), ("NeonCyan", "#2EF2FF"), ("NeonPink", "#FF3DB8"), ("NeonOrange", "#FF7A1A"),
+    ("NeonPurple", "#B04DFF"), ("NeonRed", "#FF2846"), ("NeonYellow", "#FFE83D"), ("NeonBlue", "#3D7BFF"),
+    ("NeonMint", "#3DFFB5"), ("NeonGold", "#FFC93D"), ("NeonWhite", "#F4F7FF"), ("NeonMagenta", "#FF00D4"),
+    ("Ooze", "#1E8A50"), ("OozeDark", "#0E4A2B"), ("OozeLight", "#58C98B"),
+    ("Carapace", "#2C3D70"), ("CarapaceDark", "#161F40"), ("CarapaceLight", "#5673BE"),
+    ("Rat", "#6E6574"), ("RatDark", "#3F3946"), ("RatLight", "#A89DAB"), ("RatSkin", "#C98D96"),
+    ("Nudi", "#40287F"), ("NudiDark", "#231552"), ("NudiLight", "#7C5DE0"),
+    ("Sandstone", "#B96A2C"), ("SandstoneDark", "#743C15"), ("SandstoneLight", "#E4A563"),
+    ("Crimson", "#B8302C"), ("CrimsonDark", "#741B1A"), ("CrimsonLight", "#E46B55"),
+    ("Rose", "#D9467C"), ("RoseDark", "#952352"), ("RoseLight", "#FF8DB6"),
+    ("Widow", "#221D2E"), ("WidowDark", "#110E18"), ("WidowLight", "#463E5C"),
+    ("Dart", "#1F6FD0"), ("DartDark", "#103F7C"), ("DartLight", "#63A6FF"),
+    ("Mantis", "#5BA62F"), ("MantisDark", "#33681A"), ("MantisLight", "#A3DA5E"),
+    ("Shark", "#4A6683"), ("SharkDark", "#2B3E55"), ("SharkLight", "#C7D3DD"),
+    ("Vamp", "#3B2C52"), ("VampDark", "#211832"), ("VampLight", "#6C5592"), ("Membrane", "#7B2C4C"),
+    ("Dire", "#3B414F"), ("DireDark", "#20242E"), ("DireLight", "#8891A4"),
+    ("Dune", "#C49556"), ("DuneDark", "#855E31"), ("DuneLight", "#EBD09E"),
+    ("Frost", "#DCE6EE"), ("FrostDark", "#93A7BA"), ("FrostLight", "#F7FBFF"),
+    ("Abyss", "#5A2B70"), ("AbyssDark", "#331840"), ("AbyssLight", "#9D5CBA"),
+    ("Talon", "#B98439"), ("TalonDark", "#77511F"), ("TalonLight", "#F1E4C6"),
+    ("Hydra", "#2C7B5A"), ("HydraDark", "#174835"), ("HydraLight", "#7CC8A0"),
+    ("Spirit", "#F1F1F6"), ("SpiritDark", "#B1B1C5"), ("SpiritRed", "#D92E3C"),
+    ("Steed", "#E9EBF4"), ("SteedDark", "#A6ADC6"), ("Royal", "#2A44A8"), ("RoyalDark", "#16266B"),
+    ("RoyalLight", "#6D8CFF"), ("Wraith", "#16131F"), ("WraithDark", "#0A0910"), ("WraithLight", "#2C2639"),
+    ("Infernal", "#A21C2A"), ("InfernalDark", "#5E0E18"), ("InfernalLight", "#D84B4B"),
+    ("Seraph", "#F3F0E4"), ("SeraphDark", "#C8BE9F"), ("Blaze", "#DF4A1B"), ("BlazeDark", "#992510"),
+    ("BlazeLight", "#FF9C3E"), ("Lunar", "#D8DBEF"), ("LunarDark", "#8A8EB6"), ("Night", "#1E2558"),
+    ("NightDark", "#111638"), ("Starwhale", "#1E2B6C"), ("StarwhaleDark", "#101845"),
+    ("StarwhaleLight", "#3E58B8"), ("Nebula", "#2C1352"), ("NebulaDark", "#170A2E"),
+    ("NebulaLight", "#6A2DB8"), ("Titan", "#262A38"), ("TitanDark", "#14161F"), ("TitanLight", "#454B63"),
+    ("Aurum", "#D9A21E"), ("AurumDark", "#8A5F0C"), ("AurumLight", "#FFE08A"),
+    ("Glitch", "#101014"), ("GlitchGrey", "#2A2A33"),
 ]
 PALETTE_INDEX = {n: i for i, (n, _) in enumerate(PALETTE)}
 GRID = 16          # 16 x 16 swatches
@@ -708,13 +743,40 @@ class Builder:
 
     # -- composites --------------------------------------------------------
     def eye(self, center, r, look=(0, -1, 0), up=(0, 0, 1), pupil="Pupil", pupil_size=0.62,
-            shine=True, sclera="EyeWhite", lid=None):
-        """Big cute eye: white sclera, large pupil, two highlights."""
+            shine=True, sclera="EyeWhite", lid=None, style="cute", iris="NeonYellow", tilt=0.0,
+            lid_color=None):
+        """style="cute": big round eye (white sclera, large pupil, two highlights).
+        style="slit": small almond eye, glowing (Neon) iris, thin vertical slit pupil, one glint.
+        style="glow": small almond eye that is all glow (Neon), with a hot white core.
+        tilt (degrees) turns the almond about the look axis: + raises the outer corner
+        (pass sx * tilt so both eyes slant toward the nose = a fierce look).
+        lid_color: palette colour of a heavy upper lid that cuts the top of the eye."""
         c = Vector(center)
         d = Vector(look).normalized()
         u = Vector(up)
         side = d.cross(u).normalized()
         u = side.cross(d).normalized()
+        if style in ("slit", "glow"):
+            R = Matrix.Rotation(math.radians(tilt), 3, d)
+            sd, uu = R @ side, R @ u
+            M = Matrix((sd, uu, d)).transposed()        # local X = side, Y = up, Z = look
+            self.sphere(c, (r * 1.22, r * 0.66, r * 0.62), "Pupil", rot=M, segs=18, rings=10)
+            self.sphere(c + d * (r * 0.1), (r * 1.08, r * 0.54, r * 0.56), iris, rot=M, cls="neon",
+                        segs=18, rings=10)
+            if style == "slit":
+                self.sphere(c + d * (r * 0.5), (r * 0.12, r * 0.46, r * 0.14), "Pupil", rot=M,
+                            segs=10, rings=8)
+            else:
+                self.sphere(c + d * (r * 0.42), (r * 0.5, r * 0.2, r * 0.24), "NeonWhite", rot=M,
+                            cls="neon", segs=12, rings=8)
+            if shine:
+                self.sphere(c + d * (r * 0.58) + uu * (r * 0.2) - sd * (r * 0.42), r * 0.11, "EyeWhite",
+                            segs=8, rings=4)
+            if lid_color:
+                # heavy lid: a flattened lens over the top half, pushed down at the inner corner
+                self.sphere(c + uu * (r * 0.42) + d * (r * 0.06), (r * 1.4, r * 0.42, r * 0.72), lid_color,
+                            rot=M, segs=16, rings=8)
+            return c
         self.sphere(c, r, sclera, segs=18, rings=10)
         rp = r * pupil_size
         self.sphere(c + d * (r * 0.86), (rp, rp, rp * 0.36), pupil, rot=align(d), segs=16, rings=8)

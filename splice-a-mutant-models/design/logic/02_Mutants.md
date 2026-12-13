@@ -17,7 +17,7 @@ A mutant is a plain table, safe to save and to send over the network (`DNA.new()
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | string | Unique id, `"<userId>-<unix time>-<counter>-<random 1000–9999>"` (`DNA.newId`). Dealer stock uses `"dealer-<rotation>-<slot>"` until bought; the bought copy gets a fresh id (`DNA.clone`). |
-| `body` | string | One of `Blob`, `Slug`, `Crab`, `Frog`, `Bat`, `Worm`. |
+| `body` | string | One of the 32 bodies in section 4 (`Blob` … `Glitch`). |
 | `traits` | list of strings | 0 to 4 trait names, in the order they were gained (`Config.MAX_TRAITS = 4`). |
 | `aura` | integer 1–6 | Index into `Config.Auras` (1 = Normal … 6 = Cosmic). |
 | `element` | string or nil | `Water`, `Fire`, `Acid`, `Lightning`, or none. |
@@ -48,8 +48,9 @@ Lives in `DNA.power()`. An unknown body gives power 0; an unknown trait adds not
 | Starter Slug | 2.5 × 1 × 1 × 1 | 2.5 | Common |
 | Slug + ExtraEyes | 2.5 × 1.20 | 3.0 | Uncommon (exactly on the line) |
 | Gold Fire Spikes Frog (Glow, Spikes) | 15 × 1.65 × 1.8 × 1.25 | 55.7 | Epic |
-| Rainbow Fire Wings Worm (Void, Giant, Crystal, Wings) | 100 × 4.05 × 5 × 1.25 | 2,531 | Mythic |
-| Strongest possible: Cosmic Worm with element and the 4 best traits | 100 × 4.05 × 13 × 1.25 | 6,581 | Mythic |
+| Rainbow Fire Wings Worm (Void, Giant, Crystal, Wings) | 100 × 4.05 × 5 × 1.25 | 2,531 | Secret |
+| Strongest shop body: Cosmic Worm with element and the 4 best traits | 100 × 4.05 × 13 × 1.25 | 6,581 | Divine |
+| Strongest possible: Cosmic Glitch with element and the 4 best traits | 250,000 × 4.05 × 13 × 1.25 | 16,453,125 | Glitched |
 
 ## 3. Rarity bands
 
@@ -63,24 +64,59 @@ gets the highest band whose minimum it reaches. This is design rule 2: labels ne
 | 3 | Rare | 12 | 45 |
 | 4 | Epic | 45 | 150 |
 | 5 | Legendary | 150 | 500 |
-| 6 | Mythic | 500 | no limit (max possible 6,581) |
+| 6 | Mythic | 500 | 1,500 |
+| 7 | Secret | 1,500 | 4,500 |
+| 8 | Divine | 4,500 | 12,000 |
+| 9 | Celestial | 12,000 | 30,000 |
+| 10 | Cosmic | 30,000 | 75,000 |
+| 11 | Eternal | 75,000 | 200,000 |
+| 12 | Glitched (shown as `?@$73.gndkx!`) | 200,000 | no limit (max possible 16,453,125) |
 
-Mythic covers a very wide range (500 to 6,581). A Worm with a Gold aura and an element is Mythic
-once its trait mults add up to +1.23 or more.
+v0.3 grew the list from 6 to 12 tiers. The first six minimums did not change. Colours, card
+effects and the scrambled Glitched name are in `design/specs/Rarity_Tiers_and_Bodies.md`.
 
 ## 4. Bodies
 
 `Config.Bodies` and `Config.BodyOrder`. In a splice the child always takes the body with the higher
-body power (see `03_Splicing.md`).
+body power, and may then **mutate** one tier up (see `03_Splicing.md` section 3.1).
+
+v0.3 has 32 bodies, at least one in every tier. A plain body sits at the bottom of its tier:
+
+| Tier | Bodies (power) |
+|---|---|
+| Common | Blob 1, Beetle 1.5, Rat 2, Slug 2.5 |
+| Uncommon | Scorpion 4, Crab 6, Axolotl 8, Spider 10 |
+| Rare | Frog 15, Mantis 22, Shark 30, Bat 40 |
+| Epic | Wolf 60, Worm 100, Yeti 130 |
+| Legendary | Kraken 180, Griffin 280, Hydra 420 |
+| Mythic | Kitsune 600, Unicorn 850, Dragon 1,200 |
+| Secret | Reaper 1,800, Golem 2,600, Demon 3,600 |
+| Divine | Angel 5,500, Phoenix 8,000 |
+| Celestial | Moonmoth 14,000, Starwhale 20,000 |
+| Cosmic | Leviathan 35,000, Sentinel 50,000 |
+| Eternal | Ouroboros 90,000 |
+| Glitched | Glitch 250,000 |
+
+The specimen shop sells these:
 
 | Body | Power | Model shape | Specimen price | Specimen level |
 |---|---|---|---|---|
-| Blob | 1 | blob | 60 | 1 |
-| Slug | 2.5 | slug | 250 | 1 |
+| Blob | 1 | ooze | 60 | 1 |
+| Beetle | 1.5 | beetle | 60 | 1 |
+| Rat | 2 | rat | 150 | 1 |
+| Slug | 2.5 | sea-slug | 250 | 1 |
+| Scorpion | 4 | scorpion | 700 | 3 |
 | Crab | 6 | crab | 1,500 | 5 |
-| Frog | 15 | frog | 8,000 | 12 |
-| Bat | 40 | bat | 40,000 | 20 |
-| Worm | 100 | worm | 200,000 | 30 |
+| Spider | 10 | spider | 4,000 | 8 |
+| Frog | 15 | poison-dart frog | 8,000 | 12 |
+| Mantis | 22 | mantis | 16,000 | 14 |
+| Shark | 30 | land shark | 25,000 | 17 |
+| Bat | 40 | vampire bat | 40,000 | 20 |
+| Wolf | 60 | dire wolf | 90,000 | 25 |
+| Worm | 100 | sandworm | 200,000 | 30 |
+
+The other bodies come from body mutation, the spin, bosses and VIP (Axolotl). The full list,
+with each body's look, is in `design/specs/Rarity_Tiers_and_Bodies.md` section 3.
 
 ## 5. Traits (all 12)
 

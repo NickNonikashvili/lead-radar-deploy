@@ -16,7 +16,7 @@ short ends (layout: `specs/World_Layout.md`).
 
 | You are... | Read |
 |---|---|
-| the game owner | this page, then `specs/Story_and_Intro.md`, `logic/01_Core_Loop.md`, `specs/World_Layout.md`, `specs/Mutant_Visual_Spec.md` |
+| the game owner | this page, then `specs/Story_and_Intro.md`, `specs/Rarity_Tiers_and_Bodies.md`, `logic/01_Core_Loop.md`, `specs/World_Layout.md`, `specs/Mutant_Visual_Spec.md` |
 | the scripter putting the art in | `specs/Integration_Spec.md` (step by step, with code), then `specs/World_Layout.md` |
 | making new models or UI | `specs/Art_Style_Guide.md`, `specs/UI_Redesign.md` (the new UI and its motion), `specs/UI_Spec.md`, `specs/Model_Catalog.md` |
 | balancing or fixing bugs | `logic/00_Index.md` (every Check note in one table), then the system's doc |
@@ -46,8 +46,10 @@ short ends (layout: `specs/World_Layout.md`).
 |---|---|
 | [World Layout](specs/World_Layout.md) | the three islands to scale: where every model stands, what changes from the v0.2 map, performance and lighting |
 | [Integration Spec](specs/Integration_Spec.md) | import pipeline, asset folders, the MutantFactory swap, labs and zone mutants, props, gates, breakables, arenas, test checklist |
+| [Rarity Tiers and Bodies](specs/Rarity_Tiers_and_Bodies.md) | **v0.3**: the 12 rarity tiers (Common to the glitched `?@$73.gndkx!`), their colours and effects, the 32 bodies, body mutation, shop and spin changes |
+| [Splice Animation](specs/Splice_Animation.md) | **v0.3**: tossing the parents into the Splicer, the charge-up and rarity climb, burst, landing and reveal, with `roblox/ui/SpliceToss.lua` and a preview video |
 | [Mutant Visual Spec](specs/Mutant_Visual_Spec.md) | what every body, trait, aura, element and the feral look show; scales; readability rules |
-| [Art Style Guide](specs/Art_Style_Guide.md) | the toy look: shapes, palette, materials, faces, light, icons, effects, technical rules, do and don't |
+| [Art Style Guide](specs/Art_Style_Guide.md) | the toy world and the cool-creature mutants: shapes, palette, materials, faces, light, icons, effects, technical rules, do and don't |
 | [UI Spec](specs/UI_Spec.md) | every screen today (wireframes, colours, sizes) and the recommended art pass; the 2D asset list |
 | [UI Redesign](specs/UI_Redesign.md) | the new design for every HUD item, panel, pop-up, reward screen, toast and world label (with a link to the design canvas), and the motion for each, with `roblox/ui/UIAnim.lua` |
 | [Story and Intro](specs/Story_and_Intro.md) | the story ("The Mutant Revolution"), Professor Helix, the 20-second first-join intro, one-time story lines, boss lines, loading tips |

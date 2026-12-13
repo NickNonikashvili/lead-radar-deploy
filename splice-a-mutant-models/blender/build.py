@@ -106,6 +106,9 @@ def main():
     fresh_scene()
     core = load_modules(opts["modules"] or MODULES)
     names = [n for n in core.ORDER if (not opts["only"] or n in opts["only"])]
+    mm = sys.modules.get("sam.models_mutants")
+    if mm is not None and getattr(mm, "LOAD_ERRORS", None) and not opts["only"]:
+        raise SystemExit("refusing a full build: these modules failed to load: %s" % ", ".join(mm.LOAD_ERRORS))
     if opts["list"]:
         for n in core.ORDER:
             s = core.MODELS[n]

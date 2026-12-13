@@ -19,7 +19,8 @@ player places or equips it from the Mutants panel.
    3. otherwise coins: `Config.spinCost(level)`; "Not enough coins (N)" if short.
 3. **Roll a tier** with the player's luck and the pity rule (sections 3–4).
 4. **Build a mutant of exactly that tier** (section 7) and add it to the inventory.
-5. `counters.spins` +1. A Legendary or Mythic result is announced to the whole server.
+5. `counters.spins` +1. A Legendary, Mythic or Secret result is announced to the whole server, a Divine one
+   to every server.
 6. The client waits at least 1.1 s ("Spinning…"), then shows the tier banner and the mutant card,
    plus a toast "Pity guarantee triggered!" if pity forced the result (`UI.spin` in the client).
 
@@ -29,12 +30,19 @@ player places or equips it from the Mutants panel.
 
 | # | Tier | Base weight (= base %) | Bodies | Traits | Element chance | Aura range |
 |---|---|---|---|---|---|---|
-| 1 | Common | 45 | Blob, Slug | 0–1 | 0% | Normal |
-| 2 | Uncommon | 27 | Slug, Crab | 0–2 | 20% | Normal |
-| 3 | Rare | 16 | Crab, Frog | 1–2 | 40% | Normal–Gold |
-| 4 | Epic | 8 | Frog, Bat | 1–3 | 60% | Normal–Gold |
-| 5 | Legendary | 3.2 | Bat, Worm | 2–3 | 80% | Gold–Diamond |
-| 6 | Mythic | 0.8 | Worm | 3–4 | 100% | Diamond–Rainbow |
+| 1 | Common | 45 | Blob, Beetle, Rat, Slug | 0–1 | 0% | Normal |
+| 2 | Uncommon | 27 | Slug, Scorpion, Crab, Spider | 0–2 | 20% | Normal |
+| 3 | Rare | 16 | Crab, Spider, Frog, Mantis | 1–2 | 40% | Normal–Gold |
+| 4 | Epic | 8 | Frog, Mantis, Shark, Bat, Wolf | 1–3 | 60% | Normal–Gold |
+| 5 | Legendary | 3.2 | Bat, Wolf, Worm, Yeti | 2–3 | 80% | Gold–Diamond |
+| 6 | Mythic | 0.7 | Worm, Yeti, Kraken, Griffin | 3–4 | 100% | Diamond–Rainbow |
+| 7 | Secret | 0.09 | Hydra, Kitsune, Unicorn, Dragon | 3–4 | 100% | Rainbow–Shadow |
+| 8 | Divine | 0.01 | Reaper, Golem, Demon, Angel | 4 | 100% | Shadow |
+
+v0.3 added the Secret and Divine rows and took 0.1 from Mythic, so the weights still add up to 100. The
+spin never gives Celestial, Cosmic, Eternal or Glitched. Luck multiplies every tier from Epic up
+(4–8). The tables below were worked out for the six v0.2 tiers and are kept for reference. See
+`design/specs/Rarity_Tiers_and_Bodies.md` section 5.
 
 The base weights add up to exactly 100. No spin can give a Shadow or Cosmic aura.
 

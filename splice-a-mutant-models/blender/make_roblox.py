@@ -111,6 +111,8 @@ local CollectionService = game:GetService("CollectionService")
 local KIT_FOLDER = ReplicatedStorage:WaitForChild("MutantAssets"):WaitForChild("Kits")
 
 MutantKits.Bodies = { %BODIES% }
+-- body -> rarity tier (design/specs/Rarity_Tiers_and_Bodies.md); "Glitched" is shown as ?@$73.gndkx!
+MutantKits.BodyTier = { %BODYTIER% }
 MutantKits.MeshTraits = { %TRAITS% }
 
 -- Slot = where the trait sits on the body. Two traits in the same slot would overlap,
@@ -692,8 +694,8 @@ end
 Factory.Kits = Kits
 '''
 
-# the bodies of the v0.2 game (Config.BodyOrder)
-V02_BODIES = ["Blob", "Slug", "Crab", "Frog", "Bat", "Worm"]
+# v0.3: every body has a kit (Config.BodyOrder, Rarity_Tiers_and_Bodies.md)
+GAME_BODIES = mm.BODY_ORDER
 
 
 def main():
@@ -705,7 +707,9 @@ def main():
         info = "\n".join('\t%s = { Slot = "%s", Rarity = "%s", Bonus = %s },'
                          % (t, mm.TRAIT_INFO[t][0], mm.TRAIT_INFO[t][1].capitalize(),
                             ("%g" % (mm.TRAIT_INFO[t][2] / 100.0))) for t in mm.TRAIT_ORDER)
-        f.write(FACTORY.replace("%BODIES%", q(mm.BODY_ORDER)).replace("%TRAITS%", q(mm.TRAIT_ORDER))
+        tiers = ", ".join('%s = "%s"' % (b, mm.BODY_TIER.get(b, "Common")) for b in mm.BODY_ORDER)
+        f.write(FACTORY.replace("%BODIES%", q(mm.BODY_ORDER)).replace("%BODYTIER%", tiers)
+                .replace("%TRAITS%", q(mm.TRAIT_ORDER))
                 .replace("%AURAS%", q(mm.AURA_ORDER)).replace("%TRAITINFO%", info)
                 .replace("%ELEMENTS%", q(ELEMENTS)))
     with open(os.path.join(OUT, "MutantWander.lua"), "w") as f:
@@ -713,7 +717,7 @@ def main():
     os.makedirs(os.path.join(OUT, "v02"), exist_ok=True)
     with open(os.path.join(OUT, "v02", "MutantFactory_KitBuild.lua"), "w") as f:
         slots = "\n".join('\t%s = "%s",' % (t, mm.TRAIT_INFO[t][0]) for t in mm.TRAIT_ORDER)
-        f.write(KITBUILD.replace("%BODIES%", ", ".join(V02_BODIES)).replace("%SLOTS%", slots))
+        f.write(KITBUILD.replace("%BODIES%", ", ".join(GAME_BODIES)).replace("%SLOTS%", slots))
     print("wrote", OUT)
 
 

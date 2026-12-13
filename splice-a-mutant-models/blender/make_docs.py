@@ -79,11 +79,10 @@ def mutant_tables():
         from sam import models_mutants as mm
     except ImportError:
         return "*(run make_docs.py with Blender's Python to fill in the body table)*", ""
-    rows = ["| Body | How to get it (suggested) | Looks |", "|---|---|---|"]
+    rows = ["| Body | Tier | How to get it (suggested) | Looks |", "|---|---|---|---|"]
     for b in mm.BODY_ORDER:
         how, _, looks = mm.BODY_DESC[b].partition(" - ")
-        rows.append("| %s%s | %s | %s |" % ("**%s**" % b, " (mythic pack)" if b in mm.EXTRA_BODIES else "",
-                                          how, looks))
+        rows.append("| **%s** | %s | %s | %s |" % (b, mm.BODY_TIER.get(b, "?"), how, looks))
     trows = ["| Trait | Slot | Rarity | Bonus (suggested) | Looks |", "|---|---|---|---|---|"]
     order = sorted(mm.TRAIT_ORDER, key=lambda t: (mm.TRAIT_INFO[t][0], mm.trait_rank(t)))
     for t in order:

@@ -29,23 +29,39 @@ COMBOS_MYTHIC = [
     ("M4", ["DragonWings", "FoxTails", "Tentacles"], "Toxic"),
 ]
 COMBOS_DEBUG = [("F", ["Frostbite"], "Normal"), ("G", ["Cosmic"], "Normal")]
-COMBOS_DEMO = {
+COMBOS_DEMO = {   # one demo look per body: mostly the body's own colours, so the design reads
     "Blob": (["Horns", "Glow"], "Normal"),
-    "Slug": (["Fungus", "Tail"], "Gold"),
+    "Beetle": (["Crystal"], "Normal"),
+    "Rat": (["Spikes", "ExtraEyes"], "Normal"),
+    "Slug": (["Fungus", "Tail"], "Normal"),
+    "Scorpion": (["Glow"], "Toxic"),
     "Crab": (["Crystal", "Spikes"], "Normal"),
-    "Frog": (["Wings", "ExtraEyes"], "Rainbow"),
+    "Axolotl": (["Pumpkin", "Slime"], "Normal"),
+    "Spider": (["ExtraEyes"], "Shadow"),
+    "Frog": (["Wings", "Horns"], "Normal"),
+    "Mantis": (["Crystal"], "Normal"),
+    "Shark": (["Spikes"], "Normal"),
     "Bat": (["Void", "Horns"], "Void"),
-    "Worm": (["Cosmic", "Glow", "Wings"], "Cosmic"),
-    "Axolotl": (["Pumpkin", "Slime"], "Toxic"),
-    "Yeti": (["Frostbite", "Cosmic"], "Cosmic"),
-    "Kraken": (["ExtraEyes", "Glow"], "Toxic"),
-    "Griffin": (["Crown", "Cloud"], "Normal"),
+    "Wolf": (["Frostbite"], "Normal"),
+    "Worm": (["Glow", "Spikes"], "Normal"),
+    "Yeti": (["Frostbite", "Crown"], "Diamond"),
+    "Kraken": (["ExtraEyes", "Glow"], "Normal"),
+    "Griffin": (["Crown"], "Gold"),
+    "Hydra": (["Flame"], "Normal"),
     "Kitsune": (["Glow", "Crown"], "Cosmic"),
-    "Dragon": (["Crown", "Glow"], "Gold"),
-    "Unicorn": (["Halo", "Wings"], "Rainbow"),
+    "Unicorn": (["Halo"], "Rainbow"),
+    "Dragon": (["Crown", "Flame"], "Normal"),
+    "Reaper": (["Cloud"], "Shadow"),
+    "Golem": (["Crystal"], "Normal"),
+    "Demon": (["Flame"], "Normal"),
+    "Angel": (["Cloud"], "Normal"),
     "Phoenix": (["Halo"], "Normal"),
-    "Angel": (["AngelWings", "Cloud"], "Normal"),
-    "Demon": (["Flame", "DragonWings"], "Normal"),
+    "Moonmoth": (["Glow"], "Normal"),
+    "Starwhale": (["Halo"], "Cosmic"),
+    "Leviathan": (["Crown"], "Normal"),
+    "Sentinel": (["Halo"], "Normal"),
+    "Ouroboros": (["Crown"], "Gold"),
+    "Glitch": ([], "Normal"),
 }
 
 
@@ -140,9 +156,10 @@ def main():
             bpy.data.objects.remove(ob)
         set_palette("Normal")
     if o["combos"] == "demo":
-        # banners from every demo render in the folder: GDD bodies, then the mythic pack
-        for names, fn in (([b for b in mm.BODY_ORDER if b not in mm.EXTRA_BODIES], "showcase.png"),
-                          ([b for b in mm.BODY_ORDER if b in mm.EXTRA_BODIES], "showcase_mythic.png")):
+        # banners from every demo render in the folder: Common to Epic, then Legendary and up
+        low = ("Common", "Uncommon", "Rare", "Epic")
+        for names, fn in (([b for b in mm.BODY_ORDER if mm.BODY_TIER.get(b) in low], "showcase.png"),
+                          ([b for b in mm.BODY_ORDER if mm.BODY_TIER.get(b) not in low], "showcase_mythic.png")):
             files = [os.path.join(o["out"], b + ".png") for b in names]
             files = [f for f in files if os.path.exists(f)]
             if files:
@@ -150,13 +167,15 @@ def main():
 
 
 def strip(files, out):
-    """Side-by-side banner of the demo mutants (needs Pillow; skipped otherwise)."""
+    """Banner of the demo mutants, up to 8 a row (needs Pillow; skipped otherwise)."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         return
     cell = 300
-    W, H = cell * len(files), cell
+    cols = min(8, len(files))                     # wrap into rows of up to 8
+    rows = (len(files) + cols - 1) // cols
+    W, H = cell * cols, cell * rows
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
     for y in range(H):
@@ -164,7 +183,9 @@ def strip(files, out):
         d.line([(0, y), (W, y)], fill=(int(196 + 50 * t), int(226 + 26 * t), 255, 255))
     for i, f in enumerate(files):
         if os.path.exists(f):
-            im.alpha_composite(Image.open(f).convert("RGBA").resize((cell, cell), Image.LANCZOS), (i * cell, 0))
+            r, c = divmod(i, cols)
+            x0 = c * cell + (W - cell * min(cols, len(files) - r * cols)) // 2   # centre a short last row
+            im.alpha_composite(Image.open(f).convert("RGBA").resize((cell, cell), Image.LANCZOS), (x0, r * cell))
     im.convert("RGB").save(out, optimize=True)
 
 

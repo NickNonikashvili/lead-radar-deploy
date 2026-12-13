@@ -19,7 +19,7 @@ draws the phone at 1266×585, so 1 pt = 1.5 canvas px.
 |---|---|---|
 | **HUD** (`Main`) | The whole HUD on the lab street at phone size, kept small so the game shows: top bar, bonus chips, travel buttons, banners, toast, quest tracker, side menu, storage strip, bottom-left row, Splicer dock, SMASH and AUTO | Biomass counts up, badges bounce, CLAIM! wobbles, banners shine. Travel buttons, menu tiles and AUTO can be clicked. Tweaks: safe zones on/off, storage strip "count" or "garden" |
 | **HUD moments** | The "only in certain situations" items: hit flash and sprint, sky climb timer, trade pill, fishing reel, tutorial hint, egg stand card, placement mode | All loop. TAP! reels and Turn rotates |
-| **Panel kit** | My Mutants as the model panel (header, tabs, card grid, detail pane), then every shared part: buttons in all states, 6 rarity cards, toggle, badge, timer, progress bar | Open animation (with a replay button), tabs filter, cards can be selected, close and reopen |
+| **Panel kit** | My Mutants as the model panel (header, tabs, card grid, detail pane), then every shared part: buttons in all states, 12 rarity cards, toggle, badge, timer, progress bar | Open animation (with a replay button), tabs filter, cards can be selected, close and reopen |
 | **Panels** | All 27 panels at half size, each with its own header colour, icon and content | The Mutant Wheel strip drifts |
 | **Pop-ups** | The automatic pop-up line (Daily Reward, Welcome back, Gift from a player) with its rules, 14 small windows, 4 odds tables | Click to move through the line; the small windows loop their animation |
 | **Rewards** (`Celebrations`) | 10 reward screens: splice reveal, crate reveal, prestige, rebirth, egg hatch, the Mutant Wheel reveal (case style), fish catch, thank you card, LEVEL N!, QUEST COMPLETE! | Each loops every 5 s; "Replay all" |
@@ -49,8 +49,25 @@ face so buttons look pressable.
 | Disabled | #D9DCE8 | #A9AEC2 |
 | HUD pills | #302858 at 90 % | — |
 
-Rarity frames: Common #9EA3B8, Uncommon #5CC23A, Rare #4FA8FF, Epic #A27BFF, Legendary #FFB020,
-Mythic #FF4F7B. Legendary and Mythic cards get a moving shine.
+Rarity frames (v0.3: 12 tiers; the full table and effects are in `Rarity_Tiers_and_Bodies.md` §2):
+
+| Tier | Frame | Card |
+|---|---|---|
+| Common | #9EA3B8 | flat |
+| Uncommon | #5CC23A | flat |
+| Rare | #4FA8FF | soft frame glow |
+| Epic | #A27BFF | frame glow pulses |
+| Legendary | #FFB020 | moving shine |
+| Mythic | #FF4F7B | shine + pink pulse |
+| Secret | #3DFFB5 on a #0E0E14 card | black card, mint text |
+| Divine | #FFD54A on a #FFF6D6 card | white-gold card, light rays |
+| Celestial | #8FE3FF → #B9A2FF | sky-to-lavender gradient, twinkling stars |
+| Cosmic | #FF4FD8 on a #1B1446 card | indigo card, starfield, pink nebula |
+| Eternal | #FF2E4D → #FFB020 | molten gradient that flows, embers |
+| Glitched | #00F0FF / #FF00D4 on a #050507 card | black card, RGB-split text, scanlines, jitter |
+
+The Glitched tier's name is never written plainly: `GlitchName.attach(label)` scrambles
+`?@$73.gndkx!` on every label that shows it.
 
 Panel headers take the colour of their panel (section 5), so each panel is easy to tell apart at a glance.
 
@@ -143,7 +160,7 @@ All 27 share the panel frame (section 3). Header colours and content:
 | 13 | VIP Lab | night blue | +10 % luck on spins, +10 % Biomass forever, VIP tag and lab door, R$ 499 |
 | 14 | Level & Stats | red | Power, Vitality, Fortune with bars and "+1" |
 | 15 | Quest Board | purple | Board quests with bars |
-| 16 | Mutant Wheel | yellow | A strip of prize cards drifting under a gold centre line, the 6 tier odds as chips (45 / 27 / 16 / 8 / 3.2 / 0.8 %), "Free spin!" and "1 spin · R$ 49" |
+| 16 | Mutant Wheel | yellow | A strip of prize cards drifting under a gold centre line, the 8 tier odds as chips (45 / 27 / 16 / 8 / 3.2 / 0.7 / 0.09 / 0.01 %), "Free spin!" and "1 spin · R$ 49" |
 | 17 | Mutant Dealer | brown | Rare offers, "Leaves in 12:00" |
 | 18 | Travel | blue | Island cards with a level chip or "You are here" |
 | 19 | Feeding Boxes | orange | Feeders with fill bars; Move or Refill |
@@ -191,7 +208,7 @@ Full screen, above panels and toasts, tap to skip. Times are in section 10.
 
 | Screen | Sequence |
 |---|---|
-| Splice reveal | The two parents slide together, white flash, the new card pops with a twist, the rarity word ("MYTHIC!") pops last, rays turn behind. Confetti for Epic and up |
+| Splice reveal | v0.3: plays in the world, not as a screen. The parents are tossed into the Splicer, it charges up through the tier colours, and the child bursts out and lands in front of you with its tier card. See `Splice_Animation.md` (`SpliceToss.lua`) |
 | Crate reveal | The crate shakes 3 times, flash, the item rises out with a glow in its rarity colour |
 | Prestige | Stars twinkle, the portal turns, "PRESTIGE!" drops in, reward chips rise |
 | Rebirth | A rainbow ring turns, "REBIRTH!" drops in, "×2 Biomass, forever" |
@@ -215,7 +232,7 @@ line plays a tick.
    centre.
 4. The prize lifts to 1.12, settles at 1.08 and glows in its rarity colour; the other cards dim.
 5. A plate rises under the strip: the rarity word ("EPIC!"), "Wiggles the Frog joined your lab", Keep and Spin again.
-   Legendary and Mythic add confetti and the server shout-out toast.
+   Legendary and up add confetti and the server shout-out toast (Divine and up go to every server).
 
 Tap to skip jumps straight to step 4. With Reduced Motion the strip slides for 0.6 s.
 `UIAnim.reelList`, `UIAnim.reel` and `UIAnim.prize` do steps 2–4.
@@ -262,7 +279,7 @@ Every value here is `UIAnim.Info` in the module. "Back Out" is `Enum.EasingStyle
 | Toast | Drops in from −20 pt, stays 3 s, floats up 11 pt and fades | 0.3 / 0.25 s | Back Out / Quad In | At most 3 |
 | Pop-up line | The next opens after the last one closes | 0.4 s gap | — | Paused while a panel is open |
 | CLAIM! chip | Wobble ±5° with a 1.06 bump, shine | 0.6 s every 2.4 s | Sine InOut | Also on the egg's "Hatch!" |
-| Splice reveal | Parents together, flash, card pops with a twist, rarity word last, rays turn | 2.2 s | Quad In; Back Out | Confetti for Epic and up |
+| Splice toss | Toss, gulp, charge and rarity climb, burst, landing, tier card (`Splice_Animation.md`) | 7.5–10.9 s | Quad; Back Out | Tap: 4× faster before the reveal |
 | Crate reveal | 3 shakes, flash, item rises with a glow | 1.8 s | Sine; Back Out | |
 | Egg hatch | Wiggle grows, crack, top flies off, mutant rises | 2.2 s | Sine; Back Out | |
 | Wheel reveal | Strip of 40 cards slides left and stops on the prize under the centre line; the prize lifts and glows, the rest dim | 3.5 s + 0.4 s | Quint Out; Back Out | Tick per card at the line |

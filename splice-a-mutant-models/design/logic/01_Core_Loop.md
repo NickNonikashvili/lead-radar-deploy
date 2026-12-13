@@ -115,7 +115,7 @@ mutants and zone slots, and the Wilds are where XP comes from.
 | The Abomination (Lv 40 boss, every 12 min) | Always drops a Catalyst; 15% base chance of a Legendary mutant. |
 | Aura climbs up to Cosmic | Each climb is rarer: 8%, 2%, 0.5%, 0.12%, 0.03% per splice. The handoff estimates about 3 weeks to Cosmic. |
 | All 16 zone slots | 9 purchases (943,142 coins in total) plus the +4 game pass. |
-| A full team of Mythics | Rarity Mythic starts at power 500; the strongest possible mutant has power 6,581. |
+| A full team of Mythics | Rarity Mythic starts at power 500. Above it are Secret, Divine, Celestial, Cosmic, Eternal and Glitched; the strongest possible mutant has power 16,453,125. |
 | Collection ("dex") | The save records every body, trait, aura and element ever owned (28 entries). No panel shows it yet. |
 
 The handoff's design rule 3 ("finite goals that renew") is why the level cap is low: each future
