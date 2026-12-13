@@ -1031,14 +1031,33 @@ def glitch_post(img, f, amount):
     return Image.fromarray(out)
 
 
+_LOGO = []
+
+
+def _logo():
+    """marketing/Logo.png (make_marketing.py), cropped; None if it has not been made yet."""
+    if not _LOGO:
+        from PIL import Image
+        p = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "marketing", "Logo.png"))
+        _LOGO.append(Image.open(p).convert("RGBA") if os.path.exists(p) else None)
+    return _LOGO[0]
+
+
 def end_card(last, t):
     from PIL import Image, ImageDraw, ImageFilter
     bg = last.filter(ImageFilter.GaussianBlur(14)).convert("RGBA")
-    bg.alpha_composite(Image.new("RGBA", (W, H), (13, 20, 36, 200)))
+    bg.alpha_composite(Image.new("RGBA", (W, H), (5, 9, 7, 205)))
     d = ImageDraw.Draw(bg)
     u = min(1.0, t / 0.4)
-    _text(d, (W // 2, 120), "SPLICE A MUTANT", _font(int(74 * (0.8 + 0.2 * ease_back(u)))), (255, 255, 255, 255), 9)
-    _text(d, (W // 2, 196), "12 RARITIES  ·  32 MUTANTS", _font(36), _hex("#FFE58A"), 6)
+    pop = 0.8 + 0.2 * ease_back(u)
+    logo = _logo()
+    if logo is not None:   # the game logo (marketing/Logo.png), popping in
+        lh = int(150 * pop)
+        lg = logo.resize((max(1, int(logo.width * lh / logo.height)), lh), Image.LANCZOS)
+        bg.alpha_composite(lg, ((W - lg.width) // 2, 112 - lh // 2))
+    else:
+        _text(d, (W // 2, 112), "GROW A MUTANT", _font(int(74 * pop)), (255, 255, 255, 255), 9)
+    _text(d, (W // 2, 228), "12 RARITIES  ·  32 MUTANTS", _font(36), _hex("#FFE58A"), 6)
     bw, bh, gap = 180, 64, 14
     x0 = (W - (6 * bw + 5 * gap)) // 2
     for i, (nm, main, edge) in enumerate(TIERS):

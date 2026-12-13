@@ -1,4 +1,4 @@
-# Splice a Mutant — Audio Specification (planned for v0.4)
+# Grow a Mutant — Audio Specification (planned for v0.4)
 
 Source: the v0.2.0 installer. Written 2026-12-09. Sounds and music are on the roadmap for v0.4.
 v0.2 plays no sounds of its own (only Roblox defaults). This file lists every moment in the code that should make a
@@ -253,7 +253,7 @@ Played only when no more specific sound from the lists above played in the last 
 | M4 | Boss: Big Goo (Lv 12, Shore) | "Big Goo Wobble" | Goofy-epic. Tuba, wobbly synth bass, big cartoon drums. | about 130 BPM | 60 s loop |
 | M5 | Boss: The Abomination (Lv 40, Crater) | "The Abomination" | Bigger and dramatic but cartoony. Choir "ooh", brass, timpani, a silly motif hidden in it. | about 135 BPM | 60–90 s loop |
 | M6 | Spin panel open (optional) | "Lucky Wheel" | Light, cheeky, game-show feel | about 110 BPM | 30–45 s loop |
-| M7 | Loading / first join (optional) | "Splice a Mutant Theme" | The main theme, built from M1's melody | — | 30–60 s |
+| M7 | Loading / first join (optional) | "Grow a Mutant Theme" | The main theme, built from M1's melody | — | 30–60 s |
 
 ### 6.2 Musical stingers
 

@@ -1,5 +1,5 @@
 --[[
-	Splice a Mutant - UIAnim
+	Grow a Mutant - UIAnim
 
 	Every animation of the UI redesign in one ModuleScript (client only). The times and easings are the ones in
 	design/specs/UI_Redesign.md, section 10 ("Motion"), and on the "Motion and tokens" board of the design canvas.

@@ -1,5 +1,5 @@
 """
-Splice a Mutant - model kit core library.
+Grow a Mutant - model kit core library.
 
 Everything is built procedurally with bmesh so the whole kit can be rebuilt
 from this source in any Blender 4.2+ / 5.x.

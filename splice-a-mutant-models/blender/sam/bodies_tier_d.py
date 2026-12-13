@@ -175,8 +175,8 @@ def _rag_poly(w, L, seed):
 def body_reaper(m):
     C, D, L = "Wraith", "WraithDark", "WraithLight"
     # --- cloak: a flared robe with a jagged hem, leaning in, the bottom trailing back as it glides
-    prof = [(0, 0.86), (1.08, 0.42), (1.0, 0.76), (0.88, 1.05), (0.76, 1.45), (0.69, 1.85), (0.71, 2.12),
-            (0.8, 2.36), (0.74, 2.56), (0.5, 2.74), (0.22, 2.84), (0, 2.86)]
+    prof = [(0, 0.86), (1.0, 0.42), (0.93, 0.78), (0.83, 1.1), (0.72, 1.55), (0.66, 1.98), (0.69, 2.3),
+            (0.8, 2.6), (0.74, 2.8), (0.5, 2.98), (0.22, 3.08), (0, 3.1)]
     segs = 30
     cloak = m.lathe(prof, C, segs=segs)
     for v in cloak.data.vertices:
@@ -191,11 +191,11 @@ def body_reaper(m):
             else:
                 v.co.z = 0.64 + 0.08 * _hash(i, 4)
         z = v.co.z
-        v.co.x *= 1.0 + 0.16 * smoothstep((z - 1.7) / 0.6)     # broad shoulders
+        v.co.x *= 1.0 + 0.18 * smoothstep((z - 1.9) / 0.66)    # broad shoulders
         v.co.y *= 0.86
-        v.co.y += 0.36 * (1.0 - smoothstep((z - 0.3) / 1.7)) ** 1.5 - 0.2 * (z / 2.86) ** 2
+        v.co.y += 0.36 * (1.0 - smoothstep((z - 0.3) / 1.8)) ** 1.5 - 0.22 * (z / 3.1) ** 2
     # --- hood: a deep cowl (a revolved shell open to the front), dark void inside
-    head_c = Vector((0, -0.36, 3.08))
+    head_c = Vector((0, -0.38, 3.32))
     ax = Vector((0, -1, -0.28)).normalized()
     hood_prof = [(0, -0.62), (0.3, -0.56), (0.5, -0.38), (0.58, -0.1), (0.57, 0.16), (0.5, 0.38), (0.43, 0.52),
                  (0.36, 0.53), (0.32, 0.42), (0.33, 0.15), (0.3, -0.12), (0.18, -0.3), (0, -0.34)]
@@ -203,7 +203,7 @@ def body_reaper(m):
     shell = [cloak, hood]
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L,
               head_c=head_c + Vector((0, 0.05, 0.05)), head_r=0.6, s=0.95, foot=(0, 0.15, 1.15, 1.15),
-              waist_z=1.5, waist_c=(0, 0.02))
+              waist_z=1.62, waist_c=(0, 0.02))
     m.sphere(head_c + ax * 0.04, (0.3, 0.33, 0.3), "Black", rot=align(ax), segs=14, rings=8)
     m.torus(head_c + ax * 0.5, 0.39, 0.055, L, rot=align(ax), scale=(0.95, 1.18, 1.0), segs=24, rsegs=6)
     # pointed cowl peak, swept back
@@ -221,8 +221,8 @@ def body_reaper(m):
                                          (215, 0.3, 1.0, L), (255, 0.3, 1.15, C), (300, 0.32, 1.1, L))):
         t = math.radians(a)
         d = Vector((math.cos(t), math.sin(t), 0))
-        P1, N1 = surf(ctx, (0, 0.1, 1.55), d)
-        P0, _ = surf(ctx, (0, 0.1, 0.85), d)
+        P1, N1 = surf(ctx, (0, 0.1, 1.68), d)
+        P0, _ = surf(ctx, (0, 0.1, 0.9), d)
         ey = (P1 - P0).normalized()
         ex = N1.cross(UP).normalized()
         _flat(m, _rag_poly(w, Lr + 0.3, k), 0.035, col, P1 + N1 * 0.03, ex, ey)
@@ -230,14 +230,14 @@ def body_reaper(m):
     for k in range(10):
         t = math.radians(k * 36 + 18)
         d = Vector((math.cos(t), math.sin(t), 0.9)).normalized()
-        P, N = surf(ctx, (0, -0.1, 2.2), d)
+        P, N = surf(ctx, (0, -0.1, 2.44), d)
         ex = N.cross(UP).normalized()
         ey = (UP * 0.4 + N).normalized().cross(ex).normalized() * -1
         _flat(m, _rag_poly(0.42, 0.62, k + 20), 0.04, L if k % 2 else C, P + N * 0.04, ex, -ey)
     # --- arms: bell sleeves with rags hanging under them, bony claws
-    sh = Vector((-0.72, -0.12, 2.38))
-    el = Vector((-1.04, -0.36, 1.84))
-    wr = Vector((-0.88, -0.98, 1.74))
+    sh = Vector((-0.74, -0.14, 2.62))
+    el = Vector((-1.06, -0.38, 2.04))
+    wr = Vector((-0.9, -1.0, 1.92))
     pts = catmull([sh, el, wr], 3)
     m.tube(pts, [0.24, 0.23, 0.21, 0.2, 0.22, 0.26, 0.3], C, sides=12)
     ad = (wr - el).normalized()
@@ -248,7 +248,7 @@ def body_reaper(m):
         _flat(m, _rag_poly(0.28, 0.55 + 0.1 * k, 50 + k), 0.03, L if k else C, q, ad, UP)
     # the scythe (right hand)
     B = Vector((1.1, -0.72, 0.34))
-    T = Vector((0.96, -0.36, 4.0))
+    T = Vector((0.96, -0.36, 4.2))
     s = (T - B).normalized()
     m.tube([B, T], 0.058, "Obsidian", sides=10)
     m.cone(B + s * 0.02, 0.07, 0.3, "Steel", rot=align(-s), segs=6, smooth=False)
@@ -257,11 +257,11 @@ def body_reaper(m):
         m.cyl(q - s * 0.05, 0.075, 0.1, "Bone", rot=align(s), segs=10)
     for f in (0.66, 0.72):
         m.torus(B.lerp(T, f), 0.066, 0.014, "NeonCyan", rot=align(s), segs=12, rsegs=4, cls="neon")
-    G = B.lerp(T, (1.95 - B.z) / (T.z - B.z))
+    G = B.lerp(T, (2.12 - B.z) / (T.z - B.z))
     u = (Vector((-1, 0.35, 0)) - s * Vector((-1, 0.35, 0)).dot(s)).normalized()
     v = s.cross(u)
-    sh = Vector((0.72, -0.12, 2.38))
-    el = Vector((1.1, 0.02, 1.88))
+    sh = Vector((0.74, -0.14, 2.62))
+    el = Vector((1.12, 0.0, 2.06))
     wr = G + u * 0.19 - s * 0.02
     pts = catmull([sh, el, wr], 3)
     m.tube(pts, [0.24, 0.23, 0.21, 0.2, 0.22, 0.25, 0.28], C, sides=12)
@@ -287,7 +287,7 @@ def body_reaper(m):
     edge = [root + ex * x + UP * (y - 0.012) for x, y in reversed(blade[6:])]
     m.tube(edge, taper(len(edge), 0.03, 0.016), "NeonCyan", sides=6, cls="neon")
     # --- chain belt sagging across the front
-    belt = [surf(ctx, (0, 0.0, 1.5), (math.cos(math.radians(a)), math.sin(math.radians(a)), 0))[0]
+    belt = [surf(ctx, (0, 0.0, 1.62), (math.cos(math.radians(a)), math.sin(math.radians(a)), 0))[0]
             for a in range(180, 361, 20)]
     belt = [p + Vector((0, -0.03, -0.22 * math.sin(math.pi * i / (len(belt) - 1)))) for i, p in enumerate(belt)]
     _chain(m, belt, link=0.11, r=0.024, color="SteelDark")
@@ -306,13 +306,13 @@ def body_reaper(m):
             g3 = g2 + back * ln * 0.4 + sd * 0.18 + Vector((0, 0, 0.04))
             pts = catmull([S0, S0 + d * 0.06 - UP * 0.14, g1, g2, g3], 3)
             m.tube(pts, taper(len(pts), 0.1, 0.0, 0.7), L if k % 2 else C, sides=8)
-    ctx.spine = [((0, 0.0, z), (0, 1, 0.25)) for z in (2.4, 2.0, 1.6, 1.2)]
-    ctx.back_l = ((0, 0.05, 1.9), (-0.7, 0.8, 0.35))
-    ctx.back_r = ((0, 0.05, 1.9), (0.7, 0.8, 0.35))
-    ctx.wings = ((0, 0.0, 2.3), (0, 1, 0.3))
-    ctx.tail = ((0, 0.15, 1.0), (0, 1, -0.1))
-    ctx.glow_spots = [((0, 0.05, 1.3), (-1, -0.2, 0.1)), ((0, 0.05, 1.3), (1, -0.2, 0.1)),
-                      ((0, 0.05, 1.9), (-0.8, 0.6, 0.2)), ((0, 0.05, 1.9), (0.8, 0.6, 0.2))]
+    ctx.spine = [((0, 0.0, z), (0, 1, 0.25)) for z in (2.62, 2.2, 1.78, 1.36)]
+    ctx.back_l = ((0, 0.05, 2.05), (-0.7, 0.8, 0.35))
+    ctx.back_r = ((0, 0.05, 2.05), (0.7, 0.8, 0.35))
+    ctx.wings = ((0, 0.0, 2.5), (0, 1, 0.3))
+    ctx.tail = ((0, 0.15, 1.05), (0, 1, -0.1))
+    ctx.glow_spots = [((0, 0.05, 1.4), (-1, -0.2, 0.1)), ((0, 0.05, 1.4), (1, -0.2, 0.1)),
+                      ((0, 0.05, 2.05), (-0.8, 0.6, 0.2)), ((0, 0.05, 2.05), (0.8, 0.6, 0.2))]
     ctx.horn_ang = (36, 52)
     ctx.eyes3 = [(28, 0), (36, -40), (36, 40)]
     ctx.antenna_ang = (18, 0)

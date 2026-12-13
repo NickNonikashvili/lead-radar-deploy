@@ -1,4 +1,4 @@
-# Splice a Mutant — Splice Animation ("Toss into the Splicer")
+# Grow a Mutant — Splice Animation ("Toss into the Splicer")
 
 Status: **v0.3 design + client code**. Code: `roblox/ui/SpliceToss.lua` and `roblox/ui/GlitchName.lua`.
 Preview: `marketing/splice/Splice_Toss.mp4`, which shows three splices (Epic, a body mutation to Secret,
@@ -51,17 +51,22 @@ Times are for one splice at normal speed. `T` is `SpliceToss.Timing`.
 | 10 | Landing | 0.36 s | thud, dust ring and smoke puff, a squash and settle, and a small shake |
 | 11 | Reveal | 2.6 s | a beam in the tier colour, a floor ring and the tier card (§3), a "roar" pulse on the child (+8 % and back), and the tier effect |
 
-Total length:
+Total length, from `play()` to `onDone`. These are measured in a frame-by-frame test of `SpliceToss.lua` at 60 fps, and include the card's 0.27 s shrink at the end:
 
-| Result | Total |
-|---|---|
-| Common | about 7.5 s |
-| Epic | about 8.2 s |
-| Mythic | about 8.6 s |
-| Secret by body mutation | about 9.8 s |
-| Glitched | about 10.9 s |
+| Result | Plain | By body mutation |
+|---|---|---|
+| Common | 7.9 s | — |
+| Rare | 8.3 s | 9.3 s |
+| Epic | 8.6 s | 9.5 s |
+| Mythic | 9.0 s | 10.0 s |
+| Secret | 9.2 s | 10.2 s |
+| Celestial | 9.7 s | 10.6 s |
+| Glitched | 10.3 s | 11.3 s |
 
-Splitting it: `tossIn` takes about 2.1 s, and `open` takes the rest.
+Splitting it: `tossIn` takes 2.1 s, and `open` takes the rest. From the burst to the card is 1.2 s, and the card is on screen for 2.9 s.
+
+Mutants pivot on the centre of their Core part, not their feet, so the module lifts each parent and
+the child by `pivot − lowest point` to stand them on the floor (as MutantWander does).
 
 ### 2.1 The charge and the rarity climb
 
@@ -158,11 +163,12 @@ and its gold edge, so the beam is not plain white.
 
 When `info.bodyMutated` is true (`Rarity_Tiers_and_Bodies.md` §4):
 
-1. The climb **stops one tier short**, so the player thinks they got e.g. a Mythic.
+1. The climb **stops one tier short**, so the player thinks they got e.g. a Mythic. (A Common
+   result has no tier below it, so it never plays the overload.)
 2. **OVERLOAD (1.2 s):**
-   - The Splicer's Highlight blinks red (`#FF2846`) at 9 Hz.
+   - The Splicer's Highlight blinks red (`#FF2846`) 9 times a second, whatever the frame rate.
    - The shake jumps, growing from 0.12 to 0.37 studs.
-   - Steam puffs come out of both pods.
+   - Steam puffs come out of the pods, one every 0.11 s.
    - An alarm sound plays.
    - The banner **BODY MUTATION!** slams in (2.2× down to 1×, Back ease) at 30 % screen height, in
      red with a dark outline. It fades out after 1.4 s.
@@ -198,9 +204,9 @@ The top tier breaks the animation on purpose:
 |---|---|
 | Tap / click / button A before the reveal | `run.skip()`: everything before the reveal plays 4× faster. The reveal always plays at normal speed, so you always see what you got |
 | Tap during the reveal | `run.skip()` after the card has shown for 0.8 s closes it early (the child is already yours) |
-| `UserGameSettings.ReducedMotion` | no Splicer shake, no helix spin, no screen shake, no FOV punch, no screen tear, and the Glitched ghosts stay close; the colours, card and sounds stay |
+| Reduced Motion on (`GuiService.ReducedMotionEnabled`, the same check as UIAnim; `UserGameSettings.ReducedMotion` as a fallback) | no Splicer shake, no helix spin, no screen shake, no FOV punch, no screen tear, and the Glitched ghosts stay close; the colours, card and sounds stay |
 | `opts.lowEffects = true` (pass your "Low effects" setting) | no particles and no screen tear |
-| `run.cancel()` | stops at the next frame and cleans up (e.g. the player resets) |
+| `run.cancel()` | stops at the next frame and cleans up (e.g. the player resets). Nothing after it plays: no burst, banner, sounds or card. `onDone` still fires (with the child, from `open`/`play`) so you can place it |
 
 Everything the module makes lives in one `SpliceTossFX` Folder that is destroyed at the end. The
 Splicer's pivot, scale and helix are put back.

@@ -1,6 +1,6 @@
 # Art style guide
 
-How everything in *Splice a Mutant* should look, so that new models, UI and effects match the ones already
+How everything in *Grow a Mutant* should look, so that new models, UI and effects match the ones already
 made. The audience plays on phones. The **world** is a bright, chunky toy, and since v0.3 the **mutants**
 are cool creatures that live in it: sharp, fanged and neon-lit, but never gory. Every rule below serves
 "bright world, cool creatures, readable at a glance".

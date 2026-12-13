@@ -1,6 +1,6 @@
-# Splice a Mutant – 3D model kit
+# Grow a Mutant – 3D model kit
 
-Every model the *Splice a Mutant* GDD needs (%MODEL_COUNT% models), built in Blender. The world is chunky, bright and
+Every model the *Grow a Mutant* GDD needs (%MODEL_COUNT% models), built in Blender. The world is chunky, bright and
 toy-like. Since v0.3 the **mutants are cool creatures** rather than cute toys: angular shapes and longer limbs, slit or glowing
 eyes, fangs, claws, horns and plates, deep colours with neon accents. They are still bold and readable on a phone, and
 there is nothing gory.

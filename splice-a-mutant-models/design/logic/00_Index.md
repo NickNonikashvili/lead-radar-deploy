@@ -1,4 +1,4 @@
-# Splice a Mutant v0.2 — Game Logic Documentation
+# Grow a Mutant v0.2 — Game Logic Documentation
 
 These documents explain exactly how the game works, written from the v0.2.0 source code (the
 installer that came with the handoff). They are for the game owner and for any developer who joins

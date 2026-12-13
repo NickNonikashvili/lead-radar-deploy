@@ -1,4 +1,4 @@
-# Splice a Mutant v0.2: design folder
+# Grow a Mutant v0.2: design folder
 
 Everything about the v0.2 game in one place: **how it works** (`logic/`), **how it should look, sound and fit
 together** (`specs/`), and **which models it needs** (the models themselves are in `../fbx/`, listed in

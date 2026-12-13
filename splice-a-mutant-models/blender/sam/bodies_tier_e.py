@@ -9,7 +9,7 @@ Cool-creature style: see bodies_tier_a.py and the v0.3 section of mutant_base.py
 """
 import math
 from mathutils import Vector, Matrix
-from .core import align, catmull, lerp, smoothstep, circle_poly, star_poly
+from .core import align, catmull, lerp, smoothstep, circle_poly, star_poly, swatch_uv
 from .mutant_base import *  # noqa: F401,F403
 from .mutant_base import (UP, FWD, SIDE, Ctx, surf, front_hit, head_anchor, head_dir, decal,
                           tangent_frame, clamp_z, body_slot)
@@ -67,6 +67,18 @@ def _crescent(r, ri=0.8, d=0.36, n=12, rot=0.0, cx=0.0, cy=0.0):
     return [(cx + r * (x * c - y * s), cy + r * (x * s + y * c)) for x, y in pts]
 
 
+def _recolor(ob, pick):
+    """Repaint single faces of a palette part: pick(centre, normal) -> palette name or None."""
+    me = ob.data
+    uv = me.uv_layers.active.data
+    for f in me.polygons:
+        col = pick(f.center, f.normal)
+        if col:
+            u = swatch_uv(col)
+            for li in f.loop_indices:
+                uv[li].uv = u
+
+
 def _poly_pts(poly, root, R, sx, z=0.0):
     return [_wp(root, R, sx, x, y, z) for x, y in poly]
 
@@ -105,7 +117,8 @@ def _insect_leg(m, hip, knee, ankle, foot, r, color, dark, fur=None):
     d = (foot - ankle).normalized()
     side = d.cross(UP).normalized() if abs(d.z) < 0.95 else SIDE
     for k in (-1, 1):
-        claw(m, foot + UP * 0.04, (d * 0.3 + side * k * 0.7 - UP * 0.1).normalized(), 0.14, 0.032, "Claw")
+        claw(m, foot + UP * 0.08, (d * 0.4 + side * k * 0.7).normalized(), 0.15, 0.034, "Claw")
+        clamp_z(m.parts[-1], 0.0)
     # spurs on the shin
     for t in (0.35, 0.65):
         sp = knee.lerp(ankle, t)
@@ -312,6 +325,7 @@ def body_starwhale(m):
         else:
             v.co.z = c.z + dz * (1 + 0.08 * k)
             v.co.x *= 1 + 0.06 * k
+    _recolor(body, lambda c, n: D if n.z > 0.5 - 0.25 * smoothstep((c.y - 0.6) / 1.2) else None)
     shell = [body]
     hf = (spine[0] - spine[6]).normalized()            # head forward (pitched up)
     hu = SIDE.cross(hf).normalized() * -1               # head up
@@ -400,24 +414,31 @@ def body_starwhale(m):
             for x, y in ((0.55, 0.12), (0.95, 0.38)):
                 m.sphere(_wp(E - t * 0.15, R, sx, x, y, 0.06), 0.05, "NeonWhite", segs=8, rings=4, cls="neon")
         m.sphere(E - t * 0.1, 0.17, C, segs=12, rings=8)
-    # stardust trail falling from the belly to the ground
-    bz = surf(ctx, _spine_at(spine, 0.1), (0, 0, -1))[0].z
+    # celestial crystals grown on the back
+    for y, ang, r, h, roll in ((0.25, 22, 0.12, 0.62, 10), (0.42, 38, 0.09, 0.42, 40), (0.08, 40, 0.08, 0.36, 70),
+                               (-0.3, -28, 0.08, 0.38, 20), (-0.15, -42, 0.06, 0.26, 50)):
+        P, N = surf(ctx, _spine_at(spine, y), _ring_dir(abs(ang), 1 if ang > 0 else -1))
+        m.crystal(P - N * 0.06, r, h, "Crystal", rot=align((N + Vector((0, 0.35, 0.3))).normalized(), roll), sides=5)
+    # stardust trail spiralling from the belly down to a glowing pool on the ground
     for k in range(3):
+        y0 = (-0.35, 0.1, 0.55)[k]
+        bz = surf(ctx, _spine_at(spine, y0), (0, 0, -1))[0].z
         a0 = k * 2 * math.pi / 3
         pts = []
-        for j in range(12):
-            t = j / 11
-            a = a0 + t * 2.6
-            r = 0.12 + 0.42 * t
-            pts.append(Vector((math.cos(a) * r, 0.1 + math.sin(a) * r * 0.9, lerp(bz + 0.05, 0.05, t ** 0.9))))
-        m.tube(pts, taper(12, 0.09, 0.03), "Crystal", sides=8, cls="glass", alpha=0.45)
-        for j in (3, 6, 9):
-            m.star(pts[j], 0.1 - 0.015 * j / 3, 0.03, "NeonWhite", r_in=0.03, n=4, rot=(90, 0, 30 * j + 40 * k),
-                   cls="neon")
-    m.sphere((0, 0.1, 0.02), (0.72, 0.66, 0.04), "Crystal", segs=20, rings=6, cls="glass", alpha=0.35)
-    for a, r in ((20, 0.55), (110, 0.62), (200, 0.5), (290, 0.6)):
-        m.sphere((math.cos(math.radians(a)) * r, 0.1 + math.sin(math.radians(a)) * r, 0.05), 0.045, "NeonCyan",
-                 segs=8, rings=4, cls="neon")
+        for j in range(14):
+            t = j / 13
+            a = a0 + t * 3.4
+            r = 0.1 + 0.5 * t
+            pts.append(Vector((math.cos(a) * r, lerp(y0, 0.1, t) + math.sin(a) * r * 0.8, lerp(bz + 0.06, 0.06, t ** 0.85))))
+        m.tube(pts, taper(14, 0.1, 0.035), "Crystal", sides=8, cls="glass", alpha=0.45)
+        for j in (2, 5, 8, 11):
+            m.star(pts[j] + Vector((0, 0, 0.02)), 0.12 - 0.015 * j / 3, 0.03, "NeonWhite", r_in=0.035, n=4,
+                   rot=(90, 0, 30 * j + 40 * k), cls="neon")
+    m.sphere((0, 0.1, 0.02), (0.78, 0.7, 0.04), "Crystal", segs=20, rings=6, cls="glass", alpha=0.35)
+    m.torus((0, 0.1, 0.03), 0.72, 0.03, "NeonCyan", scale=(1, 0.9, 1), segs=32, rsegs=5, cls="neon")
+    for a, r in ((20, 0.5), (110, 0.56), (200, 0.45), (290, 0.55), (65, 0.3), (245, 0.28)):
+        m.star((math.cos(math.radians(a)) * r, 0.1 + math.sin(math.radians(a)) * r, 0.07), 0.08, 0.03, "NeonWhite",
+               r_in=0.025, n=4, rot=(0, 0, a), cls="neon")
     ctx.spine = [((0, y, 1.6), (0, 0.15, 1)) for y in (-1.1, -0.45, 0.2, 0.85)]
     ctx.back_l = ((0, 0.1, 1.7), (-0.8, 0.1, 0.6))
     ctx.back_r = ((0, 0.1, 1.7), (0.8, 0.1, 0.6))
@@ -491,6 +512,7 @@ def body_leviathan(m):
     for i in range(len(pts)):              # coil sits on the ground, the rest rises from it
         pts[i].z = max(pts[i].z, rad[i] - 0.01)
     body = m.tube(pts, rad, C, sides=16)
+    _recolor(body, lambda c, n: D if n.z > 0.55 and c.z < 1.0 else None)
     tan = []
     for i in range(len(pts)):
         a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
@@ -661,9 +683,9 @@ def body_sentinel(m):
     back = m.box((0, 0.5, 2.35), (1.12, 0.24, 1.05), C, bevel=0.07)
     belt = _xz_plate(m, [(-0.62, 0.12), (0.62, 0.12), (0.5, -0.1), (0.14, -0.14), (0, -0.28), (-0.14, -0.14),
                          (-0.5, -0.1)], 0.7, C, 0.1, loc=(0, 0, 1.5), bevel=0.05)
-    helm = m.box((0, 0.04, 3.66), (0.58, 0.62, 0.52), C, bevel=0.08)
+    helm = m.box((0, 0.04, 3.74), (0.58, 0.62, 0.52), C, bevel=0.08)
     shell = [core, collar, back, belt, helm] + ribs
-    ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=Vector((0, 0.0, 3.66)), head_r=0.44, s=1.05,
+    ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=Vector((0, 0.0, 3.74)), head_r=0.44, s=1.05,
               foot=(0, -0.05, 0.95, 0.8), waist_z=1.5, waist_c=(0, 0.08))
     # the black hole: photon ring, tilted accretion disc, outer halo
     m.torus(core_c, 0.45, 0.03, "NeonWhite", rot=align((0.45, -1, 0.3)), segs=32, rsegs=6, cls="neon")
@@ -683,19 +705,24 @@ def body_sentinel(m):
     for k, (x, h) in enumerate(((-0.34, 0.75), (0.0, 1.0), (0.34, 0.75))):
         _yz_plate(m, [(-0.2, 0.0), (0.22, 0.0), (0.4, h * 0.7), (0.3, h), (0.0, h * 0.45)], 0.1, D, x,
                   loc=(0, 0.55, 2.7), bevel=0.03, rot=Matrix.Rotation(math.radians(-x * 30), 3, "Y"))
-    # floating helm with one glowing visor, a crest and swept blades
+    # floating helm with one glowing visor, an angry brow, cheek guards, a crest and swept blades
+    hz = 0.08
     _yz_plate(m, [(-0.36, -0.28), (0.3, -0.28), (0.36, 0.1), (0.2, 0.28), (-0.2, 0.28), (-0.42, 0.06)], 0.64,
-              D, 0.0, loc=(0, -0.02, 3.62), bevel=0.05)
+              D, 0.0, loc=(0, -0.02, 3.62 + hz), bevel=0.05)
     _xz_plate(m, [(-0.34, 0.14), (0.0, 0.02), (0.34, 0.14), (0.3, -0.24), (0.12, -0.32), (-0.12, -0.32),
-                  (-0.3, -0.24)], 0.14, C, -0.34, loc=(0, 0, 3.64), bevel=0.04)
+                  (-0.3, -0.24)], 0.14, C, -0.34, loc=(0, 0, 3.64 + hz), bevel=0.04)
     _xz_plate(m, [(-0.3, 0.1), (0.0, -0.02), (0.3, 0.1), (0.28, 0.04), (0.0, -0.08), (-0.28, 0.04)], 0.1,
-              "NeonCyan", -0.42, loc=(0, 0, 3.7), bevel=0.0, cls="neon")
-    _yz_plate(m, [(-0.42, 0.0), (0.3, 0.0), (0.12, 0.22), (-0.3, 0.42), (-0.5, 0.36)], 0.1, L, 0.0,
-              loc=(0, 0.1, 3.88), bevel=0.03)
+              "NeonCyan", -0.42, loc=(0, 0, 3.7 + hz), bevel=0.0, cls="neon")
     for sx in (-1, 1):
-        horn(m, (sx * 0.28, 0.1, 3.84), (sx * 0.45, 0.7, 0.55), 0.62, 0.08, L, curl=(0, 0.3, 1), amount=0.3,
+        m.box((sx * 0.17, -0.42, 3.84 + hz), (0.3, 0.12, 0.08), D, rot=(0, sx * -20, 0), bevel=0.025)
+        m.box((sx * 0.32, -0.2, 3.46 + hz), (0.09, 0.34, 0.3), L, rot=(-22, 0, sx * -12), bevel=0.03)
+        spike(m, (sx * 0.33, -0.36, 3.34 + hz), (sx * 0.2, -0.5, -1), 0.05, 0.2, L, sides=4)
+    _yz_plate(m, [(-0.42, 0.0), (0.3, 0.0), (0.12, 0.22), (-0.3, 0.42), (-0.5, 0.36)], 0.1, L, 0.0,
+              loc=(0, 0.1, 3.88 + hz), bevel=0.03)
+    for sx in (-1, 1):
+        horn(m, (sx * 0.28, 0.1, 3.84 + hz), (sx * 0.45, 0.7, 0.55), 0.62, 0.08, L, curl=(0, 0.3, 1), amount=0.3,
              sides=6)
-    _orb(m, (0, 0.04, 3.32), 0.1)
+    _orb(m, (0, 0.04, 3.34), 0.12)
     # shoulders: stacked pauldrons with spikes and neon rims
     for sx in (-1, 1):
         f = lambda x, y, z: Vector((sx * x, y, z))
@@ -775,14 +802,16 @@ def body_ouroboros(m):
     def ring_p(a):
         return O + radial(a) * (Rr + bump(a))
 
-    angs = [lerp(a_tail, a_head - 8, k / 80) for k in range(81)]
+    angs = [lerp(a_tail, a_head - 8, k / 62) for k in range(63)]
     pts = [ring_p(a) for a in angs]
     rads = [rad_at(a) for a in angs]
     rads[0] = 0.0
     body = m.tube(pts, rads, C, sides=18)
     # pale belly strip on the inner edge, a row of dark diamond scales between the runes on both faces
     bp = [p_ - (p_ - O).normalized() * r * 0.8 for p_, r in zip(pts, rads)]
-    m.tube(bp[4:-3], [r * 0.55 for r in rads[4:-3]], L, sides=12, sx=0.95, sy=0.4)
+    m.tube(bp[3:-2], [r * 0.55 for r in rads[3:-2]], L, sides=8, sx=0.95, sy=0.4)
+    sp = [p_ - (p_ - O).normalized() * (r * 1.02) for p_, r in zip(pts, rads)]
+    m.tube(sp[4:-4], 0.028, "NeonGold", sides=5, cls="neon")
     for j in range(int(a_tail) + 53, int(a_head) - 30, 26):
         a = float(j)
         r = rad_at(a)
@@ -799,8 +828,8 @@ def body_ouroboros(m):
     H = O + U * (Rr + 0.3) + F * 0.0
     Mh = Matrix((S, F, U)).transposed()
     hp = lambda x, y, z: H + Mh @ (Vector((x, y, z)) * k)
-    skull = m.sphere(H, (0.42 * k, 0.5 * k, 0.36 * k), C, rot=Mh, segs=20, rings=12)
-    snout = m.sphere(hp(0, 0.5, 0.02), (0.28 * k, 0.52 * k, 0.19 * k), C, rot=Mh, segs=18, rings=10)
+    skull = m.sphere(H, (0.42 * k, 0.5 * k, 0.36 * k), C, rot=Mh, segs=18, rings=10)
+    snout = m.sphere(hp(0, 0.5, 0.02), (0.28 * k, 0.52 * k, 0.19 * k), C, rot=Mh, segs=16, rings=8)
     shell = [body, skull, snout]
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=H.copy(), head_r=0.58, s=1.0,
               foot=(0, 0, 0.8, 0.55), waist_z=0.42, waist_c=(0, 0))
@@ -821,17 +850,23 @@ def body_ouroboros(m):
     # eyes, heavy brows, swept obsidian horns, cheek spikes
     for sx in (-1, 1):
         P, N = surf(ctx, hp(0, 0.12, 0.1), S * sx + F * 0.35 + U * 0.3)
-        fierce_eye(m, ctx, P, N, 0.14, sx, iris="NeonRed", style="glow", lid=D, fwd=0.0, tilt=0)
+        fierce_eye(m, ctx, P, N, 0.16, sx, iris="NeonRed", style="glow", lid=D, fwd=0.0, tilt=0)
         m.tube(catmull([hp(sx * 0.16, 0.42, 0.2), hp(sx * 0.3, 0.22, 0.27), hp(sx * 0.38, -0.02, 0.24)], 2),
                [x * k for x in (0.05, 0.07, 0.08, 0.075, 0.05)], D, sides=8)
         horn(m, hp(sx * 0.22, -0.16, 0.26), (-F * 0.3 + U * 1.0 + S * sx * 0.3), 1.05, 0.15, "Obsidian",
-             curl=(-F), amount=0.45, ridges=3, ridge_color=L, sides=8)
+             curl=(-F), amount=0.45, ridges=2, ridge_color=L, sides=8)
         horn(m, hp(sx * 0.34, -0.3, -0.02), (-F * 1.0 + S * sx * 0.45 + U * 0.3), 0.55, 0.09, "Obsidian",
              curl=(U), amount=0.3, sides=8)
         for j, (y, z) in enumerate(((0.05, -0.12), (-0.2, -0.16))):
             spike(m, hp(sx * 0.36, y, z), (S * sx * 0.7 - F * 0.7 - U * 0.2), 0.06, 0.26 - 0.04 * j, D, sides=4)
     for j, (y, z) in enumerate(((-0.1, 0.36), (-0.36, 0.3))):
         spike(m, hp(0, y, z - 0.04), (U - F * 0.6).normalized(), 0.09, 0.4 - 0.06 * j, D)
+    for j, a in enumerate((a_head - 30, a_head - 44, a_head - 58)):
+        Rd = radial(a)
+        T = Vector((math.cos(math.radians(a)), 0, -math.sin(math.radians(a))))
+        for sx in (-1, 1):
+            spike(m, ring_p(a) + Rd * rad_at(a) * 0.6 + S * sx * rad_at(a) * 0.55,
+                  (Rd * 0.8 - T * 0.6 + S * sx * 0.45).normalized(), 0.07, 0.36 - 0.06 * j, D, sides=4)
     # dorsal scutes and spikes on the outer edge, ventral bands on the inner edge
     for j in range(int(a_tail) + 22, int(a_head) - 44, 10):
         a = float(j)
@@ -867,7 +902,7 @@ def body_ouroboros(m):
     m.torus(O, 0.62, 0.03, "NeonGold", rot=(70, 20, 0), segs=28, rsegs=5, cls="neon")
     m.torus(O, 0.62, 0.03, "NeonGold", rot=(70, -50, 0), segs=28, rsegs=5, cls="neon")
     back = lambda a: (ring_p(a) - Vector((0, 0.3, 0)), Vector((0, 1, 0.25)))
-    ctx.spine = [(O, radial(a) + Vector((0, 0.3, 0))) for a in (20, 50, 80, 110)]
+    ctx.spine = [(O, radial(a) + Vector((0, 0.08, 0))) for a in (20, 50, 80, 110)]
     ctx.back_l = back(-118)
     ctx.back_r = back(118)
     ctx.wings = back(0)

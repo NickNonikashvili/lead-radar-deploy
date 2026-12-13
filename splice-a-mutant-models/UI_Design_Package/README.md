@@ -1,7 +1,7 @@
-# Splice a Mutant: UI design package
+# Grow a Mutant: UI design package
 
 Everything for the new UI in one folder: every screen as a picture, short clips of the animations, the intro
-video, the animation code, the icons, and the steps to build it in Roblox Studio.
+video, the splice animation, the animation code, the icons, and the steps to build it in Roblox Studio.
 
 Start with `1_Designs/00_Overview.png` to see all 8 boards at once.
 
@@ -12,13 +12,17 @@ Start with `1_Designs/00_Overview.png` to see all 8 boards at once.
 | `1_Designs/` | The 8 design boards as PNG pictures, 2532 px wide (twice the canvas size), plus `00_Overview.png` | What every screen looks like |
 | `2_Animations/` | 9 MP4 clips of the boards moving (30 fps, no sound) | How every screen moves |
 | `3_Intro_Video/` | `Intro_Revolution.mp4` (the intro), its storyboard, and Professor Helix's two portraits | The first-join intro (see "The intro video" below) |
-| `4_Roblox_Code/UIAnim.lua` | A ModuleScript with every UI animation | Paste into Studio (step 1 below) |
+| `4_Roblox_Code/` | Three ModuleScripts: `UIAnim.lua` (every UI animation), `SpliceToss.lua` (the splice animation in the world) and `GlitchName.lua` (the scrambled Glitched tier name) | Paste into Studio (steps 1 and 11b below) |
 | `5_Icons/` | The 40 renders the UI uses, 512×512 transparent PNGs | Upload to Roblox (step 2 below) |
 | `6_Specs/UI_Redesign.md` | The full UI spec: sizes, colours, every panel, every timing | Exact numbers while you build |
 | `6_Specs/Story_and_Intro.md` | The story and the intro, card by card | Building the intro |
+| `6_Specs/Splice_Animation.md` | The splice animation, beat by beat: timings, tier effects, body mutation, Glitched, skip | Building the splice |
+| `6_Specs/Rarity_Tiers_and_Bodies.md` | The 12 rarity tiers and 32 bodies: colours, odds, how each is unlocked | Rarity colours and cards |
+| `7_Splice_Animation/` | `Splice_Toss.mp4` (the splice animation preview, three splices: Epic, a Secret body mutation, Glitched) and its storyboard | How a splice should look and feel |
 
-The files in `3_Intro_Video/`, `4_Roblox_Code/`, `5_Icons/` and `6_Specs/` are copies. The originals are in
-`marketing/intro/`, `roblox/ui/`, `previews/icons/` and `design/specs/`. If the two ever differ, the originals win.
+The files in `3_Intro_Video/`, `4_Roblox_Code/`, `5_Icons/`, `6_Specs/` and `7_Splice_Animation/` are copies. The
+originals are in `marketing/intro/`, `roblox/ui/`, `previews/icons/`, `design/specs/` and `marketing/splice/`. If the
+two ever differ, the originals win.
 
 The live, clickable version of the designs is the design canvas:
 <https://claude.ai/artifact/UstqiYPgcqavdsVey9FPUx> (private to its owner until shared). On the canvas you can
@@ -148,8 +152,11 @@ Build every size below as **Offset** in pt (for example a 27 pt tall pill is `UD
 These are on board 03 and in `UI_Redesign.md` sections 2 and 3. Build each once, then copy it everywhere.
 
 - **Colours.** Face and lip pairs are in section 2.1 (Ink #302858, cream panel #FFF6DF, go #7ED957 on
-  #4FA83A, and so on). Rarity frames: Common #9EA3B8, Uncommon #5CC23A, Rare #4FA8FF, Epic #A27BFF,
-  Legendary #FFB020, Mythic #FF4F7B.
+  #4FA83A, and so on). Rarity frames (12 tiers): Common #9EA3B8, Uncommon #5CC23A, Rare #4FA8FF, Epic #A27BFF,
+  Legendary #FFB020, Mythic #FF4F7B, Secret #3DFFB5 on a black card, Divine #FFD54A on a white-gold card,
+  Celestial #8FE3FF → #B9A2FF, Cosmic #FF4FD8 on an indigo card, Eternal #FF2E4D → #FFB020, and Glitched
+  #00F0FF / #FF00D4 on a black card. The Glitched tier's name is never written plainly: put
+  `GlitchName.attach(label)` on every label that shows it.
 - **Fonts.** Titles, numbers and buttons: **Titan One** if the Studio font picker has it, else **Fredoka One**.
   Body text: Fredoka One. Add a **UIStroke** in Ink (thickness 2 to 3) to titles.
 - **Button.** A `TextButton` (the lip colour) with a Frame named `Face` inside it, 3 pt higher, in the face colour.
@@ -241,7 +248,7 @@ UIAnim.reel(wheelUI.Strip, 34, 100, { width = 92, onTick = playTick }).Completed
 UIAnim.prize(wheelUI.Strip.Card34, wheelUI.Strip:GetChildren())  -- the prize lifts and glows, the rest dim
 ```
 
-`rollByShownOdds` must use the same odds the panel shows (45 / 27 / 16 / 8 / 3.2 / 0.8 %). Don't place rare cards
+`rollByShownOdds` must use the same odds the panel shows (45 / 27 / 16 / 8 / 3.2 / 0.7 / 0.09 / 0.01 %). Don't place rare cards
 next to the prize to fake a near miss: kids play this, and it's the honest way.
 
 Other reward pieces: `UIAnim.letters(banner.Letters, letterTemplate, "LEVEL 43!")` for LEVEL N!,
@@ -254,6 +261,41 @@ Other reward pieces: `UIAnim.letters(banner.Letters, letterTemplate, "LEVEL 43!"
 - Press-E prompts: set each **ProximityPrompt**'s `Style` to `Custom`, and draw your own prompt from
   `ProximityPromptService.PromptShown` (a round key with "E", or a tap circle on touch, plus icon and action in a
   pill). For hold prompts, `UIAnim.holdFill(key.Fill, prompt.HoldDuration)` fills the key.
+
+### Step 11b: the splice animation
+
+When a splice starts, the two parents are thrown into the Splicer; when it is opened, the core climbs through
+the tier colours, the child bursts out and lands, and a tier card pops over it (`6_Specs/Splice_Animation.md`,
+clip `7_Splice_Animation/Splice_Toss.mp4`). It runs in the world, on the client.
+
+1. Put `SpliceToss` and `GlitchName` as ModuleScripts side by side in **ReplicatedStorage** (SpliceToss finds
+   GlitchName next to itself).
+2. Optional, for exact positions: add Attachments `SAM_PodL`, `SAM_PodR`, `SAM_Core` and `SAM_Top` to the
+   Splicer (positions in `Splice_Animation.md` §2). Without them it works them out from the Splicer's size.
+3. Hook it to the splice remotes:
+
+```lua
+local SpliceToss = require(game.ReplicatedStorage.SpliceToss)
+
+-- StartSplice succeeded: throw the parents in (display copies; they are destroyed), then idle
+local stopBrew
+SpliceToss.tossIn({
+	splicer = splicerModel, parentA = copyA, parentB = copyB,
+	onDone = function() stopBrew = SpliceToss.brew(splicerModel) end,
+})
+
+-- ClaimSplice succeeded (OPEN): the climb, burst, landing and reveal
+if stopBrew then stopBrew() end
+local run = SpliceToss.open({
+	splicer = splicerModel, child = childModel, tier = result.tier, bodyName = result.bodyName,
+	power = result.power, bodyMutated = result.bodyMutated, lowEffects = settings.lowEffects,
+	onDone = function(child) child.Parent = myGarden end,
+})
+-- a tap calls run.skip() (4x faster before the reveal, closes the card after 0.8 s); run.cancel() on reset
+```
+
+It respects Reduced Motion, and `lowEffects` turns off particles and the screen tear. Sound ids go in
+`SpliceToss.DefaultSounds` (an empty id skips that sound).
 
 ### Step 12: test it
 
@@ -328,5 +370,8 @@ Only play it when the player's save says the intro hasn't been seen, and freeze 
   Fredoka. In Roblox you may end up with Fredoka One everywhere, so text will look a little different.
 - `UIAnim.lua` was tested in plain Luau against a stand-in for the Roblox classes it uses (52 checks). It has not
   been run in Studio yet, so try each animation once as you hook it up.
+- `SpliceToss.lua` was run frame by frame in plain Luau against a stand-in for the Roblox world: every tier,
+  plain and by body mutation, skip, cancel, low effects, reduced motion, a rotated plot and a Splicer with and
+  without attachments (52 runs, no errors or leftovers). It has not been run in Studio yet either.
 - The canvas, the pictures and the spec agree. If you change a value, change it in `UI_Redesign.md` so the next
   person builds from the right number.

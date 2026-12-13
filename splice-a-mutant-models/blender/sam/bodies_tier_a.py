@@ -301,15 +301,17 @@ def body_rat(m):
         m.tube([scar[i] - c * 0.06, scar[i] + c * 0.06], 0.011, D, sides=4)
     # pale chest, a ridge of spiky fur down the hunched back, cheek tufts
     m.sphere((0, -0.3, 1.3), (0.27, 0.2, 0.36), L, rot=(-20, 0, 0), segs=14, rings=8)
-    for k, (core, d, h) in enumerate((((0, -0.5, 2.1), (0, 0.2, 1), 0.3), ((0, -0.2, 2.0), (0, 0.45, 1), 0.42),
-                                      ((0, 0.05, 1.85), (0, 0.85, 1), 0.5), ((0, 0.25, 1.6), (0, 1, 0.6), 0.46),
-                                      ((0, 0.35, 1.3), (0, 1, 0.25), 0.38), ((0, 0.4, 1.0), (0, 1, 0.0), 0.28))):
-        P, N = surf(ctx, core, d)
-        spike(m, P - N * 0.05, (N + Vector((0, 0.8, 0.25))).normalized(), 0.12, h, D, sides=4)
-        if 1 <= k <= 4:
-            for sx in (-1, 1):
-                Q, NQ = surf(ctx, core, Vector(d).normalized() + Vector((sx * 0.55, 0, 0)))
-                spike(m, Q - NQ * 0.05, (NQ + Vector((0, 0.8, 0.2))).normalized(), 0.09, h * 0.62, D, sides=4)
+    ridge = (((0, -0.5, 2.1), (0, 0.2, 1), 0.3), ((0, -0.2, 2.0), (0, 0.45, 1), 0.42),
+             ((0, 0.05, 1.85), (0, 0.85, 1), 0.5), ((0, 0.25, 1.6), (0, 1, 0.6), 0.46),
+             ((0, 0.35, 1.3), (0, 1, 0.25), 0.38), ((0, 0.4, 1.0), (0, 1, 0.0), 0.28))
+    with body_slot(m, "spine"):                     # the Spikes trait replaces the middle ridge
+        for core, d, h in ridge:
+            P, N = surf(ctx, core, d)
+            spike(m, P - N * 0.05, (N + Vector((0, 0.8, 0.25))).normalized(), 0.12, h, D, sides=4)
+    for core, d, h in ridge[1:5]:
+        for sx in (-1, 1):
+            Q, NQ = surf(ctx, core, Vector(d).normalized() + Vector((sx * 0.55, 0, 0)))
+            spike(m, Q - NQ * 0.05, (NQ + Vector((0, 0.8, 0.2))).normalized(), 0.09, h * 0.62, D, sides=4)
     for sx in (-1, 1):
         for th, ph, h in ((98, 80, 0.26), (114, 70, 0.2)):
             P, N = head_anchor(ctx, th, sx * ph)
@@ -337,7 +339,7 @@ def body_rat(m):
                      2)
         m.tube(ft, [0.11, 0.11, 0.1, 0.09, 0.08], K, sides=10, sy=0.65)
         for k in (-1.5, -0.5, 0.5, 1.5):
-            claw(m, Vector((sx * 0.66 + k * 0.055, -0.46, 0.08)), (k * 0.25, -1, -0.1), 0.22, 0.034, "Claw")
+            claw(m, Vector((sx * 0.66 + k * 0.055, -0.46, 0.1)), (k * 0.25, -1, 0.05), 0.22, 0.034, "Claw")
     # whip tail (the Tail traits replace it)
     with body_slot(m, "tail"):
         tp = catmull([(0, 0.9, 0.66), (0, 1.38, 0.3), (0.35, 1.9, 0.13), (1.0, 2.14, 0.1), (1.62, 1.9, 0.1),
@@ -395,11 +397,11 @@ def body_slug(m):
     hc = Vector((0, -1.08, 1.52))
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L,
               head_c=hc.copy(), head_r=0.45, s=0.8, foot=(0, 0.55, 0.85, 1.9), waist_z=0.42, waist_c=(0, 0.5))
-    # thin pale frill along the foot
+    # thin frill along the foot
     sk = catmull([(0, 2.15, 0.06), (0, 1.5, 0.06), (0, 0.7, 0.06), (0, -0.1, 0.06), (0, -0.5, 0.06),
                   (0, -0.72, 0.06)], 3)
     skr = [0.08, 0.28, 0.4, 0.47, 0.52, 0.56, 0.58, 0.6, 0.6, 0.6, 0.59, 0.57, 0.53, 0.46, 0.34, 0.15][:len(sk)]
-    skirt = m.tube(sk, [r * 0.9 for r in skr], L, sides=22, sy=0.06)
+    skirt = m.tube(sk, [r * 0.88 for r in skr], D, sides=22, sy=0.06)
     for v in skirt.data.vertices:
         if abs(v.co.x) > 0.2:
             v.co.z += 0.04 * math.sin(v.co.y * 10.0)
@@ -450,9 +452,9 @@ def body_slug(m):
         horn(m, P - N * 0.03, (sx * 0.7, -0.8, -0.6), 0.36, 0.06, C, curl=(sx * 0.3, 0, -1), amount=0.4, sides=8)
     maw(m, ctx, hc.z - 0.1, 0.2, depth=-0.03, gap=0.085, teeth=6, tooth=0.1, lip=D)
     ctx.spine = [((0, y, 0.35), (0, 0.15, 1)) for y in (-0.35, 0.25, 0.85, 1.45)]
-    ctx.back_l = ((0, 0.75, 0.35), (-0.85, 0.1, 0.55))
-    ctx.back_r = ((0, 0.75, 0.35), (0.85, 0.1, 0.55))
-    ctx.wings = ((0, -0.15, 0.6), (0, 0.2, 1))
+    ctx.back_l = ((0, 1.6, 0.25), (-0.8, 0.25, 0.6))
+    ctx.back_r = ((0, 1.6, 0.25), (0.8, 0.25, 0.6))
+    ctx.wings = ((0, -0.95, 1.3), (0, 1, 0.45))
     ctx.tail = ((0, 1.95, 0.22), (0, 1, 0.35))
     ctx.glow_spots = [((0, 0.3, 0.42), (-1, 0, 0.15)), ((0, 0.3, 0.42), (1, 0, 0.15)),
                       ((0, 1.2, 0.32), (-1, 0, 0.15)), ((0, 1.2, 0.32), (1, 0, 0.15))]
@@ -487,7 +489,8 @@ def body_scorpion(m):
         cap = m.sphere((0, y, mc.z + 0.02), (0.7 * w + 0.04, 0.16, 0.4 * w + 0.04), D, rot=(-12, 0, 0),
                        segs=18, rings=8, cut_below=mc.z + 0.06)
         P, N = surf(Ctx(bvh=m.bvh([cap])), (0, y, mc.z), (0, 0.2, 1))
-        spike(m, P - N * 0.03, (N + Vector((0, 0.6, 0))).normalized(), 0.05, 0.16, L, sides=4)
+        with body_slot(m, "spine"):                 # the Spikes trait replaces the keels
+            spike(m, P - N * 0.03, (N + Vector((0, 0.6, 0))).normalized(), 0.05, 0.16, L, sides=4)
     for sx in (-1, 1):
         P, N = surf(ctx, pc, (sx * 0.6, 0.15, 1))
         plate(m, P, N, (0.2, 0.26), D, thick=0.06, sides=6, roll=sx * 20)
@@ -509,8 +512,8 @@ def body_scorpion(m):
     # pincers
     for sx in (-1, 1):
         sh = surf(ctx, pc, (sx * 0.5, -0.85, 0.0))[0]
-        el = Vector((sx * 1.02, -0.92, 1.05))
-        wr = Vector((sx * 1.12, -1.38, 1.02))
+        el = Vector((sx * 1.02, -0.88, 1.05))
+        wr = Vector((sx * 1.12, -1.3, 1.02))
         m.tube(catmull([sh, sh.lerp(el, 0.5) + UP * 0.08, el], 2), [0.1, 0.11, 0.11, 0.11, 0.1], C, sides=10)
         m.sphere(el, 0.12, D, segs=12, rings=8)
         m.tube([el, el.lerp(wr, 0.5), wr], [0.11, 0.13, 0.12], C, sides=10)
@@ -580,8 +583,8 @@ def body_scorpion(m):
         st = catmull([bulb + t * 0.24, bulb + t * 0.5 + down * 0.08, bulb + t * 0.64 + down * 0.42], 3)
         m.tube(st, taper(len(st), 0.11, 0.0, 1.0), "NeonGreen", sides=8, cls="neon")
     ctx.spine = [((0, y, 0.8), (0, 0.1, 1)) for y in (-0.5, 0.05, 0.5, 0.95)]
-    ctx.back_l = ((0, 0.45, 0.9), (-0.85, 0.1, 0.55))
-    ctx.back_r = ((0, 0.45, 0.9), (0.85, 0.1, 0.55))
+    ctx.back_l = ((0, 0.6, 0.9), (-0.9, 0.2, 0.42))
+    ctx.back_r = ((0, 0.6, 0.9), (0.9, 0.2, 0.42))
     ctx.wings = ((0, 0.15, 0.95), (0, 0.0, 1))
     ctx.tail = ((0, 1.1, 0.95), (0, 1, 0.25))
     ctx.glow_spots = [((0, 0.3, 0.9), (-1, 0.1, 0.3)), ((0, 0.3, 0.9), (1, 0.1, 0.3)),
@@ -730,7 +733,7 @@ def body_crab(m):
     ctx.eyes3 = [(30, 0), (40, -35), (40, 35)]
     ctx.antenna_ang = (22, 0)
     ctx.hat_ang = (8, 180)
-    ctx.cosmic_side = 1
+    ctx.cosmic_side = -1
     return ctx
 
 
@@ -749,7 +752,7 @@ def _yz_poly_at(path, y):
 def body_axolotl(m):
     C, D, L = "Rose", "RoseDark", "RoseLight"
     hc = Vector((0, -1.32, 1.6))
-    head = m.sphere(hc, (0.72, 0.62, 0.4), C, segs=28, rings=14)
+    head = m.sphere(hc, (0.72, 0.62, 0.4), C, segs=26, rings=13)
     for v in head.data.vertices:                    # broad flat skull, squared jaw
         p = v.co - hc
         if p.y < 0:
@@ -828,7 +831,7 @@ def body_axolotl(m):
             f = i / (nt - 1)
             h = 0.1 + 0.32 * math.sin(math.pi * min(1.0, 0.12 + f * 0.88)) ** 0.7
             fr.append(max(tr[i] + 0.06, h * (1.0 if i % 2 == 0 else 0.82)) if 0 < i < nt - 1 else 0.05)
-        m.tube(tp, fr, D, sides=12, sx=0.09)
+        m.tube(tp, fr, D, sides=10, sx=0.09)
         for i in (3, 6, 9):
             t = (tp[i + 1] - tp[i - 1]).normalized()
             side = t.cross(UP).normalized()
@@ -849,9 +852,9 @@ def body_axolotl(m):
             for a in (-50, -18, 14, 46):
                 ar = math.radians(a + sx * 8)
                 d = Vector((math.sin(ar), -math.cos(ar), 0))
-                t0 = palm + d * 0.32 + Vector((0, 0, -0.01))
+                t0 = palm + d * 0.32 + Vector((0, 0, 0.01))
                 m.tube([palm, palm.lerp(t0, 0.5), t0], [0.055, 0.05, 0.042], C, sides=6)
-                claw(m, t0, (d - UP * 0.2).normalized(), 0.14, 0.032, "Claw", sides=5)
+                claw(m, t0, (d + UP * 0.05).normalized(), 0.14, 0.032, "Claw", sides=5)
                 tips.append(t0)
             poly = [(0.0, 0.0)] + [((t.x - palm.x) * 0.88, (t.y - palm.y) * 0.88) for t in tips]
             m.extrude(poly, 0.025, D, loc=(palm.x, palm.y, 0.045))
@@ -876,14 +879,14 @@ def body_axolotl(m):
 # --------------------------------------------------------------------------
 def body_spider(m):
     C, D, L = "Widow", "WidowDark", "WidowLight"
-    cc = Vector((0, -0.5, 1.45))
+    cc = Vector((0, -0.5, 1.58))
     ceph = m.sphere(cc, (0.58, 0.72, 0.44), C, rot=(-10, 0, 0), segs=24, rings=12)
-    ac = Vector((0, 1.05, 2.02))
+    ac = Vector((0, 1.05, 2.2))
     abd = m.sphere(ac, (0.8, 0.98, 0.84), C, rot=(18, 0, 0), segs=28, rings=16)
     shell = [ceph, abd]
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L,
-              head_c=cc.copy(), head_r=0.55, s=0.9, foot=(0, -0.1, 1.9, 2.0), waist_z=1.45, waist_c=(0, -0.35))
-    m.tube(catmull([cc + Vector((0, 0.5, 0.05)), Vector((0, 0.28, 1.62)), ac + Vector((0, -0.75, -0.35))], 2), 0.15,
+              head_c=cc.copy(), head_r=0.55, s=0.9, foot=(0, -0.1, 1.9, 2.0), waist_z=1.58, waist_c=(0, -0.4))
+    m.tube(catmull([cc + Vector((0, 0.5, 0.05)), Vector((0, 0.28, 1.76)), ac + Vector((0, -0.75, -0.35))], 2), 0.15,
            D, sides=10)
     # neon hourglass on the front of the abdomen, facing the viewer
     P, N = surf(ctx, ac, (0.1, -0.6, 0.8))
@@ -926,14 +929,15 @@ def body_spider(m):
     # eight long jointed legs with bristles and a red band at each knee
     angs = (36, 66, 96, 124)
     lens = (1.0, 0.94, 0.9, 0.98)
+    lift = (1.2, 1.34, 1.46, 1.4)
     for sx in (-1, 1):
         for i, a in enumerate(angs):
             ar = math.radians(a)
             h = Vector((sx * math.sin(ar), -math.cos(ar), 0))
             s = lens[i]
             hip = cc + h * 0.36 + Vector((0, 0, -0.06))
-            kn = hip + h * 0.62 * s + UP * 1.3
-            mid = kn + h * 0.62 * s - UP * 0.95
+            kn = hip + h * 0.66 * s + UP * lift[i]
+            mid = kn + h * 0.62 * s - UP * 1.0
             an = mid + h * 0.42 * s - UP * (mid.z - 0.45)
             tp = an + h * 0.14 * s - UP * (an.z - 0.03)
             _seg_leg(m, [hip, kn, mid, an, tp], [0.1, 0.09, 0.075, 0.055, 0.0], C, joint=D, sides=8, tip=D)
@@ -943,14 +947,14 @@ def body_spider(m):
                 q = hip.lerp(kn, f)
                 spike(m, q, (h + UP * 0.3).normalized(), 0.03, 0.15, L, sides=4)
             spike(m, kn.lerp(mid, 0.5), (h + UP * 0.6).normalized(), 0.028, 0.13, L, sides=4)
-    ctx.spine = [((0, -0.45, 1.4), (0, -0.2, 1)), ((0, 0.9, 2.0), (0, -0.4, 1)), ((0, 1.05, 2.0), (0, 0.3, 1)),
-                 ((0, 1.05, 2.0), (0, 0.85, 0.55))]
-    ctx.back_l = ((0, 1.0, 2.0), (-0.85, 0.25, 0.45))
-    ctx.back_r = ((0, 1.0, 2.0), (0.85, 0.25, 0.45))
-    ctx.wings = ((0, 0.9, 2.0), (0, 0.1, 1))
-    ctx.tail = ((0, 1.1, 1.9), (0, 1, -0.15))
-    ctx.glow_spots = [((0, 1.05, 2.0), (-1, 0.1, 0.1)), ((0, 1.05, 2.0), (1, 0.1, 0.1)),
-                      ((0, 1.05, 2.0), (-0.6, 0.7, 0.3)), ((0, 1.05, 2.0), (0.6, 0.7, 0.3))]
+    ctx.spine = [((0, -0.5, 1.5), (0, -0.2, 1)), ((0, 1.05, 2.2), (0, 0.05, 1)), ((0, 1.05, 2.2), (0, 0.5, 1)),
+                 ((0, 1.05, 2.2), (0, 0.9, 0.5))]
+    ctx.back_l = ((0, 1.05, 2.2), (-0.85, 0.25, 0.45))
+    ctx.back_r = ((0, 1.05, 2.2), (0.85, 0.25, 0.45))
+    ctx.wings = ((0, 1.0, 2.2), (0, 0.1, 1))
+    ctx.tail = ((0, 1.1, 2.05), (0, 1, -0.15))
+    ctx.glow_spots = [((0, 1.05, 2.2), (-1, 0.1, 0.1)), ((0, 1.05, 2.2), (1, 0.1, 0.1)),
+                      ((0, 1.05, 2.2), (-0.6, 0.7, 0.3)), ((0, 1.05, 2.2), (0.6, 0.7, 0.3))]
     ctx.horn_ang = (36, 40)
     ctx.eyes3 = [(20, 0), (30, -40), (30, 40)]
     ctx.antenna_ang = (28, 0)

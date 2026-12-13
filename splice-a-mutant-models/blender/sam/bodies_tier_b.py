@@ -4,6 +4,8 @@ v0.3 bodies, tiers Rare + Epic:
     Epic  Wolf, Worm, Yeti
 
 Cool-creature style: see bodies_tier_a.py and the v0.3 section of mutant_base.py.
+Epic bodies carry more armour and more neon than the Rare ones (molten seams on the Worm,
+ice armour and glowing crystals on the Yeti).
 """
 import math
 from mathutils import Vector, Matrix
@@ -29,6 +31,7 @@ def _ear(m, base, out, color, inner, h=0.5, w=0.17):
 
 
 def body_wolf(m):
+    n0 = len(m.parts)
     C, D, L = "Dire", "DireDark", "DireLight"
     chest = m.sphere((0, -0.5, 1.58), (0.58, 0.76, 0.74), C, segs=20, rings=12)
     hips = m.sphere((0, 0.62, 1.52), (0.5, 0.62, 0.54), C, segs=20, rings=12)
@@ -109,16 +112,13 @@ def body_wolf(m):
     ctx.eyes3 = [(14, 0), (26, -60), (26, 60)]
     ctx.antenna_ang = (16, 0)
     ctx.hat_ang = (8, 180)
+    _ground(m, n0)
     return ctx
 
 
 # --------------------------------------------------------------------------
 # shared helpers for this file
 # --------------------------------------------------------------------------
-def _V(p):
-    return Vector(p)
-
-
 def _ell(m, a, b, rx, ry, color, pad=0.0, segs=16, rings=10, roll=0.0, cls="paint"):
     """Ellipsoid stretched from point a to point b (a limb muscle, a fin root, ...)."""
     a, b = Vector(a), Vector(b)
@@ -179,6 +179,12 @@ def _sheet(m, grid, color, thick=0.05, cls="paint"):
     return m._emit(bm, color, cls, 1.0, True)
 
 
+def _ground(m, start=0):
+    """Nothing may poke below the ground plane: flatten claw tips that dip under z = 0."""
+    for ob in m.parts[start:]:
+        clamp_z(ob, 0.0)
+
+
 def _pads(m, base, fwd, n, length, r, color, pad_color, claw_color="Claw", spread=0.5, lift=0.0):
     """Splayed toes lying on the ground from `base`, each ending in a pad and a hooked claw."""
     fwd = Vector(fwd).normalized()
@@ -199,6 +205,7 @@ def _pads(m, base, fwd, n, length, r, color, pad_color, claw_color="Claw", sprea
 # Frog (Rare, power 15): crouched poison-dart frog, slit eyes on bumps, neon stripes
 # --------------------------------------------------------------------------
 def body_frog(m):
+    n0 = len(m.parts)
     C, D, L = "Dart", "DartDark", "DartLight"
     torso = m.sphere((0, 0.3, 1.14), (0.78, 1.02, 0.74), C, rot=(-38, 0, 0), segs=20, rings=12)
     head = m.sphere((0, -0.72, 2.1), (0.9, 0.7, 0.45), C, rot=(-8, 0, 0), segs=22, rings=12)
@@ -297,6 +304,7 @@ def body_frog(m):
     ctx.eyes3 = [(30, 0), (44, -28), (44, 28)]
     ctx.antenna_ang = (24, 0)
     ctx.hat_ang = (6, 180)
+    _ground(m, n0)
     return ctx
 
 
@@ -329,6 +337,7 @@ def _scythe(m, knee, tip_dir, back_dir, length, color, tooth_color="Bone", width
 
 
 def body_mantis(m):
+    n0 = len(m.parts)
     C, D, L = "Mantis", "MantisDark", "MantisLight"
     abd, apts, arr = _smooth_tube(m, [(0, 0.15, 1.3), (0, 0.75, 1.12), (0, 1.45, 1.02), (0, 1.98, 1.18)],
                                   [0.25, 0.46, 0.4, 0.1], C, n=4, sides=16)
@@ -414,8 +423,7 @@ def body_mantis(m):
                     col.append(P + N * (0.045 + (0.03 if sx > 0 else 0.0) * (1 - v)))
                 cols.append(col)
             _sheet(m, cols, D, thick=0.035)
-            vein = [cols[i][2] + (cols[i][2] - cols[i][3]).cross(Vector((0, 1, 0))).normalized() * 0.0 + UP * 0.03
-                    for i in range(1, nu)]
+            vein = [cols[i][2] + UP * 0.03 for i in range(1, nu)]
             m.tube(vein, 0.016, L, sides=5)
     ctx.spine = [((0, y, 1.1), (0, 0.15, 1)) for y in (0.35, 0.8, 1.25, 1.7)]
     ctx.back_l = ((0, 0.7, 1.1), (-0.9, 0.2, 0.6))
@@ -428,6 +436,7 @@ def body_mantis(m):
     ctx.eyes3 = [(16, 0), (26, -36), (26, 36)]
     ctx.antenna_ang = (10, 0)
     ctx.hat_ang = (6, 180)
+    _ground(m, n0)
     return ctx
 
 
@@ -454,6 +463,7 @@ def _dleg(m, hip, knee, ankle, ball, r, color, toes=3, toe_len=0.3, claw_color="
 
 
 def body_shark(m):
+    n0 = len(m.parts)
     C, D, L = "Shark", "SharkDark", "SharkLight"
     torso = m.sphere((0, 0.05, 1.9), (0.74, 0.66, 1.1), C, rot=(18, 0, 0), segs=22, rings=14)
     belly = m.sphere((0, -0.08, 1.82), (0.6, 0.6, 1.0), L, rot=(18, 0, 0), segs=20, rings=12)
@@ -566,6 +576,7 @@ def body_shark(m):
     ctx.eyes3 = [(22, 0), (34, -34), (34, 34)]
     ctx.antenna_ang = (16, 0)
     ctx.hat_ang = (14, 180)
+    _ground(m, n0)
     return ctx
 
 
@@ -612,6 +623,7 @@ def _wing_membrane(m, ctrls, sags, color, thick=0.045, steps=4, k=7, s0=0.05):
 
 
 def body_bat(m):
+    n0 = len(m.parts)
     C, D, L, W = "Vamp", "VampDark", "VampLight", "Membrane"
     H = Vector((0, -0.5, 2.06))                       # head centre
     torso = m.sphere((0, 0.12, 1.3), (0.56, 0.52, 0.78), C, rot=(30, 0, 0), segs=20, rings=12)
@@ -708,10 +720,11 @@ def body_bat(m):
     ctx.tail = ((0, 0.2, 0.85), (0, 1, -0.25))
     ctx.glow_spots = [((0, 0.15, 1.2), (-1, 0.1, -0.2)), ((0, 0.15, 1.2), (1, 0.1, -0.2)),
                       ((0, 0.15, 1.5), (-0.6, 0.8, 0.2)), ((0, 0.15, 1.5), (0.6, 0.8, 0.2))]
-    ctx.horn_ang = (40, 32)
+    ctx.horn_ang = (52, 24)
     ctx.eyes3 = [(30, 0), (42, -26), (42, 26)]
     ctx.antenna_ang = (14, 0)
     ctx.hat_ang = (6, 180)
+    _ground(m, n0)
     return ctx
 
 
@@ -738,6 +751,7 @@ def _arc_plate(m, c, t, back, r, half_ang, half_len, color, thick=0.08, flare=0.
 
 
 def body_worm(m):
+    n0 = len(m.parts)
     C, D, L = "Dune", "DuneDark", "DuneLight"
     ctrl = [(0, 0.66, -0.3), (0, 0.5, 0.7), (0, 0.14, 1.6), (0, -0.1, 2.36), (0, -0.52, 2.86), (0, -0.98, 2.88)]
     pts = catmull(ctrl, 4)
@@ -774,8 +788,9 @@ def body_worm(m):
     # the maw: a gum funnel ringed with teeth, glowing throat
     mc = e + te * 0.04
     t1, t2 = tangent_frame(te)
-    m.lathe([(0, -0.6), (0.72, -0.5), (0.74, 0.0), (0.66, 0.03), (0.45, -0.1), (0.24, -0.3), (0.0, -0.42)],
-            "Gum", loc=mc, rot=align(te), segs=24)
+    funnel = m.lathe([(0, -0.6), (0.72, -0.5), (0.74, 0.0), (0.66, 0.03), (0.45, -0.1), (0.24, -0.3), (0.0, -0.42)],
+                     "Gum", loc=mc, rot=align(te), segs=24)
+    ctx.bvh = m.bvh(shell + [funnel])                # trait rays must not slip into the open maw
     m.torus(mc + te * 0.02, 0.7, 0.085, D, rot=align(te), segs=28, rsegs=8)
     m.sphere(mc - te * 0.4, 0.17, "Maw", segs=12, rings=8)
     m.sphere(mc - te * 0.34, 0.1, "NeonOrange", cls="neon", segs=12, rings=8)
@@ -798,15 +813,16 @@ def body_worm(m):
         _flat(m, base, side, out, petal, 0.1, D, bevel=0.035)
         claw(m, base + out * 0.72 - radial * 0.02, (out * 0.3 - radial).normalized(), 0.32, 0.065, "Bone",
              bend=-te)
-    # a small ring of glowing eyes over the maw
-    for k in range(5):
-        a = math.radians(50 + 20 * k)
-        radial = t1 * math.cos(a) + t2 * math.sin(a)
-        if radial.z < 0:
-            radial = -radial
-        P, N = surf(ctx, mc - te * 0.35, (radial * 0.8 + te * 0.4).normalized())
-        m.sphere(P + N * 0.01, (0.075, 0.075, 0.045), "Black", rot=align(N), segs=10, rings=6)
-        m.sphere(P + N * 0.04, (0.052, 0.052, 0.03), "NeonOrange", rot=align(N), cls="neon", segs=10, rings=6)
+    # a small ring of glowing eyes over the maw (the Extra Eyes trait replaces them)
+    with body_slot(m, "eyes"):
+        for k in range(5):
+            a = math.radians(50 + 20 * k)
+            radial = t1 * math.cos(a) + t2 * math.sin(a)
+            if radial.z < 0:
+                radial = -radial
+            P, N = surf(ctx, mc - te * 0.35, (radial * 0.8 + te * 0.4).normalized())
+            m.sphere(P + N * 0.01, (0.075, 0.075, 0.045), "Black", rot=align(N), segs=10, rings=6)
+            m.sphere(P + N * 0.04, (0.052, 0.052, 0.03), "NeonOrange", rot=align(N), cls="neon", segs=10, rings=6)
     # back spikes on the plates (the Spikes trait replaces them)
     with body_slot(m, "spine"):
         for i in seg[1:]:
@@ -850,9 +866,10 @@ def body_worm(m):
     ctx.tail = (pts[4], (0, 1, -0.1))
     ctx.glow_spots = [(pts[6], (-1, 0, 0.1)), (pts[6], (1, 0, 0.1)), (pts[11], (-1, -0.3, 0)), (pts[11], (1, -0.3, 0))]
     ctx.horn_ang = (30, 55)
-    ctx.eyes3 = [(14, 0), (24, -40), (24, 40)]
+    ctx.eyes3 = [(30, 0), (37, -30), (37, 30)]
     ctx.antenna_ang = (10, 0)
     ctx.hat_ang = (8, 180)
+    _ground(m, n0)
     return ctx
 
 
@@ -870,34 +887,37 @@ def _tufts(m, pts_dirs, r, h, color, sides=4):
 
 
 def body_yeti(m):
+    n0 = len(m.parts)
     C, D, L = "Frost", "FrostDark", "FrostLight"
     H = Vector((0, -0.74, 2.56))
     chest = m.sphere((0, 0.02, 2.05), (1.02, 0.78, 0.9), C, rot=(24, 0, 0), segs=24, rings=14)
     for v in chest.data.vertices:                    # massive shoulders, narrower belly
         v.co.x *= 0.84 + 0.22 * max(-1.0, min(1.0, (v.co.z - 2.0) / 0.9))
     hips = m.sphere((0, 0.26, 1.2), (0.74, 0.6, 0.62), C, segs=20, rings=12)
-    head = m.sphere(H, (0.44, 0.42, 0.42), C, segs=20, rings=12)
+    head = m.sphere(H, (0.47, 0.44, 0.44), C, segs=20, rings=12)
     jaw = m.sphere(H + Vector((0, -0.12, -0.26)), (0.36, 0.32, 0.2), D, rot=(-12, 0, 0), segs=16, rings=10)
     shell = [chest, hips, head, jaw]
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L,
               head_c=H.copy(), head_r=0.46, s=1.05, foot=(0, 0.0, 1.6, 1.35), waist_z=1.3, waist_c=(0, 0.2))
     # dark face mask, deep brow, glowing eyes, snarl with fangs and tusks
     P, N = surf(ctx, H, (0, -1, 0.05))
-    m.sphere(P - N * 0.12, (0.34, 0.16, 0.26), D, rot=_frame((1, 0, 0), N), segs=16, rings=10)
+    m.sphere(P - N * 0.12, (0.38, 0.17, 0.3), D, rot=_frame((1, 0, 0), N), segs=16, rings=10)
     for sx in (-1, 1):
         P, N = surf(ctx, H, head_dir(86, sx * 30))
         fierce_eye(m, ctx, P + N * 0.06, N, 0.085, sx, iris="NeonCyan", style="glow", lid=D, fwd=0.6, tilt=24)
-    for sx in (-1, 1):                               # heavy fur brow, inner end low
-        pts = [H + Vector((sx * 0.04, -0.47, 2.68 - H.z)), H + Vector((sx * 0.2, -0.44, 2.76 - H.z)),
-               H + Vector((sx * 0.38, -0.34, 2.8 - H.z))]
-        m.tube(catmull(pts, 2), [0.07, 0.09, 0.09, 0.07, 0.04], L, sides=8)
+    for sx in (-1, 1):                               # heavy dark brow ridge, inner end low, fur above
+        pts = [H + Vector((sx * 0.03, -0.5, 0.1)), H + Vector((sx * 0.2, -0.47, 0.19)),
+               H + Vector((sx * 0.38, -0.36, 0.24))]
+        m.tube(catmull(pts, 2), [0.06, 0.085, 0.09, 0.075, 0.045], D, sides=8)
+        _tufts(m, [(H + Vector((sx * 0.3, -0.3, 0.3)), (sx * 0.6, -0.2, 0.8))], 0.07, 0.24, L)
     m.sphere(H + Vector((0, -0.48, -0.06)), (0.09, 0.06, 0.06), "Black", segs=10, rings=6)
-    mo = H + Vector((0, -0.42, -0.24))
-    m.sphere(mo, (0.24, 0.08, 0.06), "Maw", rot=(-10, 0, 0), segs=14, rings=8)
+    mo = H + Vector((0, -0.43, -0.25))
+    m.sphere(mo, (0.26, 0.09, 0.1), "Maw", rot=(-10, 0, 0), segs=14, rings=8)
     for sx in (-1, 1):
-        fang(m, mo + Vector((sx * 0.13, -0.02, 0.03)), (0, -0.2, -1), 0.15, 0.035, "Bone")
-        fang(m, mo + Vector((sx * 0.2, -0.0, -0.05)), (sx * 0.15, -0.25, 1), 0.24, 0.05, "Bone", bend=(sx, 0, 0))
-    teeth_row(m, [mo + Vector((x, -0.04, 0.04)) for x in (-0.06, 0.0, 0.06)], (0, 0, -1), 0.07)
+        fang(m, mo + Vector((sx * 0.13, -0.03, 0.06)), (0, -0.2, -1), 0.17, 0.04, "Bone")
+        fang(m, mo + Vector((sx * 0.21, -0.01, -0.07)), (sx * 0.15, -0.25, 1), 0.27, 0.055, "Bone", bend=(sx, 0, 0))
+    teeth_row(m, [mo + Vector((x, -0.06, 0.07)) for x in (-0.07, 0.0, 0.07)], (0, 0, -1), 0.08)
+    teeth_row(m, [mo + Vector((x, -0.06, -0.07)) for x in (-0.1, -0.035, 0.035, 0.1)], (0, 0, 1), 0.07)
     _tufts(m, [(H + Vector((sx * 0.3, -0.25, -0.38)), (sx * 0.4, -0.3, -1)) for sx in (-1, 1)] +
            [(H + Vector((0, -0.3, -0.42)), (0, -0.3, -1))], 0.07, 0.22, L)
     # dark curved horns (a Horns trait replaces them)
@@ -940,7 +960,23 @@ def body_yeti(m):
         m.tube([el, el.lerp(wr, 0.5) + Vector((sx * 0.04, 0, 0)), wr], [0.32, 0.34, 0.26], C, sides=14)
         m.sphere(el, 0.31, C, segs=14, rings=8)
         _tufts(m, [(el + Vector((sx * 0.22, 0.18, 0.0)), (sx * 0.5, 0.8, 0.1)),
-                   (el.lerp(wr, 0.45) + Vector((sx * 0.28, 0.08, 0)), (sx * 1, 0.5, -0.1))], 0.09, 0.3, L)
+                   (el + Vector((sx * 0.05, 0.28, 0.2)), (sx * 0.2, 1, 0.3)),
+                   (sh.lerp(el, 0.5) + Vector((sx * 0.3, 0.1, 0)), (sx * 1, 0.4, 0.2))], 0.1, 0.32, L)
+        # ice bracer on the forearm
+        fa = el.lerp(wr, 0.55)
+        ax = (wr - el).normalized()
+        for k in range(5):
+            a = math.radians(-100 + 50 * k)
+            t1, t2 = tangent_frame(ax)
+            radial = (t1 * math.cos(a) + t2 * math.sin(a))
+            if radial.x * sx < -0.3:
+                continue
+            m.ico(fa + radial * 0.33, (0.17, 0.12, 0.24), "IceBlue" if k % 2 else "Ice",
+                  rot=_frame(ax, radial), subdiv=1)
+        out = Vector((sx, 0.1, 0.25)).normalized()
+        m.crystal(fa + out * 0.34, 0.09, 0.42, "NeonCyan", rot=align((out + ax * -0.4).normalized()), sides=5,
+                  cls="neon")
+        m.crystal(fa + out * 0.32 + ax * 0.16, 0.08, 0.32, "Ice", rot=align((out - ax * 0.1).normalized()), sides=5)
         hand = wr + Vector((sx * 0.02, -0.12, -0.28))
         m.sphere(hand, (0.28, 0.3, 0.24), D, segs=14, rings=8)
         for k in range(4):
@@ -979,6 +1015,7 @@ def body_yeti(m):
     ctx.eyes3 = [(26, 0), (36, -36), (36, 36)]
     ctx.antenna_ang = (16, 0)
     ctx.hat_ang = (10, 180)
+    _ground(m, n0)
     return ctx
 
 

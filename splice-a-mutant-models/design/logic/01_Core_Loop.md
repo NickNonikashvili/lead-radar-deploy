@@ -1,6 +1,6 @@
 # 01 — Core Loop
 
-How a player spends their time in Splice a Mutant v0.2, from the first minute to the level cap.
+How a player spends their time in Grow a Mutant v0.2, from the first minute to the level cap.
 Every number here comes from `Config` and the server modules. Where a time is an estimate rather
 than a number from the code or the handoff's simulation, it says so.
 

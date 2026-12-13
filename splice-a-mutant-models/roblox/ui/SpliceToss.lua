@@ -1,5 +1,5 @@
 --[[
-	Splice a Mutant - SpliceToss
+	Grow a Mutant - SpliceToss
 
 	The splice animation (design/specs/Splice_Animation.md): the two parents are tossed into the
 	Splicer, it gulps them, shakes and charges up while its core light climbs through the tier colours,
@@ -46,6 +46,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Lighting = game:GetService("Lighting")
 local Debris = game:GetService("Debris")
+local GuiService = game:GetService("GuiService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local SpliceToss = {}
@@ -100,9 +101,16 @@ local PARTICLE = {
 -- ---------------------------------------------------------------------------------------------
 -- helpers
 -- ---------------------------------------------------------------------------------------------
+-- the player's Reduced Motion setting: GuiService (as UIAnim reads it), with UserGameSettings as a fallback
 local function reducedMotion(): boolean
 	local ok, v = pcall(function()
-		return UserGameSettings.ReducedMotion
+		return (GuiService :: any).ReducedMotionEnabled
+	end)
+	if ok and v ~= nil then
+		return v == true
+	end
+	ok, v = pcall(function()
+		return (UserGameSettings :: any).ReducedMotion
 	end)
 	return ok and v == true
 end
@@ -132,6 +140,22 @@ end
 -- a CFrame at p whose model front points along dir (see FRONT_IS_PLUS_Z)
 local function facing(p: Vector3, dir: Vector3): CFrame
 	return CFrame.lookAt(p, p + (SpliceToss.FRONT_IS_PLUS_Z and -dir or dir))
+end
+
+-- how far a model's pivot sits above its lowest point. MutantFactory pivots on the Core's centre, not
+-- the feet (MutantWander lifts by the same amount), so a model put at floor height would sink into it.
+local function liftOf(model: Model): number
+	local cf, size = model:GetBoundingBox()
+	local h = size / 2
+	local lowest = math.huge
+	for _, sx in { -1, 1 } do
+		for _, sy in { -1, 1 } do
+			for _, sz in { -1, 1 } do
+				lowest = math.min(lowest, cf:PointToWorldSpace(Vector3.new(h.X * sx, h.Y * sy, h.Z * sz)).Y)
+			end
+		end
+	end
+	return math.max(model:GetPivot().Position.Y - lowest, 0)
 end
 
 local function bezier(p0: Vector3, p1: Vector3, p2: Vector3, t: number): Vector3
@@ -299,16 +323,25 @@ local function toss(run, model: Model, from: Vector3, mouth: Vector3, podColor: 
 	model.Parent = run.folder
 	local face0 = facing(Vector3.zero, -run.pts.fwd) -- the parent faces the Splicer
 	model:PivotTo(CFrame.new(from) * face0)
+	from += Vector3.yAxis * liftOf(model) -- stand on the floor, not in it
+	model:PivotTo(CFrame.new(from) * face0)
 	-- wind-up: crouch and spring
 	over(run, SpliceToss.Timing.windup, function(a)
 		scaleModel(model, s0 * (1 - 0.12 * math.sin(a * math.pi)))
 	end)
+	if run.cancelled then
+		model:Destroy()
+		return
+	end
 	playSound(run, "whoosh", nil, 0.9 + math.random() * 0.2)
 	local apex = (from + mouth) / 2 + Vector3.yAxis * (math.abs(mouth.Y - from.Y) + 7)
 	local spinAxis = (mouth - from):Cross(Vector3.yAxis).Unit
 	-- the portal disc opens above the nozzle while the parent is in the air
 	task.delay(SpliceToss.Timing.toss * 0.55 / run.speed, function()
-		ring(run, CFrame.new(mouth), podColor, 0.2, 3.2, 0.45 / run.speed, 0.25)
+		if run.cancelled or not run.folder.Parent then -- skipped or cancelled past it
+			return
+		end
+		ring(run, CFrame.new(mouth), podColor, 0.2, 3.2, 0.45, 0.25) -- ring's over() applies run.speed itself
 	end)
 	over(run, SpliceToss.Timing.toss, function(a)
 		local p = bezier(from, apex, mouth + Vector3.yAxis * 1.2, a)
@@ -316,6 +349,10 @@ local function toss(run, model: Model, from: Vector3, mouth: Vector3, podColor: 
 		model:PivotTo(CFrame.new(p) * spin * face0)
 		scaleModel(model, s0 * lerp(1, 0.7, a))
 	end)
+	if run.cancelled then
+		model:Destroy()
+		return
+	end
 	-- sucked into the nozzle: shrink to nothing while dropping into it
 	playSound(run, "gulp", nil, 1 + (math.random() - 0.5) * 0.15)
 	over(run, SpliceToss.Timing.suck, function(a)
@@ -331,7 +368,7 @@ local function gulp(run, at: Vector3, color: Color3)
 	light.Color, light.Range, light.Brightness = color, 14, 0
 	local holder = fxPart(run, { Transparency = 1, Size = Vector3.one * 0.2, CFrame = CFrame.new(at) })
 	light.Parent = holder
-	local s0 = run.splicer:GetScale()
+	local s0 = run.splicerScale -- not GetScale(): B's gulp starts while A's is still bumped
 	over(run, 0.32, function(a)
 		local bump = math.sin(a * math.pi)
 		scaleModel(run.splicer, s0 * (1 + 0.035 * bump))
@@ -378,7 +415,7 @@ local function charge(run, tier: number, bodyMutated: boolean)
 	for i = 1, stopAt do
 		tickAt[i] = (tickAt[i] - tickAt[1]) / math.max(tickAt[stopAt] - tickAt[1], 1e-6) * dur * 0.85
 	end
-	local nextStep, shown, angle = 1, 0, 0
+	local nextStep, shown, angle, lastAt = 1, 0, 0, 0
 	playSound(run, "charge")
 	over(run, dur, function(a)
 		local at = a * dur
@@ -397,7 +434,8 @@ local function charge(run, tier: number, bodyMutated: boolean)
 			local j = (0.05 + 0.02 * shown) * k
 			run.splicer:PivotTo(pivot0 * CFrame.new((math.random() - 0.5) * j, 0, (math.random() - 0.5) * j))
 		end
-		angle += (2 + 22 * k) * (1 / 60) * run.speed
+		angle += (2 + 22 * k) * (at - lastAt) -- rad/s times this frame's (speed-scaled) time, at any frame rate
+		lastAt = at
 		if helix and not reducedMotion() then
 			local cf = helixPivot * CFrame.Angles(0, angle, 0)
 			if helix:IsA("Model") then
@@ -407,12 +445,14 @@ local function charge(run, tier: number, bodyMutated: boolean)
 			end
 		end
 	end)
-	if bodyMutated then
+	if bodyMutated and tier > stopAt and not run.cancelled then
 		-- OVERLOAD: red warning blinks, steam at the pods, then the climb jumps one more tier
 		playSound(run, "overload")
 		run.banner("BODY MUTATION!", Color3.fromHex("FF2846"))
+		local nextPuff = 0
 		over(run, T.overload, function(a)
-			local blink = (math.floor(a * 9) % 2 == 0)
+			local at = a * T.overload
+			local blink = (math.floor(at * 18) % 2 == 0) -- 9 blinks a second, at any frame rate
 			local red = Color3.fromHex("FF2846")
 			hl.FillColor = blink and red or Tiers[shown].color
 			hl.OutlineColor = hl.FillColor
@@ -421,7 +461,8 @@ local function charge(run, tier: number, bodyMutated: boolean)
 				run.splicer:PivotTo(pivot0 * CFrame.new((math.random() - 0.5) * j, (math.random() - 0.5) * j * 0.4,
 					(math.random() - 0.5) * j))
 			end
-			if math.random() < 0.15 then
+			if at >= nextPuff then -- a steam puff every 0.11 s, at any frame rate
+				nextPuff += 0.11
 				burstParticles(run, (math.random() < 0.5) and run.pts.podL or run.pts.podR, Color3.new(0.85, 0.9, 1), 4,
 					{ texture = PARTICLE.smoke, speed = 4, size = 1.4, accel = Vector3.new(0, 6, 0), life = 0.9 })
 			end
@@ -453,16 +494,22 @@ local function burstAndLand(run, child: Model, tier: number)
 	run.shake(tier >= 9 and 1.4 or 0.8, 0.45)
 	-- the child shoots out of the top and lands between the Splicer and the player
 	local s1 = child:GetScale()
-	local land = run.landAt
-	local apex = (pts.top + land) / 2 + Vector3.yAxis * 9
 	child.Parent = run.folder
+	child:PivotTo(facing(run.landAt, pts.fwd))
+	local land = run.landAt -- the floor under the child
+	local stand = land + Vector3.yAxis * liftOf(child) -- where its pivot goes so its feet touch the floor
+	local apex = (pts.top + stand) / 2 + Vector3.yAxis * 9
 	over(run, T.flight, function(a)
-		local p = bezier(pts.top, apex, land, a)
+		local p = bezier(pts.top, apex, stand, a)
 		local yaw = (1 - a) * math.pi * 2
 		child:PivotTo(facing(p, pts.fwd) * CFrame.Angles(0, yaw, 0)) -- one spin, ending face to the player
 		scaleModel(child, s1 * lerp(0.45, 1, easeOutQuad(a)))
 	end)
-	child:PivotTo(facing(land, pts.fwd))
+	child:PivotTo(facing(stand, pts.fwd))
+	scaleModel(child, s1)
+	if run.cancelled then
+		return
+	end
 	playSound(run, "land")
 	ring(run, CFrame.new(land + Vector3.yAxis * 0.1), Color3.fromHex("D8DEE6"), 1, 12, 0.5, 0.35)
 	burstParticles(run, land, Color3.fromHex("C9C2B0"), 16,
@@ -480,6 +527,7 @@ local function reveal(run, child: Model, tier: number, bodyName: string, power: 
 	local info = SpliceToss.Tiers[tier]
 	local land = run.landAt
 	local _, size = child:GetBoundingBox()
+	local headroom = size.Y - liftOf(child) -- from the pivot (Core centre) to the top of the model
 	playSound(run, "reveal", nil, 0.9 + tier * 0.03)
 
 	-- beam of light in the tier colour
@@ -504,10 +552,13 @@ local function reveal(run, child: Model, tier: number, bodyName: string, power: 
 	-- card
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(320, 120)
-	bb.StudsOffsetWorldSpace = Vector3.new(0, size.Y / 2 + 2.2, 0)
+	local anchor = child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart", true)
+	local anchorY = anchor and anchor.Position.Y or child:GetPivot().Position.Y
+	-- 2.2 studs above the head, measured from the part the card hangs on
+	bb.StudsOffsetWorldSpace = Vector3.new(0, child:GetPivot().Position.Y + headroom - anchorY + 2.2, 0)
 	bb.AlwaysOnTop = true
 	bb.LightInfluence = 0
-	bb.Adornee = child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart", true)
+	bb.Adornee = anchor
 	bb.Parent = run.folder
 	local holder = Instance.new("Frame")
 	holder.BackgroundTransparency = 1
@@ -717,6 +768,7 @@ local function newRun(opts)
 		cleanup = {},
 		sounds = opts.sounds or SpliceToss.DefaultSounds,
 		splicer = opts.splicer,
+		splicerScale = opts.splicer:GetScale(), -- the gulps bump from this and put it back
 		lowEffects = opts.lowEffects == true, -- your "Low effects" setting: no particles, no screen tear
 		inReveal = false,
 		revealAge = 0,
@@ -793,10 +845,14 @@ local function openStage(run, opts)
 	local tier = math.clamp(opts.tier or 1, 1, #SpliceToss.Tiers)
 	local corePart, hl = charge(run, tier, opts.bodyMutated == true)
 	corePart:Destroy()
-	burstAndLand(run, opts.child, tier)
+	if not run.cancelled then -- cancel() stops here: no burst, banner, sounds or card
+		burstAndLand(run, opts.child, tier)
+	end
 	hl:Destroy()
 	run.speed = 1 -- the reveal always plays at full length
-	reveal(run, opts.child, tier, opts.bodyName or opts.child.Name, opts.power or 0)
+	if not run.cancelled then
+		reveal(run, opts.child, tier, opts.bodyName or opts.child.Name, opts.power or 0)
+	end
 	opts.child.Parent = nil -- handed back to the caller in onDone
 end
 

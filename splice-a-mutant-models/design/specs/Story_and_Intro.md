@@ -1,4 +1,4 @@
-# Splice a Mutant: Story and Intro ("The Mutant Revolution")
+# Grow a Mutant: Story and Intro ("The Mutant Revolution")
 
 The game's story, the first-join intro, and the short story lines that appear while playing. Readers: the
 game owner, writers, UI and gameplay scripters. Everything here is **new** (v0.2 has no story, no NPC and no
@@ -210,7 +210,7 @@ story = { intro = false, beats = {} },   -- beats["B3"] = true once that line ha
 
 ## 7. Outside the game
 
-**Loading screen:** title "SPLICE A MUTANT", under it "The mutants started a revolution. Splice yours
+**Loading screen:** title "GROW A MUTANT", under it "The mutants started a revolution. Splice yours
 stronger!" Rotating tips:
 
 1. "Spliced mutants can't catch Chaos Goo. Splice, splice, splice!"

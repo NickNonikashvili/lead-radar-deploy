@@ -1,5 +1,5 @@
 """
-Splice a Mutant - build every model.
+Grow a Mutant - build every model.
 
 Command line (Blender installed):
     blender -b -P build.py -- [options]

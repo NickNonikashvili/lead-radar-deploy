@@ -1,4 +1,4 @@
-# Splice a Mutant: UI redesign and motion
+# Grow a Mutant: UI redesign and motion
 
 The new look for every HUD item, panel, small window, pop-up, reward screen, toast and world label, and how each
 one moves. It turns `UI_Spec.md` section 21 (the recommended art pass) into finished designs, and replaces it where

@@ -1,5 +1,5 @@
 --[[
-	Splice a Mutant - GlitchName
+	Grow a Mutant - GlitchName
 
 	The top rarity tier is stored as "Glitched" but never shown by that name. Wherever a tier name is
 	shown, attach this to the TextLabel: it shows "?@$73.gndkx!" and keeps scrambling it

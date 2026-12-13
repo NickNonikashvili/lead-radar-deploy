@@ -1,4 +1,4 @@
-# Splice a Mutant v0.2 — UI Specification
+# Grow a Mutant v0.2 — UI Specification
 
 Source: the v0.2.0 installer (Config, MutantServer, MutantClient, UI, PetRenderer, Controls, Effects, plus the World,
 Entities, Combat, Breakables, Quests, Shop, Spin and DNA modules where they produce UI). Written 2026-12-09.
