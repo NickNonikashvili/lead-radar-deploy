@@ -33,6 +33,9 @@ two scripts that plug the art into the v0.2 code (`roblox/v02/`).
 | `marketing/GameIcon.png` | Experience icon, 512 × 512 (also `GameIcon_1024.png` and `GameIcon_NoText.png`) |
 | `marketing/Thumbnail_1920x1080.png` | Game page thumbnail / banner, 1920 × 1080 |
 | `marketing/Logo.png` | The title logo on a transparent background (loading screen, UI, group banner) |
+| `marketing/Logo_OnBright.png` | The same logo with a soft dark backing, for bright backgrounds such as a title or loading screen over gameplay |
+| `marketing/Tier_Sheet.png` | The 32 bodies grouped by their 12 rarity tiers, with power |
+| `marketing/Roster_32.png` | All 32 bodies in one grid, weakest to strongest |
 | `marketing/intro/` | The story intro video |
 | `marketing/splice/` | Preview video and storyboard of the splice animation (toss into the Splicer) |
 | `roblox/ui/` | UI and animation modules: `UIAnim.lua` (panels, toasts, reveals), `SpliceToss.lua` (the splice animation), `GlitchName.lua` (the scrambled glitched tier name) |

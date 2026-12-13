@@ -1058,7 +1058,9 @@ Everything in this section is **Recommended**. It is not in the code yet.
 ### 21.2 Palette (Recommended)
 
 Keep the Config colours (20.1) for rarity, element, stat and aura. Replace the dark navy chrome with light toy chrome
-taken from the logo (`marketing/Logo.png`: lime #B0F878, butter yellow #F8F078, purple outline #302858).
+taken from the first logo (lime #B0F878, butter yellow #F8F078, purple outline #302858). The v0.3 Grow a Mutant
+logo (`marketing/Logo.png`) is darker, toxic lime on near-black; the menus keep these toy colours so they stay
+easy to read.
 
 | Role | Face | Lip / shadow | Text |
 |---|---|---|---|
