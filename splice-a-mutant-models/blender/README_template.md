@@ -39,6 +39,7 @@ two scripts that plug the art into the v0.2 code (`roblox/v02/`).
 | `marketing/intro/` | The story intro video |
 | `marketing/splice/` | Preview video and storyboard of the splice animation (toss into the Splicer) |
 | `roblox/ui/` | UI and animation modules: `UIAnim.lua` (panels, toasts, reveals), `SpliceToss.lua` (the splice animation), `GlitchName.lua` (the scrambled glitched tier name) |
+| `UI_Design_Package/` | **The UI redesign in one folder**: every board as a picture, clips of the animations, the intro video, `UIAnim.lua`, the icons and step-by-step Roblox Studio build notes ([README](UI_Design_Package/README.md)) |
 | `roblox/ImportFixup.lua` | Command Bar script: sets Neon / Glass / SmoothPlastic after import |
 | `roblox/MutantKits.lua` | ModuleScript: builds a mutant from DNA (Body + Traits + Aura) using the kits |
 | `roblox/MutantWander.lua` | ModuleScript: lets mutants roam the lab's Mutant Zone on their own (hop, turn, rest) |

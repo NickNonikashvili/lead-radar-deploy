@@ -1,8 +1,14 @@
 # Grow a Mutant – 3D model kit
 
-Every model the *Grow a Mutant* GDD needs (180 models), built in Blender in a chunky, bright, toy-like
-style similar to Grow a Garden and made for young players: big shiny eyes, blush cheeks, rounded shapes, candy colours, nothing
-scary. Even the demons and dragons are cute.
+Every model the *Grow a Mutant* GDD needs (212 models), built in Blender. The world is chunky, bright and
+toy-like. Since v0.3 the **mutants are cool creatures** rather than cute toys: angular shapes and longer limbs, slit or glowing
+eyes, fangs, claws, horns and plates, deep colours with neon accents. They are still bold and readable on a phone, and
+there is nothing gory.
+
+**New for v0.3:** 32 mutant bodies in **12 rarity tiers**, from Common to the glitched `?@$73.gndkx!` tier
+(`design/specs/Rarity_Tiers_and_Bodies.md`). Every body, trait and aura was redone in the new style. There is also a
+splice animation where you toss your parents into the Splicer (`design/specs/Splice_Animation.md`,
+`roblox/ui/SpliceToss.lua`, preview video in `marketing/splice/`).
 
 **New for v0.2:** the [`design/`](design/README.md) folder explains the whole v0.2 game: how every system works
 (`design/logic/`), how every model, screen and sound should look and where it goes (`design/specs/`), and the
@@ -27,11 +33,16 @@ two scripts that plug the art into the v0.2 code (`roblox/v02/`).
 | `marketing/GameIcon.png` | Experience icon, 512 × 512 (also `GameIcon_1024.png` and `GameIcon_NoText.png`) |
 | `marketing/Thumbnail_1920x1080.png` | Game page thumbnail / banner, 1920 × 1080 |
 | `marketing/Logo.png` | The title logo on a transparent background (loading screen, UI, group banner) |
+| `marketing/Logo_OnBright.png` | The same logo with a soft dark backing, for bright backgrounds such as a title or loading screen over gameplay |
+| `marketing/Tier_Sheet.png` | The 32 bodies grouped by their 12 rarity tiers, with power |
+| `marketing/Roster_32.png` | All 32 bodies in one grid, weakest to strongest |
+| `marketing/intro/` | The story intro video |
+| `marketing/splice/` | Preview video and storyboard of the splice animation (toss into the Splicer) |
+| `roblox/ui/` | UI and animation modules: `UIAnim.lua` (panels, toasts, reveals), `SpliceToss.lua` (the splice animation), `GlitchName.lua` (the scrambled glitched tier name) |
+| `UI_Design_Package/` | **The UI redesign in one folder**: every board as a picture, clips of the animations, the intro video, `UIAnim.lua`, the icons and step-by-step Roblox Studio build notes ([README](UI_Design_Package/README.md)) |
 | `roblox/ImportFixup.lua` | Command Bar script: sets Neon / Glass / SmoothPlastic after import |
 | `roblox/MutantKits.lua` | ModuleScript: builds a mutant from DNA (Body + Traits + Aura) using the kits |
 | `roblox/MutantWander.lua` | ModuleScript: lets mutants roam the lab's Mutant Zone on their own (hop, turn, rest) |
-| `roblox/ui/UIAnim.lua` | ModuleScript: every UI animation of the redesign (panel open, button press, count-up, badges, toasts, pop-up line, reveals); see `design/specs/UI_Redesign.md` |
-| `UI_Design_Package/` | **The UI redesign in one folder**: every board as a picture, clips of the animations, the intro video, `UIAnim.lua`, the icons and step-by-step Roblox Studio build notes ([README](UI_Design_Package/README.md)) |
 | `roblox/v02/MutantFactory_KitBuild.lua` | v0.2: makes the game's `MutantFactory.build` use the kits (built-in shapes stay as the fallback) |
 | `roblox/v02/WorldProps.lua` | v0.2: every prop position on the three islands, a `place()` helper, sign labels |
 | `blender/` | The Python generator that builds all of the above (edit and re-run) |
@@ -165,61 +176,23 @@ Both expect the kits in `ReplicatedStorage.MutantAssets.Kits`.
 
 ## Bodies and traits at a glance
 
-The v0.2 game uses the first **6 bodies** (Blob to Worm) and **10 mesh traits** (Horns to Void, plus the scale traits
-Tiny and Giant). The first 7 bodies and 13 traits come from the first GDD. The **mythic pack** adds 9 bodies (angels,
-demons and mythic animals) and 12 traits, ready for later updates. How to get them, rarities and bonuses are **suggestions**; tune them to your economy.
-`Epic` is a new rarity between Rare and Legendary. Every value lives in `MutantKits.TraitInfo` in `roblox/MutantKits.lua`.
+There are **32 bodies** in 12 tiers, weakest first:
 
-![Mythic bodies](previews/showcase/showcase_mythic.png)
+- 4 each for Common, Uncommon and Rare
+- 3 each for Epic, Legendary, Mythic and Secret
+- 2 each for Divine, Celestial and Cosmic
+- 1 each for Eternal and Glitched
 
-| Body | How to get it (suggested) | Looks |
-|---|---|---|
-| **Blob** | v0.2 body 1 (power 1) | mint gumdrop slime |
-| **Slug** | v0.2 body 2 (power 2.5) | lilac slug with eye stalks |
-| **Crab** | v0.2 body 3 (power 6) | coral crab with big mitten claws |
-| **Frog** | v0.2 body 4 (power 15) | chubby green frog |
-| **Bat** | v0.2 body 5 (power 40) | round plum bat with tiny fangs |
-| **Worm** | v0.2 body 6 (power 100) | pink banded worm rising up |
-| **Axolotl** | VIP Lab exclusive body | pink axolotl with feathery gills |
-| **Yeti** (mythic pack) | Tier 7 body (shop 550,000) | fluffy ice-blue snow buddy with a big white face patch and round feet |
-| **Kraken** (mythic pack) | Tier 8 body (shop 3.3M) | round little kraken with eight curly tentacles |
-| **Griffin** (mythic pack) | Tier 9 body (shop 20M) | chubby baby griffin: feathery head, round beak, lion body, folded wings |
-| **Kitsune** (mythic pack) | Tier 10 body (shop 120M) | white spirit fox with pink markings and three fluffy tails |
-| **Dragon** (mythic pack) | Tier 11 body (shop 700M) | chubby teal baby dragon with nub horns, little wings and a curled tail |
-| **Unicorn** (mythic pack) | MYTHIC body (rare shop restock or Robux) | pastel unicorn pony with a rainbow mane and tail and a golden horn |
-| **Phoenix** (mythic pack) | MYTHIC body (rare shop restock or Robux) | round orange firebird chick with a flame crest and flame tail fan |
-| **Angel** (mythic pack) | EVENT body (limited-time event, pairs with the Demon) | chubby cream cherub with golden curls, a floating halo and feathered flank wings |
-| **Demon** (mythic pack) | EVENT body (limited-time event, pairs with the Angel) | cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail |
+Powers, the shop, spins and body mutation are in `design/specs/Rarity_Tiers_and_Bodies.md`. The game also uses
+**10 mesh traits** (Horns to Void, plus the scale traits Tiny and Giant), 3 event traits and the 12 mythic-pack traits.
+Trait rarities and bonuses are **suggestions**; tune them to your economy. Every value lives in `MutantKits.TraitInfo`
+in `roblox/MutantKits.lua`.
 
-Traits sorted by slot; within a slot the last one listed wins.
+![Legendary and up](previews/showcase/showcase_mythic.png)
 
-| Trait | Slot | Rarity | Bonus (suggested) | Looks |
-|---|---|---|---|---|
-| **Fungus** | back_left | Uncommon | +40% | three red mushrooms |
-| **Crystal** | back_right | Rare | +60% | crystal cluster |
-| **ExtraEyes** | eyes | Common | +20% | three extra eyes on stalks |
-| **Glow** | forehead | Uncommon | +30% | glowing angler lure and glowing freckles (Neon) |
-| **UnicornHorn** (mythic pack) | forehead | Epic | +85% | golden spiral unicorn horn |
-| **Slime** | ground | Common | +25% | slime puddle, drips and bubbles |
-| **Tentacles** (mythic pack) | ground | Uncommon | +34% | four curly tentacles |
-| **Cloud** (mythic pack) | ground | Rare | +48% | sits on a fluffy cloud |
-| **Halo** (mythic pack) | halo | Rare | +50% | glowing golden halo (Neon) |
-| **Void** | halo | Legendary | +120% | floating void halo with shards |
-| **Flame** (mythic pack) | hat | Rare | +50% | flame hair (Neon core) |
-| **Crown** (mythic pack) | hat | Legendary | +110% | golden jewelled crown |
-| **Pumpkin** | hat | Event | event | pumpkin hat |
-| **Horns** | horns | Common | +15% | ivory horns |
-| **DemonHorns** (mythic pack) | horns | Uncommon | +32% | curled little demon horns |
-| **Cosmic** | orbit | Event | event | orbiting mini planet and stars |
-| **Spikes** | spine | Uncommon | +35% | soft yellow back spikes |
-| **Mane** (mythic pack) | spine | Uncommon | +38% | rainbow pony mane |
-| **DevilTail** (mythic pack) | tail | Common | +18% | thin devil tail with a heart tip |
-| **Tail** | tail | Common | +22% | curly tail with a tuft |
-| **FoxTails** (mythic pack) | tail | Epic | +75% | three fluffy fox tails |
-| **Frostbite** | waist | Event | event | snowy icicle ring |
-| **Wings** | wings | Rare | +45% | fairy wings (Glass membrane) |
-| **DragonWings** (mythic pack) | wings | Rare | +55% | violet dragon wings |
-| **AngelWings** (mythic pack) | wings | Epic | +90% | fluffy feathered angel wings |
+*(run make_docs.py with Blender's Python to fill in the body table)*
+
+
 
 ## Regenerating or changing models in Blender
 
@@ -239,7 +212,10 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
   (`Plot_Lab`) is in `sam/models_building.py`. The v0.2 models are in `sam/models_v02_sim.py` (breakables, Sim gates,
   items, icons) and `sam/models_v02_world.py` (Lab street and shops, Wilds, decor, pass icons); `sam/elements.py` draws the element
   symbols for badges, flasks and icons.
-  The mythic pack is in `sam/bodies_angelic.py`, `bodies_mythic_a.py`, `bodies_mythic_b.py` and `traits_mythic.py`.
+  The bodies are in `sam/bodies_tier_a.py` (Common, Uncommon), `bodies_tier_b.py` (Rare, Epic), `bodies_tier_c.py`
+  (Legendary, Mythic), `bodies_tier_d.py` (Secret, Divine) and `bodies_tier_e.py` (Celestial to Glitched). The
+  mythic-pack traits are in `traits_mythic.py`, and the shared creature parts (eyes, fangs, maws, horns, claws, plates,
+  legs) are in `mutant_base.py`.
 * **Adding a body or trait:** `sam/mutant_base.py` explains what a body must report (head position, wing and tail anchors,
   footprint, ...) so that every trait fits it. Put new ones in a `bodies_*.py` / `traits_*.py` module, list it in
   `EXTRA_MODULES` in `models_mutants.py`, and give traits a `TRAIT_INFO` entry (slot, rarity, bonus).
@@ -254,28 +230,44 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 
 ## Every model
 
-### Mutant bodies (16)
+### Mutant bodies (32)
 
 ![MutantBodies](previews/sheets/MutantBodies.png)
 
 | Model | Size W×D×H (studs) | Tris | Extra parts | What it is |
 |---|---|---|---|---|
-| `Body_Blob` | 3.3 × 3.34 × 3.09 | 3,738 | – | v0.2 body 1 (power 1) - mint gumdrop slime |
-| `Body_Slug` | 2.1 × 4.57 × 3.76 | 4,332 | – | v0.2 body 2 (power 2.5) - lilac slug with eye stalks |
-| `Body_Crab` | 5.1 × 3.54 × 3.08 | 8,324 | – | v0.2 body 3 (power 6) - coral crab with big mitten claws |
-| `Body_Frog` | 3.2 × 2.68 × 2.58 | 6,964 | – | v0.2 body 4 (power 15) - chubby green frog |
-| `Body_Bat` | 4.57 × 2.31 × 3.21 | 4,480 | – | v0.2 body 5 (power 40) - round plum bat with tiny fangs |
-| `Body_Worm` | 2 × 3.86 × 3.61 | 5,922 | – | v0.2 body 6 (power 100) - pink banded worm rising up |
-| `Body_Axolotl` | 4.16 × 5 × 2.89 | 9,394 | – | VIP Lab exclusive body - pink axolotl with feathery gills |
-| `Body_Yeti` | 3.24 × 3.24 × 3.3 | 8,636 | – | Tier 7 body (shop 550,000) - fluffy ice-blue snow buddy with a big white face patch and round feet |
-| `Body_Kraken` | 3.87 × 3.74 × 3.14 | 8,172 | – | Tier 8 body (shop 3.3M) - round little kraken with eight curly tentacles |
-| `Body_Griffin` | 2.87 × 3.77 × 3.11 | 8,298 | `BodySlot_wings`, `BodySlot_tail` | Tier 9 body (shop 20M) - chubby baby griffin: feathery head, round beak, lion body, folded wings |
-| `Body_Kitsune` | 3.71 × 4.17 × 3.9 | 7,342 | `BodySlot_tail` | Tier 10 body (shop 120M) - white spirit fox with pink markings and three fluffy tails |
-| `Body_Dragon` | 3.12 × 3.02 × 3.56 | 8,106 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_spine` | Tier 11 body (shop 700M) - chubby teal baby dragon with nub horns, little wings and a curled tail |
-| `Body_Unicorn` | 2.52 × 4.31 × 3.43 | 8,724 | `BodySlot_forehead`, `BodySlot_spine`, `BodySlot_tail` | MYTHIC body (rare shop restock or Robux) - pastel unicorn pony with a rainbow mane and tail and a golden horn |
-| `Body_Phoenix` | 2.8 × 3.07 × 3.38 | 6,918 | `BodySlot_hat`, `BodySlot_hat__Neon_Yellow`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_tail__Neon_Yellow` | MYTHIC body (rare shop restock or Robux) - round orange firebird chick with a flame crest and flame tail fan |
-| `Body_Angel` | 3.42 × 2.43 × 4.03 | 8,356 | `BodySlot_halo__Neon_Gold`, `BodySlot_wings` | EVENT body (limited-time event, pairs with the Demon) - chubby cream cherub with golden curls, a floating halo and feathered flank wings |
-| `Body_Demon` | 3.32 × 2.77 × 3.4 | 5,510 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail` | EVENT body (limited-time event, pairs with the Angel) - cute little red devil with tiny horns, bat-wing nubs and a heart-tipped tail |
+| `Body_Blob` | 4.04 × 3.89 × 3 | 7,576 | `Body_Blob__Neon_NeonYellow`, `Body_Blob__Neon_NeonGreen`, `BodySlot_spine` | Common, power 1 - toxic ooze leaning forward, jagged maw, glowing cracks, swallowed bones |
+| `Body_Beetle` | 3.75 × 4.2 × 3.16 | 11,176 | `Body_Beetle__Neon_NeonGreen`, `BodySlot_horns`, `Body_Beetle__Neon_NeonWhite` | Common, power 1.5 - armoured rhino beetle, glossy split wing cases with a neon seam, big forked horn |
+| `Body_Rat` | 2.83 × 4.04 × 2.87 | 10,632 | `Body_Rat__Neon_NeonRed`, `Body_Rat__Neon_NeonWhite`, `BodySlot_spine`, `BodySlot_tail` | Common, power 2 - hunched sewer rat, yellowed incisors, torn ear, red glowing eyes, whip tail |
+| `Body_Slug` | 1.68 × 3.94 × 2.82 | 10,726 | `Body_Slug__Neon_NeonOrange` | Common, power 2.5 - spiny sea-slug, rows of neon-tipped cerata, stalk eyes, ridged rhinophores |
+| `Body_Scorpion` | 3.77 × 4.65 × 3.38 | 13,980 | `BodySlot_spine`, `Body_Scorpion__Neon_NeonGreen`, `Body_Scorpion__Neon_NeonWhite`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonGreen` | Uncommon, power 4 - sand scorpion, plated back, big pincers, arched tail with a neon stinger |
+| `Body_Crab` | 4.43 × 3.64 × 3.54 | 10,614 | `Body_Crab__Neon_NeonOrange`, `Body_Crab__Neon_NeonYellow` | Uncommon, power 6 - armoured crab, one huge crusher claw, spiked shell edge, eyes on stalks |
+| `Body_Axolotl` | 3.22 × 4.02 × 2.86 | 13,980 | `Body_Axolotl__Neon_NeonPink`, `Body_Axolotl__Neon_NeonYellow`, `BodySlot_spine`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonPink` | Uncommon, power 8 - sleek axolotl, neon gill fronds, jagged crest, finned tail, toothy mouth |
+| `Body_Spider` | 4.01 × 4.47 × 3.06 | 10,678 | `Body_Spider__Neon_NeonRed`, `Body_Spider__Neon_NeonWhite` | Uncommon, power 10 - long-legged widow, neon hourglass, glowing eye cluster, fangs, bristles |
+| `Body_Frog` | 3.28 × 3.09 × 2.82 | 11,704 | `Body_Frog__Neon_NeonYellow`, `BodySlot_spine` | Rare, power 15 - crouched poison-dart frog with slit eyes, toxin glands, black spots and neon stripes |
+| `Body_Mantis` | 2.44 × 3.4 × 4.09 | 10,476 | `Body_Mantis__Neon_NeonGreen`, `Body_Mantis__Neon_NeonWhite`, `BodySlot_hat`, `BodySlot_wings` | Rare, power 22 - tall mantis with serrated scythe arms, a triangle head and glowing compound eyes |
+| `Body_Shark` | 2.43 × 3.77 × 3.53 | 9,386 | `Body_Shark__Neon_NeonCyan`, `Body_Shark__Neon_NeonWhite`, `BodySlot_spine`, `BodySlot_tail` | Rare, power 30 - land shark on two clawed legs, open jaw with rows of teeth, gills and a scar |
+| `Body_Bat` | 4.58 × 1.85 × 3.57 | 8,932 | `Body_Bat__Neon_NeonRed`, `Body_Bat__Neon_NeonWhite`, `BodySlot_wings` | Rare, power 40 - crouched vampire bat with raised leathery wings, huge ears, fangs and red glowing eyes |
+| `Body_Wolf` | 1.48 × 4.41 × 3.21 | 11,120 | `Body_Wolf__Neon_NeonCyan`, `Body_Wolf__Neon_NeonWhite`, `BodySlot_tail` | Epic, power 60 - dire wolf with a spiked mane, glowing eyes, shoulder plates and neon scars |
+| `Body_Worm` | 3 × 3.95 × 4.09 | 9,170 | `Body_Worm__Neon_NeonOrange`, `BodySlot_eyes`, `BodySlot_eyes__Neon_NeonOrange`, `BodySlot_spine`, `BodySlot_ground`, `BodySlot_tail` | Epic, power 100 - armoured sandworm rearing out of the sand, round maw ringed with teeth, back spikes |
+| `Body_Yeti` | 4.07 × 2.42 × 3.69 | 12,458 | `Body_Yeti__Neon_NeonCyan`, `Body_Yeti__Neon_NeonWhite`, `BodySlot_horns`, `BodySlot_spine` | Epic, power 130 - hulking horned yeti with ice-crystal shoulder armour, long clawed arms and glowing eyes |
+| `Body_Kraken` | 3.8 × 3.76 × 4.06 | 12,832 | `Body_Kraken__Neon_NeonYellow`, `Body_Kraken__Neon_NeonPink`, `BodySlot_spine` | Legendary, power 180 - abyssal octopus with a bone beak, hooked tentacles and glowing pink suckers |
+| `Body_Griffin` | 2.32 × 4.17 × 3.87 | 11,464 | `Body_Griffin__Neon_NeonOrange`, `BodySlot_wings`, `BodySlot_wings__Neon_NeonOrange`, `BodySlot_tail` | Legendary, power 280 - eagle-headed lion with a hooked gold beak, big folded wings and gold talons |
+| `Body_Hydra` | 3.73 × 3.9 × 4.16 | 12,812 | `Body_Hydra__Neon_NeonGreen`, `BodySlot_horns`, `BodySlot_spine`, `BodySlot_tail` | Legendary, power 420 - three fanged serpent heads with frills and horns on a squat clawed body |
+| `Body_Kitsune` | 3 × 4.27 × 4.16 | 13,796 | `Body_Kitsune__Neon_NeonCyan`, `Body_Kitsune__Neon_NeonWhite`, `BodySlot_forehead__Neon_NeonCyan`, `BodySlot_spine__Neon_NeonCyan`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonCyan`, `BodySlot_orbit__Neon_NeonCyan` | Mythic, power 600 - sleek spirit fox, red war paint, three tails tipped with cyan spirit flames |
+| `Body_Unicorn` | 1.24 × 4.09 × 4.21 | 11,654 | `Body_Unicorn__Neon_NeonCyan`, `Body_Unicorn__Neon_NeonWhite`, `BodySlot_forehead`, `BodySlot_forehead__Neon_NeonCyan`, `BodySlot_spine`, `BodySlot_tail` | Mythic, power 850 - armoured war unicorn in royal and gold barding with a crystal horn and blade mane |
+| `Body_Dragon` | 4.22 × 4.51 × 4.52 | 13,088 | `Body_Dragon__Neon_NeonOrange`, `BodySlot_horns`, `BodySlot_spine`, `BodySlot_wings`, `BodySlot_tail` | Mythic, power 1,200 - royal-blue dragon with gold horns, a glowing furnace chest and huge wings |
+| `Body_Reaper` | 3.8 × 3.76 × 4.38 | 8,890 | `Body_Reaper__Neon_NeonCyan`, `Body_Reaper__Neon_NeonWhite`, `BodySlot_ground` | Secret, power 1,800 - floating hooded wraith in a tattered cloak, glowing eyes in the dark hood, bony claws and a scythe |
+| `Body_Golem` | 4.16 × 2.23 × 3.72 | 4,018 | `Body_Golem__Neon_NeonOrange`, `Body_Golem__Neon_NeonYellow`, `Body_Golem__Neon_NeonWhite`, `BodySlot_spine`, `BodySlot_spine__Neon_NeonOrange` | Secret, power 2,600 - hulking obsidian golem of faceted rock, lava cracks, a glowing chest core and obsidian shards |
+| `Body_Demon` | 3.7 × 2.49 × 4.44 | 13,478 | `Body_Demon__Neon_NeonOrange`, `Body_Demon__Neon_NeonWhite`, `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonOrange` | Secret, power 3,600 - horned demon on hooves with bat wings, a spade tail, black armour and burning eyes |
+| `Body_Angel` | 4.51 × 2.18 × 4.36 | 12,028 | `Body_Angel__Neon_NeonGold`, `Body_Angel__Neon_NeonWhite`, `BodySlot_wings`, `BodySlot_halo__Neon_NeonGold` | Divine, power 5,500 - armoured seraph with a glowing visor, four blade-feathered wings, a sun halo, a radiant sword and an orb of light |
+| `Body_Phoenix` | 3.81 × 3.44 × 4.51 | 12,278 | `Body_Phoenix__Neon_NeonYellow`, `Body_Phoenix__Neon_NeonWhite`, `BodySlot_hat__Neon_NeonOrange`, `BodySlot_hat__Neon_NeonYellow`, `BodySlot_wings`, `BodySlot_wings__Neon_NeonOrange`, `BodySlot_wings__Neon_NeonYellow`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonOrange`, `BodySlot_tail__Neon_NeonYellow` | Divine, power 8,000 - fire bird with a flaming crest, swept burning wings and long blazing tail plumes |
+| `Body_Moonmoth` | 4.39 × 2.81 × 4.29 | 14,682 | `Body_Moonmoth__Neon_NeonCyan`, `Body_Moonmoth__Neon_NeonWhite`, `Body_Moonmoth__Neon_NeonYellow`, `BodySlot_wings`, `BodySlot_wings__Neon_NeonYellow`, `BodySlot_wings__Neon_NeonWhite` | Celestial, power 14,000 - furry lunar moth with huge night wings, neon crescent moons, feathery antennae and glowing compound eyes |
+| `Body_Starwhale` | 3.91 × 4.43 × 3.87 | 11,248 | `Body_Starwhale__Neon_NeonCyan`, `Body_Starwhale__Neon_NeonWhite`, `BodySlot_forehead`, `BodySlot_forehead__Neon_NeonCyan`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonWhite`, `Body_Starwhale__Glass_Crystal_45`, `Body_Starwhale__Glass_Crystal_35` | Celestial, power 20,000 - floating whale with neon constellations, a crystal horn, stern toothy jaw and a stardust trail to the ground |
+| `Body_Leviathan` | 3.34 × 3.49 × 4.56 | 11,374 | `Body_Leviathan__Neon_NeonPink`, `Body_Leviathan__Neon_NeonWhite`, `Body_Leviathan__Glass_NeonPink_45`, `Body_Leviathan__Glass_NeonPurple_42`, `BodySlot_tail__Glass_NeonPurple_50`, `BodySlot_tail__Neon_NeonPink` | Cosmic, power 35,000 - coiled cosmic sea-serpent rearing up, horned fanged head, nebula fins, neon pink markings and star specks |
+| `Body_Sentinel` | 3.88 × 1.9 × 4.31 | 11,628 | `Body_Sentinel__Neon_NeonWhite`, `Body_Sentinel__Neon_NeonPurple`, `Body_Sentinel__Glass_NeonPurple_45`, `Body_Sentinel__Neon_NeonMagenta`, `Body_Sentinel__Neon_NeonCyan` | Cosmic, power 50,000 - floating armoured titan around a black-hole core, one cyan visor, big clawed gauntlets and hovering legs |
+| `Body_Ouroboros` | 4.5 × 1.21 × 4.36 | 13,480 | `Body_Ouroboros__Neon_NeonGold`, `Body_Ouroboros__Neon_NeonRed`, `Body_Ouroboros__Neon_NeonWhite`, `Body_Ouroboros__Glass_AurumLight_40` | Eternal, power 90,000 - golden horned serpent biting its own tail, an upright living ring of scutes and glowing runes around a floating sun orb |
+| `Body_Glitch` | 2.3 × 4.78 × 3.8 | 5,028 | `Body_Glitch__Neon_NeonCyan`, `Body_Glitch__Neon_NeonMagenta`, `Body_Glitch__Neon_NeonWhite`, `BodySlot_tail`, `BodySlot_tail__Neon_NeonCyan`, `BodySlot_tail__Neon_NeonMagenta` | Glitched (?@$73.gndkx!), power 250,000 - corrupted voxel beast of shifted slices, cyan/magenta RGB ghosts, a missing-texture patch and broken cubes coming off it |
 
 ### Mutant traits (25)
 
@@ -283,31 +275,31 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 
 | Model | Size W×D×H (studs) | Tris | Extra parts | What it is |
 |---|---|---|---|---|
-| `Trait_Horns` | 3.63 × 0.69 × 1.68 | 1,816 | – | common +15% - ivory horns (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_ExtraEyes` | 2.06 × 0.87 × 1.11 | 2,496 | – | common +20% - three extra eyes on stalks (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Tail` | 0.47 × 1.34 × 1.35 | 788 | – | common +22% - curly tail with a tuft (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Slime` | 4.46 × 4.43 × 1.81 | 4,340 | `Trait_Slime__Glass_Bubble_45` | common +25% - slime puddle, drips and bubbles (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Glow` | 3.25 × 2.9 × 2.92 | 1,528 | `Trait_Glow__Neon_Star` | uncommon +30% - glowing angler lure and glowing freckles (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Spikes` | 0.48 × 1.28 × 1.92 | 472 | – | uncommon +35% - soft yellow back spikes (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Fungus` | 1.41 × 1.28 × 1.27 | 1,908 | – | uncommon +40% - three red mushrooms (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Wings` | 2.73 × 0.9 × 1.39 | 2,608 | `Trait_Wings__Glass_Sky_50` | rare +45% - fairy wings (Glass membrane) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Crystal` | 1.12 × 1.2 × 1.32 | 170 | – | rare +60% - crystal cluster (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Void` | 2.44 × 1.85 × 1.1 | 1,758 | `Trait_Void__Neon_Magenta` | legendary +120% - floating void halo with shards (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Pumpkin` | 1.24 × 1.24 × 1.25 | 2,880 | – | EVENT - pumpkin hat (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Frostbite` | 3.8 × 3.78 × 0.99 | 2,742 | – | EVENT - snowy icicle ring (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Cosmic` | 5.18 × 1.01 × 1.56 | 940 | `Trait_Cosmic__Neon_Star` | EVENT - orbiting mini planet and stars (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_DevilTail` | 1.66 × 0.87 × 1.85 | 748 | – | common +18% - thin devil tail with a heart tip (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_DemonHorns` | 2.05 × 0.58 × 1.32 | 920 | – | uncommon +32% - curled little demon horns (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Mane` | 0.7 × 2.76 × 2.53 | 1,848 | – | uncommon +38% - rainbow pony mane (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Tentacles` | 4.32 × 3.92 × 0.76 | 2,384 | – | uncommon +34% - four curly tentacles (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Halo` | 2.05 × 2.01 × 0.85 | 948 | `Trait_Halo__Neon_Gold`, `Trait_Halo__Neon_GoldLight` | rare +50% - glowing golden halo (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Cloud` | 4.68 × 4.73 × 0.62 | 2,896 | – | rare +48% - sits on a fluffy cloud (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_DragonWings` | 3.99 × 1.08 × 1.76 | 1,220 | – | rare +55% - violet dragon wings (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Flame` | 1.47 × 1.05 × 1.46 | 468 | `Trait_Flame__Neon_Yellow` | rare +50% - flame hair (Neon core) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_FoxTails` | 2.56 × 1.73 × 2.37 | 1,488 | – | epic +75% - three fluffy fox tails (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_UnicornHorn` | 0.55 × 0.96 × 1.77 | 458 | `Trait_UnicornHorn__Neon_EyeWhite` | epic +85% - golden spiral unicorn horn (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_AngelWings` | 5.91 × 1.26 × 1.49 | 5,832 | – | epic +90% - fluffy feathered angel wings (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
-| `Trait_Crown` | 1.31 × 1.31 × 0.85 | 1,262 | – | legendary +110% - golden jewelled crown (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Horns` | 2.41 × 2.4 × 1.92 | 1,616 | `BodySlot_spine` | common +15% - swept-back black ridged horns with bone tips (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_ExtraEyes` | 1.25 × 2.53 × 1.46 | 2,952 | `BodySlot_spine`, `Trait_ExtraEyes__Neon_NeonMagenta` | common +20% - three extra glowing eyes opened in the head (a vertical third eye) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Tail` | 0.69 × 2.88 × 2.57 | 804 | `BodySlot_spine` | common +22% - armoured tail with bone spikes and a blade tip (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Slime` | 4.73 × 4.7 × 2.9 | 4,410 | `BodySlot_spine`, `Trait_Slime__Neon_NeonGreen` | common +25% - toxic acid pool, drips and glowing bubbles (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Glow` | 3.27 × 3.28 × 3.19 | 1,838 | `BodySlot_spine`, `Trait_Glow__Neon_NeonCyan` | uncommon +30% - angler lure with a glowing hooked bulb and glowing spots (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Spikes` | 1.32 × 1.67 × 1.93 | 184 | `BodySlot_spine` | uncommon +35% - big bone spikes down the back (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Fungus` | 1.74 × 1.4 × 1.56 | 2,112 | `BodySlot_spine`, `Trait_Fungus__Neon_NeonCyan` | uncommon +40% - three dark toadstools with glowing spots and gills (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Wings` | 3.09 × 1.87 × 1.52 | 2,680 | `BodySlot_spine`, `Trait_Wings__Glass_GlassTint_35`, `Trait_Wings__Neon_NeonCyan` | rare +45% - two pairs of pointed insect wings (smoky Glass, dark veins) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Crystal` | 2.11 × 1.38 × 1.64 | 228 | `BodySlot_spine`, `Trait_Crystal__Neon_NeonCyan` | rare +60% - dark crystal cluster with a glowing core (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Void` | 2.35 × 2.64 × 2.71 | 1,782 | `BodySlot_spine`, `Trait_Void__Neon_Magenta` | legendary +120% - floating void halo with shards (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Pumpkin` | 1.2 × 1.98 × 2.39 | 2,536 | `BodySlot_spine`, `Trait_Pumpkin__Neon_NeonOrange` | EVENT - jack-o'-lantern helmet with a glowing carved face (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Frostbite` | 3.86 × 3.94 × 2.75 | 2,766 | `BodySlot_spine` | EVENT - snowy icicle ring (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Cosmic` | 4.98 × 2.19 × 2.17 | 964 | `BodySlot_spine`, `Trait_Cosmic__Neon_Star` | EVENT - orbiting mini planet and stars (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DevilTail` | 1.83 × 2.11 × 2.47 | 504 | `BodySlot_spine`, `Trait_DevilTail__Neon_NeonOrange` | common +18% - whip tail with a barbed, glowing arrowhead (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DemonHorns` | 1.52 × 2.31 × 2.5 | 1,864 | `BodySlot_spine`, `Trait_DemonHorns__Neon_NeonOrange` | uncommon +32% - big ridged black horns with red-hot tips (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Mane` | 0.71 × 2.38 × 2.41 | 936 | `BodySlot_spine`, `Trait_Mane__Neon_NeonPurple` | uncommon +38% - swept-back blade mane with neon edges (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Tentacles` | 4.72 × 4.17 × 2.92 | 2,760 | `BodySlot_spine`, `Trait_Tentacles__Neon_NeonPink` | uncommon +34% - four hooked abyss tentacles with glowing suckers (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Halo` | 2.24 × 2.71 × 2.57 | 1,536 | `BodySlot_spine`, `Trait_Halo__Neon_NeonGold` | rare +50% - burning gold halo with sharp rays (Neon) (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Cloud` | 4.92 × 5.06 × 2.9 | 2,592 | `BodySlot_spine`, `Trait_Cloud__Neon_NeonCyan` | rare +48% - rides a dark storm cloud with neon lightning (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_DragonWings` | 4.42 × 1.89 × 2.19 | 1,664 | `BodySlot_spine` | rare +55% - dark membrane dragon wings with bone claws (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Flame` | 1.67 × 1.94 × 2.77 | 704 | `BodySlot_spine`, `Trait_Flame__Neon_NeonOrange`, `Trait_Flame__Neon_NeonYellow`, `Trait_Flame__Neon_NeonRed` | rare +50% - crown of sharp neon flames (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_FoxTails` | 2.32 × 2.93 × 2.45 | 1,314 | `BodySlot_spine`, `Trait_FoxTails__Neon_NeonCyan` | epic +75% - three spirit-fox tails with cold blue flame tips (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_UnicornHorn` | 0.68 × 3.05 × 2.36 | 604 | `BodySlot_spine`, `Trait_UnicornHorn__Glass_Crystal_55`, `Trait_UnicornHorn__Neon_NeonCyan` | epic +85% - twisted crystal horn with a glowing core (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_AngelWings` | 6.22 × 2.02 × 1.79 | 3,268 | `BodySlot_spine` | epic +90% - armoured seraph wings with gold-edged blade feathers (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
+| `Trait_Crown` | 1.19 × 2.25 × 2.19 | 206 | `BodySlot_spine`, `Trait_Crown__Neon_NeonRed` | legendary +110% - dark-gold crown of thorns with a burning gem (fitted to the Blob; use the Kit_* files to get it fitted to every body) |
 
 ### Mutant auras (7)
 
@@ -315,36 +307,52 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
 
 | Model | Size W×D×H (studs) | Tris | Extra parts | What it is |
 |---|---|---|---|---|
-| `Aura_Gold` | 4.5 × 4.5 × 3.2 | 1,896 | `Aura_Gold__Neon_Gold`, `Aura_Gold__Neon_GoldLight` | v0.2 aura 2 (power x1.8) - gold sparkle ring (sized for the Blob) |
-| `Aura_Diamond` | 4.56 × 4.48 × 3.28 | 2,284 | `Aura_Diamond__Neon_Ice`, `Aura_Diamond__Neon_EyeWhite` | v0.2 aura 3 (power x3) - ice ring with floating diamonds (sized for the Blob) |
-| `Aura_Rainbow` | 4.52 × 4.52 × 3.2 | 1,452 | `Aura_Rainbow__Neon_Red`, `Aura_Rainbow__Neon_Orange`, `Aura_Rainbow__Neon_Yellow`, `Aura_Rainbow__Neon_Green`, `Aura_Rainbow__Neon_Blue`, `Aura_Rainbow__Neon_Purple` | v0.2 aura 4 (power x5) - rainbow ring with hearts and stars (sized for the Blob) |
-| `Aura_Shadow` | 4.98 × 4.74 × 1.51 | 3,168 | `Aura_Shadow__Neon_Purple`, `Aura_Shadow__Neon_Violet` | v0.2 aura 5 (power x8) - dark ring with purple flames (sized for the Blob) |
-| `Aura_Cosmic` | 4.58 × 4.58 × 3.33 | 3,096 | `Aura_Cosmic__Neon_Cyan`, `Aura_Cosmic__Neon_Star` | v0.2 aura 6 (power x13) - cosmic ring with stars and planets (sized for the Blob) |
-| `Aura_Toxic` | 4.52 × 4.52 × 2.91 | 2,592 | `Aura_Toxic__Neon_ToxicGreen`, `Aura_Toxic__Glass_ToxicGreen_40` | Spare aura from the first GDD (not in v0.2) - toxic bubble ring (sized for the Blob) |
-| `Aura_Void` | 4.79 × 4.79 × 3.16 | 2,936 | `Aura_Void__Neon_Magenta`, `Aura_Void__Neon_Purple` | Spare aura from the first GDD (not in v0.2) - void ring with floating shards (sized for the Blob) |
+| `Aura_Gold` | 4.76 × 4.76 × 3.2 | 1,920 | `BodySlot_spine`, `Aura_Gold__Neon_Gold`, `Aura_Gold__Neon_GoldLight` | v0.2 aura 2 (power x1.8) - gold sparkle ring (sized for the Blob) |
+| `Aura_Diamond` | 4.81 × 4.74 × 3.28 | 2,308 | `BodySlot_spine`, `Aura_Diamond__Neon_Ice`, `Aura_Diamond__Neon_EyeWhite` | v0.2 aura 3 (power x3) - ice ring with floating diamonds (sized for the Blob) |
+| `Aura_Rainbow` | 4.78 × 4.78 × 3.45 | 1,190 | `BodySlot_spine`, `Aura_Rainbow__Neon_Red`, `Aura_Rainbow__Neon_Orange`, `Aura_Rainbow__Neon_Yellow`, `Aura_Rainbow__Neon_Green`, `Aura_Rainbow__Neon_Blue`, `Aura_Rainbow__Neon_Purple` | v0.2 aura 4 (power x5) - rainbow ring with tumbling prism shards (sized for the Blob) |
+| `Aura_Shadow` | 5.23 × 5 × 2.93 | 3,192 | `BodySlot_spine`, `Aura_Shadow__Neon_Purple`, `Aura_Shadow__Neon_Violet` | v0.2 aura 5 (power x8) - dark ring with purple flames (sized for the Blob) |
+| `Aura_Cosmic` | 4.9 × 4.84 × 3.37 | 3,072 | `BodySlot_spine`, `Aura_Cosmic__Neon_Cyan`, `Aura_Cosmic__Neon_Star` | v0.2 aura 6 (power x13) - cosmic ring with stars and planets (sized for the Blob) |
+| `Aura_Toxic` | 4.78 × 4.78 × 2.91 | 2,968 | `BodySlot_spine`, `Aura_Toxic__Neon_ToxicGreen`, `Aura_Toxic__Glass_ToxicGreen_40`, `Aura_Toxic__Neon_NeonGreen` | Spare aura from the first GDD (not in v0.2) - toxic bubble ring (sized for the Blob) |
+| `Aura_Void` | 5.08 × 5.08 × 3.16 | 2,960 | `BodySlot_spine`, `Aura_Void__Neon_Magenta`, `Aura_Void__Neon_Purple` | Spare aura from the first GDD (not in v0.2) - void ring with floating shards (sized for the Blob) |
 
-### Mutant kits (body + every trait + every aura, pre-fitted) (16)
+### Mutant kits (body + every trait + every aura, pre-fitted) (32)
 
 ![MutantKits](previews/sheets/MutantKits.png)
 
 | Model | Size W×D×H (studs) | Tris | Extra parts | What it is |
 |---|---|---|---|---|
-| `Kit_Blob` | 5.91 × 5.57 × 4.01 | 67,720 | 62 parts: Body, Trait_*, Aura_* | Blob with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Slug` | 5.62 × 6.96 × 4.06 | 68,314 | 62 parts: Body, Trait_*, Aura_* | Slug with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Crab` | 5.91 × 5.13 × 3.48 | 72,306 | 62 parts: Body, Trait_*, Aura_* | Crab with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Frog` | 5.91 × 4.87 × 3.54 | 70,946 | 62 parts: Body, Trait_*, Aura_* | Frog with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Bat` | 5.91 × 4.18 × 3.78 | 68,462 | 62 parts: Body, Trait_*, Aura_* | Bat with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Worm` | 5.62 × 6.39 × 4.66 | 69,904 | 62 parts: Body, Trait_*, Aura_* | Worm with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Axolotl` | 5.62 × 5.96 × 3.45 | 73,376 | 62 parts: Body, Trait_*, Aura_* | Axolotl with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Yeti` | 6.21 × 5.2 × 4.4 | 72,618 | 62 parts: Body, Trait_*, Aura_* | Yeti with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Kraken` | 6.21 × 5.6 × 4.41 | 72,154 | 62 parts: Body, Trait_*, Aura_* | Kraken with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Griffin` | 5.62 × 5.1 × 3.89 | 72,280 | 64 parts: Body, Trait_*, Aura_* | Griffin with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Kitsune` | 5.62 × 4.89 × 4.16 | 71,324 | 63 parts: Body, Trait_*, Aura_* | Kitsune with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Dragon` | 5.62 × 4.91 × 4.35 | 72,088 | 66 parts: Body, Trait_*, Aura_* | Dragon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Unicorn` | 5.62 × 5.39 × 3.84 | 72,706 | 65 parts: Body, Trait_*, Aura_* | Unicorn with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Phoenix` | 5.91 × 4.48 × 3.68 | 70,900 | 67 parts: Body, Trait_*, Aura_* | Phoenix with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Angel` | 5.44 × 4.45 × 4.32 | 72,338 | 64 parts: Body, Trait_*, Aura_* | Angel with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
-| `Kit_Demon` | 5.2 × 4.04 × 4.18 | 69,492 | 65 parts: Body, Trait_*, Aura_* | Demon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Blob` | 6.22 × 5.7 × 4.27 | 68,882 | 80 parts: Body, Trait_*, Aura_* | Blob with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Beetle` | 5.28 × 5.4 × 3.47 | 72,482 | 80 parts: Body, Trait_*, Aura_* | Beetle with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Rat` | 5.28 × 4.05 × 3.61 | 71,938 | 81 parts: Body, Trait_*, Aura_* | Rat with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Slug` | 4.97 × 5.53 × 3.47 | 72,032 | 78 parts: Body, Trait_*, Aura_* | Slug with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Scorpion` | 5.6 × 5.53 × 3.47 | 75,286 | 82 parts: Body, Trait_*, Aura_* | Scorpion with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Crab` | 6.22 × 4.69 × 3.75 | 71,920 | 79 parts: Body, Trait_*, Aura_* | Crab with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Axolotl` | 5.6 × 5.82 × 3.47 | 75,286 | 82 parts: Body, Trait_*, Aura_* | Axolotl with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Spider` | 5.62 × 6.27 × 4.68 | 71,984 | 79 parts: Body, Trait_*, Aura_* | Spider with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Frog` | 5.28 × 4.57 × 3.53 | 73,010 | 79 parts: Body, Trait_*, Aura_* | Frog with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Mantis` | 4.66 × 5.19 × 4.12 | 71,782 | 81 parts: Body, Trait_*, Aura_* | Mantis with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Shark` | 5.6 × 4 × 4.17 | 70,692 | 81 parts: Body, Trait_*, Aura_* | Shark with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Bat` | 5.28 × 3.57 × 3.6 | 70,238 | 80 parts: Body, Trait_*, Aura_* | Bat with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Wolf` | 5.28 × 5.53 × 3.79 | 72,426 | 80 parts: Body, Trait_*, Aura_* | Wolf with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Worm` | 6.22 × 4.76 × 4.64 | 70,292 | 82 parts: Body, Trait_*, Aura_* | Worm with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Yeti` | 6.53 × 4.49 × 4.44 | 73,764 | 81 parts: Body, Trait_*, Aura_* | Yeti with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Kraken` | 6.22 × 5.68 × 4.48 | 74,138 | 80 parts: Body, Trait_*, Aura_* | Kraken with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Griffin` | 5.6 × 5.68 × 3.96 | 72,770 | 81 parts: Body, Trait_*, Aura_* | Griffin with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Hydra` | 5.91 × 5.68 × 4.17 | 74,118 | 81 parts: Body, Trait_*, Aura_* | Hydra with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Kitsune` | 5.28 × 5.53 × 4.16 | 75,102 | 84 parts: Body, Trait_*, Aura_* | Kitsune with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Unicorn` | 5.91 × 5.68 × 4.24 | 72,960 | 83 parts: Body, Trait_*, Aura_* | Unicorn with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Dragon` | 6.22 × 5.96 × 4.52 | 74,394 | 82 parts: Body, Trait_*, Aura_* | Dragon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Reaper` | 5.91 × 4.03 × 4.69 | 70,196 | 80 parts: Body, Trait_*, Aura_* | Reaper with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Golem` | 6.84 × 4.26 × 4.48 | 65,324 | 82 parts: Body, Trait_*, Aura_* | Golem with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Demon` | 5.91 × 3.45 × 4.47 | 74,784 | 83 parts: Body, Trait_*, Aura_* | Demon with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Angel` | 5.91 × 3.52 × 4.65 | 73,150 | 80 parts: Body, Trait_*, Aura_* | Angel with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Phoenix` | 6.22 × 4.02 × 4.51 | 73,584 | 87 parts: Body, Trait_*, Aura_* | Phoenix with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Moonmoth` | 5.6 × 4.77 × 4.32 | 75,988 | 83 parts: Body, Trait_*, Aura_* | Moonmoth with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Starwhale` | 6.22 × 6.01 × 4.59 | 72,554 | 85 parts: Body, Trait_*, Aura_* | Starwhale with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Leviathan` | 6.22 × 5.27 × 4.58 | 72,680 | 83 parts: Body, Trait_*, Aura_* | Leviathan with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Sentinel` | 6.53 × 3.62 × 4.52 | 72,750 | 81 parts: Body, Trait_*, Aura_* | Sentinel with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Ouroboros` | 6.22 × 3.56 × 5.87 | 74,786 | 81 parts: Body, Trait_*, Aura_* | Ouroboros with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
+| `Kit_Glitch` | 6.22 × 5.23 × 4.79 | 66,150 | 82 parts: Body, Trait_*, Aura_* | Glitch with every trait, aura and element badge pre-fitted as separate named parts (delete what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). Feral = grumpy brows, shown only on wild enemies and bosses. |
 
 ### Lab machines & lab decor (13)
 
