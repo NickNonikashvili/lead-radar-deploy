@@ -28,7 +28,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CollectionService = game:GetService("CollectionService")
 local KIT_FOLDER = ReplicatedStorage:WaitForChild("MutantAssets"):WaitForChild("Kits")
 
-MutantKits.Bodies = { "Blob", "Slug", "Crab", "Frog", "Bat", "Worm", "Axolotl", "Yeti", "Kraken", "Griffin", "Kitsune", "Dragon", "Unicorn", "Phoenix", "Angel", "Demon" }
+MutantKits.Bodies = { "Blob", "Beetle", "Rat", "Slug", "Scorpion", "Crab", "Axolotl", "Spider", "Frog", "Mantis", "Shark", "Bat", "Wolf", "Worm", "Yeti", "Kraken", "Griffin", "Hydra", "Kitsune", "Unicorn", "Dragon", "Reaper", "Golem", "Demon", "Angel", "Phoenix", "Moonmoth", "Starwhale", "Leviathan", "Sentinel", "Ouroboros", "Glitch" }
+-- body -> rarity tier (design/specs/Rarity_Tiers_and_Bodies.md); "Glitched" is shown as ?@$73.gndkx!
+MutantKits.BodyTier = { Blob = "Common", Beetle = "Common", Rat = "Common", Slug = "Common", Scorpion = "Uncommon", Crab = "Uncommon", Axolotl = "Uncommon", Spider = "Uncommon", Frog = "Rare", Mantis = "Rare", Shark = "Rare", Bat = "Rare", Wolf = "Epic", Worm = "Epic", Yeti = "Epic", Kraken = "Legendary", Griffin = "Legendary", Hydra = "Legendary", Kitsune = "Mythic", Unicorn = "Mythic", Dragon = "Mythic", Reaper = "Secret", Golem = "Secret", Demon = "Secret", Angel = "Divine", Phoenix = "Divine", Moonmoth = "Celestial", Starwhale = "Celestial", Leviathan = "Cosmic", Sentinel = "Cosmic", Ouroboros = "Eternal", Glitch = "Glitched" }
 MutantKits.MeshTraits = { "Horns", "ExtraEyes", "Tail", "Slime", "Glow", "Spikes", "Fungus", "Wings", "Crystal", "Void", "Pumpkin", "Frostbite", "Cosmic", "DevilTail", "DemonHorns", "Mane", "Tentacles", "Halo", "Cloud", "DragonWings", "Flame", "FoxTails", "UnicornHorn", "AngelWings", "Crown" }
 
 -- Slot = where the trait sits on the body. Two traits in the same slot would overlap,

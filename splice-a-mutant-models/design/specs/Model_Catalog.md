@@ -10,44 +10,96 @@ Sizes are W × D × H in studs at kit scale (mutants are scaled in game: see `Mu
 
 | Status | Models |
 |---|---|
-| needed for v0.2 | 100 |
+| needed for v0.2 | 152 |
 | optional | 19 |
-| later / spare | 61 |
-| **total** | **180** (1,815,542 triangles) |
+| later / spare | 41 |
+| **total** | **212** (3,237,318 triangles) |
 
 ## Mutants
 
-One kit per body builds every mutant (`Integration_Spec.md` section 2). The stand-alone body, trait and aura models are the same parts fitted to the Blob: use their renders as UI icons.
+One kit per body builds every mutant (`Integration_Spec.md` section 2). The 32 bodies and their tiers are in `Rarity_Tiers_and_Bodies.md`. The stand-alone body, trait and aura models are the same parts fitted to the Blob: use their renders as UI icons.
 
 | | Model | Status | Use in v0.2 | Size (studs) | Tris | Script parts |
 |---|---|---|---|---|---|---|
-| <img src="../../previews/icons/Kit_Blob.png" width="64"> | `Kit_Blob` | **needed** | builds every Blob mutant (pets, zone, enemies, UI) | 5.91 × 5.57 × 4.01 | 67,720 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Slug.png" width="64"> | `Kit_Slug` | **needed** | builds every Slug mutant (pets, zone, enemies, UI) | 5.62 × 6.96 × 4.06 | 68,314 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Crab.png" width="64"> | `Kit_Crab` | **needed** | builds every Crab mutant (pets, zone, enemies, UI) | 5.91 × 5.13 × 3.48 | 72,306 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Frog.png" width="64"> | `Kit_Frog` | **needed** | builds every Frog mutant (pets, zone, enemies, UI) | 5.91 × 4.87 × 3.54 | 70,946 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Bat.png" width="64"> | `Kit_Bat` | **needed** | builds every Bat mutant (pets, zone, enemies, UI) | 5.91 × 4.18 × 3.78 | 68,462 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Worm.png" width="64"> | `Kit_Worm` | **needed** | builds every Worm mutant (pets, zone, enemies, UI) | 5.62 × 6.39 × 4.66 | 69,904 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Body_Blob.png" width="64"> | `Body_Blob` | **needed** | icon of the body | 3.3 × 3.34 × 3.09 | 3,738 |  |
-| <img src="../../previews/icons/Body_Slug.png" width="64"> | `Body_Slug` | **needed** | icon of the body | 2.1 × 4.57 × 3.76 | 4,332 |  |
-| <img src="../../previews/icons/Body_Crab.png" width="64"> | `Body_Crab` | **needed** | icon of the body | 5.1 × 3.54 × 3.08 | 8,324 |  |
-| <img src="../../previews/icons/Body_Frog.png" width="64"> | `Body_Frog` | **needed** | icon of the body | 3.2 × 2.68 × 2.58 | 6,964 |  |
-| <img src="../../previews/icons/Body_Bat.png" width="64"> | `Body_Bat` | **needed** | icon of the body | 4.57 × 2.31 × 3.21 | 4,480 |  |
-| <img src="../../previews/icons/Body_Worm.png" width="64"> | `Body_Worm` | **needed** | icon of the body | 2 × 3.86 × 3.61 | 5,922 |  |
-| <img src="../../previews/icons/Trait_Horns.png" width="64"> | `Trait_Horns` | **needed** | icon of the trait | 3.63 × 0.69 × 1.68 | 1,816 |  |
-| <img src="../../previews/icons/Trait_ExtraEyes.png" width="64"> | `Trait_ExtraEyes` | **needed** | icon of the trait | 2.06 × 0.87 × 1.11 | 2,496 |  |
-| <img src="../../previews/icons/Trait_Tail.png" width="64"> | `Trait_Tail` | **needed** | icon of the trait | 0.47 × 1.34 × 1.35 | 788 |  |
-| <img src="../../previews/icons/Trait_Slime.png" width="64"> | `Trait_Slime` | **needed** | icon of the trait | 4.46 × 4.43 × 1.81 | 4,340 |  |
-| <img src="../../previews/icons/Trait_Glow.png" width="64"> | `Trait_Glow` | **needed** | icon of the trait | 3.25 × 2.9 × 2.92 | 1,528 |  |
-| <img src="../../previews/icons/Trait_Spikes.png" width="64"> | `Trait_Spikes` | **needed** | icon of the trait | 0.48 × 1.28 × 1.92 | 472 |  |
-| <img src="../../previews/icons/Trait_Fungus.png" width="64"> | `Trait_Fungus` | **needed** | icon of the trait | 1.41 × 1.28 × 1.27 | 1,908 |  |
-| <img src="../../previews/icons/Trait_Wings.png" width="64"> | `Trait_Wings` | **needed** | icon of the trait | 2.73 × 0.9 × 1.39 | 2,608 |  |
-| <img src="../../previews/icons/Trait_Crystal.png" width="64"> | `Trait_Crystal` | **needed** | icon of the trait | 1.12 × 1.2 × 1.32 | 170 |  |
-| <img src="../../previews/icons/Trait_Void.png" width="64"> | `Trait_Void` | **needed** | icon of the trait | 2.44 × 1.85 × 1.1 | 1,758 |  |
-| <img src="../../previews/icons/Aura_Gold.png" width="64"> | `Aura_Gold` | **needed** | icon of the aura | 4.5 × 4.5 × 3.2 | 1,896 |  |
-| <img src="../../previews/icons/Aura_Diamond.png" width="64"> | `Aura_Diamond` | **needed** | icon of the aura | 4.56 × 4.48 × 3.28 | 2,284 |  |
-| <img src="../../previews/icons/Aura_Rainbow.png" width="64"> | `Aura_Rainbow` | **needed** | icon of the aura | 4.52 × 4.52 × 3.2 | 1,452 |  |
-| <img src="../../previews/icons/Aura_Shadow.png" width="64"> | `Aura_Shadow` | **needed** | icon of the aura | 4.98 × 4.74 × 1.51 | 3,168 |  |
-| <img src="../../previews/icons/Aura_Cosmic.png" width="64"> | `Aura_Cosmic` | **needed** | icon of the aura | 4.58 × 4.58 × 3.33 | 3,096 |  |
+| <img src="../../previews/icons/Kit_Blob.png" width="64"> | `Kit_Blob` | **needed** | builds every Blob mutant (Common) | 6.22 × 5.7 × 4.27 | 68,882 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Beetle.png" width="64"> | `Kit_Beetle` | **needed** | builds every Beetle mutant (Common) | 5.28 × 5.4 × 3.47 | 72,482 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Rat.png" width="64"> | `Kit_Rat` | **needed** | builds every Rat mutant (Common) | 5.28 × 4.05 × 3.61 | 71,938 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Slug.png" width="64"> | `Kit_Slug` | **needed** | builds every Slug mutant (Common) | 4.97 × 5.53 × 3.47 | 72,032 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Scorpion.png" width="64"> | `Kit_Scorpion` | **needed** | builds every Scorpion mutant (Uncommon) | 5.6 × 5.53 × 3.47 | 75,286 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Crab.png" width="64"> | `Kit_Crab` | **needed** | builds every Crab mutant (Uncommon) | 6.22 × 4.69 × 3.75 | 71,920 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Axolotl.png" width="64"> | `Kit_Axolotl` | **needed** | builds every Axolotl mutant (Uncommon) | 5.6 × 5.82 × 3.47 | 75,286 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Spider.png" width="64"> | `Kit_Spider` | **needed** | builds every Spider mutant (Uncommon) | 5.62 × 6.27 × 4.68 | 71,984 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Frog.png" width="64"> | `Kit_Frog` | **needed** | builds every Frog mutant (Rare) | 5.28 × 4.57 × 3.53 | 73,010 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Mantis.png" width="64"> | `Kit_Mantis` | **needed** | builds every Mantis mutant (Rare) | 4.66 × 5.19 × 4.12 | 71,782 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Shark.png" width="64"> | `Kit_Shark` | **needed** | builds every Shark mutant (Rare) | 5.6 × 4 × 4.17 | 70,692 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Bat.png" width="64"> | `Kit_Bat` | **needed** | builds every Bat mutant (Rare) | 5.28 × 3.57 × 3.6 | 70,238 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Wolf.png" width="64"> | `Kit_Wolf` | **needed** | builds every Wolf mutant (Epic) | 5.28 × 5.53 × 3.79 | 72,426 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Worm.png" width="64"> | `Kit_Worm` | **needed** | builds every Worm mutant (Epic) | 6.22 × 4.76 × 4.64 | 70,292 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Yeti.png" width="64"> | `Kit_Yeti` | **needed** | builds every Yeti mutant (Epic) | 6.53 × 4.49 × 4.44 | 73,764 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Kraken.png" width="64"> | `Kit_Kraken` | **needed** | builds every Kraken mutant (Legendary) | 6.22 × 5.68 × 4.48 | 74,138 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Griffin.png" width="64"> | `Kit_Griffin` | **needed** | builds every Griffin mutant (Legendary) | 5.6 × 5.68 × 3.96 | 72,770 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Hydra.png" width="64"> | `Kit_Hydra` | **needed** | builds every Hydra mutant (Legendary) | 5.91 × 5.68 × 4.17 | 74,118 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Kitsune.png" width="64"> | `Kit_Kitsune` | **needed** | builds every Kitsune mutant (Mythic) | 5.28 × 5.53 × 4.16 | 75,102 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Unicorn.png" width="64"> | `Kit_Unicorn` | **needed** | builds every Unicorn mutant (Mythic) | 5.91 × 5.68 × 4.24 | 72,960 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Dragon.png" width="64"> | `Kit_Dragon` | **needed** | builds every Dragon mutant (Mythic) | 6.22 × 5.96 × 4.52 | 74,394 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Reaper.png" width="64"> | `Kit_Reaper` | **needed** | builds every Reaper mutant (Secret) | 5.91 × 4.03 × 4.69 | 70,196 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Golem.png" width="64"> | `Kit_Golem` | **needed** | builds every Golem mutant (Secret) | 6.84 × 4.26 × 4.48 | 65,324 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Demon.png" width="64"> | `Kit_Demon` | **needed** | builds every Demon mutant (Secret) | 5.91 × 3.45 × 4.47 | 74,784 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Angel.png" width="64"> | `Kit_Angel` | **needed** | builds every Angel mutant (Divine) | 5.91 × 3.52 × 4.65 | 73,150 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Phoenix.png" width="64"> | `Kit_Phoenix` | **needed** | builds every Phoenix mutant (Divine) | 6.22 × 4.02 × 4.51 | 73,584 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Moonmoth.png" width="64"> | `Kit_Moonmoth` | **needed** | builds every Moonmoth mutant (Celestial) | 5.6 × 4.77 × 4.32 | 75,988 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Starwhale.png" width="64"> | `Kit_Starwhale` | **needed** | builds every Starwhale mutant (Celestial) | 6.22 × 6.01 × 4.59 | 72,554 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Leviathan.png" width="64"> | `Kit_Leviathan` | **needed** | builds every Leviathan mutant (Cosmic) | 6.22 × 5.27 × 4.58 | 72,680 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Sentinel.png" width="64"> | `Kit_Sentinel` | **needed** | builds every Sentinel mutant (Cosmic) | 6.53 × 3.62 × 4.52 | 72,750 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Ouroboros.png" width="64"> | `Kit_Ouroboros` | **needed** | builds every Ouroboros mutant (Eternal) | 6.22 × 3.56 × 5.87 | 74,786 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Kit_Glitch.png" width="64"> | `Kit_Glitch` | **needed** | builds every Glitch mutant (Glitched) | 6.22 × 5.23 × 4.79 | 66,150 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Body_Blob.png" width="64"> | `Body_Blob` | **needed** | icon of the body (Common) | 4.04 × 3.89 × 3 | 7,576 | `BodySlot_spine` |
+| <img src="../../previews/icons/Body_Beetle.png" width="64"> | `Body_Beetle` | **needed** | icon of the body (Common) | 3.75 × 4.2 × 3.16 | 11,176 | `BodySlot_horns` |
+| <img src="../../previews/icons/Body_Rat.png" width="64"> | `Body_Rat` | **needed** | icon of the body (Common) | 2.83 × 4.04 × 2.87 | 10,632 | `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Slug.png" width="64"> | `Body_Slug` | **needed** | icon of the body (Common) | 1.68 × 3.94 × 2.82 | 10,726 |  |
+| <img src="../../previews/icons/Body_Scorpion.png" width="64"> | `Body_Scorpion` | **needed** | icon of the body (Uncommon) | 3.77 × 4.65 × 3.38 | 13,980 | `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Crab.png" width="64"> | `Body_Crab` | **needed** | icon of the body (Uncommon) | 4.43 × 3.64 × 3.54 | 10,614 |  |
+| <img src="../../previews/icons/Body_Axolotl.png" width="64"> | `Body_Axolotl` | **needed** | icon of the body (Uncommon) | 3.22 × 4.02 × 2.86 | 13,980 | `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Spider.png" width="64"> | `Body_Spider` | **needed** | icon of the body (Uncommon) | 4.01 × 4.47 × 3.06 | 10,678 |  |
+| <img src="../../previews/icons/Body_Frog.png" width="64"> | `Body_Frog` | **needed** | icon of the body (Rare) | 3.28 × 3.09 × 2.82 | 11,704 | `BodySlot_spine` |
+| <img src="../../previews/icons/Body_Mantis.png" width="64"> | `Body_Mantis` | **needed** | icon of the body (Rare) | 2.44 × 3.4 × 4.09 | 10,476 | `BodySlot_hat`, `BodySlot_wings` |
+| <img src="../../previews/icons/Body_Shark.png" width="64"> | `Body_Shark` | **needed** | icon of the body (Rare) | 2.43 × 3.77 × 3.53 | 9,386 | `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Bat.png" width="64"> | `Body_Bat` | **needed** | icon of the body (Rare) | 4.58 × 1.85 × 3.57 | 8,932 | `BodySlot_wings` |
+| <img src="../../previews/icons/Body_Wolf.png" width="64"> | `Body_Wolf` | **needed** | icon of the body (Epic) | 1.48 × 4.41 × 3.21 | 11,120 | `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Worm.png" width="64"> | `Body_Worm` | **needed** | icon of the body (Epic) | 3 × 3.95 × 4.09 | 9,170 | `BodySlot_eyes`, `BodySlot_spine`, `BodySlot_ground`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Yeti.png" width="64"> | `Body_Yeti` | **needed** | icon of the body (Epic) | 4.07 × 2.42 × 3.69 | 12,458 | `BodySlot_horns`, `BodySlot_spine` |
+| <img src="../../previews/icons/Body_Kraken.png" width="64"> | `Body_Kraken` | **needed** | icon of the body (Legendary) | 3.8 × 3.76 × 4.06 | 12,832 | `BodySlot_spine` |
+| <img src="../../previews/icons/Body_Griffin.png" width="64"> | `Body_Griffin` | **needed** | icon of the body (Legendary) | 2.32 × 4.17 × 3.87 | 11,464 | `BodySlot_wings`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Hydra.png" width="64"> | `Body_Hydra` | **needed** | icon of the body (Legendary) | 3.73 × 3.9 × 4.16 | 12,812 | `BodySlot_horns`, `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Kitsune.png" width="64"> | `Body_Kitsune` | **needed** | icon of the body (Mythic) | 3 × 4.27 × 4.16 | 13,796 | `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Unicorn.png" width="64"> | `Body_Unicorn` | **needed** | icon of the body (Mythic) | 1.24 × 4.09 × 4.21 | 11,654 | `BodySlot_forehead`, `BodySlot_spine`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Dragon.png" width="64"> | `Body_Dragon` | **needed** | icon of the body (Mythic) | 4.22 × 4.51 × 4.52 | 13,088 | `BodySlot_horns`, `BodySlot_spine`, `BodySlot_wings`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Reaper.png" width="64"> | `Body_Reaper` | **needed** | icon of the body (Secret) | 3.8 × 3.76 × 4.38 | 8,890 | `BodySlot_ground` |
+| <img src="../../previews/icons/Body_Golem.png" width="64"> | `Body_Golem` | **needed** | icon of the body (Secret) | 4.16 × 2.23 × 3.72 | 4,018 | `BodySlot_spine` |
+| <img src="../../previews/icons/Body_Demon.png" width="64"> | `Body_Demon` | **needed** | icon of the body (Secret) | 3.7 × 2.49 × 4.44 | 13,478 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Angel.png" width="64"> | `Body_Angel` | **needed** | icon of the body (Divine) | 4.51 × 2.18 × 4.36 | 12,028 | `BodySlot_wings` |
+| <img src="../../previews/icons/Body_Phoenix.png" width="64"> | `Body_Phoenix` | **needed** | icon of the body (Divine) | 3.81 × 3.44 × 4.51 | 12,278 | `BodySlot_wings`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Moonmoth.png" width="64"> | `Body_Moonmoth` | **needed** | icon of the body (Celestial) | 4.39 × 2.81 × 4.29 | 14,682 | `BodySlot_wings` |
+| <img src="../../previews/icons/Body_Starwhale.png" width="64"> | `Body_Starwhale` | **needed** | icon of the body (Celestial) | 3.91 × 4.43 × 3.87 | 11,248 | `BodySlot_forehead`, `BodySlot_tail` |
+| <img src="../../previews/icons/Body_Leviathan.png" width="64"> | `Body_Leviathan` | **needed** | icon of the body (Cosmic) | 3.34 × 3.49 × 4.56 | 11,374 |  |
+| <img src="../../previews/icons/Body_Sentinel.png" width="64"> | `Body_Sentinel` | **needed** | icon of the body (Cosmic) | 3.88 × 1.9 × 4.31 | 11,628 |  |
+| <img src="../../previews/icons/Body_Ouroboros.png" width="64"> | `Body_Ouroboros` | **needed** | icon of the body (Eternal) | 4.5 × 1.21 × 4.36 | 13,480 |  |
+| <img src="../../previews/icons/Body_Glitch.png" width="64"> | `Body_Glitch` | **needed** | icon of the body (Glitched) | 2.3 × 4.78 × 3.8 | 5,028 | `BodySlot_tail` |
+| <img src="../../previews/icons/Trait_Horns.png" width="64"> | `Trait_Horns` | **needed** | icon of the trait | 2.41 × 2.4 × 1.92 | 1,616 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_ExtraEyes.png" width="64"> | `Trait_ExtraEyes` | **needed** | icon of the trait | 1.25 × 2.53 × 1.46 | 2,952 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Tail.png" width="64"> | `Trait_Tail` | **needed** | icon of the trait | 0.69 × 2.88 × 2.57 | 804 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Slime.png" width="64"> | `Trait_Slime` | **needed** | icon of the trait | 4.73 × 4.7 × 2.9 | 4,410 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Glow.png" width="64"> | `Trait_Glow` | **needed** | icon of the trait | 3.27 × 3.28 × 3.19 | 1,838 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Spikes.png" width="64"> | `Trait_Spikes` | **needed** | icon of the trait | 1.32 × 1.67 × 1.93 | 184 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Fungus.png" width="64"> | `Trait_Fungus` | **needed** | icon of the trait | 1.74 × 1.4 × 1.56 | 2,112 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Wings.png" width="64"> | `Trait_Wings` | **needed** | icon of the trait | 3.09 × 1.87 × 1.52 | 2,680 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Crystal.png" width="64"> | `Trait_Crystal` | **needed** | icon of the trait | 2.11 × 1.38 × 1.64 | 228 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Void.png" width="64"> | `Trait_Void` | **needed** | icon of the trait | 2.35 × 2.64 × 2.71 | 1,782 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Gold.png" width="64"> | `Aura_Gold` | **needed** | icon of the aura | 4.76 × 4.76 × 3.2 | 1,920 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Diamond.png" width="64"> | `Aura_Diamond` | **needed** | icon of the aura | 4.81 × 4.74 × 3.28 | 2,308 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Rainbow.png" width="64"> | `Aura_Rainbow` | **needed** | icon of the aura | 4.78 × 4.78 × 3.45 | 1,190 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Shadow.png" width="64"> | `Aura_Shadow` | **needed** | icon of the aura | 5.23 × 5 × 2.93 | 3,192 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Cosmic.png" width="64"> | `Aura_Cosmic` | **needed** | icon of the aura | 4.9 × 4.84 × 3.37 | 3,072 | `BodySlot_spine` |
 
 ## Splice Lab island
 
@@ -203,43 +255,23 @@ Ready for later updates (mythic bodies, event traits, trading and VIP areas) or 
 
 | | Model | Status | Use in v0.2 | Size (studs) | Tris | Script parts |
 |---|---|---|---|---|---|---|
-| <img src="../../previews/icons/Body_Axolotl.png" width="64"> | `Body_Axolotl` | later | body for a later update | 4.16 × 5 × 2.89 | 9,394 |  |
-| <img src="../../previews/icons/Body_Yeti.png" width="64"> | `Body_Yeti` | later | body for a later update | 3.24 × 3.24 × 3.3 | 8,636 |  |
-| <img src="../../previews/icons/Body_Kraken.png" width="64"> | `Body_Kraken` | later | body for a later update | 3.87 × 3.74 × 3.14 | 8,172 |  |
-| <img src="../../previews/icons/Body_Griffin.png" width="64"> | `Body_Griffin` | later | body for a later update | 2.87 × 3.77 × 3.11 | 8,298 | `BodySlot_wings`, `BodySlot_tail` |
-| <img src="../../previews/icons/Body_Kitsune.png" width="64"> | `Body_Kitsune` | later | body for a later update | 3.71 × 4.17 × 3.9 | 7,342 | `BodySlot_tail` |
-| <img src="../../previews/icons/Body_Dragon.png" width="64"> | `Body_Dragon` | later | body for a later update | 3.12 × 3.02 × 3.56 | 8,106 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail`, `BodySlot_spine` |
-| <img src="../../previews/icons/Body_Unicorn.png" width="64"> | `Body_Unicorn` | later | body for a later update | 2.52 × 4.31 × 3.43 | 8,724 | `BodySlot_forehead`, `BodySlot_spine`, `BodySlot_tail` |
-| <img src="../../previews/icons/Body_Phoenix.png" width="64"> | `Body_Phoenix` | later | body for a later update | 2.8 × 3.07 × 3.38 | 6,918 | `BodySlot_hat`, `BodySlot_wings`, `BodySlot_tail` |
-| <img src="../../previews/icons/Body_Angel.png" width="64"> | `Body_Angel` | later | body for a later update | 3.42 × 2.43 × 4.03 | 8,356 | `BodySlot_wings` |
-| <img src="../../previews/icons/Body_Demon.png" width="64"> | `Body_Demon` | later | body for a later update | 3.32 × 2.77 × 3.4 | 5,510 | `BodySlot_horns`, `BodySlot_wings`, `BodySlot_tail` |
-| <img src="../../previews/icons/Trait_Pumpkin.png" width="64"> | `Trait_Pumpkin` | later | event / mythic trait for a later update | 1.24 × 1.24 × 1.25 | 2,880 |  |
-| <img src="../../previews/icons/Trait_Frostbite.png" width="64"> | `Trait_Frostbite` | later | event / mythic trait for a later update | 3.8 × 3.78 × 0.99 | 2,742 |  |
-| <img src="../../previews/icons/Trait_Cosmic.png" width="64"> | `Trait_Cosmic` | later | event / mythic trait for a later update | 5.18 × 1.01 × 1.56 | 940 |  |
-| <img src="../../previews/icons/Trait_DevilTail.png" width="64"> | `Trait_DevilTail` | later | event / mythic trait for a later update | 1.66 × 0.87 × 1.85 | 748 |  |
-| <img src="../../previews/icons/Trait_DemonHorns.png" width="64"> | `Trait_DemonHorns` | later | event / mythic trait for a later update | 2.05 × 0.58 × 1.32 | 920 |  |
-| <img src="../../previews/icons/Trait_Mane.png" width="64"> | `Trait_Mane` | later | event / mythic trait for a later update | 0.7 × 2.76 × 2.53 | 1,848 |  |
-| <img src="../../previews/icons/Trait_Tentacles.png" width="64"> | `Trait_Tentacles` | later | event / mythic trait for a later update | 4.32 × 3.92 × 0.76 | 2,384 |  |
-| <img src="../../previews/icons/Trait_Halo.png" width="64"> | `Trait_Halo` | later | event / mythic trait for a later update | 2.05 × 2.01 × 0.85 | 948 |  |
-| <img src="../../previews/icons/Trait_Cloud.png" width="64"> | `Trait_Cloud` | later | event / mythic trait for a later update | 4.68 × 4.73 × 0.62 | 2,896 |  |
-| <img src="../../previews/icons/Trait_DragonWings.png" width="64"> | `Trait_DragonWings` | later | event / mythic trait for a later update | 3.99 × 1.08 × 1.76 | 1,220 |  |
-| <img src="../../previews/icons/Trait_Flame.png" width="64"> | `Trait_Flame` | later | event / mythic trait for a later update | 1.47 × 1.05 × 1.46 | 468 |  |
-| <img src="../../previews/icons/Trait_FoxTails.png" width="64"> | `Trait_FoxTails` | later | event / mythic trait for a later update | 2.56 × 1.73 × 2.37 | 1,488 |  |
-| <img src="../../previews/icons/Trait_UnicornHorn.png" width="64"> | `Trait_UnicornHorn` | later | event / mythic trait for a later update | 0.55 × 0.96 × 1.77 | 458 |  |
-| <img src="../../previews/icons/Trait_AngelWings.png" width="64"> | `Trait_AngelWings` | later | event / mythic trait for a later update | 5.91 × 1.26 × 1.49 | 5,832 |  |
-| <img src="../../previews/icons/Trait_Crown.png" width="64"> | `Trait_Crown` | later | event / mythic trait for a later update | 1.31 × 1.31 × 0.85 | 1,262 |  |
-| <img src="../../previews/icons/Aura_Toxic.png" width="64"> | `Aura_Toxic` | later | spare aura (not in v0.2) | 4.52 × 4.52 × 2.91 | 2,592 |  |
-| <img src="../../previews/icons/Aura_Void.png" width="64"> | `Aura_Void` | later | spare aura (not in v0.2) | 4.79 × 4.79 × 3.16 | 2,936 |  |
-| <img src="../../previews/icons/Kit_Axolotl.png" width="64"> | `Kit_Axolotl` | later | kit for a later body | 5.62 × 5.96 × 3.45 | 73,376 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Yeti.png" width="64"> | `Kit_Yeti` | later | kit for a later body | 6.21 × 5.2 × 4.4 | 72,618 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Kraken.png" width="64"> | `Kit_Kraken` | later | kit for a later body | 6.21 × 5.6 × 4.41 | 72,154 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Griffin.png" width="64"> | `Kit_Griffin` | later | kit for a later body | 5.62 × 5.1 × 3.89 | 72,280 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Kitsune.png" width="64"> | `Kit_Kitsune` | later | kit for a later body | 5.62 × 4.89 × 4.16 | 71,324 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Dragon.png" width="64"> | `Kit_Dragon` | later | kit for a later body | 5.62 × 4.91 × 4.35 | 72,088 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Unicorn.png" width="64"> | `Kit_Unicorn` | later | kit for a later body | 5.62 × 5.39 × 3.84 | 72,706 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Phoenix.png" width="64"> | `Kit_Phoenix` | later | kit for a later body | 5.91 × 4.48 × 3.68 | 70,900 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Angel.png" width="64"> | `Kit_Angel` | later | kit for a later body | 5.44 × 4.45 × 4.32 | 72,338 | `Body, Trait_*, Aura_*, Element_*, Feral` |
-| <img src="../../previews/icons/Kit_Demon.png" width="64"> | `Kit_Demon` | later | kit for a later body | 5.2 × 4.04 × 4.18 | 69,492 | `Body, Trait_*, Aura_*, Element_*, Feral` |
+| <img src="../../previews/icons/Trait_Pumpkin.png" width="64"> | `Trait_Pumpkin` | later | event / mythic trait for a later update | 1.2 × 1.98 × 2.39 | 2,536 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Frostbite.png" width="64"> | `Trait_Frostbite` | later | event / mythic trait for a later update | 3.86 × 3.94 × 2.75 | 2,766 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Cosmic.png" width="64"> | `Trait_Cosmic` | later | event / mythic trait for a later update | 4.98 × 2.19 × 2.17 | 964 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_DevilTail.png" width="64"> | `Trait_DevilTail` | later | event / mythic trait for a later update | 1.83 × 2.11 × 2.47 | 504 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_DemonHorns.png" width="64"> | `Trait_DemonHorns` | later | event / mythic trait for a later update | 1.52 × 2.31 × 2.5 | 1,864 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Mane.png" width="64"> | `Trait_Mane` | later | event / mythic trait for a later update | 0.71 × 2.38 × 2.41 | 936 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Tentacles.png" width="64"> | `Trait_Tentacles` | later | event / mythic trait for a later update | 4.72 × 4.17 × 2.92 | 2,760 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Halo.png" width="64"> | `Trait_Halo` | later | event / mythic trait for a later update | 2.24 × 2.71 × 2.57 | 1,536 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Cloud.png" width="64"> | `Trait_Cloud` | later | event / mythic trait for a later update | 4.92 × 5.06 × 2.9 | 2,592 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_DragonWings.png" width="64"> | `Trait_DragonWings` | later | event / mythic trait for a later update | 4.42 × 1.89 × 2.19 | 1,664 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Flame.png" width="64"> | `Trait_Flame` | later | event / mythic trait for a later update | 1.67 × 1.94 × 2.77 | 704 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_FoxTails.png" width="64"> | `Trait_FoxTails` | later | event / mythic trait for a later update | 2.32 × 2.93 × 2.45 | 1,314 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_UnicornHorn.png" width="64"> | `Trait_UnicornHorn` | later | event / mythic trait for a later update | 0.68 × 3.05 × 2.36 | 604 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_AngelWings.png" width="64"> | `Trait_AngelWings` | later | event / mythic trait for a later update | 6.22 × 2.02 × 1.79 | 3,268 | `BodySlot_spine` |
+| <img src="../../previews/icons/Trait_Crown.png" width="64"> | `Trait_Crown` | later | event / mythic trait for a later update | 1.19 × 2.25 × 2.19 | 206 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Toxic.png" width="64"> | `Aura_Toxic` | later | spare aura (not in v0.2) | 4.78 × 4.78 × 2.91 | 2,968 | `BodySlot_spine` |
+| <img src="../../previews/icons/Aura_Void.png" width="64"> | `Aura_Void` | later | spare aura (not in v0.2) | 5.08 × 5.08 × 3.16 | 2,960 | `BodySlot_spine` |
 | <img src="../../previews/icons/Lab_Tank.png" width="64"> | `Lab_Tank` | later | first-design machine | 6.5 × 7.2 × 8.68 | 5,030 |  |
 | <img src="../../previews/icons/Lab_TankSlot_Locked.png" width="64"> | `Lab_TankSlot_Locked` | later | first-design machine | 6.46 × 6.46 × 4.27 | 4,396 | `…_Lock` |
 | <img src="../../previews/icons/Lab_DexTerminal.png" width="64"> | `Lab_DexTerminal` | later | first-design machine | 5.97 × 2.89 × 8.22 | 4,816 | `…_Screen` |

@@ -13,7 +13,7 @@ Start with `1_Designs/00_Overview.png` to see all 8 boards at once.
 | `2_Animations/` | 9 MP4 clips of the boards moving (30 fps, no sound) | How every screen moves |
 | `3_Intro_Video/` | `Intro_Revolution.mp4` (the intro), its storyboard, and Professor Helix's two portraits | The first-join intro (see "The intro video" below) |
 | `4_Roblox_Code/` | Three ModuleScripts: `UIAnim.lua` (every UI animation), `SpliceToss.lua` (the splice animation in the world) and `GlitchName.lua` (the scrambled Glitched tier name) | Paste into Studio (steps 1 and 11b below) |
-| `5_Icons/` | The 40 renders the UI uses, 512×512 transparent PNGs | Upload to Roblox (step 2 below) |
+| `5_Icons/` | The 60 renders the UI uses (all 32 bodies included), 512×512 transparent PNGs | Upload to Roblox (step 2 below) |
 | `6_Specs/UI_Redesign.md` | The full UI spec: sizes, colours, every panel, every timing | Exact numbers while you build |
 | `6_Specs/Story_and_Intro.md` | The story and the intro, card by card | Building the intro |
 | `6_Specs/Splice_Animation.md` | The splice animation, beat by beat: timings, tier effects, body mutation, Glitched, skip | Building the splice |
@@ -34,7 +34,7 @@ click the buttons, tabs and cards, and every board animates.
 |---|---|
 | `01_HUD.png` | The whole HUD on a phone in landscape, kept small so the game shows: top bar (level, Biomass, DNA Shards, rank), bonus chips, travel buttons, banners, a toast, the quest tracker, the side menu, the storage strip, the bottom-left row, the Splicer dock, SMASH and AUTO |
 | `02_HUD_Situational.png` | HUD pieces that only show sometimes: hit flash and sprint, sky climb timer, trade pill, fishing reel, tutorial hint, egg stand card, placement mode |
-| `03_Panel_Kit_and_My_Mutants.png` | My Mutants as the model panel, then every shared part: buttons in all states, the 6 rarity cards, toggle, badge, timer, progress bar |
+| `03_Panel_Kit_and_My_Mutants.png` | My Mutants as the model panel, then every shared part: buttons in all states, the 12 rarity cards (Common to Glitched), toggle, badge, timer, progress bar |
 | `04_All_27_Panels.png` | All 27 panels at half size, each with its own header colour, icon and content |
 | `05_Popups_and_Small_Windows.png` | The automatic pop-up line (Daily Reward, Welcome back, Gift), 14 small windows and 4 odds tables |
 | `06_Reward_Screens.png` | 10 reward screens: splice reveal, crate reveal, prestige, rebirth, egg hatch, the Mutant Wheel reveal (case style), fish catch, thank you card, LEVEL N!, QUEST COMPLETE! |
@@ -78,7 +78,7 @@ shines by itself.
 
 ### Step 2: upload the icons
 
-1. View → **Asset Manager** → Images → **Bulk Import**, and pick all 40 PNGs in `5_Icons/`.
+1. View → **Asset Manager** → Images → **Bulk Import**, and pick all 60 PNGs in `5_Icons/`.
 2. When they finish uploading, right-click each one → **Copy Asset ID**, and keep the IDs in one ModuleScript
    so the UI code can find them by name:
 

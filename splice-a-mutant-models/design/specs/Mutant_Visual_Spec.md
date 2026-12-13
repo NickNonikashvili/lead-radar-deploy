@@ -12,9 +12,9 @@ Each body has a kit, `Kit_<Body>`: the body plus **every** trait, aura, element 
 pre-fitted, each as its own named part. Building a mutant = cloning the kit and deleting the parts its DNA
 doesn't have.
 
-| DNA field | v0.2 values | Kit part(s) shown | Extra effect (code) |
+| DNA field | Values | Kit part(s) shown | Extra effect (code) |
 |---|---|---|---|
-| `body` | Blob, Slug, Crab, Frog, Bat, Worm | `Body` (renamed `Core`), plus `Body__Neon_*` / `Body__Glass_*` if any | — |
+| `body` | 32 bodies in 12 tiers (section 2) | `Body` (renamed `Core`), plus `Body__Neon_*` / `Body__Glass_*` if any | — |
 | `traits` (up to 4) | 12 traits | `Trait_<Name>` (+ its `__Neon_` / `__Glass_` parts) | Tiny / Giant: scale only |
 | `aura` (index 1–6) | Normal, Gold, Diamond, Rainbow, Shadow, Cosmic | `Aura_<Name>` (none for Normal) | palette swap, Highlight, sparkles (Diamond and up) |
 | `element` (optional) | Water, Fire, Acid, Lightning | `Element_<Name>` | element particles |
@@ -23,27 +23,58 @@ doesn't have.
 Kit names: `Body`, `Trait_*`, `Aura_*`, `Element_*`, `Feral`, `BodySlot_*`. A name may end in `__Neon_<Colour>` or
 `__Glass_<Colour>_<NN>`: those are parts of the same group in another material.
 
-## 2. Bodies (v0.2)
+## 2. Bodies (v0.3: 32 bodies in 12 tiers)
 
 ![Bodies](../../previews/sheets/MutantBodies.png)
 
-| Body | Power | Look | Size (W × D × H studs, kit scale 1) | Main colour (palette) | `Config.Bodies` colour today |
-|---|---|---|---|---|---|
-| Blob | 1 | mint gumdrop slime with a curl on top | 3.3 × 3.3 × 3.1 | `#7BE8B3` SlimeMint | (150, 220, 130) |
-| Slug | 2.5 | lilac slug with eye stalks | 2.1 × 4.6 × 3.8 | `#C7A6F7` Lilac | (200, 170, 225) |
-| Crab | 6 | coral crab with big mitten claws | 5.1 × 3.5 × 3.1 | `#FF8B6A` Coral | (235, 125, 100) |
-| Frog | 15 | chubby green frog | 3.2 × 2.7 × 2.6 | `#8EDB5C` Frog | (110, 205, 180) |
-| Bat | 40 | round plum bat with tiny fangs | 4.6 × 2.3 × 3.2 | `#9A86DA` Plum | (125, 115, 180) |
-| Worm | 100 | pink banded worm rising up | 2.0 × 3.9 × 3.6 | `#FFB0BE` Worm | (245, 200, 120) |
+The tiers, odds and how each body is unlocked are in `Rarity_Tiers_and_Bodies.md`. Sizes are the body alone at
+kit scale 1 (traits and auras add to it).
 
-* **Change `Config.Bodies[...].color` to the palette colour** in the table, so UI chips, the built-in fallback shapes
-  and the meshes agree. The Frog (teal in code, green mesh) and the Worm (sand in code, pink mesh) differ most.
-* Every body has big shiny eyes, a small smile and blush cheeks. Bodies are **friendly in every state**: the
-  feral brows (section 6) are the only "angry" signal.
-* Bigger power does **not** mean a bigger body. Size comes only from Tiny / Giant and the code's scale.
-* The kits for the extra bodies (Axolotl, and the mythic pack: Yeti, Kraken, Griffin, Kitsune, Dragon, Unicorn,
-  Phoenix, Angel, Demon) are ready for a later update. They work with the same drop-in: add them to
-  `Config.Bodies` and import their kits.
+| Body | Tier | Power | Look | Size (W × D × H studs) |
+|---|---|---|---|---|
+| Blob | Common | 1 | toxic ooze leaning forward, jagged maw, glowing cracks, swallowed bones | 4.0 × 3.9 × 3.0 |
+| Beetle | Common | 1.5 | armoured rhino beetle, glossy split wing cases with a neon seam, big forked horn | 3.8 × 4.2 × 3.2 |
+| Rat | Common | 2 | hunched sewer rat, yellowed incisors, torn ear, red glowing eyes, whip tail | 2.8 × 4.0 × 2.9 |
+| Slug | Common | 2.5 | spiny sea-slug, rows of neon-tipped cerata, stalk eyes, ridged rhinophores | 1.7 × 3.9 × 2.8 |
+| Scorpion | Uncommon | 4 | sand scorpion, plated back, big pincers, arched tail with a neon stinger | 3.8 × 4.7 × 3.4 |
+| Crab | Uncommon | 6 | armoured crab, one huge crusher claw, spiked shell edge, eyes on stalks | 4.4 × 3.6 × 3.5 |
+| Axolotl | Uncommon | 8 | sleek axolotl, neon gill fronds, jagged crest, finned tail, toothy mouth | 3.2 × 4.0 × 2.9 |
+| Spider | Uncommon | 10 | long-legged widow, neon hourglass, glowing eye cluster, fangs, bristles | 4.0 × 4.5 × 3.1 |
+| Frog | Rare | 15 | crouched poison-dart frog with slit eyes, toxin glands, black spots and neon stripes | 3.3 × 3.1 × 2.8 |
+| Mantis | Rare | 22 | tall mantis with serrated scythe arms, a triangle head and glowing compound eyes | 2.4 × 3.4 × 4.1 |
+| Shark | Rare | 30 | land shark on two clawed legs, open jaw with rows of teeth, gills and a scar | 2.4 × 3.8 × 3.5 |
+| Bat | Rare | 40 | crouched vampire bat with raised leathery wings, huge ears, fangs and red glowing eyes | 4.6 × 1.9 × 3.6 |
+| Wolf | Epic | 60 | dire wolf with a spiked mane, glowing eyes, shoulder plates and neon scars | 1.5 × 4.4 × 3.2 |
+| Worm | Epic | 100 | armoured sandworm rearing out of the sand, round maw ringed with teeth, back spikes | 3.0 × 4.0 × 4.1 |
+| Yeti | Epic | 130 | hulking horned yeti with ice-crystal shoulder armour, long clawed arms and glowing eyes | 4.1 × 2.4 × 3.7 |
+| Kraken | Legendary | 180 | abyssal octopus with a bone beak, hooked tentacles and glowing pink suckers | 3.8 × 3.8 × 4.1 |
+| Griffin | Legendary | 280 | eagle-headed lion with a hooked gold beak, big folded wings and gold talons | 2.3 × 4.2 × 3.9 |
+| Hydra | Legendary | 420 | three fanged serpent heads with frills and horns on a squat clawed body | 3.7 × 3.9 × 4.2 |
+| Kitsune | Mythic | 600 | sleek spirit fox, red war paint, three tails tipped with cyan spirit flames | 3.0 × 4.3 × 4.2 |
+| Unicorn | Mythic | 850 | armoured war unicorn in royal and gold barding with a crystal horn and blade mane | 1.2 × 4.1 × 4.2 |
+| Dragon | Mythic | 1,200 | royal-blue dragon with gold horns, a glowing furnace chest and huge wings | 4.2 × 4.5 × 4.5 |
+| Reaper | Secret | 1,800 | floating hooded wraith in a tattered cloak, glowing eyes in the dark hood, bony claws and a scythe | 3.8 × 3.8 × 4.4 |
+| Golem | Secret | 2,600 | hulking obsidian golem of faceted rock, lava cracks, a glowing chest core and obsidian shards | 4.2 × 2.2 × 3.7 |
+| Demon | Secret | 3,600 | horned demon on hooves with bat wings, a spade tail, black armour and burning eyes | 3.7 × 2.5 × 4.4 |
+| Angel | Divine | 5,500 | armoured seraph with a glowing visor, four blade-feathered wings, a sun halo, a radiant sword and an orb of light | 4.5 × 2.2 × 4.4 |
+| Phoenix | Divine | 8,000 | fire bird with a flaming crest, swept burning wings and long blazing tail plumes | 3.8 × 3.4 × 4.5 |
+| Moonmoth | Celestial | 14,000 | furry lunar moth with huge night wings, neon crescent moons, feathery antennae and glowing compound eyes | 4.4 × 2.8 × 4.3 |
+| Starwhale | Celestial | 20,000 | floating whale with neon constellations, a crystal horn, stern toothy jaw and a stardust trail to the ground | 3.9 × 4.4 × 3.9 |
+| Leviathan | Cosmic | 35,000 | coiled cosmic sea-serpent rearing up, horned fanged head, nebula fins, neon pink markings and star specks | 3.3 × 3.5 × 4.6 |
+| Sentinel | Cosmic | 50,000 | floating armoured titan around a black-hole core, one cyan visor, big clawed gauntlets and hovering legs | 3.9 × 1.9 × 4.3 |
+| Ouroboros | Eternal | 90,000 | golden horned serpent biting its own tail, an upright living ring of scutes and glowing runes around a floating sun orb | 4.5 × 1.2 × 4.4 |
+| Glitch | Glitched (`?@$73.gndkx!`) | 250,000 | corrupted voxel beast of shifted slices, cyan/magenta RGB ghosts, a missing-texture patch and broken cubes coming off it | 2.3 × 4.8 × 3.8 |
+
+* **Cool creatures, not toys.** Sharp, angular shapes, slit or glowing eyes, fangs, claws, horns and armour
+  plates; deep body colours with neon accents (`Art_Style_Guide.md`). No blush, no smiles, no round gumdrop
+  shapes. The world stays chunky and bright; the mutants are what look dangerous.
+* **The tier shows in the accents, not the size.** Higher tiers get more neon, glass and floating parts (the
+  Celestial and Cosmic bodies float or carry their own light; the Glitched body breaks apart into voxels).
+  Bigger power does **not** mean a bigger body: size comes only from Tiny / Giant and the code's scale.
+* Every body stands on z = 0 and fits 4.8 × 5.0 studs on the ground, so any kit fits any plot slot. The
+  Sentinel hovers 0.07 studs over its thrusters.
+* All 32 kits work with the same drop-in: add the body to `Config.Bodies` (its tier comes from
+  `MutantKits.BodyTier`) and import its kit.
 
 ## 3. Traits
 

@@ -9,7 +9,7 @@
 	PrimaryPart "Core", same HoverHeight / Radius attributes, feet at y = 0, facing +Z.
 
 	Install (details: design/specs/Integration_Spec.md)
-	  1. Import fbx/MutantKits/Kit_<Body>.fbx for Blob, Slug, Crab, Frog, Bat, Worm,
+	  1. Import fbx/MutantKits/Kit_<Body>.fbx for Blob, Beetle, Rat, Slug, Scorpion, Crab, Axolotl, Spider, Frog, Mantis, Shark, Bat, Wolf, Worm, Yeti, Kraken, Griffin, Hydra, Kitsune, Unicorn, Dragon, Reaper, Golem, Demon, Angel, Phoenix, Moonmoth, Starwhale, Leviathan, Sentinel, Ouroboros, Glitch,
 	     run ImportFixup on them and put the models (Kit_Blob, Kit_Slug, ...) in
 	     ReplicatedStorage/MutantAssets/Kits. Do not rotate them.
 	  2. Upload textures/Palette_*.png and paste the ids into Kits.PALETTE_IDS below.
