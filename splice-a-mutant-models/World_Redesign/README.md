@@ -10,6 +10,8 @@ UI and the mutants are unchanged.
    the Gateway, the Simulator ring and the Feral Wilds.
 3. `2_Maps/`: top-down maps of each island and of the whole world.
 4. `3_Models/Model_Sheet_*.png`: every new model on one page per group.
+5. `5_Tools/World_Assembled.blend`: the whole world built in Blender (about 6 MB), if you want to fly
+   around it yourself. Open it in Blender 4 or newer.
 
 ## What changed, in short
 
