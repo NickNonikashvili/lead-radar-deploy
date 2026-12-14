@@ -199,24 +199,25 @@ def build_terrain(core, parent):
     # floors (paved)
     for f in L.FLOORS:
         k = f["kind"]
+        top = 0.2 + 0.04 * f.get("layer", 0)      # slab top above the land, as floors.json top_y - 4
         if k == "circle" and f["r"] > 1:
             x, z = f["c"]
             if f.get("half") == "north":
                 arc = [L.compass((x, z), f["r"], a) for a in range(-90, 91, 6)]
                 arc2 = [L.compass((x, z), f["r"] + 1.2, a) for a in range(-90, 91, 6)]
-                slab(arc2, 0.10, 0.4, f.get("trim", "SlabDark"))
-                slab(arc, 0.16, 0.4, f["material"])
+                slab(arc2, top - 0.06, 0.4, f.get("trim", "SlabDark"))
+                slab(arc, top, 0.4, f["material"])
             else:
-                b.cyl((x, -z, -0.3), f["r"] + 1.2, 0.4, f.get("trim", "SlabDark"), segs=64)
-                b.cyl((x, -z, -0.24), f["r"], 0.4, f["material"], segs=64)
+                b.cyl((x, -z, top - 0.46), f["r"] + 1.2, 0.4, f.get("trim", "SlabDark"), segs=64)
+                b.cyl((x, -z, top - 0.4), f["r"], 0.4, f["material"], segs=64)
                 if f.get("inlay"):
-                    b.torus((x, -z, 0.17), f["r"] * 0.42, 0.35, f["inlay"], segs=64, rsegs=4,
+                    b.torus((x, -z, top + 0.01), f["r"] * 0.42, 0.35, f["inlay"], segs=64, rsegs=4,
                             scale=(1, 1, 0.25))
         elif k == "rect":
             x0, x1, z0, z1 = f["x0"], f["x1"], f["z0"], f["z1"]
-            b.box(((x0 + x1) / 2, -(z0 + z1) / 2, -0.1), (x1 - x0 + 2.0, z1 - z0 + 2.0, 0.4), f.get("trim", "SlabDark"),
-                  bevel=0)
-            b.box(((x0 + x1) / 2, -(z0 + z1) / 2, -0.04), (x1 - x0, z1 - z0, 0.4), f["material"], bevel=0)
+            b.box(((x0 + x1) / 2, -(z0 + z1) / 2, top - 0.26), (x1 - x0 + 2.0, z1 - z0 + 2.0, 0.4),
+                  f.get("trim", "SlabDark"), bevel=0)
+            b.box(((x0 + x1) / 2, -(z0 + z1) / 2, top - 0.2), (x1 - x0, z1 - z0, 0.4), f["material"], bevel=0)
         elif k in ("path", "ring"):
             if k == "path":
                 pts = f["pts"]
@@ -228,13 +229,13 @@ def build_terrain(core, parent):
                 L_ = d.length
                 ang = math.atan2(d.y, d.x)
                 mid = (p0 + p1) / 2
-                b.box((mid.x, mid.y, -0.12), (L_ + 0.4, f["w"] + 2.0, 0.4), f.get("trim", "SlabDark"),
+                b.box((mid.x, mid.y, top - 0.26), (L_ + 0.4, f["w"] + 2.0, 0.4), f.get("trim", "SlabDark"),
                       rot=Matrix.Rotation(ang, 3, "Z"), bevel=0)
-                b.box((mid.x, mid.y, -0.06), (L_ + 0.4, f["w"], 0.4), f["material"],
+                b.box((mid.x, mid.y, top - 0.2), (L_ + 0.4, f["w"], 0.4), f["material"],
                       rot=Matrix.Rotation(ang, 3, "Z"), bevel=0)
-            for (xa, za) in pts[1:-1]:
-                b.cyl((xa, -za, -0.32), f["w"] / 2 + 1.0, 0.4, f.get("trim", "SlabDark"), segs=20)
-                b.cyl((xa, -za, -0.26), f["w"] / 2, 0.4, f["material"], segs=20)
+            for (xa, za) in pts[1:-1]:       # joints a hair higher so they never share a plane with the segments
+                b.cyl((xa, -za, top - 0.455), f["w"] / 2 + 1.0, 0.4, f.get("trim", "SlabDark"), segs=20)
+                b.cyl((xa, -za, top - 0.395), f["w"] / 2, 0.4, f["material"], segs=20)
     b.finalize()
 
 

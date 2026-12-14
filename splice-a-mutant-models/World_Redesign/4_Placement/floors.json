@@ -1,5 +1,5 @@
 {
- "about": "Island outlines (coast polygons, x/z) and paved floors. Floors are flat slabs 0.2 above the ground with a 1-stud darker trim (material Slab / trim SlabDark, see the style guide). path = polyline with width w; ring = arc around c from compass a0 to a1 with width w.",
+ "about": "Island outlines (coast polygons, x/z) and paved floors. Floors are flat slabs 0.2 above the ground with a 1-stud darker trim (material Slab / trim SlabDark, see the style guide). top_y is the slab's top, from its layer: 4.20 lab lanes and the Wilds ring, 4.24 avenues, lab front paths and paths, 4.28 round plazas. Floors that touch are never on the same layer, so the higher one covers the other and nothing flickers. path = polyline with width w; ring = arc around c from compass a0 to a1 with width w.",
  "ground_y": 4.0,
  "islands": {
   "Main": {
@@ -1521,62 +1521,68 @@
    "island": "Main",
    "kind": "circle",
    "material": "Slab",
+   "layer": 2,
    "c": [
     0.0,
     0.0
    ],
    "r": 34.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.28
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": -10.0,
    "x1": 10.0,
-   "z0": -80,
+   "z0": -90,
    "z1": -32.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": -10.0,
    "x1": 10.0,
    "z0": 32.0,
    "z1": 66,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
-   "x0": -88,
+   "layer": 1,
+   "x0": -86,
    "x1": -32.0,
    "z0": -10.0,
    "z1": 10.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": 32.0,
-   "x1": 88,
+   "x1": 86,
    "z0": -10.0,
    "z1": 10.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 0,
    "x0": -100.0,
    "x1": -86.0,
    "z0": -106,
@@ -1588,6 +1594,7 @@
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 0,
    "x0": 86.0,
    "x1": 100.0,
    "z0": -106,
@@ -1599,6 +1606,7 @@
    "island": "Main",
    "kind": "circle",
    "material": "Slab",
+   "layer": 2,
    "c": [
     0.0,
     -90.0
@@ -1606,78 +1614,85 @@
    "r": 26,
    "trim": "SlabDark",
    "half": "north",
-   "top_y": 4.2
+   "top_y": 4.28
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": -110.5,
    "x1": -100.0,
    "z0": -86.0,
    "z1": -74.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": -110.5,
    "x1": -100.0,
    "z0": -6.0,
    "z1": 6.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": -110.5,
    "x1": -100.0,
    "z0": 74.0,
    "z1": 86.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": 100.0,
    "x1": 110.5,
    "z0": -86.0,
    "z1": -74.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": 100.0,
    "x1": 110.5,
    "z0": -6.0,
    "z1": 6.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "rect",
    "material": "Slab",
+   "layer": 1,
    "x0": 100.0,
    "x1": 110.5,
    "z0": 74.0,
    "z1": 86.0,
    "trim": "SlabDark",
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "circle",
    "material": "Slab",
+   "layer": 2,
    "c": [
     0.0,
     104.0
@@ -1685,12 +1700,13 @@
    "r": 42.0,
    "trim": "SlabDark",
    "inlay": "Verdigris",
-   "top_y": 4.2
+   "top_y": 4.28
   },
   {
    "island": "Main",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 10,
    "trim": "SlabDark",
    "pts": [
@@ -1707,12 +1723,13 @@
      176.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 7,
    "trim": "SlabDark",
    "pts": [
@@ -1729,12 +1746,13 @@
      -76.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 7,
    "trim": "SlabDark",
    "pts": [
@@ -1751,12 +1769,13 @@
      70.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 7,
    "trim": "SlabDark",
    "pts": [
@@ -1773,12 +1792,13 @@
      -76.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Main",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 7,
    "trim": "SlabDark",
    "pts": [
@@ -1795,12 +1815,13 @@
      70.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Wilds",
    "kind": "path",
    "material": "Slab",
+   "layer": 1,
    "w": 12,
    "trim": "SlabDark",
    "pts": [
@@ -1817,12 +1838,13 @@
      -38.0
     ]
    ],
-   "top_y": 4.2
+   "top_y": 4.24
   },
   {
    "island": "Wilds",
    "kind": "ring",
    "material": "Slab",
+   "layer": 0,
    "c": [
     660.0,
     -150.0

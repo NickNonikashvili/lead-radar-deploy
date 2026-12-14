@@ -104,10 +104,13 @@ def rect_pts(x, z, w, d, yaw):
 
 
 def draw_floors(cv, island):
-    for f in L.FLOORS:
+    for f in sorted(L.FLOORS, key=lambda f: f.get("layer", 0)):    # higher layers on top, as in the game
         if f["island"] != island:
             continue
-        if f["kind"] == "circle" and f["r"] > 1:
+        if f["kind"] == "circle" and f["r"] > 1 and f.get("half") == "north":
+            for rr, col in ((f["r"] + 1.2, COL["slabdark"]), (f["r"], COL["slab"])):
+                cv.poly([L.compass(f["c"], rr, a) for a in range(-90, 91, 6)], col)
+        elif f["kind"] == "circle" and f["r"] > 1:
             cv.circle(f["c"], f["r"] + 1.2, fill=COL["slabdark"])
             cv.circle(f["c"], f["r"], fill=COL["slab"])
             if f.get("inlay"):

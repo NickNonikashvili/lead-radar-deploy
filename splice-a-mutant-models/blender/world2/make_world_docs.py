@@ -68,7 +68,7 @@ def main():
             d["c"] = pt(d["c"])
         if "pts" in fl:
             d["pts"] = [pt(q) for q in fl["pts"]]
-        d["top_y"] = GROUND + 0.2
+        d["top_y"] = round(GROUND + 0.2 + 0.04 * fl["layer"], 2)
         floors.append(d)
     islands = {}
     for k, isl in L.ISLANDS.items():
@@ -87,7 +87,10 @@ def main():
     with open(os.path.join(pdir, "floors.json"), "w") as f:
         json.dump(dict(about="Island outlines (coast polygons, x/z) and paved floors. Floors are flat slabs "
                              "0.2 above the ground with a 1-stud darker trim (material Slab / trim SlabDark, see "
-                             "the style guide). path = polyline with width w; ring = arc around c from compass "
+                             "the style guide). top_y is the slab's top, from its layer: 4.20 lab lanes and the "
+                             "Wilds ring, 4.24 avenues, lab front paths and paths, 4.28 round plazas. Floors that "
+                             "touch are never on the same layer, so the higher one covers the other and nothing "
+                             "flickers. path = polyline with width w; ring = arc around c from compass "
                              "a0 to a1 with width w.",
                        ground_y=GROUND, islands=islands, floors=floors), f, indent=1)
     zones = []

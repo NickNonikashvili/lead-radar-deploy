@@ -84,8 +84,13 @@ def place(island, district, pid, model, x, z, yaw=0.0, y=0.0, fp=None, note="", 
                       kind=kind))
 
 
+# Where floors touch, the higher layer is on top. Floors that touch are never in the same layer:
+# 0 = lab lanes and the Wilds ring, 1 = avenues, lab front paths and other paths, 2 = round plazas.
+FLOOR_LAYER = dict(ring=0, rect=0, path=1, circle=2)
+
+
 def floor(island, kind, material, **kw):
-    d = dict(island=island, kind=kind, material=material)
+    d = dict(island=island, kind=kind, material=material, layer=FLOOR_LAYER[kind])
     d.update(kw)
     FLOORS.append(d)
 
@@ -145,15 +150,17 @@ for k, ang in enumerate((45, 135, 225, 315)):
 
 # --- avenues ---------------------------------------------------------------------------------
 AVE = 10.0      # half width: avenues are 20 studs wide
-floor(MAIN, "rect", "Slab", x0=-AVE, x1=AVE, z0=-80, z1=-HUB_R + 2, trim="SlabDark")       # north avenue
-floor(MAIN, "rect", "Slab", x0=-AVE, x1=AVE, z0=HUB_R - 2, z1=66, trim="SlabDark")         # south avenue
-floor(MAIN, "rect", "Slab", x0=-88, x1=-HUB_R + 2, z0=-AVE, z1=AVE, trim="SlabDark")       # west avenue
-floor(MAIN, "rect", "Slab", x0=HUB_R - 2, x1=88, z0=-AVE, z1=AVE, trim="SlabDark")         # east avenue
+floor(MAIN, "rect", "Slab", x0=-AVE, x1=AVE, z0=-90, z1=-HUB_R + 2, trim="SlabDark", layer=1)       # north avenue (meets the Gateway plaza)
+floor(MAIN, "rect", "Slab", x0=-AVE, x1=AVE, z0=HUB_R - 2, z1=66, trim="SlabDark", layer=1)         # south avenue
+floor(MAIN, "rect", "Slab", x0=-86, x1=-HUB_R + 2, z0=-AVE, z1=AVE, trim="SlabDark", layer=1)       # west avenue (meets the lab lane)
+floor(MAIN, "rect", "Slab", x0=HUB_R - 2, x1=86, z0=-AVE, z1=AVE, trim="SlabDark", layer=1)         # east avenue (meets the lab lane)
 LANE_X = (86.0, 100.0)         # the lab lanes run north-south at |x| 86..100
 floor(MAIN, "rect", "Slab", x0=-LANE_X[1], x1=-LANE_X[0], z0=-106, z1=106, trim="SlabDark")
 floor(MAIN, "rect", "Slab", x0=LANE_X[0], x1=LANE_X[1], z0=-106, z1=106, trim="SlabDark")
 for sx in (-1, 1):             # bollards along the lanes, one every 28 studs, on the lawn side
     for zz in range(-94, 95, 28):
+        if any(abs(zz + 14 - jz) < AVE + 2 for jz in (-76.0, 0.0, 70.0)):
+            continue           # keep the mouths of the avenue and the diagonal paths clear
         place(MAIN, "Lanes", "bollard%s%d" % ("W" if sx < 0 else "E", zz), "Street_Bollard",
               sx * (LANE_X[0] - 1.2), zz + 14, 0, fp=("circle", 0.6), kind="decor")
 
@@ -194,7 +201,7 @@ for side, sx in (("W", -1), ("E", 1)):
               label="Lab %d" % n)
         (ax_, az_), (bx_, bz_) = lp(-2.0, -6.0), lp(HOUSE_D0 + 0.5, 6.0)   # front path: lane -> lab door
         floor(MAIN, "rect", "Slab", x0=min(ax_, bx_), x1=max(ax_, bx_), z0=min(az_, bz_), z1=max(az_, bz_),
-              trim="SlabDark")
+              trim="SlabDark", layer=1)
         px, pz = lp(4.0, 18.0)
         place(MAIN, "Labs", "lab%d_pedestal" % n, "Home_Pedestal", px, pz, yaw, fp=("circle", 3.2),
               note="Best mutant on show, in the front yard where everyone walking past sees it.")
@@ -564,6 +571,9 @@ for ai, (aid, alabel, a0, a1, lvl, ground, decor, boss) in enumerate(W_AREAS):
             continue
         if any(math.hypot(x - q["x"], z - q["z"]) < 8 for q in PLACE if q["island"] == WILDS):
             continue
+        da = math.radians(abs(((a - ARRIVAL_ANG + 180) % 360) - 180))
+        if da < math.pi / 2 and rr * math.sin(da) < 11:
+            continue           # keep the causeway from the arrival pad to the crater clear
         made += 1
         m = (decor + W_EXTRA[aid])[made % (len(decor) + len(W_EXTRA[aid]))]
         place(WILDS, aid, "%s_decor%02d" % (aid, made), m, x, z, _rw.uniform(0, 360), fp=("circle", 4), kind="decor")

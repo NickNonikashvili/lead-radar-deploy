@@ -46,7 +46,7 @@ GlassGreen, …). They live in cells of the same 16 × 16 palette texture that u
 
 ## 3. Placing
 
-`placement.json` holds 1,044 placements: Main 348, Simulator 323, Wilds 373.
+`placement.json` holds 1,038 placements: Main 342, Simulator 323, Wilds 373.
 
 - x is east, z is south, y is up. The ground is at y = 4, so `y` is already absolute.
 - `yaw` is the compass direction the model's front faces: 0 = north = −Z, 90 = east.
@@ -78,6 +78,8 @@ GlassGreen, …). They live in cells of the same 16 × 16 palette texture that u
   - The sides are Basalt rock down into the sea.
   - Terrain or parts, your choice; the colours are in the style guide.
 - `floors`: paved areas, slabs 0.2 above the ground with a 1-stud darker trim.
+  - `top_y` is each slab's top, set by its `layer`: 4.20 for the lab lanes and the Wilds ring (layer 0), 4.24 for the avenues, the lab front paths and the other paths (layer 1), 4.28 for the round plazas (layer 2). Floors that touch are never on the same layer, so where they meet the higher one covers the other (trim included) and nothing flickers. Keep it that way if you move floors.
+  - At the bends of a `path` or `ring`, add a round joint (a cylinder of the path's width) 0.005 higher than the segments.
   - `circle` (c, r; `half: north` for the Gateway plaza; `inlay` = a thin Verdigris ring at 0.42 r)
   - `rect` (x0..x1, z0..z1)
   - `path` (a polyline of width w)
