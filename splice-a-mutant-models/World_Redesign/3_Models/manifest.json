@@ -1,0 +1,5302 @@
+[
+ {
+  "name": "Hub_HelixTower",
+  "category": "W2_Hub",
+  "desc": "The island's landmark: a glass seed-vault drum at the base, a tapered graphite spire wrapped in a DNA helix, and a big glass seed on a crown of ribs. Top deck at 66 studs.",
+  "dims": [
+   26.0,
+   26.0,
+   88.85
+  ],
+  "tris": 14182,
+  "parts": [
+   {
+    "name": "Hub_HelixTower",
+    "cls": "paint",
+    "tris": 7602
+   },
+   {
+    "name": "Hub_HelixTower__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 980
+   },
+   {
+    "name": "Hub_HelixTower__Glass_GlassGreen_35",
+    "cls": "glass",
+    "tris": 48
+   },
+   {
+    "name": "Hub_HelixTower__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 60
+   },
+   {
+    "name": "Hub_HelixTower__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 1020
+   },
+   {
+    "name": "Hub_HelixTower_Helix",
+    "cls": "paint",
+    "tris": 2712
+   },
+   {
+    "name": "Hub_HelixTower_Helix__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 460
+   },
+   {
+    "name": "Hub_HelixTower_Helix__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 460
+   },
+   {
+    "name": "Hub_HelixTower__Glass_GlassGreen_40",
+    "cls": "glass",
+    "tris": 840
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.22
+    ],
+    "margin": 1.02
+   },
+   "deck_height": 66.0
+  }
+ },
+ {
+  "name": "Hub_SpawnPad",
+  "category": "W2_Hub",
+  "desc": "Spawn / arrival pad: a low hex pad with a cyan ring and a DNA inlay.",
+  "dims": [
+   12.4,
+   14.0,
+   0.89
+  ],
+  "tris": 1016,
+  "parts": [
+   {
+    "name": "Hub_SpawnPad",
+    "cls": "paint",
+    "tris": 876
+   },
+   {
+    "name": "Hub_SpawnPad__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Hub_SpawnPad__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 48
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.9
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hub_QuestBoard",
+  "category": "W2_Hub",
+  "desc": "Quest Board: a graphite frame with a screen, a small canopy and pinned job cards.",
+  "dims": [
+   9.41,
+   2.5,
+   7.39
+  ],
+  "tris": 3568,
+  "parts": [
+   {
+    "name": "Hub_QuestBoard",
+    "cls": "paint",
+    "tris": 1052
+   },
+   {
+    "name": "Hub_QuestBoard_Board",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hub_QuestBoard__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 2428
+   },
+   {
+    "name": "Hub_QuestBoard__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hub_Gateway",
+  "category": "W2_Hub",
+  "desc": "Gateway: one frame with two portal rings (Mutant Simulator on the left, Feral Wilds on the right), name boards above each.",
+  "dims": [
+   46.06,
+   9.0,
+   23.4
+  ],
+  "tris": 12172,
+  "parts": [
+   {
+    "name": "Hub_Gateway",
+    "cls": "paint",
+    "tris": 4988
+   },
+   {
+    "name": "Hub_Gateway__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 3252
+   },
+   {
+    "name": "Hub_Gateway_PortalSim__Glass_DNA_55",
+    "cls": "glass",
+    "tris": 156
+   },
+   {
+    "name": "Hub_Gateway_SignSim",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hub_Gateway__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 2792
+   },
+   {
+    "name": "Hub_Gateway_PortalWilds__Glass_Orange_55",
+    "cls": "glass",
+    "tris": 156
+   },
+   {
+    "name": "Hub_Gateway_SignWilds",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hub_Gateway__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Hub_Gateway__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 640
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.22
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Climb_Pad",
+  "category": "W2_Hub",
+  "desc": "Sky Climb: round step, 4.2 across, on a bracket arm that reaches 11.9 studs back to the tower (towards the step's right, local -X). Walking surface 3 studs above the pivot.",
+  "dims": [
+   14.12,
+   4.44,
+   4.41
+  ],
+  "tris": 692,
+  "parts": [
+   {
+    "name": "Climb_Pad",
+    "cls": "paint",
+    "tris": 424
+   },
+   {
+    "name": "Climb_Pad__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 268
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Climb_Beam",
+  "category": "W2_Hub",
+  "desc": "Sky Climb: narrow beam step, 7 long and 1.6 wide, on a bracket arm that reaches 13.9 studs back to the tower (local -X). Walking surface 3 studs above the pivot.",
+  "dims": [
+   14.78,
+   7.1,
+   4.41
+  ],
+  "tris": 440,
+  "parts": [
+   {
+    "name": "Climb_Beam",
+    "cls": "paint",
+    "tris": 308
+   },
+   {
+    "name": "Climb_Beam__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 132
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Climb_Ledge",
+  "category": "W2_Hub",
+  "desc": "Sky Climb: wide ledge, 6 x 3.4, a rest stop, on a bracket arm that reaches 11.9 studs back to the tower (local -X). Walking surface 3 studs above the pivot.",
+  "dims": [
+   15.1,
+   3.52,
+   4.67
+  ],
+  "tris": 832,
+  "parts": [
+   {
+    "name": "Climb_Ledge",
+    "cls": "paint",
+    "tris": 744
+   },
+   {
+    "name": "Climb_Ledge__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 88
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hub_DailyChest",
+  "category": "W2_Hub",
+  "desc": "The Sky Climb reward chest on the tower deck: graphite and brass, glowing seams.",
+  "dims": [
+   4.3,
+   3.4,
+   3.15
+  ],
+  "tris": 388,
+  "parts": [
+   {
+    "name": "Hub_DailyChest",
+    "cls": "paint",
+    "tris": 176
+   },
+   {
+    "name": "Hub_DailyChest_Lid",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Hub_DailyChest__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 124
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_Lab",
+  "category": "W2_Home",
+  "desc": "Player lab: a greenhouse lab with a glass barrel roof. 46 x 28 studs, 15 tall. Inside: 3 splicer bays on the back wall, a Dex niche on the left, 3 incubator nests on the right, back door to the garden.",
+  "dims": [
+   47.38,
+   35.3,
+   15.0
+  ],
+  "tris": 11404,
+  "parts": [
+   {
+    "name": "Home_Lab",
+    "cls": "paint",
+    "tris": 8728
+   },
+   {
+    "name": "Home_Lab_Door",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Home_Lab_Door__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 120
+   },
+   {
+    "name": "Home_Lab__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 296
+   },
+   {
+    "name": "Home_Lab__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 352
+   },
+   {
+    "name": "Home_Lab__Glass_GlassGreen_42",
+    "cls": "glass",
+    "tris": 352
+   },
+   {
+    "name": "Home_Lab_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Home_Lab_Bay1",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Home_Lab_Bay1__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 48
+   },
+   {
+    "name": "Home_Lab_Bay2",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Home_Lab_Bay2__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 48
+   },
+   {
+    "name": "Home_Lab_Bay3",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Home_Lab_Bay3__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 48
+   },
+   {
+    "name": "Home_Lab_DexSpot",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Home_Lab_Nest1",
+    "cls": "paint",
+    "tris": 124
+   },
+   {
+    "name": "Home_Lab_Nest2",
+    "cls": "paint",
+    "tris": 124
+   },
+   {
+    "name": "Home_Lab_Nest3",
+    "cls": "paint",
+    "tris": 124
+   },
+   {
+    "name": "Home_Lab__Glass_GlassGreen_40",
+    "cls": "glass",
+    "tris": 120
+   },
+   {
+    "name": "Home_Lab__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.62,
+     -1.0,
+     0.55
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Home_Splicer",
+  "category": "W2_Home",
+  "desc": "The splicer machine (one per bay): two glass pods feed a tall glass core with a DNA helix on top. Parts: _PodL, _PodR, _Core, _Helix, _Screen, _Button.",
+  "dims": [
+   10.8,
+   6.8,
+   10.9
+  ],
+  "tris": 6004,
+  "parts": [
+   {
+    "name": "Home_Splicer",
+    "cls": "paint",
+    "tris": 3660
+   },
+   {
+    "name": "Home_Splicer_PodL__Glass_GlassGreen_38",
+    "cls": "glass",
+    "tris": 76
+   },
+   {
+    "name": "Home_Splicer_PodL",
+    "cls": "paint",
+    "tris": 76
+   },
+   {
+    "name": "Home_Splicer__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Home_Splicer_PodR__Glass_GlassGreen_38",
+    "cls": "glass",
+    "tris": 76
+   },
+   {
+    "name": "Home_Splicer_PodR",
+    "cls": "paint",
+    "tris": 76
+   },
+   {
+    "name": "Home_Splicer_Core__Glass_GlassGreen_35",
+    "cls": "glass",
+    "tris": 92
+   },
+   {
+    "name": "Home_Splicer_Core__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 20
+   },
+   {
+    "name": "Home_Splicer_Helix",
+    "cls": "paint",
+    "tris": 984
+   },
+   {
+    "name": "Home_Splicer_Helix__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Home_Splicer_Helix__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Home_Splicer_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Home_Splicer_Button__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 60
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_DexTerminal",
+  "category": "W2_Home",
+  "desc": "Mutant Dex terminal: a console with a big screen and a hologram projector on top. Part _Screen. Replaces the old cartoon head.",
+  "dims": [
+   4.6,
+   3.1,
+   7.68
+  ],
+  "tris": 2144,
+  "parts": [
+   {
+    "name": "Home_DexTerminal",
+    "cls": "paint",
+    "tris": 1256
+   },
+   {
+    "name": "Home_DexTerminal_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Home_DexTerminal__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 276
+   },
+   {
+    "name": "Home_DexTerminal__Glass_GlassGreen_40",
+    "cls": "glass",
+    "tris": 528
+   },
+   {
+    "name": "Home_DexTerminal__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 40
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_Incubator",
+  "category": "W2_Home",
+  "desc": "Egg incubator (3 per lab, on the nests): a glass dome on a warm base with a timer screen. Parts: _Egg (where the egg sits), _Glass, _Screen, _Glow.",
+  "dims": [
+   3.5,
+   3.56,
+   3.32
+  ],
+  "tris": 1688,
+  "parts": [
+   {
+    "name": "Home_Incubator",
+    "cls": "paint",
+    "tris": 776
+   },
+   {
+    "name": "Home_Incubator_Glow__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 224
+   },
+   {
+    "name": "Home_Incubator_Egg",
+    "cls": "paint",
+    "tris": 124
+   },
+   {
+    "name": "Home_Incubator_Glass__Glass_GlassGreen_38",
+    "cls": "glass",
+    "tris": 440
+   },
+   {
+    "name": "Home_Incubator__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Home_Incubator_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_Pedestal",
+  "category": "W2_Home",
+  "desc": "Front-yard pedestal for the owner's best mutant: a round stepped plinth with a name plate. Parts: _Spot (top: the code stands the mutant here), _Plate (SurfaceGui), _Ring.",
+  "dims": [
+   6.3,
+   6.3,
+   2.49
+  ],
+  "tris": 1880,
+  "parts": [
+   {
+    "name": "Home_Pedestal",
+    "cls": "paint",
+    "tris": 1328
+   },
+   {
+    "name": "Home_Pedestal_Ring__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 320
+   },
+   {
+    "name": "Home_Pedestal_Spot",
+    "cls": "paint",
+    "tris": 188
+   },
+   {
+    "name": "Home_Pedestal_Plate",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_GardenWall",
+  "category": "W2_Home",
+  "desc": "Garden wall segment, 8.25 long, 2.6 high: a low concrete wall with a moss top and a glow strip, low enough to see the mutants over it. Built along X.",
+  "dims": [
+   8.27,
+   1.27,
+   2.94
+  ],
+  "tris": 756,
+  "parts": [
+   {
+    "name": "Home_GardenWall",
+    "cls": "paint",
+    "tris": 668
+   },
+   {
+    "name": "Home_GardenWall__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 88
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Home_GardenPost",
+  "category": "W2_Home",
+  "desc": "Garden wall corner / gate post: a square pillar with a glowing cap, 3.6 tall.",
+  "dims": [
+   1.9,
+   1.9,
+   3.9
+  ],
+  "tris": 604,
+  "parts": [
+   {
+    "name": "Home_GardenPost",
+    "cls": "paint",
+    "tris": 132
+   },
+   {
+    "name": "Home_GardenPost__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 196
+   },
+   {
+    "name": "Home_GardenPost__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 276
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Feed_NectarBox",
+  "category": "W2_LabAddons",
+  "desc": "Nectar Box (feeding box tier 1): a timber planter box with nectar flowers and a small sipping tap. Part _Food (the nectar the code fills/empties). 4 x 3.",
+  "dims": [
+   4.3,
+   3.0,
+   3.36
+  ],
+  "tris": 1184,
+  "parts": [
+   {
+    "name": "Feed_NectarBox",
+    "cls": "paint",
+    "tris": 776
+   },
+   {
+    "name": "Feed_NectarBox_Food",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Feed_NectarBox_Food__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Feed_NectarBox__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 320
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Feed_GrowthTrough",
+  "category": "W2_LabAddons",
+  "desc": "Growth Trough (tier 2): a long steel trough of green growth mash on legs, with a hopper. Part _Food. 6 x 2.6.",
+  "dims": [
+   6.0,
+   2.7,
+   3.4
+  ],
+  "tris": 652,
+  "parts": [
+   {
+    "name": "Feed_GrowthTrough",
+    "cls": "paint",
+    "tris": 564
+   },
+   {
+    "name": "Feed_GrowthTrough_Food",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Feed_GrowthTrough__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Feed_MutagenBarrel",
+  "category": "W2_LabAddons",
+  "desc": "Mutagen Barrel (tier 3): a tapped barrel of glowing mutagen in a steel cradle with a drip bowl. Part _Food (the glass gauge). 3.6 x 3.",
+  "dims": [
+   4.02,
+   3.0,
+   3.68
+  ],
+  "tris": 932,
+  "parts": [
+   {
+    "name": "Feed_MutagenBarrel",
+    "cls": "paint",
+    "tris": 844
+   },
+   {
+    "name": "Feed_MutagenBarrel_Food__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Feed_MutagenBarrel__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Feed_GiantChow",
+  "category": "W2_LabAddons",
+  "desc": "Giant Chow (tier 4, for big mutants): a chunky hopper silo pouring into a wide bowl. Part _Food. 5 x 5, 6 tall.",
+  "dims": [
+   5.0,
+   6.2,
+   6.75
+  ],
+  "tris": 1296,
+  "parts": [
+   {
+    "name": "Feed_GiantChow",
+    "cls": "paint",
+    "tris": 880
+   },
+   {
+    "name": "Feed_GiantChow_Food",
+    "cls": "paint",
+    "tris": 160
+   },
+   {
+    "name": "Feed_GiantChow__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 256
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Upgrade_IncomeAmplifier",
+  "category": "W2_LabAddons",
+  "desc": "Income Amplifier: a coil tower with a spinning brass ring and a gold core. Parts _Ring (may spin slowly), _Core.",
+  "dims": [
+   3.6,
+   3.65,
+   6.28
+  ],
+  "tris": 1560,
+  "parts": [
+   {
+    "name": "Upgrade_IncomeAmplifier",
+    "cls": "paint",
+    "tris": 1256
+   },
+   {
+    "name": "Upgrade_IncomeAmplifier__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Upgrade_IncomeAmplifier_Core__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 20
+   },
+   {
+    "name": "Upgrade_IncomeAmplifier_Ring",
+    "cls": "paint",
+    "tris": 240
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Upgrade_LootMagnet",
+  "category": "W2_LabAddons",
+  "desc": "Loot Magnet: a horseshoe magnet dish on a swivel post. Parts _Head (may turn slowly), _Glow.",
+  "dims": [
+   3.6,
+   3.65,
+   5.14
+  ],
+  "tris": 748,
+  "parts": [
+   {
+    "name": "Upgrade_LootMagnet",
+    "cls": "paint",
+    "tris": 288
+   },
+   {
+    "name": "Upgrade_LootMagnet__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Upgrade_LootMagnet_Head",
+    "cls": "paint",
+    "tris": 344
+   },
+   {
+    "name": "Upgrade_LootMagnet_Glow__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 72
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Upgrade_PetTrainer",
+  "category": "W2_LabAddons",
+  "desc": "Pet Trainer: a small treadmill pad with a coach screen arm. Parts _Belt, _Screen.",
+  "dims": [
+   3.6,
+   3.65,
+   4.46
+  ],
+  "tris": 484,
+  "parts": [
+   {
+    "name": "Upgrade_PetTrainer",
+    "cls": "paint",
+    "tris": 264
+   },
+   {
+    "name": "Upgrade_PetTrainer__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 132
+   },
+   {
+    "name": "Upgrade_PetTrainer_Belt",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Upgrade_PetTrainer_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Upgrade_NestWarmer",
+  "category": "W2_LabAddons",
+  "desc": "Nest Warmer: a heat lamp hood over a straw nest ring. Parts _Lamp (glow).",
+  "dims": [
+   3.6,
+   3.65,
+   5.06
+  ],
+  "tris": 720,
+  "parts": [
+   {
+    "name": "Upgrade_NestWarmer",
+    "cls": "paint",
+    "tris": 616
+   },
+   {
+    "name": "Upgrade_NestWarmer__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Upgrade_NestWarmer_Lamp__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 60
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_FlowerPatch",
+  "category": "W2_LabAddons",
+  "desc": "Flower Patch: a low bed of mutant flowers in a concrete edge. 4 x 4.",
+  "dims": [
+   3.71,
+   3.9,
+   2.33
+  ],
+  "tris": 1300,
+  "parts": [
+   {
+    "name": "LabDecor_FlowerPatch",
+    "cls": "paint",
+    "tris": 976
+   },
+   {
+    "name": "LabDecor_FlowerPatch__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 324
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_GlowFern",
+  "category": "W2_LabAddons",
+  "desc": "Glow Fern: a fern clump with glowing tips. 3 across.",
+  "dims": [
+   3.65,
+   3.92,
+   2.19
+  ],
+  "tris": 1396,
+  "parts": [
+   {
+    "name": "LabDecor_GlowFern",
+    "cls": "paint",
+    "tris": 1072
+   },
+   {
+    "name": "LabDecor_GlowFern__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 324
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_LabBench",
+  "category": "W2_LabAddons",
+  "desc": "Lab Bench: a steel bench with flasks, a microscope and a little goo jar. 5 x 2.",
+  "dims": [
+   5.0,
+   2.0,
+   3.57
+  ],
+  "tris": 612,
+  "parts": [
+   {
+    "name": "LabDecor_LabBench",
+    "cls": "paint",
+    "tris": 424
+   },
+   {
+    "name": "LabDecor_LabBench__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 116
+   },
+   {
+    "name": "LabDecor_LabBench__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 36
+   },
+   {
+    "name": "LabDecor_LabBench__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 36
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_GooLily",
+  "category": "W2_LabAddons",
+  "desc": "Goo Lily: a little goo pond with glowing lily pads. 4 across.",
+  "dims": [
+   4.48,
+   4.36,
+   0.78
+  ],
+  "tris": 796,
+  "parts": [
+   {
+    "name": "LabDecor_GooLily",
+    "cls": "paint",
+    "tris": 604
+   },
+   {
+    "name": "LabDecor_GooLily__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 128
+   },
+   {
+    "name": "LabDecor_GooLily__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 64
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_LampPost",
+  "category": "W2_LabAddons",
+  "desc": "Lamp Post (garden): a short twin-pod lamp, 6 tall. Part _Light.",
+  "dims": [
+   3.0,
+   1.5,
+   5.2
+  ],
+  "tris": 780,
+  "parts": [
+   {
+    "name": "LabDecor_LampPost",
+    "cls": "paint",
+    "tris": 580
+   },
+   {
+    "name": "LabDecor_LampPost_Light__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 200
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_GiantMushroom",
+  "category": "W2_LabAddons",
+  "desc": "Giant Mushroom: a purple cap mushroom with glowing gills, 6 tall.",
+  "dims": [
+   5.12,
+   5.2,
+   6.0
+  ],
+  "tris": 1120,
+  "parts": [
+   {
+    "name": "LabDecor_GiantMushroom",
+    "cls": "paint",
+    "tris": 1052
+   },
+   {
+    "name": "LabDecor_GiantMushroom__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 68
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_MutantTree",
+  "category": "W2_LabAddons",
+  "desc": "Mutant Tree: a small spiral-trunk tree with pod fruit, 7 tall.",
+  "dims": [
+   6.27,
+   6.66,
+   7.94
+  ],
+  "tris": 1944,
+  "parts": [
+   {
+    "name": "LabDecor_MutantTree",
+    "cls": "paint",
+    "tris": 1624
+   },
+   {
+    "name": "LabDecor_MutantTree__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 320
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_CrystalRock",
+  "category": "W2_LabAddons",
+  "desc": "Crystal Rock: a basalt rock with cyan crystals. 3 across.",
+  "dims": [
+   2.68,
+   2.04,
+   3.58
+  ],
+  "tris": 142,
+  "parts": [
+   {
+    "name": "LabDecor_CrystalRock",
+    "cls": "paint",
+    "tris": 122
+   },
+   {
+    "name": "LabDecor_CrystalRock__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_TreasurePillar",
+  "category": "W2_LabAddons",
+  "desc": "Treasure Pillar: a short bone-and-brass column with a glowing gem, 5 tall.",
+  "dims": [
+   2.2,
+   2.2,
+   5.45
+  ],
+  "tris": 428,
+  "parts": [
+   {
+    "name": "LabDecor_TreasurePillar",
+    "cls": "paint",
+    "tris": 408
+   },
+   {
+    "name": "LabDecor_TreasurePillar__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "LabDecor_GooFountain",
+  "category": "W2_LabAddons",
+  "desc": "Goo Fountain: a round two-tier fountain with green goo. Part _Goo (may bob gently; Reduced Motion keeps it still). 5 across.",
+  "dims": [
+   5.0,
+   5.0,
+   3.75
+  ],
+  "tris": 664,
+  "parts": [
+   {
+    "name": "LabDecor_GooFountain",
+    "cls": "paint",
+    "tris": 348
+   },
+   {
+    "name": "LabDecor_GooFountain_Goo",
+    "cls": "paint",
+    "tris": 216
+   },
+   {
+    "name": "LabDecor_GooFountain_Goo__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 100
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Lamp",
+  "category": "W2_Street",
+  "desc": "Street lamp: a hooked graphite stalk with a glowing glass pod. 10 tall.",
+  "dims": [
+   4.23,
+   1.8,
+   10.16
+  ],
+  "tris": 1732,
+  "parts": [
+   {
+    "name": "Street_Lamp",
+    "cls": "paint",
+    "tris": 1180
+   },
+   {
+    "name": "Street_Lamp__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 252
+   },
+   {
+    "name": "Street_Lamp__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 300
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_GlowTree",
+  "category": "W2_Flora",
+  "desc": "Glow tree: a twisted trunk, an umbrella of dark fronds and hanging glowing pods. About 15 tall.",
+  "dims": [
+   14.77,
+   14.4,
+   16.57
+  ],
+  "tris": 3004,
+  "parts": [
+   {
+    "name": "Flora_GlowTree",
+    "cls": "paint",
+    "tris": 2284
+   },
+   {
+    "name": "Flora_GlowTree__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 400
+   },
+   {
+    "name": "Flora_GlowTree__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 320
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Bench",
+  "category": "W2_Street",
+  "desc": "Bench: a concrete base with timber slats and a moss tuft. 6 x 2.",
+  "dims": [
+   5.91,
+   1.95,
+   2.45
+  ],
+  "tris": 768,
+  "parts": [
+   {
+    "name": "Street_Bench",
+    "cls": "paint",
+    "tris": 768
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Planter",
+  "category": "W2_Street",
+  "desc": "Planter: a round concrete planter with a glow fern and moss. 7 across.",
+  "dims": [
+   6.9,
+   6.9,
+   3.78
+  ],
+  "tris": 2092,
+  "parts": [
+   {
+    "name": "Street_Planter",
+    "cls": "paint",
+    "tris": 1840
+   },
+   {
+    "name": "Street_Planter__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 252
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Signpost",
+  "category": "W2_Street",
+  "desc": "Signpost: a post with three blank arrow boards. Parts _Arm1.._Arm3 (SurfaceGui: the code writes a district on each and turns it to point the way).",
+  "dims": [
+   4.25,
+   1.5,
+   7.1
+  ],
+  "tris": 416,
+  "parts": [
+   {
+    "name": "Street_Signpost",
+    "cls": "paint",
+    "tris": 132
+   },
+   {
+    "name": "Street_Signpost_Arm1",
+    "cls": "paint",
+    "tris": 80
+   },
+   {
+    "name": "Street_Signpost_Arm2",
+    "cls": "paint",
+    "tris": 80
+   },
+   {
+    "name": "Street_Signpost_Arm3",
+    "cls": "paint",
+    "tris": 80
+   },
+   {
+    "name": "Street_Signpost__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Bollard",
+  "category": "W2_Street",
+  "desc": "Bollard: a short graphite post with a glow band. Marks lane edges. 2.2 tall.",
+  "dims": [
+   1.1,
+   1.1,
+   2.22
+  ],
+  "tris": 348,
+  "parts": [
+   {
+    "name": "Street_Bollard",
+    "cls": "paint",
+    "tris": 304
+   },
+   {
+    "name": "Street_Bollard__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Street_Railing",
+  "category": "W2_Street",
+  "desc": "Railing: a 12-stud segment of graphite railing with a verdigris top rail and a low glow strip. Built along X.",
+  "dims": [
+   12.0,
+   0.8,
+   3.0
+  ],
+  "tris": 276,
+  "parts": [
+   {
+    "name": "Street_Railing",
+    "cls": "paint",
+    "tris": 232
+   },
+   {
+    "name": "Street_Railing__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_PodTree",
+  "category": "W2_Flora",
+  "desc": "Pod tree: a fat bottle trunk with clusters of big glowing seed pods. About 11 tall.",
+  "dims": [
+   8.02,
+   7.99,
+   11.72
+  ],
+  "tris": 2456,
+  "parts": [
+   {
+    "name": "Flora_PodTree",
+    "cls": "paint",
+    "tris": 1656
+   },
+   {
+    "name": "Flora_PodTree__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 400
+   },
+   {
+    "name": "Flora_PodTree__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 400
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_SpireTree",
+  "category": "W2_Flora",
+  "desc": "Spire tree: a tall narrow conifer-like stack of dark fronds with glowing tips. About 14 tall, 6 across.",
+  "dims": [
+   5.51,
+   5.43,
+   15.0
+  ],
+  "tris": 670,
+  "parts": [
+   {
+    "name": "Flora_SpireTree",
+    "cls": "paint",
+    "tris": 130
+   },
+   {
+    "name": "Flora_SpireTree__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 540
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.2
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_CapMushroom",
+  "category": "W2_Flora",
+  "desc": "Cap mushrooms: a cluster of three purple-cap mushrooms with glowing gills. Up to 6 tall.",
+  "dims": [
+   5.44,
+   4.61,
+   6.86
+  ],
+  "tris": 1980,
+  "parts": [
+   {
+    "name": "Flora_CapMushroom",
+    "cls": "paint",
+    "tris": 1800
+   },
+   {
+    "name": "Flora_CapMushroom__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 180
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_Fern",
+  "category": "W2_Flora",
+  "desc": "Fern: a big fern clump, 2.5 tall, 4 across.",
+  "dims": [
+   3.65,
+   4.13,
+   2.43
+  ],
+  "tris": 1356,
+  "parts": [
+   {
+    "name": "Flora_Fern",
+    "cls": "paint",
+    "tris": 1356
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_Bush",
+  "category": "W2_Flora",
+  "desc": "Bush: a rounded mossy bush with a few glowing berries. 4 across, 2.5 tall.",
+  "dims": [
+   4.24,
+   3.5,
+   2.56
+  ],
+  "tris": 964,
+  "parts": [
+   {
+    "name": "Flora_Bush",
+    "cls": "paint",
+    "tris": 784
+   },
+   {
+    "name": "Flora_Bush__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 180
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_GrassClump",
+  "category": "W2_Flora",
+  "desc": "Grass clump: tufts of tall grass blades. 3 across.",
+  "dims": [
+   2.41,
+   1.91,
+   1.98
+  ],
+  "tris": 84,
+  "parts": [
+   {
+    "name": "Flora_GrassClump",
+    "cls": "paint",
+    "tris": 84
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Flora_Reeds",
+  "category": "W2_Flora",
+  "desc": "Reeds: shore reeds with seed heads, 3.5 tall. 4 across.",
+  "dims": [
+   2.69,
+   2.77,
+   3.56
+  ],
+  "tris": 536,
+  "parts": [
+   {
+    "name": "Flora_Reeds",
+    "cls": "paint",
+    "tris": 536
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rock_Boulder",
+  "category": "W2_Props",
+  "desc": "Boulder: a faceted basalt boulder with moss on top. 4 across.",
+  "dims": [
+   4.31,
+   4.14,
+   3.03
+  ],
+  "tris": 420,
+  "parts": [
+   {
+    "name": "Rock_Boulder",
+    "cls": "paint",
+    "tris": 420
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rock_Cluster",
+  "category": "W2_Props",
+  "desc": "Rock cluster: three low stones. 5 across.",
+  "dims": [
+   4.14,
+   3.2,
+   1.71
+  ],
+  "tris": 360,
+  "parts": [
+   {
+    "name": "Rock_Cluster",
+    "cls": "paint",
+    "tris": 360
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rock_Cliff",
+  "category": "W2_Props",
+  "desc": "Sea cliff chunk for the north coast: a stack of basalt columns rising from the water (base 8 below the ground) to 10 above, mossy on top. 14 across.",
+  "dims": [
+   11.3,
+   9.98,
+   16.96
+  ],
+  "tris": 2020,
+  "parts": [
+   {
+    "name": "Rock_Cliff",
+    "cls": "paint",
+    "tris": 2020
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rock_Ridge",
+  "category": "W2_Props",
+  "desc": "Rock ridge segment for the Feral Wilds borders: a 26-long, 12-high jagged basalt wall nobody can climb over. Built along X.",
+  "dims": [
+   29.36,
+   9.26,
+   15.22
+  ],
+  "tris": 1780,
+  "parts": [
+   {
+    "name": "Rock_Ridge",
+    "cls": "paint",
+    "tris": 1780
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Prop_LostSpecimen",
+  "category": "W2_Props",
+  "desc": "Lost Specimen (hidden collectible): a small glowing jar with a curled mutant shadow inside. Part _Glow. 2.3 tall.",
+  "dims": [
+   1.56,
+   1.6,
+   2.27
+  ],
+  "tris": 604,
+  "parts": [
+   {
+    "name": "Prop_LostSpecimen",
+    "cls": "paint",
+    "tris": 492
+   },
+   {
+    "name": "Prop_LostSpecimen__Glass_GlassGreen_35",
+    "cls": "glass",
+    "tris": 60
+   },
+   {
+    "name": "Prop_LostSpecimen_Glow__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 52
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Prop_Meteor",
+  "category": "W2_Props",
+  "desc": "Meteor (falls on the island lawns during a meteor shower): a dark rock with glowing orange cracks. Part _Glow. 5 across.",
+  "dims": [
+   6.13,
+   4.83,
+   4.56
+  ],
+  "tris": 298,
+  "parts": [
+   {
+    "name": "Prop_Meteor",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Prop_Meteor_Glow__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 238
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Prop_MeteorCrater",
+  "category": "W2_Props",
+  "desc": "Meteor landing mark: a shallow scorched ring with glowing shards, 10 across. Shown under a landed meteor, then fades.",
+  "dims": [
+   10.2,
+   10.2,
+   1.51
+  ],
+  "tris": 392,
+  "parts": [
+   {
+    "name": "Prop_MeteorCrater",
+    "cls": "paint",
+    "tris": 188
+   },
+   {
+    "name": "Prop_MeteorCrater__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 204
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Market_Hall",
+  "category": "W2_Market",
+  "desc": "Mutant Market: one covered hall, 60 x 36, open front with five columns, a sawtooth roof with glass faces looking out over the square. Four empty bays (counters are separate models). Parts: _Header, _Sign1..4 (SurfaceGui).",
+  "dims": [
+   60.0,
+   36.15,
+   15.6
+  ],
+  "tris": 10932,
+  "parts": [
+   {
+    "name": "Market_Hall",
+    "cls": "paint",
+    "tris": 9748
+   },
+   {
+    "name": "Market_Hall__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 352
+   },
+   {
+    "name": "Market_Hall__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Market_Hall__Glass_GlassGreen_40",
+    "cls": "glass",
+    "tris": 132
+   },
+   {
+    "name": "Market_Hall_Header",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_Hall_Sign1",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_Hall_Sign2",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_Hall_Sign3",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_Hall_Sign4",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Market_SpecimenCounter",
+  "category": "W2_Market",
+  "desc": "Specimen Shop counter, 11 x 5: three glass display tubes in front (live stock stands on _Slot1..3), counter behind, screen on posts. Replaces the jar counter.",
+  "dims": [
+   11.0,
+   4.9,
+   6.9
+  ],
+  "tris": 3588,
+  "parts": [
+   {
+    "name": "Market_SpecimenCounter",
+    "cls": "paint",
+    "tris": 2336
+   },
+   {
+    "name": "Market_SpecimenCounter__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 620
+   },
+   {
+    "name": "Market_SpecimenCounter_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_SpecimenCounter_Slot1",
+    "cls": "paint",
+    "tris": 156
+   },
+   {
+    "name": "Market_SpecimenCounter__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 120
+   },
+   {
+    "name": "Market_SpecimenCounter_Slot2",
+    "cls": "paint",
+    "tris": 156
+   },
+   {
+    "name": "Market_SpecimenCounter_Slot3",
+    "cls": "paint",
+    "tris": 156
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Market_FoodCounter",
+  "category": "W2_Market",
+  "desc": "Food Market counter, 11 x 5: tilted produce crates on the front, feed sacks on the counter, screen on posts.",
+  "dims": [
+   11.0,
+   4.32,
+   5.8
+  ],
+  "tris": 3244,
+  "parts": [
+   {
+    "name": "Market_FoodCounter",
+    "cls": "paint",
+    "tris": 3156
+   },
+   {
+    "name": "Market_FoodCounter__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Market_FoodCounter_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Market_DealerBooth",
+  "category": "W2_Market",
+  "desc": "Mutant Dealer booth, 11 x 5: brass balance scale, an appraisal pad on the counter (_Pad: the mutant being priced stands here), screen on posts.",
+  "dims": [
+   11.0,
+   3.18,
+   5.98
+  ],
+  "tris": 1316,
+  "parts": [
+   {
+    "name": "Market_DealerBooth",
+    "cls": "paint",
+    "tris": 1092
+   },
+   {
+    "name": "Market_DealerBooth__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Market_DealerBooth_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_DealerBooth_Pad",
+    "cls": "paint",
+    "tris": 88
+   },
+   {
+    "name": "Market_DealerBooth_Pad__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 48
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Market_Recycler",
+  "category": "W2_Market",
+  "desc": "DNA Recycler, 11 x 5: hopper on top (_Hopper: mutants go in here), a helix coil in a glass column, output tray at the front right, screen on the body.",
+  "dims": [
+   10.8,
+   5.06,
+   9.1
+  ],
+  "tris": 4828,
+  "parts": [
+   {
+    "name": "Market_Recycler",
+    "cls": "paint",
+    "tris": 4092
+   },
+   {
+    "name": "Market_Recycler_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Market_Recycler__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 144
+   },
+   {
+    "name": "Market_Recycler_Hopper",
+    "cls": "paint",
+    "tris": 408
+   },
+   {
+    "name": "Market_Recycler__Glass_GlassGreen_35",
+    "cls": "glass",
+    "tris": 40
+   },
+   {
+    "name": "Market_Recycler__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 100
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "NPC_Shopkeeper",
+  "category": "W2_Market",
+  "desc": "The market's vendor robot (replaces the crowned Blob): bone body on one wheel, round screen face (_Face: SurfaceGui for the animated face), verdigris visor and apron, two arms, antenna. About 6 tall.",
+  "dims": [
+   2.9,
+   2.47,
+   6.54
+  ],
+  "tris": 3280,
+  "parts": [
+   {
+    "name": "NPC_Shopkeeper",
+    "cls": "paint",
+    "tris": 3000
+   },
+   {
+    "name": "NPC_Shopkeeper__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "NPC_Shopkeeper_Face",
+    "cls": "paint",
+    "tris": 92
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.18
+    ],
+    "margin": 1.05
+   }
+  }
+ },
+ {
+  "name": "Lucky_Pavilion",
+  "category": "W2_Lucky",
+  "desc": "Lucky Pavilion, round, 42 across: a low platform, 8 slim columns, a ring roof of gold glass with an open centre (the Wheel rises through it). Kiosks and Wheel are separate models.",
+  "dims": [
+   41.6,
+   41.6,
+   13.75
+  ],
+  "tris": 9792,
+  "parts": [
+   {
+    "name": "Lucky_Pavilion",
+    "cls": "paint",
+    "tris": 7808
+   },
+   {
+    "name": "Lucky_Pavilion__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 352
+   },
+   {
+    "name": "Lucky_Pavilion__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 1248
+   },
+   {
+    "name": "Lucky_Pavilion__Glass_GoldLight_45",
+    "cls": "glass",
+    "tris": 384
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.55
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Lucky_Wheel",
+  "category": "W2_Lucky",
+  "desc": "Mutant Wheel, 15 x 6, 16 tall: a big upright prize wheel on an A-frame. Parts: _Disc (spins about its local Y axis), _Pointer (top), _Button (the spin button, front right).",
+  "dims": [
+   13.4,
+   5.35,
+   16.9
+  ],
+  "tris": 5644,
+  "parts": [
+   {
+    "name": "Lucky_Wheel",
+    "cls": "paint",
+    "tris": 1060
+   },
+   {
+    "name": "Lucky_Wheel__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_Wheel__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Lucky_Wheel_Pointer",
+    "cls": "paint",
+    "tris": 20
+   },
+   {
+    "name": "Lucky_Wheel_Pointer__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 20
+   },
+   {
+    "name": "Lucky_Wheel_Disc",
+    "cls": "paint",
+    "tris": 3768
+   },
+   {
+    "name": "Lucky_Wheel_Disc__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 192
+   },
+   {
+    "name": "Lucky_Wheel_Button__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 60
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.2
+    ],
+    "margin": 1.02
+   }
+  }
+ },
+ {
+  "name": "Lucky_StoreKiosk",
+  "category": "W2_Lucky",
+  "desc": "Robux Store kiosk, 6 x 4: screen (_Screen) under a pink gem.",
+  "dims": [
+   5.8,
+   3.95,
+   9.2
+  ],
+  "tris": 894,
+  "parts": [
+   {
+    "name": "Lucky_StoreKiosk",
+    "cls": "paint",
+    "tris": 752
+   },
+   {
+    "name": "Lucky_StoreKiosk__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_StoreKiosk_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_StoreKiosk__Glass_CrystalPink_55",
+    "cls": "glass",
+    "tris": 34
+   },
+   {
+    "name": "Lucky_StoreKiosk__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_CodesKiosk",
+  "category": "W2_Lucky",
+  "desc": "Codes kiosk, 6 x 4: screen (_Screen) under a keypad.",
+  "dims": [
+   5.8,
+   3.8,
+   9.37
+  ],
+  "tris": 1388,
+  "parts": [
+   {
+    "name": "Lucky_CodesKiosk",
+    "cls": "paint",
+    "tris": 1176
+   },
+   {
+    "name": "Lucky_CodesKiosk__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Lucky_CodesKiosk_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_CodesKiosk__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 80
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_GiftKiosk",
+  "category": "W2_Lucky",
+  "desc": "Gift / Trade kiosk, 6 x 4: screen (_Screen) under a wrapped gift.",
+  "dims": [
+   5.8,
+   3.88,
+   8.95
+  ],
+  "tris": 1392,
+  "parts": [
+   {
+    "name": "Lucky_GiftKiosk",
+    "cls": "paint",
+    "tris": 1284
+   },
+   {
+    "name": "Lucky_GiftKiosk__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_GiftKiosk_Screen",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Lucky_GiftKiosk__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_VIPLounge",
+  "category": "W2_Lucky",
+  "desc": "VIP Room, 20 x 16: a small lounge with velvet panels, brass trim and a gold glass front. Velvet rope across the door (_Rope: hide it for VIP owners). Replaces the gold statue.",
+  "dims": [
+   20.0,
+   16.0,
+   11.0
+  ],
+  "tris": 6284,
+  "parts": [
+   {
+    "name": "Lucky_VIPLounge",
+    "cls": "paint",
+    "tris": 4848
+   },
+   {
+    "name": "Lucky_VIPLounge__Glass_GoldLight_40",
+    "cls": "glass",
+    "tris": 264
+   },
+   {
+    "name": "Lucky_VIPLounge__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 808
+   },
+   {
+    "name": "Lucky_VIPLounge_Rope",
+    "cls": "paint",
+    "tris": 364
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Fame_Colonnade",
+  "category": "W2_Fame",
+  "desc": "Hall of Champions, 62 x 18: a curved colonnade opening toward the square, nine bone columns, a continuous roof, banner niches on the back wall. Part: _Header (SurfaceGui).",
+  "dims": [
+   61.63,
+   16.29,
+   16.8
+  ],
+  "tris": 10084,
+  "parts": [
+   {
+    "name": "Fame_Colonnade",
+    "cls": "paint",
+    "tris": 8988
+   },
+   {
+    "name": "Fame_Colonnade__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 572
+   },
+   {
+    "name": "Fame_Colonnade__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Fame_Colonnade_Header",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.5
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Fame_Leaderboard",
+  "category": "W2_Fame",
+  "desc": "Leaderboard, 14 x 3: a tall board on two legs (_Board: SurfaceGui), purple trim, small trophy on top.",
+  "dims": [
+   14.0,
+   2.8,
+   13.9
+  ],
+  "tris": 1556,
+  "parts": [
+   {
+    "name": "Fame_Leaderboard",
+    "cls": "paint",
+    "tris": 1404
+   },
+   {
+    "name": "Fame_Leaderboard_Board",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Fame_Leaderboard__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 108
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Fame_PrestigePortal",
+  "category": "W2_Fame",
+  "desc": "Prestige Portal, round, 12 across: a ring portal on a stepped plinth. Part: _Swirl (the portal face; may turn slowly, still in Reduced Motion).",
+  "dims": [
+   11.2,
+   11.2,
+   11.79
+  ],
+  "tris": 3910,
+  "parts": [
+   {
+    "name": "Fame_PrestigePortal",
+    "cls": "paint",
+    "tris": 2654
+   },
+   {
+    "name": "Fame_PrestigePortal__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Fame_PrestigePortal_Swirl__Glass_VoidPurple_60",
+    "cls": "glass",
+    "tris": 156
+   },
+   {
+    "name": "Fame_PrestigePortal_Swirl__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 200
+   },
+   {
+    "name": "Fame_PrestigePortal_Swirl__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 200
+   },
+   {
+    "name": "Fame_PrestigePortal_Swirl__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 200
+   },
+   {
+    "name": "Fame_PrestigePortal_Swirl__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Fame_ShowcasePedestal",
+  "category": "W2_Fame",
+  "desc": "Showcase pedestal (10 in an arc): a top-10 mutant stands on _Spot; its name goes on _Plate (SurfaceGui, front).",
+  "dims": [
+   5.0,
+   5.0,
+   3.13
+  ],
+  "tris": 1384,
+  "parts": [
+   {
+    "name": "Fame_ShowcasePedestal",
+    "cls": "paint",
+    "tris": 832
+   },
+   {
+    "name": "Fame_ShowcasePedestal__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "Fame_ShowcasePedestal_Spot",
+    "cls": "paint",
+    "tris": 220
+   },
+   {
+    "name": "Fame_ShowcasePedestal_Plate",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Dock_Pier",
+  "category": "W2_Dock",
+  "desc": "Pier segment, 8 x 18 (laid end to end): timber deck, deck top 2.4 above the origin, piles down to -6, rope rails both sides.",
+  "dims": [
+   7.9,
+   18.0,
+   11.17
+  ],
+  "tris": 3100,
+  "parts": [
+   {
+    "name": "Dock_Pier",
+    "cls": "paint",
+    "tris": 2940
+   },
+   {
+    "name": "Dock_Pier__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 160
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.7,
+     -1.0,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Dock_PierEnd",
+  "category": "W2_Dock",
+  "desc": "Pier end, 16 x 10: a wider platform at the end of the pier (the pier joins its back edge), same deck height, rope rails, a lantern post, a coil of rope.",
+  "dims": [
+   15.9,
+   9.9,
+   14.44
+  ],
+  "tris": 4896,
+  "parts": [
+   {
+    "name": "Dock_PierEnd",
+    "cls": "paint",
+    "tris": 4780
+   },
+   {
+    "name": "Dock_PierEnd__Glass_GlassTint_45",
+    "cls": "glass",
+    "tris": 36
+   },
+   {
+    "name": "Dock_PierEnd__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 80
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.7,
+     -1.0,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "name": "Dock_BaitShack",
+  "category": "W2_Dock",
+  "desc": "Bait shack, 9 x 7: timber shack with a serving window, rod rack, bait cooler, the fish log board (_Board: SurfaceGui) and a blue neon fish sign.",
+  "dims": [
+   9.0,
+   7.0,
+   8.95
+  ],
+  "tris": 2856,
+  "parts": [
+   {
+    "name": "Dock_BaitShack",
+    "cls": "paint",
+    "tris": 2744
+   },
+   {
+    "name": "Dock_BaitShack__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 68
+   },
+   {
+    "name": "Dock_BaitShack_Board",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Dock_FishingSpot",
+  "category": "W2_Dock",
+  "desc": "Fishing spot marker, floats on the sea (origin = water level): a ring buoy with a small blue light, ripple rings, and the bobber (_Bobber) in the middle.",
+  "dims": [
+   5.34,
+   5.34,
+   2.17
+  ],
+  "tris": 1808,
+  "parts": [
+   {
+    "name": "Dock_FishingSpot__Glass_Water_55",
+    "cls": "glass",
+    "tris": 320
+   },
+   {
+    "name": "Dock_FishingSpot__Glass_Water_45",
+    "cls": "glass",
+    "tris": 288
+   },
+   {
+    "name": "Dock_FishingSpot",
+    "cls": "paint",
+    "tris": 672
+   },
+   {
+    "name": "Dock_FishingSpot__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Dock_FishingSpot_Bobber",
+    "cls": "paint",
+    "tris": 412
+   },
+   {
+    "name": "Dock_FishingSpot_Bobber__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 36
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.7
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Sprout",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Sprout stand: timber and leaves. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 4528,
+  "parts": [
+   {
+    "name": "Hatch_Sprout",
+    "cls": "paint",
+    "tris": 3160
+   },
+   {
+    "name": "Hatch_Sprout__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Hatch_Sprout__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Hatch_Sprout_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Sprout_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Sprout_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Sprout_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hatch_Sprout__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Sprout_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Bloom",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Bloom stand: a fan of rose petals. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 3852,
+  "parts": [
+   {
+    "name": "Hatch_Bloom",
+    "cls": "paint",
+    "tris": 2964
+   },
+   {
+    "name": "Hatch_Bloom__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 664
+   },
+   {
+    "name": "Hatch_Bloom_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Bloom_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Bloom_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Bloom_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Bloom_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Toxic",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Toxic stand: graphite canopy, toxic barrels, green drips. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 4020,
+  "parts": [
+   {
+    "name": "Hatch_Toxic",
+    "cls": "paint",
+    "tris": 3012
+   },
+   {
+    "name": "Hatch_Toxic__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Hatch_Toxic__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 696
+   },
+   {
+    "name": "Hatch_Toxic_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Toxic_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Toxic_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Toxic_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Toxic_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Gilded",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Gilded stand: a brass vault canopy, gold coins. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 3572,
+  "parts": [
+   {
+    "name": "Hatch_Gilded",
+    "cls": "paint",
+    "tris": 2684
+   },
+   {
+    "name": "Hatch_Gilded__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Hatch_Gilded__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Hatch_Gilded_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Gilded_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Gilded_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Gilded_Sign",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Gilded_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Glacier",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Glacier stand: an ice canopy with icicles and crystals. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 2492,
+  "parts": [
+   {
+    "name": "Hatch_Glacier",
+    "cls": "paint",
+    "tris": 1434
+   },
+   {
+    "name": "Hatch_Glacier__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Hatch_Glacier__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 576
+   },
+   {
+    "name": "Hatch_Glacier_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Glacier_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Glacier_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Glacier_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hatch_Glacier__Glass_IceBlue_60",
+    "cls": "glass",
+    "tris": 170
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Glacier_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Hatch_Void",
+  "category": "W2_Hatch",
+  "desc": "Egg stand, 11 x 9. Void stand: a dark canopy dotted with tiny lights, purple glass. Three egg cradles on the counter (_Egg1..3: the game puts the eggs there), sign board above (_Sign: SurfaceGui), pink neon stand line.",
+  "dims": [
+   11.0,
+   9.0,
+   10.9
+  ],
+  "tris": 2824,
+  "parts": [
+   {
+    "name": "Hatch_Void",
+    "cls": "paint",
+    "tris": 1300
+   },
+   {
+    "name": "Hatch_Void__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Hatch_Void__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 848
+   },
+   {
+    "name": "Hatch_Void_Egg1",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Void_Egg2",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Void_Egg3",
+    "cls": "paint",
+    "tris": 60
+   },
+   {
+    "name": "Hatch_Void_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Hatch_Void__Glass_VoidPurple_60",
+    "cls": "glass",
+    "tris": 44
+   },
+   {
+    "name": "Hatch_Void__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 320
+   }
+  ],
+  "meta": {
+   "export_exclude_groups": [
+    "Hatch_Void_refEggs"
+   ],
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Zone_Gate",
+  "category": "W2_Zone",
+  "desc": "Level gate at a bridge head: two pylons and a lintel, 16 x 4, 12 tall. The energy curtain (Zone_Gate_Barrier) hides for players who unlocked the zone; the code writes the zone name and level on Zone_Gate_Sign and can recolour the two lamps.",
+  "dims": [
+   16.8,
+   4.0,
+   12.87
+  ],
+  "tris": 2852,
+  "parts": [
+   {
+    "name": "Zone_Gate",
+    "cls": "paint",
+    "tris": 1880
+   },
+   {
+    "name": "Zone_Gate_Lamp1__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Zone_Gate_Lamp2__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 212
+   },
+   {
+    "name": "Zone_Gate__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 240
+   },
+   {
+    "name": "Zone_Gate_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Zone_Gate_Barrier__Glass_Crystal_30",
+    "cls": "glass",
+    "tris": 44
+   },
+   {
+    "name": "Zone_Gate_Barrier__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 220
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Zone_Kiosk",
+  "category": "W2_Zone",
+  "desc": "Zone kiosk: a small terminal (upgrades / teleport) with a tilted screen (Zone_Kiosk_Screen). 4 x 3, 6 tall.",
+  "dims": [
+   3.67,
+   2.6,
+   7.48
+  ],
+  "tris": 912,
+  "parts": [
+   {
+    "name": "Zone_Kiosk",
+    "cls": "paint",
+    "tris": 652
+   },
+   {
+    "name": "Zone_Kiosk__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 216
+   },
+   {
+    "name": "Zone_Kiosk_Screen",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Zone_Bridge",
+  "category": "W2_Zone",
+  "desc": "Bridge segment, 10 x 20, laid along Y. The deck is 0.6 up at both ends (flat there, so segments line up end to end) and rises to 1.2 in the middle. A pier under the middle reaches 8 studs below the deck.",
+  "dims": [
+   8.64,
+   20.01,
+   11.72
+  ],
+  "tris": 3196,
+  "parts": [
+   {
+    "name": "Zone_Bridge",
+    "cls": "paint",
+    "tris": 2932
+   },
+   {
+    "name": "Zone_Bridge__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 264
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     1.0,
+     -0.75,
+     0.55
+    ]
+   }
+  }
+ },
+ {
+  "name": "Zone_Beacon",
+  "category": "W2_Zone",
+  "desc": "The Beacon: a basalt sea stack in the middle of the Simulator ring, rising from 10 below the waterline to 33 tall, with a glowing cyan crystal cluster on top (Zone_Beacon_Crystal). Seen from every zone.",
+  "dims": [
+   21.05,
+   16.19,
+   45.9
+  ],
+  "tris": 3356,
+  "parts": [
+   {
+    "name": "Zone_Beacon",
+    "cls": "paint",
+    "tris": 2404
+   },
+   {
+    "name": "Zone_Beacon__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 240
+   },
+   {
+    "name": "Zone_Beacon_Crystal",
+    "cls": "paint",
+    "tris": 486
+   },
+   {
+    "name": "Zone_Beacon_Crystal__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 226
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.18
+    ],
+    "margin": 1.02
+   }
+  }
+ },
+ {
+  "name": "Crystal_Spire",
+  "category": "W2_SimDecor",
+  "desc": "Crystal Field: a tall cyan crystal shard on a rock, 9 tall.",
+  "dims": [
+   5.16,
+   4.16,
+   10.05
+  ],
+  "tris": 210,
+  "parts": [
+   {
+    "name": "Crystal_Spire",
+    "cls": "paint",
+    "tris": 176
+   },
+   {
+    "name": "Crystal_Spire__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 34
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Crystal_Cluster",
+  "category": "W2_SimDecor",
+  "desc": "Crystal Field: a low cluster of cyan crystals, 4 tall.",
+  "dims": [
+   5.76,
+   5.06,
+   4.96
+  ],
+  "tris": 326,
+  "parts": [
+   {
+    "name": "Crystal_Cluster",
+    "cls": "paint",
+    "tris": 258
+   },
+   {
+    "name": "Crystal_Cluster__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 68
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Crystal_Arch",
+  "category": "W2_SimDecor",
+  "desc": "Crystal Field landmark: a natural rock arch crusted with cyan crystals, 16 tall. Players walk through it along Y (7 wide, 11 clear).",
+  "dims": [
+   15.34,
+   5.85,
+   16.95
+  ],
+  "tris": 1400,
+  "parts": [
+   {
+    "name": "Crystal_Arch",
+    "cls": "paint",
+    "tris": 1196
+   },
+   {
+    "name": "Crystal_Arch__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 204
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Goo_Mangrove",
+  "category": "W2_SimDecor",
+  "desc": "Goo Marsh: a mangrove on stilt roots over a goo puddle, dripping glowing goo. 9 tall.",
+  "dims": [
+   5.4,
+   5.4,
+   10.34
+  ],
+  "tris": 3032,
+  "parts": [
+   {
+    "name": "Goo_Mangrove",
+    "cls": "paint",
+    "tris": 2472
+   },
+   {
+    "name": "Goo_Mangrove__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 560
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Goo_BubblePool",
+  "category": "W2_SimDecor",
+  "desc": "Goo Marsh: a flat goo pool in a ring of mossy stones with glowing bubbles. Mostly at ground level (under 1.5 tall).",
+  "dims": [
+   5.96,
+   5.51,
+   0.96
+  ],
+  "tris": 1868,
+  "parts": [
+   {
+    "name": "Goo_BubblePool",
+    "cls": "paint",
+    "tris": 860
+   },
+   {
+    "name": "Goo_BubblePool__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Goo_BubblePool__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 504
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.7
+    ]
+   }
+  }
+ },
+ {
+  "name": "Goo_Stalk",
+  "category": "W2_SimDecor",
+  "desc": "Goo Marsh: three tall goo stalks with glowing bulbs, on a goo mound. 8 tall.",
+  "dims": [
+   5.1,
+   3.7,
+   9.35
+  ],
+  "tris": 1698,
+  "parts": [
+   {
+    "name": "Goo_Stalk",
+    "cls": "paint",
+    "tris": 1398
+   },
+   {
+    "name": "Goo_Stalk__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 300
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Vault_Column",
+  "category": "W2_SimDecor",
+  "desc": "Treasure Vault: a broken sandstone column with a gold band and a fallen drum. 6 tall.",
+  "dims": [
+   4.57,
+   4.6,
+   6.42
+  ],
+  "tris": 884,
+  "parts": [
+   {
+    "name": "Vault_Column",
+    "cls": "paint",
+    "tris": 680
+   },
+   {
+    "name": "Vault_Column__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 204
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Vault_GoldHeap",
+  "category": "W2_SimDecor",
+  "desc": "Treasure Vault: a heap of gold coins with a goblet and a gem. 3 tall.",
+  "dims": [
+   4.84,
+   5.06,
+   2.98
+  ],
+  "tris": 1376,
+  "parts": [
+   {
+    "name": "Vault_GoldHeap",
+    "cls": "paint",
+    "tris": 1356
+   },
+   {
+    "name": "Vault_GoldHeap__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Vault_Idol",
+  "category": "W2_SimDecor",
+  "desc": "Treasure Vault landmark: a big abstract sandstone mask on a stepped plinth, gold crest and glowing gold eyes. About 14 tall.",
+  "dims": [
+   11.0,
+   8.0,
+   14.0
+  ],
+  "tris": 3844,
+  "parts": [
+   {
+    "name": "Vault_Idol",
+    "cls": "paint",
+    "tris": 3432
+   },
+   {
+    "name": "Vault_Idol__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 412
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.22
+    ]
+   }
+  }
+ },
+ {
+  "name": "Frost_IcePine",
+  "category": "W2_SimDecor",
+  "desc": "Frozen Mine: a frosted pine with snow caps and icicles. 9 tall.",
+  "dims": [
+   4.83,
+   4.83,
+   9.45
+  ],
+  "tris": 462,
+  "parts": [
+   {
+    "name": "Frost_IcePine",
+    "cls": "paint",
+    "tris": 442
+   },
+   {
+    "name": "Frost_IcePine__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Frost_IceSpire",
+  "category": "W2_SimDecor",
+  "desc": "Frozen Mine: a slim, pale ice spire with snow drifts at its foot. 8 tall.",
+  "dims": [
+   4.42,
+   4.07,
+   8.78
+  ],
+  "tris": 380,
+  "parts": [
+   {
+    "name": "Frost_IceSpire",
+    "cls": "paint",
+    "tris": 352
+   },
+   {
+    "name": "Frost_IceSpire__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 28
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Frost_MineCart",
+  "category": "W2_SimDecor",
+  "desc": "Frozen Mine: an old mine cart on a short piece of track, loaded with ore and ice crystals. 3.5 tall, track along Y.",
+  "dims": [
+   3.67,
+   6.0,
+   3.98
+  ],
+  "tris": 1160,
+  "parts": [
+   {
+    "name": "Frost_MineCart",
+    "cls": "paint",
+    "tris": 1140
+   },
+   {
+    "name": "Frost_MineCart__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 20
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.9,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rift_Monolith",
+  "category": "W2_SimDecor",
+  "desc": "Cosmic Rift landmark: a tall dark monolith with glowing rune lines and a floating rune ring around it. 16 tall.",
+  "dims": [
+   12.49,
+   13.52,
+   16.54
+  ],
+  "tris": 1558,
+  "parts": [
+   {
+    "name": "Rift_Monolith",
+    "cls": "paint",
+    "tris": 986
+   },
+   {
+    "name": "Rift_Monolith__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 396
+   },
+   {
+    "name": "Rift_Monolith__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 176
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rift_FloatRock",
+  "category": "W2_SimDecor",
+  "desc": "Cosmic Rift: a rock floating 4 studs up over a small shard, tied to it by a glow beam. 8 tall.",
+  "dims": [
+   3.06,
+   2.78,
+   8.08
+  ],
+  "tris": 1078,
+  "parts": [
+   {
+    "name": "Rift_FloatRock",
+    "cls": "paint",
+    "tris": 598
+   },
+   {
+    "name": "Rift_FloatRock__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 240
+   },
+   {
+    "name": "Rift_FloatRock__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 240
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Rift_StarPlant",
+  "category": "W2_SimDecor",
+  "desc": "Cosmic Rift: an alien plant of curling purple stems with glowing bulbs. 5 tall.",
+  "dims": [
+   3.43,
+   3.23,
+   4.44
+  ],
+  "tris": 1780,
+  "parts": [
+   {
+    "name": "Rift_StarPlant",
+    "cls": "paint",
+    "tris": 1200
+   },
+   {
+    "name": "Rift_StarPlant__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Rift_StarPlant__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 100
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Chest_Torch",
+  "category": "W2_SimDecor",
+  "desc": "Chest Island: a brass brazier on a graphite post with a magenta flame. 6 tall.",
+  "dims": [
+   2.1,
+   2.1,
+   6.88
+  ],
+  "tris": 1004,
+  "parts": [
+   {
+    "name": "Chest_Torch",
+    "cls": "paint",
+    "tris": 448
+   },
+   {
+    "name": "Chest_Torch__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 476
+   },
+   {
+    "name": "Chest_Torch__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 80
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Chest_Banner",
+  "category": "W2_SimDecor",
+  "desc": "Chest Island: a magenta cloth banner with a gold border and key emblem, on a graphite pole. 9 tall.",
+  "dims": [
+   3.34,
+   1.6,
+   9.8
+  ],
+  "tris": 742,
+  "parts": [
+   {
+    "name": "Chest_Banner",
+    "cls": "paint",
+    "tris": 742
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Chest_Ring",
+  "category": "W2_SimDecor",
+  "desc": "Chest Island: one straight segment of the low arena wall around the Mega Chest, 10 x 2, 3 tall. The layout sets 12 of them around a circle.",
+  "dims": [
+   10.2,
+   2.1,
+   3.77
+  ],
+  "tris": 480,
+  "parts": [
+   {
+    "name": "Chest_Ring",
+    "cls": "paint",
+    "tris": 396
+   },
+   {
+    "name": "Chest_Ring__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Chest_Ring__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 40
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_Crystal",
+  "category": "W2_Smash",
+  "desc": "Breakable (Crystal Field): a cyan crystal cluster on a rock. 3.5 tall.",
+  "dims": [
+   3.33,
+   3.31,
+   4.13
+  ],
+  "tris": 190,
+  "parts": [
+   {
+    "name": "Smash_Crystal",
+    "cls": "paint",
+    "tris": 156
+   },
+   {
+    "name": "Smash_Crystal__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 34
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_BigCrystal",
+  "category": "W2_Smash",
+  "desc": "Breakable (Crystal Field): a big crystal cluster. 6 tall.",
+  "dims": [
+   5.95,
+   4.99,
+   7.37
+  ],
+  "tris": 774,
+  "parts": [
+   {
+    "name": "Smash_BigCrystal",
+    "cls": "paint",
+    "tris": 672
+   },
+   {
+    "name": "Smash_BigCrystal__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 102
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_GooPod",
+  "category": "W2_Smash",
+  "desc": "Breakable (Goo Marsh): a veined goo pod on a puddle, glowing spots. 3.5 tall.",
+  "dims": [
+   3.7,
+   3.8,
+   3.83
+  ],
+  "tris": 974,
+  "parts": [
+   {
+    "name": "Smash_GooPod",
+    "cls": "paint",
+    "tris": 718
+   },
+   {
+    "name": "Smash_GooPod__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 256
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_GooMound",
+  "category": "W2_Smash",
+  "desc": "Breakable (Goo Marsh): a big goo mound with three pods. 4.5 tall.",
+  "dims": [
+   4.8,
+   4.4,
+   4.2
+  ],
+  "tris": 1206,
+  "parts": [
+   {
+    "name": "Smash_GooMound",
+    "cls": "paint",
+    "tris": 1014
+   },
+   {
+    "name": "Smash_GooMound__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_CoinPile",
+  "category": "W2_Smash",
+  "desc": "Breakable (Treasure Vault): a pile of gold coins with a glinting coin. 3 tall.",
+  "dims": [
+   4.05,
+   3.93,
+   2.44
+  ],
+  "tris": 788,
+  "parts": [
+   {
+    "name": "Smash_CoinPile",
+    "cls": "paint",
+    "tris": 744
+   },
+   {
+    "name": "Smash_CoinPile__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_VaultChest",
+  "category": "W2_Smash",
+  "desc": "Breakable (Treasure Vault): a small timber chest with gold bands and a glowing keyhole, on spilled coins. 3 tall.",
+  "dims": [
+   3.87,
+   2.77,
+   2.65
+  ],
+  "tris": 648,
+  "parts": [
+   {
+    "name": "Smash_VaultChest",
+    "cls": "paint",
+    "tris": 604
+   },
+   {
+    "name": "Smash_VaultChest__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.6,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_IceShard",
+  "category": "W2_Smash",
+  "desc": "Breakable (Frozen Mine): angular ice shards on a snow drift. 4.5 tall.",
+  "dims": [
+   4.12,
+   3.63,
+   4.82
+  ],
+  "tris": 230,
+  "parts": [
+   {
+    "name": "Smash_IceShard",
+    "cls": "paint",
+    "tris": 208
+   },
+   {
+    "name": "Smash_IceShard__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 22
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_FrostGeode",
+  "category": "W2_Smash",
+  "desc": "Breakable (Frozen Mine): a frosted rock geode cracked open at the front, ice crystals showing inside. 3.5 tall.",
+  "dims": [
+   3.32,
+   4.64,
+   3.2
+  ],
+  "tris": 400,
+  "parts": [
+   {
+    "name": "Smash_FrostGeode",
+    "cls": "paint",
+    "tris": 360
+   },
+   {
+    "name": "Smash_FrostGeode__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 40
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_StarShard",
+  "category": "W2_Smash",
+  "desc": "Breakable (Cosmic Rift): a deep-blue cosmic shard (a twisted bipyramid) with small satellite shards and glowing chips. 5 tall.",
+  "dims": [
+   3.46,
+   2.85,
+   5.56
+  ],
+  "tris": 178,
+  "parts": [
+   {
+    "name": "Smash_StarShard",
+    "cls": "paint",
+    "tris": 118
+   },
+   {
+    "name": "Smash_StarShard__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 60
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_VoidGeode",
+  "category": "W2_Smash",
+  "desc": "Breakable (Cosmic Rift): a dark obsidian geode split in two, purple crystals bursting up from the cleft. 4 tall.",
+  "dims": [
+   3.9,
+   4.13,
+   4.34
+  ],
+  "tris": 240,
+  "parts": [
+   {
+    "name": "Smash_VoidGeode",
+    "cls": "paint",
+    "tris": 200
+   },
+   {
+    "name": "Smash_VoidGeode__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 40
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Smash_MegaChest",
+  "category": "W2_Smash",
+  "desc": "Chest Island: the huge shared chest (1.2M health), 12 x 9, 10 tall. Lid (Smash_MegaChest_Lid) hinges at the back top edge; the health bar goes on Smash_MegaChest_BarMount above it.",
+  "dims": [
+   12.0,
+   9.0,
+   11.7
+  ],
+  "tris": 2244,
+  "parts": [
+   {
+    "name": "Smash_MegaChest",
+    "cls": "paint",
+    "tris": 1056
+   },
+   {
+    "name": "Smash_MegaChest__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Smash_MegaChest__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 88
+   },
+   {
+    "name": "Smash_MegaChest_Lid",
+    "cls": "paint",
+    "tris": 868
+   },
+   {
+    "name": "Smash_MegaChest_Lid__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Smash_MegaChest_BarMount",
+    "cls": "paint",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wild_AreaGate",
+  "category": "W2_Wilds",
+  "desc": "Level gate in a ridge gap: two basalt pylons with timber posts, a lashed log lintel, a bone crest, a blank sign board (the code writes the level) and a glowing barrier curtain the code hides when the player has the level. 18 x 5, about 13 tall.",
+  "dims": [
+   17.64,
+   4.32,
+   13.55
+  ],
+  "tris": 5640,
+  "parts": [
+   {
+    "name": "Wild_AreaGate",
+    "cls": "paint",
+    "tris": 4636
+   },
+   {
+    "name": "Wild_AreaGate__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 500
+   },
+   {
+    "name": "Wild_AreaGate_Lamp1__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 120
+   },
+   {
+    "name": "Wild_AreaGate_Lamp2__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 120
+   },
+   {
+    "name": "Wild_AreaGate_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Wild_AreaGate_Barrier__Glass_NeonOrange_30",
+    "cls": "glass",
+    "tris": 44
+   },
+   {
+    "name": "Wild_AreaGate_Barrier__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 176
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.28
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wild_ArrivalSign",
+  "category": "W2_Wilds",
+  "desc": "Arrival map board: a big blank board (the code draws the five areas with their levels; names left blank) in a timber frame under a mossy plank roof. 10 x 3.",
+  "dims": [
+   10.04,
+   2.51,
+   9.33
+  ],
+  "tris": 1768,
+  "parts": [
+   {
+    "name": "Wild_ArrivalSign",
+    "cls": "paint",
+    "tris": 1680
+   },
+   {
+    "name": "Wild_ArrivalSign_Board",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Wild_ArrivalSign__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 44
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.22
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wild_EggStand",
+  "category": "W2_Wilds",
+  "desc": "Rugged egg stand (Mythic and Chromatic egg stands): a stacked-rock plinth, three claw cradles with egg spots, a blank sign and two tusk arches with lamps the code recolours. 10 x 8.",
+  "dims": [
+   10.02,
+   7.69,
+   7.93
+  ],
+  "tris": 5200,
+  "parts": [
+   {
+    "name": "Wild_EggStand",
+    "cls": "paint",
+    "tris": 4116
+   },
+   {
+    "name": "Wild_EggStand__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 44
+   },
+   {
+    "name": "Wild_EggStand_Egg1",
+    "cls": "paint",
+    "tris": 252
+   },
+   {
+    "name": "Wild_EggStand_Egg2",
+    "cls": "paint",
+    "tris": 252
+   },
+   {
+    "name": "Wild_EggStand_Egg3",
+    "cls": "paint",
+    "tris": 252
+   },
+   {
+    "name": "Wild_EggStand_Sign",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Wild_EggStand_Lamp1__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 120
+   },
+   {
+    "name": "Wild_EggStand_Lamp2__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 120
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Wild_Arena_BigGoo",
+  "category": "W2_Wilds",
+  "desc": "Boss arena (Lv. 5 area): a slightly sunken sand floor ringed by half-buried rocks and driftwood with three wide openings, goo puddles, and a spawn disc in the middle. Circle 19.",
+  "dims": [
+   37.25,
+   37.2,
+   4.33
+  ],
+  "tris": 3876,
+  "parts": [
+   {
+    "name": "Wild_Arena_BigGoo",
+    "cls": "paint",
+    "tris": 2168
+   },
+   {
+    "name": "Wild_Arena_BigGoo__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 720
+   },
+   {
+    "name": "Wild_Arena_BigGoo__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Wild_Arena_BigGoo_Spawn",
+    "cls": "paint",
+    "tris": 92
+   },
+   {
+    "name": "Wild_Arena_BigGoo_Spawn__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 256
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.75
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Wild_Arena_Abomination",
+  "category": "W2_Wilds",
+  "desc": "Boss arena (Lv. 20 area): a cracked dark basalt floor with glowing orange cracks, a broken rock ring with three openings, vents, and a spawn disc. Circle 19.",
+  "dims": [
+   37.2,
+   37.2,
+   5.01
+  ],
+  "tris": 3176,
+  "parts": [
+   {
+    "name": "Wild_Arena_Abomination",
+    "cls": "paint",
+    "tris": 1688
+   },
+   {
+    "name": "Wild_Arena_Abomination__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 1140
+   },
+   {
+    "name": "Wild_Arena_Abomination_Spawn",
+    "cls": "paint",
+    "tris": 92
+   },
+   {
+    "name": "Wild_Arena_Abomination_Spawn__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 256
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.75
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Wild_Arena_Colossus",
+  "category": "W2_Wilds",
+  "desc": "World-boss crater in the island centre: a big round basalt floor with glowing cracks, a low stepped rim (2 tall, players see in) with four wide openings (the main one at the front, towards the causeway), four tall bone-and-rock pylons with ember tips at the diagonals, and a tusk arch over the north opening carrying a blank board for the health bar. Circle 40.",
+  "dims": [
+   78.71,
+   78.23,
+   20.8
+  ],
+  "tris": 8084,
+  "parts": [
+   {
+    "name": "Wild_Arena_Colossus",
+    "cls": "paint",
+    "tris": 6740
+   },
+   {
+    "name": "Wild_Arena_Colossus__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 856
+   },
+   {
+    "name": "Wild_Arena_Colossus_BarMount",
+    "cls": "paint",
+    "tris": 44
+   },
+   {
+    "name": "Wild_Arena_Colossus_Spawn",
+    "cls": "paint",
+    "tris": 124
+   },
+   {
+    "name": "Wild_Arena_Colossus_Spawn__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 320
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.4,
+     -1.0,
+     0.7
+    ],
+    "margin": 1.0
+   }
+  }
+ },
+ {
+  "name": "Shore_Palm",
+  "category": "W2_WildsDecor",
+  "desc": "Curved palm on a sand mound, with a glowing fruit. About 11 tall.",
+  "dims": [
+   6.06,
+   6.06,
+   11.35
+  ],
+  "tris": 1624,
+  "parts": [
+   {
+    "name": "Shore_Palm",
+    "cls": "paint",
+    "tris": 1544
+   },
+   {
+    "name": "Shore_Palm__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 80
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shore_Driftwood",
+  "category": "W2_WildsDecor",
+  "desc": "Pile of bleached driftwood with seaweed and a pebble. Low.",
+  "dims": [
+   5.73,
+   4.2,
+   1.71
+  ],
+  "tris": 702,
+  "parts": [
+   {
+    "name": "Shore_Driftwood",
+    "cls": "paint",
+    "tris": 702
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Shore_TidePool",
+  "category": "W2_WildsDecor",
+  "desc": "Rock pool: a ring of flat rocks around clear water with a small glowing anemone. Ground level.",
+  "dims": [
+   6.33,
+   6.77,
+   1.07
+  ],
+  "tris": 584,
+  "parts": [
+   {
+    "name": "Shore_TidePool",
+    "cls": "paint",
+    "tris": 324
+   },
+   {
+    "name": "Shore_TidePool__Glass_Water_55",
+    "cls": "glass",
+    "tris": 52
+   },
+   {
+    "name": "Shore_TidePool__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 208
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.7
+    ]
+   }
+  }
+ },
+ {
+  "name": "Jungle_Giant",
+  "category": "W2_WildsDecor",
+  "desc": "Giant jungle tree: buttress roots, a thick trunk, a broad layered canopy and hanging vines with glowing pods. About 16 tall.",
+  "dims": [
+   6.97,
+   7.81,
+   14.97
+  ],
+  "tris": 2918,
+  "parts": [
+   {
+    "name": "Jungle_Giant",
+    "cls": "paint",
+    "tris": 2678
+   },
+   {
+    "name": "Jungle_Giant__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 240
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Jungle_Vines",
+  "category": "W2_WildsDecor",
+  "desc": "Broken stump draped in vines with glowing pods and big leaves. About 4 tall.",
+  "dims": [
+   6.57,
+   6.57,
+   4.43
+  ],
+  "tris": 2084,
+  "parts": [
+   {
+    "name": "Jungle_Vines",
+    "cls": "paint",
+    "tris": 1444
+   },
+   {
+    "name": "Jungle_Vines__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 640
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.4
+    ]
+   }
+  }
+ },
+ {
+  "name": "Jungle_Fern",
+  "category": "W2_WildsDecor",
+  "desc": "Big fern clump with two curled fiddleheads. About 2.6 tall.",
+  "dims": [
+   6.76,
+   6.89,
+   3.54
+  ],
+  "tris": 1130,
+  "parts": [
+   {
+    "name": "Jungle_Fern",
+    "cls": "paint",
+    "tris": 1130
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Ember_Rock",
+  "category": "W2_WildsDecor",
+  "desc": "Jagged basalt shards with glowing orange veins and cracks. About 5 tall.",
+  "dims": [
+   6.23,
+   5.81,
+   5.62
+  ],
+  "tris": 456,
+  "parts": [
+   {
+    "name": "Ember_Rock",
+    "cls": "paint",
+    "tris": 132
+   },
+   {
+    "name": "Ember_Rock__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 324
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Ember_Vent",
+  "category": "W2_WildsDecor",
+  "desc": "Volcanic vent: a faceted basalt cone with a glowing crater and cracks down its sides. About 2.6 tall.",
+  "dims": [
+   6.45,
+   6.24,
+   2.66
+  ],
+  "tris": 472,
+  "parts": [
+   {
+    "name": "Ember_Vent",
+    "cls": "paint",
+    "tris": 204
+   },
+   {
+    "name": "Ember_Vent__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 268
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ },
+ {
+  "name": "Ember_LavaPool",
+  "category": "W2_WildsDecor",
+  "desc": "Glowing lava pool with floating crust and a rim of dark rocks. Ground level.",
+  "dims": [
+   6.69,
+   6.95,
+   0.74
+  ],
+  "tris": 416,
+  "parts": [
+   {
+    "name": "Ember_LavaPool",
+    "cls": "paint",
+    "tris": 364
+   },
+   {
+    "name": "Ember_LavaPool__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 52
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.75
+    ]
+   }
+  }
+ },
+ {
+  "name": "Bog_Tree",
+  "category": "W2_WildsDecor",
+  "desc": "Twisted dead bog tree with hanging moss and glowing toxic shelf fungus. About 9 tall.",
+  "dims": [
+   5.31,
+   5.63,
+   10.09
+  ],
+  "tris": 1844,
+  "parts": [
+   {
+    "name": "Bog_Tree",
+    "cls": "paint",
+    "tris": 1604
+   },
+   {
+    "name": "Bog_Tree__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 240
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Bog_Stalk",
+  "category": "W2_WildsDecor",
+  "desc": "Three tall purple-capped stalks with glowing toxic undersides and spots, on a bog mound. About 8 tall.",
+  "dims": [
+   5.35,
+   4.23,
+   7.88
+  ],
+  "tris": 2300,
+  "parts": [
+   {
+    "name": "Bog_Stalk",
+    "cls": "paint",
+    "tris": 1712
+   },
+   {
+    "name": "Bog_Stalk__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 588
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.3
+    ]
+   }
+  }
+ },
+ {
+  "name": "Bog_Bubbles",
+  "category": "W2_WildsDecor",
+  "desc": "Flat toxic puddle with glowing bubbles, a mud rim and dead reeds. Ground level.",
+  "dims": [
+   5.97,
+   6.52,
+   1.8
+  ],
+  "tris": 1448,
+  "parts": [
+   {
+    "name": "Bog_Bubbles",
+    "cls": "paint",
+    "tris": 896
+   },
+   {
+    "name": "Bog_Bubbles__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 360
+   },
+   {
+    "name": "Bog_Bubbles__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 192
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.75
+    ]
+   }
+  }
+ },
+ {
+  "name": "Storm_Crystal",
+  "category": "W2_WildsDecor",
+  "desc": "Dark blue crystal spires with electric-blue glowing cores. About 7 tall.",
+  "dims": [
+   5.49,
+   4.69,
+   7.47
+  ],
+  "tris": 512,
+  "parts": [
+   {
+    "name": "Storm_Crystal",
+    "cls": "paint",
+    "tris": 240
+   },
+   {
+    "name": "Storm_Crystal__Glass_Navy_50",
+    "cls": "glass",
+    "tris": 136
+   },
+   {
+    "name": "Storm_Crystal__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 136
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Storm_Rock",
+  "category": "W2_WildsDecor",
+  "desc": "Dark rock with dark blue crystal growth and glowing tips. About 3.5 tall.",
+  "dims": [
+   4.9,
+   3.77,
+   4.08
+  ],
+  "tris": 400,
+  "parts": [
+   {
+    "name": "Storm_Rock",
+    "cls": "paint",
+    "tris": 230
+   },
+   {
+    "name": "Storm_Rock__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 170
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Storm_Rod",
+  "category": "W2_WildsDecor",
+  "desc": "Natural lightning-rod spire: stacked dark rock with glowing blue veins and a crown of glowing prongs. About 12 tall.",
+  "dims": [
+   4.1,
+   3.45,
+   11.9
+  ],
+  "tris": 448,
+  "parts": [
+   {
+    "name": "Storm_Rod",
+    "cls": "paint",
+    "tris": 226
+   },
+   {
+    "name": "Storm_Rod__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 222
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.55,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ }
+]
