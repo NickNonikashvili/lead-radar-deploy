@@ -121,8 +121,8 @@ one armature import unreliably, and they would make every trait part a skinned m
 | Starwhale | swim | swims through the air, flukes beating | 2.00 | 3.20 | - | 7 | the stardust ring stays on the ground |
 | Leviathan | rear | slithers upright, swaying | 1.70 | 2.40 | - | 5 |  |
 | Sentinel | march | heavy two-legged march | 0.85 | 1.43 | 0.73 | 11 |  |
-| Ouroboros | roll | turns side-on and rolls like a hoop | 2.40 | 6.46 | - | 4 | rolls; speed = ring circumference per cycle |
-| Glitch | quad | four-legged walk, diagonal pairs together; head nods, tail sways | 0.72 | 2.32 | 1.04 | 13 | 10 poses a cycle, Constant easing (choppy on purpose) |
+| Ouroboros | roll | turns side-on and rolls like a hoop | 2.40 | 6.10 | - | 4 | rolls; speed = ring circumference per cycle |
+| Glitch | quad | four-legged walk, diagonal pairs together; head nods, tail sways | 0.72 | 2.34 | 1.05 | 13 | 10 poses a cycle, Constant easing (choppy on purpose) |
 <!-- /BODY TABLE -->
 
 ## 5. Checks that were run
