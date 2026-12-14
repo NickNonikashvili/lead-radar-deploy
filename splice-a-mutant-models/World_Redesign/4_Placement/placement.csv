@@ -1,0 +1,1045 @@
+id,island,district,model,kind,x,y,z,yaw,local_x,local_z,height_above_ground,label,opens,note
+tower,Main,Hub,Hub_HelixTower,feature,0.0,4.0,0.0,180.0,0.0,0.0,0.0,Helix Tower,,The landmark. Seen from every island. The Sky Climb winds up around it; the daily chest sits on top.
+spawn,Main,Hub,Hub_SpawnPad,feature,0.0,4.0,22.0,0.0,0.0,22.0,0.0,Spawn,,"Players spawn here facing north: the tower in front, the Gateway and the islands behind it."
+quest,Main,Hub,Hub_QuestBoard,feature,-19.0,4.0,23.0,87.0,-19.0,23.0,0.0,Quest Board,Quest Board,"First stop of the tutorial, 19 studs from the spawn."
+climb01,Main,Hub,Climb_Pad,climb,0.0,5.0,-16.5,90.0,0.0,-16.5,1.0,,,Sky Climb step 1: walking surface 4.0 studs up
+climb02,Main,Hub,Climb_Beam,climb,8.69,8.35,-16.33,118.0,8.69,-16.33,4.35,,,Sky Climb step 2: walking surface 7.3 studs up
+climb03,Main,Hub,Climb_Ledge,climb,13.68,11.7,-9.23,146.0,13.68,-9.23,7.7,,,Sky Climb step 3: walking surface 10.7 studs up
+climb04,Main,Hub,Climb_Pad,climb,16.41,15.05,-1.72,174.0,16.41,-1.72,11.05,,,Sky Climb step 4: walking surface 14.1 studs up
+climb05,Main,Hub,Climb_Beam,climb,17.15,18.4,6.93,202.0,17.15,6.93,14.4,,,Sky Climb step 5: walking surface 17.4 studs up
+climb06,Main,Hub,Climb_Ledge,climb,10.61,21.75,12.64,230.0,10.61,12.64,17.75,,,Sky Climb step 6: walking surface 20.8 studs up
+climb07,Main,Hub,Climb_Pad,climb,3.43,25.1,16.14,258.0,3.43,16.14,21.1,,,Sky Climb step 7: walking surface 24.1 studs up
+climb08,Main,Hub,Climb_Beam,climb,-5.1,28.45,17.78,286.0,-5.1,17.78,24.45,,,Sky Climb step 8: walking surface 27.4 studs up
+climb09,Main,Hub,Climb_Ledge,climb,-11.46,31.8,11.87,314.0,-11.46,11.87,27.8,,,Sky Climb step 9: walking surface 30.8 studs up
+climb10,Main,Hub,Climb_Pad,climb,-15.69,35.15,5.1,342.0,-15.69,5.1,31.15,,,Sky Climb step 10: walking surface 34.2 studs up
+climb11,Main,Hub,Climb_Beam,climb,-18.22,38.5,-3.21,10.0,-18.22,-3.21,34.5,,,Sky Climb step 11: walking surface 37.5 studs up
+climb12,Main,Hub,Climb_Ledge,climb,-13.0,41.85,-10.16,38.0,-13.0,-10.16,37.85,,,Sky Climb step 12: walking surface 40.9 studs up
+climb13,Main,Hub,Climb_Pad,climb,-6.71,45.2,-15.07,66.0,-6.71,-15.07,41.2,,,Sky Climb step 13: walking surface 44.2 studs up
+climb14,Main,Hub,Climb_Beam,climb,1.29,48.55,-18.45,94.0,1.29,-18.45,44.55,,,Sky Climb step 14: walking surface 47.6 studs up
+climb15,Main,Hub,Climb_Ledge,climb,8.74,51.9,-13.99,122.0,8.74,-13.99,47.9,,,Sky Climb step 15: walking surface 50.9 studs up
+climb16,Main,Hub,Climb_Pad,climb,14.29,55.25,-8.25,150.0,14.29,-8.25,51.25,,,Sky Climb step 16: walking surface 54.2 studs up
+climb17,Main,Hub,Climb_Beam,climb,18.49,58.6,-0.65,178.0,18.49,-0.65,54.6,,,Sky Climb step 17: walking surface 57.6 studs up
+climb18,Main,Hub,Climb_Ledge,climb,14.83,61.95,7.23,206.0,14.83,7.23,57.95,,,Sky Climb step 18: walking surface 61.0 studs up
+climb19,Main,Hub,Climb_Pad,climb,9.7,65.3,13.35,234.0,9.7,13.35,61.3,,,Sky Climb step 19: walking surface 64.3 studs up
+chest,Main,Hub,Hub_DailyChest,climb,2.7,70.0,3.72,144.0,2.7,3.72,66.0,,,"On the tower's top deck (66 studs up), facing the landing arm."
+lamp1,Main,Hub,Street_Lamp,decor,15.26,4.0,-28.7,208.0,15.26,-28.7,0.0,,,
+lamp2,Main,Hub,Street_Lamp,decor,28.7,4.0,-15.26,242.0,28.7,-15.26,0.0,,,
+lamp3,Main,Hub,Street_Lamp,decor,28.7,4.0,15.26,298.0,28.7,15.26,0.0,,,
+lamp4,Main,Hub,Street_Lamp,decor,15.26,4.0,28.7,332.0,15.26,28.7,0.0,,,
+lamp5,Main,Hub,Street_Lamp,decor,-15.26,4.0,28.7,28.0,-15.26,28.7,0.0,,,
+lamp6,Main,Hub,Street_Lamp,decor,-28.7,4.0,15.26,62.0,-28.7,15.26,0.0,,,
+lamp7,Main,Hub,Street_Lamp,decor,-28.7,4.0,-15.26,118.0,-28.7,-15.26,0.0,,,
+lamp8,Main,Hub,Street_Lamp,decor,-15.26,4.0,-28.7,152.0,-15.26,-28.7,0.0,,,
+planter1,Main,Hub,Street_Planter,decor,19.8,4.0,-19.8,0.0,19.8,-19.8,0.0,,,
+bench1,Main,Hub,Street_Bench,decor,24.0,4.0,-14.42,239.0,24.0,-14.42,0.0,,,
+planter2,Main,Hub,Street_Planter,decor,19.8,4.0,19.8,0.0,19.8,19.8,0.0,,,
+bench2,Main,Hub,Street_Bench,decor,14.42,4.0,24.0,329.0,14.42,24.0,0.0,,,
+planter3,Main,Hub,Street_Planter,decor,-19.8,4.0,19.8,0.0,-19.8,19.8,0.0,,,
+bench3,Main,Hub,Street_Bench,decor,-24.0,4.0,14.42,59.0,-24.0,14.42,0.0,,,
+planter4,Main,Hub,Street_Planter,decor,-19.8,4.0,-19.8,0.0,-19.8,-19.8,0.0,,,
+bench4,Main,Hub,Street_Bench,decor,-14.42,4.0,-24.0,149.0,-14.42,-24.0,0.0,,,
+bollardW-94,Main,Lanes,Street_Bollard,decor,-84.8,4.0,-80.0,0.0,-84.8,-80.0,0.0,,,
+bollardW-66,Main,Lanes,Street_Bollard,decor,-84.8,4.0,-52.0,0.0,-84.8,-52.0,0.0,,,
+bollardW-38,Main,Lanes,Street_Bollard,decor,-84.8,4.0,-24.0,0.0,-84.8,-24.0,0.0,,,
+bollardW-10,Main,Lanes,Street_Bollard,decor,-84.8,4.0,4.0,0.0,-84.8,4.0,0.0,,,
+bollardW18,Main,Lanes,Street_Bollard,decor,-84.8,4.0,32.0,0.0,-84.8,32.0,0.0,,,
+bollardW46,Main,Lanes,Street_Bollard,decor,-84.8,4.0,60.0,0.0,-84.8,60.0,0.0,,,
+bollardW74,Main,Lanes,Street_Bollard,decor,-84.8,4.0,88.0,0.0,-84.8,88.0,0.0,,,
+bollardE-94,Main,Lanes,Street_Bollard,decor,84.8,4.0,-80.0,0.0,84.8,-80.0,0.0,,,
+bollardE-66,Main,Lanes,Street_Bollard,decor,84.8,4.0,-52.0,0.0,84.8,-52.0,0.0,,,
+bollardE-38,Main,Lanes,Street_Bollard,decor,84.8,4.0,-24.0,0.0,84.8,-24.0,0.0,,,
+bollardE-10,Main,Lanes,Street_Bollard,decor,84.8,4.0,4.0,0.0,84.8,4.0,0.0,,,
+bollardE18,Main,Lanes,Street_Bollard,decor,84.8,4.0,32.0,0.0,84.8,32.0,0.0,,,
+bollardE46,Main,Lanes,Street_Bollard,decor,84.8,4.0,60.0,0.0,84.8,60.0,0.0,,,
+bollardE74,Main,Lanes,Street_Bollard,decor,84.8,4.0,88.0,0.0,84.8,88.0,0.0,,,
+gateway,Main,Gateway,Hub_Gateway,feature,0.0,4.0,-104.0,180.0,0.0,-104.0,0.0,Gateway,travel: Simulator / Wilds,"Two portal rings in one frame: Mutant Simulator (west ring), Feral Wilds (east ring). Behind it the north cliff and the view of both islands."
+rail1,Main,Gateway,Street_Railing,decor,-34.0,4.0,-113.92,0.0,-34.0,-113.92,0.0,,,
+rail2,Main,Gateway,Street_Railing,decor,-22.0,4.0,-115.36,0.0,-22.0,-115.36,0.0,,,
+rail3,Main,Gateway,Street_Railing,decor,22.0,4.0,-115.36,0.0,22.0,-115.36,0.0,,,
+rail4,Main,Gateway,Street_Railing,decor,34.0,4.0,-113.92,0.0,34.0,-113.92,0.0,,,
+glamp1,Main,Gateway,Street_Lamp,decor,-26.0,4.0,-82.0,180.0,-26.0,-82.0,0.0,,,
+glamp2,Main,Gateway,Street_Lamp,decor,26.0,4.0,-82.0,180.0,26.0,-82.0,0.0,,,
+lab1,Main,Labs,Home_Lab,feature,-124.0,4.0,-80.0,90.0,-124.0,-80.0,0.0,Lab 1,,"Lab 1. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab1_pedestal,Main,Labs,Home_Pedestal,feature,-106.0,4.0,-98.0,90.0,-106.0,-98.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab1_wall00,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-52.0,90.0,-186.0,-52.0,0.0,,,
+lab1_wall01,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-60.0,90.0,-186.0,-60.0,0.0,,,
+lab1_wall02,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-68.0,90.0,-186.0,-68.0,0.0,,,
+lab1_wall03,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-76.0,90.0,-186.0,-76.0,0.0,,,
+lab1_wall04,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-84.0,90.0,-186.0,-84.0,0.0,,,
+lab1_wall05,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-92.0,90.0,-186.0,-92.0,0.0,,,
+lab1_wall06,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-100.0,90.0,-186.0,-100.0,0.0,,,
+lab1_wall07,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-108.0,90.0,-186.0,-108.0,0.0,,,
+lab1_wall08,Main,Labs,Home_GardenWall,wall,-144.75,4.0,-48.0,180.0,-144.75,-48.0,0.0,,,
+lab1_wall09,Main,Labs,Home_GardenWall,wall,-144.75,4.0,-112.0,180.0,-144.75,-112.0,0.0,,,
+lab1_wall10,Main,Labs,Home_GardenWall,wall,-152.25,4.0,-48.0,180.0,-152.25,-48.0,0.0,,,
+lab1_wall11,Main,Labs,Home_GardenWall,wall,-152.25,4.0,-112.0,180.0,-152.25,-112.0,0.0,,,
+lab1_wall12,Main,Labs,Home_GardenWall,wall,-159.75,4.0,-48.0,180.0,-159.75,-48.0,0.0,,,
+lab1_wall13,Main,Labs,Home_GardenWall,wall,-159.75,4.0,-112.0,180.0,-159.75,-112.0,0.0,,,
+lab1_wall14,Main,Labs,Home_GardenWall,wall,-167.25,4.0,-48.0,180.0,-167.25,-48.0,0.0,,,
+lab1_wall15,Main,Labs,Home_GardenWall,wall,-167.25,4.0,-112.0,180.0,-167.25,-112.0,0.0,,,
+lab1_wall16,Main,Labs,Home_GardenWall,wall,-174.75,4.0,-48.0,180.0,-174.75,-48.0,0.0,,,
+lab1_wall17,Main,Labs,Home_GardenWall,wall,-174.75,4.0,-112.0,180.0,-174.75,-112.0,0.0,,,
+lab1_wall18,Main,Labs,Home_GardenWall,wall,-182.25,4.0,-48.0,180.0,-182.25,-48.0,0.0,,,
+lab1_wall19,Main,Labs,Home_GardenWall,wall,-182.25,4.0,-112.0,180.0,-182.25,-112.0,0.0,,,
+lab1_post82,Main,Labs,Home_GardenPost,wall,-186.0,4.0,-48.0,90.0,-186.0,-48.0,0.0,,,
+lab1_post83,Main,Labs,Home_GardenPost,wall,-186.0,4.0,-112.0,90.0,-186.0,-112.0,0.0,,,
+lab1_lamp,Main,Labs,Street_Lamp,decor,-104.0,4.0,-50.0,90.0,-104.0,-50.0,0.0,,,
+lab2,Main,Labs,Home_Lab,feature,-124.0,4.0,0.0,90.0,-124.0,0.0,0.0,Lab 2,,"Lab 2. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab2_pedestal,Main,Labs,Home_Pedestal,feature,-106.0,4.0,-18.0,90.0,-106.0,-18.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab2_wall00,Main,Labs,Home_GardenWall,wall,-186.0,4.0,28.0,90.0,-186.0,28.0,0.0,,,
+lab2_wall01,Main,Labs,Home_GardenWall,wall,-186.0,4.0,20.0,90.0,-186.0,20.0,0.0,,,
+lab2_wall02,Main,Labs,Home_GardenWall,wall,-186.0,4.0,12.0,90.0,-186.0,12.0,0.0,,,
+lab2_wall03,Main,Labs,Home_GardenWall,wall,-186.0,4.0,4.0,90.0,-186.0,4.0,0.0,,,
+lab2_wall04,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-4.0,90.0,-186.0,-4.0,0.0,,,
+lab2_wall05,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-12.0,90.0,-186.0,-12.0,0.0,,,
+lab2_wall06,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-20.0,90.0,-186.0,-20.0,0.0,,,
+lab2_wall07,Main,Labs,Home_GardenWall,wall,-186.0,4.0,-28.0,90.0,-186.0,-28.0,0.0,,,
+lab2_wall08,Main,Labs,Home_GardenWall,wall,-144.75,4.0,32.0,180.0,-144.75,32.0,0.0,,,
+lab2_wall09,Main,Labs,Home_GardenWall,wall,-144.75,4.0,-32.0,180.0,-144.75,-32.0,0.0,,,
+lab2_wall10,Main,Labs,Home_GardenWall,wall,-152.25,4.0,32.0,180.0,-152.25,32.0,0.0,,,
+lab2_wall11,Main,Labs,Home_GardenWall,wall,-152.25,4.0,-32.0,180.0,-152.25,-32.0,0.0,,,
+lab2_wall12,Main,Labs,Home_GardenWall,wall,-159.75,4.0,32.0,180.0,-159.75,32.0,0.0,,,
+lab2_wall13,Main,Labs,Home_GardenWall,wall,-159.75,4.0,-32.0,180.0,-159.75,-32.0,0.0,,,
+lab2_wall14,Main,Labs,Home_GardenWall,wall,-167.25,4.0,32.0,180.0,-167.25,32.0,0.0,,,
+lab2_wall15,Main,Labs,Home_GardenWall,wall,-167.25,4.0,-32.0,180.0,-167.25,-32.0,0.0,,,
+lab2_wall16,Main,Labs,Home_GardenWall,wall,-174.75,4.0,32.0,180.0,-174.75,32.0,0.0,,,
+lab2_wall17,Main,Labs,Home_GardenWall,wall,-174.75,4.0,-32.0,180.0,-174.75,-32.0,0.0,,,
+lab2_wall18,Main,Labs,Home_GardenWall,wall,-182.25,4.0,32.0,180.0,-182.25,32.0,0.0,,,
+lab2_wall19,Main,Labs,Home_GardenWall,wall,-182.25,4.0,-32.0,180.0,-182.25,-32.0,0.0,,,
+lab2_post107,Main,Labs,Home_GardenPost,wall,-186.0,4.0,32.0,90.0,-186.0,32.0,0.0,,,
+lab2_post108,Main,Labs,Home_GardenPost,wall,-186.0,4.0,-32.0,90.0,-186.0,-32.0,0.0,,,
+lab2_lamp,Main,Labs,Street_Lamp,decor,-104.0,4.0,30.0,90.0,-104.0,30.0,0.0,,,
+lab3,Main,Labs,Home_Lab,feature,-124.0,4.0,80.0,90.0,-124.0,80.0,0.0,Lab 3,,"Lab 3. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab3_pedestal,Main,Labs,Home_Pedestal,feature,-106.0,4.0,62.0,90.0,-106.0,62.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab3_wall00,Main,Labs,Home_GardenWall,wall,-186.0,4.0,108.0,90.0,-186.0,108.0,0.0,,,
+lab3_wall01,Main,Labs,Home_GardenWall,wall,-186.0,4.0,100.0,90.0,-186.0,100.0,0.0,,,
+lab3_wall02,Main,Labs,Home_GardenWall,wall,-186.0,4.0,92.0,90.0,-186.0,92.0,0.0,,,
+lab3_wall03,Main,Labs,Home_GardenWall,wall,-186.0,4.0,84.0,90.0,-186.0,84.0,0.0,,,
+lab3_wall04,Main,Labs,Home_GardenWall,wall,-186.0,4.0,76.0,90.0,-186.0,76.0,0.0,,,
+lab3_wall05,Main,Labs,Home_GardenWall,wall,-186.0,4.0,68.0,90.0,-186.0,68.0,0.0,,,
+lab3_wall06,Main,Labs,Home_GardenWall,wall,-186.0,4.0,60.0,90.0,-186.0,60.0,0.0,,,
+lab3_wall07,Main,Labs,Home_GardenWall,wall,-186.0,4.0,52.0,90.0,-186.0,52.0,0.0,,,
+lab3_wall08,Main,Labs,Home_GardenWall,wall,-144.75,4.0,112.0,180.0,-144.75,112.0,0.0,,,
+lab3_wall09,Main,Labs,Home_GardenWall,wall,-144.75,4.0,48.0,180.0,-144.75,48.0,0.0,,,
+lab3_wall10,Main,Labs,Home_GardenWall,wall,-152.25,4.0,112.0,180.0,-152.25,112.0,0.0,,,
+lab3_wall11,Main,Labs,Home_GardenWall,wall,-152.25,4.0,48.0,180.0,-152.25,48.0,0.0,,,
+lab3_wall12,Main,Labs,Home_GardenWall,wall,-159.75,4.0,112.0,180.0,-159.75,112.0,0.0,,,
+lab3_wall13,Main,Labs,Home_GardenWall,wall,-159.75,4.0,48.0,180.0,-159.75,48.0,0.0,,,
+lab3_wall14,Main,Labs,Home_GardenWall,wall,-167.25,4.0,112.0,180.0,-167.25,112.0,0.0,,,
+lab3_wall15,Main,Labs,Home_GardenWall,wall,-167.25,4.0,48.0,180.0,-167.25,48.0,0.0,,,
+lab3_wall16,Main,Labs,Home_GardenWall,wall,-174.75,4.0,112.0,180.0,-174.75,112.0,0.0,,,
+lab3_wall17,Main,Labs,Home_GardenWall,wall,-174.75,4.0,48.0,180.0,-174.75,48.0,0.0,,,
+lab3_wall18,Main,Labs,Home_GardenWall,wall,-182.25,4.0,112.0,180.0,-182.25,112.0,0.0,,,
+lab3_wall19,Main,Labs,Home_GardenWall,wall,-182.25,4.0,48.0,180.0,-182.25,48.0,0.0,,,
+lab3_post132,Main,Labs,Home_GardenPost,wall,-186.0,4.0,112.0,90.0,-186.0,112.0,0.0,,,
+lab3_post133,Main,Labs,Home_GardenPost,wall,-186.0,4.0,48.0,90.0,-186.0,48.0,0.0,,,
+lab3_lamp,Main,Labs,Street_Lamp,decor,-104.0,4.0,110.0,90.0,-104.0,110.0,0.0,,,
+lab4,Main,Labs,Home_Lab,feature,124.0,4.0,-80.0,270.0,124.0,-80.0,0.0,Lab 4,,"Lab 4. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab4_pedestal,Main,Labs,Home_Pedestal,feature,106.0,4.0,-62.0,270.0,106.0,-62.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab4_wall00,Main,Labs,Home_GardenWall,wall,186.0,4.0,-108.0,270.0,186.0,-108.0,0.0,,,
+lab4_wall01,Main,Labs,Home_GardenWall,wall,186.0,4.0,-100.0,270.0,186.0,-100.0,0.0,,,
+lab4_wall02,Main,Labs,Home_GardenWall,wall,186.0,4.0,-92.0,270.0,186.0,-92.0,0.0,,,
+lab4_wall03,Main,Labs,Home_GardenWall,wall,186.0,4.0,-84.0,270.0,186.0,-84.0,0.0,,,
+lab4_wall04,Main,Labs,Home_GardenWall,wall,186.0,4.0,-76.0,270.0,186.0,-76.0,0.0,,,
+lab4_wall05,Main,Labs,Home_GardenWall,wall,186.0,4.0,-68.0,270.0,186.0,-68.0,0.0,,,
+lab4_wall06,Main,Labs,Home_GardenWall,wall,186.0,4.0,-60.0,270.0,186.0,-60.0,0.0,,,
+lab4_wall07,Main,Labs,Home_GardenWall,wall,186.0,4.0,-52.0,270.0,186.0,-52.0,0.0,,,
+lab4_wall08,Main,Labs,Home_GardenWall,wall,144.75,4.0,-112.0,0.0,144.75,-112.0,0.0,,,
+lab4_wall09,Main,Labs,Home_GardenWall,wall,144.75,4.0,-48.0,0.0,144.75,-48.0,0.0,,,
+lab4_wall10,Main,Labs,Home_GardenWall,wall,152.25,4.0,-112.0,0.0,152.25,-112.0,0.0,,,
+lab4_wall11,Main,Labs,Home_GardenWall,wall,152.25,4.0,-48.0,0.0,152.25,-48.0,0.0,,,
+lab4_wall12,Main,Labs,Home_GardenWall,wall,159.75,4.0,-112.0,0.0,159.75,-112.0,0.0,,,
+lab4_wall13,Main,Labs,Home_GardenWall,wall,159.75,4.0,-48.0,0.0,159.75,-48.0,0.0,,,
+lab4_wall14,Main,Labs,Home_GardenWall,wall,167.25,4.0,-112.0,0.0,167.25,-112.0,0.0,,,
+lab4_wall15,Main,Labs,Home_GardenWall,wall,167.25,4.0,-48.0,0.0,167.25,-48.0,0.0,,,
+lab4_wall16,Main,Labs,Home_GardenWall,wall,174.75,4.0,-112.0,0.0,174.75,-112.0,0.0,,,
+lab4_wall17,Main,Labs,Home_GardenWall,wall,174.75,4.0,-48.0,0.0,174.75,-48.0,0.0,,,
+lab4_wall18,Main,Labs,Home_GardenWall,wall,182.25,4.0,-112.0,0.0,182.25,-112.0,0.0,,,
+lab4_wall19,Main,Labs,Home_GardenWall,wall,182.25,4.0,-48.0,0.0,182.25,-48.0,0.0,,,
+lab4_post157,Main,Labs,Home_GardenPost,wall,186.0,4.0,-112.0,270.0,186.0,-112.0,0.0,,,
+lab4_post158,Main,Labs,Home_GardenPost,wall,186.0,4.0,-48.0,270.0,186.0,-48.0,0.0,,,
+lab4_lamp,Main,Labs,Street_Lamp,decor,104.0,4.0,-110.0,270.0,104.0,-110.0,0.0,,,
+lab5,Main,Labs,Home_Lab,feature,124.0,4.0,0.0,270.0,124.0,0.0,0.0,Lab 5,,"Lab 5. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab5_pedestal,Main,Labs,Home_Pedestal,feature,106.0,4.0,18.0,270.0,106.0,18.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab5_wall00,Main,Labs,Home_GardenWall,wall,186.0,4.0,-28.0,270.0,186.0,-28.0,0.0,,,
+lab5_wall01,Main,Labs,Home_GardenWall,wall,186.0,4.0,-20.0,270.0,186.0,-20.0,0.0,,,
+lab5_wall02,Main,Labs,Home_GardenWall,wall,186.0,4.0,-12.0,270.0,186.0,-12.0,0.0,,,
+lab5_wall03,Main,Labs,Home_GardenWall,wall,186.0,4.0,-4.0,270.0,186.0,-4.0,0.0,,,
+lab5_wall04,Main,Labs,Home_GardenWall,wall,186.0,4.0,4.0,270.0,186.0,4.0,0.0,,,
+lab5_wall05,Main,Labs,Home_GardenWall,wall,186.0,4.0,12.0,270.0,186.0,12.0,0.0,,,
+lab5_wall06,Main,Labs,Home_GardenWall,wall,186.0,4.0,20.0,270.0,186.0,20.0,0.0,,,
+lab5_wall07,Main,Labs,Home_GardenWall,wall,186.0,4.0,28.0,270.0,186.0,28.0,0.0,,,
+lab5_wall08,Main,Labs,Home_GardenWall,wall,144.75,4.0,-32.0,0.0,144.75,-32.0,0.0,,,
+lab5_wall09,Main,Labs,Home_GardenWall,wall,144.75,4.0,32.0,0.0,144.75,32.0,0.0,,,
+lab5_wall10,Main,Labs,Home_GardenWall,wall,152.25,4.0,-32.0,0.0,152.25,-32.0,0.0,,,
+lab5_wall11,Main,Labs,Home_GardenWall,wall,152.25,4.0,32.0,0.0,152.25,32.0,0.0,,,
+lab5_wall12,Main,Labs,Home_GardenWall,wall,159.75,4.0,-32.0,0.0,159.75,-32.0,0.0,,,
+lab5_wall13,Main,Labs,Home_GardenWall,wall,159.75,4.0,32.0,0.0,159.75,32.0,0.0,,,
+lab5_wall14,Main,Labs,Home_GardenWall,wall,167.25,4.0,-32.0,0.0,167.25,-32.0,0.0,,,
+lab5_wall15,Main,Labs,Home_GardenWall,wall,167.25,4.0,32.0,0.0,167.25,32.0,0.0,,,
+lab5_wall16,Main,Labs,Home_GardenWall,wall,174.75,4.0,-32.0,0.0,174.75,-32.0,0.0,,,
+lab5_wall17,Main,Labs,Home_GardenWall,wall,174.75,4.0,32.0,0.0,174.75,32.0,0.0,,,
+lab5_wall18,Main,Labs,Home_GardenWall,wall,182.25,4.0,-32.0,0.0,182.25,-32.0,0.0,,,
+lab5_wall19,Main,Labs,Home_GardenWall,wall,182.25,4.0,32.0,0.0,182.25,32.0,0.0,,,
+lab5_post182,Main,Labs,Home_GardenPost,wall,186.0,4.0,-32.0,270.0,186.0,-32.0,0.0,,,
+lab5_post183,Main,Labs,Home_GardenPost,wall,186.0,4.0,32.0,270.0,186.0,32.0,0.0,,,
+lab5_lamp,Main,Labs,Street_Lamp,decor,104.0,4.0,-30.0,270.0,104.0,-30.0,0.0,,,
+lab6,Main,Labs,Home_Lab,feature,124.0,4.0,80.0,270.0,124.0,80.0,0.0,Lab 6,,"Lab 6. Splicer room with 3 splicer bays, Dex terminal, 3 incubators, back door to the garden."
+lab6_pedestal,Main,Labs,Home_Pedestal,feature,106.0,4.0,98.0,270.0,106.0,98.0,0.0,,,"Best mutant on show, in the front yard where everyone walking past sees it."
+lab6_wall00,Main,Labs,Home_GardenWall,wall,186.0,4.0,52.0,270.0,186.0,52.0,0.0,,,
+lab6_wall01,Main,Labs,Home_GardenWall,wall,186.0,4.0,60.0,270.0,186.0,60.0,0.0,,,
+lab6_wall02,Main,Labs,Home_GardenWall,wall,186.0,4.0,68.0,270.0,186.0,68.0,0.0,,,
+lab6_wall03,Main,Labs,Home_GardenWall,wall,186.0,4.0,76.0,270.0,186.0,76.0,0.0,,,
+lab6_wall04,Main,Labs,Home_GardenWall,wall,186.0,4.0,84.0,270.0,186.0,84.0,0.0,,,
+lab6_wall05,Main,Labs,Home_GardenWall,wall,186.0,4.0,92.0,270.0,186.0,92.0,0.0,,,
+lab6_wall06,Main,Labs,Home_GardenWall,wall,186.0,4.0,100.0,270.0,186.0,100.0,0.0,,,
+lab6_wall07,Main,Labs,Home_GardenWall,wall,186.0,4.0,108.0,270.0,186.0,108.0,0.0,,,
+lab6_wall08,Main,Labs,Home_GardenWall,wall,144.75,4.0,48.0,0.0,144.75,48.0,0.0,,,
+lab6_wall09,Main,Labs,Home_GardenWall,wall,144.75,4.0,112.0,0.0,144.75,112.0,0.0,,,
+lab6_wall10,Main,Labs,Home_GardenWall,wall,152.25,4.0,48.0,0.0,152.25,48.0,0.0,,,
+lab6_wall11,Main,Labs,Home_GardenWall,wall,152.25,4.0,112.0,0.0,152.25,112.0,0.0,,,
+lab6_wall12,Main,Labs,Home_GardenWall,wall,159.75,4.0,48.0,0.0,159.75,48.0,0.0,,,
+lab6_wall13,Main,Labs,Home_GardenWall,wall,159.75,4.0,112.0,0.0,159.75,112.0,0.0,,,
+lab6_wall14,Main,Labs,Home_GardenWall,wall,167.25,4.0,48.0,0.0,167.25,48.0,0.0,,,
+lab6_wall15,Main,Labs,Home_GardenWall,wall,167.25,4.0,112.0,0.0,167.25,112.0,0.0,,,
+lab6_wall16,Main,Labs,Home_GardenWall,wall,174.75,4.0,48.0,0.0,174.75,48.0,0.0,,,
+lab6_wall17,Main,Labs,Home_GardenWall,wall,174.75,4.0,112.0,0.0,174.75,112.0,0.0,,,
+lab6_wall18,Main,Labs,Home_GardenWall,wall,182.25,4.0,48.0,0.0,182.25,48.0,0.0,,,
+lab6_wall19,Main,Labs,Home_GardenWall,wall,182.25,4.0,112.0,0.0,182.25,112.0,0.0,,,
+lab6_post207,Main,Labs,Home_GardenPost,wall,186.0,4.0,48.0,270.0,186.0,48.0,0.0,,,
+lab6_post208,Main,Labs,Home_GardenPost,wall,186.0,4.0,112.0,270.0,186.0,112.0,0.0,,,
+lab6_lamp,Main,Labs,Street_Lamp,decor,104.0,4.0,50.0,270.0,104.0,50.0,0.0,,,
+market_hall,Main,Market,Market_Hall,feature,-62.0,4.0,104.0,90.0,-62.0,104.0,0.0,Mutant Market,,"One covered hall with four bays: Specimen Shop, Food Market, Mutant Dealer, DNA Recycler."
+bay_SpecimenShop,Main,Market,Market_SpecimenCounter,station,-56.0,4.0,84.5,90.0,-56.0,84.5,0.0,,Specimen Shop,"Inside the Market Hall, Specimen Shop bay."
+bay_FoodMarket,Main,Market,Market_FoodCounter,station,-56.0,4.0,97.5,90.0,-56.0,97.5,0.0,,Food Market,"Inside the Market Hall, Food Market bay."
+bay_MutantDealer,Main,Market,Market_DealerBooth,station,-56.0,4.0,110.5,90.0,-56.0,110.5,0.0,,Mutant Dealer,"Inside the Market Hall, Mutant Dealer bay."
+bay_DNARecycler,Main,Market,Market_Recycler,station,-56.0,4.0,123.5,90.0,-56.0,123.5,0.0,,DNA Recycler,"Inside the Market Hall, DNA Recycler bay."
+shopkeeper,Main,Market,NPC_Shopkeeper,station,-60.5,4.0,84.5,90.0,-60.5,84.5,0.0,,,Behind the Specimen Shop counter. Replaces the old crowned Blob.
+pavilion,Main,Lucky,Lucky_Pavilion,feature,64.0,4.0,104.0,270.0,64.0,104.0,0.0,Lucky Pavilion,,"Round open pavilion: the Mutant Wheel in the middle, Robux Store, Codes and Gift kiosks around it."
+wheel,Main,Lucky,Lucky_Wheel,station,68.0,4.0,104.0,270.0,68.0,104.0,0.0,,Mutant Wheel,
+store,Main,Lucky,Lucky_StoreKiosk,station,55.97,4.0,113.58,293.6,55.97,113.58,0.0,,Store,
+codes,Main,Lucky,Lucky_CodesKiosk,station,55.97,4.0,94.42,246.4,55.97,94.42,0.0,,Codes,
+gift,Main,Lucky,Lucky_GiftKiosk,station,72.03,4.0,113.58,284.1,72.03,113.58,0.0,,Gift or Trade,
+vip,Main,Lucky,Lucky_VIPLounge,feature,84.0,4.0,140.0,305.8,84.0,140.0,0.0,VIP Room,VIP Lab,"VIP Room: velvet-rope door, only VIP Lab owners get in."
+colonnade,Main,Fame,Fame_Colonnade,feature,0.0,4.0,162.0,0.0,0.0,162.0,0.0,Hall of Champions,,Hall of Champions: a curved colonnade on the south rim of the square.
+leaderboard,Main,Fame,Fame_Leaderboard,station,-20.0,4.0,157.0,20.7,-20.0,157.0,0.0,,Leaderboard,
+prestige,Main,Fame,Fame_PrestigePortal,station,20.0,4.0,157.0,339.3,20.0,157.0,0.0,,Prestige,
+showcase01,Main,Fame,Fame_ShowcasePedestal,station,32.45,4.0,117.11,292.0,32.45,117.11,0.0,,,Showcase Arena place 1
+showcase02,Main,Fame,Fame_ShowcasePedestal,station,27.91,4.0,125.12,307.1,27.91,125.12,0.0,,,Showcase Arena place 2
+showcase03,Main,Fame,Fame_ShowcasePedestal,station,21.44,4.0,131.66,322.2,21.44,131.66,0.0,,,Showcase Arena place 3
+showcase04,Main,Fame,Fame_ShowcasePedestal,station,13.49,4.0,136.3,337.3,13.49,136.3,0.0,,,Showcase Arena place 4
+showcase05,Main,Fame,Fame_ShowcasePedestal,station,4.6,4.0,138.7,352.4,4.6,138.7,0.0,,,Showcase Arena place 5
+showcase06,Main,Fame,Fame_ShowcasePedestal,station,-4.6,4.0,138.7,7.6,-4.6,138.7,0.0,,,Showcase Arena place 6
+showcase07,Main,Fame,Fame_ShowcasePedestal,station,-13.49,4.0,136.3,22.7,-13.49,136.3,0.0,,,Showcase Arena place 7
+showcase08,Main,Fame,Fame_ShowcasePedestal,station,-21.44,4.0,131.66,37.8,-21.44,131.66,0.0,,,Showcase Arena place 8
+showcase09,Main,Fame,Fame_ShowcasePedestal,station,-27.91,4.0,125.12,52.9,-27.91,125.12,0.0,,,Showcase Arena place 9
+showcase10,Main,Fame,Fame_ShowcasePedestal,station,-32.45,4.0,117.11,68.0,-32.45,117.11,0.0,,,Showcase Arena place 10
+hatch_Sprout,Main,Hatchery,Hatch_Sprout,station,-22.0,4.0,40.0,90.0,-22.0,40.0,0.0,Sprout stand,Sprout stand,
+hatch_Bloom,Main,Hatchery,Hatch_Bloom,station,22.0,4.0,40.0,270.0,22.0,40.0,0.0,Bloom stand,Bloom stand,
+hatch_Toxic,Main,Hatchery,Hatch_Toxic,station,-22.0,4.0,56.0,90.0,-22.0,56.0,0.0,Toxic stand,Toxic stand,
+signpost_s,Main,Hatchery,Street_Signpost,decor,20.0,4.0,56.0,270.0,20.0,56.0,0.0,,,Arrows to every district
+signpost_hub_nw,Main,Hub,Street_Signpost,decor,-31.0,4.0,-31.0,135.0,-31.0,-31.0,0.0,,,
+signpost_hub_ne,Main,Hub,Street_Signpost,decor,31.0,4.0,-31.0,225.0,31.0,-31.0,0.0,,,
+bait_shack,Main,Dock,Dock_BaitShack,station,-66.0,4.0,178.0,39.3,-66.0,178.0,0.0,Fishing Dock,Fishing rods,Rods and the fish log.
+pier1,Main,Dock,Dock_Pier,dock,-83.8,1.6,190.16,205.0,-83.8,190.16,-2.4,,,
+pier2,Main,Dock,Dock_Pier,dock,-91.41,1.6,206.47,205.0,-91.41,206.47,-2.4,,,
+pier3,Main,Dock,Dock_Pier,dock,-99.02,1.6,222.78,205.0,-99.02,222.78,-2.4,,,
+pier_end,Main,Dock,Dock_PierEnd,dock,-104.93,1.6,235.47,205.0,-104.93,235.47,-2.4,,,
+spot1,Main,Dock,Dock_FishingSpot,station,-81.14,0.0,205.74,0.0,-81.14,205.74,-4.0,,Fishing,Fishing spot 1 (floats on the sea)
+spot2,Main,Dock,Dock_FishingSpot,station,-105.06,0.0,214.45,0.0,-105.06,214.45,-4.0,,Fishing,Fishing spot 2 (floats on the sea)
+spot3,Main,Dock,Dock_FishingSpot,station,-94.54,0.0,239.21,0.0,-94.54,239.21,-4.0,,Fishing,Fishing spot 3 (floats on the sea)
+spot4,Main,Dock,Dock_FishingSpot,station,-117.86,0.0,237.17,0.0,-117.86,237.17,-4.0,,Fishing,Fishing spot 4 (floats on the sea)
+grove1_1,Main,Park,Flora_GlowTree,decor,-56.36,4.0,-69.54,13.5,-56.36,-69.54,0.0,,,
+grove1_2,Main,Park,Flora_PodTree,decor,-48.91,4.0,-61.88,341.2,-48.91,-61.88,0.0,,,
+grove1_3,Main,Park,Flora_Bush,decor,-64.26,4.0,-51.91,351.5,-64.26,-51.91,0.0,,,
+grove1_4,Main,Park,Flora_GlowTree,decor,-63.37,4.0,-69.31,239.1,-63.37,-69.31,0.0,,,
+grove1_5,Main,Park,Flora_PodTree,decor,-58.13,4.0,-46.52,251.7,-58.13,-46.52,0.0,,,
+grove2_1,Main,Park,Flora_PodTree,decor,48.99,4.0,-67.11,241.4,48.99,-67.11,0.0,,,
+grove2_2,Main,Park,Flora_GlowTree,decor,73.7,4.0,-58.86,350.1,73.7,-58.86,0.0,,,
+grove2_3,Main,Park,Flora_Bush,decor,58.24,4.0,-68.02,128.4,58.24,-68.02,0.0,,,
+grove2_4,Main,Park,Flora_PodTree,decor,61.61,4.0,-49.96,72.4,61.61,-49.96,0.0,,,
+grove2_5,Main,Park,Flora_GlowTree,decor,49.83,4.0,-59.89,192.7,49.83,-59.89,0.0,,,
+grove2_6,Main,Park,Flora_Bush,decor,69.79,4.0,-50.41,318.3,69.79,-50.41,0.0,,,
+grove3_1,Main,Park,Flora_SpireTree,decor,-71.46,4.0,40.94,328.8,-71.46,40.94,0.0,,,
+grove3_2,Main,Park,Flora_Bush,decor,-60.97,4.0,44.7,333.6,-60.97,44.7,0.0,,,
+grove3_3,Main,Park,Flora_Fern,decor,-64.15,4.0,37.09,50.3,-64.15,37.09,0.0,,,
+grove3_4,Main,Park,Flora_SpireTree,decor,-68.0,4.0,52.56,269.9,-68.0,52.56,0.0,,,
+grove4_1,Main,Park,Flora_SpireTree,decor,67.47,4.0,49.68,188.7,67.47,49.68,0.0,,,
+grove4_2,Main,Park,Flora_Bush,decor,66.13,4.0,38.82,348.4,66.13,38.82,0.0,,,
+grove4_3,Main,Park,Flora_Fern,decor,56.37,4.0,38.55,7.9,56.37,38.55,0.0,,,
+grove4_4,Main,Park,Flora_SpireTree,decor,73.55,4.0,42.95,232.4,73.55,42.95,0.0,,,
+grove5_1,Main,Park,Flora_SpireTree,decor,-42.09,4.0,-108.63,90.6,-42.09,-108.63,0.0,,,
+grove5_2,Main,Park,Flora_Bush,decor,-52.38,4.0,-104.46,40.4,-52.38,-104.46,0.0,,,
+grove5_3,Main,Park,Flora_SpireTree,decor,-42.83,4.0,-116.69,209.8,-42.83,-116.69,0.0,,,
+grove5_4,Main,Park,Flora_Bush,decor,-50.72,4.0,-115.28,84.5,-50.72,-115.28,0.0,,,
+grove6_1,Main,Park,Flora_SpireTree,decor,55.81,4.0,-110.18,253.7,55.81,-110.18,0.0,,,
+grove6_2,Main,Park,Flora_Bush,decor,48.49,4.0,-109.06,179.4,48.49,-109.06,0.0,,,
+grove6_3,Main,Park,Flora_SpireTree,decor,40.04,4.0,-106.94,92.6,40.04,-106.94,0.0,,,
+grove6_4,Main,Park,Flora_Bush,decor,44.89,4.0,-115.78,295.2,44.89,-115.78,0.0,,,
+grove7_1,Main,Park,Flora_PodTree,decor,-35.73,4.0,183.62,342.7,-35.73,183.62,0.0,,,
+grove7_2,Main,Park,Flora_Bush,decor,-29.87,4.0,188.77,80.4,-29.87,188.77,0.0,,,
+grove7_3,Main,Park,Flora_GrassClump,decor,-37.25,4.0,190.48,8.7,-37.25,190.48,0.0,,,
+grove7_4,Main,Park,Flora_PodTree,decor,-36.65,4.0,176.61,95.4,-36.65,176.61,0.0,,,
+grove8_1,Main,Park,Flora_PodTree,decor,46.28,4.0,174.1,179.5,46.28,174.1,0.0,,,
+grove8_2,Main,Park,Flora_Bush,decor,36.0,4.0,180.07,84.3,36.0,180.07,0.0,,,
+grove8_3,Main,Park,Flora_GrassClump,decor,48.79,4.0,186.31,242.7,48.79,186.31,0.0,,,
+grove8_4,Main,Park,Flora_PodTree,decor,53.3,4.0,171.54,208.2,53.3,171.54,0.0,,,
+grove8_5,Main,Park,Flora_Bush,decor,38.21,4.0,188.05,134.0,38.21,188.05,0.0,,,
+grove9_1,Main,Park,Flora_SpireTree,decor,135.37,4.0,-126.14,93.6,135.37,-126.14,0.0,,,
+grove9_2,Main,Park,Flora_Bush,decor,144.36,4.0,-127.56,223.2,144.36,-127.56,0.0,,,
+grove9_3,Main,Park,Flora_SpireTree,decor,136.24,4.0,-118.33,151.2,136.24,-118.33,0.0,,,
+grove10_1,Main,Park,Flora_SpireTree,decor,-132.11,4.0,-122.73,280.8,-132.11,-122.73,0.0,,,
+grove10_2,Main,Park,Flora_Bush,decor,-141.16,4.0,-125.63,308.5,-141.16,-125.63,0.0,,,
+grove10_3,Main,Park,Flora_SpireTree,decor,-147.59,4.0,-121.98,304.3,-147.59,-121.98,0.0,,,
+grove11_1,Main,Park,Flora_PodTree,decor,127.19,4.0,129.18,199.4,127.19,129.18,0.0,,,
+grove11_2,Main,Park,Flora_Bush,decor,135.15,4.0,135.4,188.4,135.15,135.4,0.0,,,
+grove11_3,Main,Park,Flora_PodTree,decor,139.28,4.0,128.7,347.5,139.28,128.7,0.0,,,
+grove12_1,Main,Park,Flora_PodTree,decor,-131.71,4.0,128.26,5.5,-131.71,128.26,0.0,,,
+grove12_2,Main,Park,Flora_Bush,decor,-148.75,4.0,130.34,268.6,-148.75,130.34,0.0,,,
+grove12_3,Main,Park,Flora_PodTree,decor,-143.98,4.0,123.94,249.4,-143.98,123.94,0.0,,,
+mushroom1,Main,Park,Flora_CapMushroom,decor,-26.0,4.0,-66.0,239.5,-26.0,-66.0,0.0,,,
+mushroom2,Main,Park,Flora_CapMushroom,decor,30.0,4.0,-70.0,352.4,30.0,-70.0,0.0,,,
+mushroom3,Main,Park,Flora_CapMushroom,decor,-72.0,4.0,-26.0,169.0,-72.0,-26.0,0.0,,,
+mushroom4,Main,Park,Flora_CapMushroom,decor,74.0,4.0,26.0,302.3,74.0,26.0,0.0,,,
+mushroom5,Main,Park,Flora_CapMushroom,decor,-40.0,4.0,76.0,251.1,-40.0,76.0,0.0,,,
+mushroom6,Main,Park,Flora_CapMushroom,decor,40.0,4.0,72.0,308.7,40.0,72.0,0.0,,,
+cliff0,Main,Shore,Rock_Cliff,decor,0.0,-2.0,-145.27,0.0,0.0,-145.27,-6.0,,,
+cliff3,Main,Shore,Rock_Cliff,decor,29.85,-2.0,-143.78,11.7,29.85,-143.78,-6.0,,,
+cliff6,Main,Shore,Rock_Cliff,decor,59.7,-2.0,-141.29,22.9,59.7,-141.29,-6.0,,,
+cliff9,Main,Shore,Rock_Cliff,decor,90.05,-2.0,-139.18,32.9,90.05,-139.18,-6.0,,,
+cliff12,Main,Shore,Rock_Cliff,decor,119.4,-2.0,-137.31,41.0,119.4,-137.31,-6.0,,,
+cliff15,Main,Shore,Rock_Cliff,decor,147.26,-2.0,-136.81,47.1,147.26,-136.81,-6.0,,,
+cliff18,Main,Shore,Rock_Cliff,decor,171.14,-2.0,-135.32,51.7,171.14,-135.32,-6.0,,,
+cliff21,Main,Shore,Rock_Cliff,decor,187.56,-2.0,-131.22,55.0,187.56,-131.22,-6.0,,,
+shore24,Main,Shore,Flora_Reeds,decor,193.0,4.0,-119.66,157.4,193.0,-119.66,0.0,,,
+shore30,Main,Shore,Rock_Cluster,decor,204.58,4.0,-88.78,260.9,204.58,-88.78,0.0,,,
+shore36,Main,Shore,Rock_Boulder,decor,208.44,4.0,-38.6,205.3,208.44,-38.6,0.0,,,
+shore42,Main,Shore,Flora_Reeds,decor,210.37,4.0,19.3,110.8,210.37,19.3,0.0,,,
+shore48,Main,Shore,Rock_Cluster,decor,208.44,4.0,67.55,76.3,208.44,67.55,0.0,,,
+shore54,Main,Shore,Rock_Boulder,decor,202.65,4.0,108.08,224.1,202.65,108.08,0.0,,,
+shore60,Main,Shore,Flora_Reeds,decor,189.14,4.0,131.24,28.0,189.14,131.24,0.0,,,
+shore66,Main,Shore,Rock_Cluster,decor,164.05,4.0,144.75,327.9,164.05,144.75,0.0,,,
+shore72,Main,Shore,Rock_Boulder,decor,125.45,4.0,158.26,52.1,125.45,158.26,0.0,,,
+shore78,Main,Shore,Flora_Reeds,decor,88.78,4.0,173.7,9.7,88.78,173.7,0.0,,,
+shore84,Main,Shore,Rock_Cluster,decor,38.6,4.0,191.07,38.4,38.6,191.07,0.0,,,
+shore90,Main,Shore,Rock_Boulder,decor,0.0,4.0,196.86,334.4,0.0,196.86,0.0,,,
+shore96,Main,Shore,Flora_Reeds,decor,-34.74,4.0,194.93,124.2,-34.74,194.93,0.0,,,
+shore120,Main,Shore,Rock_Cluster,decor,-135.1,4.0,154.4,51.1,-135.1,154.4,0.0,,,
+shore126,Main,Shore,Rock_Boulder,decor,-173.7,4.0,138.96,10.3,-173.7,138.96,0.0,,,
+shore132,Main,Shore,Flora_Reeds,decor,-196.86,4.0,111.94,15.0,-196.86,111.94,0.0,,,
+shore138,Main,Shore,Rock_Cluster,decor,-206.51,4.0,67.55,249.3,-206.51,67.55,0.0,,,
+shore144,Main,Shore,Rock_Boulder,decor,-210.37,4.0,19.3,228.2,-210.37,19.3,0.0,,,
+shore150,Main,Shore,Flora_Reeds,decor,-208.44,4.0,-38.6,250.9,-208.44,-38.6,0.0,,,
+shore156,Main,Shore,Rock_Cluster,decor,-204.58,4.0,-88.78,265.2,-204.58,-88.78,0.0,,,
+shore162,Main,Shore,Rock_Boulder,decor,-193.0,4.0,-119.66,23.7,-193.0,-119.66,0.0,,,
+cliff165,Main,Shore,Rock_Cliff,decor,-187.56,-2.0,-131.22,305.0,-187.56,-131.22,-6.0,,,
+cliff168,Main,Shore,Rock_Cliff,decor,-171.14,-2.0,-135.32,308.3,-171.14,-135.32,-6.0,,,
+cliff171,Main,Shore,Rock_Cliff,decor,-147.26,-2.0,-136.81,312.9,-147.26,-136.81,-6.0,,,
+cliff174,Main,Shore,Rock_Cliff,decor,-119.4,-2.0,-137.31,319.0,-119.4,-137.31,-6.0,,,
+cliff177,Main,Shore,Rock_Cliff,decor,-90.05,-2.0,-139.18,327.1,-90.05,-139.18,-6.0,,,
+cliff180,Main,Shore,Rock_Cliff,decor,-59.7,-2.0,-141.29,337.1,-59.7,-141.29,-6.0,,,
+cliff183,Main,Shore,Rock_Cliff,decor,-29.85,-2.0,-143.78,348.3,-29.85,-143.78,-6.0,,,
+lost01,Main,Secrets,Prop_LostSpecimen,secret,-196.0,4.0,-40.0,212.6,-196.0,-40.0,0.0,,,Lost Specimen 1
+lost02,Main,Secrets,Prop_LostSpecimen,secret,198.0,4.0,44.0,130.8,198.0,44.0,0.0,,,Lost Specimen 2
+lost03,Main,Secrets,Prop_LostSpecimen,secret,-12.0,4.0,-128.0,294.3,-12.0,-128.0,0.0,,,Lost Specimen 3
+lost04,Main,Secrets,Prop_LostSpecimen,secret,112.0,4.0,-126.0,295.0,112.0,-126.0,0.0,,,Lost Specimen 4
+lost05,Main,Secrets,Prop_LostSpecimen,secret,-150.0,4.0,150.0,320.9,-150.0,150.0,0.0,,,Lost Specimen 5
+lost06,Main,Secrets,Prop_LostSpecimen,secret,126.0,4.0,160.0,23.7,126.0,160.0,0.0,,,Lost Specimen 6
+lost07,Main,Secrets,Prop_LostSpecimen,secret,60.0,4.0,-84.0,312.4,60.0,-84.0,0.0,,,Lost Specimen 7
+lost08,Main,Secrets,Prop_LostSpecimen,secret,-80.0,4.0,68.0,329.2,-80.0,68.0,0.0,,,Lost Specimen 8
+beacon,Sim,Sim,Zone_Beacon,feature,0.0,0.0,-700.0,180.0,0.0,0.0,-4.0,Beacon,,A sea stack with a glowing crystal in the middle of the ring: you can see it from every zone.
+crystal_landmark,Sim,Crystal,Crystal_Arch,feature,0.0,4.0,-460.0,0.0,0.0,240.0,0.0,,,
+crystal_decor01,Sim,Crystal,Crystal_Spire,decor,-0.61,4.0,-581.15,332.7,-0.61,118.85,0.0,,,decor ring
+crystal_decor02,Sim,Crystal,Crystal_Cluster,decor,16.65,4.0,-578.25,211.5,16.65,121.75,0.0,,,decor ring
+crystal_decor03,Sim,Crystal,Crystal_Spire,decor,29.34,4.0,-573.06,226.8,29.34,126.94,0.0,,,decor ring
+crystal_decor04,Sim,Crystal,Crystal_Cluster,decor,44.52,4.0,-554.03,109.2,44.52,145.97,0.0,,,decor ring
+crystal_decor05,Sim,Crystal,Crystal_Spire,decor,55.64,4.0,-551.43,249.6,55.64,148.57,0.0,,,decor ring
+crystal_decor06,Sim,Crystal,Crystal_Cluster,decor,63.94,4.0,-535.56,347.3,63.94,164.44,0.0,,,decor ring
+crystal_decor07,Sim,Crystal,Crystal_Spire,decor,60.83,4.0,-509.24,56.7,60.83,190.76,0.0,,,decor ring
+crystal_decor08,Sim,Crystal,Crystal_Cluster,decor,57.59,4.0,-500.48,21.4,57.59,199.52,0.0,,,decor ring
+crystal_decor09,Sim,Crystal,Crystal_Spire,decor,45.93,4.0,-485.14,10.8,45.93,214.86,0.0,,,decor ring
+crystal_decor10,Sim,Crystal,Crystal_Cluster,decor,32.73,4.0,-469.9,303.3,32.73,230.1,0.0,,,decor ring
+crystal_decor11,Sim,Crystal,Crystal_Spire,decor,17.24,4.0,-460.4,179.9,17.24,239.6,0.0,,,decor ring
+crystal_decor12,Sim,Crystal,Crystal_Cluster,decor,-2.04,4.0,-460.0,100.1,-2.04,240.0,0.0,,,decor ring
+crystal_decor13,Sim,Crystal,Crystal_Spire,decor,-25.06,4.0,-459.0,302.5,-25.06,241.0,0.0,,,decor ring
+crystal_decor14,Sim,Crystal,Crystal_Cluster,decor,-33.72,4.0,-472.24,82.7,-33.72,227.76,0.0,,,decor ring
+crystal_decor15,Sim,Crystal,Crystal_Spire,decor,-40.5,4.0,-481.65,275.9,-40.5,218.35,0.0,,,decor ring
+crystal_decor16,Sim,Crystal,Crystal_Cluster,decor,-57.93,4.0,-492.07,139.1,-57.93,207.93,0.0,,,decor ring
+crystal_decor17,Sim,Crystal,Crystal_Spire,decor,-64.25,4.0,-516.99,0.2,-64.25,183.01,0.0,,,decor ring
+crystal_decor18,Sim,Crystal,Crystal_Cluster,decor,-64.79,4.0,-525.33,169.2,-64.79,174.67,0.0,,,decor ring
+crystal_decor19,Sim,Crystal,Crystal_Spire,decor,-51.26,4.0,-549.96,26.3,-51.26,150.04,0.0,,,decor ring
+crystal_decor20,Sim,Crystal,Crystal_Cluster,decor,-46.89,4.0,-562.91,97.1,-46.89,137.09,0.0,,,decor ring
+crystal_decor21,Sim,Crystal,Crystal_Spire,decor,-35.86,4.0,-566.42,347.1,-35.86,133.58,0.0,,,decor ring
+crystal_decor22,Sim,Crystal,Crystal_Cluster,decor,-12.92,4.0,-574.8,88.7,-12.92,125.2,0.0,,,decor ring
+crystal_rock01,Sim,Crystal,Rock_Boulder,decor,17.73,4.0,-586.17,36.4,17.73,113.83,0.0,,,
+crystal_rock02,Sim,Crystal,Rock_Cluster,decor,48.44,4.0,-568.44,21.6,48.44,131.56,0.0,,,
+crystal_rock03,Sim,Crystal,Rock_Boulder,decor,66.17,4.0,-537.73,286.9,66.17,162.27,0.0,,,
+crystal_rock04,Sim,Crystal,Rock_Cluster,decor,66.17,4.0,-502.27,64.0,66.17,197.73,0.0,,,
+crystal_rock05,Sim,Crystal,Rock_Boulder,decor,48.44,4.0,-471.56,201.3,48.44,228.44,0.0,,,
+crystal_rock06,Sim,Crystal,Rock_Cluster,decor,17.73,4.0,-453.83,161.1,17.73,246.17,0.0,,,
+crystal_rock07,Sim,Crystal,Rock_Boulder,decor,-17.73,4.0,-453.83,68.6,-17.73,246.17,0.0,,,
+crystal_rock08,Sim,Crystal,Rock_Cluster,decor,-48.44,4.0,-471.56,263.5,-48.44,228.44,0.0,,,
+crystal_rock09,Sim,Crystal,Rock_Boulder,decor,-66.17,4.0,-502.27,47.1,-66.17,197.73,0.0,,,
+crystal_rock10,Sim,Crystal,Rock_Cluster,decor,-66.17,4.0,-537.73,231.7,-66.17,162.27,0.0,,,
+crystal_rock11,Sim,Crystal,Rock_Boulder,decor,-48.44,4.0,-568.44,41.9,-48.44,131.56,0.0,,,
+crystal_rock12,Sim,Crystal,Rock_Cluster,decor,-17.73,4.0,-586.17,151.5,-17.73,113.83,0.0,,,
+crystal_smash01,Sim,Crystal,Smash_BigCrystal,breakable,25.99,4.0,-526.18,349.5,25.99,173.82,0.0,,,
+crystal_smash02,Sim,Crystal,Smash_Crystal,breakable,-26.57,4.0,-529.27,318.6,-26.57,170.73,0.0,,,
+crystal_smash03,Sim,Crystal,Smash_Crystal,breakable,30.62,4.0,-527.72,307.6,30.62,172.28,0.0,,,
+crystal_smash04,Sim,Crystal,Smash_Crystal,breakable,-14.09,4.0,-508.61,356.1,-14.09,191.39,0.0,,,
+crystal_smash05,Sim,Crystal,Smash_BigCrystal,breakable,25.53,4.0,-526.0,278.2,25.53,174.0,0.0,,,
+crystal_smash06,Sim,Crystal,Smash_Crystal,breakable,24.47,4.0,-506.76,26.4,24.47,193.24,0.0,,,
+crystal_smash07,Sim,Crystal,Smash_Crystal,breakable,20.26,4.0,-551.87,87.5,20.26,148.13,0.0,,,
+crystal_smash08,Sim,Crystal,Smash_Crystal,breakable,-18.28,4.0,-495.27,163.2,-18.28,204.73,0.0,,,
+crystal_smash09,Sim,Crystal,Smash_BigCrystal,breakable,-8.8,4.0,-553.51,206.8,-8.8,146.49,0.0,,,
+crystal_smash10,Sim,Crystal,Smash_Crystal,breakable,-16.89,4.0,-535.18,55.5,-16.89,164.82,0.0,,,
+crystal_smash11,Sim,Crystal,Smash_Crystal,breakable,-24.09,4.0,-557.15,89.8,-24.09,142.85,0.0,,,
+crystal_smash12,Sim,Crystal,Smash_Crystal,breakable,39.23,4.0,-535.59,338.5,39.23,164.41,0.0,,,
+crystal_smash13,Sim,Crystal,Smash_BigCrystal,breakable,44.9,4.0,-535.66,317.6,44.9,164.34,0.0,,,
+crystal_smash14,Sim,Crystal,Smash_Crystal,breakable,-19.71,4.0,-494.11,37.4,-19.71,205.89,0.0,,,
+crystal_smash15,Sim,Crystal,Smash_Crystal,breakable,11.52,4.0,-566.45,85.8,11.52,133.55,0.0,,,
+crystal_smash16,Sim,Crystal,Smash_Crystal,breakable,-25.11,4.0,-512.63,296.5,-25.11,187.37,0.0,,,
+goo_decor01,Sim,Goo,Goo_Mangrove,decor,-154.71,4.0,-668.22,63.2,-154.71,31.78,0.0,,,decor ring
+goo_decor02,Sim,Goo,Goo_Stalk,decor,-137.72,4.0,-662.72,82.2,-137.72,37.28,0.0,,,decor ring
+goo_decor03,Sim,Goo,Goo_BubblePool,decor,-120.41,4.0,-663.72,221.1,-120.41,36.28,0.0,,,decor ring
+goo_decor04,Sim,Goo,Goo_Mangrove,decor,-108.71,4.0,-654.84,73.4,-108.71,45.16,0.0,,,decor ring
+goo_decor05,Sim,Goo,Goo_Stalk,decor,-105.86,4.0,-639.28,160.5,-105.86,60.72,0.0,,,decor ring
+goo_decor06,Sim,Goo,Goo_BubblePool,decor,-100.51,4.0,-623.25,132.8,-100.51,76.75,0.0,,,decor ring
+goo_decor07,Sim,Goo,Goo_Mangrove,decor,-100.14,4.0,-601.12,130.4,-100.14,98.88,0.0,,,decor ring
+goo_decor08,Sim,Goo,Goo_Stalk,decor,-98.48,4.0,-577.87,236.5,-98.48,122.13,0.0,,,decor ring
+goo_decor09,Sim,Goo,Goo_BubblePool,decor,-111.11,4.0,-567.95,50.5,-111.11,132.05,0.0,,,decor ring
+goo_decor10,Sim,Goo,Goo_Mangrove,decor,-121.67,4.0,-566.69,327.7,-121.67,133.31,0.0,,,decor ring
+goo_decor11,Sim,Goo,Goo_Stalk,decor,-140.07,4.0,-546.34,7.7,-140.07,153.66,0.0,,,decor ring
+goo_decor12,Sim,Goo,Goo_BubblePool,decor,-157.6,4.0,-549.72,263.0,-157.6,150.28,0.0,,,decor ring
+goo_decor13,Sim,Goo,Goo_Mangrove,decor,-172.06,4.0,-546.02,27.1,-172.06,153.98,0.0,,,decor ring
+goo_decor14,Sim,Goo,Goo_Stalk,decor,-190.51,4.0,-557.24,324.1,-190.51,142.76,0.0,,,decor ring
+goo_decor15,Sim,Goo,Goo_BubblePool,decor,-205.28,4.0,-571.32,285.6,-205.28,128.68,0.0,,,decor ring
+goo_decor16,Sim,Goo,Goo_Mangrove,decor,-211.36,4.0,-590.29,246.7,-211.36,109.71,0.0,,,decor ring
+goo_decor17,Sim,Goo,Goo_Stalk,decor,-220.35,4.0,-606.2,150.2,-220.35,93.8,0.0,,,decor ring
+goo_decor18,Sim,Goo,Goo_BubblePool,decor,-219.05,4.0,-623.04,206.2,-219.05,76.96,0.0,,,decor ring
+goo_decor19,Sim,Goo,Goo_Mangrove,decor,-209.08,4.0,-636.0,209.8,-209.08,64.0,0.0,,,decor ring
+goo_decor20,Sim,Goo,Goo_Stalk,decor,-197.27,4.0,-647.55,230.2,-197.27,52.45,0.0,,,decor ring
+goo_decor21,Sim,Goo,Goo_BubblePool,decor,-185.05,4.0,-667.73,262.2,-185.05,32.27,0.0,,,decor ring
+goo_decor22,Sim,Goo,Goo_Mangrove,decor,-175.07,4.0,-670.1,209.1,-175.07,29.9,0.0,,,decor ring
+goo_rock01,Sim,Goo,Rock_Boulder,decor,-138.16,4.0,-676.17,158.6,-138.16,23.83,0.0,,,
+goo_rock02,Sim,Goo,Rock_Cluster,decor,-107.45,4.0,-658.44,301.8,-107.45,41.56,0.0,,,
+goo_rock03,Sim,Goo,Rock_Boulder,decor,-89.72,4.0,-627.73,30.2,-89.72,72.27,0.0,,,
+goo_rock04,Sim,Goo,Rock_Cluster,decor,-89.72,4.0,-592.27,270.1,-89.72,107.73,0.0,,,
+goo_rock05,Sim,Goo,Rock_Boulder,decor,-107.45,4.0,-561.56,10.7,-107.45,138.44,0.0,,,
+goo_rock06,Sim,Goo,Rock_Cluster,decor,-138.16,4.0,-543.83,216.5,-138.16,156.17,0.0,,,
+goo_rock07,Sim,Goo,Rock_Boulder,decor,-173.61,4.0,-543.83,173.1,-173.61,156.17,0.0,,,
+goo_rock08,Sim,Goo,Rock_Cluster,decor,-204.32,4.0,-561.56,82.9,-204.32,138.44,0.0,,,
+goo_rock09,Sim,Goo,Rock_Boulder,decor,-222.05,4.0,-592.27,251.4,-222.05,107.73,0.0,,,
+goo_rock10,Sim,Goo,Rock_Cluster,decor,-222.05,4.0,-627.73,179.0,-222.05,72.27,0.0,,,
+goo_rock11,Sim,Goo,Rock_Boulder,decor,-204.32,4.0,-658.44,221.2,-204.32,41.56,0.0,,,
+goo_rock12,Sim,Goo,Rock_Cluster,decor,-173.61,4.0,-676.17,331.4,-173.61,23.83,0.0,,,
+goo_smash01,Sim,Goo,Smash_GooMound,breakable,-144.68,4.0,-609.59,108.4,-144.68,90.41,0.0,,,
+goo_smash02,Sim,Goo,Smash_GooPod,breakable,-177.19,4.0,-599.67,61.1,-177.19,100.33,0.0,,,
+goo_smash03,Sim,Goo,Smash_GooPod,breakable,-178.23,4.0,-643.2,159.1,-178.23,56.8,0.0,,,
+goo_smash04,Sim,Goo,Smash_GooPod,breakable,-174.16,4.0,-632.58,239.7,-174.16,67.42,0.0,,,
+goo_smash05,Sim,Goo,Smash_GooMound,breakable,-124.72,4.0,-620.45,290.2,-124.72,79.55,0.0,,,
+goo_smash06,Sim,Goo,Smash_GooPod,breakable,-179.42,4.0,-649.35,138.4,-179.42,50.65,0.0,,,
+goo_smash07,Sim,Goo,Smash_GooPod,breakable,-170.17,4.0,-585.18,49.0,-170.17,114.82,0.0,,,
+goo_smash08,Sim,Goo,Smash_GooPod,breakable,-154.89,4.0,-565.24,305.5,-154.89,134.76,0.0,,,
+goo_smash09,Sim,Goo,Smash_GooMound,breakable,-202.03,4.0,-598.53,99.6,-202.03,101.47,0.0,,,
+goo_smash10,Sim,Goo,Smash_GooPod,breakable,-126.58,4.0,-626.32,99.1,-126.58,73.68,0.0,,,
+goo_smash11,Sim,Goo,Smash_GooPod,breakable,-124.43,4.0,-617.22,225.3,-124.43,82.78,0.0,,,
+goo_smash12,Sim,Goo,Smash_GooPod,breakable,-154.78,4.0,-581.43,302.1,-154.78,118.57,0.0,,,
+goo_smash13,Sim,Goo,Smash_GooMound,breakable,-159.67,4.0,-643.39,26.9,-159.67,56.61,0.0,,,
+goo_smash14,Sim,Goo,Smash_GooPod,breakable,-146.91,4.0,-654.78,14.9,-146.91,45.22,0.0,,,
+goo_smash15,Sim,Goo,Smash_GooPod,breakable,-192.02,4.0,-600.39,111.3,-192.02,99.61,0.0,,,
+goo_smash16,Sim,Goo,Smash_GooPod,breakable,-167.46,4.0,-613.09,48.9,-167.46,86.91,0.0,,,
+goo_bridge1,Sim,Goo,Zone_Bridge,bridge,-68.85,3.4,-559.75,300.0,-68.85,140.25,-0.6,,,
+goo_bridge2,Sim,Goo,Zone_Bridge,bridge,-87.04,3.4,-570.25,300.0,-87.04,129.75,-0.6,,,
+goo_gate,Sim,Goo,Zone_Gate,feature,-55.43,4.0,-552.0,120.0,-55.43,148.0,0.0,Goo Marsh gate,unlock zone,Gate to Goo Marsh (Lv. 7). The barrier hides for players who unlocked it.
+goo_kiosk,Sim,Goo,Zone_Kiosk,station,-45.1,4.0,-559.89,120.0,-45.1,140.11,0.0,,unlock zone,
+vault_landmark,Sim,Vault,Vault_Idol,feature,-207.85,4.0,-820.0,120.0,-207.85,-120.0,0.0,,,
+vault_decor01,Sim,Vault,Vault_Column,decor,-156.41,4.0,-845.27,298.7,-156.41,-145.27,0.0,,,decor ring
+vault_decor02,Sim,Vault,Vault_GoldHeap,decor,-142.96,4.0,-845.05,16.9,-142.96,-145.05,0.0,,,decor ring
+vault_decor03,Sim,Vault,Vault_Column,decor,-122.14,4.0,-839.51,226.8,-122.14,-139.51,0.0,,,decor ring
+vault_decor04,Sim,Vault,Vault_GoldHeap,decor,-106.27,4.0,-830.24,345.0,-106.27,-130.24,0.0,,,decor ring
+vault_decor05,Sim,Vault,Vault_Column,decor,-102.98,4.0,-811.73,171.1,-102.98,-111.73,0.0,,,decor ring
+vault_decor06,Sim,Vault,Vault_GoldHeap,decor,-101.98,4.0,-801.5,170.0,-101.98,-101.5,0.0,,,decor ring
+vault_decor07,Sim,Vault,Vault_Column,decor,-99.91,4.0,-779.37,98.0,-99.91,-79.37,0.0,,,decor ring
+vault_decor08,Sim,Vault,Vault_GoldHeap,decor,-98.07,4.0,-765.82,187.4,-98.07,-65.82,0.0,,,decor ring
+vault_decor09,Sim,Vault,Vault_Column,decor,-109.04,4.0,-747.4,141.7,-109.04,-47.4,0.0,,,decor ring
+vault_decor10,Sim,Vault,Vault_GoldHeap,decor,-124.17,4.0,-733.3,31.4,-124.17,-33.3,0.0,,,decor ring
+vault_decor11,Sim,Vault,Vault_Column,decor,-143.69,4.0,-728.25,46.8,-143.69,-28.25,0.0,,,decor ring
+vault_decor12,Sim,Vault,Vault_GoldHeap,decor,-155.28,4.0,-728.12,327.6,-155.28,-28.12,0.0,,,decor ring
+vault_decor13,Sim,Vault,Vault_Column,decor,-171.62,4.0,-730.8,316.6,-171.62,-30.8,0.0,,,decor ring
+vault_decor14,Sim,Vault,Vault_GoldHeap,decor,-194.58,4.0,-737.3,166.9,-194.58,-37.3,0.0,,,decor ring
+vault_decor15,Sim,Vault,Vault_Column,decor,-200.32,4.0,-753.9,259.9,-200.32,-53.9,0.0,,,decor ring
+vault_decor16,Sim,Vault,Vault_GoldHeap,decor,-213.93,4.0,-768.04,258.4,-213.93,-68.04,0.0,,,decor ring
+vault_decor17,Sim,Vault,Vault_Column,decor,-219.45,4.0,-776.93,353.0,-219.45,-76.93,0.0,,,decor ring
+vault_decor18,Sim,Vault,Vault_GoldHeap,decor,-215.0,4.0,-804.64,284.7,-215.0,-104.64,0.0,,,decor ring
+vault_decor19,Sim,Vault,Vault_Column,decor,-215.99,4.0,-814.76,308.1,-215.99,-114.76,0.0,,,decor ring
+vault_decor20,Sim,Vault,Vault_GoldHeap,decor,-199.28,4.0,-825.25,158.7,-199.28,-125.25,0.0,,,decor ring
+vault_decor21,Sim,Vault,Vault_Column,decor,-189.62,4.0,-843.74,175.5,-189.62,-143.74,0.0,,,decor ring
+vault_decor22,Sim,Vault,Vault_GoldHeap,decor,-179.85,4.0,-849.24,23.1,-179.85,-149.24,0.0,,,decor ring
+vault_rock01,Sim,Vault,Rock_Boulder,decor,-138.16,4.0,-856.17,287.9,-138.16,-156.17,0.0,,,
+vault_rock02,Sim,Vault,Rock_Cluster,decor,-107.45,4.0,-838.44,62.2,-107.45,-138.44,0.0,,,
+vault_rock03,Sim,Vault,Rock_Boulder,decor,-89.72,4.0,-807.73,120.6,-89.72,-107.73,0.0,,,
+vault_rock04,Sim,Vault,Rock_Cluster,decor,-89.72,4.0,-772.27,283.6,-89.72,-72.27,0.0,,,
+vault_rock05,Sim,Vault,Rock_Boulder,decor,-107.45,4.0,-741.56,50.6,-107.45,-41.56,0.0,,,
+vault_rock06,Sim,Vault,Rock_Cluster,decor,-138.16,4.0,-723.83,53.5,-138.16,-23.83,0.0,,,
+vault_rock07,Sim,Vault,Rock_Boulder,decor,-173.61,4.0,-723.83,185.9,-173.61,-23.83,0.0,,,
+vault_rock08,Sim,Vault,Rock_Cluster,decor,-204.32,4.0,-741.56,260.5,-204.32,-41.56,0.0,,,
+vault_rock09,Sim,Vault,Rock_Boulder,decor,-222.05,4.0,-772.27,302.4,-222.05,-72.27,0.0,,,
+vault_rock10,Sim,Vault,Rock_Cluster,decor,-222.05,4.0,-807.73,248.2,-222.05,-107.73,0.0,,,
+vault_rock11,Sim,Vault,Rock_Boulder,decor,-204.32,4.0,-838.44,340.5,-204.32,-138.44,0.0,,,
+vault_rock12,Sim,Vault,Rock_Cluster,decor,-173.61,4.0,-856.17,177.3,-173.61,-156.17,0.0,,,
+vault_smash01,Sim,Vault,Smash_VaultChest,breakable,-161.29,4.0,-806.33,79.7,-161.29,-106.33,0.0,,,
+vault_smash02,Sim,Vault,Smash_CoinPile,breakable,-160.48,4.0,-762.82,262.4,-160.48,-62.82,0.0,,,
+vault_smash03,Sim,Vault,Smash_CoinPile,breakable,-183.39,4.0,-766.92,303.7,-183.39,-66.92,0.0,,,
+vault_smash04,Sim,Vault,Smash_CoinPile,breakable,-166.35,4.0,-763.55,137.2,-166.35,-63.55,0.0,,,
+vault_smash05,Sim,Vault,Smash_VaultChest,breakable,-194.18,4.0,-816.12,75.0,-194.18,-116.12,0.0,,,
+vault_smash06,Sim,Vault,Smash_CoinPile,breakable,-194.57,4.0,-818.4,188.7,-194.57,-118.4,0.0,,,
+vault_smash07,Sim,Vault,Smash_CoinPile,breakable,-166.33,4.0,-768.83,192.9,-166.33,-68.83,0.0,,,
+vault_smash08,Sim,Vault,Smash_CoinPile,breakable,-156.65,4.0,-751.58,10.0,-156.65,-51.58,0.0,,,
+vault_smash09,Sim,Vault,Smash_VaultChest,breakable,-162.7,4.0,-825.03,144.2,-162.7,-125.03,0.0,,,
+vault_smash10,Sim,Vault,Smash_CoinPile,breakable,-191.14,4.0,-801.72,176.8,-191.14,-101.72,0.0,,,
+vault_smash11,Sim,Vault,Smash_CoinPile,breakable,-170.62,4.0,-784.27,193.9,-170.62,-84.27,0.0,,,
+vault_smash12,Sim,Vault,Smash_CoinPile,breakable,-131.28,4.0,-749.12,332.4,-131.28,-49.12,0.0,,,
+vault_smash13,Sim,Vault,Smash_VaultChest,breakable,-121.83,4.0,-785.87,45.7,-121.83,-85.87,0.0,,,
+vault_smash14,Sim,Vault,Smash_CoinPile,breakable,-137.98,4.0,-749.56,324.2,-137.98,-49.56,0.0,,,
+vault_smash15,Sim,Vault,Smash_CoinPile,breakable,-151.67,4.0,-761.65,68.9,-151.67,-61.65,0.0,,,
+vault_smash16,Sim,Vault,Smash_CoinPile,breakable,-187.57,4.0,-755.35,46.6,-187.57,-55.35,0.0,,,
+stand_Vault,Sim,Vault,Hatch_Gilded,station,-135.71,4.0,-734.56,340.0,-135.71,-34.56,0.0,,Gilded stand,
+vault_bridge1,Sim,Vault,Zone_Bridge,bridge,-155.88,3.4,-689.5,0.0,-155.88,10.5,-0.6,,,
+vault_bridge2,Sim,Vault,Zone_Bridge,bridge,-155.88,3.4,-710.5,0.0,-155.88,-10.5,-0.6,,,
+vault_gate,Sim,Vault,Zone_Gate,feature,-155.88,4.0,-674.0,180.0,-155.88,26.0,0.0,Treasure Vault gate,unlock zone,Gate to Treasure Vault (Lv. 12). The barrier hides for players who unlocked it.
+vault_kiosk,Sim,Vault,Zone_Kiosk,station,-143.88,4.0,-669.0,180.0,-143.88,31.0,0.0,,unlock zone,
+frost_decor01,Sim,Frost,Frost_IcePine,decor,3.23,4.0,-935.16,69.9,3.23,-235.16,0.0,,,decor ring
+frost_decor02,Sim,Frost,Frost_IceSpire,decor,14.17,4.0,-940.93,115.9,14.17,-240.93,0.0,,,decor ring
+frost_decor03,Sim,Frost,Frost_MineCart,decor,31.83,4.0,-932.99,37.8,31.83,-232.99,0.0,,,decor ring
+frost_decor04,Sim,Frost,Frost_IcePine,decor,44.32,4.0,-914.8,183.8,44.32,-214.8,0.0,,,decor ring
+frost_decor05,Sim,Frost,Frost_IceSpire,decor,50.7,4.0,-906.43,190.9,50.7,-206.43,0.0,,,decor ring
+frost_decor06,Sim,Frost,Frost_MineCart,decor,58.41,4.0,-889.19,148.8,58.41,-189.19,0.0,,,decor ring
+frost_decor07,Sim,Frost,Frost_IcePine,decor,56.13,4.0,-871.58,73.5,56.13,-171.58,0.0,,,decor ring
+frost_decor08,Sim,Frost,Frost_IceSpire,decor,55.69,4.0,-852.69,190.7,55.69,-152.69,0.0,,,decor ring
+frost_decor09,Sim,Frost,Frost_MineCart,decor,43.55,4.0,-836.26,308.4,43.55,-136.26,0.0,,,decor ring
+frost_decor10,Sim,Frost,Frost_IcePine,decor,37.06,4.0,-828.87,291.8,37.06,-128.87,0.0,,,decor ring
+frost_decor11,Sim,Frost,Frost_IceSpire,decor,11.69,4.0,-822.71,113.4,11.69,-122.71,0.0,,,decor ring
+frost_decor12,Sim,Frost,Frost_MineCart,decor,-5.08,4.0,-822.83,359.4,-5.08,-122.83,0.0,,,decor ring
+frost_decor13,Sim,Frost,Frost_IcePine,decor,-20.25,4.0,-827.28,86.2,-20.25,-127.28,0.0,,,decor ring
+frost_decor14,Sim,Frost,Frost_IceSpire,decor,-33.55,4.0,-832.87,34.9,-33.55,-132.87,0.0,,,decor ring
+frost_decor15,Sim,Frost,Frost_MineCart,decor,-47.68,4.0,-844.17,284.4,-47.68,-144.17,0.0,,,decor ring
+frost_decor16,Sim,Frost,Frost_IcePine,decor,-51.96,4.0,-851.16,246.7,-51.96,-151.16,0.0,,,decor ring
+frost_decor17,Sim,Frost,Frost_IceSpire,decor,-55.52,4.0,-866.19,245.7,-55.52,-166.19,0.0,,,decor ring
+frost_decor18,Sim,Frost,Frost_MineCart,decor,-63.94,4.0,-894.9,41.5,-63.94,-194.9,0.0,,,decor ring
+frost_decor19,Sim,Frost,Frost_IcePine,decor,-57.58,4.0,-906.38,181.0,-57.58,-206.38,0.0,,,decor ring
+frost_decor20,Sim,Frost,Frost_IceSpire,decor,-41.65,4.0,-919.03,25.4,-41.65,-219.03,0.0,,,decor ring
+frost_decor21,Sim,Frost,Frost_MineCart,decor,-33.7,4.0,-923.99,198.6,-33.7,-223.99,0.0,,,decor ring
+frost_decor22,Sim,Frost,Frost_IcePine,decor,-17.08,4.0,-938.83,52.8,-17.08,-238.83,0.0,,,decor ring
+frost_rock01,Sim,Frost,Rock_Boulder,decor,17.73,4.0,-946.17,66.4,17.73,-246.17,0.0,,,
+frost_rock02,Sim,Frost,Rock_Cluster,decor,48.44,4.0,-928.44,73.4,48.44,-228.44,0.0,,,
+frost_rock03,Sim,Frost,Rock_Boulder,decor,66.17,4.0,-897.73,302.5,66.17,-197.73,0.0,,,
+frost_rock04,Sim,Frost,Rock_Cluster,decor,66.17,4.0,-862.27,356.5,66.17,-162.27,0.0,,,
+frost_rock05,Sim,Frost,Rock_Boulder,decor,48.44,4.0,-831.56,333.7,48.44,-131.56,0.0,,,
+frost_rock06,Sim,Frost,Rock_Cluster,decor,17.73,4.0,-813.83,34.3,17.73,-113.83,0.0,,,
+frost_rock07,Sim,Frost,Rock_Boulder,decor,-17.73,4.0,-813.83,22.3,-17.73,-113.83,0.0,,,
+frost_rock08,Sim,Frost,Rock_Cluster,decor,-48.44,4.0,-831.56,342.5,-48.44,-131.56,0.0,,,
+frost_rock09,Sim,Frost,Rock_Boulder,decor,-66.17,4.0,-862.27,166.3,-66.17,-162.27,0.0,,,
+frost_rock10,Sim,Frost,Rock_Cluster,decor,-66.17,4.0,-897.73,275.3,-66.17,-197.73,0.0,,,
+frost_rock11,Sim,Frost,Rock_Boulder,decor,-48.44,4.0,-928.44,117.7,-48.44,-228.44,0.0,,,
+frost_rock12,Sim,Frost,Rock_Cluster,decor,-17.73,4.0,-946.17,168.1,-17.73,-246.17,0.0,,,
+frost_smash01,Sim,Frost,Smash_FrostGeode,breakable,-3.15,4.0,-847.31,216.3,-3.15,-147.31,0.0,,,
+frost_smash02,Sim,Frost,Smash_IceShard,breakable,3.42,4.0,-921.03,303.9,3.42,-221.03,0.0,,,
+frost_smash03,Sim,Frost,Smash_IceShard,breakable,30.57,4.0,-894.09,266.2,30.57,-194.09,0.0,,,
+frost_smash04,Sim,Frost,Smash_IceShard,breakable,13.07,4.0,-860.69,59.4,13.07,-160.69,0.0,,,
+frost_smash05,Sim,Frost,Smash_FrostGeode,breakable,-0.92,4.0,-868.41,321.5,-0.92,-168.41,0.0,,,
+frost_smash06,Sim,Frost,Smash_IceShard,breakable,-39.11,4.0,-893.17,309.9,-39.11,-193.17,0.0,,,
+frost_smash07,Sim,Frost,Smash_IceShard,breakable,-23.2,4.0,-858.04,215.9,-23.2,-158.04,0.0,,,
+frost_smash08,Sim,Frost,Smash_IceShard,breakable,-1.3,4.0,-831.69,289.7,-1.3,-131.69,0.0,,,
+frost_smash09,Sim,Frost,Smash_FrostGeode,breakable,46.55,4.0,-877.58,268.0,46.55,-177.58,0.0,,,
+frost_smash10,Sim,Frost,Smash_IceShard,breakable,-43.51,4.0,-887.73,146.0,-43.51,-187.73,0.0,,,
+frost_smash11,Sim,Frost,Smash_IceShard,breakable,-27.74,4.0,-916.49,250.1,-27.74,-216.49,0.0,,,
+frost_smash12,Sim,Frost,Smash_IceShard,breakable,-42.65,4.0,-884.65,146.1,-42.65,-184.65,0.0,,,
+frost_smash13,Sim,Frost,Smash_FrostGeode,breakable,-15.9,4.0,-877.24,123.0,-15.9,-177.24,0.0,,,
+frost_smash14,Sim,Frost,Smash_IceShard,breakable,2.17,4.0,-869.07,128.0,2.17,-169.07,0.0,,,
+frost_smash15,Sim,Frost,Smash_IceShard,breakable,-29.83,4.0,-854.91,83.6,-29.83,-154.91,0.0,,,
+frost_smash16,Sim,Frost,Smash_IceShard,breakable,-13.69,4.0,-917.79,121.6,-13.69,-217.79,0.0,,,
+stand_Frost,Sim,Frost,Hatch_Glacier,station,-37.92,4.0,-834.8,40.0,-37.92,-134.8,0.0,,Glacier stand,
+frost_bridge1,Sim,Frost,Zone_Bridge,bridge,-87.04,3.4,-829.75,60.0,-87.04,-129.75,-0.6,,,
+frost_bridge2,Sim,Frost,Zone_Bridge,bridge,-68.85,3.4,-840.25,60.0,-68.85,-140.25,-0.6,,,
+frost_gate,Sim,Frost,Zone_Gate,feature,-100.46,4.0,-822.0,240.0,-100.46,-122.0,0.0,Frozen Mine gate,unlock zone,Gate to Frozen Mine (Lv. 17). The barrier hides for players who unlocked it.
+frost_kiosk,Sim,Frost,Zone_Kiosk,station,-98.79,4.0,-809.11,240.0,-98.79,-109.11,0.0,,unlock zone,
+rift_landmark,Sim,Rift,Rift_Monolith,feature,207.85,4.0,-820.0,240.0,207.85,-120.0,0.0,,,
+rift_decor01,Sim,Rift,Rift_FloatRock,decor,157.93,4.0,-851.23,191.9,157.93,-151.23,0.0,,,decor ring
+rift_decor02,Sim,Rift,Rift_StarPlant,decor,173.01,4.0,-853.74,231.2,173.01,-153.74,0.0,,,decor ring
+rift_decor03,Sim,Rift,Rift_FloatRock,decor,192.37,4.0,-841.83,352.8,192.37,-141.83,0.0,,,decor ring
+rift_decor04,Sim,Rift,Rift_StarPlant,decor,198.3,4.0,-834.91,266.0,198.3,-134.91,0.0,,,decor ring
+rift_decor05,Sim,Rift,Rift_FloatRock,decor,208.6,4.0,-817.4,18.2,208.6,-117.4,0.0,,,decor ring
+rift_decor06,Sim,Rift,Rift_StarPlant,decor,213.76,4.0,-802.13,35.4,213.76,-102.13,0.0,,,decor ring
+rift_decor07,Sim,Rift,Rift_FloatRock,decor,220.58,4.0,-784.12,198.0,220.58,-84.12,0.0,,,decor ring
+rift_decor08,Sim,Rift,Rift_StarPlant,decor,215.55,4.0,-762.64,204.5,215.55,-62.64,0.0,,,decor ring
+rift_decor09,Sim,Rift,Rift_FloatRock,decor,198.3,4.0,-744.75,291.4,198.3,-44.75,0.0,,,decor ring
+rift_decor10,Sim,Rift,Rift_StarPlant,decor,193.63,4.0,-741.36,273.3,193.63,-41.36,0.0,,,decor ring
+rift_decor11,Sim,Rift,Rift_FloatRock,decor,180.13,4.0,-729.44,57.6,180.13,-29.44,0.0,,,decor ring
+rift_decor12,Sim,Rift,Rift_StarPlant,decor,156.22,4.0,-733.14,178.4,156.22,-33.14,0.0,,,decor ring
+rift_decor13,Sim,Rift,Rift_FloatRock,decor,138.97,4.0,-736.99,340.3,138.97,-36.99,0.0,,,decor ring
+rift_decor14,Sim,Rift,Rift_StarPlant,decor,123.87,4.0,-738.32,215.2,123.87,-38.32,0.0,,,decor ring
+rift_decor15,Sim,Rift,Rift_FloatRock,decor,113.03,4.0,-750.7,235.8,113.03,-50.7,0.0,,,decor ring
+rift_decor16,Sim,Rift,Rift_StarPlant,decor,102.72,4.0,-766.53,258.0,102.72,-66.53,0.0,,,decor ring
+rift_decor17,Sim,Rift,Rift_FloatRock,decor,101.68,4.0,-779.83,88.2,101.68,-79.83,0.0,,,decor ring
+rift_decor18,Sim,Rift,Rift_StarPlant,decor,99.22,4.0,-792.67,271.7,99.22,-92.67,0.0,,,decor ring
+rift_decor19,Sim,Rift,Rift_FloatRock,decor,96.27,4.0,-815.58,269.4,96.27,-115.58,0.0,,,decor ring
+rift_decor20,Sim,Rift,Rift_StarPlant,decor,102.26,4.0,-828.26,340.0,102.26,-128.26,0.0,,,decor ring
+rift_decor21,Sim,Rift,Rift_FloatRock,decor,116.03,4.0,-841.3,154.6,116.03,-141.3,0.0,,,decor ring
+rift_decor22,Sim,Rift,Rift_StarPlant,decor,137.08,4.0,-852.96,87.7,137.08,-152.96,0.0,,,decor ring
+rift_rock01,Sim,Rift,Rock_Boulder,decor,173.61,4.0,-856.17,188.4,173.61,-156.17,0.0,,,
+rift_rock02,Sim,Rift,Rock_Cluster,decor,204.32,4.0,-838.44,337.4,204.32,-138.44,0.0,,,
+rift_rock03,Sim,Rift,Rock_Boulder,decor,222.05,4.0,-807.73,260.2,222.05,-107.73,0.0,,,
+rift_rock04,Sim,Rift,Rock_Cluster,decor,222.05,4.0,-772.27,168.6,222.05,-72.27,0.0,,,
+rift_rock05,Sim,Rift,Rock_Boulder,decor,204.32,4.0,-741.56,352.4,204.32,-41.56,0.0,,,
+rift_rock06,Sim,Rift,Rock_Cluster,decor,173.61,4.0,-723.83,294.0,173.61,-23.83,0.0,,,
+rift_rock07,Sim,Rift,Rock_Boulder,decor,138.16,4.0,-723.83,217.3,138.16,-23.83,0.0,,,
+rift_rock08,Sim,Rift,Rock_Cluster,decor,107.45,4.0,-741.56,41.4,107.45,-41.56,0.0,,,
+rift_rock09,Sim,Rift,Rock_Boulder,decor,89.72,4.0,-772.27,224.7,89.72,-72.27,0.0,,,
+rift_rock10,Sim,Rift,Rock_Cluster,decor,89.72,4.0,-807.73,164.0,89.72,-107.73,0.0,,,
+rift_rock11,Sim,Rift,Rock_Boulder,decor,107.45,4.0,-838.44,73.3,107.45,-138.44,0.0,,,
+rift_rock12,Sim,Rift,Rock_Cluster,decor,138.16,4.0,-856.17,18.7,138.16,-156.17,0.0,,,
+rift_smash01,Sim,Rift,Smash_VoidGeode,breakable,152.45,4.0,-770.74,159.4,152.45,-70.74,0.0,,,
+rift_smash02,Sim,Rift,Smash_StarShard,breakable,126.56,4.0,-773.37,94.4,126.56,-73.37,0.0,,,
+rift_smash03,Sim,Rift,Smash_StarShard,breakable,139.84,4.0,-761.77,280.1,139.84,-61.77,0.0,,,
+rift_smash04,Sim,Rift,Smash_StarShard,breakable,146.53,4.0,-742.23,342.9,146.53,-42.23,0.0,,,
+rift_smash05,Sim,Rift,Smash_VoidGeode,breakable,130.66,4.0,-787.5,41.0,130.66,-87.5,0.0,,,
+rift_smash06,Sim,Rift,Smash_StarShard,breakable,128.79,4.0,-823.91,225.0,128.79,-123.91,0.0,,,
+rift_smash07,Sim,Rift,Smash_StarShard,breakable,176.61,4.0,-773.03,246.6,176.61,-73.03,0.0,,,
+rift_smash08,Sim,Rift,Smash_StarShard,breakable,140.81,4.0,-755.09,227.9,140.81,-55.09,0.0,,,
+rift_smash09,Sim,Rift,Smash_VoidGeode,breakable,132.83,4.0,-790.49,89.6,132.83,-90.49,0.0,,,
+rift_smash10,Sim,Rift,Smash_StarShard,breakable,149.95,4.0,-836.35,316.4,149.95,-136.35,0.0,,,
+rift_smash11,Sim,Rift,Smash_StarShard,breakable,159.68,4.0,-804.96,97.5,159.68,-104.96,0.0,,,
+rift_smash12,Sim,Rift,Smash_StarShard,breakable,173.53,4.0,-755.26,36.9,173.53,-55.26,0.0,,,
+rift_smash13,Sim,Rift,Smash_VoidGeode,breakable,151.67,4.0,-774.28,31.1,151.67,-74.28,0.0,,,
+rift_smash14,Sim,Rift,Smash_StarShard,breakable,122.98,4.0,-773.57,227.2,122.98,-73.57,0.0,,,
+rift_smash15,Sim,Rift,Smash_StarShard,breakable,180.54,4.0,-765.9,75.8,180.54,-65.9,0.0,,,
+rift_smash16,Sim,Rift,Smash_StarShard,breakable,191.11,4.0,-766.48,301.9,191.11,-66.48,0.0,,,
+stand_Rift,Sim,Rift,Hatch_Void,station,97.78,4.0,-800.25,100.0,97.78,-100.25,0.0,,Void stand,
+rift_bridge1,Sim,Rift,Zone_Bridge,bridge,68.85,3.4,-840.25,120.0,68.85,-140.25,-0.6,,,
+rift_bridge2,Sim,Rift,Zone_Bridge,bridge,87.04,3.4,-829.75,120.0,87.04,-129.75,-0.6,,,
+rift_gate,Sim,Rift,Zone_Gate,feature,55.43,4.0,-848.0,300.0,55.43,-148.0,0.0,Cosmic Rift gate,unlock zone,Gate to Cosmic Rift (Lv. 22). The barrier hides for players who unlocked it.
+rift_kiosk,Sim,Rift,Zone_Kiosk,station,45.1,4.0,-840.11,300.0,45.1,-140.11,0.0,,unlock zone,
+chest_decor01,Sim,Chest,Chest_Torch,decor,152.3,4.0,-650.16,291.3,152.3,49.84,0.0,,,decor ring
+chest_decor02,Sim,Chest,Chest_Banner,decor,180.67,4.0,-650.47,76.7,180.67,49.53,0.0,,,decor ring
+chest_decor03,Sim,Chest,Chest_Torch,decor,191.78,4.0,-631.49,291.6,191.78,68.51,0.0,,,decor ring
+chest_decor04,Sim,Chest,Chest_Banner,decor,202.06,4.0,-611.27,356.1,202.06,88.73,0.0,,,decor ring
+chest_decor05,Sim,Chest,Chest_Torch,decor,195.68,4.0,-588.92,268.6,195.68,111.08,0.0,,,decor ring
+chest_decor06,Sim,Chest,Chest_Banner,decor,174.32,4.0,-570.37,132.9,174.32,129.63,0.0,,,decor ring
+chest_decor07,Sim,Chest,Chest_Torch,decor,159.98,4.0,-561.55,28.3,159.98,138.45,0.0,,,decor ring
+chest_decor08,Sim,Chest,Chest_Banner,decor,136.78,4.0,-569.03,174.5,136.78,130.97,0.0,,,decor ring
+chest_decor09,Sim,Chest,Chest_Torch,decor,118.47,4.0,-590.29,279.2,118.47,109.71,0.0,,,decor ring
+chest_decor10,Sim,Chest,Chest_Banner,decor,114.7,4.0,-606.33,238.4,114.7,93.67,0.0,,,decor ring
+chest_decor11,Sim,Chest,Chest_Torch,decor,117.5,4.0,-627.88,261.0,117.5,72.12,0.0,,,decor ring
+chest_decor12,Sim,Chest,Chest_Banner,decor,136.33,4.0,-647.3,51.5,136.33,52.7,0.0,,,decor ring
+chest_rock01,Sim,Chest,Rock_Boulder,decor,169.47,4.0,-660.71,128.8,169.47,39.29,0.0,,,
+chest_rock02,Sim,Chest,Rock_Cluster,decor,193.01,4.0,-647.12,261.4,193.01,52.88,0.0,,,
+chest_rock03,Sim,Chest,Rock_Boulder,decor,206.6,4.0,-623.59,131.9,206.6,76.41,0.0,,,
+chest_rock04,Sim,Chest,Rock_Cluster,decor,206.6,4.0,-596.41,42.3,206.6,103.59,0.0,,,
+chest_rock05,Sim,Chest,Rock_Boulder,decor,193.01,4.0,-572.88,255.3,193.01,127.12,0.0,,,
+chest_rock06,Sim,Chest,Rock_Cluster,decor,169.47,4.0,-559.29,204.9,169.47,140.71,0.0,,,
+chest_rock07,Sim,Chest,Rock_Boulder,decor,142.3,4.0,-559.29,330.7,142.3,140.71,0.0,,,
+chest_rock08,Sim,Chest,Rock_Cluster,decor,118.76,4.0,-572.88,338.4,118.76,127.12,0.0,,,
+chest_rock09,Sim,Chest,Rock_Boulder,decor,105.17,4.0,-596.41,328.8,105.17,103.59,0.0,,,
+chest_rock10,Sim,Chest,Rock_Cluster,decor,105.17,4.0,-623.59,157.7,105.17,76.41,0.0,,,
+chest_rock11,Sim,Chest,Rock_Boulder,decor,118.76,4.0,-647.12,289.1,118.76,52.88,0.0,,,
+chest_rock12,Sim,Chest,Rock_Cluster,decor,142.3,4.0,-660.71,109.7,142.3,39.29,0.0,,,
+megachest,Sim,Chest,Smash_MegaChest,breakable,155.88,4.0,-610.0,300.0,155.88,90.0,0.0,,,"The shared chest (1.2M health, every 15 min) in the middle of the arena ring."
+ring01,Sim,Chest,Chest_Ring,decor,155.88,4.0,-630.0,0.0,155.88,70.0,0.0,,,arena ring
+ring02,Sim,Chest,Chest_Ring,decor,165.88,4.0,-627.32,30.0,165.88,72.68,0.0,,,arena ring
+ring03,Sim,Chest,Chest_Ring,decor,173.21,4.0,-620.0,60.0,173.21,80.0,0.0,,,arena ring
+ring04,Sim,Chest,Chest_Ring,decor,175.88,4.0,-610.0,90.0,175.88,90.0,0.0,,,arena ring
+ring05,Sim,Chest,Chest_Ring,decor,173.21,4.0,-600.0,120.0,173.21,100.0,0.0,,,arena ring
+ring06,Sim,Chest,Chest_Ring,decor,165.88,4.0,-592.68,150.0,165.88,107.32,0.0,,,arena ring
+ring07,Sim,Chest,Chest_Ring,decor,155.88,4.0,-590.0,180.0,155.88,110.0,0.0,,,arena ring
+ring08,Sim,Chest,Chest_Ring,decor,145.88,4.0,-592.68,210.0,145.88,107.32,0.0,,,arena ring
+ring09,Sim,Chest,Chest_Ring,decor,138.56,4.0,-600.0,240.0,138.56,100.0,0.0,,,arena ring
+ring10,Sim,Chest,Chest_Ring,decor,135.88,4.0,-610.0,270.0,135.88,90.0,0.0,,,arena ring
+ring11,Sim,Chest,Chest_Ring,decor,138.56,4.0,-620.0,300.0,138.56,80.0,0.0,,,arena ring
+ring12,Sim,Chest,Chest_Ring,decor,145.88,4.0,-627.32,330.0,145.88,72.68,0.0,,,arena ring
+chest_bridge1,Sim,Chest,Zone_Bridge,bridge,155.88,3.4,-711.33,180.0,155.88,-11.33,-0.6,,,
+chest_bridge2,Sim,Chest,Zone_Bridge,bridge,155.88,3.4,-692.0,180.0,155.88,8.0,-0.6,,,
+chest_bridge3,Sim,Chest,Zone_Bridge,bridge,155.88,3.4,-672.67,180.0,155.88,27.33,-0.6,,,
+chest_gate,Sim,Chest,Zone_Gate,feature,155.88,4.0,-726.0,0.0,155.88,-26.0,0.0,Chest Island gate,unlock zone,Gate to Chest Island (Lv. 30). The barrier hides for players who unlocked it.
+chest_kiosk,Sim,Chest,Zone_Kiosk,station,143.88,4.0,-731.0,0.0,143.88,-31.0,0.0,,unlock zone,
+sim_arrival_pad,Sim,Crystal,Hub_SpawnPad,feature,0.0,4.0,-470.0,0.0,0.0,230.0,0.0,Arrival,,Arrival point. The portal back to the Splice Lab stands beside it.
+sim_return,Sim,Crystal,Zone_Gate,feature,-16.0,4.0,-468.0,90.0,-16.0,232.0,0.0,,travel: Splice Lab / Wilds,"Return portal (use the Gateway portal model's ring, or this arch with the barrier hidden)"
+lost09,Sim,Secrets,Prop_LostSpecimen,secret,-61.08,4.0,-497.77,0.0,-61.08,202.23,0.0,,,Lost Specimen 9
+lost10,Sim,Secrets,Prop_LostSpecimen,secret,-188.38,4.0,-666.29,0.0,-188.38,33.71,0.0,,,Lost Specimen 10
+lost11,Sim,Secrets,Prop_LostSpecimen,secret,-123.38,4.0,-846.29,0.0,-123.38,-146.29,0.0,,,Lost Specimen 11
+lost12,Sim,Secrets,Prop_LostSpecimen,secret,64.01,4.0,-868.71,0.0,64.01,-168.71,0.0,,,Lost Specimen 12
+lost13,Sim,Secrets,Prop_LostSpecimen,secret,178.12,4.0,-728.92,0.0,178.12,-28.92,0.0,,,Lost Specimen 13
+lost14,Sim,Secrets,Prop_LostSpecimen,secret,107.63,4.0,-601.49,0.0,107.63,98.51,0.0,,,Lost Specimen 14
+A5_ridge1,Wilds,A5,Rock_Ridge,wall,633.97,4.0,-91.53,294.0,-26.03,58.47,0.0,,,
+A5_ridge2,Wilds,A5,Rock_Ridge,wall,624.21,4.0,-69.61,294.0,-35.79,80.39,0.0,,,
+A5_ridge3,Wilds,A5,Rock_Ridge,wall,614.45,4.0,-47.68,294.0,-45.55,102.32,0.0,,,
+A5_ridge4,Wilds,A5,Rock_Ridge,wall,604.68,4.0,-25.76,294.0,-55.32,124.24,0.0,,,
+A5_ridge5,Wilds,A5,Rock_Ridge,wall,594.92,4.0,-3.83,294.0,-65.08,146.17,0.0,,,
+A5_ridge6,Wilds,A5,Rock_Ridge,wall,585.16,4.0,18.09,294.0,-74.84,168.09,0.0,,,
+A5_ridge7,Wilds,A5,Rock_Ridge,wall,575.4,4.0,40.02,294.0,-84.6,190.02,0.0,,,
+A5_ridge8,Wilds,A5,Rock_Ridge,wall,565.64,4.0,61.94,294.0,-94.36,211.94,0.0,,,
+A5_decor01,Wilds,A5,Shore_Driftwood,decor,440.29,4.0,-148.5,30.1,-219.71,1.5,0.0,,,
+A5_decor02,Wilds,A5,Shore_TidePool,decor,605.62,4.0,-59.5,163.8,-54.38,90.5,0.0,,,
+A5_decor03,Wilds,A5,Flora_Reeds,decor,582.31,4.0,-146.24,281.9,-77.69,3.76,0.0,,,
+A5_decor04,Wilds,A5,Rock_Cluster,decor,506.9,4.0,-25.77,132.7,-153.1,124.23,0.0,,,
+A5_decor05,Wilds,A5,Shore_Palm,decor,567.15,4.0,-9.51,161.1,-92.85,140.49,0.0,,,
+A5_decor06,Wilds,A5,Shore_Driftwood,decor,598.09,4.0,-73.58,116.4,-61.91,76.42,0.0,,,
+A5_decor07,Wilds,A5,Shore_TidePool,decor,603.91,4.0,-82.94,35.5,-56.09,67.06,0.0,,,
+A5_decor08,Wilds,A5,Flora_Reeds,decor,549.56,4.0,25.68,119.1,-110.44,175.68,0.0,,,
+A5_decor09,Wilds,A5,Rock_Cluster,decor,560.68,4.0,23.82,197.6,-99.32,173.82,0.0,,,
+A5_decor10,Wilds,A5,Shore_Palm,decor,554.6,4.0,5.94,298.3,-105.4,155.94,0.0,,,
+A5_decor11,Wilds,A5,Shore_Driftwood,decor,491.37,4.0,-156.68,340.4,-168.63,-6.68,0.0,,,
+A5_decor12,Wilds,A5,Shore_TidePool,decor,426.47,4.0,-150.75,289.8,-233.53,-0.75,0.0,,,
+A5_decor13,Wilds,A5,Flora_Reeds,decor,450.58,4.0,-41.2,269.6,-209.42,108.8,0.0,,,
+A5_decor14,Wilds,A5,Rock_Cluster,decor,559.24,4.0,-145.41,27.3,-100.76,4.59,0.0,,,
+A5_decor15,Wilds,A5,Shore_Palm,decor,527.0,4.0,37.13,77.7,-133.0,187.13,0.0,,,
+A5_decor16,Wilds,A5,Shore_Driftwood,decor,500.07,4.0,-137.49,292.6,-159.93,12.51,0.0,,,
+A5_decor17,Wilds,A5,Shore_TidePool,decor,485.36,4.0,-134.65,119.7,-174.64,15.35,0.0,,,
+A5_decor18,Wilds,A5,Flora_Reeds,decor,550.82,4.0,-134.91,342.5,-109.18,15.09,0.0,,,
+A5_decor19,Wilds,A5,Rock_Cluster,decor,532.26,4.0,23.5,73.3,-127.74,173.5,0.0,,,
+A5_decor20,Wilds,A5,Shore_Palm,decor,612.47,4.0,-82.34,315.6,-47.53,67.66,0.0,,,
+A5_decor21,Wilds,A5,Shore_Driftwood,decor,545.41,4.0,50.74,122.9,-114.59,200.74,0.0,,,
+A5_decor22,Wilds,A5,Shore_TidePool,decor,555.57,4.0,35.51,180.9,-104.43,185.51,0.0,,,
+A5_decor23,Wilds,A5,Flora_Reeds,decor,582.68,4.0,-5.12,159.2,-77.32,144.88,0.0,,,
+A5_decor24,Wilds,A5,Rock_Cluster,decor,511.98,4.0,2.68,89.1,-148.02,152.68,0.0,,,
+A5_decor25,Wilds,A5,Shore_Palm,decor,589.81,4.0,-122.85,290.6,-70.19,27.15,0.0,,,
+A5_decor26,Wilds,A5,Shore_Driftwood,decor,476.66,4.0,-142.19,105.5,-183.34,7.81,0.0,,,
+A5_decor27,Wilds,A5,Shore_TidePool,decor,468.24,4.0,-134.07,168.8,-191.76,15.93,0.0,,,
+A5_decor28,Wilds,A5,Flora_Reeds,decor,573.72,4.0,0.34,192.0,-86.28,150.34,0.0,,,
+A5_decor29,Wilds,A5,Rock_Cluster,decor,441.22,4.0,-96.09,112.3,-218.78,53.91,0.0,,,
+A5_decor30,Wilds,A5,Shore_Palm,decor,551.27,4.0,14.17,192.6,-108.73,164.17,0.0,,,
+A5_decor31,Wilds,A5,Shore_Driftwood,decor,603.77,4.0,-42.11,153.9,-56.23,107.89,0.0,,,
+A5_decor32,Wilds,A5,Shore_TidePool,decor,488.71,4.0,-143.57,330.8,-171.29,6.43,0.0,,,
+A5_decor33,Wilds,A5,Flora_Reeds,decor,611.87,4.0,-70.72,230.9,-48.13,79.28,0.0,,,
+A5_decor34,Wilds,A5,Rock_Cluster,decor,576.12,4.0,-12.8,284.7,-83.88,137.2,0.0,,,
+A5_decor35,Wilds,A5,Shore_Palm,decor,458.67,4.0,-129.55,205.1,-201.33,20.45,0.0,,,
+A5_decor36,Wilds,A5,Shore_Driftwood,decor,548.3,4.0,-2.32,341.0,-111.7,147.68,0.0,,,
+A5_decor37,Wilds,A5,Shore_TidePool,decor,482.3,4.0,-159.1,315.2,-177.7,-9.1,0.0,,,
+A5_decor38,Wilds,A5,Flora_Reeds,decor,426.92,4.0,-130.76,0.0,-233.08,19.24,0.0,,,
+A5_decor39,Wilds,A5,Rock_Cluster,decor,486.68,4.0,-118.4,50.2,-173.32,31.6,0.0,,,
+A5_decor40,Wilds,A5,Shore_Palm,decor,447.09,4.0,-141.56,29.5,-212.91,8.44,0.0,,,
+A5_decor41,Wilds,A5,Shore_Driftwood,decor,567.72,4.0,-151.87,50.3,-92.28,-1.87,0.0,,,
+A5_decor42,Wilds,A5,Shore_TidePool,decor,503.25,4.0,-153.52,193.2,-156.75,-3.52,0.0,,,
+A5_decor43,Wilds,A5,Flora_Reeds,decor,456.0,4.0,-144.72,302.1,-204.0,5.28,0.0,,,
+A5_decor44,Wilds,A5,Rock_Cluster,decor,469.97,4.0,-154.67,342.7,-190.03,-4.67,0.0,,,
+A5_decor45,Wilds,A5,Shore_Palm,decor,570.51,4.0,-24.19,128.8,-89.49,125.81,0.0,,,
+A5_decor46,Wilds,A5,Shore_Driftwood,decor,461.64,4.0,-159.88,35.7,-198.36,-9.88,0.0,,,
+A5_decor47,Wilds,A5,Shore_TidePool,decor,561.44,4.0,-19.56,229.3,-98.56,130.44,0.0,,,
+A5_decor48,Wilds,A5,Flora_Reeds,decor,595.75,4.0,-107.45,334.0,-64.25,42.55,0.0,,,
+A5_decor49,Wilds,A5,Rock_Cluster,decor,443.04,4.0,-133.18,340.0,-216.96,16.82,0.0,,,
+A5_decor50,Wilds,A5,Shore_Palm,decor,589.41,4.0,-54.56,190.7,-70.59,95.44,0.0,,,
+A5_decor51,Wilds,A5,Shore_Driftwood,decor,593.55,4.0,-41.01,333.4,-66.45,108.99,0.0,,,
+A5_decor52,Wilds,A5,Shore_TidePool,decor,459.69,4.0,-80.62,98.9,-200.31,69.38,0.0,,,
+A5_decor53,Wilds,A5,Flora_Reeds,decor,473.11,4.0,-104.21,122.2,-186.89,45.79,0.0,,,
+A5_decor54,Wilds,A5,Rock_Cluster,decor,594.32,4.0,-95.74,241.2,-65.68,54.26,0.0,,,
+A5_decor55,Wilds,A5,Shore_Palm,decor,462.84,4.0,-69.91,274.4,-197.16,80.09,0.0,,,
+arena_BigGoo,Wilds,A5,Wild_Arena_BigGoo,feature,469.82,4.0,-102.58,76.0,-190.18,47.42,0.0,BigGoo arena,,BigGoo spawns in the middle of this arena.
+A15_gate,Wilds,A15,Wild_AreaGate,feature,518.78,4.0,-164.84,6.0,-141.22,-14.84,0.0,Lv. 15 gate,level gate,Level gate into the Lv. 15 area (Lv. 15). Only way in: ridges close the rest of the border.
+A15_ridge1,Wilds,A15,Rock_Ridge,wall,596.35,4.0,-156.69,6.0,-63.65,-6.69,0.0,,,
+A15_ridge2,Wilds,A15,Rock_Ridge,wall,572.48,4.0,-159.2,6.0,-87.52,-9.2,0.0,,,
+A15_ridge3,Wilds,A15,Rock_Ridge,wall,548.61,4.0,-161.71,6.0,-111.39,-11.71,0.0,,,
+A15_ridge5,Wilds,A15,Rock_Ridge,wall,500.88,4.0,-166.72,6.0,-159.12,-16.72,0.0,,,
+A15_ridge6,Wilds,A15,Rock_Ridge,wall,477.01,4.0,-169.23,6.0,-182.99,-19.23,0.0,,,
+A15_ridge7,Wilds,A15,Rock_Ridge,wall,453.14,4.0,-171.74,6.0,-206.86,-21.74,0.0,,,
+A15_ridge8,Wilds,A15,Rock_Ridge,wall,429.27,4.0,-174.25,6.0,-230.73,-24.25,0.0,,,
+A15_decor01,Wilds,A15,Jungle_Fern,decor,604.02,4.0,-333.82,303.5,-55.98,-183.82,0.0,,,
+A15_decor02,Wilds,A15,Jungle_Vines,decor,444.87,4.0,-209.83,305.4,-215.13,-59.83,0.0,,,
+A15_decor03,Wilds,A15,Flora_Bush,decor,488.09,4.0,-202.46,69.0,-171.91,-52.46,0.0,,,
+A15_decor04,Wilds,A15,Flora_Fern,decor,632.07,4.0,-231.98,356.4,-27.93,-81.98,0.0,,,
+A15_decor05,Wilds,A15,Jungle_Giant,decor,554.59,4.0,-325.93,92.1,-105.41,-175.93,0.0,,,
+A15_decor06,Wilds,A15,Jungle_Giant,decor,561.37,4.0,-179.48,139.3,-98.63,-29.48,0.0,,,
+A15_decor07,Wilds,A15,Jungle_Fern,decor,454.97,4.0,-215.29,64.8,-205.03,-65.29,0.0,,,
+A15_decor08,Wilds,A15,Jungle_Vines,decor,560.55,4.0,-193.98,229.5,-99.45,-43.98,0.0,,,
+A15_decor09,Wilds,A15,Flora_Bush,decor,563.37,4.0,-166.64,69.3,-96.63,-16.64,0.0,,,
+A15_decor10,Wilds,A15,Flora_Fern,decor,503.53,4.0,-182.6,76.4,-156.47,-32.6,0.0,,,
+A15_decor11,Wilds,A15,Jungle_Giant,decor,530.55,4.0,-170.96,265.6,-129.45,-20.96,0.0,,,
+A15_decor12,Wilds,A15,Jungle_Giant,decor,451.44,4.0,-203.07,97.2,-208.56,-53.07,0.0,,,
+A15_decor13,Wilds,A15,Jungle_Fern,decor,580.06,4.0,-175.62,69.7,-79.94,-25.62,0.0,,,
+A15_decor14,Wilds,A15,Jungle_Vines,decor,578.62,4.0,-164.73,306.7,-81.38,-14.73,0.0,,,
+A15_decor15,Wilds,A15,Flora_Bush,decor,459.96,4.0,-198.3,16.5,-200.04,-48.3,0.0,,,
+A15_decor16,Wilds,A15,Flora_Fern,decor,597.53,4.0,-290.72,225.0,-62.47,-140.72,0.0,,,
+A15_decor17,Wilds,A15,Jungle_Giant,decor,581.14,4.0,-329.63,344.5,-78.86,-179.63,0.0,,,
+A15_decor18,Wilds,A15,Jungle_Giant,decor,600.0,4.0,-352.75,295.0,-60.0,-202.75,0.0,,,
+A15_decor19,Wilds,A15,Jungle_Fern,decor,457.1,4.0,-266.05,224.2,-202.9,-116.05,0.0,,,
+A15_decor20,Wilds,A15,Jungle_Vines,decor,619.23,4.0,-251.0,325.9,-40.77,-101.0,0.0,,,
+A15_decor21,Wilds,A15,Flora_Bush,decor,602.32,4.0,-304.85,248.8,-57.68,-154.85,0.0,,,
+A15_decor22,Wilds,A15,Flora_Fern,decor,583.16,4.0,-183.43,184.4,-76.84,-33.43,0.0,,,
+A15_decor23,Wilds,A15,Jungle_Giant,decor,549.33,4.0,-174.37,139.7,-110.67,-24.37,0.0,,,
+A15_decor24,Wilds,A15,Jungle_Giant,decor,639.89,4.0,-220.65,290.5,-20.11,-70.65,0.0,,,
+A15_decor25,Wilds,A15,Jungle_Fern,decor,573.73,4.0,-192.26,122.6,-86.27,-42.26,0.0,,,
+A15_decor26,Wilds,A15,Jungle_Vines,decor,613.38,4.0,-232.37,324.7,-46.62,-82.37,0.0,,,
+A15_decor27,Wilds,A15,Flora_Bush,decor,588.55,4.0,-372.15,57.0,-71.45,-222.15,0.0,,,
+A15_decor28,Wilds,A15,Flora_Fern,decor,469.58,4.0,-224.75,274.6,-190.42,-74.75,0.0,,,
+A15_decor29,Wilds,A15,Jungle_Giant,decor,492.19,4.0,-252.39,308.2,-167.81,-102.39,0.0,,,
+A15_decor30,Wilds,A15,Jungle_Giant,decor,627.76,4.0,-246.88,59.6,-32.24,-96.88,0.0,,,
+A15_decor31,Wilds,A15,Jungle_Fern,decor,621.67,4.0,-275.76,80.5,-38.33,-125.76,0.0,,,
+A15_decor32,Wilds,A15,Jungle_Vines,decor,513.84,4.0,-208.76,123.7,-146.16,-58.76,0.0,,,
+A15_decor33,Wilds,A15,Flora_Bush,decor,613.9,4.0,-265.48,203.0,-46.1,-115.48,0.0,,,
+A15_decor34,Wilds,A15,Flora_Fern,decor,546.38,4.0,-188.92,98.1,-113.62,-38.92,0.0,,,
+A15_decor35,Wilds,A15,Jungle_Giant,decor,594.22,4.0,-309.71,144.8,-65.78,-159.71,0.0,,,
+A15_decor36,Wilds,A15,Jungle_Giant,decor,594.25,4.0,-175.0,44.3,-65.75,-25.0,0.0,,,
+A15_decor37,Wilds,A15,Jungle_Fern,decor,473.62,4.0,-200.16,31.8,-186.38,-50.16,0.0,,,
+A15_decor38,Wilds,A15,Jungle_Vines,decor,518.48,4.0,-299.49,123.8,-141.52,-149.49,0.0,,,
+A15_decor39,Wilds,A15,Flora_Bush,decor,619.3,4.0,-209.08,98.3,-40.7,-59.08,0.0,,,
+A15_decor40,Wilds,A15,Flora_Fern,decor,497.04,4.0,-192.89,130.4,-162.96,-42.89,0.0,,,
+A15_decor41,Wilds,A15,Jungle_Giant,decor,587.06,4.0,-315.97,130.0,-72.94,-165.97,0.0,,,
+A15_decor42,Wilds,A15,Jungle_Giant,decor,561.69,4.0,-313.73,95.9,-98.31,-163.73,0.0,,,
+A15_decor43,Wilds,A15,Jungle_Fern,decor,531.04,4.0,-316.76,184.6,-128.96,-166.76,0.0,,,
+A15_decor44,Wilds,A15,Jungle_Vines,decor,602.86,4.0,-236.43,208.2,-57.14,-86.43,0.0,,,
+A15_decor45,Wilds,A15,Flora_Bush,decor,574.57,4.0,-371.76,123.2,-85.43,-221.76,0.0,,,
+A15_decor46,Wilds,A15,Flora_Fern,decor,602.72,4.0,-268.34,212.0,-57.28,-118.34,0.0,,,
+A15_decor47,Wilds,A15,Jungle_Giant,decor,475.84,4.0,-192.36,182.9,-184.16,-42.36,0.0,,,
+A15_decor48,Wilds,A15,Jungle_Giant,decor,607.87,4.0,-298.39,160.4,-52.13,-148.39,0.0,,,
+A15_decor49,Wilds,A15,Jungle_Fern,decor,478.52,4.0,-276.21,25.6,-181.48,-126.21,0.0,,,
+A15_decor50,Wilds,A15,Jungle_Vines,decor,539.09,4.0,-179.86,19.6,-120.91,-29.86,0.0,,,
+A15_decor51,Wilds,A15,Flora_Bush,decor,470.65,4.0,-210.99,119.3,-189.35,-60.99,0.0,,,
+A15_decor52,Wilds,A15,Flora_Fern,decor,477.11,4.0,-258.61,116.1,-182.89,-108.61,0.0,,,
+A15_decor53,Wilds,A15,Jungle_Giant,decor,491.58,4.0,-285.59,49.3,-168.42,-135.59,0.0,,,
+A15_decor54,Wilds,A15,Jungle_Giant,decor,538.58,4.0,-305.56,119.0,-121.42,-155.56,0.0,,,
+A15_decor55,Wilds,A15,Jungle_Fern,decor,589.94,4.0,-163.74,99.1,-70.06,-13.74,0.0,,,
+A20_gate,Wilds,A20,Wild_AreaGate,feature,630.48,4.0,-288.9,78.0,-29.52,-138.9,0.0,Lv. 20 gate,level gate,Level gate into the Lv. 20 area (Lv. 20). Only way in: ridges close the rest of the border.
+A20_ridge1,Wilds,A20,Rock_Ridge,wall,646.69,4.0,-212.6,78.0,-13.31,-62.6,0.0,,,
+A20_ridge2,Wilds,A20,Rock_Ridge,wall,641.7,4.0,-236.08,78.0,-18.3,-86.08,0.0,,,
+A20_ridge3,Wilds,A20,Rock_Ridge,wall,636.71,4.0,-259.55,78.0,-23.29,-109.55,0.0,,,
+A20_ridge5,Wilds,A20,Rock_Ridge,wall,626.73,4.0,-306.5,78.0,-33.27,-156.5,0.0,,,
+A20_ridge6,Wilds,A20,Rock_Ridge,wall,621.74,4.0,-329.98,78.0,-38.26,-179.98,0.0,,,
+A20_ridge7,Wilds,A20,Rock_Ridge,wall,616.75,4.0,-353.45,78.0,-43.25,-203.45,0.0,,,
+A20_ridge8,Wilds,A20,Rock_Ridge,wall,611.76,4.0,-376.93,78.0,-48.24,-226.93,0.0,,,
+A20_decor01,Wilds,A20,Ember_Vent,decor,644.92,4.0,-302.94,83.5,-15.08,-152.94,0.0,,,
+A20_decor02,Wilds,A20,Ember_LavaPool,decor,693.89,4.0,-235.96,320.0,33.89,-85.96,0.0,,,
+A20_decor03,Wilds,A20,Rock_Cluster,decor,839.59,4.0,-274.06,311.6,179.59,-124.06,0.0,,,
+A20_decor04,Wilds,A20,Ember_Rock,decor,792.36,4.0,-252.56,136.7,132.36,-102.56,0.0,,,
+A20_decor05,Wilds,A20,Ember_Rock,decor,657.68,4.0,-278.61,134.8,-2.32,-128.61,0.0,,,
+A20_decor06,Wilds,A20,Ember_Vent,decor,719.02,4.0,-223.71,195.5,59.02,-73.71,0.0,,,
+A20_decor07,Wilds,A20,Ember_LavaPool,decor,748.58,4.0,-223.14,340.1,88.58,-73.14,0.0,,,
+A20_decor08,Wilds,A20,Rock_Cluster,decor,669.86,4.0,-350.85,173.8,9.86,-200.85,0.0,,,
+A20_decor09,Wilds,A20,Ember_Rock,decor,659.69,4.0,-361.66,325.2,-0.31,-211.66,0.0,,,
+A20_decor10,Wilds,A20,Ember_Rock,decor,811.11,4.0,-269.91,192.8,151.11,-119.91,0.0,,,
+A20_decor11,Wilds,A20,Ember_Vent,decor,719.4,4.0,-195.57,293.1,59.4,-45.57,0.0,,,
+A20_decor12,Wilds,A20,Ember_LavaPool,decor,651.08,4.0,-253.6,161.8,-8.92,-103.6,0.0,,,
+A20_decor13,Wilds,A20,Rock_Cluster,decor,809.04,4.0,-258.8,18.1,149.04,-108.8,0.0,,,
+A20_decor14,Wilds,A20,Ember_Rock,decor,631.12,4.0,-353.7,56.1,-28.88,-203.7,0.0,,,
+A20_decor15,Wilds,A20,Ember_Rock,decor,832.33,4.0,-310.72,207.2,172.33,-160.72,0.0,,,
+A20_decor16,Wilds,A20,Ember_Vent,decor,643.83,4.0,-331.95,348.7,-16.17,-181.95,0.0,,,
+A20_decor17,Wilds,A20,Ember_LavaPool,decor,652.43,4.0,-239.55,234.6,-7.57,-89.55,0.0,,,
+A20_decor18,Wilds,A20,Rock_Cluster,decor,760.02,4.0,-232.03,58.2,100.02,-82.03,0.0,,,
+A20_decor19,Wilds,A20,Ember_Rock,decor,655.95,4.0,-221.37,87.4,-4.05,-71.37,0.0,,,
+A20_decor20,Wilds,A20,Ember_Rock,decor,752.31,4.0,-235.39,264.5,92.31,-85.39,0.0,,,
+A20_decor21,Wilds,A20,Ember_Vent,decor,790.61,4.0,-240.42,231.8,130.61,-90.42,0.0,,,
+A20_decor22,Wilds,A20,Ember_LavaPool,decor,652.13,4.0,-348.03,53.2,-7.87,-198.03,0.0,,,
+A20_decor23,Wilds,A20,Rock_Cluster,decor,737.91,4.0,-205.88,139.4,77.91,-55.88,0.0,,,
+A20_decor24,Wilds,A20,Ember_Rock,decor,734.66,4.0,-213.54,283.0,74.66,-63.54,0.0,,,
+A20_decor25,Wilds,A20,Ember_Rock,decor,648.62,4.0,-339.44,41.5,-11.38,-189.44,0.0,,,
+A20_decor26,Wilds,A20,Ember_Vent,decor,637.81,4.0,-318.32,57.9,-22.19,-168.32,0.0,,,
+A20_decor27,Wilds,A20,Ember_LavaPool,decor,658.69,4.0,-268.37,196.6,-1.31,-118.37,0.0,,,
+A20_decor28,Wilds,A20,Rock_Cluster,decor,796.0,4.0,-266.84,64.5,136.0,-116.84,0.0,,,
+A20_decor29,Wilds,A20,Ember_Rock,decor,730.72,4.0,-199.55,12.0,70.72,-49.55,0.0,,,
+A20_decor30,Wilds,A20,Ember_Rock,decor,831.38,4.0,-302.77,6.6,171.38,-152.77,0.0,,,
+A20_decor31,Wilds,A20,Ember_Vent,decor,808.91,4.0,-287.94,283.3,148.91,-137.94,0.0,,,
+A20_decor32,Wilds,A20,Ember_LavaPool,decor,669.93,4.0,-222.67,61.6,9.93,-72.67,0.0,,,
+A20_decor33,Wilds,A20,Rock_Cluster,decor,658.09,4.0,-314.71,210.7,-1.91,-164.71,0.0,,,
+A20_decor34,Wilds,A20,Ember_Rock,decor,680.89,4.0,-240.88,185.5,20.89,-90.88,0.0,,,
+A20_decor35,Wilds,A20,Ember_Rock,decor,673.35,4.0,-261.01,168.7,13.35,-111.01,0.0,,,
+A20_decor36,Wilds,A20,Ember_Vent,decor,632.68,4.0,-342.29,168.9,-27.32,-192.29,0.0,,,
+A20_decor37,Wilds,A20,Ember_LavaPool,decor,752.23,4.0,-331.95,193.7,92.23,-181.95,0.0,,,
+A20_decor38,Wilds,A20,Rock_Cluster,decor,632.16,4.0,-380.44,293.7,-27.84,-230.44,0.0,,,
+A20_decor39,Wilds,A20,Ember_Rock,decor,659.23,4.0,-303.92,114.0,-0.77,-153.92,0.0,,,
+A20_decor40,Wilds,A20,Ember_Rock,decor,654.58,4.0,-230.01,187.3,-5.42,-80.01,0.0,,,
+A20_decor41,Wilds,A20,Ember_Vent,decor,657.16,4.0,-322.69,170.5,-2.84,-172.69,0.0,,,
+A20_decor42,Wilds,A20,Ember_LavaPool,decor,715.96,4.0,-369.87,98.0,55.96,-219.87,0.0,,,
+A20_decor43,Wilds,A20,Rock_Cluster,decor,691.3,4.0,-220.97,106.0,31.3,-70.97,0.0,,,
+A20_decor44,Wilds,A20,Ember_Rock,decor,646.36,4.0,-383.21,119.9,-13.64,-233.21,0.0,,,
+A20_decor45,Wilds,A20,Ember_Rock,decor,729.42,4.0,-360.57,180.4,69.42,-210.57,0.0,,,
+A20_decor46,Wilds,A20,Ember_Vent,decor,794.37,4.0,-331.98,234.6,134.37,-181.98,0.0,,,
+A20_decor47,Wilds,A20,Ember_LavaPool,decor,716.7,4.0,-208.47,0.9,56.7,-58.47,0.0,,,
+A20_decor48,Wilds,A20,Rock_Cluster,decor,823.24,4.0,-289.17,311.4,163.24,-139.17,0.0,,,
+A20_decor49,Wilds,A20,Ember_Rock,decor,646.51,4.0,-312.54,21.3,-13.49,-162.54,0.0,,,
+A20_decor50,Wilds,A20,Ember_Rock,decor,702.27,4.0,-343.26,5.8,42.27,-193.26,0.0,,,
+A20_decor51,Wilds,A20,Ember_Vent,decor,851.64,4.0,-289.16,146.0,191.64,-139.16,0.0,,,
+A20_decor52,Wilds,A20,Ember_LavaPool,decor,683.13,4.0,-371.69,110.7,23.13,-221.69,0.0,,,
+A20_decor53,Wilds,A20,Rock_Cluster,decor,725.64,4.0,-371.29,336.5,65.64,-221.29,0.0,,,
+A20_decor54,Wilds,A20,Ember_Rock,decor,782.29,4.0,-241.47,62.1,122.29,-91.47,0.0,,,
+A20_decor55,Wilds,A20,Ember_Rock,decor,654.69,4.0,-375.25,146.0,-5.31,-225.25,0.0,,,
+arena_Abomination,Wilds,A20,Wild_Arena_Abomination,feature,785.99,4.0,-300.14,220.0,125.99,-150.14,0.0,Abomination arena,,Abomination spawns in the middle of this arena.
+A25_gate,Wilds,A25,Wild_AreaGate,feature,782.98,4.0,-221.0,150.0,122.98,-71.0,0.0,Lv. 25 gate,level gate,Level gate into the Lv. 25 area (Lv. 25). Only way in: ridges close the rest of the border.
+A25_ridge1,Wilds,A25,Rock_Ridge,wall,715.43,4.0,-182.0,150.0,55.43,-32.0,0.0,,,
+A25_ridge2,Wilds,A25,Rock_Ridge,wall,736.21,4.0,-194.0,150.0,76.21,-44.0,0.0,,,
+A25_ridge3,Wilds,A25,Rock_Ridge,wall,756.99,4.0,-206.0,150.0,96.99,-56.0,0.0,,,
+A25_ridge5,Wilds,A25,Rock_Ridge,wall,798.56,4.0,-230.0,150.0,138.56,-80.0,0.0,,,
+A25_ridge6,Wilds,A25,Rock_Ridge,wall,819.35,4.0,-242.0,150.0,159.35,-92.0,0.0,,,
+A25_ridge7,Wilds,A25,Rock_Ridge,wall,840.13,4.0,-254.0,150.0,180.13,-104.0,0.0,,,
+A25_ridge8,Wilds,A25,Rock_Ridge,wall,860.92,4.0,-266.0,150.0,200.92,-116.0,0.0,,,
+A25_decor01,Wilds,A25,Bog_Stalk,decor,745.13,4.0,-178.62,149.9,85.13,-28.62,0.0,,,
+A25_decor02,Wilds,A25,Bog_Bubbles,decor,875.06,4.0,-245.29,354.0,215.06,-95.29,0.0,,,
+A25_decor03,Wilds,A25,Flora_CapMushroom,decor,747.73,4.0,-190.42,297.1,87.73,-40.42,0.0,,,
+A25_decor04,Wilds,A25,Bog_Tree,decor,831.94,4.0,-27.6,90.6,171.94,122.4,0.0,,,
+A25_decor05,Wilds,A25,Bog_Tree,decor,805.14,4.0,-200.51,274.9,145.14,-50.51,0.0,,,
+A25_decor06,Wilds,A25,Bog_Stalk,decor,809.9,4.0,-220.23,308.4,149.9,-70.23,0.0,,,
+A25_decor07,Wilds,A25,Bog_Bubbles,decor,768.44,4.0,-197.47,333.5,108.44,-47.47,0.0,,,
+A25_decor08,Wilds,A25,Flora_CapMushroom,decor,793.62,4.0,-69.45,159.7,133.62,80.55,0.0,,,
+A25_decor09,Wilds,A25,Bog_Tree,decor,846.04,4.0,-228.48,189.3,186.04,-78.48,0.0,,,
+A25_decor10,Wilds,A25,Bog_Tree,decor,726.08,4.0,-173.63,211.1,66.08,-23.63,0.0,,,
+A25_decor11,Wilds,A25,Bog_Stalk,decor,734.06,4.0,-182.52,15.9,74.06,-32.52,0.0,,,
+A25_decor12,Wilds,A25,Bog_Bubbles,decor,738.81,4.0,-94.11,216.3,78.81,55.89,0.0,,,
+A25_decor13,Wilds,A25,Flora_CapMushroom,decor,854.8,4.0,-227.84,316.8,194.8,-77.84,0.0,,,
+A25_decor14,Wilds,A25,Bog_Tree,decor,817.09,4.0,-54.22,32.1,157.09,95.78,0.0,,,
+A25_decor15,Wilds,A25,Bog_Tree,decor,844.87,4.0,-243.56,352.2,184.87,-93.56,0.0,,,
+A25_decor16,Wilds,A25,Bog_Stalk,decor,824.01,4.0,-224.74,189.8,164.01,-74.74,0.0,,,
+A25_decor17,Wilds,A25,Bog_Bubbles,decor,803.67,4.0,-47.01,353.3,143.67,102.99,0.0,,,
+A25_decor18,Wilds,A25,Flora_CapMushroom,decor,833.66,4.0,-220.53,95.5,173.66,-70.53,0.0,,,
+A25_decor19,Wilds,A25,Bog_Tree,decor,719.49,4.0,-102.96,161.1,59.49,47.04,0.0,,,
+A25_decor20,Wilds,A25,Bog_Tree,decor,748.89,4.0,-86.64,246.3,88.89,63.36,0.0,,,
+A25_decor21,Wilds,A25,Bog_Stalk,decor,756.84,4.0,-183.89,170.1,96.84,-33.89,0.0,,,
+A25_decor22,Wilds,A25,Bog_Bubbles,decor,818.65,4.0,-217.17,239.5,158.65,-67.17,0.0,,,
+A25_decor23,Wilds,A25,Flora_CapMushroom,decor,868.98,4.0,-125.23,87.1,208.98,24.77,0.0,,,
+A25_decor24,Wilds,A25,Bog_Tree,decor,856.56,4.0,-238.9,164.5,196.56,-88.9,0.0,,,
+A25_decor25,Wilds,A25,Bog_Tree,decor,799.93,4.0,-221.07,149.6,139.93,-71.07,0.0,,,
+A25_decor26,Wilds,A25,Bog_Stalk,decor,874.61,4.0,-111.98,348.9,214.61,38.02,0.0,,,
+A25_decor27,Wilds,A25,Bog_Bubbles,decor,835.58,4.0,-83.4,298.0,175.58,66.6,0.0,,,
+A25_decor28,Wilds,A25,Flora_CapMushroom,decor,758.63,4.0,-111.24,172.9,98.63,38.76,0.0,,,
+A25_decor29,Wilds,A25,Bog_Tree,decor,871.75,4.0,-59.65,153.5,211.75,90.35,0.0,,,
+A25_decor30,Wilds,A25,Bog_Tree,decor,863.35,4.0,-182.2,353.7,203.35,-32.2,0.0,,,
+A25_decor31,Wilds,A25,Bog_Stalk,decor,802.08,4.0,-78.84,59.0,142.08,71.16,0.0,,,
+A25_decor32,Wilds,A25,Bog_Bubbles,decor,761.66,4.0,-72.76,155.1,101.66,77.24,0.0,,,
+A25_decor33,Wilds,A25,Flora_CapMushroom,decor,744.58,4.0,-101.16,302.2,84.58,48.84,0.0,,,
+A25_decor34,Wilds,A25,Bog_Tree,decor,844.25,4.0,-6.83,241.0,184.25,143.17,0.0,,,
+A25_decor35,Wilds,A25,Bog_Tree,decor,755.02,4.0,-151.37,228.1,95.02,-1.37,0.0,,,
+A25_decor36,Wilds,A25,Bog_Stalk,decor,883.92,4.0,-200.41,294.4,223.92,-50.41,0.0,,,
+A25_decor37,Wilds,A25,Bog_Bubbles,decor,871.89,4.0,-186.83,142.1,211.89,-36.83,0.0,,,
+A25_decor38,Wilds,A25,Flora_CapMushroom,decor,730.92,4.0,-153.05,241.7,70.92,-3.05,0.0,,,
+A25_decor39,Wilds,A25,Bog_Tree,decor,790.32,4.0,-54.24,68.1,130.32,95.76,0.0,,,
+A25_decor40,Wilds,A25,Bog_Tree,decor,868.81,4.0,-251.74,244.4,208.81,-101.74,0.0,,,
+A25_decor41,Wilds,A25,Bog_Stalk,decor,774.56,4.0,-190.79,326.4,114.56,-40.79,0.0,,,
+A25_decor42,Wilds,A25,Bog_Bubbles,decor,869.37,4.0,-48.4,234.0,209.37,101.6,0.0,,,
+A25_decor43,Wilds,A25,Flora_CapMushroom,decor,821.73,4.0,-69.11,153.9,161.73,80.89,0.0,,,
+A25_decor44,Wilds,A25,Bog_Tree,decor,844.3,4.0,-15.82,230.1,184.3,134.18,0.0,,,
+A25_decor45,Wilds,A25,Bog_Tree,decor,729.53,4.0,-103.01,300.4,69.53,46.99,0.0,,,
+A25_decor46,Wilds,A25,Bog_Stalk,decor,813.42,4.0,-46.21,10.3,153.42,103.79,0.0,,,
+A25_decor47,Wilds,A25,Bog_Bubbles,decor,815.8,4.0,-191.86,62.6,155.8,-41.86,0.0,,,
+A25_decor48,Wilds,A25,Flora_CapMushroom,decor,853.34,4.0,-16.31,41.1,193.34,133.69,0.0,,,
+A25_decor49,Wilds,A25,Bog_Tree,decor,763.32,4.0,-83.11,330.4,103.32,66.89,0.0,,,
+A25_decor50,Wilds,A25,Bog_Tree,decor,841.51,4.0,-29.07,145.5,181.51,120.93,0.0,,,
+A25_decor51,Wilds,A25,Bog_Stalk,decor,774.36,4.0,-205.86,132.4,114.36,-55.86,0.0,,,
+A25_decor52,Wilds,A25,Bog_Bubbles,decor,740.64,4.0,-85.92,163.8,80.64,64.08,0.0,,,
+A25_decor53,Wilds,A25,Flora_CapMushroom,decor,859.4,4.0,-47.36,324.0,199.4,102.64,0.0,,,
+A25_decor54,Wilds,A25,Bog_Tree,decor,725.91,4.0,-182.98,143.2,65.91,-32.98,0.0,,,
+A25_decor55,Wilds,A25,Bog_Tree,decor,745.56,4.0,-119.34,247.2,85.56,30.66,0.0,,,
+eggstand_A25,Wilds,A25,Wild_EggStand,station,762.42,4.0,-168.06,130.3,102.42,-18.06,0.0,Mythic egg stand,Mythic egg,
+A30_gate,Wilds,A30,Wild_AreaGate,feature,765.53,4.0,-54.98,222.0,105.53,95.02,0.0,Lv. 30 gate,level gate,Level gate into the Lv. 30 area (Lv. 30). Only way in: ridges close the rest of the border.
+A30_ridge1,Wilds,A30,Rock_Ridge,wall,707.56,4.0,-107.18,222.0,47.56,42.82,0.0,,,
+A30_ridge2,Wilds,A30,Rock_Ridge,wall,725.4,4.0,-91.12,222.0,65.4,58.88,0.0,,,
+A30_ridge3,Wilds,A30,Rock_Ridge,wall,743.23,4.0,-75.06,222.0,83.23,74.94,0.0,,,
+A30_ridge5,Wilds,A30,Rock_Ridge,wall,778.9,4.0,-42.94,222.0,118.9,107.06,0.0,,,
+A30_ridge6,Wilds,A30,Rock_Ridge,wall,796.74,4.0,-26.88,222.0,136.74,123.12,0.0,,,
+A30_ridge7,Wilds,A30,Rock_Ridge,wall,814.57,4.0,-10.82,222.0,154.57,139.18,0.0,,,
+A30_ridge8,Wilds,A30,Rock_Ridge,wall,832.41,4.0,5.24,222.0,172.41,155.24,0.0,,,
+A30_decor01,Wilds,A30,Storm_Rock,decor,717.86,4.0,-78.74,239.0,57.86,71.26,0.0,,,
+A30_decor02,Wilds,A30,Storm_Rod,decor,615.93,4.0,16.37,34.6,-44.07,166.37,0.0,,,
+A30_decor03,Wilds,A30,Rock_Boulder,decor,769.4,4.0,-13.96,85.9,109.4,136.04,0.0,,,
+A30_decor04,Wilds,A30,Storm_Crystal,decor,704.05,4.0,-91.79,320.7,44.05,58.21,0.0,,,
+A30_decor05,Wilds,A30,Storm_Crystal,decor,665.92,4.0,-67.27,158.7,5.92,82.73,0.0,,,
+A30_decor06,Wilds,A30,Storm_Rock,decor,791.54,4.0,5.08,213.0,131.54,155.08,0.0,,,
+A30_decor07,Wilds,A30,Storm_Rod,decor,604.73,4.0,45.96,203.3,-55.27,195.96,0.0,,,
+A30_decor08,Wilds,A30,Rock_Boulder,decor,654.52,4.0,-54.63,109.2,-5.48,95.37,0.0,,,
+A30_decor09,Wilds,A30,Storm_Crystal,decor,688.41,4.0,60.69,173.3,28.41,210.69,0.0,,,
+A30_decor10,Wilds,A30,Storm_Crystal,decor,629.23,4.0,-40.82,50.8,-30.77,109.18,0.0,,,
+A30_decor11,Wilds,A30,Storm_Rock,decor,767.6,4.0,-37.03,40.1,107.6,112.97,0.0,,,
+A30_decor12,Wilds,A30,Storm_Rod,decor,613.75,4.0,40.87,7.3,-46.25,190.87,0.0,,,
+A30_decor13,Wilds,A30,Rock_Boulder,decor,719.64,4.0,54.24,21.1,59.64,204.24,0.0,,,
+A30_decor14,Wilds,A30,Storm_Crystal,decor,742.73,4.0,-55.16,326.7,82.73,94.84,0.0,,,
+A30_decor15,Wilds,A30,Storm_Crystal,decor,758.73,4.0,-9.87,296.8,98.73,140.13,0.0,,,
+A30_decor16,Wilds,A30,Storm_Rock,decor,632.5,4.0,-65.87,68.1,-27.5,84.13,0.0,,,
+A30_decor17,Wilds,A30,Storm_Rod,decor,626.33,4.0,-56.42,313.1,-33.67,93.58,0.0,,,
+A30_decor18,Wilds,A30,Rock_Boulder,decor,784.59,4.0,-2.39,97.2,124.59,147.61,0.0,,,
+A30_decor19,Wilds,A30,Storm_Crystal,decor,795.68,4.0,-9.69,293.7,135.68,140.31,0.0,,,
+A30_decor20,Wilds,A30,Storm_Crystal,decor,618.98,4.0,-38.76,345.3,-41.02,111.24,0.0,,,
+A30_decor21,Wilds,A30,Storm_Rock,decor,713.49,4.0,-65.78,302.6,53.49,84.22,0.0,,,
+A30_decor22,Wilds,A30,Storm_Rod,decor,789.4,4.0,-19.92,245.1,129.4,130.08,0.0,,,
+A30_decor23,Wilds,A30,Rock_Boulder,decor,590.86,4.0,52.29,25.5,-69.14,202.29,0.0,,,
+A30_decor24,Wilds,A30,Storm_Crystal,decor,693.09,4.0,-74.36,235.5,33.09,75.64,0.0,,,
+A30_decor25,Wilds,A30,Storm_Crystal,decor,821.93,4.0,21.11,23.4,161.93,171.11,0.0,,,
+A30_decor26,Wilds,A30,Storm_Rock,decor,764.35,4.0,-24.36,255.0,104.35,125.64,0.0,,,
+A30_decor27,Wilds,A30,Storm_Rod,decor,717.1,4.0,77.8,39.4,57.1,227.8,0.0,,,
+A30_decor28,Wilds,A30,Rock_Boulder,decor,749.78,4.0,-27.29,179.9,89.78,122.71,0.0,,,
+A30_decor29,Wilds,A30,Storm_Crystal,decor,597.18,4.0,20.57,13.7,-62.82,170.57,0.0,,,
+A30_decor30,Wilds,A30,Storm_Crystal,decor,711.93,4.0,-97.23,342.7,51.93,52.77,0.0,,,
+A30_decor31,Wilds,A30,Storm_Rock,decor,634.29,4.0,-49.51,354.3,-25.71,100.49,0.0,,,
+A30_decor32,Wilds,A30,Storm_Rod,decor,718.29,4.0,-55.22,18.4,58.29,94.78,0.0,,,
+A30_decor33,Wilds,A30,Rock_Boulder,decor,595.57,4.0,70.95,295.7,-64.43,220.95,0.0,,,
+A30_decor34,Wilds,A30,Storm_Crystal,decor,734.55,4.0,-62.62,129.2,74.55,87.38,0.0,,,
+A30_decor35,Wilds,A30,Storm_Crystal,decor,775.03,4.0,47.93,318.1,115.03,197.93,0.0,,,
+A30_decor36,Wilds,A30,Storm_Rock,decor,649.57,4.0,87.15,172.4,-10.43,237.15,0.0,,,
+A30_decor37,Wilds,A30,Storm_Rod,decor,797.32,4.0,17.07,110.1,137.32,167.07,0.0,,,
+A30_decor38,Wilds,A30,Rock_Boulder,decor,605.56,4.0,1.76,256.7,-54.44,151.76,0.0,,,
+A30_decor39,Wilds,A30,Storm_Crystal,decor,634.34,4.0,13.09,196.7,-25.66,163.09,0.0,,,
+A30_decor40,Wilds,A30,Storm_Crystal,decor,606.76,4.0,30.41,110.3,-53.24,180.41,0.0,,,
+A30_decor41,Wilds,A30,Storm_Rock,decor,592.49,4.0,35.06,122.8,-67.51,185.06,0.0,,,
+A30_decor42,Wilds,A30,Storm_Rod,decor,621.06,4.0,-29.22,52.5,-38.94,120.78,0.0,,,
+A30_decor43,Wilds,A30,Rock_Boulder,decor,643.54,4.0,-40.34,264.2,-16.46,109.66,0.0,,,
+A30_decor44,Wilds,A30,Storm_Crystal,decor,608.15,4.0,-7.03,210.6,-51.85,142.97,0.0,,,
+A30_decor45,Wilds,A30,Storm_Crystal,decor,603.56,4.0,65.77,236.9,-56.44,215.77,0.0,,,
+A30_decor46,Wilds,A30,Storm_Rock,decor,677.8,4.0,-80.84,54.3,17.8,69.16,0.0,,,
+A30_decor47,Wilds,A30,Storm_Rod,decor,775.05,4.0,-2.88,30.8,115.05,147.12,0.0,,,
+A30_decor48,Wilds,A30,Rock_Boulder,decor,631.35,4.0,68.3,64.4,-28.65,218.3,0.0,,,
+A30_decor49,Wilds,A30,Storm_Crystal,decor,702.06,4.0,-61.49,9.9,42.06,88.51,0.0,,,
+A30_decor50,Wilds,A30,Storm_Crystal,decor,808.39,4.0,8.17,2.3,148.39,158.17,0.0,,,
+A30_decor51,Wilds,A30,Storm_Rock,decor,753.14,4.0,58.0,221.7,93.14,208.0,0.0,,,
+A30_decor52,Wilds,A30,Storm_Rod,decor,758.13,4.0,-32.94,130.8,98.13,117.06,0.0,,,
+A30_decor53,Wilds,A30,Rock_Boulder,decor,641.43,4.0,-73.75,249.3,-18.57,76.25,0.0,,,
+A30_decor54,Wilds,A30,Storm_Crystal,decor,786.95,4.0,18.84,342.0,126.95,168.84,0.0,,,
+A30_decor55,Wilds,A30,Storm_Crystal,decor,763.17,4.0,12.71,227.4,103.17,162.71,0.0,,,
+eggstand_A30,Wilds,A30,Wild_EggStand,station,708.83,4.0,-58.17,202.3,48.83,91.83,0.0,Chromatic egg stand,Chromatic egg,
+arena_Colossus,Wilds,Crater,Wild_Arena_Colossus,feature,660.0,4.0,-150.0,240.0,0.0,0.0,0.0,Colossus crater,,Feral Colossus world boss. Open to every level: the causeway from the arrival area is the only way in.
+wilds_arrival_pad,Wilds,A5,Hub_SpawnPad,feature,469.47,4.0,-40.0,60.0,-190.53,110.0,0.0,Arrival,,Arrival point; the portal back stands beside it.
+wilds_sign,Wilds,A5,Wild_ArrivalSign,feature,462.47,4.0,-52.12,63.6,-197.53,97.88,0.0,,,Big map board of the five areas with their levels (names left blank for the owner).
+wilds_return,Wilds,A5,Wild_AreaGate,feature,476.47,4.0,-27.88,56.4,-183.53,122.12,0.0,Portal home,travel home,Return portal to the Splice Lab: here the curtain is the portal and is never hidden.
+wcoast00,Wilds,Coast,Rock_Cliff,decor,651.66,4.0,-394.86,40.5,-8.34,-244.86,0.0,,,
+wcoast01,Wilds,Coast,Rock_Boulder,decor,690.16,4.0,-393.14,246.2,30.16,-243.14,0.0,,,
+wcoast02,Wilds,Coast,Rock_Cliff,decor,717.42,4.0,-388.18,40.5,57.42,-238.18,0.0,,,
+wcoast03,Wilds,Coast,Rock_Cluster,decor,749.5,4.0,-378.07,272.7,89.5,-228.07,0.0,,,
+wcoast04,Wilds,Coast,Rock_Cliff,decor,777.24,4.0,-365.13,266.6,117.24,-215.13,0.0,,,
+wcoast05,Wilds,Coast,Rock_Boulder,decor,811.34,4.0,-342.67,49.2,151.34,-192.67,0.0,,,
+wcoast06,Wilds,Coast,Rock_Cliff,decor,833.67,4.0,-322.81,161.2,173.67,-172.81,0.0,,,
+wcoast07,Wilds,Coast,Rock_Cluster,decor,853.46,4.0,-300.33,358.7,193.46,-150.33,0.0,,,
+wcoast08,Wilds,Coast,Rock_Cliff,decor,868.61,4.0,-278.48,7.3,208.61,-128.48,0.0,,,
+wcoast09,Wilds,Coast,Rock_Boulder,decor,889.12,4.0,-236.76,145.1,229.12,-86.76,0.0,,,
+wcoast10,Wilds,Coast,Rock_Cliff,decor,895.26,4.0,-218.38,118.9,235.26,-68.38,0.0,,,
+wcoast11,Wilds,Coast,Rock_Cluster,decor,902.59,4.0,-184.27,343.8,242.59,-34.27,0.0,,,
+wcoast12,Wilds,Coast,Rock_Cliff,decor,904.95,4.0,-154.95,78.1,244.95,-4.95,0.0,,,
+wcoast13,Wilds,Coast,Rock_Boulder,decor,902.71,4.0,-116.58,197.1,242.71,33.42,0.0,,,
+wcoast14,Wilds,Coast,Rock_Cliff,decor,894.52,4.0,-79.13,301.9,234.52,70.87,0.0,,,
+wcoast15,Wilds,Coast,Rock_Cluster,decor,887.28,4.0,-58.53,73.4,227.28,91.47,0.0,,,
+wcoast16,Wilds,Coast,Rock_Cliff,decor,869.24,4.0,-22.55,356.0,209.24,127.45,0.0,,,
+wcoast17,Wilds,Coast,Rock_Boulder,decor,859.16,4.0,-7.31,264.6,199.16,142.69,0.0,,,
+wcoast18,Wilds,Coast,Rock_Cliff,decor,828.73,4.0,27.64,234.4,168.73,177.64,0.0,,,
+wcoast19,Wilds,Coast,Rock_Cluster,decor,812.94,4.0,41.4,286.8,152.94,191.4,0.0,,,
+wcoast20,Wilds,Coast,Rock_Cliff,decor,779.08,4.0,64.11,69.8,119.08,214.11,0.0,,,
+wcoast21,Wilds,Coast,Rock_Boulder,decor,751.53,4.0,77.26,78.9,91.53,227.26,0.0,,,
+wcoast22,Wilds,Coast,Rock_Cliff,decor,730.95,4.0,84.5,121.0,70.95,234.5,0.0,,,
+wcoast23,Wilds,Coast,Rock_Cluster,decor,694.79,4.0,92.52,142.6,34.79,242.52,0.0,,,
+wcoast24,Wilds,Coast,Rock_Cliff,decor,657.49,4.0,94.99,301.0,-2.51,244.99,0.0,,,
+wcoast25,Wilds,Coast,Rock_Boulder,decor,620.22,4.0,91.75,351.5,-39.78,241.75,0.0,,,
+wcoast26,Wilds,Coast,Rock_Cliff,decor,588.48,4.0,84.33,284.3,-71.52,234.33,0.0,,,
+wcoast27,Wilds,Coast,Rock_Cluster,decor,569.31,4.0,77.6,63.5,-90.69,227.6,0.0,,,
+wcoast28,Wilds,Coast,Rock_Cliff,decor,535.67,4.0,61.11,196.5,-124.33,211.11,0.0,,,
+wcoast29,Wilds,Coast,Rock_Boulder,decor,508.5,4.0,42.54,33.7,-151.5,192.54,0.0,,,
+wcoast30,Wilds,Coast,Rock_Cliff,decor,490.51,4.0,26.92,331.6,-169.49,176.92,0.0,,,
+wcoast35,Wilds,Coast,Rock_Cluster,decor,416.28,4.0,-124.99,233.8,-243.72,25.01,0.0,,,
+wcoast36,Wilds,Coast,Rock_Cliff,decor,415.14,4.0,-158.41,70.9,-244.86,-8.41,0.0,,,
+wcoast37,Wilds,Coast,Rock_Boulder,decor,417.0,4.0,-181.21,288.2,-243.0,-31.21,0.0,,,
+wcoast38,Wilds,Coast,Rock_Cliff,decor,423.11,4.0,-212.5,284.0,-236.89,-62.5,0.0,,,
+wcoast39,Wilds,Coast,Rock_Cluster,decor,434.06,4.0,-244.73,42.5,-225.94,-94.73,0.0,,,
+wcoast40,Wilds,Coast,Rock_Cliff,decor,444.48,4.0,-266.51,353.9,-215.52,-116.51,0.0,,,
+wcoast41,Wilds,Coast,Rock_Boulder,decor,461.73,4.0,-293.93,69.9,-198.27,-143.93,0.0,,,
+wcoast42,Wilds,Coast,Rock_Cliff,decor,484.78,4.0,-321.24,256.8,-175.22,-171.24,0.0,,,
+wcoast43,Wilds,Coast,Rock_Cluster,decor,515.7,4.0,-348.0,171.2,-144.3,-198.0,0.0,,,
+wcoast44,Wilds,Coast,Rock_Cliff,decor,537.47,4.0,-362.16,283.8,-122.53,-212.16,0.0,,,
+wcoast45,Wilds,Coast,Rock_Boulder,decor,562.75,4.0,-374.87,134.1,-97.25,-224.87,0.0,,,
+wcoast46,Wilds,Coast,Rock_Cliff,decor,598.45,4.0,-387.14,229.0,-61.55,-237.14,0.0,,,
+wcoast47,Wilds,Coast,Rock_Cluster,decor,620.21,4.0,-391.75,40.3,-39.79,-241.75,0.0,,,
+lost15,Wilds,Secrets,Prop_LostSpecimen,secret,495.99,4.0,8.38,0.0,-164.01,158.38,0.0,,,Lost Specimen 15
+lost16,Wilds,Secrets,Prop_LostSpecimen,secret,462.55,4.0,-264.0,0.0,-197.45,-114.0,0.0,,,Lost Specimen 16
+lost17,Wilds,Secrets,Prop_LostSpecimen,secret,737.98,4.0,-364.25,0.0,77.98,-214.25,0.0,,,Lost Specimen 17
+lost18,Wilds,Secrets,Prop_LostSpecimen,secret,887.86,4.0,-142.04,0.0,227.86,7.96,0.0,,,Lost Specimen 18
+lost19,Wilds,Secrets,Prop_LostSpecimen,secret,737.98,4.0,64.25,0.0,77.98,214.25,0.0,,,Lost Specimen 19
+lost20,Wilds,Secrets,Prop_LostSpecimen,secret,710.23,4.0,-179.0,0.0,50.23,-29.0,0.0,,,Lost Specimen 20

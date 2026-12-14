@@ -1,0 +1,281 @@
+{
+ "about": "Gameplay areas: garden (mutants wander), breakables (where crystals spawn), enemies (where wild mutants wander), meteor (where meteors may land). Circles: c, r. Rects: centre c, w x d, turned to yaw.",
+ "zones": [
+  {
+   "island": "Main",
+   "id": "garden1",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    -163.5,
+    -80.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 90.0,
+   "note": "Mutant garden of lab 1 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "garden2",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    -163.5,
+    0.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 90.0,
+   "note": "Mutant garden of lab 2 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "garden3",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    -163.5,
+    80.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 90.0,
+   "note": "Mutant garden of lab 3 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "garden4",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    163.5,
+    -80.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 270.0,
+   "note": "Mutant garden of lab 4 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "garden5",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    163.5,
+    0.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 270.0,
+   "note": "Mutant garden of lab 5 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "garden6",
+   "kind": "garden",
+   "shape": "rect",
+   "c": [
+    163.5,
+    80.0
+   ],
+   "w": 60.0,
+   "d": 41.0,
+   "yaw": 270.0,
+   "note": "Mutant garden of lab 6 (mutants wander here; keep 3.5 studs from the wall)"
+  },
+  {
+   "island": "Main",
+   "id": "meteor_hub",
+   "kind": "meteor",
+   "shape": "circle",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "r": 30.0,
+   "note": "Meteors land on the hub plaza ..."
+  },
+  {
+   "island": "Main",
+   "id": "meteor_lawn1",
+   "kind": "meteor",
+   "shape": "circle",
+   "c": [
+    -50.0,
+    -38.0
+   ],
+   "r": 12,
+   "note": "... and on the four open lawns"
+  },
+  {
+   "island": "Main",
+   "id": "meteor_lawn2",
+   "kind": "meteor",
+   "shape": "circle",
+   "c": [
+    50.0,
+    -38.0
+   ],
+   "r": 12,
+   "note": "... and on the four open lawns"
+  },
+  {
+   "island": "Main",
+   "id": "meteor_lawn3",
+   "kind": "meteor",
+   "shape": "circle",
+   "c": [
+    -56.0,
+    22.0
+   ],
+   "r": 12,
+   "note": "... and on the four open lawns"
+  },
+  {
+   "island": "Main",
+   "id": "meteor_lawn4",
+   "kind": "meteor",
+   "shape": "circle",
+   "c": [
+    56.0,
+    22.0
+   ],
+   "r": 12,
+   "note": "... and on the four open lawns"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Crystal",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    0.0,
+    -520.0
+   ],
+   "r": 50,
+   "note": "Crystal Field: breakables spawn only inside this circle (Smash_Crystal, Smash_BigCrystal)"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Goo",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    -155.88,
+    -610.0
+   ],
+   "r": 50,
+   "note": "Goo Marsh: breakables spawn only inside this circle (Smash_GooPod, Smash_GooMound)"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Vault",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    -155.88,
+    -790.0
+   ],
+   "r": 50,
+   "note": "Treasure Vault: breakables spawn only inside this circle (Smash_CoinPile, Smash_VaultChest)"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Frost",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    0.0,
+    -880.0
+   ],
+   "r": 50,
+   "note": "Frozen Mine: breakables spawn only inside this circle (Smash_IceShard, Smash_FrostGeode)"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Rift",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    155.88,
+    -790.0
+   ],
+   "r": 50,
+   "note": "Cosmic Rift: breakables spawn only inside this circle (Smash_StarShard, Smash_VoidGeode)"
+  },
+  {
+   "island": "Sim",
+   "id": "field_Chest",
+   "kind": "breakables",
+   "shape": "circle",
+   "c": [
+    155.88,
+    -610.0
+   ],
+   "r": 34,
+   "note": "Chest Island: breakables spawn only inside this circle (Smash_MegaChest)"
+  },
+  {
+   "island": "Wilds",
+   "id": "enemies_A5",
+   "kind": "enemies",
+   "shape": "circle",
+   "c": [
+    530.1,
+    -75.0
+   ],
+   "r": 56,
+   "note": "Lv. 5 area: monsters wander inside this circle (the area itself is the whole sector)"
+  },
+  {
+   "island": "Wilds",
+   "id": "enemies_A15",
+   "kind": "enemies",
+   "shape": "circle",
+   "c": [
+    548.53,
+    -250.37
+   ],
+   "r": 56,
+   "note": "Lv. 15 area: monsters wander inside this circle (the area itself is the whole sector)"
+  },
+  {
+   "island": "Wilds",
+   "id": "enemies_A20",
+   "kind": "enemies",
+   "shape": "circle",
+   "c": [
+    721.01,
+    -287.03
+   ],
+   "r": 56,
+   "note": "Lv. 20 area: monsters wander inside this circle (the area itself is the whole sector)"
+  },
+  {
+   "island": "Wilds",
+   "id": "enemies_A25",
+   "kind": "enemies",
+   "shape": "circle",
+   "c": [
+    809.18,
+    -134.32
+   ],
+   "r": 56,
+   "note": "Lv. 25 area: monsters wander inside this circle (the area itself is the whole sector)"
+  },
+  {
+   "island": "Wilds",
+   "id": "enemies_A30",
+   "kind": "enemies",
+   "shape": "circle",
+   "c": [
+    691.19,
+    -3.28
+   ],
+   "r": 56,
+   "note": "Lv. 30 area: monsters wander inside this circle (the area itself is the whole sector)"
+  }
+ ]
+}
