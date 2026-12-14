@@ -1093,7 +1093,7 @@ def synth_audio(total):
     def env(length, a=0.005, r=0.15):
         m = int(length * SR)
         e = np.ones(m)
-        ai, ri = max(1, int(a * SR)), max(1, int(r * SR))
+        ai, ri = min(m, max(1, int(a * SR))), min(m, max(1, int(r * SR)))
         e[:ai] = np.linspace(0, 1, ai)
         e[-ri:] *= np.linspace(1, 0, ri)
         return e
