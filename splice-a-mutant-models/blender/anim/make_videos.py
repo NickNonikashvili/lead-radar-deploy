@@ -44,7 +44,7 @@ def main():
         gif = os.path.join(out, "gif", "Walk_%s.gif" % b)
         mp4 = os.path.join(out, "mp4", "Walk_%s.mp4" % b)
         run(["ffmpeg", "-y", "-framerate", str(fps), "-i", pat, "-vf",
-             "scale=320:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
+             "scale=256:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none",
              "-loop", "0", gif])
         run(["ffmpeg", "-y", "-stream_loop", "2", "-framerate", str(fps), "-i", pat, "-c:v", "libx264", "-pix_fmt",
              "yuv420p", "-crf", "20", "-movflags", "+faststart", mp4])
