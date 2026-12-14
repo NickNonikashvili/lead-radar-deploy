@@ -13,7 +13,7 @@ import re
 from mathutils import Vector
 
 from common import build_kit, centroid, bounds
-from knees import split_knees
+from knees import shape_prims, split_knees
 from recorder import Recorder
 from rigs import RIGS
 
@@ -373,7 +373,7 @@ def build_rig(core, mm, body, coll, traits=True):
         if bn.pivot is None:
             pp = parent_paths(bn)
             best, bp = 1e9, None
-            for ob in bn.prims:
+            for ob in shape_prims(bn.prims):
                 for v in ob.data.vertices:
                     d = path_dist(v.co, pp)
                     if d < best:

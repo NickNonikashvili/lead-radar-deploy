@@ -125,7 +125,9 @@ def main():
                      "  local m = Instance.new('MeshPart'); m.Name = p.name",
                      "  m.CFrame = CFrame.new(p.pos[1], p.pos[2], p.pos[3])",
                      "  m.Size = Vector3.new(p.size[1], p.size[2], p.size[3]); m.Anchored = true; m.Parent = kit",
-                     "end", "SELECTION = { kit }"]
+                     "end", "SELECTION = { kit }",
+                     "local mw = Instance.new('Folder'); mw.Name = 'MutantWalks'; mw.Parent = game:GetService('ServerStorage')",
+                     "local ks = Instance.new('KeyframeSequence'); ks.Name = 'Walk_%s'; ks.Parent = mw" % body]
             src = "\n".join([mock, "DATA = " + lua(D)] + build +
                             ["do", rigsetup, "end", check])
             fn = os.path.join(tmp, "%s_%s.lua" % (body, variant))

@@ -40,6 +40,10 @@ for _, p in ipairs(parts) do
 end
 assert(core == 1, "RigCore parts: " .. core)
 
+local saves = game:GetService("ServerStorage"):FindFirstChild("RBX_ANIMSAVES")
+local slot = saves and saves:FindFirstChild(kit.Name)
+assert(slot and slot.Value == kit and slot:FindFirstChild("Walk_" .. DATA.body), "walk not saved for the Animation Editor")
+
 local rest = {}
 for _, p in ipairs(parts) do rest[p] = p.CFrame end
 

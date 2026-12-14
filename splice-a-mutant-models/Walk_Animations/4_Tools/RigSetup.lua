@@ -4,7 +4,8 @@
 	Run once on the rigged kits from 2_Rigged_Kits, after importing them with the 3D Importer
 	and running ImportFixup on them:
 	  1. Optional: File > Insert from File > 3_Animations/MutantWalks.rbxmx first. If that folder is
-	     in the place, each kit also gets its Walk_<Body> in AnimSaves, ready for the Animation Editor.
+	     in the place, each kit's Walk_<Body> is also saved for the Animation Editor
+	     (ServerStorage > RBX_ANIMSAVES > Kit_<Body>), ready to load and publish.
 	  2. Select the imported Kit_<Body> models in the Explorer (one or all 32, or the folder holding them).
 	  3. Paste this whole file into the Command Bar (View > Command Bar) and press Enter.
 	  4. Read the Output: one "[RigSetup] Kit_<Body>: ok" line per kit. Fix any warning before going on.
@@ -200,11 +201,24 @@ local function setup(kit, walks)
 	local walk = walks and body and walks:FindFirstChild("Walk_" .. body)
 	local note = ""
 	if walk then
-		local saves = kit:FindFirstChild("AnimSaves") or Instance.new("ObjectValue")
-		saves.Name = "AnimSaves"
-		saves.Parent = kit
-		walk:Clone().Parent = saves
-		note = ", Walk_" .. body .. " in AnimSaves"
+		-- where the Animation Editor keeps saved animations (ServerStorage, so the kits stay clean)
+		local ss = game:GetService("ServerStorage")
+		local saves = ss:FindFirstChild("RBX_ANIMSAVES") or Instance.new("Model")
+		saves.Name = "RBX_ANIMSAVES"
+		saves.Parent = ss
+		local slot = saves:FindFirstChild(kit.Name)
+		if not slot then
+			slot = Instance.new("ObjectValue")
+			slot.Name = kit.Name
+			slot.Parent = saves
+		end
+		slot.Value = kit
+		local old = slot:FindFirstChild(walk.Name)
+		if old then
+			old:Destroy()
+		end
+		walk:Clone().Parent = slot
+		note = ", Walk_" .. body .. " ready in the Animation Editor"
 	end
 	if orphans > 0 then
 		warn(("[RigSetup] %s: %d parts named a joint the kit does not have; welded to Rig_Root"):format(kit.Name, orphans))

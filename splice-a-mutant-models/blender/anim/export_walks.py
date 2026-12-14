@@ -201,6 +201,7 @@ def main():
         seqs.append(sequence_xml(plan, 2))
         k = plan.k
         data[body] = dict(
+            animationId="",                  # rbxassetid://... once Walk_<Body> is published
             family=plan.family,
             cycle=round(k["T"], 4),
             naturalSpeed=round(plan.speed, 4),

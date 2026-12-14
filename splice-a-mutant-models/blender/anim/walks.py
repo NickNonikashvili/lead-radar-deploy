@@ -20,6 +20,7 @@ from statistics import median
 from mathutils import Matrix, Vector
 
 from common import B2C
+from knees import shape_prims
 
 TAU = 2 * math.pi
 
@@ -48,8 +49,8 @@ FAMILY = {
     # no stepping
     "hop":      dict(T=0.9, H=0.55, tilt=7, arm=28, wing=12, tail=10, speed=2.2),
     "glide":    dict(T=1.4, surge=0.03, stalk=9, tail=6, wing=4, speed=1.6),
-    "tentacle": dict(T=1.3, bob=0.06, roll=2.0, tent=10, tent_pitch=4, head=2, tail=6, wing=5, speed=2.4),
-    "rear":     dict(T=1.5, body_yaw=4.0, roll=2.5, head=3.0, head_yaw=-6, tail=12, wing=5, speed=2.4),
+    "tentacle": dict(T=1.3, bob=0.06, roll=2.5, tent=15, tent_pitch=7, head=2, tail=6, wing=5, speed=2.4),
+    "rear":     dict(T=1.5, body_yaw=6.5, roll=3.5, head=5.0, head_yaw=-10, tail=12, wing=5, speed=2.4),
     "float":    dict(T=1.8, bob=0.11, lean=2.5, roll=1.5, arm=7, leg=5, head=2.5, tail=8, wing=13, wingf=1,
                      speed=3.2),
     "swim":     dict(T=2.0, bob=0.09, pitch=3.0, tail=16, fin=16, head=0, wing=8, wingf=1, speed=3.2),
@@ -72,7 +73,7 @@ BODY = {
     "Angel": dict(wing=15),
     "Reaper": dict(arm=6, wing=8),
     "Worm": dict(T=1.4),
-    "Leviathan": dict(T=1.7, body_yaw=3.0),
+    "Leviathan": dict(T=1.7, body_yaw=5.0),
     "Moonmoth": dict(wing=12),
     "Bat": dict(wing=18, T=0.58),
     "Sentinel": dict(A=24, T=0.85),
@@ -280,7 +281,7 @@ def make_plan(rig):
                 P.legs.append(IKLeg(n, ik["lower"], side or "L", idx, c_of(bn.pivot), c_of(ik["knee"]),
                                     c_of(ik["foot"]), B2C @ Vector(ik["pole"])))
                 continue
-            foot = _lowest(bn.prims)                   # a raised limb (Unicorn's prancing foreleg) still swings
+            foot = _lowest(shape_prims(bn.prims))                   # a raised limb (Unicorn's prancing foreleg) still swings
             P.legs.append(Leg(n, side or "L", idx, c_of(bn.pivot), c_of(foot)))
         if fam == "ape":                           # arms are the front pair
             for lg in P.legs:
@@ -344,7 +345,7 @@ def make_plan(rig):
         ring = rig.bones["Ring"]
         pv = c_of(ring.pivot)
         pts = []
-        for ob in ring.prims:
+        for ob in shape_prims(ring.prims):
             vs = ob.data.vertices
             step = max(1, len(vs) // 60)
             for i in range(0, len(vs), step):

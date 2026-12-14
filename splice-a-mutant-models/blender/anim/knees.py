@@ -16,6 +16,14 @@ import bmesh
 from mathutils import Vector
 
 STEP_FAMILIES = {"quad", "sprawl", "insect6", "insect4", "arach8", "biped", "bird", "march", "flapwalk", "ape"}
+OPTIONAL = ("Trait_", "Aura_", "Element_", "Feral")
+
+
+def shape_prims(prims):
+    """The pieces every mutant of the body has (Body and BodySlot): joints, knees, feet and the Ouroboros roll
+    are measured on these, so a kit exported with every trait walks the same as a bare one."""
+    core = [ob for ob in prims if not ob.get("sam_group", "Body").split("__")[0].startswith(OPTIONAL)]
+    return core or list(prims)
 
 
 def lowest(prims, band=0.06):
@@ -33,7 +41,7 @@ def _perp(v, u):
 
 def find_knee(bn, rec, H, F):
     """(knee point, source) in Blender coordinates."""
-    for ob in bn.prims:
+    for ob in shape_prims(bn.prims):
         for c in reversed(rec.stacks[ob["rec"]]):
             kn = c.args.get("knee") if c.args else None
             if kn is not None:
@@ -52,7 +60,7 @@ def find_knee(bn, rec, H, F):
                 best = (d, p)
         if best is not None:
             return best[1], "path"
-    vs = [v.co for ob in bn.prims for v in ob.data.vertices]
+    vs = [v.co for ob in shape_prims(bn.prims) for v in ob.data.vertices]
     mid = [v for v in vs if 0.3 < (v - H).dot(u) / L < 0.7]
     if mid:
         mid.sort(key=lambda v: -_perp(v - H, u).length)
@@ -121,7 +129,7 @@ def split_knees(b, rec, bones, prim_bone, family, Bone, log=None):
         if bn not in legs:
             continue
         H = Vector(bn.pivot)
-        F = lowest(bn.prims)
+        F = lowest(shape_prims(bn.prims))
         if F is None or (F - H).length < 0.3:
             continue
         K, src = find_knee(bn, rec, H, F)
