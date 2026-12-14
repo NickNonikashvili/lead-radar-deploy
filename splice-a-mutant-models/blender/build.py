@@ -130,6 +130,8 @@ def main():
         ccoll = core.ensure_collection(cat, root)
         mcoll = core.ensure_collection(name, ccoll)
         b = core.Builder(name, mcoll)
+        if cat.startswith("W2_"):
+            b.max_bseg = 1
         t = time.time()
         spec["fn"](b)
         all_objs = b.finalize()
@@ -147,6 +149,8 @@ def main():
                      meta=b.meta)
         manifest.append(entry)
         warn = " !!! >10k tris in one part" if any(p["tris"] > 10000 for p in parts) else ""
+        if warn and os.environ.get("SAM_PARTS"):
+            print("    parts:", ", ".join("%s=%d" % (p["name"], p["tris"]) for p in parts))
         print("[%5.1fs] %-26s %-10s %5d tris  %s studs  %d parts%s" % (
             time.time() - t, name, cat, total, "x".join("%g" % d for d in dims), len(parts), warn))
         if opts["export"]:

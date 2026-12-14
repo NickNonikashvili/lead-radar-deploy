@@ -102,6 +102,20 @@ PALETTE = [
     ("NebulaLight", "#6A2DB8"), ("Titan", "#262A38"), ("TitanDark", "#14161F"), ("TitanLight", "#454B63"),
     ("Aurum", "#D9A21E"), ("AurumDark", "#8A5F0C"), ("AurumLight", "#FFE08A"),
     ("Glitch", "#101014"), ("GlitchGrey", "#2A2A33"),
+    # --- world redesign (v0.4 world): an overgrown bio-lab outpost. Mid values so the creatures and
+    # the neon accents stand out; appended at the end so no older swatch moves.
+    ("Slab", "#B5AFA4"), ("SlabDark", "#8B857B"), ("SlabLight", "#D3CEC3"),
+    ("Graphite", "#3C4351"), ("GraphiteDark", "#272C36"),
+    ("Panel", "#DED8CA"), ("PanelDark", "#B5AD9C"),
+    ("Verdigris", "#2E7D78"), ("VerdigrisLight", "#5BA89F"),
+    ("Moss", "#4E8A44"), ("MossDark", "#34642F"), ("MossLight", "#7BAF5B"),
+    ("Basalt", "#464B55"), ("BasaltDark", "#2D3139"), ("BasaltLight", "#6B717C"),
+    ("Shore", "#CFBD90"), ("ShoreDark", "#A6936A"),
+    ("Timber", "#7B5B41"), ("TimberDark", "#523C2B"),
+    ("Frond", "#3F7B54"), ("FrondDark", "#285339"),
+    ("Cap", "#5B3E7C"), ("CapLight", "#9C72C9"), ("Stalk", "#CFC6AE"),
+    ("Rust", "#9A5A3A"), ("Brass", "#B8913F"), ("BrassDark", "#7E6127"),
+    ("GlassGreen", "#7FE0B0"),
 ]
 PALETTE_INDEX = {n: i for i, (n, _) in enumerate(PALETTE)}
 GRID = 16          # 16 x 16 swatches
@@ -573,6 +587,7 @@ class Builder:
         self.group = name
         self.objects = []      # final joined objects
         self.meta = {}
+        self.max_bseg = None   # world models cap bevel segments at 1 (lighter meshes, same chunky look)
 
     # -- bookkeeping -----------------------------------------------------
     def set_group(self, group):
@@ -640,6 +655,8 @@ class Builder:
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
         b = min(bevel, min(size) * 0.45)
+        if self.max_bseg:
+            bseg = min(bseg, self.max_bseg)
         _bevel_edges(bm, bm.edges, b, bseg)
         self._xf(bm, loc, rot)
         return self._emit(bm, color, cls, alpha, True, sharp=sharp)
@@ -658,7 +675,8 @@ class Builder:
             edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_length() > 1e-5
                      and any(abs(f.normal.z) > 0.99 for f in e.link_faces)
                      and any(abs(f.normal.z) < 0.99 for f in e.link_faces)]
-            _bevel_edges(bm, edges, min(bevel, h * 0.45, max(r, r2) * 0.45), bseg)
+            _bevel_edges(bm, edges, min(bevel, h * 0.45, max(r, r2) * 0.45),
+                         min(bseg, self.max_bseg) if self.max_bseg else bseg)
         self._xf(bm, loc, rot)
         return self._emit(bm, color, cls, alpha, smooth, sharp=sharp)
 
