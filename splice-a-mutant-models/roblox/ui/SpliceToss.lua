@@ -102,15 +102,15 @@ local PARTICLE = {
 -- helpers
 -- ---------------------------------------------------------------------------------------------
 -- the player's Reduced Motion setting: GuiService (as UIAnim reads it), with UserGameSettings as a fallback
-local function reducedMotion(): boolean
+local function reducedMotion()
 	local ok, v = pcall(function()
-		return (GuiService :: any).ReducedMotionEnabled
+		return GuiService.ReducedMotionEnabled
 	end)
 	if ok and v ~= nil then
 		return v == true
 	end
 	ok, v = pcall(function()
-		return (UserGameSettings :: any).ReducedMotion
+		return UserGameSettings.ReducedMotion
 	end)
 	return ok and v == true
 end
@@ -132,19 +132,19 @@ local function easeOutQuad(t)
 end
 
 -- 550000 -> "550,000"
-local function commas(n: number): string
+local function commas(n)
 	local digits = tostring(math.floor(n + 0.5)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
 	return (digits:gsub("^,", ""))
 end
 
 -- a CFrame at p whose model front points along dir (see FRONT_IS_PLUS_Z)
-local function facing(p: Vector3, dir: Vector3): CFrame
+local function facing(p, dir)
 	return CFrame.lookAt(p, p + (SpliceToss.FRONT_IS_PLUS_Z and -dir or dir))
 end
 
 -- how far a model's pivot sits above its lowest point. MutantFactory pivots on the Core's centre, not
 -- the feet (MutantWander lifts by the same amount), so a model put at floor height would sink into it.
-local function liftOf(model: Model): number
+local function liftOf(model)
 	local cf, size = model:GetBoundingBox()
 	local h = size / 2
 	local lowest = math.huge
@@ -158,13 +158,13 @@ local function liftOf(model: Model): number
 	return math.max(model:GetPivot().Position.Y - lowest, 0)
 end
 
-local function bezier(p0: Vector3, p1: Vector3, p2: Vector3, t: number): Vector3
+local function bezier(p0, p1, p2, t)
 	local u = 1 - t
 	return p0 * (u * u) + p1 * (2 * u * t) + p2 * (t * t)
 end
 
 -- runs fn(alpha) every frame for `dur` seconds (scaled by the run's speed), then fn(1)
-local function over(run, dur: number, fn: (number) -> ())
+local function over(run, dur, fn)
 	local t = 0
 	while t < dur do
 		if run.cancelled then
@@ -176,11 +176,11 @@ local function over(run, dur: number, fn: (number) -> ())
 	fn(1)
 end
 
-local function wait(run, dur: number)
+local function wait(run, dur)
 	over(run, dur, function() end)
 end
 
-local function playSound(run, key: string, parent: Instance?, pitch: number?)
+local function playSound(run, key, parent, pitch)
 	local id = run.sounds and run.sounds[key]
 	if not id or id == "" then
 		return
@@ -194,19 +194,19 @@ local function playSound(run, key: string, parent: Instance?, pitch: number?)
 	Debris:AddItem(s, 6)
 end
 
-local function fxPart(run, props): BasePart
+local function fxPart(run, props)
 	local p = Instance.new("Part")
 	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
 	p.Material = Enum.Material.Neon
 	p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
 	for k, v in props do
-		(p :: any)[k] = v
+		p[k] = v
 	end
 	p.Parent = run.folder
 	return p
 end
 
-local function burstParticles(run, at: Vector3, color: Color3, count: number, opts)
+local function burstParticles(run, at, color, count, opts)
 	if run.lowEffects then
 		return
 	end
@@ -234,7 +234,7 @@ local function burstParticles(run, at: Vector3, color: Color3, count: number, op
 end
 
 -- a flat disc on the floor that grows and fades (shockwave / dust ring / portal)
-local function ring(run, at: CFrame, color: Color3, from: number, to: number, dur: number, startT: number?)
+local function ring(run, at, color, from, to, dur, startT)
 	local p = fxPart(run, {
 		Shape = Enum.PartType.Cylinder,
 		Color = color,
@@ -253,7 +253,7 @@ local function ring(run, at: CFrame, color: Color3, from: number, to: number, du
 	return p
 end
 
-local function flash(run, at: Vector3, color: Color3, size: number, dur: number)
+local function flash(run, at, color, size, dur)
 	local p = fxPart(run, { Shape = Enum.PartType.Ball, Color = color, Transparency = 0, Size = Vector3.one * 0.5 })
 	p.CFrame = CFrame.new(at)
 	task.spawn(function()
@@ -281,19 +281,19 @@ local function newShaker(run)
 	run.cleanup[#run.cleanup + 1] = function()
 		RunService:UnbindFromRenderStep(name)
 	end
-	return function(amount: number, seconds: number)
+	return function(amount, seconds)
 		amp, left, total = math.max(amp * (left > 0 and 1 or 0), amount), seconds, seconds
 	end
 end
 
-local function scaleModel(model: Model, s: number)
+local function scaleModel(model, s)
 	if model and model.Parent then
 		model:ScaleTo(math.max(s, 0.01))
 	end
 end
 
 -- where things are on the Splicer: Attachments first, else the bounding box
-local function splicerPoints(splicer: Model, towardPlayer: Vector3)
+local function splicerPoints(splicer, towardPlayer)
 	local function att(name)
 		local a = splicer:FindFirstChild(name, true)
 		return a and a:IsA("Attachment") and a.WorldPosition or nil
@@ -318,7 +318,7 @@ end
 -- ---------------------------------------------------------------------------------------------
 -- the stages
 -- ---------------------------------------------------------------------------------------------
-local function toss(run, model: Model, from: Vector3, mouth: Vector3, podColor: Color3)
+local function toss(run, model, from, mouth, podColor)
 	local s0 = model:GetScale()
 	model.Parent = run.folder
 	local face0 = facing(Vector3.zero, -run.pts.fwd) -- the parent faces the Splicer
@@ -363,7 +363,7 @@ local function toss(run, model: Model, from: Vector3, mouth: Vector3, podColor: 
 	model:Destroy()
 end
 
-local function gulp(run, at: Vector3, color: Color3)
+local function gulp(run, at, color)
 	local light = Instance.new("PointLight")
 	light.Color, light.Range, light.Brightness = color, 14, 0
 	local holder = fxPart(run, { Transparency = 1, Size = Vector3.one * 0.2, CFrame = CFrame.new(at) })
@@ -378,7 +378,7 @@ local function gulp(run, at: Vector3, color: Color3)
 	holder:Destroy()
 end
 
-local function pipePulse(run, from: Vector3, to: Vector3, color: Color3)
+local function pipePulse(run, from, to, color)
 	local ball = fxPart(run, { Shape = Enum.PartType.Ball, Color = color, Size = Vector3.one * 0.9 })
 	local mid = (from + to) / 2 + Vector3.yAxis * 2.2
 	over(run, SpliceToss.Timing.pipe, function(a)
@@ -387,7 +387,7 @@ local function pipePulse(run, from: Vector3, to: Vector3, color: Color3)
 	ball:Destroy()
 end
 
-local function charge(run, tier: number, bodyMutated: boolean)
+local function charge(run, tier, bodyMutated)
 	local T = SpliceToss.Timing
 	local helix = run.splicer:FindFirstChild("Lab_Splicer_Helix", true)
 	local helixPivot = helix and (helix:IsA("Model") and helix:GetPivot() or helix.CFrame)
@@ -484,7 +484,7 @@ local function charge(run, tier: number, bodyMutated: boolean)
 	return corePart, hl
 end
 
-local function burstAndLand(run, child: Model, tier: number)
+local function burstAndLand(run, child, tier)
 	local T, pts = SpliceToss.Timing, run.pts
 	local tc = SpliceToss.Tiers[tier].color
 	playSound(run, "burst")
@@ -522,7 +522,7 @@ local function burstAndLand(run, child: Model, tier: number)
 end
 
 -- the tier card above the child (BillboardGui) + the beam + the tier's own effect
-local function reveal(run, child: Model, tier: number, bodyName: string, power: number)
+local function reveal(run, child, tier, bodyName, power)
 	local T = SpliceToss.Timing
 	local info = SpliceToss.Tiers[tier]
 	local land = run.landAt
@@ -671,7 +671,7 @@ end
 
 -- Glitched: RGB ghost copies of the child, scrambled tier name and a screen tear (about 2 s)
 local function makeGlitch(run)
-	return function(child: Model, tierLabel: TextLabel)
+	return function(child, tierLabel)
 		playSound(run, "glitch")
 		local ok, GlitchName = pcall(function()
 			return require(script.Parent:WaitForChild("GlitchName", 1))
@@ -730,7 +730,7 @@ local function makeGlitch(run)
 end
 
 local function makeBanner(run)
-	return function(text: string, color: Color3)
+	return function(text, color)
 		local gui = Instance.new("ScreenGui")
 		gui.IgnoreGuiInset, gui.DisplayOrder, gui.ResetOnSpawn = true, 40, false
 		gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -815,7 +815,7 @@ local function finish(run)
 end
 
 -- 1. toss both parents in (B leaves a little after A), gulp, DNA pulses to the core
-local function tossStage(run, parentA: Model, parentB: Model)
+local function tossStage(run, parentA, parentB)
 	local right, fwd = run.pts.right, run.pts.fwd
 	local feet = Vector3.new(run.rootPos.X, run.floorY, run.rootPos.Z)
 	local startA = feet - right * 2.6 - fwd
@@ -872,7 +872,7 @@ function SpliceToss.tossIn(opts)
 end
 
 --[[ While a splice runs: the core glows softly and the helix turns slowly. Returns stop(). ]]
-function SpliceToss.brew(splicer: Model)
+function SpliceToss.brew(splicer)
 	local pts = splicerPoints(splicer, Vector3.new(0, 0, 1))
 	local glow = Instance.new("Part")
 	glow.Name = "SpliceBrewGlow"

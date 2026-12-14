@@ -48,7 +48,7 @@ ReplicatedStorage
 ├─ MutantShared                 (existing code: Config, DNA, MutantFactory, ...)
 │  └─ WorldProps                ModuleScript  ← roblox/v02/WorldProps.lua
 └─ MutantAssets
-   └─ Kits                      Kit_Blob, Kit_Slug, Kit_Crab, Kit_Frog, Kit_Bat, Kit_Worm
+   └─ Kits                      Kit_<Body> for all 32 bodies: Kit_Blob, Kit_Beetle, ... Kit_Glitch (v0.3)
 ServerStorage
 └─ MutantAssets
    ├─ Props                     Plot_Lab, Lab_Splicer, Lab_SpinWheel, Shop_Stall, Shop_DealerStall,

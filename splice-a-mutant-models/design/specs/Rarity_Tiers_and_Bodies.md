@@ -52,7 +52,7 @@ local REST = "?@$73.gndkx!"
 local POOL = "?@$73.gndkx!,&/)#%*<>{}|~"
 local GlitchName = {}
 
-function GlitchName.attach(label: TextLabel)
+function GlitchName.attach(label)
 	local alive, t = true, 0
 	local chars = string.split(REST, "")
 	task.spawn(function()
@@ -117,7 +117,7 @@ up through the tiers, exactly as before. **New** = added in v0.3. Everything els
 | Tier | Body | Power | Look (cool-creature style) | New? | How to get the body |
 |---|---|---|---|---|---|
 | Common | Blob | 1 | toxic ooze with a glowing core and a jagged grin | | Starter |
-| Common | Beetle | 1.5 | armoured rhino beetle with a big horn and six hooked legs | New | Specimen shop (60) |
+| Common | Beetle | 1.5 | armoured rhino beetle with a big horn and six hooked legs | New | Specimen shop (100) |
 | Common | Rat | 2 | hunched sewer rat with long incisors, a torn ear and a whip tail | New | Specimen shop (150) |
 | Common | Slug | 2.5 | spiny sea-slug with stalk eyes and glowing tips | | Specimen shop (250) |
 | Uncommon | Scorpion | 4 | sand scorpion with pincers and a neon stinger | New | Specimen shop (700) |
@@ -130,13 +130,13 @@ up through the tiers, exactly as before. **New** = added in v0.3. Everything els
 | Rare | Bat | 40 | vampire bat with big leather wings and fangs | | Specimen shop (40,000) |
 | Epic | Wolf | 60 | dire wolf with a spiked mane and glowing eyes | New | Specimen shop (90,000) |
 | Epic | Worm | 100 | armoured sandworm rearing up, round toothed maw | | Specimen shop (200,000) |
-| Epic | Yeti | 130 | hulking horned yeti with ice-crystal armour | | Body mutation |
-| Legendary | Kraken | 180 | octopus with a beak, hooked tentacles and glowing spots | | Body mutation |
-| Legendary | Griffin | 280 | eagle head and wings on a lion body | | Body mutation |
+| Epic | Yeti | 130 | hulking horned yeti with ice-crystal armour | | Body mutation, spin |
+| Legendary | Kraken | 180 | octopus with a beak, hooked tentacles and glowing spots | | Body mutation, spin |
+| Legendary | Griffin | 280 | eagle head and wings on a lion body | | Body mutation, spin |
 | Legendary | Hydra | 420 | three-headed serpent | New | Body mutation |
-| Mythic | Kitsune | 600 | sleek spirit fox with three tails and spirit flames | | Body mutation |
-| Mythic | Unicorn | 850 | armoured war unicorn with a crystal horn | | Body mutation |
-| Mythic | Dragon | 1,200 | horned dragon with a long neck and big wings | | Body mutation |
+| Mythic | Kitsune | 600 | sleek spirit fox with three tails and spirit flames | | Body mutation, spin |
+| Mythic | Unicorn | 850 | armoured war unicorn with a crystal horn | | Body mutation, spin |
+| Mythic | Dragon | 1,200 | horned dragon with a long neck and big wings | | Body mutation, spin |
 | Secret | Reaper | 1,800 | floating hooded wraith with a scythe and glowing eyes | New | Body mutation, Feral Wilds boss |
 | Secret | Golem | 2,600 | obsidian golem with lava cracks | New | Body mutation, Feral Wilds boss |
 | Secret | Demon | 3,600 | horned demon with bat wings and a spade tail | | Body mutation |
@@ -153,7 +153,7 @@ up through the tiers, exactly as before. **New** = added in v0.3. Everything els
 The old rule stays: in a splice the child takes the body with the higher body power.
 
 **Strongest possible mutant:** Glitch × 4.05 (best four traits) × 13 (Cosmic aura) × 1.25 (element)
-= 16,453,125 power. `DNA.short` already shortens this to `16.5M`.
+= 16,453,125 power. `DNA.short` already shortens this to `16.45M`.
 
 **Splice time** is still capped at 600 s, so the big bodies don't make splices longer than today's
 cap. **Income** is still power × 0.25 coins/s.
@@ -169,11 +169,18 @@ After `DNA.splice` picks the body (stronger body wins), it rolls once for a **bo
 
 ```
 chance = base(tier of the chosen body)
-       × 2      if both parents have the same body
-       + 0.04   if a Catalyst was used
-       + luck × 0.5
+       × 2            if both parents have the same body
+       × (1 + luck)   luck counted up to 1, so at most × 2
 chance = min(chance, 0.25)
 ```
+
+Catalysts do not change this chance. Catalysts are sold for Robux, and design rule 4 keeps the very top
+out of Robux's reach. Luck multiplies instead of adding, so a lucky player gets at most twice the chance
+(an early version added luck, which would have given a lucky player a 25% Glitch chance per Ouroboros
+splice).
+
+The splice **timer** is worked out from the child before the mutation, so a long timer never gives the
+surprise away.
 
 | Chosen body's tier | Base chance | Mutates into |
 |---|---|---|
@@ -197,7 +204,7 @@ re-rolled.
 
 The Glitch body can be reached in two ways:
 
-1. **Body mutation from an Ouroboros** (1% a splice, ×2 if both parents are Ouroboros).
+1. **Body mutation from an Ouroboros** (1% a splice, ×2 if both parents are Ouroboros, × (1 + luck)).
 2. **The glitch.** Any splice, at any tier, has a 1-in-250,000 chance to produce a Glitch body. Luck
    does not change this. It is the "secret" players talk about.
 
@@ -222,13 +229,19 @@ Shark 17, Wolf 25. Bodies from Epic tier up (except Worm) are never sold.
 | 2 | Uncommon | 27 | Slug, Scorpion, Crab, Spider | 0–2 | 20% | Normal |
 | 3 | Rare | 16 | Crab, Spider, Frog, Mantis | 1–2 | 40% | Normal–Gold |
 | 4 | Epic | 8 | Frog, Mantis, Shark, Bat, Wolf | 1–3 | 60% | Normal–Gold |
-| 5 | Legendary | 3.2 | Bat, Wolf, Worm, Yeti | 2–3 | 80% | Gold–Diamond |
-| 6 | Mythic | 0.7 | Worm, Yeti, Kraken, Griffin | 3–4 | 100% | Diamond–Rainbow |
-| 7 | Secret | 0.09 | Hydra, Kitsune, Unicorn, Dragon | 3–4 | 100% | Rainbow–Shadow |
-| 8 | Divine | 0.01 | Reaper, Golem, Demon, Angel | 4 | 100% | Shadow |
+| 5 | Legendary | 3.2 | Wolf, Worm, Yeti | 1–3 | 80% | Gold |
+| 6 | Mythic | 0.7 | Yeti, Kraken, Griffin | 1–3 | 100% | Gold–Diamond |
+| 7 | Secret | 0.09 | Kitsune, Unicorn, Dragon | 1–2 | 100% | Gold |
+| 8 | Divine | 0.01 | Angel, Phoenix | 0–1 | 50% | Normal |
 
 The weights still add up to exactly 100. The tier is still rolled first, then `DNA.fromTier` builds a
 mutant whose power really is in that tier.
+
+Tiers 5–8 were tuned with the real `DNA.fromTier` code. In 3,000 spins of each tier, every result
+landed in the rolled tier and every listed body came up. The first draft of this table overshot. Its
+Divine row always gave Celestial or higher, and its Secret row overshot 13% of the time, because a
+tier's own bodies combined with a high aura pass the next tier's minimum. A row's bodies, traits and
+aura must stay inside its tier's power band. Recheck with `v0.3_Update/1_Code/tests/` after any change.
 
 Luck now multiplies the weights of every tier from **Epic up**: tiers 4–8. Pity is unchanged: after
 40 spins without Epic or better, the next spin is Epic or better.
@@ -240,7 +253,7 @@ Luck now multiplies the weights of every tier from **Epic up**: tiers 4–8. Pit
   owned. The Glitch page is fully scrambled until owned.
 - **Feral Wilds:** Reaper and Golem are the two new bosses. Their drops have a 0.5% chance to give the
   body as a plain mutant.
-- **Dissolve shards:** still `max(1, floor(power ^ 0.6))`. A plain Glitch gives 1,744.
+- **Dissolve shards:** still `max(1, floor(power ^ 0.6))`. A plain Glitch gives 1,732.
 - **Server messages:** Legendary and Mythic on this server. Secret on this server with a mint flash.
   Divine and up on all servers.
 
@@ -248,11 +261,11 @@ Luck now multiplies the weights of every tier from **Epic up**: tiers 4–8. Pit
 
 | Module | Change |
 |---|---|
-| `Config.Rarities` | 12 entries: `{ name, min, color, edge, fx }` from sections 1–2 |
+| `Config.Rarities` | 12 entries: `{ name, minPower, color, edge, fx }` from sections 1–2 |
 | `Config.Bodies` / `BodyOrder` | 32 bodies, powers from section 3, `tier` field added |
-| `Config.Splice.Mutation` | the base chances from section 4.1, `GLITCH_ODDS = 250000` |
-| `Config.Spin.Tiers` | 8 rows from section 5, `LUCK_FROM_TIER = 4` |
-| `DNA.splice` | body-mutation roll after the body pick, `info.bodyMutated` |
+| `Config.Splice` | `BODY_MUTATION` (base chances from section 4.1), `SAME_BODY_MULT = 2`, `MUTATION_CAP = 0.25`, `GLITCH_ODDS = 250000`, `GLITCH_BODY = "Glitch"` |
+| `Config.Spin.Tiers` | 8 rows from section 5. `PITY_TIER` stays 4: luck already boosts tiers from `PITY_TIER` up |
+| `DNA.splice` | body-mutation roll after the body pick, `info.bodyMutated`, timer from the un-mutated child, `opts.luck` |
 | `DNA.rarityIndex` | loops over 12 bands (no other change) |
 | `MutantShared/GlitchName` | new (section 1.1) |
 | `UI` | tier styles from section 2 on cards, plates, banners, the splice reveal |

@@ -83,15 +83,15 @@ UIAnim.ToastFloat = 11 -- pt a toast floats up as it leaves
 ----------------------------------------------------------------------------------------------------------------
 -- Helpers
 
-local function reducedMotion(): boolean
+local function reducedMotion()
 	local ok, on = pcall(function()
-		return (GuiService :: any).ReducedMotionEnabled
+		return GuiService.ReducedMotionEnabled
 	end)
 	return ok and on == true
 end
 UIAnim.reducedMotion = reducedMotion
 
-local function play(inst: Instance, info: TweenInfo, props: { [string]: any }): Tween
+local function play(inst, info, props)
 	local tween = TweenService:Create(inst, info, props)
 	tween:Play()
 	return tween
@@ -99,8 +99,8 @@ end
 UIAnim.play = play
 
 -- Runs tweens one after another on the same object, without blocking the caller. Returns cancel().
-local function sequence(inst: Instance, steps: { { any } }): () -> ()
-	local current: Tween? = nil
+local function sequence(inst, steps)
+	local current = nil
 	local cancelled = false
 	task.spawn(function()
 		for _, step in ipairs(steps) do
@@ -124,49 +124,49 @@ end
 UIAnim.sequence = sequence
 
 -- The object's UIScale and its resting scale (kept in the AnimBase attribute).
-local function scaleOf(gui: GuiObject): (UIScale, number)
+local function scaleOf(gui)
 	local s = gui:FindFirstChildOfClass("UIScale")
 	if not s then
 		s = Instance.new("UIScale")
 		s.Name = "AnimScale"
 		s.Parent = gui
 	end
-	local scale = s :: UIScale
+	local scale = s
 	local base = scale:GetAttribute("AnimBase")
 	if type(base) ~= "number" then
 		base = scale.Scale
 		scale:SetAttribute("AnimBase", base)
 	end
-	return scale, base :: number
+	return scale, base
 end
 UIAnim.scaleOf = scaleOf
 
 -- The resting Position, saved the first time an object moves, so repeated animations never drift.
-local function homeOf(gui: GuiObject): UDim2
+local function homeOf(gui)
 	local home = gui:GetAttribute("AnimHome")
 	if typeof(home) ~= "UDim2" then
 		home = gui.Position
 		gui:SetAttribute("AnimHome", home)
 	end
-	return home :: UDim2
+	return home
 end
 UIAnim.homeOf = homeOf
 
-local function setFade(gui: GuiObject, value: number, info: TweenInfo?)
+local function setFade(gui, value, info)
 	if gui:IsA("CanvasGroup") then
 		if info then
 			play(gui, info, { GroupTransparency = value })
 		else
-			(gui :: CanvasGroup).GroupTransparency = value
+			gui.GroupTransparency = value
 		end
 	end
 end
 
 -- Repeats step() every `every` seconds until stopped or until gui leaves the game. step() returns the cancel
 -- functions of what it started, so stop() can halt a bounce half way before putting the object back.
-local function loop(gui: GuiObject, every: number, step: () -> { () -> () }, onStop: (() -> ())?): () -> ()
+local function loop(gui, every, step, onStop)
 	local alive = true
-	local running: { () -> () } = {}
+	local running = {}
 	task.spawn(function()
 		while alive and gui.Parent do
 			if not reducedMotion() then
@@ -189,7 +189,7 @@ local function loop(gui: GuiObject, every: number, step: () -> { () -> () }, onS
 end
 
 -- 1254320 -> "1,254,320"
-function UIAnim.commas(n: number): string
+function UIAnim.commas(n)
 	local s = tostring(math.floor(math.abs(n) + 0.5))
 	local out = (s:reverse():gsub("(%d%d%d)", "%1,")):reverse()
 	if out:sub(1, 1) == "," then
@@ -201,18 +201,13 @@ end
 ----------------------------------------------------------------------------------------------------------------
 -- Panels and small windows
 
-export type OpenOptions = {
-	backdrop: GuiObject?, -- full-screen ink Frame behind the panel; fades to 55 % ink
-	small: boolean?, -- small windows and confirm boxes start smaller (0.8) and settle a bit slower
-	onDone: (() -> ())?,
-}
 
-function UIAnim.open(panel: GuiObject, opts: OpenOptions?)
-	local o: OpenOptions = opts or {}
+function UIAnim.open(panel, opts)
+	local o = opts or {}
 	local scale, base = scaleOf(panel)
 	panel.Visible = true
 	if o.backdrop then
-		local dim = o.backdrop :: GuiObject
+		local dim = o.backdrop
 		dim.Visible = true
 		dim.BackgroundTransparency = 1
 		play(dim, UIAnim.Info.Backdrop, { BackgroundTransparency = 0.45 })
@@ -234,11 +229,11 @@ function UIAnim.open(panel: GuiObject, opts: OpenOptions?)
 	end
 end
 
-function UIAnim.close(panel: GuiObject, opts: OpenOptions?)
-	local o: OpenOptions = opts or {}
+function UIAnim.close(panel, opts)
+	local o = opts or {}
 	local scale, base = scaleOf(panel)
 	if o.backdrop then
-		local dim = o.backdrop :: GuiObject
+		local dim = o.backdrop
 		play(dim, UIAnim.Info.PanelClose, { BackgroundTransparency = 1 }).Completed:Once(function()
 			dim.Visible = false
 		end)
@@ -260,12 +255,12 @@ end
 
 -- Press feel: the button shrinks to 0.92 and its face moves down 3 pt onto the lip, then springs back.
 -- `face` is the coloured part that sits on the lip (defaults to the button). Returns a disconnect function.
-function UIAnim.press(button: GuiButton, face: GuiObject?): () -> ()
-	local faceObj: GuiObject = face or button
+function UIAnim.press(button, face)
+	local faceObj = face or button
 	local scale, base = scaleOf(button)
 	local home = homeOf(faceObj)
 	local down = false
-	local function setDown(on: boolean)
+	local function setDown(on)
 		if on == down then
 			return
 		end
@@ -300,14 +295,14 @@ function UIAnim.press(button: GuiButton, face: GuiObject?): () -> ()
 end
 
 -- Tabs lift 2 pt when chosen.
-function UIAnim.tab(tab: GuiObject, chosen: boolean)
+function UIAnim.tab(tab, chosen)
 	local home = homeOf(tab)
 	play(tab, UIAnim.Info.TabSelect, { Position = chosen and home - UDim2.fromOffset(0, 2) or home })
 end
 
 -- Cards bump to 1.06 and settle at 1.02 when chosen; back to 1 when not. (Move them up 5 then 3 pt only if
 -- they are not in a grid layout.)
-function UIAnim.select(card: GuiObject, chosen: boolean)
+function UIAnim.select(card, chosen)
 	local scale, base = scaleOf(card)
 	if chosen and not reducedMotion() then
 		sequence(scale, {
@@ -320,7 +315,7 @@ function UIAnim.select(card: GuiObject, chosen: boolean)
 end
 
 -- A quick bump: up to `peak` (default 1.18) and back with a little overshoot.
-function UIAnim.pop(gui: GuiObject, peak: number?)
+function UIAnim.pop(gui, peak)
 	if reducedMotion() then
 		return
 	end
@@ -334,21 +329,14 @@ end
 ----------------------------------------------------------------------------------------------------------------
 -- Numbers and bars
 
-export type CountOptions = {
-	from: number?, -- default: the last value countTo showed on this label
-	time: number?,
-	format: ((number) -> string)?, -- default UIAnim.commas
-	prefix: string?,
-	suffix: string?,
-}
 
-local counting: { [TextLabel]: RBXScriptConnection } = setmetatable({}, { __mode = "k" }) :: any
+local counting = setmetatable({}, { __mode = "k" })
 
 -- Rolls a TextLabel's number to `to` (Quad Out, 0.4 s). A new call cancels a roll still running.
-function UIAnim.countTo(label: TextLabel, to: number, opts: CountOptions?)
-	local o: CountOptions = opts or {}
+function UIAnim.countTo(label, to, opts)
+	local o = opts or {}
 	local last = label:GetAttribute("AnimValue")
-	local from: number = o.from or (type(last) == "number" and last or to)
+	local from = o.from or (type(last) == "number" and last or to)
 	local time = o.time or UIAnim.CountTime
 	local format = o.format or UIAnim.commas
 	local prefix, suffix = o.prefix or "", o.suffix or ""
@@ -363,7 +351,7 @@ function UIAnim.countTo(label: TextLabel, to: number, opts: CountOptions?)
 		return
 	end
 	local started = os.clock()
-	local conn: RBXScriptConnection
+	local conn
 	conn = RunService.Heartbeat:Connect(function()
 		local a = math.min((os.clock() - started) / time, 1)
 		local e = TweenService:GetValue(a, Quad, Out)
@@ -377,14 +365,14 @@ function UIAnim.countTo(label: TextLabel, to: number, opts: CountOptions?)
 end
 
 -- Fills a bar: `fill` is the inner Frame, sized by X scale (0..1).
-function UIAnim.fill(fill: GuiObject, alpha: number, info: TweenInfo?)
+function UIAnim.fill(fill, alpha, info)
 	local a = math.clamp(alpha, 0, 1)
 	local size = fill.Size
 	play(fill, info or UIAnim.Info.BarFill, { Size = UDim2.new(a, 0, size.Y.Scale, size.Y.Offset) })
 end
 
 -- Health bars: the red fill drops at once, the yellow `lag` bar follows 0.25 s later. Healing snaps the lag bar.
-function UIAnim.health(fill: GuiObject, lag: GuiObject, alpha: number)
+function UIAnim.health(fill, lag, alpha)
 	local a = math.clamp(alpha, 0, 1)
 	local lagNow = lag.Size.X.Scale
 	UIAnim.fill(fill, a, UIAnim.Info.HealthDrop)
@@ -399,7 +387,7 @@ end
 -- Loops (each returns stop())
 
 -- Red badges: every 2.2 s scale 1 -> 1.35 -> 1 with a +-12 degree wiggle.
-function UIAnim.badge(badge: GuiObject, every: number?): () -> ()
+function UIAnim.badge(badge, every)
 	local scale, base = scaleOf(badge)
 	return loop(badge, every or 2.2, function()
 		return {
@@ -421,7 +409,7 @@ function UIAnim.badge(badge: GuiObject, every: number?): () -> ()
 end
 
 -- CLAIM! chips (and "Hatch!"): every 2.4 s a +-5 degree wobble with a 1.06 bump.
-function UIAnim.wobble(chip: GuiObject, every: number?): () -> ()
+function UIAnim.wobble(chip, every)
 	local scale, base = scaleOf(chip)
 	return loop(chip, every or 2.4, function()
 		return {
@@ -442,14 +430,14 @@ function UIAnim.wobble(chip: GuiObject, every: number?): () -> ()
 	end)
 end
 
-local function breatheWith(gui: GuiObject, info: TweenInfo, peak: number): () -> ()
+local function breatheWith(gui, info, peak)
 	local scale, base = scaleOf(gui)
 	if reducedMotion() then
 		return function() end
 	end
 	local tween = play(scale, info, { Scale = base * peak })
 	local stopped = false
-	local watch: RBXScriptConnection
+	local watch
 	local function stop()
 		if not stopped then
 			stopped = true
@@ -467,19 +455,19 @@ local function breatheWith(gui: GuiObject, info: TweenInfo, peak: number): () ->
 end
 
 -- The wrench "+" chip while an upgrade is affordable: breathes 1 <-> 1.12, 0.6 s each way.
-function UIAnim.breathe(gui: GuiObject): () -> ()
+function UIAnim.breathe(gui)
 	return breatheWith(gui, UIAnim.Info.Breathe, 1.12)
 end
 
 -- Countdown pills in their last 10 s: a faster pulse (turn the pill red yourself).
-function UIAnim.pulse(gui: GuiObject): () -> ()
+function UIAnim.pulse(gui)
 	return breatheWith(gui, UIAnim.Info.Pulse, 1.1)
 end
 
 -- A light sweep across `gui` every `every` seconds (banners, Legendary and Mythic frames, CLAIM!).
 -- Adds a white "AnimShine" Frame with a narrow UIGradient band, shaped like gui's UICorner.
-function UIAnim.shine(gui: GuiObject, every: number?): () -> ()
-	local shine = gui:FindFirstChild("AnimShine") :: Frame?
+function UIAnim.shine(gui, every)
+	local shine = gui:FindFirstChild("AnimShine")
 	if not shine then
 		local f = Instance.new("Frame")
 		f.Name = "AnimShine"
@@ -505,8 +493,8 @@ function UIAnim.shine(gui: GuiObject, every: number?): () -> ()
 		f.Parent = gui
 		shine = f
 	end
-	local frame = shine :: Frame
-	local gradient = frame:FindFirstChildOfClass("UIGradient") :: UIGradient
+	local frame = shine
+	local gradient = frame:FindFirstChildOfClass("UIGradient")
 	return loop(gui, every or 3, function()
 		gradient.Offset = Vector2.new(-1, 0)
 		local tween = play(gradient, UIAnim.Info.Shine, { Offset = Vector2.new(1, 0) })
@@ -521,7 +509,7 @@ function UIAnim.shine(gui: GuiObject, every: number?): () -> ()
 end
 
 -- Placement ghost: bobs 3 pt while placing.
-function UIAnim.bob(gui: GuiObject): () -> ()
+function UIAnim.bob(gui)
 	if reducedMotion() then
 		return function() end
 	end
@@ -537,7 +525,7 @@ end
 -- Moving in and out
 
 -- Drops in from `dy` pt above its resting place (banners -30, toasts -20) with a bounce.
-function UIAnim.dropIn(gui: GuiObject, dy: number?, info: TweenInfo?)
+function UIAnim.dropIn(gui, dy, info)
 	local home = homeOf(gui)
 	gui.Visible = true
 	setFade(gui, 1)
@@ -551,7 +539,7 @@ function UIAnim.dropIn(gui: GuiObject, dy: number?, info: TweenInfo?)
 end
 
 -- Floats up `dy` pt (default 11) while fading, then hides (or destroys, if destroy is true).
-function UIAnim.floatOut(gui: GuiObject, destroy: boolean?, dy: number?)
+function UIAnim.floatOut(gui, destroy, dy)
 	local home = homeOf(gui)
 	setFade(gui, 1, UIAnim.Info.ToastOut)
 	play(gui, UIAnim.Info.ToastOut, { Position = home - UDim2.fromOffset(0, dy or UIAnim.ToastFloat) }).Completed:Once(function()
@@ -566,14 +554,14 @@ function UIAnim.floatOut(gui: GuiObject, destroy: boolean?, dy: number?)
 end
 
 -- Thank you card: slides in from the right edge (dx pt past its place), and back out.
-function UIAnim.slideIn(gui: GuiObject, dx: number?)
+function UIAnim.slideIn(gui, dx)
 	local home = homeOf(gui)
 	gui.Visible = true
 	gui.Position = home + UDim2.fromOffset(dx or 420, 0)
 	play(gui, UIAnim.Info.SlideIn, { Position = home })
 end
 
-function UIAnim.slideOut(gui: GuiObject, dx: number?)
+function UIAnim.slideOut(gui, dx)
 	local home = homeOf(gui)
 	play(gui, UIAnim.Info.SlideOut, { Position = home + UDim2.fromOffset(dx or 420, 0) }).Completed:Once(function()
 		gui.Visible = false
@@ -582,7 +570,7 @@ function UIAnim.slideOut(gui: GuiObject, dx: number?)
 end
 
 -- Short shake (combat hit, sky climb timer under 10 s, a crate before it opens).
-function UIAnim.shake(gui: GuiObject, strength: number?, time: number?)
+function UIAnim.shake(gui, strength, time)
 	if reducedMotion() then
 		return
 	end
@@ -590,7 +578,7 @@ function UIAnim.shake(gui: GuiObject, strength: number?, time: number?)
 	local power = strength or 6
 	local length = time or 0.3
 	local started = os.clock()
-	local conn: RBXScriptConnection
+	local conn
 	conn = RunService.Heartbeat:Connect(function()
 		local t = os.clock() - started
 		if t >= length or not gui.Parent then
@@ -604,7 +592,7 @@ function UIAnim.shake(gui: GuiObject, strength: number?, time: number?)
 end
 
 -- Hit flash: a full-screen red edge (an ImageLabel with a vignette, or a Frame) 1 -> 0.2 -> 1 over 0.45 s.
-function UIAnim.flash(gui: GuiObject, peak: number?)
+function UIAnim.flash(gui, peak)
 	local key = gui:IsA("ImageLabel") and "ImageTransparency" or "BackgroundTransparency"
 	gui.Visible = true
 	sequence(gui, {
@@ -622,41 +610,45 @@ end
 --
 -- 1. Ask the server first; it picks the prize. 2. Build the strip with reelList. 3. reel(). 4. prize().
 
-export type ReelOptions = {
-	width: number?, -- card width in pt (default: pitch - 8)
-	center: number?, -- x of the centre line in the window, in pt (default: half the window's offset width)
-	time: number?, -- seconds (default 3.5)
-	jitter: number?, -- 0..1, how far from the card's middle it may stop (default 0.7), so it is not always dead centre
-	onTick: ((index: number) -> ())?, -- each time a new card reaches the line: play the tick sound here
-}
 
 -- The cards for the strip: `count` cards with the prize at `prizeAt`; every other card comes from roll(i), which
 -- must draw by the odds the player is shown. Never put rare cards next to the prize to fake a near miss.
-function UIAnim.reelList<T>(count: number, prizeAt: number, prize: T, roll: (index: number) -> T): { T }
+function UIAnim.reelList(count, prizeAt, prize, roll)
 	local list = table.create(count)
 	for i = 1, count do
-		list[i] = if i == prizeAt then prize else roll(i)
+		if i == prizeAt then
+			list[i] = prize
+		else
+			list[i] = roll(i)
+		end
 	end
 	return list
 end
 
 -- Slides `strip` so card `index` stops under the centre line, at a random point inside that card (Quint Out).
-function UIAnim.reel(strip: GuiObject, index: number, pitch: number, opts: ReelOptions?): Tween
-	local o: ReelOptions = opts or {}
+function UIAnim.reel(strip, index, pitch, opts)
+	local o = opts or {}
 	local width = o.width or (pitch - 8)
-	local window = strip.Parent :: GuiObject
+	local window = strip.Parent
 	local center = o.center or window.Size.X.Offset / 2
-	local reach = (if o.jitter == nil then 0.7 else o.jitter :: number) * math.max(width / 2 - 4, 0)
+	local jitter = o.jitter
+	if jitter == nil then
+		jitter = 0.7
+	end
+	local reach = jitter * math.max(width / 2 - 4, 0)
 	local landAt = (math.random() * 2 - 1) * reach
 	local y = strip.Position.Y
 	local startX = strip.Position.X.Offset
 	strip.Position = UDim2.new(0, startX, y.Scale, y.Offset)
 	local targetX = center - ((index - 1) * pitch + width / 2) - landAt
-	local info = if reducedMotion() then TweenInfo.new(0.6, Quad, Out) else TweenInfo.new(o.time or 3.5, Quint, Out)
+	local info = TweenInfo.new(o.time or 3.5, Quint, Out)
+	if reducedMotion() then
+		info = TweenInfo.new(0.6, Quad, Out)
+	end
 	local tween = play(strip, info, { Position = UDim2.new(0, targetX, y.Scale, y.Offset) })
 	local onTick = o.onTick
 	if onTick then
-		local function cardAtLine(x: number): number
+		local function cardAtLine(x)
 			return math.floor((center - x) / pitch) + 1
 		end
 		local last = cardAtLine(startX)
@@ -679,7 +671,7 @@ function UIAnim.reel(strip: GuiObject, index: number, pitch: number, opts: ReelO
 end
 
 -- After the strip stops: the prize lifts to 1.12 and settles at 1.08; every other card's "Shade" darkens.
-function UIAnim.prize(card: GuiObject, cards: { GuiObject }?)
+function UIAnim.prize(card, cards)
 	local scale, base = scaleOf(card)
 	sequence(scale, {
 		{ TweenInfo.new(0.15, Quad, Out), { Scale = base * 1.12 } },
@@ -694,14 +686,14 @@ function UIAnim.prize(card: GuiObject, cards: { GuiObject }?)
 end
 
 -- Placement: Turn rotates the arrow (or the preview) by 90 degrees.
-function UIAnim.turn(gui: GuiObject, degrees: number?)
+function UIAnim.turn(gui, degrees)
 	play(gui, UIAnim.Info.Turn, { Rotation = gui.Rotation + (degrees or 90) })
 end
 
 -- Press-E hold: `fill` is a Frame inside the round key (a CanvasGroup with a full UICorner, so it clips to the
 -- circle), anchored at the bottom (AnchorPoint 0, 1; Position 0, 1). It rises over `hold` seconds; hold = 0
 -- empties it. Hook to ProximityPrompt.PromptButtonHoldBegan (hold = prompt.HoldDuration) and ...HoldEnded (0).
-function UIAnim.holdFill(fill: GuiObject, hold: number)
+function UIAnim.holdFill(fill, hold)
 	fill.Size = UDim2.fromScale(1, 0)
 	if hold > 0 then
 		play(fill, TweenInfo.new(hold, Linear), { Size = UDim2.fromScale(1, 1) })
@@ -710,7 +702,7 @@ end
 
 -- LEVEL N! and QUEST COMPLETE!: one label per letter, popping in 0.06 s apart. `holder` needs a horizontal
 -- UIListLayout; `template` is a TextLabel styled like the banner (Titan One, ink UIStroke). Returns the labels.
-function UIAnim.letters(holder: GuiObject, template: TextLabel, text: string, gap: number?): { TextLabel }
+function UIAnim.letters(holder, template, text, gap)
 	local labels = {}
 	local i = 0
 	for _, code in utf8.codes(text) do
@@ -738,27 +730,18 @@ end
 ----------------------------------------------------------------------------------------------------------------
 -- Toast stack: up to 3 under the banners. Each drops in, stays 3 s, then floats up and fades; the rest slide up.
 
-export type ToastStack = {
-	holder: GuiObject,
-	max: number,
-	gap: number,
-	live: { GuiObject },
-	push: (self: ToastStack, toast: GuiObject, life: number?) -> (),
-	remove: (self: ToastStack, toast: GuiObject) -> (),
-	layout: (self: ToastStack) -> (),
-}
 
 local ToastStackClass = {}
 ToastStackClass.__index = ToastStackClass
 
 -- `holder`: a transparent Frame under the banners, with no layout object. Toasts are placed top-down by
 -- AnchorPoint (0.5, 0) at the holder's centre. A toast is best a CanvasGroup with a fixed height.
-function UIAnim.newToastStack(holder: GuiObject, max: number?, gap: number?): ToastStack
+function UIAnim.newToastStack(holder, max, gap)
 	local self = setmetatable({ holder = holder, max = max or UIAnim.ToastMax, gap = gap or 8, live = {} }, ToastStackClass)
-	return (self :: any) :: ToastStack
+	return (self)
 end
 
-function ToastStackClass.slot(self: ToastStack, index: number): UDim2
+function ToastStackClass.slot(self, index)
 	local y = 0
 	for i = 1, index - 1 do
 		y += self.live[i].AbsoluteSize.Y + self.gap
@@ -766,7 +749,7 @@ function ToastStackClass.slot(self: ToastStack, index: number): UDim2
 	return UDim2.new(0.5, 0, 0, y)
 end
 
-function ToastStackClass.layout(self: ToastStack)
+function ToastStackClass.layout(self)
 	for i, toast in ipairs(self.live) do
 		local slot = ToastStackClass.slot(self, i)
 		toast:SetAttribute("AnimHome", slot)
@@ -774,7 +757,7 @@ function ToastStackClass.layout(self: ToastStack)
 	end
 end
 
-function ToastStackClass.remove(self: ToastStack, toast: GuiObject)
+function ToastStackClass.remove(self, toast)
 	local index = table.find(self.live, toast)
 	if not index then
 		return
@@ -784,7 +767,7 @@ function ToastStackClass.remove(self: ToastStack, toast: GuiObject)
 	ToastStackClass.layout(self)
 end
 
-function ToastStackClass.push(self: ToastStack, toast: GuiObject, life: number?)
+function ToastStackClass.push(self, toast, life)
 	while #self.live >= self.max do
 		ToastStackClass.remove(self, self.live[1])
 	end
@@ -805,26 +788,16 @@ end
 --   3. Order: lower priority number first (Daily Reward 1, Welcome back 2, gifts 3); equal numbers keep arrival order.
 --   4. 0.4 s gap between pop-ups.
 
-export type PopupQueue = {
-	items: { { show: (done: () -> ()) -> (), priority: number, key: string?, n: number } },
-	busy: boolean,
-	paused: boolean,
-	gap: number,
-	added: number,
-	add: (self: PopupQueue, show: (done: () -> ()) -> (), priority: number?, key: string?) -> boolean,
-	setPaused: (self: PopupQueue, paused: boolean) -> (),
-	waiting: (self: PopupQueue) -> number,
-}
 
 local PopupQueueClass = {}
 PopupQueueClass.__index = PopupQueueClass
 
-function UIAnim.newPopupQueue(gap: number?): PopupQueue
+function UIAnim.newPopupQueue(gap)
 	local self = setmetatable({ items = {}, busy = false, paused = false, gap = gap or UIAnim.PopupGap, added = 0 }, PopupQueueClass)
-	return (self :: any) :: PopupQueue
+	return (self)
 end
 
-function PopupQueueClass.nextUp(self: PopupQueue)
+function PopupQueueClass.nextUp(self)
 	if self.busy or self.paused or #self.items == 0 then
 		return
 	end
@@ -845,7 +818,7 @@ end
 
 -- show(done) opens the pop-up (use UIAnim.open with small = true) and must call done() once it has closed.
 -- A key stops the same pop-up from being queued twice. Returns false if that key is already waiting.
-function PopupQueueClass.add(self: PopupQueue, show: (done: () -> ()) -> (), priority: number?, key: string?): boolean
+function PopupQueueClass.add(self, show, priority, key)
 	if key then
 		for _, item in ipairs(self.items) do
 			if item.key == key then
@@ -865,7 +838,7 @@ function PopupQueueClass.add(self: PopupQueue, show: (done: () -> ()) -> (), pri
 	return true
 end
 
-function PopupQueueClass.setPaused(self: PopupQueue, paused: boolean)
+function PopupQueueClass.setPaused(self, paused)
 	self.paused = paused
 	if not paused then
 		PopupQueueClass.nextUp(self)
@@ -873,7 +846,7 @@ function PopupQueueClass.setPaused(self: PopupQueue, paused: boolean)
 end
 
 -- How many pop-ups are showing or waiting (for the "2 of 3 in line" text).
-function PopupQueueClass.waiting(self: PopupQueue): number
+function PopupQueueClass.waiting(self)
 	return #self.items + (self.busy and 1 or 0)
 end
 

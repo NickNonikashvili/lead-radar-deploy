@@ -102,7 +102,7 @@ The specimen shop sells these:
 | Body | Power | Model shape | Specimen price | Specimen level |
 |---|---|---|---|---|
 | Blob | 1 | ooze | 60 | 1 |
-| Beetle | 1.5 | beetle | 60 | 1 |
+| Beetle | 1.5 | beetle | 100 | 1 |
 | Rat | 2 | rat | 150 | 1 |
 | Slug | 2.5 | sea-slug | 250 | 1 |
 | Scorpion | 4 | scorpion | 700 | 3 |

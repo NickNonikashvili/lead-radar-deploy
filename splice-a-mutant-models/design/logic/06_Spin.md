@@ -34,10 +34,10 @@ player places or equips it from the Mutants panel.
 | 2 | Uncommon | 27 | Slug, Scorpion, Crab, Spider | 0–2 | 20% | Normal |
 | 3 | Rare | 16 | Crab, Spider, Frog, Mantis | 1–2 | 40% | Normal–Gold |
 | 4 | Epic | 8 | Frog, Mantis, Shark, Bat, Wolf | 1–3 | 60% | Normal–Gold |
-| 5 | Legendary | 3.2 | Bat, Wolf, Worm, Yeti | 2–3 | 80% | Gold–Diamond |
-| 6 | Mythic | 0.7 | Worm, Yeti, Kraken, Griffin | 3–4 | 100% | Diamond–Rainbow |
-| 7 | Secret | 0.09 | Hydra, Kitsune, Unicorn, Dragon | 3–4 | 100% | Rainbow–Shadow |
-| 8 | Divine | 0.01 | Reaper, Golem, Demon, Angel | 4 | 100% | Shadow |
+| 5 | Legendary | 3.2 | Wolf, Worm, Yeti | 1–3 | 80% | Gold |
+| 6 | Mythic | 0.7 | Yeti, Kraken, Griffin | 1–3 | 100% | Gold–Diamond |
+| 7 | Secret | 0.09 | Kitsune, Unicorn, Dragon | 1–2 | 100% | Gold |
+| 8 | Divine | 0.01 | Angel, Phoenix | 0–1 | 50% | Normal |
 
 v0.3 added the Secret and Divine rows and took 0.1 from Mythic, so the weights still add up to 100. The
 spin never gives Celestial, Cosmic, Eternal or Glitched. Luck multiplies every tier from Epic up

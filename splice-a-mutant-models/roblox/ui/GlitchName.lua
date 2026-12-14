@@ -17,7 +17,7 @@ local SNAP_EVERY, SNAP_FOR = 1.2, 0.15 -- snaps back to the resting text so it r
 local GlitchName = {}
 GlitchName.REST = REST
 
-function GlitchName.attach(label: TextLabel): () -> ()
+function GlitchName.attach(label)
 	local alive, t = true, 0
 	task.spawn(function()
 		while alive and label.Parent do

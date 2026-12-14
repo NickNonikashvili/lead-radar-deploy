@@ -54,8 +54,8 @@ This never lowers power, because the body multiplier can only go up.
 **Body mutation (v0.3).** After the body is picked, one roll may swap it for a random body of the
 next tier up. The base chance is 6% for Common–Epic bodies, 4% for Legendary–Mythic, 2.5% for
 Secret–Divine, 1.5% for Celestial–Cosmic and 1% for Eternal (which mutates into the Glitch body). It
-doubles when both parents have the same body. A Catalyst adds 4%. Luck adds half its value. The cap
-is 25%. Separately, any splice has a 1-in-250,000 chance to give a Glitch body. The roll is made in
+doubles when both parents have the same body and is multiplied by (1 + luck), with luck counted up
+to 1. Catalysts do not change it. The cap is 25%. Separately, any splice has a 1-in-250,000 chance to give a Glitch body. The roll is made in
 `StartSplice` with the rest of the child, so it can't be re-rolled. It sets `info.bodyMutated`, and
 the reveal plays its big version. Full rules: `design/specs/Rarity_Tiers_and_Bodies.md` section 4.
 
@@ -113,7 +113,8 @@ The child starts with the **higher** aura of the two parents. Then it may climb 
 | Shadow | Cosmic | 0.03% | 3,333 |
 | Cosmic | — | no roll | — |
 
-`info.upgraded = true` when it climbs. Luck does not affect splice chances.
+`info.upgraded = true` when it climbs. Luck does not affect the trait, aura or element rolls. It only
+affects body mutation (3.1).
 
 ### 3.5 Element
 
