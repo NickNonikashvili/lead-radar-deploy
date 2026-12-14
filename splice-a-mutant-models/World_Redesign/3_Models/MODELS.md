@@ -2,7 +2,7 @@
 
 Every model in the world redesign kit. Sizes are in studs (width x depth x height, the front is the depth side facing -Z). **Parts** lists the named parts the game code can reach (each is a separate MeshPart in the import); everything else is one mesh per material.
 
-Total: **134 models**, placed **1044** times on the three islands (plus the lab add-ons, which players place).
+Total: **134 models**, placed **1038** times on the three islands (plus the lab add-ons, which players place).
 
 ## W2_Hub
 
@@ -60,7 +60,7 @@ Total: **134 models**, placed **1044** times on the three islands (plus the lab 
 | `Street_Bench` | 5.9 x 1.9 x 2.5 | 768 | 4 | - | Bench: a concrete base with timber slats and a moss tuft. 6 x 2. |
 | `Street_Planter` | 6.9 x 6.9 x 3.8 | 2092 | 4 | - | Planter: a round concrete planter with a glow fern and moss. 7 across. |
 | `Street_Signpost` | 4.2 x 1.5 x 7.1 | 416 | 3 | `_Arm1`, `_Arm2`, `_Arm3` | Signpost: a post with three blank arrow boards. Parts _Arm1.._Arm3 (SurfaceGui: the code writes a district on each and turns it to point the way). |
-| `Street_Bollard` | 1.1 x 1.1 x 2.2 | 348 | 14 | - | Bollard: a short graphite post with a glow band. Marks lane edges. 2.2 tall. |
+| `Street_Bollard` | 1.1 x 1.1 x 2.2 | 348 | 8 | - | Bollard: a short graphite post with a glow band. Marks lane edges. 2.2 tall. |
 | `Street_Railing` | 12 x 0.8 x 3 | 276 | 4 | - | Railing: a 12-stud segment of graphite railing with a verdigris top rail and a low glow strip. Built along X. |
 
 ## W2_Flora
