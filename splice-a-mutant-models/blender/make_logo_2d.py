@@ -12,7 +12,7 @@ Letters come from Luckiest Guy (blender/fonts, Apache License 2.0). Every shape 
 built in shapely, written to SVG, and rasterised by the pre-installed Chromium.
 
 Run with any Python that has fonttools, shapely and Pillow, plus Node with Playwright:
-    python make_logo_2d.py            # writes ../marketing/Logo_2D*.png and Logo_2D.svg
+    python make_logo_2d.py            # writes ../marketing/Logo_2D*.png (incl. 1024 squares) and Logo_2D.svg
 Set SAM_MARKETING_OUT to write somewhere else.
 """
 import math
@@ -565,7 +565,20 @@ def main():
         im = Image.open(png)
         im.resize((1200, round(1200 * im.height / im.width)), Image.LANCZOS).save(
             os.path.join(OUT, name + "_1200.png"))
-        print("wrote", png, im.size)
+        square(im, 1024).save(os.path.join(OUT, name + "_Square_1024.png"))
+        print("wrote", png, im.size, "and a 1024x1024 square copy")
+
+
+def square(im, size, margin=0.04):
+    """The logo centred on a transparent square, for Roblox uploads (they fit images into 1024x1024)."""
+    im = im.convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    inner = size * (1 - 2 * margin)
+    s = inner / max(im.size)
+    logo = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.alpha_composite(logo, ((size - logo.width) // 2, (size - logo.height) // 2))
+    return out
 
 
 if __name__ == "__main__":
