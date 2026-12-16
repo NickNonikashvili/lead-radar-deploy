@@ -1,5 +1,5 @@
 /* Renders the Mutant Reveal previews frame by frame and encodes them with ffmpeg.
- *   node render_previews.js                      all five levels -> ../1_Preview_Videos/*.mp4
+ *   node render_previews.js                      all six levels -> ../1_Preview_Videos/*.mp4
  *   node render_previews.js run legend           only these
  *   node render_previews.js --stills run:1.2,3.5 single frames -> ./stills/run_1.20.png (for checking)
  * Needs Playwright (Chromium) and ffmpeg. Writes timelines.json next to this file. */
@@ -7,7 +7,8 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
-const NAMES = { pop: '1_Pop_Common', shine: '2_Shine_Epic', climb: '3_Climb_Mythic', run: '4_Run_Chromatic', legend: '5_Legend_Eternal' };
+const NAMES = { pop: '1_Pop_Common', shine: '2_Shine_Epic', climb: '3_Climb_Mythic', run: '4_Run_Chromatic', legend: '5_Legend_Eternal',
+  glitch: '6_Glitch_Tier12' };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
 const FPS = 30;
 

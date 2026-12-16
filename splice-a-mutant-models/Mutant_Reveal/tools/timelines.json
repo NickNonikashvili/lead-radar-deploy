@@ -214,6 +214,7 @@
    ],
    "caption": 9.561,
    "title": 9.811,
+   "counter": 9.511,
    "subtitle": 10.731,
    "plate": [
     11.081,
@@ -300,6 +301,7 @@
    ],
    "caption": 10.68,
    "title": 10.93,
+   "counter": 10.63,
    "subtitle": 11.71,
    "plate": [
     12.06,
@@ -308,6 +310,88 @@
    "announce": 12.06,
    "tap": 12.66,
    "end": 14.46
+  }
+ },
+ "glitch": {
+  "name": "Shadow Horned Glitch",
+  "tier": "?@$73.gndkx!",
+  "baseTier": "?@$73.gndkx!",
+  "base": 250000,
+  "power": 2300000,
+  "steps": [
+   {
+    "label": "HORNS +15%",
+    "power": 287500,
+    "tier": "?@$73.gndkx!"
+   },
+   {
+    "label": "SHADOW AURA ×8",
+    "power": 2300000,
+    "tier": "?@$73.gndkx!"
+   }
+  ],
+  "T": {
+   "fade": [
+    0,
+    0.45
+   ],
+   "gates": [
+    1.27,
+    1.809,
+    2.279,
+    2.687,
+    3.042,
+    3.351,
+    3.62,
+    3.86,
+    4.1,
+    4.34,
+    4.58,
+    4.82
+   ],
+   "arrive": [
+    4.92,
+    5.67
+   ],
+   "chain": [
+    5.92,
+    6.64
+   ],
+   "black": [
+    7.44,
+    7.79
+   ],
+   "beats": [
+    8.04,
+    8.54
+   ],
+   "tear": [
+    8.99,
+    9.39
+   ],
+   "screen": [
+    9.39,
+    10.89
+   ],
+   "open": [
+    10.89,
+    11.24
+   ],
+   "mutantIn": [
+    10.94,
+    11.49
+   ],
+   "caption": 11.29,
+   "title": 11.54,
+   "counter": 11.24,
+   "subtitle": 12.78,
+   "plate": [
+    13.13,
+    13.53
+   ],
+   "announce": null,
+   "tap": 13.73,
+   "end": 15.53
   }
  }
 }

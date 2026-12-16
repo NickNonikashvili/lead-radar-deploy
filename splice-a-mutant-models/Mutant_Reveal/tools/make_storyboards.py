@@ -17,18 +17,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "3_Storyboards")
 FONT = os.path.join(HERE, "fonts", "Nunito.ttf")
 NAMES = {"pop": "1_Pop_Common", "shine": "2_Shine_Epic", "climb": "3_Climb_Mythic",
-         "run": "4_Run_Chromatic", "legend": "5_Legend_Eternal"}
+         "run": "4_Run_Chromatic", "legend": "5_Legend_Eternal", "glitch": "6_Glitch_Tier12"}
 TITLES = {"pop": "Level 1 · Pop (Common, Uncommon)", "shine": "Level 2 · Shine (Rare, Epic)",
           "climb": "Level 3 · Climb (Legendary, Mythic)", "run": "Level 4 · The Run (Chromatic, Divine, Celestial)",
-          "legend": "Level 5 · Legend (Cosmic, Eternal)"}
+          "legend": "Level 5 · Legend (Cosmic, Eternal)", "glitch": "Tier 12 · ?@$73.gndkx! (the Legend, glitched)"}
 
 
 def beats(level, T):
     if level == "pop":
-        return [(0.3, "Egg pops in"), (0.72, "Two wobbles"), (1.08, "Squash"), (1.22, "Pop: puffs, shards, ring"),
-                (1.5, "Mutant bounces in"), (2.6, "Plate: rarity, name, power")]
+        return [(0.3, "Egg in, POWER counter on top"), (0.72, "Two wobbles, counter climbs"), (1.08, "Squash"),
+                (1.22, "Pop: puffs, shards, ring"), (1.5, "Mutant bounces in"), (2.6, "Plate: rarity, name, power")]
     if level == "shine":
-        return [(0.5, "Egg in, rays in the tier colour"), (1.25, "Wobbles, cracks grow"), (2.05, "Charge: shake and glow"),
+        return [(0.5, "Egg in, POWER counter on top"), (1.25, "Each crack: counter enters a tier"), (2.05, "Charge: shake and glow"),
                 (2.28, "Burst: shards, rings, sparkles"), (2.5, "Rarity word punches in"), (3.8, "Card and confetti")]
     if level == "climb":
         s, c = T["steps"], T["chain"]
@@ -38,6 +38,13 @@ def beats(level, T):
                 (T["title"] + 0.25, "Rarity typed letter by letter"), (T["end"] - 0.6, "Card")]
         return out
     g = T["gates"]
+    if level == "glitch":
+        return [(0.35, "World fades into the tunnel"), (g[5] + 0.05, "Gate per tier, counter climbs"),
+                (g[-3] + 0.11, "Ahead: the torn tier 12 gate"), (g[-1] + 0.05, "Counter digits and name scramble"),
+                (T["chain"][0] + 0.06, "Bonus: cyan lightning"), (T["chain"][1] + 0.08, "Bonus: magenta lightning, slices jump"),
+                (T["beats"][0] + 0.02, "Blackout: heartbeat ring"), (T["tear"][0] + 0.2, "The ring tears in two"),
+                (T["screen"][0] + 0.8, "Glitch screen: name broke reality"), (T["open"][0] + 0.15, "The reveal tears in"),
+                (T["title"] + 0.6, "Title scrambles, locks letter by letter"), (T["end"] - 0.5, "Card: counter keeps scrambling")]
     out = [(0.35, "World fades into the tunnel"), (g[1] + 0.05, "Gate per tier, counter climbs"),
            (g[len(g) // 2] + 0.05, "Faster, new zone colour"), (g[-1] - 0.08, "Last gate: the base tier"),
            (T["arrive"][1], "Lands in the arena")]

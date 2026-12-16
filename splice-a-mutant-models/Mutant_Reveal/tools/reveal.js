@@ -1,6 +1,6 @@
 /* Grow a Mutant: Mutant Reveal preview engine.
  *
- * Draws every frame of the five reveal levels on a 1280 x 720 canvas, deterministic in time,
+ * Draws every frame of the six reveal levels (five plus tier 12) on a 1280 x 720 canvas, deterministic in time,
  * so render_previews.js can step through it frame by frame. All beat times come from timeline(),
  * which is also what the spec's tables are written from (dumpTimelines()).
  *
@@ -26,10 +26,10 @@ const TIERS = [null,
   { name: 'Eternal', c: '#FF2E4D', d: '#FFB020', from: 75000 },
   { name: '?@$73.gndkx!', c: '#00F0FF', d: '#FF00D4', from: 200000 },
 ];
-const LEVEL_OF_TIER = t => (t <= 2 ? 'pop' : t <= 4 ? 'shine' : t <= 6 ? 'climb' : t <= 9 ? 'run' : 'legend');
+const LEVEL_OF_TIER = t => (t <= 2 ? 'pop' : t <= 4 ? 'shine' : t <= 6 ? 'climb' : t <= 9 ? 'run' : t <= 11 ? 'legend' : 'glitch');
 const tierOf = p => { let k = 1; for (let i = 1; i < TIERS.length; i++) if (p >= TIERS[i].from) k = i; return k; };
 
-// ------------------------------------------------------------------ the five preview mutants
+// ------------------------------------------------------------------ the six preview mutants
 const PREVIEWS = {
   pop: {
     name: 'Blob', portrait: 'Blob', base: 1, bonuses: [], income: '+1/s', chips: [],
@@ -61,6 +61,14 @@ const PREVIEWS = {
               { label: 'COLOSSAL SIZE!', color: '#4FE3FF', mult: 1, size: true }],
     egg: ['#FFD1D8', '#FF2E4D'], source: 'Splice', again: 'Equip', caption: 'ULTRA RARE',
     announce: 'Tester got a Crowned Gold Leviathan!',
+  },
+  glitch: {  // tier 12: a Glitch body (power 250,000), spliced with Horns and the Shadow aura
+    name: 'Shadow Horned Glitch', portrait: 'Glitch_Shadow_Horns', base: 250000, income: '+30.2B/s',
+    chips: ['Horns +15%', 'Shadow'],
+    bonuses: [{ label: 'HORNS +15%', color: '#9EA3B8', mult: 1.15 },
+              { label: 'SHADOW AURA ×8', color: '#9646FF', mult: 8 }],
+    egg: ['#4A4A5E', '#00F0FF'], source: 'Splice', again: 'Equip', caption: '1 IN 250,000',
+    screen: 'Tester broke reality',
   },
 };
 for (const [lv, p] of Object.entries(PREVIEWS)) {
@@ -103,7 +111,17 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 const tierColor = k => TIERS[k].c;
 // the tier's "light" and "deep" colours for faces and sides of letters and plates
 const tierLight = k => mix(TIERS[k].c, '#FFFFFF', 0.5);
-const tierDeep = k => (k === 8 ? '#C9951A' : k === 9 ? '#5E8FE0' : k === 10 ? '#8E1C9C' : k === 7 ? '#2EB8C8' : mix(TIERS[k].c, '#000000', 0.32));
+const tierDeep = k => (k === 8 ? '#C9951A' : k === 9 ? '#5E8FE0' : k === 10 ? '#8E1C9C' : k === 7 ? '#2EB8C8' : k === 12 ? '#B0009A' : mix(TIERS[k].c, '#000000', 0.32));
+const CYAN = '#00F0FF', MAGENTA = '#FF00D4';
+
+// tier 12 is always written ?@$73.gndkx! (never upper-cased) and keeps scrambling
+const GLITCH_CHARS = '!@#$%&?0123456789abcdefghijklmnopqrstuvwxyz.';
+function scramble(text, t, amount, seed = 0, step = 0.08, chars = GLITCH_CHARS) {
+  const r = rng(Math.floor(t / step) * 7919 + seed * 31 + 1);
+  return [...text].map(ch => (ch !== ' ' && ch !== ',' && r() < amount ? chars[Math.floor(r() * chars.length)] : ch)).join('');
+}
+const glitchName = (t, seed = 0) => scramble(TIERS[12].name, t, 0.22, seed);
+const tierText = k => (k === 12 ? TIERS[12].name : TIERS[k].name.toUpperCase());
 
 // ------------------------------------------------------------------ assets
 const IMG = {};
@@ -244,8 +262,24 @@ function drawEgg(ctx, x, y, h, o = {}) { // (x, y) = bottom centre
   if (o.crack) ctx.drawImage(IMG['Egg_Crack_' + o.crack], -w / 2, -h, w, h);
   ctx.restore();
 }
+const SIL = new Map();
+function silhouette(name, color) {  // the picture as one flat colour (for tier 12's colour ghosts)
+  const k = name + '|' + color;
+  if (SIL.has(k)) return SIL.get(k);
+  const im = IMG[name], c = document.createElement('canvas');
+  c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d');
+  x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  SIL.set(k, c);
+  return c;
+}
 function drawMutant(ctx, p, cx, cy, hgt, o = {}) {
-  const im = IMG['P_' + p.portrait];
+  if (p.tier === 12 && !o.img) {  // cyan and magenta ghosts either side, jumping wider now and then
+    const jump = Math.floor(o.t ?? 0) % 2 === 0 && ((o.t ?? 0) % 1) < 0.12 ? 3 : 1;
+    for (const [dx, col] of [[-6 * jump, CYAN], [6 * jump, MAGENTA]])
+      drawMutant(ctx, p, cx + dx, cy, hgt, { ...o, img: silhouette('P_' + p.portrait, col), alpha: (o.alpha ?? 1) * 0.5 });
+  }
+  const im = o.img ?? IMG['P_' + p.portrait];
   let h = hgt, w = h * im.width / im.height;
   const maxW = o.maxW ?? hgt * 1.25;
   if (w > maxW) { w = maxW; h = w * im.height / im.width; }
@@ -324,13 +358,13 @@ function vignette(ctx, color, alpha) {
 }
 
 // counter plate: POWER number and tier name (the reveal's "luck counter")
-function counterPlate(ctx, x, y, power, tier, alpha, pop = 0, label2 = 'POWER') {
+function counterPlate(ctx, x, y, power, tier, alpha, pop = 0, o = {}) {
   if (alpha <= 0.003) return;
   ctx.save();
   ctx.globalAlpha *= alpha;
-  const w = 330, h = 118, s = 1 + 0.12 * pop;
+  const w = 330, h = 118, s = (o.scale ?? 1) * (1 + 0.12 * pop), t = o.t ?? 0;
   ctx.translate(x, y); ctx.scale(s, s);
-  const c = tierColor(tier);
+  const c = tier === 12 ? (Math.floor(t / 0.25) % 2 ? MAGENTA : CYAN) : tierColor(tier);
   sprite(ctx, 'Glow', 0, 8, w * 1.5, h * 2.2, { color: c, alpha: 0.55, blend: 'lighter' });
   rrect(ctx, -w / 2, -h / 2 + 6, w, h, 22); ctx.fillStyle = '#0B0620'; ctx.fill();
   rrect(ctx, -w / 2, -h / 2, w, h, 22);
@@ -338,11 +372,38 @@ function counterPlate(ctx, x, y, power, tier, alpha, pop = 0, label2 = 'POWER') 
   ctx.fillStyle = g; ctx.fill();
   ctx.lineWidth = 5; ctx.strokeStyle = c; ctx.stroke();
   ctx.lineWidth = 2.5; ctx.strokeStyle = INK; rrect(ctx, -w / 2 - 3.5, -h / 2 - 3.5, w + 7, h + 7, 25); ctx.stroke();
-  label(ctx, label2, 0, -h / 2 + 18, 15, mix(c, '#FFFFFF', 0.4), { alpha: 0.95 });
-  word(ctx, fmt(power), 0, -4, 46, { fill: () => ['#FFFFFF', '#E9E4FF', '#8C80D0'] });
-  const name = TIERS[tier].name.toUpperCase();
-  label(ctx, name, 0, h / 2 - 17, 21, c, { outline: INK, ow: 6 });
+  label(ctx, 'POWER', 0, -h / 2 + 18, 15, mix(c, '#FFFFFF', 0.4), { alpha: 0.95 });
+  const num = o.scrambleDigits ? scramble(fmt(power), t, 0.45, 3, 0.07, '0123456789#%&?$') : fmt(power);
+  word(ctx, num, 0, -4, 46, { fill: () => ['#FFFFFF', '#E9E4FF', '#8C80D0'] });
+  if (tier === 12) { // the name scrambles, with cyan and magenta ghosts either side
+    const name = glitchName(t, 5);
+    label(ctx, name, -3, h / 2 - 17, 21, MAGENTA, { alpha: 0.7 });
+    label(ctx, name, 3, h / 2 - 17, 21, CYAN, { alpha: 0.7 });
+    label(ctx, name, 0, h / 2 - 17, 21, '#FFFFFF', { outline: INK, ow: 6 });
+  } else {
+    label(ctx, tierText(tier), 0, h / 2 - 17, 21, c, { outline: INK, ow: 6 });
+  }
   ctx.restore();
+}
+// where the counter sits: at the top while the egg is in play, then a little smaller and higher for the card
+function counterAt(t, t0) {
+  const k = E.inOutCubic(seg(t, t0, t0 + 0.4));
+  return { y: lerp(82, 64, k), scale: lerp(1, 0.8, k) };
+}
+// POWER climbing through every tier up to the mutant's own: keys are [time, power]
+function climbKeys(p, t0, bounds, t1) {
+  const keys = [[t0, 0]];
+  for (let j = 2; j <= p.tier; j++) keys.push([bounds[j - 2], TIERS[j].from]);
+  keys.push([t1, p.power]);
+  return keys;
+}
+function keyed(keys, t) {  // -> { v: the power now, last: when the last tier was entered (for the pop) }
+  if (t <= keys[0][0]) return { v: keys[0][1], last: -1 };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [a, va] = keys[i], [b, vb] = keys[i + 1];
+    if (t < b) return { v: lerp(va, vb, E.outCubic(seg(t, a, b))), last: i > 0 ? a : -1 };
+  }
+  return { v: keys[keys.length - 1][1], last: keys[keys.length - 1][0] };
 }
 
 // a stack of bonus popups, newest on top
@@ -368,7 +429,7 @@ function bolt(ctx, which, x, yTop, yHit, color, alpha) {
 }
 
 // ------------------------------------------------------------------ timeline
-const GATE_SPEED = { run: [0.75, 0.9, 0.3], legend: [0.62, 0.87, 0.24] };  // first gap, shrink per gate, shortest gap (s)
+const GATE_SPEED = { run: [0.75, 0.9, 0.3], legend: [0.62, 0.87, 0.24], glitch: [0.62, 0.87, 0.24] };  // first gap, shrink per gate, shortest gap (s)
 function timeline(p) {
   const L = p.level, T = {};
   if (L === 'pop') {
@@ -400,14 +461,21 @@ function timeline(p) {
     const beats = L === 'legend' ? 3 : 2;
     T.black = [c1, c1 + 0.35];
     T.beats = Array.from({ length: beats }, (_, i) => T.black[1] + 0.25 + i * 0.5);
-    T.collapse = [T.beats[beats - 1] + 0.45, T.beats[beats - 1] + 0.7];
-    T.line = [T.collapse[1], T.collapse[1] + 0.3];
-    T.open = [T.line[1], T.line[1] + 0.35];
+    if (L === 'glitch') {  // the ring tears in two, the glitch screen plays, then the reveal tears in
+      T.tear = [T.beats[beats - 1] + 0.45, T.beats[beats - 1] + 0.85];
+      T.screen = [T.tear[1], T.tear[1] + 1.5];
+      T.open = [T.screen[1], T.screen[1] + 0.35];
+    } else {
+      T.collapse = [T.beats[beats - 1] + 0.45, T.beats[beats - 1] + 0.7];
+      T.line = [T.collapse[1], T.collapse[1] + 0.3];
+      T.open = [T.line[1], T.line[1] + 0.35];
+    }
     T.mutantIn = [T.open[0] + 0.05, T.open[1] + 0.25];
     T.caption = T.open[1] + 0.05;
     T.title = T.open[1] + 0.3;
-    const letters = p.tierName().length + 2;
-    T.subtitle = T.title + letters * 0.07 + 0.15;
+    T.counter = T.open[1];  // the counter comes back with the card
+    const letters = p.tierName().length + (L === 'glitch' ? 0 : 2);
+    T.subtitle = T.title + letters * 0.07 + 0.15 + (L === 'glitch' ? 0.25 : 0);
     T.plate = [T.subtitle + 0.35, T.subtitle + 0.75];
     T.announce = L === 'legend' ? T.plate[0] : null;
     T.tap = T.plate[1] + 0.2;
@@ -416,7 +484,7 @@ function timeline(p) {
   return T;
 }
 for (const p of Object.values(PREVIEWS)) {
-  p.tierName = () => TIERS[p.tier].name.toUpperCase();
+  p.tierName = () => tierText(p.tier);
 }
 for (const p of Object.values(PREVIEWS)) p.T = timeline(p);
 
@@ -424,6 +492,7 @@ for (const p of Object.values(PREVIEWS)) p.T = timeline(p);
 function titleFill(p) {
   const k = p.tier;
   if (k === 7) return (i, n) => { const h = (i / Math.max(1, n - 1)) * 0.85; return [mix(hsv(h, 0.35, 1), '#FFFFFF', 0.2), hsv(h, 0.75, 1), hsv(h, 0.85, 0.62)]; };
+  if (k === 12) return () => ['#E8FFFF', CYAN, '#B0009A'];
   if (k === 11) return () => ['#FFE7A0', '#FF2E4D', '#8A0F25'];
   if (k === 10) return () => ['#FFD6F6', '#FF4FD8', '#5B1468'];
   return () => [tierLight(k), tierColor(k), tierDeep(k)];
@@ -431,6 +500,7 @@ function titleFill(p) {
 function revealPalette(p) {
   const k = p.tier;
   if (k === 7) return { mid: '#7B4FE0', edge: '#1E0F4A', rays: ['#4FF0FF', '#FF5FC8', '#FFE14A'], ring: ['#4FF0FF', '#FF5FC8', '#FFE14A'] };
+  if (k === 12) return { mid: '#1B1645', edge: '#020205', rays: [CYAN, MAGENTA], ring: [CYAN, MAGENTA, '#E6FFFF'] };
   if (k === 11) return { mid: '#C8123A', edge: '#2A0410', rays: ['#FF2E4D', '#FFB020'], ring: ['#FFB020', '#FF2E4D', '#FFD27A'] };
   if (k === 10) return { mid: '#B0249E', edge: '#140E38', rays: ['#FF4FD8', '#8E6BFF'], ring: ['#FF4FD8', '#8E6BFF', '#FFB8F0'] };
   const c = tierColor(k);
@@ -453,13 +523,13 @@ function revealFx(ctx, p, t, t0, lvl) {
   const tau = t - t0;
   if (tau < -0.2) return;
   const c = tierColor(p.tier), a = clamp((tau + 0.2) / 0.4);
-  const big = lvl === 'run' || lvl === 'legend';
+  const big = lvl === 'run' || lvl === 'legend' || lvl === 'glitch';
   const P = revealPalette(p);
   P.rays.forEach((rc, i) => sprite(ctx, 'Rays', CX, CY - 10, (big ? 1500 : 1100) + 80 * i, (big ? 1500 : 1100) + 80 * i,
     { color: rc, alpha: a * (big ? 0.75 : 0.5) / Math.sqrt(P.rays.length), blend: 'lighter', rot: t * (i % 2 ? -0.12 : 0.16) + i * 0.7 }));
   sprite(ctx, 'Glow', CX, CY, big ? 520 : 560, big ? 520 : 560, { color: big ? P.rays[P.rays.length - 1] : mix(c, '#FFFFFF', 0.3), alpha: a * (big ? 0.55 : 0.75), blend: 'lighter' });
   if (lvl !== 'shine') {
-    const rings = lvl === 'legend' ? 3 : lvl === 'run' ? 2 : 1;
+    const rings = lvl === 'legend' || lvl === 'glitch' ? 3 : lvl === 'run' ? 2 : 1;
     for (let i = 0; i < rings; i++) {
       const rr = [330, 410, 480][i];
       const pop = E.outBack(clamp((tau - i * 0.08) / 0.5), 1.4);
@@ -478,7 +548,25 @@ function revealFx(ctx, p, t, t0, lvl) {
   }
   sparkles(ctx, 77, t, big ? 18 : 10, CX, CY, big ? 470 : 360, big ? 290 : 230, '#FFFFFF', big ? 40 : 30, a);
 }
+function scrambleTitle(ctx, p, t, t0, y, size) {
+  // tier 12: random letters drop in, lock one by one into ?@$73.gndkx!, then keep scrambling a little
+  const text = TIERS[12].name, n = text.length;
+  const locked = t0 + 0.25 + n * 0.07;
+  const shown = t > locked + 0.3 ? scramble(text, t, 0.12, 9, 0.12) : [...text].map((ch, i) =>
+    (t < t0 + 0.25 + i * 0.07 ? GLITCH_CHARS[Math.floor(rng(Math.floor(t / 0.05) * 17 + i)() * GLITCH_CHARS.length)] : ch)).join('');
+  const letter = i => {
+    const q = (t - t0 - i * 0.03) / 0.26;
+    if (q < 0) return { a: 0 };
+    const k = E.outBack(clamp(q), 2.2);
+    return { s: lerp(2.4, 1, k), a: clamp(q * 3), dy: lerp(-40, 0, k) };
+  };
+  const jx = Math.floor(t / 0.5) % 3 === 0 ? 7 : 4;
+  for (const [dx, col] of [[-jx, CYAN], [jx, MAGENTA]])
+    word(ctx, shown, CX + dx, y, size, { fill: () => [col, col, col], outline: col, ow: size * 0.04, depth: 0, alpha: 0.55, letter });
+  word(ctx, shown, CX, y, size, { fill: titleFill(p), depth: size * 0.1, letter });
+}
 function typedTitle(ctx, p, t, t0, y, size, bang = '!') {
+  if (p.tier === 12) return scrambleTitle(ctx, p, t, t0, y, size);
   const text = p.tierName() + bang;
   const fill = titleFill(p);
   word(ctx, text, CX, y, size, {
@@ -529,6 +617,15 @@ function tapHint(ctx, t, t0) {
   if (a > 0) label(ctx, 'tap anywhere to skip', W - 120, H - 18, 15, '#FFFFFF', { alpha: a * 0.8, outline: INK, ow: 4 });
 }
 
+// the POWER counter for levels 1 and 2: climbs through every tier while the egg charges, then stays on top
+function eggCounter(ctx, p, t, appear, t0, t1, bounds) {
+  const cn = keyed(climbKeys(p, t0, bounds ?? Array.from({ length: Math.max(0, p.tier - 1) }, (_, i) => lerp(t0, t1, (i + 1) / p.tier)), t1), t);
+  const at = counterAt(t, t1);
+  counterPlate(ctx, CX, at.y, cn.v, Math.max(1, tierOf(cn.v)), seg(t, ...appear), Math.max(0, 1 - (t - cn.last) / 0.18),
+    { scale: at.scale, t });
+  return Math.max(1, tierOf(cn.v));
+}
+
 // ------------------------------------------------------------------ level 1: POP
 function scenePop(ctx, p, t) {
   const T = p.T, c = tierColor(p.tier);
@@ -563,12 +660,16 @@ function scenePop(ctx, p, t) {
     label(ctx, p.name, CX, y + 4, 30, UI_INK);
     label(ctx, 'Power ' + fmt(p.power) + '  ·  ' + p.income, CX, y + 34, 17, '#6A6290');
   }
+  eggCounter(ctx, p, t, T.eggIn, T.wobble[0], T.burst);
   tapHint(ctx, t, T.tap);
 }
 
 // ------------------------------------------------------------------ level 2: SHINE
 function sceneShine(ctx, p, t) {
-  const T = p.T, c = tierColor(p.tier);
+  const T = p.T;
+  const bounds = T.cracks.slice(-(p.tier - 1)).slice(0, Math.max(0, p.tier - 1));
+  const tierNow = t < T.burst ? Math.max(1, tierOf(keyed(climbKeys(p, T.wobble[0], bounds, T.burst), t).v)) : p.tier;
+  const c = tierColor(tierNow);
   const ex = CX, ey = 480, eh = 230;
   const [sx, sy] = shakeAt(t, [[T.charge[0], 0.3, 4], [T.burst, 0.35, 9]]);
   ctx.save(); ctx.translate(sx, sy);
@@ -599,14 +700,15 @@ function sceneShine(ctx, p, t) {
   if (t >= T.mutantIn[0]) {
     revealFx(ctx, p, t, T.burst, 'shine');
     const k = E.outBack(seg(t, ...T.mutantIn), 2.2);
-    drawMutant(ctx, p, ex, 330 + Math.sin(t * 2.6) * 5, 330, { s: lerp(0.2, 1, k) });
+    drawMutant(ctx, p, ex, 382 + Math.sin(t * 2.6) * 5, 300, { s: lerp(0.2, 1, k), t });
   }
   if (p.tier >= 4) confetti(ctx, 12, T.confetti, t, 70, [c, '#FFFFFF', '#FFD23F', mix(c, '#FFFFFF', 0.5)]);
+  eggCounter(ctx, p, t, T.eggIn, T.wobble[0], T.burst, bounds);
   // the rarity word punches in, whole
   const kt = seg(t, T.title, T.title + 0.3);
   if (kt > 0) {
     const s = lerp(2.3, 1, E.outBack(kt, 2.4));
-    word(ctx, p.tierName() + '!', CX, 112, 76, { fill: () => [tierLight(p.tier), c, tierDeep(p.tier)], alpha: clamp(kt * 3),
+    word(ctx, p.tierName() + '!', CX, 176, 72, { fill: () => [tierLight(p.tier), c, tierDeep(p.tier)], alpha: clamp(kt * 3),
       letter: () => ({ s, rot: lerp(-0.25, -0.05, E.outCubic(kt)) + Math.sin(t * 2.2) * 0.015 }) });
   }
   infoPlate(ctx, p, t, ...T.plate);
@@ -676,12 +778,12 @@ function sceneClimb(ctx, p, t) {
   if (t >= T.mutantIn[0] - 0.05) {
     revealFx(ctx, p, t, T.burst, 'climb');
     const k = E.outBack(seg(t, ...T.mutantIn), 2);
-    drawMutant(ctx, p, CX, 335 + Math.sin(t * 2.4) * 5, 345, { s: lerp(0.3, 1, k) });
+    drawMutant(ctx, p, CX, 388 + Math.sin(t * 2.4) * 5, 300, { s: lerp(0.3, 1, k), t });
     confetti(ctx, 13, T.confetti, t, 90, [tierColor(p.tier), '#FFFFFF', '#FFD23F', tierLight(p.tier)]);
-    typedTitle(ctx, p, t, T.title, 106, 80, '!');
+    typedTitle(ctx, p, t, T.title, 178, 76, '!');
   }
   // counter plate + popups, until the burst
-  const plateA = seg(t, T.steps[0] - 0.3, T.steps[0]) * (1 - seg(t, T.crack[0], T.crack[0] + 0.3));
+  const plateA = seg(t, ...T.eggIn);  // stays on top through the card
   let power = 0;
   if (t < (T.chain[0] ?? 1e9)) {
     const i = Math.min(stepIdx, p.baseTier) - 1;
@@ -696,7 +798,8 @@ function sceneClimb(ctx, p, t) {
     power = lerp(prev, p.steps[i].power, E.outCubic(seg(t, T.chain[i], T.chain[i] + 0.3)));
   }
   const lastEvt = Math.max(...T.steps.filter(s => t >= s), ...T.chain.filter(s => t >= s), -1);
-  counterPlate(ctx, CX, 82, power, curTier, plateA, Math.max(0, 1 - (t - lastEvt) / 0.18));
+  const at = counterAt(t, T.burst);
+  counterPlate(ctx, CX, at.y, power, curTier, plateA, Math.max(0, 1 - (t - lastEvt) / 0.18), { scale: at.scale, t });
   ctx.save(); ctx.globalAlpha *= 1 - seg(t, T.crack[0], T.crack[0] + 0.3);
   popupStack(ctx, p.steps.map((s, i) => ({ t: T.chain[i], label: s.label, color: s.color })), t, CX, 205);
   ctx.restore();
@@ -728,6 +831,7 @@ function camZAt(T, t, K) {
 }
 function zoneOf(worldZ, K) { return clamp(Math.floor(worldZ / GATE), 1, K); }  // the zone past gate k is tier k
 function zoneCols(k) {
+  if (k === 12) return { sky0: '#020206', sky1: '#170A2C', a: '#10122A', b: '#0A0A18', c: CYAN, c2: MAGENTA };
   const c = tierColor(k);
   return { sky0: mix(c, '#05020F', 0.82), sky1: mix(c, '#140A33', 0.45), a: mix(c, '#0A0620', 0.5), b: mix(c, '#0A0620', 0.68), c };
 }
@@ -793,16 +897,27 @@ function drawTunnel(ctx, p, t, alpha) {
       const cols = zoneCols(zoneOf(it.z, K));
       for (const side of [-1, 1]) {
         const [x, y, s] = proj(side * (HALF + 0.35), 1.3, dz);
-        sprite(ctx, 'Beam', x, y, 1.0 * s, 3.0 * s, { color: cols.c, alpha: 0.75 * fog, ay: 1, blend: 'lighter' });
+        sprite(ctx, 'Beam', x, y, 1.0 * s, 3.0 * s, { color: side > 0 && cols.c2 ? cols.c2 : cols.c, alpha: 0.75 * fog, ay: 1, blend: 'lighter' });
       }
     } else {
       const col = tierColor(it.k);
       const [x, y, s] = proj(0, 0, dz);
       const size = 11.5 * s;
-      sprite(ctx, 'Beam', x, y - 0.2 * s, 2.6 * s, 16 * s, { color: col, alpha: 0.9 * fog, ay: 1, blend: 'lighter' });
-      sprite(ctx, 'Gate', x, y + 0.45 * s, size, size, { color: col, alpha: fog, ay: 1, blend: 'lighter' });
-      sprite(ctx, 'Gate', x, y + 0.45 * s, size, size, { color: mix(col, '#FFFFFF', 0.5), alpha: 0.5 * fog, ay: 1, blend: 'lighter' });
-      if (dz < 60) word(ctx, TIERS[it.k].name.toUpperCase(), x, y - 9.7 * s, Math.max(4, 0.95 * s),
+      if (it.k === 12) { // tier 12's gate is torn: a cyan left half and a magenta right half that jump apart
+        const rj = rng(Math.floor(t / 0.15) + 70), j1 = (rj() - 0.3) * 0.7 * s, j2 = (rj() - 0.3) * 0.7 * s, jy = (rj() - 0.5) * 0.5 * s;
+        sprite(ctx, 'Beam', x, y - 0.2 * s, 2.6 * s, 16 * s, { color: MAGENTA, alpha: 0.7 * fog, ay: 1, blend: 'lighter' });
+        for (const [sgn, cc, dx, dy] of [[-1, CYAN, -j1, 0], [1, MAGENTA, j2, jy]]) {
+          ctx.save(); ctx.beginPath(); ctx.rect(sgn < 0 ? x - size : x, y - size * 1.3, size, size * 1.5); ctx.clip();
+          sprite(ctx, 'Gate', x + dx, y + 0.45 * s + dy, size, size, { color: cc, alpha: fog, ay: 1, blend: 'lighter' });
+          sprite(ctx, 'Gate', x + dx, y + 0.45 * s + dy, size, size, { color: mix(cc, '#FFFFFF', 0.5), alpha: 0.5 * fog, ay: 1, blend: 'lighter' });
+          ctx.restore();
+        }
+      } else {
+        sprite(ctx, 'Beam', x, y - 0.2 * s, 2.6 * s, 16 * s, { color: col, alpha: 0.9 * fog, ay: 1, blend: 'lighter' });
+        sprite(ctx, 'Gate', x, y + 0.45 * s, size, size, { color: col, alpha: fog, ay: 1, blend: 'lighter' });
+        sprite(ctx, 'Gate', x, y + 0.45 * s, size, size, { color: mix(col, '#FFFFFF', 0.5), alpha: 0.5 * fog, ay: 1, blend: 'lighter' });
+      }
+      if (dz < 60) word(ctx, it.k === 12 ? glitchName(t, 12) : TIERS[it.k].name.toUpperCase(), x, y - 9.7 * s, Math.max(4, 0.95 * s),
         { alpha: fog * clamp((dz - 1.5) / 3), fill: () => ['#FFFFFF', mix(col, '#FFFFFF', 0.5), mix(col, '#000000', 0.3)] });
     }
   }
@@ -827,7 +942,7 @@ function arena(ctx, p, t, alpha) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 7; i++) {
     const x = 160 + i * 160;
-    sprite(ctx, 'Beam', x, 520, 70, 520, { color: c, alpha: 0.35 + 0.15 * Math.sin(t * 2 + i), ay: 1, blend: 'lighter' });
+    sprite(ctx, 'Beam', x, 520, 70, 520, { color: k === 12 && i % 2 ? MAGENTA : c, alpha: 0.35 + 0.15 * Math.sin(t * 2 + i), ay: 1, blend: 'lighter' });
   }
   // platform
   ctx.save(); ctx.translate(CX, 560); ctx.scale(1, 0.26);
@@ -839,16 +954,80 @@ function arena(ctx, p, t, alpha) {
   sprite(ctx, 'Ring', CX, 560, 860, 230, { color: c, alpha: 0.6 + 0.2 * Math.sin(t * 5), blend: 'lighter' });
   ctx.restore();
 }
+// the bright reveal scene behind the card (backdrop, rays, rings, the mutant, confetti)
+function revealLayer(ctx, p, t, L) {
+  const T = p.T;
+  revealBackdrop(ctx, p, t, 0, 1);
+  revealFx(ctx, p, t, T.open[0], L);
+  const k = E.outBack(seg(t, ...T.mutantIn), 1.8);
+  drawMutant(ctx, p, CX, 414 + Math.sin(t * 2.2) * 6, 276, { s: lerp(1.5, 1, k), alpha: seg(t, T.mutantIn[0], T.mutantIn[0] + 0.15), maxW: 430, t });
+  const pal = p.tier === 7 ? ['#78FFEB', '#FF7AC8', '#FFE66B', '#FFFFFF', '#A27BFF'] :
+    p.tier === 12 ? [CYAN, MAGENTA, '#FFFFFF', CYAN, MAGENTA] : [tierColor(p.tier), TIERS[p.tier].d, '#FFFFFF', '#FFD23F'];
+  confetti(ctx, 14, T.open[1], t, 130, pal, { spread: 1.6 });
+  if (p.tier === 12) { // faint scanlines over the whole reveal
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 2);
+  }
+}
+// tier 12's glitch screen: "(name) broke reality" over black, with scanlines and torn cyan and magenta bars.
+// No flashing: the bars are thin and slide, the text resolves out of random letters.
+function glitchScreen(ctx, p, t, t0, t1) {
+  const tau = t - t0, a = seg(t, t0, t0 + 0.15) * (1 - seg(t, t1 - 0.2, t1));
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a;
+  const g = ctx.createRadialGradient(CX, CY, 40, CX, CY, 760);
+  g.addColorStop(0, '#120C2A'); g.addColorStop(1, '#030308');
+  ctx.fillStyle = g; ctx.fillRect(-30, -30, W + 60, H + 60);
+  const r = rng(Math.floor(t / 0.12) + 400);
+  for (let i = 0; i < 9; i++) {  // torn bars: slide slowly, jump a little every 0.12 s
+    const y = (i * 97 + tau * (i % 2 ? 40 : -30) + 1000) % H, h = 3 + (i % 4) * 5, dx = (r() - 0.5) * 120;
+    ctx.fillStyle = rgba(i % 2 ? MAGENTA : CYAN, 0.45);
+    ctx.fillRect(dx + (i % 3) * 140 - 200, y, W * lerp(0.35, 0.8, r()), h);
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+  // the line resolves out of random letters, left to right
+  const text = p.screen;
+  const shown = [...text].map((ch, i) => (ch === ' ' || tau > 0.15 + i * 0.03 ? ch :
+    GLITCH_CHARS[Math.floor(rng(Math.floor(t / 0.05) * 13 + i)() * GLITCH_CHARS.length)])).join('');
+  const cut = text.indexOf(' ') + 1;  // the player's name stays readable once it settles; the rest keeps scrambling
+  const settled = tau > 0.15 + text.length * 0.03 + 0.2 ? text.slice(0, cut) + scramble(text.slice(cut), t, 0.06, 21, 0.15) : shown;
+  const jx = Math.floor(t / 0.3) % 2 ? 6 : 3;
+  for (const [dx, col] of [[-jx, CYAN], [jx, MAGENTA]])
+    word(ctx, settled, CX + dx, CY - 10, 62, { fill: () => [col, col, col], outline: col, ow: 2.5, depth: 0, alpha: 0.55 });
+  word(ctx, settled, CX, CY - 10, 62, { fill: () => ['#FFFFFF', '#E6FFFF', '#7A6FB8'] });
+  label(ctx, glitchName(t, 7), CX, CY + 62, 26, '#FFFFFF', { outline: INK, ow: 6, alpha: seg(tau, 0.3, 0.5) });
+  ctx.restore();
+}
+// horizontal slices of the finished frame shifted sideways (tier 12 only): copies the canvas into a buffer first
+let BUF;
+function glitchSlices(ctx, t, amount, seed = 0, step = 0.09) {
+  if (amount <= 0.01) return;
+  if (!BUF) { BUF = document.createElement('canvas'); BUF.width = W; BUF.height = H; }
+  const b = BUF.getContext('2d');
+  b.clearRect(0, 0, W, H); b.drawImage(ctx.canvas, 0, 0);
+  const r = rng(Math.floor(t / step) * 131 + seed);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  const bands = Math.round(2 + 6 * amount);
+  for (let i = 0; i < bands; i++) {
+    const y = Math.floor(r() * H), h = Math.floor(lerp(4, 34, r()) * (0.5 + amount)), dx = (r() - 0.5) * 2 * lerp(10, 60, amount);
+    ctx.drawImage(BUF, 0, y, W, h, dx, y, W, h);
+    ctx.fillStyle = rgba(r() < 0.5 ? CYAN : MAGENTA, 0.35 * amount); ctx.fillRect(0, y, W, 2);
+  }
+  ctx.restore();
+}
+let OFF;
 function sceneRun(ctx, p, t) {
-  const T = p.T, L = p.level;
+  const T = p.T, L = p.level, G = L === 'glitch', big = L === 'legend' || G;
   const K = p.baseTier;
   const chainIdx = T.chain.filter(s => t >= s).length;
   const curTierRun = () => { const cz = camZAt(T, t, K); return clamp(Math.floor((cz + 0.4) / GATE), 0, K); };
   const passed = curTierRun();
   const curTier = chainIdx ? p.steps[chainIdx - 1].tier : Math.max(1, passed);
-  const runShake = L === 'legend' ? seg(t, T.gates[Math.floor(K / 2)], T.gates[K - 1]) * 2.5 : 0;
+  const boltCol = i => (G ? (i % 2 ? MAGENTA : CYAN) : p.steps[i].color);  // tier 12: bolts alternate cyan and magenta
+  const runShake = big ? seg(t, T.gates[Math.floor(K / 2)], T.gates[K - 1]) * 2.5 : 0;
   const shakes = T.chain.map((s, i) => [s, 0.3, p.steps[i].tier > (i ? p.steps[i - 1].tier : p.baseTier) ? 14 : 8])
-    .concat([[T.open[0], 0.5, L === 'legend' ? 14 : 8]]);
+    .concat([[T.open[0], 0.5, big ? 14 : 8]]);
   let [sx, sy] = shakeAt(t, shakes);
   sx += Math.sin(t * 63) * runShake; sy += Math.cos(t * 71) * runShake;
   ctx.save(); ctx.translate(sx, sy);
@@ -868,7 +1047,7 @@ function sceneRun(ctx, p, t) {
       sprite(ctx, 'SpeedLine', CX + Math.cos(a) * d, HORIZON + Math.sin(a) * d * 0.8, 8, 140 + 260 * q,
         { color: '#FFFFFF', alpha: speed * 0.45 * Math.sin(q * Math.PI), rot: a - Math.PI / 2, blend: 'lighter' });
     }
-    // gate flashes: a ring sweeps outward as each gate is passed
+    // gate passes: a soft edge tint in the new tier's colour
     T.gates.forEach((g0, i) => vignette(ctx, tierColor(i + 1), 0.55 * Math.max(0, 1 - Math.abs(t - g0 - 0.06) / 0.3)));
     // the egg rides ahead of the camera, then lands on the platform
     const c = tierColor(curTier);
@@ -877,7 +1056,7 @@ function sceneRun(ctx, p, t) {
     const eh = lerp(150, 200, arriveK);
     // chain: lightning, vignette, sparks
     T.chain.forEach((s, i) => {
-      const tau = t - s, col = p.steps[i].color;
+      const tau = t - s, col = boltCol(i);
       if (tau >= -0.05 && tau < 0.32) {
         const fl = [1, 0.55, 1, 0.7, 0.9, 0.4][Math.floor(Math.max(0, tau) * 30) % 6];
         bolt(ctx, (i % 3) + 1, CX + (i % 2 ? 26 : -18), -20, landY - eh * 0.85, col, fl * (1 - seg(tau, 0.2, 0.32)));
@@ -892,7 +1071,8 @@ function sceneRun(ctx, p, t) {
     const outK = seg(t, ...T.black);
     sprite(ctx, 'Glow', CX, landY - eh * 0.5, 360, 360, { color: c, alpha: 0.7 * (1 - outK), blend: 'lighter' });
     drawEgg(ctx, CX, landY, eh, { fill: p.egg[0], spots: p.egg[1], glow: 0.35 + 0.15 * Math.sin(t * 12) + 0.3 * seg(t, T.chain[0] ?? 99, T.black[0]),
-      glowColor: c, rot: Math.sin(t * 9) * 0.08 * (1 - arriveK) + Math.sin(t * 60) * 0.04 * seg(t, T.chain[0] ?? 99, T.black[0]),
+      glowColor: curTier === 12 ? (Math.floor(t / 0.25) % 2 ? MAGENTA : CYAN) : c,
+      rot: Math.sin(t * 9) * 0.08 * (1 - arriveK) + Math.sin(t * 60) * 0.04 * seg(t, T.chain[0] ?? 99, T.black[0]),
       crack: chainIdx >= 3 ? 3 : chainIdx, alpha: 1 - outK });
     // HUD: counter plate + popups
     const plateA = seg(t, T.gates[0] - 0.3, T.gates[0]) * (1 - outK);
@@ -910,7 +1090,7 @@ function sceneRun(ctx, p, t) {
       power = lerp(prev, p.steps[i].power, E.outCubic(seg(t, T.chain[i], T.chain[i] + 0.35)));
     }
     const lastEvt = Math.max(...T.gates.filter(s => t >= s), ...T.chain.filter(s => t >= s), -1);
-    counterPlate(ctx, CX, 82, power, curTier, plateA, Math.max(0, 1 - (t - lastEvt) / 0.2));
+    counterPlate(ctx, CX, 82, power, curTier, plateA, Math.max(0, 1 - (t - lastEvt) / 0.2), { t, scrambleDigits: curTier === 12 });
     // TIER UP tag when a bonus lifts the tier
     T.chain.forEach((s, i) => {
       const up = p.steps[i].tier > (i ? p.steps[i - 1].tier : p.baseTier);
@@ -930,7 +1110,7 @@ function sceneRun(ctx, p, t) {
     ctx.fillStyle = '#000'; ctx.fillRect(-30, -30, W + 60, H + 60);
   }
 
-  // heartbeat ring, collapse, line
+  // heartbeat ring, then (tier 12) it tears in two, or (others) it collapses into a line
   const c = tierColor(p.tier);
   if (t >= T.black[1] - 0.1 && t < T.open[1]) {
     T.beats.forEach((b, i) => {
@@ -943,54 +1123,84 @@ function sceneRun(ctx, p, t) {
       sprite(ctx, 'Glow', CX, CY, r * 4, r * 4, { color: c, alpha: a * 0.45, blend: 'lighter' });
       sprite(ctx, 'Glow', CX, CY, 18, 18, { color: '#FFFFFF', alpha: a, blend: 'lighter' });
     });
-    const col = seg(t, ...T.collapse);
-    if (col > 0 && t < T.line[0]) {
-      const r = lerp(30, 4, E.inCubic(col));
-      sprite(ctx, 'Ring', CX, CY, r * 2, r * 2, { color: c, alpha: 1, blend: 'lighter' });
-      sprite(ctx, 'Glow', CX, CY, 60, 60, { color: '#FFFFFF', alpha: col, blend: 'lighter' });
-    }
-    const ln = seg(t, ...T.line);
-    if (ln > 0 && t < T.open[1]) {
-      const hh = lerp(8, 640, E.outCubic(ln));
-      sprite(ctx, 'Line_Glow', CX, CY, 34, hh, { color: c, alpha: 1, blend: 'lighter' });
-      sprite(ctx, 'Line_Glow', CX, CY, 12, hh, { color: '#FFFFFF', alpha: 1, blend: 'lighter' });
+    if (G) {
+      const q = seg(t, ...T.tear);
+      if (t >= T.tear[0] && q < 1) {
+        const r = 56 * (1 + 0.15 * q);
+        for (const [sgn, col] of [[-1, CYAN], [1, MAGENTA]]) {
+          const ox = sgn * 70 * E.outCubic(q), oy = sgn * 18 * E.outCubic(q);
+          ctx.save(); ctx.beginPath();  // each piece keeps its own half of the ring
+          if (sgn < 0) ctx.rect(-40, -40, CX + ox + 40, H + 80); else ctx.rect(CX + ox, -40, W, H + 80);
+          ctx.clip();
+          sprite(ctx, 'Ring', CX + ox, CY + oy, r * 2, r * 2, { color: col, alpha: 1 - 0.7 * q, blend: 'lighter' });
+          sprite(ctx, 'Glow', CX + ox, CY + oy, r * 3.5, r * 3.5, { color: col, alpha: 0.4 * (1 - q), blend: 'lighter' });
+          ctx.restore();
+        }
+      }
+      glitchScreen(ctx, p, t, ...T.screen);
+    } else {
+      const col = seg(t, ...T.collapse);
+      if (col > 0 && t < T.line[0]) {
+        const r = lerp(30, 4, E.inCubic(col));
+        sprite(ctx, 'Ring', CX, CY, r * 2, r * 2, { color: c, alpha: 1, blend: 'lighter' });
+        sprite(ctx, 'Glow', CX, CY, 60, 60, { color: '#FFFFFF', alpha: col, blend: 'lighter' });
+      }
+      const ln = seg(t, ...T.line);
+      if (ln > 0 && t < T.open[1]) {
+        const hh = lerp(8, 640, E.outCubic(ln));
+        sprite(ctx, 'Line_Glow', CX, CY, 34, hh, { color: c, alpha: 1, blend: 'lighter' });
+        sprite(ctx, 'Line_Glow', CX, CY, 12, hh, { color: '#FFFFFF', alpha: 1, blend: 'lighter' });
+      }
     }
   }
 
-  // the reveal: the line opens like a door onto the bright scene
+  // the reveal: the line opens like a door onto the bright scene (tier 12: it tears in, slice by slice)
   if (t >= T.open[0]) {
     const op = E.inCubic(seg(t, ...T.open));
-    const half = lerp(4, W / 2 + 40, op);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(CX - half, -40, half * 2, H + 80); ctx.clip();
-    revealBackdrop(ctx, p, t, 0, 1);
-    revealFx(ctx, p, t, T.open[0], L);
-    const k = E.outBack(seg(t, ...T.mutantIn), 1.8);
-    drawMutant(ctx, p, CX, 360 + Math.sin(t * 2.2) * 6, 340, { s: lerp(1.5, 1, k), alpha: seg(t, T.mutantIn[0], T.mutantIn[0] + 0.15), maxW: 460 });
-    confetti(ctx, 14, T.open[1], t, 130, p.tier === 7 ? ['#78FFEB', '#FF7AC8', '#FFE66B', '#FFFFFF', '#A27BFF'] :
-      [tierColor(p.tier), TIERS[p.tier].d, '#FFFFFF', '#FFD23F'], { spread: 1.6 });
-    ctx.restore();
-    // bright edges of the opening (a glow, never a full-screen flash)
-    if (op < 1) {
-      for (const sgn of [-1, 1]) sprite(ctx, 'Line_Glow', CX + sgn * half, CY, 60, 900, { color: '#FFFFFF', alpha: 1 - op * 0.6, blend: 'lighter' });
-      sprite(ctx, 'Glow', CX, CY, 900, 900, { color: '#FFFFFF', alpha: 0.5 * Math.sin(op * Math.PI), blend: 'lighter' });
+    if (G) {
+      if (!OFF) { OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; }
+      const o = OFF.getContext('2d');
+      o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
+      o.clearRect(0, 0, W, H);
+      revealLayer(o, p, t, L);
+      const n = 16, bh = H / n, r = rng(808);
+      for (let i = 0; i < n; i++) {
+        const t0 = T.open[0] + r() * 0.22, k = E.outCubic(seg(t, t0, t0 + 0.13));
+        if (k <= 0) continue;
+        const dx = (i % 2 ? 1 : -1) * (1 - k) * W * 0.6;
+        ctx.drawImage(OFF, 0, i * bh, W, bh + 1, dx, i * bh, W, bh + 1);
+        if (k < 1) { ctx.fillStyle = rgba(i % 2 ? MAGENTA : CYAN, 0.7 * (1 - k)); ctx.fillRect(dx, i * bh, W, 3); }
+      }
+    } else {
+      const half = lerp(4, W / 2 + 40, op);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(CX - half, -40, half * 2, H + 80); ctx.clip();
+      revealLayer(ctx, p, t, L);
+      ctx.restore();
+      // bright edges of the opening (a glow, never a full-screen flash)
+      if (op < 1) {
+        for (const sgn of [-1, 1]) sprite(ctx, 'Line_Glow', CX + sgn * half, CY, 60, 900, { color: '#FFFFFF', alpha: 1 - op * 0.6, blend: 'lighter' });
+        sprite(ctx, 'Glow', CX, CY, 900, 900, { color: '#FFFFFF', alpha: 0.5 * Math.sin(op * Math.PI), blend: 'lighter' });
+      }
     }
-    ring(ctx, 'Ring_Shock', CX, CY, t - T.open[1], 0.7, 80, 760, c, 0.9);
-    if (L === 'legend') ring(ctx, 'Ring_Shock', CX, CY, t - T.open[1] - 0.15, 0.7, 80, 760, TIERS[p.tier].d, 0.8);
-    // caption + typed rarity + name
+    ring(ctx, 'Ring_Shock', CX, CY, t - T.open[1], 0.7, 80, 760, G ? CYAN : c, 0.9);
+    if (big) ring(ctx, 'Ring_Shock', CX, CY, t - T.open[1] - 0.15, 0.7, 80, 760, G ? MAGENTA : TIERS[p.tier].d, 0.8);
+    // the counter comes back on top, then caption, typed rarity, subtitle and the card
+    const kc = E.outBack(seg(t, T.counter, T.counter + 0.4), 1.6);
+    counterPlate(ctx, CX, lerp(-80, 64, kc), p.power, p.tier, seg(t, T.counter, T.counter + 0.15), 0, { scale: 0.8, t });
     const ca = seg(t, T.caption, T.caption + 0.25);
-    if (ca > 0) label(ctx, p.caption, CX, 40, 22, '#FFFFFF', { alpha: ca, outline: INK, ow: 7 });
-    typedTitle(ctx, p, t, T.title, 100, 84, '!!');
+    if (ca > 0) label(ctx, p.caption, CX, 136, 22, '#FFFFFF', { alpha: ca, outline: INK, ow: 7 });
+    typedTitle(ctx, p, t, T.title, 190, 76, '!!');
     const sa = seg(t, T.subtitle, T.subtitle + 0.3);
     if (sa > 0) {
       const s = lerp(1.4, 1, E.outBack(sa, 2));
-      word(ctx, (p.source === 'Splice' ? 'SPLICED!' : 'HATCHED!'), CX, 178, 28 * s, { alpha: sa, fill: () => ['#FFFFFF', '#FFF3B0', '#C99A1A'] });
+      word(ctx, (p.source === 'Splice' ? 'SPLICED!' : 'HATCHED!'), CX, 258, 28 * s, { alpha: sa, fill: () => ['#FFFFFF', '#FFF3B0', '#C99A1A'] });
     }
     infoPlate(ctx, p, t, ...T.plate, { y: 574 });
     if (T.announce) {
       const k2 = E.outBack(seg(t, T.announce, T.announce + 0.35), 1.4) * (1 - seg(t, T.end - 0.4, T.end));
       if (k2 > 0) {
-        const y = lerp(-50, 34, k2), w = 520;
+        const y = lerp(-50, 34, k2), w = 440;
         ctx.save(); ctx.translate(W - w / 2 - 18, y);
         rrect(ctx, -w / 2, -22 + 4, w, 44, 22); ctx.fillStyle = '#7A0A1E'; ctx.fill();
         rrect(ctx, -w / 2, -22, w, 44, 22); ctx.fillStyle = CREAM; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = UI_INK; ctx.stroke();
@@ -1001,10 +1211,17 @@ function sceneRun(ctx, p, t) {
   }
   ctx.restore();
   tapHint(ctx, t, 0.6);
+  if (G) { // tier 12: slices of the frame jump sideways in short bursts
+    const pulse = (period, on) => ((t % period) < on ? 1 : 0);
+    const inTunnel = t >= T.gates[K - 1] && t < T.black[0] ? 0.35 * pulse(0.55, 0.12) : 0;
+    const onScreen = t >= T.tear[0] && t < T.screen[1] ? 0.55 * pulse(0.4, 0.14) : 0;
+    const onCard = t >= T.open[1] + 0.5 ? 0.3 * pulse(1.3, 0.1) : 0;
+    glitchSlices(ctx, t, Math.max(inTunnel, onScreen, onCard), 3);
+  }
 }
 
 // ------------------------------------------------------------------ entry points
-const SCENES = { pop: scenePop, shine: sceneShine, climb: sceneClimb, run: sceneRun, legend: sceneRun };
+const SCENES = { pop: scenePop, shine: sceneShine, climb: sceneClimb, run: sceneRun, legend: sceneRun, glitch: sceneRun };
 let CTX;
 function renderAt(level, t) {
   const p = PREVIEWS[level];

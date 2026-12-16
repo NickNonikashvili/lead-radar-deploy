@@ -5,7 +5,7 @@ One transparent portrait per reveal level, framed to the creature, three-quarter
 
     ../Mutant_Reveal/tools/portraits/<Name>.png   (768 x 768)
 
-    python render_reveal_portraits.py [--quick]
+    python render_reveal_portraits.py [--quick] [-- Name ...]   (names from CAST: render only those)
 """
 import math
 import os
@@ -28,6 +28,7 @@ CAST = [  # file name, body, traits, aura
     ("Dragon_Gold", "Dragon", ["Horns"], "Gold"),
     ("Kitsune_Rainbow", "Kitsune", ["Horns", "Wings"], "Rainbow"),
     ("Leviathan_Gold_Crown", "Leviathan", ["Crown"], "Gold"),
+    ("Glitch_Shadow_Horns", "Glitch", ["Horns"], "Shadow"),
 ]
 
 
@@ -56,7 +57,10 @@ def main():
     bpy.context.scene.render.film_transparent = True
     M.COLL = core.ensure_collection("Marketing")
     B.sunny_lights()
+    only = [a for a in sys.argv[sys.argv.index("--") + 1:] if not a.startswith("-")] if "--" in sys.argv else []
     for name, body, traits, aura in CAST:
+        if only and name not in only:
+            continue
         portrait(body, traits, aura, os.path.join(OUT, name + ".png"), 384 if quick else 768, 16 if quick else 96)
         print("wrote", name)
     shutil.rmtree(M.TMP, ignore_errors=True)
