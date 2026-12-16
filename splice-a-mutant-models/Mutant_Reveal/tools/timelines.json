@@ -1,0 +1,313 @@
+{
+ "pop": {
+  "name": "Blob",
+  "tier": "Common",
+  "baseTier": "Common",
+  "base": 1,
+  "power": 1,
+  "steps": [],
+  "T": {
+   "dim": [
+    0,
+    0.25
+   ],
+   "eggIn": [
+    0.05,
+    0.35
+   ],
+   "wobble": [
+    0.35,
+    1
+   ],
+   "squash": [
+    1,
+    1.12
+   ],
+   "burst": 1.12,
+   "mutantIn": [
+    1.12,
+    1.45
+   ],
+   "plate": [
+    1.35,
+    1.7
+   ],
+   "tap": 2,
+   "end": 3.4
+  }
+ },
+ "shine": {
+  "name": "Horned Wolf",
+  "tier": "Epic",
+  "baseTier": "Epic",
+  "base": 60,
+  "power": 69,
+  "steps": [
+   {
+    "label": "HORNS +15%",
+    "power": 69,
+    "tier": "Epic"
+   }
+  ],
+  "T": {
+   "dim": [
+    0,
+    0.3
+   ],
+   "eggIn": [
+    0.1,
+    0.4
+   ],
+   "wobble": [
+    0.45,
+    1.9
+   ],
+   "cracks": [
+    0.95,
+    1.45,
+    1.9
+   ],
+   "charge": [
+    1.9,
+    2.2
+   ],
+   "burst": 2.2,
+   "mutantIn": [
+    2.2,
+    2.6
+   ],
+   "title": 2.25,
+   "confetti": 2.3,
+   "plate": [
+    2.6,
+    3
+   ],
+   "tap": 3.2,
+   "end": 4.6
+  }
+ },
+ "climb": {
+  "name": "Gold Horned Dragon",
+  "tier": "Mythic",
+  "baseTier": "Mythic",
+  "base": 550,
+  "power": 1139,
+  "steps": [
+   {
+    "label": "HORNS +15%",
+    "power": 633,
+    "tier": "Mythic"
+   },
+   {
+    "label": "GOLD AURA ×1.8",
+    "power": 1139,
+    "tier": "Mythic"
+   }
+  ],
+  "T": {
+   "dim": [
+    0,
+    0.4
+   ],
+   "eggIn": [
+    0.1,
+    0.4
+   ],
+   "steps": [
+    0.55,
+    1.05,
+    1.48,
+    1.85,
+    2.168,
+    2.441
+   ],
+   "chain": [
+    2.831,
+    3.331
+   ],
+   "crack": [
+    3.831,
+    4.281
+   ],
+   "burst": 4.281,
+   "mutantIn": [
+    4.281,
+    4.681
+   ],
+   "title": 4.431,
+   "confetti": 4.381,
+   "plate": [
+    5.071,
+    5.471
+   ],
+   "tap": 5.671,
+   "end": 7.171
+  }
+ },
+ "run": {
+  "name": "Rainbow Winged Kitsune",
+  "tier": "Chromatic",
+  "baseTier": "Legendary",
+  "base": 420,
+  "power": 3360,
+  "steps": [
+   {
+    "label": "HORNS +15%",
+    "power": 483,
+    "tier": "Legendary"
+   },
+   {
+    "label": "WINGS +45%",
+    "power": 672,
+    "tier": "Mythic"
+   },
+   {
+    "label": "RAINBOW AURA ×5",
+    "power": 3360,
+    "tier": "Chromatic"
+   }
+  ],
+  "T": {
+   "fade": [
+    0,
+    0.45
+   ],
+   "gates": [
+    1.4,
+    2.075,
+    2.683,
+    3.229,
+    3.721
+   ],
+   "arrive": [
+    3.821,
+    4.571
+   ],
+   "chain": [
+    4.821,
+    5.541,
+    6.261
+   ],
+   "black": [
+    7.061,
+    7.411
+   ],
+   "beats": [
+    7.661,
+    8.161
+   ],
+   "collapse": [
+    8.611,
+    8.861
+   ],
+   "line": [
+    8.861,
+    9.161
+   ],
+   "open": [
+    9.161,
+    9.511
+   ],
+   "mutantIn": [
+    9.211,
+    9.761
+   ],
+   "caption": 9.561,
+   "title": 9.811,
+   "subtitle": 10.731,
+   "plate": [
+    11.081,
+    11.481
+   ],
+   "announce": null,
+   "tap": 11.681,
+   "end": 13.481
+  }
+ },
+ "legend": {
+  "name": "Crowned Gold Leviathan",
+  "tier": "Eternal",
+  "baseTier": "Cosmic",
+  "base": 35000,
+  "power": 132300,
+  "steps": [
+   {
+    "label": "CROWN +110%",
+    "power": 73500,
+    "tier": "Cosmic"
+   },
+   {
+    "label": "GOLD AURA ×1.8",
+    "power": 132300,
+    "tier": "Eternal"
+   },
+   {
+    "label": "COLOSSAL SIZE!",
+    "power": 132300,
+    "tier": "Eternal"
+   }
+  ],
+  "T": {
+   "fade": [
+    0,
+    0.45
+   ],
+   "gates": [
+    1.27,
+    1.809,
+    2.279,
+    2.687,
+    3.042,
+    3.351,
+    3.62,
+    3.86,
+    4.1,
+    4.34
+   ],
+   "arrive": [
+    4.44,
+    5.19
+   ],
+   "chain": [
+    5.44,
+    6.16,
+    6.88
+   ],
+   "black": [
+    7.68,
+    8.03
+   ],
+   "beats": [
+    8.28,
+    8.78,
+    9.28
+   ],
+   "collapse": [
+    9.73,
+    9.98
+   ],
+   "line": [
+    9.98,
+    10.28
+   ],
+   "open": [
+    10.28,
+    10.63
+   ],
+   "mutantIn": [
+    10.33,
+    10.88
+   ],
+   "caption": 10.68,
+   "title": 10.93,
+   "subtitle": 11.71,
+   "plate": [
+    12.06,
+    12.46
+   ],
+   "announce": 12.06,
+   "tap": 12.66,
+   "end": 14.46
+  }
+ }
+}
