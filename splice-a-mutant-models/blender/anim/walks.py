@@ -302,7 +302,10 @@ def make_plan(rig):
         for lg in P.legs:
             if k["gait"] == "walk4":
                 order = {("L", 2): 0.0, ("L", 1): 0.25, ("R", 2): 0.5, ("R", 1): 0.75}
-                lg.phase = order.get((lg.side, lg.idx), 0.0)
+                if lg.n >= 3 and lg.idx == 3:       # a third pair (six-legged sprawlers): opposite the front pair
+                    lg.phase = (order[(lg.side, 1)] + 0.5) % 1.0
+                else:
+                    lg.phase = order.get((lg.side, lg.idx), 0.0)
             else:
                 lg.phase = 0.0 if (lg.idx + (0 if lg.side == "L" else 1)) % 2 == 1 else 0.5
         # one stride for every leg (longer legs swing through a smaller angle), so no foot slides
@@ -563,6 +566,11 @@ def pose(P, p):
             amp = k.get("wing", 0)
             up = 0.5 - 0.5 * math.cos(TAU * f * p)
             add(n, roll=(-1 if sd == "L" else 1) * amp * (up - 0.3))
+        if fam != "tentacle" and k.get("tent"):  # tentacles on a floater or swimmer (Jellyfish, Null): a slow wave
+            tents = sorted([n for n in P.names if re.match(r"^Tent\d+$", n)], key=lambda n: int(n[4:]))
+            for i, n in enumerate(tents):
+                ph = TAU * (p + i / max(1, len(tents)))
+                add(n, yaw=k["tent"] * math.sin(ph), pitch=k.get("tent_pitch", 0.5 * k["tent"]) * math.sin(ph + 1.3))
     res = {}
     for n, (eul, t, Rx) in out.items():
         R = rot_c(*eul)
