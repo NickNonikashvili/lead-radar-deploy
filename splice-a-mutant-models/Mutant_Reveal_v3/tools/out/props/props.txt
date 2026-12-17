@@ -1,0 +1,12 @@
+Reveal_GateRing           32 parts   2464 tris  13.4x13.4x1.4 studs
+Reveal_GateSkin            1 parts    544 tris  11.0x11.0x1.6 studs
+Reveal_GateChunk           1 parts     20 tris  0.8x0.8x1.2 studs
+Reveal_Core               16 parts   1936 tris  2.5x2.6x2.6 studs
+Reveal_Shockwave           1 parts    432 tris  2.0x2.0x0.0 studs
+Reveal_LaunchPad           2 parts   1496 tris  7.5x7.5x3.7 studs
+Reveal_Beam                1 parts     24 tris  0.4x0.4x1.0 studs
+Reveal_SunburstBlade       1 parts     12 tris  4.4x0.1x22.0 studs
+Reveal_ShaftBits           4 parts    658 tris  24.2x17.3x17.1 studs
+Reveal_CounterPlate        3 parts    292 tris  4.6x0.3x1.8 studs
+Reveal_Glyphs             50 parts  27226 tris  21.2x0.5x12.9 studs
+Reveal_Platform            2 parts   2328 tris  10.9x10.9x5.9 studs

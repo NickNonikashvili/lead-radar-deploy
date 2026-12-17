@@ -52,7 +52,7 @@ def beats(T):
     for i in idx:
         if T["strain"][i] >= 0.25:
             out.append((hits[i] - T["strain"][i] * 0.6, "Strain before gate %d" % (i + 1)))
-        out.append((hits[i] + 0.1, "GATE %d → %s · 1 in %s" % (i + 1, TN[i + 2], V[i + 2])))
+        out.append((hits[i] + 0.2, "GATE %d: %s · 1 in %s" % (i + 1, TN[i + 2], V[i + 2])))
     out.append((T["arc"][0] + 0.55 * (T["arc"][1] - T["arc"][0]), "Arc to the summit"))
     out.append((T["arc"][1] + 0.6 * (T["lock"] - T["arc"][1]), "Roll toward 1 in %s" % T["X_text"]))
     out.append((T["lock"] + 0.05, "LOCK · 1 in %s" % T["X_text"]))

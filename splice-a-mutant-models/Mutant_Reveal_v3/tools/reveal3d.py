@@ -5,7 +5,12 @@ The reveal is one 3D shot list: a glowing specimen core sits on a launch pad, bl
 (one ring per tier, shattering as the core punches through), arcs over onto a summit platform, cracks open, and the
 mutant drops out onto the platform. A 3D "1 in X" counter rides at the top of the screen and climbs gate by gate.
 
-    python reveal3d.py LEVEL [--still 1.2,3.4] [--frames A:B] [--res 960x540] [--samples 12] [--out DIR]
+    python reveal3d.py LEVEL [--still 1.2,card+1.4] [--frames A:B] [--res 960x540] [--samples 12] [--out DIR]
+                             [--nomb] [--threads N] [--every N/K]
+
+--still takes seconds or a beat name plus an offset (card+1.4). --every 2/0 renders every 2nd frame starting at 0 (run
+two processes, 2/0 and 2/1, to share the machine); frames that already exist are skipped. The previews were rendered
+with --res 800x450 --samples 6 --nomb and scaled to 1280 x 720 by finish.py.
 
 LEVEL is one of pop, shine, climb, ascend, legend, glitch. Frames go to DIR/f_0000.png ... and the timeline (all the
 beat times, used by the sound and the end-card overlay) to DIR/timeline.json.

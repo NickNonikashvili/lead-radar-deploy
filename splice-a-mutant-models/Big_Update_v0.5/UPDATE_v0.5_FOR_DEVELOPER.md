@@ -759,7 +759,10 @@ every hit. After the last gate, the core arcs onto a summit platform. The counte
 and locks with a pop, then the core cracks and bursts, and the mutant drops out and lands. The **end card keeps
 the v2 look** (counter at the top, rarity word, mutant, name + NEW!, chips, buttons, world-news chip).
 
-**What is gone.** The ribbons, the 2D egg, the 2D tunnel, Power, Rank and "TIER UP", and full-screen flashes.
+**What is gone.** The ribbons (the title is now 3D letters that slam in), the 2D egg, the 2D tunnel, Power,
+Rank and "TIER UP", and full-screen flashes. The card chips are now "1 in X", the variants (aura, size,
+mutation) and the source (stand name or "Spliced"). There are no income or damage chips on the reveal; those
+show in the Inventory.
 
 **Slower, rank by rank.** The first gates come fast (about 0.6 s apart). Later gaps grow to 2.1 s, or 2.9 s
 for tier 12, with a "strain" beat before each hard hit. Six timing levels; a tier uses its level's timing and
@@ -769,9 +772,9 @@ stops after its own number of gates.
 |---|---|---|
 | `1_Pop_Uncommon` | Common, Uncommon | 5.8 s |
 | `2_Shine_Epic` | Rare, Epic | 8.9 s |
-| `3_Climb_Mythic` | Legendary, Mythic | 12.1 s |
+| `3_Climb_Mythic` | Legendary, Mythic | 12.2 s |
 | `4_Ascend_Celestial` | Chromatic, Divine, Celestial | 17.0 s |
-| `5_Legend_Eternal` | Cosmic, Eternal | 20.4 s |
+| `5_Legend_Eternal` | Cosmic, Eternal | 20.5 s |
 | `6_Glitch_Tier12` | `?@$73.gndkx!` | 24.2 s |
 
 **How to build it.**
@@ -779,7 +782,10 @@ stops after its own number of gates.
 - The camera is `Scriptable` and is set every frame. There are 7 shot types (launch, chase, orbit, top, fly-by,
   summit wide and summit hero), with shake from smooth noise.
 - 3D props are in `../Mutant_Reveal_v3/3_Models/` (`Reveal_Core`, `Reveal_GateRing`, `Reveal_CounterPlate` and others).
-- The counter is a `SurfaceGui` on `Reveal_CounterPlate`, placed in front of the camera every frame.
+- The counter is a `SurfaceGui` on `Reveal_CounterPlate`, placed in front of the camera every frame. Make the
+  small tier word on it bigger if it reads too small on phones.
+- The previews are low-resolution renders with no motion blur. In the game these are live parts and will look
+  sharper.
 
 **Rules kept.**
 - Tap anywhere to skip, which jumps to the end card.

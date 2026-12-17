@@ -18,11 +18,14 @@ def level(key, name, path):
     for i, h in enumerate(T["hits"]):
         k = i + 2
         sd = T["strain"][i]
-        if sd > 0:
+        if sd > 0 and k == 12:
+            add(h - sd, "TEAR", "The core jams in the last gate's skin. The world tears: rocks, streaks and hoops jump in blocks, the camera jumps, torn cyan/magenta bars slide across (slow pulse 1 of 3), the counter's digits scramble.", "heartbeat + torn square-wave blips")
+        elif sd > 0:
             add(h - sd, "Strain", "The core slows and presses into gate %d's skin; the dome bulges, everything trembles." % (i + 1), "heartbeat")
         add(h, "GATE %d → %s" % (i + 1, TN[k].upper() if k < 12 else TN[k]),
-            "Ring shatters (16 pieces fly out), shockwave, sparks. Zone turns %s. Counter hits **1 in %s**, tier word flips to **%s**, number pops." % (TN[k], V[k], TN[k].upper() if k < 12 else TN[k]),
-            "slam (sub kick + crash + glass) + gong on %s's note" % TN[k])
+            ("Ring shatters (16 pieces fly out), shockwave, sparks. Zone turns %s. Counter hits **1 in %s**, tier word flips to **%s**, number pops." % (TN[k], V[k], TN[k].upper()) if k < 12 else
+             "The ring tears apart (cyan/magenta pieces), torn bars pulse (2 of 3). Zone turns cyan/magenta. Counter hits **1 in 1Qa**, tier word becomes %s, scrambling." % TN[k]),
+            ("slam (sub kick + crash + glass) + gong on %s's note" % TN[k]) if k < 12 else "slam + out-of-tune gong + glitch blips")
         prev = h
     a0, a1 = T["arc"]
     add(a0, "Arc", "The core flies out of the top of the shaft and arcs over to the summit platform.", "long whoosh")
