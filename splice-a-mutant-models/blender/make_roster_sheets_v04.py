@@ -221,7 +221,20 @@ def showcase(src, path, bodies=("Wolf", "Owl", "Mammoth", "Minotaur"), cols=3, s
             ImageDraw.Draw(glow).ellipse([sc * 0.1, sc * 0.2, sc * 0.9, sc * 0.95], fill=hexc(col, 55))
             blk.alpha_composite(glow.filter(ImageFilter.GaussianBlur(sc * 0.12)), (cx, band + pad))
             if os.path.exists(f):
-                art = Image.open(f).convert("RGBA").resize((sc, sc), Image.LANCZOS)
+                art = Image.open(f).convert("RGBA")
+                box = art.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()   # skip the faint shadow
+                if box:
+                    side = int(max(box[2] - box[0], box[3] - box[1]) * 1.1)
+                    cxm, cym = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+                    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+                    sq.alpha_composite(art.crop((cxm - side // 2, cym - side // 2, cxm - side // 2 + side,
+                                                 cym - side // 2 + side)))
+                    art = sq
+                art = art.resize((sc, sc), Image.LANCZOS)
+                fade = Image.new("L", (sc, sc), 0)      # fade the cut-off shadow out toward the edges
+                ImageDraw.Draw(fade).rectangle([sc * 0.1, sc * 0.1, sc * 0.9, sc * 0.9], fill=255)
+                fade = fade.filter(ImageFilter.GaussianBlur(sc * 0.05))
+                art.putalpha(ImageChops.multiply(art.getchannel("A"), fade))
                 blk.alpha_composite(art, (cx, band + pad))
             else:
                 d.text((cx + sc // 2, band + pad + sc // 2), "missing", font=pow_f, fill=hexc("#FF4F4F"), anchor="mm")
