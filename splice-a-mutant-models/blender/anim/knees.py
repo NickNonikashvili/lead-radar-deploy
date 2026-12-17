@@ -16,7 +16,7 @@ import bmesh
 from mathutils import Vector
 
 STEP_FAMILIES = {"quad", "sprawl", "insect6", "insect4", "arach8", "biped", "bird", "march", "flapwalk", "ape"}
-OPTIONAL = ("Trait_", "Aura_", "Element_", "Feral")
+OPTIONAL = ("Trait_", "Aura_", "Element_", "Feral", "Mutation_")
 
 
 def shape_prims(prims):
