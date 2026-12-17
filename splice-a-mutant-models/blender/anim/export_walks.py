@@ -4,9 +4,9 @@ Export the walk animations for Roblox.
     python anim/export_walks.py OUT_DIR [Body,Body,...] [--no-fbx]
 
 Writes
-    OUT_DIR/2_Rigged_Kits/Kit_<Body>.fbx      the full kit (every trait, aura, element, Feral), cut at the joints:
+    OUT_DIR/2_Rigged_Kits/Kit_<Body>.fbx      the full kit (every trait, aura, element, mutation, Feral), cut at the joints:
                                               parts are named <Group>@<Bone>[__Neon_..], plus Rig_* joint markers
-    OUT_DIR/3_Animations/MutantWalks.rbxmx    a Folder with 32 looping KeyframeSequences Walk_<Body>
+    OUT_DIR/3_Animations/MutantWalks.rbxmx    a Folder with one looping KeyframeSequence Walk_<Body> per body (64)
     OUT_DIR/3_Animations/walk_data.json       per body: family, cycle time, natural speed, bones (name, parent, joint)
     OUT_DIR/3_Animations/MutantWalkData.lua   the same numbers as a Luau table (data only)
 
