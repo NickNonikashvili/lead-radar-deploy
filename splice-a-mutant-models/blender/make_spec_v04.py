@@ -12,6 +12,7 @@ OUT_DIR gets:
 If the mutation builder (sam/mutations_v04.py) can be imported (it needs Blender's bpy), its ROBLOX_FX
 table is added to the spec and the data. Without bpy the files are written without it.
 """
+import ast
 import json
 import math
 import os
@@ -29,10 +30,25 @@ try:  # optional: the mutation builder's particle notes
 except Exception:
     FX = {}
 
+def _palette():
+    """name -> hex from sam/core.py PALETTE, read as data (no Blender needed)."""
+    for node in ast.parse(open(os.path.join(HERE, "sam", "core.py")).read()).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "PALETTE" for t in node.targets):
+            return dict(ast.literal_eval(node.value))
+    return {}
+
+
+PAL = _palette()
+
+
+def body_hex(b):
+    return b.get("hex") or PAL.get(b.get("color"), "")
+
+
 TRAIT_GROUPS = {}
 try:
     from sam import traits_v04 as _tr
-    TRAIT_GROUPS = dict(getattr(_tr, "RIG_GROUP", {}))
+    TRAIT_GROUPS = dict(getattr(_tr, "TRAIT_RIG", {}))
 except Exception:
     TRAIT_GROUPS = {}
 
@@ -80,7 +96,7 @@ def body_rows():
     for b in R.ALL_BODIES:
         rows.append(dict(name=b["name"], new=b["new"], tier=b["tier"], tier_shown=R.tier_shown(b["tier"]),
                          power=b["power"], income=b["income"], price=b["price"], how=b["how"],
-                         family=b.get("family"), concept=b.get("concept")))
+                         family=b.get("family"), color=body_hex(b), concept=b.get("concept")))
     return rows
 
 
@@ -98,6 +114,10 @@ def write_json(out, pools):
         mutations=[dict(id=i, name=n, income_mult=m, how=h, look=l, fx=FX.get(i))
                    for i, n, m, h, l in R.MUTATIONS],
         event_marks=[dict(id=i, income_mult=m, event=e) for i, m, e in R.EVENT_MARKS],
+        weathers=dict(roll="once at the start of each in-game day (20 minutes), for the whole server",
+                      clear_chance=R.WEATHER_NONE,
+                      list=[dict(id=i, chance=c, minutes=mi, what=wh) for i, c, mi, wh in R.WEATHERS]),
+        haunted_hour=R.HAUNTED_HOUR,
         mutation_rules=dict(stack="1 + sum(mult - 1)", max_per_mutant=3, splice_keep_chance=0.25,
                             event_marks_count=True),
     )
@@ -174,12 +194,12 @@ def write_spec(out, pools):
     w("Income and price of a new body sit between the live bodies on either side of its power, on a log scale, "
       "so nothing jumps the economy. **New** bodies are in bold.")
     w("")
-    w("| Body | Tier | Power | Base income | Price | How to get it |")
-    w("|---|---|---|---|---|---|")
+    w("| Body | Tier | Power | Base income | Price | How to get it | Colour |")
+    w("|---|---|---|---|---|---|---|")
     for b in R.ALL_BODIES:
         nm = "**%s** (new)" % b["name"] if b["new"] else b["name"]
-        w("| %s | %s | %s | %s | %s | %s |" % (nm, shown(b["tier"]), num(b["power"]), short(b["income"]),
-                                               short(b["price"]), b["how"]))
+        w("| %s | %s | %s | %s | %s | %s | `%s` |" % (nm, shown(b["tier"]), num(b["power"]), short(b["income"]),
+                                                      short(b["price"]), b["how"], body_hex(b)))
     w("")
     w("### 1.1 What each new body looks like")
     w("")
@@ -291,6 +311,22 @@ def write_spec(out, pools):
       "never players, and the strike is a short bolt and a spark at the mutant, never a full-screen flash.")
     w("- **Where it shows:** the Dex and mutant cards list mutations under the traits, each in its own colour, "
       "with its multiplier.")
+    w("- **The rates are a first pass**, set so that the stronger a mutation is, the rarer it is (from a few "
+      "percent per mutant per hour for Overgrown and Frozen, down to well under 0.1% for Radiant). Tune them "
+      "with real play data.")
+    w("")
+    w("**Weather.** At the start of each in-game day (20 minutes) the server rolls one weather:")
+    w("")
+    w("| Weather | Chance per day | Lasts | What happens |")
+    w("|---|---|---|---|")
+    w("| Clear | %d%% | | nothing |" % round(100 * R.WEATHER_NONE))
+    for i, c, mi, wh in R.WEATHERS:
+        nm = "Solar Eclipse" if i == "SolarEclipse" else i
+        w("| %s | %d%% | %d min | %s |" % (nm, round(100 * c), mi, wh))
+    w("")
+    w("Weather shows as a tint and a few particles over the island, never a flash. Thunderstorm lightning is a "
+      "short bolt at the struck mutant. **Haunted Hour** is a new lab event every %d minutes for %d minutes: %s."
+      % (R.HAUNTED_HOUR["every_minutes"], R.HAUNTED_HOUR["minutes"], R.HAUNTED_HOUR["what"]))
     w("")
     if FX:
         w("### 3.1 Effects in Roblox")

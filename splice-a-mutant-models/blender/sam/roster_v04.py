@@ -262,16 +262,16 @@ MUTATIONS = [
      "Snowfall weather (new): every minute, 2% for each mutant in the garden",
      "an icy crust on the top of the body, icicles hanging underneath, frost on the tips"),
     ("Overgrown", "Overgrown", 1.4,
-     "Resting next to plant decor (Flower Patch, Glow Fern, Goo Lily, Giant Mushroom, Mutant Tree): 3% every 10 minutes",
+     "Resting next to plant decor (Flower Patch, Glow Fern, Goo Lily, Giant Mushroom, Mutant Tree): 1% every 10 minutes",
      "moss patches, creeping vines and a few small glowing flowers"),
     ("Fossilized", "Fossilized", 1.7,
      "Sandstorm weather (new): every minute, 2% for each mutant in the garden",
      "stone crust plates with spiral fossil prints and cracks"),
     ("Shocked", "Shocked", 1.8,
-     "Thunderstorm weather (new): lightning strikes one garden mutant every 20 seconds",
+     "Thunderstorm weather (new): lightning strikes one random mutant in each garden every 90 seconds",
      "yellow lightning arcs crawling over the body, with spark points"),
     ("Moonlit", "Moonlit", 2.0,
-     "Goo Moon nights: every minute, 1% for each mutant in the garden",
+     "Goo Moon nights: every minute, 0.2% for each mutant in the garden",
      "silver crescent marks on the body and small moon motes floating around it"),
     ("Molten", "Molten", 2.2,
      "Meteor showers: a garden mutant within 12 studs of an impact",
@@ -280,16 +280,16 @@ MUTATIONS = [
      "Pets smashing Big Crystals or Frost Geodes: 1 in 300 per break",
      "clusters of pink and blue crystals growing out of the back and shoulders"),
     ("Ghostly", "Ghostly", 3.0,
-     "Haunted Hour lab event (new, every 2 hours for 3 minutes): 1 in 20 for each garden mutant",
+     "Haunted Hour lab event (new, every 2 hours for 3 minutes): 1 in 50 for each garden mutant",
      "pale glowing wisps curling around the body and a faint ghost flame on the back"),
     ("Cursed", "Cursed", 4.0,
-     "Beating The Abomination: 10% for each pet that fought",
+     "Beating The Abomination: 3% for each pet that fought",
      "dark chains wrapped around the body, glowing purple runes and wisps of purple smoke"),
     ("Radiant", "Radiant", 5.0,
      "Solar Eclipse weather (new, very rare, 2 minutes): every minute, 1% for each garden mutant",
      "a golden sun corona behind the head and gold veins glowing on the body"),
     ("Galactic", "Galactic", 6.0,
-     "Pets smashing Star Shards or Void Geodes in the Cosmic Rift: 1 in 1,000 per break; 1% from the Void stand",
+     "Pets smashing Star Shards or Void Geodes in the Cosmic Rift: 1 in 1,000 per break; 1% of mutants bought at the Void stand",
      "star speckles and nebula patches across the body, with tiny stars circling it"),
     ("Corrupted", "Corrupted", 10.0,
      "When anyone in the server breaks reality (a tier 12 birth): 2% for each garden mutant in that server",
@@ -299,3 +299,17 @@ MUTATION_IDS = [m[0] for m in MUTATIONS]
 # the four live event marks count as mutations too (they already exist in the game, with no look on the model)
 EVENT_MARKS = [("Irradiated", 1.5, "Radiation Surge"), ("Drenched", 1.3, "Mutagen Rain"),
                ("Blooming", 1.4, "Biomass Bloom"), ("Starlit", 2.0, "Celestial Clash")]
+
+# new weathers: at the start of each in-game day (20 minutes) one weather is rolled for the server
+WEATHERS = [
+    # (id, chance per day, minutes, what it does)
+    ("Snowfall", 0.20, 3, "snow drifts over the island; garden mutants can freeze (Frozen)"),
+    ("Sandstorm", 0.18, 3, "a sand haze rolls in; garden mutants can fossilize (Fossilized)"),
+    ("Thunderstorm", 0.20, 3, "dark clouds and rain; lightning strikes garden mutants (Shocked)"),
+    ("SolarEclipse", 0.02, 2, "the sun goes dark with a gold ring; garden mutants can turn Radiant"),
+]
+WEATHER_NONE = 0.40   # clear day
+# new lab event, next to Radiation Surge, Mutagen Rain, Biomass Bloom and Celestial Clash
+HAUNTED_HOUR = dict(every_minutes=120, minutes=3,
+                    what="the lab lights dim green, ghost wisps drift through the gardens; mutants can turn Ghostly")
+
