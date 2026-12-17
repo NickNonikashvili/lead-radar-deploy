@@ -118,7 +118,7 @@ def lua_value(v, ind=""):
     if isinstance(v, str):
         return '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
     nxt = ind + "\t"
-    if isinstance(v, list):
+    if isinstance(v, (list, tuple)):
         if not v:
             return "{}"
         return "{\n" + "".join(nxt + lua_value(x, nxt) + ",\n" for x in v) + ind + "}"
@@ -296,15 +296,31 @@ def write_spec(out, pools):
         w("### 3.1 Effects in Roblox")
         w("")
         w("Each mutation is a mesh overlay part in every kit (section 4) plus the particles and lights below. "
-          "Reduced Motion: keep the mesh overlay and the lights, turn the particles off.")
+          "Reduced Motion: keep the mesh overlay, turn the particles off and hold every light steady. No light "
+          "ever changes brightness more than 3 times a second.")
         w("")
-        w("| Mutation | Particles and lights |")
-        w("|---|---|")
+        w("Kept light: with about 150 mutants on screen, each mutant keeps fewer than about 8 particles alive, "
+          "lights have Shadows off, and lights are switched on only for mutants near the camera (within about "
+          "60 studs, or the player's own garden). Sizes are in studs at Blob scale: multiply by the mutant's "
+          "scale. Every setting (colours, rate, lifetime, size, speed, acceleration, attachment) is in "
+          "`roster_v04.json` under `mutations[].fx`.")
+        w("")
+        w("| Mutation | What it does | Particles (per second, lifetime) | Light |")
+        w("|---|---|---|---|")
         for i in R.MUTATION_IDS:
-            fx = FX.get(i)
-            if isinstance(fx, dict):
-                fx = "; ".join("%s: %s" % (k, v) for k, v in fx.items())
-            w("| %s | %s |" % (i, fx or ""))
+            fx = FX.get(i) or {}
+            if not isinstance(fx, dict):
+                w("| %s | %s | | |" % (i, fx))
+                continue
+            parts = []
+            for pe in fx.get("particles") or []:
+                lt = pe.get("lifetime")
+                lt = "%g–%g s" % tuple(lt) if isinstance(lt, (list, tuple)) else "%s s" % lt
+                parts.append("%s (%g/s, %s)" % (pe.get("texture", "?"), pe.get("rate", 0), lt))
+            li = fx.get("light")
+            lt = ("%s, brightness %g, range %g" % (li["color"][0], li["brightness"], li["range"])
+                  + (" (%s)" % li["note"] if li.get("note") else "")) if li else "none"
+            w("| %s | %s | %s | %s |" % (i, fx.get("notes", ""), "; ".join(parts), lt))
         w("")
     w("---")
     w("")

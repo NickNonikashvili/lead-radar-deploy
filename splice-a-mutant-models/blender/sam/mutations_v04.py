@@ -1838,7 +1838,9 @@ ROBLOX_FX = dict(
         particles=[_pe("sharp four-point spark", [("NeonYellow", "#FFE83D"), ("NeonWhite", "#F4F7FF")], 5,
                        (0.15, 0.3), (0.3, 0.0), (4, 7), "body centre, Box shape the size of the body", 1.0,
                        (0.0, 0.3), drag=6, note="emit in bursts of 4-6 every 0.6-1.5 s instead of a steady rate")],
-        light=_light(("NeonYellow", "#FFE83D"), 1.4, 7, "flicker it: a random brightness 0..1.6 every 0.08 s"),
+        light=_light(("NeonYellow", "#FFE83D"), 1.4, 7,
+                     "flicker it gently: a new random brightness 0.6..1.6 every 0.35 s (never more than 3 "
+                     "changes a second); steady at 1.0 with Reduced Motion"),
         notes="Spark bursts plus a flickering yellow light (the light flicker is the cheapest strong effect)."),
     Moonlit=dict(
         particles=[_pe("soft round glow", [("NeonWhite", "#F4F7FF"), ("Lunar", "#D8DBEF")], 1.5, (3.0, 4.0),
@@ -1895,7 +1897,7 @@ ROBLOX_FX = dict(
                                                    ("Glitch", "#101014")], 5, (0.5, 1.0), (0.2, 0.2), (0.5, 1.5),
                        "top of the back", 1.0, (0.0, 0.0), accel=(0, 1.0, 0), spread=60,
                        note="Transparency 0 until the very end, then 1 (pixels blink out, no fade)")],
-        light=_light(("NeonMagenta", "#FF00D4"), 0.6, 5, "flicker it off for 1-2 frames every 1-3 s"),
+        light=_light(("NeonMagenta", "#FF00D4"), 0.6, 5, "dip it to 0.2 for 0.15 s every 1-3 s; steady with Reduced Motion"),
         notes="Pixels breaking off upward. Optional cheap glitch: every 1-3 s move the Mutation part 0.1 stud "
               "sideways for one frame."),
 )
