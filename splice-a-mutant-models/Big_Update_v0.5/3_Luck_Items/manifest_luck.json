@@ -1,0 +1,820 @@
+[
+ {
+  "name": "Item_LuckPotion_x2",
+  "category": "LuckItems",
+  "desc": "Luck Potion x2 (v0.5): chunky round flask, glowing liquid, clover on the cork, x2 badge on the front.",
+  "dims": [
+   2.1,
+   2.21,
+   3.63
+  ],
+  "tris": 3728,
+  "parts": [
+   {
+    "name": "Bottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 476
+   },
+   {
+    "name": "Bottle",
+    "cls": "paint",
+    "tris": 384
+   },
+   {
+    "name": "Liquid",
+    "cls": "paint",
+    "tris": 240
+   },
+   {
+    "name": "Liquid__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 588
+   },
+   {
+    "name": "Cork",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 716
+   },
+   {
+    "name": "Label",
+    "cls": "paint",
+    "tris": 1088
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   },
+   "bake_scale": 0.86
+  }
+ },
+ {
+  "name": "Item_LuckPotion_x5",
+  "category": "LuckItems",
+  "desc": "Luck Potion x5 (v0.5): chunky round flask, glowing liquid, clover on the cork, x5 badge on the front.",
+  "dims": [
+   2.27,
+   2.39,
+   3.93
+  ],
+  "tris": 3824,
+  "parts": [
+   {
+    "name": "Bottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 476
+   },
+   {
+    "name": "Bottle",
+    "cls": "paint",
+    "tris": 384
+   },
+   {
+    "name": "Liquid",
+    "cls": "paint",
+    "tris": 240
+   },
+   {
+    "name": "Liquid__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 588
+   },
+   {
+    "name": "Cork",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 716
+   },
+   {
+    "name": "Label",
+    "cls": "paint",
+    "tris": 1184
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   },
+   "bake_scale": 0.93
+  }
+ },
+ {
+  "name": "Item_LuckPotion_x10",
+  "category": "LuckItems",
+  "desc": "Luck Potion x10 (v0.5): chunky round flask, glowing liquid, clover on the cork, x10 badge on the front.",
+  "dims": [
+   2.99,
+   2.57,
+   4.22
+  ],
+  "tris": 3908,
+  "parts": [
+   {
+    "name": "Bottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 476
+   },
+   {
+    "name": "Bottle",
+    "cls": "paint",
+    "tris": 384
+   },
+   {
+    "name": "Liquid",
+    "cls": "paint",
+    "tris": 240
+   },
+   {
+    "name": "Liquid__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 588
+   },
+   {
+    "name": "Cork",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 716
+   },
+   {
+    "name": "Label",
+    "cls": "paint",
+    "tris": 1184
+   },
+   {
+    "name": "Extra",
+    "cls": "paint",
+    "tris": 84
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   },
+   "bake_scale": 1.0
+  }
+ },
+ {
+  "name": "Item_LuckPotion_x25",
+  "category": "LuckItems",
+  "desc": "Luck Potion x25 (v0.5): chunky round flask, glowing liquid, clover on the cork, x25 badge on the front.",
+  "dims": [
+   3.1,
+   2.78,
+   4.56
+  ],
+  "tris": 4330,
+  "parts": [
+   {
+    "name": "Bottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 476
+   },
+   {
+    "name": "Bottle",
+    "cls": "paint",
+    "tris": 384
+   },
+   {
+    "name": "Liquid",
+    "cls": "paint",
+    "tris": 240
+   },
+   {
+    "name": "Liquid__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 588
+   },
+   {
+    "name": "Cork",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 716
+   },
+   {
+    "name": "Label",
+    "cls": "paint",
+    "tris": 1564
+   },
+   {
+    "name": "Extra",
+    "cls": "paint",
+    "tris": 126
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   },
+   "bake_scale": 1.08
+  }
+ },
+ {
+  "name": "Item_LuckPotion_x100",
+  "category": "LuckItems",
+  "desc": "Luck Potion x100 (v0.5): chunky round flask, glowing liquid, clover on the cork, x100 badge on the front.",
+  "dims": [
+   3.19,
+   2.98,
+   4.9
+  ],
+  "tris": 4124,
+  "parts": [
+   {
+    "name": "Bottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 476
+   },
+   {
+    "name": "Bottle",
+    "cls": "paint",
+    "tris": 384
+   },
+   {
+    "name": "Liquid__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 192
+   },
+   {
+    "name": "Liquid__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 492
+   },
+   {
+    "name": "Cork",
+    "cls": "paint",
+    "tris": 236
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 716
+   },
+   {
+    "name": "Label",
+    "cls": "paint",
+    "tris": 376
+   },
+   {
+    "name": "Label__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 1192
+   },
+   {
+    "name": "Extra__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 36
+   },
+   {
+    "name": "Extra__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 24
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   },
+   "bake_scale": 1.16
+  }
+ },
+ {
+  "name": "Item_CloverLeaf",
+  "category": "LuckItems",
+  "desc": "Clover Leaf (v0.5 crafting drop from the Feral Wilds): one glowing four-leaf clover with a stem.",
+  "dims": [
+   3.08,
+   0.44,
+   3.08
+  ],
+  "tris": 848,
+  "parts": [
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 732
+   },
+   {
+    "name": "Glow__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 60
+   },
+   {
+    "name": "Glow",
+    "cls": "paint",
+    "tris": 56
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_CloverCharm_Bronze",
+  "category": "LuckItems",
+  "desc": "Bronze Clover charm (v0.5, equipped, permanent luck): a medal with a four-leaf clover.",
+  "dims": [
+   2.8,
+   0.58,
+   3.21
+  ],
+  "tris": 2260,
+  "parts": [
+   {
+    "name": "Ring",
+    "cls": "paint",
+    "tris": 320
+   },
+   {
+    "name": "Medal",
+    "cls": "paint",
+    "tris": 1116
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 688
+   },
+   {
+    "name": "Bail",
+    "cls": "paint",
+    "tris": 136
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_CloverCharm_Silver",
+  "category": "LuckItems",
+  "desc": "Silver Clover charm (v0.5, equipped, permanent luck): a medal with a four-leaf clover.",
+  "dims": [
+   2.8,
+   0.58,
+   3.21
+  ],
+  "tris": 2260,
+  "parts": [
+   {
+    "name": "Ring",
+    "cls": "paint",
+    "tris": 320
+   },
+   {
+    "name": "Medal",
+    "cls": "paint",
+    "tris": 1116
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 688
+   },
+   {
+    "name": "Bail",
+    "cls": "paint",
+    "tris": 136
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_CloverCharm_Gold",
+  "category": "LuckItems",
+  "desc": "Gold Clover charm (v0.5, equipped, permanent luck): a medal with a four-leaf clover.",
+  "dims": [
+   2.8,
+   0.58,
+   3.21
+  ],
+  "tris": 2260,
+  "parts": [
+   {
+    "name": "Ring",
+    "cls": "paint",
+    "tris": 320
+   },
+   {
+    "name": "Medal",
+    "cls": "paint",
+    "tris": 1116
+   },
+   {
+    "name": "Clover__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 688
+   },
+   {
+    "name": "Bail",
+    "cls": "paint",
+    "tris": 136
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Item_CloverCharm_Rainbow",
+  "category": "LuckItems",
+  "desc": "Rainbow Clover charm (v0.5, equipped, permanent luck): a medal with a four-leaf clover.",
+  "dims": [
+   2.8,
+   0.58,
+   3.21
+  ],
+  "tris": 2860,
+  "parts": [
+   {
+    "name": "Ring",
+    "cls": "paint",
+    "tris": 320
+   },
+   {
+    "name": "Medal",
+    "cls": "paint",
+    "tris": 1116
+   },
+   {
+    "name": "Clover__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 172
+   },
+   {
+    "name": "Clover__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 172
+   },
+   {
+    "name": "Clover__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 172
+   },
+   {
+    "name": "Clover__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 172
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 600
+   },
+   {
+    "name": "Bail",
+    "cls": "paint",
+    "tris": 136
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.35,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_LuckTotem",
+  "category": "LuckWorld",
+  "desc": "Luck Totem (x2) (v0.5): stone totem with a big glowing clover; placed by a player, gives luck to everyone in the server while it glows (~9 studs tall).",
+  "dims": [
+   5.33,
+   4.2,
+   9.17
+  ],
+  "tris": 3748,
+  "parts": [
+   {
+    "name": "Base",
+    "cls": "paint",
+    "tris": 184
+   },
+   {
+    "name": "Pole",
+    "cls": "paint",
+    "tris": 324
+   },
+   {
+    "name": "Runes__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 688
+   },
+   {
+    "name": "Ring__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Ring__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Core__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "Sparks__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 480
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_GoldenTotem",
+  "category": "LuckWorld",
+  "desc": "Golden Totem (x3) (v0.5): stone totem with a big glowing clover; placed by a player, gives luck to everyone in the server while it glows (~9 studs tall).",
+  "dims": [
+   5.33,
+   4.2,
+   9.17
+  ],
+  "tris": 3748,
+  "parts": [
+   {
+    "name": "Base",
+    "cls": "paint",
+    "tris": 184
+   },
+   {
+    "name": "Pole",
+    "cls": "paint",
+    "tris": 324
+   },
+   {
+    "name": "Runes__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 688
+   },
+   {
+    "name": "Ring__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Ring__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Core__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "Sparks__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 480
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Lucky_GlitchTotem",
+  "category": "LuckWorld",
+  "desc": "Glitch Totem (x5) (v0.5): stone totem with a big glowing clover; placed by a player, gives luck to everyone in the server while it glows (~9 studs tall).",
+  "dims": [
+   5.33,
+   4.2,
+   9.17
+  ],
+  "tris": 3748,
+  "parts": [
+   {
+    "name": "Base",
+    "cls": "paint",
+    "tris": 184
+   },
+   {
+    "name": "Pole",
+    "cls": "paint",
+    "tris": 324
+   },
+   {
+    "name": "Runes__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Clover",
+    "cls": "paint",
+    "tris": 688
+   },
+   {
+    "name": "Ring__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Ring__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 640
+   },
+   {
+    "name": "Core__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "Sparks__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 480
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.35
+    ]
+   }
+  }
+ },
+ {
+  "name": "Market_PotionMixer",
+  "category": "LuckWorld",
+  "desc": "Potion Mixer (v0.5, Market Hall): a bubbling cauldron fed by three glass funnels, with an output tap and a shelf of potions. Put in 3 potions, get 1 stronger one (~8 studs wide).",
+  "dims": [
+   7.22,
+   7.4,
+   5.9
+  ],
+  "tris": 3366,
+  "parts": [
+   {
+    "name": "Base",
+    "cls": "paint",
+    "tris": 440
+   },
+   {
+    "name": "Cauldron",
+    "cls": "paint",
+    "tris": 846
+   },
+   {
+    "name": "Goo__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 108
+   },
+   {
+    "name": "Goo__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 400
+   },
+   {
+    "name": "Funnels",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Funnels__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 588
+   },
+   {
+    "name": "Funnels__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 64
+   },
+   {
+    "name": "Funnels__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 64
+   },
+   {
+    "name": "Funnels__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 64
+   },
+   {
+    "name": "Tap",
+    "cls": "paint",
+    "tris": 112
+   },
+   {
+    "name": "Drip__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Stand",
+    "cls": "paint",
+    "tris": 188
+   },
+   {
+    "name": "OutBottle__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 220
+   },
+   {
+    "name": "OutBottle__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 64
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.45
+    ]
+   }
+  }
+ }
+]
