@@ -22,8 +22,8 @@ MOTION = {
     "glide": "glides on its foot, eye stalks bob",
     "tentacle": "drifts on rippling tentacles",
     "rear": "slithers upright, swaying",
-    "float": "floats and bobs, robe and wings sway",
-    "swim": "swims through the air, flukes beating",
+    "float": "floats and bobs; robes, wings and frills sway",
+    "swim": "swims through the air, tail beating",
     "roll": "turns side-on and rolls like a hoop",
 }
 NOTES = {
@@ -40,6 +40,15 @@ NOTES = {
     "Bat": "wings beat as it waddles",
     "Starwhale": "the stardust ring stays on the ground",
     "Worm": "the sand mound stays on the ground",
+    "Hornet": "hovers on buzzing wings, the stinger swings",
+    "Piranha": "the tail sweeps side to side like a real fish",
+    "Cobra": "rears up, hood swaying",
+    "Jellyfish": "the bell rises and sinks, tentacles trail in a wave",
+    "Manticore": "the scorpion tail stays curled over its back",
+    "Skyserpent": "the long body sweeps side to side like a ribbon",
+    "Shardback": "slow and heavy on purpose",
+    "Worldroot": "slow and heavy on purpose; the branch arms swing",
+    "Null": "jumps between 10 poses a cycle, like Glitch",
 }
 
 

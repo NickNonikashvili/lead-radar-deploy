@@ -1,7 +1,7 @@
 # Code-session brief: Walk Animations
 
 For the game-code Claude session. As you asked, this is specs, art and numbers only, with no code patches:
-your module names are yours. The owner wants every mutant to walk. This folder holds the rigged kits, 32
+your module names are yours. The owner wants every mutant to walk. This folder holds the rigged kits, 64
 walk animations and the numbers you need. This file says what the game has to do with them.
 
 How the rigs and walks are built, and every body's numbers, are in `Walk_Spec.md`.
@@ -13,7 +13,7 @@ How the rigs and walks are built, and every body's numbers, are in `Walk_Spec.md
 | `ReplicatedStorage/MutantAssets/Kits/Kit_<Body>` | the owner replaces the kits with rigged ones (section 2); same names as before |
 | `3_Animations/MutantWalkData.lua` | ModuleScript data, one entry per body: `animationId`, `naturalSpeed`, `cycle`, `family`, `stepping`, `crouch`, `bones` |
 | `3_Animations/walk_data.json` | the same numbers as JSON |
-| `3_Animations/MutantWalks.rbxmx` | the 32 KeyframeSequences, `Walk_<Body>` (the owner publishes them; you only need the ids) |
+| `3_Animations/MutantWalks.rbxmx` | the 64 KeyframeSequences, `Walk_<Body>` (the owner publishes them; you only need the ids) |
 | `1_Previews/` | how each walk should look |
 
 ## 2. The rigged kit, after the owner's import and RigSetup
@@ -110,10 +110,12 @@ their rest pose. If the setting changes while tracks play, stop them all with a 
 | Body | What to know |
 |---|---|
 | Ouroboros | While walking, the animation turns it side-on and rolls the ring like a hoop. The fade-out turns it back to face forward. Its natural speed is high (6.1 studs/s), so at garden speeds it rolls slowly. The roll is fitted to the bare ring, so tall head traits (Crystal, Flame, Demon Horns) dip into the ground for a moment each turn. That is expected. |
-| Glitch | Its walk jumps between 10 poses a cycle instead of easing (Constant easing). That is on purpose. |
+| Glitch, Null | The walk jumps between 10 poses a cycle instead of easing (Constant easing). That is on purpose. |
 | Blob, Frog | The walk is a hop. Turn off any procedural hop (section 4). |
-| Slug, Worm, Leviathan, Kraken, Reaper, Angel, Starwhale | No feet. The body sways, slithers, drifts or swims. Playback still follows the speed rule. |
+| Slug, Worm, Leviathan, Cobra, Kraken, Reaper, Angel, Hornet, Jellyfish, Singularity, Null, Starwhale, Piranha, Haloray, Skyserpent | No feet. The body sways, slithers, drifts or swims. Playback still follows the speed rule. |
 | Unicorn | One front leg stays raised in a prance and steps in the air. That is on purpose. |
+| Jellyfish | The bell bobs up from its rest pose, so the trailing tentacles never sink into the lawn. |
+| Manticore | The scorpion tail stays curled over its back while it walks. |
 | Statues, shop jars, pedestals, the Splicer toss | Don't play the walk. The rest pose is the model as before. |
 
 ## 8. Studio testing before the owner publishes
@@ -123,12 +125,13 @@ play-tests only. You can use it with `MutantWalks.Walk_<Body>` until the real `a
 
 ## 9. Check list
 
-- [ ] RigSetup printed `ok` for all 32 kits. The kits sit in `MutantAssets/Kits` with `Rigged = true`.
+- [ ] RigSetup printed `ok` for all 64 kits. The kits sit in `MutantAssets/Kits` with `Rigged = true`.
 - [ ] A Wolf in the garden walks and its feet don't slide on the lawn. Its legs, head, tail and traits stay
       attached.
 - [ ] Tiny, Giant, Colossal and Titan mutants walk with scaled steps and nothing comes apart.
 - [ ] Traits ride along: Wings flap, Horns follow the head, Slime and auras stay on the ground under the body.
+- [ ] Mutation parts ride along: a Frozen or Overgrown Wolf's legs keep their ice and moss while stepping.
 - [ ] With Reduced Motion on, `Animator:GetPlayingAnimationTracks()` is empty for every mutant and nobody hops.
-- [ ] Ouroboros rolls, Glitch stutters, Blob and Frog hop once per cycle (no double hop).
+- [ ] Ouroboros rolls, Glitch and Null stutter, Blob and Frog hop once per cycle (no double hop).
 - [ ] With 150 mutants in a full lab, only the nearby ones animate and the frame rate holds.
 - [ ] Feral monsters and bosses walk too.

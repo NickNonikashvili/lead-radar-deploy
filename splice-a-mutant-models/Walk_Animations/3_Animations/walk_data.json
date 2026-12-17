@@ -94,6 +94,267 @@
    }
   ]
  },
+ "Ant": {
+  "animationId": "",
+  "family": "insect6",
+  "cycle": 0.38,
+  "naturalSpeed": 4.3878,
+  "stride": 0.867,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.76,
+     0.56
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Abdomen",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.64,
+     -0.42
+    ],
+    "tags": []
+   },
+   {
+    "name": "Tail",
+    "parent": "Abdomen",
+    "joint": [
+     0.0024,
+     0.8731,
+     -1.7093
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.17,
+     1.6,
+     0.34
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.74,
+     2.02,
+     0.86
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.105,
+     0.0151,
+     1.6021
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.2,
+     1.58,
+     0.02
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.92,
+     2.06,
+     0.1
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.5837,
+     0.0152,
+     0.0016
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegL3",
+    "parent": "Body",
+    "joint": [
+     0.18,
+     1.56,
+     -0.26
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL3",
+    "parent": "LegL3",
+    "joint": [
+     0.84,
+     2.02,
+     -0.64
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.3321,
+     0.015,
+     -1.5197
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.17,
+     1.6,
+     0.34
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.74,
+     2.02,
+     0.86
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.1055,
+     0.0151,
+     1.602
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.2,
+     1.58,
+     0.02
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.92,
+     2.06,
+     0.1
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.5837,
+     0.0152,
+     0.0012
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR3",
+    "parent": "Body",
+    "joint": [
+     -0.18,
+     1.56,
+     -0.26
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR3",
+    "parent": "LegR3",
+    "joint": [
+     -0.84,
+     2.02,
+     -0.64
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.3317,
+     0.015,
+     -1.5198
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.1
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.1
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Beetle": {
   "animationId": "",
   "family": "insect6",
@@ -345,6 +606,197 @@
    }
   ]
  },
+ "Gecko": {
+  "animationId": "",
+  "family": "sprawl",
+  "cycle": 0.86,
+  "naturalSpeed": 1.6996,
+  "stride": 0.9647,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.07,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     0.72,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.04,
+     0.72
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.6,
+     -0.88
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.4,
+     0.8,
+     0.4
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     1.02,
+     0.86,
+     0.46
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.332,
+     0.0294,
+     1.1164
+    ],
+    "phase": 0.25
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.4,
+     0.6,
+     -0.72
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     1.08,
+     0.72,
+     -0.74
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.6334,
+     0.0248,
+     -1.2973
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.4,
+     0.8,
+     0.4
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -1.02,
+     0.86,
+     0.46
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.3295,
+     0.0294,
+     1.1173
+    ],
+    "phase": 0.75
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.4,
+     0.6,
+     -0.72
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -1.08,
+     0.72,
+     -0.74
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.6352,
+     0.0248,
+     -1.2945
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.85,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.85,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Rat": {
   "animationId": "",
   "family": "biped",
@@ -584,6 +1036,161 @@
      0.0,
      1.3,
      0.95
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Mole": {
+  "animationId": "",
+  "family": "biped",
+  "cycle": 0.62,
+  "naturalSpeed": 1.3573,
+  "stride": 0.5049,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     0.9,
+     -0.05
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.05,
+     0.2
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.62,
+     1.95,
+     0.3
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.62,
+     1.95,
+     0.3
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0464,
+     0.5561,
+     -0.5492
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.4,
+     0.72,
+     -0.12
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.54,
+     0.36,
+     0.1
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.6474,
+     0.0239,
+     0.5618
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.4,
+     0.72,
+     -0.12
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.54,
+     0.36,
+     0.1
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.6438,
+     0.0239,
+     0.5627
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.95,
+     -0.05
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.95,
+     -0.05
     ],
     "tags": [
      "wing"
@@ -938,6 +1545,101 @@
    }
   ]
  },
+ "Hornet": {
+  "animationId": "",
+  "family": "float",
+  "cycle": 1.5,
+  "naturalSpeed": 3.2,
+  "stride": 4.8,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.3,
+     0.0
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.42,
+     0.5
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "LegL",
+    "parent": "Body",
+    "joint": [
+     0.2,
+     2.0,
+     0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "LegR",
+    "parent": "Body",
+    "joint": [
+     -0.2,
+     2.0,
+     0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0,
+     0.9027,
+     -1.3381
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.21,
+     2.72,
+     -0.135
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.21,
+     2.72,
+     -0.135
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Crab": {
   "animationId": "",
   "family": "arach8",
@@ -1273,24 +1975,24 @@
    }
   ]
  },
- "Axolotl": {
+ "Piranha": {
   "animationId": "",
-  "family": "sprawl",
-  "cycle": 0.9,
-  "naturalSpeed": 1.4314,
-  "stride": 0.8502,
+  "family": "swim",
+  "cycle": 1.5,
+  "naturalSpeed": 3.2,
+  "stride": 4.8,
   "keys": 24,
   "easing": "Linear",
-  "stepping": true,
-  "crouch": 0.084,
+  "stepping": false,
+  "crouch": 0.0,
   "bones": [
    {
     "name": "Body",
     "parent": "Root",
     "joint": [
      0.0,
-     1.0,
-     0.1
+     2.1,
+     0.0
     ],
     "tags": []
    },
@@ -1299,152 +2001,80 @@
     "parent": "Body",
     "joint": [
      0.0,
-     1.3,
-     0.85
+     2.1,
+     0.8
     ],
     "tags": [
      "head"
     ]
    },
    {
+    "name": "FinL",
+    "parent": "Body",
+    "joint": [
+     0.4267,
+     1.8799,
+     0.4037
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "FinR",
+    "parent": "Body",
+    "joint": [
+     -0.4227,
+     1.8671,
+     0.4018
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "PelvicL",
+    "parent": "Body",
+    "joint": [
+     0.2492,
+     1.231,
+     0.0998
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "PelvicR",
+    "parent": "Body",
+    "joint": [
+     -0.2385,
+     1.2311,
+     0.0913
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
     "name": "Tail",
     "parent": "Body",
     "joint": [
-     -0.0005,
-     0.8271,
-     -0.6068
+     0.0,
+     2.2,
+     -1.3
     ],
     "tags": [
      "tail"
     ]
    },
    {
-    "name": "LegL1",
-    "parent": "Body",
-    "joint": [
-     0.36,
-     1.0,
-     0.66
-    ],
-    "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "ShinL1",
-    "parent": "LegL1",
-    "joint": [
-     0.88,
-     0.66,
-     0.62
-    ],
-    "tags": [
-     "shin"
-    ],
-    "foot": [
-     0.9373,
-     0.0369,
-     1.1334
-    ],
-    "phase": 0.25
-   },
-   {
-    "name": "LegR1",
-    "parent": "Body",
-    "joint": [
-     -0.36,
-     1.0,
-     0.66
-    ],
-    "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "ShinR1",
-    "parent": "LegR1",
-    "joint": [
-     -0.88,
-     0.66,
-     0.62
-    ],
-    "tags": [
-     "shin"
-    ],
-    "foot": [
-     -0.9514,
-     0.0369,
-     1.1314
-    ],
-    "phase": 0.75
-   },
-   {
-    "name": "LegL2",
-    "parent": "Body",
-    "joint": [
-     0.3,
-     0.68,
-     -0.62
-    ],
-    "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "ShinL2",
-    "parent": "LegL2",
-    "joint": [
-     0.84,
-     0.52,
-     -0.74
-    ],
-    "tags": [
-     "shin"
-    ],
-    "foot": [
-     0.9171,
-     0.0368,
-     -0.2866
-    ],
-    "phase": 0.0
-   },
-   {
-    "name": "LegR2",
-    "parent": "Body",
-    "joint": [
-     -0.3,
-     0.68,
-     -0.62
-    ],
-    "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "ShinR2",
-    "parent": "LegR2",
-    "joint": [
-     -0.84,
-     0.52,
-     -0.74
-    ],
-    "tags": [
-     "shin"
-    ],
-    "foot": [
-     -0.9312,
-     0.0368,
-     -0.2886
-    ],
-    "phase": 0.5
-   },
-   {
     "name": "WingL",
     "parent": "Body",
     "joint": [
      0.0,
-     1.15,
-     0.4
+     2.3,
+     0.35
     ],
     "tags": [
      "wing"
@@ -1455,8 +2085,8 @@
     "parent": "Body",
     "joint": [
      0.0,
-     1.15,
-     0.4
+     2.3,
+     0.35
     ],
     "tags": [
      "wing"
@@ -1785,6 +2415,197 @@
    }
   ]
  },
+ "Porcupine": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.7,
+  "naturalSpeed": 0.9169,
+  "stride": 0.3979,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.062,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     0.95,
+     -0.15
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.95,
+     0.72
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.85,
+     -1.05
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.52,
+     0.62,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.7,
+     0.32,
+     0.7
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.7772,
+     0.0185,
+     1.1528
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.6,
+     0.62,
+     -0.72
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.78,
+     0.32,
+     -0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.8358,
+     0.0197,
+     -0.5288
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.52,
+     0.62,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.7,
+     0.32,
+     0.7
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.7724,
+     0.0185,
+     1.1538
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.6,
+     0.62,
+     -0.72
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.78,
+     0.32,
+     -0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.8321,
+     0.0197,
+     -0.5281
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.2,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.2,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Frog": {
   "animationId": "",
   "family": "hop",
@@ -1897,6 +2718,137 @@
      0.0,
      1.5,
      0.05
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Owl": {
+  "animationId": "",
+  "family": "bird",
+  "cycle": 0.86,
+  "naturalSpeed": 1.1613,
+  "stride": 0.5992,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.086,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.0,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.24,
+     0.06
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     0.92,
+     -0.6
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.32,
+     0.86,
+     -0.05
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.36,
+     0.56,
+     0.2
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.4623,
+     0.0175,
+     0.325
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.4149,
+     2.0993,
+     0.0605
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.32,
+     0.86,
+     -0.05
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.36,
+     0.56,
+     0.2
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.4623,
+     0.0175,
+     0.325
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.4149,
+     2.0993,
+     0.0605
     ],
     "tags": [
      "wing"
@@ -2129,6 +3081,77 @@
    }
   ]
  },
+ "Cobra": {
+  "animationId": "",
+  "family": "rear",
+  "cycle": 1.6,
+  "naturalSpeed": 2.4,
+  "stride": 3.84,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     0.0,
+     -0.32
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.95,
+     -0.12
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     1.3,
+     0.18,
+     -0.43
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     -0.023,
+     1.6696,
+     -0.5363
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.023,
+     1.6696,
+     -0.5363
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Shark": {
   "animationId": "",
   "family": "biped",
@@ -2284,6 +3307,161 @@
    }
   ]
  },
+ "Raptor": {
+  "animationId": "",
+  "family": "biped",
+  "cycle": 0.56,
+  "naturalSpeed": 4.4206,
+  "stride": 1.4853,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.1487,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.75,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.0,
+     0.68
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.3,
+     1.8,
+     0.7
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.3,
+     1.8,
+     0.7
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0,
+     2.1349,
+     -0.7215
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.36,
+     1.6,
+     -0.38
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.47,
+     1.04,
+     0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.4522,
+     0.0208,
+     0.2064
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.36,
+     1.6,
+     -0.38
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.47,
+     1.04,
+     0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.4522,
+     0.0208,
+     0.2064
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.4
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.4
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Bat": {
   "animationId": "",
   "family": "flapwalk",
@@ -2411,6 +3589,269 @@
     ],
     "tags": [
      "tail"
+    ]
+   }
+  ]
+ },
+ "Jellyfish": {
+  "animationId": "",
+  "family": "float",
+  "cycle": 2.2,
+  "naturalSpeed": 3.2,
+  "stride": 7.04,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.6,
+     0.0
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     3.2,
+     0.4
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.0602,
+     2.2431,
+     0.0065
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.0602,
+     2.2431,
+     0.0065
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tent1",
+    "parent": "Body",
+    "joint": [
+     -0.2492,
+     2.3633,
+     -1.0448
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent2",
+    "parent": "Body",
+    "joint": [
+     -0.6563,
+     2.3632,
+     -0.8542
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent3",
+    "parent": "Body",
+    "joint": [
+     -0.9679,
+     2.3624,
+     -0.4637
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent4",
+    "parent": "Body",
+    "joint": [
+     -1.0794,
+     2.3642,
+     0.0244
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent5",
+    "parent": "Body",
+    "joint": [
+     -0.9679,
+     2.3623,
+     0.4638
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent6",
+    "parent": "Body",
+    "joint": [
+     -0.6559,
+     2.3645,
+     0.8543
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent7",
+    "parent": "Body",
+    "joint": [
+     -0.2493,
+     2.3628,
+     1.0449
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent8",
+    "parent": "Body",
+    "joint": [
+     0.2492,
+     2.3632,
+     1.0448
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent9",
+    "parent": "Body",
+    "joint": [
+     0.6562,
+     2.3633,
+     0.8544
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent10",
+    "parent": "Body",
+    "joint": [
+     0.9678,
+     2.3624,
+     0.464
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent11",
+    "parent": "Body",
+    "joint": [
+     1.0794,
+     2.3644,
+     -0.0247
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent12",
+    "parent": "Body",
+    "joint": [
+     0.9678,
+     2.3624,
+     -0.4639
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent13",
+    "parent": "Body",
+    "joint": [
+     0.6561,
+     2.364,
+     -0.8543
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent14",
+    "parent": "Body",
+    "joint": [
+     0.2493,
+     2.3634,
+     -1.0447
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.62,
+     0.0
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.95,
+     0.0
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.95,
+     0.0
+    ],
+    "tags": [
+     "wing"
     ]
    }
   ]
@@ -2606,6 +4047,471 @@
    }
   ]
  },
+ "Panther": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.86,
+  "naturalSpeed": 1.5193,
+  "stride": 0.8623,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0558,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.5,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.55,
+     0.95
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0464,
+     1.5218,
+     -1.2047
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.39,
+     1.06,
+     0.68
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.43,
+     0.6,
+     0.84
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.4125,
+     0.0202,
+     1.2216
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.38,
+     1.1,
+     -0.9
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.42,
+     0.52,
+     -1.2
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.4126,
+     0.0202,
+     -0.7999
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.39,
+     1.06,
+     0.68
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.43,
+     0.6,
+     0.84
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.4074,
+     0.0202,
+     1.2216
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.38,
+     1.1,
+     -0.9
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.42,
+     0.52,
+     -1.2
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.4076,
+     0.0202,
+     -0.7999
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.45
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.45
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Angel": {
+  "animationId": "",
+  "family": "float",
+  "cycle": 1.8,
+  "naturalSpeed": 3.2,
+  "stride": 5.76,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     3.1,
+     0.05
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.4939,
+     2.7497,
+     0.0144
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.4939,
+     2.7497,
+     0.0144
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "LegL",
+    "parent": "Body",
+    "joint": [
+     0.0308,
+     1.7237,
+     -0.0383
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "LegR",
+    "parent": "Body",
+    "joint": [
+     -0.0307,
+     1.7254,
+     -0.0356
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0684,
+     2.2908,
+     -0.1066
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.0684,
+     2.2908,
+     -0.1066
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.8,
+     -0.02
+    ],
+    "tags": [
+     "tail"
+    ]
+   }
+  ]
+ },
+ "Demon": {
+  "animationId": "",
+  "family": "biped",
+  "cycle": 0.82,
+  "naturalSpeed": 2.8229,
+  "stride": 1.3889,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0923,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.75,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.95,
+     0.15
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.6295,
+     2.4676,
+     -0.0046
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.6295,
+     2.4676,
+     -0.0046
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "LegL",
+    "parent": "Body",
+    "joint": [
+     0.0559,
+     1.55,
+     -0.0104
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL",
+    "parent": "LegL",
+    "joint": [
+     0.3438,
+     1.0334,
+     0.2575
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.43,
+     0.0107,
+     -0.08
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR",
+    "parent": "Body",
+    "joint": [
+     -0.0559,
+     1.55,
+     -0.0104
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR",
+    "parent": "LegR",
+    "joint": [
+     -0.3438,
+     1.0334,
+     0.2575
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.43,
+     0.0107,
+     -0.08
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0957,
+     2.6483,
+     -0.2874
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.0957,
+     2.6483,
+     -0.2874
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0833,
+     1.543,
+     -0.3364
+    ],
+    "tags": [
+     "tail"
+    ]
+   }
+  ]
+ },
  "Worm": {
   "animationId": "",
   "family": "rear",
@@ -2670,6 +4576,388 @@
      0.0,
      2.5145,
      0.1914
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Mammoth": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 1.08,
+  "naturalSpeed": 1.2818,
+  "stride": 0.8583,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.15,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.0,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     0.82
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.1118,
+     -1.4045
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.58,
+     1.5,
+     0.6
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.6,
+     0.82,
+     0.66
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.6,
+     0.0288,
+     0.7722
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.58,
+     1.5,
+     -0.95
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.6,
+     0.82,
+     -1.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.6,
+     0.0288,
+     -0.7778
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.58,
+     1.5,
+     0.6
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.6,
+     0.82,
+     0.66
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.6,
+     0.0288,
+     0.7722
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.58,
+     1.5,
+     -0.95
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.6,
+     0.82,
+     -1.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.6,
+     0.0288,
+     -0.7778
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     0.4
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     0.4
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Axolotl": {
+  "animationId": "",
+  "family": "sprawl",
+  "cycle": 0.9,
+  "naturalSpeed": 1.4314,
+  "stride": 0.8502,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.084,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.0,
+     0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.3,
+     0.85
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0005,
+     0.8271,
+     -0.6068
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.36,
+     1.0,
+     0.66
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.88,
+     0.66,
+     0.62
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.9373,
+     0.0369,
+     1.1334
+    ],
+    "phase": 0.25
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.36,
+     1.0,
+     0.66
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.88,
+     0.66,
+     0.62
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.9514,
+     0.0369,
+     1.1314
+    ],
+    "phase": 0.75
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.3,
+     0.68,
+     -0.62
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.84,
+     0.52,
+     -0.74
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.9171,
+     0.0368,
+     -0.2866
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.3,
+     0.68,
+     -0.62
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.84,
+     0.52,
+     -0.74
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.9312,
+     0.0368,
+     -0.2886
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.15,
+     0.4
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.15,
+     0.4
     ],
     "tags": [
      "wing"
@@ -2868,6 +5156,257 @@
    }
   ]
  },
+ "Basilisk": {
+  "animationId": "",
+  "family": "sprawl",
+  "cycle": 1.0,
+  "naturalSpeed": 1.6248,
+  "stride": 1.0724,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.0,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.9
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.019,
+     0.3735,
+     -0.9543
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.44,
+     1.22,
+     0.74
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     1.1,
+     1.36,
+     0.9
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.2679,
+     0.0177,
+     1.2678
+    ],
+    "phase": 0.25
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.48,
+     0.86,
+     -0.12
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     1.18,
+     1.04,
+     -0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.3664,
+     0.0162,
+     0.1653
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL3",
+    "parent": "Body",
+    "joint": [
+     0.44,
+     0.74,
+     -0.92
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL3",
+    "parent": "LegL3",
+    "joint": [
+     1.1,
+     0.96,
+     -1.05
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.2458,
+     0.0182,
+     -1.053
+    ],
+    "phase": 0.75
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.44,
+     1.22,
+     0.74
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -1.1,
+     1.36,
+     0.9
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.2656,
+     0.0177,
+     1.2688
+    ],
+    "phase": 0.75
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.48,
+     0.86,
+     -0.12
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -1.18,
+     1.04,
+     -0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.3647,
+     0.0162,
+     0.166
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR3",
+    "parent": "Body",
+    "joint": [
+     -0.44,
+     0.74,
+     -0.92
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR3",
+    "parent": "LegR3",
+    "joint": [
+     -1.1,
+     0.96,
+     -1.05
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.2441,
+     0.0182,
+     -1.0523
+    ],
+    "phase": 0.25
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.4,
+     0.55
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.4,
+     0.55
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Kraken": {
   "animationId": "",
   "family": "tentacle",
@@ -3028,6 +5567,161 @@
      0.0,
      2.2,
      -0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Minotaur": {
+  "animationId": "",
+  "family": "biped",
+  "cycle": 0.96,
+  "naturalSpeed": 2.1439,
+  "stride": 1.2349,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0221,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.8,
+     -0.12
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     3.05,
+     0.15
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.9,
+     2.95,
+     -0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.9,
+     2.95,
+     -0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0068,
+     1.7969,
+     -0.3801
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.38,
+     1.66,
+     -0.15
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.46,
+     1.1,
+     0.22
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.48,
+     0.0148,
+     -0.189
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.38,
+     1.66,
+     -0.15
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.46,
+     1.1,
+     0.22
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.48,
+     0.0148,
+     -0.189
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.85,
+     -0.1
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.85,
+     -0.1
     ],
     "tags": [
      "wing"
@@ -3656,24 +6350,24 @@
    }
   ]
  },
- "Unicorn": {
+ "Manticore": {
   "animationId": "",
   "family": "quad",
-  "cycle": 0.76,
-  "naturalSpeed": 1.8234,
-  "stride": 0.8592,
+  "cycle": 0.86,
+  "naturalSpeed": 2.0561,
+  "stride": 1.0963,
   "keys": 24,
   "easing": "Linear",
   "stepping": true,
-  "crouch": 0.142,
+  "crouch": 0.0809,
   "bones": [
    {
     "name": "Body",
     "parent": "Root",
     "joint": [
      0.0,
-     1.8,
-     0.1
+     1.75,
+     -0.1
     ],
     "tags": []
    },
@@ -3682,7 +6376,7 @@
     "parent": "Body",
     "joint": [
      0.0,
-     2.25,
+     2.05,
      0.85
     ],
     "tags": [
@@ -3690,12 +6384,48 @@
     ]
    },
    {
+    "name": "Tail1",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.88,
+     -1.15
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "Tail2",
+    "parent": "Tail1",
+    "joint": [
+     0.0,
+     2.98,
+     -1.8
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "Tail3",
+    "parent": "Tail2",
+    "joint": [
+     0.0,
+     3.88,
+     -1.2
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
     "name": "LegL1",
     "parent": "Body",
     "joint": [
-     0.32,
-     1.42,
-     0.55
+     0.48,
+     1.36,
+     0.52
     ],
     "tags": [
      "leg"
@@ -3705,57 +6435,27 @@
     "name": "ShinL1",
     "parent": "LegL1",
     "joint": [
-     0.33,
-     0.95,
-     0.6
+     0.5,
+     0.72,
+     0.62
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     0.33,
-     0.0127,
-     0.68
+     0.5,
+     0.0221,
+     1.1114
     ],
     "phase": 0.0
-   },
-   {
-    "name": "LegR1",
-    "parent": "Body",
-    "joint": [
-     -0.32,
-     1.42,
-     0.55
-    ],
-    "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "ShinR1",
-    "parent": "LegR1",
-    "joint": [
-     -0.33,
-     1.04,
-     0.92
-    ],
-    "tags": [
-     "shin"
-    ],
-    "foot": [
-     -0.33,
-     0.3486,
-     0.719
-    ],
-    "phase": 0.5
    },
    {
     "name": "LegL2",
     "parent": "Body",
     "joint": [
-     0.33,
-     1.42,
-     -0.8
+     0.48,
+     1.28,
+     -0.88
     ],
     "tags": [
      "leg"
@@ -3765,17 +6465,59 @@
     "name": "ShinL2",
     "parent": "LegL2",
     "joint": [
-     0.36,
-     1.0,
-     -0.62
+     0.5,
+     0.72,
+     -1.14
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     0.35,
-     0.0127,
-     -0.85
+     0.49,
+     0.024,
+     -0.5969
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.1497,
+     2.4212,
+     0.1704
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.48,
+     1.36,
+     0.52
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.5,
+     0.72,
+     0.62
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.5,
+     0.0221,
+     1.1114
     ],
     "phase": 0.5
    },
@@ -3783,9 +6525,9 @@
     "name": "LegR2",
     "parent": "Body",
     "joint": [
-     -0.33,
-     1.42,
-     -0.8
+     -0.48,
+     1.28,
+     -0.88
     ],
     "tags": [
      "leg"
@@ -3795,51 +6537,27 @@
     "name": "ShinR2",
     "parent": "LegR2",
     "joint": [
-     -0.36,
-     1.0,
-     -0.62
+     -0.5,
+     0.72,
+     -1.14
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     -0.35,
-     0.0127,
-     -0.85
+     -0.49,
+     0.024,
+     -0.5969
     ],
     "phase": 0.0
-   },
-   {
-    "name": "Tail",
-    "parent": "Body",
-    "joint": [
-     0.0,
-     1.935,
-     -1.1501
-    ],
-    "tags": [
-     "tail"
-    ]
-   },
-   {
-    "name": "WingL",
-    "parent": "Body",
-    "joint": [
-     0.0,
-     1.9,
-     0.3
-    ],
-    "tags": [
-     "wing"
-    ]
    },
    {
     "name": "WingR",
     "parent": "Body",
     "joint": [
-     0.0,
-     1.9,
-     0.3
+     -0.1497,
+     2.4212,
+     0.1704
     ],
     "tags": [
      "wing"
@@ -4038,6 +6756,805 @@
    }
   ]
  },
+ "Unicorn": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.76,
+  "naturalSpeed": 1.8234,
+  "stride": 0.8592,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.142,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.8,
+     0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.25,
+     0.85
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.32,
+     1.42,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.33,
+     0.95,
+     0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.33,
+     0.0127,
+     0.68
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.32,
+     1.42,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.33,
+     1.04,
+     0.92
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.33,
+     0.3486,
+     0.719
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.33,
+     1.42,
+     -0.8
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.36,
+     1.0,
+     -0.62
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.35,
+     0.0127,
+     -0.85
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.33,
+     1.42,
+     -0.8
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.36,
+     1.0,
+     -0.62
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.35,
+     0.0127,
+     -0.85
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.935,
+     -1.1501
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Phoenix": {
+  "animationId": "",
+  "family": "bird",
+  "cycle": 0.7,
+  "naturalSpeed": 2.4825,
+  "stride": 1.0426,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0321,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.3,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     0.4
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "LegL",
+    "parent": "Body",
+    "joint": [
+     0.0598,
+     1.1301,
+     -0.08
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL",
+    "parent": "LegL",
+    "joint": [
+     0.4151,
+     0.5661,
+     -0.0812
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.3296,
+     -0.028,
+     0.297
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR",
+    "parent": "Body",
+    "joint": [
+     -0.0598,
+     1.1301,
+     -0.08
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR",
+    "parent": "LegR",
+    "joint": [
+     -0.4169,
+     0.5653,
+     -0.0777
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.3304,
+     -0.028,
+     0.297
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.1333,
+     1.9292,
+     -0.4567
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.1333,
+     1.9292,
+     -0.4567
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.12,
+     -0.46
+    ],
+    "tags": [
+     "tail"
+    ]
+   }
+  ]
+ },
+ "Cerberus": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.68,
+  "naturalSpeed": 2.6578,
+  "stride": 1.1205,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0796,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.8,
+     -0.15
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.15,
+     0.7
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "HeadL",
+    "parent": "Body",
+    "joint": [
+     0.42,
+     2.04,
+     0.75
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "HeadR",
+    "parent": "Body",
+    "joint": [
+     -0.42,
+     2.04,
+     0.75
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0552,
+     1.6897,
+     -1.3217
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.5,
+     1.36,
+     0.45
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.53,
+     0.72,
+     0.52
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.53,
+     0.0226,
+     1.0382
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.48,
+     1.24,
+     -1.0
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.5,
+     0.7,
+     -1.28
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.49,
+     0.0217,
+     -0.7011
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.5,
+     1.36,
+     0.45
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.53,
+     0.72,
+     0.52
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.53,
+     0.0226,
+     1.0382
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.48,
+     1.24,
+     -1.0
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.5,
+     0.7,
+     -1.28
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.49,
+     0.0217,
+     -0.7011
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.2
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.9,
+     0.2
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Thunderbird": {
+  "animationId": "",
+  "family": "bird",
+  "cycle": 0.8,
+  "naturalSpeed": 1.1453,
+  "stride": 0.5497,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.092,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.3,
+     -0.15
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.55,
+     0.42
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.2365,
+     -0.4598
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.3,
+     0.92,
+     -0.06
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.32,
+     0.7,
+     0.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.3525,
+     0.0149,
+     0.2435
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.2481,
+     2.1446,
+     -0.5272
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.3,
+     0.92,
+     -0.06
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.32,
+     0.7,
+     0.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.3525,
+     0.0149,
+     0.2435
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.2481,
+     2.1446,
+     -0.5272
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Wyvern": {
+  "animationId": "",
+  "family": "flapwalk",
+  "cycle": 0.92,
+  "naturalSpeed": 1.7581,
+  "stride": 0.9705,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.55,
+     -0.35
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.12,
+     0.42
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.44,
+     2.18,
+     0.08
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.44,
+     2.18,
+     0.08
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0919,
+     1.3435,
+     -0.6966
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.44,
+     1.42,
+     -0.45
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.56,
+     0.92,
+     0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.6052,
+     0.0109,
+     0.3002
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.44,
+     1.42,
+     -0.45
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.56,
+     0.92,
+     0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.6052,
+     0.0109,
+     0.3002
+    ],
+    "phase": 0.5
+   }
+  ]
+ },
  "Reaper": {
   "animationId": "",
   "family": "float",
@@ -4126,6 +7643,388 @@
      0.0,
      2.5,
      0.0
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Prismstag": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.8,
+  "naturalSpeed": 1.4036,
+  "stride": 0.6962,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.122,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.6,
+     -0.05
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.92,
+     0.74
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     -0.0371,
+     1.8584,
+     -0.9723
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.26,
+     1.26,
+     0.5
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.28,
+     0.72,
+     0.55
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.28,
+     0.0075,
+     0.62
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.29,
+     1.18,
+     -0.7
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.31,
+     0.66,
+     -0.94
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.3,
+     0.008,
+     -0.74
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.26,
+     1.26,
+     0.5
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.28,
+     0.72,
+     0.55
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.28,
+     0.0075,
+     0.62
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.29,
+     1.18,
+     -0.7
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.31,
+     0.66,
+     -0.94
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.3,
+     0.008,
+     -0.74
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.35
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.7,
+     0.35
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Shardback": {
+  "animationId": "",
+  "family": "march",
+  "cycle": 1.12,
+  "naturalSpeed": 0.7833,
+  "stride": 0.5264,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.1,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.05,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.06,
+     0.86
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.2928,
+     0.9925,
+     -1.1288
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.66,
+     1.0,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.78,
+     0.6,
+     0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.8374,
+     0.0204,
+     0.794
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.66,
+     1.0,
+     -0.95
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.78,
+     0.6,
+     -0.98
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.8374,
+     0.0204,
+     -0.786
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.66,
+     1.0,
+     0.55
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.78,
+     0.6,
+     0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.8374,
+     0.0204,
+     0.794
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.66,
+     1.0,
+     -0.95
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.78,
+     0.6,
+     -0.98
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.8374,
+     0.0204,
+     -0.786
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.2,
+     0.35
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.2,
+     0.35
     ],
     "tags": [
      "wing"
@@ -4324,16 +8223,231 @@
    }
   ]
  },
- "Demon": {
+ "Glasswing": {
   "animationId": "",
-  "family": "biped",
-  "cycle": 0.82,
-  "naturalSpeed": 2.8229,
-  "stride": 1.3889,
+  "family": "insect4",
+  "cycle": 0.6,
+  "naturalSpeed": 3.1386,
+  "stride": 1.0546,
   "keys": 24,
   "easing": "Linear",
   "stepping": true,
-  "crouch": 0.0923,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.5,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.78,
+     0.3
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ForeL",
+    "parent": "Body",
+    "joint": [
+     0.2,
+     1.38,
+     0.3
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ForeR",
+    "parent": "Body",
+    "joint": [
+     -0.2,
+     1.38,
+     0.3
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.24,
+     1.32,
+     0.06
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.82,
+     1.46,
+     0.36
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.1249,
+     0.0335,
+     0.6057
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.24,
+     1.32,
+     -0.28
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.8,
+     1.42,
+     -0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.0531,
+     0.0335,
+     -1.1534
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.21,
+     1.8284,
+     -0.3083
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.24,
+     1.32,
+     0.06
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.82,
+     1.46,
+     0.36
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.1257,
+     0.0335,
+     0.6049
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.24,
+     1.32,
+     -0.28
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.8,
+     1.42,
+     -0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.0521,
+     0.0335,
+     -1.1538
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.21,
+     1.8284,
+     -0.3083
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    "tags": [
+     "tail"
+    ]
+   }
+  ]
+ },
+ "Qilin": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.6,
+  "naturalSpeed": 2.0124,
+  "stride": 0.7486,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.136,
   "bones": [
    {
     "name": "Body",
@@ -4350,104 +8464,152 @@
     "parent": "Body",
     "joint": [
      0.0,
-     2.95,
-     0.15
+     2.02,
+     0.74
     ],
     "tags": [
      "head"
     ]
    },
    {
-    "name": "ArmL",
+    "name": "Tail",
     "parent": "Body",
     "joint": [
-     0.6295,
-     2.4676,
-     -0.0046
+     -0.0355,
+     1.8452,
+     -1.0555
     ],
     "tags": [
-     "arm"
+     "tail"
     ]
    },
    {
-    "name": "ArmR",
+    "name": "LegL1",
     "parent": "Body",
     "joint": [
-     -0.6295,
-     2.4676,
-     -0.0046
-    ],
-    "tags": [
-     "arm"
-    ]
-   },
-   {
-    "name": "LegL",
-    "parent": "Body",
-    "joint": [
-     0.0559,
-     1.55,
-     -0.0104
+     0.3,
+     1.4,
+     0.54
     ],
     "tags": [
      "leg"
     ]
    },
    {
-    "name": "ShinL",
-    "parent": "LegL",
+    "name": "ShinL1",
+    "parent": "LegL1",
     "joint": [
-     0.3438,
-     1.0334,
-     0.2575
+     0.32,
+     0.82,
+     0.6
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     0.43,
-     0.0107,
-     -0.08
+     0.32,
+     0.01,
+     0.68
     ],
     "phase": 0.0
    },
    {
-    "name": "LegR",
+    "name": "LegL2",
     "parent": "Body",
     "joint": [
-     -0.0559,
-     1.55,
-     -0.0104
+     0.33,
+     1.32,
+     -0.78
     ],
     "tags": [
      "leg"
     ]
    },
    {
-    "name": "ShinR",
-    "parent": "LegR",
+    "name": "ShinL2",
+    "parent": "LegL2",
     "joint": [
-     -0.3438,
-     1.0334,
-     0.2575
+     0.35,
+     0.74,
+     -1.02
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     -0.43,
-     0.0107,
-     -0.08
+     0.34,
+     0.0105,
+     -0.8
     ],
     "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.3,
+     1.4,
+     0.54
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.32,
+     0.82,
+     0.6
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.32,
+     0.01,
+     0.68
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.33,
+     1.32,
+     -0.78
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.35,
+     0.74,
+     -1.02
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.34,
+     0.0105,
+     -0.8
+    ],
+    "phase": 0.0
    },
    {
     "name": "WingL",
     "parent": "Body",
     "joint": [
-     0.0957,
-     2.6483,
-     -0.2874
+     0.0,
+     1.9,
+     0.35
     ],
     "tags": [
      "wing"
@@ -4457,34 +8619,22 @@
     "name": "WingR",
     "parent": "Body",
     "joint": [
-     -0.0957,
-     2.6483,
-     -0.2874
+     0.0,
+     1.9,
+     0.35
     ],
     "tags": [
      "wing"
     ]
-   },
-   {
-    "name": "Tail",
-    "parent": "Body",
-    "joint": [
-     0.0833,
-     1.543,
-     -0.3364
-    ],
-    "tags": [
-     "tail"
-    ]
    }
   ]
  },
- "Angel": {
+ "Haloray": {
   "animationId": "",
-  "family": "float",
-  "cycle": 1.8,
-  "naturalSpeed": 3.2,
-  "stride": 5.76,
+  "family": "swim",
+  "cycle": 2.6,
+  "naturalSpeed": 2.4,
+  "stride": 6.24,
   "keys": 24,
   "easing": "Linear",
   "stepping": false,
@@ -4495,7 +8645,7 @@
     "parent": "Root",
     "joint": [
      0.0,
-     2.0,
+     2.1,
      0.0
     ],
     "tags": []
@@ -4505,68 +8655,56 @@
     "parent": "Body",
     "joint": [
      0.0,
-     3.1,
-     0.05
+     2.12,
+     0.72
     ],
     "tags": [
      "head"
     ]
    },
    {
-    "name": "ArmL",
+    "name": "FinL",
     "parent": "Body",
     "joint": [
-     0.4939,
-     2.7497,
-     0.0144
+     0.45,
+     2.12,
+     0.05
     ],
     "tags": [
      "arm"
     ]
    },
    {
-    "name": "ArmR",
+    "name": "FinR",
     "parent": "Body",
     "joint": [
-     -0.4939,
-     2.7497,
-     0.0144
+     -0.45,
+     2.12,
+     0.05
     ],
     "tags": [
      "arm"
     ]
    },
    {
-    "name": "LegL",
+    "name": "Tail",
     "parent": "Body",
     "joint": [
-     0.0308,
-     1.7237,
-     -0.0383
+     -0.0173,
+     2.1413,
+     -0.9556
     ],
     "tags": [
-     "leg"
-    ]
-   },
-   {
-    "name": "LegR",
-    "parent": "Body",
-    "joint": [
-     -0.0307,
-     1.7254,
-     -0.0356
-    ],
-    "tags": [
-     "leg"
+     "tail"
     ]
    },
    {
     "name": "WingL",
     "parent": "Body",
     "joint": [
-     0.0684,
-     2.2908,
-     -0.1066
+     0.0,
+     2.2,
+     0.1
     ],
     "tags": [
      "wing"
@@ -4576,45 +8714,33 @@
     "name": "WingR",
     "parent": "Body",
     "joint": [
-     -0.0684,
-     2.2908,
-     -0.1066
+     0.0,
+     2.2,
+     0.1
     ],
     "tags": [
      "wing"
     ]
-   },
-   {
-    "name": "Tail",
-    "parent": "Body",
-    "joint": [
-     0.0,
-     1.8,
-     -0.02
-    ],
-    "tags": [
-     "tail"
-    ]
    }
   ]
  },
- "Phoenix": {
+ "Sunscarab": {
   "animationId": "",
-  "family": "bird",
-  "cycle": 0.7,
-  "naturalSpeed": 2.4825,
-  "stride": 1.0426,
+  "family": "insect6",
+  "cycle": 0.62,
+  "naturalSpeed": 2.2535,
+  "stride": 0.7265,
   "keys": 24,
   "easing": "Linear",
   "stepping": true,
-  "crouch": 0.0321,
+  "crouch": 0.0,
   "bones": [
    {
     "name": "Body",
     "parent": "Root",
     "joint": [
      0.0,
-     1.3,
+     1.15,
      -0.1
     ],
     "tags": []
@@ -4624,80 +8750,212 @@
     "parent": "Body",
     "joint": [
      0.0,
-     2.5,
-     0.4
+     1.22,
+     0.9
     ],
     "tags": [
      "head"
     ]
    },
    {
-    "name": "LegL",
+    "name": "LegL1",
     "parent": "Body",
     "joint": [
-     0.0598,
-     1.1301,
-     -0.08
+     0.44,
+     0.86,
+     0.64
     ],
     "tags": [
      "leg"
     ]
    },
    {
-    "name": "ShinL",
-    "parent": "LegL",
+    "name": "ShinL1",
+    "parent": "LegL1",
     "joint": [
-     0.4151,
-     0.5661,
-     -0.0812
+     0.98,
+     1.12,
+     0.98
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     0.3296,
-     -0.028,
-     0.297
+     1.247,
+     0.0335,
+     1.6952
     ],
     "phase": 0.0
    },
    {
-    "name": "LegR",
+    "name": "LegL2",
     "parent": "Body",
     "joint": [
-     -0.0598,
-     1.1301,
-     -0.08
+     0.56,
+     0.82,
+     -0.04
     ],
     "tags": [
      "leg"
     ]
    },
    {
-    "name": "ShinR",
-    "parent": "LegR",
+    "name": "ShinL2",
+    "parent": "LegL2",
     "joint": [
-     -0.4169,
-     0.5653,
-     -0.0777
+     1.12,
+     1.14,
+     -0.08
     ],
     "tags": [
      "shin"
     ],
     "foot": [
-     -0.3304,
-     -0.028,
-     0.297
+     1.604,
+     0.0335,
+     -0.5666
     ],
     "phase": 0.5
+   },
+   {
+    "name": "LegL3",
+    "parent": "Body",
+    "joint": [
+     0.5,
+     0.8,
+     -0.6
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL3",
+    "parent": "LegL3",
+    "joint": [
+     1.02,
+     1.1,
+     -0.96
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.3919,
+     0.0335,
+     -1.7338
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.44,
+     0.86,
+     0.64
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.98,
+     1.12,
+     0.98
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.2481,
+     0.0335,
+     1.6949
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.56,
+     0.82,
+     -0.04
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -1.12,
+     1.14,
+     -0.08
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.6032,
+     0.0335,
+     -0.5673
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR3",
+    "parent": "Body",
+    "joint": [
+     -0.5,
+     0.8,
+     -0.6
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR3",
+    "parent": "LegR3",
+    "joint": [
+     -1.02,
+     1.1,
+     -0.96
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.3908,
+     0.0335,
+     -1.7342
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.05,
+     -1.3
+    ],
+    "tags": [
+     "tail"
+    ]
    },
    {
     "name": "WingL",
     "parent": "Body",
     "joint": [
-     0.1333,
-     1.9292,
-     -0.4567
+     0.0,
+     1.25,
+     -0.15
     ],
     "tags": [
      "wing"
@@ -4707,24 +8965,333 @@
     "name": "WingR",
     "parent": "Body",
     "joint": [
-     -0.1333,
-     1.9292,
-     -0.4567
+     0.0,
+     1.25,
+     -0.15
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Orbweaver": {
+  "animationId": "",
+  "family": "arach8",
+  "cycle": 0.5,
+  "naturalSpeed": 4.2983,
+  "stride": 1.1176,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.55,
+     0.62
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.6,
+     1.05
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Abdomen",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.8,
+     0.05
+    ],
+    "tags": []
+   },
+   {
+    "name": "Tail",
+    "parent": "Abdomen",
+    "joint": [
+     0.0,
+     1.9,
+     -1.6
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.2185,
+     1.54,
+     0.8805
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     1.0375,
+     1.79,
+     1.8564
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.4154,
+     0.02,
+     2.3068
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.3152,
+     1.54,
+     0.7474
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     1.4483,
+     1.91,
+     1.2051
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.9712,
+     0.02,
+     1.4164
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegL3",
+    "parent": "Body",
+    "joint": [
+     0.3348,
+     1.54,
+     0.561
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL3",
+    "parent": "LegL3",
+    "joint": [
+     1.4871,
+     1.99,
+     0.3578
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     2.0189,
+     0.02,
+     0.264
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL4",
+    "parent": "Body",
+    "joint": [
+     0.2566,
+     1.54,
+     0.3969
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL4",
+    "parent": "LegL4",
+    "joint": [
+     1.2181,
+     1.89,
+     -0.4389
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.6619,
+     0.02,
+     -0.8246
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.2185,
+     1.54,
+     0.8805
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -1.0375,
+     1.79,
+     1.8564
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.4154,
+     0.02,
+     2.3068
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.3152,
+     1.54,
+     0.7474
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -1.4483,
+     1.91,
+     1.2051
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.9712,
+     0.02,
+     1.4164
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR3",
+    "parent": "Body",
+    "joint": [
+     -0.3348,
+     1.54,
+     0.561
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR3",
+    "parent": "LegR3",
+    "joint": [
+     -1.4871,
+     1.99,
+     0.3578
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -2.0189,
+     0.02,
+     0.264
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR4",
+    "parent": "Body",
+    "joint": [
+     -0.2566,
+     1.54,
+     0.3969
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR4",
+    "parent": "LegR4",
+    "joint": [
+     -1.2181,
+     1.89,
+     -0.4389
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.6619,
+     0.02,
+     -0.8246
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.2,
+     -0.66
     ],
     "tags": [
      "wing"
     ]
    },
    {
-    "name": "Tail",
+    "name": "WingR",
     "parent": "Body",
     "joint": [
      0.0,
-     1.12,
-     -0.46
+     2.2,
+     -0.66
     ],
     "tags": [
-     "tail"
+     "wing"
     ]
    }
   ]
@@ -4944,6 +9511,125 @@
    }
   ]
  },
+ "Skyserpent": {
+  "animationId": "",
+  "family": "swim",
+  "cycle": 2.4,
+  "naturalSpeed": 2.6,
+  "stride": 6.24,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.5,
+     0.3
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     -0.66,
+     2.9,
+     1.16
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     -0.1165,
+     1.7882,
+     0.7945
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.4543,
+     1.7978,
+     0.492
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail1",
+    "parent": "Body",
+    "joint": [
+     0.06,
+     1.36,
+     0.12
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "Tail2",
+    "parent": "Tail1",
+    "joint": [
+     0.52,
+     2.14,
+     -0.24
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "Tail3",
+    "parent": "Tail2",
+    "joint": [
+     1.28,
+     2.48,
+     -0.82
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     -0.3869,
+     2.2954,
+     0.7557
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.3869,
+     2.2954,
+     0.7557
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Starwhale": {
   "animationId": "",
   "family": "swim",
@@ -5039,6 +9725,197 @@
    }
   ]
  },
+ "Moonbear": {
+  "animationId": "",
+  "family": "ape",
+  "cycle": 1.05,
+  "naturalSpeed": 1.7905,
+  "stride": 1.1656,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.1645,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.25,
+     -0.25
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.55,
+     0.55
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     1.0,
+     2.24,
+     0.14
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "HandL",
+    "parent": "ArmL",
+    "joint": [
+     1.5048,
+     1.2449,
+     0.133
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     1.4015,
+     0.0091,
+     1.1161
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -1.0,
+     2.24,
+     0.14
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "HandR",
+    "parent": "ArmR",
+    "joint": [
+     -1.5048,
+     1.2449,
+     0.133
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -1.4015,
+     0.0091,
+     1.1161
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.3,
+     -0.88
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.52,
+     1.05,
+     -0.3
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.68,
+     0.6,
+     -0.02
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.64,
+     0.026,
+     0.3111
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.52,
+     1.05,
+     -0.3
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.68,
+     0.6,
+     -0.02
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.64,
+     0.026,
+     0.3111
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.2,
+     -0.05
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.2,
+     -0.05
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Leviathan": {
   "animationId": "",
   "family": "rear",
@@ -5103,6 +9980,173 @@
      0.1674,
      2.6415,
      -0.2193
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Singularity": {
+  "animationId": "",
+  "family": "float",
+  "cycle": 2.8,
+  "naturalSpeed": 1.9,
+  "stride": 5.32,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.1,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.9,
+     -0.1
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.9,
+     2.7,
+     -0.22
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.9,
+     2.7,
+     -0.22
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "HandL",
+    "parent": "ArmL",
+    "joint": [
+     1.5,
+     2.02,
+     0.42
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "HandR",
+    "parent": "ArmR",
+    "joint": [
+     -1.5,
+     2.02,
+     0.42
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Grab",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.66,
+     -0.3
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Grip",
+    "parent": "Grab",
+    "joint": [
+     0.0,
+     0.92,
+     0.28
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "TailL",
+    "parent": "Body",
+    "joint": [
+     0.42,
+     1.72,
+     -0.5
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "TailR",
+    "parent": "Body",
+    "joint": [
+     -0.42,
+     1.72,
+     -0.5
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "TailM",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.72,
+     -0.72
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.6,
+     -0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.6,
+     -0.3
     ],
     "tags": [
      "wing"
@@ -5265,6 +10309,197 @@
    }
   ]
  },
+ "Quasar": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.86,
+  "naturalSpeed": 1.9216,
+  "stride": 1.0246,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.145,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.9,
+     -0.1
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.15,
+     0.7
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.1,
+     -1.0
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.37,
+     1.5,
+     0.42
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.4,
+     0.8,
+     0.5
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.4,
+     0.037,
+     0.7269
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.39,
+     1.4,
+     -0.66
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.43,
+     0.78,
+     -1.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.41,
+     0.0359,
+     -0.6146
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.37,
+     1.5,
+     0.42
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.4,
+     0.8,
+     0.5
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.4,
+     0.037,
+     0.7269
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.39,
+     1.4,
+     -0.66
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.43,
+     0.78,
+     -1.0
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.41,
+     0.0359,
+     -0.6146
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.95,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.95,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
  "Ouroboros": {
   "animationId": "",
   "family": "roll",
@@ -5325,6 +10560,495 @@
    }
   ],
   "rollRadius": 2.3286
+ },
+ "Chronowyrm": {
+  "animationId": "",
+  "family": "quad",
+  "cycle": 0.92,
+  "naturalSpeed": 1.3633,
+  "stride": 0.7777,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.0518,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.45,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.85,
+     0.62
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.5,
+     -1.12
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.48,
+     1.12,
+     0.4
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.58,
+     0.6,
+     0.5
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.5801,
+     0.0252,
+     0.8637
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegL2",
+    "parent": "Body",
+    "joint": [
+     0.48,
+     1.0,
+     -0.8
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL2",
+    "parent": "LegL2",
+    "joint": [
+     0.56,
+     0.54,
+     -1.06
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.5401,
+     0.0252,
+     -0.6763
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.2494,
+     2.0944,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.48,
+     1.12,
+     0.4
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.58,
+     0.6,
+     0.5
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.5799,
+     0.0252,
+     0.8637
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "LegR2",
+    "parent": "Body",
+    "joint": [
+     -0.48,
+     1.0,
+     -0.8
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR2",
+    "parent": "LegR2",
+    "joint": [
+     -0.56,
+     0.54,
+     -1.06
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.5399,
+     0.0252,
+     -0.6763
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     -0.2494,
+     2.0944,
+     0.3
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Worldroot": {
+  "animationId": "",
+  "family": "march",
+  "cycle": 1.25,
+  "naturalSpeed": 0.8253,
+  "stride": 0.619,
+  "keys": 24,
+  "easing": "Linear",
+  "stepping": true,
+  "crouch": 0.122,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     1.35,
+     -0.2
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.6,
+     0.5
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "ArmL",
+    "parent": "Body",
+    "joint": [
+     0.98,
+     2.56,
+     0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "ArmR",
+    "parent": "Body",
+    "joint": [
+     -0.98,
+     2.56,
+     0.02
+    ],
+    "tags": [
+     "arm"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     1.38,
+     -0.62
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "LegL1",
+    "parent": "Body",
+    "joint": [
+     0.46,
+     1.22,
+     -0.2
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinL1",
+    "parent": "LegL1",
+    "joint": [
+     0.58,
+     0.66,
+     -0.06
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     0.7324,
+     0.015,
+     -0.0636
+    ],
+    "phase": 0.0
+   },
+   {
+    "name": "LegR1",
+    "parent": "Body",
+    "joint": [
+     -0.46,
+     1.22,
+     -0.2
+    ],
+    "tags": [
+     "leg"
+    ]
+   },
+   {
+    "name": "ShinR1",
+    "parent": "LegR1",
+    "joint": [
+     -0.58,
+     0.66,
+     -0.06
+    ],
+    "tags": [
+     "shin"
+    ],
+    "foot": [
+     -0.7012,
+     0.015,
+     -0.0732
+    ],
+    "phase": 0.5
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     -0.2
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.5,
+     -0.2
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
+ },
+ "Null": {
+  "animationId": "",
+  "family": "float",
+  "cycle": 1.6,
+  "naturalSpeed": 2.8,
+  "stride": 4.48,
+  "keys": 10,
+  "easing": "Constant",
+  "stepping": false,
+  "crouch": 0.0,
+  "bones": [
+   {
+    "name": "Body",
+    "parent": "Root",
+    "joint": [
+     0.0,
+     2.55,
+     0.0
+    ],
+    "tags": []
+   },
+   {
+    "name": "Head",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     3.35,
+     0.0
+    ],
+    "tags": [
+     "head"
+    ]
+   },
+   {
+    "name": "Tent1",
+    "parent": "Body",
+    "joint": [
+     -0.515,
+     1.642,
+     -0.065
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent2",
+    "parent": "Body",
+    "joint": [
+     -0.415,
+     1.642,
+     0.365
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent3",
+    "parent": "Body",
+    "joint": [
+     0.415,
+     1.642,
+     0.365
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent4",
+    "parent": "Body",
+    "joint": [
+     0.515,
+     1.642,
+     -0.115
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent5",
+    "parent": "Body",
+    "joint": [
+     0.215,
+     1.642,
+     -0.465
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tent6",
+    "parent": "Body",
+    "joint": [
+     -0.165,
+     1.642,
+     -0.465
+    ],
+    "tags": [
+     "tentacle"
+    ]
+   },
+   {
+    "name": "Tail",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.25,
+     0.0
+    ],
+    "tags": [
+     "tail"
+    ]
+   },
+   {
+    "name": "WingL",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.55,
+     0.0
+    ],
+    "tags": [
+     "wing"
+    ]
+   },
+   {
+    "name": "WingR",
+    "parent": "Body",
+    "joint": [
+     0.0,
+     2.55,
+     0.0
+    ],
+    "tags": [
+     "wing"
+    ]
+   }
+  ]
  },
  "Glitch": {
   "animationId": "",
