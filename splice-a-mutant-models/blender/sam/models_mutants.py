@@ -585,6 +585,8 @@ KIT_AURAS = ["Gold", "Diamond", "Rainbow", "Shadow", "Cosmic"]
 MUTATION_ORDER = []
 MUTATIONS = {}
 MUTATION_DESC = {}
+# traits whose stand-alone icon reads best from behind (extension modules add theirs as TRAIT_ICON_BACK)
+TRAIT_ICON_BACK = {"Tail", "Wings", "Fungus", "Crystal", "Spikes"}
 
 
 EXTRA_BODIES, EXTRA_TRAITS = set(), set()   # names that came from extension modules
@@ -617,6 +619,7 @@ def _load_extras():
         for t in getattr(mod, "TRAIT_ORDER", []):
             if t not in TRAIT_ORDER:
                 TRAIT_ORDER.append(t)
+        TRAIT_ICON_BACK.update(getattr(mod, "TRAIT_ICON_BACK", ()))
         MUTATIONS.update(getattr(mod, "MUTATIONS", {}))
         MUTATION_DESC.update(getattr(mod, "MUTATION_DESC", {}))
         for t in getattr(mod, "MUTATION_ORDER", []):
@@ -660,11 +663,11 @@ def _register():
             ctx = BODIES["Blob"](m)
             ctx["name"] = "Blob"
             ctx["prims"] = [o for o in m.parts if o["sam_group"] == "_ref_body"]
+            ref_groups = sorted({o["sam_group"] for o in m.parts})   # _ref_body and its BodySlot_* parts
             m.set_group("Trait_" + t)
             TRAITS[t](m, ctx)
-            m.meta["export_exclude_groups"] = ["_ref_body"]
-            m.meta["render"] = dict(view=(0.75, -0.75 if t not in ("Tail", "Wings", "Fungus", "Crystal", "Spikes")
-                                          else 0.9, 0.45))
+            m.meta["export_exclude_groups"] = ref_groups
+            m.meta["render"] = dict(view=(0.75, 0.9 if t in TRAIT_ICON_BACK else -0.75, 0.45))
         model("Trait_" + t, "MutantTraits",
               TRAIT_DESC[t] + " (fitted to the Blob; use the Kit_* files to get it fitted to every body)")(make_trait)
 
@@ -677,9 +680,10 @@ def _register():
             ctx = BODIES[ref](m)
             ctx["name"] = ref
             ctx["prims"] = [o for o in m.parts if o["sam_group"] == "_ref_body"]
+            ref_groups = sorted({o["sam_group"] for o in m.parts})
             m.set_group("Mutation_" + mu)
             MUTATIONS[mu](m, ctx)
-            m.meta["export_exclude_groups"] = ["_ref_body"]
+            m.meta["export_exclude_groups"] = ref_groups
             m.meta["render"] = dict(view=(0.75, -0.85, 0.5))
         model("Mutation_" + mu, "MutantMutations",
               MUTATION_DESC[mu] + " (fitted to the %s; use the Kit_* files to get it fitted to every body)"
@@ -690,9 +694,10 @@ def _register():
         def make_aura(m, a=a):
             m.set_group("_ref_body")
             ctx = BODIES["Blob"](m)
+            ref_groups = sorted({o["sam_group"] for o in m.parts})
             m.set_group("Aura_" + a)
             AURAS[a](m, ctx)
-            m.meta["export_exclude_groups"] = ["_ref_body"]
+            m.meta["export_exclude_groups"] = ref_groups
         model("Aura_" + a, "MutantAuras", AURA_DESC[a] + " (sized for the Blob)")(make_aura)
 
     for b in BODY_ORDER:

@@ -57,25 +57,31 @@ def load_mutants():
 
 def build_kit(core, mm, body, coll, traits=True):
     """Build Kit_<body> but stop before the join: returns (builder, ctx). Primitives are in b.parts,
-    each with ob['sam_group'] (Body, BodySlot_<slot>, Feral, Trait_*, Aura_*, Element_*)."""
-    from sam.models_mutants import (BODIES, TRAITS, TRAIT_ORDER, AURAS, AURA_ORDER, ELEMENTS,
-                                    eye_recorder, feral_brows, element_badge)
+    each with ob['sam_group'] (Body, BodySlot_<slot>, Feral, Trait_*, Aura_*, Element_*, Mutation_*).
+    Mirrors models_mutants make_kit (same parts in the same order, so the rigged kit matches the game kit)."""
+    from sam.models_mutants import (BODIES, TRAITS, TRAIT_ORDER, AURAS, KIT_AURAS, ELEMENTS, MUTATIONS,
+                                    MUTATION_ORDER, eye_recorder, feral_brows, element_badge)
     b = core.Builder("Kit_" + body, coll)
     b.set_group("Body")
     with eye_recorder(b) as rec:
         ctx = BODIES[body](b)
+    ctx["name"] = body
+    ctx["prims"] = [o for o in b.parts if o["sam_group"] == "Body"]
     if traits:
         b.set_group("Feral")
         feral_brows(b, ctx, rec.eyes)
         for t in TRAIT_ORDER:
             b.set_group("Trait_" + t)
             TRAITS[t](b, ctx)
-        for a in AURA_ORDER:
+        for a in KIT_AURAS:
             b.set_group("Aura_" + a)
             AURAS[a](b, ctx)
         for e in ELEMENTS:
             b.set_group("Element_" + e)
             element_badge(b, ctx, e)
+        for mu in MUTATION_ORDER:
+            b.set_group("Mutation_" + mu)
+            MUTATIONS[mu](b, ctx)
     return b, ctx
 
 

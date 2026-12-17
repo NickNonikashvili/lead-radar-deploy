@@ -30,6 +30,29 @@ TAIL_GROUPS = {"Trait_Tail", "Trait_DevilTail", "Trait_FoxTails", "BodySlot_tail
 WING_GROUPS = {"Trait_Wings", "Trait_DragonWings", "Trait_AngelWings", "BodySlot_wings"}
 ROOT_GROUPS = {"Trait_Cloud", "Trait_Tentacles", "BodySlot_ground"}
 MAIN_GROUPS = {"BodySlot_orbit"}
+# v0.4: the 16 new traits say which part they follow (traits_v04.TRAIT_RIG: head, body or wings)
+def _trait_rig_v04():
+    """TRAIT_RIG read from sam/traits_v04.py as plain data (importing it here would bind it to an old core)."""
+    import ast
+    import os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sam", "traits_v04.py")
+    if not os.path.exists(p):
+        return {}
+    for node in ast.parse(open(p).read()).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "TRAIT_RIG" for t in node.targets):
+            v = node.value
+            if isinstance(v, ast.Call):        # dict(Antennae="head", ...)
+                return {k.arg: ast.literal_eval(k.value) for k in v.keywords}
+            return ast.literal_eval(v)
+    return {}
+
+
+_TR = _trait_rig_v04()
+for _t, _g in _TR.items():
+    {"head": HEAD_GROUPS, "wings": WING_GROUPS, "body": MAIN_GROUPS, "tail": TAIL_GROUPS,
+     "root": ROOT_GROUPS}[_g].add("Trait_" + _t)
+HEAD_GROUPS |= {"BodySlot_face", "BodySlot_jaw", "BodySlot_neck"}
+MAIN_GROUPS |= {"BodySlot_shoulders"}
 GROUND_Z = 0.15          # an unclaimed body piece lying flat on the ground stays on the Root
 
 
@@ -341,9 +364,41 @@ def build_rig(core, mm, body, coll, traits=True):
         return nearest(cands, c)
 
     prim_bone = {}
+    mut_prims = []
     for key, u in units.items():
+        if u["group"].split("__")[0].startswith("Mutation_"):
+            mut_prims += u["prims"]          # placed below, one primitive at a time
+            continue
         bn = choose(key, u)
         for ob in u["prims"]:
+            prim_bone[ob.name] = bn.name
+            bn.prims.append(ob)
+
+    # ---- mutation looks: each primitive rides on the bone of the nearest body surface, so an icicle on a
+    # foot moves with the foot and a crust on the back with the body (one helper call can span the whole body)
+    if mut_prims:
+        from mathutils.kdtree import KDTree
+        allb = {bn.name: bn for bn in bones}
+        allb["Root"] = root
+        src = [(ob, allb[prim_bone[ob.name]]) for ob in b.parts
+               if ob.name in prim_bone and (ob["sam_group"].split("__")[0] == "Body"
+                                            or ob["sam_group"].startswith("BodySlot_"))]
+        n = sum(len(ob.data.vertices) for ob, _ in src)
+        kd, owner_of = KDTree(max(n, 1)), []
+        for ob, bn in src:
+            for v in ob.data.vertices:
+                kd.insert(v.co, len(owner_of))
+                owner_of.append(bn)
+        kd.balance()
+        for ob in mut_prims:
+            vs = ob.data.vertices
+            c = sum((v.co for v in vs), Vector((0, 0, 0))) / max(len(vs), 1)
+            bn = allb[main]
+            if owner_of:
+                _, idx, dist = kd.find(c)
+                bn = owner_of[idx]
+                if dist > 0.3 and "head" not in bn.tags:   # floating bits (motes, orbit stars, voxel streams)
+                    bn = allb[main]                        # ride on the body, not on a swinging leg
             prim_bone[ob.name] = bn.name
             bn.prims.append(ob)
 
