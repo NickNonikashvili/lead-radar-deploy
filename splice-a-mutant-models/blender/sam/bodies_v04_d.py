@@ -269,7 +269,6 @@ def body_skyserpent(m):
         else:
             rad.append(0.38 * (1 - 0.84 * ((u - 0.22) / 0.78) ** 1.15))
     fr = _path_frames(pts)
-    body = m.tube(pts, rad, C, sides=14)
 
     def scales(c, nn):
         i = min(range(n), key=lambda k: (pts[k] - c).length_squared)
@@ -279,7 +278,13 @@ def body_skyserpent(m):
         if dd > 0.62:
             return D
         return None
-    _recolor(body, scales)
+    body = []                      # four overlapping pieces (neck, then three tail lengths) so the walk rig can wave it
+    for a, b in ((0, 15), (15, 25), (25, 35), (35, n - 1)):
+        i0, i1 = max(0, a - 2), min(n - 1, b + 1)
+        seg = m.tube(pts[i0:i1 + 1], [rad[i] * (0.97 if (i < a or i > b) else 1.0) for i in range(i0, i1 + 1)], C,
+                     sides=14)
+        _recolor(seg, scales)
+        body.append(seg)
     # head: long snout, bulbous nose, heavy brows
     F = Vector((0, -1, -0.14)).normalized()
     U = SIDE.cross(F).normalized() * -1
@@ -292,7 +297,7 @@ def body_skyserpent(m):
     hp = lambda x, y, z: H + Mh @ (Vector((x, y, z)) * hk)
     skull = m.sphere(H, (0.34 * hk, 0.4 * hk, 0.3 * hk), C, rot=Mh, segs=18, rings=10)
     snout = m.sphere(hp(0, 0.44, -0.05), (0.23 * hk, 0.42 * hk, 0.17 * hk), C, rot=Mh, segs=16, rings=10)
-    shell = [body, skull, snout]
+    shell = body + [skull, snout]
     ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=H.copy(), head_r=0.46, s=0.9,
               foot=(ox + 0.25, 0.1, 1.45, 1.4), waist_z=2.6, waist_c=(ox - 0.58, -0.92))
     m.sphere(hp(0, 0.84, 0.03), (0.17 * hk, 0.1 * hk, 0.11 * hk), D, rot=Mh, segs=12, rings=8)
@@ -369,7 +374,7 @@ def body_skyserpent(m):
         t, d, sd = fr[i]
         q = (sd * (1 if i % 8 else -1) * 0.7 + d * 0.7).normalized()
         m.sphere(pts[i] + q * rad[i], 0.03, "NeonWhite", segs=6, rings=4, cls="neon")
-    # two small clawed arms, the right one holding a moon pearl
+    # two small clawed arms, the left one holding a moon pearl
     ia = 9
     t, d, sd = fr[ia]
     for sx in (-1, 1):
@@ -876,15 +881,15 @@ def body_quasar(m):
         tip = P - N * 0.05 + up * 0.58
         tuft = catmull([tip, tip + up * 0.2 + Vector((sx * 0.03, 0.02, 0)), tip + up * 0.4 + Vector((sx * 0.1,
                                                                                                    0.06, 0))], 2)
-        m.tube(tuft, taper(len(tuft), 0.045, 0.0), D, sides=5)
+        m.tube(tuft, taper(len(tuft), 0.055, 0.0), "Black", sides=5)
         m.sphere(tuft[-2], 0.03, "NeonCyan", segs=6, rings=4, cls="neon")
     # cheek ruff: flared pale fur spikes along the jaw
     for sx in (-1, 1):
-        for k in range(7):
-            t = k / 6
+        for k in range(8):
+            t = k / 7
             P, N = surf(ctx, hc + Vector((0, -0.05, -0.1)), (sx, -0.2 + 0.25 * t, 0.1 - 0.9 * t))
             d = (N * 0.6 + Vector((sx * 0.6, 0.45, -0.55 - 0.3 * t))).normalized()
-            spike(m, P - N * 0.06, d, 0.09, 0.46 - 0.12 * abs(t - 0.35), L, sides=4)
+            spike(m, P - N * 0.06, d, 0.1, 0.56 - 0.16 * abs(t - 0.35), L, sides=4)
     # lynx spots and star specks scattered over the coat
     for k in range(18):
         u = _hash(k, 3)
@@ -941,7 +946,7 @@ def body_quasar(m):
         leg(m, (sx * 0.39, 0.66, 1.4), (sx * 0.43, 1.0, 0.78), (sx * 0.41, 0.72, 0.05), 0.25, C, toes=3,
             toe_len=0.2, claw_color="Bone", sides=9)
         for f in ((sx * 0.4, -0.62, 0.12), (sx * 0.41, 0.72, 0.12)):
-            m.sphere(Vector(f) + Vector((0, -0.05, 0)), (0.22, 0.25, 0.12), L, segs=9, rings=5)
+            m.sphere(Vector(f) + Vector((0, -0.05, 0)), (0.22, 0.25, 0.12), D, segs=9, rings=5)
         for a, b in (((sx * 0.4, -0.48, 0.66), (0, -0.15, -1)), ((sx * 0.42, 0.92, 0.6), (0, 0.4, -1))):
             m.torus(a, 0.2, 0.025, "NeonCyan", rot=align(b), segs=12, rsegs=3, cls="neon")
     # short bobtail with a pulsar star at the tip (the Tail traits replace it)
@@ -985,200 +990,239 @@ def _gear(m, P, N, r, color, teeth=10, depth=0.2, thick=0.07, hub="Brass", glow=
         m.cyl(P + N * (thick * 0.5 + 0.03), r * 0.13, 0.03, glow, rot=R, segs=8, cls="neon")
 
 
-def _dragon_wing(m, root, sx, s=1.0, C="Brass", D="BrassDark", T="Titan", W="Crimson"):
-    """Clockwork wing: a brass arm with a gear at the elbow, clock-hand spars with arrow tips and a red
-    cloth membrane."""
+def _dragon_wing(m, root, sx, s=1.0, C="Brass", D="BrassDark", T="Titan", W="Rust"):
+    """Clockwork dragon wing swept up and back: a brass arm with gears at the elbow and wrist, clock-hand
+    ribs (a bar, an open ring and an arrow tip) fanning back from the wrist, a dark bronze membrane with a
+    gold neon trailing edge."""
     root = Vector(root)
-    A = Vector((sx * 0.86, 0.36, 0.36)).normalized()
-    B = Vector((0, 0.32, 1.0))
+    A = Vector((sx * 0.66, 0.18, 0.74)).normalized()
+    B = Vector((0, 0.7, -0.7))
     B = (B - A * B.dot(A)).normalized()
     Nn = A.cross(B).normalized()
     M = Matrix((A, B, Nn)).transposed()
+    Out = Nn if Nn.x * sx > 0 else -Nn                    # the outer face of the wing
     Wp = lambda a, b, c=0.0: root + (A * a + B * b + Nn * c) * s  # noqa: E731
-    E, Wr = (0.5, 0.62), (0.92, 1.22)
-    tips = [(0.62, 1.9), (1.38, 1.78), (1.85, 1.18), (1.7, 0.45)]
-    mem = [(0.0, 0.06), E, Wr, tips[0], (1.0, 1.47), tips[1], (1.29, 1.29), tips[2], (1.33, 0.95), tips[3],
-           (0.95, 0.3), (0.35, -0.05)]
-    m.extrude([(a * s, b * s) for a, b in mem], 0.035 * s, W, loc=root, rot=M)
-    m.tube(catmull([Wp(0, 0, 0.03), Wp(*E, 0.03), Wp(*Wr, 0.03)], 2), taper(5, 0.11 * s, 0.07 * s), C, sides=8)
+    E, Wr = (0.8, -0.06), (1.42, 0.14)
+    tips = [(1.98, 0.22), (1.8, 0.86), (1.3, 1.36), (0.66, 1.5)]
+    scal = []
+    for t0, t1 in zip(tips[:-1], tips[1:]):
+        mx, my = (t0[0] + t1[0]) / 2, (t0[1] + t1[1]) / 2
+        scal.append((mx + (Wr[0] - mx) * 0.34, my + (Wr[1] - my) * 0.34))
+    tail_pt = (0.06, 0.92)
+    mem = [(0.0, -0.02), E, Wr, tips[0], scal[0], tips[1], scal[1], tips[2], scal[2], tips[3], (0.3, 1.12),
+           tail_pt]
+    m.extrude([(a * s, b * s) for a, b in mem], 0.03 * s, W, loc=root, rot=M)
+    edge = [tips[0], scal[0], tips[1], scal[1], tips[2], scal[2], tips[3], (0.3, 1.12), tail_pt]
+    m.tube([Wp(a, b) + Out * 0.02 * s for a, b in edge], 0.016 * s, "NeonGold", sides=4, cls="neon")
+    # the arm: shoulder -> elbow -> wrist, brass, gears on the joints and a titan thumb claw
+    m.tube(catmull([Wp(0, 0, 0.0), Wp(*E, 0.0), Wp(*Wr, 0.0)], 2), taper(5, 0.11 * s, 0.07 * s), C, sides=7)
+    _gear(m, Wp(*E) + Out * 0.07 * s, Out, 0.17 * s, T, teeth=9, thick=0.04, hub=C, glow="NeonGold")
+    _gear(m, Wp(*Wr) + Out * 0.06 * s, Out, 0.12 * s, D, teeth=7, thick=0.04, hub=C, glow=None)
+    claw(m, Wp(*Wr, 0.0), (A * 0.6 - B * 0.8).normalized(), 0.26 * s, 0.04 * s, T, bend=-B, sides=5)
+    # clock-hand ribs from the wrist out to every tip
     for k, t in enumerate(tips):
-        a, b = Wp(*Wr, 0.03), Wp(*t, 0.03)
-        m.tube([a, b], [0.04 * s, 0.022 * s], D if k % 2 else T, sides=5)
+        a, b = Wp(*Wr, 0.0), Wp(*t, 0.0)
         d = (b - a).normalized()
+        m.tube([a, a.lerp(b, 0.5), b - d * 0.08 * s], [0.038 * s, 0.03 * s, 0.022 * s], D if k % 2 else T, sides=5)
+        m.torus(a.lerp(b, 0.72), 0.055 * s, 0.016 * s, D if k % 2 else T, rot=align(Nn), segs=8, rsegs=3)
         Ma = Matrix((Nn.cross(d), d, Nn)).transposed()
-        m.extrude([(0, 0.16 * s), (0.06 * s, 0), (0, -0.04 * s), (-0.06 * s, 0)], 0.025 * s, "NeonGold" if k == 1
-                  else C, loc=b, rot=Ma, cls="neon" if k == 1 else "paint")
-    _gear(m, Wp(*E, 0.06), Nn, 0.17 * s, T, teeth=8, thick=0.05, glow="NeonGold")
+        m.extrude([(0, 0.15 * s), (0.055 * s, 0), (0, -0.04 * s), (-0.055 * s, 0)], 0.045 * s,
+                  "NeonGold" if k in (0, 2) else C, loc=b - d * 0.1 * s, rot=Ma, cls="neon" if k in (0, 2) else "paint")
 
 
 def body_chronowyrm(m):
     n0 = len(m.parts)
     C, D, L = "Brass", "BrassDark", "Titan"
-    chest = m.sphere((0, -0.32, 1.72), (0.7, 0.78, 0.76), C, segs=18, rings=11)
-    hips = m.sphere((0, 0.78, 1.62), (0.58, 0.62, 0.6), C, segs=16, rings=10)
-    belly = m.tube(catmull([(0, -0.1, 1.7), (0, 0.35, 1.64), (0, 0.7, 1.62)], 2), [0.64, 0.6, 0.58, 0.57, 0.56],
+    chest = m.sphere((0, -0.25, 1.5), (0.72, 0.78, 0.7), C, segs=18, rings=11)
+    hips = m.sphere((0, 0.72, 1.42), (0.6, 0.62, 0.58), C, segs=16, rings=10)
+    belly = m.tube(catmull([(0, -0.05, 1.48), (0, 0.32, 1.42), (0, 0.62, 1.42)], 2), [0.64, 0.6, 0.58, 0.57, 0.56],
                    C, sides=14)
-    npts = catmull([(0, -0.7, 2.0), (0, -1.04, 2.42), (0, -1.1, 2.8), (0, -1.24, 3.06)], 3)
-    neck = m.tube(npts, taper(len(npts), 0.5, 0.32), C, sides=12)
-    hc = Vector((0, -1.36, 3.18))
-    skull = m.sphere(hc, (0.4, 0.46, 0.36), C, segs=16, rings=10)
-    snout = m.tube(catmull([(0, -1.62, 3.16), (0, -1.92, 3.09), (0, -2.18, 2.99)], 2), taper(5, 0.28, 0.17), C,
-                   sides=12, sy=0.72)
+    npts = catmull([(0, -0.62, 1.82), (0, -1.02, 2.14), (0, -1.24, 2.44), (0, -1.38, 2.6)], 3)
+    neck = m.tube(npts, taper(len(npts), 0.46, 0.3), C, sides=10)
+    hc = Vector((0, -1.5, 2.66))
+    skull = m.sphere(hc, (0.36, 0.4, 0.31), C, rot=(-8, 0, 0), segs=16, rings=10)
+    snout = m.tube(catmull([(0, -1.72, 2.64), (0, -2.02, 2.56), (0, -2.32, 2.46)], 2), taper(5, 0.27, 0.13), C,
+                   sides=12, sy=0.62)
     shell = [chest, hips, belly, neck, skull, snout]
-    ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=hc.copy(), head_r=0.46, s=1.0,
-              foot=(0, 0.2, 1.3, 2.0), waist_z=1.66, waist_c=(0, 0.2))
-    for ob in (chest, belly, hips):
-        _recolor(ob, lambda c, nn: L if nn.z < -0.55 else (D if nn.z > 0.8 else None))
-    # open jaws with a red furnace glow in the throat, fangs, titan face plates
-    m.tube(catmull([(0, -1.48, 2.96), (0, -1.8, 2.82), (0, -2.08, 2.72)], 2), taper(5, 0.22, 0.11), D, sides=10,
-           sy=0.6)
-    m.sphere((0, -1.8, 2.95), (0.15, 0.3, 0.075), "NeonRed", rot=(-12, 0, 0), segs=12, rings=6, cls="neon")
+    ctx = Ctx(bvh=m.bvh(shell), color=C, dark=D, light=L, head_c=hc.copy(), head_r=0.44, s=1.0,
+              foot=(0, 0.15, 1.35, 1.9), waist_z=1.45, waist_c=(0, 0.2))
+    for ob in (chest, belly, hips, neck):
+        _recolor(ob, lambda c, nn: L if nn.z < -0.5 else (D if nn.z > 0.55 else None))
+    # wedge snout: titan nose plates, a nose horn, a long toothy lower jaw open on a furnace glow
+    for k, (y, z, w, ln) in enumerate(((-2.12, 2.53, 0.12, 0.26), (-1.82, 2.62, 0.16, 0.24))):
+        P, N = surf(ctx, (0, y, z - 0.1), (0, -0.2, 1))
+        plate(m, P, N, (w, ln), L, thick=0.05, sides=6)
+    P, N = surf(ctx, (0, -2.22, 2.42), (0, -0.4, 1))
+    spike(m, P - N * 0.02, (0, -0.35, 1), 0.06, 0.2, D, sides=4)
+    jaw = catmull([(0, -1.62, 2.44), (0, -1.94, 2.27), (0, -2.24, 2.14)], 2)
+    m.tube(jaw, taper(5, 0.2, 0.09), D, sides=10, sy=0.55)
+    m.sphere((0, -1.94, 2.42), (0.13, 0.32, 0.06), "NeonOrange", rot=(-14, 0, 0), segs=12, rings=6, cls="neon")
     for sx in (-1, 1):
-        fang(m, (sx * 0.13, -2.12, 2.92), (0, -0.15, -1), 0.26, 0.045, "Bone", sides=6)
-        fang(m, (sx * 0.11, -2.0, 2.74), (0, -0.1, 1), 0.14, 0.03, "Bone", sides=6)
-        teeth_row(m, [Vector((sx * 0.15, y, 2.92)) for y in (-1.7, -1.84, -1.98)], (0, 0, -1), 0.07, sides=5)
-    P, N = surf(ctx, (0, -1.86, 3.06), (0, -0.25, 1))
-    plate(m, P, N, (0.17, 0.36), L, thick=0.06, sides=6)
-    for k, y in enumerate((-1.42, -1.18)):
-        P, N = surf(ctx, (0, y, 3.18), (0, 0.2, 1))
-        plate(m, P, N, (0.22 - 0.03 * k, 0.17), L, thick=0.06, sides=6)
+        fang(m, (sx * 0.11, -2.26, 2.4), (0, -0.2, -1), 0.24, 0.04, "Bone", sides=6)
+        fang(m, (sx * 0.08, -2.17, 2.18), (0, -0.25, 1), 0.15, 0.03, "Bone", sides=4)
+        teeth_row(m, [Vector((sx * 0.16, y, 2.53 + (y + 2.1) * 0.25)) for y in (-1.76, -1.9, -2.04)], (0, 0, -1),
+                  0.09, sides=4)
+        teeth_row(m, [Vector((sx * 0.12, y, 2.3 + (y + 1.94) * 0.5)) for y in (-1.82, -1.98)], (0, 0, 1), 0.07,
+                  sides=4)
+    # heavy brow ridges sloping down to the snout, burning gold eyes under them
+    for sx in (-1, 1):
+        P, N = head_anchor(ctx, 74, sx * 46)
+        fierce_eye(m, ctx, P, N, 0.09, sx, iris="NeonGold", style="glow", lid=D, fwd=0.5)
+        bpts = [P + Vector((sx * -0.08, -0.1, 0.06)), P + Vector((sx * 0.04, 0.06, 0.12)),
+                P + Vector((sx * 0.12, 0.3, 0.16))]
+        m.tube(catmull(bpts, 2), [0.05, 0.07, 0.07, 0.06, 0.03], L, sides=6)
+        spike(m, bpts[-1], (sx * 0.3, 1, 0.2), 0.05, 0.22, L, sides=4)
+    # cheek frills: brass blades fanning back from the jaw hinge
+    for sx in (-1, 1):
+        P, N = surf(ctx, hc + Vector((0, 0.0, -0.08)), (sx, 0.25, -0.25))
+        for k, d in enumerate(((sx * 0.5, 1, 0.3), (sx * 0.6, 1, -0.15), (sx * 0.5, 0.9, -0.55))):
+            spike(m, P - N * 0.04, d, 0.06, 0.36 - 0.06 * k, C if k != 1 else D, sides=4)
+    # great swept-back brass horns with titan gear rings, small cheek horns (the Horns traits replace them)
+    with body_slot(m, "horns"):
+        for sx in (-1, 1):
+            P, N = head_anchor(ctx, 30, sx * 46)
+            pts = horn(m, P - N * 0.05, (sx * 0.28, 1, 0.42), 1.0, 0.1, C, curl=(sx * 0.15, 0.4, -0.3),
+                       amount=0.4, sides=7)
+            q = pts[int(0.25 * (len(pts) - 1))]
+            d = pts[int(0.25 * (len(pts) - 1)) + 1] - q
+            _gear(m, q, d, 0.14, L, teeth=7, thick=0.05, hub=D, glow=None)
+            P, N = head_anchor(ctx, 82, sx * 104)
+            horn(m, P - N * 0.04, (sx * 0.4, 1, -0.05), 0.45, 0.06, L, curl=(0, 0.3, 0.6), amount=0.3, sides=6, n=3)
     # titan collar at the base of the neck, plates and spikes down the back of the neck
-    m.torus(npts[2], 0.43, 0.06, L, rot=align(npts[3] - npts[1]), segs=18, rsegs=4)
+    m.torus(npts[2], 0.42, 0.06, L, rot=align(npts[3] - npts[1]), segs=18, rsegs=4)
     for i in range(3, len(npts) - 1, 2):
         q = npts[i]
         d = (npts[i + 1] - npts[i - 1]).normalized()
         back = (Vector((0, 1, 0)) - d * d.y).normalized()
         P, N = surf(ctx, q, back)
         plate(m, P, N, (0.13, 0.17), L, thick=0.05, sides=6)
-        spike(m, P + N * 0.02, (N - d * 0.35).normalized(), 0.06, 0.24, D, sides=4)
-    # burning gold eyes under heavy brows, cheek gears
-    for sx in (-1, 1):
-        P, N = head_anchor(ctx, 80, sx * 52)
-        fierce_eye(m, ctx, P, N, 0.095, sx, iris="NeonGold", style="glow", lid=D, fwd=0.55)
-        horn(m, P + UP * 0.09 - N * 0.03 + Vector((sx * 0.04, 0, 0)), (sx * -0.35, -1, 0.25), 0.2, 0.05, L,
-             curl=(0, 0, 1), amount=0.2, sides=6)
-        P, N = head_anchor(ctx, 100, sx * 92)
-        _gear(m, P + N * 0.02, N, 0.15, L, teeth=7, thick=0.05, hub=C, glow="NeonRed")
-    # great swept-back horns with gear rings (the Horns traits replace them)
-    with body_slot(m, "horns"):
-        for sx in (-1, 1):
-            P, N = head_anchor(ctx, 34, sx * 62)
-            pts = horn(m, P - N * 0.05, (sx * 0.45, 0.8, 0.45), 0.95, 0.1, L, curl=(sx * 0.2, 0.4, -0.35),
-                       amount=0.45, sides=8)
-            q = pts[int(0.3 * (len(pts) - 1))]
-            d = pts[int(0.3 * (len(pts) - 1)) + 1] - q
-            _gear(m, q, d, 0.13, C, teeth=7, thick=0.05, hub=D, glow=None)
+        spike(m, P + N * 0.02, (N - d * 0.35).normalized(), 0.06, 0.26, D, sides=4)
     # the clock face on the chest: cream dial, ticks, hands, a red jewel and a glass cover
-    P, N = surf(ctx, (0, -0.32, 1.66), (0, -1, -0.3))
+    P, N = surf(ctx, (0, -0.25, 1.42), (0, -1, -0.42))
     R = align(N, 0)
     Xc = R @ Vector((1, 0, 0))
     Yc = R @ Vector((0, 1, 0))
     O = P + N * 0.06
-    m.cyl(P - N * 0.05, 0.42, 0.12, D, rot=R, segs=24)
-    m.torus(O + N * 0.02, 0.41, 0.045, C, rot=R, segs=20, rsegs=4)
-    m.extrude(circle_poly(0.37, 24), 0.03, "Cream", loc=O, rot=R)
-    m.torus(O + N * 0.02, 0.36, 0.014, "NeonGold", rot=R, segs=20, rsegs=3, cls="neon")
+    m.cyl(P - N * 0.05, 0.4, 0.12, D, rot=R, segs=20)
+    m.torus(O + N * 0.02, 0.39, 0.045, C, rot=R, segs=20, rsegs=4)
+    m.extrude(circle_poly(0.35, 20), 0.03, "Cream", loc=O, rot=R)
+    m.torus(O + N * 0.02, 0.34, 0.014, "NeonGold", rot=R, segs=20, rsegs=3, cls="neon")
     for k in range(12):
         a = 2 * math.pi * k / 12
         dirv = Xc * math.cos(a) + Yc * math.sin(a)
         big = k % 3 == 0
         ln = 0.09 if big else 0.05
-        m.box(O + N * 0.02 + dirv * (0.3 - ln * 0.5), (0.03 if big else 0.018, ln, 0.02), "TitanDark",
+        m.box(O + N * 0.02 + dirv * (0.28 - ln * 0.5), (0.03 if big else 0.018, ln, 0.02), "TitanDark",
               rot=align(N, math.degrees(a) - 90), bevel=0)
-    for ang, ln, w in ((-35, 0.3, 0.035), (60, 0.2, 0.05)):
+    for ang, ln, w in ((-35, 0.28, 0.035), (60, 0.19, 0.05)):
         a = math.radians(ang)
         dirv = Xc * math.cos(a) + Yc * math.sin(a)
         Mh = Matrix((N.cross(dirv), dirv, N)).transposed()
         m.extrude([(0, ln), (w, ln - 0.08), (w * 0.4, ln - 0.08), (w * 0.4, -0.04), (-w * 0.4, -0.04),
                    (-w * 0.4, ln - 0.08), (-w, ln - 0.08)], 0.02, "TitanDark", loc=O + N * 0.035, rot=Mh)
     m.sphere(O + N * 0.05, 0.05, "NeonRed", segs=10, rings=6, cls="neon")
-    m.sphere(O + N * 0.02, (0.37, 0.37, 0.09), "Sky", rot=R, segs=16, rings=6, cls="glass", alpha=0.25)
-    # gears on the shoulders and hips
+    m.sphere(O + N * 0.02, (0.35, 0.35, 0.08), "Sky", rot=R, segs=12, rings=5, cls="glass", alpha=0.25)
+    # titan scale plates on the flanks, gears on the shoulders and hips
     for sx in (-1, 1):
-        P, N = surf(ctx, (0, -0.32, 1.72), (sx, 0.05, 0.3))
-        _gear(m, P + N * 0.02, N, 0.32, L, teeth=12, thick=0.07, hub=C, inner="TitanLight")
-        P, N = surf(ctx, (0, 0.78, 1.62), (sx, 0.2, 0.15))
-        _gear(m, P + N * 0.02, N, 0.25, L, teeth=10, thick=0.07, hub=C, glow="NeonRed")
-    # legs: plated brass legs with gear knees and titan claws
+        for k, (c, d, sz) in enumerate((((0, 0.25, 1.45), (sx, 0.0, 0.7), (0.21, 0.25)),
+                                         ((0, 0.25, 1.45), (sx, 0.0, 0.2), (0.18, 0.21)))):
+            P, N = surf(ctx, c, d)
+            plate(m, P, N, sz, L if k % 2 == 0 else D, thick=0.05, sides=6, roll=20)
+        P, N = surf(ctx, (0, -0.25, 1.5), (sx, -0.1, 0.1))
+        _gear(m, P + N * 0.02, N, 0.3, L, teeth=11, thick=0.07, hub=C)
+        P, N = surf(ctx, (0, 0.72, 1.42), (sx, 0.25, -0.05))
+        _gear(m, P + N * 0.02, N, 0.24, L, teeth=9, thick=0.07, hub=C, glow="NeonRed")
+    # legs: thick plated legs, gear knees, splayed titan claws
     for sx in (-1, 1):
-        m.sphere((sx * 0.42, -0.42, 1.4), (0.3, 0.36, 0.48), C, segs=10, rings=7)
-        leg(m, (sx * 0.44, -0.44, 1.3), (sx * 0.48, -0.52, 0.72), (sx * 0.48, -0.66, 0.05), 0.26, C, toes=3,
-            toe_len=0.24, claw_color=L, sides=8, joint=False)
-        m.sphere((sx * 0.42, 0.84, 1.38), (0.34, 0.5, 0.55), C, segs=10, rings=7)
-        leg(m, (sx * 0.44, 0.88, 1.16), (sx * 0.47, 1.18, 0.62), (sx * 0.46, 0.94, 0.05), 0.25, C, toes=3,
-            toe_len=0.24, claw_color=L, sides=8, joint=False)
-        for kn, ny in (((sx * 0.48, -0.52, 0.72), -0.5), ((sx * 0.47, 1.18, 0.62), 0.5)):
-            m.sphere(kn, 0.19, C, segs=8, rings=6)
-            plate(m, Vector(kn) + Vector((sx * 0.1, ny * 0.14, 0)), (sx * 0.6, ny, 0.1), (0.16, 0.18), L,
+        m.sphere((sx * 0.46, -0.36, 1.22), (0.32, 0.38, 0.46), C, segs=10, rings=7)
+        leg(m, (sx * 0.48, -0.4, 1.12), (sx * 0.58, -0.5, 0.6), (sx * 0.58, -0.68, 0.04), 0.27, C, toes=3,
+            toe_len=0.28, claw_color=L, sides=7, joint=False)
+        m.sphere((sx * 0.46, 0.76, 1.18), (0.36, 0.5, 0.5), C, segs=10, rings=7)
+        leg(m, (sx * 0.48, 0.8, 1.0), (sx * 0.56, 1.06, 0.54), (sx * 0.54, 0.86, 0.04), 0.27, C, toes=3,
+            toe_len=0.28, claw_color=L, sides=7, joint=False)
+        for kn, ny in (((sx * 0.58, -0.5, 0.6), -0.5),):
+            m.sphere(kn, 0.2, C, segs=8, rings=6)
+            plate(m, Vector(kn) + Vector((sx * 0.12, ny * 0.12, 0.02)), (sx * 0.6, ny, 0.15), (0.15, 0.17), L,
                   thick=0.05, sides=6)
-    # dorsal gears down the back and a wind-up key on the rump (the spine traits replace them)
+    # dorsal gear fins and a steam stack down the back, a wind-up key on the rump (the spine traits replace them)
     with body_slot(m, "spine"):
-        for k, (y, r) in enumerate(((-0.62, 0.34), (-0.2, 0.3), (0.2, 0.27))):
-            P, N = surf(ctx, (0, y, 1.66), (0, 0.05, 1))
+        for k, (y, r) in enumerate(((-0.42, 0.3), (0.02, 0.27))):
+            P, N = surf(ctx, (0, y, 1.45), (0, 0.05, 1))
             _gear(m, P + N * (r * 0.4), (1, 0, 0), r, L, teeth=10 - k, thick=0.08, hub=C,
-                  glow="NeonGold" if k != 1 else "NeonRed", roll=12 * k)
-        P, N = surf(ctx, (0, 0.72, 1.62), (0, 0.25, 1))
-        m.cyl(P - N * 0.05, 0.06, 0.34, L, rot=align(N), segs=8)
-        m.cyl(P + N * 0.02, 0.12, 0.05, D, rot=align(N), segs=10)
-        K = P + N * 0.42
+                  glow="NeonGold" if k == 0 else "NeonRed", roll=12 * k)
+        P, N = surf(ctx, (0, 0.38, 1.42), (0, 0.1, 1))
+        d = (N + Vector((0, 0.5, 0.2))).normalized()
+        m.cyl(P - N * 0.05, 0.08, 0.36, D, rot=align(d), segs=10)
+        m.torus(P - N * 0.05 + d * 0.36, 0.085, 0.025, L, rot=align(d), segs=10, rsegs=3)
+        for j, (t, rr) in enumerate(((0.14, 0.1), (0.4, 0.15))):
+            m.sphere(P + d * (0.36 + t) + Vector((0, 0.05 * j, 0.02 * j)), rr, "Snow", segs=7, rings=4, cls="glass",
+                     alpha=0.5)
+        P, N = surf(ctx, (0, 0.78, 1.42), (0, 0.3, 1))
+        m.cyl(P - N * 0.05, 0.06, 0.3, L, rot=align(N), segs=8)
+        K = P + N * 0.36
         for sxk in (-1, 1):
             m.torus(K + Vector((sxk * 0.15, 0, 0.02)), 0.12, 0.04, C, rot=align((0, 1, 0)), scale=(1, 0.75, 1),
-                    segs=14, rsegs=5)
+                    segs=12, rsegs=4)
             m.sphere(K + Vector((sxk * 0.15, 0, 0.02)), 0.035, "NeonGold", segs=6, rings=4, cls="neon")
         m.sphere(K, 0.07, D, segs=8, rings=5)
     # steam vents behind the shoulders (the back traits replace them)
     for slot, sx in (("back_left", -1), ("back_right", 1)):
         with body_slot(m, slot):
-            P, N = surf(ctx, (0, 0.35, 1.66), (sx * 0.8, 0.25, 0.7))
-            for k, (off, ln, r) in enumerate((((0, -0.08, 0), 0.42, 0.075), ((0, 0.12, -0.04), 0.32, 0.06))):
+            P, N = surf(ctx, (0, 0.3, 1.45), (sx * 0.8, 0.25, 0.7))
+            for k, (off, ln, r) in enumerate((((0, -0.08, 0), 0.4, 0.075), ((0, 0.12, -0.04), 0.3, 0.06))):
                 b = P + Vector(off) - N * 0.04
                 d = (N + Vector((0, 0.7, 0.7))).normalized()
                 m.cyl(b, r, ln, L, rot=align(d), segs=10)
                 m.torus(b + d * ln, r * 1.05, 0.025, D, rot=align(d), segs=10, rsegs=3)
-                for j, (t, rr) in enumerate(((0.12, 0.09), (0.32, 0.13))):
-                    m.sphere(b + d * (ln + t) + Vector((0, 0.04 * j, 0.03 * j)), rr, "Snow", segs=7, rings=4,
-                             cls="glass", alpha=0.5)
-    # clockwork wings (the Wings traits replace them)
+                m.sphere(b + d * (ln + 0.14), 0.11 + 0.02 * (1 - k), "Snow", segs=7, rings=4, cls="glass", alpha=0.5)
+    # clockwork wings swept up and back (the Wings traits replace them)
     with body_slot(m, "wings"):
         for sx in (-1, 1):
-            P, N = surf(ctx, (0, -0.25, 1.8), (sx * 0.45, 0.1, 1))
-            _dragon_wing(m, P - N * 0.04, sx, s=0.92)
-    # long tail curling up to an hourglass (the Tail traits replace it)
+            P, N = surf(ctx, (0, -0.3, 1.6), (sx * 0.5, 0.0, 1))
+            _dragon_wing(m, P - N * 0.05, sx, s=1.15)
+    # long dragon tail sweeping round to the left, an hourglass at the tip (the Tail traits replace it)
     with body_slot(m, "tail"):
-        tp = catmull([(0, 1.2, 1.72), (0, 1.62, 1.6), (0, 2.02, 1.72), (0, 2.22, 2.1), (0, 2.12, 2.48)], 3)
-        m.tube(tp, taper(len(tp), 0.26, 0.09), C, sides=8)
-        for i in range(2, len(tp) - 2, 3):
-            m.torus(tp[i], 0.27 - 0.016 * i, 0.035, L, rot=align(tp[i + 1] - tp[i - 1]), segs=10, rsegs=3)
-            spike(m, tp[i] + Vector((0, 0, 0.12)), (0, 0.3, 1), 0.06, 0.2, D, sides=4)
+        tp = catmull([(0, 1.18, 1.5), (0.08, 1.55, 1.22), (0.42, 1.86, 0.98), (0.98, 1.92, 0.92),
+                      (1.44, 1.66, 1.06), (1.62, 1.28, 1.36)], 3)
+        tob = m.tube(tp, taper(len(tp), 0.27, 0.08), C, sides=8)
+        _recolor(tob, lambda c, nn: L if nn.z < -0.5 else None)
+        for i in range(2, len(tp) - 1, 2):
+            t_ = (tp[i + 1] - tp[i - 1]).normalized()
+            r_ = 0.27 - 0.19 * i / (len(tp) - 1)
+            if i in (4, 10):
+                m.torus(tp[i], r_ * 1.02, 0.03, L, rot=align(t_), segs=10, rsegs=3)
+            up = (UP - t_ * t_.z).normalized()
+            spike(m, tp[i] + up * r_ * 0.7, (up - t_ * 0.5).normalized(), 0.06, 0.12 + r_ * 0.5, D, sides=4)
         e = tp[-1]
-        d = (tp[-1] - tp[-3]).normalized()
-        Hc = e + d * 0.3
-        Rh = align(d)
+        Hc = e + Vector((0.02, -0.04, 0.46))
+        Rh = align(UP)
+        m.tube([e, e + Vector((0.01, -0.02, 0.12))], [0.09, 0.09], D, sides=8)
         for sgn in (-1, 1):
-            m.cyl(Hc + d * sgn * 0.26 - d * 0.025, 0.19, 0.05, C, rot=Rh, segs=14)
+            m.cyl(Hc + UP * (sgn * 0.33 - 0.03), 0.24, 0.06, C, segs=14)
+            m.torus(Hc + UP * sgn * 0.33, 0.24, 0.02, "NeonGold", segs=10, rsegs=3, cls="neon")
         for k in range(3):
-            a = 2 * math.pi * k / 3
-            off = Rh @ Vector((math.cos(a) * 0.15, math.sin(a) * 0.15, 0))
-            m.tube([Hc + off - d * 0.25, Hc + off + d * 0.25], 0.022, D, sides=5)
-        prof = [(0.0, -0.24), (0.12, -0.2), (0.14, -0.1), (0.03, 0.0), (0.14, 0.1), (0.12, 0.2), (0.0, 0.24)]
+            a = 2 * math.pi * k / 3 + 0.5
+            off = Vector((math.cos(a) * 0.2, math.sin(a) * 0.2, 0))
+            m.tube([Hc + off - UP * 0.31, Hc + off + UP * 0.31], 0.025, D, sides=5)
+        prof = [(0.0, -0.31), (0.16, -0.27), (0.18, -0.14), (0.04, 0.0), (0.18, 0.14), (0.16, 0.27), (0.0, 0.31)]
         m.lathe(prof, "Sky", loc=Hc, rot=Rh, segs=10, cls="glass", alpha=0.3)
-        m.lathe([(0.0, -0.22), (0.11, -0.19), (0.1, -0.1), (0.0, -0.05)], "NeonGold", loc=Hc, rot=Rh, segs=10,
+        m.lathe([(0.0, -0.3), (0.15, -0.26), (0.13, -0.14), (0.0, -0.06)], "NeonGold", loc=Hc, rot=Rh, segs=10,
                 cls="neon")
-        m.lathe([(0.0, 0.03), (0.07, 0.1), (0.06, 0.16), (0.0, 0.17)], "NeonGold", loc=Hc, rot=Rh, segs=8,
+        m.lathe([(0.0, 0.05), (0.1, 0.13), (0.09, 0.22), (0.0, 0.23)], "NeonGold", loc=Hc, rot=Rh, segs=8,
                 cls="neon")
-        m.tube([Hc + d * 0.03, Hc - d * 0.06], 0.008, "NeonGold", sides=4, cls="neon")
-    ctx.spine = [((0, y, 1.6), (0, 0.1, 1)) for y in (-0.5, -0.1, 0.3, 0.7)]
-    ctx.back_l = ((0, 0.35, 1.66), (-0.8, 0.25, 0.7))
-    ctx.back_r = ((0, 0.35, 1.66), (0.8, 0.25, 0.7))
-    ctx.wings = ((0, -0.25, 1.8), (0, 0.15, 1))
-    ctx.tail = ((0, 1.05, 1.66), (0, 1, 0.05))
-    ctx.glow_spots = [((0, 0.2, 1.64), (-1, 0, 0.1)), ((0, 0.2, 1.64), (1, 0, 0.1)),
-                      ((0, -0.3, 1.7), (-0.6, -0.6, -0.3)), ((0, -0.3, 1.7), (0.6, -0.6, -0.3))]
-    ctx.horn_ang = (34, 54)
-    ctx.eyes3 = [(30, 0), (44, -38), (44, 38)]
-    ctx.antenna_ang = (22, 0)
-    ctx.hat_ang = (10, 180)
-    ctx.unicorn_ang = (40, 0)
+        m.tube([Hc + UP * 0.04, Hc - UP * 0.1], 0.01, "NeonGold", sides=4, cls="neon")
+    ctx.spine = [((0, y, 1.45), (0, 0.1, 1)) for y in (-0.45, -0.05, 0.35, 0.72)]
+    ctx.back_l = ((0, 0.3, 1.45), (-0.8, 0.25, 0.7))
+    ctx.back_r = ((0, 0.3, 1.45), (0.8, 0.25, 0.7))
+    ctx.wings = ((0, -0.3, 1.6), (0, 0.15, 1))
+    ctx.tail = ((0, 1.0, 1.45), (0, 1, 0.05))
+    ctx.glow_spots = [((0, 0.2, 1.42), (-1, 0, 0.1)), ((0, 0.2, 1.42), (1, 0, 0.1)),
+                      ((0, -0.3, 1.5), (-0.6, -0.6, -0.3)), ((0, -0.3, 1.5), (0.6, -0.6, -0.3))]
+    ctx.horn_ang = (34, 50)
+    ctx.eyes3 = [(34, 0), (50, -36), (50, 36)]
+    ctx.antenna_ang = (24, 0)
+    ctx.hat_ang = (12, 180)
+    ctx.unicorn_ang = (44, 0)
     _ground(m, n0)
     return ctx
 
@@ -1592,9 +1636,10 @@ BODY_DESC = dict(
                 "cage of blades, a one-eyed lunar mask with a corona of spikes and three big clawed arms",
     Quasar="Cosmic, power 62,000 - deep-blue space lynx with a spiral galaxy glowing on each flank, two beams of "
            "light shooting up from its head, tufted ears, a pale cheek ruff and a pulsar bobtail",
-    Chronowyrm="Eternal, power 120,000 - brass clockwork dragon: a glass-covered clock face on the chest, titan "
-               "gears on its back and shoulders, clock-hand wings with red cloth, steam vents and an hourglass "
-               "at the tip of its curled tail",
+    Chronowyrm="Eternal, power 120,000 - brass clockwork dragon of time: a wedge snout full of teeth, swept-back "
+               "horns, a glass-covered clock face on the chest, gear plates and steam vents down the back, "
+               "bronze wings on clock-hand ribs with gold neon edges and a glowing hourglass at the tip of its "
+               "long tail",
     Worldroot="Eternal, power 160,000 - ancient walking tree giant: a mossy mountain with little pines on its "
               "back, glowing mushrooms, branch antlers, a bark face with glowing eyes, long branch arms, root "
               "legs and a glowing green heart in a hollow of its trunk",

@@ -520,7 +520,8 @@ def pose(P, p):
 
     # ------------------------------------------------ floaters
     elif fam == "float":
-        add("Body", pitch=k["lean"] * math.sin(TAU * p + 0.5), roll=k["roll"] * s1, t=(0, k["bob"] * s1, 0))
+        lift = k["bob"] if k.get("bob_up") else 0.0       # bob_up: bob above the rest pose (trailing tentacles)
+        add("Body", pitch=k["lean"] * math.sin(TAU * p + 0.5), roll=k["roll"] * s1, t=(0, k["bob"] * s1 + lift, 0))
         for n in has("head"):
             add(n, pitch=-k["head"] * math.sin(TAU * p + 0.9))
         for n in has("arm"):
@@ -555,7 +556,7 @@ def pose(P, p):
                 add(n, yaw=amp * (1 + 0.4 * chain) * math.sin(TAU * (p - 0.2 - lag)))
             elif fam == "swim":                                  # whales and rays: flukes beat up and down
                 add(n, pitch=amp * math.sin(TAU * (p - 0.2 - lag)))
-            elif P.body == "Scorpion":
+            elif P.body == "Scorpion" or k.get("tail_curl"):   # a segmented stinger tail arches and curls
                 add(n, pitch=(3 + 3 * chain) * math.sin(TAU * (p - lag)), yaw=3 * math.sin(TAU * (p - lag) + 1))
             else:
                 add(n, yaw=amp * (1 + 0.4 * chain) * math.sin(TAU * (p - lag - extra)),
