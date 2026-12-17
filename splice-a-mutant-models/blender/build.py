@@ -17,6 +17,8 @@ Options
     --out DIR           output folder (default: ../ next to this script)
     --res N / --samples N   preview resolution (512) and Cycles samples (24)
     --list              print every model name and exit
+    --manifest PATH     also write the manifest of the models built to PATH, rewritten after every model
+                        (works with --only; the default manifest.json is written only by a full build)
 """
 import importlib
 import json
@@ -44,7 +46,7 @@ def parse_args():
     argv = argv[argv.index("--") + 1:] if "--" in argv else (argv[1:] if not bpy.app.binary_path or
                                                               os.path.basename(argv[0]).endswith(".py") else [])
     opts = dict(only=None, modules=None, render=False, export=True, blend=None,
-                out=os.path.normpath(os.path.join(HERE, "..")), list=False, res=512, samples=24)
+                out=os.path.normpath(os.path.join(HERE, "..")), list=False, res=512, samples=24, manifest=None)
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -66,6 +68,8 @@ def parse_args():
             opts["samples"] = int(argv[i + 1]); i += 1
         elif a == "--list":
             opts["list"] = True
+        elif a == "--manifest":
+            opts["manifest"] = argv[i + 1]; i += 1
         i += 1
     return opts
 
@@ -148,6 +152,9 @@ def main():
         entry = dict(name=name, category=cat, desc=spec["desc"], dims=dims, tris=total, parts=parts,
                      meta=b.meta)
         manifest.append(entry)
+        if opts["manifest"]:
+            with open(opts["manifest"], "w") as f:
+                json.dump(manifest, f, indent=1)
         warn = " !!! >10k tris in one part" if any(p["tris"] > 10000 for p in parts) else ""
         if warn and os.environ.get("SAM_PARTS"):
             print("    parts:", ", ".join("%s=%d" % (p["name"], p["tris"]) for p in parts))
