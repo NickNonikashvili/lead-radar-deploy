@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "3_Storyboards")
 FONT = os.path.join(HERE, "fonts", "Nunito.ttf")
-NAMES = {"pop": "1_Pop_Common", "shine": "2_Shine_Epic", "climb": "3_Climb_Mythic",
+NAMES = {"pop": "1_Pop_Uncommon", "shine": "2_Shine_Epic", "climb": "3_Climb_Mythic",
          "run": "4_Run_Chromatic", "legend": "5_Legend_Eternal", "glitch": "6_Glitch_Tier12"}
 TITLES = {"pop": "Level 1 · Pop (Common, Uncommon)", "shine": "Level 2 · Shine (Rare, Epic)",
           "climb": "Level 3 · Climb (Legendary, Mythic)", "run": "Level 4 · The Run (Chromatic, Divine, Celestial)",
@@ -24,33 +24,34 @@ TITLES = {"pop": "Level 1 · Pop (Common, Uncommon)", "shine": "Level 2 · Shine
 
 
 def beats(level, T):
-    if level == "pop":
-        return [(0.3, "Egg in, POWER counter on top"), (0.72, "Two wobbles, counter climbs"), (1.08, "Squash"),
-                (1.22, "Pop: puffs, shards, ring"), (1.5, "Mutant bounces in"), (2.6, "Plate: rarity, name, power")]
-    if level == "shine":
-        return [(0.5, "Egg in, POWER counter on top"), (1.25, "Each crack: counter enters a tier"), (2.05, "Charge: shake and glow"),
-                (2.28, "Burst: shards, rings, sparkles"), (2.5, "Rarity word punches in"), (3.8, "Card and confetti")]
-    if level == "climb":
-        s, c = T["steps"], T["chain"]
-        out = [(s[1] + 0.12, "Climb: a gate per tier"), (s[-1] + 0.1, "POWER counter reaches the tier")]
-        out += [(t + 0.12, "Bonus popup stacks") for t in c[:2]]
-        out += [(T["crack"][0] + 0.3, "Egg cracks, light leaks"), (T["burst"] + 0.06, "Burst: soft bloom, no flash"),
-                (T["title"] + 0.25, "Rarity typed letter by letter"), (T["end"] - 0.6, "Card")]
+    if level in ("pop", "shine", "climb"):
+        f = T["flips"]
+        out = [(0.62, "Egg drops onto the pedestal"), (T["land"] + 0.05, "Lands: squash, dust ring")]
+        out += [(f[0] + 0.1, "Flip: egg turns to the next tier"), (f[-1] - 0.2 if len(f) > 1 else f[0] + 0.5, "The number climbs: 0.0x up")]
+        if len(f) > 2:
+            out.insert(3, (f[len(f) // 2] + 0.45, "Each tier: hop, flip, ring"))
+        out += [(b + 0.3, "Bonus bursts out of the egg") for b in T["bonus"][:1]]
+        out += [(b + 0.75, "...and flies into the counter") for b in T["bonus"][:1]]
+        out += [(T["charge"][0] + (T["charge"][1] - T["charge"][0]) * 0.75, "Charge: sparks pulled in" + (", crack beams" if level != "pop" else "")),
+                (T["burst"] + 0.12, "Burst: cap flies, shards bounce"), (T["mutantIn"][0] + 0.3, "Mutant leaps out, spinning"),
+                (T["title"] + 0.3, "Lands; title slams onto the ribbon"), (T["end"] - 0.6, "Card: number, name, chips")]
         return out
-    g = T["gates"]
+    g, c = T["gates"], T["chain"]
+    out = [(0.7, "World fades into the tunnel"), (g[1] + 0.12, "Gate shatters, egg flips"),
+           (g[len(g) // 2] + 0.3, "Faster: props, speed lines"), (g[-1] + 0.12, "Last gate: the base tier"),
+           (T["arrive"][1] + 0.05, "Lands in the arena")]
+    out += [(c[0] + 0.06, "Bonus: lightning strikes"), (c[0] + 0.7, "Bonus flies into the counter")]
+    if T["tierUps"]:
+        out.append((T["tierUps"][0]["t"] + 0.25, "TIER UP banner slams in"))
+    elif len(c) > 1:
+        out.append((c[1] + 0.06, "Bonus: lightning strikes"))
+    out.append((T["beats"][0] + 0.02, "Blackout: heartbeat ring"))
     if level == "glitch":
-        return [(0.35, "World fades into the tunnel"), (g[5] + 0.05, "Gate per tier, counter climbs"),
-                (g[-3] + 0.11, "Ahead: the torn tier 12 gate"), (g[-1] + 0.05, "Counter digits and name scramble"),
-                (T["chain"][0] + 0.06, "Bonus: cyan lightning"), (T["chain"][1] + 0.08, "Bonus: magenta lightning, slices jump"),
-                (T["beats"][0] + 0.02, "Blackout: heartbeat ring"), (T["tear"][0] + 0.2, "The ring tears in two"),
-                (T["screen"][0] + 0.8, "Glitch screen: name broke reality"), (T["open"][0] + 0.15, "The reveal tears in"),
-                (T["title"] + 0.6, "Title scrambles, locks letter by letter"), (T["end"] - 0.5, "Card: counter keeps scrambling")]
-    out = [(0.35, "World fades into the tunnel"), (g[1] + 0.05, "Gate per tier, counter climbs"),
-           (g[len(g) // 2] + 0.05, "Faster, new zone colour"), (g[-1] - 0.08, "Last gate: the base tier"),
-           (T["arrive"][1], "Lands in the arena")]
-    out += [(t + 0.06, "Bonus: lightning + popup" + (" + TIER UP" if i else "")) for i, t in enumerate(T["chain"])]
-    out += [(T["beats"][0] + 0.02, "Blackout: heartbeat ring"), (T["line"][1] - 0.04, "Ring becomes a line"),
-            (T["open"][0] + 0.2, "The line opens"), (T["title"] + 0.3, "Rarity typed letter by letter"),
+        out += [(T["tear"][0] + 0.2, "The ring tears in two"), (T["screen"][0] + 0.8, "Glitch screen: name broke reality"),
+                (T["open"][0] + 0.15, "The reveal tears in")]
+    else:
+        out += [(T["line"][1] - 0.04, "Ring becomes a line"), (T["open"][0] + 0.2, "The line opens")]
+    out += [(T["mutantIn"][0] + 0.4, "Mutant drops in, spinning"), (T["title"] + 0.35, "Title slams onto the ribbon"),
             (T["end"] - 0.5, "Card" + (" + world news" if level == "legend" else ""))]
     return out
 

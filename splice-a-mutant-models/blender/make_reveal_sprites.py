@@ -347,7 +347,8 @@ def egg():
                 if x + 1 < fill.width:
                     spx[x + 1, y + 1] = val
     fill = Image.merge("RGBA", (shade, shade, shade, a))
-    save(down(fill), "Egg_Fill")
+    fill_im = down(fill)
+    save(fill_im, "Egg_Fill")
 
     rng = random.Random(3)
     spots = canvas(W, H)
@@ -364,7 +365,8 @@ def egg():
             d.ellipse([(x - r) * S, (y - r * 0.85) * S, (x + r) * S, (y + r * 0.85) * S], fill=(255, 255, 255, 255))
             d.ellipse([(x - r * 0.45) * S, (y - r * 0.55) * S, (x - r * 0.05) * S, (y - r * 0.2) * S],
                       fill=(255, 255, 255, 0))
-    save(down(spots), "Egg_Spots")
+    spots_im = down(spots)
+    save(spots_im, "Egg_Spots")
 
     line = canvas(W, H)
     d = ImageDraw.Draw(line)
@@ -376,7 +378,9 @@ def egg():
         sh.append(((cx + W * 0.27 * math.cos(a)) * S, (cy - 40 + H * 0.3 * math.sin(a)) * S))
     d.line(sh, fill=(255, 255, 255, 230), width=22 * S, joint="curve")
     d.ellipse([(cx - 118) * S, (cy - 236) * S, (cx - 96) * S, (cy - 214) * S], fill=(255, 255, 255, 230))
-    save(down(line), "Egg_Line")
+    line_im = down(line)
+    save(line_im, "Egg_Line")
+    egg_halves(fill_im, spots_im, line_im, cx, cy, W, H)
 
     # cracks, growing in three steps
     crack_paths = [
@@ -395,6 +399,109 @@ def egg():
             d.line([(x * S + 3 * S, y * S + 4 * S) for x, y in p], fill=(255, 255, 255, 160), width=4 * S,
                    joint="curve")
         save(down(im), "Egg_Crack_%d" % n)
+
+
+def egg_halves(fill, spots, line, cx, cy, W, H):
+    """The egg cut along a zigzag into a cap (Egg_Top_*) and a bottom shell (Egg_Bottom_*), for the pop:
+    the cap flies off and the mutant jumps out of the bottom. Same tinting rules as the whole egg."""
+    zig = []
+    x, k = 0.0, 0
+    while x <= W:
+        zig.append((x, cy - 70 + (18 if k % 2 else -18)))
+        x += 36
+        k += 1
+    top = Polygon([(0, -10)] + zig + [(W, -10)])
+    bot = Polygon([(0, H + 10)] + zig + [(W, H + 10)])
+    for name, poly in (("Top", top), ("Bottom", bot)):
+        m = Image.new("L", (W * SS, H * SS), 0)
+        ImageDraw.Draw(m).polygon([(x * SS, y * SS) for x, y in poly.exterior.coords], fill=255)
+        m = m.resize((W, H), Image.LANCZOS)
+        for layer, lname in ((fill, "Fill"), (spots, "Spots")):
+            im = layer.copy()
+            im.putalpha(ImageChops.multiply(layer.getchannel("A"), m))
+            save(im, "Egg_%s_%s" % (name, lname))
+        # the outline, plus the jagged edge along the cut (only where the egg is)
+        edge = canvas(W, H)
+        ImageDraw.Draw(edge).line([(x * SS, y * SS) for x, y in zig], fill=INK, width=12 * SS, joint="curve")
+        edge = down(edge)
+        edge.putalpha(ImageChops.multiply(edge.getchannel("A"), fill.getchannel("A").point(lambda v: 255 if v > 128 else 0)))
+        ln = line.copy()
+        ln.putalpha(ImageChops.multiply(line.getchannel("A"), m))
+        ln.alpha_composite(edge)
+        save(ln, "Egg_%s_Line" % name)
+
+
+# ---------------------------------------------------------------- showcase pieces
+def pedestal(w=1024, h=420):
+    """A round stage the egg and the mutant stand on (tint it). Light grey top, darker side, navy outline."""
+    S = SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    cx, top_y, rx, ry, depth = w / 2, 150, 470, 120, 120
+    # side (a cylinder band) then the top face
+    d.rectangle([(cx - rx) * S, top_y * S, (cx + rx) * S, (top_y + depth) * S], fill=(150, 154, 170, 255))
+    d.ellipse([(cx - rx) * S, (top_y + depth - ry) * S, (cx + rx) * S, (top_y + depth + ry) * S], fill=(150, 154, 170, 255))
+    d.ellipse([(cx - rx) * S, (top_y - ry) * S, (cx + rx) * S, (top_y + ry) * S], fill=(236, 238, 246, 255))
+    d.ellipse([(cx - rx * 0.78) * S, (top_y - ry * 0.78) * S, (cx + rx * 0.78) * S, (top_y + ry * 0.78) * S], fill=(250, 251, 255, 255))
+    d.ellipse([(cx - rx * 0.78) * S, (top_y - ry * 0.78) * S, (cx + rx * 0.78) * S, (top_y + ry * 0.78) * S],
+              outline=(206, 210, 224, 255), width=8 * S)
+    im = down(im)
+    # outline around the whole silhouette and along the top edge
+    a = im.getchannel("A")
+    ol = a.filter(ImageFilter.MaxFilter(9))
+    out = Image.new("RGBA", im.size, INK[:3] + (0,))
+    out.putalpha(ol)
+    out.alpha_composite(im)
+    d2 = ImageDraw.Draw(out)
+    d2.arc([cx - rx, top_y - ry, cx + rx, top_y + ry], 0, 180, fill=INK, width=5)
+    save(out, "Pedestal")
+
+
+def sunburst(size=1024, n=20):
+    """Wide alternating wedges, soft at the rim: the turning burst behind reveals (tint it)."""
+    im = canvas(size, size)
+    d = ImageDraw.Draw(im)
+    c = size * SS / 2
+    R = c * 1.0
+    for k in range(n):
+        a0, a1 = k * 2 * math.pi / n, (k + 0.5) * 2 * math.pi / n
+        pts = [(c, c)] + [(c + R * math.cos(a0 + (a1 - a0) * i / 8), c + R * math.sin(a0 + (a1 - a0) * i / 8)) for i in range(9)]
+        d.polygon(pts, fill=(255, 255, 255, 255))
+    im = down(im).filter(ImageFilter.GaussianBlur(1.5))
+    fade = radial(size, lambda r: max(0.0, 1 - r) ** 0.9 * min(1.0, r * 4))
+    save(alpha_white(ImageChops.multiply(im.getchannel("A"), fade)), "Sunburst")
+
+
+def crack_beam(w=128, h=1024):
+    """A beam of light shooting out of a crack. Its origin is the bottom centre (tint it)."""
+    a = Image.new("L", (w, h))
+    px = a.load()
+    for y in range(h):
+        t = (h - 1 - y) / (h - 1)          # 0 at the crack, 1 at the far end
+        half = 0.18 + 0.82 * t ** 0.55     # widens as it goes
+        v = (1 - t) ** 0.85 * min(1.0, t * 30 + 0.2)
+        for x in range(w):
+            u = abs(x - (w - 1) / 2) / ((w - 1) / 2) / half
+            px[x, y] = int(255 * v * max(0.0, 1 - u) ** 1.4) if u < 1 else 0
+    save(alpha_white(a), "Crack_Beam")
+
+
+def ribbon(w=1024, h=240):
+    """The banner behind the rarity title (tint it): a light band with folded, notched tails."""
+    S = SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    band = [(150, 40), (w - 150, 40), (w - 150, 170), (150, 170)]
+    tails = [[(30, 80), (170, 80), (170, 210), (30, 210), (80, 145)],
+             [(w - 30, 80), (w - 170, 80), (w - 170, 210), (w - 30, 210), (w - 80, 145)]]
+    folds = [[(150, 170), (170, 210), (170, 170)], [(w - 150, 170), (w - 170, 210), (w - 170, 170)]]
+    for t in tails:
+        d.polygon([(x * S, y * S) for x, y in t], fill=(176, 180, 196, 255), outline=INK, width=8 * S)
+    for f in folds:
+        d.polygon([(x * S, y * S) for x, y in f], fill=(110, 114, 132, 255), outline=INK, width=6 * S)
+    d.rounded_rectangle([150 * S, 40 * S, (w - 150) * S, 170 * S], 14 * S, fill=(240, 242, 250, 255), outline=INK, width=8 * S)
+    d.rectangle([162 * S, 52 * S, (w - 162) * S, 74 * S], fill=(255, 255, 255, 255))
+    save(down(im), "Ribbon")
 
 
 def main():
@@ -417,6 +524,10 @@ def main():
     confetti()
     speed_line()
     egg()
+    pedestal()
+    sunburst()
+    crack_beam()
+    ribbon()
 
 
 if __name__ == "__main__":

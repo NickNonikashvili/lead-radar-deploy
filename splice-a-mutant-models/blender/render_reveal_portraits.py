@@ -24,6 +24,7 @@ from sam import core  # noqa: E402
 OUT = os.path.join(HERE, "..", "Mutant_Reveal", "tools", "portraits")
 CAST = [  # file name, body, traits, aura
     ("Blob", "Blob", [], "Normal"),
+    ("Spider", "Spider", [], "Normal"),
     ("Wolf_Horns", "Wolf", ["Horns"], "Normal"),
     ("Dragon_Gold", "Dragon", ["Horns"], "Gold"),
     ("Kitsune_Rainbow", "Kitsune", ["Horns", "Wings"], "Rainbow"),
