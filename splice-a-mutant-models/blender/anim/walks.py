@@ -551,7 +551,9 @@ def pose(P, p):
             sd = n[-1] if n in ("TailL", "TailM", "TailR") else None
             extra = {"TailL": 0.0, "TailM": 0.33, "TailR": 0.66}.get(n, 0.0)
             amp = k.get("tail", 0)
-            if fam == "swim":
+            if fam == "swim" and k.get("tail_axis") == "yaw":   # fish and serpents: the tail sweeps sideways
+                add(n, yaw=amp * (1 + 0.4 * chain) * math.sin(TAU * (p - 0.2 - lag)))
+            elif fam == "swim":                                  # whales and rays: flukes beat up and down
                 add(n, pitch=amp * math.sin(TAU * (p - 0.2 - lag)))
             elif P.body == "Scorpion":
                 add(n, pitch=(3 + 3 * chain) * math.sin(TAU * (p - lag)), yaw=3 * math.sin(TAU * (p - lag) + 1))

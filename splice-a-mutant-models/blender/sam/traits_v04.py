@@ -55,7 +55,10 @@ FIT.update({
     # legs arch over the head: storm cloud and black hole go above the knees
     "Spider": dict(storm_up=2.0, orbit=(1.1, -0.3, 2.0)),
     # quills (a body slot, not in the ray tree) rise behind the head: lift the cloud, black hole up front
-    "Porcupine": dict(orbit=(1.7, -0.6, 1.5), storm_up=2.2),
+    "Porcupine": dict(orbit=(1.7, -0.6, 1.5), storm_up=2.2,
+                      jaw_pts=[((-0.13, -1.56, 0.62), _LEFT, _FWD), ((0.13, -1.56, 0.62), _RIGHT, _FWD)]),
+    # rearing head: the mouth corners under the snout, not the throat
+    "Cobra": dict(jaw_pts=[((-0.17, -0.74, 2.96), _LEFT, _FWD), ((0.17, -0.74, 2.96), _RIGHT, _FWD)]),
 })
 
 
