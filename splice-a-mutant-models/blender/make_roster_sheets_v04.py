@@ -186,9 +186,9 @@ for mid, name, mult, how, look in R.MUTATIONS:
     col = MUT_COL.get(mid, "#FFFFFF")
     short = how.split(":")[0].split(" (")[0]
     lines = [("x%g income" % mult, "#FFE58A", pow_f)]
-    for ln in textwrap.wrap(short, 26)[:2]:
+    for ln in textwrap.wrap(short, 26)[:3]:
         lines.append((ln, "#9AA4B8", small_f))
-    mut_cards.append(card(os.path.join(ICONS, "Mutation_%s.png" % mid), col, "MUTATION", name, lines, extra_h=40))
+    mut_cards.append(card(os.path.join(ICONS, "Mutation_%s.png" % mid), col, "MUTATION", name, lines, extra_h=60))
 grid(mut_cards, 6, "12 MUTATIONS", "a look the mutant catches in the world, with an income bonus",
      os.path.join(OUT, "Mutations_v04.png"))
 
