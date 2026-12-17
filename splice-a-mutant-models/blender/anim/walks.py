@@ -80,6 +80,12 @@ BODY = {
     "Shark": dict(T=0.8, arm=14),
 }
 
+try:  # v0.4 bodies: per-body walk settings live next to their rigs (anim/rigs_v04_<x>.py)
+    from rigs import WALK_TWEAKS as _v04
+    BODY.update(_v04)
+except ImportError:
+    pass
+
 STEP_KEYS = 24        # keyframes per cycle (plus a final one equal to the first)
 
 

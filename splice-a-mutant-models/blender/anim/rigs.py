@@ -322,3 +322,25 @@ rig("Glitch", "quad", [
       near=True, tags=("leg",), mirror=True),
     B("Tail", "Body", (0, 1.15, 2.0), sec=["# tail: a chain of cubes"], tags=("tail",)),
 ], step="constant")
+
+
+# ---------------------------------------------------------------- v0.4: the 32 new bodies
+# Their rigs live in rigs_v04_a.py .. rigs_v04_d.py (one per body module, sam/bodies_v04_<x>.py). Each defines
+# its rigs with rig(...) from this module and may add WALK_TWEAKS = {body: dict(...)} (per-body walk settings,
+# merged into walks.BODY).
+WALK_TWEAKS = {}
+
+
+def _load_v04():
+    import importlib
+    for name in ("rigs_v04_a", "rigs_v04_b", "rigs_v04_c", "rigs_v04_d"):
+        try:
+            mod = importlib.import_module(name)
+        except ModuleNotFoundError as e:
+            if e.name != name:
+                raise
+            continue
+        WALK_TWEAKS.update(getattr(mod, "WALK_TWEAKS", {}))
+
+
+_load_v04()

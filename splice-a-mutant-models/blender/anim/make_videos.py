@@ -16,9 +16,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ORDER = ["Blob", "Beetle", "Rat", "Slug", "Scorpion", "Crab", "Axolotl", "Spider", "Frog", "Mantis", "Shark", "Bat",
-         "Wolf", "Worm", "Yeti", "Kraken", "Griffin", "Hydra", "Kitsune", "Unicorn", "Dragon", "Reaper", "Golem",
-         "Demon", "Angel", "Phoenix", "Moonmoth", "Starwhale", "Leviathan", "Sentinel", "Ouroboros", "Glitch"]
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sam.roster_v04 import BODY_ORDER_V04 as ORDER  # noqa: E402  (all 64 bodies, weakest first)
 
 
 def font(size):
