@@ -17,6 +17,7 @@ Traits are fitted procedurally: anchor points are found by ray-casting onto
 each body's surface, so the same trait hugs a slug, a spider or a leviathan.
 """
 import math
+import os
 from mathutils import Vector, Matrix
 from .core import (model, align, catmull, bezier, star_poly, circle_poly, heart_poly, lerp,
                    smoothstep)
@@ -570,32 +571,20 @@ def feral_brows(m, ctx, eyes):
 import importlib  # noqa: E402
 
 EXTRA_MODULES = ["bodies_tier_a", "bodies_tier_b", "bodies_tier_c", "bodies_tier_d", "bodies_tier_e",
-                 "traits_mythic"]
-# v0.3: all 32 bodies, weakest first (body power; tier in brackets)
-FULL_BODY_ORDER = [
-    "Blob", "Beetle", "Rat", "Slug",                 # Common     1 / 1.5 / 2 / 2.5
-    "Scorpion", "Crab", "Axolotl", "Spider",         # Uncommon   4 / 6 / 8 / 10
-    "Frog", "Mantis", "Shark", "Bat",                # Rare       15 / 22 / 30 / 40
-    "Wolf", "Worm", "Yeti",                          # Epic       60 / 100 / 130
-    "Kraken", "Griffin", "Hydra",                    # Legendary  180 / 280 / 420
-    "Kitsune", "Unicorn", "Dragon",                  # Mythic     600 / 850 / 1,200
-    "Reaper", "Golem", "Demon",                      # Secret     1,800 / 2,600 / 3,600
-    "Angel", "Phoenix",                              # Divine     5,500 / 8,000
-    "Moonmoth", "Starwhale",                         # Celestial  14,000 / 20,000
-    "Leviathan", "Sentinel",                         # Cosmic     35,000 / 50,000
-    "Ouroboros",                                     # Eternal    90,000
-    "Glitch",                                        # Glitched   250,000 (shown as ?@$73.gndkx!)
-]
-TIERS = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret", "Divine", "Celestial",
-         "Cosmic", "Eternal", "Glitched"]
-_TIER_SIZES = [4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1]          # bodies per tier, in FULL_BODY_ORDER
-BODY_TIER = {}
-_i = 0
-for _tier, _n in zip(TIERS, _TIER_SIZES):
-    for _b in FULL_BODY_ORDER[_i:_i + _n]:
-        BODY_TIER[_b] = _tier
-    _i += _n
-assert _i == len(FULL_BODY_ORDER)
+                 "traits_mythic",
+                 # v0.4 roster expansion: 32 new bodies, 16 new traits, 12 mutations (see roster_v04.py)
+                 "bodies_v04_a", "bodies_v04_b", "bodies_v04_c", "bodies_v04_d", "traits_v04", "mutations_v04"]
+# v0.4: all 64 bodies, weakest first, with the live game's tiers and power (roster_v04.py)
+from . import roster_v04 as _roster  # noqa: E402
+FULL_BODY_ORDER = list(_roster.BODY_ORDER_V04)
+TIERS = list(_roster.TIERS)                                  # tier 12 is shown as ?@$73.gndkx!
+BODY_TIER = dict(_roster.BODY_TIER_V04)
+# auras fitted into the kits: the game's five (Toxic and Void stay as stand-alone spare models only)
+KIT_AURAS = ["Gold", "Diamond", "Rainbow", "Shadow", "Cosmic"]
+# v0.4 mutations: looks with an income bonus (filled from mutations_v04.py)
+MUTATION_ORDER = []
+MUTATIONS = {}
+MUTATION_DESC = {}
 
 
 EXTRA_BODIES, EXTRA_TRAITS = set(), set()   # names that came from extension modules
@@ -628,6 +617,11 @@ def _load_extras():
         for t in getattr(mod, "TRAIT_ORDER", []):
             if t not in TRAIT_ORDER:
                 TRAIT_ORDER.append(t)
+        MUTATIONS.update(getattr(mod, "MUTATIONS", {}))
+        MUTATION_DESC.update(getattr(mod, "MUTATION_DESC", {}))
+        for t in getattr(mod, "MUTATION_ORDER", []):
+            if t not in MUTATION_ORDER:
+                MUTATION_ORDER.append(t)
     BODY_ORDER[:] = [b for b in FULL_BODY_ORDER if b in BODIES] + [b for b in BODIES if b not in FULL_BODY_ORDER]
 
 
@@ -664,6 +658,8 @@ def _register():
         def make_trait(m, t=t):
             m.set_group("_ref_body")
             ctx = BODIES["Blob"](m)
+            ctx["name"] = "Blob"
+            ctx["prims"] = [o for o in m.parts if o["sam_group"] == "_ref_body"]
             m.set_group("Trait_" + t)
             TRAITS[t](m, ctx)
             m.meta["export_exclude_groups"] = ["_ref_body"]
@@ -671,6 +667,20 @@ def _register():
                                           else 0.9, 0.45))
         model("Trait_" + t, "MutantTraits",
               TRAIT_DESC[t] + " (fitted to the Blob; use the Kit_* files to get it fitted to every body)")(make_trait)
+
+    for mu in MUTATION_ORDER:
+        def make_mutation(m, mu=mu):
+            m.set_group("_ref_body")
+            ctx = BODIES["Blob"](m)
+            ctx["name"] = "Blob"
+            ctx["prims"] = [o for o in m.parts if o["sam_group"] == "_ref_body"]
+            m.set_group("Mutation_" + mu)
+            MUTATIONS[mu](m, ctx)
+            m.meta["export_exclude_groups"] = ["_ref_body"]
+            m.meta["render"] = dict(view=(0.75, -0.85, 0.5))
+        model("Mutation_" + mu, "MutantMutations",
+              MUTATION_DESC[mu] + " (fitted to the Blob; use the Kit_* files to get it fitted to every body)")(
+            make_mutation)
 
     for a in AURA_ORDER:
         def make_aura(m, a=a):
@@ -686,22 +696,38 @@ def _register():
             m.set_group("Body")
             with eye_recorder(m) as rec:
                 ctx = BODIES[b](m)
-            m.set_group("Feral")
-            feral_brows(m, ctx, rec.eyes)
+            ctx["name"] = b
+            ctx["prims"] = [o for o in m.parts if o["sam_group"] == "Body"]   # the body's own primitives
+            # SAM_KIT_ONLY="Trait_Horns,Mutation_Frozen,..." builds only those parts (for test renders);
+            # SAM_KIT_ONLY="none" builds the bare body. Unset = the full kit.
+            only = os.environ.get("SAM_KIT_ONLY")
+            want = (lambda g: True) if not only else (lambda g, s=set(only.split(",")): g in s)
+            if want("Feral"):
+                m.set_group("Feral")
+                feral_brows(m, ctx, rec.eyes)
             for t in TRAIT_ORDER:
-                m.set_group("Trait_" + t)
-                TRAITS[t](m, ctx)
-            for a in AURA_ORDER:
-                m.set_group("Aura_" + a)
-                AURAS[a](m, ctx)
+                if want("Trait_" + t):
+                    m.set_group("Trait_" + t)
+                    TRAITS[t](m, ctx)
+            for a in KIT_AURAS:
+                if want("Aura_" + a):
+                    m.set_group("Aura_" + a)
+                    AURAS[a](m, ctx)
             for e in ELEMENTS:
-                m.set_group("Element_" + e)
-                element_badge(m, ctx, e)
-            m.meta["kit"] = dict(body=b, traits=TRAIT_ORDER, auras=AURA_ORDER, elements=list(ELEMENTS))
+                if want("Element_" + e):
+                    m.set_group("Element_" + e)
+                    element_badge(m, ctx, e)
+            for mu in MUTATION_ORDER:
+                if want("Mutation_" + mu):
+                    m.set_group("Mutation_" + mu)
+                    MUTATIONS[mu](m, ctx)
+            m.meta["kit"] = dict(body=b, traits=TRAIT_ORDER, auras=KIT_AURAS, elements=list(ELEMENTS),
+                                 mutations=list(MUTATION_ORDER))
             m.meta["render"] = dict(view=(0.75, -0.85, 0.5))
         model("Kit_" + b, "MutantKits",
-              "%s with every trait, aura and element badge pre-fitted as separate named parts (delete what "
-              "the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's element). "
+              "%s with every trait, aura, mutation and element badge pre-fitted as separate named parts (delete "
+              "what the DNA lacks). Element_<E> = small badge floating by the head (keep only the mutant's "
+              "element). Mutation_<M> = the look of a mutation (keep the mutant's own). "
               "Feral = grumpy brows, shown only on wild enemies and bosses." % b)(make_kit)
 
 
