@@ -668,18 +668,22 @@ def _register():
         model("Trait_" + t, "MutantTraits",
               TRAIT_DESC[t] + " (fitted to the Blob; use the Kit_* files to get it fitted to every body)")(make_trait)
 
+    # the icon body for a mutation: the Blob, unless the look would not show on green
+    mut_ref = {"Overgrown": "Rat"}
     for mu in MUTATION_ORDER:
         def make_mutation(m, mu=mu):
+            ref = mut_ref.get(mu, "Blob")
             m.set_group("_ref_body")
-            ctx = BODIES["Blob"](m)
-            ctx["name"] = "Blob"
+            ctx = BODIES[ref](m)
+            ctx["name"] = ref
             ctx["prims"] = [o for o in m.parts if o["sam_group"] == "_ref_body"]
             m.set_group("Mutation_" + mu)
             MUTATIONS[mu](m, ctx)
             m.meta["export_exclude_groups"] = ["_ref_body"]
             m.meta["render"] = dict(view=(0.75, -0.85, 0.5))
         model("Mutation_" + mu, "MutantMutations",
-              MUTATION_DESC[mu] + " (fitted to the Blob; use the Kit_* files to get it fitted to every body)")(
+              MUTATION_DESC[mu] + " (fitted to the %s; use the Kit_* files to get it fitted to every body)"
+              % mut_ref.get(mu, "Blob"))(
             make_mutation)
 
     for a in AURA_ORDER:
