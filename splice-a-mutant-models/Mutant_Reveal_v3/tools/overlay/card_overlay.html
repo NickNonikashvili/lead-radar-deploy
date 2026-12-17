@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Reveal v3 overlay</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url('fonts/Fredoka.ttf'); font-weight: 300 700; }
+@font-face { font-family: 'Nunito'; src: url('fonts/Nunito.ttf'); font-weight: 200 1000; }
+html, body { margin: 0; background: transparent; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script src="card_overlay.js"></script>
+<script>
+const CTX = document.getElementById('c').getContext('2d');
+(async () => {
+  await document.fonts.load('700 40px Fredoka');
+  await document.fonts.load('900 20px Nunito');
+  window.READY = true;
+})();
+function frame(tl, t) { drawOverlay(CTX, tl, t); return CTX.canvas.toDataURL('image/png'); }
+</script></body></html>
