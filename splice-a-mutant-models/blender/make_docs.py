@@ -8,11 +8,12 @@ import os
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
-CAT_ORDER = ["MutantBodies", "MutantTraits", "MutantAuras", "MutantKits", "Lab", "Shop", "Items", "PassIcons",
+CAT_ORDER = ["MutantBodies", "MutantTraits", "MutantAuras", "MutantMutations", "MutantKits", "Lab", "Shop", "Items", "PassIcons",
              "Plot", "Plaza", "LabIsland", "SimIsland", "Breakables", "Wilds", "UIIcons", "Decor"]
 CAT_TITLE = {
     "MutantBodies": "Mutant bodies", "MutantTraits": "Mutant traits", "MutantAuras": "Mutant auras",
-    "MutantKits": "Mutant kits (body + every trait + every aura, pre-fitted)", "Lab": "Lab machines & lab decor",
+    "MutantMutations": "Mutant mutations (v0.4, fitted to the Blob; Overgrown to the Rat)",
+    "MutantKits": "Mutant kits (body + every trait, aura and mutation, pre-fitted; the FBX ship rigged in Walk_Animations/2_Rigged_Kits)", "Lab": "Lab machines & lab decor",
     "Shop": "Specimen shop", "Items": "Items, currencies & developer products",
     "PassIcons": "Game-pass icon props", "Plot": "Player lab plot pieces", "Plaza": "Lobby / plaza / social",
     "Decor": "Environment decor",
@@ -113,7 +114,7 @@ def main():
             total_tris += e["tris"]
             extra = [p["name"] for p in e["parts"] if p["name"] != e["name"]]
             if cat == "MutantKits":
-                extra_txt = "%d parts: Body, Trait_*, Aura_*" % len(e["parts"])
+                extra_txt = "%d parts: Body, Trait_*, Aura_*, Mutation_*" % len(e["parts"])
             else:
                 extra_txt = ", ".join("`%s`" % x for x in extra) if extra else "–"
             lines.append("| `%s` | %s | %s | %s | %s |" % (

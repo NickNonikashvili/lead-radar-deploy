@@ -53,10 +53,12 @@ What is new in a kit:
 |---|---|---|
 | `Trait_<Id>` for the 16 new traits | Antennae, Tusks, Bolts, Goggles, Shell, TeslaCoil, GooTank, MothWings, Antlers, Scythes, Visor, Armor, Storm, Jetpack, BlackHole, RuneRing | same as the old traits: keep the ones the DNA has, drop the rest |
 | `Mutation_<Id>` for the 12 mutations | Frozen, Overgrown, Fossilized, Shocked, Moonlit, Molten, Crystallized, Ghostly, Cursed, Radiant, Galactic, Corrupted | keep the ones the mutant has (up to 3), drop the rest |
-| `BodySlot_face`, `BodySlot_jaw`, `BodySlot_neck`, `BodySlot_shoulders` | a body's own feature in one of the 4 new trait slots, on bodies that have one | hide it when a trait takes that slot, like the old `BodySlot_` parts |
+| `BodySlot_shoulders` | the Minotaur's stone shoulder plate, the only body feature in one of the 4 new slots | hide it when Scythes take the slot, like the old `BodySlot_` parts |
 
 - **Auras in kits are Gold, Diamond, Rainbow, Shadow and Cosmic.** The old `Aura_Toxic` and `Aura_Void` parts are
   gone, because the live game has neither aura.
+- **New bodies, old slots.** The new bodies' own features use the old `BodySlot_` names (the Minotaur's horns are
+  `BodySlot_horns`, the Porcupine's quills `BodySlot_spine`, ...), so the existing hide rule covers them.
 - **Slots.** Only the rarest trait in a slot shows. The slot of each new trait is in `RosterV04Data.traits`
   (`slot`). Face, jaw, neck and shoulders are new slots that sit next to the old ones, so a mutant can show
   Horns and Goggles at once.
@@ -107,7 +109,7 @@ A mutation is a lasting mark that a mutant picks up in the garden from weather o
 ## 6. Walks
 
 `MutantWalks.rbxmx` holds 64 KeyframeSequences, `Walk_<Body>`. The owner publishes the **32 new ones**
-(Ant … Null) and pastes the ids into `MutantWalkData.lua`; the 32 old ones are unchanged and keep their ids.
+(the bodies with `new = true`) and pastes the ids into `MutantWalkData.lua`; the 32 old ones are unchanged and keep their ids.
 Everything else works as in the walk update (`Walk_Animations/CODE_SESSION_BRIEF.md`): natural speed, cycle,
 the `stepping` flag, the Reduced Motion rule.
 

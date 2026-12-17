@@ -1,7 +1,7 @@
 """
 v0.4 presentation sheets from roster_v04.py and the rendered icons.
 
-    python make_roster_sheets_v04.py ICON_DIR OUT_DIR [--cell 240]
+    python make_roster_sheets_v04.py ICON_DIR OUT_DIR [--cell 240] [--showcase DIR]
 
 ICON_DIR holds Body_<Name>.png, Trait_<Id>.png and Mutation_<Id>.png (512 px renders from build.py --render).
 Writes into OUT_DIR:
@@ -10,6 +10,8 @@ Writes into OUT_DIR:
     New_Bodies_32.png    only the new bodies, in their tiers
     Traits_v04.png       the 16 new traits: rarity, bonus, slot, pet perk
     Mutations_v04.png    the 12 mutations: income multiplier and how to get each
+    Mutations_Showcase.png  with --showcase DIR: each mutation on a few bodies, from DIR/<Body>__<Mutation>.png
+                         (kit renders with only that mutation, e.g. from SAM_KIT_ONLY=Mutation_<Id>)
 """
 import os
 import sys
@@ -189,3 +191,49 @@ for mid, name, mult, how, look in R.MUTATIONS:
     mut_cards.append(card(os.path.join(ICONS, "Mutation_%s.png" % mid), col, "MUTATION", name, lines, extra_h=40))
 grid(mut_cards, 6, "12 MUTATIONS", "a look the mutant catches in the world, with an income bonus",
      os.path.join(OUT, "Mutations_v04.png"))
+
+
+def showcase(src, path, bodies=("Wolf", "Owl", "Mammoth", "Minotaur"), cols=3, sc=210):
+    """Each mutation on the same few bodies: one block per mutation, 3 blocks across."""
+    pad, band = 10, 46
+    bw = len(bodies) * sc + (len(bodies) + 1) * pad
+    bh = band + sc + 2 * pad
+    rows = (len(R.MUTATIONS) + cols - 1) // cols
+    W = cols * bw + (cols + 1) * PAD
+    H = HEAD + 40 + rows * bh + (rows + 1) * PAD
+    im = Image.new("RGBA", (W, H), hexc(BG))
+    header(im, "12 MUTATIONS ON ANY BODY", "every mutation fits every one of the 64 bodies; shown here on "
+           + ", ".join(bodies[:-1]) + " and " + bodies[-1])
+    for i, (mid, name, mult, how, look) in enumerate(R.MUTATIONS):
+        col = MUT_COL.get(mid, "#FFFFFF")
+        r, k = divmod(i, cols)
+        x0, y0 = PAD + k * (bw + PAD), HEAD + 40 + PAD + r * (bh + PAD)
+        blk = Image.new("RGBA", (bw, bh), hexc(CARD))
+        d = ImageDraw.Draw(blk)
+        d.rectangle([0, 0, bw, band], fill=hexc(col, 235))
+        txt_col = "#FFFFFF" if mid in ("Galactic", "Cursed") else "#0B0D10"
+        d.text((16, band // 2), name.upper(), font=band_f, fill=hexc(txt_col), anchor="lm")
+        d.text((bw - 16, band // 2), "x%g INCOME" % mult, font=tier_f, fill=hexc(txt_col), anchor="rm")
+        for j, b in enumerate(bodies):
+            f = os.path.join(src, "%s__%s.png" % (b, mid))
+            cx = pad + j * (sc + pad)
+            glow = Image.new("RGBA", (sc, sc), (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse([sc * 0.1, sc * 0.2, sc * 0.9, sc * 0.95], fill=hexc(col, 55))
+            blk.alpha_composite(glow.filter(ImageFilter.GaussianBlur(sc * 0.12)), (cx, band + pad))
+            if os.path.exists(f):
+                art = Image.open(f).convert("RGBA").resize((sc, sc), Image.LANCZOS)
+                blk.alpha_composite(art, (cx, band + pad))
+            else:
+                d.text((cx + sc // 2, band + pad + sc // 2), "missing", font=pow_f, fill=hexc("#FF4F4F"), anchor="mm")
+        border = Image.new("RGBA", blk.size, (0, 0, 0, 0))
+        ImageDraw.Draw(border).rounded_rectangle([1, 1, bw - 2, bh - 2], 14, outline=hexc(col), width=3)
+        blk.alpha_composite(border)
+        mask = Image.new("L", blk.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw - 1, bh - 1], 14, fill=255)
+        im.paste(blk, (x0, y0), mask)
+    im.convert("RGB").save(path, optimize=True)
+    print("wrote", path, im.size)
+
+
+if "--showcase" in sys.argv:
+    showcase(sys.argv[sys.argv.index("--showcase") + 1], os.path.join(OUT, "Mutations_Showcase.png"))

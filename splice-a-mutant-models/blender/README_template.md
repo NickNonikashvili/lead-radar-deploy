@@ -5,6 +5,11 @@ toy-like. Since v0.3 the **mutants are cool creatures** rather than cute toys: a
 eyes, fangs, claws, horns and plates, deep colours with neon accents. They are still bold and readable on a phone, and
 there is nothing gory.
 
+**New for v0.4:** the roster grows to **64 bodies** (32 new, at least two in every tier), with **16 new traits** in
+4 new slots and **12 mutations**: lasting looks from weather and events that multiply income. Every kit carries
+all of them. The design, numbers, icons and sheets are in [`Roster_Expansion_v0.4/`](Roster_Expansion_v0.4/README.md);
+the 64 rigged kits and walk animations are in [`Walk_Animations/`](Walk_Animations/README.md).
+
 **New for v0.3:** 32 mutant bodies in **12 rarity tiers**, from Common to the glitched `?@$73.gndkx!` tier
 (`design/specs/Rarity_Tiers_and_Bodies.md`). Every body, trait and aura was redone in the new style. There is also a
 splice animation where you toss your parents into the Splicer (`design/specs/Splice_Animation.md`,
@@ -35,7 +40,9 @@ two scripts that plug the art into the v0.2 code (`roblox/v02/`).
 | `marketing/Logo.png` | The title logo on a transparent background (loading screen, UI, group banner) |
 | `marketing/Logo_OnBright.png` | The same logo with a soft dark backing, for bright backgrounds such as a title or loading screen over gameplay |
 | `marketing/Tier_Sheet.png` | The 32 bodies grouped by their 12 rarity tiers, with power |
-| `marketing/Roster_32.png` | All 32 bodies in one grid, weakest to strongest |
+| `marketing/Roster_32.png` | All 32 bodies in one grid, weakest to strongest (v0.3; the 64-body sheets are in `Roster_Expansion_v0.4/3_Sheets/`) |
+| `Roster_Expansion_v0.4/` | **v0.4**: 32 new bodies, 16 traits, 12 mutations: spec, data, icons, sheets and the code-session brief |
+| `Walk_Animations/` | The 64 rigged kits (**the kits the game uses**), a walk cycle for every body, previews and the RigSetup tool |
 | `marketing/intro/` | The story intro video |
 | `marketing/splice/` | Preview video and storyboard of the splice animation (toss into the Splicer) |
 | `roblox/ui/` | UI and animation modules: `UIAnim.lua` (panels, toasts, reveals), `SpliceToss.lua` (the splice animation), `GlitchName.lua` (the scrambled glitched tier name) |
@@ -122,8 +129,11 @@ zone and walk around on their own.
 
 ## Mutants: bodies, traits, auras and kits
 
-The DNA system is *Body + up to 4 Traits + Aura + Element*. Each mutant body gets a **kit** (`fbx/MutantKits/Kit_<Body>.fbx`):
-the body with **every trait, aura and element badge already fitted to that body**, each as its own named part.
+The DNA system is *Body + up to 4 Traits + Aura + Element*, plus up to 3 *Mutations* since v0.4. Each mutant body
+gets a **kit**: the body with **every trait, aura, element badge and mutation already fitted to that body**, each as
+its own named part. Since v0.4 the kits ship **rigged**, in `Walk_Animations/2_Rigged_Kits/Kit_<Body>.fbx`, with the
+same parts and part names once `RigSetup.lua` has run. The unrigged copies are no longer kept in `fbx/MutantKits/`
+(they would only duplicate the same geometry); `build.py --only Kit_<Body>` makes one if you need it.
 The full visual rules are in `design/specs/Mutant_Visual_Spec.md`.
 
 ![Example mutants](design/images/Mutant_Examples.png)
@@ -137,9 +147,14 @@ Kit_Crab
 │  Trait_Pumpkin, Trait_Frostbite, Trait_Cosmic (+ __Neon_Star)          ← event traits
 ├─ Trait_Halo, Trait_AngelWings, Trait_DemonHorns, Trait_DevilTail, Trait_DragonWings, Trait_UnicornHorn,
 │  Trait_Flame, Trait_Crown, Trait_FoxTails, Trait_Mane, Trait_Tentacles, Trait_Cloud   ← mythic traits
-├─ Aura_Gold, Aura_Diamond, Aura_Rainbow, Aura_Shadow, Aura_Cosmic     ← the v0.2 auras
-│  Aura_Toxic, Aura_Void                                                ← spares
+├─ Trait_Antennae, Trait_Tusks, Trait_Bolts, Trait_Goggles, Trait_Shell, Trait_TeslaCoil, Trait_GooTank,
+│  Trait_MothWings, Trait_Antlers, Trait_Scythes, Trait_Visor, Trait_Armor, Trait_Storm, Trait_Jetpack,
+│  Trait_BlackHole, Trait_RuneRing                                      ← v0.4 traits
+├─ Aura_Gold, Aura_Diamond, Aura_Rainbow, Aura_Shadow, Aura_Cosmic     ← the live auras
 ├─ Element_Water, Element_Fire, Element_Acid, Element_Lightning         ← badge beside the head
+├─ Mutation_Frozen, Mutation_Overgrown, Mutation_Fossilized, Mutation_Shocked, Mutation_Moonlit,
+│  Mutation_Molten, Mutation_Crystallized, Mutation_Ghostly, Mutation_Cursed, Mutation_Radiant,
+│  Mutation_Galactic, Mutation_Corrupted                                ← v0.4 mutations
 └─ Feral                                                               ← grumpy brows for wild enemies
 ```
 
@@ -169,24 +184,30 @@ Both expect the kits in `ReplicatedStorage.MutantAssets.Kits`.
 * **Element badge:** a round coin beside the head, showing the mutant's element (drop, flame, bubbling splat, bolt).
 * **Feral brows** turn a pet into a wild enemy: same kit, grumpy face. The v0.2 drop-in shows them with `opts.feral`.
 * `MutantKits.lua` can also grow mutants with their aura (`AURA_SCALE`); the v0.2 game keeps every aura the same size.
-* The stand-alone `Body_*`, `Trait_*` and `Aura_*` files are the same parts (traits and auras fitted to the Blob). Use them for
-  icons or for your own assembly code.
+* The stand-alone `Body_*`, `Trait_*`, `Aura_*` and `Mutation_*` files are the same parts (traits, auras and
+  mutations fitted to the Blob; Overgrown to the grey Rat, so its moss shows). Use them for icons or for your own
+  assembly code. `Aura_Toxic` and `Aura_Void` are kept as stand-alone models only: the live game has neither aura.
 * A kit's lowest point is at z = 0, so a mutant stands straight on the Mutant Zone lawn. The Splicer's pod floors are
   listed in its description below.
 
 ## Bodies and traits at a glance
 
-There are **32 bodies** in 12 tiers, weakest first:
+There are **64 bodies** in 12 tiers, weakest first:
 
-- 4 each for Common, Uncommon and Rare
-- 3 each for Epic, Legendary, Mythic and Secret
-- 2 each for Divine, Celestial and Cosmic
-- 1 each for Eternal and Glitched
+- 8 each for Epic and Legendary
+- 7 each for Common and Rare
+- 6 each for Uncommon and Mythic
+- 5 each for Chromatic and Celestial
+- 4 for Cosmic
+- 3 each for Divine and Eternal
+- 2 for Glitched (Glitch and Null)
 
-Powers, the shop, spins and body mutation are in `design/specs/Rarity_Tiers_and_Bodies.md`. The game also uses
+The v0.4 powers, incomes, shop, eggs and body-mutation pools are in `Roster_Expansion_v0.4/Roster_Spec.md` (the
+v0.3 ones in `design/specs/Rarity_Tiers_and_Bodies.md`). The game also uses
 **10 mesh traits** (Horns to Void, plus the scale traits Tiny and Giant), 3 event traits and the 12 mythic-pack traits.
-Trait rarities and bonuses are **suggestions**; tune them to your economy. Every value lives in `MutantKits.TraitInfo`
-in `roblox/MutantKits.lua`.
+v0.4 adds 16 traits; their slots, rarities, bonuses and perks are in `Roster_Expansion_v0.4/1_Data/`. Trait rarities
+and bonuses are **suggestions**; tune them to your economy. The pre-v0.4 values live in `MutantKits.TraitInfo` in
+`roblox/MutantKits.lua`.
 
 ![Legendary and up](previews/showcase/showcase_mythic.png)
 
@@ -215,15 +236,16 @@ Everything is generated by Python, so you can tweak a number and rebuild in seco
   The bodies are in `sam/bodies_tier_a.py` (Common, Uncommon), `bodies_tier_b.py` (Rare, Epic), `bodies_tier_c.py`
   (Legendary, Mythic), `bodies_tier_d.py` (Secret, Divine) and `bodies_tier_e.py` (Celestial to Glitched). The
   mythic-pack traits are in `traits_mythic.py`, and the shared creature parts (eyes, fangs, maws, horns, claws, plates,
-  legs) are in `mutant_base.py`.
+  legs) are in `mutant_base.py`. v0.4: the design data is in `sam/roster_v04.py`, the 32 new bodies in
+  `bodies_v04_a.py` to `bodies_v04_d.py`, the new traits in `traits_v04.py` and the mutations in `mutations_v04.py`.
 * **Adding a body or trait:** `sam/mutant_base.py` explains what a body must report (head position, wing and tail anchors,
   footprint, ...) so that every trait fits it. Put new ones in a `bodies_*.py` / `traits_*.py` module, list it in
   `EXTRA_MODULES` in `models_mutants.py`, and give traits a `TRAIT_INFO` entry (slot, rarity, bonus).
 
 ## Not included (on purpose)
 
-* **Animations and rigs.** Mutants are static meshes. `MutantWander.lua` moves them around with a hop. For more life,
-  add TweenService squash and stretch, which suits this style and costs nothing.
+* **Animations other than walking.** Every body has a walk cycle (`Walk_Animations/`); idles, attacks and emotes are
+  not made yet.
 * **Player characters and NPCs.** Use normal Roblox avatars.
 * **2D UI art, particle textures, sounds and music.** The renders in `previews/icons` work fine as first-pass UI icons.
   `design/specs/UI_Spec.md` (section 22) lists the 2D art still to make and `design/specs/Audio_Spec.md` every sound.

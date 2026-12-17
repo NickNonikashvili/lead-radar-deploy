@@ -6,8 +6,8 @@ documents always match the models.
 
 OUT_DIR gets:
     Roster_Spec.md        the design spec (bodies, traits, mutations, rules, model contract)
-    roster_v04.json       the same numbers as data
-    RosterV04Data.lua     a ModuleScript with the same numbers, for the code session to read or copy
+    1_Data/roster_v04.json    the same numbers as data
+    1_Data/RosterV04Data.lua  a ModuleScript with the same numbers, for the code session to read or copy
 
 If the mutation builder (sam/mutations_v04.py) can be imported (it needs Blender's bpy), its ROBLOX_FX
 table is added to the spec and the data. Without bpy the files are written without it.
@@ -121,7 +121,7 @@ def write_json(out, pools):
         mutation_rules=dict(stack="1 + sum(mult - 1)", max_per_mutant=3, splice_keep_chance=0.25,
                             event_marks_count=True),
     )
-    with open(os.path.join(out, "roster_v04.json"), "w") as f:
+    with open(os.path.join(out, "1_Data", "roster_v04.json"), "w") as f:
         json.dump(data, f, indent=1)
     return data
 
@@ -157,7 +157,7 @@ def write_lua(out, data):
     head = ("-- RosterV04Data: Grow a Mutant v0.4 roster expansion, as data.\n"
             "-- Generated from blender/sam/roster_v04.py by blender/make_spec_v04.py. Do not edit by hand:\n"
             "-- change the source and run the script again. Tier 12 is always SHOWN as " + R.TIER12_NAME + ".\n")
-    with open(os.path.join(out, "RosterV04Data.lua"), "w") as f:
+    with open(os.path.join(out, "1_Data", "RosterV04Data.lua"), "w") as f:
         f.write(head + "return " + lua_value(data) + "\n")
 
 
@@ -171,7 +171,7 @@ def write_spec(out, pools):
     w("")
     w("Everything here follows the live game as described in GAME_STATE.md (version 0.9.0): its 12 tiers, its "
       "numbers and its names. This is a spec with art and numbers, not code. The data is also in "
-      "`roster_v04.json` and `RosterV04Data.lua`.")
+      "`1_Data/roster_v04.json` and `1_Data/RosterV04Data.lua`.")
     w("")
     w("**At a glance**")
     w("")
@@ -265,8 +265,10 @@ def write_spec(out, pools):
         w("| %s | %s | %s | +%d%% | %s | %s |" % (n, r.capitalize(), s.replace("_", " "), b, p, l))
     w("")
     w("**4 new slots.** Face (Goggles, Cyber Visor), jaw (Tusks), neck (Neck Bolts) and shoulders (Scythes) are "
-      "new. They sit next to the old slots, so a mutant can show Horns and Goggles at once. A body that already "
-      "has a feature in that slot (the Mammoth's tusks, the Owl's face disc) shows the trait fitted around it.")
+      "new. They sit next to the old slots, so a mutant can show Horns and Goggles at once. The Minotaur's stone "
+      "shoulder plate is its own `BodySlot_shoulders` part and gives way to Scythes. Other body features near a new "
+      "slot are part of the body (the Mammoth's tusks, the Owl's face disc): they stay, and the trait is fitted "
+      "around them.")
     w("")
     w("**Odds.** Add each new trait to the draw of its rarity with the same weight as the live traits of that "
       "rarity, so the chance of rolling *a* trait of each rarity does not change.")
@@ -370,8 +372,9 @@ def write_spec(out, pools):
       "kit. Hide them all at spawn, like the traits, and show the ones the mutant has.")
     w("- **Auras in kits:** Gold, Diamond, Rainbow, Shadow and Cosmic. The old Toxic and Void aura parts are gone "
       "from the kits, because the live game has neither aura.")
-    w("- **New `BodySlot_` parts** may appear for the new slots (face, jaw, neck, shoulders) on bodies that "
-      "have a feature there. They hide when a trait takes the slot, like the old ones.")
+    w("- **`BodySlot_` parts** work as before: a body's own feature in a trait slot hides when a trait takes that "
+      "slot. The new bodies use the old slot names (the Minotaur's horns are `BodySlot_horns`, so Antlers replace "
+      "them), and one uses a new slot: the Minotaur's stone shoulder plate is `BodySlot_shoulders`.")
     w("- **Icons:** `Body_<Name>.png` for all 64 bodies, `Trait_<Id>.png` for the 16 new traits and "
       "`Mutation_<Id>.png` for the 12 mutations: 512 px, transparent.")
     w("- **Walks:** the 32 new bodies have rigs and walk cycles; all 64 rigged kits and the walk animations are "
@@ -402,7 +405,7 @@ def write_spec(out, pools):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "."
-    os.makedirs(out, exist_ok=True)
+    os.makedirs(os.path.join(out, "1_Data"), exist_ok=True)
     pools = mutation_pools()
     data = write_json(out, pools)
     write_lua(out, data)

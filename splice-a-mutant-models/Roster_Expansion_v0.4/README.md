@@ -39,8 +39,8 @@ The models live next to this folder, where the earlier updates put them:
 | `../Walk_Animations/2_Rigged_Kits/` | the 64 rigged kits, `Kit_<Body>.fbx` (import these into the game) |
 | `../Walk_Animations/3_Animations/` | the 64 walk animations and their data |
 | `../Walk_Animations/1_Previews/` | a walk clip of every mutant, and `All_Walks.mp4` |
-| `../fbx/MutantKits/`, `../fbx/MutantBodies/` | the same kits unrigged, and the bare bodies |
-| `../fbx/MutantTraits/`, `../fbx/MutantMutations/` | stand-alone trait and mutation models |
+| `../fbx/MutantBodies/` | the 64 bare bodies |
+| `../fbx/MutantTraits/`, `../fbx/MutantMutations/` | stand-alone trait and mutation models (for the Dex or a shop preview) |
 
 In the zip, all of these are in one folder.
 
