@@ -1,0 +1,12 @@
+{
+ "model": "Portal_ToFrozen",
+ "x": 615.51,
+ "z": 59.32,
+ "yaw": 12.0,
+ "r": 214.0,
+ "ang": 192.0,
+ "note": "Feral Wilds, far end of the Storm area (A30, compass 132-204), near the coast. Opens once The Storm Tyrant is calmed (FeralWild_Final).",
+ "remove_feral_decor": [
+  "A30_decor43"
+ ]
+}

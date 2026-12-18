@@ -1,0 +1,6606 @@
+{
+ "island": "Abyss Wild",
+ "centre": [
+  2400.0,
+  -150.0
+ ],
+ "radius": 262.0,
+ "ground_y": 4.0,
+ "note": "x/z are world studs for the suggested centre; local_x/local_z are offsets from the island centre, so the island can be moved. yaw = compass direction the model's front faces. PivotTo(CFrame.new(x, ground_y + y, z) * CFrame.Angles(0, math.rad(-yaw), 0)).",
+ "areas": {
+  "B1": {
+   "name": "Kelp Forest",
+   "a0": 204,
+   "a1": 276,
+   "level": 110,
+   "ground": "ShoreDark",
+   "mid": 240.0,
+   "n": 1
+  },
+  "B2": {
+   "name": "Coral Maze",
+   "a0": 276,
+   "a1": 348,
+   "level": 140,
+   "ground": "Shore",
+   "mid": 312.0,
+   "n": 2
+  },
+  "B3": {
+   "name": "Sunken Wrecks",
+   "a0": 348,
+   "a1": 60,
+   "level": 175,
+   "ground": "SandstoneDark",
+   "mid": 24.0,
+   "n": 3
+  },
+  "B4": {
+   "name": "Glow Trench",
+   "a0": 60,
+   "a1": 132,
+   "level": 215,
+   "ground": "Starwhale",
+   "mid": 96.0,
+   "n": 4
+  },
+  "B5": {
+   "name": "Abyss Rift",
+   "a0": 132,
+   "a1": 204,
+   "level": 255,
+   "ground": "Obsidian",
+   "mid": 168.0,
+   "n": 5
+  }
+ },
+ "enemy_zones": [
+  {
+   "area": "B1",
+   "id": "enemies_B1",
+   "kind": "enemies",
+   "c": [
+    2263.17,
+    -71.0
+   ],
+   "r": 56.0,
+   "note": "Kelp Forest monsters (Lv. 110) wander inside this circle."
+  },
+  {
+   "area": "B2",
+   "id": "enemies_B2",
+   "kind": "enemies",
+   "c": [
+    2282.58,
+    -255.72
+   ],
+   "r": 56.0,
+   "note": "Coral Maze monsters (Lv. 140) wander inside this circle."
+  },
+  {
+   "area": "B3",
+   "id": "enemies_B3",
+   "kind": "enemies",
+   "c": [
+    2464.26,
+    -294.34
+   ],
+   "r": 56.0,
+   "note": "Sunken Wrecks monsters (Lv. 175) wander inside this circle."
+  },
+  {
+   "area": "B4",
+   "id": "enemies_B4",
+   "kind": "enemies",
+   "c": [
+    2557.13,
+    -133.48
+   ],
+   "r": 56.0,
+   "note": "Glow Trench monsters (Lv. 215) wander inside this circle."
+  },
+  {
+   "area": "B5",
+   "id": "enemies_B5",
+   "kind": "enemies",
+   "c": [
+    2432.85,
+    4.55
+   ],
+   "r": 56.0,
+   "note": "Abyss Rift monsters (Lv. 255) wander inside this circle."
+  }
+ ],
+ "floors": [
+  {
+   "kind": "path",
+   "pts": [
+    [
+     2356.698729810778,
+     -124.99999999999997
+    ],
+    [
+     2270.096189432334,
+     -74.99999999999993
+    ],
+    [
+     2195.6180047068724,
+     -31.9999999999999
+    ]
+   ],
+   "w": 12
+  },
+  {
+   "kind": "ring",
+   "c": [
+    2400.0,
+    -150.0
+   ],
+   "r": 150.0,
+   "w": 10,
+   "a0": 207.0,
+   "a1": 561.0
+  }
+ ],
+ "place": [
+  {
+   "area": "B1",
+   "id": "B1_ridge1",
+   "model": "Abyss_Ridge",
+   "x": 2373.16,
+   "z": -89.71,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -26.84,
+   "local_z": 60.29,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge2",
+   "model": "Abyss_Ridge",
+   "x": 2362.99,
+   "z": -66.87,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -37.01,
+   "local_z": 83.13,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge3",
+   "model": "Abyss_Ridge",
+   "x": 2352.82,
+   "z": -44.03,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -47.18,
+   "local_z": 105.97,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge4",
+   "model": "Abyss_Ridge",
+   "x": 2342.65,
+   "z": -21.19,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -57.35,
+   "local_z": 128.81,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge5",
+   "model": "Abyss_Ridge",
+   "x": 2332.48,
+   "z": 1.65,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -67.52,
+   "local_z": 151.65,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge6",
+   "model": "Abyss_Ridge",
+   "x": 2322.31,
+   "z": 24.49,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -77.69,
+   "local_z": 174.49,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge7",
+   "model": "Abyss_Ridge",
+   "x": 2312.14,
+   "z": 47.33,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -87.86,
+   "local_z": 197.33,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "B1_ridge8",
+   "model": "Abyss_Ridge",
+   "x": 2301.98,
+   "z": 70.16,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -98.02,
+   "local_z": 220.16,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B1",
+   "id": "arena_B1",
+   "model": "Abyss_Arena_Den",
+   "x": 2205.94,
+   "z": -101.62,
+   "y": 0.0,
+   "yaw": 76.0,
+   "local_x": -194.06,
+   "local_z": 48.38,
+   "fp": [
+    "circle",
+    19
+   ],
+   "note": "Old Clamjaw (Giant Crab, Lv. 120) spawns on the disc in the middle.",
+   "label": "Old Clamjaw",
+   "kind": "arena",
+   "boss": "Old Clamjaw",
+   "body": "Giant Crab",
+   "boss_level": 120,
+   "final": false
+  },
+  {
+   "area": "B2",
+   "id": "B2_gate",
+   "model": "Abyss_AreaGate",
+   "x": 2250.82,
+   "z": -165.68,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -149.18,
+   "local_z": -15.68,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Coral Maze (Lv. 140).",
+   "label": "Lv. 140 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge1",
+   "model": "Abyss_Ridge",
+   "x": 2334.36,
+   "z": -156.9,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -65.64,
+   "local_z": -6.9,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge2",
+   "model": "Abyss_Ridge",
+   "x": 2309.5,
+   "z": -159.51,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -90.5,
+   "local_z": -9.51,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge3",
+   "model": "Abyss_Ridge",
+   "x": 2284.64,
+   "z": -162.13,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -115.36,
+   "local_z": -12.13,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge5",
+   "model": "Abyss_Ridge",
+   "x": 2234.91,
+   "z": -167.35,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -165.09,
+   "local_z": -17.35,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge6",
+   "model": "Abyss_Ridge",
+   "x": 2210.05,
+   "z": -169.96,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -189.95,
+   "local_z": -19.96,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge7",
+   "model": "Abyss_Ridge",
+   "x": 2185.18,
+   "z": -172.58,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -214.82,
+   "local_z": -22.58,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "B2_ridge8",
+   "model": "Abyss_Ridge",
+   "x": 2160.32,
+   "z": -175.19,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -239.68,
+   "local_z": -25.19,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B2",
+   "id": "eggstand_B2",
+   "model": "Abyss_EggStand",
+   "x": 2302.93,
+   "z": -197.34,
+   "y": 0.0,
+   "yaw": 344.8,
+   "local_x": -97.07,
+   "local_z": -47.34,
+   "fp": [
+    "rect",
+    10,
+    8
+   ],
+   "note": "Abyss Egg stand (unlock Lv. 140; see 1_Config stands_new).",
+   "label": "Abyss Egg",
+   "kind": "station"
+  },
+  {
+   "area": "B3",
+   "id": "B3_gate",
+   "model": "Abyss_AreaGate",
+   "x": 2368.81,
+   "z": -296.72,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -31.19,
+   "local_z": -146.72,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Sunken Wrecks (Lv. 175).",
+   "label": "Lv. 175 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge1",
+   "model": "Abyss_Ridge",
+   "x": 2386.28,
+   "z": -214.56,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -13.72,
+   "local_z": -64.56,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge2",
+   "model": "Abyss_Ridge",
+   "x": 2381.08,
+   "z": -239.01,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -18.92,
+   "local_z": -89.01,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge3",
+   "model": "Abyss_Ridge",
+   "x": 2375.88,
+   "z": -263.47,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -24.12,
+   "local_z": -113.47,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge5",
+   "model": "Abyss_Ridge",
+   "x": 2365.49,
+   "z": -312.37,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -34.51,
+   "local_z": -162.37,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge6",
+   "model": "Abyss_Ridge",
+   "x": 2360.29,
+   "z": -336.83,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -39.71,
+   "local_z": -186.83,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge7",
+   "model": "Abyss_Ridge",
+   "x": 2355.09,
+   "z": -361.28,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -44.91,
+   "local_z": -211.28,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "B3_ridge8",
+   "model": "Abyss_Ridge",
+   "x": 2349.89,
+   "z": -385.73,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -50.11,
+   "local_z": -235.73,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B3",
+   "id": "arena_B3",
+   "model": "Abyss_Arena_Den",
+   "x": 2528.56,
+   "z": -303.21,
+   "y": 0.0,
+   "yaw": 220.0,
+   "local_x": 128.56,
+   "local_z": -153.21,
+   "fp": [
+    "circle",
+    19
+   ],
+   "note": "The Gloom Angler (Giant Piranha, Lv. 185) spawns on the disc in the middle.",
+   "label": "The Gloom Angler",
+   "kind": "arena",
+   "boss": "The Gloom Angler",
+   "body": "Giant Piranha",
+   "boss_level": 185,
+   "final": false
+  },
+  {
+   "area": "B4",
+   "id": "B4_gate",
+   "model": "Abyss_AreaGate",
+   "x": 2529.9,
+   "z": -225.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 129.9,
+   "local_z": -75.0,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Glow Trench (Lv. 215).",
+   "label": "Lv. 215 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge1",
+   "model": "Abyss_Ridge",
+   "x": 2457.16,
+   "z": -183.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 57.16,
+   "local_z": -33.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge2",
+   "model": "Abyss_Ridge",
+   "x": 2478.81,
+   "z": -195.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 78.81,
+   "local_z": -45.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge3",
+   "model": "Abyss_Ridge",
+   "x": 2500.46,
+   "z": -208.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 100.46,
+   "local_z": -58.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge5",
+   "model": "Abyss_Ridge",
+   "x": 2543.76,
+   "z": -233.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 143.76,
+   "local_z": -83.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge6",
+   "model": "Abyss_Ridge",
+   "x": 2565.41,
+   "z": -245.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 165.41,
+   "local_z": -95.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge7",
+   "model": "Abyss_Ridge",
+   "x": 2587.06,
+   "z": -258.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 187.06,
+   "local_z": -108.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "B4_ridge8",
+   "model": "Abyss_Ridge",
+   "x": 2608.71,
+   "z": -270.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 208.71,
+   "local_z": -120.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B4",
+   "id": "eggstand_B4",
+   "model": "Abyss_TrenchEggStand",
+   "x": 2506.36,
+   "z": -168.75,
+   "y": 0.0,
+   "yaw": 128.8,
+   "local_x": 106.36,
+   "local_z": -18.75,
+   "fp": [
+    "rect",
+    10,
+    8
+   ],
+   "note": "Trench Egg stand (unlock Lv. 215; see 1_Config stands_new).",
+   "label": "Trench Egg",
+   "kind": "station"
+  },
+  {
+   "area": "B5",
+   "id": "B5_gate",
+   "model": "Abyss_AreaGate",
+   "x": 2511.47,
+   "z": -49.63,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 111.47,
+   "local_z": 100.37,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Abyss Rift (Lv. 255).",
+   "label": "Lv. 255 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge1",
+   "model": "Abyss_Ridge",
+   "x": 2449.05,
+   "z": -105.84,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 49.05,
+   "local_z": 44.16,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge2",
+   "model": "Abyss_Ridge",
+   "x": 2467.63,
+   "z": -89.11,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 67.63,
+   "local_z": 60.89,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge3",
+   "model": "Abyss_Ridge",
+   "x": 2486.2,
+   "z": -72.38,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 86.2,
+   "local_z": 77.62,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge5",
+   "model": "Abyss_Ridge",
+   "x": 2523.36,
+   "z": -38.92,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 123.36,
+   "local_z": 111.08,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge6",
+   "model": "Abyss_Ridge",
+   "x": 2541.94,
+   "z": -22.2,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 141.94,
+   "local_z": 127.8,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge7",
+   "model": "Abyss_Ridge",
+   "x": 2560.52,
+   "z": -5.47,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 160.52,
+   "local_z": 144.53,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "B5_ridge8",
+   "model": "Abyss_Ridge",
+   "x": 2579.1,
+   "z": 11.26,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 179.1,
+   "local_z": 161.26,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "B5",
+   "id": "arena_B5",
+   "model": "Abyss_Arena_AbyssSovereign",
+   "x": 2420.7,
+   "z": 46.92,
+   "y": 0.0,
+   "yaw": 354.0,
+   "local_x": 20.7,
+   "local_z": 196.92,
+   "fp": [
+    "circle",
+    24
+   ],
+   "note": "The Abyss Sovereign (Giant Kraken, Lv. 290) spawns on the disc in the middle. FINAL boss of the island.",
+   "label": "FINAL: The Abyss Sovereign",
+   "kind": "arena",
+   "boss": "The Abyss Sovereign",
+   "body": "Giant Kraken",
+   "boss_level": 290,
+   "final": true
+  },
+  {
+   "area": "Crater",
+   "id": "crater",
+   "model": "Abyss_Crater_TheMaw",
+   "x": 2400.0,
+   "z": -150.0,
+   "y": 0.0,
+   "yaw": 240.0,
+   "local_x": 0.0,
+   "local_z": 0.0,
+   "fp": [
+    "circle",
+    40
+   ],
+   "note": "The Maw: Deep Leviathan (Giant Leviathan, Lv. 200) for the whole server. Open to every level; the causeway from the arrival beach is the only way in.",
+   "label": "The Maw",
+   "kind": "arena",
+   "boss": "Deep Leviathan",
+   "body": "Giant Leviathan",
+   "boss_level": 200,
+   "final": false
+  },
+  {
+   "area": "B1",
+   "id": "arrival_pad",
+   "model": "Hub_SpawnPad",
+   "x": 2199.08,
+   "z": -34.0,
+   "y": 0.0,
+   "yaw": 60.0,
+   "local_x": -200.92,
+   "local_z": 116.0,
+   "fp": [
+    "circle",
+    7
+   ],
+   "note": "Arrival point (players land here from the portal).",
+   "label": "Arrival",
+   "kind": "spawn"
+  },
+  {
+   "area": "B1",
+   "id": "arrival_sign",
+   "model": "Abyss_ArrivalSign",
+   "x": 2191.58,
+   "z": -46.99,
+   "y": 0.0,
+   "yaw": 63.7,
+   "local_x": -208.42,
+   "local_z": 103.01,
+   "fp": [
+    "rect",
+    10,
+    3
+   ],
+   "note": "Map board of the five areas with their levels.",
+   "label": "Map board",
+   "kind": "sign"
+  },
+  {
+   "area": "B1",
+   "id": "portal_home",
+   "model": "Portal_Return",
+   "x": 2208.08,
+   "z": -18.41,
+   "y": 0.0,
+   "yaw": 55.6,
+   "local_x": -191.92,
+   "local_z": 131.59,
+   "fp": [
+    "rect",
+    17,
+    8
+   ],
+   "note": "Return portal to your base. Always open.",
+   "label": "Portal: Base",
+   "kind": "portal",
+   "target": "Base"
+  },
+  {
+   "area": "B1",
+   "id": "portal_back",
+   "model": "Portal_Return",
+   "x": 2206.19,
+   "z": 12.63,
+   "y": 0.0,
+   "yaw": 50.0,
+   "local_x": -193.81,
+   "local_z": 162.63,
+   "fp": [
+    "rect",
+    17,
+    8
+   ],
+   "note": "Return portal to the Frozen Wild. Always open.",
+   "label": "Portal: Frozen Wild",
+   "kind": "portal",
+   "target": "Frozen Wild"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor01",
+   "model": "Abyss_KelpStalk",
+   "x": 2331.4,
+   "z": -50.58,
+   "y": 0.0,
+   "yaw": 183.7,
+   "local_x": -68.6,
+   "local_z": 99.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor02",
+   "model": "Abyss_GiantClam",
+   "x": 2276.57,
+   "z": 62.54,
+   "y": 0.0,
+   "yaw": 118.5,
+   "local_x": -123.43,
+   "local_z": 212.54,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor03",
+   "model": "Abyss_BubbleVent",
+   "x": 2270.12,
+   "z": 45.88,
+   "y": 0.0,
+   "yaw": 132.2,
+   "local_x": -129.88,
+   "local_z": 195.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor04",
+   "model": "Abyss_KelpStalk",
+   "x": 2170.08,
+   "z": -80.31,
+   "y": 0.0,
+   "yaw": 264.4,
+   "local_x": -229.92,
+   "local_z": 69.69,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor05",
+   "model": "Abyss_KelpStalk",
+   "x": 2176.94,
+   "z": -151.33,
+   "y": 0.0,
+   "yaw": 260.8,
+   "local_x": -223.06,
+   "local_z": -1.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor06",
+   "model": "Abyss_GiantClam",
+   "x": 2347.58,
+   "z": -101.66,
+   "y": 0.0,
+   "yaw": 226.0,
+   "local_x": -52.42,
+   "local_z": 48.34,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor07",
+   "model": "Abyss_BubbleVent",
+   "x": 2282.52,
+   "z": -11.55,
+   "y": 0.0,
+   "yaw": 315.5,
+   "local_x": -117.48,
+   "local_z": 138.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor08",
+   "model": "Abyss_KelpStalk",
+   "x": 2283.13,
+   "z": 17.32,
+   "y": 0.0,
+   "yaw": 223.6,
+   "local_x": -116.87,
+   "local_z": 167.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor09",
+   "model": "Abyss_KelpStalk",
+   "x": 2321.77,
+   "z": -134.42,
+   "y": 0.0,
+   "yaw": 116.0,
+   "local_x": -78.23,
+   "local_z": 15.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor10",
+   "model": "Abyss_GiantClam",
+   "x": 2211.76,
+   "z": -138.79,
+   "y": 0.0,
+   "yaw": 156.5,
+   "local_x": -188.24,
+   "local_z": 11.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor11",
+   "model": "Abyss_BubbleVent",
+   "x": 2293.26,
+   "z": 2.13,
+   "y": 0.0,
+   "yaw": 140.2,
+   "local_x": -106.74,
+   "local_z": 152.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor12",
+   "model": "Abyss_KelpStalk",
+   "x": 2223.81,
+   "z": 6.19,
+   "y": 0.0,
+   "yaw": 327.9,
+   "local_x": -176.19,
+   "local_z": 156.19,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor13",
+   "model": "Abyss_KelpStalk",
+   "x": 2287.08,
+   "z": 52.83,
+   "y": 0.0,
+   "yaw": 62.5,
+   "local_x": -112.92,
+   "local_z": 202.83,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor14",
+   "model": "Abyss_GiantClam",
+   "x": 2306.53,
+   "z": -116.09,
+   "y": 0.0,
+   "yaw": 11.3,
+   "local_x": -93.47,
+   "local_z": 33.91,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor15",
+   "model": "Abyss_BubbleVent",
+   "x": 2336.27,
+   "z": -88.27,
+   "y": 0.0,
+   "yaw": 292.0,
+   "local_x": -63.73,
+   "local_z": 61.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor16",
+   "model": "Abyss_KelpStalk",
+   "x": 2171.23,
+   "z": -139.22,
+   "y": 0.0,
+   "yaw": 44.6,
+   "local_x": -228.77,
+   "local_z": 10.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor17",
+   "model": "Abyss_KelpStalk",
+   "x": 2287.66,
+   "z": 37.31,
+   "y": 0.0,
+   "yaw": 88.1,
+   "local_x": -112.34,
+   "local_z": 187.31,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor18",
+   "model": "Abyss_GiantClam",
+   "x": 2184.4,
+   "z": -78.03,
+   "y": 0.0,
+   "yaw": 152.9,
+   "local_x": -215.6,
+   "local_z": 71.97,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor19",
+   "model": "Abyss_BubbleVent",
+   "x": 2274.67,
+   "z": -139.74,
+   "y": 0.0,
+   "yaw": 54.6,
+   "local_x": -125.33,
+   "local_z": 10.26,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor20",
+   "model": "Abyss_KelpStalk",
+   "x": 2320.41,
+   "z": -120.55,
+   "y": 0.0,
+   "yaw": 232.9,
+   "local_x": -79.59,
+   "local_z": 29.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor21",
+   "model": "Abyss_KelpStalk",
+   "x": 2315.84,
+   "z": -52.2,
+   "y": 0.0,
+   "yaw": 129.6,
+   "local_x": -84.16,
+   "local_z": 97.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor22",
+   "model": "Abyss_GiantClam",
+   "x": 2199.87,
+   "z": -148.11,
+   "y": 0.0,
+   "yaw": 92.9,
+   "local_x": -200.13,
+   "local_z": 1.89,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor23",
+   "model": "Abyss_BubbleVent",
+   "x": 2307.96,
+   "z": -12.75,
+   "y": 0.0,
+   "yaw": 93.2,
+   "local_x": -92.04,
+   "local_z": 137.25,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor24",
+   "model": "Abyss_KelpStalk",
+   "x": 2167.23,
+   "z": -126.51,
+   "y": 0.0,
+   "yaw": 132.5,
+   "local_x": -232.77,
+   "local_z": 23.49,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor25",
+   "model": "Abyss_KelpStalk",
+   "x": 2237.64,
+   "z": 29.41,
+   "y": 0.0,
+   "yaw": 220.4,
+   "local_x": -162.36,
+   "local_z": 179.41,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor26",
+   "model": "Abyss_GiantClam",
+   "x": 2325.01,
+   "z": -34.93,
+   "y": 0.0,
+   "yaw": 132.0,
+   "local_x": -74.99,
+   "local_z": 115.07,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor27",
+   "model": "Abyss_BubbleVent",
+   "x": 2228.83,
+   "z": 18.54,
+   "y": 0.0,
+   "yaw": 102.4,
+   "local_x": -171.17,
+   "local_z": 168.54,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor28",
+   "model": "Abyss_KelpStalk",
+   "x": 2231.95,
+   "z": -125.04,
+   "y": 0.0,
+   "yaw": 116.5,
+   "local_x": -168.05,
+   "local_z": 24.96,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor29",
+   "model": "Abyss_KelpStalk",
+   "x": 2295.86,
+   "z": -141.56,
+   "y": 0.0,
+   "yaw": 163.9,
+   "local_x": -104.14,
+   "local_z": 8.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor30",
+   "model": "Abyss_GiantClam",
+   "x": 2169.25,
+   "z": -101.43,
+   "y": 0.0,
+   "yaw": 323.1,
+   "local_x": -230.75,
+   "local_z": 48.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor31",
+   "model": "Abyss_BubbleVent",
+   "x": 2245.38,
+   "z": -16.64,
+   "y": 0.0,
+   "yaw": 52.3,
+   "local_x": -154.62,
+   "local_z": 133.36,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor32",
+   "model": "Abyss_KelpStalk",
+   "x": 2287.63,
+   "z": -121.0,
+   "y": 0.0,
+   "yaw": 143.8,
+   "local_x": -112.37,
+   "local_z": 29.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor33",
+   "model": "Abyss_KelpStalk",
+   "x": 2299.18,
+   "z": 25.68,
+   "y": 0.0,
+   "yaw": 333.5,
+   "local_x": -100.82,
+   "local_z": 175.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor34",
+   "model": "Abyss_GiantClam",
+   "x": 2323.09,
+   "z": -81.67,
+   "y": 0.0,
+   "yaw": 4.7,
+   "local_x": -76.91,
+   "local_z": 68.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor35",
+   "model": "Abyss_BubbleVent",
+   "x": 2184.69,
+   "z": -124.15,
+   "y": 0.0,
+   "yaw": 88.4,
+   "local_x": -215.31,
+   "local_z": 25.85,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor36",
+   "model": "Abyss_KelpStalk",
+   "x": 2270.95,
+   "z": 31.43,
+   "y": 0.0,
+   "yaw": 202.0,
+   "local_x": -129.05,
+   "local_z": 181.43,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor37",
+   "model": "Abyss_KelpStalk",
+   "x": 2272.52,
+   "z": 4.77,
+   "y": 0.0,
+   "yaw": 210.6,
+   "local_x": -127.48,
+   "local_z": 154.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor38",
+   "model": "Abyss_GiantClam",
+   "x": 2225.48,
+   "z": -141.66,
+   "y": 0.0,
+   "yaw": 88.4,
+   "local_x": -174.52,
+   "local_z": 8.34,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor39",
+   "model": "Abyss_BubbleVent",
+   "x": 2182.86,
+   "z": -64.25,
+   "y": 0.0,
+   "yaw": 99.5,
+   "local_x": -217.14,
+   "local_z": 85.75,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor40",
+   "model": "Abyss_KelpStalk",
+   "x": 2269.81,
+   "z": -14.34,
+   "y": 0.0,
+   "yaw": 342.4,
+   "local_x": -130.19,
+   "local_z": 135.66,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor41",
+   "model": "Abyss_KelpStalk",
+   "x": 2339.27,
+   "z": -61.92,
+   "y": 0.0,
+   "yaw": 22.0,
+   "local_x": -60.73,
+   "local_z": 88.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor42",
+   "model": "Abyss_GiantClam",
+   "x": 2197.12,
+   "z": -128.68,
+   "y": 0.0,
+   "yaw": 19.2,
+   "local_x": -202.88,
+   "local_z": 21.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor43",
+   "model": "Abyss_BubbleVent",
+   "x": 2241.86,
+   "z": 10.2,
+   "y": 0.0,
+   "yaw": 29.8,
+   "local_x": -158.14,
+   "local_z": 160.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor44",
+   "model": "Abyss_KelpStalk",
+   "x": 2261.76,
+   "z": 21.22,
+   "y": 0.0,
+   "yaw": 179.1,
+   "local_x": -138.24,
+   "local_z": 171.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor45",
+   "model": "Abyss_KelpStalk",
+   "x": 2162.7,
+   "z": -151.12,
+   "y": 0.0,
+   "yaw": 96.6,
+   "local_x": -237.3,
+   "local_z": -1.12,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor46",
+   "model": "Abyss_GiantClam",
+   "x": 2230.04,
+   "z": -25.39,
+   "y": 0.0,
+   "yaw": 225.4,
+   "local_x": -169.96,
+   "local_z": 124.61,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor47",
+   "model": "Abyss_BubbleVent",
+   "x": 2209.49,
+   "z": -72.01,
+   "y": 0.0,
+   "yaw": 73.6,
+   "local_x": -190.51,
+   "local_z": 77.99,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B1",
+   "id": "B1_decor48",
+   "model": "Abyss_KelpStalk",
+   "x": 2252.11,
+   "z": -1.48,
+   "y": 0.0,
+   "yaw": 184.2,
+   "local_x": -147.89,
+   "local_z": 148.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor01",
+   "model": "Abyss_CoralFan",
+   "x": 2183.86,
+   "z": -206.03,
+   "y": 0.0,
+   "yaw": 139.1,
+   "local_x": -216.14,
+   "local_z": -56.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor02",
+   "model": "Abyss_BrainCoral",
+   "x": 2254.35,
+   "z": -345.05,
+   "y": 0.0,
+   "yaw": 170.0,
+   "local_x": -145.65,
+   "local_z": -195.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor03",
+   "model": "Abyss_CoralBush",
+   "x": 2329.64,
+   "z": -348.56,
+   "y": 0.0,
+   "yaw": 275.0,
+   "local_x": -70.36,
+   "local_z": -198.56,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor04",
+   "model": "Abyss_CoralBush",
+   "x": 2298.05,
+   "z": -333.21,
+   "y": 0.0,
+   "yaw": 292.2,
+   "local_x": -101.95,
+   "local_z": -183.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor05",
+   "model": "Abyss_CoralFan",
+   "x": 2323.47,
+   "z": -381.84,
+   "y": 0.0,
+   "yaw": 2.8,
+   "local_x": -76.53,
+   "local_z": -231.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor06",
+   "model": "Abyss_BrainCoral",
+   "x": 2213.45,
+   "z": -233.5,
+   "y": 0.0,
+   "yaw": 209.6,
+   "local_x": -186.55,
+   "local_z": -83.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor07",
+   "model": "Abyss_CoralBush",
+   "x": 2352.42,
+   "z": -234.24,
+   "y": 0.0,
+   "yaw": 95.7,
+   "local_x": -47.58,
+   "local_z": -84.24,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor08",
+   "model": "Abyss_CoralBush",
+   "x": 2294.4,
+   "z": -183.23,
+   "y": 0.0,
+   "yaw": 223.3,
+   "local_x": -105.6,
+   "local_z": -33.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor09",
+   "model": "Abyss_CoralFan",
+   "x": 2204.97,
+   "z": -246.45,
+   "y": 0.0,
+   "yaw": 132.1,
+   "local_x": -195.03,
+   "local_z": -96.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor10",
+   "model": "Abyss_BrainCoral",
+   "x": 2169.13,
+   "z": -205.53,
+   "y": 0.0,
+   "yaw": 279.1,
+   "local_x": -230.87,
+   "local_z": -55.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor11",
+   "model": "Abyss_CoralBush",
+   "x": 2333.75,
+   "z": -334.0,
+   "y": 0.0,
+   "yaw": 240.2,
+   "local_x": -66.25,
+   "local_z": -184.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor12",
+   "model": "Abyss_CoralBush",
+   "x": 2221.81,
+   "z": -265.01,
+   "y": 0.0,
+   "yaw": 342.7,
+   "local_x": -178.19,
+   "local_z": -115.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor13",
+   "model": "Abyss_CoralFan",
+   "x": 2262.62,
+   "z": -309.64,
+   "y": 0.0,
+   "yaw": 323.3,
+   "local_x": -137.38,
+   "local_z": -159.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor14",
+   "model": "Abyss_BrainCoral",
+   "x": 2176.69,
+   "z": -193.08,
+   "y": 0.0,
+   "yaw": 20.0,
+   "local_x": -223.31,
+   "local_z": -43.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor15",
+   "model": "Abyss_CoralBush",
+   "x": 2202.33,
+   "z": -213.09,
+   "y": 0.0,
+   "yaw": 109.6,
+   "local_x": -197.67,
+   "local_z": -63.09,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor16",
+   "model": "Abyss_CoralBush",
+   "x": 2354.05,
+   "z": -256.57,
+   "y": 0.0,
+   "yaw": 70.5,
+   "local_x": -45.95,
+   "local_z": -106.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor17",
+   "model": "Abyss_CoralFan",
+   "x": 2217.86,
+   "z": -293.27,
+   "y": 0.0,
+   "yaw": 355.4,
+   "local_x": -182.14,
+   "local_z": -143.27,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor18",
+   "model": "Abyss_BrainCoral",
+   "x": 2288.73,
+   "z": -315.07,
+   "y": 0.0,
+   "yaw": 82.9,
+   "local_x": -111.27,
+   "local_z": -165.07,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor19",
+   "model": "Abyss_CoralBush",
+   "x": 2353.87,
+   "z": -273.39,
+   "y": 0.0,
+   "yaw": 259.9,
+   "local_x": -46.13,
+   "local_z": -123.39,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor20",
+   "model": "Abyss_CoralBush",
+   "x": 2341.98,
+   "z": -213.15,
+   "y": 0.0,
+   "yaw": 20.1,
+   "local_x": -58.02,
+   "local_z": -63.15,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor21",
+   "model": "Abyss_CoralFan",
+   "x": 2356.4,
+   "z": -209.75,
+   "y": 0.0,
+   "yaw": 348.1,
+   "local_x": -43.6,
+   "local_z": -59.75,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor22",
+   "model": "Abyss_BrainCoral",
+   "x": 2228.43,
+   "z": -325.19,
+   "y": 0.0,
+   "yaw": 236.0,
+   "local_x": -171.57,
+   "local_z": -175.19,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor23",
+   "model": "Abyss_CoralBush",
+   "x": 2233.9,
+   "z": -292.92,
+   "y": 0.0,
+   "yaw": 40.8,
+   "local_x": -166.1,
+   "local_z": -142.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor24",
+   "model": "Abyss_CoralBush",
+   "x": 2214.19,
+   "z": -206.5,
+   "y": 0.0,
+   "yaw": 186.7,
+   "local_x": -185.81,
+   "local_z": -56.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor25",
+   "model": "Abyss_CoralFan",
+   "x": 2363.46,
+   "z": -222.78,
+   "y": 0.0,
+   "yaw": 140.6,
+   "local_x": -36.54,
+   "local_z": -72.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor26",
+   "model": "Abyss_BrainCoral",
+   "x": 2211.21,
+   "z": -192.69,
+   "y": 0.0,
+   "yaw": 274.9,
+   "local_x": -188.79,
+   "local_z": -42.69,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor27",
+   "model": "Abyss_CoralBush",
+   "x": 2299.51,
+   "z": -347.63,
+   "y": 0.0,
+   "yaw": 18.5,
+   "local_x": -100.49,
+   "local_z": -197.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor28",
+   "model": "Abyss_CoralBush",
+   "x": 2196.0,
+   "z": -229.8,
+   "y": 0.0,
+   "yaw": 300.0,
+   "local_x": -204.0,
+   "local_z": -79.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor29",
+   "model": "Abyss_CoralFan",
+   "x": 2332.12,
+   "z": -202.88,
+   "y": 0.0,
+   "yaw": 18.9,
+   "local_x": -67.88,
+   "local_z": -52.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor30",
+   "model": "Abyss_BrainCoral",
+   "x": 2269.17,
+   "z": -190.71,
+   "y": 0.0,
+   "yaw": 203.3,
+   "local_x": -130.83,
+   "local_z": -40.71,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor31",
+   "model": "Abyss_CoralBush",
+   "x": 2286.85,
+   "z": -365.38,
+   "y": 0.0,
+   "yaw": 347.5,
+   "local_x": -113.15,
+   "local_z": -215.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor32",
+   "model": "Abyss_CoralBush",
+   "x": 2341.89,
+   "z": -307.44,
+   "y": 0.0,
+   "yaw": 339.8,
+   "local_x": -58.11,
+   "local_z": -157.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor33",
+   "model": "Abyss_CoralFan",
+   "x": 2303.34,
+   "z": -367.13,
+   "y": 0.0,
+   "yaw": 163.7,
+   "local_x": -96.66,
+   "local_z": -217.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor34",
+   "model": "Abyss_BrainCoral",
+   "x": 2334.58,
+   "z": -180.45,
+   "y": 0.0,
+   "yaw": 120.7,
+   "local_x": -65.42,
+   "local_z": -30.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor35",
+   "model": "Abyss_CoralBush",
+   "x": 2319.54,
+   "z": -197.0,
+   "y": 0.0,
+   "yaw": 44.6,
+   "local_x": -80.46,
+   "local_z": -47.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor36",
+   "model": "Abyss_CoralBush",
+   "x": 2237.08,
+   "z": -200.21,
+   "y": 0.0,
+   "yaw": 198.2,
+   "local_x": -162.92,
+   "local_z": -50.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor37",
+   "model": "Abyss_CoralFan",
+   "x": 2224.41,
+   "z": -224.09,
+   "y": 0.0,
+   "yaw": 283.1,
+   "local_x": -175.59,
+   "local_z": -74.09,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor38",
+   "model": "Abyss_BrainCoral",
+   "x": 2174.84,
+   "z": -221.06,
+   "y": 0.0,
+   "yaw": 237.9,
+   "local_x": -225.16,
+   "local_z": -71.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor39",
+   "model": "Abyss_CoralBush",
+   "x": 2318.12,
+   "z": -334.01,
+   "y": 0.0,
+   "yaw": 14.8,
+   "local_x": -81.88,
+   "local_z": -184.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor40",
+   "model": "Abyss_CoralBush",
+   "x": 2331.75,
+   "z": -228.42,
+   "y": 0.0,
+   "yaw": 254.1,
+   "local_x": -68.25,
+   "local_z": -78.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor41",
+   "model": "Abyss_CoralFan",
+   "x": 2255.55,
+   "z": -320.74,
+   "y": 0.0,
+   "yaw": 24.0,
+   "local_x": -144.45,
+   "local_z": -170.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor42",
+   "model": "Abyss_BrainCoral",
+   "x": 2317.12,
+   "z": -182.66,
+   "y": 0.0,
+   "yaw": 6.9,
+   "local_x": -82.88,
+   "local_z": -32.66,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor43",
+   "model": "Abyss_CoralBush",
+   "x": 2198.99,
+   "z": -290.73,
+   "y": 0.0,
+   "yaw": 71.3,
+   "local_x": -201.01,
+   "local_z": -140.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor44",
+   "model": "Abyss_CoralBush",
+   "x": 2285.54,
+   "z": -199.36,
+   "y": 0.0,
+   "yaw": 230.0,
+   "local_x": -114.46,
+   "local_z": -49.36,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor45",
+   "model": "Abyss_CoralFan",
+   "x": 2307.7,
+   "z": -300.85,
+   "y": 0.0,
+   "yaw": 316.9,
+   "local_x": -92.3,
+   "local_z": -150.85,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor46",
+   "model": "Abyss_BrainCoral",
+   "x": 2327.38,
+   "z": -367.97,
+   "y": 0.0,
+   "yaw": 262.1,
+   "local_x": -72.62,
+   "local_z": -217.97,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor47",
+   "model": "Abyss_CoralBush",
+   "x": 2266.04,
+   "z": -176.01,
+   "y": 0.0,
+   "yaw": 64.8,
+   "local_x": -133.96,
+   "local_z": -26.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor48",
+   "model": "Abyss_CoralBush",
+   "x": 2333.41,
+   "z": -244.65,
+   "y": 0.0,
+   "yaw": 240.3,
+   "local_x": -66.59,
+   "local_z": -94.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor49",
+   "model": "Abyss_CoralFan",
+   "x": 2182.88,
+   "z": -241.42,
+   "y": 0.0,
+   "yaw": 152.9,
+   "local_x": -217.12,
+   "local_z": -91.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor50",
+   "model": "Abyss_BrainCoral",
+   "x": 2274.18,
+   "z": -342.6,
+   "y": 0.0,
+   "yaw": 133.0,
+   "local_x": -125.82,
+   "local_z": -192.6,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor51",
+   "model": "Abyss_CoralBush",
+   "x": 2229.2,
+   "z": -278.15,
+   "y": 0.0,
+   "yaw": 289.4,
+   "local_x": -170.8,
+   "local_z": -128.15,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B2",
+   "id": "B2_decor52",
+   "model": "Abyss_CoralBush",
+   "x": 2273.73,
+   "z": -358.33,
+   "y": 0.0,
+   "yaw": 111.4,
+   "local_x": -126.27,
+   "local_z": -208.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor01",
+   "model": "Abyss_Anchor",
+   "x": 2386.44,
+   "z": -357.53,
+   "y": 0.0,
+   "yaw": 151.3,
+   "local_x": -13.56,
+   "local_z": -207.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor02",
+   "model": "Abyss_KelpStalk",
+   "x": 2387.96,
+   "z": -385.88,
+   "y": 0.0,
+   "yaw": 124.7,
+   "local_x": -12.04,
+   "local_z": -235.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor03",
+   "model": "Abyss_BubbleVent",
+   "x": 2453.33,
+   "z": -239.38,
+   "y": 0.0,
+   "yaw": 333.0,
+   "local_x": 53.33,
+   "local_z": -89.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor04",
+   "model": "Abyss_WreckHull",
+   "x": 2376.51,
+   "z": -370.76,
+   "y": 0.0,
+   "yaw": 107.0,
+   "local_x": -23.49,
+   "local_z": -220.76,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor05",
+   "model": "Abyss_Anchor",
+   "x": 2442.81,
+   "z": -359.35,
+   "y": 0.0,
+   "yaw": 149.3,
+   "local_x": 42.81,
+   "local_z": -209.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor06",
+   "model": "Abyss_KelpStalk",
+   "x": 2480.17,
+   "z": -221.12,
+   "y": 0.0,
+   "yaw": 172.8,
+   "local_x": 80.17,
+   "local_z": -71.12,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor07",
+   "model": "Abyss_BubbleVent",
+   "x": 2567.47,
+   "z": -314.77,
+   "y": 0.0,
+   "yaw": 323.3,
+   "local_x": 167.47,
+   "local_z": -164.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor08",
+   "model": "Abyss_WreckHull",
+   "x": 2383.96,
+   "z": -325.72,
+   "y": 0.0,
+   "yaw": 258.1,
+   "local_x": -16.04,
+   "local_z": -175.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor09",
+   "model": "Abyss_Anchor",
+   "x": 2547.28,
+   "z": -276.84,
+   "y": 0.0,
+   "yaw": 84.5,
+   "local_x": 147.28,
+   "local_z": -126.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor10",
+   "model": "Abyss_KelpStalk",
+   "x": 2577.36,
+   "z": -284.74,
+   "y": 0.0,
+   "yaw": 73.0,
+   "local_x": 177.36,
+   "local_z": -134.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor11",
+   "model": "Abyss_BubbleVent",
+   "x": 2411.35,
+   "z": -323.73,
+   "y": 0.0,
+   "yaw": 147.3,
+   "local_x": 11.35,
+   "local_z": -173.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor12",
+   "model": "Abyss_WreckHull",
+   "x": 2477.08,
+   "z": -351.19,
+   "y": 0.0,
+   "yaw": 155.0,
+   "local_x": 77.08,
+   "local_z": -201.19,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor13",
+   "model": "Abyss_Anchor",
+   "x": 2398.58,
+   "z": -314.37,
+   "y": 0.0,
+   "yaw": 33.6,
+   "local_x": -1.42,
+   "local_z": -164.37,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor14",
+   "model": "Abyss_KelpStalk",
+   "x": 2428.32,
+   "z": -250.62,
+   "y": 0.0,
+   "yaw": 312.6,
+   "local_x": 28.32,
+   "local_z": -100.62,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor15",
+   "model": "Abyss_BubbleVent",
+   "x": 2403.89,
+   "z": -334.64,
+   "y": 0.0,
+   "yaw": 358.2,
+   "local_x": 3.89,
+   "local_z": -184.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor16",
+   "model": "Abyss_WreckHull",
+   "x": 2412.0,
+   "z": -252.06,
+   "y": 0.0,
+   "yaw": 254.3,
+   "local_x": 12.0,
+   "local_z": -102.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor17",
+   "model": "Abyss_Anchor",
+   "x": 2421.46,
+   "z": -217.42,
+   "y": 0.0,
+   "yaw": 357.9,
+   "local_x": 21.46,
+   "local_z": -67.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor18",
+   "model": "Abyss_KelpStalk",
+   "x": 2516.28,
+   "z": -337.68,
+   "y": 0.0,
+   "yaw": 92.2,
+   "local_x": 116.28,
+   "local_z": -187.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor19",
+   "model": "Abyss_BubbleVent",
+   "x": 2589.65,
+   "z": -289.35,
+   "y": 0.0,
+   "yaw": 51.7,
+   "local_x": 189.65,
+   "local_z": -139.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor20",
+   "model": "Abyss_WreckHull",
+   "x": 2440.28,
+   "z": -213.18,
+   "y": 0.0,
+   "yaw": 228.7,
+   "local_x": 40.28,
+   "local_z": -63.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor21",
+   "model": "Abyss_Anchor",
+   "x": 2528.87,
+   "z": -332.25,
+   "y": 0.0,
+   "yaw": 94.7,
+   "local_x": 128.87,
+   "local_z": -182.25,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor22",
+   "model": "Abyss_KelpStalk",
+   "x": 2552.01,
+   "z": -338.2,
+   "y": 0.0,
+   "yaw": 163.0,
+   "local_x": 152.01,
+   "local_z": -188.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor23",
+   "model": "Abyss_BubbleVent",
+   "x": 2461.54,
+   "z": -211.91,
+   "y": 0.0,
+   "yaw": 224.7,
+   "local_x": 61.54,
+   "local_z": -61.91,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor24",
+   "model": "Abyss_WreckHull",
+   "x": 2538.88,
+   "z": -255.73,
+   "y": 0.0,
+   "yaw": 129.3,
+   "local_x": 138.88,
+   "local_z": -105.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor25",
+   "model": "Abyss_Anchor",
+   "x": 2525.03,
+   "z": -254.92,
+   "y": 0.0,
+   "yaw": 187.4,
+   "local_x": 125.03,
+   "local_z": -104.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor26",
+   "model": "Abyss_KelpStalk",
+   "x": 2496.82,
+   "z": -345.5,
+   "y": 0.0,
+   "yaw": 325.0,
+   "local_x": 96.82,
+   "local_z": -195.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor27",
+   "model": "Abyss_BubbleVent",
+   "x": 2429.46,
+   "z": -357.99,
+   "y": 0.0,
+   "yaw": 53.2,
+   "local_x": 29.46,
+   "local_z": -207.99,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor28",
+   "model": "Abyss_WreckHull",
+   "x": 2564.99,
+   "z": -271.27,
+   "y": 0.0,
+   "yaw": 169.4,
+   "local_x": 164.99,
+   "local_z": -121.27,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor29",
+   "model": "Abyss_Anchor",
+   "x": 2437.73,
+   "z": -372.16,
+   "y": 0.0,
+   "yaw": 172.2,
+   "local_x": 37.73,
+   "local_z": -222.16,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor30",
+   "model": "Abyss_KelpStalk",
+   "x": 2397.07,
+   "z": -395.54,
+   "y": 0.0,
+   "yaw": 260.3,
+   "local_x": -2.93,
+   "local_z": -245.54,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor31",
+   "model": "Abyss_BubbleVent",
+   "x": 2504.69,
+   "z": -237.92,
+   "y": 0.0,
+   "yaw": 78.3,
+   "local_x": 104.69,
+   "local_z": -87.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor32",
+   "model": "Abyss_WreckHull",
+   "x": 2396.62,
+   "z": -346.87,
+   "y": 0.0,
+   "yaw": 202.6,
+   "local_x": -3.38,
+   "local_z": -196.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor33",
+   "model": "Abyss_Anchor",
+   "x": 2490.88,
+   "z": -240.68,
+   "y": 0.0,
+   "yaw": 170.2,
+   "local_x": 90.88,
+   "local_z": -90.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor34",
+   "model": "Abyss_KelpStalk",
+   "x": 2506.05,
+   "z": -325.65,
+   "y": 0.0,
+   "yaw": 71.4,
+   "local_x": 106.05,
+   "local_z": -175.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor35",
+   "model": "Abyss_BubbleVent",
+   "x": 2397.71,
+   "z": -274.59,
+   "y": 0.0,
+   "yaw": 189.7,
+   "local_x": -2.29,
+   "local_z": -124.59,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor36",
+   "model": "Abyss_WreckHull",
+   "x": 2584.56,
+   "z": -309.21,
+   "y": 0.0,
+   "yaw": 329.6,
+   "local_x": 184.56,
+   "local_z": -159.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor37",
+   "model": "Abyss_Anchor",
+   "x": 2383.12,
+   "z": -284.89,
+   "y": 0.0,
+   "yaw": 178.0,
+   "local_x": -16.88,
+   "local_z": -134.89,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor38",
+   "model": "Abyss_KelpStalk",
+   "x": 2515.49,
+   "z": -363.21,
+   "y": 0.0,
+   "yaw": 209.8,
+   "local_x": 115.49,
+   "local_z": -213.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor39",
+   "model": "Abyss_BubbleVent",
+   "x": 2457.04,
+   "z": -345.49,
+   "y": 0.0,
+   "yaw": 189.7,
+   "local_x": 57.04,
+   "local_z": -195.49,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor40",
+   "model": "Abyss_WreckHull",
+   "x": 2464.31,
+   "z": -372.1,
+   "y": 0.0,
+   "yaw": 7.0,
+   "local_x": 64.31,
+   "local_z": -222.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor41",
+   "model": "Abyss_Anchor",
+   "x": 2390.71,
+   "z": -370.97,
+   "y": 0.0,
+   "yaw": 207.2,
+   "local_x": -9.29,
+   "local_z": -220.97,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor42",
+   "model": "Abyss_KelpStalk",
+   "x": 2481.96,
+   "z": -375.4,
+   "y": 0.0,
+   "yaw": 57.4,
+   "local_x": 81.96,
+   "local_z": -225.4,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor43",
+   "model": "Abyss_BubbleVent",
+   "x": 2430.42,
+   "z": -236.0,
+   "y": 0.0,
+   "yaw": 337.7,
+   "local_x": 30.42,
+   "local_z": -86.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor44",
+   "model": "Abyss_WreckHull",
+   "x": 2415.83,
+   "z": -364.18,
+   "y": 0.0,
+   "yaw": 186.0,
+   "local_x": 15.83,
+   "local_z": -214.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor45",
+   "model": "Abyss_Anchor",
+   "x": 2407.47,
+   "z": -229.69,
+   "y": 0.0,
+   "yaw": 30.1,
+   "local_x": 7.47,
+   "local_z": -79.69,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor46",
+   "model": "Abyss_KelpStalk",
+   "x": 2426.97,
+   "z": -339.52,
+   "y": 0.0,
+   "yaw": 30.0,
+   "local_x": 26.97,
+   "local_z": -189.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor47",
+   "model": "Abyss_BubbleVent",
+   "x": 2535.41,
+   "z": -268.4,
+   "y": 0.0,
+   "yaw": 243.2,
+   "local_x": 135.41,
+   "local_z": -118.4,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor48",
+   "model": "Abyss_WreckHull",
+   "x": 2474.03,
+   "z": -232.91,
+   "y": 0.0,
+   "yaw": 337.6,
+   "local_x": 74.03,
+   "local_z": -82.91,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor49",
+   "model": "Abyss_Anchor",
+   "x": 2418.39,
+   "z": -388.09,
+   "y": 0.0,
+   "yaw": 227.5,
+   "local_x": 18.39,
+   "local_z": -238.09,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor50",
+   "model": "Abyss_KelpStalk",
+   "x": 2546.99,
+   "z": -325.29,
+   "y": 0.0,
+   "yaw": 322.5,
+   "local_x": 146.99,
+   "local_z": -175.29,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor51",
+   "model": "Abyss_BubbleVent",
+   "x": 2451.24,
+   "z": -379.13,
+   "y": 0.0,
+   "yaw": 6.9,
+   "local_x": 51.24,
+   "local_z": -229.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B3",
+   "id": "B3_decor52",
+   "model": "Abyss_WreckHull",
+   "x": 2563.11,
+   "z": -299.08,
+   "y": 0.0,
+   "yaw": 303.7,
+   "local_x": 163.11,
+   "local_z": -149.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor01",
+   "model": "Abyss_BubbleVent",
+   "x": 2587.24,
+   "z": -24.03,
+   "y": 0.0,
+   "yaw": 40.3,
+   "local_x": 187.24,
+   "local_z": 125.97,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor02",
+   "model": "Abyss_GlowAnemone",
+   "x": 2605.53,
+   "z": -171.87,
+   "y": 0.0,
+   "yaw": 100.5,
+   "local_x": 205.53,
+   "local_z": -21.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor03",
+   "model": "Abyss_BrainCoral",
+   "x": 2600.83,
+   "z": -17.94,
+   "y": 0.0,
+   "yaw": 59.2,
+   "local_x": 200.83,
+   "local_z": 132.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor04",
+   "model": "Abyss_GlowAnemone",
+   "x": 2591.68,
+   "z": -89.94,
+   "y": 0.0,
+   "yaw": 323.1,
+   "local_x": 191.68,
+   "local_z": 60.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor05",
+   "model": "Abyss_BubbleVent",
+   "x": 2499.02,
+   "z": -182.65,
+   "y": 0.0,
+   "yaw": 38.6,
+   "local_x": 99.02,
+   "local_z": -32.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor06",
+   "model": "Abyss_GlowAnemone",
+   "x": 2597.88,
+   "z": -186.9,
+   "y": 0.0,
+   "yaw": 261.8,
+   "local_x": 197.88,
+   "local_z": -36.9,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor07",
+   "model": "Abyss_BrainCoral",
+   "x": 2644.26,
+   "z": -133.56,
+   "y": 0.0,
+   "yaw": 336.8,
+   "local_x": 244.26,
+   "local_z": 16.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor08",
+   "model": "Abyss_GlowAnemone",
+   "x": 2479.14,
+   "z": -116.43,
+   "y": 0.0,
+   "yaw": 358.0,
+   "local_x": 79.14,
+   "local_z": 33.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor09",
+   "model": "Abyss_BubbleVent",
+   "x": 2516.62,
+   "z": -79.37,
+   "y": 0.0,
+   "yaw": 247.2,
+   "local_x": 116.62,
+   "local_z": 70.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor10",
+   "model": "Abyss_GlowAnemone",
+   "x": 2568.57,
+   "z": -29.36,
+   "y": 0.0,
+   "yaw": 355.6,
+   "local_x": 168.57,
+   "local_z": 120.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor11",
+   "model": "Abyss_BrainCoral",
+   "x": 2476.07,
+   "z": -155.43,
+   "y": 0.0,
+   "yaw": 255.4,
+   "local_x": 76.07,
+   "local_z": -5.43,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor12",
+   "model": "Abyss_GlowAnemone",
+   "x": 2546.84,
+   "z": -56.47,
+   "y": 0.0,
+   "yaw": 113.6,
+   "local_x": 146.84,
+   "local_z": 93.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor13",
+   "model": "Abyss_BubbleVent",
+   "x": 2604.25,
+   "z": -229.38,
+   "y": 0.0,
+   "yaw": 334.4,
+   "local_x": 204.25,
+   "local_z": -79.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor14",
+   "model": "Abyss_GlowAnemone",
+   "x": 2591.6,
+   "z": -212.84,
+   "y": 0.0,
+   "yaw": 305.3,
+   "local_x": 191.6,
+   "local_z": -62.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor15",
+   "model": "Abyss_BrainCoral",
+   "x": 2518.33,
+   "z": -191.38,
+   "y": 0.0,
+   "yaw": 190.2,
+   "local_x": 118.33,
+   "local_z": -41.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor16",
+   "model": "Abyss_GlowAnemone",
+   "x": 2621.95,
+   "z": -235.33,
+   "y": 0.0,
+   "yaw": 71.2,
+   "local_x": 221.95,
+   "local_z": -85.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor17",
+   "model": "Abyss_BubbleVent",
+   "x": 2499.87,
+   "z": -135.84,
+   "y": 0.0,
+   "yaw": 50.2,
+   "local_x": 99.87,
+   "local_z": 14.16,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor18",
+   "model": "Abyss_GlowAnemone",
+   "x": 2567.45,
+   "z": -206.96,
+   "y": 0.0,
+   "yaw": 38.1,
+   "local_x": 167.45,
+   "local_z": -56.96,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor19",
+   "model": "Abyss_BrainCoral",
+   "x": 2621.74,
+   "z": -129.22,
+   "y": 0.0,
+   "yaw": 127.7,
+   "local_x": 221.74,
+   "local_z": 20.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor20",
+   "model": "Abyss_GlowAnemone",
+   "x": 2572.32,
+   "z": -49.54,
+   "y": 0.0,
+   "yaw": 256.9,
+   "local_x": 172.32,
+   "local_z": 100.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor21",
+   "model": "Abyss_BubbleVent",
+   "x": 2562.16,
+   "z": -219.49,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": 162.16,
+   "local_z": -69.49,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor22",
+   "model": "Abyss_GlowAnemone",
+   "x": 2501.79,
+   "z": -112.47,
+   "y": 0.0,
+   "yaw": 346.2,
+   "local_x": 101.79,
+   "local_z": 37.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor23",
+   "model": "Abyss_BrainCoral",
+   "x": 2492.91,
+   "z": -159.1,
+   "y": 0.0,
+   "yaw": 228.7,
+   "local_x": 92.91,
+   "local_z": -9.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor24",
+   "model": "Abyss_GlowAnemone",
+   "x": 2490.99,
+   "z": -104.94,
+   "y": 0.0,
+   "yaw": 96.6,
+   "local_x": 90.99,
+   "local_z": 45.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor25",
+   "model": "Abyss_BubbleVent",
+   "x": 2633.0,
+   "z": -190.98,
+   "y": 0.0,
+   "yaw": 49.5,
+   "local_x": 233.0,
+   "local_z": -40.98,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor26",
+   "model": "Abyss_GlowAnemone",
+   "x": 2585.7,
+   "z": -37.05,
+   "y": 0.0,
+   "yaw": 185.3,
+   "local_x": 185.7,
+   "local_z": 112.95,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor27",
+   "model": "Abyss_BrainCoral",
+   "x": 2587.68,
+   "z": -225.93,
+   "y": 0.0,
+   "yaw": 12.4,
+   "local_x": 187.68,
+   "local_z": -75.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor28",
+   "model": "Abyss_GlowAnemone",
+   "x": 2485.45,
+   "z": -135.77,
+   "y": 0.0,
+   "yaw": 277.1,
+   "local_x": 85.45,
+   "local_z": 14.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor29",
+   "model": "Abyss_BubbleVent",
+   "x": 2579.96,
+   "z": -183.13,
+   "y": 0.0,
+   "yaw": 159.5,
+   "local_x": 179.96,
+   "local_z": -33.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor30",
+   "model": "Abyss_GlowAnemone",
+   "x": 2627.88,
+   "z": -146.53,
+   "y": 0.0,
+   "yaw": 216.6,
+   "local_x": 227.88,
+   "local_z": 3.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor31",
+   "model": "Abyss_BrainCoral",
+   "x": 2619.06,
+   "z": -60.25,
+   "y": 0.0,
+   "yaw": 336.8,
+   "local_x": 219.06,
+   "local_z": 89.75,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor32",
+   "model": "Abyss_GlowAnemone",
+   "x": 2545.81,
+   "z": -80.21,
+   "y": 0.0,
+   "yaw": 72.4,
+   "local_x": 145.81,
+   "local_z": 69.79,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor33",
+   "model": "Abyss_BubbleVent",
+   "x": 2643.12,
+   "z": -167.03,
+   "y": 0.0,
+   "yaw": 216.1,
+   "local_x": 243.12,
+   "local_z": -17.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor34",
+   "model": "Abyss_GlowAnemone",
+   "x": 2470.55,
+   "z": -129.97,
+   "y": 0.0,
+   "yaw": 119.0,
+   "local_x": 70.55,
+   "local_z": 20.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor35",
+   "model": "Abyss_BrainCoral",
+   "x": 2515.37,
+   "z": -95.64,
+   "y": 0.0,
+   "yaw": 141.9,
+   "local_x": 115.37,
+   "local_z": 54.36,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor36",
+   "model": "Abyss_GlowAnemone",
+   "x": 2501.2,
+   "z": -89.2,
+   "y": 0.0,
+   "yaw": 45.9,
+   "local_x": 101.2,
+   "local_z": 60.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor37",
+   "model": "Abyss_BubbleVent",
+   "x": 2636.92,
+   "z": -84.26,
+   "y": 0.0,
+   "yaw": 247.1,
+   "local_x": 236.92,
+   "local_z": 65.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor38",
+   "model": "Abyss_GlowAnemone",
+   "x": 2556.24,
+   "z": -46.98,
+   "y": 0.0,
+   "yaw": 165.4,
+   "local_x": 156.24,
+   "local_z": 103.02,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor39",
+   "model": "Abyss_BrainCoral",
+   "x": 2560.86,
+   "z": -71.59,
+   "y": 0.0,
+   "yaw": 281.6,
+   "local_x": 160.86,
+   "local_z": 78.41,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor40",
+   "model": "Abyss_GlowAnemone",
+   "x": 2551.07,
+   "z": -211.93,
+   "y": 0.0,
+   "yaw": 264.7,
+   "local_x": 151.07,
+   "local_z": -61.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor41",
+   "model": "Abyss_BubbleVent",
+   "x": 2617.56,
+   "z": -183.42,
+   "y": 0.0,
+   "yaw": 176.1,
+   "local_x": 217.56,
+   "local_z": -33.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor42",
+   "model": "Abyss_GlowAnemone",
+   "x": 2615.2,
+   "z": -220.48,
+   "y": 0.0,
+   "yaw": 201.0,
+   "local_x": 215.2,
+   "local_z": -70.48,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor43",
+   "model": "Abyss_BrainCoral",
+   "x": 2586.04,
+   "z": -198.42,
+   "y": 0.0,
+   "yaw": 232.7,
+   "local_x": 186.04,
+   "local_z": -48.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor44",
+   "model": "Abyss_GlowAnemone",
+   "x": 2612.88,
+   "z": -26.92,
+   "y": 0.0,
+   "yaw": 335.0,
+   "local_x": 212.88,
+   "local_z": 123.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor45",
+   "model": "Abyss_BubbleVent",
+   "x": 2608.29,
+   "z": -156.89,
+   "y": 0.0,
+   "yaw": 171.9,
+   "local_x": 208.29,
+   "local_z": -6.89,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor46",
+   "model": "Abyss_GlowAnemone",
+   "x": 2596.72,
+   "z": -63.2,
+   "y": 0.0,
+   "yaw": 186.2,
+   "local_x": 196.72,
+   "local_z": 86.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor47",
+   "model": "Abyss_BrainCoral",
+   "x": 2603.84,
+   "z": -206.72,
+   "y": 0.0,
+   "yaw": 114.4,
+   "local_x": 203.84,
+   "local_z": -56.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor48",
+   "model": "Abyss_GlowAnemone",
+   "x": 2626.82,
+   "z": -110.53,
+   "y": 0.0,
+   "yaw": 150.3,
+   "local_x": 226.82,
+   "local_z": 39.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor49",
+   "model": "Abyss_BubbleVent",
+   "x": 2628.85,
+   "z": -161.08,
+   "y": 0.0,
+   "yaw": 188.8,
+   "local_x": 228.85,
+   "local_z": -11.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor50",
+   "model": "Abyss_GlowAnemone",
+   "x": 2604.23,
+   "z": -243.68,
+   "y": 0.0,
+   "yaw": 36.5,
+   "local_x": 204.23,
+   "local_z": -93.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor51",
+   "model": "Abyss_BrainCoral",
+   "x": 2607.45,
+   "z": -44.0,
+   "y": 0.0,
+   "yaw": 255.8,
+   "local_x": 207.45,
+   "local_z": 106.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B4",
+   "id": "B4_decor52",
+   "model": "Abyss_GlowAnemone",
+   "x": 2621.22,
+   "z": -202.52,
+   "y": 0.0,
+   "yaw": 206.2,
+   "local_x": 221.22,
+   "local_z": -52.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor01",
+   "model": "Abyss_GlowAnemone",
+   "x": 2358.9,
+   "z": 19.68,
+   "y": 0.0,
+   "yaw": 60.5,
+   "local_x": -41.1,
+   "local_z": 169.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor02",
+   "model": "Abyss_RiftVent",
+   "x": 2501.47,
+   "z": -24.05,
+   "y": 0.0,
+   "yaw": 258.3,
+   "local_x": 101.47,
+   "local_z": 125.95,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor03",
+   "model": "Abyss_BubbleVent",
+   "x": 2330.41,
+   "z": 59.7,
+   "y": 0.0,
+   "yaw": 97.3,
+   "local_x": -69.59,
+   "local_z": 209.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor04",
+   "model": "Abyss_RiftVent",
+   "x": 2483.66,
+   "z": 69.32,
+   "y": 0.0,
+   "yaw": 330.3,
+   "local_x": 83.66,
+   "local_z": 219.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor05",
+   "model": "Abyss_GlowAnemone",
+   "x": 2401.52,
+   "z": -78.63,
+   "y": 0.0,
+   "yaw": 101.5,
+   "local_x": 1.52,
+   "local_z": 71.37,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor06",
+   "model": "Abyss_RiftVent",
+   "x": 2538.75,
+   "z": 13.35,
+   "y": 0.0,
+   "yaw": 139.1,
+   "local_x": 138.75,
+   "local_z": 163.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor07",
+   "model": "Abyss_BubbleVent",
+   "x": 2532.37,
+   "z": 29.58,
+   "y": 0.0,
+   "yaw": 135.2,
+   "local_x": 132.37,
+   "local_z": 179.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor08",
+   "model": "Abyss_RiftVent",
+   "x": 2410.03,
+   "z": -57.4,
+   "y": 0.0,
+   "yaw": 178.7,
+   "local_x": 10.03,
+   "local_z": 92.6,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor09",
+   "model": "Abyss_GlowAnemone",
+   "x": 2490.86,
+   "z": 48.98,
+   "y": 0.0,
+   "yaw": 313.3,
+   "local_x": 90.86,
+   "local_z": 198.98,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor10",
+   "model": "Abyss_RiftVent",
+   "x": 2347.05,
+   "z": 88.42,
+   "y": 0.0,
+   "yaw": 185.5,
+   "local_x": -52.95,
+   "local_z": 238.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor11",
+   "model": "Abyss_BubbleVent",
+   "x": 2329.98,
+   "z": 76.36,
+   "y": 0.0,
+   "yaw": 95.7,
+   "local_x": -70.02,
+   "local_z": 226.36,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor12",
+   "model": "Abyss_RiftVent",
+   "x": 2511.33,
+   "z": 48.24,
+   "y": 0.0,
+   "yaw": 262.6,
+   "local_x": 111.33,
+   "local_z": 198.24,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor13",
+   "model": "Abyss_GlowAnemone",
+   "x": 2561.09,
+   "z": 30.88,
+   "y": 0.0,
+   "yaw": 304.4,
+   "local_x": 161.09,
+   "local_z": 180.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor14",
+   "model": "Abyss_RiftVent",
+   "x": 2369.09,
+   "z": -25.22,
+   "y": 0.0,
+   "yaw": 238.7,
+   "local_x": -30.91,
+   "local_z": 124.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor15",
+   "model": "Abyss_BubbleVent",
+   "x": 2517.88,
+   "z": -3.71,
+   "y": 0.0,
+   "yaw": 324.4,
+   "local_x": 117.88,
+   "local_z": 146.29,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor16",
+   "model": "Abyss_RiftVent",
+   "x": 2439.73,
+   "z": -71.57,
+   "y": 0.0,
+   "yaw": 106.1,
+   "local_x": 39.73,
+   "local_z": 78.43,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor17",
+   "model": "Abyss_GlowAnemone",
+   "x": 2426.16,
+   "z": -69.7,
+   "y": 0.0,
+   "yaw": 158.2,
+   "local_x": 26.16,
+   "local_z": 80.3,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor18",
+   "model": "Abyss_RiftVent",
+   "x": 2504.38,
+   "z": 4.98,
+   "y": 0.0,
+   "yaw": 141.8,
+   "local_x": 104.38,
+   "local_z": 154.98,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor19",
+   "model": "Abyss_BubbleVent",
+   "x": 2449.16,
+   "z": 65.65,
+   "y": 0.0,
+   "yaw": 231.7,
+   "local_x": 49.16,
+   "local_z": 215.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor20",
+   "model": "Abyss_RiftVent",
+   "x": 2547.16,
+   "z": 25.51,
+   "y": 0.0,
+   "yaw": 235.4,
+   "local_x": 147.16,
+   "local_z": 175.51,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor21",
+   "model": "Abyss_GlowAnemone",
+   "x": 2344.95,
+   "z": 53.57,
+   "y": 0.0,
+   "yaw": 149.4,
+   "local_x": -55.05,
+   "local_z": 203.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor22",
+   "model": "Abyss_RiftVent",
+   "x": 2378.06,
+   "z": 19.76,
+   "y": 0.0,
+   "yaw": 146.2,
+   "local_x": -21.94,
+   "local_z": 169.76,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor23",
+   "model": "Abyss_BubbleVent",
+   "x": 2359.6,
+   "z": 36.4,
+   "y": 0.0,
+   "yaw": 300.4,
+   "local_x": -40.4,
+   "local_z": 186.4,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor24",
+   "model": "Abyss_RiftVent",
+   "x": 2548.97,
+   "z": 40.34,
+   "y": 0.0,
+   "yaw": 189.6,
+   "local_x": 148.97,
+   "local_z": 190.34,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor25",
+   "model": "Abyss_GlowAnemone",
+   "x": 2381.1,
+   "z": -20.16,
+   "y": 0.0,
+   "yaw": 149.1,
+   "local_x": -18.9,
+   "local_z": 129.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor26",
+   "model": "Abyss_RiftVent",
+   "x": 2478.88,
+   "z": 39.83,
+   "y": 0.0,
+   "yaw": 177.1,
+   "local_x": 78.88,
+   "local_z": 189.83,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor27",
+   "model": "Abyss_BubbleVent",
+   "x": 2488.43,
+   "z": -47.38,
+   "y": 0.0,
+   "yaw": 57.8,
+   "local_x": 88.43,
+   "local_z": 102.62,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor28",
+   "model": "Abyss_RiftVent",
+   "x": 2337.93,
+   "z": 41.35,
+   "y": 0.0,
+   "yaw": 231.5,
+   "local_x": -62.07,
+   "local_z": 191.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor29",
+   "model": "Abyss_GlowAnemone",
+   "x": 2352.04,
+   "z": 67.1,
+   "y": 0.0,
+   "yaw": 55.0,
+   "local_x": -47.96,
+   "local_z": 217.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor30",
+   "model": "Abyss_RiftVent",
+   "x": 2480.7,
+   "z": 26.14,
+   "y": 0.0,
+   "yaw": 238.8,
+   "local_x": 80.7,
+   "local_z": 176.14,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor31",
+   "model": "Abyss_BubbleVent",
+   "x": 2468.83,
+   "z": -55.78,
+   "y": 0.0,
+   "yaw": 117.7,
+   "local_x": 68.83,
+   "local_z": 94.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor32",
+   "model": "Abyss_RiftVent",
+   "x": 2378.33,
+   "z": -49.28,
+   "y": 0.0,
+   "yaw": 357.2,
+   "local_x": -21.67,
+   "local_z": 100.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor33",
+   "model": "Abyss_GlowAnemone",
+   "x": 2523.54,
+   "z": 56.13,
+   "y": 0.0,
+   "yaw": 324.1,
+   "local_x": 123.54,
+   "local_z": 206.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor34",
+   "model": "Abyss_RiftVent",
+   "x": 2435.66,
+   "z": -49.14,
+   "y": 0.0,
+   "yaw": 173.9,
+   "local_x": 35.66,
+   "local_z": 100.86,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor35",
+   "model": "Abyss_BubbleVent",
+   "x": 2477.41,
+   "z": 82.37,
+   "y": 0.0,
+   "yaw": 104.0,
+   "local_x": 77.41,
+   "local_z": 232.37,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor36",
+   "model": "Abyss_RiftVent",
+   "x": 2391.53,
+   "z": -62.62,
+   "y": 0.0,
+   "yaw": 75.2,
+   "local_x": -8.47,
+   "local_z": 87.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor37",
+   "model": "Abyss_GlowAnemone",
+   "x": 2383.26,
+   "z": 90.47,
+   "y": 0.0,
+   "yaw": 56.3,
+   "local_x": -16.74,
+   "local_z": 240.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor38",
+   "model": "Abyss_RiftVent",
+   "x": 2521.87,
+   "z": 17.6,
+   "y": 0.0,
+   "yaw": 251.8,
+   "local_x": 121.87,
+   "local_z": 167.6,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor39",
+   "model": "Abyss_BubbleVent",
+   "x": 2406.93,
+   "z": 86.22,
+   "y": 0.0,
+   "yaw": 278.8,
+   "local_x": 6.93,
+   "local_z": 236.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor40",
+   "model": "Abyss_RiftVent",
+   "x": 2365.11,
+   "z": 7.67,
+   "y": 0.0,
+   "yaw": 137.5,
+   "local_x": -34.89,
+   "local_z": 157.67,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor41",
+   "model": "Abyss_GlowAnemone",
+   "x": 2463.37,
+   "z": 49.05,
+   "y": 0.0,
+   "yaw": 150.7,
+   "local_x": 63.37,
+   "local_z": 199.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor42",
+   "model": "Abyss_RiftVent",
+   "x": 2469.44,
+   "z": -31.47,
+   "y": 0.0,
+   "yaw": 252.6,
+   "local_x": 69.44,
+   "local_z": 118.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor43",
+   "model": "Abyss_BubbleVent",
+   "x": 2455.13,
+   "z": -69.27,
+   "y": 0.0,
+   "yaw": 279.2,
+   "local_x": 55.13,
+   "local_z": 80.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor44",
+   "model": "Abyss_RiftVent",
+   "x": 2449.18,
+   "z": 80.09,
+   "y": 0.0,
+   "yaw": 168.5,
+   "local_x": 49.18,
+   "local_z": 230.09,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor45",
+   "model": "Abyss_GlowAnemone",
+   "x": 2410.89,
+   "z": -44.39,
+   "y": 0.0,
+   "yaw": 138.2,
+   "local_x": 10.89,
+   "local_z": 105.61,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor46",
+   "model": "Abyss_RiftVent",
+   "x": 2365.69,
+   "z": 89.2,
+   "y": 0.0,
+   "yaw": 354.0,
+   "local_x": -34.31,
+   "local_z": 239.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor47",
+   "model": "Abyss_BubbleVent",
+   "x": 2389.3,
+   "z": 76.55,
+   "y": 0.0,
+   "yaw": 194.2,
+   "local_x": -10.7,
+   "local_z": 226.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor48",
+   "model": "Abyss_RiftVent",
+   "x": 2488.44,
+   "z": 10.93,
+   "y": 0.0,
+   "yaw": 16.6,
+   "local_x": 88.44,
+   "local_z": 160.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor49",
+   "model": "Abyss_GlowAnemone",
+   "x": 2465.36,
+   "z": 76.05,
+   "y": 0.0,
+   "yaw": 84.7,
+   "local_x": 65.36,
+   "local_z": 226.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor50",
+   "model": "Abyss_RiftVent",
+   "x": 2449.04,
+   "z": -51.6,
+   "y": 0.0,
+   "yaw": 61.2,
+   "local_x": 49.04,
+   "local_z": 98.4,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor51",
+   "model": "Abyss_BubbleVent",
+   "x": 2504.4,
+   "z": 27.5,
+   "y": 0.0,
+   "yaw": 176.2,
+   "local_x": 104.4,
+   "local_z": 177.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "B5",
+   "id": "B5_decor52",
+   "model": "Abyss_RiftVent",
+   "x": 2508.51,
+   "z": 61.88,
+   "y": 0.0,
+   "yaw": 272.0,
+   "local_x": 108.51,
+   "local_z": 211.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast00",
+   "model": "Abyss_Ridge",
+   "x": 2406.47,
+   "z": -405.92,
+   "y": 0.0,
+   "yaw": 91.4,
+   "local_x": 6.47,
+   "local_z": -255.92,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast01",
+   "model": "Abyss_BrainCoral",
+   "x": 2425.0,
+   "z": -404.78,
+   "y": 0.0,
+   "yaw": 310.7,
+   "local_x": 25.0,
+   "local_z": -254.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast02",
+   "model": "Abyss_Ridge",
+   "x": 2460.0,
+   "z": -398.87,
+   "y": 0.0,
+   "yaw": 103.6,
+   "local_x": 60.0,
+   "local_z": -248.87,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast03",
+   "model": "Abyss_KelpStalk",
+   "x": 2486.22,
+   "z": -391.05,
+   "y": 0.0,
+   "yaw": 156.7,
+   "local_x": 86.22,
+   "local_z": -241.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast04",
+   "model": "Abyss_Ridge",
+   "x": 2522.03,
+   "z": -375.05,
+   "y": 0.0,
+   "yaw": 118.5,
+   "local_x": 122.03,
+   "local_z": -225.05,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast05",
+   "model": "Abyss_BrainCoral",
+   "x": 2549.65,
+   "z": -357.7,
+   "y": 0.0,
+   "yaw": 88.7,
+   "local_x": 149.65,
+   "local_z": -207.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast06",
+   "model": "Abyss_Ridge",
+   "x": 2568.93,
+   "z": -342.35,
+   "y": 0.0,
+   "yaw": 131.3,
+   "local_x": 168.93,
+   "local_z": -192.35,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast07",
+   "model": "Abyss_KelpStalk",
+   "x": 2592.53,
+   "z": -318.73,
+   "y": 0.0,
+   "yaw": 353.3,
+   "local_x": 192.53,
+   "local_z": -168.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast08",
+   "model": "Abyss_Ridge",
+   "x": 2614.3,
+   "z": -290.04,
+   "y": 0.0,
+   "yaw": 146.8,
+   "local_x": 214.3,
+   "local_z": -140.04,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast09",
+   "model": "Abyss_BrainCoral",
+   "x": 2624.24,
+   "z": -273.5,
+   "y": 0.0,
+   "yaw": 117.3,
+   "local_x": 224.24,
+   "local_z": -123.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast10",
+   "model": "Abyss_Ridge",
+   "x": 2637.98,
+   "z": -244.36,
+   "y": 0.0,
+   "yaw": 158.4,
+   "local_x": 237.98,
+   "local_z": -94.36,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast11",
+   "model": "Abyss_KelpStalk",
+   "x": 2648.17,
+   "z": -212.82,
+   "y": 0.0,
+   "yaw": 67.0,
+   "local_x": 248.17,
+   "local_z": -62.82,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast12",
+   "model": "Abyss_Ridge",
+   "x": 2654.13,
+   "z": -180.88,
+   "y": 0.0,
+   "yaw": 173.1,
+   "local_x": 254.13,
+   "local_z": -30.88,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast13",
+   "model": "Abyss_BrainCoral",
+   "x": 2655.93,
+   "z": -144.05,
+   "y": 0.0,
+   "yaw": 243.6,
+   "local_x": 255.93,
+   "local_z": 5.95,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast14",
+   "model": "Abyss_Ridge",
+   "x": 2654.71,
+   "z": -124.3,
+   "y": 0.0,
+   "yaw": 185.8,
+   "local_x": 254.71,
+   "local_z": 25.7,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast15",
+   "model": "Abyss_KelpStalk",
+   "x": 2647.92,
+   "z": -86.19,
+   "y": 0.0,
+   "yaw": 280.4,
+   "local_x": 247.92,
+   "local_z": 63.81,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast16",
+   "model": "Abyss_Ridge",
+   "x": 2640.49,
+   "z": -62.23,
+   "y": 0.0,
+   "yaw": 200.0,
+   "local_x": 240.49,
+   "local_z": 87.77,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast17",
+   "model": "Abyss_BrainCoral",
+   "x": 2624.44,
+   "z": -26.87,
+   "y": 0.0,
+   "yaw": 353.5,
+   "local_x": 224.44,
+   "local_z": 123.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast18",
+   "model": "Abyss_Ridge",
+   "x": 2613.39,
+   "z": -8.57,
+   "y": 0.0,
+   "yaw": 213.5,
+   "local_x": 213.39,
+   "local_z": 141.43,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast19",
+   "model": "Abyss_KelpStalk",
+   "x": 2592.33,
+   "z": 18.96,
+   "y": 0.0,
+   "yaw": 293.3,
+   "local_x": 192.33,
+   "local_z": 168.96,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast20",
+   "model": "Abyss_Ridge",
+   "x": 2567.81,
+   "z": 43.32,
+   "y": 0.0,
+   "yaw": 229.0,
+   "local_x": 167.81,
+   "local_z": 193.32,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast21",
+   "model": "Abyss_BrainCoral",
+   "x": 2540.01,
+   "z": 64.32,
+   "y": 0.0,
+   "yaw": 228.5,
+   "local_x": 140.01,
+   "local_z": 214.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast22",
+   "model": "Abyss_Ridge",
+   "x": 2516.01,
+   "z": 78.21,
+   "y": 0.0,
+   "yaw": 243.1,
+   "local_x": 116.01,
+   "local_z": 228.21,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast23",
+   "model": "Abyss_KelpStalk",
+   "x": 2492.65,
+   "z": 88.64,
+   "y": 0.0,
+   "yaw": 268.7,
+   "local_x": 92.65,
+   "local_z": 238.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast24",
+   "model": "Abyss_Ridge",
+   "x": 2466.37,
+   "z": 97.25,
+   "y": 0.0,
+   "yaw": 255.0,
+   "local_x": 66.37,
+   "local_z": 247.25,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast25",
+   "model": "Abyss_BrainCoral",
+   "x": 2436.04,
+   "z": 103.45,
+   "y": 0.0,
+   "yaw": 345.5,
+   "local_x": 36.04,
+   "local_z": 253.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast26",
+   "model": "Abyss_Ridge",
+   "x": 2400.88,
+   "z": 106.0,
+   "y": 0.0,
+   "yaw": 269.8,
+   "local_x": 0.88,
+   "local_z": 256.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast27",
+   "model": "Abyss_KelpStalk",
+   "x": 2374.06,
+   "z": 104.68,
+   "y": 0.0,
+   "yaw": 190.9,
+   "local_x": -25.94,
+   "local_z": 254.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast28",
+   "model": "Abyss_Ridge",
+   "x": 2336.34,
+   "z": 97.96,
+   "y": 0.0,
+   "yaw": 284.4,
+   "local_x": -63.66,
+   "local_z": 247.96,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast29",
+   "model": "Abyss_BrainCoral",
+   "x": 2307.11,
+   "z": 88.55,
+   "y": 0.0,
+   "yaw": 231.4,
+   "local_x": -92.89,
+   "local_z": 238.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast30",
+   "model": "Abyss_Ridge",
+   "x": 2279.89,
+   "z": 76.08,
+   "y": 0.0,
+   "yaw": 298.0,
+   "local_x": -120.11,
+   "local_z": 226.08,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast31",
+   "model": "Abyss_KelpStalk",
+   "x": 2251.64,
+   "z": 58.63,
+   "y": 0.0,
+   "yaw": 352.9,
+   "local_x": -148.36,
+   "local_z": 208.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast32",
+   "model": "Abyss_Ridge",
+   "x": 2232.35,
+   "z": 43.47,
+   "y": 0.0,
+   "yaw": 310.9,
+   "local_x": -167.65,
+   "local_z": 193.47,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast37",
+   "model": "Abyss_BrainCoral",
+   "x": 2150.14,
+   "z": -94.28,
+   "y": 0.0,
+   "yaw": 302.0,
+   "local_x": -249.86,
+   "local_z": 55.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast38",
+   "model": "Abyss_Ridge",
+   "x": 2145.68,
+   "z": -120.76,
+   "y": 0.0,
+   "yaw": 353.4,
+   "local_x": -254.32,
+   "local_z": 29.24,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast39",
+   "model": "Abyss_KelpStalk",
+   "x": 2144.02,
+   "z": -146.53,
+   "y": 0.0,
+   "yaw": 39.5,
+   "local_x": -255.98,
+   "local_z": 3.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast40",
+   "model": "Abyss_Ridge",
+   "x": 2145.36,
+   "z": -176.32,
+   "y": 0.0,
+   "yaw": 5.9,
+   "local_x": -254.64,
+   "local_z": -26.32,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast41",
+   "model": "Abyss_BrainCoral",
+   "x": 2151.47,
+   "z": -211.41,
+   "y": 0.0,
+   "yaw": 59.9,
+   "local_x": -248.53,
+   "local_z": -61.41,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast42",
+   "model": "Abyss_Ridge",
+   "x": 2163.05,
+   "z": -246.9,
+   "y": 0.0,
+   "yaw": 22.2,
+   "local_x": -236.95,
+   "local_z": -96.9,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast43",
+   "model": "Abyss_KelpStalk",
+   "x": 2174.05,
+   "z": -270.35,
+   "y": 0.0,
+   "yaw": 101.3,
+   "local_x": -225.95,
+   "local_z": -120.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast44",
+   "model": "Abyss_Ridge",
+   "x": 2192.75,
+   "z": -300.28,
+   "y": 0.0,
+   "yaw": 35.9,
+   "local_x": -207.25,
+   "local_z": -150.28,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast45",
+   "model": "Abyss_BrainCoral",
+   "x": 2211.56,
+   "z": -323.28,
+   "y": 0.0,
+   "yaw": 48.2,
+   "local_x": -188.44,
+   "local_z": -173.28,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast46",
+   "model": "Abyss_Ridge",
+   "x": 2228.94,
+   "z": -340.46,
+   "y": 0.0,
+   "yaw": 48.1,
+   "local_x": -171.06,
+   "local_z": -190.46,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast47",
+   "model": "Abyss_KelpStalk",
+   "x": 2259.84,
+   "z": -364.22,
+   "y": 0.0,
+   "yaw": 171.4,
+   "local_x": -140.16,
+   "local_z": -214.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast48",
+   "model": "Abyss_Ridge",
+   "x": 2283.47,
+   "z": -377.94,
+   "y": 0.0,
+   "yaw": 62.9,
+   "local_x": -116.53,
+   "local_z": -227.94,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast49",
+   "model": "Abyss_BrainCoral",
+   "x": 2311.0,
+   "z": -390.03,
+   "y": 0.0,
+   "yaw": 323.5,
+   "local_x": -89.0,
+   "local_z": -240.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast50",
+   "model": "Abyss_Ridge",
+   "x": 2337.53,
+   "z": -398.26,
+   "y": 0.0,
+   "yaw": 75.9,
+   "local_x": -62.47,
+   "local_z": -248.26,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast51",
+   "model": "Abyss_KelpStalk",
+   "x": 2362.77,
+   "z": -403.28,
+   "y": 0.0,
+   "yaw": 146.4,
+   "local_x": -37.23,
+   "local_z": -253.28,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  }
+ ]
+}

@@ -390,17 +390,32 @@ Measure first, as the spec says (`PERF_REPORT.md`). Then use these.
 
 ### LOD meshes (in this pack)
 
-`5_Performance_LOD/` has two low-detail versions of all 64 bodies, made from the v0.4 kits. **`PERF_LOD.md`** has the
-file names, triangle counts per body and level, and the import steps.
+`5_Performance_LOD/` has two low-detail versions of all 64 bodies, made from the v0.4 kits. Each is **one MeshPart**
+using one shared 512 px texture (`MutantPalette.png`). **`PERF_LOD.md`** has the import steps, a command-bar setup loop
+and the swap rules. `LOD_Data.lua` (a ModuleScript) gives each body's LOD sizes, pivot offsets and triangle counts.
 
 | Distance from the camera | Show | Animate |
 |---|---|---|
-| under 120 studs | full kit (traits, aura, mutation parts) | yes |
-| 120-300 studs | **LOD1**: one mesh, colours from the shared `MutantPalette.png`, aura as a tint | no (a small bob is fine) |
-| over 300 studs, or another garden out of view | hidden (LOD2 is for crowded event scenes and the far map) | no |
+| under 120 studs | full kit (traits, aura ring, mutation parts, stars, name) | yes, nearest 60 only; past the cap show LOD1 |
+| 120-300 studs | **LOD1**: one mesh, about 42% of the triangles | no |
+| optional 220-300, Performance mode, or more than ~150 LOD1 on screen | **LOD2**: about 175 triangles | no |
+| over 300 studs, or another garden out of view | hidden | no |
 
-Cap: 60 animated mutants per client (20 in Performance mode), nearest first. Garden mutants are client-side visuals
-with `AnimationController`; the server keeps only data (spec Change 6).
+- **Hysteresis:** switch at 115/125 and 295/305 studs, so mutants on a border don't flicker.
+- **Auras on LODs:** a textured mesh can't be tinted. Auras are already palette swaps, so set the LOD's `TextureID` to
+  the matching `aura_palettes/MutantPalette_<Aura>.png`. For Rainbow, use one frame (e.g. Rainbow3) or cycle it at
+  most twice a second. Aura rings, particles, Highlights, traits, mutation parts, stars and names stay on the full model.
+- **Re-upload the aura palettes.** The repo's old `textures/Palette_<Aura>.png` files are out of date (their bottom
+  rows differ). Upload `MutantPalette.png` and the 12 `aura_palettes/` files fresh, and use those ids.
+- **Weak LOD2s:** Phoenix, Angel and Wyvern (thin wings) and Glasswing (the glass goes dark) have the weakest LOD2
+  outlines. If they look poor in game, use LOD1 for those four at every distance.
+- **Check once in Studio:** place `Kit_Wolf` and `LOD1_Wolf` with the same `PivotTo(cf)`. They must overlap. If the
+  LOD faces backwards, negate the Z of every pivot offset in `LOD_Data.lua`.
+- **Savings for one client** (8 players × 30 mutants): parts 4,815 → 662 (−86%), triangles 2.85M → 655k (−77%),
+  animated rigs 240 → 30.
+
+Garden mutants are client-side visuals with `AnimationController`; the server keeps only data (spec Change 6). Run
+the LOD checks from the one garden scheduler below, not one loop per mutant.
 
 ### Numbers (`Config.Performance`)
 

@@ -1,0 +1,1143 @@
+[
+ {
+  "name": "FrostWild_AreaGate",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_AreaGate.fbx",
+  "preview": "previews/FrostWild_AreaGate.png",
+  "size_studs": [
+   17.65,
+   4.32,
+   13.53
+  ],
+  "tris": 6032,
+  "description": "Level gate in a ridge gap: two pylons of stacked ice blocks on frosted rock, frozen timber posts with ice bands, a snowy log lintel hung with icicles, a snowflake crest, a blank sign board (the code writes the level) and a glowing barrier curtain the code hides for players who may pass. 18 x 5, about 13 tall.",
+  "parts": [
+   "FrostWild_AreaGate",
+   "FrostWild_AreaGate_Lamp1__Neon_NeonCyan",
+   "FrostWild_AreaGate_Lamp2__Neon_NeonCyan",
+   "FrostWild_AreaGate__Neon_NeonCyan",
+   "FrostWild_AreaGate_Sign",
+   "FrostWild_AreaGate_Barrier__Glass_IceBlue_30",
+   "FrostWild_AreaGate_Barrier__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_AreaGate_Barrier",
+   "FrostWild_AreaGate_Lamp1",
+   "FrostWild_AreaGate_Lamp2",
+   "FrostWild_AreaGate_Sign"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_ArrivalSign",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_ArrivalSign.fbx",
+  "preview": "previews/FrostWild_ArrivalSign.png",
+  "size_studs": [
+   10.06,
+   2.65,
+   8.25
+  ],
+  "tris": 1532,
+  "description": "Arrival map board: a big blank board (the code draws the five areas, names and levels) in a frozen timber frame under a snowy plank roof with icicles. 10 x 3.",
+  "parts": [
+   "FrostWild_ArrivalSign",
+   "FrostWild_ArrivalSign_Board",
+   "FrostWild_ArrivalSign__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_ArrivalSign_Board"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_EggStand",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_EggStand.fbx",
+  "preview": "previews/FrostWild_EggStand.png",
+  "size_studs": [
+   9.79,
+   8.22,
+   8.0
+  ],
+  "tris": 5524,
+  "description": "Frost Egg stand (Blizzard Peak): an ice plinth on frosted rock, three ice-claw cradles with egg spots, a blank sign on two ice posts and two crystal arches with lamps the code recolours. 10 x 8.",
+  "parts": [
+   "FrostWild_EggStand",
+   "FrostWild_EggStand__Neon_NeonCyan",
+   "FrostWild_EggStand_Egg1",
+   "FrostWild_EggStand_Egg2",
+   "FrostWild_EggStand_Egg3",
+   "FrostWild_EggStand_Sign",
+   "FrostWild_EggStand_Lamp1__Neon_NeonCyan",
+   "FrostWild_EggStand_Lamp2__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_EggStand_Egg1",
+   "FrostWild_EggStand_Egg2",
+   "FrostWild_EggStand_Egg3",
+   "FrostWild_EggStand_Lamp1",
+   "FrostWild_EggStand_Lamp2",
+   "FrostWild_EggStand_Sign"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_Arena_Den",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_Arena_Den.fbx",
+  "preview": "previews/FrostWild_Arena_Den.png",
+  "size_studs": [
+   41.55,
+   39.97,
+   6.05
+  ],
+  "tris": 7664,
+  "description": "Area-boss arena (Snowball Goo in Frost Shore, The Frostbite Hydra in Ice Caverns): a packed-snow floor, a ring of snowdrifts, ice shards and frosted rocks with three wide openings, frozen puddles and a spawn disc. Circle 19.",
+  "parts": [
+   "FrostWild_Arena_Den",
+   "FrostWild_Arena_Den__Neon_NeonCyan",
+   "FrostWild_Arena_Den__Glass_IceBlue_60",
+   "FrostWild_Arena_Den_Spawn",
+   "FrostWild_Arena_Den_Spawn__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_Arena_Den_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_Arena_BlizzardWyrm",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_Arena_BlizzardWyrm.fbx",
+  "preview": "previews/FrostWild_Arena_BlizzardWyrm.png",
+  "size_studs": [
+   48.4,
+   51.55,
+   11.64
+  ],
+  "tris": 8118,
+  "description": "Final-boss arena on Blizzard Peak: a cracked blue-ice floor with glowing cracks, a ring of tall ice shards and frosted boulders with three openings, four ice pillars with cyan cores and a frozen throne wall at the back where The Blizzard Wyrm lands. Circle 24.",
+  "parts": [
+   "FrostWild_Arena_BlizzardWyrm",
+   "FrostWild_Arena_BlizzardWyrm__Neon_NeonCyan",
+   "FrostWild_Arena_BlizzardWyrm__Glass_IceBlue_55",
+   "FrostWild_Arena_BlizzardWyrm_Spawn",
+   "FrostWild_Arena_BlizzardWyrm_Spawn__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_Arena_BlizzardWyrm_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_Crater_FrostColossus",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_Crater_FrostColossus.fbx",
+  "preview": "previews/FrostWild_Crater_FrostColossus.png",
+  "size_studs": [
+   78.71,
+   78.23,
+   20.8
+  ],
+  "tris": 10400,
+  "description": "Server-boss crater in the island centre (Frost Colossus): a round frozen floor with glowing cracks, a low stepped snow rim (players see in) with four openings, four ice-crystal pylons wrapped in giant tusks at the diagonals, and a tusk arch over the north opening carrying a blank board for the health bar. Circle 40.",
+  "parts": [
+   "FrostWild_Crater_FrostColossus",
+   "FrostWild_Crater_FrostColossus__Neon_NeonCyan",
+   "FrostWild_Crater_FrostColossus_BarMount",
+   "FrostWild_Crater_FrostColossus_Spawn",
+   "FrostWild_Crater_FrostColossus_Spawn__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "FrostWild_Crater_FrostColossus_BarMount",
+   "FrostWild_Crater_FrostColossus_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_SnowPine",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_SnowPine.fbx",
+  "preview": "previews/FrostWild_SnowPine.png",
+  "size_studs": [
+   6.3,
+   6.21,
+   11.4
+  ],
+  "tris": 1142,
+  "description": "Snowy pine (Pine Drifts): a dark trunk with four stacked needle tiers, each capped with snow, a snow mound at the foot and two frost berries. About 11 tall.",
+  "parts": [
+   "FrostWild_SnowPine",
+   "FrostWild_SnowPine__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_IceFloe",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_IceFloe.fbx",
+  "preview": "previews/FrostWild_IceFloe.png",
+  "size_studs": [
+   9.1,
+   6.96,
+   0.88
+  ],
+  "tris": 472,
+  "description": "Ice floes on the frozen shore (Frost Shore): three cracked ice slabs at slight tilts with snow patches and faint cyan cracks, and loose ice chunks. Ground level.",
+  "parts": [
+   "FrostWild_IceFloe",
+   "FrostWild_IceFloe__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_Snowdrift",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_Snowdrift.fbx",
+  "preview": "previews/FrostWild_Snowdrift.png",
+  "size_studs": [
+   6.8,
+   4.29,
+   2.62
+  ],
+  "tris": 792,
+  "description": "Wind-swept snowdrift with a half-buried frosted boulder, a dead twig and a cyan frost glint. About 2.6 tall.",
+  "parts": [
+   "FrostWild_Snowdrift",
+   "FrostWild_Snowdrift__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_IcicleCluster",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_IcicleCluster.fbx",
+  "preview": "previews/FrostWild_IcicleCluster.png",
+  "size_studs": [
+   5.07,
+   4.38,
+   6.84
+  ],
+  "tris": 730,
+  "description": "Ice Caverns floor growth: a cluster of pale ice spikes with glowing cyan cores on a frosted rock base. About 6.5 tall.",
+  "parts": [
+   "FrostWild_IcicleCluster",
+   "FrostWild_IcicleCluster__Glass_IceBlue_45",
+   "FrostWild_IcicleCluster__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_IceArch",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_IceArch.fbx",
+  "preview": "previews/FrostWild_IceArch.png",
+  "size_studs": [
+   14.74,
+   3.34,
+   8.15
+  ],
+  "tris": 1564,
+  "description": "Ice Caverns arch: a chunky arch of blue ice blocks you can walk under, with snow on top, icicles hanging inside and glowing cyan veins. 13 wide, about 10 tall.",
+  "parts": [
+   "FrostWild_IceArch",
+   "FrostWild_IceArch__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_AuroraCrystal",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_AuroraCrystal.fbx",
+  "preview": "previews/FrostWild_AuroraCrystal.png",
+  "size_studs": [
+   4.43,
+   4.46,
+   9.79
+  ],
+  "tris": 580,
+  "description": "Aurora Fields crystal: a tall pale ice crystal with a mint core and two soft aurora ribbons (mint and violet) curling up around it, on a snowy base. About 10 tall.",
+  "parts": [
+   "FrostWild_AuroraCrystal",
+   "FrostWild_AuroraCrystal__Glass_Crystal_45",
+   "FrostWild_AuroraCrystal__Neon_NeonMint",
+   "FrostWild_AuroraCrystal__Neon_NeonPurple"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_IcicleSpire",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_IcicleSpire.fbx",
+  "preview": "previews/FrostWild_IcicleSpire.png",
+  "size_studs": [
+   4.04,
+   3.83,
+   13.4
+  ],
+  "tris": 1300,
+  "description": "Blizzard Peak spire: a tall wind-carved rock column with snow ledges, icicles under the ledges and an ice crown with a cyan tip. About 14 tall.",
+  "parts": [
+   "FrostWild_IcicleSpire",
+   "FrostWild_IcicleSpire__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_FrozenRock",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_FrozenRock.fbx",
+  "preview": "previews/FrostWild_FrozenRock.png",
+  "size_studs": [
+   4.7,
+   3.59,
+   2.55
+  ],
+  "tris": 624,
+  "description": "Frosted boulder with a snow cap and blue ice crystals growing out of it. About 3.5 tall.",
+  "parts": [
+   "FrostWild_FrozenRock",
+   "FrostWild_FrozenRock__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "FrostWild_Ridge",
+  "folder": "FrozenWild",
+  "fbx": "fbx/FrozenWild/FrostWild_Ridge.fbx",
+  "preview": "previews/FrostWild_Ridge.png",
+  "size_studs": [
+   29.36,
+   8.98,
+   14.27
+  ],
+  "tris": 3392,
+  "description": "Area border ridge (and coast wall): a 26-long, 13-high wall of frosted rock with snow on every peak and ice crystals between them. Nobody climbs over it. Built along X.",
+  "parts": [
+   "FrostWild_Ridge"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_AreaGate",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_AreaGate.fbx",
+  "preview": "previews/Abyss_AreaGate.png",
+  "size_studs": [
+   17.69,
+   11.82,
+   13.15
+  ],
+  "tris": 3876,
+  "description": "Level gate in a ridge gap: two pylons of stacked sea rock crusted with barnacles and topped with coral, two old ship masts with brass bands, a broken-mast lintel with kelp hanging off it, a scallop-shell crest with a glowing pearl, a blank sign board (the code writes the level) and a water curtain the code hides for players who may pass. 18 x 5, about 13 tall.",
+  "parts": [
+   "Abyss_AreaGate",
+   "Abyss_AreaGate_Lamp1__Neon_NeonCyan",
+   "Abyss_AreaGate_Lamp2__Neon_NeonCyan",
+   "Abyss_AreaGate__Neon_NeonWhite",
+   "Abyss_AreaGate_Sign",
+   "Abyss_AreaGate_Barrier__Glass_Water_30",
+   "Abyss_AreaGate_Barrier__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "Abyss_AreaGate_Barrier",
+   "Abyss_AreaGate_Lamp1",
+   "Abyss_AreaGate_Lamp2",
+   "Abyss_AreaGate_Sign"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_ArrivalSign",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_ArrivalSign.fbx",
+  "preview": "previews/Abyss_ArrivalSign.png",
+  "size_studs": [
+   11.55,
+   1.51,
+   8.87
+  ],
+  "tris": 1820,
+  "description": "Arrival map board: a big blank board (the code draws the five areas, names and levels) in a frame of sunken ship timber with brass corners, a scallop shell and coral on top and kelp at the sides. 10 x 3.",
+  "parts": [
+   "Abyss_ArrivalSign",
+   "Abyss_ArrivalSign_Board",
+   "Abyss_ArrivalSign__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "Abyss_ArrivalSign_Board"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_EggStand",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_EggStand.fbx",
+  "preview": "previews/Abyss_EggStand.png",
+  "size_studs": [
+   9.72,
+   7.88,
+   7.92
+  ],
+  "tris": 2880,
+  "description": "Abyss Egg stand (Coral Maze): a sea-rock plinth with a sand top, three open giant clams as egg cradles, a blank sign on two coral posts and two kelp arches with lamps the code recolours. 10 x 8.",
+  "parts": [
+   "Abyss_EggStand",
+   "Abyss_EggStand__Neon_NeonCyan",
+   "Abyss_EggStand_Egg1",
+   "Abyss_EggStand_Egg2",
+   "Abyss_EggStand_Egg3",
+   "Abyss_EggStand_Sign",
+   "Abyss_EggStand_Lamp1__Neon_NeonCyan",
+   "Abyss_EggStand_Lamp2__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "Abyss_EggStand_Egg1",
+   "Abyss_EggStand_Egg2",
+   "Abyss_EggStand_Egg3",
+   "Abyss_EggStand_Lamp1",
+   "Abyss_EggStand_Lamp2",
+   "Abyss_EggStand_Sign"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_TrenchEggStand",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_TrenchEggStand.fbx",
+  "preview": "previews/Abyss_TrenchEggStand.png",
+  "size_studs": [
+   9.72,
+   7.88,
+   7.92
+  ],
+  "tris": 2880,
+  "description": "Trench Egg stand (Glow Trench): the Abyss Egg stand in deep-trench colours: a midnight-blue rock plinth, royal-blue and violet clams, purple coral posts and arches, blue lamps and a violet glow strip. Same parts and groups. 10 x 8.",
+  "parts": [
+   "Abyss_TrenchEggStand",
+   "Abyss_TrenchEggStand__Neon_NeonPurple",
+   "Abyss_TrenchEggStand_Egg1",
+   "Abyss_TrenchEggStand_Egg2",
+   "Abyss_TrenchEggStand_Egg3",
+   "Abyss_TrenchEggStand_Sign",
+   "Abyss_TrenchEggStand_Lamp1__Neon_NeonBlue",
+   "Abyss_TrenchEggStand_Lamp2__Neon_NeonBlue"
+  ],
+  "code_groups": [
+   "Abyss_TrenchEggStand_Egg1",
+   "Abyss_TrenchEggStand_Egg2",
+   "Abyss_TrenchEggStand_Egg3",
+   "Abyss_TrenchEggStand_Lamp1",
+   "Abyss_TrenchEggStand_Lamp2",
+   "Abyss_TrenchEggStand_Sign"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_Arena_Den",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_Arena_Den.fbx",
+  "preview": "previews/Abyss_Arena_Den.png",
+  "size_studs": [
+   37.89,
+   37.2,
+   6.88
+  ],
+  "tris": 9602,
+  "description": "Area-boss arena (Old Clamjaw in Kelp Forest, The Gloom Angler in Sunken Wrecks): a pale sand floor, a ring of coral heads, branch coral and sea rocks with three wide openings, glowing anemone posts at each opening, loose shells and a spawn disc. Circle 19.",
+  "parts": [
+   "Abyss_Arena_Den",
+   "Abyss_Arena_Den__Neon_NeonMint",
+   "Abyss_Arena_Den_Spawn",
+   "Abyss_Arena_Den_Spawn__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "Abyss_Arena_Den_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_Arena_AbyssSovereign",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_Arena_AbyssSovereign.fbx",
+  "preview": "previews/Abyss_Arena_AbyssSovereign.png",
+  "size_studs": [
+   48.4,
+   49.2,
+   16.2
+  ],
+  "tris": 8164,
+  "description": "Final-boss arena in the Abyss Rift: a black rock floor with glowing blue rune cracks, a ring of broken sunken-temple columns and dark rocks with three openings, and a ruined temple gate at the back with a big shell crest, where The Abyss Sovereign rises. Circle 24.",
+  "parts": [
+   "Abyss_Arena_AbyssSovereign",
+   "Abyss_Arena_AbyssSovereign__Neon_NeonBlue",
+   "Abyss_Arena_AbyssSovereign_Spawn",
+   "Abyss_Arena_AbyssSovereign_Spawn__Neon_NeonBlue"
+  ],
+  "code_groups": [
+   "Abyss_Arena_AbyssSovereign_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_Crater_TheMaw",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_Crater_TheMaw.fbx",
+  "preview": "previews/Abyss_Crater_TheMaw.png",
+  "size_studs": [
+   78.71,
+   78.23,
+   18.5
+  ],
+  "tris": 9712,
+  "description": "Server-boss crater in the island centre (Deep Leviathan): a round sea-floor with glowing cracks, a low stepped rock rim with four openings lined with huge pale fang rocks (the Maw), four tube-worm pylons with glowing plumes at the diagonals, and a fang arch over the north opening carrying a blank board for the health bar. Circle 40.",
+  "parts": [
+   "Abyss_Crater_TheMaw",
+   "Abyss_Crater_TheMaw__Neon_NeonCyan",
+   "Abyss_Crater_TheMaw__Neon_NeonPink",
+   "Abyss_Crater_TheMaw__Neon_NeonMint",
+   "Abyss_Crater_TheMaw_BarMount",
+   "Abyss_Crater_TheMaw_Spawn",
+   "Abyss_Crater_TheMaw_Spawn__Neon_NeonCyan"
+  ],
+  "code_groups": [
+   "Abyss_Crater_TheMaw_BarMount",
+   "Abyss_Crater_TheMaw_Spawn"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_KelpStalk",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_KelpStalk.fbx",
+  "preview": "previews/Abyss_KelpStalk.png",
+  "size_studs": [
+   3.32,
+   2.71,
+   12.41
+  ],
+  "tris": 708,
+  "description": "Kelp Forest clump: four tall swaying kelp ribbons with float bulbs on a rocky holdfast. About 12 tall. (Sway it with a slow client-side tween; off in Reduced Motion.)",
+  "parts": [
+   "Abyss_KelpStalk"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_CoralBush",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_CoralBush.fbx",
+  "preview": "previews/Abyss_CoralBush.png",
+  "size_studs": [
+   4.0,
+   3.37,
+   5.03
+  ],
+  "tris": 1098,
+  "description": "Coral Maze bush: three branching coral trees in coral, rose and pink on a rock, with a little brain coral at the foot. About 5 tall.",
+  "parts": [
+   "Abyss_CoralBush"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_CoralFan",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_CoralFan.fbx",
+  "preview": "previews/Abyss_CoralFan.png",
+  "size_studs": [
+   8.18,
+   1.95,
+   5.32
+  ],
+  "tris": 776,
+  "description": "Coral Maze sea fan: a big flat lattice fan in rose and pink standing on a rock. About 6 tall, 5 wide, thin.",
+  "parts": [
+   "Abyss_CoralFan"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_BrainCoral",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_BrainCoral.fbx",
+  "preview": "previews/Abyss_BrainCoral.png",
+  "size_studs": [
+   5.13,
+   3.61,
+   1.69
+  ],
+  "tris": 888,
+  "description": "Coral Maze brain coral: a big round coral boulder with winding grooves, a smaller one beside it. About 3 tall.",
+  "parts": [
+   "Abyss_BrainCoral"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_GiantClam",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_GiantClam.fbx",
+  "preview": "previews/Abyss_GiantClam.png",
+  "size_studs": [
+   4.0,
+   3.68,
+   3.54
+  ],
+  "tris": 536,
+  "description": "A giant open clam on the sand with a glowing pearl (pearl in its own group, so the code can hide it or make it a pickup). About 4 wide.",
+  "parts": [
+   "Abyss_GiantClam",
+   "Abyss_GiantClam_Pearl__Neon_NeonWhite"
+  ],
+  "code_groups": [
+   "Abyss_GiantClam_Pearl"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_WreckHull",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_WreckHull.fbx",
+  "preview": "previews/Abyss_WreckHull.png",
+  "size_studs": [
+   18.0,
+   8.69,
+   10.1
+  ],
+  "tris": 1766,
+  "description": "Sunken Wrecks hull: the round hull of an old wooden ship lying half-buried in the sand, plank bands, a broken hole with the ribs showing, a brass porthole, a snapped mast, a rudder, barnacles and kelp. 16 long, about 6 tall.",
+  "parts": [
+   "Abyss_WreckHull",
+   "Abyss_WreckHull__Glass_Water_50"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_Anchor",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_Anchor.fbx",
+  "preview": "previews/Abyss_Anchor.png",
+  "size_studs": [
+   6.67,
+   3.73,
+   7.83
+  ],
+  "tris": 1108,
+  "description": "Sunken Wrecks anchor: a big rusty anchor stuck in the sand at a lean, with a few chain links, barnacles and a coral tuft. About 7 tall.",
+  "parts": [
+   "Abyss_Anchor"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_BubbleVent",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_BubbleVent.fbx",
+  "preview": "previews/Abyss_BubbleVent.png",
+  "size_studs": [
+   4.4,
+   4.4,
+   4.33
+  ],
+  "tris": 722,
+  "description": "Bubble vent: a low rock cone with a glowing cyan mouth and a few glass bubbles rising. The `_Emitter` part marks where the code puts the bubble ParticleEmitter. About 4 tall with bubbles.",
+  "parts": [
+   "Abyss_BubbleVent",
+   "Abyss_BubbleVent__Neon_NeonCyan",
+   "Abyss_BubbleVent__Glass_Water_35",
+   "Abyss_BubbleVent_Emitter"
+  ],
+  "code_groups": [
+   "Abyss_BubbleVent_Emitter"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_GlowAnemone",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_GlowAnemone.fbx",
+  "preview": "previews/Abyss_GlowAnemone.png",
+  "size_studs": [
+   4.17,
+   3.42,
+   3.1
+  ],
+  "tris": 1756,
+  "description": "Glow Trench anemones: a cluster of soft violet anemones with mint glowing tips on a dark rock. About 3 tall.",
+  "parts": [
+   "Abyss_GlowAnemone",
+   "Abyss_GlowAnemone__Neon_NeonMint",
+   "Abyss_GlowAnemone__Neon_NeonCyan",
+   "Abyss_GlowAnemone__Neon_NeonPink"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_RiftVent",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_RiftVent.fbx",
+  "preview": "previews/Abyss_RiftVent.png",
+  "size_studs": [
+   4.9,
+   4.32,
+   6.62
+  ],
+  "tris": 384,
+  "description": "Abyss Rift vent: a black rock chimney with glowing blue cracks and a glowing mouth. The `_Emitter` part marks where the code puts the dark-bubble ParticleEmitter. About 7 tall.",
+  "parts": [
+   "Abyss_RiftVent",
+   "Abyss_RiftVent__Neon_NeonBlue",
+   "Abyss_RiftVent_Emitter"
+  ],
+  "code_groups": [
+   "Abyss_RiftVent_Emitter"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_Ridge",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_Ridge.fbx",
+  "preview": "previews/Abyss_Ridge.png",
+  "size_studs": [
+   29.37,
+   8.7,
+   15.76
+  ],
+  "tris": 1116,
+  "description": "Area border ridge (and coast wall): a 26-long, 13-high wall of blue-grey sea rock with coral heads and kelp along it. Nobody climbs over it. Built along X.",
+  "parts": [
+   "Abyss_Ridge"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Abyss_StaticEgg",
+  "folder": "AbyssWild",
+  "fbx": "fbx/AbyssWild/Abyss_StaticEgg.fbx",
+  "preview": "previews/Abyss_StaticEgg.png",
+  "size_studs": [
+   2.75,
+   1.98,
+   3.28
+  ],
+  "tris": 850,
+  "description": "Static Egg: the rare drop from The Abyss Sovereign. A dark egg split into glitchy offset slices, with cyan and magenta glowing seams, a few floating pixel cubes and a small rock base. About 3 tall.",
+  "parts": [
+   "Abyss_StaticEgg",
+   "Abyss_StaticEgg__Neon_NeonCyan",
+   "Abyss_StaticEgg__Neon_NeonMagenta"
+  ],
+  "code_groups": [],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Portal_ToFrozen",
+  "folder": "Portals",
+  "fbx": "fbx/Portals/Portal_ToFrozen.fbx",
+  "preview": "previews/Portal_ToFrozen.png",
+  "size_studs": [
+   16.17,
+   8.0,
+   15.2
+  ],
+  "tris": 3326,
+  "description": "Portal to the Frozen Wild, at the end of the Storm rocks in the Feral Wilds: a ring of dark storm rock on a stepped base, ice crystals growing over its top half, frost on the steps and a blank sign on top. Locked (`__Locked`): a frozen ice sheet over a dark membrane with an ice lock. Open (`__Open`): a cyan and white swirl. 16 x 7, about 15 tall.",
+  "parts": [
+   "Portal_ToFrozen",
+   "Portal_ToFrozen_Sign",
+   "Portal_ToFrozen__Locked__Glass_NavyDark_25",
+   "Portal_ToFrozen__Locked__Glass_Ice_55",
+   "Portal_ToFrozen__Locked",
+   "Portal_ToFrozen__Open__Neon_NeonCyan",
+   "Portal_ToFrozen__Open__Neon_NeonWhite"
+  ],
+  "code_groups": [
+   "Portal_ToFrozen_Sign",
+   "Portal_ToFrozen__Locked",
+   "Portal_ToFrozen__Open"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Portal_ToAbyss",
+  "folder": "Portals",
+  "fbx": "fbx/Portals/Portal_ToAbyss.fbx",
+  "preview": "previews/Portal_ToAbyss.png",
+  "size_studs": [
+   17.03,
+   8.0,
+   15.0
+  ],
+  "tris": 4964,
+  "description": "Portal to the Abyss Wild, at the end of Blizzard Peak: a ring of blue-grey sea rock crusted with barnacles and coral, framed by two curved whale-bone ribs, on a frosty base, with a blank sign on top. Locked (`__Locked`): a dark deep-water membrane held by two crossed chains and a rusty lock. Open (`__Open`): a teal, mint and blue swirl. 16 x 7, about 15 tall.",
+  "parts": [
+   "Portal_ToAbyss",
+   "Portal_ToAbyss_Sign",
+   "Portal_ToAbyss__Locked__Glass_Abyss_20",
+   "Portal_ToAbyss__Locked",
+   "Portal_ToAbyss__Open__Neon_NeonCyan",
+   "Portal_ToAbyss__Open__Neon_NeonMint",
+   "Portal_ToAbyss__Open__Neon_NeonBlue"
+  ],
+  "code_groups": [
+   "Portal_ToAbyss_Sign",
+   "Portal_ToAbyss__Locked",
+   "Portal_ToAbyss__Open"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "Portal_Return",
+  "folder": "Portals",
+  "fbx": "fbx/Portals/Portal_Return.fbx",
+  "preview": "previews/Portal_Return.png",
+  "size_studs": [
+   15.5,
+   8.0,
+   15.2
+  ],
+  "tris": 3672,
+  "description": "Return portal (generic, one per island: back to the last island and back to base): a plain ring of pale carved stone with eight glowing rune studs on a stepped base, with a blank sign on top. Locked (`__Locked`): a dark membrane and two crossed chains with a steel lock. Open (`__Open`): a white and cyan swirl. 16 x 7, about 15 tall.",
+  "parts": [
+   "Portal_Return",
+   "Portal_Return__Neon_NeonWhite",
+   "Portal_Return_Sign",
+   "Portal_Return__Locked__Glass_NavyDark_25",
+   "Portal_Return__Locked",
+   "Portal_Return__Open__Neon_NeonCyan",
+   "Portal_Return__Open__Neon_NeonWhite"
+  ],
+  "code_groups": [
+   "Portal_Return_Sign",
+   "Portal_Return__Locked",
+   "Portal_Return__Open"
+  ],
+  "pivot": "bottom-centre, front -Z"
+ },
+ {
+  "name": "BossGear_Ice_FrostCrown",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Ice_FrostCrown.fbx",
+  "preview": "previews/BossGear_Ice_FrostCrown.png",
+  "size_studs": [
+   1.14,
+   1.17,
+   0.85
+  ],
+  "tris": 420,
+  "description": "Ice set, hat: a frosted band with seven ice spikes (tallest at the front) and a cyan gem. About 1.1 wide. Pivot bottom-centre -> top of Trait_Crown (HatAttachment).",
+  "parts": [
+   "BossGear_Ice_FrostCrown",
+   "BossGear_Ice_FrostCrown__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "top of Trait_Crown",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Ice_IcicleSpikes",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Ice_IcicleSpikes.fbx",
+  "preview": "previews/BossGear_Ice_IcicleSpikes.png",
+  "size_studs": [
+   0.33,
+   1.59,
+   0.96
+  ],
+  "tris": 176,
+  "description": "Ice set, back: a ridge of five ice spikes leaning back along the spine on a frosted strip. About 1.6 long. Pivot at the front foot of the strip -> Trait_Spikes (BodyBackAttachment); the ridge runs towards +Y (the tail).",
+  "parts": [
+   "BossGear_Ice_IcicleSpikes"
+  ],
+  "code_groups": [],
+  "slot": "back",
+  "attachment": "BodyBackAttachment",
+  "anchor": "front end of Trait_Spikes (Body)",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Ice_ShoulderPlates",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Ice_ShoulderPlates.fbx",
+  "preview": "previews/BossGear_Ice_ShoulderPlates.png",
+  "size_studs": [
+   2.09,
+   0.84,
+   0.5
+  ],
+  "tris": 512,
+  "description": "Ice set, shoulders: two rounded ice pauldrons with ridges and small spikes, joined by a thin frost strap. 1.9 wide. Pivot between the plates -> top of Trait_Armor (NeckAttachment).",
+  "parts": [
+   "BossGear_Ice_ShoulderPlates"
+  ],
+  "code_groups": [],
+  "slot": "shoulders",
+  "attachment": "NeckAttachment",
+  "anchor": "top of Trait_Armor, front third",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Ice_SnowCap",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Ice_SnowCap.fbx",
+  "preview": "previews/BossGear_Ice_SnowCap.png",
+  "size_studs": [
+   1.08,
+   1.08,
+   0.88
+  ],
+  "tris": 606,
+  "description": "Ice set, hat: a lumpy snow cap with a frosty brim and icicles hanging round it, and a little ice sprig on top. About 1.1 wide. Pivot bottom-centre -> top of Trait_Crown (HatAttachment).",
+  "parts": [
+   "BossGear_Ice_SnowCap"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "top of Trait_Crown",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Ice_FrostRing",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Ice_FrostRing.fbx",
+  "preview": "previews/BossGear_Ice_FrostRing.png",
+  "size_studs": [
+   4.33,
+   4.33,
+   0.57
+  ],
+  "tris": 768,
+  "description": "Ice set, ground aura: a glowing cyan ring with six small ice shards round it and a faint frost disc. 4.4 wide, flat. Pivot centre on the ground -> body pivot (RootAttachment). Spin it slowly on the client; still in Reduced Motion.",
+  "parts": [
+   "BossGear_Ice_FrostRing__Glass_Crystal_25",
+   "BossGear_Ice_FrostRing__Neon_NeonCyan",
+   "BossGear_Ice_FrostRing"
+  ],
+  "code_groups": [],
+  "slot": "ring",
+  "attachment": "RootAttachment",
+  "anchor": "body pivot, on the ground",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_CoralCrown",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_CoralCrown.fbx",
+  "preview": "previews/BossGear_Abyss_CoralCrown.png",
+  "size_studs": [
+   1.11,
+   1.28,
+   0.65
+  ],
+  "tris": 908,
+  "description": "Abyss set, hat: a rough coral band with branching rose and coral twigs and three small pearls. About 1.2 wide. Pivot bottom-centre -> top of Trait_Crown (HatAttachment).",
+  "parts": [
+   "BossGear_Abyss_CoralCrown"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "top of Trait_Crown",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_ShellArmour",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_ShellArmour.fbx",
+  "preview": "previews/BossGear_Abyss_ShellArmour.png",
+  "size_studs": [
+   1.24,
+   1.55,
+   0.48
+  ],
+  "tris": 924,
+  "description": "Abyss set, back: three overlapping ridged shell plates (like a big scallop shell) over the back. About 1.6 x 1.4. Pivot at the front edge on the back -> Trait_Shell (BodyBackAttachment); plates run towards +Y.",
+  "parts": [
+   "BossGear_Abyss_ShellArmour"
+  ],
+  "code_groups": [],
+  "slot": "back",
+  "attachment": "BodyBackAttachment",
+  "anchor": "front end of Trait_Shell, tilted 25 deg down",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_AnglerLure",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_AnglerLure.fbx",
+  "preview": "previews/BossGear_Abyss_AnglerLure.png",
+  "size_studs": [
+   0.5,
+   1.58,
+   1.48
+  ],
+  "tris": 424,
+  "description": "Abyss set, head: an angler-fish lure, a thin curved stalk that arcs up and forward and hangs a glowing bulb in front of the face. About 1.5 tall. Pivot at the foot of the stalk -> base of Trait_UnicornHorn (FaceFrontAttachment). The bulb is its own group so it can pulse (slowly, no flashing).",
+  "parts": [
+   "BossGear_Abyss_AnglerLure",
+   "BossGear_Abyss_AnglerLure_Bulb__Neon_NeonCyan",
+   "BossGear_Abyss_AnglerLure_Bulb__Glass_Water_30"
+  ],
+  "code_groups": [
+   "BossGear_Abyss_AnglerLure_Bulb"
+  ],
+  "slot": "lure",
+  "attachment": "FaceFrontAttachment",
+  "anchor": "base of Trait_UnicornHorn",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_BarnaclePatch",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_BarnaclePatch.fbx",
+  "preview": "previews/BossGear_Abyss_BarnaclePatch.png",
+  "size_studs": [
+   0.97,
+   0.77,
+   0.19
+  ],
+  "tris": 216,
+  "description": "Abyss set, patch: a cluster of barnacles of different sizes on a thin rock crust, lying flat and facing up (+Z). About 1 wide. Pivot centre -> Trait_Armor (shoulders / back), rotate to face out.",
+  "parts": [
+   "BossGear_Abyss_BarnaclePatch"
+  ],
+  "code_groups": [],
+  "slot": "patch",
+  "attachment": "BodyBackAttachment / sides",
+  "anchor": "body side or back, +Z facing out",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_KelpDrape",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_KelpDrape.fbx",
+  "preview": "previews/BossGear_Abyss_KelpDrape.png",
+  "size_studs": [
+   1.77,
+   0.4,
+   1.26
+  ],
+  "tris": 388,
+  "description": "Abyss set, back: a rope of kelp laid over the back with long kelp ribbons hanging down both sides and float bulbs. About 1.8 wide. Pivot at the top middle -> BodyBackAttachment.",
+  "parts": [
+   "BossGear_Abyss_KelpDrape"
+  ],
+  "code_groups": [],
+  "slot": "back",
+  "attachment": "BodyBackAttachment",
+  "anchor": "top middle of the body",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_BubbleHelm",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_BubbleHelm.fbx",
+  "preview": "previews/BossGear_Abyss_BubbleHelm.png",
+  "size_studs": [
+   1.99,
+   2.02,
+   2.04
+  ],
+  "tris": 716,
+  "description": "Abyss set, head: a round glass bubble helmet with a brass collar and two bolts. 2.1 wide. Pivot bottom-centre (the collar) -> the head's neck, i.e. the bottom of the head (scale it so the head fits inside).",
+  "parts": [
+   "BossGear_Abyss_BubbleHelm",
+   "BossGear_Abyss_BubbleHelm__Glass_Water_22",
+   "BossGear_Abyss_BubbleHelm__Neon_NeonWhite"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "bottom of the head (head inside the bubble)",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Abyss_GlowSpots",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Abyss_GlowSpots.fbx",
+  "preview": "previews/BossGear_Abyss_GlowSpots.png",
+  "size_studs": [
+   1.02,
+   0.99,
+   0.1
+  ],
+  "tris": 432,
+  "description": "Abyss set, patch: nine soft glowing spots (mint and cyan) on a gently curved patch, like deep-sea markings, facing up (+Z). About 1.4 wide. Pivot centre -> Trait_Glow (sides and back). Pulse slowly, never flash.",
+  "parts": [
+   "BossGear_Abyss_GlowSpots__Neon_NeonMint",
+   "BossGear_Abyss_GlowSpots__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "slot": "patch",
+  "attachment": "BodyBackAttachment / sides",
+  "anchor": "Trait_Glow or body sides, +Z facing out",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Final_BlizzardWyrmCrown",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Final_BlizzardWyrmCrown.fbx",
+  "preview": "previews/BossGear_Final_BlizzardWyrmCrown.png",
+  "size_studs": [
+   2.01,
+   2.29,
+   1.38
+  ],
+  "tris": 1166,
+  "description": "FINAL boss crown, The Blizzard Wyrm: a tall jagged ice crown with nine spikes, a big glowing cyan heart crystal at the front, a snowflake emblem and two ice horns sweeping back. About 1.8 wide, 1.6 tall. Pivot bottom-centre -> top of Trait_Crown (HatAttachment).",
+  "parts": [
+   "BossGear_Final_BlizzardWyrmCrown",
+   "BossGear_Final_BlizzardWyrmCrown__Neon_NeonCyan"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "top of Trait_Crown",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ },
+ {
+  "name": "BossGear_Final_AbyssSovereignCrown",
+  "folder": "BossGear",
+  "fbx": "fbx/BossGear/BossGear_Final_AbyssSovereignCrown.fbx",
+  "preview": "previews/BossGear_Final_AbyssSovereignCrown.png",
+  "size_studs": [
+   1.69,
+   1.72,
+   1.83
+  ],
+  "tris": 1800,
+  "description": "FINAL boss crown, The Abyss Sovereign: a tall crown of rose and coral spires on a brass-and-shell band, strings of pearls, a big glowing pearl at the front framed by a scallop shell. About 1.9 wide, 1.7 tall. Pivot bottom-centre -> top of Trait_Crown (HatAttachment).",
+  "parts": [
+   "BossGear_Final_AbyssSovereignCrown",
+   "BossGear_Final_AbyssSovereignCrown__Neon_NeonWhite"
+  ],
+  "code_groups": [],
+  "slot": "hat",
+  "attachment": "HatAttachment",
+  "anchor": "top of Trait_Crown",
+  "pivot": "attach point (see ISLANDS.md, Boss gear)"
+ }
+]

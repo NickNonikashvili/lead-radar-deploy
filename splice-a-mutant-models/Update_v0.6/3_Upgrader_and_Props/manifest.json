@@ -1,0 +1,350 @@
+[
+ {
+  "name": "Sim_Upgrader",
+  "category": "UpgraderV06",
+  "desc": "The Upgrader (v0.6, replaces the Splicer): one shared machine on Glowshroom Grove, about 15 wide and 12 tall. A mutant stands in the glass chamber (floor top at (0,0,1.95)); 10 star lamps (Star01..Star10) ring the top; three ingredient sockets (Catalyst front-left, Rainbow Serum back, Essence front-right) feed glass pipes into the chamber; a front console holds the timer screen, the lock sign and PromptAnchor. Players stand round the platform; each sees their own UI.",
+  "dims": [
+   14.9,
+   15.5,
+   12.23
+  ],
+  "tris": 16340,
+  "parts": [
+   {
+    "name": "Sim_Upgrader",
+    "cls": "paint",
+    "tris": 7828
+   },
+   {
+    "name": "Sim_Upgrader_Trim__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 1728
+   },
+   {
+    "name": "Sim_Upgrader_Floor__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 124
+   },
+   {
+    "name": "Sim_Upgrader_Chamber__Glass_GlassTint_28",
+    "cls": "glass",
+    "tris": 64
+   },
+   {
+    "name": "Star01__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star02__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star03__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star04__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star05__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star06__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star07__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star08__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star09__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Star10__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Sim_Upgrader_Beacon__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 52
+   },
+   {
+    "name": "Sim_Upgrader_Screen",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Socket_Catalyst",
+    "cls": "paint",
+    "tris": 460
+   },
+   {
+    "name": "Socket_Catalyst_Slot__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 28
+   },
+   {
+    "name": "Socket_Catalyst_Glow__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 564
+   },
+   {
+    "name": "Socket_Catalyst_Pipe__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 316
+   },
+   {
+    "name": "Socket_Catalyst_Flow__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Socket_RainbowSerum",
+    "cls": "paint",
+    "tris": 296
+   },
+   {
+    "name": "Socket_RainbowSerum_Slot__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 144
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Red",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Orange",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Yellow",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Green",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Blue",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_Purple",
+    "cls": "neon",
+    "tris": 92
+   },
+   {
+    "name": "Socket_RainbowSerum_Glow__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 196
+   },
+   {
+    "name": "Socket_RainbowSerum_Pipe__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 316
+   },
+   {
+    "name": "Socket_RainbowSerum_Flow__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Socket_Essence",
+    "cls": "paint",
+    "tris": 568
+   },
+   {
+    "name": "Socket_Essence_Gems",
+    "cls": "paint",
+    "tris": 80
+   },
+   {
+    "name": "Socket_Essence_Slot__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 196
+   },
+   {
+    "name": "Socket_Essence_Glow__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 456
+   },
+   {
+    "name": "Socket_Essence_Pipe__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 316
+   },
+   {
+    "name": "Socket_Essence_Flow__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Sim_Upgrader_LockSign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Sim_Upgrader_Lamps__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 216
+   },
+   {
+    "name": "PromptAnchor",
+    "cls": "paint",
+    "tris": 108
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.5,
+     -1.0,
+     0.42
+    ]
+   }
+  }
+ },
+ {
+  "name": "Zone_GateBarrier",
+  "category": "UpgraderV06",
+  "desc": "Per-player gate barrier (v0.6): a glass energy membrane 10.3 wide x 8.7 tall with a padlock on both faces and a blank sign plate (Zone_GateBarrier_Sign, SurfaceGui: 'Lv 48 . 1.2B'). Fits the opening of Zone_Gate (place its pivot at the gate pivot + (0, 0, 0.45)). The client shows or hides it per player.",
+  "dims": [
+   10.3,
+   1.26,
+   8.7
+  ],
+  "tris": 2860,
+  "parts": [
+   {
+    "name": "Zone_GateBarrier__Glass_Crystal_30",
+    "cls": "glass",
+    "tris": 108
+   },
+   {
+    "name": "Zone_GateBarrier_Glow__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 600
+   },
+   {
+    "name": "Zone_GateBarrier_Lock",
+    "cls": "paint",
+    "tris": 1416
+   },
+   {
+    "name": "Zone_GateBarrier_Keyhole__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 304
+   },
+   {
+    "name": "Zone_GateBarrier_Frame",
+    "cls": "paint",
+    "tris": 216
+   },
+   {
+    "name": "Zone_GateBarrier_Sign",
+    "cls": "paint",
+    "tris": 216
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ },
+ {
+  "name": "Sim_UpgradeStar",
+  "category": "UpgraderV06",
+  "desc": "Upgrade star (v0.6 VFX): a chunky gold star with a glowing rim, about 2 studs across. Pops out of the chamber and flies to the star crown when an upgrade finishes; also good for BillboardGui-free effects.",
+  "dims": [
+   2.17,
+   0.5,
+   2.06
+  ],
+  "tris": 228,
+  "parts": [
+   {
+    "name": "Sim_UpgradeStar",
+    "cls": "paint",
+    "tris": 116
+   },
+   {
+    "name": "Sim_UpgradeStar_Glow__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 112
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.25,
+     -1.0,
+     0.2
+    ]
+   }
+  }
+ },
+ {
+  "name": "Sim_UpgraderBeam",
+  "category": "UpgraderV06",
+  "desc": "Upgrade beam (v0.6 VFX): a vertical beam, 2.4 across and 12 tall, a glass sleeve round a neon core with three rings. Grows up out of the chamber during an upgrade (scale it on Y in Roblox).",
+  "dims": [
+   2.9,
+   2.9,
+   12.0
+  ],
+  "tris": 964,
+  "parts": [
+   {
+    "name": "Sim_UpgraderBeam_Core__Neon_NeonMint",
+    "cls": "neon",
+    "tris": 60
+   },
+   {
+    "name": "Sim_UpgraderBeam__Glass_GlassGreen_60",
+    "cls": "glass",
+    "tris": 40
+   },
+   {
+    "name": "Sim_UpgraderBeam_Rings__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 864
+   }
+  ],
+  "meta": {
+   "render": {
+    "view": [
+     0.45,
+     -1.0,
+     0.25
+    ]
+   }
+  }
+ }
+]

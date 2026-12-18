@@ -22,4 +22,10 @@ Then the folders:
 | `tools/` | scripts that made the numbers, config and mockups |
 
 Models: FBX, front faces -Z, pivot at the bottom centre, sizes in studs, `__Neon_<Colour>` and `__Glass_` suffixes,
-as in earlier packs. The Blender scripts that build them are in `../blender/` (`build.py --modules ...`).
+as in earlier packs. Run `tools/ImportFixup.lua` once in Studio after importing (it sets Neon and Glass from the names).
+
+The Blender scripts that build the models are in `blender/` in the zip (in the repo: `splice-a-mutant-models/blender/`).
+Rebuild with `build.py --modules v06_upgrader,v06_frost,v06_abyss,v06_portals,v06_gear --render`; the mutant LODs
+come from `make_lods_v06.py`. The code session does not need these: they are only for changing the art.
+
+Start order for the code session: Phase 0 discovery in the spec, then section 12 of the developer file.

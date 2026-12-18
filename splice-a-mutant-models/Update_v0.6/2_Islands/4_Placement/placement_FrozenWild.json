@@ -1,0 +1,6444 @@
+{
+ "island": "Frozen Wild",
+ "centre": [
+  1500.0,
+  -150.0
+ ],
+ "radius": 262.0,
+ "ground_y": 4.0,
+ "note": "x/z are world studs for the suggested centre; local_x/local_z are offsets from the island centre, so the island can be moved. yaw = compass direction the model's front faces. PivotTo(CFrame.new(x, ground_y + y, z) * CFrame.Angles(0, math.rad(-yaw), 0)).",
+ "areas": {
+  "F1": {
+   "name": "Frost Shore",
+   "a0": 204,
+   "a1": 276,
+   "level": 55,
+   "ground": "Snow",
+   "mid": 240.0,
+   "n": 1
+  },
+  "F2": {
+   "name": "Pine Drifts",
+   "a0": 276,
+   "a1": 348,
+   "level": 65,
+   "ground": "FrostLight",
+   "mid": 312.0,
+   "n": 2
+  },
+  "F3": {
+   "name": "Ice Caverns",
+   "a0": 348,
+   "a1": 60,
+   "level": 75,
+   "ground": "IceBlue",
+   "mid": 24.0,
+   "n": 3
+  },
+  "F4": {
+   "name": "Aurora Fields",
+   "a0": 60,
+   "a1": 132,
+   "level": 85,
+   "ground": "Frost",
+   "mid": 96.0,
+   "n": 4
+  },
+  "F5": {
+   "name": "Blizzard Peak",
+   "a0": 132,
+   "a1": 204,
+   "level": 95,
+   "ground": "FrostDark",
+   "mid": 168.0,
+   "n": 5
+  }
+ },
+ "enemy_zones": [
+  {
+   "area": "F1",
+   "id": "enemies_F1",
+   "kind": "enemies",
+   "c": [
+    1363.17,
+    -71.0
+   ],
+   "r": 56.0,
+   "note": "Frost Shore monsters (Lv. 55) wander inside this circle."
+  },
+  {
+   "area": "F2",
+   "id": "enemies_F2",
+   "kind": "enemies",
+   "c": [
+    1382.58,
+    -255.72
+   ],
+   "r": 56.0,
+   "note": "Pine Drifts monsters (Lv. 65) wander inside this circle."
+  },
+  {
+   "area": "F3",
+   "id": "enemies_F3",
+   "kind": "enemies",
+   "c": [
+    1564.26,
+    -294.34
+   ],
+   "r": 56.0,
+   "note": "Ice Caverns monsters (Lv. 75) wander inside this circle."
+  },
+  {
+   "area": "F4",
+   "id": "enemies_F4",
+   "kind": "enemies",
+   "c": [
+    1657.13,
+    -133.48
+   ],
+   "r": 56.0,
+   "note": "Aurora Fields monsters (Lv. 85) wander inside this circle."
+  },
+  {
+   "area": "F5",
+   "id": "enemies_F5",
+   "kind": "enemies",
+   "c": [
+    1532.85,
+    4.55
+   ],
+   "r": 56.0,
+   "note": "Blizzard Peak monsters (Lv. 95) wander inside this circle."
+  }
+ ],
+ "floors": [
+  {
+   "kind": "path",
+   "pts": [
+    [
+     1456.698729810778,
+     -124.99999999999997
+    ],
+    [
+     1370.0961894323343,
+     -74.99999999999993
+    ],
+    [
+     1295.6180047068726,
+     -31.9999999999999
+    ]
+   ],
+   "w": 12
+  },
+  {
+   "kind": "ring",
+   "c": [
+    1500.0,
+    -150.0
+   ],
+   "r": 150.0,
+   "w": 10,
+   "a0": 207.0,
+   "a1": 561.0
+  }
+ ],
+ "place": [
+  {
+   "area": "F1",
+   "id": "F1_ridge1",
+   "model": "FrostWild_Ridge",
+   "x": 1473.16,
+   "z": -89.71,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -26.84,
+   "local_z": 60.29,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge2",
+   "model": "FrostWild_Ridge",
+   "x": 1462.99,
+   "z": -66.87,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -37.01,
+   "local_z": 83.13,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge3",
+   "model": "FrostWild_Ridge",
+   "x": 1452.82,
+   "z": -44.03,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -47.18,
+   "local_z": 105.97,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge4",
+   "model": "FrostWild_Ridge",
+   "x": 1442.65,
+   "z": -21.19,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -57.35,
+   "local_z": 128.81,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge5",
+   "model": "FrostWild_Ridge",
+   "x": 1432.48,
+   "z": 1.65,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -67.52,
+   "local_z": 151.65,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge6",
+   "model": "FrostWild_Ridge",
+   "x": 1422.31,
+   "z": 24.49,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -77.69,
+   "local_z": 174.49,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge7",
+   "model": "FrostWild_Ridge",
+   "x": 1412.14,
+   "z": 47.33,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -87.86,
+   "local_z": 197.33,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "F1_ridge8",
+   "model": "FrostWild_Ridge",
+   "x": 1401.98,
+   "z": 70.16,
+   "y": 0.0,
+   "yaw": 294.0,
+   "local_x": -98.02,
+   "local_z": 220.16,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F1",
+   "id": "arena_F1",
+   "model": "FrostWild_Arena_Den",
+   "x": 1305.94,
+   "z": -101.62,
+   "y": 0.0,
+   "yaw": 76.0,
+   "local_x": -194.06,
+   "local_z": 48.38,
+   "fp": [
+    "circle",
+    19
+   ],
+   "note": "Snowball Goo (Giant Blob, Lv. 60) spawns on the disc in the middle.",
+   "label": "Snowball Goo",
+   "kind": "arena",
+   "boss": "Snowball Goo",
+   "body": "Giant Blob",
+   "boss_level": 60,
+   "final": false
+  },
+  {
+   "area": "F2",
+   "id": "F2_gate",
+   "model": "FrostWild_AreaGate",
+   "x": 1350.82,
+   "z": -165.68,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -149.18,
+   "local_z": -15.68,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Pine Drifts (Lv. 65).",
+   "label": "Lv. 65 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge1",
+   "model": "FrostWild_Ridge",
+   "x": 1434.36,
+   "z": -156.9,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -65.64,
+   "local_z": -6.9,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge2",
+   "model": "FrostWild_Ridge",
+   "x": 1409.5,
+   "z": -159.51,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -90.5,
+   "local_z": -9.51,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge3",
+   "model": "FrostWild_Ridge",
+   "x": 1384.64,
+   "z": -162.13,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -115.36,
+   "local_z": -12.13,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge5",
+   "model": "FrostWild_Ridge",
+   "x": 1334.91,
+   "z": -167.35,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -165.09,
+   "local_z": -17.35,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge6",
+   "model": "FrostWild_Ridge",
+   "x": 1310.05,
+   "z": -169.96,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -189.95,
+   "local_z": -19.96,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge7",
+   "model": "FrostWild_Ridge",
+   "x": 1285.18,
+   "z": -172.58,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -214.82,
+   "local_z": -22.58,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F2",
+   "id": "F2_ridge8",
+   "model": "FrostWild_Ridge",
+   "x": 1260.32,
+   "z": -175.19,
+   "y": 0.0,
+   "yaw": 6.0,
+   "local_x": -239.68,
+   "local_z": -25.19,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_gate",
+   "model": "FrostWild_AreaGate",
+   "x": 1468.81,
+   "z": -296.72,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -31.19,
+   "local_z": -146.72,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Ice Caverns (Lv. 75).",
+   "label": "Lv. 75 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge1",
+   "model": "FrostWild_Ridge",
+   "x": 1486.28,
+   "z": -214.56,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -13.72,
+   "local_z": -64.56,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge2",
+   "model": "FrostWild_Ridge",
+   "x": 1481.08,
+   "z": -239.01,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -18.92,
+   "local_z": -89.01,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge3",
+   "model": "FrostWild_Ridge",
+   "x": 1475.88,
+   "z": -263.47,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -24.12,
+   "local_z": -113.47,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge5",
+   "model": "FrostWild_Ridge",
+   "x": 1465.49,
+   "z": -312.37,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -34.51,
+   "local_z": -162.37,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge6",
+   "model": "FrostWild_Ridge",
+   "x": 1460.29,
+   "z": -336.83,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -39.71,
+   "local_z": -186.83,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge7",
+   "model": "FrostWild_Ridge",
+   "x": 1455.09,
+   "z": -361.28,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -44.91,
+   "local_z": -211.28,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "F3_ridge8",
+   "model": "FrostWild_Ridge",
+   "x": 1449.89,
+   "z": -385.73,
+   "y": 0.0,
+   "yaw": 78.0,
+   "local_x": -50.11,
+   "local_z": -235.73,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F3",
+   "id": "arena_F3",
+   "model": "FrostWild_Arena_Den",
+   "x": 1628.56,
+   "z": -303.21,
+   "y": 0.0,
+   "yaw": 220.0,
+   "local_x": 128.56,
+   "local_z": -153.21,
+   "fp": [
+    "circle",
+    19
+   ],
+   "note": "The Frostbite Hydra (Giant Hydra, Lv. 85) spawns on the disc in the middle.",
+   "label": "The Frostbite Hydra",
+   "kind": "arena",
+   "boss": "The Frostbite Hydra",
+   "body": "Giant Hydra",
+   "boss_level": 85,
+   "final": false
+  },
+  {
+   "area": "F4",
+   "id": "F4_gate",
+   "model": "FrostWild_AreaGate",
+   "x": 1629.9,
+   "z": -225.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 129.9,
+   "local_z": -75.0,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Aurora Fields (Lv. 85).",
+   "label": "Lv. 85 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge1",
+   "model": "FrostWild_Ridge",
+   "x": 1557.16,
+   "z": -183.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 57.16,
+   "local_z": -33.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge2",
+   "model": "FrostWild_Ridge",
+   "x": 1578.81,
+   "z": -195.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 78.81,
+   "local_z": -45.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge3",
+   "model": "FrostWild_Ridge",
+   "x": 1600.46,
+   "z": -208.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 100.46,
+   "local_z": -58.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge5",
+   "model": "FrostWild_Ridge",
+   "x": 1643.76,
+   "z": -233.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 143.76,
+   "local_z": -83.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge6",
+   "model": "FrostWild_Ridge",
+   "x": 1665.41,
+   "z": -245.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 165.41,
+   "local_z": -95.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge7",
+   "model": "FrostWild_Ridge",
+   "x": 1687.06,
+   "z": -258.0,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 187.06,
+   "local_z": -108.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F4",
+   "id": "F4_ridge8",
+   "model": "FrostWild_Ridge",
+   "x": 1708.71,
+   "z": -270.5,
+   "y": 0.0,
+   "yaw": 150.0,
+   "local_x": 208.71,
+   "local_z": -120.5,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_gate",
+   "model": "FrostWild_AreaGate",
+   "x": 1611.47,
+   "z": -49.63,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 111.47,
+   "local_z": 100.37,
+   "fp": [
+    "rect",
+    18,
+    5
+   ],
+   "note": "Level gate into Blizzard Peak (Lv. 95).",
+   "label": "Lv. 95 gate",
+   "kind": "gate"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge1",
+   "model": "FrostWild_Ridge",
+   "x": 1549.05,
+   "z": -105.84,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 49.05,
+   "local_z": 44.16,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge2",
+   "model": "FrostWild_Ridge",
+   "x": 1567.63,
+   "z": -89.11,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 67.63,
+   "local_z": 60.89,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge3",
+   "model": "FrostWild_Ridge",
+   "x": 1586.2,
+   "z": -72.38,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 86.2,
+   "local_z": 77.62,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge5",
+   "model": "FrostWild_Ridge",
+   "x": 1623.36,
+   "z": -38.92,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 123.36,
+   "local_z": 111.08,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge6",
+   "model": "FrostWild_Ridge",
+   "x": 1641.94,
+   "z": -22.2,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 141.94,
+   "local_z": 127.8,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge7",
+   "model": "FrostWild_Ridge",
+   "x": 1660.52,
+   "z": -5.47,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 160.52,
+   "local_z": 144.53,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "F5_ridge8",
+   "model": "FrostWild_Ridge",
+   "x": 1679.1,
+   "z": 11.26,
+   "y": 0.0,
+   "yaw": 222.0,
+   "local_x": 179.1,
+   "local_z": 161.26,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "wall"
+  },
+  {
+   "area": "F5",
+   "id": "arena_F5",
+   "model": "FrostWild_Arena_BlizzardWyrm",
+   "x": 1520.7,
+   "z": 46.92,
+   "y": 0.0,
+   "yaw": 354.0,
+   "local_x": 20.7,
+   "local_z": 196.92,
+   "fp": [
+    "circle",
+    24
+   ],
+   "note": "The Blizzard Wyrm (Giant Wyvern, Lv. 105) spawns on the disc in the middle. FINAL boss of the island.",
+   "label": "FINAL: The Blizzard Wyrm",
+   "kind": "arena",
+   "boss": "The Blizzard Wyrm",
+   "body": "Giant Wyvern",
+   "boss_level": 105,
+   "final": true
+  },
+  {
+   "area": "F5",
+   "id": "eggstand_F5",
+   "model": "FrostWild_EggStand",
+   "x": 1550.7,
+   "z": -54.64,
+   "y": 0.0,
+   "yaw": 200.8,
+   "local_x": 50.7,
+   "local_z": 95.36,
+   "fp": [
+    "rect",
+    10,
+    8
+   ],
+   "note": "Frost Egg stand (unlock Lv. 95; see 1_Config stands_new).",
+   "label": "Frost Egg",
+   "kind": "station"
+  },
+  {
+   "area": "F5",
+   "id": "portal_next",
+   "model": "Portal_ToAbyss",
+   "x": 1453.84,
+   "z": 67.15,
+   "y": 0.0,
+   "yaw": 12.0,
+   "local_x": -46.16,
+   "local_z": 217.15,
+   "fp": [
+    "rect",
+    17,
+    8
+   ],
+   "note": "To the Abyss Wild. Opens once The Blizzard Wyrm is calmed.",
+   "label": "Portal: Abyss Wild",
+   "kind": "portal"
+  },
+  {
+   "area": "Crater",
+   "id": "crater",
+   "model": "FrostWild_Crater_FrostColossus",
+   "x": 1500.0,
+   "z": -150.0,
+   "y": 0.0,
+   "yaw": 240.0,
+   "local_x": 0.0,
+   "local_z": 0.0,
+   "fp": [
+    "circle",
+    40
+   ],
+   "note": "Frozen Crater: Frost Colossus (Giant Mammoth, Lv. 80) for the whole server. Open to every level; the causeway from the arrival beach is the only way in.",
+   "label": "Frozen Crater",
+   "kind": "arena",
+   "boss": "Frost Colossus",
+   "body": "Giant Mammoth",
+   "boss_level": 80,
+   "final": false
+  },
+  {
+   "area": "F1",
+   "id": "arrival_pad",
+   "model": "Hub_SpawnPad",
+   "x": 1299.08,
+   "z": -34.0,
+   "y": 0.0,
+   "yaw": 60.0,
+   "local_x": -200.92,
+   "local_z": 116.0,
+   "fp": [
+    "circle",
+    7
+   ],
+   "note": "Arrival point (players land here from the portal).",
+   "label": "Arrival",
+   "kind": "spawn"
+  },
+  {
+   "area": "F1",
+   "id": "arrival_sign",
+   "model": "FrostWild_ArrivalSign",
+   "x": 1291.58,
+   "z": -46.99,
+   "y": 0.0,
+   "yaw": 63.7,
+   "local_x": -208.42,
+   "local_z": 103.01,
+   "fp": [
+    "rect",
+    10,
+    3
+   ],
+   "note": "Map board of the five areas with their levels.",
+   "label": "Map board",
+   "kind": "sign"
+  },
+  {
+   "area": "F1",
+   "id": "portal_home",
+   "model": "Portal_Return",
+   "x": 1308.08,
+   "z": -18.41,
+   "y": 0.0,
+   "yaw": 55.6,
+   "local_x": -191.92,
+   "local_z": 131.59,
+   "fp": [
+    "rect",
+    17,
+    8
+   ],
+   "note": "Return portal to your base. Always open.",
+   "label": "Portal: Base",
+   "kind": "portal",
+   "target": "Base"
+  },
+  {
+   "area": "F1",
+   "id": "portal_back",
+   "model": "Portal_Return",
+   "x": 1306.19,
+   "z": 12.63,
+   "y": 0.0,
+   "yaw": 50.0,
+   "local_x": -193.81,
+   "local_z": 162.63,
+   "fp": [
+    "rect",
+    17,
+    8
+   ],
+   "note": "Return portal to the Feral Wilds. Always open.",
+   "label": "Portal: Feral Wilds",
+   "kind": "portal",
+   "target": "Feral Wilds"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor01",
+   "model": "FrostWild_Snowdrift",
+   "x": 1272.94,
+   "z": -148.45,
+   "y": 0.0,
+   "yaw": 30.1,
+   "local_x": -227.06,
+   "local_z": 1.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor02",
+   "model": "FrostWild_FrozenRock",
+   "x": 1314.22,
+   "z": -147.74,
+   "y": 0.0,
+   "yaw": 223.6,
+   "local_x": -185.78,
+   "local_z": 2.26,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor03",
+   "model": "FrostWild_SnowPine",
+   "x": 1341.8,
+   "z": -21.64,
+   "y": 0.0,
+   "yaw": 132.7,
+   "local_x": -158.2,
+   "local_z": 128.36,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor04",
+   "model": "FrostWild_IceFloe",
+   "x": 1404.09,
+   "z": -4.88,
+   "y": 0.0,
+   "yaw": 161.1,
+   "local_x": -95.91,
+   "local_z": 145.12,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor05",
+   "model": "FrostWild_Snowdrift",
+   "x": 1436.15,
+   "z": -71.2,
+   "y": 0.0,
+   "yaw": 116.4,
+   "local_x": -63.85,
+   "local_z": 78.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor06",
+   "model": "FrostWild_FrozenRock",
+   "x": 1391.11,
+   "z": 11.11,
+   "y": 0.0,
+   "yaw": 298.3,
+   "local_x": -108.89,
+   "local_z": 161.11,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor07",
+   "model": "FrostWild_SnowPine",
+   "x": 1351.13,
+   "z": 40.28,
+   "y": 0.0,
+   "yaw": 20.1,
+   "local_x": -148.87,
+   "local_z": 190.28,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor08",
+   "model": "FrostWild_IceFloe",
+   "x": 1266.52,
+   "z": -109.37,
+   "y": 0.0,
+   "yaw": 193.9,
+   "local_x": -233.48,
+   "local_z": 40.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor09",
+   "model": "FrostWild_Snowdrift",
+   "x": 1418.16,
+   "z": -85.79,
+   "y": 0.0,
+   "yaw": 27.3,
+   "local_x": -81.84,
+   "local_z": 64.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor10",
+   "model": "FrostWild_FrozenRock",
+   "x": 1395.33,
+   "z": -110.26,
+   "y": 0.0,
+   "yaw": 106.3,
+   "local_x": -104.67,
+   "local_z": 39.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor11",
+   "model": "FrostWild_SnowPine",
+   "x": 1364.36,
+   "z": -135.83,
+   "y": 0.0,
+   "yaw": 282.8,
+   "local_x": -135.64,
+   "local_z": 14.17,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor12",
+   "model": "FrostWild_IceFloe",
+   "x": 1378.83,
+   "z": 38.73,
+   "y": 0.0,
+   "yaw": 310.8,
+   "local_x": -121.17,
+   "local_z": 188.73,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor13",
+   "model": "FrostWild_Snowdrift",
+   "x": 1332.61,
+   "z": -145.03,
+   "y": 0.0,
+   "yaw": 92.0,
+   "local_x": -167.39,
+   "local_z": 4.97,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor14",
+   "model": "FrostWild_FrozenRock",
+   "x": 1347.04,
+   "z": 7.78,
+   "y": 0.0,
+   "yaw": 89.1,
+   "local_x": -152.96,
+   "local_z": 157.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor15",
+   "model": "FrostWild_SnowPine",
+   "x": 1300.88,
+   "z": -131.93,
+   "y": 0.0,
+   "yaw": 142.5,
+   "local_x": -199.12,
+   "local_z": 18.07,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor16",
+   "model": "FrostWild_IceFloe",
+   "x": 1439.39,
+   "z": -92.16,
+   "y": 0.0,
+   "yaw": 329.5,
+   "local_x": -60.61,
+   "local_z": 57.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor17",
+   "model": "FrostWild_Snowdrift",
+   "x": 1294.38,
+   "z": -146.87,
+   "y": 0.0,
+   "yaw": 295.8,
+   "local_x": -205.62,
+   "local_z": 3.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor18",
+   "model": "FrostWild_FrozenRock",
+   "x": 1273.88,
+   "z": -94.28,
+   "y": 0.0,
+   "yaw": 112.3,
+   "local_x": -226.12,
+   "local_z": 55.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor19",
+   "model": "FrostWild_SnowPine",
+   "x": 1377.35,
+   "z": 58.1,
+   "y": 0.0,
+   "yaw": 266.6,
+   "local_x": -122.65,
+   "local_z": 208.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor20",
+   "model": "FrostWild_IceFloe",
+   "x": 1326.34,
+   "z": 14.87,
+   "y": 0.0,
+   "yaw": 8.0,
+   "local_x": -173.66,
+   "local_z": 164.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor21",
+   "model": "FrostWild_Snowdrift",
+   "x": 1371.77,
+   "z": 2.64,
+   "y": 0.0,
+   "yaw": 263.4,
+   "local_x": -128.23,
+   "local_z": 152.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor22",
+   "model": "FrostWild_FrozenRock",
+   "x": 1259.1,
+   "z": -130.11,
+   "y": 0.0,
+   "yaw": 0.0,
+   "local_x": -240.9,
+   "local_z": 19.89,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor23",
+   "model": "FrostWild_SnowPine",
+   "x": 1334.1,
+   "z": -112.02,
+   "y": 0.0,
+   "yaw": 205.9,
+   "local_x": -165.9,
+   "local_z": 37.98,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor24",
+   "model": "FrostWild_IceFloe",
+   "x": 1411.75,
+   "z": -116.12,
+   "y": 0.0,
+   "yaw": 286.9,
+   "local_x": -88.25,
+   "local_z": 33.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor25",
+   "model": "FrostWild_Snowdrift",
+   "x": 1300.15,
+   "z": -66.76,
+   "y": 0.0,
+   "yaw": 74.8,
+   "local_x": -199.85,
+   "local_z": 83.24,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor26",
+   "model": "FrostWild_FrozenRock",
+   "x": 1406.44,
+   "z": -132.68,
+   "y": 0.0,
+   "yaw": 50.3,
+   "local_x": -93.56,
+   "local_z": 17.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor27",
+   "model": "FrostWild_SnowPine",
+   "x": 1427.15,
+   "z": -51.52,
+   "y": 0.0,
+   "yaw": 190.7,
+   "local_x": -72.85,
+   "local_z": 98.48,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor28",
+   "model": "FrostWild_IceFloe",
+   "x": 1337.11,
+   "z": 30.82,
+   "y": 0.0,
+   "yaw": 153.0,
+   "local_x": -162.89,
+   "local_z": 180.82,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor29",
+   "model": "FrostWild_Snowdrift",
+   "x": 1395.87,
+   "z": 31.57,
+   "y": 0.0,
+   "yaw": 42.0,
+   "local_x": -104.13,
+   "local_z": 181.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor30",
+   "model": "FrostWild_FrozenRock",
+   "x": 1383.76,
+   "z": -121.57,
+   "y": 0.0,
+   "yaw": 181.7,
+   "local_x": -116.24,
+   "local_z": 28.43,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor31",
+   "model": "FrostWild_SnowPine",
+   "x": 1336.63,
+   "z": -125.35,
+   "y": 0.0,
+   "yaw": 230.6,
+   "local_x": -163.37,
+   "local_z": 24.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor32",
+   "model": "FrostWild_IceFloe",
+   "x": 1389.2,
+   "z": 52.11,
+   "y": 0.0,
+   "yaw": 15.1,
+   "local_x": -110.8,
+   "local_z": 202.11,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor33",
+   "model": "FrostWild_Snowdrift",
+   "x": 1354.87,
+   "z": -3.97,
+   "y": 0.0,
+   "yaw": 47.9,
+   "local_x": -145.13,
+   "local_z": 146.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor34",
+   "model": "FrostWild_FrozenRock",
+   "x": 1283.56,
+   "z": -120.04,
+   "y": 0.0,
+   "yaw": 295.0,
+   "local_x": -216.44,
+   "local_z": 29.96,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor35",
+   "model": "FrostWild_SnowPine",
+   "x": 1331.77,
+   "z": -2.48,
+   "y": 0.0,
+   "yaw": 5.9,
+   "local_x": -168.23,
+   "local_z": 147.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor36",
+   "model": "FrostWild_IceFloe",
+   "x": 1364.31,
+   "z": -152.48,
+   "y": 0.0,
+   "yaw": 80.5,
+   "local_x": -135.69,
+   "local_z": -2.48,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor37",
+   "model": "FrostWild_Snowdrift",
+   "x": 1395.64,
+   "z": -25.19,
+   "y": 0.0,
+   "yaw": 123.7,
+   "local_x": -104.36,
+   "local_z": 124.81,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor38",
+   "model": "FrostWild_FrozenRock",
+   "x": 1378.17,
+   "z": -138.9,
+   "y": 0.0,
+   "yaw": 224.0,
+   "local_x": -121.83,
+   "local_z": 11.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor39",
+   "model": "FrostWild_SnowPine",
+   "x": 1385.26,
+   "z": -13.05,
+   "y": 0.0,
+   "yaw": 117.2,
+   "local_x": -114.74,
+   "local_z": 136.95,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor40",
+   "model": "FrostWild_IceFloe",
+   "x": 1371.05,
+   "z": 22.46,
+   "y": 0.0,
+   "yaw": 224.8,
+   "local_x": -128.95,
+   "local_z": 172.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor41",
+   "model": "FrostWild_Snowdrift",
+   "x": 1278.98,
+   "z": -132.81,
+   "y": 0.0,
+   "yaw": 311.4,
+   "local_x": -221.02,
+   "local_z": 17.19,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor42",
+   "model": "FrostWild_FrozenRock",
+   "x": 1259.49,
+   "z": -145.47,
+   "y": 0.0,
+   "yaw": 305.3,
+   "local_x": -240.51,
+   "local_z": 4.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor43",
+   "model": "FrostWild_SnowPine",
+   "x": 1345.99,
+   "z": 21.31,
+   "y": 0.0,
+   "yaw": 110.7,
+   "local_x": -154.01,
+   "local_z": 171.31,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor44",
+   "model": "FrostWild_IceFloe",
+   "x": 1408.93,
+   "z": -17.12,
+   "y": 0.0,
+   "yaw": 246.0,
+   "local_x": -91.07,
+   "local_z": 132.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor45",
+   "model": "FrostWild_Snowdrift",
+   "x": 1370.19,
+   "z": -10.69,
+   "y": 0.0,
+   "yaw": 48.0,
+   "local_x": -129.81,
+   "local_z": 139.31,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor46",
+   "model": "FrostWild_FrozenRock",
+   "x": 1414.01,
+   "z": -44.8,
+   "y": 0.0,
+   "yaw": 312.1,
+   "local_x": -85.99,
+   "local_z": 105.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F1",
+   "id": "F1_decor47",
+   "model": "FrostWild_SnowPine",
+   "x": 1404.72,
+   "z": 10.7,
+   "y": 0.0,
+   "yaw": 234.0,
+   "local_x": -95.28,
+   "local_z": 160.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor01",
+   "model": "FrostWild_SnowPine",
+   "x": 1434.94,
+   "z": -333.12,
+   "y": 0.0,
+   "yaw": 110.3,
+   "local_x": -65.06,
+   "local_z": -183.12,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor02",
+   "model": "FrostWild_Snowdrift",
+   "x": 1448.36,
+   "z": -204.71,
+   "y": 0.0,
+   "yaw": 127.3,
+   "local_x": -51.64,
+   "local_z": -54.71,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor03",
+   "model": "FrostWild_FrozenRock",
+   "x": 1286.59,
+   "z": -205.22,
+   "y": 0.0,
+   "yaw": 302.6,
+   "local_x": -213.41,
+   "local_z": -55.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor04",
+   "model": "FrostWild_SnowPine",
+   "x": 1320.46,
+   "z": -236.21,
+   "y": 0.0,
+   "yaw": 105.3,
+   "local_x": -179.54,
+   "local_z": -86.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor05",
+   "model": "FrostWild_SnowPine",
+   "x": 1427.8,
+   "z": -313.52,
+   "y": 0.0,
+   "yaw": 114.3,
+   "local_x": -72.2,
+   "local_z": -163.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor06",
+   "model": "FrostWild_Snowdrift",
+   "x": 1416.12,
+   "z": -364.7,
+   "y": 0.0,
+   "yaw": 236.9,
+   "local_x": -83.88,
+   "local_z": -214.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor07",
+   "model": "FrostWild_FrozenRock",
+   "x": 1342.11,
+   "z": -195.22,
+   "y": 0.0,
+   "yaw": 216.8,
+   "local_x": -157.89,
+   "local_z": -45.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor08",
+   "model": "FrostWild_SnowPine",
+   "x": 1391.35,
+   "z": -349.92,
+   "y": 0.0,
+   "yaw": 64.4,
+   "local_x": -108.65,
+   "local_z": -199.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor09",
+   "model": "FrostWild_SnowPine",
+   "x": 1411.26,
+   "z": -198.35,
+   "y": 0.0,
+   "yaw": 9.9,
+   "local_x": -88.74,
+   "local_z": -48.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor10",
+   "model": "FrostWild_Snowdrift",
+   "x": 1313.93,
+   "z": -210.11,
+   "y": 0.0,
+   "yaw": 89.9,
+   "local_x": -186.07,
+   "local_z": -60.11,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor11",
+   "model": "FrostWild_FrozenRock",
+   "x": 1438.71,
+   "z": -256.01,
+   "y": 0.0,
+   "yaw": 201.1,
+   "local_x": -61.29,
+   "local_z": -106.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor12",
+   "model": "FrostWild_SnowPine",
+   "x": 1282.92,
+   "z": -219.47,
+   "y": 0.0,
+   "yaw": 49.4,
+   "local_x": -217.08,
+   "local_z": -69.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor13",
+   "model": "FrostWild_SnowPine",
+   "x": 1450.88,
+   "z": -272.58,
+   "y": 0.0,
+   "yaw": 206.2,
+   "local_x": -49.12,
+   "local_z": -122.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor14",
+   "model": "FrostWild_Snowdrift",
+   "x": 1394.65,
+   "z": -307.04,
+   "y": 0.0,
+   "yaw": 149.1,
+   "local_x": -105.35,
+   "local_z": -157.04,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor15",
+   "model": "FrostWild_FrozenRock",
+   "x": 1425.11,
+   "z": -379.23,
+   "y": 0.0,
+   "yaw": 86.3,
+   "local_x": -74.89,
+   "local_z": -229.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor16",
+   "model": "FrostWild_SnowPine",
+   "x": 1314.95,
+   "z": -223.35,
+   "y": 0.0,
+   "yaw": 227.4,
+   "local_x": -185.05,
+   "local_z": -73.35,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor17",
+   "model": "FrostWild_SnowPine",
+   "x": 1390.7,
+   "z": -330.32,
+   "y": 0.0,
+   "yaw": 347.5,
+   "local_x": -109.3,
+   "local_z": -180.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor18",
+   "model": "FrostWild_Snowdrift",
+   "x": 1271.55,
+   "z": -207.53,
+   "y": 0.0,
+   "yaw": 287.7,
+   "local_x": -228.45,
+   "local_z": -57.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor19",
+   "model": "FrostWild_FrozenRock",
+   "x": 1337.26,
+   "z": -232.9,
+   "y": 0.0,
+   "yaw": 243.0,
+   "local_x": -162.74,
+   "local_z": -82.9,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor20",
+   "model": "FrostWild_SnowPine",
+   "x": 1313.22,
+   "z": -288.18,
+   "y": 0.0,
+   "yaw": 173.3,
+   "local_x": -186.78,
+   "local_z": -138.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor21",
+   "model": "FrostWild_SnowPine",
+   "x": 1324.53,
+   "z": -193.26,
+   "y": 0.0,
+   "yaw": 182.0,
+   "local_x": -175.47,
+   "local_z": -43.26,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor22",
+   "model": "FrostWild_Snowdrift",
+   "x": 1454.4,
+   "z": -232.23,
+   "y": 0.0,
+   "yaw": 208.4,
+   "local_x": -45.6,
+   "local_z": -82.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor23",
+   "model": "FrostWild_FrozenRock",
+   "x": 1439.48,
+   "z": -220.63,
+   "y": 0.0,
+   "yaw": 128.7,
+   "local_x": -60.52,
+   "local_z": -70.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor24",
+   "model": "FrostWild_SnowPine",
+   "x": 1357.88,
+   "z": -328.38,
+   "y": 0.0,
+   "yaw": 70.3,
+   "local_x": -142.12,
+   "local_z": -178.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor25",
+   "model": "FrostWild_SnowPine",
+   "x": 1432.55,
+   "z": -356.12,
+   "y": 0.0,
+   "yaw": 23.1,
+   "local_x": -67.45,
+   "local_z": -206.12,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor26",
+   "model": "FrostWild_Snowdrift",
+   "x": 1317.22,
+   "z": -257.95,
+   "y": 0.0,
+   "yaw": 290.7,
+   "local_x": -182.78,
+   "local_z": -107.95,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor27",
+   "model": "FrostWild_FrozenRock",
+   "x": 1439.53,
+   "z": -304.84,
+   "y": 0.0,
+   "yaw": 224.2,
+   "local_x": -60.47,
+   "local_z": -154.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor28",
+   "model": "FrostWild_SnowPine",
+   "x": 1378.0,
+   "z": -184.45,
+   "y": 0.0,
+   "yaw": 26.0,
+   "local_x": -122.0,
+   "local_z": -34.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor29",
+   "model": "FrostWild_SnowPine",
+   "x": 1418.39,
+   "z": -340.77,
+   "y": 0.0,
+   "yaw": 5.5,
+   "local_x": -81.61,
+   "local_z": -190.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor30",
+   "model": "FrostWild_Snowdrift",
+   "x": 1269.07,
+   "z": -224.85,
+   "y": 0.0,
+   "yaw": 109.8,
+   "local_x": -230.93,
+   "local_z": -74.85,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor31",
+   "model": "FrostWild_FrozenRock",
+   "x": 1298.24,
+   "z": -197.52,
+   "y": 0.0,
+   "yaw": 101.1,
+   "local_x": -201.76,
+   "local_z": -47.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor32",
+   "model": "FrostWild_SnowPine",
+   "x": 1397.41,
+   "z": -200.71,
+   "y": 0.0,
+   "yaw": 307.5,
+   "local_x": -102.59,
+   "local_z": -50.71,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor33",
+   "model": "FrostWild_SnowPine",
+   "x": 1366.94,
+   "z": -348.69,
+   "y": 0.0,
+   "yaw": 58.3,
+   "local_x": -133.06,
+   "local_z": -198.69,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor34",
+   "model": "FrostWild_Snowdrift",
+   "x": 1433.35,
+   "z": -184.91,
+   "y": 0.0,
+   "yaw": 322.1,
+   "local_x": -66.65,
+   "local_z": -34.91,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor35",
+   "model": "FrostWild_FrozenRock",
+   "x": 1299.57,
+   "z": -220.48,
+   "y": 0.0,
+   "yaw": 340.5,
+   "local_x": -200.43,
+   "local_z": -70.48,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor36",
+   "model": "FrostWild_SnowPine",
+   "x": 1447.19,
+   "z": -244.23,
+   "y": 0.0,
+   "yaw": 253.3,
+   "local_x": -52.81,
+   "local_z": -94.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor37",
+   "model": "FrostWild_SnowPine",
+   "x": 1371.2,
+   "z": -327.51,
+   "y": 0.0,
+   "yaw": 34.1,
+   "local_x": -128.8,
+   "local_z": -177.51,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor38",
+   "model": "FrostWild_Snowdrift",
+   "x": 1418.0,
+   "z": -181.41,
+   "y": 0.0,
+   "yaw": 287.1,
+   "local_x": -82.0,
+   "local_z": -31.41,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor39",
+   "model": "FrostWild_FrozenRock",
+   "x": 1460.92,
+   "z": -219.11,
+   "y": 0.0,
+   "yaw": 11.7,
+   "local_x": -39.08,
+   "local_z": -69.11,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor40",
+   "model": "FrostWild_SnowPine",
+   "x": 1427.56,
+   "z": -204.51,
+   "y": 0.0,
+   "yaw": 225.7,
+   "local_x": -72.44,
+   "local_z": -54.51,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor41",
+   "model": "FrostWild_SnowPine",
+   "x": 1413.0,
+   "z": -300.1,
+   "y": 0.0,
+   "yaw": 255.2,
+   "local_x": -87.0,
+   "local_z": -150.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor42",
+   "model": "FrostWild_Snowdrift",
+   "x": 1301.36,
+   "z": -235.57,
+   "y": 0.0,
+   "yaw": 33.8,
+   "local_x": -198.64,
+   "local_z": -85.57,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor43",
+   "model": "FrostWild_FrozenRock",
+   "x": 1327.88,
+   "z": -300.5,
+   "y": 0.0,
+   "yaw": 22.5,
+   "local_x": -172.12,
+   "local_z": -150.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor44",
+   "model": "FrostWild_SnowPine",
+   "x": 1350.0,
+   "z": -341.63,
+   "y": 0.0,
+   "yaw": 329.9,
+   "local_x": -150.0,
+   "local_z": -191.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor45",
+   "model": "FrostWild_SnowPine",
+   "x": 1369.38,
+   "z": -197.5,
+   "y": 0.0,
+   "yaw": 9.6,
+   "local_x": -130.62,
+   "local_z": -47.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor46",
+   "model": "FrostWild_Snowdrift",
+   "x": 1296.97,
+   "z": -249.02,
+   "y": 0.0,
+   "yaw": 136.1,
+   "local_x": -203.03,
+   "local_z": -99.02,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor47",
+   "model": "FrostWild_FrozenRock",
+   "x": 1297.11,
+   "z": -270.92,
+   "y": 0.0,
+   "yaw": 212.0,
+   "local_x": -202.89,
+   "local_z": -120.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor48",
+   "model": "FrostWild_SnowPine",
+   "x": 1437.91,
+   "z": -273.67,
+   "y": 0.0,
+   "yaw": 287.7,
+   "local_x": -62.09,
+   "local_z": -123.67,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor49",
+   "model": "FrostWild_SnowPine",
+   "x": 1408.69,
+   "z": -378.28,
+   "y": 0.0,
+   "yaw": 163.4,
+   "local_x": -91.31,
+   "local_z": -228.28,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor50",
+   "model": "FrostWild_Snowdrift",
+   "x": 1402.16,
+   "z": -188.18,
+   "y": 0.0,
+   "yaw": 79.4,
+   "local_x": -97.84,
+   "local_z": -38.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor51",
+   "model": "FrostWild_FrozenRock",
+   "x": 1404.92,
+   "z": -330.61,
+   "y": 0.0,
+   "yaw": 75.1,
+   "local_x": -95.08,
+   "local_z": -180.61,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F2",
+   "id": "F2_decor52",
+   "model": "FrostWild_SnowPine",
+   "x": 1296.26,
+   "z": -286.55,
+   "y": 0.0,
+   "yaw": 0.1,
+   "local_x": -203.74,
+   "local_z": -136.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor01",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1505.51,
+   "z": -388.78,
+   "y": 0.0,
+   "yaw": 63.3,
+   "local_x": 5.51,
+   "local_z": -238.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor02",
+   "model": "FrostWild_FrozenRock",
+   "x": 1526.4,
+   "z": -220.84,
+   "y": 0.0,
+   "yaw": 283.1,
+   "local_x": 26.4,
+   "local_z": -70.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor03",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1604.99,
+   "z": -233.49,
+   "y": 0.0,
+   "yaw": 341.6,
+   "local_x": 104.99,
+   "local_z": -83.49,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor04",
+   "model": "FrostWild_IceArch",
+   "x": 1680.52,
+   "z": -300.14,
+   "y": 0.0,
+   "yaw": 246.0,
+   "local_x": 180.52,
+   "local_z": -150.14,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor05",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1494.22,
+   "z": -377.86,
+   "y": 0.0,
+   "yaw": 87.1,
+   "local_x": -5.78,
+   "local_z": -227.86,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor06",
+   "model": "FrostWild_FrozenRock",
+   "x": 1603.64,
+   "z": -359.25,
+   "y": 0.0,
+   "yaw": 214.2,
+   "local_x": 103.64,
+   "local_z": -209.25,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor07",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1629.43,
+   "z": -342.16,
+   "y": 0.0,
+   "yaw": 16.5,
+   "local_x": 129.43,
+   "local_z": -192.16,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor08",
+   "model": "FrostWild_IceArch",
+   "x": 1580.47,
+   "z": -218.46,
+   "y": 0.0,
+   "yaw": 17.4,
+   "local_x": 80.47,
+   "local_z": -68.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor09",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1645.18,
+   "z": -342.58,
+   "y": 0.0,
+   "yaw": 232.6,
+   "local_x": 145.18,
+   "local_z": -192.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor10",
+   "model": "FrostWild_FrozenRock",
+   "x": 1502.12,
+   "z": -330.53,
+   "y": 0.0,
+   "yaw": 342.5,
+   "local_x": 2.12,
+   "local_z": -180.53,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor11",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1494.51,
+   "z": -277.33,
+   "y": 0.0,
+   "yaw": 139.3,
+   "local_x": -5.49,
+   "local_z": -127.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor12",
+   "model": "FrostWild_IceArch",
+   "x": 1570.3,
+   "z": -376.47,
+   "y": 0.0,
+   "yaw": 124.9,
+   "local_x": 70.3,
+   "local_z": -226.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor13",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1507.63,
+   "z": -352.62,
+   "y": 0.0,
+   "yaw": 297.9,
+   "local_x": 7.63,
+   "local_z": -202.62,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor14",
+   "model": "FrostWild_FrozenRock",
+   "x": 1585.7,
+   "z": -370.7,
+   "y": 0.0,
+   "yaw": 115.8,
+   "local_x": 85.7,
+   "local_z": -220.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor15",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1665.08,
+   "z": -269.6,
+   "y": 0.0,
+   "yaw": 221.5,
+   "local_x": 165.08,
+   "local_z": -119.6,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor16",
+   "model": "FrostWild_IceArch",
+   "x": 1645.06,
+   "z": -267.18,
+   "y": 0.0,
+   "yaw": 271.0,
+   "local_x": 145.06,
+   "local_z": -117.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor17",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1564.98,
+   "z": -353.21,
+   "y": 0.0,
+   "yaw": 337.6,
+   "local_x": 64.98,
+   "local_z": -203.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor18",
+   "model": "FrostWild_FrozenRock",
+   "x": 1632.52,
+   "z": -253.77,
+   "y": 0.0,
+   "yaw": 157.6,
+   "local_x": 132.52,
+   "local_z": -103.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor19",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1683.72,
+   "z": -313.08,
+   "y": 0.0,
+   "yaw": 327.4,
+   "local_x": 183.72,
+   "local_z": -163.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor20",
+   "model": "FrostWild_IceArch",
+   "x": 1600.1,
+   "z": -334.21,
+   "y": 0.0,
+   "yaw": 244.5,
+   "local_x": 100.1,
+   "local_z": -184.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor21",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1499.47,
+   "z": -252.93,
+   "y": 0.0,
+   "yaw": 129.8,
+   "local_x": -0.53,
+   "local_z": -102.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor22",
+   "model": "FrostWild_FrozenRock",
+   "x": 1506.86,
+   "z": -223.22,
+   "y": 0.0,
+   "yaw": 269.4,
+   "local_x": 6.86,
+   "local_z": -73.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor23",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1555.57,
+   "z": -363.42,
+   "y": 0.0,
+   "yaw": 299.2,
+   "local_x": 55.57,
+   "local_z": -213.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor24",
+   "model": "FrostWild_IceArch",
+   "x": 1667.0,
+   "z": -284.74,
+   "y": 0.0,
+   "yaw": 0.0,
+   "local_x": 167.0,
+   "local_z": -134.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor25",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1481.19,
+   "z": -368.52,
+   "y": 0.0,
+   "yaw": 135.0,
+   "local_x": -18.81,
+   "local_z": -218.52,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor26",
+   "model": "FrostWild_FrozenRock",
+   "x": 1570.67,
+   "z": -229.74,
+   "y": 0.0,
+   "yaw": 268.5,
+   "local_x": 70.67,
+   "local_z": -79.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor27",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1478.76,
+   "z": -394.64,
+   "y": 0.0,
+   "yaw": 283.6,
+   "local_x": -21.24,
+   "local_z": -244.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor28",
+   "model": "FrostWild_IceArch",
+   "x": 1510.62,
+   "z": -265.07,
+   "y": 0.0,
+   "yaw": 324.4,
+   "local_x": 10.62,
+   "local_z": -115.07,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor29",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1579.65,
+   "z": -241.22,
+   "y": 0.0,
+   "yaw": 357.4,
+   "local_x": 79.65,
+   "local_z": -91.22,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor30",
+   "model": "FrostWild_FrozenRock",
+   "x": 1482.18,
+   "z": -328.02,
+   "y": 0.0,
+   "yaw": 46.0,
+   "local_x": -17.82,
+   "local_z": -178.02,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor31",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1555.77,
+   "z": -227.43,
+   "y": 0.0,
+   "yaw": 41.5,
+   "local_x": 55.77,
+   "local_z": -77.43,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor32",
+   "model": "FrostWild_IceArch",
+   "x": 1512.71,
+   "z": -310.87,
+   "y": 0.0,
+   "yaw": 299.2,
+   "local_x": 12.71,
+   "local_z": -160.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor33",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1521.88,
+   "z": -239.45,
+   "y": 0.0,
+   "yaw": 283.7,
+   "local_x": 21.88,
+   "local_z": -89.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor34",
+   "model": "FrostWild_FrozenRock",
+   "x": 1489.92,
+   "z": -340.72,
+   "y": 0.0,
+   "yaw": 15.9,
+   "local_x": -10.08,
+   "local_z": -190.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor35",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1539.12,
+   "z": -360.66,
+   "y": 0.0,
+   "yaw": 47.0,
+   "local_x": 39.12,
+   "local_z": -210.66,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor36",
+   "model": "FrostWild_IceArch",
+   "x": 1493.75,
+   "z": -360.29,
+   "y": 0.0,
+   "yaw": 334.8,
+   "local_x": -6.25,
+   "local_z": -210.29,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor37",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1662.65,
+   "z": -326.46,
+   "y": 0.0,
+   "yaw": 151.0,
+   "local_x": 162.65,
+   "local_z": -176.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor38",
+   "model": "FrostWild_FrozenRock",
+   "x": 1476.12,
+   "z": -380.66,
+   "y": 0.0,
+   "yaw": 320.7,
+   "local_x": -23.88,
+   "local_z": -230.66,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor39",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1540.58,
+   "z": -248.46,
+   "y": 0.0,
+   "yaw": 109.6,
+   "local_x": 40.58,
+   "local_z": -98.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor40",
+   "model": "FrostWild_IceArch",
+   "x": 1550.89,
+   "z": -347.58,
+   "y": 0.0,
+   "yaw": 153.6,
+   "local_x": 50.89,
+   "local_z": -197.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor41",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1522.83,
+   "z": -256.32,
+   "y": 0.0,
+   "yaw": 29.5,
+   "local_x": 22.83,
+   "local_z": -106.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor42",
+   "model": "FrostWild_FrozenRock",
+   "x": 1536.99,
+   "z": -230.0,
+   "y": 0.0,
+   "yaw": 248.2,
+   "local_x": 36.99,
+   "local_z": -80.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor43",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1588.73,
+   "z": -343.88,
+   "y": 0.0,
+   "yaw": 256.3,
+   "local_x": 88.73,
+   "local_z": -193.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor44",
+   "model": "FrostWild_IceArch",
+   "x": 1653.3,
+   "z": -280.63,
+   "y": 0.0,
+   "yaw": 226.5,
+   "local_x": 153.3,
+   "local_z": -130.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor45",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1518.05,
+   "z": -379.44,
+   "y": 0.0,
+   "yaw": 88.4,
+   "local_x": 18.05,
+   "local_z": -229.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor46",
+   "model": "FrostWild_FrozenRock",
+   "x": 1595.26,
+   "z": -246.06,
+   "y": 0.0,
+   "yaw": 358.6,
+   "local_x": 95.26,
+   "local_z": -96.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor47",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1487.41,
+   "z": -315.1,
+   "y": 0.0,
+   "yaw": 199.1,
+   "local_x": -12.59,
+   "local_z": -165.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor48",
+   "model": "FrostWild_IceArch",
+   "x": 1566.84,
+   "z": -217.07,
+   "y": 0.0,
+   "yaw": 84.9,
+   "local_x": 66.84,
+   "local_z": -67.07,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor49",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1546.28,
+   "z": -391.56,
+   "y": 0.0,
+   "yaw": 147.7,
+   "local_x": 46.28,
+   "local_z": -241.56,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor50",
+   "model": "FrostWild_FrozenRock",
+   "x": 1633.71,
+   "z": -273.86,
+   "y": 0.0,
+   "yaw": 301.8,
+   "local_x": 133.71,
+   "local_z": -123.86,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor51",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1684.78,
+   "z": -284.4,
+   "y": 0.0,
+   "yaw": 198.4,
+   "local_x": 184.78,
+   "local_z": -134.4,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F3",
+   "id": "F3_decor52",
+   "model": "FrostWild_IceArch",
+   "x": 1530.35,
+   "z": -393.99,
+   "y": 0.0,
+   "yaw": 121.6,
+   "local_x": 30.35,
+   "local_z": -243.99,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor01",
+   "model": "FrostWild_Snowdrift",
+   "x": 1611.97,
+   "z": -169.58,
+   "y": 0.0,
+   "yaw": 306.0,
+   "local_x": 111.97,
+   "local_z": -19.58,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor02",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1656.09,
+   "z": -48.96,
+   "y": 0.0,
+   "yaw": 95.9,
+   "local_x": 156.09,
+   "local_z": 101.04,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor03",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1715.06,
+   "z": -67.86,
+   "y": 0.0,
+   "yaw": 146.7,
+   "local_x": 215.06,
+   "local_z": 82.14,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor04",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1611.27,
+   "z": -83.16,
+   "y": 0.0,
+   "yaw": 167.6,
+   "local_x": 111.27,
+   "local_z": 66.84,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor05",
+   "model": "FrostWild_Snowdrift",
+   "x": 1593.42,
+   "z": -134.35,
+   "y": 0.0,
+   "yaw": 350.3,
+   "local_x": 93.42,
+   "local_z": 15.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor06",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1693.55,
+   "z": -221.59,
+   "y": 0.0,
+   "yaw": 42.3,
+   "local_x": 193.55,
+   "local_z": -71.59,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor07",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1717.24,
+   "z": -225.33,
+   "y": 0.0,
+   "yaw": 237.3,
+   "local_x": 217.24,
+   "local_z": -75.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor08",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1569.77,
+   "z": -157.83,
+   "y": 0.0,
+   "yaw": 57.9,
+   "local_x": 69.77,
+   "local_z": -7.83,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor09",
+   "model": "FrostWild_Snowdrift",
+   "x": 1709.98,
+   "z": -46.12,
+   "y": 0.0,
+   "yaw": 315.5,
+   "local_x": 209.98,
+   "local_z": 103.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor10",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1597.45,
+   "z": -162.2,
+   "y": 0.0,
+   "yaw": 173.4,
+   "local_x": 97.45,
+   "local_z": -12.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor11",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1662.27,
+   "z": -30.95,
+   "y": 0.0,
+   "yaw": 41.3,
+   "local_x": 162.27,
+   "local_z": 119.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor12",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1667.1,
+   "z": -210.7,
+   "y": 0.0,
+   "yaw": 79.5,
+   "local_x": 167.1,
+   "local_z": -60.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor13",
+   "model": "FrostWild_Snowdrift",
+   "x": 1594.92,
+   "z": -94.94,
+   "y": 0.0,
+   "yaw": 228.7,
+   "local_x": 94.92,
+   "local_z": 55.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor14",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1574.21,
+   "z": -142.99,
+   "y": 0.0,
+   "yaw": 62.7,
+   "local_x": 74.21,
+   "local_z": 7.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor15",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1685.17,
+   "z": -23.56,
+   "y": 0.0,
+   "yaw": 335.8,
+   "local_x": 185.17,
+   "local_z": 126.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor16",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1596.82,
+   "z": -178.39,
+   "y": 0.0,
+   "yaw": 340.7,
+   "local_x": 96.82,
+   "local_z": -28.39,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor17",
+   "model": "FrostWild_Snowdrift",
+   "x": 1595.31,
+   "z": -113.33,
+   "y": 0.0,
+   "yaw": 112.7,
+   "local_x": 95.31,
+   "local_z": 36.67,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor18",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1581.0,
+   "z": -167.72,
+   "y": 0.0,
+   "yaw": 110.4,
+   "local_x": 81.0,
+   "local_z": -17.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor19",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1710.91,
+   "z": -25.44,
+   "y": 0.0,
+   "yaw": 93.5,
+   "local_x": 210.91,
+   "local_z": 124.56,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor20",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1662.52,
+   "z": -68.94,
+   "y": 0.0,
+   "yaw": 171.5,
+   "local_x": 162.52,
+   "local_z": 81.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor21",
+   "model": "FrostWild_Snowdrift",
+   "x": 1683.75,
+   "z": -36.73,
+   "y": 0.0,
+   "yaw": 305.5,
+   "local_x": 183.75,
+   "local_z": 113.27,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor22",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1718.79,
+   "z": -149.23,
+   "y": 0.0,
+   "yaw": 26.4,
+   "local_x": 218.79,
+   "local_z": 0.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor23",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1698.17,
+   "z": -91.44,
+   "y": 0.0,
+   "yaw": 176.1,
+   "local_x": 198.17,
+   "local_z": 58.56,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor24",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1722.07,
+   "z": -250.64,
+   "y": 0.0,
+   "yaw": 331.3,
+   "local_x": 222.07,
+   "local_z": -100.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor25",
+   "model": "FrostWild_Snowdrift",
+   "x": 1578.77,
+   "z": -121.39,
+   "y": 0.0,
+   "yaw": 314.0,
+   "local_x": 78.77,
+   "local_z": 28.61,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor26",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1725.97,
+   "z": -132.13,
+   "y": 0.0,
+   "yaw": 146.2,
+   "local_x": 225.97,
+   "local_z": 17.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor27",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1727.42,
+   "z": -72.45,
+   "y": 0.0,
+   "yaw": 227.3,
+   "local_x": 227.42,
+   "local_z": 77.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor28",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1678.33,
+   "z": -217.51,
+   "y": 0.0,
+   "yaw": 6.9,
+   "local_x": 178.33,
+   "local_z": -67.51,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor29",
+   "model": "FrostWild_Snowdrift",
+   "x": 1679.67,
+   "z": -192.64,
+   "y": 0.0,
+   "yaw": 174.1,
+   "local_x": 179.67,
+   "local_z": -42.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor30",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1710.22,
+   "z": -164.1,
+   "y": 0.0,
+   "yaw": 204.8,
+   "local_x": 210.22,
+   "local_z": -14.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor31",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1739.17,
+   "z": -184.88,
+   "y": 0.0,
+   "yaw": 144.3,
+   "local_x": 239.17,
+   "local_z": -34.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor32",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1726.78,
+   "z": -197.0,
+   "y": 0.0,
+   "yaw": 201.7,
+   "local_x": 226.78,
+   "local_z": -47.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor33",
+   "model": "FrostWild_Snowdrift",
+   "x": 1653.33,
+   "z": -203.46,
+   "y": 0.0,
+   "yaw": 118.0,
+   "local_x": 153.33,
+   "local_z": -53.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor34",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1704.4,
+   "z": -106.99,
+   "y": 0.0,
+   "yaw": 67.1,
+   "local_x": 204.4,
+   "local_z": 43.01,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor35",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1701.95,
+   "z": -15.22,
+   "y": 0.0,
+   "yaw": 121.5,
+   "local_x": 201.95,
+   "local_z": 134.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor36",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1740.5,
+   "z": -169.38,
+   "y": 0.0,
+   "yaw": 125.8,
+   "local_x": 240.5,
+   "local_z": -19.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor37",
+   "model": "FrostWild_Snowdrift",
+   "x": 1669.41,
+   "z": -80.13,
+   "y": 0.0,
+   "yaw": 28.4,
+   "local_x": 169.41,
+   "local_z": 69.87,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor38",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1629.51,
+   "z": -184.63,
+   "y": 0.0,
+   "yaw": 222.8,
+   "local_x": 129.51,
+   "local_z": -34.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor39",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1709.47,
+   "z": -241.91,
+   "y": 0.0,
+   "yaw": 280.3,
+   "local_x": 209.47,
+   "local_z": -91.91,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor40",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1726.14,
+   "z": -103.95,
+   "y": 0.0,
+   "yaw": 163.2,
+   "local_x": 226.14,
+   "local_z": 46.05,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor41",
+   "model": "FrostWild_Snowdrift",
+   "x": 1729.96,
+   "z": -236.41,
+   "y": 0.0,
+   "yaw": 289.2,
+   "local_x": 229.96,
+   "local_z": -86.41,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor42",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1730.92,
+   "z": -214.45,
+   "y": 0.0,
+   "yaw": 13.5,
+   "local_x": 230.92,
+   "local_z": -64.45,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor43",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1640.87,
+   "z": -64.9,
+   "y": 0.0,
+   "yaw": 255.4,
+   "local_x": 140.87,
+   "local_z": 85.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor44",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1723.91,
+   "z": -52.07,
+   "y": 0.0,
+   "yaw": 42.3,
+   "local_x": 223.91,
+   "local_z": 97.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor45",
+   "model": "FrostWild_Snowdrift",
+   "x": 1687.24,
+   "z": -182.02,
+   "y": 0.0,
+   "yaw": 175.4,
+   "local_x": 187.24,
+   "local_z": -32.02,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor46",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1697.91,
+   "z": -29.12,
+   "y": 0.0,
+   "yaw": 319.1,
+   "local_x": 197.91,
+   "local_z": 120.88,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor47",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1707.98,
+   "z": -137.06,
+   "y": 0.0,
+   "yaw": 324.1,
+   "local_x": 207.98,
+   "local_z": 12.94,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor48",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1682.58,
+   "z": -80.72,
+   "y": 0.0,
+   "yaw": 192.0,
+   "local_x": 182.58,
+   "local_z": 69.28,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor49",
+   "model": "FrostWild_Snowdrift",
+   "x": 1710.33,
+   "z": -200.08,
+   "y": 0.0,
+   "yaw": 121.4,
+   "local_x": 210.33,
+   "local_z": -50.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor50",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1697.57,
+   "z": -56.97,
+   "y": 0.0,
+   "yaw": 25.8,
+   "local_x": 197.57,
+   "local_z": 93.03,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor51",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1741.24,
+   "z": -129.71,
+   "y": 0.0,
+   "yaw": 356.0,
+   "local_x": 241.24,
+   "local_z": 20.29,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F4",
+   "id": "F4_decor52",
+   "model": "FrostWild_AuroraCrystal",
+   "x": 1622.76,
+   "z": -206.79,
+   "y": 0.0,
+   "yaw": 181.3,
+   "local_x": 122.76,
+   "local_z": -56.79,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor01",
+   "model": "FrostWild_FrozenRock",
+   "x": 1645.32,
+   "z": 26.77,
+   "y": 0.0,
+   "yaw": 205.7,
+   "local_x": 145.32,
+   "local_z": 176.77,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor02",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1480.96,
+   "z": 19.94,
+   "y": 0.0,
+   "yaw": 354.7,
+   "local_x": -19.04,
+   "local_z": 169.94,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor03",
+   "model": "FrostWild_Snowdrift",
+   "x": 1622.43,
+   "z": 7.7,
+   "y": 0.0,
+   "yaw": 330.3,
+   "local_x": 122.43,
+   "local_z": 157.7,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor04",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1625.98,
+   "z": -5.22,
+   "y": 0.0,
+   "yaw": 278.6,
+   "local_x": 125.98,
+   "local_z": 144.78,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor05",
+   "model": "FrostWild_FrozenRock",
+   "x": 1606.23,
+   "z": 41.19,
+   "y": 0.0,
+   "yaw": 224.9,
+   "local_x": 106.23,
+   "local_z": 191.19,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor06",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1462.84,
+   "z": 46.5,
+   "y": 0.0,
+   "yaw": 181.4,
+   "local_x": -37.16,
+   "local_z": 196.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor07",
+   "model": "FrostWild_Snowdrift",
+   "x": 1623.93,
+   "z": 62.1,
+   "y": 0.0,
+   "yaw": 114.2,
+   "local_x": 123.93,
+   "local_z": 212.1,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor08",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1596.33,
+   "z": -19.82,
+   "y": 0.0,
+   "yaw": 83.4,
+   "local_x": 96.33,
+   "local_z": 130.18,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor09",
+   "model": "FrostWild_FrozenRock",
+   "x": 1582.48,
+   "z": -47.54,
+   "y": 0.0,
+   "yaw": 233.2,
+   "local_x": 82.48,
+   "local_z": 102.46,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor10",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1587.26,
+   "z": 72.65,
+   "y": 0.0,
+   "yaw": 2.3,
+   "local_x": 87.26,
+   "local_z": 222.65,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor11",
+   "model": "FrostWild_Snowdrift",
+   "x": 1646.46,
+   "z": 40.64,
+   "y": 0.0,
+   "yaw": 118.9,
+   "local_x": 146.46,
+   "local_z": 190.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor12",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1474.14,
+   "z": -38.29,
+   "y": 0.0,
+   "yaw": 313.2,
+   "local_x": -25.86,
+   "local_z": 111.71,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor13",
+   "model": "FrostWild_FrozenRock",
+   "x": 1642.89,
+   "z": 8.17,
+   "y": 0.0,
+   "yaw": 24.7,
+   "local_x": 142.89,
+   "local_z": 158.17,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor14",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1531.17,
+   "z": -81.5,
+   "y": 0.0,
+   "yaw": 37.7,
+   "local_x": 31.17,
+   "local_z": 68.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor15",
+   "model": "FrostWild_Snowdrift",
+   "x": 1555.32,
+   "z": 67.08,
+   "y": 0.0,
+   "yaw": 235.0,
+   "local_x": 55.32,
+   "local_z": 217.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor16",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1595.26,
+   "z": 48.47,
+   "y": 0.0,
+   "yaw": 228.5,
+   "local_x": 95.26,
+   "local_z": 198.47,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor17",
+   "model": "FrostWild_FrozenRock",
+   "x": 1485.68,
+   "z": -56.77,
+   "y": 0.0,
+   "yaw": 328.1,
+   "local_x": -14.32,
+   "local_z": 93.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor18",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1429.35,
+   "z": 66.25,
+   "y": 0.0,
+   "yaw": 200.8,
+   "local_x": -70.65,
+   "local_z": 216.25,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor19",
+   "model": "FrostWild_Snowdrift",
+   "x": 1611.76,
+   "z": -13.0,
+   "y": 0.0,
+   "yaw": 349.6,
+   "local_x": 111.76,
+   "local_z": 137.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor20",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1452.29,
+   "z": 20.81,
+   "y": 0.0,
+   "yaw": 7.1,
+   "local_x": -47.71,
+   "local_z": 170.81,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor21",
+   "model": "FrostWild_FrozenRock",
+   "x": 1473.78,
+   "z": 79.79,
+   "y": 0.0,
+   "yaw": 241.1,
+   "local_x": -26.22,
+   "local_z": 229.79,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor22",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1501.95,
+   "z": -66.24,
+   "y": 0.0,
+   "yaw": 238.5,
+   "local_x": 1.95,
+   "local_z": 83.76,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor23",
+   "model": "FrostWild_Snowdrift",
+   "x": 1516.74,
+   "z": 91.33,
+   "y": 0.0,
+   "yaw": 307.9,
+   "local_x": 16.74,
+   "local_z": 241.33,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor24",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1469.97,
+   "z": -22.45,
+   "y": 0.0,
+   "yaw": 114.4,
+   "local_x": -30.03,
+   "local_z": 127.55,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor25",
+   "model": "FrostWild_FrozenRock",
+   "x": 1630.46,
+   "z": 25.2,
+   "y": 0.0,
+   "yaw": 6.9,
+   "local_x": 130.46,
+   "local_z": 175.2,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor26",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1423.39,
+   "z": 81.93,
+   "y": 0.0,
+   "yaw": 183.5,
+   "local_x": -76.61,
+   "local_z": 231.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor27",
+   "model": "FrostWild_Snowdrift",
+   "x": 1441.17,
+   "z": 50.61,
+   "y": 0.0,
+   "yaw": 298.9,
+   "local_x": -58.83,
+   "local_z": 200.61,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor28",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1548.63,
+   "z": 83.93,
+   "y": 0.0,
+   "yaw": 352.4,
+   "local_x": 48.63,
+   "local_z": 233.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor29",
+   "model": "FrostWild_FrozenRock",
+   "x": 1571.24,
+   "z": -55.7,
+   "y": 0.0,
+   "yaw": 226.5,
+   "local_x": 71.24,
+   "local_z": 94.3,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor30",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1519.19,
+   "z": -44.94,
+   "y": 0.0,
+   "yaw": 251.9,
+   "local_x": 19.19,
+   "local_z": 105.06,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor31",
+   "model": "FrostWild_Snowdrift",
+   "x": 1562.56,
+   "z": 80.48,
+   "y": 0.0,
+   "yaw": 162.3,
+   "local_x": 62.56,
+   "local_z": 230.48,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor32",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1447.8,
+   "z": 34.56,
+   "y": 0.0,
+   "yaw": 328.9,
+   "local_x": -52.2,
+   "local_z": 184.56,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor33",
+   "model": "FrostWild_FrozenRock",
+   "x": 1502.0,
+   "z": -48.5,
+   "y": 0.0,
+   "yaw": 223.9,
+   "local_x": 2.0,
+   "local_z": 101.5,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor34",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1569.87,
+   "z": 51.8,
+   "y": 0.0,
+   "yaw": 136.4,
+   "local_x": 69.87,
+   "local_z": 201.8,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor35",
+   "model": "FrostWild_Snowdrift",
+   "x": 1482.22,
+   "z": 63.85,
+   "y": 0.0,
+   "yaw": 137.3,
+   "local_x": -17.78,
+   "local_z": 213.85,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor36",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1569.86,
+   "z": -35.31,
+   "y": 0.0,
+   "yaw": 231.9,
+   "local_x": 69.86,
+   "local_z": 114.69,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor37",
+   "model": "FrostWild_FrozenRock",
+   "x": 1517.47,
+   "z": -77.87,
+   "y": 0.0,
+   "yaw": 287.6,
+   "local_x": 17.47,
+   "local_z": 72.13,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor38",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1490.19,
+   "z": 74.71,
+   "y": 0.0,
+   "yaw": 301.3,
+   "local_x": -9.81,
+   "local_z": 224.71,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor39",
+   "model": "FrostWild_Snowdrift",
+   "x": 1658.44,
+   "z": 33.81,
+   "y": 0.0,
+   "yaw": 83.0,
+   "local_x": 158.44,
+   "local_z": 183.81,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor40",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1591.94,
+   "z": 15.31,
+   "y": 0.0,
+   "yaw": 297.0,
+   "local_x": 91.94,
+   "local_z": 165.31,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor41",
+   "model": "FrostWild_FrozenRock",
+   "x": 1472.85,
+   "z": 38.17,
+   "y": 0.0,
+   "yaw": 55.2,
+   "local_x": -27.15,
+   "local_z": 188.17,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor42",
+   "model": "FrostWild_IcicleCluster",
+   "x": 1491.13,
+   "z": -35.77,
+   "y": 0.0,
+   "yaw": 187.1,
+   "local_x": -8.87,
+   "local_z": 114.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor43",
+   "model": "FrostWild_Snowdrift",
+   "x": 1442.72,
+   "z": 81.92,
+   "y": 0.0,
+   "yaw": 121.2,
+   "local_x": -57.28,
+   "local_z": 231.92,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor44",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1583.42,
+   "z": -6.24,
+   "y": 0.0,
+   "yaw": 50.6,
+   "local_x": 83.42,
+   "local_z": 143.76,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "F5",
+   "id": "F5_decor45",
+   "model": "FrostWild_FrozenRock",
+   "x": 1594.63,
+   "z": 33.93,
+   "y": 0.0,
+   "yaw": 260.3,
+   "local_x": 94.63,
+   "local_z": 183.93,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast00",
+   "model": "FrostWild_Ridge",
+   "x": 1495.27,
+   "z": -405.96,
+   "y": 0.0,
+   "yaw": 88.9,
+   "local_x": -4.73,
+   "local_z": -255.96,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast01",
+   "model": "FrostWild_FrozenRock",
+   "x": 1536.92,
+   "z": -403.32,
+   "y": 0.0,
+   "yaw": 6.4,
+   "local_x": 36.92,
+   "local_z": -253.32,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast02",
+   "model": "FrostWild_Ridge",
+   "x": 1559.03,
+   "z": -399.1,
+   "y": 0.0,
+   "yaw": 103.3,
+   "local_x": 59.03,
+   "local_z": -249.1,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast03",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1596.88,
+   "z": -386.96,
+   "y": 0.0,
+   "yaw": 241.8,
+   "local_x": 96.88,
+   "local_z": -236.96,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast04",
+   "model": "FrostWild_Ridge",
+   "x": 1618.53,
+   "z": -376.91,
+   "y": 0.0,
+   "yaw": 117.6,
+   "local_x": 118.53,
+   "local_z": -226.91,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast05",
+   "model": "FrostWild_FrozenRock",
+   "x": 1642.05,
+   "z": -362.98,
+   "y": 0.0,
+   "yaw": 57.7,
+   "local_x": 142.05,
+   "local_z": -212.98,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast06",
+   "model": "FrostWild_Ridge",
+   "x": 1665.2,
+   "z": -345.57,
+   "y": 0.0,
+   "yaw": 130.2,
+   "local_x": 165.2,
+   "local_z": -195.57,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast07",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1695.04,
+   "z": -315.82,
+   "y": 0.0,
+   "yaw": 299.4,
+   "local_x": 195.04,
+   "local_z": -165.82,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast08",
+   "model": "FrostWild_Ridge",
+   "x": 1712.05,
+   "z": -293.42,
+   "y": 0.0,
+   "yaw": 145.9,
+   "local_x": 212.05,
+   "local_z": -143.42,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast09",
+   "model": "FrostWild_FrozenRock",
+   "x": 1724.14,
+   "z": -273.68,
+   "y": 0.0,
+   "yaw": 56.1,
+   "local_x": 224.14,
+   "local_z": -123.68,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast10",
+   "model": "FrostWild_Ridge",
+   "x": 1739.66,
+   "z": -240.01,
+   "y": 0.0,
+   "yaw": 159.4,
+   "local_x": 239.66,
+   "local_z": -90.01,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast11",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1748.44,
+   "z": -211.74,
+   "y": 0.0,
+   "yaw": 258.1,
+   "local_x": 248.44,
+   "local_z": -61.74,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast12",
+   "model": "FrostWild_Ridge",
+   "x": 1754.78,
+   "z": -174.95,
+   "y": 0.0,
+   "yaw": 174.4,
+   "local_x": 254.78,
+   "local_z": -24.95,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast13",
+   "model": "FrostWild_FrozenRock",
+   "x": 1755.96,
+   "z": -145.62,
+   "y": 0.0,
+   "yaw": 145.0,
+   "local_x": 255.96,
+   "local_z": 4.38,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast14",
+   "model": "FrostWild_Ridge",
+   "x": 1754.85,
+   "z": -125.75,
+   "y": 0.0,
+   "yaw": 185.4,
+   "local_x": 254.85,
+   "local_z": 24.25,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast15",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1747.14,
+   "z": -83.25,
+   "y": 0.0,
+   "yaw": 32.6,
+   "local_x": 247.14,
+   "local_z": 66.75,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast16",
+   "model": "FrostWild_Ridge",
+   "x": 1740.3,
+   "z": -61.73,
+   "y": 0.0,
+   "yaw": 200.2,
+   "local_x": 240.3,
+   "local_z": 88.27,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast17",
+   "model": "FrostWild_FrozenRock",
+   "x": 1725.85,
+   "z": -29.46,
+   "y": 0.0,
+   "yaw": 150.1,
+   "local_x": 225.85,
+   "local_z": 120.54,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast18",
+   "model": "FrostWild_Ridge",
+   "x": 1713.72,
+   "z": -9.08,
+   "y": 0.0,
+   "yaw": 213.4,
+   "local_x": 213.72,
+   "local_z": 140.92,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast19",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1687.54,
+   "z": 24.26,
+   "y": 0.0,
+   "yaw": 103.4,
+   "local_x": 187.54,
+   "local_z": 174.26,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast20",
+   "model": "FrostWild_Ridge",
+   "x": 1666.24,
+   "z": 44.68,
+   "y": 0.0,
+   "yaw": 229.5,
+   "local_x": 166.24,
+   "local_z": 194.68,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast21",
+   "model": "FrostWild_FrozenRock",
+   "x": 1645.64,
+   "z": 60.54,
+   "y": 0.0,
+   "yaw": 193.4,
+   "local_x": 145.64,
+   "local_z": 210.54,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast22",
+   "model": "FrostWild_Ridge",
+   "x": 1621.88,
+   "z": 75.12,
+   "y": 0.0,
+   "yaw": 241.6,
+   "local_x": 121.88,
+   "local_z": 225.12,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast23",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1593.22,
+   "z": 88.42,
+   "y": 0.0,
+   "yaw": 51.8,
+   "local_x": 93.22,
+   "local_z": 238.42,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast24",
+   "model": "FrostWild_Ridge",
+   "x": 1566.57,
+   "z": 97.19,
+   "y": 0.0,
+   "yaw": 254.9,
+   "local_x": 66.57,
+   "local_z": 247.19,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast25",
+   "model": "FrostWild_FrozenRock",
+   "x": 1530.05,
+   "z": 104.23,
+   "y": 0.0,
+   "yaw": 353.9,
+   "local_x": 30.05,
+   "local_z": 254.23,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast26",
+   "model": "FrostWild_Ridge",
+   "x": 1501.43,
+   "z": 106.0,
+   "y": 0.0,
+   "yaw": 269.7,
+   "local_x": 1.43,
+   "local_z": 256.0,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast27",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1474.73,
+   "z": 104.75,
+   "y": 0.0,
+   "yaw": 289.0,
+   "local_x": -25.27,
+   "local_z": 254.75,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast28",
+   "model": "FrostWild_Ridge",
+   "x": 1434.36,
+   "z": 97.44,
+   "y": 0.0,
+   "yaw": 284.9,
+   "local_x": -65.64,
+   "local_z": 247.44,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast29",
+   "model": "FrostWild_FrozenRock",
+   "x": 1412.66,
+   "z": 90.64,
+   "y": 0.0,
+   "yaw": 353.0,
+   "local_x": -87.34,
+   "local_z": 240.64,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast30",
+   "model": "FrostWild_Ridge",
+   "x": 1378.53,
+   "z": 75.35,
+   "y": 0.0,
+   "yaw": 298.3,
+   "local_x": -121.47,
+   "local_z": 225.35,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast31",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1358.31,
+   "z": 63.21,
+   "y": 0.0,
+   "yaw": 39.3,
+   "local_x": -141.69,
+   "local_z": 213.21,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast32",
+   "model": "FrostWild_Ridge",
+   "x": 1326.33,
+   "z": 38.08,
+   "y": 0.0,
+   "yaw": 312.7,
+   "local_x": -173.67,
+   "local_z": 188.08,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast38",
+   "model": "FrostWild_Ridge",
+   "x": 1245.2,
+   "z": -125.2,
+   "y": 0.0,
+   "yaw": 354.4,
+   "local_x": -254.8,
+   "local_z": 24.8,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast39",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1244.07,
+   "z": -144.14,
+   "y": 0.0,
+   "yaw": 359.8,
+   "local_x": -255.93,
+   "local_z": 5.86,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast40",
+   "model": "FrostWild_Ridge",
+   "x": 1246.57,
+   "z": -186.17,
+   "y": 0.0,
+   "yaw": 8.1,
+   "local_x": -253.43,
+   "local_z": -36.17,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast41",
+   "model": "FrostWild_FrozenRock",
+   "x": 1250.59,
+   "z": -207.72,
+   "y": 0.0,
+   "yaw": 91.9,
+   "local_x": -249.41,
+   "local_z": -57.72,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast42",
+   "model": "FrostWild_Ridge",
+   "x": 1260.7,
+   "z": -240.96,
+   "y": 0.0,
+   "yaw": 20.8,
+   "local_x": -239.3,
+   "local_z": -90.96,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast43",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1271.41,
+   "z": -265.25,
+   "y": 0.0,
+   "yaw": 233.4,
+   "local_x": -228.59,
+   "local_z": -115.25,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast44",
+   "model": "FrostWild_Ridge",
+   "x": 1292.48,
+   "z": -299.91,
+   "y": 0.0,
+   "yaw": 35.8,
+   "local_x": -207.52,
+   "local_z": -149.91,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast45",
+   "model": "FrostWild_FrozenRock",
+   "x": 1310.97,
+   "z": -322.63,
+   "y": 0.0,
+   "yaw": 101.9,
+   "local_x": -189.03,
+   "local_z": -172.63,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast46",
+   "model": "FrostWild_Ridge",
+   "x": 1330.08,
+   "z": -341.48,
+   "y": 0.0,
+   "yaw": 48.4,
+   "local_x": -169.92,
+   "local_z": -191.48,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast47",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1352.28,
+   "z": -359.08,
+   "y": 0.0,
+   "yaw": 210.9,
+   "local_x": -147.72,
+   "local_z": -209.08,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast48",
+   "model": "FrostWild_Ridge",
+   "x": 1375.15,
+   "z": -373.49,
+   "y": 0.0,
+   "yaw": 60.8,
+   "local_x": -124.85,
+   "local_z": -223.49,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast49",
+   "model": "FrostWild_FrozenRock",
+   "x": 1406.81,
+   "z": -388.44,
+   "y": 0.0,
+   "yaw": 41.9,
+   "local_x": -93.19,
+   "local_z": -238.44,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast50",
+   "model": "FrostWild_Ridge",
+   "x": 1442.26,
+   "z": -399.4,
+   "y": 0.0,
+   "yaw": 77.0,
+   "local_x": -57.74,
+   "local_z": -249.4,
+   "fp": [
+    "rect",
+    26,
+    10
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  },
+  {
+   "area": "Coast",
+   "id": "coast51",
+   "model": "FrostWild_IcicleSpire",
+   "x": 1468.06,
+   "z": -404.0,
+   "y": 0.0,
+   "yaw": 318.8,
+   "local_x": -31.94,
+   "local_z": -254.0,
+   "fp": [
+    "circle",
+    4
+   ],
+   "note": "",
+   "label": null,
+   "kind": "decor"
+  }
+ ]
+}
