@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='shot' content='128 128 transparent'><style>
+@font-face { font-family: Fredoka; src: url(fonts/Fredoka.ttf); font-weight: 300 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 844px; height: 390px; overflow: hidden; }
+body { font-family: Nunito, sans-serif; font-weight: 900; color: #302858; position: relative;
+       background: #8fd3f0 center/cover; }
+.title { font-family: Fredoka; font-weight: 600; }
+.num { font-family: Fredoka; font-weight: 600; }
+.dim { position: absolute; inset: 0; background: rgba(32, 24, 64, .45); }
+.blur { position: absolute; inset: 0; background: inherit; filter: blur(3px) saturate(.9); }
+/* HUD */
+.pill { background: #302858; color: #fff; border: 2.5px solid #1d1838; border-radius: 999px;
+        display: flex; align-items: center; gap: 6px; padding: 0 10px 0 4px; height: 34px;
+        box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.pill .big { font-family: Fredoka; font-weight: 600; font-size: 15px; line-height: 1; }
+.pill .small { font-size: 9px; color: #9be66b; line-height: 1.1; }
+.badge-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.chip { height: 20px; border-radius: 999px; border: 2px solid #1d1838; color: #fff; font-size: 10px;
+        display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.tile { width: 54px; height: 50px; border-radius: 12px; border: 2.5px solid #302858; color: #fff;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        font-size: 10px; position: relative; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.tile .lab { font-family: Fredoka; font-weight: 600; font-size: 10.5px; }
+.dot { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; border-radius: 9px;
+       background: #FF3B5C; border: 2px solid #fff; color: #fff; font-size: 10px; display: grid; place-items: center;
+       font-family: Fredoka; padding: 0 3px; }
+.newtag { position: absolute; top: -8px; left: -6px; background: #FFD23F; color: #302858; border: 2px solid #302858;
+          border-radius: 6px; font-size: 8px; padding: 0 3px; font-family: Fredoka; }
+/* windows */
+.win { position: absolute; background: #FFF6DF; border: 3.5px solid #302858; border-radius: 20px;
+       box-shadow: 0 6px 0 rgba(48,40,88,.35); overflow: visible; }
+.win .head { height: 44px; border-radius: 16px 16px 0 0; display: flex; align-items: center; padding-left: 64px;
+             gap: 8px; border-bottom: 3px solid #302858; position: relative; }
+.win .head .t { font-family: Fredoka; font-weight: 600; font-size: 22px; color: #fff;
+                text-shadow: 0 2px 0 rgba(48,40,88,.45); }
+.win .corner { position: absolute; left: -12px; top: -14px; width: 66px; height: 66px; border-radius: 50%;
+               background: #FFF6DF; border: 3.5px solid #302858; display: grid; place-items: center; }
+.x { position: absolute; right: 8px; top: 6px; width: 32px; height: 30px; border-radius: 10px; background: #FF6B6B;
+     border: 2.5px solid #302858; box-shadow: 0 3px 0 #C94545; display: grid; place-items: center; }
+.btn { border: 2.5px solid #302858; border-radius: 12px; color: #fff; font-family: Fredoka; font-weight: 600;
+       display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 30px; padding: 0 10px;
+       font-size: 13px; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.tab { border: 2.5px solid #302858; border-radius: 12px 12px 0 0; height: 28px; padding: 0 9px; display: inline-flex;
+       align-items: center; gap: 4px; font-family: Fredoka; font-weight: 600; font-size: 12.5px; background: #FAEDCE;
+       color: #302858; border-bottom: none; }
+.tab.on { background: #fff; height: 32px; }
+.panel { background: #FAEDCE; border-radius: 14px; }
+.card { width: 98px; height: 104px; border-radius: 12px; border: 3px solid; position: relative; background: #fff;
+        overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+.card img { width: 54px; height: 54px; object-fit: contain; margin-top: 4px; }
+.card .nm { font-family: Fredoka; font-weight: 600; font-size: 11px; line-height: 1.05; text-align: center; }
+.card .odds { font-size: 9.5px; color: #706894; }
+.card .rib { position: absolute; bottom: 0; left: 0; right: 0; height: 16px; color: #fff; font-family: Fredoka;
+             font-size: 9.5px; display: grid; place-items: center; letter-spacing: .3px; }
+.tag { position: absolute; top: 3px; left: 3px; background: #302858; color: #fff; font-size: 7.5px; border-radius: 5px;
+       padding: 1px 4px; font-family: Fredoka; }
+.row { display: flex; align-items: center; }
+.sec { color: #706894; }
+.note { position: absolute; background: #fff; border: 2px dashed #A27BFF; color: #302858; border-radius: 10px;
+        font-size: 9.5px; padding: 4px 7px; font-weight: 800; line-height: 1.25; }
+.note b { color: #6E4FC9; }
+.bar { height: 12px; border-radius: 6px; background: #E8D9B5; border: 2px solid #302858; overflow: hidden; }
+.bar > i { display: block; height: 100%; }
+ html,body{width:128px;height:128px;background:transparent!important}</style></head><body>
+          <svg style="position:absolute;inset:0" width="128" height="128" viewBox="0 0 24 24">
+            <defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78FFEB"/><stop offset=".5" stop-color="#FFD54A"/>
+              <stop offset="1" stop-color="#FF7AC8"/></linearGradient></defs>
+            <path d="M12 1.6l3.1 6.6 7.1.8-5.3 4.9 1.4 7.1L12 17.5 5.7 21l1.4-7.1L1.8 9l7.1-.8z" fill="#FFD23F" stroke="#302858" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 4.6l2 4.3" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/></svg>
+          <div style="position:absolute;left:0;right:0;top:44px;text-align:center;font-family:Fredoka;font-weight:600;font-size:40px;color:#fff;
+            -webkit-text-stroke:7px #302858;paint-order:stroke fill">9</div></body></html>

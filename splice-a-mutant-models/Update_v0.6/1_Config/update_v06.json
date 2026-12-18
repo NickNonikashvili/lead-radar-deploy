@@ -1,0 +1,1684 @@
+{
+ "version": "0.6",
+ "based_on": "update_v05.json (only the parts below change or are new)",
+ "features": {
+  "LevelCap300": true,
+  "FrozenWild": true,
+  "AbyssWild": true,
+  "UpgraderReplacesSplicer": true,
+  "LegacySplicer": false,
+  "RebirthRelocksDoors": true,
+  "HideEggOddsInInventory": true,
+  "PerformanceLOD": true,
+  "PerformanceModeToggle": true,
+  "PostBreakCooldown": true,
+  "AutoAttackEnabled": true
+ },
+ "levels": {
+  "cap": 300,
+  "max_level_by_rebirth": [
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   147,
+   164,
+   181,
+   198,
+   215,
+   232,
+   249,
+   266,
+   283,
+   300
+  ],
+  "xp_keep_upto": 130,
+  "xp_growth_above": 1.03,
+  "xp_to_next": {
+   "1": 41,
+   "2": 140,
+   "3": 300,
+   "4": 520,
+   "5": 790,
+   "6": 1100,
+   "7": 1500,
+   "8": 2000,
+   "9": 2500,
+   "10": 3200,
+   "11": 3900,
+   "12": 4700,
+   "13": 5600,
+   "14": 6600,
+   "15": 7700,
+   "16": 8900,
+   "17": 10000,
+   "18": 12000,
+   "19": 13000,
+   "20": 15000,
+   "21": 17000,
+   "22": 19000,
+   "23": 21000,
+   "24": 24000,
+   "25": 26000,
+   "26": 29000,
+   "27": 32000,
+   "28": 36000,
+   "29": 39000,
+   "30": 43000,
+   "31": 47000,
+   "32": 52000,
+   "33": 57000,
+   "34": 62000,
+   "35": 67000,
+   "36": 73000,
+   "37": 79000,
+   "38": 86000,
+   "39": 93000,
+   "40": 100000,
+   "41": 110000,
+   "42": 120000,
+   "43": 130000,
+   "44": 140000,
+   "45": 150000,
+   "46": 160000,
+   "47": 170000,
+   "48": 180000,
+   "49": 200000,
+   "50": 210000,
+   "51": 230000,
+   "52": 240000,
+   "53": 260000,
+   "54": 280000,
+   "55": 290000,
+   "56": 310000,
+   "57": 340000,
+   "58": 360000,
+   "59": 380000,
+   "60": 410000,
+   "61": 430000,
+   "62": 460000,
+   "63": 490000,
+   "64": 520000,
+   "65": 560000,
+   "66": 590000,
+   "67": 630000,
+   "68": 670000,
+   "69": 710000,
+   "70": 750000,
+   "71": 800000,
+   "72": 850000,
+   "73": 900000,
+   "74": 950000,
+   "75": 1000000,
+   "76": 1100000,
+   "77": 1100000,
+   "78": 1200000,
+   "79": 1300000,
+   "80": 1300000,
+   "81": 1400000,
+   "82": 1500000,
+   "83": 1600000,
+   "84": 1700000,
+   "85": 1800000,
+   "86": 1900000,
+   "87": 2000000,
+   "88": 2100000,
+   "89": 2200000,
+   "90": 2300000,
+   "91": 2500000,
+   "92": 2600000,
+   "93": 2700000,
+   "94": 2900000,
+   "95": 3000000,
+   "96": 3200000,
+   "97": 3400000,
+   "98": 3600000,
+   "99": 3700000,
+   "100": 3900000,
+   "101": 4200000,
+   "102": 4400000,
+   "103": 4600000,
+   "104": 4800000,
+   "105": 5100000,
+   "106": 5400000,
+   "107": 5700000,
+   "108": 5900000,
+   "109": 6300000,
+   "110": 6600000,
+   "111": 6900000,
+   "112": 7300000,
+   "113": 7600000,
+   "114": 8000000,
+   "115": 8400000,
+   "116": 8900000,
+   "117": 9300000,
+   "118": 9800000,
+   "119": 10000000,
+   "120": 11000000,
+   "121": 11000000,
+   "122": 12000000,
+   "123": 13000000,
+   "124": 13000000,
+   "125": 14000000,
+   "126": 14000000,
+   "127": 15000000,
+   "128": 16000000,
+   "129": 17000000,
+   "130": 18000000,
+   "131": 18000000,
+   "132": 19000000,
+   "133": 19000000,
+   "134": 20000000,
+   "135": 20000000,
+   "136": 21000000,
+   "137": 22000000,
+   "138": 22000000,
+   "139": 23000000,
+   "140": 24000000,
+   "141": 24000000,
+   "142": 25000000,
+   "143": 26000000,
+   "144": 27000000,
+   "145": 27000000,
+   "146": 28000000,
+   "147": 29000000,
+   "148": 30000000,
+   "149": 31000000,
+   "150": 32000000,
+   "151": 33000000,
+   "152": 34000000,
+   "153": 35000000,
+   "154": 36000000,
+   "155": 37000000,
+   "156": 38000000,
+   "157": 39000000,
+   "158": 40000000,
+   "159": 41000000,
+   "160": 43000000,
+   "161": 44000000,
+   "162": 45000000,
+   "163": 46000000,
+   "164": 48000000,
+   "165": 49000000,
+   "166": 51000000,
+   "167": 52000000,
+   "168": 54000000,
+   "169": 56000000,
+   "170": 57000000,
+   "171": 59000000,
+   "172": 61000000,
+   "173": 62000000,
+   "174": 64000000,
+   "175": 66000000,
+   "176": 68000000,
+   "177": 70000000,
+   "178": 72000000,
+   "179": 75000000,
+   "180": 77000000,
+   "181": 79000000,
+   "182": 82000000,
+   "183": 84000000,
+   "184": 86000000,
+   "185": 89000000,
+   "186": 92000000,
+   "187": 94000000,
+   "188": 97000000,
+   "189": 100000000,
+   "190": 100000000,
+   "191": 110000000,
+   "192": 110000000,
+   "193": 110000000,
+   "194": 120000000,
+   "195": 120000000,
+   "196": 120000000,
+   "197": 130000000,
+   "198": 130000000,
+   "199": 130000000,
+   "200": 140000000,
+   "201": 140000000,
+   "202": 150000000,
+   "203": 150000000,
+   "204": 160000000,
+   "205": 160000000,
+   "206": 170000000,
+   "207": 170000000,
+   "208": 180000000,
+   "209": 180000000,
+   "210": 190000000,
+   "211": 190000000,
+   "212": 200000000,
+   "213": 200000000,
+   "214": 210000000,
+   "215": 220000000,
+   "216": 220000000,
+   "217": 230000000,
+   "218": 240000000,
+   "219": 240000000,
+   "220": 250000000,
+   "221": 260000000,
+   "222": 270000000,
+   "223": 270000000,
+   "224": 280000000,
+   "225": 290000000,
+   "226": 300000000,
+   "227": 310000000,
+   "228": 320000000,
+   "229": 330000000,
+   "230": 340000000,
+   "231": 350000000,
+   "232": 360000000,
+   "233": 370000000,
+   "234": 380000000,
+   "235": 390000000,
+   "236": 400000000,
+   "237": 410000000,
+   "238": 430000000,
+   "239": 440000000,
+   "240": 450000000,
+   "241": 470000000,
+   "242": 480000000,
+   "243": 490000000,
+   "244": 510000000,
+   "245": 520000000,
+   "246": 540000000,
+   "247": 560000000,
+   "248": 570000000,
+   "249": 590000000,
+   "250": 610000000,
+   "251": 630000000,
+   "252": 650000000,
+   "253": 660000000,
+   "254": 680000000,
+   "255": 710000000,
+   "256": 730000000,
+   "257": 750000000,
+   "258": 770000000,
+   "259": 790000000,
+   "260": 820000000,
+   "261": 840000000,
+   "262": 870000000,
+   "263": 890000000,
+   "264": 920000000,
+   "265": 950000000,
+   "266": 980000000,
+   "267": 1000000000,
+   "268": 1000000000,
+   "269": 1100000000,
+   "270": 1100000000,
+   "271": 1100000000,
+   "272": 1200000000,
+   "273": 1200000000,
+   "274": 1200000000,
+   "275": 1300000000,
+   "276": 1300000000,
+   "277": 1400000000,
+   "278": 1400000000,
+   "279": 1400000000,
+   "280": 1500000000,
+   "281": 1500000000,
+   "282": 1600000000,
+   "283": 1600000000,
+   "284": 1700000000,
+   "285": 1700000000,
+   "286": 1800000000,
+   "287": 1800000000,
+   "288": 1900000000,
+   "289": 1900000000,
+   "290": 2000000000,
+   "291": 2000000000,
+   "292": 2100000000,
+   "293": 2200000000,
+   "294": 2200000000,
+   "295": 2300000000,
+   "296": 2400000000,
+   "297": 2400000000,
+   "298": 2500000000,
+   "299": 2600000000
+  },
+  "bands": [
+   {
+    "band": "Starter zones (Simulator)",
+    "levels": "1-47",
+    "entry": "zone doors (level + Biomass)"
+   },
+   {
+    "band": "Level-50 island: Glowshroom Grove (Upgrader)",
+    "levels": "48-59",
+    "entry": "zone door, Lv 48"
+   },
+   {
+    "band": "Feral Wilds (existing)",
+    "levels": "5-65",
+    "entry": "area doors; final boss The Storm Tyrant Lv 65"
+   },
+   {
+    "band": "Frozen Wild (new)",
+    "levels": "55-105",
+    "entry": "portal after The Storm Tyrant; area doors inside"
+   },
+   {
+    "band": "Abyss Wild (new)",
+    "levels": "110-300",
+    "entry": "portal after The Blizzard Wyrm; area doors inside"
+   }
+  ]
+ },
+ "rebirth": {
+  "ResetDoors": true,
+  "ResetPortals": true,
+  "KeepUpgraderCooldown": true,
+  "TeleportToBase": true,
+  "RegionCheckHz": 3,
+  "rows": [
+   {
+    "rebirth": 1,
+    "need_level": 30,
+    "cost": 25000000,
+    "cost_vs_last": null,
+    "new_max_level": 40,
+    "income_mult_after": 1.5,
+    "luck_bonus_pct_after": 5,
+    "perk": "Auto-Hatch at stands"
+   },
+   {
+    "rebirth": 2,
+    "need_level": 40,
+    "cost": 220000000,
+    "cost_vs_last": 9,
+    "new_max_level": 50,
+    "income_mult_after": 2.0,
+    "luck_bonus_pct_after": 10,
+    "perk": "+2 garden slots"
+   },
+   {
+    "rebirth": 3,
+    "need_level": 50,
+    "cost": 1800000000,
+    "cost_vs_last": 8,
+    "new_max_level": 60,
+    "income_mult_after": 2.5,
+    "luck_bonus_pct_after": 15,
+    "perk": "4th pet slot"
+   },
+   {
+    "rebirth": 4,
+    "need_level": 60,
+    "cost": 14000000000,
+    "cost_vs_last": 7.5,
+    "new_max_level": 70,
+    "income_mult_after": 3.0,
+    "luck_bonus_pct_after": 20,
+    "perk": "Potion Mixer recipe: Luck Totem; +2 garden slots"
+   },
+   {
+    "rebirth": 5,
+    "need_level": 70,
+    "cost": 88000000000,
+    "cost_vs_last": 6.5,
+    "new_max_level": 80,
+    "income_mult_after": 3.5,
+    "luck_bonus_pct_after": 25,
+    "perk": "Rebirth hat: Helix Halo; 1 Essence of each element"
+   },
+   {
+    "rebirth": 6,
+    "need_level": 80,
+    "cost": 530000000000,
+    "cost_vs_last": 6,
+    "new_max_level": 90,
+    "income_mult_after": 4.0,
+    "luck_bonus_pct_after": 30,
+    "perk": "+2 garden slots"
+   },
+   {
+    "rebirth": 7,
+    "need_level": 90,
+    "cost": 2900000000000,
+    "cost_vs_last": 5.5,
+    "new_max_level": 100,
+    "income_mult_after": 4.5,
+    "luck_bonus_pct_after": 35,
+    "perk": "Stands hatch 3 at once"
+   },
+   {
+    "rebirth": 8,
+    "need_level": 100,
+    "cost": 12000000000000,
+    "cost_vs_last": 4,
+    "new_max_level": 110,
+    "income_mult_after": 5.0,
+    "luck_bonus_pct_after": 40,
+    "perk": ""
+   },
+   {
+    "rebirth": 9,
+    "need_level": 110,
+    "cost": 41000000000000,
+    "cost_vs_last": 3.5,
+    "new_max_level": 120,
+    "income_mult_after": 5.5,
+    "luck_bonus_pct_after": 45,
+    "perk": ""
+   },
+   {
+    "rebirth": 10,
+    "need_level": 120,
+    "cost": 100000000000000,
+    "cost_vs_last": 2.5,
+    "new_max_level": 130,
+    "income_mult_after": 6.0,
+    "luck_bonus_pct_after": 50,
+    "perk": "Gold name tag; 5th pet slot"
+   },
+   {
+    "rebirth": 11,
+    "need_level": 130,
+    "cost": 220000000000000,
+    "cost_vs_last": 2.2,
+    "new_max_level": 147,
+    "income_mult_after": 6.5,
+    "luck_bonus_pct_after": 55,
+    "perk": ""
+   },
+   {
+    "rebirth": 12,
+    "need_level": 147,
+    "cost": 450000000000000,
+    "cost_vs_last": 2,
+    "new_max_level": 164,
+    "income_mult_after": 7.0,
+    "luck_bonus_pct_after": 60,
+    "perk": "Upgrader: preview shows the next 3 stars"
+   },
+   {
+    "rebirth": 13,
+    "need_level": 164,
+    "cost": 800000000000000,
+    "cost_vs_last": 1.8,
+    "new_max_level": 181,
+    "income_mult_after": 7.5,
+    "luck_bonus_pct_after": 65,
+    "perk": ""
+   },
+   {
+    "rebirth": 14,
+    "need_level": 181,
+    "cost": 1200000000000000,
+    "cost_vs_last": 1.5,
+    "new_max_level": 198,
+    "income_mult_after": 8.0,
+    "luck_bonus_pct_after": 70,
+    "perk": ""
+   },
+   {
+    "rebirth": 15,
+    "need_level": 198,
+    "cost": 1800000000000000,
+    "cost_vs_last": 1.5,
+    "new_max_level": 215,
+    "income_mult_after": 8.5,
+    "luck_bonus_pct_after": 75,
+    "perk": "Rainbow name tag; +2 garden slots"
+   },
+   {
+    "rebirth": 16,
+    "need_level": 215,
+    "cost": 3100000000000000,
+    "cost_vs_last": 1.7,
+    "new_max_level": 232,
+    "income_mult_after": 9.0,
+    "luck_bonus_pct_after": 80,
+    "perk": ""
+   },
+   {
+    "rebirth": 17,
+    "need_level": 232,
+    "cost": 6100000000000000,
+    "cost_vs_last": 2.0,
+    "new_max_level": 249,
+    "income_mult_after": 9.5,
+    "luck_bonus_pct_after": 85,
+    "perk": ""
+   },
+   {
+    "rebirth": 18,
+    "need_level": 249,
+    "cost": 12000000000000000,
+    "cost_vs_last": 2.0,
+    "new_max_level": 266,
+    "income_mult_after": 10.0,
+    "luck_bonus_pct_after": 90,
+    "perk": "6th pet slot"
+   },
+   {
+    "rebirth": 19,
+    "need_level": 266,
+    "cost": 25000000000000000,
+    "cost_vs_last": 2.0,
+    "new_max_level": 283,
+    "income_mult_after": 10.5,
+    "luck_bonus_pct_after": 95,
+    "perk": ""
+   },
+   {
+    "rebirth": 20,
+    "need_level": 283,
+    "cost": 49000000000000000,
+    "cost_vs_last": 2.0,
+    "new_max_level": 300,
+    "income_mult_after": 11.0,
+    "luck_bonus_pct_after": 100,
+    "perk": "Max rebirth: title 'Mad Scientist' and the Helix Crown hat"
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "Zone_CrystalField",
+   "shown": "Crystal Field",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 1,
+   "price_v05": 0,
+   "price": 0
+  },
+  {
+   "id": "Zone_GooMarsh",
+   "shown": "Goo Marsh",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 4,
+   "price_v05": 600,
+   "price": 7900
+  },
+  {
+   "id": "Zone_TreasureVault",
+   "shown": "Treasure Vault",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 8,
+   "price_v05": 9000.0,
+   "price": 150000
+  },
+  {
+   "id": "Zone_FrozenMine",
+   "shown": "Frozen Mine",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 13,
+   "price_v05": 120000.0,
+   "price": 1200000
+  },
+  {
+   "id": "Zone_CosmicRift",
+   "shown": "Cosmic Rift",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 18,
+   "price_v05": 1200000.0,
+   "price": 3100000
+  },
+  {
+   "id": "Zone_LavaFalls",
+   "shown": "Lava Falls",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 24,
+   "price_v05": 12000000.0,
+   "price": 13000000
+  },
+  {
+   "id": "Zone_ThunderPeak",
+   "shown": "Thunder Peak",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 30,
+   "price_v05": 150000000.0,
+   "price": 38000000
+  },
+  {
+   "id": "Zone_CandyCove",
+   "shown": "Candy Cove",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 38,
+   "price_v05": 2500000000.0,
+   "price": 200000000
+  },
+  {
+   "id": "Zone_GlowshroomGrove",
+   "shown": "Glowshroom Grove",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 48,
+   "price_v05": 50000000000.0,
+   "price": 1100000000
+  },
+  {
+   "id": "Zone_CoralKingdom",
+   "shown": "Coral Kingdom",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 60,
+   "price_v05": 1200000000000.0,
+   "price": 9400000000
+  },
+  {
+   "id": "Zone_NeonCity",
+   "shown": "Neon City",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 75,
+   "price_v05": 40000000000000.0,
+   "price": 110000000000
+  },
+  {
+   "id": "Zone_BlackHole",
+   "shown": "Black Hole",
+   "kind": "zone",
+   "island": "Simulator",
+   "level": 95,
+   "price_v05": 2000000000000000.0,
+   "price": 750000000000
+  },
+  {
+   "id": "Feral_Shore",
+   "shown": "Shore",
+   "kind": "area",
+   "island": "FeralWild",
+   "level": 5,
+   "price_v05": 0,
+   "price": 0
+  },
+  {
+   "id": "Feral_Jungle",
+   "shown": "Jungle",
+   "kind": "area",
+   "island": "FeralWild",
+   "level": 12,
+   "price_v05": 40000.0,
+   "price": 700000
+  },
+  {
+   "id": "Feral_LavaRocks",
+   "shown": "Lava rocks",
+   "kind": "area",
+   "island": "FeralWild",
+   "level": 20,
+   "price_v05": 2000000.0,
+   "price": 5500000
+  },
+  {
+   "id": "Feral_MushroomBog",
+   "shown": "Mushroom bog",
+   "kind": "area",
+   "island": "FeralWild",
+   "level": 32,
+   "price_v05": 1000000000.0,
+   "price": 130000000
+  },
+  {
+   "id": "Feral_StormRocks",
+   "shown": "Storm rocks",
+   "kind": "area",
+   "island": "FeralWild",
+   "level": 45,
+   "price_v05": 200000000000.0,
+   "price": 1000000000
+  },
+  {
+   "id": "FrozenWild_FrostShore",
+   "shown": "Frost Shore",
+   "kind": "area",
+   "island": "FrozenWild",
+   "level": 55,
+   "price_v05": null,
+   "price": 4900000000
+  },
+  {
+   "id": "FrozenWild_PineDrifts",
+   "shown": "Pine Drifts",
+   "kind": "area",
+   "island": "FrozenWild",
+   "level": 65,
+   "price_v05": null,
+   "price": 23000000000
+  },
+  {
+   "id": "FrozenWild_IceCaverns",
+   "shown": "Ice Caverns",
+   "kind": "area",
+   "island": "FrozenWild",
+   "level": 75,
+   "price_v05": null,
+   "price": 110000000000
+  },
+  {
+   "id": "FrozenWild_AuroraFields",
+   "shown": "Aurora Fields",
+   "kind": "area",
+   "island": "FrozenWild",
+   "level": 85,
+   "price_v05": null,
+   "price": 570000000000
+  },
+  {
+   "id": "FrozenWild_BlizzardPeak",
+   "shown": "Blizzard Peak",
+   "kind": "area",
+   "island": "FrozenWild",
+   "level": 95,
+   "price_v05": null,
+   "price": 750000000000
+  },
+  {
+   "id": "AbyssWild_KelpForest",
+   "shown": "Kelp Forest",
+   "kind": "area",
+   "island": "AbyssWild",
+   "level": 110,
+   "price_v05": null,
+   "price": 4700000000000
+  },
+  {
+   "id": "AbyssWild_CoralMaze",
+   "shown": "Coral Maze",
+   "kind": "area",
+   "island": "AbyssWild",
+   "level": 140,
+   "price_v05": null,
+   "price": 8800000000000
+  },
+  {
+   "id": "AbyssWild_SunkenWrecks",
+   "shown": "Sunken Wrecks",
+   "kind": "area",
+   "island": "AbyssWild",
+   "level": 175,
+   "price_v05": null,
+   "price": 46000000000000
+  },
+  {
+   "id": "AbyssWild_GlowTrench",
+   "shown": "Glow Trench",
+   "kind": "area",
+   "island": "AbyssWild",
+   "level": 215,
+   "price_v05": null,
+   "price": 240000000000000
+  },
+  {
+   "id": "AbyssWild_AbyssRift",
+   "shown": "Abyss Rift",
+   "kind": "area",
+   "island": "AbyssWild",
+   "level": 255,
+   "price_v05": null,
+   "price": 1500000000000000
+  }
+ ],
+ "door_price_rule": "min(20, 1 + 0.42 x level) minutes of a typical player's income when they first reach the door's level (simulator)",
+ "islands": [
+  {
+   "id": "FrozenWild",
+   "shown": "Frozen Wild",
+   "portal_from": "Feral Wilds (end of Storm rocks)",
+   "unlock_boss": "The Storm Tyrant",
+   "colour": "#AAE1FF",
+   "lighting_preset": "FrozenWild",
+   "areas": [
+    {
+     "name": "Frost Shore",
+     "level": 55,
+     "drops": {
+      "LuckPotion5": 0.012,
+      "LuckPotion10": 0.003,
+      "CloverLeaf": 0.03,
+      "EssenceWater": 0.004
+     },
+     "monsters": [
+      {
+       "name": "Frost Slime",
+       "body": "Blob",
+       "level": 52,
+       "hp": 82000,
+       "damage": 470,
+       "xp": 2000,
+       "biomass": 11000000
+      },
+      {
+       "name": "Snow Crab",
+       "body": "Crab",
+       "level": 55,
+       "hp": 120000,
+       "damage": 500,
+       "xp": 2200,
+       "biomass": 16000000
+      },
+      {
+       "name": "Ice Gecko",
+       "body": "Gecko",
+       "level": 58,
+       "hp": 190000,
+       "damage": 530,
+       "xp": 2500,
+       "biomass": 23000000
+      }
+     ],
+     "boss": {
+      "name": "Snowball Goo",
+      "body": "Giant Blob",
+      "level": 60,
+      "hp": 7500000,
+      "damage": 1400,
+      "xp": 110000,
+      "biomass": 1200000000,
+      "final": false
+     }
+    },
+    {
+     "name": "Pine Drifts",
+     "level": 65,
+     "drops": {
+      "LuckPotion5": 0.013,
+      "LuckPotion10": 0.0035,
+      "CloverLeaf": 0.032,
+      "EssenceWater": 0.004
+     },
+     "monsters": [
+      {
+       "name": "Tundra Wolf",
+       "body": "Wolf",
+       "level": 63,
+       "hp": 370000,
+       "damage": 590,
+       "xp": 2900,
+       "biomass": 41000000
+      },
+      {
+       "name": "Frost Owl",
+       "body": "Owl",
+       "level": 66,
+       "hp": 560000,
+       "damage": 620,
+       "xp": 3200,
+       "biomass": 55000000
+      },
+      {
+       "name": "Rime Spider",
+       "body": "Spider",
+       "level": 69,
+       "hp": 850000,
+       "damage": 650,
+       "xp": 3500,
+       "biomass": 75000000
+      }
+     ],
+     "boss": null
+    },
+    {
+     "name": "Ice Caverns",
+     "level": 75,
+     "drops": {
+      "LuckPotion5": 0.014,
+      "LuckPotion10": 0.004,
+      "LuckPotion25": 0.0003,
+      "CloverLeaf": 0.035,
+      "EssenceWater": 0.005
+     },
+     "monsters": [
+      {
+       "name": "Ice Bat",
+       "body": "Bat",
+       "level": 73,
+       "hp": 1500000,
+       "damage": 690,
+       "xp": 3900,
+       "biomass": 110000000
+      },
+      {
+       "name": "Glacier Mole",
+       "body": "Mole",
+       "level": 76,
+       "hp": 2200000,
+       "damage": 730,
+       "xp": 4300,
+       "biomass": 150000000
+      },
+      {
+       "name": "Crystal Scorpion",
+       "body": "Scorpion",
+       "level": 79,
+       "hp": 3400000,
+       "damage": 760,
+       "xp": 4500,
+       "biomass": 190000000
+      }
+     ],
+     "boss": {
+      "name": "The Frostbite Hydra",
+      "body": "Giant Hydra",
+      "level": 85,
+      "hp": 230000000,
+      "damage": 2100,
+      "xp": 210000,
+      "biomass": 12000000000,
+      "final": false
+     }
+    },
+    {
+     "name": "Aurora Fields",
+     "level": 85,
+     "drops": {
+      "LuckPotion10": 0.005,
+      "LuckPotion25": 0.0004,
+      "CloverLeaf": 0.038,
+      "EssenceLightning": 0.004
+     },
+     "monsters": [
+      {
+       "name": "Aurora Moth",
+       "body": "Moonmoth",
+       "level": 83,
+       "hp": 5900000,
+       "damage": 810,
+       "xp": 5000,
+       "biomass": 250000000
+      },
+      {
+       "name": "Frost Kitsune",
+       "body": "Kitsune",
+       "level": 86,
+       "hp": 8900000,
+       "damage": 840,
+       "xp": 5300,
+       "biomass": 320000000
+      },
+      {
+       "name": "Ice Mantis",
+       "body": "Mantis",
+       "level": 89,
+       "hp": 14000000,
+       "damage": 870,
+       "xp": 5700,
+       "biomass": 400000000
+      }
+     ],
+     "boss": null
+    },
+    {
+     "name": "Blizzard Peak",
+     "level": 95,
+     "drops": {
+      "LuckPotion10": 0.006,
+      "LuckPotion25": 0.0005,
+      "CloverLeaf": 0.04,
+      "EssenceLightning": 0.005,
+      "Catalyst": 0.0005
+     },
+     "monsters": [
+      {
+       "name": "Blizzard Yeti",
+       "body": "Yeti",
+       "level": 93,
+       "hp": 16000000,
+       "damage": 920,
+       "xp": 6200,
+       "biomass": 540000000
+      },
+      {
+       "name": "Rime Griffin",
+       "body": "Griffin",
+       "level": 96,
+       "hp": 17000000,
+       "damage": 950,
+       "xp": 6600,
+       "biomass": 660000000
+      },
+      {
+       "name": "Hailstorm Phoenix",
+       "body": "Phoenix",
+       "level": 99,
+       "hp": 18000000,
+       "damage": 990,
+       "xp": 7000,
+       "biomass": 730000000
+      }
+     ],
+     "boss": {
+      "name": "The Blizzard Wyrm",
+      "body": "Giant Wyvern",
+      "level": 105,
+      "hp": 600000000,
+      "damage": 2800,
+      "xp": 320000,
+      "biomass": 36000000000,
+      "final": true
+     }
+    }
+   ],
+   "server_boss": {
+    "name": "Frost Colossus",
+    "body": "Giant Mammoth",
+    "level": 80,
+    "place": "Frozen Crater",
+    "hp": 230000000,
+    "damage": 1500,
+    "xp": 280000,
+    "biomass": 12000000000
+   },
+   "final_boss": "The Blizzard Wyrm"
+  },
+  {
+   "id": "AbyssWild",
+   "shown": "Abyss Wild",
+   "portal_from": "Frozen Wild (Blizzard Peak)",
+   "unlock_boss": "The Blizzard Wyrm",
+   "colour": "#2EC4D6",
+   "lighting_preset": "AbyssWild",
+   "areas": [
+    {
+     "name": "Kelp Forest",
+     "level": 110,
+     "drops": {
+      "LuckPotion10": 0.007,
+      "LuckPotion25": 0.0006,
+      "CloverLeaf": 0.045,
+      "EssenceWater": 0.006
+     },
+     "monsters": [
+      {
+       "name": "Kelp Slug",
+       "body": "Slug",
+       "level": 108,
+       "hp": 25000000,
+       "damage": 1300,
+       "xp": 11000,
+       "biomass": 1200000000
+      },
+      {
+       "name": "Reef Piranha",
+       "body": "Piranha",
+       "level": 112,
+       "hp": 26000000,
+       "damage": 1400,
+       "xp": 12000,
+       "biomass": 1400000000
+      },
+      {
+       "name": "Bubble Frog",
+       "body": "Frog",
+       "level": 116,
+       "hp": 28000000,
+       "damage": 1400,
+       "xp": 13000,
+       "biomass": 1600000000
+      }
+     ],
+     "boss": {
+      "name": "Old Clamjaw",
+      "body": "Giant Crab",
+      "level": 120,
+      "hp": 900000000,
+      "damage": 3800,
+      "xp": 560000,
+      "biomass": 76000000000,
+      "final": false
+     }
+    },
+    {
+     "name": "Coral Maze",
+     "level": 140,
+     "drops": {
+      "LuckPotion10": 0.008,
+      "LuckPotion25": 0.0007,
+      "CloverLeaf": 0.05,
+      "EssenceAcid": 0.006
+     },
+     "monsters": [
+      {
+       "name": "Coral Jellyfish",
+       "body": "Jellyfish",
+       "level": 138,
+       "hp": 40000000,
+       "damage": 1700,
+       "xp": 20000,
+       "biomass": 3500000000
+      },
+      {
+       "name": "Urchin Porcupine",
+       "body": "Porcupine",
+       "level": 143,
+       "hp": 43000000,
+       "damage": 1800,
+       "xp": 23000,
+       "biomass": 4100000000
+      },
+      {
+       "name": "Reef Shark",
+       "body": "Shark",
+       "level": 148,
+       "hp": 47000000,
+       "damage": 1900,
+       "xp": 25000,
+       "biomass": 4900000000
+      }
+     ],
+     "boss": null
+    },
+    {
+     "name": "Sunken Wrecks",
+     "level": 175,
+     "drops": {
+      "LuckPotion10": 0.009,
+      "LuckPotion25": 0.0008,
+      "LuckPotion100": 2e-05,
+      "CloverLeaf": 0.055,
+      "EssenceFire": 0.006,
+      "Catalyst": 0.0008
+     },
+     "monsters": [
+      {
+       "name": "Wreck Rat",
+       "body": "Rat",
+       "level": 172,
+       "hp": 68000000,
+       "damage": 2200,
+       "xp": 43000,
+       "biomass": 11000000000
+      },
+      {
+       "name": "Barnacle Basilisk",
+       "body": "Basilisk",
+       "level": 178,
+       "hp": 75000000,
+       "damage": 2300,
+       "xp": 49000,
+       "biomass": 14000000000
+      },
+      {
+       "name": "Drowned Raptor",
+       "body": "Raptor",
+       "level": 184,
+       "hp": 83000000,
+       "damage": 2400,
+       "xp": 56000,
+       "biomass": 17000000000
+      }
+     ],
+     "boss": {
+      "name": "The Gloom Angler",
+      "body": "Giant Piranha",
+      "level": 185,
+      "hp": 2500000000,
+      "damage": 6000,
+      "xp": 2300000,
+      "biomass": 720000000000,
+      "final": false
+     }
+    },
+    {
+     "name": "Glow Trench",
+     "level": 215,
+     "drops": {
+      "LuckPotion25": 0.001,
+      "LuckPotion100": 3e-05,
+      "CloverLeaf": 0.06,
+      "EssenceLightning": 0.007,
+      "Catalyst": 0.001
+     },
+     "monsters": [
+      {
+       "name": "Lantern Worm",
+       "body": "Worm",
+       "level": 212,
+       "hp": 130000000,
+       "damage": 2800,
+       "xp": 100000,
+       "biomass": 45000000000
+      },
+      {
+       "name": "Sea Cobra",
+       "body": "Cobra",
+       "level": 218,
+       "hp": 140000000,
+       "damage": 2900,
+       "xp": 120000,
+       "biomass": 55000000000
+      },
+      {
+       "name": "Glowray",
+       "body": "Haloray",
+       "level": 224,
+       "hp": 160000000,
+       "damage": 3000,
+       "xp": 130000,
+       "biomass": 68000000000
+      }
+     ],
+     "boss": null
+    },
+    {
+     "name": "Abyss Rift",
+     "level": 255,
+     "drops": {
+      "LuckPotion25": 0.0012,
+      "LuckPotion100": 4e-05,
+      "CloverLeaf": 0.065,
+      "EssenceFire": 0.007,
+      "Catalyst": 0.0012,
+      "RainbowSerum": 0.0002
+     },
+     "monsters": [
+      {
+       "name": "Abyss Kraken",
+       "body": "Kraken",
+       "level": 252,
+       "hp": 240000000,
+       "damage": 3500,
+       "xp": 250000,
+       "biomass": 180000000000
+      },
+      {
+       "name": "Deep Sentinel",
+       "body": "Sentinel",
+       "level": 260,
+       "hp": 280000000,
+       "damage": 3600,
+       "xp": 300000,
+       "biomass": 240000000000
+      },
+      {
+       "name": "Void Starwhale",
+       "body": "Starwhale",
+       "level": 268,
+       "hp": 310000000,
+       "damage": 3700,
+       "xp": 350000,
+       "biomass": 310000000000
+      }
+     ],
+     "boss": {
+      "name": "The Abyss Sovereign",
+      "body": "Giant Kraken",
+      "level": 290,
+      "hp": 14000000000,
+      "damage": 10000,
+      "xp": 23000000,
+      "biomass": 27000000000000,
+      "final": true
+     }
+    }
+   ],
+   "server_boss": {
+    "name": "Deep Leviathan",
+    "body": "Giant Leviathan",
+    "level": 200,
+    "place": "The Maw",
+    "hp": 6600000000,
+    "damage": 5400,
+    "xp": 4700000,
+    "biomass": 1800000000000
+   },
+   "final_boss": "The Abyss Sovereign"
+  }
+ ],
+ "island_factors": {
+  "FeralWild": {
+   "hp": 1.0,
+   "damage": 1.0,
+   "rewards": 1.0
+  },
+  "FrozenWild": {
+   "hp": 1.25,
+   "damage": 1.25,
+   "rewards": 1.3
+  },
+  "AbyssWild": {
+   "hp": 1.5,
+   "damage": 1.5,
+   "rewards": 1.6
+  }
+ },
+ "boss_rules": {
+  "MinDamageShare": 0.05,
+  "boss_hp_x": 30,
+  "server_boss_hp_x": 60
+ },
+ "formulas": {
+  "monster_hp": "50 * 1.148^min(L,90) * 1.016^max(0,L-90) * islandHp",
+  "monster_damage": "4 * L^1.15 * islandDamage",
+  "xp_per_calm": "4 * 1.55^step(L) * 10 * islandRewards  (step: 0..11 along the zone levels, then +1 per 20 levels past 95)",
+  "biomass_per_calm": "2.5 * 4.6^min(11, step(L)) * 2^max(0, step(L)-11) * 10 * islandRewards",
+  "xp_to_next": "v0.5 curve up to L130; then X(130) * 1.03^(L-130)"
+ },
+ "boss_drops_new": {
+  "Snowball Goo": {
+   "always": [
+    "LuckPotion5 x2",
+    "CloverLeaf x6"
+   ],
+   "chance": {
+    "LuckPotion10": 0.4,
+    "Catalyst": 0.05
+   }
+  },
+  "Frost Colossus": {
+   "always": [
+    "LuckPotion10",
+    "CloverLeaf x10"
+   ],
+   "chance": {
+    "LuckPotion25": 0.2,
+    "GoldenTotem": 0.05,
+    "LuckPotion100": 0.02,
+    "EssenceWater": 0.5
+   }
+  },
+  "The Frostbite Hydra": {
+   "always": [
+    "LuckPotion10 x2",
+    "CloverLeaf x12"
+   ],
+   "chance": {
+    "LuckPotion25": 0.25,
+    "LuckTotem": 0.2,
+    "Catalyst": 0.1
+   }
+  },
+  "The Blizzard Wyrm": {
+   "always": [
+    "LuckPotion10 x3",
+    "CloverLeaf x20",
+    "EssenceWater"
+   ],
+   "chance": {
+    "LuckPotion25": 0.4,
+    "LuckPotion100": 0.04,
+    "GoldenTotem": 0.08,
+    "GlitchTotem": 0.01,
+    "RainbowSerum": 0.03,
+    "Catalyst": 0.15
+   }
+  },
+  "Old Clamjaw": {
+   "always": [
+    "LuckPotion10 x2",
+    "CloverLeaf x15"
+   ],
+   "chance": {
+    "LuckPotion25": 0.35,
+    "Catalyst": 0.1
+   }
+  },
+  "The Gloom Angler": {
+   "always": [
+    "LuckPotion25",
+    "CloverLeaf x20"
+   ],
+   "chance": {
+    "LuckPotion100": 0.05,
+    "GoldenTotem": 0.1,
+    "RainbowSerum": 0.03
+   }
+  },
+  "Deep Leviathan": {
+   "always": [
+    "LuckPotion25",
+    "CloverLeaf x25"
+   ],
+   "chance": {
+    "LuckPotion100": 0.06,
+    "GlitchTotem": 0.02,
+    "RainbowSerum": 0.04,
+    "StaticEgg": 0.15
+   }
+  },
+  "The Abyss Sovereign": {
+   "always": [
+    "LuckPotion25 x2",
+    "CloverLeaf x40",
+    "EssenceFire",
+    "EssenceLightning"
+   ],
+   "chance": {
+    "LuckPotion100": 0.1,
+    "GlitchTotem": 0.03,
+    "RainbowSerum": 0.06,
+    "Catalyst": 0.25,
+    "StaticEgg": 0.3
+   }
+  }
+ },
+ "stands_new": [
+  {
+   "name": "Frost Egg",
+   "where": "Frozen Wild \u00b7 Blizzard Peak",
+   "unlock_level": 95,
+   "needs_island": "FrozenWild",
+   "price": 630000000000,
+   "stand_luck": 750000000.0,
+   "pool": [
+    "Starwhale",
+    "Moonbear",
+    "Leviathan",
+    "Sentinel",
+    "Ouroboros"
+   ],
+   "odds_luck1": {
+    "Ouroboros": 0.0005,
+    "Sentinel": 0.004685,
+    "Leviathan": 0.049741,
+    "Moonbear": 0.109047,
+    "Starwhale": 0.836027
+   },
+   "odds_luck5": {
+    "Ouroboros": 0.0025,
+    "Sentinel": 0.023379,
+    "Leviathan": 0.24353,
+    "Moonbear": 0.421495,
+    "Starwhale": 0.309096
+   }
+  },
+  {
+   "name": "Abyss Egg",
+   "where": "Abyss Wild \u00b7 Coral Maze",
+   "unlock_level": 140,
+   "needs_island": "AbyssWild",
+   "price": 6500000000000,
+   "stand_luck": 14000000000.0,
+   "pool": [
+    "Leviathan",
+    "Sentinel",
+    "Quasar",
+    "Ouroboros",
+    "Chronowyrm"
+   ],
+   "odds_luck1": {
+    "Chronowyrm": 0.0007,
+    "Ouroboros": 0.009327,
+    "Quasar": 0.027719,
+    "Sentinel": 0.084197,
+    "Leviathan": 0.878057
+   },
+   "odds_luck5": {
+    "Chronowyrm": 0.0035,
+    "Ouroboros": 0.046503,
+    "Quasar": 0.133,
+    "Sentinel": 0.357436,
+    "Leviathan": 0.459561
+   }
+  },
+  {
+   "name": "Trench Egg",
+   "where": "Abyss Wild \u00b7 Glow Trench",
+   "unlock_level": 215,
+   "needs_island": "AbyssWild",
+   "price": 35000000000000,
+   "stand_luck": 175000000000.0,
+   "pool": [
+    "Sentinel",
+    "Quasar",
+    "Ouroboros",
+    "Chronowyrm",
+    "Worldroot"
+   ],
+   "odds_luck1": {
+    "Worldroot": 0.0007,
+    "Chronowyrm": 0.008744,
+    "Ouroboros": 0.115565,
+    "Quasar": 0.306247,
+    "Sentinel": 0.568744
+   },
+   "odds_luck5": {
+    "Worldroot": 0.0035,
+    "Chronowyrm": 0.043597,
+    "Ouroboros": 0.55586,
+    "Quasar": 0.397043,
+    "Sentinel": 0.0
+   }
+  }
+ ],
+ "static_egg": {
+  "name": "Static Egg",
+  "source": "The Abyss Sovereign 30%, Deep Leviathan 15% per credited kill",
+  "pool": [
+   "Worldroot",
+   "Null",
+   "Glitch"
+  ],
+  "egg_luck": 2212121212121.212,
+  "odds_by_luck": {
+   "1": {
+    "Glitch": 0.000303030303030303,
+    "Null": 0.002010409883963603,
+    "Worldroot": 0.9976865598130061
+   },
+   "10": {
+    "Glitch": 0.00303030303030303,
+    "Null": 0.02004925285917021,
+    "Worldroot": 0.9769204441105268
+   },
+   "25": {
+    "Glitch": 0.007575757575757575,
+    "Null": 0.04989460722931797,
+    "Worldroot": 0.9425296351949244
+   },
+   "100": {
+    "Glitch": 0.0303030303030303,
+    "Null": 0.1950079305451206,
+    "Worldroot": 0.7746890391518492
+   }
+  }
+ },
+ "beginner_luck": {
+  "start": 10.0,
+  "end": 1.0,
+  "minutes": 10
+ },
+ "helix_gift_egg": {
+  "name": "Helix Gift Egg",
+  "when": "end of the tutorial (about minute 5-7), once per account",
+  "pool": [
+   "Wolf",
+   "Jellyfish",
+   "Panther"
+  ],
+  "odds": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "note": "always an Epic; the reveal shows the species' real 1 in X"
+ },
+ "upgrader": {
+  "RequiredLevel": 50,
+  "Island": "Glowshroom Grove",
+  "Machines": 2,
+  "MaxLevel": 10,
+  "StatBonusPerLevel": 0.1,
+  "CooldownSeconds": 3600,
+  "UpgradeFeeShards": 0,
+  "Ingredients": {
+   "Catalyst": {
+    "effect": "adds 1 random trait if the mutant has a free trait slot (odds shown first); with no free slot this star gives +20% instead of +10%",
+    "old_splicer_effect": "guaranteed a new trait in the next splice"
+   },
+   "RainbowSerum": {
+    "effect": "moves the aura up one tier (Normal > Gold > Diamond > Rainbow > Shadow > Nebula); at Nebula this star gives +15% instead",
+    "old_splicer_effect": "moved an aura up one tier"
+   },
+   "Essence": {
+    "effect": "+1 extra star (this upgrade gives +2, capped at MaxLevel); a Water/Fire/Acid/Lightning Essence also sets the mutant's element if it has none",
+    "old_splicer_effect": "chose an element; needed to evolve (evolving still uses Essences)"
+   }
+  },
+  "SkipProduct": {
+   "name": "UpgraderCooldownSkip",
+   "price_robux": 19
+  }
+ },
+ "combat": {
+  "PostBreakCooldown": 1.5,
+  "AutoAttackEnabled": true,
+  "CooldownAppliesTo": "every mutant that was hitting the broken object",
+  "SmashIncomeEffect": 0.78
+ },
+ "performance": {
+  "LOD": {
+   "FullModelStuds": 120,
+   "LOD1Studs": 300,
+   "MaxAnimatedPerClient": 60,
+   "MaxAnimatedPerClientLow": 20
+  },
+  "Scheduler": {
+   "GardenMutantHz": 8,
+   "BatchSize": 40
+  },
+  "Network": {
+   "RemoteTokensPerSecond": 20,
+   "RemoteBurst": 40,
+   "ReplicationHz": 10
+  },
+  "Events": {
+   "MaxEventEntitiesPerServer": 60,
+   "ParticleRateCap": {
+    "Low": 10,
+    "Medium": 40,
+    "High": 120
+   },
+   "EmitterCullStuds": 200
+  },
+  "Targets": {
+   "ServerHeartbeatHz": 55,
+   "ClientFpsGarden": 60,
+   "ClientFpsEvent": 45,
+   "LowEndPerfModeFps": 30,
+   "NetworkReceiveKBs": 50
+  },
+  "PerformanceMode": {
+   "MaxAnimatedPerClient": 20,
+   "FullModelStuds": 60,
+   "LOD1Studs": 150,
+   "OtherGardensStuds": 120,
+   "Particles": "Low",
+   "CooldownRingStuds": 60,
+   "EventFx": "one per area, not per player",
+   "DefaultOnIfQualityLevelAtMost": 3
+  }
+ },
+ "products": {
+  "UpgraderSkip": {
+   "name": "UpgraderCooldownSkip",
+   "price_robux": 19,
+   "id": 0
+  }
+ }
+}
