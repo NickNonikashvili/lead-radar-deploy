@@ -433,8 +433,9 @@ The simulator counts the effect as income x0.78 from smashing; the economy above
 ### The Upgrader (Change 8)
 
 Model and effects: **`3_Upgrader_and_Props/UPGRADER.md`** (`Sim_Upgrader` with `Star01`-`Star10`, ingredient sockets,
-screen, prompt anchor; `Sim_UpgradeStar`, `Sim_UpgraderBeam`). Two machines near Glowshroom Grove's spawn.
-Each player gets their own window, so many players can use one machine.
+screen, prompt anchor; `Sim_UpgradeStar`, `Sim_UpgraderBeam`). One machine near Glowshroom Grove's spawn; add a
+second copy (30+ studs away) if live servers crowd it. Each player gets their own window and sees their own stars
+and socket lights on the machine, so many players can use one machine.
 
 | Setting | Value |
 |---|---|

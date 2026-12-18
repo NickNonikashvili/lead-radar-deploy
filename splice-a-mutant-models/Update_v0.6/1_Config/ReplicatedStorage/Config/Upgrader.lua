@@ -3,7 +3,7 @@
 return {
 	RequiredLevel = 50,
 	Island = "Glowshroom Grove",
-	Machines = 2,
+	Machines = 1,
 	MaxLevel = 10,
 	StatBonusPerLevel = 0.1,
 	CooldownSeconds = 3600,

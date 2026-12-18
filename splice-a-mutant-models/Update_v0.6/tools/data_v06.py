@@ -259,7 +259,7 @@ def static_egg():
 UPGRADER = {
     "RequiredLevel": 50,
     "Island": "Glowshroom Grove",            # the zone whose band holds level 50 (v0.5: opens at L48, Rebirth 2)
-    "Machines": 2,                           # identical machines next to the zone spawn (per-player UI)
+    "Machines": 1,                           # start with 1 near the spawn; add a 2nd copy (30+ studs away) if crowded
     "MaxLevel": 10,                          # stars per mutant
     "StatBonusPerLevel": 0.10,               # +10% income and damage per star, added: 10 stars = x2.0
     "CooldownSeconds": 3600,                 # per player, survives rejoin and rebirth
