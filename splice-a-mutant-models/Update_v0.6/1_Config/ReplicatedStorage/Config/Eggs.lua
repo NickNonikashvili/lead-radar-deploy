@@ -88,6 +88,68 @@ return {
 			},
 		},
 	},
+	ChangedStands = {
+		{
+			Name = "Treasure",
+			Adds = "Manticore",
+			Pool = {
+				"Hydra",
+				"Kitsune",
+				"Manticore",
+				"Unicorn",
+				"Cerberus",
+				"Prismstag",
+			},
+			OddsAtLuck1 = {
+				Prismstag = 0.002,
+				Cerberus = 0.00998,
+				Unicorn = 0.020858,
+				Manticore = 0.040836,
+				Kitsune = 0.048889,
+				Hydra = 0.877437,
+			},
+		},
+		{
+			Name = "Magma",
+			Adds = "Thunderbird",
+			Pool = {
+				"Dragon",
+				"Unicorn",
+				"Cerberus",
+				"Thunderbird",
+				"Wyvern",
+				"Golem",
+			},
+			OddsAtLuck1 = {
+				Golem = 0.002,
+				Wyvern = 0.010978,
+				Thunderbird = 0.015792,
+				Cerberus = 0.022492,
+				Unicorn = 0.046383,
+				Dragon = 0.902355,
+			},
+		},
+		{
+			Name = "Thunder",
+			Adds = "Shardback",
+			Pool = {
+				"Wyvern",
+				"Reaper",
+				"Prismstag",
+				"Shardback",
+				"Glasswing",
+				"Haloray",
+			},
+			OddsAtLuck1 = {
+				Haloray = 0.002,
+				Glasswing = 0.008468,
+				Shardback = 0.019108,
+				Prismstag = 0.028602,
+				Reaper = 0.042194,
+				Wyvern = 0.899628,
+			},
+		},
+	},
 	StaticEgg = {
 		Pool = {
 			"Worldroot",

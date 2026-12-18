@@ -248,51 +248,38 @@ def egg_svg(c1, c2, size=54):
         size, size, c1[1:], c1, c2, c1[1:])
 
 
-EGGS = [("Glacier Egg", "#8FE3FF", "#2F74C9", 3, "Glacier"), ("Magma Egg", "#FF9A46", "#C94545", 1, "Magma"),
-        ("Frost Egg", "#E6F6FF", "#5AB4FF", 2, "Frost Egg"), ("Abyss Egg", "#46C2C6", "#1B1446", 1, "Abyss Egg"),
-        ("Static Egg", "#00F0FF", "#FF00D4", 1, None), ("Helix Gift Egg", "#7ED957", "#A27BFF", 0, None)]
+EGGS = ["Wolf", "Griffin", "Kitsune", "Phoenix", "Prismstag", "Starwhale"]
+EGG_COUNT = {"Wolf": 3, "Griffin": 1, "Kitsune": 2, "Phoenix": 1, "Prismstag": 1, "Starwhale": 1}
 
 
-def egg_top(name):
-    st = next((s for s in D6["stands_new"] if s["name"] == name), None) or next(
-        (s for s in M.D["stands"] if s["name"] + " Egg" == name), None)
-    if not st:
-        return None
-    top, p = sorted(st["odds_luck1"].items(), key=lambda kv: kv[1])[0]
-    return top, p
-
-
-def egg_card(e, show_odds):
-    nm, c1, c2, cnt, _ = e
-    t = egg_top(nm)
-    if nm == "Static Egg":
-        sub = "top 1 in 3.3K" if show_odds else "boss egg"
-    elif nm == "Helix Gift Egg":
-        sub = "Epic for sure" if show_odds else "gift"
-    else:
-        sub = ("top 1 in %s" % U.short(round(1 / t[1]))) if show_odds else "from a stand"
-    grey = "filter:grayscale(1);opacity:.45;" if not cnt else ""
-    oddscol = "#C94545" if show_odds else "#706894"
-    return '''<div class="card" style="border-color:#302858;height:98px"><div style="margin-top:4px;%s">%s</div>
-      <div class="nm">%s</div><div class="odds" style="color:%s">%s</div>
+def egg_card(n, show_odds):
+    s = SP[n]
+    t = s["tier"]
+    T = TIER[t]
+    sub = ("%s · 1 in %s" % (T["shown"], U.short(s["one_in"]))) if show_odds else T["shown"]
+    return '''<div class="card" style="border-color:%s;height:98px;width:112px"><div style="margin-top:4px">%s</div>
+      <div class="nm">%s Egg</div><div class="odds" style="color:%s">%s</div>
+      <div class="rib" style="background:%s;height:6px"></div>
       <div style="position:absolute;top:3px;right:4px;background:#302858;color:#fff;border-radius:8px;padding:0 6px;font-family:Fredoka;font-size:11px">x%d</div></div>''' % (
-        grey, egg_svg(c1, c2, 48), nm, oddscol, sub, cnt)
+        T["color"], egg_svg(T["color"], T["color2"], 46), n, "#C94545" if show_odds else "#706894", sub, M.tier_bg(t), EGG_COUNT[n])
 
 
 def s05_eggs_before_after():
     def panel(x, title, col, show):
         cells = "".join(egg_card(e, show) for e in EGGS)
-        return '''<div style="position:absolute;left:%dpx;top:30px;width:404px;height:330px;background:#FFF6DF;border:3px solid #302858;border-radius:16px">
+        sw = SP["Starwhale"]
+        feat = "Starwhale — Celestial" + (" · 1 in %s" % U.short(sw["one_in"]) if show else "")
+        return '''<div style="position:absolute;left:%dpx;top:14px;width:404px;height:362px;background:#FFF6DF;border:3px solid #302858;border-radius:16px">
           <div style="height:34px;background:%s;border-radius:12px 12px 0 0;border-bottom:3px solid #302858;color:#fff;font-family:Fredoka;font-size:16px;display:flex;align-items:center;padding-left:12px;gap:6px">%s</div>
-          <div style="padding:8px 10px"><div class="row" style="gap:4px;margin-bottom:6px">
-            <div class="tab on" style="height:24px;font-size:11px;border-radius:8px;border-bottom:2.5px solid #302858">%s Eggs</div>
-            <div class="sec" style="font-size:10px;margin-left:6px">Inventory · Eggs tab</div></div>
-          <div style="display:grid;grid-template-columns:repeat(3,112px);gap:8px 14px;padding-left:6px">%s</div>
-          <div style="margin-top:8px;font-size:10.5px;line-height:1.3;background:#fff;border-radius:10px;padding:5px 8px">%s</div></div></div>''' % (
-            x, col, title, icon("egg", 12, "#302858"),
-            cells.replace('class="card"', 'class="card" style2').replace('style2 style="', 'style="width:112px;'),
-            ("<b>Before:</b> every egg card said \"1 in X\". Owner: remove it here." if show else
-             "<b>After:</b> name, count and where it is from. <b>Odds stay</b> on the stand (before you buy), in the hatch reveal and in the Store."))
+          <div style="padding:7px 10px"><div class="row" style="gap:6px;margin-bottom:6px;background:#fff;border:2px solid #8FE3FF;border-radius:10px;padding:3px 8px">
+            %s<div style="flex:1;line-height:1.1"><div class="sec" style="font-size:9.5px">Incubator</div>
+            <div class="title" style="font-size:12.5px;color:%s">%s</div></div><div class="num" style="font-size:13px">2:14</div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,112px);gap:7px 14px;padding-left:6px">%s</div>
+          <div style="margin-top:7px;font-size:10.5px;line-height:1.3;background:#fff;border-radius:10px;padding:5px 8px">%s</div></div></div>''' % (
+            x, col, title, egg_svg("#8FE3FF", "#B9A2FF", 26), "#C94545" if show else "#302858", feat, cells,
+            ("<b>Before:</b> \"&lt;Rarity&gt; · 1 in X\" on every egg card. Owner: remove it here." if show else
+             "<b>After:</b> only the rarity. Name, icon, count, timer, buttons and colours stay. <b>Odds stay</b> in the hatch "
+             "reveal, on stands before you buy, and in the Store."))
     inner = '<div style="position:absolute;inset:0;background:#E9E3F7"></div>'
     inner += panel(14, "BEFORE (v0.5)", "#C94545", True) + panel(426, "AFTER (v0.6)", "#3A8F22", False)
     page("05_Eggs_Tab_Before_After", inner)
@@ -320,13 +307,13 @@ def portal_bg():
 
 def s06_portal_locked():
     inner = prompt_bubble(300, 120, "Portal to Frozen Wild",
-                          ["Calm <b>The Storm Tyrant</b> to open it.",
-                           "Last fight: you did <b style='color:#FFB020'>3%</b> of the damage. You need <b>5%</b>.",
+                          ["Calm <b>The Storm Tyrant</b> to unlock.",
+                           "Last fight: you did <b style='color:#FFB020'>3%</b> of its HP. You need <b>5%</b>.",
                            "Monsters there: level 52 to 105."], locked=True, w=260)
     inner += '''<div class="note" style="left:20px;top:240px;width:220px"><b>Server checks</b> the flag
       <i>portals.FrozenWild</i> before it teleports anyone. A tapped prompt alone never moves the player.</div>
-      <div class="note" style="left:600px;top:240px;width:220px"><b>Kill credit:</b> at least <b>5%</b> of the boss's damage.
-      Everyone who has 5% gets the portal, not only the last hit.</div>'''
+      <div class="note" style="left:600px;top:240px;width:220px"><b>Credit:</b> your mutants did at least <b>5%</b> of the boss's
+      HP and you were in the arena when it was calmed. Everyone with credit gets the portal.</div>'''
     page("06_Portal_Locked", inner, bg=bg(portal_bg(), "bg_portal.jpg"))
 
 
@@ -337,7 +324,7 @@ def s07_portal_open():
       <div style="font-size:11.5px">Your share: <b>18%%</b> · <b style="color:#3A8F22">Portal to Frozen Wild is open</b></div></div></div>''' % icon("portal", 22)
     inner += prompt_bubble(300, 150, "Portal to Frozen Wild", ["Lv 55 to 105 · snow island", "Press to travel"], key="E", locked=False, w=244)
     inner += '''<div class="note" style="left:20px;top:250px;width:220px"><b>Return portal</b> stands next to every island spawn
-      and goes back to the Feral Wilds. Abyss Wild opens the same way after <b>The Blizzard Wyrm</b>.</div>
+      and goes back to the island before it or to your lab. Abyss Wild opens the same way after <b>The Blizzard Wyrm</b>.</div>
       <div class="note" style="left:600px;top:250px;width:220px"><b>Rebirth</b> locks the portals again (flag
       <i>Rebirth.ResetPortals</i>). The toast says so.</div>'''
     page("07_Portal_Open", inner, bg=bg(portal_bg(), "bg_portal.jpg"))
@@ -406,8 +393,8 @@ def s09_rebirth_toast():
         icon("rebirth", 22), icon("arrow", 15, "#6E4FC9", 3), D6["rebirth"]["rows"][3]["income_mult_after"],
         icon("lock", 15, "#C94545", 3), icon("check", 15, "#3A8F22", 3.5))
     inner += '''<div class="note" style="left:222px;top:248px;width:400px">The toast stays 5 s (tap to close). The server already
-      cleared <i>doorsUnlocked</i> and portals, so every door shows its lock and price right away. A player standing in a locked zone is
-      sent to the lab (region check 2 to 4 times a second).</div>'''
+      cleared <i>doorsUnlocked</i> and portals, so every door shows its lock and price right away. A player inside a zone they have not
+      opened is sent back to that door (server check 3 times a second).</div>'''
     page("09_Rebirth_Toast", inner, bg=bg(BG_HUB, "bg_hub.jpg"))
 
 

@@ -12,16 +12,20 @@ return {
 		Catalyst = {
 			Effect = "adds 1 random trait if the mutant has a free trait slot (odds shown first); with no free slot this star gives +20% instead of +10%",
 			MaxPerUpgrade = 1,
+			Mode = "Trait",
 		},
 		RainbowSerum = {
 			Effect = "moves the aura up one tier (Normal > Gold > Diamond > Rainbow > Shadow > Nebula); at Nebula this star gives +15% instead",
 			MaxPerUpgrade = 1,
+			Mode = nil,
 		},
 		Essence = {
 			Effect = "+1 extra star (this upgrade gives +2, capped at MaxLevel); a Water/Fire/Acid/Lightning Essence also sets the mutant's element if it has none",
 			MaxPerUpgrade = 1,
+			Mode = nil,
 		},
 	},
+	CatalystTraitOdds = "use the game's own trait draw (same weights as a hatch), minus traits the mutant has; show the % per trait rarity before UPGRADE",
 	CatalystNoSlotBonus = 0.2,
 	SerumAtMaxAuraBonus = 0.15,
 	EssenceExtraLevels = 1,

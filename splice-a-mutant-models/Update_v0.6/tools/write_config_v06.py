@@ -106,7 +106,10 @@ modules["Upgrader"] = {
     "RequiredLevel": up["RequiredLevel"], "Island": up["Island"], "Machines": up["Machines"],
     "MaxLevel": up["MaxLevel"], "StatBonusPerLevel": up["StatBonusPerLevel"],
     "CooldownSeconds": up["CooldownSeconds"], "UpgradeFeeShards": up["UpgradeFeeShards"],
-    "Ingredients": {k: {"Effect": v["effect"], "MaxPerUpgrade": 1} for k, v in up["Ingredients"].items()},
+    "Ingredients": {k: {"Effect": v["effect"], "MaxPerUpgrade": 1, "Mode": v.get("mode")}
+                    for k, v in up["Ingredients"].items()},
+    "CatalystTraitOdds": "use the game's own trait draw (same weights as a hatch), minus traits the mutant has; "
+                         "show the % per trait rarity before UPGRADE",
     "CatalystNoSlotBonus": 0.20, "SerumAtMaxAuraBonus": 0.15, "EssenceExtraLevels": 1,
 }
 
@@ -123,6 +126,8 @@ modules["Eggs"] = {
     "NewStands": [{"Name": s["name"], "Where": s["where"], "UnlockLevel": s["unlock_level"],
                    "NeedsIsland": s["needs_island"], "Price": s["price"], "StandLuck": s["stand_luck"],
                    "Pool": s["pool"], "OddsAtLuck1": s["odds_luck1"]} for s in D["stands_new"]],
+    "ChangedStands": [{"Name": c["name"], "Adds": c["added"], "Pool": c["pool"], "OddsAtLuck1": c["odds_luck1"]}
+                      for c in D["stands_changed"]],
     "StaticEgg": {"Pool": D["static_egg"]["pool"], "EggLuck": D["static_egg"]["egg_luck"],
                   "Source": D["static_egg"]["source"],
                   "DropChance": {"The Abyss Sovereign": 0.30, "Deep Leviathan": 0.15},

@@ -212,6 +212,27 @@ STATIC_EGG = {  # dropped by The Abyss Sovereign (30%) and Deep Leviathan (15%);
 }
 
 
+# Three species were "Splices only" in v0.5 and have no other source. Each joins one live stand between its
+# neighbours in rarity. The stand's top prize and price do not change (rarest first: the new species only takes
+# chance from the commoner ones below it).
+STAND_ADDITIONS = {"Treasure": "Manticore", "Magma": "Thunderbird", "Thunder": "Shardback"}
+
+
+def changed_stands():
+    out = []
+    for st in D5["stands"]:
+        add = STAND_ADDITIONS.get(st["name"])
+        if not add:
+            continue
+        pool = sorted(st["pool"] + [add], key=lambda n: SX[n])
+        old = U.roll_odds([(p, SX[p]) for p in st["pool"][1:]], st["stand_luck"], st["pool"][0])
+        new = U.roll_odds([(p, SX[p]) for p in pool[1:]], st["stand_luck"], pool[0])
+        out.append({"name": st["name"], "where": st["where"], "added": add, "pool": pool, "price": st["price"],
+                    "stand_luck": st["stand_luck"], "odds_luck1_old": {k: round(v, 6) for k, v in old},
+                    "odds_luck1": {k: round(v, 6) for k, v in new}})
+    return out
+
+
 def build_new_stand(name, where, lvl, pool, top, needs):
     luck_src = top * SX[pool[-1]]
     odds = U.roll_odds([(p, SX[p]) for p in pool[1:]], luck_src, pool[0])
@@ -246,7 +267,9 @@ UPGRADER = {
     "Ingredients": {                          # max 1 of each per upgrade, used only on success
         "Catalyst": {"effect": "adds 1 random trait if the mutant has a free trait slot (odds shown first); "
                                "with no free slot this star gives +20% instead of +10%",
-                     "old_splicer_effect": "guaranteed a new trait in the next splice"},
+                     "old_splicer_effect": "guaranteed a new trait in the next splice",
+                     "mode": "Trait"},    # owner knob: "Trait" (old Splicer effect, random, odds shown) or
+                                          # "DoubleBonus" (spec default: this star gives +20%, no randomness)
         "RainbowSerum": {"effect": "moves the aura up one tier (Normal > Gold > Diamond > Rainbow > Shadow > "
                                    "Nebula); at Nebula this star gives +15% instead",
                          "old_splicer_effect": "moved an aura up one tier"},
@@ -411,6 +434,7 @@ def build():
         },
         "boss_drops_new": NEW_BOSS_DROPS,
         "stands_new": [build_new_stand(*s) for s in NEW_STANDS],
+        "stands_changed": changed_stands(),
         "static_egg": static_egg(),
         "beginner_luck": BEGINNER_LUCK,
         "helix_gift_egg": HELIX_GIFT_EGG,
@@ -450,6 +474,11 @@ def md_tables(d):
         s = isl["server_boss"]
         L.append(f"| {s['name']} (whole server, {s['place']}) | {s['body']} | {s['level']} | {short(s['hp'])} | "
                  f"{short(s['damage'])} | {short(s['xp'])} | {short(s['biomass'])} |")
+    L += ["", "## Live stands that gain a former splice-only species", "",
+          "| Stand | Adds | Odds at luck x1 (new) |", "|---|---|---|"]
+    for c in d["stands_changed"]:
+        L.append("| %s | %s | %s |" % (c["name"], c["added"], ", ".join(
+            "%s %s" % (k, U.pct(v)) for k, v in sorted(c["odds_luck1"].items(), key=lambda kv: kv[1]))))
     L += ["", "## New stands", "", "| Stand | Where | Lv | Price | Odds at luck x1 |", "|---|---|---|---|---|"]
     for s in d["stands_new"]:
         L.append(f"| {s['name']} | {s['where']} | {s['unlock_level']} | {short(s['price'])} | " +

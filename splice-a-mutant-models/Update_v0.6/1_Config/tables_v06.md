@@ -121,6 +121,14 @@ Portal from Frozen Wild (Blizzard Peak); opens after **The Blizzard Wyrm**.
 | The Abyss Sovereign (final) | Giant Kraken | 290 | 14B | 10K | 23M | 27T |
 | Deep Leviathan (whole server, The Maw) | Giant Leviathan | 200 | 6.6B | 5.4K | 4.7M | 1.8T |
 
+## Live stands that gain a former splice-only species
+
+| Stand | Adds | Odds at luck x1 (new) |
+|---|---|---|
+| Treasure | Manticore | Prismstag 0.20%, Cerberus 1.00%, Unicorn 2.1%, Manticore 4.1%, Kitsune 4.9%, Hydra 88% |
+| Magma | Thunderbird | Golem 0.20%, Wyvern 1.1%, Thunderbird 1.6%, Cerberus 2.2%, Unicorn 4.6%, Dragon 90% |
+| Thunder | Shardback | Haloray 0.20%, Glasswing 0.85%, Shardback 1.9%, Prismstag 2.9%, Reaper 4.2%, Wyvern 90% |
+
 ## New stands
 
 | Stand | Where | Lv | Price | Odds at luck x1 |

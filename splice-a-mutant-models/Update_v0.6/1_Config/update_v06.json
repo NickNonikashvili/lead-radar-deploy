@@ -1546,6 +1546,98 @@
    }
   }
  ],
+ "stands_changed": [
+  {
+   "name": "Treasure",
+   "where": "Chest Island",
+   "added": "Manticore",
+   "pool": [
+    "Hydra",
+    "Kitsune",
+    "Manticore",
+    "Unicorn",
+    "Cerberus",
+    "Prismstag"
+   ],
+   "price": 12000000,
+   "stand_luck": 3800.0,
+   "odds_luck1_old": {
+    "Prismstag": 0.002,
+    "Cerberus": 0.00998,
+    "Unicorn": 0.020858,
+    "Kitsune": 0.051045,
+    "Hydra": 0.916117
+   },
+   "odds_luck1": {
+    "Prismstag": 0.002,
+    "Cerberus": 0.00998,
+    "Unicorn": 0.020858,
+    "Manticore": 0.040836,
+    "Kitsune": 0.048889,
+    "Hydra": 0.877437
+   }
+  },
+  {
+   "name": "Magma",
+   "where": "Lava Falls",
+   "added": "Thunderbird",
+   "pool": [
+    "Dragon",
+    "Unicorn",
+    "Cerberus",
+    "Thunderbird",
+    "Wyvern",
+    "Golem"
+   ],
+   "price": 30000000,
+   "stand_luck": 8800.0,
+   "odds_luck1_old": {
+    "Golem": 0.002,
+    "Wyvern": 0.010978,
+    "Cerberus": 0.022857,
+    "Unicorn": 0.047137,
+    "Dragon": 0.917028
+   },
+   "odds_luck1": {
+    "Golem": 0.002,
+    "Wyvern": 0.010978,
+    "Thunderbird": 0.015792,
+    "Cerberus": 0.022492,
+    "Unicorn": 0.046383,
+    "Dragon": 0.902355
+   }
+  },
+  {
+   "name": "Thunder",
+   "where": "Thunder Peak",
+   "added": "Shardback",
+   "pool": [
+    "Wyvern",
+    "Reaper",
+    "Prismstag",
+    "Shardback",
+    "Glasswing",
+    "Haloray"
+   ],
+   "price": 210000000,
+   "stand_luck": 56000.0,
+   "odds_luck1_old": {
+    "Haloray": 0.002,
+    "Glasswing": 0.008468,
+    "Prismstag": 0.029165,
+    "Reaper": 0.043024,
+    "Wyvern": 0.917343
+   },
+   "odds_luck1": {
+    "Haloray": 0.002,
+    "Glasswing": 0.008468,
+    "Shardback": 0.019108,
+    "Prismstag": 0.028602,
+    "Reaper": 0.042194,
+    "Wyvern": 0.899628
+   }
+  }
+ ],
  "static_egg": {
   "name": "Static Egg",
   "source": "The Abyss Sovereign 30%, Deep Leviathan 15% per credited kill",
@@ -1609,7 +1701,8 @@
   "Ingredients": {
    "Catalyst": {
     "effect": "adds 1 random trait if the mutant has a free trait slot (odds shown first); with no free slot this star gives +20% instead of +10%",
-    "old_splicer_effect": "guaranteed a new trait in the next splice"
+    "old_splicer_effect": "guaranteed a new trait in the next splice",
+    "mode": "Trait"
    },
    "RainbowSerum": {
     "effect": "moves the aura up one tier (Normal > Gold > Diamond > Rainbow > Shadow > Nebula); at Nebula this star gives +15% instead",
