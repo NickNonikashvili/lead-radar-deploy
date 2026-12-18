@@ -74,7 +74,7 @@ Size is width x depth x height in studs. Every model: pivot bottom-centre, front
 | `Abyss_GlowAnemone` | 4.2 x 3.4 x 3.1 | 1756 | Glowing anemones (Glow Trench) |
 | `Abyss_RiftVent` | 4.9 x 4.3 x 6.6 | 384 | Black-rock vent with blue glow (Abyss Rift); `_Emitter` |
 | `Abyss_Ridge` | 29.4 x 8.7 x 15.8 | 1116 | Area border ridge and coast wall |
-| `Abyss_StaticEgg` | 2.8 x 2 x 3.3 | 850 | Rare drop from The Abyss Sovereign; cracked dark egg, cyan/magenta seams |
+| `Abyss_StaticEgg` | 2.8 x 2 x 3.3 | 850 | Rare drop: The Abyss Sovereign 30%, Deep Leviathan 15%; cracked dark egg, cyan/magenta seams |
 
 **Portals (`fbx/Portals/`)** — 3 models, 11962 tris in all
 
@@ -152,7 +152,7 @@ end
 -- store each part's imported Transparency in an attribute "BaseT" once, after ImportFixup
 ```
 
-The unlock is server truth (`progress.bossKills`, the spec's field name: true once that final boss is calmed);
+The unlock is server truth (`profile.bossKills.FeralWild_Final` / `.Frozen_Final`, as in the developer file section 10: true once that final boss is calmed with kill credit);
 the look is set on the client for that player. When a portal opens: tween the `__Open` parts in over 1.5 s with
 a soft sound. No white flash. Sign text says "Calm", never "defeat" or "kill".
 
@@ -264,7 +264,7 @@ Bosses use your Giant scale (the renders use ×4–5).
 | | **FINAL: The Abyss Sovereign** | Giant Kraken 290 | Final_AbyssSovereignCrown, ShellArmour, GlowSpots ×2 | Abyss Sovereign |
 | The Maw (crater) | **Deep Leviathan** (whole server) | Giant Leviathan 200 | CoralCrown, BarnaclePatch, GlowSpots | Deep Leviathan |
 
-Rare drop from The Abyss Sovereign: **Static Egg** = `Abyss_StaticEgg` (a dark egg in offset slices with cyan
+Rare drop from The Abyss Sovereign (30%) and Deep Leviathan (15%), per player with kill credit: **Static Egg** = `Abyss_StaticEgg` (a dark egg in offset slices with cyan
 and magenta seams, ~3 studs). Do not show the word "Glitched" anywhere; if a label is needed use the scrambled
 text the game already uses (`?@$73.gndkx!`).
 
@@ -415,7 +415,7 @@ within 150 studs.
 ## Reduced Motion and no flashing
 
 - Nothing flashes. Glows (lamps, the angler bulb, glow spots, portals) may pulse at most once per second, as a
-  smooth sine, ±30% brightness. No strobe on boss spawn or death; a boss arrives with a slow fade-in.
+  smooth sine, ±30% brightness. No strobe when a boss spawns or is calmed; a boss arrives with a slow fade-in.
 - Portal unlock: the `__Open` parts fade in over 1.5 s. No screen flash.
 - Reduced Motion on: snowfall at 30% rate, no Blizzard Peak gusts (use the normal snow); ambient bubbles off,
   vent bubbles at half rate; caustic textures still (no scroll); kelp sway off; FrostRing does not spin; glow
@@ -429,7 +429,7 @@ within 150 studs.
 |---|---|
 | `1_Concept/Concept_frozen_overview.png` | Frozen Wild from above (snowfall, fog) |
 | `1_Concept/Concept_frozen_pines.png` | Pine Drifts toward the Ice Caverns gate, with monsters |
-| `1_Concept/Concept_frozen_peak.png` | Blizzard Peak: the Wyrm's arena and Portal_ToAbyss |
+| `1_Concept/Concept_frozen_peak.png` | Blizzard Peak: the Wyrm's arena and Portal_ToAbyss (locked) |
 | `1_Concept/Concept_gear_wyrm.png` | The Blizzard Wyrm in its arena, wearing its gear |
 | `1_Concept/Concept_Portal_ToAbyss_LockedVsOpen.png` | the same portal locked and open |
 | `1_Concept/Concept_abyss_overview.png` | Abyss Wild from above (fog, caustics, light shafts, bubbles) |

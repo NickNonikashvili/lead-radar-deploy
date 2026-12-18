@@ -190,7 +190,8 @@ species only takes chance from the commoner ones below it. Update the stand's od
 | Abyss Egg | Abyss Wild, Coral Maze | 140 | 6.5T | Chronowyrm 0.07%, Ouroboros 0.93%, Quasar 2.8%, Sentinel 8.4%, Leviathan 88% |
 | Trench Egg | Abyss Wild, Glow Trench | 215 | 35T | Worldroot 0.07%, Chronowyrm 0.87%, Ouroboros 12%, Quasar 31%, Sentinel 57% |
 
-Stand models: `ISLANDS.md` lists them. The Trench Egg stand can reuse the Abyss Egg stand recoloured if it has no own model.
+Stand models (in `2_Islands/fbx/`): `FrostWild_EggStand`, `Abyss_EggStand` and `Abyss_TrenchEggStand` (the Abyss stand in deep blue
+and violet, same part names). Placement is in `2_Islands/4_Placement/`; egg spots are `<Stand>_Egg1..3`.
 
 ### Static Egg (boss drop, not sold)
 
