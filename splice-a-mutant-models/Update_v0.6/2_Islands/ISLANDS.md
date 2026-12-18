@@ -8,7 +8,7 @@ a ring path with a level gate at the start of areas 2–5, rock ridges on every 
 the arrival beach into the crater. Only the look, the monsters and the bosses change.
 
 Rules kept from the earlier kits: pivot bottom-centre, front −Z, studs, palette texture, `__Neon_<Colour>` and
-`__Glass_<Colour>_<NN>` suffixes (run `World_Redesign/5_Tools/ImportFixup.lua` after import). Monsters are
+`__Glass_<Colour>_<NN>` suffixes (run `../tools/ImportFixup.lua` after import). Monsters are
 calmed (POOF), never killed. No blood.
 
 ## What is here
