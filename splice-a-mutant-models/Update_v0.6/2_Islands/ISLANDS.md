@@ -111,7 +111,7 @@ Parts the code touches (each is its own MeshPart; names are exact):
 | `<Gate>_Barrier` (+ `__Glass_`, `__Neon_`) | AreaGate | Show for players below the level; hide (Transparency 1, CanCollide false) for players who may pass. Client-side. |
 | `<Gate>_Lamp1`, `_Lamp2` | AreaGate | Neon lamps; recolour green when the player may pass. |
 | `<Sign>_Board` | ArrivalSign | SurfaceGui map of the 5 areas with levels. |
-| `<Stand>_Egg1..3`, `_Sign`, `_Lamp1..2` | EggStand, TrenchEggStand | Egg spots (swap in the Frost / Abyss / Trench Egg models or recolour), sign, lamps. |
+| `<Stand>_Egg1..3`, `_Sign`, `_Lamp1..2` | EggStand, TrenchEggStand | Egg spots: put the matching egg from `../7_Eggs/fbx/` here (hide the placeholder sphere), sign, lamps. |
 | `<Arena>_Spawn` | every arena | Boss spawn point (centre of the disc). |
 | `<Crater>_BarMount` | crater | SurfaceGui health bar over the north opening. |
 | `<Portal>__Locked...` | portals | Sealed look. Visible while locked. |
@@ -182,7 +182,7 @@ Both islands use the same numbers (compass degrees, 0 = north, clockwise; r = st
 |---|---|
 | Island radius / crater radius / ring path | 262 / 56 / 150 (path 10 wide, causeway 12 wide) |
 | Area 1 / 2 / 3 / 4 / 5 | 204–276 / 276–348 / 348–60 / 60–132 / 132–204 |
-| Arrival pad | r 232, 240° (the beach there has no cliffs); reuses `Hub_SpawnPad` from World_Redesign |
+| Arrival pad | r 232, 240° (the beach there has no cliffs); reuses `Hub_SpawnPad` from World_Redesign (a copy is in `fbx/Shared/`) |
 | Map board / Portal home / Portal back | 15 to the side of the pad / 18 to the other side / r 253, 230° |
 | Level gates | on the ring path at 276°, 348°, 60°, 132° (start of areas 2–5) |
 | Ridges | every border line from r 66 to r 241, gap at the ring path (none between areas 5 and 1) |
