@@ -28,21 +28,23 @@ Rules that do not change:
 | `6_Simulator/` | economy simulator, results, charts, hours printout | checking balance |
 | `tools/` | the scripts that made the numbers, config and mockups | re-tuning |
 | `7_Eggs/` | models and 512 px Inventory icons for the Frost, Abyss, Trench and Helix Gift eggs, plus the Static Egg icon | new egg sources (section 4) |
-| `8_Reference_v0.5/` (in the zip) | the whole v0.5 pack: its guide, data, luck items and mockups | where v0.5 is not live yet |
+| `8_Earlier_Packs/` (in the zip) | the earlier packs v0.6 builds on: v0.5, the 64 mutant kits and walks, the v0.4 roster, the world redesign, Mutant Reveal v3 (`8_Earlier_Packs/README.md`) | only what Phase 0 finds missing |
 | `blender/` (in the zip) | the Blender scripts that built every model | only for changing the art |
 
 ### What this pack expects from earlier packs
 
-Phase 0 should confirm these are already in the game. If one is missing, ask the owner for that pack (all are in
-the repo).
+Phase 0 should confirm these are already in the game. Anything missing is in `8_Earlier_Packs/` (its `README.md`
+gives the install order).
 
 | Needed | From | Used for |
 |---|---|---|
-| The 64 mutant kits with traits and auras (`Kit_<Body>`) | v0.4 roster / `Walk_Animations/2_Rigged_Kits/` | island monsters and bosses are these kits, recoloured, with boss gear on the kit's trait anchors (`ISLANDS.md`); LOD check against `Kit_Wolf` |
-| The Feral Wilds island and its monster setup | `World_Redesign/` and the live game (D5) | the new islands copy its layout, spawners and reward flow. Its arrival pad `Hub_SpawnPad` is copied into `2_Islands/fbx/Shared/` |
-| v0.5 systems: luck, 1-in-X rarity, rebirth, Inventory | v0.5 pack (`8_Reference_v0.5/`) | everything in this file builds on them |
+| The 64 mutant kits with traits and auras (`Kit_<Body>`) | `8_Earlier_Packs/Walk_Animations/2_Rigged_Kits/` | island monsters and bosses are these kits, recoloured, with boss gear on the kit's trait anchors (`ISLANDS.md`); LOD check against `Kit_Wolf` |
+| The Feral Wilds island and its monster setup | `8_Earlier_Packs/World_Redesign/` and the live game (D5) | the new islands copy its layout, spawners and reward flow. Its arrival pad `Hub_SpawnPad` is copied into `2_Islands/fbx/Shared/` |
+| v0.5 systems: luck, 1-in-X rarity, rebirth, Inventory | `8_Earlier_Packs/Big_Update_v0.5/` | everything in this file builds on them |
 | Catalyst, Rainbow Serum and Essence items | the live game (D6) | they move from the Splicer to the Upgrader; no new art |
 | Existing egg stands (Wolf, Treasure, Magma, Thunder ...) | the live game | only their odds change (`Eggs.ChangedStands`); no new art |
+| The 64-body roster data (species such as Chronowyrm, Worldroot) | `8_Earlier_Packs/Roster_Expansion_v0.4/` | the new stands sell these species |
+| The 3D obtain animation | `8_Earlier_Packs/Mutant_Reveal_v3/` | new eggs hatch with it; no change |
 
 To change a number: edit `tools/data_v06.py`, run it, then `tools/write_config_v06.py`. To check the change:
 `6_Simulator/simulate_v06.py`, `make_charts_v06.py`, `hours_printout_v06.py`.
@@ -101,8 +103,8 @@ Extra decisions the spec did not ask about, but the code needs:
 
 ## 2. How v0.6 fits v0.5
 
-v0.6 builds on the v0.5 design (`8_Reference_v0.5/UPDATE_v0.5_FOR_DEVELOPER.md` in the zip; in the repo
-`../Big_Update_v0.5/`): 1-in-X rarity, luck, rebirth,
+v0.6 builds on the v0.5 design (`8_Earlier_Packs/Big_Update_v0.5/UPDATE_v0.5_FOR_DEVELOPER.md` in the
+zip; in the repo `../Big_Update_v0.5/`): 1-in-X rarity, luck, rebirth,
 the Inventory. Phase 0 tells you how much of v0.5 is live. Where v0.5 is not live yet, use the v0.5 numbers
 with the v0.6 changes below.
 

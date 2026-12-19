@@ -21,12 +21,12 @@ Then the folders:
 | `6_Simulator/` | economy simulator, results and charts |
 | `tools/` | scripts that made the numbers, config and mockups |
 | `7_Eggs/` | the new eggs: models and Inventory icons (Frost, Abyss, Trench, Helix Gift, Static) |
-| `8_Reference_v0.5/` | the v0.5 pack, for anything from v0.5 that is not live in the game yet |
+| `8_Earlier_Packs/` | the earlier packs v0.6 builds on (v0.5, mutant kits and walks, v0.4 roster, world redesign, Mutant Reveal v3), for anything not live in the game yet |
 | `blender/` | Blender scripts for the models (only needed to change the art) |
 
 **From earlier packs** the game should already have the 64 mutant kits (island monsters are made from them), the
-Feral Wilds island, and the Catalyst, Rainbow Serum and Essence items. Section 0 of the developer file lists these;
-Phase 0 checks them.
+Feral Wilds island, the v0.4 roster, v0.5 and the Catalyst, Rainbow Serum and Essence items. Phase 0 checks them;
+anything missing is in `8_Earlier_Packs/` (see its `README.md`).
 
 Models: FBX, front faces -Z, pivot at the bottom centre, sizes in studs, `__Neon_<Colour>` and `__Glass_` suffixes,
 as in earlier packs. Run `tools/ImportFixup.lua` once in Studio after importing (it sets Neon and Glass from the names).
