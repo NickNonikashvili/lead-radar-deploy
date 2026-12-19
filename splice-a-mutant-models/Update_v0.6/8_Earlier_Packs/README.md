@@ -20,3 +20,5 @@ Left out to keep the zip smaller (all are in the repo):
 - `Walk_Animations/1_Previews/gif/`: the same clips as `1_Previews/mp4/`, as GIFs.
 - `World_Redesign/5_Tools/World_Assembled.blend`: the Blender scene used to render the concept shots.
 - The source bodies `fbx/MutantBodies/`: only needed to rebuild the LOD meshes (`blender/make_lods_v06.py`).
+- Older packs that the ones above replace: `Mutant_Reveal/` (the v2 reveal; v3 replaces it), `v0.3_Update/` and
+  `UI_Design_Package/` (v0.5 and v0.6 supersede them).
