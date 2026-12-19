@@ -4,6 +4,9 @@ Everything the code session needs for the owner's v0.6 spec (8 changes: level 30
 Upgrader instead of the Splicer, doors lock again at rebirth, no egg odds in the Inventory, performance,
 1.5 s mutant cooldown, 19 R$ cooldown skip).
 
+**Two zips:** Part 1 (everything else) and Part 2 (the 64 mutant kits and walks, in `8_Earlier_Packs/Walk_Animations/`).
+Unzip both into the same place.
+
 **Give the code session two files first:**
 
 1. `0_Spec/GrowAMutant_Update_Spec.md`: the owner's spec (what to build).

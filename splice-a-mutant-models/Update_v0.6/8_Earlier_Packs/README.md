@@ -6,6 +6,9 @@ first. Each pack has its own `README.md` and `CODE_SESSION_BRIEF.md` (or develop
 The folders sit side by side here, as they do in the repo (`splice-a-mutant-models/`), so the links between them
 work.
 
+**The zip comes in two parts** (an upload limit). Unzip both into the same place: they share the top folder
+`GrowAMutant_v0.6_Update/`. Part 2 holds only `8_Earlier_Packs/Walk_Animations/` (the 64 mutant kits and walks).
+
 | Order | Folder | What | v0.6 needs it for |
 |---|---|---|---|
 | 1 | `World_Redesign/` | the world layout and model kit, including the **Feral Wilds** island, its placement data and maps | the new islands copy the Feral Wilds layout; `Portal_ToFrozen` goes at the end of its Storm area |
