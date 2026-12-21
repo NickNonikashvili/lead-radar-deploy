@@ -1,0 +1,841 @@
+{
+ "constants": {
+  "MasteryCostA": 287,
+  "MasteryCostSlope": 25,
+  "WildRewardPerCalmMult": 0.7,
+  "WildKillsPerMinute": 8.78
+ },
+ "tables": {
+  "mastery_hours": {
+   "0": 0.0,
+   "5": 0.19,
+   "10": 0.4,
+   "15": 0.64,
+   "20": 0.84,
+   "25": 1.05,
+   "30": 1.28,
+   "35": 1.48,
+   "40": 1.69,
+   "45": 1.92,
+   "50": 2.1,
+   "55": 2.3,
+   "60": 2.5,
+   "65": 2.7,
+   "70": 2.9,
+   "75": 3.11,
+   "80": 3.33,
+   "85": 3.55,
+   "90": 3.79,
+   "95": 4.03,
+   "100": 4.27
+  },
+  "weapon_hits": [
+   {
+    "L": 1,
+    "hp": 57.4,
+    "pets": 5.739999999999999,
+    "ss": 0.19440307692307687,
+    "ps": 0.03979733333333334,
+    "rusty": 1.9440307692307688,
+    "unc": 2.5272399999999995,
+    "unc_name": "Bone Knife",
+    "omega": 272.1643076923076,
+    "punc": 1.989866666666667,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 5,
+    "hp": 99.69639271459836,
+    "pets": 9.969639271459837,
+    "ss": 0.2361514438696997,
+    "ps": 0.06912283228212154,
+    "rusty": 2.361514438696997,
+    "unc": 3.069968770306096,
+    "unc_name": "Bone Knife",
+    "omega": 330.61202141757957,
+    "punc": 3.4561416141060772,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 10,
+    "hp": 198.78741440606842,
+    "pets": 19.87874144060684,
+    "ss": 0.30116184132512364,
+    "ps": 0.1245202709434494,
+    "rusty": 3.0116184132512362,
+    "unc": 3.915103937226607,
+    "unc_name": "Bone Knife",
+    "omega": 421.6265778551731,
+    "punc": 6.22601354717247,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 13,
+    "hp": 300.75617242753657,
+    "pets": 30.07561724275366,
+    "ss": 0.34847012158709306,
+    "ps": 0.17726017603207117,
+    "rusty": 3.4847012158709307,
+    "unc": 13.241864620309537,
+    "unc_name": "Spore Blade",
+    "omega": 487.85817022193027,
+    "punc": 8.86300880160356,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 20,
+    "hp": 790.3287225249996,
+    "pets": 79.03287225249996,
+    "ss": 0.6025644061890347,
+    "ps": 0.4040890863833319,
+    "rusty": 6.025644061890347,
+    "unc": 22.89744743518332,
+    "unc_name": "Spore Blade",
+    "omega": 843.5901686646487,
+    "punc": 20.204454319166594,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 30,
+    "hp": 3142.148065631915,
+    "pets": 314.21480656319153,
+    "ss": 1.317564671874498,
+    "ps": 1.3113366080633788,
+    "rusty": 13.17564671874498,
+    "unc": 138.3442905468223,
+    "unc_name": "Obsidian Edge",
+    "omega": 1844.590540624297,
+    "punc": 65.56683040316894,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 45,
+    "hp": 24908.923974855516,
+    "pets": 2490.8923974855516,
+    "ss": 6.513479188913125,
+    "ps": 7.666017065542099,
+    "rusty": 65.13479188913125,
+    "unc": 683.9153148358781,
+    "unc_name": "Obsidian Edge",
+    "omega": 9118.870864478375,
+    "punc": 383.3008532771049,
+    "punc_name": "Spore Shooter"
+   },
+   {
+    "L": 60,
+    "hp": 197461.8893270877,
+    "pets": 19746.18893270877,
+    "ss": 32.19986999503091,
+    "ps": 45.294754083830625,
+    "rusty": 321.99869995030906,
+    "unc": 8693.964898658345,
+    "unc_name": "Void Cutter",
+    "omega": 45079.817993043274,
+    "punc": 6250.676063568626,
+    "punc_name": "Icicle Launcher"
+   },
+   {
+    "L": 75,
+    "hp": 1565350.545691294,
+    "pets": 156535.0545691294,
+    "ss": 171.815796526304,
+    "ps": 273.38273668404815,
+    "rusty": 1718.15796526304,
+    "unc": 46390.26506210208,
+    "unc_name": "Void Cutter",
+    "omega": 240542.11513682563,
+    "punc": 37726.817662398644,
+    "punc_name": "Icicle Launcher"
+   },
+   {
+    "L": 95,
+    "hp": 13434096.687053997,
+    "pets": 1343409.6687053996,
+    "ss": 869.8295375945463,
+    "ps": 1631.1519771425399,
+    "rusty": 8698.295375945463,
+    "unc": 591484.0855642915,
+    "unc_name": "Nebula Saber",
+    "omega": 1217761.3526323647,
+    "punc": 225098.9728456705,
+    "punc_name": "Icicle Launcher"
+   },
+   {
+    "L": 110,
+    "hp": 17045670.491276298,
+    "pets": 1704567.0491276297,
+    "ss": 1103.6713540780156,
+    "ps": 1575.7775387490979,
+    "rusty": 11036.713540780156,
+    "unc": 750496.5207730506,
+    "unc_name": "Nebula Saber",
+    "omega": 1545139.895709222,
+    "punc": 590916.5770309117,
+    "punc_name": "Coral Shooter"
+   },
+   {
+    "L": 150,
+    "hp": 32163433.690835238,
+    "pets": 3216343.3690835238,
+    "ss": 2082.514761242735,
+    "ps": 2973.330758974991,
+    "rusty": 20825.14761242735,
+    "unc": 1416110.0376450599,
+    "unc_name": "Nebula Saber",
+    "omega": 2915520.6657398287,
+    "punc": 1114999.0346156217,
+    "punc_name": "Coral Shooter"
+   },
+   {
+    "L": 200,
+    "hp": 71129180.35054985,
+    "pets": 7112918.0350549845,
+    "ss": 4605.464996646945,
+    "ps": 6575.497561295275,
+    "rusty": 46054.64996646945,
+    "unc": 3131716.1977199228,
+    "unc_name": "Nebula Saber",
+    "omega": 6447650.9953057235,
+    "punc": 2465811.585485728,
+    "punc_name": "Coral Shooter"
+   },
+   {
+    "L": 250,
+    "hp": 157301622.2699717,
+    "pets": 15730162.226997169,
+    "ss": 10184.94957638766,
+    "ps": 14541.661080957383,
+    "rusty": 101849.4957638766,
+    "unc": 6925765.711943609,
+    "unc_name": "Nebula Saber",
+    "omega": 14258929.406942725,
+    "punc": 5453122.905359019,
+    "punc_name": "Coral Shooter"
+   },
+   {
+    "L": 300,
+    "hp": 347871299.0479944,
+    "pets": 34787129.90479944,
+    "ss": 22523.935791300806,
+    "ps": 32158.76897865904,
+    "rusty": 225239.35791300808,
+    "unc": 15316276.338084549,
+    "unc_name": "Nebula Saber",
+    "omega": 31533510.10782113,
+    "punc": 12059538.366997141,
+    "punc_name": "Coral Shooter"
+   }
+  ],
+  "stands": [
+   {
+    "id": "SwordStand1",
+    "price": 3000,
+    "level": 1
+   },
+   {
+    "id": "SwordStand2",
+    "price": 3500000,
+    "level": 13
+   },
+   {
+    "id": "SwordStand3",
+    "price": 71000000,
+    "level": 30
+   },
+   {
+    "id": "SwordStand4",
+    "price": 9400000000,
+    "level": 60
+   },
+   {
+    "id": "SwordStand5",
+    "price": 560000000000,
+    "level": 95
+   },
+   {
+    "id": "PistolStand1",
+    "price": 100000,
+    "level": 5
+   },
+   {
+    "id": "PistolStand2",
+    "price": 5000000000,
+    "level": 55
+   },
+   {
+    "id": "PistolStand3",
+    "price": 3800000000000,
+    "level": 110
+   }
+  ],
+  "abilities": [
+   {
+    "ess": "Fire",
+    "key": "Z",
+    "name": "Blaze Shot",
+    "cd": 4,
+    "cast": 0.45,
+    "coef": 1.25
+   },
+   {
+    "ess": "Fire",
+    "key": "X",
+    "name": "Flame Dash",
+    "cd": 8,
+    "cast": 0.5,
+    "coef": 1.035
+   },
+   {
+    "ess": "Fire",
+    "key": "C",
+    "name": "Fire Pillar",
+    "cd": 12,
+    "cast": 0.7,
+    "coef": 1.306
+   },
+   {
+    "ess": "Fire",
+    "key": "V",
+    "name": "Blaze Barrage",
+    "cd": 16,
+    "cast": 2.5,
+    "coef": 2.807
+   },
+   {
+    "ess": "Fire",
+    "key": "F",
+    "name": "Inferno Meteor",
+    "cd": 25,
+    "cast": 1.2,
+    "coef": 1.799
+   },
+   {
+    "ess": "Lightning",
+    "key": "Z",
+    "name": "Spark Bolt",
+    "cd": 4,
+    "cast": 0.35,
+    "coef": 1.15
+   },
+   {
+    "ess": "Lightning",
+    "key": "X",
+    "name": "Thunder Step",
+    "cd": 7,
+    "cast": 0.3,
+    "coef": 0.79
+   },
+   {
+    "ess": "Lightning",
+    "key": "C",
+    "name": "Chain Lightning",
+    "cd": 11,
+    "cast": 0.55,
+    "coef": 1.148
+   },
+   {
+    "ess": "Lightning",
+    "key": "V",
+    "name": "Storm Strike",
+    "cd": 16,
+    "cast": 0.9,
+    "coef": 1.546
+   },
+   {
+    "ess": "Lightning",
+    "key": "F",
+    "name": "Storm Form",
+    "cd": 25,
+    "cast": 0.8,
+    "coef": 1.671
+   },
+   {
+    "ess": "Water",
+    "key": "Z",
+    "name": "Water Whip",
+    "cd": 4,
+    "cast": 0.5,
+    "coef": 1.3
+   },
+   {
+    "ess": "Water",
+    "key": "X",
+    "name": "Tidal Push",
+    "cd": 8,
+    "cast": 0.55,
+    "coef": 1.074
+   },
+   {
+    "ess": "Water",
+    "key": "C",
+    "name": "Ice Spikes",
+    "cd": 12,
+    "cast": 0.6,
+    "coef": 1.206
+   },
+   {
+    "ess": "Water",
+    "key": "V",
+    "name": "Water Orbs",
+    "cd": 16,
+    "cast": 0.9,
+    "coef": 1.492
+   },
+   {
+    "ess": "Water",
+    "key": "F",
+    "name": "Tsunami",
+    "cd": 25,
+    "cast": 1.2,
+    "coef": 1.904
+   },
+   {
+    "ess": "Acid",
+    "key": "Z",
+    "name": "Acid Spit",
+    "cd": 4,
+    "cast": 0.45,
+    "coef": 1.25
+   },
+   {
+    "ess": "Acid",
+    "key": "X",
+    "name": "Corrosion Cloud",
+    "cd": 9,
+    "cast": 0.5,
+    "coef": 1.106
+   },
+   {
+    "ess": "Acid",
+    "key": "C",
+    "name": "Toxic Geyser",
+    "cd": 12,
+    "cast": 0.6,
+    "coef": 1.224
+   },
+   {
+    "ess": "Acid",
+    "key": "V",
+    "name": "Melt Beam",
+    "cd": 16,
+    "cast": 3.0,
+    "coef": 3.229
+   },
+   {
+    "ess": "Acid",
+    "key": "F",
+    "name": "Acid Apocalypse",
+    "cd": 25,
+    "cast": 1.0,
+    "coef": 1.626
+   }
+  ],
+  "ttk_areas": [
+   {
+    "island": "FeralWild",
+    "area": "Shore",
+    "L": 5,
+    "pets": 10.0,
+    "sword": 5.54,
+    "full": 4.26,
+    "weak": 5.24,
+    "leg": 2.94,
+    "pistol": 4.27,
+    "ok": true
+   },
+   {
+    "island": "FeralWild",
+    "area": "Jungle",
+    "L": 12,
+    "pets": 10.0,
+    "sword": 6.99,
+    "full": 4.86,
+    "weak": 6.05,
+    "leg": 3.52,
+    "pistol": 4.42,
+    "ok": true
+   },
+   {
+    "island": "FeralWild",
+    "area": "Lava rocks",
+    "L": 20,
+    "pets": 10.0,
+    "sword": 5.69,
+    "full": 4.33,
+    "weak": 6.51,
+    "leg": 3.03,
+    "pistol": 4.59,
+    "ok": true
+   },
+   {
+    "island": "FeralWild",
+    "area": "Mushroom bog",
+    "L": 32,
+    "pets": 10.0,
+    "sword": 4.81,
+    "full": 3.91,
+    "weak": 6.12,
+    "leg": 2.73,
+    "pistol": 4.8,
+    "ok": true
+   },
+   {
+    "island": "FeralWild",
+    "area": "Storm rocks",
+    "L": 45,
+    "pets": 10.0,
+    "sword": 5.82,
+    "full": 4.39,
+    "weak": 6.49,
+    "leg": 3.15,
+    "pistol": 5.0,
+    "ok": true
+   },
+   {
+    "island": "FrozenWild",
+    "area": "Frost Shore",
+    "L": 55,
+    "pets": 12.5,
+    "sword": 8.2,
+    "full": 5.87,
+    "weak": 8.38,
+    "leg": 4.3,
+    "pistol": 5.34,
+    "ok": true
+   },
+   {
+    "island": "FrozenWild",
+    "area": "Pine Drifts",
+    "L": 65,
+    "pets": 12.5,
+    "sword": 6.23,
+    "full": 5.0,
+    "weak": 7.62,
+    "leg": 3.54,
+    "pistol": 5.58,
+    "ok": true
+   },
+   {
+    "island": "FrozenWild",
+    "area": "Ice Caverns",
+    "L": 75,
+    "pets": 12.5,
+    "sword": 7.05,
+    "full": 5.38,
+    "weak": 7.93,
+    "leg": 3.88,
+    "pistol": 5.8,
+    "ok": true
+   },
+   {
+    "island": "FrozenWild",
+    "area": "Aurora Fields",
+    "L": 85,
+    "pets": 12.5,
+    "sword": 7.84,
+    "full": 5.72,
+    "weak": 8.19,
+    "leg": 4.19,
+    "pistol": 6.0,
+    "ok": true
+   },
+   {
+    "island": "FrozenWild",
+    "area": "Blizzard Peak",
+    "L": 95,
+    "pets": 12.5,
+    "sword": 5.81,
+    "full": 4.79,
+    "weak": 7.4,
+    "leg": 3.34,
+    "pistol": 6.17,
+    "ok": true
+   },
+   {
+    "island": "AbyssWild",
+    "area": "Kelp Forest",
+    "L": 110,
+    "pets": 15.0,
+    "sword": 6.98,
+    "full": 5.75,
+    "weak": 8.88,
+    "leg": 4.01,
+    "pistol": 6.41,
+    "ok": true
+   },
+   {
+    "island": "AbyssWild",
+    "area": "Coral Maze",
+    "L": 140,
+    "pets": 15.0,
+    "sword": 6.98,
+    "full": 5.75,
+    "weak": 8.88,
+    "leg": 4.01,
+    "pistol": 6.41,
+    "ok": true
+   },
+   {
+    "island": "AbyssWild",
+    "area": "Sunken Wrecks",
+    "L": 175,
+    "pets": 15.0,
+    "sword": 6.98,
+    "full": 5.75,
+    "weak": 8.88,
+    "leg": 4.01,
+    "pistol": 6.41,
+    "ok": true
+   },
+   {
+    "island": "AbyssWild",
+    "area": "Glow Trench",
+    "L": 215,
+    "pets": 15.0,
+    "sword": 6.98,
+    "full": 5.75,
+    "weak": 8.88,
+    "leg": 4.01,
+    "pistol": 6.41,
+    "ok": true
+   },
+   {
+    "island": "AbyssWild",
+    "area": "Abyss Rift",
+    "L": 255,
+    "pets": 15.0,
+    "sword": 6.98,
+    "full": 5.75,
+    "weak": 8.88,
+    "leg": 4.01,
+    "pistol": 6.41,
+    "ok": true
+   }
+  ],
+  "bosses": [
+   {
+    "name": "Big Goo",
+    "island": "FeralWild",
+    "L": 10,
+    "hp": 3975.748288121368,
+    "hpx": 20,
+    "solo": 110.8,
+    "p3": 36.9,
+    "p6": 18.5,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "Feral Colossus",
+    "island": "FeralWild",
+    "L": 30,
+    "hp": 141396.66295343617,
+    "hpx": 45,
+    "solo": 202.8,
+    "p3": 67.6,
+    "p6": 33.8,
+    "server": true,
+    "ok": true
+   },
+   {
+    "name": "The Abomination",
+    "island": "FeralWild",
+    "L": 40,
+    "hp": 249847.79585919913,
+    "hpx": 20,
+    "solo": 99.2,
+    "p3": 33.1,
+    "p6": 16.5,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "The Storm Tyrant",
+    "island": "FeralWild",
+    "L": 65,
+    "hp": 7874495.225807958,
+    "hpx": 20,
+    "solo": 94.1,
+    "p3": 31.4,
+    "p6": 15.7,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "Snowball Goo",
+    "island": "FrozenWild",
+    "L": 60,
+    "hp": 3949237.786541754,
+    "hpx": 16,
+    "solo": 90.2,
+    "p3": 30.1,
+    "p6": 15.0,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "Frost Colossus",
+    "island": "FrozenWild",
+    "L": 80,
+    "hp": 140453822.4653251,
+    "hpx": 36,
+    "solo": 235.5,
+    "p3": 78.5,
+    "p6": 39.2,
+    "server": true,
+    "ok": true
+   },
+   {
+    "name": "The Frostbite Hydra",
+    "island": "FrozenWild",
+    "L": 85,
+    "hp": 124468795.04684024,
+    "hpx": 16,
+    "solo": 107.7,
+    "p3": 35.9,
+    "p6": 18.0,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "The Blizzard Wyrm",
+    "island": "FrozenWild",
+    "L": 105,
+    "hp": 314902091.2638114,
+    "hpx": 16,
+    "solo": 90.2,
+    "p3": 30.1,
+    "p6": 15.0,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "Old Clamjaw",
+    "island": "AbyssWild",
+    "L": 120,
+    "hp": 419537188.11350465,
+    "hpx": 14,
+    "solo": 94.7,
+    "p3": 31.6,
+    "p6": 15.8,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "The Gloom Angler",
+    "island": "AbyssWild",
+    "L": 185,
+    "hp": 1177230430.3531947,
+    "hpx": 14,
+    "solo": 94.7,
+    "p3": 31.6,
+    "p6": 15.8,
+    "server": false,
+    "ok": true
+   },
+   {
+    "name": "Deep Leviathan",
+    "island": "AbyssWild",
+    "L": 200,
+    "hp": 3200813115.774743,
+    "hpx": 30,
+    "solo": 202.8,
+    "p3": 67.6,
+    "p6": 33.8,
+    "server": true,
+    "ok": true
+   },
+   {
+    "name": "The Abyss Sovereign",
+    "island": "AbyssWild",
+    "L": 290,
+    "hp": 6233052920.889048,
+    "hpx": 14,
+    "solo": 94.7,
+    "p3": 31.6,
+    "p6": 15.8,
+    "server": false,
+    "ok": true
+   }
+  ],
+  "arena": [
+   {
+    "w": 1,
+    "n": 5,
+    "hpm": 1.1,
+    "solo": 21,
+    "p3": 17
+   },
+   {
+    "w": 2,
+    "n": 6,
+    "hpm": 1.18,
+    "solo": 27,
+    "p3": 22
+   },
+   {
+    "w": 3,
+    "n": 7,
+    "hpm": 1.26,
+    "solo": 34,
+    "p3": 27
+   },
+   {
+    "w": 5,
+    "n": 10,
+    "hpm": 1.44,
+    "solo": 126,
+    "p3": 101
+   },
+   {
+    "w": 8,
+    "n": 13,
+    "hpm": 1.77,
+    "solo": 88,
+    "p3": 71
+   },
+   {
+    "w": 10,
+    "n": 16,
+    "hpm": 2.02,
+    "solo": 223,
+    "p3": 179
+   },
+   {
+    "w": 15,
+    "n": 22,
+    "hpm": 2.84,
+    "solo": 379,
+    "p3": 304
+   },
+   {
+    "w": 20,
+    "n": 24,
+    "hpm": 3.98,
+    "solo": 561,
+    "p3": 451
+   },
+   {
+    "w": 25,
+    "n": 24,
+    "hpm": 5.58,
+    "solo": 787,
+    "p3": 632
+   },
+   {
+    "w": 30,
+    "n": 24,
+    "hpm": 7.83,
+    "solo": 1104,
+    "p3": 887
+   },
+   {
+    "w": 40,
+    "n": 24,
+    "hpm": 15.39,
+    "solo": 2173,
+    "p3": 1744
+   }
+  ]
+ }
+}
