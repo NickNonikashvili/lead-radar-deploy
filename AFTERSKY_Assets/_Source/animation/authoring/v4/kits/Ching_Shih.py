@@ -150,6 +150,7 @@ Z = Move(
     ], notes="Hold: chain shot - she spins with the blade out flat and cuts across; two balls on a chain fly flat "
              "50 studs from the ship and wrap the first enemy (root 1 s, buffs lost)."),
     strike=strike("circle", knock="back", power=10, radius=10, centre=45),
+    release_strike=strike("line", knock="none", power=6, at="Release", reach=50, width=4),
     hold_fx=[FX("charge", anchor="tip", size=2.2, dur=0.4, loop=True, color="main"),
              FX("summon", anchor="feet", dist=-10, count=1, size=8, dur=0.4, loop=True, color="second")],
 )
@@ -232,6 +233,8 @@ X = Move(
     ], notes="Hold: the line slung up into the flagship's rigging, a 40-stud swing along the hull, and a deck-stomp "
              "that knocks down everyone within 8 studs."),
     strike=strike("line", knock="pull", power=9, reach=45, width=6),
+    release_strike=strike("circle", knock="down", power=6, at="Land", radius=8),
+    release_motion=leap("VFX_Swing", "Land", 40, 10),
     hold_fx=[FX("slash", anchor="head", radius=4, arc=360, tilt=0, spin=1, width=0.5, dur=0.4, loop=True,
                 color="main"),
              FX("burst", anchor="feet", size=1.2, count=6, dur=0.4, loop=True, color="second", motif="drop")],
@@ -321,6 +324,7 @@ C = Move(
     ], notes="Hold: \"Board!\" - the dao chopped at a 12-stud area and five jabs conduct six boarding-axe hits; the "
              "boarders cling on for 3 s (8% slow each)."),
     strike=strike("circle", knock="down", power=11, radius=6, centre=3),
+    release_strike=strike("circle", knock="none", power=2, radius=12, centre=12),
     hold_fx=[FX("summon", anchor="front", dist=12, count=3, size=4, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="accent")],
 )
@@ -410,6 +414,7 @@ V = Move(
     ], notes="Hold: concentrate fire - she sights along the dao at one 15-stud spot for a full second, then chops; "
              "every gun fires a single massive volley on it."),
     strike=strike("line", knock="back", power=8, reach=70, width=20),
+    release_strike=strike("circle", knock="back", power=8, at="Release", radius=15, centre=40),
     hold_fx=[FX("charge", anchor="front", dist=15, size=3.0, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="front", dist=15, radius=7, width=0.8, dur=0.4, loop=True, color="second")],
 )

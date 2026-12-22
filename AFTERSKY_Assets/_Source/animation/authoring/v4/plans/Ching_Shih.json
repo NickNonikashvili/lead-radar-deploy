@@ -15,7 +15,7 @@
   "Z": {
    "stage1": "Bow Chaser: side-on, the dao pointed at the spot (ship_bell; the bow gun glows and a red 10-stud marker appears), raised as a signal and chopped down: fire! (dao_signal, Release at 0.63 s from the ship behind her). She ducks as the ball whistles over her head and watches with a hand at her brow as it bursts at 0.99 s (cannon_boom, Medium, knockback 10). Lock 1.09 s.",
    "recasts": [],
-   "hold": "Chain shot: she spins with the dao out flat like the whirling chain (chain_shot) and cuts across (Release at 0.47 s): two balls on a chain fly flat 50 studs from the ship and wrap the first enemy at 0.72 s (Medium, root 1 s, dash/sprint/mount buffs stripped). Combo starter.",
+   "hold": "Chain shot: she spins with the dao out flat like the whirling chain (chain_shot) and cuts across (Release at 0.47 s): two balls on a chain fly flat 50 studs from the ship (release_strike: a 50-stud line) and wrap the first enemy at 0.72 s (Medium, root 1 s, dash/sprint/mount buffs stripped). Combo starter.",
    "tail": "A twirl, and the dao laid on her shoulder.",
    "hitstop": "Ball burst Medium; chain shot Medium",
    "warning": "The red marker shows for 0.6 s before the ball lands; the shot comes from the ship behind her, so a wall between you and the ship stops it."
@@ -23,7 +23,7 @@
   "X": {
    "stage1": "Grapnels from the Rail: the grapnel whirled once overhead (grapnel_whirl), cocked back as the crew lines the rail (ship_bell, 0.5 s), slung at 0.71 s: the line flies 45 studs from the rail and bites the first enemy (rope_sling, grapnel_bite, Light, GrabStart). Two hard hauls hand over hand, sitting back, and they are dropped staggered at her feet at 1.17 s (deck_slam, Medium, GrabEnd, 15-stud pull, 0.5 s stagger). Lock 1.27 s.",
    "recasts": [],
-   "hold": "Into the rigging: the line slung up into the flagship's rigging (rope_sling, VFX_Swing), a 40-stud swing along the hull hanging from one hand, let go over the target with the knee up and a deck-stomp at 1.01 s (deck_slam, Heavy, Land) that knocks down everyone within 8 studs for 0.6 s. Mobility.",
+   "hold": "Into the rigging: the line slung up into the flagship's rigging (rope_sling, VFX_Swing), a 40-stud swing along the hull hanging from one hand (release_motion: a 40-stud leap from VFX_Swing to Land), let go over the target with the knee up and a deck-stomp at 1.01 s (deck_slam, Heavy, Land) that knocks down everyone within 8 studs for 0.6 s (release_strike, an 8-stud circle at Land). Mobility.",
    "tail": "The dao kept pointed down at the catch, then lifted to guard.",
    "hitstop": "Bite Light; drop Medium; deck-stomp Heavy",
    "warning": "The crew lines the rail for 0.5 s before the line flies: sidestep it or stand behind cover from the ship. Block the stomp like any heavy."
@@ -37,7 +37,7 @@
      "new": false
     }
    ],
-   "hold": "\"Board!\": the dao swept up (boarders_swing) and chopped at a 12-stud area, then five quick jabs conducting six boarding-axe hits (Light, 0.41-1.36 s), each jab pointed at a different spot, high and low, left and right; boarders cling to each enemy hit for 3 s, slowing them 8% each (up to 24%).",
+   "hold": "\"Board!\": the dao swept up (boarders_swing) and chopped at a 12-stud area (release_strike: a 12-stud circle 12 studs out), then five quick jabs conducting six boarding-axe hits (Light, 0.41-1.36 s), each jab pointed at a different spot, high and low, left and right; boarders cling to each enemy hit for 3 s, slowing them 8% each (up to 24%).",
    "tail": "She straightens over her captive, a hand on her hip, the dao point resting on them.",
    "hitstop": "Seize Medium; deck slam Heavy; Deck Gun Heavy (Payoff); boarding axes Light",
    "warning": "The boarders swing in on visible ropes for 0.5 s: attack them (attacks beat grabs) or dash away. Cover between you and the ship stops them."
@@ -51,7 +51,7 @@
      "new": false
     }
    ],
-   "hold": "Concentrate fire: she sights along the dao at one 15-stud spot within 70 studs for a full second (ship_bell, the spot marked), then chops: every gun fires a single massive volley on it at 1.02 s (broadside, cannon_boom, Heavy).",
+   "hold": "Concentrate fire: she sights along the dao at one 15-stud spot within 70 studs (release_strike: a 15-stud circle) for a full second (ship_bell, the spot marked), then chops: every gun fires a single massive volley on it at 1.02 s (broadside, cannon_boom, Heavy).",
    "tail": "She rises from the thrust and lays the dao on her shoulder as the smoke drifts.",
    "hitstop": "Volleys Medium; Ram Heavy (Payoff); concentrated volley Heavy",
    "warning": "0.8 s of glowing gun ports along the lane: reach either end of the ship or slip between volleys. The concentrated spot is marked for a full second: leave it."
