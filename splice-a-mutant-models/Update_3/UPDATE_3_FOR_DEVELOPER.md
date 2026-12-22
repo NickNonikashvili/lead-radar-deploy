@@ -29,6 +29,25 @@ clip before you call it done. No grey boxes, no T-poses, no feet sliding.
 | `tools/` | The scripts that made the numbers and the mockups (`data_u3.py` is the single source of numbers) | - |
 | `9_Earlier_Packs/` | The packs this update builds on (see below) | - |
 
+**Spec item → where it is in this guide and the pack:**
+
+| Item | Guide | Config | Art and mockups |
+|---|---|---|---|
+| 1 Garden wander, better mutants | 4.1, 4.2 | `MutantMovement.Wander` | `3_Mutant_Models_LOD0/`, `7_UI/19` |
+| 2 Pet animations and follow | 4.3, 5 | `MutantMovement.PetFollow` | `2_Mutant_Animations/`, `7_UI/20` |
+| 3 Animation sets, fight feel | 5, 7.2, 7.3 | `AttackTypes.Feel` | `2_Mutant_Animations/`, `4_VFX/` |
+| 4 Attack types | 7.1 | `AttackTypes.Types`, `MutantBodies` | `2_Mutant_Animations/`, `4_VFX/icons/attacks` |
+| 5 Bosses | 9 | `Bosses` | `4_VFX/telegraphs`, `4_VFX/hazards`, `4_VFX/fbx/VFX_Boss`, `7_UI/11-12` |
+| 6 Swords and pistols | 6 | `Weapons` | `5_Weapons_and_Props/`, `6_Player_Animations/`, `7_UI/01-07` |
+| 7 Essence Shop | 8.1, 8.4 | `Essences.Shop`, `Essences.Mastery` | `Machine_EssenceShop`, `7_UI/08-10` |
+| 8 Monster Arena | 10 | `MonsterArena` | `Arena_Gate`, `7_UI/13-15` |
+| 9 Balance | 6.4, 8.5, 12 | `Balance` | `8_Balance/` |
+| 10 Essence abilities | 8.2, 8.3 | `Essences.Abilities` | `6_Player_Animations/`, `4_VFX/` (`VFX.md`, icons) |
+| 11 Design and animation quality | 5, 7, 14 | `AttackTypes.Feel` | all art folders |
+| 12 Upgrader reel | 11.1, 11.2 | `Spins.Reel`, `Spins.Upgrader` | `7_UI/16` |
+| 13 Free Quick Skips | 11.3 | `Spins.FreeSkips` | `7_UI/17` |
+| 14 Splicer reel | 11.4 | `Spins.Splicer` | `7_UI/18` |
+
 **What this pack expects from earlier packs** (all in `9_Earlier_Packs/`, install those first if the game does not
 have them yet):
 
