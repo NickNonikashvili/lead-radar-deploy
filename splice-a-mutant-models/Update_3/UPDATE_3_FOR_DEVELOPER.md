@@ -126,10 +126,26 @@ Idempotent: running the migration twice changes nothing.
 
 ### 4.2 Better-looking mutants (item 1) · `3_Mutant_Models_LOD0/`
 
-Polished LOD0 kits for all 64 bodies, same rig and part names as the walk kits, so RigSetup and every animation work
-unchanged. Use them for LOD0 only (within 120 studs); LOD1 and LOD2 from Update 2 stay. Shadows: `CastShadow` on the
-LOD0 body parts only, off for neon parts, small parts and LOD1/2. Details, budgets and how to swap:
-`3_Mutant_Models_LOD0/LOD0_MODELS.md`.
+Close-view (LOD0) versions of all 64 kits: same part names, same joints, same vertex counts as the walk kits, so
+`ImportFixup.lua`, `RigSetup.lua` and every animation work unchanged (62 of 64 are identical in structure; Qilin and
+Raptor differ only in one mutation overlay's scatter). What is better:
+
+- **Baked shading** on all 64: darker creases and undersides, lighter tops, in one shared gradient texture
+  (`Palette_Gradient.png`, plus 12 aura versions). Roblox gives meshes no such shading, so this is what gives the
+  bodies shape up close (see `Before_After_Sheet.png` and `closeups/`).
+- Colour variation on big areas, a lit-side lift on very dark skins, brighter teeth, a sheen on dark claws.
+- **Thicker limbs** on 12 thin bodies (Wolf, Panther, Shark, Raptor, Beetle, Spider, Ant, Demon, Rat, Unicorn, Qilin,
+  Mantis); Wolf and Panther also have slightly bigger heads.
+
+How to swap them in (upload the palette, set `PALETTE_TEXTURE` in ImportFixup, run RigSetup, rename to
+`Kit_<Body>`), auras and shadows: `3_Mutant_Models_LOD0/LOD0_MODELS.md`. Use them for LOD0 only (within 120 studs);
+LOD1 and LOD2 from Update 2 stay. **Shadows:** `CastShadow` only on LOD0 paint parts of 0.5 studs or more (1-22 per
+body), never on neon, glass, auras, mutations or LOD1/2.
+
+**Honest limits:** this is a shading and proportion pass, not a new sculpt: 52 bodies keep their shapes. The spec's
+8-12 parts per mutant is met by 12 bodies (base body: 5-52 parts, median 18). In Phase 0, import one kit (Mammoth) and
+check it in Studio before swapping all 64; if part count costs too much frame time, merging neon pieces per bone is the
+next step (test it first).
 
 ### 4.3 Pets (item 2) · `Config.Update3.MutantMovement.PetFollow` · mockup `7_UI/20_Pet_Follow.png`
 

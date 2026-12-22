@@ -110,8 +110,8 @@ Two ways to go lower. Neither is done here, because neither can be tested outsid
    neon parts as they are. The `neon_if_one_per_bone` and `parts_if_neon_merged` numbers in `part_counts.json` show
    the gain.
 2. **Skinned meshes.** One mesh per material (and per hideable `BodySlot_*` piece), bent by Bones instead of
-   Motor6D parts, would bring every body to a handful of parts. It needs a new export with an armature, a Studio test of the 3D Importer, and the animation
-   player driving `Bone.Transform` instead of `Motor6D.Transform` (the pose data is the same). This is the right
+   Motor6D parts, would bring every body to a handful of parts. It needs a new export with an armature, a Studio
+   test of the 3D Importer, and the animation player driving `Bone.Transform` instead of `Motor6D.Transform` (the pose data is the same). This is the right
    next step if part count turns out to matter in testing. It is not done in this pack.
 
 Every LOD0 paint part uses the same texture, so many copies of the same mutant share meshes and draw cheaply. The
@@ -121,8 +121,9 @@ Update 2 caps (60 animated kits per client, LOD1 past the cap) still apply.
 
 1. Upload `Palette_Gradient.png` and the 12 `aura_palettes/Palette_Gradient_<Aura>.png` as Images. Note the ids.
 2. Import `fbx/Kit_<Body>_LOD0.fbx` with the 3D Importer, exactly like the walk kits. In `ImportFixup.lua`, set
-   `PALETTE_TEXTURE` to the `Palette_Gradient` id, run it, then run `RigSetup.lua`. Name the result `Kit_<Body>` and
-   put it where the walk kits were. Nothing else in the game needs to know about the change.
+   `PALETTE_TEXTURE` to the `Palette_Gradient` id, run it, then run `RigSetup.lua` (it reads the body name from
+   `Kit_<Body>`, so the `_LOD0` ending is fine). Rename the model to `Kit_<Body>` and put it where the walk kits
+   were. Nothing else in the game needs to know about the change.
 3. **Auras:** the full model's aura swap now uses `Palette_Gradient_<Aura>` instead of `Palette_<Aura>`. LOD1 and
    LOD2 keep `MutantPalette_<Aura>`, because their UVs point at the middle of each colour cell, and the middle of a
    gradient cell is about 20 % darker.
@@ -137,14 +138,22 @@ Update 2 caps (60 animated kits per client, LOD1 past the cap) still apply.
    `part_counts.json`). Set it once when you prepare the kits in Studio, not at run time.
 
 If an old flat palette is used by mistake, nothing breaks: every UV still sits inside its own colour cell, so the
-colours are right and only the shading is lost. This was checked for every loop of every part against the walk
-kits.
+colours are right and only the shading is lost.
 
 ## Checks done
 
-- Each kit compared with its walk kit: the same part names, the same vertex count in every part, `Rig_*` markers
-  at the same positions, and every UV in the same colour cell (64 / 64 kits).
-- Before/after pictures looked at, all 64 bodies, plus eight big close-ups.
+- Each LOD0 kit was compared with its walk kit: part names, vertex count in every part, `Rig_*` marker positions
+  and the colour cells used by every part.
+  - **62 of 64 match exactly** (only the UVs inside each cell moved).
+  - **2 kits differ in one mutation overlay**, because that overlay's random scatter came out a little different
+    in this build:
+    - Qilin `Mutation_Frozen`: the ice bits sit in slightly different spots, and one piece rides on `LegL1` and
+      `Root` instead of `ShinL1`;
+    - Raptor `Mutation_Shocked`: different neon spark pieces.
+
+    These parts still ride on valid bones and look the same in kind. RigSetup handles them like any other part.
+- No joint marker moved in any kit, including the 12 hand-tuned bodies.
+- The before/after pictures of all 64 bodies were checked by eye, plus the eight big close-ups.
 
 ## Limits
 
