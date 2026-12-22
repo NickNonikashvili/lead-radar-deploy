@@ -2351,7 +2351,7 @@
  },
  "Stand_Sword_Island7": {
   "category": "WeaponProps",
-  "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
+  "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
   "size_studs": [
    12.5,
    8.85,
@@ -2439,27 +2439,27 @@
    "Slot1": [
     -4.4,
     0.9,
-    2.88
+    2.38
    ],
    "Slot2": [
     -2.2,
     0.35,
-    3.13
+    2.63
    ],
    "Slot3": [
     0.0,
     0.1,
-    3.38
+    2.88
    ],
    "Slot4": [
     2.2,
     0.35,
-    3.63
+    3.13
    ],
    "Slot5": [
     4.4,
     0.9,
-    3.93
+    3.43
    ]
   },
   "names": {}
