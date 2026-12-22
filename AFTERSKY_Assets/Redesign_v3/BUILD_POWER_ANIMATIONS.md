@@ -19,6 +19,11 @@ on its own beats. This page is how to turn that into working combat in Roblox. R
 | `../Animations/Spec/Constellation_Powers.md`, `Powers_VFX.md` | What every clip does (the choreographer's note), its length and markers; every effect recipe in full | Deep detail |
 | `../Animations/Previews/Constellations/<Grade>/<Kit>/` | `<Clip>.jpg` contact sheet of every tap, M1 hit and Awakening (14 frames, times and markers); `<Kit>_Abilities.gif` all moves side by side | Pose-by-pose checks |
 
+**Which of these show v5:** the clips, `Spec/` files, contact sheets, GIFs and the reels of Musashi, The Big Bad Wolf, The
+Thunder Sovereign and ??? are v5, and so is the design in `AFTERSKY_v5_Ability_Upgrades.pdf` and
+`../Animations/Spec/Ability_Upgrades.md`. The first four rows of the table and the other 53 reels still show the v4 moves: use them
+for scale, effects and colours, and v5 for poses, timing and follow-ups.
+
 The design file covers how a move **looks, moves and connects**. The kit rules (signature mechanics, exact CC,
 mastery effects, counters) are in `data/constellations_v3.json`, `Luau/Shared/Constellations/<Kit>.lua` and
 `AFTERSKY_Constellation_Abilities.pdf`. When the two disagree, **the kit text wins** for gameplay, the design file

@@ -205,6 +205,14 @@ Per kit, under `Data/Constellations/<Historical|Fable|God_Tier|Outer_God>/<Kit>/
 | `<Kit>_<Key>_Release` | when the held key is let go: the move from its gather pose on, bigger, slower and held longer |
 | `<Kit>_M1_1` .. `<Kit>_M1_n` | the basic string (n = the hits the kit's M1 names, 4 or 5), every hit a different strike |
 | `<Kit>_Awaken` | the Awakening (Mastery 500), with a `ModelSwap` marker |
+| `<Kit>_<Key>_S1`, `_S2`, ... | **v5** the stages of a move with follow-up presses: play `_S1` on a quick press, the next one when the key is pressed again in its window (`PowerStages.lua` does this) |
+| `<Kit>_<Key>_<State>` | **v5** the same key in another kit state (Musashi's C on each ring) |
+| `<Kit>_<Name>`, `<Kit>_<Key>_<Name>` | **v5** extra clips: hold-M1 attacks, passives, upper-body overlays, transformed forms, outcomes, loops |
+
+**v5** (every kit's design: `Spec/Ability_Upgrades.md`; how to build it: `../Redesign_v3/BUILD_POWER_ANIMATIONS.md`) adds
+follow-up presses, tails you can cancel, hit freeze, a sound cue sheet and status marks, with one module each:
+`PowerStages`, `PowerHitstop`, `PowerSFX` and `PowerStatus`. The full `<Kit>_<Key>` clip is still there: all its stages and
+its tail back to back.
 
 In game:
 ```lua
