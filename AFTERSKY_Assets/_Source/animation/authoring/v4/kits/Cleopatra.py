@@ -162,12 +162,13 @@ Z = Move(
               FX("flash", intensity=0.35, dur=0.12, color="core"),
               FX("burst", anchor="root", size=3.0, count=24, dur=0.8, color="accent", motif="dust", delay=0.05)]),
         Cut("Roll Back", window=0.6, motion=dash("VFX_RollBack", "VFX_RollBackEnd", -15),
+            strike=strike("line", knock="back", power=0, reach=15, width=4, nudge=4),
             notes="Roll up again and tumble 15 studs back the way she came, projectiles glancing off: out of the crowd "
                   "she just dazzled, but no second dazzle and no cooldown refund."),
         # down into the crouch, arms crossed, and a back somersault rolled in the carpet
         K(0.12, planted(_SQUAT_X), ease="inout", sfx=["cleopatra/carpet_roll"]),
         K(0.1, S(lt=(-20, 0, 0), lt_p=(0, 1.7, 0), ut=(-12, 0, 0), head=(-6, 0, 0), legs=TUCK, air=True,
-                 **CROSSED), mark=["VFX_RollBack", "IFrameStart"],
+                 **CROSSED), mark=["VFX_RollBack", "IFrameStart"], hit=(0.1, 0.4), hitstop=0.04, tier="Light",
           fx=[FX("trail", anchor="root", dur=0.5, width=3.0, afterimages=4, color="main")]),
         K(0.4, S(lt=(-14, 0, 0), lt_p=(0, 1.6, 0), ut=(-10, 0, 0), head=(-6, 0, 0), legs=TUCK, air=True,
                  **CROSSED), flip=360, ease="linear",
@@ -202,7 +203,7 @@ Z = Move(
                   rw=(-30, 0, 0), L=(-0.5, -0.55, 0.1, 0.5), feet=lunge("L", 1.0)), ease="inout", hold=0.25),
         # THE HAUL: both hands seize the carpet's edge and pull it home, 20 studs
         K(0.12, S(lt=(16, 0, 0), lt_p=(0, -0.6, 0), ut=(12, 0, 0), head=(-6, 0, 0), R=(0.25, -0.1, -0.45, 0.5),
-                  L=(-0.25, -0.1, -0.45, 0.5), feet=lunge("R", 1.2)), snap=0.15, mark="VFX_Pull", hold=0.3,
+                  L=(-0.25, -0.1, -0.45, 0.5), feet=lunge("L", 1.15)), snap=0.15, mark="VFX_Pull", hold=0.3,
           tremble=1.0, fx=[FX("tether", anchor="hands", dist=20, width=1.6, dur=0.5, color="main")]),
         # it unrolls at her feet: arms flung wide, ta-da, the guest delivered with 1 Devotion
         K(0.12, _TADA, snap=0.2, hitstop=0.1, hit=True, mark="VFX_Deliver", sfx=["cleopatra/unroll"],
@@ -227,30 +228,28 @@ _ASP_COIL = S(lt=(-6, -10, 0), lt_p=(0, -0.5, 0), ut=(-2, -6, 0), R=(0.3, 0.15, 
 X = Move(
     tap=Clip([
         # the basket on her left hip; a fig plucked and lifted to her lips
-        K(0.18, S(lt=(2, 20, 0), lt_p=(0, -0.25, 0), ut=(4, 12, 0), L=(-0.45, -0.45, -0.35, 0.5),
-                  R=(0.05, -0.3, -0.6, 0.55), rw=(-30, 0, 0), feet=lunge("L", 0.7)), ease="inout"),
-        K(0.16, S(lt=(4, 18, 0), lt_p=(0, -0.2, 0), ut=(8, 10, 0), head=(8, 0, 6), L=(-0.45, -0.45, -0.35, 0.5),
-                  R=(-0.05, 0.6, -0.5, 0.38), rw=(-40, 0, 0), feet=lunge("L", 0.7)), ease="inout", hold=0.12,
+        K(0.2, S(lt=(4, 18, 0), lt_p=(0, -0.2, 0), ut=(8, 10, 0), head=(8, 0, 6), L=(-0.45, -0.45, -0.35, 0.5),
+                 R=(-0.05, 0.6, -0.5, 0.38), rw=(-40, 0, 0), feet=lunge("L", 0.7)), ease="inout", hold=0.08,
           fx=[FX("burst", anchor="hand_r", size=0.7, count=6, dur=0.5, color="main", motif="star")]),
         # both hands under the basket, low and back: the underhand lob wound up
-        K(0.18, S(lt=(-18, -10, 0), lt_p=(0, -0.8, 0), ut=(-10, -6, 0), head=(10, 0, 0), R=(0.2, -0.85, 0.1, 0.8),
+        K(0.16, S(lt=(-18, -10, 0), lt_p=(0, -0.8, 0), ut=(-10, -6, 0), head=(10, 0, 0), R=(0.2, -0.85, 0.1, 0.8),
                   rw=(40, 0, 0), L=(-0.05, -0.85, 0.1, 0.8), lw=(40, 0, 0), feet=lunge("L", 1.2)), label="gather",
-          hold=0.12, tremble=1.0),
+          hold=0.1, tremble=1.0),
         # LOB: both arms sweep up and forward, onto her toes; the basket arcs slowly 35 studs (its landing spot
         # shows), bursts 0.5 s later and the asp bites three times over the next 1.5 s
         K(0.12, S(lt=(10, 0, 0), lt_p=(0, -0.1, 0), ut=(14, 0, 0), head=(-8, 0, 0), R=(0.2, 0.7, -0.7, 1),
                   rw=(-30, 0, 0), L=(-0.2, 0.7, -0.7, 1), lw=(-30, 0, 0), feet=tiptoe(0.55)),
-          snap=0.18, mark="Release", label="release", sfx=["cleopatra/basket_toss"],
-          fx=[FX("projectile", anchor="hands", size=3.0, range=35, speed=70, lob=True, trail=True, impact=True,
+          snap=0.18, hitstop=0.06, hit=(0.47, 0.55), mark="Release", label="release", sfx=["cleopatra/basket_toss"],
+          fx=[FX("projectile", anchor="hands", size=3.0, range=35, speed=75, lob=True, trail=True, impact=True,
                  color="second"),
-              FX("zone", anchor="front", dist=35, radius=10, dur=0.5, color="dark"),
+              FX("zone", anchor="front", dist=35, radius=10, dur=0.47, color="dark"),
               FX("burst", anchor="front", dist=35, size=3.0, count=24, dur=0.8, color="second", motif="shard",
-                 delay=0.5),
-              FX("ring", anchor="front", dist=35, radius=5, width=1.0, dur=0.4, air=True, color="main", delay=1.0),
-              FX("ring", anchor="front", dist=35, radius=5, width=1.0, dur=0.4, air=True, color="main", delay=1.5),
-              FX("ring", anchor="front", dist=35, radius=7, width=1.4, dur=0.5, air=True, color="main", delay=2.0)]),
-        # her right arm becomes the asp: hand cocked as the head, coiled back by her shoulder
-        K(0.16, _ASP_COIL, ease="inout", hold=0.1),
+                 delay=0.47),
+              FX("ring", anchor="front", dist=35, radius=5, width=1.0, dur=0.4, air=True, color="main", delay=0.97),
+              FX("ring", anchor="front", dist=35, radius=5, width=1.0, dur=0.4, air=True, color="main", delay=1.47),
+              FX("ring", anchor="front", dist=35, radius=7, width=1.4, dur=0.5, air=True, color="main", delay=1.97)]),
+        # her right arm becomes the asp: hand cocked as the head, coiled back by her shoulder, watching the basket
+        K(0.16, _ASP_COIL, ease="inout", hold=0.39),
         Cut("Three Quick Bites", window=0.8, strike=strike("point", knock="none", power=3, chase=10, devotion=1),
             notes="Her arm conducts the asp: its remaining bites land at once (each +1 Devotion, Enthralled at 3) "
                   "so the target can't walk out of them, but the bites carry no venom and she stands still."),
@@ -295,14 +294,13 @@ X = Move(
         # a finger to her lips: hush
         K(0.2, S(lt=(-4, 0, 0), lt_p=(0, -1.05, 0), ut=(0, 0, 0), head=(4, 0, 6), R=(-0.05, 0.55, -0.45, 0.32),
                  rw=(-60, 0, 0), L=(-0.2, -0.5, -0.3, 0.6), feet=kneel("L")), ease="inout", hold=0.35,
-          mark="VFX_Trap", fx=[FX("burst", anchor="front", dist=3, size=1.6, count=8, dur=1.2, color="main",
+          mark="VFX_Trap", hit=(0.0, 0.1), hitstop=0.04, tier="Light", fx=[FX("burst", anchor="front", dist=3, size=1.6, count=8, dur=1.2, color="main",
                                  motif="smoke")]),
         # she rises and steps back from it, hand on her hip
         K(0.35, GUARD, ease="inout", hold=0.2),
     ], notes="Hold version: the basket set down as a hidden trap for 12 s, a peek under the lid and a finger to her "
              "lips; the first enemy within 6 studs is struck by 3 asps at once (3 Devotion, Enthralled)."),
-    strike=strike("circle", knock="none", power=7, radius=10, centre=35, at="Release", delay=0.5, ticks=3, over=1.5,
-                  devotion=1, venom=3.0),
+    strike=strike("circle", knock="none", power=7, radius=10, centre=35, ticks=3, every=0.5, devotion=1, venom=3.0),
     hold_fx=[FX("zone", anchor="feet", radius=6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=5, dur=0.4, loop=True, color="main", motif="shard")],
 )
@@ -325,7 +323,7 @@ C = Move(
         # she drinks: head thrown back, cup at her lips, the right hand floating out to the side - the wager is on
         K(0.22, S(lt=(10, 0, 0), lt_p=(0, -0.25, 0), ut=(16, 0, 0), head=(26, 0, 0), L=(0.05, 0.45, -0.4, 0.38),
                   lw=(70, 0, 0), R=(0.95, 0.2, -0.15, 0.95), rw=(0, 0, -40), feet=lunge("R", 0.6)), ease="inout",
-          hold=0.2, mark="VFX_Wager",
+          hold=0.2, mark="VFX_Wager", hit=(0.0, 0.1), hitstop=0.04, tier="Light",
           fx=[FX("aura", anchor="root", size=1.8, dur=6.0, color="core"),
               FX("charge", anchor="head", size=2.0, dur=0.5, color="accent"),
               FX("ring", anchor="feet", radius=6, width=1.0, dur=0.6, color="core")]),
@@ -411,9 +409,9 @@ V = Move(
               FX("burst", anchor="front", dist=14, size=2.2, count=16, dur=0.8, color="accent", motif="smoke")]),
         # THE PROW RAMS: both palms thrust forward from her chest
         K(0.12, S(lt=(-6, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), R=(0.15, 0.0, -0.5, 0.42), rw=(-70, 0, 0),
-                  L=(-0.15, 0.0, -0.5, 0.42), lw=(-70, 0, 0), feet=lunge("L", 1.0))),
-        K(0.08, S(lt=(-24, 0, 0), lt_p=(0, -0.7, 0), ut=(-10, 0, 0), head=(12, 0, 0), R=(0.15, 0.05, -1, 0.97),
-                  rw=(-75, 0, 0), L=(-0.15, 0.05, -1, 0.97), lw=(-75, 0, 0), feet=lunge("L", 1.55)),
+                  L=(-0.2, 0.0, -0.55, 0.5), lw=(-60, 0, 0), feet=lunge("L", 1.0))),
+        K(0.08, S(lt=(-24, 0, 0), lt_p=(0, -0.7, 0), ut=(-10, 0, 0), head=(12, 0, 0), R=(0.15, 0.05, -1, 1),
+                  rw=(-75, 0, 0), L=(-0.15, 0.05, -1, 1), lw=(-75, 0, 0), feet=lunge("L", 1.55)),
           snap=0.25, hitstop=0.18, tier="Heavy", hit=True, hold=0.1, mark="Impact", sfx=["cleopatra/barge_ram"],
           fx=[FX("cone", anchor="front", length=60, angle=22, dur=0.6, color="second"),
               FX("ring", anchor="front", dist=10, radius=12, width=2.4, dur=0.6, air=True, color="main"),
@@ -449,7 +447,8 @@ V = Move(
           fx=[FX("trail", anchor="root", dur=0.6, width=3.0, afterimages=3, color="second"),
               FX("burst", anchor="root", size=2.4, count=18, dur=1.0, color="accent", motif="smoke")]),
         # she lands on the deck as the figurehead: up on the left leg, right arm pointing the way, left arm a sail
-        K(0.14, tweak(_SAIL, lt=(-16, 0, 0), lt_p=(0, 1.1, 0)), ease="in", hold=0.08),
+        K(0.14, tweak(_SAIL, lt=(-16, 0, 0), lt_p=(0, 1.1, 0)), ease="in", hold=0.1, hit=True, hitstop=0.04,
+          tier="Light", mark="VFX_Perfume"),
         K(0.3, _SAIL, ease="inout", hold=0.6,
           fx=[FX("burst", anchor="root", size=3.0, count=20, dur=1.6, color="accent", motif="smoke")]),
     ], end_rest=False, notes="Hold version: she springs onto the prow and stands as its figurehead, then rides it "
@@ -578,12 +577,12 @@ REDIRECT = Extra("Redirect", Clip([
 
 # Body tell: while any enemy within 25 studs is Enthralled she carries this over her walk - the right hand held out
 # palm up, fingers slowly curling a come-hither, the left hand on her hip, head tilted
-_CH = S(lt=(0, 14, 0), lt_p=(0, -0.3, 0), ut=(4, 10, 0), head=(6, 0, 8), R=(0.3, 0.2, -0.6, 0.55), rw=(-50, 0, 0),
+_CH = S(lt=(0, 14, 0), lt_p=(0, -0.3, 0), ut=(4, 10, 0), head=(8, 0, 12), R=(0.45, 0.15, -0.75, 0.8), rw=(-60, 0, 0),
         L=(-0.5, -0.55, 0.1, 0.5), feet=lunge("L", 0.7))
 CHARMING = Extra("Charming", Clip([
     K(0, _CH, fx=[FX("aura", anchor="root", size=1.4, dur=1.2, color="second"),
                   FX("burst", anchor="hand_r", size=0.8, count=6, dur=0.8, color="second", motif="petal")]),
-    K(0.45, tweak(_CH, R=(0.25, 0.25, -0.45, 0.42), rw=(60, 0, 0), head=(6, 0, 12)), ease="inout"),
+    K(0.45, tweak(_CH, R=(0.35, 0.35, -0.45, 0.5), rw=(70, 0, 0), head=(8, -10, 16)), ease="inout"),
     K(0.45, _CH, ease="inout", hold=0.2),
 ], loop=True, mask="upper", notes="Charming (upper body loop): the right hand held out palm up, fingers curling a "
                                    "slow come-hither, the left hand on her hip."), role="overlay")
@@ -591,11 +590,11 @@ CHARMING = Extra("Charming", Clip([
 # Passive, Nine Tongues: the first time an enemy is Enthralled she has learned their language - two fingers to her
 # lips, then the hand opened toward them; nine small gold glyph sparks ring her head
 NINE_TONGUES = Extra("NineTongues", Clip([
-    K(0.14, S(lt=(2, 10, 0), lt_p=(0, -0.25, 0), ut=(4, 6, 0), head=(4, 0, 6), R=(-0.05, 0.55, -0.45, 0.32),
-              rw=(-60, 0, 0), L=(-0.5, -0.55, 0.1, 0.5), feet=lunge("L", 0.7)), ease="inout",
+    K(0.14, S(lt=(4, 16, 0), lt_p=(0, -0.25, 0), ut=(8, 10, 0), head=(8, 0, 6), R=(-0.1, 0.8, -0.45, 0.45),
+              rw=(-50, 0, 0), L=(-0.5, -0.55, 0.1, 0.5), feet=lunge("L", 0.7)), ease="inout", hold=0.22,
       sfx=["cleopatra/nine_tongues"],
       fx=[FX("ring", anchor="head", radius=2.0, width=0.4, count=1, dur=1.0, air=True, color="second")]),
-    K(0.16, S(lt=(-4, -6, 0), lt_p=(0, -0.3, 0), ut=(-2, -4, 0), head=(-2, 0, 0), R=(0.35, 0.05, -0.8, 0.75),
+    K(0.16, S(lt=(-4, -6, 0), lt_p=(0, -0.3, 0), ut=(-2, -4, 0), head=(-2, 0, 0), R=(0.35, 0.25, -0.85, 0.88),
               rw=(-80, 0, 0), L=(-0.5, -0.55, 0.1, 0.5), feet=lunge("L", 0.9)), ease="out", hold=0.3,
       mark="VFX_Learned",
       fx=[FX("burst", anchor="head", size=1.6, count=9, dur=1.2, color="second", motif="star"),
@@ -634,8 +633,8 @@ FANG_STRIKE = Extra("FangStrike", Clip([
 ASPS_KISS = Extra("AspsKiss", Clip([
     K(0, _HOOD),
     # the hood flares: arms spread wide and high, she rears back
-    K(0.24, S(lt=(20, 0, 0), lt_p=(0, 0.0, 0), ut=(16, 0, 0), head=(-10, 0, 0), R=(0.8, 0.75, 0.15, 0.95),
-              rw=(0, 0, 60), L=(-0.8, 0.75, 0.15, 0.95), lw=(0, 0, -60), feet=tiptoe(0.55)), ease="out",
+    K(0.24, S(lt=(26, 0, 0), lt_p=(0, 0.05, 0), ut=(20, 0, 0), head=(-16, 0, 0), R=(0.95, 0.45, 0.3, 1),
+              rw=(0, 0, 70), L=(-0.95, 0.45, 0.3, 1), lw=(0, 0, -70), feet=tiptoe(0.55)), ease="out",
       hold=0.35, tremble=1.6, mark="VFX_HoodFlare", sfx=["cleopatra/hood_flare"],
       fx=[FX("cone", anchor="front", length=45, angle=10, dur=0.6, color="dark"),
           FX("charge", anchor="head", size=2.6, dur=0.6, color="second"),

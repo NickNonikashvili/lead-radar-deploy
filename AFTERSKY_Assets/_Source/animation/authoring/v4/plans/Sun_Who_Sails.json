@@ -5,11 +5,11 @@
   "name": "The Twelve Hours",
   "rule": "A 12-hour dial: hours 1-6 are Day, 7-12 Night. Each move he casts advances 1 hour and 1 hour passes every 5 s on its own. Day: his moves burn (+15% damage, burns 3 s). Night: they coil and pin, and he takes 15% less damage. Passing hour 12 is Sunrise: a 30-stud dawn flare (tier 2) that cleanses his debuffs and heals 8%. Every move has a Day and a Night version: Z, C and V are animated as separate Day and Night clips (selector 'hour'), X and F carry both in one.",
   "hud": "A 12-hour dial around his ability bar with a small gold boat sailing round it: the six Day hours glow noon gold, the six Night hours lapis blue, the current hour lit and the next tick marked. Each ability icon flips to its Day or Night face with the dial (spear or harpoon, lioness or cobra, noon blades or serpent coils). A thin age bar under the dial fills with each hour since the last Sunrise (+2% damage reduction each, the passive) and empties at Sunrise.",
-  "body_tell": "By Day he glows gold with a white-gold rim and a sun disc behind his head; by Night his trails turn lapis blue and the disc dims to a thin ring of stars. His posture ages across the dial: upright and young after Sunrise, stooped like an old man with a hand on an unseen staff in the last hours (Evening loop). At Sunset he bows his head and folds into the crossed arms as the lapis gathers (Sunset overlay); at Sunrise his palms sweep up and open in the dawn flare (Sunrise overlay).",
+  "body_tell": "By Day he glows gold with a white-gold rim and a sun disc behind his head; by Night his trails turn lapis blue and the disc dims to a thin ring of stars. His posture ages across the dial: upright and young after Sunrise, leaning old with both hands stacked on an unseen staff, head bowed, in the last hours (Evening loop). At Sunset he bows his head and folds into the crossed arms as the lapis gathers (Sunset overlay); at Sunrise his palms sweep up and open in the dawn flare (Sunrise overlay).",
   "marks": "Targets: Day hits leave a gold burn shimmer on the target for 3 s; Night hits leave a lapis coil mark; the Night harpoon draws a glowing rope of stars from his hand to the tethered target (2 s); enemies pinned by the knives show a white-gold knife in the ground at their feet (1.5 s). Zones: the 0.8 s glint ring before V lands, the red beer lake (C hold), the F gates and serpent-head markers (0.8 s) and the 1.2 s dawn glow.",
   "sound": "Each hour ticks with a soft gong a step along the scale (sun_who_sails/hour_tick); hour 7 is Sunset, a low boat horn under a falling note (sunset); passing hour 12 is Sunrise, a rising chime and a bright choir swell (sunrise)."
  },
- "passive": "Old at Evening, Young at Dawn: M1 hits from players without Iron Will pass through him as heat shimmer (3 stamina each): he barely leans aside, arms still crossed, his body wavering (HeatShimmer; a wavering whoosh, shimmer). Each hour since his last Sunrise gives +2% damage reduction (max +22%) and his idle stoops older (Evening loop); Sunrise resets it and makes him 20% faster for 3 s. Element type.",
+ "passive": "Old at Evening, Young at Dawn: M1 hits from players without Iron Will pass through him as heat shimmer (3 stamina each): he barely leans aside, arms still crossed, his body wavering (HeatShimmer; a wavering whoosh, shimmer). Each hour since his last Sunrise gives +2% damage reduction (max +22%) and his idle grows older, leaning on an unseen staff (Evening loop); Sunrise resets it and makes him 20% faster for 3 s. Element type.",
  "m1": "The four hours of the day are kept: a rising palm thrust up from the hip, a setting palm chopped down from above, a low turn with the sun disc flung out flat, and the crook and the flail torn open from the crossed arms in one big X. Day: the finisher burns; Night: it pulls the target 5 studs to him. No hold M1 in the design text, so none was added.",
  "moves": {
   "Z": {
@@ -101,7 +101,7 @@
    "result": "The lioness's extra pounce on a drowsy target is the Payoff: knockdown, and they are too slow to leave the lake."
   },
   {
-   "setup": "Cast moves late in the dial (hours 9-12: he stoops older, damage reduction up to +22%)",
+   "setup": "Cast moves late in the dial (hours 9-12: he idles old on his unseen staff, damage reduction up to +22%)",
    "payoff": "Passing hour 12: Sunrise",
    "result": "The 30-stud dawn flare (Sunrise overlay) cleanses his debuffs, heals 8% and makes him 20% faster for 3 s, and the next move opens the new Day with its burn."
   },
@@ -115,7 +115,7 @@
   {"id": "Sun_Hour", "on": "self", "icon": "The 12-hour dial with the gold boat on the current hour", "duration_s": null, "sound": "sun_who_sails/hour_tick", "desc": "The hour: Day (1-6) burns, Night (7-12) coils and pins with 15% less damage taken."},
   {"id": "Sun_Day", "on": "self", "icon": "A gold sun disc", "duration_s": null, "sound": "sun_who_sails/sunrise", "desc": "Day hours: +15% damage, burns 3 s; the Day face of each move."},
   {"id": "Sun_Night", "on": "self", "icon": "A lapis ring of stars", "duration_s": null, "sound": "sun_who_sails/sunset", "desc": "Night hours: moves coil and pin, 15% less damage taken; the Night face of each move."},
-  {"id": "Sun_Age", "on": "self", "icon": "The age bar under the dial", "duration_s": null, "sound": "sun_who_sails/hour_tick", "desc": "Passive: +2% damage reduction per hour since Sunrise (max +22%); he idles stooped late in the dial."},
+  {"id": "Sun_Age", "on": "self", "icon": "The age bar under the dial", "duration_s": null, "sound": "sun_who_sails/hour_tick", "desc": "Passive: +2% damage reduction per hour since Sunrise (max +22%); he idles old, leaning on an unseen staff, late in the dial."},
   {"id": "Sun_Sunrise", "on": "self", "icon": "A rising sun with rays", "duration_s": 3, "sound": "sun_who_sails/sunrise", "desc": "Passing hour 12: 30-stud flare (tier 2), cleanse, heal 8%, 20% faster for 3 s."},
   {"id": "Sun_Burn", "on": "target", "icon": "A gold heat shimmer", "duration_s": 3, "sound": "sun_who_sails/sunspear", "desc": "Day hits burn for 3 s."},
   {"id": "Sun_Tether", "on": "target", "icon": "A rope of stars to his hand", "duration_s": 2, "sound": "sun_who_sails/harpoon", "desc": "Z Night: tethered; Haul Them In pulls them 20 studs. Broken by 70 studs or line of sight."},

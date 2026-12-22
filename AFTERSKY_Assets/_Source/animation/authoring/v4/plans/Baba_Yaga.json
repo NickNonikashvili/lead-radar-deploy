@@ -1,0 +1,204 @@
+{
+  "kit": "Baba Yaga",
+  "identity": "The bony-legged witch of the birch woods who sets the rules of the fight: every move hangs a chore on you, keep it and she grudgingly pays you, break it and the skull lantern finds you.",
+  "signature": {
+    "name": "Do My Chores",
+    "rule": "Her moves hang a chore over the target, shown as an icon with a countdown: Sweep the Yard (keep moving: Z), Sort the Poppy Seeds (stand still: X), Mind the Stove (don't dash: V), Ask No Questions (don't use a move: V hold, F's White rider). Breaking it brings her curse at once: a witchfire burst (tier 2) plus the chore's own penalty, and the target is Cursed (green skull) for 8 s. Keeping it to the end earns a small gift: 4% max HP healed and 10% speed for 2 s. A new chore replaces the old one after a 0.5 s grace.",
+    "hud": "Her own HUD shows every enemy currently carrying one of her chores (its icon and countdown ring), the number of Cursed enemies as small green skulls round her portrait, and for each Cursed enemy how many chores they broke in the last 8 s (C hits harder at 2+).",
+    "body_tell": "Four charms hang from her belt: a little broom, a sieve, an iron stove door and a stitched-shut mouth. The charm for the chore a move is about to hang glows green through its wind-up, and the wind-up mimes it: the squat on the pestle before the mortar (broom), the sieve shaken (sieve), the crooked-finger beckon to the hut (stove), the cloak drawn over her face (mouth). When anyone in sight breaks one of her chores her head snaps toward them and her eyes flare green; while she tracks a Cursed enemy through walls she sniffs and points (SniffOut).",
+    "marks": "Every target with a chore carries its icon over their head (broom, sieve, stove, stitched mouth) with a shrinking birch-bark ring for the countdown, readable by everyone. Breaking it cracks the icon and swaps it for a green skull (Cursed, 8 s); keeping it turns the ring white and pops a little birch-leaf sparkle (the gift). Z's swept trail, X's seed fan, V's three-toed shadow and F's bone-fence ring all mark the ground where the chore will be hung.",
+    "sound": "A knock on wood and a tiny bell when a chore is hung; a stove door slamming with a rattle of bones when one is broken; a soft birch-chime when one is kept; a low bone-rattle loop on every Cursed enemy near her."
+  },
+  "passive": "Bony Leg: element body, M1s from players without Iron Will pass through her as bone dust. Her curses last 30% longer, and she sees every Cursed enemy within 80 studs through walls as a green scent trail; she shows it by sniffing the air and pointing a crooked finger along the trail (SniffOut, upper body over walking), which enemies can read as 'she knows where you are'.",
+  "m1": "The four v4 blows are kept: three heavy pestle bonks (the stove-poker jab, the knee-up chop and the rising jab, each with pestle_bonk and a puff of green bone dust) and the hunched yard-sweep along the ground that shoves 8 studs (broom_swish). No hold M1 in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "She squats on the planted pestle (the broom charm glows, chore_set), hops into the mortar at 0.51 s and punts it 35 studs; the pestle bonks the first enemy she passes at 1.02 s (tier 2, Medium) and hangs Sweep the Yard on them: keep moving for 3 s (standing still for 0.5 s breaks it: curse plus root 1.5 s). She hops out and lands: lock 1.17 s.",
+      "recasts": [
+        {
+          "name": "Sweep My Tracks",
+          "desc": "0.6 s window: she turns her back and sweeps her trail with two brisk strokes, and a pale dust trail lies along the 35 studs she lurched for 4 s: every enemy who is in it or walks through it gets Sweep the Yard (Light). Skip it to keep the 20% refund. (v4's track-sweep, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "She cackles, head thrown back, a clawed hand up.",
+      "hitstop": "The bonk Medium; the sweep Light.",
+      "warning": "The squat on the pestle with the broom charm glowing, then the mortar's creak and lurch: sidestep the straight line. If the broom icon is over you, keep moving."
+    },
+    "X": {
+      "stage1": "She shakes the sieve twice (the sieve charm glows), then flings a fan of poppy seeds and dirt in a 30-stud cone at 0.70 s (tier 3, Light): everyone hit gets Sort the Poppy Seeds, stand still for 1.5 s (moving breaks it: curse plus root 1.5 s); either way they stay put: lock 0.89 s. Hold: X_Release, both arms up as three pairs of pale hands burst from the ground in a 16-stud circle up to 40 studs away (0.45 s rise) and she presses down with them from a squat: tier 3, tier 4 on a Cursed target (Heavy + Payoff), 0.8 s stun.",
+      "recasts": [],
+      "tail": "The empty sieve dangling, she wags a finger at them: tsk, tsk.",
+      "hitstop": "The fling Light; the hands' press Heavy, + Payoff on a Cursed target.",
+      "warning": "The sieve shaking with its charm lit; for the hold, both her arms up and cracks opening in a 16-stud circle: leave it in 0.45 s."
+    },
+    "C": {
+      "stage1": "She lifts the skull lantern high on tiptoe while its eyes kindle (skull_hum), then thrusts it out at 0.52 s: twin eye-beams stare at every Cursed enemy within 50 studs (tier 3 each, tier 4 if they broke 2+ chores in the last 8 s; Medium + Payoff), spending their Curse; she sweeps the stare right and left (Light ticks on any she missed). Enemies who kept their chores are untouched: lock 1.18 s. Hold: C_Release, the skull planted on a bone stake with a thump; for 6 s it watches a 30-stud circle and strikes anyone who breaks a chore inside (+1 tier).",
+      "recasts": [],
+      "tail": "Cradling the skull lantern under her chin, she cackles into its glow.",
+      "hitstop": "The stare Medium + Payoff; the sweeps Light; the stake's thump a short freeze.",
+      "warning": "The skull raised high with its eyes kindling. Keep your chores and it can't touch you; break line of sight, or smash the planted skull with one strong hit."
+    },
+    "V": {
+      "stage1": "A crooked finger beckons and a three-toed shadow falls up to 50 studs away (hut_cluck, a 1 s warning), she twirls ('turn around!') and does the chicken on one leg as the hut leaps in, and stamps with it at 1.15 s: a 22-stud stomp (tier 4, knockback 20 studs, Heavy). The hut stays 5 s as cover, kicking any enemy who comes within 12 studs and hanging Mind the Stove: don't dash for 4 s (broken: curse plus 1.0 s stun): lock 1.34 s.",
+      "recasts": [
+        {
+          "name": "Kick Them Out!",
+          "desc": "0.7 s window: she stabs a crooked finger and kicks, and the hut turns and kicks every enemy within 12 studs of it at once (tier 2, 15-stud knockback, Medium; a Payoff on a Cursed target) and hangs Mind the Stove on them now instead of waiting for them to come close. Skip it to keep the 20% refund and let the hut kick on its own. (v4's imperious point, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "She points imperiously, chin up, while the hut settles behind her like a hen.",
+      "hitstop": "The stomp Heavy; Kick Them Out! Medium + Payoff on a Cursed target.",
+      "warning": "The three-toed shadow for 1 s and a giant cluck: leave it. Walk, don't dash, past the hut."
+    },
+    "F": {
+      "stage1": "She hoists the pestle and stabs it into the earth (super armour): the bone fence rises in a 70-stud ring of skull lanterns (a 1.2 s telegraph, fence_rise). 'My Bright Day!': an arm flung to the sky at 1.16 s and the White rider gallops through in dawn light, hanging Ask No Questions on everyone (Medium). 'My Red Sun!': she spins with the pestle overhead and slams it down at 2.75 s as the Red rider charges through in fire, detonating every Cursed enemy (Ultimate + Payoff): lock 3.2 s, cinematic.",
+      "recasts": [
+        {
+          "name": "My Dark Night",
+          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out the night falls by itself): she hides her face in her cloak and spins it open, and the Black rider drags 4 s of darkness over the ring (enemy sight 15 studs) in which every broken chore curses twice. Recast at once to catch enemies still inside the fence, or wait for the White rider's Ask No Questions to make them break it. Tier 5 total, capped at 60% of a same-level player's max HP.",
+          "new": true
+        }
+      ],
+      "tail": "She cackles, arms wide, head back, the pestle held high, under the dark.",
+      "hitstop": "The fence's stab a short freeze; White Medium; Red Ultimate + Payoff; Black Light.",
+      "warning": "The bone fence rising in a 70-stud ring: walk out before Black Night falls; keep every chore and the riders mostly pass you by."
+    },
+    "Awaken": {
+      "stage1": "Bent over the mortar she stirs in slow circles, sniffs the air ('fie, fie', a text cue; the sniff sound), rises tall and gaunt on her toes and the Bone Mother stands up behind her (ModelSwap: a birch-bark cloak, iron teeth, the hut pacing behind her), shows her claws, spins her cloak and lands hunched on the planted pestle. Lock ends at the change.",
+      "recasts": [],
+      "tail": "She lands hunched on the planted pestle, a claw up, and cackles.",
+      "hitstop": "The landing a short freeze (no contact).",
+      "warning": "The slow stirring and her giant shadow rising: from now on a target can carry two chores at once."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Any broken chore (Z's Sweep the Yard, X's Sort the Poppy Seeds, V's Mind the Stove): the target is Cursed",
+      "payoff": "C tap: The Skull Lantern",
+      "result": "The twin eye-beams stare down every Cursed enemy in 50 studs: tier 4 if they broke 2+ chores, the Payoff sting, and their green skull burns away into ash motes."
+    },
+    {
+      "setup": "Z or its recast Sweep My Tracks: Sweep the Yard (keep moving)",
+      "payoff": "X tap: Sort the Poppy Seeds (stand still)",
+      "result": "The new chore replaces the old after its 0.5 s grace: they must stop or be cursed, and either way they stay put for the next move (the design's combo: Z, X, C, V)."
+    },
+    {
+      "setup": "X tap: Sort the Poppy Seeds holds targets in place (or breaks into a 1.5 s root)",
+      "payoff": "X hold (the hands) or V's stomp",
+      "result": "The hands press a target who can't move: tier 4 on a Cursed one with the Payoff; or the hut lands on a standing target at full force."
+    },
+    {
+      "setup": "V: the hut stands 5 s as cover",
+      "payoff": "V recast Kick Them Out!",
+      "result": "The hut kicks everyone near it at once and hangs Mind the Stove; on a Cursed target the kick plays the Payoff, and anyone who dashes away breaks it into a 1.0 s stun."
+    },
+    {
+      "setup": "F's White rider: Ask No Questions on everyone in the fence ring",
+      "payoff": "F's Red rider, then the recast My Dark Night",
+      "result": "Anyone who used a move is Cursed in time for the Red rider's detonation (Ultimate + Payoff); the night then makes every further broken chore curse twice."
+    }
+  ],
+  "status": [
+    {
+      "id": "BabaYaga_SweepTheYard",
+      "on": "target",
+      "icon": "A little broom with a 3 s birch-bark ring",
+      "duration_s": 3,
+      "sound": "baba_yaga/chore_set",
+      "desc": "Keep moving: standing still for 0.5 s breaks it (curse plus root 1.5 s)."
+    },
+    {
+      "id": "BabaYaga_SortThePoppySeeds",
+      "on": "target",
+      "icon": "A sieve with a 1.5 s ring",
+      "duration_s": 1.5,
+      "sound": "baba_yaga/chore_set",
+      "desc": "Stand still: moving breaks it (curse plus root 1.5 s)."
+    },
+    {
+      "id": "BabaYaga_MindTheStove",
+      "on": "target",
+      "icon": "An iron stove door with a 4 s ring",
+      "duration_s": 4,
+      "sound": "baba_yaga/chore_set",
+      "desc": "Don't dash: dashing breaks it (curse plus 1.0 s stun)."
+    },
+    {
+      "id": "BabaYaga_AskNoQuestions",
+      "on": "target",
+      "icon": "A stitched-shut mouth with a 3 s ring",
+      "duration_s": 3,
+      "sound": "baba_yaga/chore_set",
+      "desc": "Don't use a move: using one breaks it (curse, and that move's cooldown grows 3 s)."
+    },
+    {
+      "id": "BabaYaga_Cursed",
+      "on": "target",
+      "icon": "A green skull",
+      "duration_s": 8,
+      "sound": "baba_yaga/cursed",
+      "desc": "Broke a chore: a witchfire burst on breaking; she sees them through walls within 80 studs; C and F's Red rider spend it."
+    },
+    {
+      "id": "BabaYaga_Gift",
+      "on": "target",
+      "icon": "A birch leaf",
+      "duration_s": 2,
+      "sound": "baba_yaga/chore_kept",
+      "desc": "Kept the chore to the end: 4% max HP healed (2% while she is Awakened) and 10% speed for 2 s."
+    },
+    {
+      "id": "BabaYaga_HutCover",
+      "on": "zone",
+      "icon": "A hut on chicken legs with a 5 s ring",
+      "duration_s": 5,
+      "sound": "baba_yaga/hut_stomp",
+      "desc": "V: the hut stands as cover and kicks enemies within 12 studs (Mind the Stove)."
+    },
+    {
+      "id": "BabaYaga_SkullStake",
+      "on": "zone",
+      "icon": "A skull on a bone stake, 30-stud ring",
+      "duration_s": 6,
+      "sound": "baba_yaga/skull_hum",
+      "desc": "C hold: anyone who breaks a chore inside is struck at once (+1 tier on their curse)."
+    },
+    {
+      "id": "BabaYaga_DarkNight",
+      "on": "zone",
+      "icon": "A black horse's head over the fence ring",
+      "duration_s": 4,
+      "sound": "baba_yaga/rider_black",
+      "desc": "F recast: enemy sight 15 studs; every broken chore curses twice."
+    }
+  ],
+  "sounds": [
+    {"id": "baba_yaga/pestle_bonk", "group": "impact", "desc": "A heavy wooden pestle bonk with a puff of dusty bone."},
+    {"id": "baba_yaga/broom_swish", "group": "swing", "desc": "A birch broom whisking hard across the ground."},
+    {"id": "baba_yaga/mortar_lurch", "group": "swing", "desc": "A wooden mortar thudding off the ground and lurching forward with a creak."},
+    {"id": "baba_yaga/mortar_creak", "group": "loop", "desc": "The flying mortar: creaking wood, rushing air and a soft witchfire flutter."},
+    {"id": "baba_yaga/chore_set", "group": "state", "desc": "A knock on wood and a tiny cracked bell: a chore is hung (the icon appears)."},
+    {"id": "baba_yaga/chore_broken", "group": "state", "desc": "A stove door slamming and a rattle of bones: a chore is broken, the curse lands."},
+    {"id": "baba_yaga/chore_kept", "group": "state", "desc": "A soft birch-chime and a rustle of leaves: a chore kept, the gift given."},
+    {"id": "baba_yaga/cursed", "group": "loop", "desc": "A low bone-rattle and green fire crackle on a Cursed enemy near her."},
+    {"id": "baba_yaga/sniff", "group": "state", "desc": "Two sharp sniffs and a low hum: she smells a Cursed soul (the text cue 'Fie, fie!')."},
+    {"id": "baba_yaga/seeds_fling", "group": "swing", "desc": "A dry spray of seeds and dirt rattling across the ground."},
+    {"id": "baba_yaga/hands_press", "group": "impact", "desc": "The earth cracking and a deep heavy press as the pale hands slam down."},
+    {"id": "baba_yaga/skull_hum", "group": "telegraph", "desc": "A rising two-note hum as the skull's eyes kindle green: heard 50 studs out."},
+    {"id": "baba_yaga/skull_stare", "group": "impact", "desc": "Twin humming beams and a sizzle as the stare lands."},
+    {"id": "baba_yaga/hut_cluck", "group": "telegraph", "desc": "A giant cluck and thudding three-toed strides getting closer: the hut is coming, 1 s."},
+    {"id": "baba_yaga/hut_stomp", "group": "impact", "desc": "A huge scaly foot slamming down, shutters clapping, chimney puffing."},
+    {"id": "baba_yaga/hut_kick", "group": "impact", "desc": "A whooshing chicken-leg kick and a solid thump."},
+    {"id": "baba_yaga/fence_rise", "group": "telegraph", "desc": "Bones clattering up out of the earth in a ring, skull lanterns lighting one by one: heard across the arena."},
+    {"id": "baba_yaga/rider_white", "group": "impact", "desc": "Hoofbeats and a bright dawn chord as the White rider passes."},
+    {"id": "baba_yaga/rider_red", "group": "impact", "desc": "Galloping hooves and a roar of sunfire as the Red rider detonates the Cursed."},
+    {"id": "baba_yaga/rider_black", "group": "impact", "desc": "Slow heavy hoofbeats and a hush as the Black rider drags the night in."},
+    {"id": "baba_yaga/payoff", "group": "payoff", "desc": "The payoff sting: a rattle of bones snapping into a bright witchfire whoosh."},
+    {"id": "baba_yaga/hero_X", "group": "impact", "desc": "The three pairs of pale hands bursting out of the ground: cracking earth and a rush of air."},
+    {"id": "baba_yaga/hero_V", "group": "impact", "desc": "The hut landing: timber creaking, a huge flap of wings, scaly legs thudding."},
+    {"id": "baba_yaga/hero_F", "group": "impact", "desc": "The Red rider's horse thundering through: hooves, flame and a long whinny."},
+    {"id": "baba_yaga/hero_Awaken", "group": "impact", "desc": "The Bone Mother rising: a deep wooden groan and a gust through birch leaves."}
+  ]
+}

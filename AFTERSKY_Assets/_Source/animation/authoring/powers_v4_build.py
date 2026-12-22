@@ -101,6 +101,8 @@ def recipes(results, identity, kits):
                 ab["release_strike"] = a["release_strike"]
             if a.get("motion"):
                 ab["motion"] = a["motion"]
+            if a.get("release_motion"):
+                ab["release_motion"] = a["release_motion"]
             if a.get("stages"):
                 ab["stages"] = [OrderedDict((k2, v2) for k2, v2 in (("clip", st["clip"]), ("strike", st["strike"]),
                                                                       ("motion", st["motion"])) if v2)
@@ -225,7 +227,8 @@ def write_anim_map(man):
             for st in mv.get("stages") or []:
                 f = OrderedDict(Clip=st["clip"], Name=st["name"], Length=st["length"], Lock=st.get("lock"))
                 for a_, b_ in (("window", "Window"), ("recast_open", "RecastOpen"), ("recast_close", "RecastClose"),
-                               ("on_hit", "OnHit"), ("refund_if_stopped", "RefundIfStopped"), ("tail_at", "TailAt")):
+                               ("on_hit", "OnHit"), ("reoffer", "Reoffer"),
+                               ("refund_if_stopped", "RefundIfStopped"), ("tail_at", "TailAt")):
                     if st.get(a_) is not None:
                         f[b_] = st[a_]
                 sts.append(lua_val({k_: v_ for k_, v_ in f.items() if v_ is not None}))
@@ -279,7 +282,8 @@ def write_vfx_map(rec, man):
         "-- Each layer: fx = effect type, at = marker name, delay/dur in seconds, sizes in studs,",
         "-- color = a key of the ability's Palette (main, second, accent, rim, core, dark). See Spec/Powers_VFX.md.",
         "--   Map.Get(kitName, key) -> recipe for \"Z\" \"X\" \"C\" \"V\" \"F\" \"Awaken\"",
-        "--     (Layers, ReleaseLayers = the hold version's layers, Hold = loops while held, Strike, ReleaseStrike, Motion)",
+        "--     (Layers, ReleaseLayers = the hold version's layers, Hold = loops while held, Strike, ReleaseStrike, Motion, ReleaseMotion;",
+        "--     a Strike with damage = false is harmless: apply its effect there, no damage and no hitstop)",
         "--   Map.M1(kitName, hitIndex) -> recipe for one hit of the M1 string (wraps)",
         "--   Map.ForClip(clipName) -> recipe, kitName, key, phase, index   (phase \"Tap\" \"Charge\" \"Release\" \"M1\"",
         "--     \"Awaken\", v5 \"Stage\" (index = stage; the move's Layers fire on the same marker names) and \"Extra\")",
@@ -315,6 +319,7 @@ def write_vfx_map(rec, man):
                         lines.append("\t\t\t\t%s," % lua_val(l))
                     lines.append("\t\t\t},")
                 for field, name in (("strike", "Strike"), ("release_strike", "ReleaseStrike"), ("motion", "Motion"),
+                                    ("release_motion", "ReleaseMotion"),
                                     ("role", "Role")):
                     if a.get(field):
                         lines.append("\t\t\t%s = %s," % (name, lua_val(a[field])))
@@ -459,7 +464,9 @@ def write_docs(kits, results, man, rec, uniq_pairs, n_bad):
          "`Phase = \"Release\"` plays `ReleaseLayers` (the hold version: the same cues, 35% bigger), `Phase = "
          "\"Charge\"` loops the `Hold` layers until stopped.",
          "* **Strike / Motion:** `PowerVFX.GetStrike(kit, key, hit, phase)` and `GetMotion(kit, key)` return what "
-         "the hits do (shape, reach, knock, one time per hit window) and how the caster travels.",
+         "the hits do (shape, reach, knock, one time per hit window) and how the caster travels. Pass phase `\"Release\"` "
+         "for the hold version. A strike with `damage = false` marks a harmless moment (a nudge, a blessing, a trap "
+         "arming): apply the effect, deal no damage, skip the hitstop.",
          "* **Regenerate:** `python3 _Source/animation/authoring/powers_v4_build.py`, then `json2luau.py`.", "",
          "Effect types and their parameters: `_Source/animation/authoring/v4/V4_AUTHORING.md`.", "",
          "| Kit | Key | Ability | Layers | Effects |", "|---|---|---|---|---|"]

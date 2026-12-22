@@ -526,12 +526,18 @@ class Cut:
     inside `window` seconds (the recast). on_hit=True: the recast only opens if the stage before it connected.
     refund: share of the cooldown returned when the player stops before this stage (default 0.2 for the first cut).
     strike / motion: what this stage's hits do and how the caster travels, when they differ from the move's.
+    reoffer: seconds (over the window, up to 30) the recast stays available after the caster leaves the ready pose:
+    they can walk and use other moves meanwhile, and PowerStages keeps the prompt up (a sword stuck in the ground
+    waiting 4 s to be pulled, a blueprint waiting 20 s). The window stays the time the clip holds the ready pose.
     notes: one line saying what the recast does (it goes into the manifest and Ability_Upgrades.md)."""
     label, hold, tremble, dt, spec = None, 0.0, 0.0, 0.0, None
     marks_here = ("StageEnd",)
 
-    def __init__(self, name, window=0.7, on_hit=False, refund=None, strike=None, motion=None, notes=""):
+    def __init__(self, name, window=0.7, on_hit=False, refund=None, strike=None, motion=None, notes="",
+                 reoffer=None):
         assert 0.3 <= window <= 1.5, f"recast window {window} outside 0.3-1.5 s"
+        assert reoffer is None or window < reoffer <= 30, f"recast reoffer {reoffer}: more than the window, up to 30 s"
+        self.reoffer = None if reoffer is None else float(reoffer)
         self.name, self.window, self.on_hit, self.refund = name, float(window), bool(on_hit), refund
         self.strike, self.motion, self.notes = strike, motion, notes
 
@@ -575,10 +581,14 @@ class Move:
     Move(tap=Clip, strike=, motion=)}
     are alternative taps chosen by kit state (selector names it, e.g. "ring"; tap_variant names the state the plain
     tap stands for, e.g. "Earth"): written as <Kit>_<Key>_<Variant>.
-    long_lock="reason" allows a stage 1 over the LOCK limit (a warning instead of an error)."""
+    long_lock="reason" allows a stage 1 over the LOCK limit (a warning instead of an error).
+    release_strike / release_motion: the hold version's own hits and travel, when they differ from the tap's (their
+    markers must be in the release clip). release_motion=False: the hold version stays put."""
 
     def __init__(self, tap, charge="auto", release="auto", strike=None, motion=None, hold_fx=None, notes="",
-                 variants=None, selector=None, tap_variant=None, long_lock=None):
+                 variants=None, selector=None, tap_variant=None, long_lock=None, release_strike=None,
+                 release_motion=None):
+        self.release_strike, self.release_motion = release_strike, release_motion
         self.tap, self.charge, self.release = tap, charge, release
         self.strike, self.motion, self.hold_fx, self.notes = strike, motion, hold_fx, notes
         self.variants, self.selector, self.long_lock = dict(variants or {}), selector, long_lock
@@ -634,7 +644,9 @@ def teleport(frm, dist):
 def strike(shape, knock="back", power=10.0, at=None, **kw):
     """What the hits do: shape "cone" (reach, angle) | "line" (reach, width) | "circle" (radius, centre=studs ahead)
     | "point"; knock "back" | "up" | "down" | "pull" | "none". `at` defaults to the first HitStart; the compiler fills
-    `times` from every HitStart marker of the clip (one damage tick per hit window)."""
+    `times` from every HitStart marker of the clip (one damage tick per hit window).
+    damage=False: a harmless hit window (a nudge, a blessing, a trap arming): game code applies the effect at that
+    moment but deals no damage and no hitstop. It holds for every hit window of that stage or clip."""
     d = {"shape": shape, "knock": knock, "power": float(power)}
     if at:
         d["at"] = at
@@ -1351,6 +1363,8 @@ def compile_kit(kit, data, quiet=True):
                       "lock": _mtime(ds, "StageEnd")}
                 if cut_in:
                     st.update(on_hit=cut_in.on_hit, notes=cut_in.notes)
+                    if getattr(cut_in, "reoffer", None):
+                        st["reoffer"] = cut_in.reoffer
                 if not last:
                     refund = nxt.refund if nxt.refund is not None else (0.2 if i == 0 else 0.1)
                     st.update(window=nxt.window, recast_open=_mtime(ds, "RecastOpen"),
@@ -1427,7 +1441,20 @@ def compile_kit(kit, data, quiet=True):
         entry["release_at"] = tr
         r["strike"] = _strike_times(mv.strike, d)
         if has_hold and r.get("release_markers"):
-            r["release_strike"] = _strike_times(mv.strike, {"markers": r["release_markers"]})
+            rmk = {"markers": r["release_markers"]}
+            r["release_strike"] = _strike_times(mv.release_strike or mv.strike, rmk)
+            r["release_motion"] = (mv.release_motion or None if mv.release_motion is not None
+                                   else _part_motion(mv.motion, rmk))
+            have = {m["name"] for m in r["release_markers"]}
+            for what, spec in (("release_strike", mv.release_strike), ("release_motion", mv.release_motion)):
+                for k in ("at", "from", "to"):
+                    v = spec.get(k) if spec else None
+                    if v and v not in have:
+                        out.warnings.append(f"{nm}_Release: {what}.{k} names marker {v} which the release clip "
+                                            f"doesn't have")
+        elif mv.release_strike or mv.release_motion:
+            out.warnings.append(f"{nm}: release_strike / release_motion names marker of a release clip this move "
+                                f"doesn't have")
         r["motion"] = mv.motion
         man["moves"][key] = entry
         rec[key] = r

@@ -667,20 +667,20 @@ GRANNY_IDLE = Extra("GrannyIdle", Clip([
     K(0.7, GRANNY, ease="inout", hold=0.3),
 ], loop=True, notes="Disguise idle: a frail old woman, hunched, paws clasped at the belly, head tilting side to side."),
     "passive")
-_SHUFFLE = dict(lt=(-24, 0, 0), ut=(-26, 0, 0), head=(-2, 0, 8), R=(0.32, -0.1, 0.5, 0.5), rw=(0, 0, 0),
-                L=(-0.18, -0.35, -0.55, 0.5))
+_SHUFFLE = dict(ut=(-26, 0, 0), R=(0.32, -0.1, 0.5, 0.5), rw=(0, 0, 0), L=(0.02, 0.28, -0.3, 0.38), lw=(-30, 0, 0))
 GRANNY_WALK = Extra("GrannyWalk", Clip([
-    K(0, S(lt_p=(0, -0.42, 0), feet={"R": (0.35, -0.25, 0), "L": (-0.35, 0.2, 0)}, **_SHUFFLE)),
-    K(0.25, S(lt_p=(0, -0.36, 0), feet={"R": (0.35, 0.0, 0), "L": (-0.35, -0.05, 0.18, -10)}, **_SHUFFLE),
-      ease="inout"),
-    K(0.25, S(lt_p=(0, -0.42, 0), feet={"R": (0.35, 0.2, 0), "L": (-0.35, -0.25, 0)}, **_SHUFFLE), ease="inout",
-      mark="Footstep"),
-    K(0.25, S(lt_p=(0, -0.36, 0), feet={"R": (0.35, -0.05, 0.18, -10), "L": (-0.35, 0.0, 0)}, **_SHUFFLE),
-      ease="inout"),
-    K(0.25, S(lt_p=(0, -0.42, 0), feet={"R": (0.35, -0.25, 0), "L": (-0.35, 0.2, 0)}, **_SHUFFLE), ease="inout",
-      mark="Footstep"),
-], loop=True, notes="Disguise walk: bent double, a paw pressed to the small of the back, the other holding the shawl "
-                    "closed, short shuffling steps."), "passive")
+    K(0, S(lt=(-26, 6, -7), head=(-8, -6, 12), lt_p=(0, -0.42, 0),
+           feet={"R": (0.35, -0.25, 0), "L": (-0.35, 0.2, 0)}, **_SHUFFLE)),
+    K(0.25, S(lt=(-24, 0, 0), head=(-4, 0, 4), lt_p=(0, -0.36, 0),
+              feet={"R": (0.35, 0.0, 0), "L": (-0.35, -0.05, 0.18, -10)}, **_SHUFFLE), ease="inout"),
+    K(0.25, S(lt=(-26, -6, 7), head=(-8, 6, -12), lt_p=(0, -0.42, 0),
+              feet={"R": (0.35, 0.2, 0), "L": (-0.35, -0.25, 0)}, **_SHUFFLE), ease="inout", mark="Footstep"),
+    K(0.25, S(lt=(-24, 0, 0), head=(-4, 0, -4), lt_p=(0, -0.36, 0),
+              feet={"R": (0.35, -0.05, 0.18, -10), "L": (-0.35, 0.0, 0)}, **_SHUFFLE), ease="inout"),
+    K(0.25, S(lt=(-26, 6, -7), head=(-8, -6, 12), lt_p=(0, -0.42, 0),
+              feet={"R": (0.35, -0.25, 0), "L": (-0.35, 0.2, 0)}, **_SHUFFLE), ease="inout", mark="Footstep"),
+], loop=True, notes="Disguise walk: bent double and waddling hip to hip, a paw pressed to the small of the back, the "
+                    "other clutching the shawl closed at the throat, short shuffling steps."), "passive")
 
 # Signature body tell at 3 Huff (upper body, over walking): the chest stays swollen, shoulders up, the breath held.
 SWOLLEN_CHEST = Extra("SwollenChest", Clip([

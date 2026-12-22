@@ -217,6 +217,7 @@ Z = Move(
           fx=[FX("burst", anchor="front", dist=12, size=2.4, count=18, dur=1.6, color="second", motif="bubble")]),
     ], notes="Hold: drinks the Madeira with his head thrown back, hunches, spits a 20-stud violet cone, wipes his beard."),
     strike=strike("line", knock="none", power=0, at="Release", reach=35, width=7.2),
+    release_strike=strike("cone", knock="none", power=0, at="Release", reach=20, angle=40),
     hold_fx=[FX("charge", anchor="hand_l", size=1.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_l", size=0.8, count=5, dur=0.4, loop=True, color="second", motif="star")],
 )
@@ -302,6 +303,8 @@ X = Move(
     ], loop=True, notes="Hold loop: slumped dead in the snow, barely breathing."),
     strike=strike("point", knock="pull", power=10, at="VFX_Grab", radius=7, centre=12),
     motion=dash("VFX_Lurch", "VFX_Grab", 20),
+    release_strike=strike("point", knock="pull", power=10, at="VFX_Grab", radius=7, centre=6),
+    release_motion=dash("VFX_Lurch", "VFX_Grab", 10),
     hold_fx=[FX("zone", anchor="feet", radius=10, dur=0.4, loop=True, color="dark"),
              FX("burst", anchor="root", size=1.0, count=5, dur=0.4, loop=True, color="main", motif="snow")],
 )
@@ -388,6 +391,8 @@ C = Move(
              "on hit: Back Under, the launched target driven down into the hole; tail: rises dripping."),
     strike=strike("circle", knock="up", power=10, at="VFX_Appear", radius=8),
     motion=dash("VFX_Dive", "VFX_Appear", 40),
+    release_strike=strike("point", knock="down", power=4, at="VFX_Appear", radius=8),
+    release_motion=dash("VFX_Dive", "VFX_Appear", 60),
     hold_fx=[FX("cracks", anchor="feet", radius=12, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -450,7 +455,8 @@ V = Move(
               FX("burst", anchor="root", size=3.0, count=22, dur=1.8, color="main", motif="glyph")]),
     ], notes="Draws and reads the letter, turns it outward (the prophecy coils at 0.8 s), raises it in a slow turn "
              "(stage 1, 1.3 s); recast: Sealed in Ice, the staff slammed down as the seal; tail: the letter folded."),
-    strike=strike("circle", knock="none", power=0, at="VFX_Prophecy", radius=30),
+    strike=strike("circle", knock="none", power=0, at="VFX_Prophecy", radius=30, damage=False),
+    release_strike=strike("circle", knock="back", power=15, radius=20),
     hold_fx=[FX("zone", anchor="feet", radius=20, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_l", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="glyph")],
 )

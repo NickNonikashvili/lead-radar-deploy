@@ -1,0 +1,315 @@
+{
+ "kit": "Broken_Moon",
+ "identity": "The lantern of the lost road, who took the last blow herself. She moves as if gravity were hers to set: slow floating drifts, weightless hangs, tumbles that fall upward, then sudden heavy drops. Her hands trace crescents and circles; her gestures are a guide's (a lantern held high, a pointing arm, a beckon home) and a shield-bearer's (arms flung wide in front of the people behind her). Every move changes with the piece of her broken moon that is lit overhead.",
+ "signature": {
+  "name": "Three Pieces",
+  "rule": "Three moon pieces hang over her and one is aligned (lit) at a time: Crescent (light gravity: +20% speed, longer jumps, moves reach 25% farther), Half (balanced gravity: 15% damage reduction, moves also shield allies they touch for 5% of max health; shields she gives are 25% stronger) or Full (heavy gravity: +20% damage, moves slam enemies down). The alignment turns one step on its own every 12 s and whenever she casts C (Crescent > Half > Full > Crescent), and every move changes with the aligned piece.",
+  "hud": "Three moon pieces drawn over her portrait in a small arc: the lit one glows (silver crescent, violet half, rose full) and a thin ring around it empties over the 12 s until the next turn; the next piece is outlined so she can see what C will turn to. Each move icon shows the lit piece's corner badge. Allies within 40 studs show their health bars in moonlight (Lantern).",
+  "body_tell": "Each time the alignment turns she plays an overlay (upper body, 1.55 s) that draws the newly lit piece with her arms over her head, readable across the field: AlignCrescent (right arm curved overhead like a crescent, body bent with it), AlignHalf (right arm held out level like the flat edge of a half moon, left arm straight down), AlignFull (both arms raised in a full circle, hands meeting). The pieces overhead visibly rotate and the lit one brightens. Her slow fall and 1.5 s hover play Hover.",
+  "marks": "Grounded (Z under Full): a silver weight-ring at the feet, can't jump for 1.5 s. Weightless (C under Half): floating, a violet ring under the feet for 1 s. Pinned (Z hold road): a silver light band round the ankles for 0.6 s. In orbit (V): circling her in the debris belt, a rose streak. Shield (Half, C hold, F): a cracked silver disc over the shielded ally. Ground marks: the Z silver circle 0.4 s before the column, the X shockwave glow 0.3 s before the crash, the V debris ring 0.6 s before the orbit catches, each F piece's shadow 1.2 s before it lands.",
+  "sound": "A deep bell tone as the pieces turn (wheel), then the lit piece's own note: a high glass chime for the Crescent (align_crescent), a warm double bell for the Half (align_half), a low resonant gong for the Full (align_full)."
+ },
+ "passive": "Lantern for Night Travelers: M1 hits from players without Iron Will pass through her as silver mist (3 stamina each; mist sound). Allies within 40 studs are lit by her moonlight: she sees their health and moves 30% faster toward any of them below 30%. She falls at 60% speed and can hover for 1.5 s (the Hover clip: legs together, toes pointed, arms low and open).",
+ "m1": "The moon-palm string is kept as it was: a crescent swipe with the body bent like a crescent, a low crescent with the other palm and one arm curved overhead, a rising palm that lifts her weightless off the ground, and the gravity press: floated up curled small, then sunk like a stone into a deep horse stance, both palms pressing down, shoving 10 studs (under Full it slams them down). Hits 1-3 Light, hit 4 Medium. No M1 hold.",
+ "moves": {
+  "Z": {
+   "stage1": "Light on the Lost Road. The lantern raised high, a hand shading her eyes, she finds the lost: the silver circle opens on the ground up to 80 studs ahead at 0.42 s (glass chime: the warning). She points, and the 12-stud column of moonlight falls 0.4 s later (hit window 0.82-1.07 s, Medium, tier 3). Crescent: the column sweeps 25 studs along her aim. Half: allies inside gain a 10% max health shield. Full: enemies inside are slammed down and can't jump for 1.5 s (Grounded). Lock ends 1.12 s.",
+   "recasts": [
+    {
+     "name": "Beckon Them Home",
+     "desc": "0.8 s window, only if the column hit: she beckons and the column walks 25 studs toward her, hitting again at 0.37 s (Medium, Payoff on the Grounded) and carrying everyone in it: enemies dragged into her reach, allies carried home keeping their Half shield. S2 lock 0.59 s. The choice: pull them into her M1 range (the combo) or leave them grounded where the column fell and stay at range.",
+     "new": true
+    }
+   ],
+   "tail": "She clasps her hands, head tilted.",
+   "hitstop": "Column Medium; Beckon Them Home Medium + Payoff. Hold release Light.",
+   "warning": "It needs open sky: indoors or under a roof the column can't reach you. The silver circle shows 0.4 s before it falls. Hold: Z_Release sweeps the lantern arm down along her aim and lays a 70-stud road of moonlight for 5 s (from 0.5 s): allies on it move 25% faster and enemies who cross it are pinned 0.6 s (once each). Cross the road where she isn't looking, or go round."
+  },
+  "X": {
+   "stage1": "The Pieces Fell Upward. Crouched, palms on the air below her, she flips her own gravity (gravity_flip) and falls 55 studs in any direction, straight up included: a backward tumble through a ring of violet light (the take-off ring nudges anyone at her feet, Light at 0.42 s) to hang upside down at the top with her arms spread (VFX_Hang 0.78 s), drifting. Crescent gives one extra flip in the air (a second cast while airborne); Half lets one touched ally fall with her. Lock ends 0.90 s.",
+   "recasts": [
+    {
+     "name": "Crash Down",
+     "desc": "The design's own recast. 0.8 s window: she rolls on round and crashes down on one knee and one palm: the 20-stud shockwave glows round her 0.3 s, then hits at 0.34 s and launches enemies 10 studs (Medium, tier 3, a combo starter; Payoff on the Weightless and the Grounded; Full doubles the radius to 40). S2 lock 0.64 s. The choice: crash now for the launch, or skip it and drift down slowly (60% fall, 1.5 s hover) out of reach, shooting from above.",
+     "new": true
+    }
+   ],
+   "tail": "She rises from the crater.",
+   "hitstop": "Take-off Light; Crash Down Medium + Payoff. Hold release: seize Light, fling Medium.",
+   "warning": "She drifts slowly at the top of the fall: shoot her there. The crash shockwave glows around her for 0.3 s before it hits: jump or step out of 20 studs (40 under Full). Hold: X_Release seizes one enemy within 8 studs (0.12 s) and they fall 30 studs upward together; at the top she flings them down (0.89 s, Medium) to a knockdown landing (tier 3, 0.8 s) and drifts down after them. Keep 8 studs away when she crouches and holds."
+  },
+  "C": {
+   "stage1": "Turn Your Face. She turns her face up and lifts her hands to the rim of the great wheel overhead (the bell tone, and the next piece lights: the warning), turns the pieces one step with her whole body and stamps, throwing the 30-stud gravity pulse out with both palms at 1.03 s (Medium, tier 3) shaped by the new alignment: Crescent throws enemies 20 studs away, Half lifts them weightless for 1 s, Full pulls them 15 studs inward and slams them down (0.6 s). Lock ends 1.27 s.",
+   "recasts": [
+    {
+     "name": "Turn Again",
+     "desc": "0.8 s window: one more step of the wheel (the next piece lights, its Align tell plays) and a second 30-stud pulse at 0.65 s shaped by it (Medium, Payoff on anyone still Weightless). S2 lock 0.85 s. The choice: chain two pieces (Half's lift into Full's slam, Full's pull into Crescent's throw) at the cost of turning her whole alignment on, or keep the piece she wants lit for her other moves.",
+     "new": true
+    }
+   ],
+   "tail": "She straightens and touches the crack on her cheek.",
+   "hitstop": "Pulse Medium; Turn Again Medium + Payoff. Hold release Heavy.",
+   "warning": "Watch which piece lights up: it tells you what the pulse will do (throw, lift or pull). Hold (up to 2 s, C_Charge): forearms crossed before her face, a moonlight shield covers her or an ally within 40 studs and absorbs up to 30% of max health; on release (C_Release) whatever it absorbed cracks and bursts outward at 0.27 s (up to tier 4, 20 studs). Don't feed the shield: stop hitting it and its burst is weak."
+  },
+  "V": {
+   "stage1": "Belt of Broken Light. Hands joined, up onto her toes: the debris gathers round a 40-stud ring for 0.6 s (the warning). She floats up cross-legged and turns one slow orbit with her arms out: everyone inside is caught in orbit at 0.83 s (Medium, 1.2 s stun) and swung round her once (window to 1.33 s). Half: the debris also blocks projectiles aimed at her and allies inside. Lock ends 1.42 s.",
+   "recasts": [
+    {
+     "name": "Fling Them Out",
+     "desc": "0.7 s window: a second, faster orbit and her arms and legs flung wide at 0.59 s: everyone in orbit is thrown 30 studs outward (Heavy, tier 4; Crescent 45 studs; Full slams them into the ground instead, tier 5, 1 s stun; Payoff on the Weightless). S2 lock 0.59 s. The choice: throw them now in the direction she faces, or skip it and let the belt swing them round once more and throw them when it ends (3 s) while she drifts down free.",
+     "new": true
+    }
+   ],
+   "tail": "She drifts down onto one knee and rises.",
+   "hitstop": "Catch Medium; Fling Them Out Heavy + Payoff. Hold release Medium.",
+   "warning": "The debris gathers for 0.6 s before the orbit catches: dash out of the 40-stud ring. Iron Will lets you break orbit early at the cost of stamina. Hold: V_Charge holds the belt turning between her joined hands; V_Release flings it to a point within 70 studs, where it orbits 3 s and catches enemies the same way (Medium at 0.67 s). Watch where her joined hands point."
+  },
+  "F": {
+   "stage1": "The Night She Broke. 0-2 s windup: she turns to the black horizon where a city-sized Myth Engine charges (super armor from 0.4 s, engine_charge) and flings her arms wide in front of everyone behind her: every ally within 120 studs gets a 40% max health shield for 6 s. The beam fires at her chosen point and she takes it at 2.02 s, thrown back arching; she shatters, curled up in the air, and throws down the three pieces, each shadow showing 1.2 s before it lands: the Crescent with one arm at 3.54 s (30 studs, Heavy, tier 4), the Half with the other at 3.91 s (40 studs, Heavy, tier 4) and the Full with both arms as she lands on one knee at 4.41 s (50 studs, Ultimate, tier 6; 1.5 s stun, knockback 25 studs). Other pieces: knockdown 0.6 s. Caps at 65% of a same-level player's health. Lock ends 4.41 s.",
+   "recasts": [],
+   "tail": "A hand on her heart, head bowed; then she rises and lifts her face, palms open, as rose dust falls.",
+   "hitstop": "Beam 0.3 s; Crescent and Half Heavy; Full Ultimate.",
+   "warning": "Each piece throws a shadow 1.2 s before it lands: leave it. Hit her during the 2 s windup while she stands still, or break her allies' shields before the pieces fall. Hold (optional): she steers each falling piece's shadow herself for up to 1 s before it lands (game-side; the auto release plays the same fall)."
+  },
+  "Awaken": {
+   "stage1": "Whole for One Night: kneeling at the floodwater she touches her reflection (glass_chime), rises tracing the full moon with both hands, lifts it over her head like a crown (align_full), floats up whole as she changes (ModelSwap at 4.83 s, the moon orb hero), turns one slow head-over-heels circle in the air and touches down with her light cupped at her chest.",
+   "recasts": [],
+   "tail": "From the ModelSwap: the floating circle and the touch-down.",
+   "hitstop": "ModelSwap 0.22 s.",
+   "warning": "Kneeling at her reflection is the tell. Awakened: her three pieces orbit close round her head like a broken crown; she aligns two pieces at once (both at 70%); Z drops three columns in a crescent; the C shield covers two allies; F drops a fourth piece at the centre (tier 4)."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z tap under Full (Grounded 1.5 s)",
+   "payoff": "M1 x3, then X recast Crash Down",
+   "result": "The design's combo: the grounded can't jump out of the press or the shockwave; Crash Down's launch gets Payoff on the Grounded, then C tap turned to Full slams them, then V."
+  },
+  {
+   "setup": "Z tap hit",
+   "payoff": "Z recast Beckon Them Home",
+   "result": "The column walks the target 25 studs into her M1 reach (Payoff if Grounded) while allies inside ride it home with their shield."
+  },
+  {
+   "setup": "C tap under Half (Weightless 1 s)",
+   "payoff": "C recast Turn Again to Full",
+   "result": "The lifted are pulled 15 studs in and slammed down: Payoff on the Weightless, and Full is now lit for X and V."
+  },
+  {
+   "setup": "C tap Weightless, or X Crash Down launch",
+   "payoff": "V tap, then V recast Fling Them Out",
+   "result": "Airborne enemies can't dash out of the 0.6 s debris gather: caught in orbit and flung 30 studs (Payoff on the Weightless; under Full slammed for tier 5)."
+  },
+  {
+   "setup": "X tap (she hangs at the top, drifting)",
+   "payoff": "Z tap from above / X recast",
+   "result": "From the top of the fall she drops the column on anyone looking up, then chooses: crash into them or drift away out of reach."
+  },
+  {
+   "setup": "Hold C on an ally being focused",
+   "payoff": "C release",
+   "result": "The shield eats up to 30% of max health of focus fire and bursts outward on the attackers (up to tier 4)."
+  },
+  {
+   "setup": "Turning the alignment to Half (C)",
+   "payoff": "F",
+   "result": "Shields 25% stronger under Half: the 40% ally shield becomes 50% just before the beam hits."
+  }
+ ],
+ "status": [
+  {
+   "id": "Moon_Alignment",
+   "on": "self",
+   "icon": "Three moon pieces over her portrait, the lit one glowing, a 12 s ring",
+   "duration_s": 12,
+   "sound": "broken_moon/wheel",
+   "desc": "Crescent / Half / Full; turns every 12 s and on C. Plays AlignCrescent / AlignHalf / AlignFull with its own note."
+  },
+  {
+   "id": "Moon_Grounded",
+   "on": "enemy",
+   "icon": "A silver weight-ring at the feet",
+   "duration_s": 1.5,
+   "sound": "broken_moon/glass_chime",
+   "desc": "Z under Full: slammed down and can't jump."
+  },
+  {
+   "id": "Moon_Weightless",
+   "on": "enemy",
+   "icon": "Floating, a violet ring under the feet",
+   "duration_s": 1,
+   "sound": "broken_moon/align_half",
+   "desc": "C under Half: lifted weightless. Payoff target for Crash Down, Turn Again and Fling Them Out."
+  },
+  {
+   "id": "Moon_Pinned",
+   "on": "enemy",
+   "icon": "A silver light band round the ankles",
+   "duration_s": 0.6,
+   "sound": "broken_moon/road",
+   "desc": "Crossed her Z hold road (once each)."
+  },
+  {
+   "id": "Moon_Road",
+   "on": "ground",
+   "icon": "A 70-stud ribbon of pale moonlight with drifting motes",
+   "duration_s": 5,
+   "sound": "broken_moon/road",
+   "desc": "Hold Z: allies on it +25% speed; enemies crossing it pinned 0.6 s."
+  },
+  {
+   "id": "Moon_InOrbit",
+   "on": "enemy",
+   "icon": "Circling her in the debris belt, a rose streak",
+   "duration_s": 1.2,
+   "sound": "broken_moon/orbit",
+   "desc": "V: stunned in orbit, then flung 30 studs (45 Crescent, slammed under Full)."
+  },
+  {
+   "id": "Moon_Shield",
+   "on": "ally",
+   "icon": "A cracked silver disc over the shielded",
+   "duration_s": 6,
+   "sound": "broken_moon/shield_crack",
+   "desc": "Half (5% on touch), C hold (up to 30%, bursts on release), F (40% for 6 s); 25% stronger under Half."
+  },
+  {
+   "id": "Moon_Lantern",
+   "on": "ally",
+   "icon": "Moonlit health bar over allies within 40 studs",
+   "duration_s": null,
+   "sound": "broken_moon/mist",
+   "desc": "She sees their health and moves 30% faster toward any below 30%."
+  },
+  {
+   "id": "Moon_Hover",
+   "on": "self",
+   "icon": "Legs together, toes pointed, silver dust below",
+   "duration_s": 1.5,
+   "sound": "broken_moon/mist",
+   "desc": "She falls at 60% speed and can hover 1.5 s (Hover)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "broken_moon/align_crescent",
+   "group": "state",
+   "desc": "A high struck-glass chime: the Crescent lights (AlignCrescent)."
+  },
+  {
+   "id": "broken_moon/align_half",
+   "group": "state",
+   "desc": "A warm double bell: the Half lights (AlignHalf); also the Weightless lift."
+  },
+  {
+   "id": "broken_moon/align_full",
+   "group": "state",
+   "desc": "A low resonant gong: the Full lights (AlignFull, Awakening crown)."
+  },
+  {
+   "id": "broken_moon/wheel",
+   "group": "telegraph",
+   "desc": "A deep bell tone under grinding stone: the three pieces turn overhead (C, C recast)."
+  },
+  {
+   "id": "broken_moon/mist",
+   "group": "state",
+   "desc": "A soft silver hiss: an M1 passes through her as mist; her hover (Hover)."
+  },
+  {
+   "id": "broken_moon/glass_chime",
+   "group": "telegraph",
+   "desc": "A chime like a struck glass as the silver circle opens (Z warning, Awakening reflection)."
+  },
+  {
+   "id": "broken_moon/road",
+   "group": "loop",
+   "desc": "A quiet shimmering hum with drifting chimes, looping while the road lies (Z hold)."
+  },
+  {
+   "id": "broken_moon/beckon",
+   "group": "swing",
+   "desc": "A soft rising whoosh of light drawn home (Z recast)."
+  },
+  {
+   "id": "broken_moon/gravity_flip",
+   "group": "swing",
+   "desc": "A reversed whoosh and a violet ring humming: she falls upward (X, X hold)."
+  },
+  {
+   "id": "broken_moon/crash",
+   "group": "impact",
+   "desc": "A heavy landing with a crescent of cracking stone (X recast)."
+  },
+  {
+   "id": "broken_moon/seize",
+   "group": "impact",
+   "desc": "A quick silver snap of a hand closing on cloth (X hold)."
+  },
+  {
+   "id": "broken_moon/pulse",
+   "group": "impact",
+   "desc": "A gravity ripple thump that bends the air outward (C, C recast)."
+  },
+  {
+   "id": "broken_moon/shield_crack",
+   "group": "impact",
+   "desc": "A silver disc cracking and splintering into rose-white shards (C hold, C release)."
+  },
+  {
+   "id": "broken_moon/debris",
+   "group": "telegraph",
+   "desc": "Rocks and glittering dust lifting off the ground all round, 0.6 s early (V warning)."
+  },
+  {
+   "id": "broken_moon/orbit",
+   "group": "loop",
+   "desc": "A whirling belt of grinding stone and chimes circling the listener (V orbit, V hold)."
+  },
+  {
+   "id": "broken_moon/fling",
+   "group": "swing",
+   "desc": "A great outward whoosh as the belt throws everyone (V recast, V hold release)."
+  },
+  {
+   "id": "broken_moon/engine_charge",
+   "group": "telegraph",
+   "desc": "A huge machine charging on the far horizon, a rising whine over 2 s (F windup)."
+  },
+  {
+   "id": "broken_moon/beam",
+   "group": "impact",
+   "desc": "A blinding beam splitting the sky and breaking on a silver disc (F)."
+  },
+  {
+   "id": "broken_moon/shatter",
+   "group": "impact",
+   "desc": "The moon cracking into three pieces with a vast glassy ring (F)."
+  },
+  {
+   "id": "broken_moon/piece_fall",
+   "group": "impact",
+   "desc": "A falling piece trailing violet fire, crashing with rose dust (F, each of the three)."
+  },
+  {
+   "id": "broken_moon/payoff",
+   "group": "payoff",
+   "desc": "A bright silver bell-strike: the kit sting on every Payoff (Z, X, C, V recasts)."
+  },
+  {
+   "id": "broken_moon/hero_V",
+   "group": "impact",
+   "desc": "The glittering halo of moon debris spinning up (V, V hold)."
+  },
+  {
+   "id": "broken_moon/hero_F",
+   "group": "impact",
+   "desc": "The moon orb breaking overhead into three glowing pieces (F)."
+  },
+  {
+   "id": "broken_moon/hero_Awaken",
+   "group": "impact",
+   "desc": "The whole moon blooming round her, pieces orbiting like a broken crown (Awakening)."
+  }
+ ]
+}

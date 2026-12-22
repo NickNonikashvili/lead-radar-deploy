@@ -1,0 +1,327 @@
+{
+ "kit": "World_Serpent",
+ "identity": "The coil that rings the world. He never stops moving in an S, hips one way and chest the other, head level like a snake's; his hands are fangs, his arms a hood, his right leg the lash of a tail. He fights by drawing circles: every step lays a glowing trail, every closed loop walls the enemy in with him, and his venom counts down their every step until the ninth one bursts.",
+ "signature": {
+  "name": "The Endless Circle",
+  "rule": "His body leaves a glowing teal trail on the ground that lasts 6 s. When he crosses his own trail and closes a loop, enemies inside are Encircled for 4 s and the coil is a solid wall to them (12% of his max health in damage to one segment opens a gap). His venom counts Nine Steps: a poisoned enemy gets 9 green marks, one ticks off for every 4 studs they move (a dash ticks 3), and the ninth bursts (tier 3, 0.5 s stagger). Standing still lets the venom fade after 6 s.",
+  "hud": "His own trail shows on the minimap and the ground as a teal line that fades over its 6 s; when the line he is drawing would close a loop, its open ends glow white-gold. A loop counter beside his health bar shows the loops standing (with their 4 s timers) and the Grew in the Deep coil stacks (5 pips, +5% M1 reach each) while he is inside one. Over every poisoned enemy, a ring of nine green fang-marks winks out one mark at a time; the last mark flashes before it bursts.",
+  "body_tell": "When a loop closes he plays LoopClosed over whatever he is doing (upper body): the hood flares wide, then both arms snap round in front of him into a ring, hands meeting like jaws on a tail, with the loop_close snap. When a poisoned enemy takes the ninth step he plays NinthStep: one finger raised, then the fist snapped shut toward them on the pop. Between moves he holds the coiled guard and sways, so the S never stops.",
+  "marks": "Trail: a glowing teal ribbon on the ground (6 s). Encircled: a teal coil-ring at the feet and a tight teal band round the waist (4 s). Nine Steps: nine small green fang-marks circling the feet, winking out one by one. Venom mist (hold Z): a green haze over the 30-stud cone (3 s). Ripple (hold X): a sea-green ripple racing under the ground. The cat's circle (hold C): a 25-stud teal circle drawn round him. Ground bulge (V): gold-green cracks over the 30-stud landing area 1 s early. F markers: a 12-stud ring 0.8 s before each head or tail strike; the 120-stud ring and its 1.5 s gap.",
+  "sound": "A low wet hiss as the trail is laid (under every dash), the hard snap of jaws on a tail when a loop closes (loop_close), a soft tick for each fang-mark (mark_tick) and a sharp green pop on the ninth (ninth_pop)."
+ },
+ "passive": "Grew in the Deep: in the form, +18% max health and he swims at full sprint speed. Each second inside a loop he closed he regenerates 1.5% of max health and his coils grow (+5% M1 reach per stack, max 5, lost when he leaves the loop; the HUD pips). Shown by the LoopClosed tell when the loop forms and the pips filling.",
+ "m1": "The coil string is kept as it was: a tail lash with the right leg whipped out high to the side, a hopping shoulder slam with the arms coiled in, a low spinning leg-sweep circle that draws a short arc of trail, and the cobra strike: reared on the toes with both arms up as the head, a long flat two-fanged lunge (Medium at 0.38 s, starts Nine Steps) and the recoil back up. Hits 1-3 Light, hit 4 Medium. v5 trims the cobra lunge slightly (1.85-stud reach, smaller snap) so the back foot no longer dips through the floor. No M1 hold.",
+ "moves": {
+  "Z": {
+   "stage1": "The Ninth Step. The hood rears and sways once each way with a rising hiss (the warning), the head darts and spits the venom glob at 0.67 s (Release): 60 studs, hit window 0.85-1.07 s (Medium, tier 2), starting Nine Steps; on a target already counting it knocks 3 marks off at once and their burst becomes tier 3. He raises one finger beside his head as the count begins. Lock ends 1.13 s.",
+   "recasts": [
+    {
+     "name": "Count Them Out",
+     "desc": "0.8 s window, only if the glob hit: the finger wags three times like a metronome, each wag ticking one mark off everyone counting within 60 studs (mark_tick), and his fist snaps shut on the pop at 0.59 s: anyone the wags bring to nine bursts now (Medium, tier 3, Payoff). S2 lock 0.59 s. The choice: force the count down now, or skip it and keep moving while their own steps (and their dashes, 3 marks each) do the counting.",
+     "new": true
+    }
+   ],
+   "tail": "Back into the coiled guard, swaying.",
+   "hitstop": "Spit Medium; Count Them Out Medium + Payoff. Hold release Light.",
+   "warning": "The hiss and the swaying hood: step off the line of the spit. Once poisoned, stand still or walk carefully (the venom fades in 6 s); don't panic-dash. Hold: Z_Release rears the hood back and sprays a 30-stud cone of venom mist at 0.37 s that hangs 3 s (Light window 0.37-0.87 s): anyone who touches it counts from 6 steps. Go round the haze."
+  },
+  "X": {
+   "stage1": "Cast into the Deep. Coiled low with his arms swept back like fins (a teal ripple lights the 50-stud line: the warning), he pushes off and throws himself into a flat dive at 0.58 s (VFX_Dash to Land, 50 studs, laying trail behind him): the first enemy bitten in the 0.58-0.98 s window takes tier 3 (Medium), starts Nine Steps and is knocked 8 studs up. The body undulates through the air and he lands on hands and feet at 1.02 s. Lock ends 1.10 s.",
+   "recasts": [
+    {
+     "name": "Rise Under Them",
+     "desc": "0.7 s window, only if the dive bit someone: he springs up off his hands into a rising two-fanged bite under the bitten at 0.17 s, launching them again (Medium, Payoff on the airborne and on a target already counting). S2 lock 0.37 s. The choice: juggle them higher now, or skip it and let them fall from the first knock-up for Z and the C cat's sweep (the design's combo).",
+     "new": true
+    }
+   ],
+   "tail": "Back into the coiled guard, swaying.",
+   "hitstop": "Dive bite Medium; Rise Under Them Medium + Payoff. Hold release Medium.",
+   "warning": "The lunge is a straight line shown by the teal ripple: sidestep it. Hold: he sinks into the ground or water and swims up to 70 studs for up to 2 s as a teal ripple (X_Charge, the buried path still counts as trail), then bursts up under the cursor in X_Release at 0.33 s, launching everyone within 10 studs (Medium, tier 3). The ripple shows exactly where he swims: jump as it reaches you."
+  },
+  "C": {
+   "stage1": "The Giant-King's Grey Cat. He sits like a cat on his heels, heavy as a mountain, from 0.22 s (ParryStart, the grey cat rises round him): for 1.25 s he can't be knocked back, launched, pulled or grabbed. He washes a paw twice; struck, one paw lifts just a little (the counter hit at 1.01-1.13 s, Medium): whoever tried to move him is stunned 0.8 s and counts Nine Steps from 6. He settles (ParryEnd 1.47 s). Lock ends 1.47 s.",
+   "recasts": [
+    {
+     "name": "Uncoil",
+     "desc": "0.8 s window: the stretch with his hips high, then an airborne spinning 15-stud tail sweep (Medium at 0.41 s, Payoff on anyone the paw stunned) that draws a full circle of trail; he lands on one hand at 0.69 s and the loop closes at once: everyone inside is Encircled for 4 s (loop_close, LoopClosed). S2 lock 0.69 s. The choice: the sweep and an instant loop, or skip it and stand up out of the cat free to chase or to save the loop for V.",
+     "new": true
+    }
+   ],
+   "tail": "Back into the coiled guard, swaying.",
+   "hitstop": "Paw lift Medium; Uncoil Medium + Payoff. Hold release Medium.",
+   "warning": "Plain damage still works on the cat: shoot it, don't grab or push it. Hold (up to 3 s): he stays the cat (C_Charge) while his tail draws a 25-stud circle of trail; on release (C_Release) the uncoil sweep hits at 0.43 s and the 25-stud circle closes at 0.71 s: everyone inside is Encircled. Step out of the 25-stud circle before he lets go."
+  },
+  "V": {
+   "stage1": "Hooked on the Ox-Head. The hook catches his jaw and he is yanked forward: at 0.23 s the ground bulges over a 30-stud area up to 60 studs ahead (gold-green cracks, the bulge rumble: the warning). He heaves back on the line, snaps it with his arms flung apart (line_snap), rears up tall as the 40-stud serpent head, leaps (SFX_Jump to VFX_Impact) and crashes down with both arms at 1.26 s (Heavy, tier 5; 1 s stun at the centre). A ring of trail round the crater Encircles everyone inside, and a 50-stud surge of seawater outside it knocks enemies 18 studs away. Lock ends 1.42 s.",
+   "recasts": [],
+   "tail": "He straightens and wipes his mouth with the back of his hand.",
+   "hitstop": "The crash Heavy (with Impact).",
+   "warning": "The ground bulge shows the landing 1 s early: get outside the 30-stud crater; the surge then pushes you away from his loop instead of into it. Hold (up to 2 s): he stays reared with the broken hook in his jaw, the head swinging side to side, spewing venom over a 45-stud cone (V_Charge; Nine Steps from 5 on everyone hit), then crashes (V_Release, the same leap and crash). Get out of the cone, then out of the crater."
+  },
+  "F": {
+   "stage1": "Girdle of the World. Windup 0-1.65 s: crouched with one finger on the ground (super armor from 0.3 s), the 120-stud teal ring rises at the edge of the field; he draws a circle round himself, rises making a great ring of his arms overhead and hugs himself tight, then bursts into the World Serpent at 1.65 s (ModelSwap, Heavy). For 12 s his body rings the area and Encircles everyone inside, with a gap left open 1.5 s; the sea floods in (20% slow) and venom rains (Nine Steps, bursts tier 4). The head strikes at 2.02 s (Heavy), the tail sweeps at 2.43 s (Heavy), two squeezes of the coil tighten the ring, and the crush lands at 3.35 s (Ultimate). Lock ends 3.35 s. Caps at 65% of a same-level player's health.",
+   "recasts": [],
+   "tail": "The coiled hood, held, as the venom rains. For the rest of the form game code plays F_Strike for each head or tail strike (the 12-stud marker shows 0.8 s, then the strike at 1.03 s: tier 5, 1.2 s stun; a tail strike knocks 15 studs) and F_Tighten (upper body) every 3 s as the ring tightens 15 studs.",
+   "hitstop": "Burst Heavy, head strike Heavy, tail sweep Heavy, crush Ultimate; F_Strike Heavy.",
+   "warning": "The 120-stud ring rising and the finger drawing the circle: run for the gap in the first 1.5 s after the change, or deal 12% of his max health to one segment to open a new one. Every head or tail strike shows its marker 0.8 s early, and standing still in the flood stops the venom ticking. Hold (optional): he bites his tail at once: the ring closes with no gap but starts at 80 studs and lasts 9 s."
+  },
+  "Awaken": {
+   "stage1": "Risen at the World's End: curled on the sea floor (ripple), a wave runs up his spine, his arms unfold into a hood (hiss), the hood flares wide as he changes (ModelSwap at 3.43 s, the storm-teal serpent hero), he cups his hands at his mouth and blows venom across the whole sky from right to left (venom_mist), and holds the coiled hood.",
+   "recasts": [],
+   "tail": "From the ModelSwap: the flared hood, the venom breath and the coiled hood.",
+   "hitstop": "ModelSwap 0.22 s.",
+   "warning": "The curled sea-floor pose is the tell. Awakened: the trail lasts 9 s and Encircled enemies start counting Nine Steps from 6; Z spits three globs in a fan; X swims 100 studs; the cat lasts 2 s; F forms a double ring and the inner ring tightens twice as fast."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "M1 x3 (the leg-sweep circle draws a trail arc), X tap bite (knock-up, Nine Steps)",
+   "payoff": "Z tap, then C tap Uncoil, then V",
+   "result": "The design's combo: the spit knocks 3 marks off the counting target, the cat's uncoil closes a loop round them at once, and the V crash lands inside the loop: tier 5 on an Encircled target that cannot leave."
+  },
+  {
+   "setup": "Any poison (M1 4, Z, X, C stun, V hold, F rain)",
+   "payoff": "Z recast Count Them Out",
+   "result": "Three marks ticked off everyone counting within 60 studs: anyone at 3 or fewer bursts now (tier 3, Payoff) instead of when they choose to move."
+  },
+  {
+   "setup": "X tap dive (knocked 8 studs up)",
+   "payoff": "X recast Rise Under Them",
+   "result": "Launched again while still airborne: Payoff, and a longer fall for Z."
+  },
+  {
+   "setup": "C tap cat: an enemy tries to grab, push or launch him (stunned 0.8 s, Nine Steps from 6)",
+   "payoff": "C recast Uncoil",
+   "result": "The tail sweep lands on the stunned with Payoff and closes the loop round them: Encircled, walled in by the coil."
+  },
+  {
+   "setup": "A closed loop (C Uncoil, C hold, V crater ring, or his own trail)",
+   "payoff": "Staying inside it: M1 string",
+   "result": "Grew in the Deep: 1.5% health a second and up to +25% M1 reach while the Encircled can't walk out."
+  },
+  {
+   "setup": "Encircled enemies (they must cross the coil or break it)",
+   "payoff": "Nine Steps on them",
+   "result": "Running round inside the loop ticks marks off every 4 studs, dashing at the wall ticks 3: the venom bursts on whoever tries to escape."
+  },
+  {
+   "setup": "Hold Z venom mist (count from 6)",
+   "payoff": "X tap through the mist / Z recast",
+   "result": "Targets start at 6 marks, so one dive bite and one Count Them Out bring them to the ninth step."
+  },
+  {
+   "setup": "V hold venom spew (Nine Steps from 5 over 45 studs)",
+   "payoff": "V crash and the 18-stud surge",
+   "result": "Everyone knocked out by the surge moves 18 studs: four or more marks gone in one push, bursts all round the crater."
+  }
+ ],
+ "status": [
+  {
+   "id": "Serpent_Trail",
+   "on": "ground",
+   "icon": "A glowing teal ribbon on the ground, fading",
+   "duration_s": 6,
+   "sound": "world_serpent/loop_close",
+   "desc": "Laid by his body wherever he moves (and under the ground in the X hold); crossing it closes a loop."
+  },
+  {
+   "id": "Serpent_Encircled",
+   "on": "enemy",
+   "icon": "A teal coil-ring at the feet and a band round the waist",
+   "duration_s": 4,
+   "sound": "world_serpent/loop_close",
+   "desc": "Inside a closed loop: the coil is a solid wall to them; 12% of his max health to one segment opens a gap."
+  },
+  {
+   "id": "Serpent_NineSteps",
+   "on": "enemy",
+   "icon": "Nine green fang-marks circling the feet, winking out one by one",
+   "duration_s": 6,
+   "sound": "world_serpent/mark_tick",
+   "desc": "One mark per 4 studs moved, a dash ticks 3; the ninth bursts (tier 3, 0.5 s stagger, ninth_pop). Fades after 6 s standing still."
+  },
+  {
+   "id": "Serpent_Coils",
+   "on": "self",
+   "icon": "Five coil pips beside his health bar",
+   "duration_s": null,
+   "sound": "world_serpent/loop_close",
+   "desc": "Grew in the Deep: +5% M1 reach per second inside his loop (max 5) and 1.5% health regen a second; lost on leaving the loop."
+  },
+  {
+   "id": "Serpent_VenomMist",
+   "on": "ground",
+   "icon": "A green haze over a 30-stud cone",
+   "duration_s": 3,
+   "sound": "world_serpent/venom_mist",
+   "desc": "Hold Z: anyone touching it counts Nine Steps from 6."
+  },
+  {
+   "id": "Serpent_Swimming",
+   "on": "self",
+   "icon": "A sea-green ripple racing under the ground",
+   "duration_s": 2,
+   "sound": "world_serpent/ripple",
+   "desc": "Hold X: he swims up to 70 studs under the ground; the path counts as trail; he bursts up under the cursor."
+  },
+  {
+   "id": "Serpent_GreyCat",
+   "on": "self",
+   "icon": "The giant grey cat with sea-green eyes round him",
+   "duration_s": 1.5,
+   "sound": "world_serpent/purr",
+   "desc": "C: can't be knocked back, launched, pulled or grabbed; anyone who tries is stunned 0.8 s and counts from 6. Hold: up to 3 s, drawing a 25-stud circle."
+  },
+  {
+   "id": "Serpent_Stunned",
+   "on": "enemy",
+   "icon": "Grey paw-print over the head",
+   "duration_s": 0.8,
+   "sound": "world_serpent/paw",
+   "desc": "Tried to move the cat. Payoff target for the Uncoil recast."
+  },
+  {
+   "id": "Serpent_Crater",
+   "on": "ground",
+   "icon": "A 30-stud crater ringed with trail; a 50-stud surge outside",
+   "duration_s": 4,
+   "sound": "world_serpent/crash",
+   "desc": "V: Encircles everyone inside; the surge knocks enemies outside 18 studs away."
+  },
+  {
+   "id": "Serpent_Girdle",
+   "on": "self",
+   "icon": "The 120-stud serpent ringing the field, sea flooding in, venom rain",
+   "duration_s": 12,
+   "sound": "world_serpent/flood",
+   "desc": "F: Encircles everyone inside (1.5 s gap), 20% slow, venom rain; head and tail strikes (F_Strike); tightens 15 studs every 3 s (F_Tighten). Hold: no gap, 80 studs, 9 s."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "world_serpent/loop_close",
+   "group": "state",
+   "desc": "Jaws snapping shut on a tail with a deep coil-creak: a loop of trail closes (LoopClosed, C Uncoil and hold)."
+  },
+  {
+   "id": "world_serpent/mark_tick",
+   "group": "state",
+   "desc": "A soft wet tick: one Nine Steps fang-mark winks out (Z recast wags)."
+  },
+  {
+   "id": "world_serpent/ninth_pop",
+   "group": "payoff",
+   "desc": "A sharp green pop with a hiss of venom: the ninth step bursts (NinthStep, Z recast fist)."
+  },
+  {
+   "id": "world_serpent/hiss",
+   "group": "telegraph",
+   "desc": "A long rising cobra hiss: the hood rears (Z warning, F_Strike marker, Awakening)."
+  },
+  {
+   "id": "world_serpent/spit",
+   "group": "swing",
+   "desc": "A glossy wet spit and a whistling glob: the venom glob (Z)."
+  },
+  {
+   "id": "world_serpent/venom_mist",
+   "group": "loop",
+   "desc": "A wide hissing spray, looping under a hold: venom mist (Z hold, V hold spew, Awakening breath)."
+  },
+  {
+   "id": "world_serpent/lunge",
+   "group": "swing",
+   "desc": "A long scaly rush of air and a fang-click: the dive (X)."
+  },
+  {
+   "id": "world_serpent/ripple",
+   "group": "loop",
+   "desc": "Sand and water churning under the ground, looping: the swim (X hold, Awakening sea floor)."
+  },
+  {
+   "id": "world_serpent/surface",
+   "group": "impact",
+   "desc": "Ground bursting open with a fanged snap: the rising bite (X recast, X hold release)."
+  },
+  {
+   "id": "world_serpent/purr",
+   "group": "state",
+   "desc": "A huge, deep cat's purr like a mountain breathing: the grey cat (C, C hold)."
+  },
+  {
+   "id": "world_serpent/paw",
+   "group": "impact",
+   "desc": "A heavy soft paw-thump with a stunned ring: the struck paw lifting (C counter)."
+  },
+  {
+   "id": "world_serpent/uncoil",
+   "group": "swing",
+   "desc": "A long whipping tail-swish that circles the listener: the spinning uncoil (C recast, C hold release)."
+  },
+  {
+   "id": "world_serpent/hook",
+   "group": "telegraph",
+   "desc": "A taut fishing line twanging and a bronze hook biting: the ox-head hook catches (V)."
+  },
+  {
+   "id": "world_serpent/bulge",
+   "group": "telegraph",
+   "desc": "Deep ground swelling and cracking from below, 1 s early: the V landing area."
+  },
+  {
+   "id": "world_serpent/line_snap",
+   "group": "swing",
+   "desc": "The line snapping with a whip-crack: he breaks free (V)."
+  },
+  {
+   "id": "world_serpent/crash",
+   "group": "impact",
+   "desc": "A colossal head crashing into the earth with a surge of seawater (V crash, F crush)."
+  },
+  {
+   "id": "world_serpent/ring_rise",
+   "group": "telegraph",
+   "desc": "A vast teal ring grinding up out of the earth all round the field (F windup)."
+  },
+  {
+   "id": "world_serpent/flood",
+   "group": "state",
+   "desc": "The sea pouring in from every side under a falling venom rain: the form begins, and each tightening squeeze (F, F_Tighten)."
+  },
+  {
+   "id": "world_serpent/head_strike",
+   "group": "impact",
+   "desc": "A giant serpent's head slamming down with a fanged boom (F head strike, F_Strike)."
+  },
+  {
+   "id": "world_serpent/payoff",
+   "group": "payoff",
+   "desc": "A coil cinching tight with a bright green chime: the kit sting on every Payoff (Z, X, C recasts)."
+  },
+  {
+   "id": "world_serpent/hero_X",
+   "group": "impact",
+   "desc": "A long teal-and-gold serpent body whipping forward, scales flashing (X dive, X hold burst)."
+  },
+  {
+   "id": "world_serpent/hero_C",
+   "group": "impact",
+   "desc": "A giant smoke-grey cat settling heavy as a mountain (C)."
+  },
+  {
+   "id": "world_serpent/hero_V",
+   "group": "impact",
+   "desc": "A colossal serpent head rearing out of the earth with a bronze hook in its jaw (V)."
+  },
+  {
+   "id": "world_serpent/hero_F",
+   "group": "impact",
+   "desc": "The World Serpent rising in a ring round the whole field with a sea-roar (F)."
+  },
+  {
+   "id": "world_serpent/hero_Awaken",
+   "group": "impact",
+   "desc": "The storm-teal serpent flaring over him, venom dripping like green starlight (Awakening)."
+  }
+ ]
+}

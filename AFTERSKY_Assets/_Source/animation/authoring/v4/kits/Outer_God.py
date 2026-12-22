@@ -20,8 +20,14 @@ speeds only: perfectly still, or already there ("const" beats, frames skipped). 
        the scepter planted and the whole night drops (150 studs), and he lets himself rise again.
   Awaken  The Night Unmasked: utterly still, then he flickers between wrong poses like a broken picture, a crown of
        seven black stars closes round his head (the change), and he turns one slow full circle while rising.
+v5: staged moves, tails, recasts, contact hitstop and sound cues, re-timed to the design's own windups (Z 0.5 s, C
+0.35 s, V 0.6 s, F 2 s) with his stillness kept. X recast Back Through the Door, C recast Cast Down (on hit), V
+recast The Last Star (on hit). Dominion of the Unlit made visible: DominionGained and DominionBroken (its state
+changes, upper body), DominionIdle (the body tell, loop); SeesYou (the passive); Outlined (struck, outcome).
 """
 from powers_v4_lib import *  # noqa: F401,F403
+
+_K = "outer_god/"
 
 # ---- recurring poses -----------------------------------------------------------------------------------------------
 BEHIND = dict(L=(-0.12, -0.5, 0.42, 0.55), lw=(0, 0, 0))       # the left hand folded behind his back
@@ -114,7 +120,7 @@ M1 = [
                     aim=(0.08, 0.35, -0.95), legs=ANKLES_CROSSED), ease="inout", hold=0.06),
         K(0.1, emp(lt=(-8, -30, 0), lt_p=(0, -0.25, -0.5), ut=(0, 34, 0), head=(6, 8, 50), R=(0.12, 0.15, -0.95, 0.92),
                    aim=(0.04, 0.3, -0.95), legs=ANKLES_CROSSED),
-          ease="const", hitstop=0.06, hit=True, mark="ComboWindow@+0.1",
+          ease="const", hitstop=0.06, hit=True, mark="ComboWindow@+0.1", sfx=[_K + "scepter_tap"],
           fx=[FX("ring", anchor="tip", radius=6, dur=0.6, width=0.8, air=True, color="rim"),
               FX("burst", anchor="tip", size=1.4, count=14, dur=0.8, color="accent", motif="star")]),
         K(0.1, emp(lt=(-8, -30, 0), lt_p=(0, -0.25, -0.5), ut=(0, 34, 0), head=(6, 8, 50), R=(0.12, 0.15, -0.95, 0.92),
@@ -123,64 +129,98 @@ M1 = [
              "the empty ring touched to their chest and held there."),
 ]
 
+
 # =========================================================================================== Z: Emperor's Night
+# Stage 1 (lock ~1.1 s): he rises with his arms spread wide and holds utterly still for the design's 0.5 s while every
+# light within 100 studs gutters and a cold wind blows (the warning); then, with no frame between, he is standing on
+# the ground with the scepter's point tapped down, and night falls for 100 studs (the first breath chills, tier 2).
+# Tail: he lets himself drift back up.
 Z = Move(
     tap=Clip([
-        # he rises with both arms spread wide, palms down, the scepter held out and up; every light within 100 studs
-        # gutters while he does not move at all
-        K(0.6, emp(lt_p=(0, 1.4, 0), head=(-20, 0, 0), R=(0.9, 0.2, -0.25, 1), aim=(0.55, 0.75, -0.35),
-                   L=(-0.95, 0.15, -0.2, 1), lw=(0, 0, -10)), ease="inout", label="gather", hold=0.55,
-          fx=[FX("darken", intensity=0.5, dur=1.2),
-              FX("burst", anchor="root", size=3.0, count=20, dur=1.2, color="dark", motif="smoke"),
-              FX("charge", anchor="tip", size=2.0, dur=0.6, color="dark")]),
+        # he rises with both arms spread wide, palms down, the scepter held out and up; every light gutters while he
+        # does not move at all
+        K(0.3, emp(lt_p=(0, 1.4, 0), head=(-20, 0, 0), R=(0.9, 0.2, -0.25, 1), aim=(0.55, 0.75, -0.35),
+                   L=(-0.95, 0.15, -0.2, 1), lw=(0, 0, -10)), ease="inout", label="gather", hold=0.22,
+          sfx=[SFX(_K + "gutter", delay=-0.3)],
+          fx=[FX("darken", intensity=0.5, dur=0.8),
+              FX("burst", anchor="root", size=3.0, count=20, dur=0.8, color="dark", motif="smoke"),
+              FX("charge", anchor="tip", size=2.0, dur=0.5, color="dark")]),
         # he is simply standing on the ground with the scepter planted: night falls on everything
-        K(0.2, emp(lt_p=(0, -0.2, 0), head=(6, 0, 0), R=(0.35, -0.3, -0.6, 0.9), aim=(0.15, -0.9, -0.4),
-                   L=(-0.6, -0.5, -0.3, 0.9), lw=(60, 0, 0), ground=True, feet=stand(0.4)),
+        K(0.12, emp(lt_p=(0, -0.2, 0), head=(6, 0, 0), R=(0.35, -0.3, -0.6, 0.9), aim=(0.15, -0.9, -0.4),
+                    L=(-0.6, -0.5, -0.3, 0.9), lw=(60, 0, 0), ground=True, feet=stand(0.4)),
           ease="const", hitstop=0.1, hit=True, label="release", mark="VFX_Night",
+          sfx=[_K + "night_falls", SFX(_K + "scepter_tap", delay=0.15)],
           fx=[FX("zone", anchor="feet", radius=100, dur=3.0, dome=True, color="dark"),
               FX("ring", anchor="feet", radius=100, dur=1.2, width=0.8, color="rim"),
               FX("darken", intensity=0.75, dur=6.0),
               FX("burst", anchor="tip", size=1.4, count=10, dur=0.8, color="rim", motif="spark"),
               FX("shake", intensity=0.25, dur=0.25)]),
         K(0.1, emp(lt_p=(0, -0.2, 0), head=(6, 0, 0), R=(0.35, -0.3, -0.6, 0.9), aim=(0.15, -0.9, -0.4),
-                   L=(-0.6, -0.5, -0.3, 0.9), lw=(60, 0, 0), ground=True, feet=stand(0.4)), ease="linear", hold=0.7),
-        # and lets himself drift back up
-        K(0.9, emp(head=(-2, 0, 0)), ease="inout", hold=0.45),
-    ], notes="Rises with both arms spread wide and holds utterly still while the lights gutter; then he is standing "
-             "on the ground with the scepter planted as night falls; drifts back up."),
+                   L=(-0.6, -0.5, -0.3, 0.9), lw=(60, 0, 0), ground=True, feet=stand(0.4)), ease="linear", hold=0.4),
+        Tail("He lets himself drift back up into his hover, the hand folded behind his back again."),
+        K(0.8, emp(head=(-2, 0, 0)), ease="inout", hold=0.45),
+    ], notes="Rises with both arms spread wide and holds utterly still while the lights gutter (0.5 s); then he is "
+             "standing on the ground with the scepter planted as night falls; tail: drifts back up."),
     strike=strike("circle", knock="none", power=0, radius=100),
     hold_fx=[FX("zone", anchor="feet", radius=60, dur=0.4, loop=True, dome=True, color="dark"),
              FX("charge", anchor="tip", size=1.6, dur=0.4, loop=True, color="dark")],
 )
 
 # =========================================================================================== X: The Door Behind the Stars
+# Stage 1 (lock ~1.0 s): he creases forward like folded paper, is flat in his own shadow and gone (a black pinhole opens
+# at the exit 0.3 s before he arrives: the warning), unfolds behind them without a sound and one languid backhand
+# lands in a skipped frame (tier 3, stagger 0.4 s).
+# Recast (1.5 s; the design's open door lasts 8 s): Back Through the Door - he folds again and unfolds from the door he
+# left, shaking off slows and roots; the door claps shut behind him and pushes away anyone standing on it (no
+# damage). Stay behind their back for the stagger follow-up, or step home.
 FOLD = emp(lt=(-34, 0, 0), ut=(-46, 0, 0), head=(30, 0, 18), R=(0.35, -0.95, -0.3, 1), aim=(0.15, -0.3, -0.95))
+FLAT = tweak(FOLD, lt_p=(0, -1.35, 0), feet=squat(0.6), ground=True)
 X = Move(
     tap=Clip([
         # he creases forward at the waist like folded paper
-        K(0.3, FOLD, ease="const", label="gather", hold=0.3,
+        K(0.14, FOLD, ease="const", label="gather", hold=0.1, sfx=[_K + "fold"],
           fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.6, color="dark", motif="card")]),
-        # suddenly flat in his own shadow, and gone
-        K(0.12, tweak(FOLD, lt_p=(0, -1.35, 0), feet=squat(0.6), ground=True), ease="const", label="release",
-          mark=["Teleport", "IFrameStart", "VFX_Fold"],
+        # suddenly flat in his own shadow, and gone: the pinhole opens behind them
+        K(0.08, FLAT, ease="const", label="release", mark=["Teleport", "IFrameStart", "VFX_Fold"],
+          sfx=[_K + "pinhole"],
           fx=[FX("ring", anchor="feet", radius=6, dur=0.5, width=1.0, color="rim"),
               FX("zone", anchor="feet", radius=10, dur=1.6, color="dark")]),
-        K(0.2, tweak(FOLD, lt_p=(0, -1.35, 0), feet=squat(0.6), ground=True), ease="linear"),
-        # he unfolds slowly behind them, without a sound
-        K(0.6, emp(head=(0, 0, 6)), ease="inout", mark=["VFX_Appear", "IFrameEnd"],
+        K(0.14, FLAT, ease="linear"),
+        # he unfolds behind them, without a sound
+        K(0.26, emp(head=(0, 0, 6)), ease="inout", mark=["VFX_Appear", "IFrameEnd"],
           fx=[FX("burst", anchor="root", size=2.4, count=20, dur=1.0, color="accent", motif="star"),
               FX("ring", anchor="root", radius=7, dur=0.8, width=0.8, air=True, color="rim")]),
         # one languid backhand: already done
-        K(0.16, emp(lt=(0, 10, 0), ut=(0, 16, 0), head=(0, -10, 0), R=(-0.55, 0.15, -0.6, 0.85),
-                    aim=(-0.6, 0.35, -0.7)), ease="inout", hold=0.06),
-        K(0.1, emp(lt=(0, -10, 0), ut=(0, -18, 0), head=(0, 10, 0), R=(0.9, 0.0, -0.4, 1), aim=(0.85, 0.0, -0.5)),
-          ease="const", hitstop=0.08, hit=True,
+        K(0.1, emp(lt=(0, 10, 0), ut=(0, 16, 0), head=(0, -10, 0), R=(-0.55, 0.15, -0.6, 0.85),
+                   aim=(-0.6, 0.35, -0.7)), ease="inout", hold=0.04),
+        K(0.08, emp(lt=(0, -10, 0), ut=(0, -18, 0), head=(0, 10, 0), R=(0.9, 0.0, -0.4, 1), aim=(0.85, 0.0, -0.5)),
+          ease="const", hitstop=0.12, hit=True,
           fx=[FX("slash", anchor="root", radius=9, arc=170, tilt=0, spin=1, width=1.4, dur=0.3, color="dark",
                  particles=True)]),
         K(0.1, emp(lt=(0, -10, 0), ut=(0, -18, 0), head=(0, 10, 0), R=(0.9, 0.0, -0.4, 1), aim=(0.85, 0.0, -0.5)),
-          ease="linear", hold=0.6),
-    ], notes="Creases forward like folded paper, is suddenly flat in his shadow and gone, unfolds slowly behind them, "
-             "one languid backhand in a skipped frame."),
+          ease="linear", hold=0.12),
+        Cut("Back Through the Door", window=1.5,
+            strike=strike("circle", knock="back", power=0, radius=8),
+            motion=teleport("VFX_DoorBack", 60),
+            notes="He folds again and unfolds from the door he left, shaking off slows and roots; the door claps shut "
+                  "behind him and pushes away anyone standing on it (no damage)."),
+        # folded again, the head tilted the other way...
+        K(0.12, tweak(FOLD, head=(30, 0, -18)), ease="const", hold=0.08, sfx=[_K + "fold"],
+          fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.6, color="dark", motif="card")]),
+        # ...flat, gone...
+        K(0.08, FLAT, ease="const", mark=["VFX_DoorBack", "IFrameStart"],
+          fx=[FX("ring", anchor="feet", radius=3, dur=0.5, width=1.0, color="rim")]),
+        K(0.12, FLAT, ease="linear"),
+        # ...and already standing at the door as it claps shut behind him
+        K(0.1, emp(head=(0, 0, -8)), ease="const", hitstop=0.06, hit=True, mark="IFrameEnd", sfx=[_K + "door_back"],
+          fx=[FX("ring", anchor="feet", radius=8, dur=0.6, width=1.2, color="rim"),
+              FX("burst", anchor="root", size=2.0, count=18, dur=0.8, color="accent", motif="star")]),
+        K(0.1, emp(head=(0, 0, -8)), ease="linear", hold=0.2),
+        Tail("Perfectly still, the head tilting slowly the wrong way."),
+        K(0.6, emp(head=(-4, 0, 14)), ease="inout", hold=0.4),
+    ], notes="Creases forward like folded paper, is suddenly flat in his shadow and gone, unfolds behind them, one "
+             "languid backhand in a skipped frame (stage 1); recast: Back Through the Door, folded again and already "
+             "standing at the door he left; tail: the head tilting the wrong way."),
     strike=strike("line", knock="back", power=8, reach=10, width=8),
     motion=teleport("Teleport", 60),
     hold_fx=[FX("zone", anchor="feet", radius=10, dur=0.4, loop=True, color="dark"),
@@ -188,59 +228,89 @@ X = Move(
 )
 
 # =========================================================================================== C: Tithe of Light
+# Stage 1 (lock ~1.45 s): leaning back, the left hand comes out from behind his back palm up and drifts toward the
+# victim (a black thread draws toward them first: the design's 0.35 s warning); it closes in a skipped frame (tier 3),
+# lifts them without effort while the empty ring drinks their light (15% of each stat for 12 s), and opens.
+# Recast (on hit, 0.8 s): Cast Down - the hand of night turns palm down and presses them into the ground as they fall
+# (tier 2, knockdown 0.6 s at his feet; Payoff on a silenced target). Skip it and they drop free, but the hand is back
+# behind his back 0.5 s sooner.
 LIFT_KNEE = {"LeftUpperLeg": (45, 0, -6), "LeftLowerLeg": (-80, 0, 0)}
 C = Move(
     tap=Clip([
         # the left hand comes out from behind his back, palm up, and drifts toward the victim as he leans back
-        K(0.5, emp(lt=(10, 8, 0), lt_p=(0, 0.6, 0), ut=(2, 6, 0), head=(4, -6, 0), L=(-0.2, 0.05, -1, 1),
-                   lw=(0, 0, 80), legs=LIFT_KNEE), ease="inout", label="gather", hold=0.25,
-          fx=[FX("tether", anchor="hand_l", dist=30, width=0.7, dur=0.6, color="dark")]),
+        K(0.25, emp(lt=(10, 8, 0), lt_p=(0, 0.6, 0), ut=(2, 6, 0), head=(4, -6, 0), L=(-0.2, 0.05, -1, 1),
+                    lw=(0, 0, 80), legs=LIFT_KNEE), ease="inout", label="gather", hold=0.1,
+          sfx=[SFX(_K + "thread", delay=-0.25)],
+          fx=[FX("tether", anchor="hand_l", dist=30, width=0.7, dur=0.5, color="dark")]),
         # it closes in a skipped frame: the hand of night has them
-        K(0.12, emp(lt=(10, 8, 0), lt_p=(0, 0.6, 0), ut=(2, 6, 0), head=(4, -6, 0), L=(-0.2, 0.05, -1, 1),
-                    lw=(-70, 0, 80), legs=LIFT_KNEE),
-          ease="const", hitstop=0.12, hit=True, label="release", mark=["GrabStart", "VFX_Grab"],
+        K(0.1, emp(lt=(10, 8, 0), lt_p=(0, 0.6, 0), ut=(2, 6, 0), head=(4, -6, 0), L=(-0.2, 0.05, -1, 1),
+                   lw=(-70, 0, 80), legs=LIFT_KNEE),
+          ease="const", hitstop=0.12, hit=True, label="release", mark=["GrabStart", "VFX_Grab"], sfx=[_K + "tithe"],
           fx=[FX("tether", anchor="hand_l", dist=30, width=1.6, dur=0.8, hand=True, color="dark"),
               FX("burst", anchor="front", dist=30, size=2.0, count=16, dur=0.8, color="rim", motif="smoke")]),
         # he floats higher and lifts them without effort while the empty ring drinks their light
-        K(0.7, emp(lt=(18, 8, 0), lt_p=(0, 1.2, 0), ut=(6, 6, 0), head=(-10, -6, 0), L=(-0.25, 0.7, -0.75, 0.95),
-                   lw=(-70, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="inout", hold=0.45,
-          fx=[FX("charge", anchor="tip", size=2.6, dur=1.0, color="accent"),
+        K(0.45, emp(lt=(18, 8, 0), lt_p=(0, 1.2, 0), ut=(6, 6, 0), head=(-10, -6, 0), L=(-0.25, 0.7, -0.75, 0.95),
+                    lw=(-70, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="inout", hold=0.3,
+          fx=[FX("charge", anchor="tip", size=2.6, dur=0.8, color="accent"),
               FX("tether", anchor="hand_l", dist=28, width=1.2, dur=0.8, color="accent"),
-              FX("burst", anchor="front", dist=28, size=2.4, count=18, dur=1.2, color="accent", motif="star")]),
+              FX("burst", anchor="front", dist=28, size=2.4, count=18, dur=1.0, color="accent", motif="star")]),
         # opens the hand and lets them fall
-        K(0.12, emp(lt=(18, 8, 0), lt_p=(0, 1.2, 0), ut=(6, 6, 0), head=(-6, -6, 0), L=(-0.25, 0.7, -0.75, 0.95),
-                    lw=(40, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="const", mark="GrabEnd",
+        K(0.1, emp(lt=(18, 8, 0), lt_p=(0, 1.2, 0), ut=(6, 6, 0), head=(-6, -6, 0), L=(-0.25, 0.7, -0.75, 0.95),
+                   lw=(40, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="const", mark="GrabEnd",
           fx=[FX("burst", anchor="tip", size=1.4, count=12, dur=1.0, color="accent", motif="spark")]),
         K(0.1, emp(lt=(18, 8, 0), lt_p=(0, 1.2, 0), ut=(6, 6, 0), head=(-6, -6, 0), L=(-0.25, 0.7, -0.75, 0.95),
-                   lw=(40, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="linear", hold=0.3),
-        # the hand goes back behind his back as he sinks to his usual height
+                   lw=(40, 0, 80), aim=(0.15, 0.9, -0.35), legs=LIFT_KNEE), ease="linear", hold=0.04),
+        Cut("Cast Down", window=0.8, on_hit=True,
+            strike=strike("point", knock="down", power=4, radius=8, centre=30),
+            notes="The hand of night turns palm down and presses the falling victim into the ground (tier 2, "
+                  "knockdown 0.6 s; Payoff on a silenced target). Skip it and they drop free."),
+        # the hand turns palm down over them...
+        K(0.16, emp(lt=(14, 8, 0), lt_p=(0, 1.0, 0), ut=(4, 6, 0), head=(-2, -6, 0), L=(-0.25, 0.55, -0.8, 0.95),
+                    lw=(150, 0, 80), legs=LIFT_KNEE), ease="inout", hold=0.06),
+        # ...and is already pressed down: they are in the ground
+        K(0.1, emp(lt=(-6, 8, 0), lt_p=(0, 0.7, 0), ut=(-8, 6, 0), head=(14, -6, 0), L=(-0.25, -0.25, -0.9, 1),
+                   lw=(150, 0, 80), legs=LIFT_KNEE),
+          ease="const", hitstop=0.14, hit=True, payoff=True, sfx=[_K + "cast_down"],
+          fx=[FX("pillar", anchor="front", dist=30, radius=5, height=30, dur=0.5, color="dark"),
+              FX("ring", anchor="front", dist=30, radius=8, dur=0.6, width=1.0, color="rim"),
+              FX("cracks", anchor="front", dist=30, radius=8, dur=1.6, color="rim"),
+              FX("shake", intensity=0.4, dur=0.25)]),
+        K(0.1, emp(lt=(-6, 8, 0), lt_p=(0, 0.7, 0), ut=(-8, 6, 0), head=(14, -6, 0), L=(-0.25, -0.25, -0.9, 1),
+                   lw=(150, 0, 80), legs=LIFT_KNEE), ease="linear", hold=0.3),
+        Tail("The hand goes back behind his back as he sinks to his usual height."),
         K(0.6, EMPEROR, ease="inout", hold=0.35,
           fx=[FX("aura", anchor="tip", size=1.4, dur=2.0, color="accent")]),
-    ], notes="Leaning back, the left hand drifts out palm up, closes in a skipped frame, lifts the victim as he floats "
-             "higher while the ring drinks their light, opens to let them fall, goes back behind his back."),
+    ], notes="Leaning back, the left hand drifts out palm up, closes in a skipped frame, lifts the victim while the ring "
+             "drinks their light, opens (stage 1); recast: Cast Down, the hand turned palm down and already pressed "
+             "to the ground; tail: the hand behind his back."),
     strike=strike("point", knock="up", power=6, radius=10, centre=30),
     hold_fx=[FX("cone", anchor="front", length=25, angle=60, dur=0.4, loop=True, color="dark"),
              FX("charge", anchor="tip", size=1.4, dur=0.4, loop=True, color="accent")],
 )
 
 # =========================================================================================== V: Every Lamp Goes Out
-# seated cross-legged on nothing, as on an unseen throne, the left hand resting on his knee
+# Stage 1 (lock ~1.3 s): seated cross-legged on nothing, the scepter rises to the sky for the design's 0.6 s while the
+# stars above the cone gutter (the warning); the sweep happens in three skipped frames, left, centre (the 50-stud cone
+# of absolute black, tier 5: silence 2.5 s and their last move back on cooldown), right, and he stays where it ends.
+# Recast (on hit, 0.8 s): The Last Star - the empty ring turns on one of them and his left hand pinches shut: that one
+# star goes out for 4 s (tier 2; Payoff on a tithed target) and every other silence ends at once. Many stars for a
+# moment, or one for long.
 THRONE = dict(lt_p=(0, 0.9, 0), legs=CROSS_LEGGED, L=(-0.35, -0.45, -0.45, 0.65), lw=(60, 0, 0))
 V = Move(
     tap=Clip([
         # he settles cross-legged in the air and the scepter rises to the sky; the stars above gutter one by one
-        K(0.7, emp(lt=(-4, 8, 0), ut=(4, 14, 0), head=(-18, -10, 0), R=(-0.1, 1, -0.2, 1), aim=(-0.2, 0.9, -0.35),
-                   **THRONE), ease="inout", label="gather", hold=0.45,
-          fx=[FX("darken", intensity=0.6, dur=2.4),
-              FX("burst", anchor="head", size=3.0, count=20, dur=1.0, color="rim", motif="star", delay=0.2),
-              FX("charge", anchor="tip", size=2.2, dur=0.7, color="dark")]),
+        K(0.4, emp(lt=(-4, 8, 0), ut=(4, 14, 0), head=(-18, -10, 0), R=(-0.1, 1, -0.2, 1), aim=(-0.2, 0.9, -0.35),
+                   **THRONE), ease="inout", label="gather", hold=0.2, sfx=[SFX(_K + "stars_gutter", delay=-0.4)],
+          fx=[FX("darken", intensity=0.6, dur=2.0),
+              FX("burst", anchor="head", size=3.0, count=20, dur=0.8, color="rim", motif="star", delay=0.1),
+              FX("charge", anchor="tip", size=2.2, dur=0.6, color="dark")]),
         # three skipped frames, the shoulders wrung round while the hips stay on the throne: left...
         K(0.1, emp(lt=(-4, -10, 0), ut=(0, 44, 0), head=(0, -30, 0), R=(-0.85, 0.1, -0.55, 1), aim=(-0.85, 0.1, -0.5),
                    **THRONE), ease="const", label="release",
           fx=[FX("slash", anchor="root", radius=14, arc=70, tilt=0, spin=1, width=2.0, dur=0.4, color="dark")]),
         # ...centre (the cone of absolute black)...
         K(0.12, emp(lt=(-10, 0, 0), ut=(-6, 0, 0), head=(4, 0, 0), R=(0.05, 0.05, -1, 1), aim=(0.02, 0.05, -1),
-                    **THRONE), ease="const", hitstop=0.12, hit=True,
+                    **THRONE), ease="const", hitstop=0.2, hit=True, sfx=[_K + "snuff"],
           fx=[FX("cone", anchor="front", length=50, angle=70, dur=0.7, color="dark"),
               FX("burst", anchor="front", dist=25, size=3.0, count=24, dur=1.2, color="rim", motif="smoke"),
               FX("shake", intensity=0.35, dur=0.25)]),
@@ -249,16 +319,40 @@ V = Move(
                     **THRONE), ease="const",
           fx=[FX("burst", anchor="front", dist=40, size=3.0, count=20, dur=1.4, color="accent", motif="star")]),
         K(0.1, emp(lt=(-4, 10, 0), ut=(0, -44, 0), head=(0, 30, 0), R=(0.9, 0.05, -0.45, 1), aim=(0.85, 0.05, -0.5),
-                   **THRONE), ease="linear", hold=0.8),
-        K(0.7, EMPEROR, ease="inout", hold=0.3),
+                   **THRONE), ease="linear", hold=0.24),
+        Cut("The Last Star", window=0.8, on_hit=True,
+            strike=strike("point", knock="none", power=0, radius=6, centre=30),
+            notes="The empty ring turns on one of them and his left hand pinches shut: that star goes out for 4 s "
+                  "(tier 2; Payoff on a tithed target) and every other silence ends at once."),
+        # the ring turns slowly on one of them; the left hand lifts from his knee, fingers open
+        K(0.3, emp(lt=(-6, 0, 0), ut=(-2, -6, 0), head=(8, 6, 24), R=(0.3, 0.2, -0.95, 1), aim=(0.1, 0.1, -1),
+                   lt_p=(0, 0.9, 0), legs=CROSS_LEGGED, L=(-0.3, 0.35, -0.75, 0.85), lw=(0, 0, -40)),
+          ease="inout", hold=0.12,
+          fx=[FX("ring", anchor="front", dist=30, radius=4, dur=0.5, width=0.6, color="rim")]),
+        # ...and it has already pinched shut: their star goes out
+        K(0.1, emp(lt=(-6, 0, 0), ut=(-2, -6, 0), head=(8, 6, 30), R=(0.3, 0.2, -0.95, 1), aim=(0.1, 0.1, -1),
+                   lt_p=(0, 0.9, 0), legs=CROSS_LEGGED, L=(-0.3, 0.3, -0.6, 0.72), lw=(-60, 0, -40)),
+          ease="const", hitstop=0.1, hit=True, payoff=True, sfx=[_K + "last_star"],
+          fx=[FX("burst", anchor="front", dist=30, size=1.6, count=14, dur=1.2, color="rim", motif="smoke"),
+              FX("pillar", anchor="front", dist=30, radius=3, height=60, sky=True, dur=0.6, color="dark")]),
+        K(0.1, emp(lt=(-6, 0, 0), ut=(-2, -6, 0), head=(8, 6, 30), R=(0.3, 0.2, -0.95, 1), aim=(0.1, 0.1, -1),
+                   lt_p=(0, 0.9, 0), legs=CROSS_LEGGED, L=(-0.3, 0.3, -0.6, 0.72), lw=(-60, 0, -40)),
+          ease="linear", hold=0.3),
+        Tail("He unfolds from the unseen throne and sinks to his usual height, the hand behind his back."),
+        K(0.6, EMPEROR, ease="inout", hold=0.3),
     ], notes="Seated cross-legged on nothing with the scepter raised while the stars gutter, then the sweep in three "
-             "skipped frames, shoulders wrung round on still hips: left, centre, right; he stays where it ends."),
+             "skipped frames, left, centre, right (stage 1); recast: The Last Star, the ring turned on one of them "
+             "and the left hand already pinched shut; tail: down from the unseen throne."),
     strike=strike("cone", knock="back", power=6, reach=50, angle=70),
     hold_fx=[FX("beam", anchor="tip", length=60, width=3.5, dur=0.5, loop=True, color="dark"),
              FX("charge", anchor="tip", size=1.8, dur=0.4, loop=True, color="dark")],
 )
 
 # =========================================================================================== F: The Eye Behind the Sky
+# Committed under super armour (timings kept from v4): he rises with the scepter upright and waits through the 2 s
+# windup while the sky goes starless; his left hand opens and the eye opens; three times his head snaps to a victim
+# and a column of night falls (tier 4); then he is on the ground with the scepter planted and the whole night drops
+# (150 studs, tier 6, Ultimate, Payoff). Tail: he lets himself rise again.
 UP = dict(R=(0.3, 0.95, -0.2, 1), aim=(0.12, 0.93, -0.3))
 
 
@@ -267,7 +361,7 @@ def gaze(side, yaw):
     return K(0.25, emp(lt_p=(0, 2.2, 0), lt=(-8, yaw * 0.4, 0), ut=(-6, yaw * 0.3, 0), head=(26, yaw * 0.6, 22),
                        R=(0.35 * side, -0.25, -0.85, 1), aim=(0.4 * side, -0.45, -0.8), L=(-0.3, 0.9, -0.3, 1),
                        lw=(0, 0, -60), feet=stand(0.2)),
-             ease="const", hitstop=0.1, hit=True, hold=0.35,
+             ease="const", hitstop=0.16, hit=True, hold=0.35, sfx=[_K + "gaze"],
              fx=[FX("ring", anchor="front", dist=30, radius=7, dur=0.5, width=0.8, color="rim"),
                  FX("pillar", anchor="front", dist=30, radius=8, height=150, sky=True, dur=0.8, color="dark"),
                  FX("shake", intensity=0.45, dur=0.3)])
@@ -277,12 +371,13 @@ F = Move(
     tap=Clip([
         # he rises with the scepter upright and waits, perfectly still, while the sky goes starless
         K(1.0, emp(lt_p=(0, 2.2, 0), head=(-20, 0, 0), feet=stand(0.2), **UP), ease="inout", label="gather", hold=0.9,
+          mark="SuperArmorStart@-1.0", sfx=[SFX(_K + "stars_gutter", delay=-1.0)],
           fx=[FX("darken", intensity=0.75, dur=8.0),
               FX("field", anchor="feet", radius=150, dur=6.0, color="dark"),
               FX("ring", anchor="feet", radius=150, dur=1.4, width=1.0, color="rim")]),
         # his left hand opens to the sky: the eye opens
         K(0.12, emp(lt_p=(0, 2.2, 0), head=(-26, 0, 0), L=(-0.3, 0.9, -0.3, 1), lw=(0, 0, -60), feet=stand(0.2), **UP),
-          ease="const", hold=0.5, label="release",
+          ease="const", hold=0.5, label="release", sfx=[_K + "eye_open"],
           fx=[FX("hero", shape="eye", anchor="feet", dist=0, size=240, strike=3.4, dur=5.5, color="dark",
                  color2="rim"),
               FX("flash", intensity=0.4, dur=0.2, color="dark")]),
@@ -297,7 +392,8 @@ F = Move(
         # then he is on the ground with the scepter planted, and the whole night drops (150 studs)
         K(0.12, emp(lt_p=(0, -0.25, 0), head=(8, 0, 0), R=(0.35, -0.3, -0.6, 0.9), aim=(0.15, -0.9, -0.4), ground=True,
                     feet=stand(0.4)),
-          ease="const", hitstop=0.3, hit=True, mark=["Impact", "VFX_Ultimate"],
+          ease="const", hitstop=0.3, hit=True, payoff=True, mark=["Impact", "VFX_Ultimate", "SuperArmorEnd@+0.4"],
+          sfx=[_K + "night_weight"],
           fx=[FX("flash", intensity=0.85, dur=0.3, color="core"),
               FX("ring", anchor="feet", radius=150, dur=1.2, width=4.0, count=4, color="rim"),
               FX("pillar", anchor="feet", radius=14, height=160, sky=True, dur=1.0, color="dark"),
@@ -306,11 +402,12 @@ F = Move(
               FX("shake", intensity=1.2, dur=0.9)]),
         K(0.1, emp(lt_p=(0, -0.25, 0), head=(8, 0, 0), R=(0.35, -0.3, -0.6, 0.9), aim=(0.15, -0.9, -0.4), ground=True,
                    feet=stand(0.4)), ease="linear", hold=0.9),
-        # and lets himself rise again
+        Tail("In the silence after the weight, he lets himself rise again."),
         K(1.0, EMPEROR, ease="inout", hold=0.4,
           fx=[FX("aura", anchor="root", size=2.0, dur=2.0, color="dark")]),
     ], notes="Rises with the scepter upright and waits; his left hand opens and the eye opens; three gazes bring "
-             "columns of night; then he is on the ground with the scepter planted as the whole night drops."),
+             "columns of night; then he is on the ground with the scepter planted as the whole night drops; tail: "
+             "he rises again."),
     strike=strike("circle", knock="up", power=14, at="VFX_Ultimate", radius=150),
     hold_fx=[FX("field", anchor="feet", radius=80, dur=0.4, loop=True, color="dark"),
              FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="dark")],
@@ -323,16 +420,16 @@ WRONG_B = emp(lt=(6, -18, -8), ut=(-8, 26, 6), head=(-20, -50, 36), L=(-0.9, 0.0
 WRONG_C = emp(lt=(-10, 0, 14), ut=(10, 0, -16), head=(30, 0, 40), R=(0.5, 0.5, -0.4, 0.85), aim=(0.3, 0.85, -0.4))
 AWAKEN = Clip([
     # utterly still
-    K(0.6, emp(head=(-4, 0, 0)), ease="inout", hold=0.9,
+    K(0.6, emp(head=(-4, 0, 0)), ease="inout", hold=0.9, sfx=[SFX(_K + "dominion_in", delay=-0.6)],
       fx=[FX("darken", intensity=0.65, dur=8.0)]),
     # he flickers between wrong poses like a broken picture
-    K(0.3, WRONG_A, ease="const",
+    K(0.3, WRONG_A, ease="const", sfx=[_K + "flicker"],
       fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.5, color="dark", motif="card")]),
     K(0.12, emp(head=(-4, 0, 0)), ease="const"),
-    K(0.4, WRONG_B, ease="const",
+    K(0.4, WRONG_B, ease="const", sfx=[_K + "flicker"],
       fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.5, color="rim", motif="smoke")]),
     K(0.1, emp(head=(-4, 0, 0)), ease="const"),
-    K(0.25, WRONG_C, ease="const",
+    K(0.25, WRONG_C, ease="const", sfx=[_K + "flicker"],
       fx=[FX("burst", anchor="root", size=2.0, count=16, dur=0.5, color="dark", motif="card"),
           FX("hero", shape="emblem", species="crown", anchor="feet", dist=0, size=12, strike=0.65, dur=5.0,
              color="dark", color2="rim")]),
@@ -340,7 +437,7 @@ AWAKEN = Clip([
     K(0.12, WRONG_B, ease="const"),
     # the crown of seven black stars closes round his head (the change)
     K(0.2, emp(lt_p=(0, 0.3, 0), head=(-10, 0, 0), L=(-0.7, -0.3, -0.3, 0.9), lw=(0, 0, -30)), ease="const",
-      hitstop=0.2, mark=["ModelSwap", "VFX_Awaken"],
+      hitstop=0.2, mark=["ModelSwap", "VFX_Awaken"], sfx=[_K + "crown"],
       fx=[FX("flash", intensity=0.9, dur=0.35, color="dark"),
           FX("pillar", anchor="feet", radius=8, height=144, dur=1.0, color="dark"),
           FX("ring", anchor="feet", radius=40, dur=0.9, width=1.0, count=3, color="rim"),
@@ -358,5 +455,83 @@ AWAKEN = Clip([
 ], notes="Utterly still, then flickers between wrong poses like a broken picture, the crown of seven black stars "
          "closes (the change), and he turns one slow full circle while rising.")
 
+
+# =========================================================================================== v5 extras
+# Dominion of the Unlit, gained (stepping into night, a cave, his own Emperor's Night): upper body over anything - the
+# head tilts the wrong way in one skipped frame and the left hand, behind his back, opens once. The hairline rim
+# lights round him and the world's sound drops (dominion_in).
+DOMINION_IN = Extra("DominionGained", Clip([
+    K(0.4, emp(head=(-4, 0, 0)), ease="inout"),
+    K(0.06, emp(head=(-6, -14, 34), L=(-0.15, -0.5, 0.45, 0.55), lw=(0, 0, 40)), ease="const", mark="VFX_Dominion",
+      sfx=[_K + "dominion_in"],
+      fx=[FX("ring", anchor="root", radius=5, dur=0.6, width=0.6, air=True, color="rim"),
+          FX("burst", anchor="head", size=1.4, count=12, dur=0.8, color="rim", motif="star")]),
+    K(0.1, emp(head=(-6, -14, 34), L=(-0.15, -0.5, 0.45, 0.55), lw=(0, 0, 40)), ease="linear", hold=0.6),
+    K(0.06, emp(head=(-6, -14, 34)), ease="const"),
+    K(0.5, emp(head=(-4, 0, 8)), ease="inout"),
+], mask="upper", end_rest=False, notes="Dominion gained (upper body): utterly still, then the head tilted the wrong way "
+                                       "in a skipped frame, the hidden hand opening once behind his back."),
+    role="overlay")
+
+# Dominion broken (a lamp, a Signal Flare, fire or a sun move carves its 12 studs out of his dark): upper body - he
+# turns his face slowly away from the light, the scepter's empty ring lowered, the head held level and still
+# (dominion_out).
+DOMINION_OUT = Extra("DominionBroken", Clip([
+    K(0.08, emp(head=(6, 40, -6), ut=(0, 10, 0), R=(0.4, -0.5, -0.3, 0.8), aim=(0.1, -0.6, -0.8)), ease="const",
+      mark="VFX_LightCut", sfx=[_K + "dominion_out"],
+      fx=[FX("ring", anchor="feet", radius=12, dur=0.6, width=0.8, color="rim")]),
+    K(0.9, emp(head=(4, 48, -8), ut=(0, 14, 0), R=(0.4, -0.5, -0.3, 0.8), aim=(0.1, -0.6, -0.8)), ease="inout",
+      hold=0.3),
+    K(0.6, EMPEROR, ease="inout"),
+], mask="upper", end_rest=False, notes="Dominion broken (upper body): his face turned away from the light in one "
+                                       "skipped frame, the empty ring lowered, then slowly back."), role="overlay")
+
+# Dominion, held (the body tell while it lasts): he hovers higher than anyone should, utterly still, the head tilted
+# far over and the scepter's empty ring held up beside his face like a monocle of night (loop).
+DOMINION_IDLE = Extra("DominionIdle", Clip([
+    K(0, emp(lt_p=(0, 0.55, 0), head=(-8, -10, 34), R=(0.45, 0.2, -0.45, 0.6), aim=(0.1, 0.95, -0.2),
+             feet=stand(0.2))),
+    K(1.2, emp(lt_p=(0, 0.6, 0), head=(-8, -10, 36), R=(0.45, 0.2, -0.45, 0.6), aim=(0.1, 0.95, -0.2),
+               feet=stand(0.2)), ease="const"),
+    K(0.06, emp(lt_p=(0, 0.6, 0), head=(-6, 12, -30), R=(0.45, 0.2, -0.45, 0.6), aim=(0.1, 0.95, -0.2),
+                feet=stand(0.2)), ease="const"),
+    K(1.2, emp(lt_p=(0, 0.55, 0), head=(-6, 12, -32), R=(0.45, 0.2, -0.45, 0.6), aim=(0.1, 0.95, -0.2),
+               feet=stand(0.2)), ease="const"),
+    K(0.06, emp(lt_p=(0, 0.55, 0), head=(-8, -10, 34), R=(0.45, 0.2, -0.45, 0.6), aim=(0.1, 0.95, -0.2),
+                feet=stand(0.2)), ease="const"),
+], loop=True, notes="In Dominion (loop): hovering higher, utterly still, the scepter's empty ring held up by his face; "
+                    "the head tilt flips sides in a skipped frame now and then."), role="loop")
+
+# Passive, Eyes Older Than Light: a hidden or invisible enemy within 40 studs shows to him as a white outline - his head
+# turns to them in one skipped frame, then his floating body tips toward them and the empty ring is held out at them
+# like a lens (sees_you).
+SEE = dict(lt=(-26, -34, -8), lt_p=(0, 0.35, -0.3), ut=(-8, -22, 0), head=(14, -30, 16), R=(0.1, 0.3, -1, 1),
+           aim=(-0.25, 0.2, -0.95))
+SEES = Extra("SeesYou", Clip([
+    K(0.3, emp(head=(-2, 0, 0)), ease="inout"),
+    K(0.06, emp(head=(4, -46, 14)), ease="const", mark="VFX_Outline", sfx=[_K + "sees_you"],
+      fx=[FX("burst", anchor="head", size=1.0, count=8, dur=0.6, color="rim", motif="star")]),
+    K(0.8, emp(**SEE), ease="inout", hold=0.5,
+      fx=[FX("ring", anchor="tip", radius=2, dur=1.0, width=0.5, air=True, color="rim")]),
+    K(0.7, EMPEROR, ease="inout"),
+], notes="Passive: his head turns to a hidden enemy in a skipped frame, then his floating body tips toward them and "
+         "the empty ring is held out at them like a lens."), role="passive")
+
+# Outcome: landing any hit on him outlines him in white for 1 s - he does not flinch: in one skipped frame his whole
+# floating body has turned side-on to whoever hit him, ankles crossed, the scepter lowered, the head tilted at them.
+OUTLINED = Extra("Outlined", Clip([
+    K(0.06, emp(lt=(0, 80, 0), ut=(0, 16, 0), head=(-4, 34, -26), R=(0.5, -0.7, 0.1, 1), aim=(0.3, -0.9, 0.2),
+                legs=ANKLES_CROSSED), ease="const", sfx=[_K + "outlined"], mark="VFX_Outlined",
+      fx=[FX("aura", anchor="root", size=1.8, dur=1.0, color="rim")]),
+    K(0.1, emp(lt=(0, 80, 0), ut=(0, 16, 0), head=(-4, 34, -26), R=(0.5, -0.7, 0.1, 1), aim=(0.3, -0.9, 0.2),
+               legs=ANKLES_CROSSED), ease="linear", hold=0.8),
+    K(0.06, EMPEROR, ease="const"),
+    K(0.3, EMPEROR, ease="linear"),
+], notes="Hit: outlined in white for 1 s; he does not flinch, his whole floating body is simply already side-on to "
+         "whoever hit him, the scepter lowered, the head tilted at them; then already back."), role="outcome")
+
 KIT = Kit("???", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
-          notes="Outer God: stillness and skipped frames, hovering, the left hand behind his back, never effort.")
+          extras=[DOMINION_IN, DOMINION_OUT, DOMINION_IDLE, SEES, OUTLINED],
+          notes="Outer God: stillness and skipped frames, hovering, the left hand behind his back, never effort. v5: "
+                "X with Back Through the Door, C with Cast Down, V with The Last Star; Dominion's state changes and "
+                "body tell as extras.")

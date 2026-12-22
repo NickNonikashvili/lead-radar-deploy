@@ -1,0 +1,195 @@
+{
+  "kit": "The Snow Queen",
+  "identity": "A prima ballerina of ice who fights with a broken mirror: every flick lodges a splinter in an eye or a heart, and when enough glass is in you she lifts the mirror and lets it fall.",
+  "signature": {
+    "name": "The Troll Mirror's Splinters",
+    "rule": "Her hits lodge splinters. Eye splinters (max 3): each makes that target alone see one false mirror image of her that copies her moves without effect. Heart splinters (max 3): each slows the target's movement and attacks 10% and drains 1% of their max HP per second into her frost shield. She can Shatter them (C tap: burst damage; 3 heart splinters freeze the target solid) or Pull them out (C hold: they fly back through enemies and reload her Z). Splinters fade after 10 s.",
+    "hud": "Over every enemy in range her HUD shows two rows of pips, silver diamonds for eye splinters and pale-blue hearts for heart splinters (3 each, 5 awakened), each with its 10 s fade ring; a target at 3 heart splinters pulses with a frosted outline (ready to freeze). Her own frost shield is a glassy bar under her health, her C icon glints when any target holds 5+ splinters, and after a Pull her Z shows the number of slivers loaded (max 6).",
+    "body_tell": "A small circlet of mirror shards orbits her crown, one shard per splinter she has lodged in the fight (up to 9), so enemies can read how much glass she can Shatter; when anyone near her reaches 3 heart splinters the shards tip toward them and flare aurora violet. Her frost shield shows as a thin shell of clear ice over her gown that thickens as it drains. The real Queen's every move chimes like a cracked bell; her false images are silent.",
+    "marks": "On each target: a silver glint over the eye for every eye splinter, a frosted crack spreading over the chest for every heart splinter, readable by everyone. At 3 heart splinters the cracks join into a pale-blue frosted heart (freezable). A frozen target is encased in clear ice with a frost rose; the Second Kiss leaves a small frost rose on the brow while their hotbar is blank. V's 70-stud frost crack and F's 70-stud aurora ring mark the ground before they land.",
+    "sound": "A high glass ping when an eye splinter lodges and a low ice-crack when a heart splinter does; a creaking-ice whine on a target at 3 heart splinters; the crash of a mirror shattering on C; tiny sleigh bells under X's glide. False images make no sound at all."
+  },
+  "passive": "The Second Kiss: element body, M1s from players without Iron Will pass through her as drifting snow. Once every 20 s her first M1 on an enemy carrying 3 heart splinters becomes a kiss on the brow (the SecondKiss clip: fingertips kissed and laid on their brow, Payoff): for 4 s they forget their moves (hotbar icons and cooldown timers vanish, the moves still work) and their heart splinters last 10 s longer.",
+  "m1": "Four fingertip figures from v4 that flick mirror-glass 14 studs and chime like a cracked bell (glass_chime): the backhand flick onto her toes, the plie and underhand toss, the passe pirouette that ends in a flick, and the fencer's two-finger lunge at eye height that lodges an eye splinter (sliver_ping).",
+  "moves": {
+    "Z": {
+      "stage1": "She plucks a sliver of the troll mirror out of the air (glass_chime), peers through it, pirouettes on her toes and flicks it from a full arabesque at 0.85 s: 80 studs, fast and straight, tier 2 and an eye splinter (Medium, a glass ping on contact). The target's false image appears at once and mirrors her next move from a different spot: lock 1.13 s. Hold: a heavier shard charged 0.6 s flies 60 studs, piercing everyone in its path (tier 3) and lodging a heart splinter in each.",
+      "recasts": [],
+      "tail": "She lowers the arabesque into a curtsy.",
+      "hitstop": "The sliver Medium.",
+      "warning": "The sliver held to her eye with a glint, then the pirouette: strafe the thin line or step behind cover."
+    },
+    "X": {
+      "stage1": "A speed-skater's crouch (sleigh bells), then she rides upright in the swan sleigh holding the reins as it glides 50 studs (VFX_Glide to VFX_GlideEnd); at 0.65 s she flings the frost tether and the first enemy she passes is hitched (Light) and dragged behind her as she leans back: lock 1.02 s.",
+      "recasts": [
+        {
+          "name": "Away With You!",
+          "desc": "On hit, 0.7 s window: she steps down and whips the tether forward, flinging the hitched enemy where she aims: tier 3, a heart splinter and a 0.8 s stun as they tumble (Medium + Payoff). Skip it and they are simply dropped at the end of the glide (no stun). (v4's whip forward and away, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "A queen's wave, chin up.",
+      "hitstop": "The tether's hitch Light; the toss Medium + Payoff.",
+      "warning": "The speed-skater's crouch and the sleigh bells; step off the sleigh's path or dash the tether loose. A heavy hit on her during the glide breaks the sleigh."
+    },
+    "C": {
+      "stage1": "She looks down into the mirror (mirror_hum, every lodged splinter in 60 studs glows), lifts it overhead on her toes, lets it spring from her fingers and sweeps down onto one knee as it bursts at 0.85 s: every eye splinter flashes (tier 1 each, blind 0.5 s, false images vanish) and every heart splinter cracks (tier 1 each); a target holding 5+ splinters takes tier 4 (Medium + Payoff). She rises scattering the glitter and closes her fist at 1.30 s: every target with 3 heart splinters freezes solid for 1.0 s (Medium): lock 1.44 s. Hold (Pull): C_Release, arms flung wide, then drawn in to a cupped palm as every splinter streams back through the enemies between (tier 3 total), heals her 3% max HP each and loads her next Z with one sliver per splinter (max 6).",
+      "recasts": [],
+      "tail": "Regal: her hands fold at her waist.",
+      "hitstop": "The burst Medium + Payoff at 5+ splinters; the fist Medium; the Pull's catch Medium.",
+      "warning": "The mirror lifted overhead and every splinter in you glowing: back off and let them fade, or melt the heart splinters with fire. Never sit at 3 heart splinters."
+    },
+    "V": {
+      "stage1": "Down on one knee she traces the word on the ice and a frost crack runs out 70 studs (frost_crack, the 0.8 s telegraph), then conjures the eight letters two at a time with alternating hands as she rises (0.67, 0.88, 1.09, 1.30 s): each pair grinds up from the ice down the line (tier 4 total, launch 10 studs, a heart splinter per letter that hits; Light ticks), and she draws her hands apart, the word standing: lock 1.49 s. Hold: the letters orbit her once in a 20-stud ring over 2 s.",
+      "recasts": [
+        {
+          "name": "Eternity!",
+          "desc": "0.8 s window: a clap overhead and the whole word flashes now, freezing everyone carrying 3+ splinters for 1.2 s (Heavy + Payoff). Without it the word flashes by itself when the window closes: recast early to catch them before they shed splinters, or wait for one more to land. (v4's overhead clap, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "Her hands drift down to her sides, palms down.",
+      "hitstop": "The letters Light; the word's flash Heavy + Payoff.",
+      "warning": "The frost crack shows the 70-stud line 0.8 s early: step off it, or melt a letter with fire to leave a gap."
+    },
+    "F": {
+      "stage1": "One slow arc of both arms raises the aurora (aurora_flare, the 1.2 s telegraph, super armour), a pirouette at 1.50 s lifts her palace of drifted-snow walls in a 70-stud ring for 10 s (Light), and two flicks free the living snowflake beasts (bears, hedgehogs and snakes) from the drifts. Inside, every enemy gains a heart splinter each second (max 3) and Shatter has no cooldown: lock 2.32 s, cinematic.",
+      "recasts": [
+        {
+          "name": "The Third Kiss",
+          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out she goes by herself, as the design's 'recast or wait'): she glides 25 studs in a low arabesque to the enemy with the most splinters, kisses her fingertips and blows the Third Kiss from a deep lunge: frozen 1.5 s with a frost rose on the brow (Ultimate + Payoff). Tier 5 total, capped at 60% of a same-level player's max HP.",
+          "new": true
+        }
+      ],
+      "tail": "She turns away, looking back over her shoulder, a hand lifted.",
+      "hitstop": "The walls Light; the Third Kiss Ultimate + Payoff.",
+      "warning": "The aurora flare and the snow walls rising in a 70-stud ring: walk out through any wall (30% slow while crossing). Stay under 3 splinters and the kiss finds someone else."
+    },
+    "Awaken": {
+      "stage1": "She gazes down at her reflection in the frozen lake, kneels and lays her palm on the ice, rises lifting the crown high, and crowns herself (ModelSwap: a gown of cracked lake-ice, a crown of frozen aurora; word_chime), floats up in a slow double turn, arms wide, and settles regally. Lock ends at the change.",
+      "recasts": [],
+      "tail": "Regal and ready: one hand extended palm up, the other folded at her waist.",
+      "hitstop": "The crowning a short freeze (no contact).",
+      "warning": "The palm on the ice and the cracks spreading: from now on splinters stack to 5 and last 15 s."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Splinters: M1 4th hit and Z tap (eye), Z hold, X's toss, V's letters and F's palace (heart)",
+      "payoff": "C tap: It Slipped and Shattered",
+      "result": "Every splinter bursts; a target holding 5+ takes tier 4 with the Payoff sting, and anyone at 3 heart splinters freezes solid for 1.0 s when she closes her fist."
+    },
+    {
+      "setup": "X recast Away With You!: 0.8 s stun and a heart splinter",
+      "payoff": "V tap and its recast Eternity!",
+      "result": "A tumbling target can't step off the frost line: the letters add heart splinters, and the clap freezes everyone at 3+ for 1.2 s (Heavy + Payoff), the design's combo M1, Z hold, X, V, C."
+    },
+    {
+      "setup": "3 heart splinters on one enemy (the frosted heart mark)",
+      "payoff": "The Second Kiss (her next M1, once every 20 s)",
+      "result": "The kiss on the brow plays the Payoff: their hotbar goes blank for 4 s and their heart splinters last 10 s longer, keeping them freezable for C."
+    },
+    {
+      "setup": "F: the palace adds a heart splinter to everyone inside each second, and Shatter has no cooldown",
+      "payoff": "F recast The Third Kiss, or C inside the walls",
+      "result": "The kiss finds the target with the most splinters: Ultimate + Payoff and a 1.5 s freeze; C can be cast again and again on a palace full of 3-heart targets."
+    },
+    {
+      "setup": "C hold (Pull): every splinter streams back and loads her Z (one sliver per splinter, max 6)",
+      "payoff": "Z tap",
+      "result": "The loaded Z fires a fan of slivers, re-lodging eye splinters on everyone it hits; each lodge pings and the shards re-gather round her crown."
+    }
+  ],
+  "status": [
+    {
+      "id": "SnowQueen_EyeSplinter",
+      "on": "target",
+      "icon": "A silver diamond pip (up to 3) with a 10 s ring",
+      "duration_s": 10,
+      "sound": "the_snow_queen/sliver_ping",
+      "desc": "Each shows that target alone one silent false image of her that copies her moves without effect."
+    },
+    {
+      "id": "SnowQueen_HeartSplinter",
+      "on": "target",
+      "icon": "A pale-blue heart pip (up to 3) with a 10 s ring",
+      "duration_s": 10,
+      "sound": "the_snow_queen/heart_crack",
+      "desc": "Each slows movement and attacks 10% and drains 1% max HP per second into her frost shield."
+    },
+    {
+      "id": "SnowQueen_ThreeHearts",
+      "on": "target",
+      "icon": "A frosted heart outline, pulsing",
+      "duration_s": null,
+      "sound": "the_snow_queen/splinter_three",
+      "desc": "3 heart splinters: C freezes them solid, and her next M1 can be the Second Kiss."
+    },
+    {
+      "id": "SnowQueen_Frozen",
+      "on": "target",
+      "icon": "Clear ice with a frost rose",
+      "duration_s": 1.0,
+      "sound": "the_snow_queen/frozen",
+      "desc": "Stunned: 1.0 s from C, 1.2 s from Eternity!, 1.5 s from the Third Kiss."
+    },
+    {
+      "id": "SnowQueen_Forgotten",
+      "on": "target",
+      "icon": "A frost rose on the brow",
+      "duration_s": 4,
+      "sound": "the_snow_queen/forget",
+      "desc": "The Second Kiss: hotbar icons and cooldown timers vanish (moves still work); heart splinters last 10 s longer."
+    },
+    {
+      "id": "SnowQueen_FrostShield",
+      "on": "self",
+      "icon": "A glassy shell bar under her health",
+      "duration_s": null,
+      "sound": "the_snow_queen/heart_crack",
+      "desc": "Fed by the heart splinters' drain."
+    },
+    {
+      "id": "SnowQueen_Slivers",
+      "on": "self",
+      "icon": "A number of silver slivers on her Z icon (max 6)",
+      "duration_s": null,
+      "sound": "the_snow_queen/pull_stream",
+      "desc": "After a Pull, her next Z fires one sliver per splinter pulled."
+    },
+    {
+      "id": "SnowQueen_Palace",
+      "on": "zone",
+      "icon": "A 70-stud ring of aurora-lit snow walls",
+      "duration_s": 10,
+      "sound": "the_snow_queen/snow_walls",
+      "desc": "F: a heart splinter per second to enemies inside (max 3), snowflake beasts, Shatter has no cooldown."
+    }
+  ],
+  "sounds": [
+    {"id": "the_snow_queen/glass_chime", "group": "impact", "desc": "A flicked shard of mirror chiming like a cracked bell: her M1s (false images are silent)."},
+    {"id": "the_snow_queen/glass_flick", "group": "swing", "desc": "A thin glassy whistle as the sliver leaves her fingertips."},
+    {"id": "the_snow_queen/sliver_ping", "group": "state", "desc": "A high glass ping: an eye splinter lodges."},
+    {"id": "the_snow_queen/heart_crack", "group": "state", "desc": "A low ice-crack: a heart splinter lodges."},
+    {"id": "the_snow_queen/splinter_three", "group": "state", "desc": "A creaking-ice whine on a target at 3 heart splinters."},
+    {"id": "the_snow_queen/sleigh_bells", "group": "loop", "desc": "Tiny sleigh bells and the hiss of ice runners under the glide."},
+    {"id": "the_snow_queen/tether_snap", "group": "swing", "desc": "A braid of frost cracking out like a whip."},
+    {"id": "the_snow_queen/toss", "group": "impact", "desc": "A tumbling thud on snow and a spray of ice."},
+    {"id": "the_snow_queen/mirror_hum", "group": "telegraph", "desc": "A rising glassy hum as every lodged splinter glows: heard 60 studs out."},
+    {"id": "the_snow_queen/shatter", "group": "impact", "desc": "A great mirror shattering, glitter raining down."},
+    {"id": "the_snow_queen/frozen", "group": "impact", "desc": "Ice snapping shut round a body with a hollow crystal knock."},
+    {"id": "the_snow_queen/pull_stream", "group": "loop", "desc": "A storm of silver needles whistling back into her hand."},
+    {"id": "the_snow_queen/frost_crack", "group": "telegraph", "desc": "A long crack racing across ice: V's line, 0.8 s ahead."},
+    {"id": "the_snow_queen/letter_rise", "group": "impact", "desc": "A jagged ice letter grinding up out of the lake."},
+    {"id": "the_snow_queen/word_chime", "group": "impact", "desc": "A deep crystal chime as the whole word locks and flashes (also her crowning)."},
+    {"id": "the_snow_queen/aurora_flare", "group": "telegraph", "desc": "A wide shimmering drone as the aurora flares: heard across the arena."},
+    {"id": "the_snow_queen/snow_walls", "group": "impact", "desc": "Drifts heaving up into walls with a soft, heavy whump."},
+    {"id": "the_snow_queen/snowflake_beasts", "group": "state", "desc": "A glittering tinkle as the crystal beasts shake free of the drifts."},
+    {"id": "the_snow_queen/kiss", "group": "state", "desc": "A soft frosty breath and a tinkle of ice: a kiss blown."},
+    {"id": "the_snow_queen/forget", "group": "state", "desc": "A muffled hush, like sound under snow: the Second Kiss takes their moves."},
+    {"id": "the_snow_queen/payoff", "group": "payoff", "desc": "The payoff sting: a cracked-bell chime blooming into a bright aurora chord."},
+    {"id": "the_snow_queen/hero_X", "group": "impact", "desc": "The swan sleigh appearing: a rush of wings and ringing bells."},
+    {"id": "the_snow_queen/hero_F", "group": "impact", "desc": "The ice palace towering up: a grinding crystal roar and wind through a hundred halls."},
+    {"id": "the_snow_queen/hero_Awaken", "group": "impact", "desc": "The aurora crown forming: a high shimmering swell and cracking lake-ice."}
+  ]
+}

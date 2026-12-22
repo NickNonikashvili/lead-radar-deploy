@@ -135,13 +135,13 @@ Z = Move(
                   aim=(-0.35, -0.85, -0.4), feet=wide(0.95)), ease="inout",
           fx=[FX("burst", anchor="front", dist=3, size=1.6, count=14, dur=0.6, color="main", motif="dust")]),
         # gather: down low, the broom slid under the pile
-        K(0.18, S(lt=(-28, 0, 0), lt_p=(0, -0.95, 0), ut=(-10, 0, 0), head=(18, 0, 0), R=(0.3, -0.55, -0.55, 0.75),
+        K(0.18, S(lt=(-28, 0, 0), lt_p=(0, -0.85, 0), ut=(-10, 0, 0), head=(18, 0, 0), R=(0.3, -0.55, -0.55, 0.75),
                   aim=(0.0, -0.6, -0.8), feet=squat(1.0)), ease="inout", label="gather", hold=0.1, tremble=1.4,
           fx=[FX("charge", anchor="tip", size=2.4, dur=0.5, color="main")]),
         # the big scoop: ash and lentils flung into a 25-stud cone
-        K(0.1, S(lt=(6, 0, 0), lt_p=(0, -0.4, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.2, 0.45, -0.85, 0.95),
-                 aim=(0.0, 0.8, -0.6), feet=lunge("L", 1.3)),
-          snap=0.18, hitstop=0.1, hit=True, label="release", sfx=[snd("lentils")],
+        K(0.12, S(lt=(6, 0, 0), lt_p=(0, -0.4, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.2, 0.4, -0.8, 0.92),
+                 aim=(0.0, 0.72, -0.69), feet=lunge("L", 1.3)),
+          ease="out", hitstop=0.1, hit=True, label="release", sfx=[snd("lentils")],
           fx=[FX("cone", anchor="front", dist=1, length=25, angle=70, dur=0.6, color="main"),
               FX("burst", anchor="front", dist=10, size=4.5, count=40, dur=1.2, color="main", motif="smoke"),
               FX("burst", anchor="front", dist=14, size=2.6, count=24, dur=1.2, color="core", motif="rock",

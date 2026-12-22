@@ -9,7 +9,7 @@
     "marks": "Each Blow shows the house it spent where it lands: Straw throws wisps of straw, Sticks a burst of twigs, Bricks a spray of brick chunks. X's soot ring marks its one target for 0.6 s.",
     "sound": "A short sniff-inhale each time a Huff is banked (the_big_bad_wolf/sniff, audible to enemies); each Blow carries its house: a straw rustle, a stick crack or a brick crumble."
   },
-  "passive": "Grandmother's Nightcap: after 6 s without dealing or taking damage he wears grandmother's nightcap and shawl. Enemies see a frail old woman with no name tag (GrannyIdle: hunched, paws clasped, head tilting; GrannyWalk: bent double, a paw at the small of the back, short shuffling steps). While disguised he banks a Huff every 2 s and hums sweetly (the_big_bad_wolf/granny_hum, heard only within 20 studs: the fair tell). His first Blow out of disguise counts as 3 Huff. Any move, or taking damage, ends it; the nightcap rip at the start of V doubles as the reveal.",
+  "passive": "Grandmother's Nightcap: after 6 s without dealing or taking damage he wears grandmother's nightcap and shawl. Enemies see a frail old woman with no name tag (GrannyIdle: hunched, paws clasped, head tilting; GrannyWalk: bent double and waddling hip to hip, a paw at the small of the back, the other clutching the shawl at the throat, short shuffling steps). While disguised he banks a Huff every 2 s and hums sweetly (the_big_bad_wolf/granny_hum, heard only within 20 studs: the fair tell). His first Blow out of disguise counts as 3 Huff. Any move, or taking damage, ends it; the nightcap rip at the start of V doubles as the reveal.",
   "m1": "Kept: three raking claw swipes (high diagonal, a shin sweep onto three limbs, a two-claw rake down from a hop) and the snapping lunge that carries him 6 studs (now with a jaw snap). Every 3rd landed hit banks a Huff (game code, with the sniff). No hold attack. In the Great Wolf form the M1 string becomes F_GreatClaw1-3: three 15-stud claw sweeps.",
   "moves": {
     "Z": {
@@ -98,7 +98,7 @@
     "F_GreatRun": "form: the Great Wolf's bounding lope, arms reaching like forelegs, a footfall on each contact (loop).",
     "F_GreatJump": "form: a deep crouch, a huge tucked leap and a ground-shaking landing.",
     "GrannyIdle": "passive: the disguise idle, a frail old woman tilting her head, humming (loop).",
-    "GrannyWalk": "passive: the disguise walk, bent double, short shuffling steps (loop).",
+    "GrannyWalk": "passive: the disguise walk, bent double and waddling, the shawl clutched at the throat, short shuffling steps (loop).",
     "SwollenChest": "overlay (upper body): at 3 Huff the chest stays swollen, shoulders up, arms pushed out (loop).",
     "V_Swallow": "loop: the 1.2 s swallow while the Spit is aimed, leaning back with full cheeks, rubbing the rumbling belly."
   },

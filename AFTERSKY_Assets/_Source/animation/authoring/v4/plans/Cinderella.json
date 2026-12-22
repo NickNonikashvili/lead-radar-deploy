@@ -1,0 +1,304 @@
+{
+ "kit": "Cinderella",
+ "identity": "Sweep from the ashes until the magic strikes, then rule the field in glass and starlight for exactly as long as the clock allows. As Cinder she sets up with ash, doves and the glass slipper and banks time on her clock; C cashes it in for the Belle of the Ball, and timing the ball (and the slipper she leaves behind) is the whole game.",
+ "signature": {
+  "name": "Until Midnight",
+  "rule": "C (You Shall Go to the Ball!) turns Cinder into the Belle of the Ball for 15 s: +25% damage, +25% speed, Kick1-4 as her M1s and the Ball versions of X (both slippers) and C (Starburst). A clock over her head counts down; the last 3 s ring twelve chimes and at midnight the Midnight extra plays: the twelfth chime bursts in a 20-stud crystal ring (knockback 12) and she is Cinder again. Where she changed, a glass slipper stays for 30 s: stepping onto it plays SlipperStep and starts the ball again for 10 s (once per slipper); an enemy who stands on it for 1 s shatters it.",
+  "hud": "A small silver clock face by her health bar: as Cinder its hands rest at six with glowing lentils circling the rim (each +0.5 s banked for the next ball, max +6 s); at the Ball the hands sweep down to twelve, turning red and chiming for the last 3 s. A glass-slipper icon with a 30 s ring shows while her slipper is on the ground (greyed while an enemy stands on it, cracking at 1 s).",
+  "body_tell": "Cinder: an ash-grey dress, a broom and a puff of ash with every step; a white dove circles her shoulder while the passive is ready. Belle of the Ball: a midnight-blue gown with a crystal train, a glowing clock face floating over her head that everyone can read, and silver sparkle on every kick. The glass slipper on the ground glows silver-blue for all players.",
+  "marks": "Enemies wearing her glass slipper (X) show a glowing blue foot with a 2 s hobble ring; enemies the doves are pecking show a small white feather with the stripped buff's icon; enemies inside the V circle see the clock face and the chime count; the summon turned into a pumpkin shows a 4 s pumpkin ring.",
+  "sound": "A bright sparkle-swell and harp sweep when the ball begins (ball_begin), a ticking clock with twelve rising chimes over the last 3 s (clock_tick), a ringing crystal burst and soft poof at midnight (midnight), and a glassy chime when the slipper is stepped on or shatters."
+ },
+ "passive": "The Good Ones Go in the Pot: as Cinder, a white dove picks one debuff off her every 4 s in combat (cinderella/dove). Each debuff picked and each hit she lands as Cinder adds 0.5 s to her next ball (max +6 s), shown as glowing lentils circling the clock. No extra clip: the dove flies down by itself.",
+ "m1": "Cinder: the four v4 hearth-broom clips are kept (a low floor sweep, a kneeling scrub, a skipping push-broom shove, and a full-turn spinning sweep that flicks a blinding ash cloud up, 0.5 s blind), each puffing ash (cinderella/ash; the finisher cinderella/ash_blind); Light hitstops. Ball (new form extras): Kick1 a pirouette into a front snap kick, Kick2 a crouched spinning leg sweep, Kick3 a high crescent kick, Kick4 a leaping double-spin kick that pushes 8; all 12 studs with a burst of silver sparkle and the crystal-heel sound (cinderella/kick); Light, Light, Light, Medium.",
+ "moves": {
+  "Z": {
+   "stage1": "Two short sweeps gather a pile and a big scoop flings ash and lentils into a 25-stud cone (tier 2, the lentil patter). Lock 0.84 s. At the Ball the cone is a 32-stud fan of silver and gold sparkle (same clip, palette swapped). Hold: the whole flock circles her at 12 studs for up to 2 s, catching up to 2 projectiles and pecking anyone inside 4 times.",
+   "recasts": [
+    {
+     "name": "Doves, Come Down!",
+     "desc": "1.2 s window: she points the broom at the sky and the two white doves dive on everyone the ash hit: two pecks each (three at the Ball, tier 1), each picking one buff off. Skip it and the doves stay circling her: her next debuff is picked off at once. 0.74 s.",
+     "new": true
+    }
+   ],
+   "tail": "She leans on the planted broom, chin on her hands, watching the doves.",
+   "hitstop": "Scoop Medium; pecks Light",
+   "warning": "Two quick sweeps and a low crouch with the broom under the pile: step outside 25 studs or behind her."
+  },
+  "X": {
+   "stage1": "Hopping on one foot she pulls the glass slipper off, a skater's spin and a side-arm fling with her left: 40 studs, it snaps onto the first enemy's foot (0.6 s stun, then 35% slow and no dashing for 2 s; tier 3, the slipper chime). Lock 1.19 s. Ball variant: both slippers, a forehand fling and a backhand flick 0.2 s apart; a second hit on the same target adds 1 s of hobbling (Payoff). Hold: toss it high to a mark up to 45 studs (0.6 s), shattering in a 12-stud crystal splash that hobbles everyone 1.5 s.",
+   "recasts": [
+    {
+     "name": "Squeeze!",
+     "desc": "On hit, 1.2 s window: she mimes the stepsisters' hobble and the slipper pinches (tier 1, Payoff): 0.3 s more stun and 1 s more hobbling. Or skip it and follow up straight away. 0.44 s.",
+     "new": true
+    }
+   ],
+   "tail": "A laugh behind her hand (Ball: a blown kiss).",
+   "hitstop": "Fling Light; Squeeze Light + Payoff; Ball second slipper Light + Payoff",
+   "warning": "The one-foot hop and skater's spin before the throw; the slipper spins slowly enough to sidestep."
+  },
+  "C": {
+   "stage1": "Cinder: the broom raised like a wand on tiptoe (the 0.5 s wand-flick tell, cinderella/wand), the sparkling flick down: 16-stud silver burst (knockback 10, tier 3) and she becomes the Belle of the Ball (ModelSwap, ball_begin), leaving a glass slipper on the spot; then a double pirouette in a glitter whirl. Lock 0.96 s. Ball variant 'Starburst' (spends 3 s of her clock): a twirl with the broom swept round overhead and its tip brought down in a 22-stud starburst (knockback 14, tier 3), lock 0.85 s, tail: she fans herself. Hold: Bring Me a Pumpkin, the golden coach ride (45 studs, 60 at the Ball; the auto hold clip).",
+   "recasts": [],
+   "tail": "Ta-da: the broom held high, a toe pointed.",
+   "hitstop": "The change burst Medium; Starburst Medium",
+   "warning": "The wand raised on tiptoe with a rising twinkle: step out of 16 studs (22 at the Ball). Stand on her slipper for 1 s to deny the second ball."
+  },
+  "V": {
+   "stage1": "The giant clock face rises over a 40-stud circle and she holds the broom up as its hand at twelve, then sweeps it round the dial: chimes one to six, each a crystal ripple (light hits, cinderella/chime). Lock 1.34 s. At the Ball the twelfth stroke is midnight for her too (she reverts, +5% damage per second left on her clock, up to tier 5). Hold: Stop the Clock at 11:59 (the auto hold clip).",
+   "recasts": [
+    {
+     "name": "Midnight!",
+     "desc": "1.5 s window: she sweeps the hand on through seven to eleven and slams the twelfth stroke into the floor now: everyone still inside is knocked down 0.8 s (tier 4, Payoff) and enemy summons and constructs turn into pumpkins, mice or lizards for 4 s. Untouched, the clock strikes on by itself over the 2.4 s, so the recast trades chime hits for catching them before they leave the circle. 1.09 s.",
+     "new": true
+    }
+   ],
+   "tail": "Midnight! Hands to her cheeks, then a tiptoe run looking back over her shoulder.",
+   "hitstop": "Chimes none (light ripples); the twelfth Heavy + Payoff",
+   "warning": "The towering clock face and its loud chimes: over 1 s to leave the 40-stud circle before the twelfth."
+  },
+  "F": {
+   "stage1": "Super armour from the fanfare to the crowning: the broom raised as a herald's trumpet (1.0 s tell, cinderella/trumpet), six quick points as the glowing slipper tries each enemy within 50 studs (it doesn't fit: each bursts in crystal, 0.8 s stun, the 'nope' chime), she sits and holds out her foot (it fits), draws the twin slipper and holds it high, and rises in a double spin as the Princess of the Kingdom (ModelSwap, 50-stud crystal cascade, tier 5, Payoff): 20 s with no clock, +35% damage, +30% speed, 40% bonus health and every Ball move. Lock 5.57 s.",
+   "recasts": [],
+   "tail": "The regal pose: the broom held upright like a sceptre, the other hand raised.",
+   "hitstop": "Slipper bursts Light; the crowning Ultimate + Payoff",
+   "warning": "The trumpet fanfare (1 s): break line of sight or get beyond 50 studs. When the 20 s end she's Cinder with C on cooldown."
+  },
+  "Awaken": {
+   "stage1": "Kneeling at the hearth sweeping, she rises as the ash glitters, a spinning lift-off under a rain of stars (the change, ball_begin), a hand offered in kindness, a deep curtsy, ready.",
+   "recasts": [],
+   "tail": "The deep curtsy and her ready stance.",
+   "hitstop": "none",
+   "warning": "The rain of stars."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X glass slipper (0.6 s stun, hobbled: 35% slow, no dashing)",
+   "payoff": "V clock, recast Midnight! early",
+   "result": "A hobbled target can't dash out of the 40-stud circle before the twelfth stroke knocks them down."
+  },
+  {
+   "setup": "X Squeeze! (extra stun and hobble)",
+   "payoff": "Z scoop and Doves, Come Down!",
+   "result": "The pinned target eats the cone and both pecks, losing a buff (a shield or speed boost) before the ball."
+  },
+  {
+   "setup": "Cinder hits and dove-picked debuffs (+0.5 s each, banked lentils)",
+   "payoff": "C You Shall Go to the Ball!",
+   "result": "Up to 21 s of the Belle of the Ball instead of 15, with the 16-stud change burst opening the fight."
+  },
+  {
+   "setup": "V twelfth stroke (0.8 s knockdown)",
+   "payoff": "C change burst or Ball Starburst",
+   "result": "Knocked-down enemies can't step out of the 16-stud (22 at the Ball) burst."
+  },
+  {
+   "setup": "Belle of the Ball (+25% speed)",
+   "payoff": "Ball X both slippers on one target",
+   "result": "The second slipper adds 1 s of hobbling (Payoff) and Kick1-4 finish them; Kick4 pushes them into a wall."
+  },
+  {
+   "setup": "Glass slipper left where she changed",
+   "payoff": "Midnight ring, then SlipperStep",
+   "result": "Midnight's 20-stud crystal ring pushes enemies off the slipper, and she steps on it for 10 more seconds of the ball."
+  }
+ ],
+ "status": [
+  {
+   "id": "Belle_of_the_Ball",
+   "on": "self",
+   "icon": "A midnight-blue gown under a clock face",
+   "duration_s": 15,
+   "sound": "cinderella/ball_begin",
+   "desc": "+25% damage, +25% speed, Ball moves; the clock counts down to midnight."
+  },
+  {
+   "id": "Midnight_Clock",
+   "on": "self",
+   "icon": "A clock face at five to twelve",
+   "duration_s": 3,
+   "sound": "cinderella/clock_tick",
+   "desc": "The last 3 s of the ball: twelve chimes, then the Midnight crystal ring (knockback 12) and she is Cinder again."
+  },
+  {
+   "id": "Glass_Slipper",
+   "on": "ground",
+   "icon": "A glass slipper",
+   "duration_s": 30,
+   "sound": "cinderella/midnight",
+   "desc": "Left where she changed: step on it to start the ball again for 10 s (once); an enemy standing on it for 1 s shatters it."
+  },
+  {
+   "id": "Banked_Lentils",
+   "on": "self",
+   "icon": "Glowing lentils round the clock",
+   "duration_s": null,
+   "sound": "cinderella/dove",
+   "desc": "+0.5 s on her next ball per Cinder hit or dove-picked debuff (max +6 s)."
+  },
+  {
+   "id": "Hobbled",
+   "on": "target",
+   "icon": "A glowing blue foot",
+   "duration_s": 2,
+   "sound": "cinderella/slipper",
+   "desc": "The glass slipper won't fit: 0.6 s stun, then 35% slow and no dashing (+1 s from Squeeze! or the second Ball slipper)."
+  },
+  {
+   "id": "Ashed",
+   "on": "target",
+   "icon": "A grey ash puff",
+   "duration_s": 0.5,
+   "sound": "cinderella/ash_blind",
+   "desc": "M1 4's ash cloud: blinded."
+  },
+  {
+   "id": "Pecked",
+   "on": "target",
+   "icon": "A white feather",
+   "duration_s": null,
+   "sound": "cinderella/peck",
+   "desc": "The doves pick one buff off each enemy the ash hit."
+  },
+  {
+   "id": "Pumpkined",
+   "on": "target",
+   "icon": "A pumpkin",
+   "duration_s": 4,
+   "sound": "cinderella/twelve",
+   "desc": "V's twelfth stroke: enemy summons and constructs become harmless pumpkins, mice or lizards."
+  },
+  {
+   "id": "Princess_of_the_Kingdom",
+   "on": "self",
+   "icon": "A crown of stars",
+   "duration_s": 20,
+   "sound": "cinderella/fits",
+   "desc": "F: no clock, +35% damage, +30% speed, 40% bonus health, every Ball move, 25% bigger."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "cinderella/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a crisp crystal chime over a soft midnight bell."
+  },
+  {
+   "id": "cinderella/ball_begin",
+   "group": "state",
+   "desc": "The ball begins: a bright sparkle-swell and harp sweep."
+  },
+  {
+   "id": "cinderella/midnight",
+   "group": "state",
+   "desc": "Midnight: a ringing crystal burst and a soft poof as the gown falls back to rags."
+  },
+  {
+   "id": "cinderella/clock_tick",
+   "group": "warning",
+   "desc": "The last 3 s of the ball: a ticking clock and twelve rising chimes."
+  },
+  {
+   "id": "cinderella/dove",
+   "group": "state",
+   "desc": "The passive dove picks a debuff: a flutter and a soft coo."
+  },
+  {
+   "id": "cinderella/ash",
+   "group": "swing",
+   "desc": "A broom sweep: a dry swish and a puff of ash."
+  },
+  {
+   "id": "cinderella/ash_blind",
+   "group": "swing",
+   "desc": "M1 4: a big poof of ash flicked up."
+  },
+  {
+   "id": "cinderella/lentils",
+   "group": "swing",
+   "desc": "The Z scoop: ash and lentils flung in a rattling patter."
+  },
+  {
+   "id": "cinderella/coo",
+   "group": "warning",
+   "desc": "Doves called down: wingbeats and cooing."
+  },
+  {
+   "id": "cinderella/peck",
+   "group": "swing",
+   "desc": "A dove's peck: a quick tik and a feathery flap."
+  },
+  {
+   "id": "cinderella/slipper",
+   "group": "swing",
+   "desc": "The glass slipper: a spinning crystal hum and a bright clamp chime."
+  },
+  {
+   "id": "cinderella/squeeze",
+   "group": "payoff",
+   "desc": "Squeeze!: a glassy squeak and a comic boing."
+  },
+  {
+   "id": "cinderella/wand",
+   "group": "warning",
+   "desc": "The 0.5 s wand-flick tell: a rising twinkle."
+  },
+  {
+   "id": "cinderella/starburst",
+   "group": "swing",
+   "desc": "The Ball starburst: a shimmering crystal pop."
+  },
+  {
+   "id": "cinderella/chime",
+   "group": "warning",
+   "desc": "One stroke of the palace clock: a crystal chime."
+  },
+  {
+   "id": "cinderella/twelve",
+   "group": "payoff",
+   "desc": "The twelfth stroke: a deep bell and a ring of breaking crystal."
+  },
+  {
+   "id": "cinderella/trumpet",
+   "group": "warning",
+   "desc": "The herald's fanfare that opens F."
+  },
+  {
+   "id": "cinderella/nope",
+   "group": "swing",
+   "desc": "The slipper doesn't fit: a 'nope!' chime-pop and crystal burst."
+  },
+  {
+   "id": "cinderella/fits",
+   "group": "state",
+   "desc": "It fits: a cascading sparkle and a swelling choir note."
+  },
+  {
+   "id": "cinderella/kick",
+   "group": "swing",
+   "desc": "A Ball spin kick: a crystal-heel ting and a sparkle burst."
+  },
+  {
+   "id": "cinderella/hero_Z",
+   "group": "state",
+   "desc": "The white doves diving: a rush of wings."
+  },
+  {
+   "id": "cinderella/hero_V",
+   "group": "warning",
+   "desc": "The clock face rising over the field: a deep grinding of clockwork and a first tick."
+  },
+  {
+   "id": "cinderella/hero_F",
+   "group": "payoff",
+   "desc": "The crown of stars forming: a bright, rising glass glissando."
+  },
+  {
+   "id": "cinderella/hero_Awaken",
+   "group": "state",
+   "desc": "The rain of stars: twinkling chimes falling."
+  }
+ ]
+}

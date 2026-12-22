@@ -1,0 +1,332 @@
+{
+ "kit": "Cleopatra",
+ "identity": "A queen who wins fights by charm: every hit makes an enemy a little more Devoted until, Enthralled, their blows land on each other; then she rises as the golden cobra of her own crown.",
+ "signature": {
+  "name": "Devotion",
+  "rule": "Each hit from her moves gives the target 1 Devotion (her M1 finisher also gives 1). At 3 Devotion the enemy is Enthralled for 6 s and wears a gold lotus: their next attack on her (M1 or move) is redirected into the nearest other enemy within 25 studs as if they had aimed it there; in a duel it simply misses and leaves them open for 0.4 s. Devotion decays 1 per 5 s without her hitting them. Awakened: in fights with 3+ enemies Enthrall needs only 2 Devotion, and a redirected attack also gives its victim 1 Devotion.",
+  "hud": "A lotus beside her portrait shows her current target's Devotion: three lapis petals that open one per stack and close again as it decays (a thin ring on the newest open petal drains over its 5 s). When the target is Enthralled the lotus blooms gold inside a 6 s ring, and a small number beside it counts every Enthralled enemy within 25 studs. While the Pearl in Vinegar wager runs, a white pearl ring circles the lotus for 6 s.",
+  "body_tell": "While any enemy within 25 studs is Enthralled she carries the Charming overlay over her walk: the right hand held out palm up, fingers curling a slow come-hither, the left hand on her hip, head tilted, gold petals drifting from her fingertips. When an Enthralled enemy's attack is redirected she plays the Redirect clip: an open palm sweeps the blow aside and a pointing finger sends it to its new victim.",
+  "marks": "Devotion: one to three small lapis petals over each enemy (she and her team see them). Enthralled: a gold lotus in full bloom over the head and a faint gold ribbon trailing back to her, for 6 s. Learned (Nine Tongues): a tiny gold glyph under the lotus, meaning that enemy's Devotion can't drop below 1. In Queen of Kings, Enthralled foes trail gold lotus ribbons to her.",
+  "sound": "Each Devotion is a soft harp pluck, a step higher per stack; Enthralled is a shimmer of finger cymbals as the lotus blooms; a redirect is a silk swish and a bright gong tap; a decaying stack is a single falling pluck; Nine Tongues is a quick run of nine tiny bells."
+ },
+ "passive": "Nine Tongues: the first time each enemy is Enthralled she has learned their language, and for the rest of the fight their Devotion never drops below 1. Form bonus: +10% max health while the constellation is held. Visible: the NineTongues clip (upper body: two fingers to her lips, then the open hand toward them, nine gold glyph sparks around her head, cleopatra/nine_tongues) and the Learned glyph under that enemy's lotus.",
+ "m1": "Kept from v4: a high crook hook round the neck pulled back to her hip and a low crook hook at the ankle swept aside (each tugs the target 2 studs closer), a turning backhand at head height, then the 12-stud flail snap into an arabesque, which adds 1 Devotion (Medium, cleopatra/devotion). No hold attack in the design. In Queen of Kings, M1 becomes F_FangStrike (25 studs, +1 Devotion).",
+ "moves": {
+  "Z": {
+   "stage1": "Arms crossed tight, a crouch, then rolled up in the lapis carpet for two tumbling somersaults down 25 studs (projectiles glance off: IFrames through the roll); she lands and unrolls with arms flung wide, chin high: every enemy within 10 studs is dazzled, 2 Devotion and a 0.3 s stagger (Medium): lock 1.25 s.",
+   "recasts": [
+    {
+     "name": "Roll Back",
+     "desc": "0.6 s window: rolled up again, a back somersault 15 studs back the way she came, projectiles glancing off and anyone in the way nudged aside (no damage). It takes her out of the crowd she just dazzled, but gives up the 20% cooldown refund and the free M1s on the staggered enemies.",
+     "new": true
+    }
+   ],
+   "tail": "A coy finish: one hand at her chin, the other on her hip, petals drifting down.",
+   "hold": "The rolled carpet heaved onto her shoulder and bowled 30 studs, slow and flat; the first enemy is rolled up inside (root 1 s, Heavy), she hauls it 20 studs home and it unrolls at her feet with a ta-da, delivering them with 1 Devotion (Medium): a combo starter.",
+   "hitstop": "Dazzle Medium; Roll Back's nudge Light; hold: the roll-up Heavy, the delivery Medium",
+   "warning": "The crossed-arm crouch and the soft thump-roll of the carpet (cleopatra/carpet_roll); the unroll's 10-stud ring only shows as she lands. The flung carpet is slow and flat: jump it or block."
+  },
+  "X": {
+   "stage1": "A fig to her lips, both hands under the basket, an underhand lob that arcs slowly 35 studs (its landing spot shows for 0.47 s); it bursts on landing at 1.2 s and an emerald asp springs at the nearest enemy within 10 studs, then bites 3 times, 0.5 s apart, by itself (each +1 Devotion and venom, 2% max health per second for 3 s; all 3 Enthrall). Her right arm coils as the asp, watching: lock 1.28 s.",
+   "recasts": [
+    {
+     "name": "Three Quick Bites",
+     "desc": "0.8 s window: her arm becomes the asp and conducts it, so its remaining bites land at once on its target (each +1 Devotion, Enthralled at 3, Light, Light, Medium + Payoff) and can't be walked out of. The cost: no venom from those bites, and she stands still for 0.75 s instead of moving on while the asp works.",
+     "new": true
+    }
+   ],
+   "tail": "The asp rises beside her face, swaying, as the gold lotus blooms over the bitten.",
+   "hold": "The basket set down as a hidden trap for 12 s: she kneels, peeks under the lid and puts a finger to her lips; the first enemy within 6 studs is struck by 3 asps at once (instant 3 Devotion, Enthralled).",
+   "hitstop": "The basket burst Light; the conducted bites Light, Light, then Medium + Payoff",
+   "warning": "Wicker creak and rattling figs (cleopatra/basket_toss) as the basket arcs slowly, and a dark 10-stud ring where it will land. A planted basket shows a faint fig-scent shimmer."
+  },
+  "C": {
+   "stage1": "The pearl unhooked from her ear, dropped into the cup with a bright fizz (cleopatra/pearl_fizz) and drunk with her head thrown back by 0.5 s: the wager is on for 6 s (VFX_Wager). If she Enthralls any enemy in that time she wins: heals 15% max health and resets X and V (and C, Awakened). If not, she takes 15% more damage for 4 s: lock 0.7 s.",
+   "recasts": [],
+   "tail": "A twirl on her toes, both arms rising as pearl light showers down.",
+   "hold": "Make Them Drink: the cup raised in a toast and flicked 30 studs at an Enthralled enemy (Light splash); she spends their Enthrall: she beckons and they walk toward her, stunned, for 1.0 s, then a finger-snap bursts the dissolving pearl over them (tier 4, Heavy + Payoff) and they drop back to 1 Devotion.",
+   "hitstop": "Hold: the splash Light, the pearl burst Heavy + Payoff",
+   "warning": "The pearl's bright fizz and hiss in the cup; the white pearl ring on her for the 6 s wager. The hold needs an Enthralled target: cleanse or kill the lotus first."
+  },
+  "V": {
+   "stage1": "A glance back over her shoulder as the 12-stud lane glows lapis behind and ahead of her (cleopatra/lane_glow), both arms wave the gilded barge in, and it arrives exactly 0.6 s after the glow; flutes play as it sails 60 studs down the lane. She beckons the crowd to the rail: everyone within 20 studs of the path is drawn 8 studs toward it and gains 2 Devotion (Light), then both palms thrust as the prow rams everyone in the lane 12 studs (Heavy); rammed Enthralled enemies are knocked into each other: lock 1.46 s.",
+   "recasts": [
+    {
+     "name": "Sway to the Flutes",
+     "desc": "0.8 s window: she stays and sways to the flutes while the barge glides on, and perfume rolls off its stern: everyone still within 20 studs gains 1 more Devotion (Light + Payoff), Enthralling anyone the rail pull brought to 2. The cost: 0.62 s rooted next to the crowd she just rammed, and no cooldown refund.",
+     "new": true
+    }
+   ],
+   "tail": "Her arms float down and one hand lifts in farewell as the barge glides off on a ripple of light.",
+   "hold": "She springs onto the prow and rides it as its figurehead (the V_Sail loop): steering for 4 s at 35 studs/s with up to 2 allies aboard; perfume clouds off the stern give 1 Devotion per second to enemies they touch.",
+   "hitstop": "The rail pull Light; the prow ram Heavy; Sway Light + Payoff",
+   "warning": "The lane glows lapis for 0.6 s before the barge arrives (cleopatra/lane_glow): walk away from the rail and out of the lane. It can't turn while ramming."
+  },
+  "F": {
+   "stage1": "Kneeling with crook and flail crossed, a hooded shadow unfurls on the ground and a column of gold sand rises (cleopatra/gold_sand, super armour); she rises in it and after exactly 1.0 s the cobra hood opens over her head (the change): every enemy within 40 studs gains 2 Devotion (Heavy). She sways and settles as the 30-stud golden cobra-queen for 18 s (24 Awakened): +40% max health, 25-stud fang-strike M1s (F_FangStrike, +1 Devotion each), and Enthralled enemies' redirected attacks deal +50%: lock 2.51 s.",
+   "recasts": [
+    {
+     "name": "The Asp's Kiss",
+     "desc": "Any time in the form, recast to end it (F_AspsKiss): her hood flares for 0.6 s (cleopatra/hood_flare, the telegraph), then she strikes down a 45-stud line that Enthralls everyone it hits with a 1.2 s stun (Ultimate + Payoff) and steps out of the cobra. Cashing it early trades the rest of the form for a mass Enthrall.",
+     "new": false
+    }
+   ],
+   "tail": "The cobra-queen draws herself up, hood spread, gold lotus ribbons drifting toward every Devoted foe.",
+   "hitstop": "The hood opening Heavy; fang strikes Medium; the Asp's Kiss Ultimate + Payoff",
+   "warning": "The rising column is a clear 1.0 s windup with the gold sand hiss: leave 40 studs. The Kiss line is telegraphed by her hood flaring and a dark 45-stud line."
+  },
+  "Awaken": {
+   "stage1": "Descended of So Many Kings: the sarcophagus pose, arms crossed; the arms open into vulture wings and lift; the vulture crown of the Two Lands (the change, cleopatra/vulture_crown); the handmaids Iras and Charmian rise in gold light at her shoulders; a slow pirouette, arms in a crown; her charming guard.",
+   "recasts": [],
+   "tail": "The pirouette and the guard after the change.",
+   "hitstop": "None",
+   "warning": "The darkened screen and the rising wings."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X Basket of Figs (all 3 bites) or X recast Three Quick Bites: Enthralled",
+   "payoff": "C hold Make Them Drink on that enemy",
+   "result": "The cup spends the Enthrall: a 1.0 s walk-stun into a tier-4 pearl burst (Payoff), and they keep 1 Devotion toward the next one."
+  },
+  {
+   "setup": "Z Rolled in the Bedroll's dazzle (2 Devotion to everyone within 10)",
+   "payoff": "M1 x4: the flail snap, or X recast Three Quick Bites",
+   "result": "The third Devotion Enthralls the dazzled enemy while they are still staggered."
+  },
+  {
+   "setup": "V's rail pull (2 Devotion to the whole crowd)",
+   "payoff": "V recast Sway to the Flutes",
+   "result": "The perfume's third Devotion Enthralls everyone still within 20 studs at once (Payoff inside the clip)."
+  },
+  {
+   "setup": "Two or more Enthralled enemies",
+   "payoff": "V's prow ram",
+   "result": "Rammed Enthralled enemies are knocked into each other for extra damage: the design's combo ender."
+  },
+  {
+   "setup": "C Pearl in Vinegar (the 6 s wager)",
+   "payoff": "Any Enthrall within 6 s (X bites, Z + M1, V + Sway)",
+   "result": "Wager won: heals 15% max health and resets X and V, so the basket and the barge come straight back."
+  },
+  {
+   "setup": "Z hold: the carpet rolls up a second foe and delivers them to her feet (1 Devotion)",
+   "payoff": "M1 x4, then V barge",
+   "result": "The design's route: the flail snap's Devotion plus the barge ram knock the delivered foe into the Enthralled one."
+  },
+  {
+   "setup": "F Queen of Kings' rise (2 Devotion to everyone within 40) and fang-strike M1s (+1 each)",
+   "payoff": "F recast The Asp's Kiss",
+   "result": "The Kiss Enthralls everything on its 45-stud line (Ultimate + Payoff); in the form their redirected attacks deal +50%."
+  },
+  {
+   "setup": "An Enthralled enemy attacks her",
+   "payoff": "Redirect",
+   "result": "The blow lands on the nearest other enemy within 25 studs (Awakened: that victim also gains 1 Devotion), or in a duel misses and leaves the attacker open for 0.4 s."
+  }
+ ],
+ "status": [
+  {
+   "id": "Cleopatra_Devotion",
+   "on": "enemy",
+   "icon": "One to three lapis petals",
+   "duration_s": null,
+   "sound": "cleopatra/devotion",
+   "desc": "0-3 (Enthralled at 3; at 2 Awakened in fights with 3+ enemies); decays 1 per 5 s without her hitting them (cleopatra/devotion_fade)."
+  },
+  {
+   "id": "Cleopatra_Enthralled",
+   "on": "enemy",
+   "icon": "A gold lotus in full bloom",
+   "duration_s": 6.0,
+   "sound": "cleopatra/enthrall",
+   "desc": "Their next attack on her is redirected into the nearest other enemy within 25 studs, or misses in a duel and leaves them open 0.4 s (cleopatra/redirect)."
+  },
+  {
+   "id": "Cleopatra_Learned",
+   "on": "enemy",
+   "icon": "A small gold glyph under the lotus",
+   "duration_s": null,
+   "sound": "cleopatra/nine_tongues",
+   "desc": "Nine Tongues: their Devotion never drops below 1 for the rest of the fight."
+  },
+  {
+   "id": "Cleopatra_Dazzled",
+   "on": "enemy",
+   "icon": "Gold dust and a petal",
+   "duration_s": 0.3,
+   "sound": "cleopatra/unroll",
+   "desc": "Z unroll: 0.3 s stagger and 2 Devotion."
+  },
+  {
+   "id": "Cleopatra_RolledUp",
+   "on": "enemy",
+   "icon": "A rolled lapis carpet",
+   "duration_s": 1.0,
+   "sound": "cleopatra/carpet_roll",
+   "desc": "Z hold: rooted inside the carpet, can't act, hauled 20 studs to her feet."
+  },
+  {
+   "id": "Cleopatra_Venom",
+   "on": "enemy",
+   "icon": "An emerald asp",
+   "duration_s": 3.0,
+   "sound": "cleopatra/asp_bite",
+   "desc": "X: 2% max health per second; fire or a cleanse knocks the asp off."
+  },
+  {
+   "id": "Cleopatra_Wager",
+   "on": "self",
+   "icon": "A white pearl in a gold cup",
+   "duration_s": 6.0,
+   "sound": "cleopatra/pearl_fizz",
+   "desc": "Enthrall anyone within 6 s to win: heal 15% and reset X and V (and C, Awakened)."
+  },
+  {
+   "id": "Cleopatra_WagerWon",
+   "on": "self",
+   "icon": "A pearl bursting into light",
+   "duration_s": null,
+   "sound": "cleopatra/wager_won",
+   "desc": "Instant: the heal and the cooldown resets."
+  },
+  {
+   "id": "Cleopatra_WagerLost",
+   "on": "self",
+   "icon": "A cracked cup",
+   "duration_s": 4.0,
+   "sound": "cleopatra/wager_lost",
+   "desc": "She takes 15% more damage."
+  },
+  {
+   "id": "Cleopatra_QueenOfKings",
+   "on": "self",
+   "icon": "A cobra in the double crown",
+   "duration_s": 18.0,
+   "sound": "cleopatra/hero_F",
+   "desc": "The cobra-queen form: +40% max health, 25-stud fang-strike M1s, redirected attacks +50%; recast for the Asp's Kiss (24 s Awakened)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "cleopatra/devotion",
+   "group": "state",
+   "desc": "A soft harp pluck, a step higher with each Devotion stack."
+  },
+  {
+   "id": "cleopatra/enthrall",
+   "group": "state",
+   "desc": "A shimmer of finger cymbals as a gold lotus blooms: Enthralled."
+  },
+  {
+   "id": "cleopatra/redirect",
+   "group": "state",
+   "desc": "A silk swish and a bright little gong tap as a blow is turned aside."
+  },
+  {
+   "id": "cleopatra/devotion_fade",
+   "group": "state",
+   "desc": "A single falling harp pluck as one Devotion petal closes."
+  },
+  {
+   "id": "cleopatra/nine_tongues",
+   "group": "state",
+   "desc": "A quick run of nine tiny bells: a new language learned."
+  },
+  {
+   "id": "cleopatra/carpet_roll",
+   "group": "telegraph",
+   "desc": "The soft heavy thump-roll of a rug tumbling along the ground."
+  },
+  {
+   "id": "cleopatra/unroll",
+   "group": "impact",
+   "desc": "A rug snapping open with a puff of gold dust and a flutter of petals: ta-da."
+  },
+  {
+   "id": "cleopatra/basket_toss",
+   "group": "telegraph",
+   "desc": "Wicker creaking and figs rattling as the basket arcs."
+  },
+  {
+   "id": "cleopatra/asp_bite",
+   "group": "impact",
+   "desc": "A glassy emerald tick and a small green ring popping."
+  },
+  {
+   "id": "cleopatra/pearl_fizz",
+   "group": "telegraph",
+   "desc": "A pearl plinking into a gold cup and a bright fizzing hiss."
+  },
+  {
+   "id": "cleopatra/wager_won",
+   "group": "state",
+   "desc": "A rising harp glissando under a shower of pearl light."
+  },
+  {
+   "id": "cleopatra/wager_lost",
+   "group": "state",
+   "desc": "A dull clink of a cracked cup and a low falling note."
+  },
+  {
+   "id": "cleopatra/cup_splash",
+   "group": "swing",
+   "desc": "A spinning cup and a splash of iridescent vinegar."
+  },
+  {
+   "id": "cleopatra/lane_glow",
+   "group": "telegraph",
+   "desc": "A rising lapis shimmer along the lane, like water catching light."
+  },
+  {
+   "id": "cleopatra/flutes",
+   "group": "loop",
+   "desc": "A lilting reed-flute tune and the dip of silver oars as the barge glides."
+  },
+  {
+   "id": "cleopatra/barge_ram",
+   "group": "impact",
+   "desc": "A gilded wooden prow thudding home with a splash of oars."
+  },
+  {
+   "id": "cleopatra/gold_sand",
+   "group": "telegraph",
+   "desc": "A hissing column of gold sand rising, heard 40 studs away."
+  },
+  {
+   "id": "cleopatra/hood_flare",
+   "group": "telegraph",
+   "desc": "A great cobra hood snapping open with a low rattle of gold scales."
+  },
+  {
+   "id": "cleopatra/asps_kiss",
+   "group": "impact",
+   "desc": "A swift golden strike and a bell-like ring down the line."
+  },
+  {
+   "id": "cleopatra/vulture_crown",
+   "group": "state",
+   "desc": "A soaring swell of double reeds and a gold shimmer as the vulture crown settles."
+  },
+  {
+   "id": "cleopatra/payoff",
+   "group": "payoff",
+   "desc": "A bright sistrum shake capped by a single clear harp chord."
+  },
+  {
+   "id": "cleopatra/hero_V",
+   "group": "impact",
+   "desc": "The gilded barge on its ripple of light: oars, sails and flutes swelling past."
+  },
+  {
+   "id": "cleopatra/hero_F",
+   "group": "impact",
+   "desc": "The lapis-and-gold cobra-queen rising with a long shimmering hiss of scales."
+  },
+  {
+   "id": "cleopatra/hero_Awaken",
+   "group": "impact",
+   "desc": "Great vulture wings opening in a rush of feathers and a choir-like reed chord."
+  }
+ ]
+}

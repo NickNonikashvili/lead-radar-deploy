@@ -31,6 +31,7 @@
 	  PowerVFX.GetStrike("Musashi", "M1", 5)   -- one hit of the M1 string
 	  PowerVFX.GetStrike("Musashi", "Z", nil, "Release")   -- the hold version's hit timing
 	  PowerVFX.GetMotion("Musashi", "X")       -- { type = dash|teleport|leap|hop|rise, from, to, dist, height, ... }
+	  PowerVFX.GetMotion("Musashi", "X", "Release")   -- v5: how the hold version moves the caster
 	  PowerVFX.GetStageStrike("Musashi", "X", 2)   -- v5: the hits of stage 2 (the recast) of a multi-stage move
 	  PowerVFX.GetStageMotion("Musashi", "V", 2)   -- v5: how stage 2 moves the caster
 	  PowerVFX.SetPaletteOverride(character, { main = Color3.fromRGB(60, 140, 255) })   -- v5: a kit state's colour
@@ -5840,7 +5841,8 @@ end
 	{ at = marker, times = { seconds after `at`, one per hit window }, shape = "cone" | "line" | "circle" | "point",
 	reach / radius / angle / width / centre (studs, degrees), knock = "back" | "up" | "down" | "pull" | "none", power }.
 	key "M1" reads hit `hitIndex` (default 1, wraps) of the M1 string. phase "Release": the hold version's timing
-	(ReleaseStrike). Nil when the recipe has none. ]]
+	(ReleaseStrike). Nil when the recipe has none. v5: damage = false marks a harmless moment (a nudge, a blessing, a
+	trap arming): apply its effect there, deal no damage and skip the hitstop. ]]
 function PowerVFX.GetStrike(kitName, key, hitIndex, phase)
 	local ok, recipe = pcall(recipeFor, kitName, key, hitIndex)
 	if ok and type(recipe) == "table" then
@@ -5852,12 +5854,16 @@ function PowerVFX.GetStrike(kitName, key, hitIndex, phase)
 	return nil
 end
 
---[[ GetMotion(kitName, key) -> table?   how the caster's root moves during the ability (generated data):
+--[[ GetMotion(kitName, key, phase?) -> table?   how the caster's root moves during the ability (generated data):
 	{ type = "dash" | "teleport" | "leap" | "hop" | "rise", from = marker, to = marker?, dist?, height?, hold?, dur? }.
-	PowerVFX never moves characters; game code may use this for movement or previews. ]]
-function PowerVFX.GetMotion(kitName, key)
+	PowerVFX never moves characters; game code may use this for movement or previews. phase "Release" (v5): the hold
+	version's own travel, on its Release clip's markers (nil: it stays put). ]]
+function PowerVFX.GetMotion(kitName, key, phase)
 	local ok, recipe = pcall(recipeFor, kitName, key)
 	if ok and type(recipe) == "table" then
+		if phase == "Release" then
+			return recipe.ReleaseMotion
+		end
 		return recipe.Motion
 	end
 	return nil

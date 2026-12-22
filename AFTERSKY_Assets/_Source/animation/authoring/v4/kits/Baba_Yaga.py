@@ -64,8 +64,8 @@ M1 = [
     ], notes="Wound over the left shoulder, chopped down to the front-right with a knee up."),
     # 3. a rising jab: from a low lunge, the pestle jabbed up and out as she springs onto one leg
     Clip([
-        K(0.13, S(lt=(-24, 0, 0), lt_p=(0, -0.6, 0), ut=(-10, 0, 0), head=(20, 0, 0), R=(0.25, -0.55, -0.5, 0.8),
-                  aim=(0, -0.45, -0.9), feet=lunge("R", 1.3))),
+        K(0.13, S(lt=(-24, 0, 0), lt_p=(0, -0.48, 0), ut=(-10, 0, 0), head=(20, 0, 0), R=(0.25, -0.55, -0.5, 0.8),
+                  aim=(0, -0.45, -0.9), feet=lunge("R", 1.2)), ease="inout"),
         K(0.09, S(lt=(10, 0, 0), lt_p=(0, 0.05, 0), ut=(14, 0, 0), head=(-12, 0, 0), R=(0.15, 0.55, -0.8, 1),
                   aim=(0, 0.8, -0.6), feet=one_leg("R"), legs=knee_lift("L", 90, -95)), snap=0.2, hitstop=0.07,
           hit=True, mark="ComboWindow@+0.12", sfx=["baba_yaga/pestle_bonk"],
@@ -240,7 +240,7 @@ C_STAKE = Clip([
     # planted upright with a thump: the bone stake bursts up under it
     K(0.12, S(lt=(-12, 0, 0), lt_p=(0, -0.55, 0), ut=(-4, 0, 0), head=(8, 0, 0), R=(0.3, -0.2, -0.5, 0.7),
               aim=(0, 1, 0.05), one_hand=True, L=(-0.6, 0.3, 0.2, 0.75), feet=wide(0.95)), ease="in", snap=0.15,
-      hitstop=0.1, mark="VFX_Stake", sfx=["baba_yaga/skull_stare"],
+      hitstop=0.1, hit=(0.0, 0.05), mark="VFX_Stake", sfx=["baba_yaga/skull_stare"],
       fx=[FX("ring", anchor="feet", radius=12, dur=0.6, width=1.6, color="main"),
           FX("spikes", anchor="front", dist=3, pattern="ring", length=2, count=5, height=8, dur=1.2, color="accent"),
           FX("zone", anchor="front", dist=3, radius=30, dur=6.0, runes=True, color="main"),
@@ -309,20 +309,20 @@ V = Move(
                   one_hand=True, L=(0.2, 0.4, -0.6, 0.55), lw=(-60, 0, 0), feet=stand(0.65)), ease="inout",
           fx=[FX("burst", anchor="front", dist=50, size=2.0, count=12, dur=0.6, color="main", motif="spark")]),
         # "...turn around!": she twirls on her toes, arms out, and the hut leaps
-        K(0.3, S(lt=(0, 0, 0), lt_p=(0, -0.1, 0), ut=(4, 0, 0), head=(6, 0, 0), R=(0.9, 0.1, -0.1, 0.95),
+        K(0.36, S(lt=(0, 0, 0), lt_p=(0, -0.1, 0), ut=(4, 0, 0), head=(6, 0, 0), R=(0.9, 0.1, -0.1, 0.95),
                  aim=(0.6, -0.6, -0.3), one_hand=True, L=(-0.9, 0.1, -0.1, 0.95), feet=tiptoe(0.6)), spin=360,
           fx=[FX("cyclone", anchor="feet", radius=8, height=12, dur=0.6, color="main"),
-              FX("hero", shape="tower", species="hut", anchor="feet", dist=50, size=22, strike=0.57, dur=5.0,
+              FX("hero", shape="tower", species="hut", anchor="feet", dist=50, size=22, strike=0.59, dur=5.0,
                  color="main", color2="accent")]),
         # the chicken: up on one leg, elbows flapping
-        K(0.12, S(lt=(-10, 0, 0), lt_p=(0, 0.0, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.75, 0.15, 0.15, 0.45),
-                  aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.75, 0.15, 0.15, 0.45), feet=one_leg("L"),
+        K(0.14, S(lt=(-10, 0, 0), lt_p=(0, 0.0, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.8, 0.1, 0.0, 0.5),
+                  aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.8, 0.1, 0.0, 0.5), feet=one_leg("L"),
                   legs=knee_lift("R", 85, -95))),
-        K(0.1, S(lt=(-10, 0, 0), lt_p=(0, 0.05, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.6, -0.25, 0.15, 0.42),
-                 aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.6, -0.25, 0.15, 0.42), feet=one_leg("L"),
+        K(0.1, S(lt=(-10, 0, 0), lt_p=(0, 0.05, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.65, -0.2, 0.05, 0.45),
+                 aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.65, -0.2, 0.05, 0.45), feet=one_leg("L"),
                  legs=knee_lift("R", 95, -100))),
-        K(0.1, S(lt=(-12, 0, 0), lt_p=(0, 0.05, 0), ut=(-6, 0, 0), head=(16, 0, 0), R=(0.75, 0.15, 0.15, 0.45),
-                 aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.75, 0.15, 0.15, 0.45), feet=one_leg("L"),
+        K(0.1, S(lt=(-12, 0, 0), lt_p=(0, 0.05, 0), ut=(-6, 0, 0), head=(16, 0, 0), R=(0.8, 0.1, 0.0, 0.5),
+                 aim=(0.2, -0.5, 0.85), one_hand=True, L=(-0.8, 0.1, 0.0, 0.5), feet=one_leg("L"),
                  legs=knee_lift("R", 100, -100)), label="gather", hold=0.1, tremble=1.6),
         # she stamps, and the hut stamps with her
         K(0.08, S(lt=(-26, 0, 0), lt_p=(0, -0.55, 0), ut=(-12, 0, 0), head=(16, 0, 0), R=(0.3, -0.4, -0.5, 0.75),
@@ -373,7 +373,7 @@ F = Move(
           fx=[FX("darken", intensity=0.45, dur=8.0)]),
         # ...and stabbed into the earth: the bone fence rises, skull lanterns all round
         K(0.1, S(lt=(-22, 0, 0), lt_p=(0, -0.62, 0), ut=(-12, 0, 0), head=(16, 0, 0), R=(0.15, -0.35, -0.55, 0.72),
-                 aim=(0, -1, -0.1), feet=squat(1.1)), ease="in", snap=0.15, hitstop=0.15, hold=0.45, tremble=1.2,
+                 aim=(0, -1, -0.1), feet=squat(1.1)), ease="in", snap=0.15, hitstop=0.15, hold=0.4, tremble=1.2,
           sfx=["baba_yaga/fence_rise"],
           fx=[FX("field", anchor="feet", radius=70, dur=7.0, color="accent"),
               FX("spikes", anchor="feet", pattern="ring", length=63, count=10, height=12, dur=1.2, color="main"),
@@ -383,7 +383,7 @@ F = Move(
         # "My Bright Day!": an arm flung to the sky, and the White rider gallops through in dawn light
         K(0.16, S(lt=(10, 0, 0), lt_p=(0, -0.05, 0), ut=(16, 0, 0), head=(20, 0, 0), R=(0.35, -0.5, -0.4, 0.75),
                   aim=(0, -1, -0.1), one_hand=True, L=(-0.3, 1, -0.1, 1), feet=tiptoe(0.7)), snap=0.15,
-          hitstop=0.1, hit=(0.0, 0.1), hold=0.4, sfx=["baba_yaga/rider_white"],
+          hitstop=0.1, hit=(0.0, 0.1), hold=0.35, sfx=["baba_yaga/rider_white"],
           fx=[FX("flash", intensity=0.4, dur=0.25, color="main"),
               FX("rays", anchor="feet", radius=40, count=8, height=160, dur=1.8, color="main"),
               FX("summon", anchor="front", dist=30, count=1, size=9, dur=2.0, color="main"),

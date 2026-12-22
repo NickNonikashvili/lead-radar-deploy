@@ -37,7 +37,7 @@
      "new": false
     }
    ],
-   "hold": "\"Board!\": the dao swept up (boarders_swing) and chopped at a 12-stud area, then five quick jabs conducting six boarding-axe hits (Light, 0.29-1.24 s); boarders cling to each enemy hit for 3 s, slowing them 8% each (up to 24%).",
+   "hold": "\"Board!\": the dao swept up (boarders_swing) and chopped at a 12-stud area, then five quick jabs conducting six boarding-axe hits (Light, 0.41-1.36 s), each jab pointed at a different spot, high and low, left and right; boarders cling to each enemy hit for 3 s, slowing them 8% each (up to 24%).",
    "tail": "She straightens over her captive, a hand on her hip, the dao point resting on them.",
    "hitstop": "Seize Medium; deck slam Heavy; Deck Gun Heavy (Payoff); boarding axes Light",
    "warning": "The boarders swing in on visible ropes for 0.5 s: attack them (attacks beat grabs) or dash away. Cover between you and the ship stops them."

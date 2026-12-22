@@ -634,11 +634,11 @@ SUNSET = Extra("Sunset", Clip([
 # Passive, Old at Evening, Young at Dawn: an M1 from a player without Iron Will passes through him as heat shimmer. He
 # barely leans aside, arms still crossed, his body wavering.
 SHIMMER = Extra("HeatShimmer", Clip([
-    K(0.08, S(lt=(4, -16, -10), lt_p=(0, -0.3, 0), ut=(6, -10, -8), head=(-10, 14, 10), R=(-0.45, 0.45, -0.4, 0.45),
+    K(0.08, S(lt=(4, -22, -14), lt_p=(0.25, -0.3, 0), ut=(6, -14, -12), head=(-10, 20, 14), R=(-0.45, 0.45, -0.4, 0.45),
               rw=(0, 0, 30), L=(0.45, 0.45, -0.4, 0.45), lw=(0, 0, -30), feet=stand(0.5)), snap=0.1,
       sfx=[_K + "shimmer"], mark="VFX_Shimmer",
       fx=[FX("aura", anchor="root", size=1.6, dur=0.6, color="accent")]),
-    K(0.3, S(lt=(4, -14, -8), lt_p=(0, -0.3, 0), ut=(6, -8, -6), head=(-12, 10, 6), R=(-0.45, 0.45, -0.4, 0.45),
+    K(0.3, S(lt=(4, -20, -12), lt_p=(0.25, -0.3, 0), ut=(6, -12, -10), head=(-12, 16, 10), R=(-0.45, 0.45, -0.4, 0.45),
              rw=(0, 0, 30), L=(0.45, 0.45, -0.4, 0.45), lw=(0, 0, -30), feet=stand(0.5)), ease="inout", hold=0.1,
       tremble=1.4),
     K(0.3, PHARAOH, ease="inout", hold=0.1),

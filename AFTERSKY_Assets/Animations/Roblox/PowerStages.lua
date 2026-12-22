@@ -10,6 +10,9 @@
 	                                  RefundIfStopped,                          -- cooldown refund if the chain stops here
 	                                  OnHit,                                    -- this recast needs the stage before
 	                                                                            --   it to have hit (ConfirmHit)
+	                                  Reoffer,                                  -- this recast stays available that
+	                                                                            --   many seconds, while walking or
+	                                                                            --   using other moves (parked chain)
 	                                  TailAt }                                  -- last stage: the lock ends, tail starts
 	  Map.Get(kit, key).Variants[state] = { Clip, Length, Lock, TailAt }        -- one clip per kit state (Selector)
 
@@ -17,6 +20,8 @@
 	  * Stage 1 locks the player for Lock seconds (Z/X up to 1.3 s, C/V up to 1.5 s; F and Awakenings longer).
 	  * The cooldown starts when the chain ends: after the last stage, or when a recast window closes unused.
 	    A chain that stops after a stage with RefundIfStopped (0.2) gets that part of the cooldown back.
+	  * A recast with Reoffer outlives its window: moving or casting something else parks the chain, the prompt
+	    stays up, and pressing the key again plays the next stage. Its cooldown starts when that time runs out.
 	  * After the lock (TailAt / RecastOpen), moving or M1 cancels the rest of the clip (Cancel).
 	  * Holding a key still plays Charge / Release from the map (not handled here).
 
@@ -91,11 +96,27 @@ function PowerStages.Validate(kitName, key, stageIndex, sinceStart, hitConfirmed
 		return false, "needs_hit"
 	end
 	local open, close = prev.RecastOpen or prev.Lock or 0, prev.RecastClose or ((prev.RecastOpen or 0) + (prev.Window or 0))
+	if st.Reoffer then
+		close = math.max(close, open + st.Reoffer)
+	end
 	sinceStart = tonumber(sinceStart) or 0
 	if sinceStart < open - PowerStages.Slack or sinceStart > close + PowerStages.Slack then
 		return false, "window"
 	end
 	return true
+end
+
+--[[ ChainEnd(stages, index) -> seconds, stoppedEarly   (server) how long after stage `index` starts the chain ends and
+	its cooldown begins if the key isn't pressed again: the last stage's lock, or the close of the recast window (or
+	of its Reoffer time) plus Slack. ]]
+function PowerStages.ChainEnd(stages, index)
+	local st, nextStage = stages[index], stages[index + 1]
+	if not nextStage then
+		return st.TailAt or st.Lock or st.Length or 0, false
+	end
+	local open = st.RecastOpen or st.Lock or 0
+	local close = st.RecastClose or (open + (st.Window or 0))
+	return math.max(close, open + (nextStage.Reoffer or 0)) + PowerStages.Slack, true
 end
 
 -- ------------------------------------------------------------------------------------------------ caster
@@ -106,8 +127,8 @@ function PowerStages.new(options)
 	self.Kit = options.Kit
 	self.Options = options
 	self.Chain = nil -- the running chain (one at a time)
+	self.Parked = {} -- [key] = a chain waiting on a Reoffer recast while the caster does other things
 	self.CooldownUntil = {}
-	self._conns = {}
 	return self
 end
 
@@ -126,13 +147,13 @@ function PowerStages:_cooldown(key, fraction)
 	end
 end
 
-function PowerStages:_disconnect()
-	for _, c in ipairs(self._conns) do
+local function disconnect(chain)
+	for _, c in ipairs(chain.conns or {}) do
 		pcall(function()
 			c:Disconnect()
 		end)
 	end
-	self._conns = {}
+	chain.conns = {}
 end
 
 function PowerStages:_window(chain, open)
@@ -169,17 +190,60 @@ function PowerStages:_finish(chain, stoppedEarly)
 	if stoppedEarly and st and st.RefundIfStopped then
 		fraction = 1 - st.RefundIfStopped
 	end
-	self:_cooldown(chain.key, fraction)
+	if not chain.cooled then
+		chain.cooled = true
+		self:_cooldown(chain.key, fraction)
+	end
 	if self.Chain == chain then
 		self.Chain = nil
 	end
-	self:_disconnect()
+	if self.Parked[chain.key] == chain then
+		self.Parked[chain.key] = nil
+	end
+	disconnect(chain)
+end
+
+-- The recast stays available (Reoffer) while the caster does something else -> true when the chain was parked.
+function PowerStages:_park(chain)
+	local nextStage = chain.stages[chain.index + 1]
+	if chain.done or not chain.windowOpen or not nextStage or not nextStage.Reoffer then
+		return false
+	end
+	local left = (chain.windowCloses or 0) - now()
+	if left <= 0 then
+		return false
+	end
+	disconnect(chain)
+	chain.token = {} -- the stage's own timers no longer apply
+	self.Parked[chain.key] = chain
+	if self.Chain == chain then
+		self.Chain = nil
+	end
+	local token = chain.token
+	task.delay(left, function()
+		if chain.token == token and self.Parked[chain.key] == chain then
+			self:_finish(chain, true)
+		end
+	end)
+	return true
+end
+
+-- The running chain gives way to something else: parked when its recast has a Reoffer, ended (cooldown) otherwise.
+function PowerStages:_leave(chain)
+	local track = chain.track
+	if not self:_park(chain) then
+		self:_finish(chain, chain.index < #chain.stages) -- before Stop: stopping the track fires its Stopped signal
+	end
+	if track and type(track.Stop) == "function" then
+		track:Stop(PowerStages.CancelFade)
+	end
 end
 
 -- Timers on the stage: marker signals when the track has them, a clock fallback otherwise.
 function PowerStages:_watch(chain)
-	self:_disconnect()
+	disconnect(chain)
 	local st = chain.stages[chain.index]
+	local nextStage = chain.stages[chain.index + 1]
 	local track = chain.track
 	local last = chain.index == #chain.stages
 	local lockEnd = st.Lock or st.TailAt or st.RecastOpen or 0
@@ -197,7 +261,7 @@ function PowerStages:_watch(chain)
 		end
 		local hasSignals = track and type(track.GetMarkerReachedSignal) == "function"
 		if hasSignals then
-			table.insert(self._conns, track:GetMarkerReachedSignal(markerName):Connect(go))
+			table.insert(chain.conns, track:GetMarkerReachedSignal(markerName):Connect(go))
 		end
 		if seconds then
 			-- clock fallback: right on time without marker signals, late enough with them that hitstop
@@ -208,16 +272,21 @@ function PowerStages:_watch(chain)
 	if not last and st.RecastOpen then
 		at("RecastOpen", st.RecastOpen, function()
 			chain.tailFrom = now()
-			chain.windowCloses = now() + (st.Window or 0)
+			chain.windowCloses = now() + math.max(st.Window or 0, nextStage and nextStage.Reoffer or 0)
 			self:_window(chain, true)
 		end)
 		at("RecastClose", st.RecastClose or (st.RecastOpen + (st.Window or 0)), function()
-			self:_window(chain, false)
-			self:_finish(chain, true) -- the window closed unused
+			if not self:_park(chain) then
+				self:_finish(chain, true) -- the window closed unused
+			end
 		end)
 	else
 		at("TailStart", st.TailAt or lockEnd, function()
 			chain.tailFrom = now()
+			if not chain.cooled then -- the last stage's lock is over: the cooldown starts, the tail is free
+				chain.cooled = true
+				self:_cooldown(chain.key, 1)
+			end
 		end)
 		local length = st.Length or lockEnd
 		local function ended()
@@ -226,10 +295,10 @@ function PowerStages:_watch(chain)
 			end
 		end
 		if track and type(track.Ended) == "table" and track.Ended.Connect then
-			table.insert(self._conns, track.Ended:Connect(ended))
+			table.insert(chain.conns, track.Ended:Connect(ended))
 		end
 		if track and type(track.Stopped) == "table" and track.Stopped.Connect then
-			table.insert(self._conns, track.Stopped:Connect(ended))
+			table.insert(chain.conns, track.Stopped:Connect(ended))
 		end
 		task.delay(length + 0.1, ended)
 	end
@@ -254,6 +323,23 @@ end
 	Plays stage 1, or the next stage while its recast window is open. ]]
 function PowerStages:Press(key)
 	local chain = self.Chain
+	local parked = self.Parked[key]
+	if parked and not parked.done then
+		if self:IsLocked() then
+			return false, "locked"
+		end
+		if parked.stages[parked.index + 1].OnHit and not parked.hit then
+			return false, "needs_hit"
+		end
+		if chain and not chain.done then
+			self:_leave(chain)
+		end
+		self.Parked[key] = nil
+		self.Chain = parked
+		self:_window(parked, false)
+		self:_play(parked, parked.index + 1)
+		return true
+	end
 	if chain and not chain.done then
 		if chain.key == key then
 			local nextStage = chain.stages[chain.index + 1]
@@ -273,15 +359,12 @@ function PowerStages:Press(key)
 		if self:IsLocked() then
 			return false, "locked"
 		end
-		-- another move after the lock: the open chain ends here (its cooldown starts, with the refund)
+		-- another move after the lock: the open chain ends here (its cooldown starts, with the refund), or is
+		-- parked if its recast has a Reoffer
 		if (self.CooldownUntil[key] or 0) > now() then
 			return false, "cooldown" -- the new key isn't ready: leave the running chain alone
 		end
-		local old = chain.track
-		self:_finish(chain, chain.index < #chain.stages)
-		if old and type(old.Stop) == "function" then
-			old:Stop(PowerStages.CancelFade)
-		end
+		self:_leave(chain)
 	end
 	if (self.CooldownUntil[key] or 0) > now() then
 		return false, "cooldown"
@@ -294,7 +377,7 @@ function PowerStages:Press(key)
 	if not stages then
 		return false, "unknown move"
 	end
-	chain = { key = key, stages = stages, index = 0, done = false, windowOpen = false }
+	chain = { key = key, stages = stages, index = 0, done = false, windowOpen = false, conns = {} }
 	self.Chain = chain
 	self:_play(chain, 1)
 	return true
@@ -303,6 +386,9 @@ end
 -- The server confirmed that the current stage hit: OnHit recasts may follow.
 function PowerStages:ConfirmHit(key)
 	local chain = self.Chain
+	if key and self.Parked[key] then
+		chain = self.Parked[key] -- a slow hit (a trap, a falling star) landed after the caster moved on
+	end
 	if chain and not chain.done and (key == nil or chain.key == key) then
 		chain.hit = true
 		self:_prompt(chain)
@@ -320,26 +406,28 @@ function PowerStages:CooldownLeft(key)
 end
 
 --[[ Cancel() -> cancelled   Movement or M1 input. During a tail (after the lock) the clip stops and an open recast
-	window closes (the chain ends with its refund). During a lock nothing happens. ]]
+	window closes (the chain ends with its refund; with a Reoffer it is parked and the recast stays available).
+	During a lock nothing happens. ]]
 function PowerStages:Cancel()
 	local chain = self.Chain
 	if not chain or chain.done or self:IsLocked() or not chain.tailFrom then
 		return false
 	end
-	local track = chain.track
-	self:_finish(chain, chain.index < #chain.stages) -- before Stop: stopping the track fires its Stopped signal
-	if track and type(track.Stop) == "function" then
-		track:Stop(PowerStages.CancelFade)
-	end
+	self:_leave(chain)
 	return true
 end
 
 function PowerStages:Destroy()
-	if self.Chain and not self.Chain.done then
-		self.Chain.done = true
+	local chains = { self.Chain }
+	for _, c in pairs(self.Parked) do
+		table.insert(chains, c)
+	end
+	for _, c in pairs(chains) do
+		c.done = true
+		disconnect(c)
 	end
 	self.Chain = nil
-	self:_disconnect()
+	self.Parked = {}
 end
 
 if RunService:IsStudio() then

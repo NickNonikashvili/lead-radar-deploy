@@ -75,6 +75,15 @@ Read first, in this order:
 - Give the Cut its own `strike=` / `motion=` when that stage hits or travels differently. The Cut's `notes` is one
   line telling the player what the recast does.
 
+**Library additions (use them instead of a note to game code):**
+
+| Need | Write |
+|---|---|
+| A hit window that deals no damage (a nudge, a blessing, a trap arming, a take-off gust) | `strike(..., knock="none", power=0, damage=False)` on that stage: the `Move` strike covers stage 1, each `Cut(strike=)` its own stage, `Extra(strike=)` an extra. It holds for every hit of that stage. If stage 1 is harmless and the hold version isn't, give the Move a `release_strike=`. |
+| The hold version hits differently (another shape, reach or knock) | `Move(..., release_strike=strike(...))` |
+| The hold version travels differently, or only the hold version travels | `Move(..., release_motion=dash("VFX_Rush", "Land", 40))`: its markers must be in the **release** clip. `release_motion=False`: the hold version stays put. |
+| The design keeps the recast open longer than 1.5 s | `Cut("Name", window=1.5, reoffer=4.0, ...)`: seconds in total. The caster may walk and use other moves meanwhile. |
+
 ### C. F and the Awakening
 
 - **F** keeps its cinematic. Make sure the committed part is under `SuperArmorStart/End` or `IFrameStart/End`. Put a

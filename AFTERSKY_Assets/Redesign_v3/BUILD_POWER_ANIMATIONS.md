@@ -41,7 +41,7 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
 
 | What | Data | Runtime module | What to do |
 |---|---|---|---|
-| **Staged moves.** Stage 1 on the press, a recast window, the next stage on a second press, a tail any input cancels | `AnimMap.Get(kit, key).Stages` (`Clip, Lock, Window, RecastOpen, RecastClose, OnHit, RefundIfStopped, TailAt`) | `PowerStages` (client chain + server `Validate`) | Play `Stages[1].Clip` instead of `Tap` on a quick press; the second press inside the window plays `Stages[2].Clip`. A move with one stage behaves like v4 |
+| **Staged moves.** Stage 1 on the press, a recast window, the next stage on a second press, a tail any input cancels | `AnimMap.Get(kit, key).Stages` (`Clip, Lock, Window, RecastOpen, RecastClose, OnHit, Reoffer, RefundIfStopped, TailAt`) | `PowerStages` (client chain + server `Validate`) | Play `Stages[1].Clip` instead of `Tap` on a quick press; the second press inside the window plays `Stages[2].Clip`. A move with one stage behaves like v4 |
 | **Variants.** One key, one clip per kit state (Musashi's C per ring) | `AnimMap.Get(kit, key).Selector`, `.Variants[state]`; recipe `FxMap.Get(kit, "C_Water")` | `AnimMap.Variant(kit, key, state)` | Pick the clip from the kit's state (the ring, the form) |
 | **Extras.** M1 holds, passives, block/catch loops, upper-body overlays, forms, outcomes | `AnimMap.Extra(kit, name)` (`Clip, Role, Length, Loop, Mask, Key`) | DataAnimator (`mask = "upper"` for overlays) | Play them from the kit's rules (`Role` says when) |
 | **Contact hitstop.** `Hitstop_<Tier>` markers at contact, `Payoff` where a setup is cashed in | `PowerHitstop.Schedule(clip)` | `PowerHitstop` (`Confirm` on the server, `Start` on clients) | Require it on the server at start-up (that makes its RemoteEvent). Call `Confirm(caster, victims, tier, payoff, clip)` when a hit lands: it freezes both, plays the impact sound and flashes a payoff. Whiffs do none of that |
@@ -54,6 +54,13 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
   stage with `RefundIfStopped = 0.2` refunds 20% of the cooldown. This replaces step 2.3 below.
 - **OnHit recasts** (e.g. Musashi's Chasing Spark) open only if the stage before them hit: the server calls
   `ConfirmHit` on the caster's `PowerStages` (fire it to the caster's client) and checks it again in `Validate`.
+- **Long recasts:** a stage with `Reoffer = 4` can still be pressed 4 s after the window opened, while the player walks
+  or uses other moves (`PowerStages` parks the chain and keeps the prompt up). Its cooldown starts when it is used or
+  runs out.
+- **Harmless hits:** a strike with `damage = false` marks a moment, not an attack (a nudge, a blessing, a trap arming):
+  apply the effect in the kit's text there, deal no damage and don't call `Hitstop.Confirm`.
+- **Hold versions** can hit and travel differently from the tap: use `.ReleaseStrike` and `.ReleaseMotion` (nil: the hold
+  version stays put).
 - **Hits per stage:** `FxMap.Get(kit, key).Stages[i].Strike` / `.Motion` (or `PowerVFX.GetStageStrike(kit, key, i)`);
   schedule them from the stage clip's own markers exactly as in step 2.5.
 - **Voice lines:** none recorded; kits show their lines as text cues. **Audio:** none shipped yet; every sound has an
@@ -64,26 +71,34 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
 local Stages = require(Pack.PowerStages)
 local Hitstop = require(Pack.PowerHitstop)
 local function endChain(player, chain, early)                  -- the cooldown starts here, not at the press
-    if chains[player] ~= chain then return end                 -- already ended or replaced
-    chains[player] = nil
+    local mine = chains[player]
+    if not mine or mine[chain.key] ~= chain then return end    -- already ended or replaced
+    mine[chain.key] = nil
     startCooldown(player, chain.key, early and 0.8 or 1)       -- 20% back when the chain stopped early
 end
 
 -- "down" on key, quick press:
-local chain = chains[player]                                   -- { key, index, startedAt, hit }; nil = no chain
-if chain and chain.key == key then                             -- a recast
+chains[player] = chains[player] or {}                          -- [key] = { key, index, startedAt, hit, keep }
+local chain = chains[player][key]
+if chain then                                                  -- a recast
     local ok = Stages.Validate(kit, key, chain.index + 1, os.clock() - chain.startedAt, chain.hit)
     if not ok then return end
     chain.index += 1
 else
     if onCooldown(player, key) then return end
-    if chain then endChain(player, chain, true) end            -- another move ends the open chain
     chain = { key = key, index = 1 }
-    chains[player] = chain
 end
+for _, other in pairs(table.clone(chains[player])) do          -- another move ends an open chain,
+    if other.key ~= key and not other.keep then                -- unless its recast has a Reoffer
+        endChain(player, other, not other.last)
+    end
+end
+chains[player][key] = chain
 chain.startedAt, chain.hit = os.clock(), false
 local index, stages = chain.index, Stages.StagesFor(kit, key, kitState(player, key))
 local st = stages[index]
+chain.last = index == #stages
+chain.keep = not chain.last and stages[index + 1].Reoffer ~= nil
 Rep.Server.Play(char, st.Clip, { fadeTime = 0.05 })
 local strike = (FxMap.Get(kit, key).Stages or {})[chain.index]
 strike = strike and strike.Strike or FxMap.Get(kit, key).Strike
@@ -94,15 +109,16 @@ for i, dt in ipairs(strike.times or { 0 }) do
         if #victims > 0 then
             if chain.index == index then chain.hit = true end  -- unlocks an OnHit recast; also tell the caster's
                                                                -- client: caster:ConfirmHit(key)
+            if strike.damage == false then return end          -- harmless: Resolve applied the effect only
             local h = schedule[math.min(i, #schedule)]
             if h then Hitstop.Confirm(char, victims, h.tier, h.payoff, st.Clip) end
         end
     end)
 end
--- the chain ends when the window closes unused, or when the last stage's lock is over
-local last = index == #stages
-task.delay(last and (st.TailAt or st.Lock) or st.RecastClose + Stages.Slack, function()
-    if chain.index == index then endChain(player, chain, not last) end
+-- the chain ends when the window (or its Reoffer) closes unused, or when the last stage's lock is over
+local seconds, early = Stages.ChainEnd(stages, index)
+task.delay(seconds, function()
+    if chain.index == index then endChain(player, chain, early) end
 end)
 ```
 
@@ -143,7 +159,7 @@ are the class arts.
   `"???"`).
 - Clips: `AnimMap.Get(kit, key)` gives `{ Name, Tap, Charge, Release, ReleaseAt, Length }`. `Charge`/`Release` are
   **nil for 35 F moves** that have no hold version (the hold then plays `Tap`).
-- Hit and movement: `FxMap.Get(kit, key).Strike` and `.Motion`; the hold version hits with `.ReleaseStrike`
+- Hit and movement: `FxMap.Get(kit, key).Strike` and `.Motion`; the hold version uses `.ReleaseStrike` and `.ReleaseMotion`
   (marker and times of the `_Release` clip); for the M1 string `FxMap.M1(kit, i).Strike`.
   Require `PowerVFXMap` (pure data) on the server, not `PowerVFX`.
 - Numbers: `Catalog[kit].Moves[key]` gives `DamageTier`, `Cooldown`, `Range`, `CC`, `Hold` (text).
@@ -192,7 +208,9 @@ end
 local function cast(player, kit, key, clip, holdVersion)
     local char = player.Character
     local recipe = FxMap.Get(kit, key)
-    local strike, motion = (holdVersion and recipe.ReleaseStrike) or recipe.Strike, recipe.Motion
+    local strike = (holdVersion and recipe.ReleaseStrike) or recipe.Strike
+    local motion = recipe.Motion
+    if holdVersion then motion = recipe.ReleaseMotion end      -- nil: the hold version stays put
     Rep.Server.Play(char, clip, { fadeTime = 0.05 })
     if motion then PowerMotion.Start(player, clip, motion) end
     local t0 = markerTime(clip, strike.at)
