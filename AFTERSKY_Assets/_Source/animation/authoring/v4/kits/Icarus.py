@@ -279,6 +279,58 @@ X = Move(
 # Stage 1 (lock 1.1 s): hugging himself, glowing and shaking (the kettle shriek is the warning), the star jump at
 # 0.65 s blows the steam ring 20 studs out, he lands. Tail: shakes off the loose feathers and catches his breath.
 _HUG = dict(R=(-0.45, 0.0, -0.35, 0.45), L=(0.45, 0.05, -0.35, 0.45))
+
+# the hold, Skim the sea: out of the hug he dives flat over the ground and races 50 studs low, wingtips dipping to
+# cut a wake of spray on either side (everyone he passes is hit and slowed), then pulls up and touches down running
+# while the steam rolls off him (cooled 80 Heat).
+_SKIM = dict(lt=(-82, 0, 0), lt_p=(0, 0.95, 0), ut=(-4, 0, 0), head=(32, 0, 0), legs=POINTED, air=True)
+C_SKIM = Clip([
+    # out of the hug: a dive forward, wings swept back
+    K(0.1, S(lt=(-45, 0, 0), lt_p=(0, 0.6, 0), ut=(-8, 0, 0), head=(24, 0, 0), R=(0.5, -0.1, 0.85, 1),
+             L=(-0.5, -0.1, 0.85, 1), legs=DIVE_AIR, air=True), ease="out", mark="VFX_Skim",
+      sfx=["icarus/wingbeat"],
+      fx=[FX("burst", anchor="feet", size=3.0, count=20, dur=0.8, color="second", motif="smoke"),
+          FX("ring", anchor="feet", radius=6, width=1.0, dur=0.4, color="second"),
+          _feathers("root", 2.0, 12, 1.0)]),
+    # flat over the water, wings straight out, the right wingtip dipped into the spray
+    K(0.1, S(R=(0.92, -0.35, 0.15, 1), L=(-0.92, 0.05, 0.15, 1), **_SKIM), ease="out", hitstop=0.06, tier="Medium",
+      hit=(0.0, 0.5), sfx=["icarus/sea_splash"],
+      fx=[FX("trail", anchor="root", dur=0.8, width=4.0, afterimages=4, color="second"),
+          FX("burst", anchor="hand_r", size=2.4, count=22, dur=0.7, color="second", motif="drop"),
+          FX("cone", anchor="front", length=50, angle=12, dur=0.6, color="second")]),
+    # banked the other way: the left wingtip cuts the water
+    K(0.2, S(R=(0.92, 0.05, 0.15, 1), L=(-0.92, -0.35, 0.15, 1), **dict(_SKIM, lt_p=(0, 0.9, 0))), ease="linear",
+      sfx=[SFX("icarus/sea_splash", delay=0.05)],
+      fx=[FX("burst", anchor="hand_l", size=2.4, count=22, dur=0.7, color="second", motif="drop"),
+          FX("burst", anchor="root", size=2.0, count=12, dur=0.8, color="second", motif="smoke")]),
+    # level again, the wings easing back: the end of the run
+    K(0.2, S(R=(0.85, -0.15, 0.45, 1), L=(-0.85, -0.15, 0.45, 1), **dict(_SKIM, lt=(-78, 0, 0))), ease="linear",
+      mark="VFX_SkimEnd",
+      fx=[FX("burst", anchor="root", size=3.4, count=26, dur=1.2, color="second", motif="smoke")]),
+    # pulled up, the wings swept high behind him
+    K(0.16, S(lt=(-10, 0, 0), lt_p=(0, 1.3, 0), ut=(4, 0, 0), head=(6, 0, 0), R=(0.6, 0.7, 0.4, 1),
+              L=(-0.6, 0.7, 0.4, 1), legs=POINTED, air=True), ease="out", sfx=["icarus/wingbeat"],
+      fx=[_feathers("root", 2.0, 14, 1.2)]),
+    # touching down at a run, wings low behind
+    K(0.16, S(lt=(-16, 0, 0), lt_p=(0, -0.45, 0), ut=(-4, 0, 0), head=(8, 0, 0), R=(0.7, -0.5, 0.45, 1),
+              L=(-0.7, -0.5, 0.45, 1), feet=lunge("R", 1.3)), ease="in", mark="Land",
+      fx=[FX("ring", anchor="feet", radius=6, width=1.0, dur=0.5, color="second"),
+          FX("burst", anchor="feet", size=2.4, count=18, dur=0.8, color="second", motif="drop")]),
+    Tail("Steam rolls off him as he straightens, cooled, and shakes the sea water from his wings."),
+    K(0.3, S(lt=(4, 0, 0), lt_p=(0, -0.15, 0), ut=(8, 0, 0), head=(12, 0, 0), R=(0.8, -0.5, 0.2, 0.95),
+             L=(-0.8, -0.5, 0.2, 0.95), feet=stand(0.65)), ease="inout",
+      fx=[FX("burst", anchor="root", size=4.0, count=30, dur=2.0, color="second", motif="smoke")]),
+    K(0.14, S(lt=(2, 0, 6), lt_p=(0, -0.2, 0), ut=(4, 0, 6), head=(6, 0, -8), R=(0.85, -0.15, 0.2, 1),
+              L=(-0.8, -0.55, 0.2, 0.95), rw=(0, 0, 30), feet=stand(0.65)), ease="inout",
+      fx=[FX("burst", anchor="hand_r", size=1.6, count=12, dur=0.6, color="second", motif="drop")]),
+    K(0.14, S(lt=(2, 0, -6), lt_p=(0, -0.2, 0), ut=(4, 0, -6), head=(6, 0, 8), R=(0.8, -0.55, 0.2, 0.95),
+              L=(-0.85, -0.15, 0.2, 1), lw=(0, 0, -30), feet=stand(0.65)), ease="inout",
+      fx=[FX("burst", anchor="hand_l", size=1.6, count=12, dur=0.6, color="second", motif="drop")]),
+    K(0.3, S(lt=(0, 0, 0), lt_p=(0, -0.15, 0), ut=(2, 0, 0), head=(2, 0, 0), R=(0.4, -0.9, 0.1, 0.95),
+             L=(-0.4, -0.9, 0.1, 0.95), feet=stand(0.6)), ease="inout", hold=0.35),
+], notes="Hold, Skim the sea: a dive out of the hug, flat over the water for 50 studs with the wingtips cutting "
+         "spray left and right, pulled up to touch down running; tail: steam rolls off him, he shakes his wings.")
+
 C = Move(
     tap=Clip([
         # hugging himself, hot
@@ -323,9 +375,10 @@ C = Move(
     ], notes="Hugs himself shaking with heat, bursts open in a star jump (a ring of steam at 0.65 s), lands (stage 1, "
              "1.1 s); tail: shakes off feathers, pants."),
     strike=strike("circle", knock="back", power=15, radius=20, centre=0),
-    # the hold: he skims the sea, racing 50 studs low; everyone he passes is hit and slowed 30% for 2 s
+    # the hold (C_SKIM): he skims the sea, racing 50 studs low; everyone he passes is hit and slowed 30% for 2 s
+    release=C_SKIM,
     release_strike=strike("line", knock="none", power=4, reach=50, width=10, slow=0.3, douse=True),
-    release_motion=dash("VFX_Vent", "Land", 50),
+    release_motion=dash("VFX_Skim", "VFX_SkimEnd", 50),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.6, count=6, dur=0.4, loop=True, color="second", motif="smoke")],
 )

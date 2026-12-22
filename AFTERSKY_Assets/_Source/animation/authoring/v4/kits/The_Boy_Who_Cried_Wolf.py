@@ -89,6 +89,57 @@ M1 = [
 # Stage 1: a hop onto a rock, a look under his hand, a deep breath with his hands cupped, then "WOLF!" (a text cue
 # over his head) thrown forward on one leg: the cycle's wolf bursts out of the grass and lunges. Recast (on hit):
 # Sic 'Em!, he points the crook and the same wolf lunges at a second enemy of his aim. Tail: doubled over laughing.
+# the hold, Run down to the village: out of the deep breath he bolts, crying "WOLF!" all the way, the crook waving
+# over his head and glancing back at the wolf racing at his heels (it lunges at the first enemy within 10 studs of his
+# path); 40 studs in 0.8 s, then a skid to a stop. Tail: hands on his knees, then a cheeky grin back over his shoulder.
+def _stride(front):
+    back = "L" if front == "R" else "R"
+    sx = 1 if front == "R" else -1
+    return {front: (sx * 0.4, -0.95, 0), back: (-sx * 0.4, 0.95, 0.6, 50)}
+
+
+Z_RUN = Clip([
+    # bolting: pitched forward, the crook flung up, crying out
+    K(0.1, S(lt=(-26, 0, 0), lt_p=(0, -0.3, 0), ut=(-8, 0, 0), head=(20, 0, 0), R=(0.45, 0.8, 0.1, 0.95),
+             aim=(0.2, 1, 0.2), one_hand=True, L=(-0.3, 0.6, -0.5, 0.8), feet=lunge("L", 1.35)), ease="in",
+      hit=(0.0, 0.75), tier="Medium", mark="VFX_Run", sfx=["the_boy_who_cried_wolf/wolf_burst"],
+      fx=[FX("ring", anchor="head", radius=8, dur=0.5, width=0.8, air=True, color="main"),
+          FX("summon", anchor="root", count=1, size=4, dur=1.4, color="main"),
+          FX("trail", anchor="root", dur=0.9, width=2.0, afterimages=3, color="main"),
+          FX("burst", anchor="feet", size=2.0, count=14, dur=0.6, color="second", motif="smoke")]),
+    # running: the crook waving high, glancing back over his shoulder at the wolf
+    K(0.13, S(lt=(-20, 0, 0), lt_p=(0, -0.2, 0), ut=(-4, 14, 0), head=(10, 50, 0), R=(0.6, 0.75, 0.1, 0.95),
+              aim=(0.3, 1, 0.1), one_hand=True, L=(-0.2, 0.2, -0.85, 0.8), feet=_stride("R")), ease="out"),
+    K(0.11, S(lt=(-18, 0, 0), lt_p=(0, 0.25, 0), ut=(-4, 6, 0), head=(14, 20, 0), R=(0.55, 0.3, 0.4, 0.9),
+              aim=(0.3, 0.6, 0.7), one_hand=True, L=(-0.3, 0.4, -0.6, 0.8), feet=air(0.4, 0.5), air=True)),
+    # the other foot, the free hand flung up, crying out again
+    K(0.13, S(lt=(-22, 0, 0), lt_p=(0, -0.2, 0), ut=(-6, 0, 0), head=(18, 0, 0), R=(0.55, -0.3, 0.7, 0.95),
+              aim=(0.3, -0.2, 0.9), one_hand=True, L=(-0.5, 0.8, 0.0, 0.9), feet=_stride("L")), ease="out",
+      sfx=[SFX("the_boy_who_cried_wolf/wolf_call", delay=0.02)],
+      fx=[FX("ring", anchor="head", radius=6, dur=0.4, width=0.6, air=True, color="main")]),
+    K(0.11, S(lt=(-18, 0, 0), lt_p=(0, 0.25, 0), ut=(-4, 6, 0), head=(14, 20, 0), R=(0.55, 0.3, 0.4, 0.9),
+              aim=(0.3, 0.6, 0.7), one_hand=True, L=(-0.3, 0.4, -0.6, 0.8), feet=air(0.4, 0.5), air=True)),
+    K(0.13, S(lt=(-20, 0, 0), lt_p=(0, -0.2, 0), ut=(-4, 14, 0), head=(10, 50, 0), R=(0.6, 0.75, 0.1, 0.95),
+              aim=(0.3, 1, 0.1), one_hand=True, L=(-0.2, 0.2, -0.85, 0.8), feet=_stride("R")), ease="out"),
+    # a skid to a stop, leaning back, arms out for balance
+    K(0.16, S(lt=(12, 0, 0), lt_p=(0, -0.5, 0), ut=(6, 0, 0), head=(-4, 0, 0), R=(0.9, 0.2, -0.2, 1),
+              aim=(0.8, 0.5, -0.3), one_hand=True, L=(-0.9, 0.3, -0.1, 1), feet=lunge("R", 1.4)), ease="out",
+      mark="VFX_RunEnd",
+      fx=[FX("burst", anchor="feet", size=2.6, count=20, dur=0.8, color="second", motif="smoke"),
+          FX("ring", anchor="feet", radius=5, width=1.0, dur=0.4, color="second")]),
+    K(0.12, S(lt=(6, 0, 0), lt_p=(0, -0.45, 0), ut=(2, 0, 0), head=(0, 0, 0), R=(0.85, 0.05, -0.2, 0.95),
+              aim=(0.7, 0.4, -0.4), one_hand=True, L=(-0.85, 0.1, -0.1, 0.95), feet=lunge("R", 1.35)),
+      ease="inout", hold=0.06),
+    Tail("He catches his breath with his hands on his knees, then grins back over his shoulder."),
+    K(0.25, S(lt=(-28, 0, 0), lt_p=(0, -0.45, 0), ut=(-10, 0, 0), head=(14, 0, 0), R=(0.35, -0.75, -0.35, 0.72),
+              aim=(0.2, -0.9, -0.3), one_hand=True, L=(-0.35, -0.75, -0.35, 0.72), feet=wide(0.8)),
+      ease="inout", hold=0.35, tremble=1.6),
+    K(0.25, S(lt=(-4, 0, 0), lt_p=(0, -0.15, 0), ut=(0, 15, 0), head=(4, 45, 0), R=(0.35, 0.5, -0.15, 0.45),
+              aim=(-0.3, 0.4, 0.85), one_hand=True, L=(-0.3, -1, 0.06, 0.95), feet=stand(0.6)), ease="inout",
+      hold=0.4),
+], notes="Hold, Run down to the village: he bolts crying 'WOLF!' with the crook waving, glancing back at the wolf at "
+         "his heels, 40 studs, and skids to a stop; tail: hands on his knees, then a grin back.")
+
 Z = Move(
     tap=Clip([
         # a hop up onto a rock
@@ -140,9 +191,11 @@ Z = Move(
     ], notes="Hops onto a rock, shades his eyes, cups his hands, 'WOLF!' on one leg | Sic 'Em!: points the crook | "
              "tail: doubles over laughing."),
     strike=strike("circle", knock="none", power=6, radius=15, centre=70),
-    # the hold, Run down to the village: the wolf at his heels lunges at the first enemy within 10 studs of his
-    # 40-stud path (the release clip is the standing cry, so it keeps the tap's footing: no travel is added)
+    # the hold (Z_RUN), Run down to the village: a 40-stud sprint in 0.8 s; the wolf at his heels lunges at the first
+    # enemy within 10 studs of his path
+    release=Z_RUN,
     release_strike=strike("line", knock="none", power=6, reach=40, width=20, first_only=True),
+    release_motion=dash("VFX_Run", "VFX_RunEnd", 40),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.0, afterimages=2, loop=True, color="main"),
              FX("ring", anchor="head", radius=6, dur=0.4, width=0.6, air=True, loop=True, color="main")],
 )
@@ -316,6 +369,8 @@ V = Move(
     ], notes="Crouched, three cries on three hops (left, right, forward), a leaping swing | Herd Them!: a herding "
              "spin | tail: watching."),
     strike=strike("circle", knock="up", power=12, radius=30, centre=60),
+    # the hold (all wolves Real) hits on the Real wolves' launch only: Herd Them!'s shove stays harmless
+    release_strike=strike("circle", knock="up", power=12, radius=30, centre=60, times=[0.0]),
     hold_fx=[FX("aura", anchor="root", size=1.3, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="front", dist=60, radius=30, dur=0.4, width=0.8, loop=True, color="main")],
 )

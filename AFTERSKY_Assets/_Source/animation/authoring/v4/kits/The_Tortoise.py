@@ -156,6 +156,45 @@ Z = Move(
 # Start, both fists slammed on the line pop the stunned target up. Tail: he straightens and bows politely.
 _HAUL = S(lt=(18, 0, 0), lt_p=(0, -0.98, 0), ut=(9, 0, 0), head=(-4, 0, 0), R=(0.35, -0.05, -0.15, 0.45),
           L=(-0.35, -0.05, -0.15, 0.45), feet=lunge("L", 1.35))
+# the hold, the racetrack: from the starter's set the fox raises its flag and paints a 60-stud track ahead (harmless:
+# enemies on it are slowed 20%), the flag drops and he sets off down it marching, knees up and arms swinging, proud and
+# in no hurry at all.
+_MARCH_A = S(lt=(-6, 0, 0), lt_p=(0, -0.15, 0), ut=(2, 0, 0), head=(6, 0, 0), R=(0.25, -0.5, 0.7, 0.8),
+             L=(-0.25, 0.35, -0.85, 0.8), feet=one_leg("L"), legs=knee_lift("R", 80, -85))
+_MARCH_B = S(lt=(-6, 0, 0), lt_p=(0, -0.15, 0), ut=(2, 0, 0), head=(6, 0, 0), R=(0.25, 0.35, -0.85, 0.8),
+             L=(-0.25, -0.5, 0.7, 0.8), feet=one_leg("R"), legs=knee_lift("L", 80, -85))
+X_TRACK = Clip([
+    # "set": hips up off the knee, eyes down the track as the fox raises its flag and the track is painted
+    K(0.18, S(lt=(-38, 0, 0), lt_p=(0, -0.65, 0), ut=(-12, 0, 0), head=(22, 0, 0), R=(0.2, -0.85, -0.4, 1),
+              L=(-0.2, -0.85, -0.4, 1), feet=lunge("L", 1.15)), ease="inout", hold=0.12, hit=True,
+      mark="VFX_Track", sfx=["the_tortoise/fox_flag"],
+      fx=[FX("summon", anchor="front", dist=8, count=1, size=5, dur=1.6, color="second"),
+          FX("cone", anchor="front", length=60, angle=8, dur=2.0, color="accent"),
+          FX("burst", anchor="front", dist=20, size=2.4, count=16, dur=1.0, color="accent", motif="dust"),
+          FX("burst", anchor="front", dist=45, size=2.4, count=16, dur=1.0, color="accent", motif="dust",
+             delay=0.1)]),
+    # the flag drops: GO, up off the line with an arm swung high
+    K(0.1, S(lt=(-20, 0, 0), lt_p=(0, -0.4, 0), ut=(-4, 0, 0), head=(10, 0, 0), R=(0.25, 0.35, -0.85, 0.8),
+             L=(-0.25, -0.5, 0.7, 0.8), feet=lunge("L", 1.3)), ease="out", mark="VFX_Go",
+      sfx=["the_tortoise/drumbeat"],
+      fx=[FX("burst", anchor="feet", size=2.0, count=14, dur=0.7, color="accent", motif="dust")]),
+    # marching: the right knee up, arms swinging...
+    K(0.2, _MARCH_A, ease="out"),
+    K(0.14, S(lt=(-12, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), head=(6, 0, 0), R=(0.25, -0.2, 0.35, 0.75),
+              L=(-0.25, 0.1, -0.6, 0.75), feet=lunge("R", 1.25)), ease="in", sfx=["the_tortoise/drumbeat"],
+      fx=_sand(2, 0.7)),
+    # ...then the left
+    K(0.2, _MARCH_B, ease="out"),
+    K(0.14, S(lt=(-12, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), head=(6, 0, 0), R=(0.25, 0.1, -0.6, 0.75),
+              L=(-0.25, -0.2, 0.35, 0.75), feet=lunge("L", 1.25)), ease="in", mark="VFX_Stride",
+      sfx=["the_tortoise/drumbeat"], fx=_sand(2, 0.7)),
+    Tail("Chin up, arms swinging, he plods on down his racetrack: slow and steady."),
+    K(0.3, S(lt=(-2, 0, 0), lt_p=(0, -0.15, 0), ut=(4, 0, 0), head=(-6, 0, 0), R=(0.25, -0.75, 0.35, 0.85),
+             L=(-0.25, -0.75, -0.3, 0.85), feet=stand(0.6)), ease="inout", hold=0.45,
+      fx=[FX("burst", anchor="root", size=2.0, count=12, dur=1.4, color="main", motif="leaf")]),
+], notes="Hold, the racetrack: a starter's set as the fox paints the track, GO, two proud marching steps down it; "
+         "tail: chin up, plodding on.")
+
 X = Move(
     tap=Clip([
         # bent over, one finger to the sand at his right: the fox judge appears by the target, flag raised
@@ -212,8 +251,11 @@ X = Move(
     ], notes="The fox's flag drops at 0.4 s: arms out, two hauls to the starting line (stage 1, 1.1 s); recast on "
              "hit: False Start, fists on the line pop them up; tail: a polite bow."),
     strike=strike("line", knock="pull", power=12, reach=40, width=8),
-    # the hold: the fox paints a 60-stud racetrack for 6 s (enemies on it slowed 20%); nothing is hauled or hurt
+    # the hold (X_TRACK): the fox paints a 60-stud racetrack for 6 s (enemies on it slowed 20%, harmless); he walks
+    # it 40% faster, two marching steps in the clip
+    release=X_TRACK,
     release_strike=strike("line", knock="none", power=0, reach=60, width=10, slow=0.2, duration=6, damage=False),
+    release_motion=dash("VFX_Go", "VFX_Stride", 8),
     hold_fx=[FX("burst", anchor="front", dist=6, size=1.6, count=6, dur=0.4, loop=True, color="accent", motif="dust"),
              FX("charge", anchor="hands", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -221,6 +263,42 @@ X = Move(
 # =========================================================================================== C: never once stopped
 # Stage 1 (lock 1.35 s): into the shell as the jade ring grows with his Steady (the warning), the starfish jump ends
 # the 0.6 s windup, the sit-down slam at 0.7 s, then up into a squat. Tail: up, arms folded, unbothered.
+# the hold, Keep the pace: he rises unhurried out of the shell and drums his chest, right then left; on the second beat
+# the jade settles round him (harmless: for 5 s his Steady can't be reset and he takes 20% less damage), a firm nod,
+# and he clasps his hands behind his back like an old gentleman out for a stroll.
+_FISTS = dict(R=(-0.15, 0.05, -0.5, 0.45), L=(0.15, 0.05, -0.5, 0.45))
+C_PACE = Clip([
+    # up out of the shell, slowly, fists coming to his chest
+    K(0.24, S(lt=(-6, 0, 0), lt_p=(0, -0.55, 0), ut=(-2, 0, 0), head=(4, 0, 0), feet=wide(0.95), **_FISTS),
+      ease="inout"),
+    # the right fist raised...
+    K(0.12, S(lt=(-2, 8, 0), lt_p=(0, -0.5, 0), ut=(4, 10, 0), head=(2, 0, 0), R=(0.4, 0.4, -0.3, 0.55),
+              L=_FISTS["L"], feet=wide(0.95)), ease="out"),
+    # ...and drummed on his chest
+    K(0.08, S(lt=(-4, -4, 0), lt_p=(0, -0.55, 0), ut=(-2, -6, 0), head=(4, 0, 0), feet=wide(0.95), **_FISTS),
+      ease="in", sfx=["the_tortoise/drumbeat"],
+      fx=[FX("ring", anchor="root", radius=3, width=0.8, dur=0.3, color="main")]),
+    # the left fist raised...
+    K(0.12, S(lt=(-2, -8, 0), lt_p=(0, -0.5, 0), ut=(4, -10, 0), head=(2, 0, 0), L=(-0.4, 0.4, -0.3, 0.55),
+              R=_FISTS["R"], feet=wide(0.95)), ease="out"),
+    # ...drummed: the jade settles round him and the pace is kept
+    K(0.08, S(lt=(-4, 4, 0), lt_p=(0, -0.58, 0), ut=(-2, 6, 0), head=(4, 0, 0), feet=wide(0.95), **_FISTS),
+      ease="in", hitstop=0.06, tier="Light", hit=True, mark="VFX_Pace",
+      sfx=["the_tortoise/drumbeat", "the_tortoise/steady_tick"],
+      fx=[FX("shield", anchor="root", radius=6, dur=1.2, color="main"),
+          FX("ring", anchor="feet", radius=10, width=1.4, dur=0.8, color="main"),
+          FX("burst", anchor="root", size=2.6, count=20, dur=1.4, color="main", motif="leaf")]),
+    # fists on his hips and a firm nod
+    K(0.2, S(lt=(2, 0, 0), lt_p=(0, -0.45, 0), ut=(4, 0, 0), head=(-16, 0, 0), R=(0.6, -0.6, 0.1, 0.55),
+             L=(-0.6, -0.6, 0.1, 0.55), feet=wide(0.9)), ease="inout", hold=0.12),
+    K(0.14, S(lt=(2, 0, 0), lt_p=(0, -0.4, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(0.6, -0.6, 0.1, 0.55),
+              L=(-0.6, -0.6, 0.1, 0.55), feet=wide(0.9)), ease="out"),
+    Tail("Hands clasped behind his back, he sets off again at his own unhurried pace."),
+    K(0.35, S(lt=(4, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(0.15, -0.7, 0.7, 0.72),
+              L=(-0.15, -0.7, 0.7, 0.72), feet=stand(0.65)), ease="inout", hold=0.5),
+], notes="Hold, Keep the pace: up out of the shell, his chest drummed right and left (the jade settles), fists on "
+         "hips and a nod; tail: hands clasped behind his back.")
+
 C = Move(
     tap=Clip([
         # into his shell: crouched, arms crossed over his head; the jade ring starts to grow
@@ -265,7 +343,8 @@ C = Move(
     ], notes="Into his shell as the ring grows (0.6 s), a starfish jump and a sit-down shell slam, up into a squat "
              "(stage 1, 1.35 s); tail: up with his arms folded."),
     strike=strike("circle", knock="down", power=10, radius=12, centre=0, per_steady=2, max_radius=32),
-    # the hold keeps the pace instead (5 s: Steady can't be reset, 20% less damage taken): no slam damage
+    # the hold (C_PACE) keeps the pace instead (5 s: Steady can't be reset, 20% less damage taken): no slam damage
+    release=C_PACE,
     release_strike=strike("circle", knock="none", power=0, radius=12, centre=0, duration=5, damage=False),
     hold_fx=[FX("ring", anchor="feet", radius=14, width=1.2, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.6, dur=0.4, loop=True, color="main")],
