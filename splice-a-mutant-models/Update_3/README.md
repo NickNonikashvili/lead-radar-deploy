@@ -5,8 +5,14 @@ pets that follow and animate, full animation sets for all 64 bodies, attack type
 swords and pistols, Essence powers with mastery, the Monster Arena, balance, design and animation quality, reel
 spins for the Upgrader and the Splicer, and 3 free Quick Skips a day.
 
-**The zip comes in parts** (an upload limit). Unzip all parts into the same place: they share the top folder
+**The zip comes in 3 parts** (an upload limit). Unzip all three into the same place: they share the top folder
 `GrowAMutant_Update3/`.
+
+| Part | Holds |
+|---|---|
+| 1 | the docs, config, mutant animations, close-view mutant models, effects, weapons and props, player animations, first UI files |
+| 2 | the rest of the UI mockups, balance, tools, Blender scripts, and the earlier packs (Update 2 / v0.6, v0.5, world redesign, v0.4 roster, Mutant Reveal v3) |
+| 3 | the 64 rigged mutant kits and walks (`9_Earlier_Packs/Walk_Animations/`) and the trait and mutation models |
 
 **Give the code session two files first:**
 
