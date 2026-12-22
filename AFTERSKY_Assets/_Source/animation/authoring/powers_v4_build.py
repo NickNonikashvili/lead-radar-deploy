@@ -638,7 +638,7 @@ def write_upgrades(kits, results, man, partial):
             sig = plan.get("signature") or {}
             md += ["### %s" % k["name"], "", "*%s*" % _cell(plan.get("identity", "")), ""]
             md += ["**Signature: %s.** %s" % (_cell(sig.get("name", "")), _cell(sig.get("rule", ""))), "",
-                   "| Shows as | |", "|---|---|",
+                   "| Where | What shows it |", "|---|---|",
                    "| HUD | %s |" % _cell(sig.get("hud")), "| Body | %s |" % _cell(sig.get("body_tell")),
                    "| Marks | %s |" % _cell(sig.get("marks")), "| Sound | %s |" % _cell(sig.get("sound")), ""]
             if plan.get("passive"):
@@ -669,6 +669,21 @@ def write_upgrades(kits, results, man, partial):
                     key, _cell(mv.get("name", "")), s1, "<br>".join(rc) or "-", _cell(pm.get("tail", "")) or "-",
                     _cell(pm.get("hitstop", "")) or "-", _cell(pm.get("warning", "")) or "-"))
             md.append("")
+            # hold versions: the plan's v5 note where the hold was redesigned, else the kit's design text
+            design = {m["key"]: m for m in k.get("moves") or []}
+            holds = []
+            for key in KEYS:
+                mv, pm = e["moves"].get(key) or {}, (plan.get("moves") or {}).get(key) or {}
+                text = pm.get("hold") or (design.get(key) or {}).get("hold")
+                if text and mv.get("release"):
+                    holds.append("- **%s** (%.2f s after letting go): %s" % (key, mv["release_length"], _cell(text)))
+            if holds:
+                md += ["**Hold versions** (hold the key, then let go):", ""] + holds + [""]
+            notes = ["- **%s, %s:** %s" % (key, label, _cell(pm[f])) for key, pm in (plan.get("moves") or {}).items()
+                     for f, label in (("variants", "variants"), ("outcome", "special outcome"),
+                                      ("deviation", "changed from the design")) if pm.get(f)]
+            if notes:
+                md += ["**Notes:**", ""] + notes + [""]
             if e.get("extras"):
                 md += ["**Extra clips:** " + "; ".join("`%s` (%s%s, %.2f s)" % (
                     x["clip"], x["role"], ", loop" if x["loop"] else "", x["length"]) for x in e["extras"].values()),

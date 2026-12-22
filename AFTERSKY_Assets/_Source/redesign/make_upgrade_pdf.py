@@ -26,7 +26,9 @@ EXTRA_CSS = """
 @page wide { size: A4 landscape; margin: 12mm 12mm 14mm 12mm; }
 .part.wide { page: wide; }
 .part.wide table.t { font-size: 7.6pt; }
-.part.wide table.t td:first-child { white-space: nowrap; font-weight: 700; }
+.part.wide table.t td:first-child, .part.wide table.t th:first-child { white-space: nowrap; font-weight: 700; }
+.part.wide li { font-size: 8.4pt; margin: 1pt 0; }
+.part p:has(+ ul), .part p:has(+ ol), .part p:has(+ table) { break-after: avoid; }
 .part.wide h3 { break-before: page; font-size: 15pt; color: #191a24; border-bottom: 1.5pt solid #e8c27a;
                 padding-bottom: 3pt; margin-top: 0; }
 .part.wide h2 { break-before: page; border: 0; font-size: 20pt; }
@@ -44,6 +46,9 @@ def main():
     plan = open(PLAN, encoding="utf-8").read()
     ups = open(up, encoding="utf-8").read()
     n_kits = len(re.findall(r"^### ", ups, flags=re.M))
+    # Python-Markdown only nests a list that is indented four spaces
+    plan = re.sub(r"(?m)^ {2,3}([-*] )", r"    \1", plan)
+
     def anchors(h):        # the contents list links to each kit (#slug as in Ability_Upgrades.md)
         return re.sub(r"<h3>(.*?)</h3>", lambda m: '<h3 id="%s">%s</h3>' % (
             re.sub(r"[^a-z0-9 -]", "", html.unescape(m.group(1)).lower()).replace(" ", "-"), m.group(1)), h)
