@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.95,
    "loop": false,
    "priority": "Action",
-   "keys": 20,
+   "keys": 30,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.7,
    "loop": false,
    "priority": "Action",
-   "keys": 15,
+   "keys": 22,
    "easing": "Linear",
    "markers": [
     {
@@ -265,8 +265,8 @@
   "Fidget": {
    "maxDegPerSec": 342.9,
    "worst": "Tail@30(23deg)",
-   "feetBelow": 0.019,
-   "minBelowGround": 0.019
+   "feetBelow": 0.023,
+   "minBelowGround": 0.023
   },
   "Walk": {
    "maxDegPerSec": 371.3,
@@ -283,9 +283,9 @@
    "loopGap": 0.0
   },
   "Jump": {
-   "maxDegPerSec": 352.4,
-   "worst": "ShinL@6(22deg)",
-   "minBelowGround": 0.024
+   "maxDegPerSec": 371.9,
+   "worst": "ShinL@1(23deg)",
+   "minBelowGround": 0.06
   },
   "Fall": {
    "maxDegPerSec": 143.6,
@@ -294,43 +294,43 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 386.6,
-   "worst": "ShinL@6(24deg)",
-   "feetBelow": 0.04,
-   "minBelowGround": 0.04
+   "maxDegPerSec": 360.0,
+   "worst": "ShinL@1(22deg)",
+   "feetBelow": 0.051,
+   "minBelowGround": 0.051
   },
   "Happy": {
-   "maxDegPerSec": 616.5,
-   "worst": "ShinR@11(40deg)",
-   "minBelowGround": 0.071
+   "maxDegPerSec": 211.9,
+   "worst": "HandR@11(14deg)",
+   "minBelowGround": 0.037
   },
   "Hit": {
-   "maxDegPerSec": 1018.0,
-   "worst": "HandR@1(51deg)",
-   "feetBelow": 0.064,
-   "minBelowGround": 0.064
+   "maxDegPerSec": 394.3,
+   "worst": "HandR@1(20deg)",
+   "feetBelow": 0.055,
+   "minBelowGround": 0.055
   },
   "Death": {
    "maxDegPerSec": 449.0,
    "worst": "Body@9(29deg)",
    "deathRest": -0.0,
-   "minBelowGround": 0.02
+   "minBelowGround": 0.023
   },
   "Dodge": {
-   "maxDegPerSec": 1207.5,
-   "worst": "ShinL@2(60deg)",
-   "feetBelow": 0.08,
-   "minBelowGround": 0.08
+   "maxDegPerSec": 1980.5,
+   "worst": "ShinL@3(66deg)",
+   "feetBelow": 0.122,
+   "minBelowGround": 0.122
   },
   "Attack1": {
-   "maxDegPerSec": 2322.6,
-   "worst": "ArmL@11(116deg)",
-   "minBelowGround": 0.068
+   "maxDegPerSec": 3558.4,
+   "worst": "HandL@17(117deg)",
+   "minBelowGround": 0.071
   },
   "Attack2": {
-   "maxDegPerSec": 1700.7,
-   "worst": "ArmR@7(85deg)",
-   "minBelowGround": 0.085
+   "maxDegPerSec": 2163.2,
+   "worst": "ArmR@11(72deg)",
+   "minBelowGround": 0.039
   }
  },
  "weaponArm": null,

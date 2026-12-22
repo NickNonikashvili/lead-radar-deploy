@@ -107,6 +107,10 @@ def encode(frames_dir, out_mp4, plan):
 
 
 def key_time(a):
+    dash = [t for n, t in a.markers if n == "DashEnd"]
+    rel = [t for n, t in a.markers if n == "Release"]
+    if dash and rel:
+        return (rel[0] + dash[0]) / 2
     for want in ("Hit", "Release"):
         for n, t in a.markers:
             if n == want:
@@ -148,7 +152,8 @@ def contact_sheet(frames_root, out_png):
     tw, th = 300, 250
     rows = (len(tiles) + cols - 1) // cols
     head = 64
-    sheet = Image.new("RGB", (cols * tw + 8 * (cols + 1), head + rows * (th + 8) + 8), (233, 236, 242))
+    lab = 46
+    sheet = Image.new("RGB", (cols * tw + 8 * (cols + 1), head + rows * (th + lab + 8) + 8), (233, 236, 242))
     d = ImageDraw.Draw(sheet)
     d.text((14, 12), "Grow a Mutant - Update 3 player animations (R15): key poses", font=font(24), fill=(20, 24, 36))
     d.text((14, 40), "Frame at the Hit / Release marker (middle of the loop for holds). Glow = placeholder effect.",
@@ -158,15 +163,14 @@ def contact_sheet(frames_root, out_png):
         crop = im.crop((W * 0.18, H * 0.02, W * 0.18 + W * 0.64, H * 0.02 + W * 0.64 * th / tw))
         crop = crop.resize((tw, th), Image.LANCZOS)
         x = 8 + (i % cols) * (tw + 8)
-        y = head + (i // cols) * (th + 8)
+        y = head + (i // cols) * (th + lab + 8)
         sheet.paste(crop, (x, y))
-        ov = Image.new("RGBA", (tw, 52), (14, 18, 30, 175))
-        sheet.paste(ov, (x, y + th - 52), ov)
         dd = ImageDraw.Draw(sheet)
-        dd.rectangle((x, y, x + 5, y + th), fill=hexrgb(ACCENT[plan])[:3])
-        dd.text((x + 12, y + th - 48), label, font=font(16), fill=(255, 255, 255))
-        dd.text((x + 12, y + th - 26), (sub + "   " if sub else "") + marker, font=font(13, False),
-                fill=(214, 222, 236))
+        dd.rectangle((x, y + th, x + tw, y + th + lab), fill=(22, 27, 40))
+        dd.rectangle((x, y + th, x + tw, y + th + 4), fill=hexrgb(ACCENT[plan])[:3])
+        dd.text((x + 10, y + th + 7), label, font=font(16), fill=(255, 255, 255))
+        dd.text((x + 10, y + th + 27), (sub + "   " if sub else "") + marker, font=font(12, False),
+                fill=(200, 208, 224))
     sheet.save(out_png, optimize=True)
     print("wrote", out_png, sheet.size, len(tiles), "tiles")
 

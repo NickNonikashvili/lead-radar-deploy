@@ -327,13 +327,13 @@
    "maxDegPerSec": 825.7,
    "worst": "Body@9(54deg)",
    "deathRest": 0.0,
-   "minBelowGround": 0.003
+   "minBelowGround": 0.004
   },
   "Dodge": {
    "maxDegPerSec": 628.1,
    "worst": "ShinL2@3(21deg)",
-   "feetBelow": 0.011,
-   "minBelowGround": 0.011
+   "feetBelow": 0.032,
+   "minBelowGround": 0.032
   },
   "Attack1": {
    "maxDegPerSec": 691.1,

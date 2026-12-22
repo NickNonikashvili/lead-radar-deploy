@@ -17,7 +17,7 @@ import r15_draw as D  # noqa: E402
 import r15_rig as R  # noqa: E402
 import r15_timeline as TL  # noqa: E402
 
-CAMS = {"Pistol": ((10.0, 4.8, -3.8), (0, 3.0, -1.9))}
+CAMS = {"Pistol": ((7.8, 4.5, -3.8), (0, 2.9, -1.3))}
 M = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)     # Roblox -> Blender
 
 
@@ -185,7 +185,7 @@ def build_rig():
 GLOW_MATS = {}
 
 
-def glow_mat(col, strength):
+def glow_mat(col, strength, alpha=0.7):
     m = GLOW_MATS.get(col)
     if m is None:
         m = bpy.data.materials.new("G" + col)
@@ -205,7 +205,7 @@ def glow_mat(col, strength):
     nt = m.node_tree
     mix = [n for n in nt.nodes if n.type == "MIX_SHADER"][0]
     em = [n for n in nt.nodes if n.type == "EMISSION"][0]
-    mix.inputs[0].default_value = 0.7
+    mix.inputs[0].default_value = alpha
     em.inputs["Strength"].default_value = strength
     return m
 
@@ -235,14 +235,21 @@ def place(objs, weapons, glow, tl, t):
         k = math.sin(min(1.0, age) * math.pi) ** 0.6
         ob = ring if where == "around" else sph
         ob.hide_render = False
-        r = size * (0.55 + 0.9 * age) * (1.0 if where == "around" else 0.8)
+        small = where in ("tip", "muzzle", "rhand", "lhand", "hands")
+        if where in ("tip", "muzzle"):
+            grow = 0.18 + 0.32 * age
+        elif small:
+            grow = 0.34 + 0.5 * age
+        else:
+            grow = 0.45 + 0.75 * age
+        r = size * grow * (1.0 if where == "around" else 0.8)
         ob.scale = (r, r, r * (0.35 if where == "around" else 1))
         ob.location = to_b(p)
         ob.data.materials.clear()
-        ob.data.materials.append(glow_mat(col, 9.0 * k + 1.0))
+        ob.data.materials.append(glow_mat(col, 2.6 * k + 0.4, 0.15 + 0.5 * k))
         lo.location = to_b(p)
         lo.data.color = srgb(col)[:3]
-        lo.data.energy = 1500 * k * size
+        lo.data.energy = (700 if small else 1300) * k * size
 
 
 def render_plan(plan, out, res, samples, f0, f1, step):

@@ -294,7 +294,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Tongue",
 		walkSpeed = 1.7,
-		runSpeed = 3.674,
+		runSpeed = 3.856,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -872,7 +872,7 @@ return {
 		bodyType = "MultiLeg",
 		attack = "Pincer",
 		walkSpeed = 1.628,
-		runSpeed = 2.518,
+		runSpeed = 3.377,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -1167,7 +1167,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Spikes",
 		walkSpeed = 0.917,
-		runSpeed = 0.572,
+		runSpeed = 1.482,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -1355,7 +1355,7 @@ return {
 		bodyType = "Flyer",
 		attack = "Dive",
 		walkSpeed = 1.161,
-		runSpeed = 2.862,
+		runSpeed = 3.675,
 		hoverHeight = 2.61,
 		order = {
 			"Idle",
@@ -1745,7 +1745,7 @@ return {
 		bodyType = "Biped",
 		attack = "ClawBite",
 		walkSpeed = 4.421,
-		runSpeed = 9.731,
+		runSpeed = 11.736,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -2052,7 +2052,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 1.871,
-		runSpeed = 3.811,
+		runSpeed = 5.5,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -2147,7 +2147,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 1.519,
-		runSpeed = 4.147,
+		runSpeed = 4.716,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -2347,7 +2347,7 @@ return {
 		bodyType = "Biped",
 		attack = "ClawBite",
 		walkSpeed = 2.823,
-		runSpeed = 7.105,
+		runSpeed = 7.864,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -2535,7 +2535,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Slam",
 		walkSpeed = 1.282,
-		runSpeed = 1.784,
+		runSpeed = 2.64,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -2630,7 +2630,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Tongue",
 		walkSpeed = 1.431,
-		runSpeed = 2.887,
+		runSpeed = 3.3,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3115,7 +3115,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 2.373,
-		runSpeed = 5.376,
+		runSpeed = 6.694,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3305,7 +3305,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 1.881,
-		runSpeed = 3.738,
+		runSpeed = 5.689,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3400,7 +3400,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Spikes",
 		walkSpeed = 2.056,
-		runSpeed = 5.465,
+		runSpeed = 5.989,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3495,7 +3495,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 2.082,
-		runSpeed = 5.575,
+		runSpeed = 6.059,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3590,7 +3590,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Default",
 		walkSpeed = 1.823,
-		runSpeed = 3.458,
+		runSpeed = 5.937,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3685,7 +3685,7 @@ return {
 		bodyType = "Flyer",
 		attack = "Dive",
 		walkSpeed = 2.482,
-		runSpeed = 6.693,
+		runSpeed = 6.759,
 		hoverHeight = 2.95,
 		order = {
 			"Idle",
@@ -3792,7 +3792,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 2.658,
-		runSpeed = 7.16,
+		runSpeed = 7.734,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -3887,7 +3887,7 @@ return {
 		bodyType = "Flyer",
 		attack = "Dive",
 		walkSpeed = 1.145,
-		runSpeed = 2.115,
+		runSpeed = 3.381,
 		hoverHeight = 2.87,
 		order = {
 			"Idle",
@@ -4221,7 +4221,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Default",
 		walkSpeed = 1.404,
-		runSpeed = 2.388,
+		runSpeed = 4.668,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -4316,7 +4316,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Spikes",
 		walkSpeed = 0.783,
-		runSpeed = 1.092,
+		runSpeed = 1.557,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -4613,7 +4613,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Default",
 		walkSpeed = 2.012,
-		runSpeed = 4.079,
+		runSpeed = 7.199,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -5003,7 +5003,7 @@ return {
 		bodyType = "Flyer",
 		attack = "Dive",
 		walkSpeed = 2.917,
-		runSpeed = 6.406,
+		runSpeed = 6.475,
 		hoverHeight = 2.84,
 		order = {
 			"Idle",
@@ -5308,7 +5308,7 @@ return {
 		bodyType = "Biped",
 		attack = "Slam",
 		walkSpeed = 1.791,
-		runSpeed = 2.921,
+		runSpeed = 3.33,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -5601,7 +5601,7 @@ return {
 		bodyType = "Biped",
 		attack = "Sword",
 		walkSpeed = 1.432,
-		runSpeed = 1.877,
+		runSpeed = 3.153,
 		hoverHeight = 0,
 		weaponArm = "ArmR",
 		order = {
@@ -5711,7 +5711,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "Electric",
 		walkSpeed = 1.922,
-		runSpeed = 3.79,
+		runSpeed = 5.688,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -5899,7 +5899,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 1.363,
-		runSpeed = 3.701,
+		runSpeed = 3.983,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -5994,7 +5994,7 @@ return {
 		bodyType = "Biped",
 		attack = "Slam",
 		walkSpeed = 0.825,
-		runSpeed = 1.154,
+		runSpeed = 1.727,
 		hoverHeight = 0,
 		order = {
 			"Idle",
@@ -6195,7 +6195,7 @@ return {
 		bodyType = "Quadruped",
 		attack = "ClawBite",
 		walkSpeed = 2.342,
-		runSpeed = 4.829,
+		runSpeed = 7.495,
 		hoverHeight = 0,
 		order = {
 			"Idle",

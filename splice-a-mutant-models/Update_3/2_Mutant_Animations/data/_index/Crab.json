@@ -319,8 +319,8 @@
   "Dodge": {
    "maxDegPerSec": 1530.9,
    "worst": "ShinL1@3(51deg)",
-   "feetBelow": 0.018,
-   "minBelowGround": 0.018
+   "feetBelow": 0.054,
+   "minBelowGround": 0.054
   },
   "Attack1": {
    "maxDegPerSec": 1481.4,

@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.85,
    "loop": false,
    "priority": "Action",
-   "keys": 18,
+   "keys": 27,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -294,10 +294,10 @@
    "loopGap": 0.0
   },
   "Fidget": {
-   "maxDegPerSec": 396.8,
-   "worst": "ShinR1@15(26deg)",
-   "feetBelow": 0.089,
-   "minBelowGround": 0.089
+   "maxDegPerSec": 342.9,
+   "worst": "Tail@30(23deg)",
+   "feetBelow": 0.032,
+   "minBelowGround": 0.032
   },
   "Walk": {
    "maxDegPerSec": 194.8,
@@ -314,9 +314,9 @@
    "loopGap": 0.0
   },
   "Jump": {
-   "maxDegPerSec": 396.2,
-   "worst": "WingL@4(25deg)",
-   "minBelowGround": 0.021
+   "maxDegPerSec": 404.1,
+   "worst": "ShinL1@1(26deg)",
+   "minBelowGround": 0.038
   },
   "Fall": {
    "maxDegPerSec": 143.6,
@@ -325,15 +325,15 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 642.6,
-   "worst": "ShinL1@4(41deg)",
-   "feetBelow": 0.078,
-   "minBelowGround": 0.078
+   "maxDegPerSec": 390.1,
+   "worst": "ShinL1@4(25deg)",
+   "feetBelow": 0.04,
+   "minBelowGround": 0.04
   },
   "Happy": {
    "maxDegPerSec": 1115.1,
    "worst": "Body@9(72deg)",
-   "minBelowGround": 0.079
+   "minBelowGround": 0.037
   },
   "Hit": {
    "maxDegPerSec": 917.4,
@@ -348,19 +348,19 @@
    "minBelowGround": 0.0
   },
   "Dodge": {
-   "maxDegPerSec": 1781.5,
-   "worst": "Body@4(89deg)",
+   "maxDegPerSec": 1778.6,
+   "worst": "Body@6(59deg)",
    "feetBelow": 0.0,
    "minBelowGround": 0.0
   },
   "Attack1": {
-   "maxDegPerSec": 1047.1,
-   "worst": "WingL@6(52deg)",
+   "maxDegPerSec": 1083.6,
+   "worst": "WingL@9(35deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1104.7,
-   "worst": "WingL@4(55deg)",
+   "maxDegPerSec": 1761.4,
+   "worst": "WingL@6(59deg)",
    "minBelowGround": 0.0
   },
   "Hover": {

@@ -120,7 +120,7 @@ class Timeline:
             for gt, where, col, size in a.glow:
                 for r in reps:
                     age = lt - (gt + r)
-                    life = 0.45 if where in ("overhead", "sky") else 0.32
+                    life = {"overhead": 0.45, "sky": 0.45, "muzzle": 0.12, "tip": 0.22}.get(where, 0.32)
                     if 0 <= age < life and gt + r < it["length"] + 1e-6:
                         out.append((where, col, size, age / life))
         return out

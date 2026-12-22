@@ -240,7 +240,7 @@
   "Idle": {
    "maxDegPerSec": 23.8,
    "worst": "ArmL@36(2deg)",
-   "minBelowGround": 0.114,
+   "minBelowGround": 0.0,
    "loopGap": 0.0
   },
   "Fidget": {
@@ -257,7 +257,7 @@
   "Run": {
    "maxDegPerSec": 206.7,
    "worst": "ArmL@11(10deg)",
-   "minBelowGround": 0.132,
+   "minBelowGround": 0.0,
    "loopGap": 0.0
   },
   "Jump": {

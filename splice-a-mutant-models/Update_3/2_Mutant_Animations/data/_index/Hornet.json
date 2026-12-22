@@ -280,7 +280,7 @@
   "Idle": {
    "maxDegPerSec": 216.5,
    "worst": "WingL@12(14deg)",
-   "minBelowGround": 0.095,
+   "minBelowGround": 0.0,
    "loopGap": 0.0
   },
   "Fidget": {

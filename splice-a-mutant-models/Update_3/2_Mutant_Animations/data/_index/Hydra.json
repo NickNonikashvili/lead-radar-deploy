@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.7,
    "loop": false,
    "priority": "Action",
-   "keys": 15,
+   "keys": 22,
    "easing": "Linear",
    "markers": [
     {
@@ -282,8 +282,8 @@
   "Fidget": {
    "maxDegPerSec": 342.9,
    "worst": "Tail@30(23deg)",
-   "feetBelow": 0.022,
-   "minBelowGround": 0.022
+   "feetBelow": 0.017,
+   "minBelowGround": 0.017
   },
   "Walk": {
    "maxDegPerSec": 344.5,
@@ -300,7 +300,7 @@
    "loopGap": 0.0
   },
   "Jump": {
-   "maxDegPerSec": 383.9,
+   "maxDegPerSec": 386.3,
    "worst": "ShinL1@2(25deg)",
    "minBelowGround": 0.006
   },
@@ -311,43 +311,43 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 512.7,
-   "worst": "ShinL2@1(33deg)",
-   "feetBelow": 0.013,
-   "minBelowGround": 0.013
+   "maxDegPerSec": 424.0,
+   "worst": "ShinL2@1(27deg)",
+   "feetBelow": 0.011,
+   "minBelowGround": 0.011
   },
   "Happy": {
    "maxDegPerSec": 1115.1,
    "worst": "Body@9(72deg)",
-   "minBelowGround": 0.014
+   "minBelowGround": 0.009
   },
   "Hit": {
    "maxDegPerSec": 949.3,
    "worst": "ShinR1@1(47deg)",
-   "feetBelow": 0.014,
-   "minBelowGround": 0.014
+   "feetBelow": 0.013,
+   "minBelowGround": 0.013
   },
   "Death": {
    "maxDegPerSec": 730.2,
    "worst": "ShinR1@1(47deg)",
    "deathRest": -0.0,
-   "minBelowGround": 0.004
+   "minBelowGround": 0.007
   },
   "Dodge": {
-   "maxDegPerSec": 1463.2,
-   "worst": "ShinL2@2(73deg)",
-   "feetBelow": 0.056,
-   "minBelowGround": 0.056
+   "maxDegPerSec": 1752.7,
+   "worst": "ShinL2@3(58deg)",
+   "feetBelow": 0.086,
+   "minBelowGround": 0.086
   },
   "Attack1": {
-   "maxDegPerSec": 1329.6,
-   "worst": "ShinR1@5(66deg)",
-   "minBelowGround": 0.082
+   "maxDegPerSec": 2366.3,
+   "worst": "ShinR1@7(79deg)",
+   "minBelowGround": 0.06
   },
   "Attack2": {
-   "maxDegPerSec": 352.4,
-   "worst": "HeadR@7(18deg)",
-   "minBelowGround": 0.012
+   "maxDegPerSec": 638.6,
+   "worst": "HeadR@11(21deg)",
+   "minBelowGround": 0.011
   }
  },
  "weaponArm": null,

@@ -311,8 +311,8 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 417.4,
-   "worst": "LegR3@1(27deg)",
+   "maxDegPerSec": 405.7,
+   "worst": "LegR3@1(26deg)",
    "feetBelow": 0.006,
    "minBelowGround": 0.006
   },
@@ -322,31 +322,31 @@
    "minBelowGround": 0.003
   },
   "Hit": {
-   "maxDegPerSec": 362.2,
-   "worst": "LegR1@1(18deg)",
-   "feetBelow": 0.015,
-   "minBelowGround": 0.015
+   "maxDegPerSec": 415.3,
+   "worst": "LegL3@1(21deg)",
+   "feetBelow": 0.014,
+   "minBelowGround": 0.014
   },
   "Death": {
    "maxDegPerSec": 825.7,
    "worst": "Body@9(54deg)",
    "deathRest": 0.0,
-   "minBelowGround": 0.013
+   "minBelowGround": 0.014
   },
   "Dodge": {
-   "maxDegPerSec": 567.4,
+   "maxDegPerSec": 571.3,
    "worst": "ShinL1@3(19deg)",
-   "feetBelow": 0.019,
-   "minBelowGround": 0.019
+   "feetBelow": 0.031,
+   "minBelowGround": 0.031
   },
   "Attack1": {
-   "maxDegPerSec": 1027.3,
-   "worst": "ShinR3@9(34deg)",
-   "minBelowGround": 0.026
+   "maxDegPerSec": 916.1,
+   "worst": "ShinR3@9(31deg)",
+   "minBelowGround": 0.025
   },
   "Attack2": {
-   "maxDegPerSec": 584.7,
-   "worst": "LegR3@15(19deg)",
+   "maxDegPerSec": 537.7,
+   "worst": "LegR3@15(18deg)",
    "minBelowGround": 0.011
   }
  },

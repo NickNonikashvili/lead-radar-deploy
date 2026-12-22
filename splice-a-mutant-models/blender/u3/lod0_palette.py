@@ -48,6 +48,8 @@ def shade(rgb, name, t, wob):
     h, s, v = colorsys.rgb_to_hsv(*rgb)
     f = light_factor(name, t)
     v2 = v * f * (1.0 + 0.045 * wob)
+    if v < 0.35:                                           # very dark skins: a little lift on the lit side
+        v2 += 0.08 * max(0.0, t - 0.5) / 0.5 * (1.0 - v / 0.35)
     s2 = s * (1.0 + 0.20 * (1.0 - t)) * (1.0 - 0.10 * max(0.0, t - 0.75) / 0.25)   # richer shade, softer top
     if s > 0.08:
         h = (h + 0.010 * wob + 0.012 * (0.5 - t)) % 1.0     # shade leans a touch cooler, wobble shifts hue

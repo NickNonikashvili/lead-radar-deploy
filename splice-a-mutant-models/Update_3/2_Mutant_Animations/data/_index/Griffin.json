@@ -3,7 +3,7 @@
  "bodyType": "Quadruped",
  "attack": "ClawBite",
  "walkSpeed": 2.373,
- "runSpeed": 5.376,
+ "runSpeed": 6.694,
  "hoverHeight": 0.0,
  "anims": [
   {
@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.62,
    "loop": false,
    "priority": "Action",
-   "keys": 14,
+   "keys": 20,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.7,
    "loop": false,
    "priority": "Action",
-   "keys": 15,
+   "keys": 22,
    "easing": "Linear",
    "markers": [
     {
@@ -278,8 +278,8 @@
   "Fidget": {
    "maxDegPerSec": 342.9,
    "worst": "Tail@30(23deg)",
-   "feetBelow": 0.021,
-   "minBelowGround": 0.021
+   "feetBelow": 0.009,
+   "minBelowGround": 0.009
   },
   "Walk": {
    "maxDegPerSec": 575.6,
@@ -289,10 +289,10 @@
    "loopGap": 0.0
   },
   "Run": {
-   "maxDegPerSec": 1131.6,
-   "worst": "ShinR1@8(27deg)",
-   "feetBelow": 0.057,
-   "minBelowGround": 0.117,
+   "maxDegPerSec": 1600.6,
+   "worst": "ShinL1@6(38deg)",
+   "feetBelow": 0.088,
+   "minBelowGround": 0.209,
    "loopGap": 0.0
   },
   "Jump": {
@@ -309,41 +309,41 @@
   "Land": {
    "maxDegPerSec": 1374.2,
    "worst": "ShinR2@1(88deg)",
-   "feetBelow": 0.056,
-   "minBelowGround": 0.056
+   "feetBelow": 0.034,
+   "minBelowGround": 0.034
   },
   "Happy": {
-   "maxDegPerSec": 1194.1,
-   "worst": "ShinR2@5(78deg)",
-   "minBelowGround": 0.024
+   "maxDegPerSec": 1163.1,
+   "worst": "ShinR1@5(76deg)",
+   "minBelowGround": 0.074
   },
   "Hit": {
    "maxDegPerSec": 816.2,
    "worst": "ShinR1@1(41deg)",
-   "feetBelow": 0.052,
-   "minBelowGround": 0.052
+   "feetBelow": 0.078,
+   "minBelowGround": 0.078
   },
   "Death": {
-   "maxDegPerSec": 663.3,
-   "worst": "ShinL1@4(43deg)",
+   "maxDegPerSec": 627.8,
+   "worst": "ShinR1@1(41deg)",
    "deathRest": -0.0,
-   "minBelowGround": 0.001
+   "minBelowGround": 0.039
   },
   "Dodge": {
-   "maxDegPerSec": 1291.2,
-   "worst": "ShinL2@6(65deg)",
-   "feetBelow": 0.052,
-   "minBelowGround": 0.052
+   "maxDegPerSec": 1693.9,
+   "worst": "ShinL1@3(56deg)",
+   "feetBelow": 0.076,
+   "minBelowGround": 0.076
   },
   "Attack1": {
-   "maxDegPerSec": 1730.1,
-   "worst": "ShinR1@2(83deg)",
-   "minBelowGround": 0.117
+   "maxDegPerSec": 2827.5,
+   "worst": "ShinR1@9(92deg)",
+   "minBelowGround": 0.082
   },
   "Attack2": {
-   "maxDegPerSec": 1109.1,
-   "worst": "ShinL2@1(55deg)",
-   "minBelowGround": 0.1
+   "maxDegPerSec": 1497.0,
+   "worst": "ShinR2@11(50deg)",
+   "minBelowGround": 0.084
   }
  },
  "weaponArm": null,

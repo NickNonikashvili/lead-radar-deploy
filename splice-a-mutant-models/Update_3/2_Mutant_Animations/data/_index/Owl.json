@@ -294,10 +294,10 @@
    "loopGap": 0.0
   },
   "Fidget": {
-   "maxDegPerSec": 348.7,
-   "worst": "ShinL1@1(23deg)",
-   "feetBelow": 0.046,
-   "minBelowGround": 0.046
+   "maxDegPerSec": 342.9,
+   "worst": "Tail@30(23deg)",
+   "feetBelow": 0.064,
+   "minBelowGround": 0.064
   },
   "Walk": {
    "maxDegPerSec": 244.3,
@@ -314,9 +314,9 @@
    "loopGap": 0.0
   },
   "Jump": {
-   "maxDegPerSec": 423.5,
-   "worst": "LegL1@5(27deg)",
-   "minBelowGround": 0.003
+   "maxDegPerSec": 479.8,
+   "worst": "ShinL1@1(31deg)",
+   "minBelowGround": 0.081
   },
   "Fall": {
    "maxDegPerSec": 143.6,
@@ -325,15 +325,15 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 623.5,
-   "worst": "ShinL1@1(40deg)",
-   "feetBelow": 0.015,
-   "minBelowGround": 0.015
+   "maxDegPerSec": 462.2,
+   "worst": "ShinL1@4(30deg)",
+   "feetBelow": 0.071,
+   "minBelowGround": 0.071
   },
   "Happy": {
    "maxDegPerSec": 1115.1,
    "worst": "Body@9(72deg)",
-   "minBelowGround": 0.066
+   "minBelowGround": 0.063
   },
   "Hit": {
    "maxDegPerSec": 834.1,

@@ -3,7 +3,7 @@
  "bodyType": "Flyer",
  "attack": "Dive",
  "walkSpeed": 2.482,
- "runSpeed": 6.693,
+ "runSpeed": 6.759,
  "hoverHeight": 2.95,
  "anims": [
   {
@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.85,
    "loop": false,
    "priority": "Action",
-   "keys": 18,
+   "keys": 27,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -296,8 +296,8 @@
   "Fidget": {
    "maxDegPerSec": 342.9,
    "worst": "Tail@30(23deg)",
-   "feetBelow": 0.031,
-   "minBelowGround": 0.031
+   "feetBelow": 0.024,
+   "minBelowGround": 0.024
   },
   "Walk": {
    "maxDegPerSec": 363.1,
@@ -307,16 +307,16 @@
    "loopGap": 0.0
   },
   "Run": {
-   "maxDegPerSec": 1117.5,
-   "worst": "ShinR@11(24deg)",
-   "feetBelow": 0.125,
-   "minBelowGround": 0.125,
+   "maxDegPerSec": 1131.8,
+   "worst": "ShinR@11(25deg)",
+   "feetBelow": 0.126,
+   "minBelowGround": 0.126,
    "loopGap": 0.0
   },
   "Jump": {
    "maxDegPerSec": 386.7,
    "worst": "WingL@4(25deg)",
-   "minBelowGround": 0.009
+   "minBelowGround": 0.079
   },
   "Fall": {
    "maxDegPerSec": 143.6,
@@ -325,15 +325,15 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 482.8,
-   "worst": "ShinR@1(31deg)",
-   "feetBelow": 0.059,
-   "minBelowGround": 0.059
+   "maxDegPerSec": 349.5,
+   "worst": "WingL@1(22deg)",
+   "feetBelow": 0.105,
+   "minBelowGround": 0.105
   },
   "Happy": {
    "maxDegPerSec": 1115.1,
    "worst": "Body@9(72deg)",
-   "minBelowGround": 0.029
+   "minBelowGround": 0.059
   },
   "Hit": {
    "maxDegPerSec": 833.7,
@@ -348,19 +348,19 @@
    "minBelowGround": 0.0
   },
   "Dodge": {
-   "maxDegPerSec": 1781.5,
-   "worst": "Body@4(89deg)",
+   "maxDegPerSec": 1778.6,
+   "worst": "Body@6(59deg)",
    "feetBelow": 0.0,
    "minBelowGround": 0.0
   },
   "Attack1": {
-   "maxDegPerSec": 1046.5,
-   "worst": "WingL@6(52deg)",
+   "maxDegPerSec": 1082.9,
+   "worst": "WingL@9(35deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1104.7,
-   "worst": "WingL@4(55deg)",
+   "maxDegPerSec": 1761.4,
+   "worst": "WingL@6(59deg)",
    "minBelowGround": 0.0
   },
   "Hover": {

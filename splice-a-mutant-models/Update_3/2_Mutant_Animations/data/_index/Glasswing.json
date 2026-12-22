@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.85,
    "loop": false,
    "priority": "Action",
-   "keys": 18,
+   "keys": 27,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -335,19 +335,19 @@
    "minBelowGround": 0.0
   },
   "Dodge": {
-   "maxDegPerSec": 1781.5,
-   "worst": "Body@4(89deg)",
+   "maxDegPerSec": 1778.6,
+   "worst": "Body@6(59deg)",
    "feetBelow": 0.0,
    "minBelowGround": 0.0
   },
   "Attack1": {
-   "maxDegPerSec": 1156.2,
-   "worst": "ForeL@9(58deg)",
+   "maxDegPerSec": 1083.1,
+   "worst": "WingL@9(35deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1106.8,
-   "worst": "ForeL@4(55deg)",
+   "maxDegPerSec": 1761.4,
+   "worst": "WingL@6(59deg)",
    "minBelowGround": 0.0
   },
   "Hover": {

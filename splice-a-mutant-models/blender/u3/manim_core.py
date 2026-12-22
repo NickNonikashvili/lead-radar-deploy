@@ -306,14 +306,51 @@ def solve(M, s, P=None):
     """finalize, then lift the body if anything went below the ground (s.clamp)"""
     res = finalize(M, s, P)
     if not s.clamp:
-        return res
+        return limit_appendages(M, res)
+    # planted feet stay where they are: lifting the body for a toe would only stretch the planted legs
+    P0 = P or M.plan
+    skip = set()
+    for lg in P0.legs:
+        if s.w.get(lg.name, 0.0) < 0.5:
+            skip.add(lg.lower if isinstance(lg, IKLeg) else lg.name)
+    bones = None if not skip else {n for n in M.pts if n not in skip}
     for _ in range(3):
-        lo = lowest(M, res)
+        lo = lowest(M, res, bones)
         dy = M.ground - lo
         if dy <= 1e-4:
             break
         s.t[M.main].y += dy + 1e-4
         res = finalize(M, s, P)
+    return limit_appendages(M, res)
+
+
+def limit_appendages(M, res, tol=0.03):
+    """a wing, tail, head or tentacle that swings into the ground keeps only as much of its own turn as fits"""
+    cand = [n for n in M.names if n in M.free and n in M.pts]
+    if not cand or lowest(M, res, set(cand)) >= M.ground - tol:
+        return res
+    for n in cand:
+        if lowest(M, res, {n}) >= M.ground - tol:
+            continue
+        R0, t0 = res[n]
+        q0 = Matrix(R0).to_quaternion()
+        best = None
+        for k in (0.8, 0.6, 0.4, 0.2, 0.0):
+            res[n] = [q0.slerp(Quaternion(), 1.0 - k).to_matrix(), t0]
+            lo = lowest(M, res, {n})
+            if best is None or lo > best[0]:
+                best = (lo, res[n])
+            if lo >= M.ground - tol:
+                break
+        if best[0] < M.ground - tol and n in M.heads:     # the body itself dips the head: lift the nose
+            for a in (10.0, 20.0, 30.0, 45.0):
+                res[n] = [rot_c(a, 0.0, 0.0) @ Matrix(R0), t0]
+                lo = lowest(M, res, {n})
+                if lo > best[0]:
+                    best = (lo, res[n])
+                if lo >= M.ground - tol:
+                    break
+        res[n] = best[1]
     return res
 
 
@@ -374,6 +411,7 @@ class Mut:
         self.hip = P.hip_h if P.legs else max(0.4, self.pivot[self.main].y)
         rest = finalize(self, Pose(self))
         self.ground = lowest(self, rest)
+        self.free = set(self.wings) | set(self.tails) | set(self.heads) | set(self.tents)
         self.feet_bones = set(lowers) | {n for n in self.legs if not isinstance(self.legs[n], IKLeg)}
         if self.feet_bones:
             self.feet_ground = lowest(self, rest, self.feet_bones)
@@ -578,7 +616,7 @@ def pose_at(M, spec, t):
         e[0] -= moved
         for n in M.heads:
             s.rot(n, pitch=moved)
-    if not spec.loop or spec.name in ("Fall", "Hover", "Fly"):
+    if not spec.loop or spec.name in ("Fall", "Hover", "Fly") or (M.style != "legs" and spec.name in ("Idle", "Run")):
         s.clamp = True
     return solve(M, s, spec.plan)
 

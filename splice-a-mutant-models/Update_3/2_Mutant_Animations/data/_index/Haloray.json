@@ -106,7 +106,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -115,7 +115,7 @@
    "length": 0.85,
    "loop": false,
    "priority": "Action",
-   "keys": 18,
+   "keys": 27,
    "easing": "Linear",
    "markers": [
     {
@@ -129,7 +129,7 @@
    "length": 0.62,
    "loop": false,
    "priority": "Action",
-   "keys": 14,
+   "keys": 20,
    "easing": "Linear",
    "markers": [
     {
@@ -267,7 +267,7 @@
   "Idle": {
    "maxDegPerSec": 26.1,
    "worst": "FinL@15(2deg)",
-   "minBelowGround": 0.121,
+   "minBelowGround": 0.0,
    "loopGap": 0.0
   },
   "Fidget": {
@@ -284,7 +284,7 @@
   "Run": {
    "maxDegPerSec": 105.1,
    "worst": "FinL@12(5deg)",
-   "minBelowGround": 0.044,
+   "minBelowGround": 0.0,
    "loopGap": 0.0
   },
   "Jump": {
@@ -320,18 +320,18 @@
    "minBelowGround": 0.0
   },
   "Dodge": {
-   "maxDegPerSec": 267.6,
-   "worst": "Body@2(13deg)",
+   "maxDegPerSec": 405.4,
+   "worst": "Body@3(14deg)",
    "minBelowGround": 0.0
   },
   "Attack1": {
-   "maxDegPerSec": 1009.4,
-   "worst": "FinL@9(50deg)",
+   "maxDegPerSec": 1171.5,
+   "worst": "FinL@14(38deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1253.2,
-   "worst": "FinL@5(60deg)",
+   "maxDegPerSec": 1589.3,
+   "worst": "FinL@7(52deg)",
    "minBelowGround": 0.0
   },
   "Hover": {

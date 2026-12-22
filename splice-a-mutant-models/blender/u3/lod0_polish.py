@@ -40,7 +40,20 @@ PAL_DIR = os.path.join(SCR, "pal")
 
 # ---- hand tuning: body -> [(bone or bone prefix*, (sx, sy, sz))], scale about the bone's joint in Blender axes
 # (x = side, y = front/back, z = up). Small changes only; every group riding on that bone scales with it.
-TUNE = {}   # filled in after looking at the before sheet
+TUNE = {   # the 12 bodies with the thinnest limbs in the before sheet: limbs that vanish at garden distance
+    "Wolf": [("thick", "Leg*", 1.16), ("thick", "Shin*", 1.16), ("scale", "Head", (1.06, 1.06, 1.06))],
+    "Panther": [("thick", "Leg*", 1.2), ("thick", "Shin*", 1.2), ("scale", "Head", (1.05, 1.05, 1.05))],
+    "Shark": [("thick", "Arm*", 1.18), ("thick", "Leg*", 1.14), ("thick", "Shin*", 1.14)],
+    "Raptor": [("thick", "Arm*", 1.15), ("thick", "Leg*", 1.15), ("thick", "Shin*", 1.15)],
+    "Beetle": [("thick", "Leg*", 1.22), ("thick", "Shin*", 1.22)],
+    "Spider": [("thick", "Leg*", 1.2), ("thick", "Shin*", 1.2)],
+    "Ant": [("thick", "Leg*", 1.2), ("thick", "Shin*", 1.2)],
+    "Demon": [("thick", "Arm*", 1.15), ("thick", "Leg*", 1.15), ("thick", "Shin*", 1.15)],
+    "Rat": [("thick", "Arm*", 1.15), ("thick", "Leg*", 1.12), ("thick", "Shin*", 1.12)],
+    "Unicorn": [("thick", "Leg*", 1.12), ("thick", "Shin*", 1.12)],
+    "Qilin": [("thick", "Leg*", 1.12), ("thick", "Shin*", 1.12)],
+    "Mantis": [("thick", "Leg*", 1.2), ("thick", "Shin*", 1.2), ("thick", "Scythe*", 1.1)],
+}
 
 # ---- AO settings
 N_RAYS = 14
@@ -88,9 +101,13 @@ def build_tree(objs):
     return tree
 
 
-def _bone_axis_end(bn, objs):
-    """Far end of a bone: the path point farthest from its joint, else its farthest vertex."""
+def _bone_axis_end(bn, objs, rig=None):
+    """Far end of a bone: its only child's joint (thigh -> knee), else the path point farthest from its joint,
+    else its farthest vertex."""
     pv = Vector(bn.pivot)
+    kids = [c for c in rig.bones.values() if c.parent == bn.name] if rig else []
+    if len(kids) == 1 and (Vector(kids[0].pivot) - pv).length > 0.05:
+        return Vector(kids[0].pivot)
     pts = [Vector(p) for pl in (bn.paths or []) for p in pl]
     if pts:
         e = max(pts, key=lambda q: (q - pv).length)
@@ -123,7 +140,7 @@ def apply_tune(body, objs, rig):
                     o.data.transform(M)
                     o.data.update()
             elif op == "thick":
-                e = _bone_axis_end(bn, objs)
+                e = _bone_axis_end(bn, objs, rig)
                 d = (e - pv).normalized()
                 for o in mine:
                     for v in o.data.vertices:
@@ -342,7 +359,8 @@ def main():
     out = args[0]
     only = None if len(args) < 2 or args[1] == "all" else args[1].split(",")
     before_only = "--before-only" in flags
-    do_fbx = "--no-fbx" not in flags and not before_only
+    close_only = "--close-only" in flags
+    do_fbx = "--no-fbx" not in flags and not before_only and not close_only
     do_render = "--no-render" not in flags
     res = int(opt("--res", "320"))
     samples = int(opt("--samples", "14"))
@@ -373,7 +391,7 @@ def main():
         if do_render:
             set_palette(old_pal, False)
             bp = os.path.join(rdir, "before", body + ".png")
-            if not os.path.exists(bp) or "--rerender" in flags:
+            if not close_only and (not os.path.exists(bp) or "--rerender" in flags):
                 render(objs, bp, res)
             if body in closeups:
                 render(objs, os.path.join(rdir, "close_before", body + ".png"), CLOSE_RES)
@@ -390,7 +408,8 @@ def main():
                                 size_studs=[round(mx.x - mn.x, 2), round(mx.z - mn.z, 2), round(mx.y - mn.y, 2)])
             if do_render:
                 set_palette(grad_pal, True)
-                render(objs, os.path.join(rdir, "after", body + ".png"), res)
+                if not close_only:
+                    render(objs, os.path.join(rdir, "after", body + ".png"), res)
                 if body in closeups:
                     render(objs, os.path.join(rdir, "close_after", body + ".png"), CLOSE_RES)
             if do_fbx:
