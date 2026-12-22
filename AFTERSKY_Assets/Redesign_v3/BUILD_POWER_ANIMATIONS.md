@@ -44,7 +44,7 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
 | **Staged moves.** Stage 1 on the press, a recast window, the next stage on a second press, a tail any input cancels | `AnimMap.Get(kit, key).Stages` (`Clip, Lock, Window, RecastOpen, RecastClose, OnHit, RefundIfStopped, TailAt`) | `PowerStages` (client chain + server `Validate`) | Play `Stages[1].Clip` instead of `Tap` on a quick press; the second press inside the window plays `Stages[2].Clip`. A move with one stage behaves like v4 |
 | **Variants.** One key, one clip per kit state (Musashi's C per ring) | `AnimMap.Get(kit, key).Selector`, `.Variants[state]`; recipe `FxMap.Get(kit, "C_Water")` | `AnimMap.Variant(kit, key, state)` | Pick the clip from the kit's state (the ring, the form) |
 | **Extras.** M1 holds, passives, block/catch loops, upper-body overlays, forms, outcomes | `AnimMap.Extra(kit, name)` (`Clip, Role, Length, Loop, Mask, Key`) | DataAnimator (`mask = "upper"` for overlays) | Play them from the kit's rules (`Role` says when) |
-| **Contact hitstop.** `Hitstop_<Tier>` markers at contact, `Payoff` where a setup is cashed in | `PowerHitstop.Schedule(clip)` | `PowerHitstop` (`Confirm` on the server, `Start` on clients) | Call `Confirm(caster, victims, tier, payoff)` when a hit lands; whiffs never freeze |
+| **Contact hitstop.** `Hitstop_<Tier>` markers at contact, `Payoff` where a setup is cashed in | `PowerHitstop.Schedule(clip)` | `PowerHitstop` (`Confirm` on the server, `Start` on clients) | Require it on the server at start-up (that makes its RemoteEvent). Call `Confirm(caster, victims, tier, payoff, clip)` when a hit lands: it freezes both, plays the impact sound and flashes a payoff. Whiffs do none of that |
 | **Sound cue sheet** and **status marks** | `Spec/Powers_SFX.json`, `Spec/Powers_Status.json` | `PowerSFX` (+`PowerSFXMap`), `PowerStatus` (+`PowerStatusMap`) | `PowerSFX.Start()` on clients and fill `PowerSFX.Assets` as audio arrives; apply and consume marks with `PowerStatus` on the server |
 
 **Rules decided for every kit:**
@@ -63,19 +63,27 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
 ```lua
 local Stages = require(Pack.PowerStages)
 local Hitstop = require(Pack.PowerHitstop)
+local function endChain(player, chain, early)                  -- the cooldown starts here, not at the press
+    if chains[player] ~= chain then return end                 -- already ended or replaced
+    chains[player] = nil
+    startCooldown(player, chain.key, early and 0.8 or 1)       -- 20% back when the chain stopped early
+end
+
 -- "down" on key, quick press:
-local chain = chains[player]                                   -- { key, index, startedAt, hit }
+local chain = chains[player]                                   -- { key, index, startedAt, hit }; nil = no chain
 if chain and chain.key == key then                             -- a recast
     local ok = Stages.Validate(kit, key, chain.index + 1, os.clock() - chain.startedAt, chain.hit)
     if not ok then return end
     chain.index += 1
 else
     if onCooldown(player, key) then return end
+    if chain then endChain(player, chain, true) end            -- another move ends the open chain
     chain = { key = key, index = 1 }
     chains[player] = chain
 end
 chain.startedAt, chain.hit = os.clock(), false
-local st = Stages.StagesFor(kit, key, kitState(player, key))[chain.index]
+local index, stages = chain.index, Stages.StagesFor(kit, key, kitState(player, key))
+local st = stages[index]
 Rep.Server.Play(char, st.Clip, { fadeTime = 0.05 })
 local strike = (FxMap.Get(kit, key).Stages or {})[chain.index]
 strike = strike and strike.Strike or FxMap.Get(kit, key).Strike
@@ -84,13 +92,18 @@ for i, dt in ipairs(strike.times or { 0 }) do
     task.delay(markerTime(st.Clip, strike.at) + dt, function()
         local victims = PowerHits.Resolve(player, kit, key, strike, i, #strike.times)
         if #victims > 0 then
-            chain.hit = true
+            if chain.index == index then chain.hit = true end  -- unlocks an OnHit recast; also tell the caster's
+                                                               -- client: caster:ConfirmHit(key)
             local h = schedule[math.min(i, #schedule)]
-            if h then Hitstop.Confirm(char, victims, h.tier, h.payoff) end
+            if h then Hitstop.Confirm(char, victims, h.tier, h.payoff, st.Clip) end
         end
     end)
 end
--- end of chain (last stage's length, or RecastClose with no recast): start the cooldown, x0.8 if it stopped early
+-- the chain ends when the window closes unused, or when the last stage's lock is over
+local last = index == #stages
+task.delay(last and (st.TailAt or st.Lock) or st.RecastClose + Stages.Slack, function()
+    if chain.index == index then endChain(player, chain, not last) end
+end)
 ```
 
 ## Step 1. Install (M1)

@@ -140,10 +140,20 @@ function PowerStages:_window(chain, open)
 		return
 	end
 	chain.windowOpen = open
+	self:_prompt(chain)
+end
+
+-- Show or hide the recast prompt. A recast that needs a hit only shows once the stage before it has hit.
+function PowerStages:_prompt(chain)
 	local nextStage = chain.stages[chain.index + 1]
-	if self.Options.OnWindow and nextStage then
-		local st = chain.stages[chain.index]
-		task.spawn(self.Options.OnWindow, chain.key, chain.index + 1, open, open and (st.Window or 0) or 0)
+	local show = chain.windowOpen and nextStage ~= nil and (not nextStage.OnHit or chain.hit)
+	if (chain.prompted or false) == show or not nextStage then
+		return
+	end
+	chain.prompted = show
+	if self.Options.OnWindow then
+		local left = show and math.max((chain.windowCloses or now()) - now(), 0) or 0
+		task.spawn(self.Options.OnWindow, chain.key, chain.index + 1, show, left)
 	end
 end
 
@@ -198,6 +208,7 @@ function PowerStages:_watch(chain)
 	if not last and st.RecastOpen then
 		at("RecastOpen", st.RecastOpen, function()
 			chain.tailFrom = now()
+			chain.windowCloses = now() + (st.Window or 0)
 			self:_window(chain, true)
 		end)
 		at("RecastClose", st.RecastClose or (st.RecastOpen + (st.Window or 0)), function()
@@ -263,7 +274,14 @@ function PowerStages:Press(key)
 			return false, "locked"
 		end
 		-- another move after the lock: the open chain ends here (its cooldown starts, with the refund)
-		self:_finish(chain, true)
+		if (self.CooldownUntil[key] or 0) > now() then
+			return false, "cooldown" -- the new key isn't ready: leave the running chain alone
+		end
+		local old = chain.track
+		self:_finish(chain, chain.index < #chain.stages)
+		if old and type(old.Stop) == "function" then
+			old:Stop(PowerStages.CancelFade)
+		end
 	end
 	if (self.CooldownUntil[key] or 0) > now() then
 		return false, "cooldown"
@@ -287,6 +305,7 @@ function PowerStages:ConfirmHit(key)
 	local chain = self.Chain
 	if chain and not chain.done and (key == nil or chain.key == key) then
 		chain.hit = true
+		self:_prompt(chain)
 	end
 end
 
@@ -307,10 +326,11 @@ function PowerStages:Cancel()
 	if not chain or chain.done or self:IsLocked() or not chain.tailFrom then
 		return false
 	end
-	if chain.track and type(chain.track.Stop) == "function" then
-		chain.track:Stop(PowerStages.CancelFade)
+	local track = chain.track
+	self:_finish(chain, chain.index < #chain.stages) -- before Stop: stopping the track fires its Stopped signal
+	if track and type(track.Stop) == "function" then
+		track:Stop(PowerStages.CancelFade)
 	end
-	self:_finish(chain, chain.index < #chain.stages)
 	return true
 end
 

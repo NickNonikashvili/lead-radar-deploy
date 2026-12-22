@@ -66,15 +66,16 @@ function PowerStatus.Apply(model, id, opts)
 	local k = key(id)
 	local maxStacks = opts.MaxStacks or def.MaxStacks or PowerStatus.DefaultMaxStacks
 	local stacks = math.min((model:GetAttribute(k) or 0) + (opts.Stacks or 1), maxStacks)
-	model:SetAttribute(k, stacks)
 	local duration = opts.Duration
 	if duration == nil then
 		duration = def.Duration
 	end
-	model:SetAttribute(k .. "_Until", duration and (serverNow() + duration) or nil)
+	-- the kit and the timer first: Watch reads them when the count changes
 	if opts.Kit then
 		model:SetAttribute(k .. "_Kit", opts.Kit)
 	end
+	model:SetAttribute(k .. "_Until", duration and (serverNow() + duration) or nil)
+	model:SetAttribute(k, stacks)
 	tracked[model] = tracked[model] or {}
 	tracked[model][id] = true
 	return stacks
@@ -173,6 +174,9 @@ function PowerStatus.Watch(model, callback)
 		end
 		local id = string.sub(base, #PowerStatus.PREFIX + 1)
 		local stacks = model:GetAttribute(base) or 0
+		if stacks <= 0 and (last[id] or 0) <= 0 then
+			return -- the timer or kit of a mark that isn't there (being applied or removed)
+		end
 		local untilT = model:GetAttribute(base .. "_Until")
 		local kitName = model:GetAttribute(base .. "_Kit")
 		local def = Map.Get(id, kitName)

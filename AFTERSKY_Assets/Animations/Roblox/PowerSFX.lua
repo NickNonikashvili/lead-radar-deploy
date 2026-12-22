@@ -13,6 +13,10 @@
 	  PowerSFX.PlayAt(character, "musashi/clack")             -- by hand (state sounds: a dial step, a stack)
 	  PowerSFX.PlayUI("shared/recast_tick")                    -- 2D, local player only (recast window, UI)
 
+	Contact sounds (cues on Hitstop_<Tier> and Payoff markers) play only when a hit lands: PowerSFX listens to
+	PowerHitstop.OnLanded and plays the clip's impact on the first victim and its payoff sting on the attacker.
+	A whiff keeps its swing and stays free of impact sounds.
+
 	No audio ships yet: ids without an asset are skipped silently (PowerSFX.Debug = true prints them once).
 	Sound ids: "shared/<name>" from the shared library, "<kit>/<name>" from each kit's palette
 	(Spec/Ability_Upgrades.md lists every kit's palette).
@@ -231,6 +235,9 @@ local function onMarker(animator, track, markerName)
 	if type(clipName) ~= "string" then
 		return
 	end
+	if markerName == "Payoff" or string.sub(markerName, 1, 8) == "Hitstop_" then
+		return -- contact: PowerSFX.Contact plays these when the hit lands
+	end
 	local cues = cuesFor(clipName)
 	local list = cues and cues[markerName]
 	local character = animator.Character
@@ -239,6 +246,23 @@ local function onMarker(animator, track, markerName)
 	end
 	for _, id in ipairs(list) do
 		PowerSFX.PlayAt(character, id, { Track = track })
+	end
+end
+
+--[[ Contact(attacker, victims, tier, payoff, clipName)   a hit landed (called through PowerHitstop.OnLanded): the
+	clip's sounds on Hitstop_<tier> at the first victim (else the attacker), its Payoff sounds at the attacker. ]]
+function PowerSFX.Contact(attacker, victims, tier, payoff, clipName)
+	local cues = clipName and cuesFor(clipName) or {}
+	local at = (victims and victims[1]) or attacker
+	if tier and at then
+		for _, id in ipairs(cues["Hitstop_" .. tier] or { "shared/impact_" .. string.lower(tier) }) do
+			PowerSFX.PlayAt(at, id)
+		end
+	end
+	if payoff and attacker then
+		for _, id in ipairs(cues.Payoff or { "shared/payoff" }) do
+			PowerSFX.PlayAt(attacker, id)
+		end
 	end
 end
 
@@ -277,6 +301,13 @@ function PowerSFX.Start()
 		return
 	end
 	started = true
+	local hs = script.Parent:FindFirstChild("PowerHitstop")
+	if hs then
+		local ok, Hitstop = pcall(require, hs)
+		if ok then
+			Hitstop.OnLanded(PowerSFX.Contact)
+		end
+	end
 	local Rep = nil
 	local m = script.Parent:FindFirstChild("AnimationReplication")
 	if m then

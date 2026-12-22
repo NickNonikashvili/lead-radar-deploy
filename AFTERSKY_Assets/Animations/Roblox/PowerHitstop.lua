@@ -12,7 +12,8 @@
 	      task.delay(h.t, function()
 	          local victims = hitbox(...)                                 -- your hit detection
 	          if #victims > 0 then
-	              Hitstop.Confirm(attackerCharacter, victims, h.tier, h.payoff)   -- every client freezes them
+	              -- every client freezes them, plays the impact sound and flashes a payoff
+	              Hitstop.Confirm(attackerCharacter, victims, h.tier, h.payoff, "Musashi_X_S1")
 	          end
 	      end)
 	  end
@@ -22,6 +23,9 @@
 	  Hitstop.Start({ Preview = true })     -- test places without a server: every Hitstop_ marker freezes as if
 	                                        --   it landed (never use Preview in a live game)
 	  Hitstop.Freeze(character, 0.1)        -- by hand
+	  Hitstop.OnLanded(function(attacker, victims, tier, payoff, clipName) ... end)   -- a hit landed (PowerSFX and
+	                                        --   PowerVFX use this for impact sounds and the payoff flash)
+	Require this module on the server at start-up: that creates the RemoteEvent the clients wait for.
 
 	Settings: Enabled, Scale (multiplies every freeze), CameraShake (Heavy and Ultimate hits on the local player's
 	character jiggle Humanoid.CameraOffset for the freeze; never moves the camera itself).
@@ -234,8 +238,20 @@ function Hitstop.Extend(characterOrAnimator, seconds)
 	freezeAnimator(animatorOf(characterOrAnimator), seconds or Hitstop.Seconds.Payoff, true)
 end
 
+-- Listeners for landed hits: fn(attacker, victims, tier, payoff, clipName). Runs on the client, once per hit.
+local landed = {}
+function Hitstop.OnLanded(fn)
+	table.insert(landed, fn)
+end
+
+local function fireLanded(...)
+	for _, fn in ipairs(landed) do
+		task.spawn(fn, ...)
+	end
+end
+
 -- Freeze the attacker and every victim for the tier's time (client side; the server calls Confirm instead).
-function Hitstop.Apply(attacker, victims, tier, payoff)
+function Hitstop.Apply(attacker, victims, tier, payoff, clipName)
 	local seconds = Hitstop.SecondsFor(tier, payoff)
 	if attacker then
 		Hitstop.Freeze(attacker, seconds, tier)
@@ -243,6 +259,7 @@ function Hitstop.Apply(attacker, victims, tier, payoff)
 	for _, v in ipairs(victims or {}) do
 		Hitstop.Freeze(v, seconds, tier)
 	end
+	fireLanded(attacker, victims or {}, tier, payoff == true, clipName)
 	return seconds
 end
 
@@ -257,15 +274,21 @@ local function remote(create)
 	return r
 end
 
---[[ Confirm(attackerCharacter, victims, tier, payoff?) -> seconds   (server) a hit landed: every client freezes the
-	attacker and the victims. Victims: a list of character models. ]]
-function Hitstop.Confirm(attacker, victims, tier, payoff)
+-- The server makes the remote as soon as it requires this module, so clients can connect before the first hit.
+if IS_SERVER then
+	remote(true)
+end
+
+--[[ Confirm(attackerCharacter, victims, tier, payoff?, clipName?) -> seconds   (server) a hit landed: every client
+	freezes the attacker and the victims. Victims: a list of character models. clipName (the clip that hit) lets
+	PowerSFX play that clip's own impact and payoff sounds. ]]
+function Hitstop.Confirm(attacker, victims, tier, payoff, clipName)
 	local seconds = Hitstop.SecondsFor(tier, payoff)
 	if IS_SERVER then
 		local r = remote(true)
-		r:FireAllClients(attacker, victims or {}, tier, payoff == true)
+		r:FireAllClients(attacker, victims or {}, tier, payoff == true, clipName)
 	else
-		Hitstop.Apply(attacker, victims, tier, payoff)
+		Hitstop.Apply(attacker, victims, tier, payoff, clipName)
 	end
 	return seconds
 end
@@ -281,16 +304,20 @@ function Hitstop.Start(options)
 	started = true
 	options = options or {}
 	task.spawn(function()
-		local r = ReplicatedStorage:WaitForChild(Hitstop.REMOTE_NAME, 30)
-		if r then
-			r.OnClientEvent:Connect(function(attacker, victims, tier, payoff)
-				if typeof(attacker) == "Instance" or attacker == nil then
-					Hitstop.Apply(attacker, type(victims) == "table" and victims or {}, tostring(tier), payoff == true)
-				end
-			end)
-		elseif not options.Preview then
-			warn("[PowerHitstop] no " .. Hitstop.REMOTE_NAME .. " remote: call Hitstop.Confirm on the server once")
+		if options.Preview then
+			return -- no server in preview mode
 		end
+		local r = ReplicatedStorage:WaitForChild(Hitstop.REMOTE_NAME, 15)
+		if not r then
+			warn("[PowerHitstop] require PowerHitstop on the server: no " .. Hitstop.REMOTE_NAME .. " remote yet")
+			r = ReplicatedStorage:WaitForChild(Hitstop.REMOTE_NAME) -- keep waiting; it may still come
+		end
+		r.OnClientEvent:Connect(function(attacker, victims, tier, payoff, clipName)
+			if typeof(attacker) == "Instance" or attacker == nil then
+				Hitstop.Apply(attacker, type(victims) == "table" and victims or {}, tostring(tier), payoff == true,
+					type(clipName) == "string" and clipName or nil)
+			end
+		end)
 	end)
 	if options.Preview then
 		local function hook(character)
@@ -299,12 +326,15 @@ function Hitstop.Start(options)
 				if not animator or type(animator.MarkerReached) ~= "table" then
 					return
 				end
-				animator.MarkerReached:Connect(function(_track, name)
+				animator.MarkerReached:Connect(function(track, name)
 					local tier = string.match(name, "^Hitstop_(%a+)$")
+					local clipName = type(track) == "table" and track.Name or nil
 					if tier then
 						Hitstop.Freeze(animator, Hitstop.SecondsFor(tier, false), tier)
+						fireLanded(character, {}, tier, false, clipName)
 					elseif name == "Payoff" then
 						task.defer(Hitstop.Extend, animator, Hitstop.Seconds.Payoff * Hitstop.Scale)
+						fireLanded(character, {}, nil, true, clipName)
 					end
 				end)
 			end)

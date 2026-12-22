@@ -37,8 +37,8 @@
 	                                            --   (Musashi's lit ring); nil clears it
 
 	v5 clips: stage clips (<Kit>_<Key>_S<i>) fire the move's own Layers on their markers; variant clips
-	(<Kit>_<Key>_<Variant>) and extra clips (M1 holds, passives, forms) have their own recipes. A "Payoff" marker
-	flashes a white outline on the caster (Highlights setting). Hitstop and sound are separate modules:
+	(<Kit>_<Key>_<Variant>) and extra clips (M1 holds, passives, forms) have their own recipes. A landed
+	payoff (PowerHitstop.Confirm with payoff = true) flashes a white outline on the caster (Highlights setting). Hitstop and sound are separate modules:
 	PowerHitstop.lua and PowerSFX.lua.
 	  PowerVFX.HitSpark(hitPos, PowerVFX.Map.Get("Musashi", "Z"))   -- small impact burst where a target was hit
 
@@ -5513,9 +5513,6 @@ local function onMarker(animator, track, markerName)
 	if not info or not character or not character.Parent then
 		return
 	end
-	if markerName == "Payoff" then
-		payoffFlash(character)
-	end
 	local opts = autoOptions(character, info)
 	local recipe = withOverride(character, info.recipe)
 	if markerName == "VFX_ChargeLoop" and info.phase == "Charge" then
@@ -5607,6 +5604,17 @@ function PowerVFX.Start(options)
 	end
 	started = true
 	startOptions = options or {}
+	local hs = script.Parent:FindFirstChild("PowerHitstop")
+	if hs then
+		local ok, Hitstop = pcall(require, hs)
+		if ok then
+			Hitstop.OnLanded(function(attacker, _victims, _tier, payoff)
+				if payoff and PowerVFX.Enabled then
+					payoffFlash(attacker)
+				end
+			end)
+		end
+	end
 	local Rep = replication()
 	if startOptions.HookAnimators ~= false then
 		local newAnimator = DataAnimator.new
