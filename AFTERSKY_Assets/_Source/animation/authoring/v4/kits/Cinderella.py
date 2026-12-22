@@ -135,8 +135,8 @@ Z = Move(
                   aim=(-0.35, -0.85, -0.4), feet=wide(0.95)), ease="inout",
           fx=[FX("burst", anchor="front", dist=3, size=1.6, count=14, dur=0.6, color="main", motif="dust")]),
         # gather: down low, the broom slid under the pile
-        K(0.16, S(lt=(-26, 0, 0), lt_p=(0, -0.9, 0), ut=(-10, 0, 0), head=(18, 0, 0), R=(0.3, -0.55, -0.55, 0.75),
-                  aim=(0.0, -0.7, -0.7), feet=squat(1.0)), ease="inout", label="gather", hold=0.08, tremble=1.4,
+        K(0.18, S(lt=(-28, 0, 0), lt_p=(0, -0.95, 0), ut=(-10, 0, 0), head=(18, 0, 0), R=(0.3, -0.55, -0.55, 0.75),
+                  aim=(0.0, -0.7, -0.7), feet=squat(1.0)), ease="inout", label="gather", hold=0.1, tremble=1.4,
           fx=[FX("charge", anchor="tip", size=2.4, dur=0.5, color="main")]),
         # the big scoop: ash and lentils flung into a 25-stud cone
         K(0.1, S(lt=(6, 0, 0), lt_p=(0, -0.4, 0), ut=(8, 0, 0), head=(-8, 0, 0), R=(0.2, 0.45, -0.85, 0.95),
@@ -578,7 +578,7 @@ KICK2 = Extra("Kick2", Clip([
     K(0.1, S(lt=(-16, 0, 0), lt_p=(0, -0.7, 0), ut=(-6, 0, 0), head=(10, 0, 0), R=(0.6, 0.3, 0.3, 0.75),
              aim=(0.25, 0.9, 0.3), one_hand=True, L=(-0.55, -0.4, -0.3, 0.8), lw=(0, 0, 0), feet=squat(0.9))),
     # ...and a spinning sweep with the left leg straight out low along the floor
-    K(0.24, S(lt=(-22, 0, 10), lt_p=(0, -0.62, 0), ut=(-8, 0, 6), head=(10, 0, -6), R=(0.65, 0.3, 0.3, 0.75),
+    K(0.24, S(lt=(-22, 0, 10), lt_p=(0, -0.3, 0), ut=(-8, 0, 6), head=(10, 0, -6), R=(0.65, 0.3, 0.3, 0.75),
               aim=(0.25, 0.9, 0.3), one_hand=True, L=(-0.5, -0.55, -0.1, 0.8), lw=(0, 0, 0), feet=one_leg("R", 1.0),
               legs=knee_lift("L", hip=55, knee=-5)), spin=-360, ease="inout",
       hitstop=0.06, hit=(-0.08, 0.04), mark="ComboWindow@+0.1", sfx=[snd("kick", -0.08)],
@@ -593,7 +593,7 @@ KICK2 = Extra("Kick2", Clip([
 KICK3 = Extra("Kick3", Clip([
     # leaning back, the right leg swung up in a high crescent...
     K(0.12, S(lt=(-4, -20, 0), lt_p=(0, -0.3, 0), ut=(2, -16, 0), head=(0, 16, 0), R=(0.55, 0.35, 0.3, 0.75),
-              aim=(0.25, 0.9, 0.3), one_hand=True, L=(-0.8, 0.2, 0.0, 0.9), lw=(0, 0, 0), feet=lunge("L", 0.9))),
+              aim=(0.25, 0.9, 0.3), one_hand=True, L=(-0.8, 0.2, 0.0, 0.9), lw=(0, 0, 0), feet=stand(0.7))),
     K(0.1, S(lt=(16, 24, 0), lt_p=(0, -0.15, 0), ut=(8, 18, 0), head=(4, -20, 0), R=(0.6, 0.4, 0.3, 0.8),
              aim=(0.25, 0.9, 0.3), one_hand=True, L=(-0.85, 0.35, 0.1, 0.95), lw=(0, 0, 0), feet=one_leg("L", 1.0),
              legs=knee_lift("R", hip=115, knee=-6)),

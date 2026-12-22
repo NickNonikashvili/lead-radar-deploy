@@ -246,10 +246,12 @@ _FIST_UP = S(lt=(-8, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), head=(10, 0, 0), 
              aim=(0, -0.7, -0.7), L=(-0.25, 1, 0.1, 0.92), feet=lunge("L", 1.0))
 
 
-def _jab(side, dist):
-    return K(0.12, S(lt=(-12, 8 * side, 0), lt_p=(0, -0.6, 0), ut=(-4, 6 * side, 0), head=(8, 0, 0),
-                     R=(0.1 + 0.15 * side, 0.15, -0.95, 1), aim=(0.15 * side, -0.2, -0.95), L=(-0.4, -0.2, -0.5, 0.7),
-                     feet=lunge("L", 1.3)), snap=0.12, hit=True, tier="Light",
+def _jab(side, dist, low):
+    # the point thrust at each boarder's target in turn: out to her right or left, high or low, the body turning with it
+    return K(0.12, S(lt=(-10 - 8 * low, -18 * side, 0), lt_p=(0, -0.5 - 0.2 * low, 0), ut=(-4 - 6 * low, -12 * side, 0),
+                     head=(8 + 8 * low, -14 * side, 0), R=(0.55 * side, 0.2 - 0.45 * low, -0.8, 1),
+                     aim=(0.6 * side, 0.05 - 0.45 * low, -0.8), L=(-0.45, 0.1 - 0.4 * low, 0.1, 0.75),
+                     feet=lunge("L", 1.2 + 0.2 * low)), snap=0.12, hit=True, tier="Light",
              fx=[FX("burst", anchor="front", dist=dist, size=1.6, count=12, dur=0.5, color="main", motif="ember"),
                  FX("slash", anchor="front", dist=dist, radius=3, arc=120, tilt=60 * side, spin=side, width=0.8,
                     dur=0.2, color="second")])
@@ -305,8 +307,8 @@ C = Move(
     release=Clip([
         K(0, _REACH),
         # "Board!": the dao swept up and forward over her head...
-        K(0.12, S(lt=(-10, 0, 0), lt_p=(0, -0.5, 0), ut=(-4, 0, 0), head=(8, 0, 0), R=(0.2, 0.9, -0.4, 1),
-                  aim=(0.1, 0.6, -0.8), L=(-0.4, -0.2, -0.6, 0.7), feet=lunge("L", 1.2)), ease="out",
+        K(0.16, S(lt=(4, 0, 0), lt_p=(0, -0.3, 0), ut=(6, 0, 0), head=(-6, 0, 0), R=(0.2, 1, -0.2, 1),
+                  aim=(0.1, 0.8, -0.6), L=(-0.5, 0.2, -0.3, 0.75), feet=lunge("L", 1.1)), ease="out", hold=0.08,
           sfx=["ching_shih/boarders_swing"],
           fx=[FX("summon", anchor="front", dist=12, count=6, size=4, dur=3.0, color="main")]),
         # ...chopped down at the 12-stud area, then five quick jabs conducting the boarding axes
@@ -314,7 +316,7 @@ C = Move(
                  aim=(0, -0.3, -0.95), L=(-0.4, -0.2, -0.5, 0.7), feet=lunge("L", 1.4)), snap=0.15, hit=True,
           tier="Light",
           fx=[FX("ring", anchor="front", dist=12, radius=12, width=1.2, dur=0.6, color="main")]),
-        _jab(1, 10), _jab(-1, 14), _jab(1, 12), _jab(-1, 9), _jab(1, 13),
+        _jab(1, 10, 0), _jab(-1, 14, 1), _jab(1, 12, 1), _jab(-1, 9, 0), _jab(1, 13, 0.5),
         K(0.3, _SHOULDERED, ease="inout", hold=0.3),
     ], notes="Hold: \"Board!\" - the dao chopped at a 12-stud area and five jabs conduct six boarding-axe hits; the "
              "boarders cling on for 3 s (8% slow each)."),
@@ -524,11 +526,11 @@ AWAKEN = Clip([
 # Passive, Plunder Registered: an enemy below 30% who moves away from her is Marked. She snaps the dao point after
 # the deserter, head turned to follow them, and a red flag pops over their head. Upper body, over anything.
 FLAG_MARK = Extra("FlagMark", Clip([
-    K(0.1, S(lt=(0, -16, 0), lt_p=(0, -0.2, 0), ut=(2, -20, 0), head=(4, 30, 0), R=(0.55, 0.35, -0.75, 1),
-             aim=(0.5, 0.3, -0.8), L=HIP_L, feet=stand(0.65)), ease="out", sfx=["ching_shih/flag_mark"],
+    K(0.1, S(lt=(0, -16, 0), lt_p=(0, -0.2, 0), ut=(2, -20, 0), head=(4, 30, 0), R=(0.8, 0.4, -0.45, 1),
+             aim=(0.85, 0.35, -0.4), L=HIP_L, feet=stand(0.65)), ease="out", sfx=["ching_shih/flag_mark"],
       fx=[FX("burst", anchor="tip", size=1.2, count=10, dur=0.5, color="main", motif="ember")]),
-    K(0.26, S(lt=(0, -16, 0), lt_p=(0, -0.2, 0), ut=(2, -20, 0), head=(6, 32, 0), R=(0.58, 0.32, -0.75, 1),
-              aim=(0.52, 0.28, -0.8), L=HIP_L, feet=stand(0.65)), ease="inout"),
+    K(0.26, S(lt=(0, -16, 0), lt_p=(0, -0.2, 0), ut=(2, -20, 0), head=(6, 32, 0), R=(0.82, 0.38, -0.45, 1),
+              aim=(0.87, 0.33, -0.4), L=HIP_L, feet=stand(0.65)), ease="inout"),
     K(0.2, S(lt=(2, -10, 6), lt_p=(0, -0.2, 0), ut=(4, -6, 0), head=(4, 8, 0), L=HIP_L, feet=stand(0.7),
              **SHOULDER), ease="inout"),
 ], mask="upper", end_rest=False, notes="Passive: the dao point snapped after a fleeing enemy - Marked with a red "

@@ -645,14 +645,16 @@ SHIMMER = Extra("HeatShimmer", Clip([
 ], notes="Passive: an M1 passes through him as heat shimmer; he barely leans aside, arms still crossed, wavering."),
     role="passive")
 
-# Body tell of the dial: late in the day (hours 9-12) he idles old - stooped, a hand on an unseen staff (loop). At
-# Sunrise he stands young again in the crossed arms.
+# Body tell of the dial: late in the day (hours 9-12) he idles old - leaning with both hands stacked on an unseen staff
+# planted at his right, head bowed, breathing slow and tired (loop). At Sunrise he stands young again.
+EVENING_A = S(lt=(-8, 10, 0), lt_p=(0, -0.4, 0), ut=(-14, -6, 0), head=(24, 4, 0), R=(0.35, -0.05, -0.55, 0.6),
+              rw=(0, 0, -20), L=(0.22, 0.02, -0.55, 0.55), lw=(0, 0, -30), feet=stand(0.45))
 EVENING = Extra("Evening", Clip([
-    K(0, OLD),
-    K(0.7, tweak(OLD, lt=(-26, 0, 2), ut=(-24, 0, 2), head=(22, 0, -4)), ease="inout"),
-    K(0.7, OLD, ease="inout"),
-], loop=True, notes="Late in the dial (loop): stooped and old, one hand on an unseen staff, the other at his back."),
-    role="loop")
+    K(0, EVENING_A),
+    K(0.8, tweak(EVENING_A, ut=(-8, -6, 0), head=(16, 2, 0), lt_p=(0, -0.37, 0)), ease="inout"),
+    K(0.8, EVENING_A, ease="inout"),
+], loop=True, notes="Late in the dial (loop): old, leaning with both hands stacked on an unseen staff at his right, "
+                    "head bowed, a slow tired breath."), role="loop")
 
 KIT = Kit("The Sun Who Sails", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
           extras=[SUNRISE, SUNSET, SHIMMER, EVENING],
