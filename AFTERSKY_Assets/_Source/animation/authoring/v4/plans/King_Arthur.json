@@ -1,0 +1,315 @@
+{
+  "kit": "King Arthur",
+  "identity": "The once and future king: he fills the twelve seats of the Round Table with allies or spectral knights, and every filled seat makes his sword, his table and the Lady's arm stronger.",
+  "signature": {
+    "name": "The Round Table",
+    "rule": "Every ally within 35 studs is Sworn and takes a seat (10% less damage to them, +2.5% damage to Arthur per filled seat, max +30% at 12). With no ally Sworn, spectral knights take empty seats, one every 3 s in combat (max 6: Kay, Gawain, Lancelot, Percival, Bedivere, Galahad), fading 8 s after combat. X reach, C heal, V knights and F echo-blades scale with filled seats.",
+    "hud": "Twelve seat pips in a ring round his portrait: gold for a Sworn ally (with their name in gold letters), silver-blue for a spectral knight (with the knight's name), dark when empty. The count sits in the middle; at 8 the ring turns bright gold (V hits at tier 5).",
+    "body_tell": "Enemies read his seats from any angle: a ring of twelve seat glyphs circles his feet, lit gold or silver-blue for each filled seat, and the spectral knights stand in a half circle behind him with raised swords. Each time a seat fills he salutes it, hilt to his lips and blade straight up (SeatKnight overlay). Sworn allies carry a thin gold thread to him and a small seat glyph at their feet.",
+    "marks": "Kneeling enemies (X) show a gold ring pressing them to one knee with a 0.6 s timer ring, then a chained-boot icon (no jump or dash) with a 1.5 s ring. Dazzled enemies (C) show a white sun icon with a 2 s ring. Sought enemies (C hold) show a gold chalice icon with a 6 s ring and an outline seen through walls.",
+    "sound": "A single gold chime as each seat fills, a step higher per seat; a bright bell chord when the twelfth fills or the ring turns gold at eight; a soft falling chime when a spectral knight fades. The scabbard ward is a warm shield ring."
+  },
+  "passive": "Worth Ten Swords: damage over time deals 40% less to him and to Sworn allies within 15 studs. Once per 45 s a hit that would drop him under 25% leaves him at 25% behind a scabbard ward worth 12% of his max health for 3 s. Its visible action is the ScabbardWard passive clip: driven to one knee, he sweeps the scabbard up across his chest and a golden ward flares, then he rises behind it (scabbard_ward sound).",
+  "m1": "The four v4 Excalibur cuts are kept (forehand flat cut, backhand diagonal, the fencer's lunge-thrust, the two-handed crosscut on a hop that knocks back 6 studs); the lunge was re-staged from a short step so it no longer dips through the floor. With no ally near, the crosscut seats a spectral knight at once (SeatKnight overlay). The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "A javelin wind-up, and at 0.50 s he hurls Excalibur 35 studs straight ahead; at 0.78 s a stone and anvil burst up round it, knocking enemies within 8 studs back 8 studs (tier 2). He points at the stone where his sword stands. Lock 1.14 s.",
+      "recasts": [
+        {
+          "name": "Draw the Sword",
+          "desc": "Press Z again (1.5 s window here; the design asks 4 s, see the report): he flies 35 studs to the stone, strains at the hilt and rips Excalibur free in a rising cut: a 12-stud arc that pops enemies 6 studs up (Heavy, Payoff) and gives every Sworn ally within 35 studs a 6%-max-health shield for 4 s. The choice: dive in for the pop-up and the shields (and land where enemies are waiting by the stone), or stay back, let the sword fly home (Recall) and keep the 20% refund.",
+          "new": false
+        }
+      ],
+      "tail": "Rightwise king born: the sword held up to the sky, a fist at his chest.",
+      "hitstop": "Stone burst Medium; the draw Heavy + Payoff (it cashes the stone)",
+      "warning": "The javelin wind-up and the whirring throw: the sword flies straight, so sidestep it; the stone then shows where he will land.",
+      "hold": "Charge up to 1 s. Hand-authored release: a two-handed heave from behind his head throws it 55 studs; a bigger stone heaves up (14-stud burst, tier 3) and the sword stands in it for 4 s, slowing everyone within 10 studs by 30% as they strain at the hilt. Draw the Sword works from it too."
+    },
+    "X": {
+      "stage1": "The blade raised flat overhead (the 0.34 s tell), laid on the left shoulder at 0.53 s, swung over and laid on the right at 0.88 s, in a 12-stud arc (+1 stud per filled seat, max +12): enemies hit Kneel 0.6 s (can't act), then can't jump or dash for 1.5 s and take +15% from his next hit. A combo starter that pins instead of launching. Lock 1.16 s.",
+      "recasts": [],
+      "tail": "Arise: the point planted before him, both hands on the pommel, chin up.",
+      "hitstop": "First tap Medium; the second tap Heavy (the pin)",
+      "warning": "The blade raised flat overhead with a shimmering ring: step out of the 12-stud arc, or block (a block stops the Kneel).",
+      "hold": "Hand-authored release (aim at an ally within 30 studs): the flat laid gently on their left shoulder, then the right, then the hilt raised to his lips in salute: for 8 s they are a Knight of the Table (two seats, a 12% shield, +15% to enemies he made Kneel). The library makes every hold release carry a hit window, so the salute has a Light one: game code applies the knighting there and deals no damage."
+    },
+    "C": {
+      "stage1": "Kneeling in prayer on the planted sword as the sky darkens (a faint 24-stud ring at the press), his head snaps up at the thunderclap at 0.49 s and a 24-stud sunbeam falls round him for 4 s; he rises into it reaching for the veiled Grail and turns after it round the rim. Radiant ticks at 0.49, 0.79 and 1.09 s (tier 3 total), enemies inside are dazzled 2 s (far vision washes white), Sworn allies inside heal 2% max health per filled seat over the 4 s and are cleansed. Lock 1.39 s.",
+      "recasts": [],
+      "tail": "Both hands on the hilt, the sword raised straight up into the light as the beam pours down.",
+      "hitstop": "Radiant ticks Light",
+      "warning": "The sky darkens over him kneeling, then the thunderclap: the beam doesn't move, step out of its 24 studs.",
+      "hold": "Swear the Quest. Hand-authored release: the hilt raised to his lips, the sword swept round the circle as a knight of light rides out to each enemy within 40 studs (one per filled seat, max 6), then levelled ahead: they are Sought for 6 s. The required release hit window (Light) is where game code applies Sought; it deals no damage."
+    },
+    "V": {
+      "stage1": "A leap and the sword driven into the floor: at 0.32 s a 40-stud round table of gold light and its 12 seat-marks draw on the ground 30 studs ahead (the 1 s warning). He blows the hunting horn as a knight of light rises at every filled seat, signals with the sword and sweeps it down at the centre: at 1.30 s every knight strikes inward at once (tier 4, tier 5 with 8+ seats) and pulls everyone 10 studs toward the centre. Lock 1.46 s.",
+      "recasts": [
+        {
+          "name": "Blades Crossed",
+          "desc": "On hit only, a 0.7 s window: he holds the sword crosswise overhead and every knight's blade crosses over the centre where the enemies were just pulled, a crash of steel on the whole cluster (tier 2, Payoff, knockdown). The choice: cash the pull on a packed group, or keep the 20% refund and let them scatter.",
+          "new": true
+        }
+      ],
+      "tail": "He rests the blade on his shoulder and surveys the table.",
+      "hitstop": "The inward strike Heavy; Blades Crossed Medium + Payoff (it cashes the pull)",
+      "warning": "The gold rim and twelve seat-marks drawn on the ground and the hunting horn, a full second before the strike: leave the circle.",
+      "hold": "Hand-authored release: he drives the sword in at his own feet and a 30-stud table forms round him; he wrenches it up and sweeps it round as every knight thrusts outward, knocking enemies 20 studs away, while Sworn allies inside gain a 10% shield for 5 s."
+    },
+    "F": {
+      "stage1": "Super armour from the press to the draw-under. A deep crouch and at 0.49 s he hurls Excalibur at the sky as lake mist floods a 70-stud circle and a bell tolls (1.2 s). The arm in white samite rises with a 60-stud blade; each stroke is traced in mist first: LEFT at 1.66 s, RIGHT at 1.92 s, a leap and OVERHEAD at 2.51 s with an echo-blade per filled seat (+4% each), knockback 8 per stroke. At 2.81 s the hand draws the sword under, pulling everyone inside 15 studs inward (1.0 s stun at the centre). Player cap 55% of max health per cast.",
+      "recasts": [],
+      "tail": "Head bowed on one knee while the mere settles, then he rises and the sword is back in his hand.",
+      "hitstop": "Left and right strokes Heavy; the overhead Ultimate + Payoff (the echo-blades cash every filled seat); the draw-under Heavy",
+      "warning": "The darkening sky, the tolling bell and the mist flooding 70 studs for 1.2 s; then every stroke is traced in mist before it falls: jump the low sweeps, step out of the overhead line.",
+      "hold": "Hand-authored release: he raises the scabbard high in his free hand (he and Sworn allies inside take 25% less damage for the 3 s) while his sword hand conducts the three strokes and the draw-under; head bowed, then the sword returns."
+    },
+    "Awaken": {
+      "stage1": "Asleep on the barge to Avalon (a bell over the water), hands folded on the hilt; he breathes, wakes and sits up, rises through a kneel and lifts Excalibur to the sky with a bright ringing note: the once and future king returns (model swap, the crown).",
+      "recasts": [],
+      "tail": "The red-dragon cloak swept round in a full turn to a horn call, then Excalibur levelled at the world.",
+      "hitstop": "none",
+      "warning": "The darkening sky and drifting apple blossom while he lies on the barge."
+    }
+  },
+  "extras": [
+    {
+      "clip": "King_Arthur_ScabbardWard",
+      "role": "passive",
+      "desc": "Worth Ten Swords: driven to one knee he sweeps the scabbard up across his chest, a golden ward flares, and he rises behind it."
+    },
+    {
+      "clip": "King_Arthur_SeatKnight",
+      "role": "overlay",
+      "desc": "A seat fills (upper body): he salutes it, hilt to his lips and blade up, then sweeps it to his side as a knight of light appears behind him."
+    },
+    {
+      "clip": "King_Arthur_Z_Recall",
+      "role": "outcome",
+      "desc": "No draw in time: an open hand held out to the stone, Excalibur whirls back into his raised hand, and he spins it down to a low salute."
+    }
+  ],
+  "pairs": [
+    {
+      "setup": "Z: Rightwise King Born (the stone)",
+      "payoff": "Z recast: Draw the Sword",
+      "result": "He lands on the stone and rips the sword free: a Heavy pop-up with Payoff and a shield on every Sworn ally, the start of the combo."
+    },
+    {
+      "setup": "Z draw pop-up, then M1 x3",
+      "payoff": "X: Kneel, Rise a Knight",
+      "result": "Enemies falling from the pop-up are pressed to one knee: 0.6 s pin, no jump or dash for 1.5 s, +15% from his next hit."
+    },
+    {
+      "setup": "X Kneel (no jump or dash for 1.5 s)",
+      "payoff": "V: The Table with No Head",
+      "result": "Kneeling enemies can't leave the circle in its 1 s warning: the inward strike lands (Heavy) and pulls them all to the centre."
+    },
+    {
+      "setup": "V pull (everyone 10 studs closer to the centre)",
+      "payoff": "V recast: Blades Crossed",
+      "result": "The knights' blades cross over the packed centre: Medium + Payoff and a knockdown on the whole cluster."
+    },
+    {
+      "setup": "V pull or Blades Crossed (a group in one place)",
+      "payoff": "C: The Grail Comes to Camelot",
+      "result": "The beam falls on the group while they are dazzled 2 s, and every Sworn ally inside heals 2% per filled seat."
+    },
+    {
+      "setup": "Filled seats (allies Sworn, or spectral knights seated; X hold fills two)",
+      "payoff": "F: Thrice Brandished Above the Mere",
+      "result": "An echo-blade per seat on the overhead stroke (+4% each): Ultimate + Payoff, and with 8+ seats V hits at tier 5 too."
+    }
+  ],
+  "status": [
+    {
+      "id": "Round_Table",
+      "on": "self",
+      "icon": "Twelve seat pips round his portrait (gold = Sworn ally, silver-blue = spectral knight)",
+      "duration_s": null,
+      "sound": "king_arthur/seat_filled",
+      "desc": "+2.5% damage per filled seat (max +30%); scales X reach, C heal, V knights, F echo-blades."
+    },
+    {
+      "id": "Sworn",
+      "on": "target",
+      "icon": "A small gold seat glyph at the ally's feet and a gold thread to Arthur",
+      "duration_s": null,
+      "sound": "king_arthur/seat_filled",
+      "desc": "Allies within 35 studs: 10% less damage, 40% less damage over time within 15 studs of him."
+    },
+    {
+      "id": "Spectral_Knight",
+      "on": "self",
+      "icon": "A silver-blue knight silhouette in a seat pip, fading 8 s after combat",
+      "duration_s": 8,
+      "sound": "king_arthur/seat_filled",
+      "desc": "Fills an empty seat when no ally is Sworn: one every 3 s in combat, max 6."
+    },
+    {
+      "id": "Kneel",
+      "on": "target",
+      "icon": "A gold ring pressing them to one knee, 0.6 s ring; then a chained-boot icon, 1.5 s ring",
+      "duration_s": 0.6,
+      "sound": "king_arthur/kneel",
+      "desc": "Can't act 0.6 s, then no jump or dash 1.5 s; +15% from Arthur's next hit."
+    },
+    {
+      "id": "Dazzled",
+      "on": "target",
+      "icon": "A white sun over the head with a 2 s ring",
+      "duration_s": 2,
+      "sound": "king_arthur/thunderclap",
+      "desc": "C: far vision washes white beyond 15 studs."
+    },
+    {
+      "id": "Sought",
+      "on": "target",
+      "icon": "A gold chalice over the head with a 6 s ring, outlined through walls",
+      "duration_s": 6,
+      "sound": "king_arthur/quest_ride",
+      "desc": "C hold: revealed and +12% damage from Arthur and Sworn allies."
+    },
+    {
+      "id": "Knight_of_the_Table",
+      "on": "target",
+      "icon": "A gold surcoat with a red dragon on the ally, 8 s ring",
+      "duration_s": 8,
+      "sound": "king_arthur/seat_filled",
+      "desc": "X hold: fills two seats, a 12% shield, +15% to enemies he made Kneel."
+    },
+    {
+      "id": "Sword_in_the_Stone",
+      "on": "zone",
+      "icon": "A grey stone and anvil with the sword in it and a ring of gold letters, 4 s ring",
+      "duration_s": 4,
+      "sound": "king_arthur/stone_burst",
+      "desc": "Z: where he lands if he draws; the hold version slows enemies within 10 studs by 30%."
+    },
+    {
+      "id": "Scabbard_Ward",
+      "on": "self",
+      "icon": "A gold scabbard over the health bar with a 3 s ring (45 s cooldown)",
+      "duration_s": 3,
+      "sound": "king_arthur/scabbard_ward",
+      "desc": "Worth Ten Swords: the save at 25% health and a 12% ward."
+    }
+  ],
+  "sounds": [
+    {
+      "id": "king_arthur/sword_throw",
+      "group": "telegraph",
+      "desc": "Z: Excalibur hurled spinning, a ringing whirr that flies straight."
+    },
+    {
+      "id": "king_arthur/stone_burst",
+      "group": "impact",
+      "desc": "Z: a stone and anvil bursting up, a ring of gold letters chiming."
+    },
+    {
+      "id": "king_arthur/sword_draw",
+      "group": "impact",
+      "desc": "Z recast and Awakening: the bright ringing note as the sword comes free."
+    },
+    {
+      "id": "king_arthur/recall",
+      "group": "swing",
+      "desc": "Z outcome: the sword whistling back out of the stone into his hand."
+    },
+    {
+      "id": "king_arthur/blade_raise",
+      "group": "telegraph",
+      "desc": "X: the blade raised flat overhead with a shimmering ring."
+    },
+    {
+      "id": "king_arthur/flat_tap",
+      "group": "impact",
+      "desc": "X: a bell-like tap of the flat of the blade on a shoulder."
+    },
+    {
+      "id": "king_arthur/kneel",
+      "group": "state",
+      "desc": "X: a gold ring pressing down, a heavy settling thud."
+    },
+    {
+      "id": "king_arthur/thunderclap",
+      "group": "telegraph",
+      "desc": "C: a thunderclap that shakes the hall."
+    },
+    {
+      "id": "king_arthur/grail_hum",
+      "group": "loop",
+      "desc": "C: the sunbeam and the veiled Grail gliding, a soft shimmering hum of light (no voices)."
+    },
+    {
+      "id": "king_arthur/quest_ride",
+      "group": "swing",
+      "desc": "C hold: knights of light riding out, a rush of hooves and jingling harness."
+    },
+    {
+      "id": "king_arthur/table_draw",
+      "group": "telegraph",
+      "desc": "V: the round table and twelve seat-marks drawing on the ground, a rising run of rune chimes."
+    },
+    {
+      "id": "king_arthur/horn",
+      "group": "telegraph",
+      "desc": "V and Awakening: a hunting horn call, heard across the arena."
+    },
+    {
+      "id": "king_arthur/blades_strike",
+      "group": "impact",
+      "desc": "V: every knight striking inward at once, a great crash of steel."
+    },
+    {
+      "id": "king_arthur/blades_cross",
+      "group": "impact",
+      "desc": "V recast: the knights' blades crossing over the centre, a long ringing clash."
+    },
+    {
+      "id": "king_arthur/mere_bell",
+      "group": "telegraph",
+      "desc": "F and Awakening: a deep bell tolling over still water as the mist floods."
+    },
+    {
+      "id": "king_arthur/samite_stroke",
+      "group": "swing",
+      "desc": "F: a 60-stud blade sweeping the lake, a roar of spray."
+    },
+    {
+      "id": "king_arthur/draw_under",
+      "group": "impact",
+      "desc": "F: the hand drawing the sword under, rushing water and a low bell."
+    },
+    {
+      "id": "king_arthur/seat_filled",
+      "group": "state",
+      "desc": "A seat fills: a single gold chime, a step higher per seat."
+    },
+    {
+      "id": "king_arthur/scabbard_ward",
+      "group": "state",
+      "desc": "Passive and F hold: the scabbard ward, a warm shield ring."
+    },
+    {
+      "id": "king_arthur/payoff",
+      "group": "payoff",
+      "desc": "Payoff sting: a ringing blade and a bright brass note."
+    },
+    {
+      "id": "king_arthur/hero_V",
+      "group": "state",
+      "desc": "The knights of light rising at every seat, a clatter of armour and raised swords."
+    },
+    {
+      "id": "king_arthur/hero_F",
+      "group": "state",
+      "desc": "The arm in white samite rising from the mere, water pouring off it and a shimmering chord."
+    },
+    {
+      "id": "king_arthur/hero_Awaken",
+      "group": "state",
+      "desc": "The once and future king returns: a bright crown of light and a swelling brass chord."
+    }
+  ]
+}

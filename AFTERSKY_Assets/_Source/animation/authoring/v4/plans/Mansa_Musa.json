@@ -1,0 +1,142 @@
+{
+  "kit": "Mansa_Musa",
+  "identity": "The richest king who ever lived: every blow earns Gold, every hold spends it on a grander version of the move, and the gold he scatters on the ground makes his enemies' strength worth nothing.",
+  "signature": {
+    "name": "The Treasury",
+    "rule": "He earns Gold (max 100, 150 Awakened): +5 per move hit, +2 per M1 hit and +2 per second in combat. Holding a move Pays its Gold cost for its upgraded version (Z 20, X 30, V 40; C's hold Borrows instead). Half of every Payment, and the nugget, the heralds' slam, the caravan's camels and the F rain, scatter gold patches on the ground for 6 s: Inflation. Enemies standing in gold deal 20% less damage and pay 30% more stamina for dashes and sidesteps (does not stack; 30% in F's gilded area).",
+    "hud": "A stack of gold coins beside the cooldowns with the number (0-100). Each holdable move icon has a small price tag (20, 30, 40) that turns gold when he can afford it and grey when he can't. A Payment makes the stack drop with a pour of coins. In debt (C hold) a red ledger band shows the 75 owed with a 10 s ring; his earnings fill it first. Enemies see the coin stack over his head as a small gold crown that grows brighter with his Gold (so they can read how much the F will spend).",
+    "body_tell": "His staff head and robe trim glow brighter the more Gold he holds; at 100 gold dust drifts off his sleeves. Every Payment: he flips a coin up off his thumb and catches it while the price pours out of his sleeve (the Payment upper-body overlay). In debt: head bowed over a little ledger in his left hand, a thumb running down the figures (the InDebt overlay loop) until it is repaid. M1s that slip through him (passive): his body slips aside in a puff of gold dust (DustSlip).",
+    "marks": "On the ground: gold patches (an 8-stud disc of glittering coins, 6 s; a patch about to be crashed by C glows brighter for 0.4 s). On targets: Inflated (a small spinning coin at the feet while they stand in gold), Knocked Down (boulder, 0.6 s), Launched (heralds' slam and geysers, 8 studs), Slowed (M1 4, 20% for 1.5 s), and the F gilded area (cooldown hourglass in gold). On him: Debt (a red ledger icon with a 10 s ring) and Debt Due (slowed 30% for 3 s if unpaid).",
+    "sound": "Gold earned: a tiny coin clink per hit (game code, gold_earned). Payment: gold_pay (coins poured out of a sleeve, a flipped coin's ring). A patch lands: inflation (coins scattering). Borrow: debt_signed (a quill scratch and a heavy purse). Debt unpaid: debt_due (a ledger slammed shut)."
+  },
+  "passive": "Five Hundred Heralds: M1s from players without Iron Will pass through him as drifting gold dust (6 stamina each): the DustSlip passive clip, dust_slip. Allies within 30 studs gain +10% Star Dust from kills, and an ally who walks through one of his gold patches picks up a coin that heals 3% max health (once per patch).",
+  "m1": "Kept as v4: a left straight punch in a puff of gold dust, the pommel punch with the staff's butt, a hop and a dropping left hammerfist, and the one-handed backhand diagonal from over the left shoulder that scatters coins (slows 20% for 1.5 s).",
+  "moves": {
+    "Z": {
+      "stage1": "The Atlas Nugget: the Catalan Atlas pose, the nugget held up to the world (nugget_glint), a bowler's wind-up, an underhand bowl lobbing it 45 studs (nugget_lob, Release at 0.71 s), and the staff thumped as it bounces once and bursts at 0.99 s into an 8-stud gold patch (nugget_burst, inflation, Light, 0.4 s stagger). Lock 1.09 s.",
+      "recasts": [],
+      "hold": "(Pay 20 Gold) The nugget swells into a boulder: both hands low under it and a shove, it rolls 50 studs (boulder_roll, Medium, Release at 0.39 s), knocking down everyone it flattens for 0.6 s and leaving a gold trail of Inflation.",
+      "tail": "Arms opened wide: take it, there is plenty.",
+      "hitstop": "Nugget burst Light; boulder Medium",
+      "warning": "The nugget held up high with a glint, then the bowler's wind-up; the lob arcs, so step aside after the first bounce."
+    },
+    "X": {
+      "stage1": "Staffs of Gold Before Him: the staff raised in proclamation (herald_horns) as the spectral heralds go ahead; he gathers low and surfs forward side-on on a 35-stud river of gold dust (dust_surf; untargetable from 0.56 s for 0.4 s), hops up at the end and drives the staff butt into the ground at 1.08 s: the heralds' staffs slam in a 12-stud ring, launching 8 studs and leaving a gold patch (staff_slam, inflation, Heavy). Lock 1.2 s.",
+      "recasts": [],
+      "hold": "(Pay 30 Gold) A first slam where he stands (Medium), a beckon over his shoulder to up to 3 allies, the stream carries them all 35 studs and the staffs slam again at the far end (Heavy).",
+      "tail": "He rises with the staff planted, a hand on his heart.",
+      "hitstop": "Slam Heavy; the hold's first slam Medium",
+      "warning": "The staff raised in proclamation and the heralds' line, which shows where the ring lands."
+    },
+    "C": {
+      "stage1": "The Cairo Market: arms out as a pair of scales, tipping left and right (scale_tip); the scale crashes and he presses the market down (every patch within 50 studs glows brighter for 0.4 s), then jerks both arms up at 0.97 s: each patch erupts in a 10-stud geyser of coins launching 8 studs (coin_geyser, Medium) and refunds 5 Gold. Lock 1.21 s.",
+      "recasts": [
+        {
+          "name": "Second Wave",
+          "desc": "Within 1.0 s of a hit, while they are still in the air: a whirl of the staff and every crashed spot erupts once more under whoever is above it (staff_whirl, coin_geyser, Medium, Payoff: a juggle), but those spots refund no Gold. Juggle them now, or keep the 5 Gold per patch for a Payment.",
+          "new": true
+        }
+      ],
+      "hold": "Borrow from the moneylenders: an open palm held out, beckoning (loop); a heavy purse drops into it (+50 Gold now, debt_signed) and he signs the debt in the air with the staff tip with a flourish: he owes 75 within 10 s (the InDebt overlay plays until it is repaid; unpaid, he is slowed 30% for 3 s, debt_due).",
+      "tail": "He cups a hand and catches the coins as they rain back down, looking up.",
+      "hitstop": "Geysers Medium; Second Wave Medium (Payoff)",
+      "warning": "The tipping scales and the deep press: the patches glow for 0.4 s before they erupt."
+    },
+    "V": {
+      "stage1": "The Caravan Circles the King: the staff planted in both hands as twelve gold-laden camels gather 18 studs out (caravan_bells, hero caravan), a hand circling high over his head, then a stately procession turn in four quarter-steps, each tap of the staff shoving the ring (camel_shove, Light at 0.68, 0.88, 1.08 and 1.28 s). The ring then circles him for 6 s, moving with him at 70% speed, spilling a patch per camel per second. Lock 1.38 s.",
+      "recasts": [
+        {
+          "name": "Drive Out",
+          "desc": "Any time in the next 1.5 s: both arms flung wide and the ring lurches out to 26 studs, shoving everyone it crosses 12 studs (Medium, Payoff). A bigger shelter for its remaining time, but with wider gaps. Left alone it keeps its tight 18-stud ring.",
+          "new": true
+        }
+      ],
+      "hold": "(Pay 40 Gold) He sweeps the caravan outward with an open palm, turning a full circle as the ring grows from 10 to 40 studs over 2 s (Light shoves), then raps the staff down: the camels kneel and burst their saddlebags, 12 gold patches in a ring (Medium, inflation).",
+      "tail": "The king at the centre of his caravan: staff planted, a hand on his heart.",
+      "hitstop": "Quarter-step shoves Light; Drive Out Medium (Payoff); hold sweep Light, saddlebags Medium",
+      "warning": "The caravan bells and the camels gathering into a ring; the two camel-wide gaps turn with it."
+    },
+    "F": {
+      "stage1": "Twelve Years of Cheap Gold: the staff raised high (throne_rise), a throne of gold dust rises under him and he sits (1.2 s windup, hero coin rain over 70 studs) and spends ALL his Gold; five handfuls flung from the throne (inflation, Light flinches from 1.41 s), he stands on the throne with the staff lifted overhead, then hauls it down at 4.21 s and the bullion falls out of the sky (bullion_drop, Ultimate, Payoff, knockdown 0.6 s). The area stays gilded for 8 s. Lock 4.41 s.",
+      "recasts": [],
+      "tail": "Enthroned again with the staff raised while the gold keeps pouring; the throne sinks and he steps off.",
+      "hitstop": "Handfuls Light; bullion Ultimate (Payoff)",
+      "warning": "The throne rising for 1.2 s; the edge of the 70-stud rain is marked in gold. His crown of Gold shows how much he will spend."
+    },
+    "Awaken": {
+      "stage1": "The King on the Catalan Atlas: a deep bow with a hand on his heart, the crown lifted high in both hands (nugget_glint, hero crown) and lowered onto his head (throne_rise, ModelSwap), then up into the air turning slowly with the nugget held up to the world like a small sun (hero sun).",
+      "recasts": [],
+      "tail": "He settles to the ground, staff planted, chin high.",
+      "hitstop": "None (non-contact)",
+      "warning": "The crown lifted high."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Z nugget: an 8-stud gold patch where it bursts (Inflation)",
+      "payoff": "M1 x4 and X while they stand in it",
+      "result": "They deal 20% less and pay 30% more stamina to dash out, so the heralds' slam catches them; the X slam adds its own patch."
+    },
+    {
+      "setup": "X heralds' slam: launched 8 studs",
+      "payoff": "Z hold (Pay 20): the boulder as they land",
+      "result": "The design combo: the boulder flattens them on landing (Medium, knockdown 0.6 s) and leaves a gold trail."
+    },
+    {
+      "setup": "Gold patches scattered under a group (nugget, slam, boulder trail, caravan camels)",
+      "payoff": "C The Cairo Market, then Second Wave",
+      "result": "Every patch erupts at once and launches whoever stands in it; the Second Wave juggles them again with the Payoff hitstop (at the cost of the refunds)."
+    },
+    {
+      "setup": "V caravan circling: enemies inside the ring cannot leave without being shoved",
+      "payoff": "Drive Out, then C",
+      "result": "Drive Out shoves the ones at the edge 12 studs into the gold the camels spilled (Payoff); C crashes the gold under them."
+    },
+    {
+      "setup": "C hold: Borrow 50 Gold (in debt 75)",
+      "payoff": "Immediately V hold (Pay 40) or X hold (Pay 30), then hit to repay",
+      "result": "An early upgraded cast he could not otherwise afford; every hit it lands (+5) pays the debt down before the 10 s slow."
+    },
+    {
+      "setup": "Fight until Gold is 50+ (the crown over his head glows)",
+      "payoff": "F Twelve Years of Cheap Gold",
+      "result": "Full tier 5 rain and the bullion drop with the Ultimate Payoff hitstop; the gilded area raises Inflation to 30% and slows their cooldowns."
+    }
+  ],
+  "status": [
+    {"id": "Mansa_Musa_Gold", "on": "self", "icon": "Coin stack with a number", "duration_s": null, "sound": "mansa_musa/gold_earned", "desc": "Gold 0-100 (150 Awakened): +5 per move hit, +2 per M1 hit, +2 per second in combat."},
+    {"id": "Mansa_Musa_Payment", "on": "self", "icon": "Coins pouring from a price tag", "duration_s": 0.5, "sound": "mansa_musa/gold_pay", "desc": "A hold Paid its Gold cost (Payment overlay); half the payment scatters as a patch."},
+    {"id": "Mansa_Musa_Debt", "on": "self", "icon": "Red ledger with a 10 s ring", "duration_s": 10, "sound": "mansa_musa/debt_signed", "desc": "Owes 75 Gold; earnings repay it first (InDebt overlay)."},
+    {"id": "Mansa_Musa_DebtDue", "on": "self", "icon": "Ledger slammed shut", "duration_s": 3, "sound": "mansa_musa/debt_due", "desc": "Debt not repaid in 10 s: slowed 30% for 3 s."},
+    {"id": "Mansa_Musa_GoldPatch", "on": "zone", "icon": "Disc of glittering coins", "duration_s": 6, "sound": "mansa_musa/inflation", "desc": "Inflation: enemies inside deal 20% less damage and pay 30% more stamina to dash or sidestep; allies pick up a 3% heal coin once."},
+    {"id": "Mansa_Musa_Inflated", "on": "target", "icon": "Spinning coin at the feet", "duration_s": null, "sound": "mansa_musa/inflation", "desc": "Standing in his gold (30% in the F gilded area, where cooldowns also tick 25% slower)."},
+    {"id": "Mansa_Musa_KnockedDown", "on": "target", "icon": "Gold boulder", "duration_s": 0.6, "sound": "mansa_musa/boulder_roll", "desc": "Boulder or bullion knockdown."},
+    {"id": "Mansa_Musa_Slowed", "on": "target", "icon": "Scattered coins", "duration_s": 1.5, "sound": "mansa_musa/inflation", "desc": "M1 4: 20% slow."}
+  ],
+  "sounds": [
+    {"id": "mansa_musa/nugget_glint", "group": "telegraph", "desc": "A bright golden glint and a held choral note."},
+    {"id": "mansa_musa/herald_horns", "group": "telegraph", "desc": "A short fanfare of long horns from the heralds."},
+    {"id": "mansa_musa/scale_tip", "group": "telegraph", "desc": "Brass scale pans clinking as they tip."},
+    {"id": "mansa_musa/caravan_bells", "group": "telegraph", "desc": "Camel bells and a low groan of the caravan."},
+    {"id": "mansa_musa/throne_rise", "group": "telegraph", "desc": "A rising shimmer of gold dust swirling into a throne."},
+    {"id": "mansa_musa/nugget_lob", "group": "swing", "desc": "A heavy underhand whoosh."},
+    {"id": "mansa_musa/dust_surf", "group": "swing", "desc": "A rushing hiss of a river of gold dust."},
+    {"id": "mansa_musa/staff_whirl", "group": "swing", "desc": "A gold staff whirled flat: a deep whoom."},
+    {"id": "mansa_musa/boulder_roll", "group": "swing", "desc": "A heavy golden boulder rumbling as it rolls."},
+    {"id": "mansa_musa/nugget_burst", "group": "impact", "desc": "A bounce and a burst of coins."},
+    {"id": "mansa_musa/staff_slam", "group": "impact", "desc": "The staff butt driven into the ground with a ring of staffs striking at once."},
+    {"id": "mansa_musa/coin_geyser", "group": "impact", "desc": "A geyser of coins erupting with a cash-register clatter."},
+    {"id": "mansa_musa/camel_shove", "group": "impact", "desc": "A camel's shoulder bump and a jingle of saddlebags."},
+    {"id": "mansa_musa/bullion_drop", "group": "impact", "desc": "Gold bars crashing down out of the sky with a huge metallic boom."},
+    {"id": "mansa_musa/payoff", "group": "payoff", "desc": "Payoff sting: a cascade of coins landing on a brass plate."},
+    {"id": "mansa_musa/hero_V", "group": "payoff", "desc": "The caravan forming: bells, hooves and a drum."},
+    {"id": "mansa_musa/hero_F", "group": "payoff", "desc": "Coin rain: a long glittering downpour of gold."},
+    {"id": "mansa_musa/hero_Awaken", "group": "payoff", "desc": "The crown settling and a small sun of gold igniting."},
+    {"id": "mansa_musa/gold_earned", "group": "state", "desc": "A tiny coin clink when Gold is earned."},
+    {"id": "mansa_musa/gold_pay", "group": "state", "desc": "A Payment: coins poured out of a sleeve and a flipped coin's ring."},
+    {"id": "mansa_musa/inflation", "group": "state", "desc": "Coins scattering on the ground as a patch lands."},
+    {"id": "mansa_musa/debt_signed", "group": "state", "desc": "A heavy purse landing in a palm and a quill scratch."},
+    {"id": "mansa_musa/debt_due", "group": "state", "desc": "A ledger slammed shut."},
+    {"id": "mansa_musa/dust_slip", "group": "state", "desc": "A soft whisper of gold dust as an attack slips through him."}
+  ]
+}

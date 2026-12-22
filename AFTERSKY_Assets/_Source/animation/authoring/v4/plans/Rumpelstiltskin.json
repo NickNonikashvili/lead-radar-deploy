@@ -1,0 +1,316 @@
+{
+ "kit": "Rumpelstiltskin",
+ "identity": "The little bargainer of the mill: every hit signs a golden contract, every price comes due, and the only thing that can stop him is someone saying his name. Sign now, collect later; greed makes him tougher, but every full set of contracts is another chance to be guessed.",
+ "signature": {
+  "name": "The Three Prices",
+  "rule": "Hits from his moves and his fourth M1 sign a contract over the target's head (one per cast, max 3, 12 s each), and each new contract takes its price at once: the Necklace takes their newest buff for 8 s (or gives him +10% damage if they have none), the Ring adds 2 s to each of their running cooldowns and takes 2 s off his, and the Promise makes their next summon, construct or clone serve him while their next move restarts at double cooldown. If a target holding all three contracts lands a move on him, his name is guessed: their contracts void and he plays Guessed (stamps through the floor, stuck to the knees, 1.0 s stun).",
+  "hud": "A small parchment ledger by his health bar listing each signed enemy with three wax-seal slots (necklace, ring, promise) and the 12 s fuse of their oldest contract; the row of anyone holding all three glows red-gold with a '?' as a warning that one hit from them guesses his name. Under it, his Nobody Knows My Name damage reduction (+4% per contract held, up to 20%).",
+  "body_tell": "His nameplate reads '???' to enemies. A gold thread runs from his fingers to each enemy he holds a contract on (visible to everyone), and the plume of gold straw on his hat grows a notch per contract held, so enemies can count his greed at a glance. Each time a price is taken he plays Pocket (plucks it out of the air and tucks it into his coat).",
+  "marks": "Over each signed target's head: a little scroll with one to three wax seals (necklace, ring, promise) and a 12 s timer ring around it; the price taken flashes on the scroll as it is signed. At three seals the scroll unrolls and glows red-gold with a '?' (that target can guess his name). Contracts cashed in by Ka-Ching! or Stamp! burst into coins.",
+  "sound": "A quill scratch and wax-seal press on every new contract, then the price's own note: a pearl-string chime (Necklace), a tiny gold clink (Ring), a deep seal thunk (Promise). A parchment crumple when a contract runs out; an outraged floorboard crunch and straw poof when his name is guessed."
+ },
+ "passive": "Nobody Knows My Name: M1s from players without Iron Will pass through his whirl of straw and gold thread (5 stamina each): Whirl, an upper-body clip where his torso twists aside as the straw spins round him and he wags a finger (a dry straw rustle). His nameplate reads '???' to enemies, and every contract he holds on any enemy gives him +4% damage reduction (max 20%).",
+ "m1": "The four v4 gold-thread lashes are kept: an overhead whip-crack on one leg, a low backhand lash with the left hand, a hopping double crack that lands in a stamp (each with the gold thread twang), and the finisher, a two-handed spindle jab on a long lunge that signs a contract (quill and seal sound). Hitstops Light, Light, Light, Light; the finisher's sign is the setup for C. No M1 hold in the design.",
+ "moves": {
+  "Z": {
+   "stage1": "He plops down on a phantom stool as the straw-yellow wheel flickers up beside him (the warning, wheel sound), cranks it round with a whirr, springs up and fires three gold threads 35 studs along his aim, 0.15 s apart, sweeping them right to left (tier 2 each, the first hit signs). Lock 1.21 s. Hold (up to 1.2 s): the three threads are wound into one gleaming bobbin and lobbed 45 studs, bursting in a 10-stud gold tangle that signs everyone inside and slows them 30% for 2 s (the hold clip is the v4 auto release: the fire, bigger, and the wind-in).",
+   "recasts": [
+    {
+     "name": "Wind It In",
+     "desc": "Only if a thread connected, 0.6 s window: he snatches the three threads in both fists and winds them round his fist, reeling the target 8 studs toward him (0.4 s stagger, tier 1). Skip it to leave them at range with their new contract. 0.56 s.",
+     "new": true
+    }
+   ],
+   "tail": "He cackles silently, hopping on one leg with a hand on his belly, leaning back.",
+   "hitstop": "Threads Light; Wind It In Medium",
+   "warning": "The old wooden wheel of straw-yellow light spinning up beside him with three whirrs; the threads fly straight, so strafe sideways."
+  },
+  "X": {
+   "stage1": "He squats for a bale, heaves it over his head on wobbling legs, throws it 40 studs like a throw-in and flings his arms wide on tiptoe ('bigger!') as a 14-stud room of straw bursts up there (tier 1, 25% slow inside, 18 then 22 studs when chained within 15 s). Lock 1.14 s.",
+   "recasts": [
+    {
+     "name": "Turn to Gold!",
+     "desc": "1.2 s window, accepted from 0.6 s after the room lands: he snaps his fists shut and every strand flashes to gold, wrapping everyone still inside in a sheaf (0.8 s stun, tier 3) and signing them. Untouched, the straw turns gold by itself when the window closes, so the recast chooses the moment. 0.33 s.",
+     "new": true
+    }
+   ],
+   "tail": "He rubs his hands together greedily, then points a crooked finger at his golden room.",
+   "hitstop": "Room burst Light; Turn to Gold Heavy",
+   "warning": "Straw walls burst up in lantern light and glow for at least 0.6 s before they can turn (straw rustle): walk or dash out of the room."
+  },
+  "C": {
+   "stage1": "He pulls the ledger from his coat and flicks it open (parchment snap, the warning), runs a finger down the signatures, grabs every gold thread in both fists and hauls: every contract holder within 40 studs is yanked 10 studs toward him (tier 1, reel sound). Lock 1.26 s.",
+   "recasts": [
+    {
+     "name": "Ka-Ching!",
+     "desc": "1.0 s window: hand over hand, a second haul and a clap above his head cash in every contract on the yanked foes (tier 3 at one contract, tier 4 at three; each heals him 3% and takes 1 s off his cooldowns, then is gone). Skip it to keep the contracts and their prices running, at the risk of a full set guessing his name. 0.66 s.",
+     "new": true
+    }
+   ],
+   "tail": "He tips his hat and bows low, a hand sweeping down across his belly.",
+   "hitstop": "The yank Medium; Ka-Ching Heavy + Payoff",
+   "warning": "A long parchment unrolling in the air with its signatures glowing and gold threads snapping taut to every signed foe: let contracts run out or stay beyond 40 studs."
+  },
+  "V": {
+   "stage1": "Knee up and a stamp, pointing: a 20-stud spinning wheel of gold rises 30 studs ahead (0.8 s, wheel sound); he cranks its giant handle round with both hands as its threads lash everyone within 30 studs and draw them in (3 studs per second, tier 2 lashes), pirouettes with the threads and sinks into a coiled crouch. Lock 1.44 s. Hold: everything bigger.",
+   "recasts": [
+    {
+     "name": "The Last Turn",
+     "desc": "1.5 s window (game code keeps it open for the wheel's 3 s): he leaps into a sideways heel-click and the wheel makes its last turn now; everyone still within 30 studs is spun into gold straw (1.0 s stun, tier 4) and signed. Untouched, the last turn comes by itself when the 3 s run out. 0.38 s.",
+     "new": true
+    }
+   ],
+   "tail": "Ta-da: he lands with his arms wide, palms up, leaning back in glee as the gold straw settles.",
+   "hitstop": "Lashes Light; The Last Turn Heavy + Payoff",
+   "warning": "The wheel takes 0.8 s to rise and the pull is gentle: sprint straight out of the 30-stud ring, or break the wheel (20% of his max health)."
+  },
+  "F": {
+   "stage1": "Under super armour (his name can't be guessed mid-song): on one knee he rubs his hands over the kindling and blows, and the gold campfire roars up; he hops round it on one leg and the other, spins and sings with a hand at his mouth (a jaunty fiddle jig, no words) as his name spells itself in fifteen giant gold letters over a 60-stud circle; the letters crash down over 3 s, each a 6-stud burst on the enemy with the most contracts (0.2 s flinch, signs one more per hit). Lock 2.28 s.",
+   "recasts": [
+    {
+     "name": "Stamp!",
+     "desc": "1.5 s window (game code keeps it open through the 3 s of letters and stamps by itself when the last one lands): a high leap and a stamp so hard he sinks into the floor; every contract in the 60-stud circle cashes in as a gold-straw blast (tier 5, 1.2 s stun on three-contract holders). Super armour from the crouch to the pop. 1.67 s.",
+     "new": true
+    }
+   ],
+   "tail": "He pops out of the floor, lands and sweeps off his hat in a low bow.",
+   "hitstop": "Letters Light; the Stamp Ultimate + Payoff",
+   "warning": "The crackling gold bonfire and the jig; each letter's shadow lands 0.5 s before it does and chases whoever holds the most contracts. Leave the 60-stud circle during the song, or stun him before the stamp to cancel the cash-in."
+  },
+  "Awaken": {
+   "stage1": "Squatting, finger on his chin, guessing names; the giggle builds into hops; a 720 leap inside a whirlwind of spun gold (whirlwind sound) and the change at the model swap: his beard grows long and golden.",
+   "recasts": [],
+   "tail": "He strokes his golden beard, bows, wags a finger (not that name) and settles into the impish crouch.",
+   "hitstop": "none",
+   "warning": "A whirlwind of gold thread rising round him."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z Wind It In (reeled 8 studs, 0.4 s stagger, contract 1)",
+   "payoff": "M1 x4 at point-blank (the finisher signs contract 2)",
+   "result": "A full M1 chain on a target that started 35 studs away, and two contracts before they can answer."
+  },
+  {
+   "setup": "X Turn to Gold! (0.8 s stun, signed)",
+   "payoff": "C yank + Ka-Ching! while they're wrapped",
+   "result": "A stunned target can't step out of the 40-stud yank; cashing a three-contract target pays tier 4, heals 9% and takes 3 s off his cooldowns."
+  },
+  {
+   "setup": "V pull + The Last Turn (1.0 s stun, signed)",
+   "payoff": "F: the letters chase the most-contracted target, then Stamp!",
+   "result": "The wheel gathers a crowd into the circle; every letter lands on them and the stamp cashes every contract at tier 5 with a 1.2 s stun on full sets."
+  },
+  {
+   "setup": "Z hold bobbin (10-stud gold tangle, 30% slow for 2 s, signs everyone)",
+   "payoff": "X room dropped on top of the reeled target",
+   "result": "Slowed in the tangle, they can't walk out of the room in the 0.6 s before it turns gold."
+  },
+  {
+   "setup": "Three contracts on one target (Necklace + Ring + Promise)",
+   "payoff": "C Ka-Ching! before they can swing",
+   "result": "Cashing in voids the set, so the target loses the chance to guess his name while he takes the heal and cooldowns."
+  },
+  {
+   "setup": "Contracts held on several enemies (passive +4% each)",
+   "payoff": "Diving in with V while armoured by greed",
+   "result": "Up to 20% damage reduction while he cranks the wheel in the middle of a crowd."
+  }
+ ],
+ "status": [
+  {
+   "id": "Contract_Necklace",
+   "on": "target",
+   "icon": "A scroll with one wax seal stamped with a pearl necklace",
+   "duration_s": 12,
+   "sound": "rumpelstiltskin/necklace",
+   "desc": "First contract: their newest buff is taken for 8 s (or he gains +10% damage if they have none)."
+  },
+  {
+   "id": "Contract_Ring",
+   "on": "target",
+   "icon": "A scroll with a second seal stamped with a ring",
+   "duration_s": 12,
+   "sound": "rumpelstiltskin/ring",
+   "desc": "Second contract: +2 s on each of their running cooldowns, -2 s on his."
+  },
+  {
+   "id": "Contract_Promise",
+   "on": "target",
+   "icon": "A red-gold scroll with three seals and a '?'",
+   "duration_s": 12,
+   "sound": "rumpelstiltskin/promise",
+   "desc": "Third contract: their next summon, construct or clone serves him and their next move restarts at double cooldown. One move from them on him guesses his name."
+  },
+  {
+   "id": "Name_Guessed",
+   "on": "self",
+   "icon": "A broken quill over a puff of straw",
+   "duration_s": 1.0,
+   "sound": "rumpelstiltskin/guessed",
+   "desc": "A three-contract target landed a move: their contracts void and he is stuck to the knees in the floor (stun)."
+  },
+  {
+   "id": "Nobody_Knows",
+   "on": "self",
+   "icon": "A nameplate reading '???'",
+   "duration_s": null,
+   "sound": "rumpelstiltskin/whirl",
+   "desc": "+4% damage reduction per contract held (max 20%); non-Iron-Will M1s pass through his straw whirl for 5 stamina."
+  },
+  {
+   "id": "Straw_Room",
+   "on": "zone",
+   "icon": "A ring of piled straw",
+   "duration_s": 4,
+   "sound": "rumpelstiltskin/straw",
+   "desc": "X room: 25% slow inside; 14, 18 then 22 studs when chained within 15 s."
+  },
+  {
+   "id": "Gold_Sheaf",
+   "on": "target",
+   "icon": "A sheaf of gold straw",
+   "duration_s": 0.8,
+   "sound": "rumpelstiltskin/gold",
+   "desc": "Wrapped by Turn to Gold!: stunned and signed."
+  },
+  {
+   "id": "Spun_Gold",
+   "on": "target",
+   "icon": "A gold spinning wheel",
+   "duration_s": 1.0,
+   "sound": "rumpelstiltskin/bells",
+   "desc": "Caught by The Last Turn: stunned and signed."
+  },
+  {
+   "id": "Gold_Tangle",
+   "on": "target",
+   "icon": "A tangled gold bobbin",
+   "duration_s": 2,
+   "sound": "rumpelstiltskin/reel",
+   "desc": "Z hold: slowed 30% and signed."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "rumpelstiltskin/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a bright coin-shower jingle over a deep wooden mill-wheel thunk."
+  },
+  {
+   "id": "rumpelstiltskin/sign",
+   "group": "state",
+   "desc": "A contract signed: a quick quill scratch and a wax seal pressed."
+  },
+  {
+   "id": "rumpelstiltskin/necklace",
+   "group": "state",
+   "desc": "The Necklace price: a pearl-string chime."
+  },
+  {
+   "id": "rumpelstiltskin/ring",
+   "group": "state",
+   "desc": "The Ring price: a tiny gold ring clink with a clock tick."
+  },
+  {
+   "id": "rumpelstiltskin/promise",
+   "group": "state",
+   "desc": "The Promise price: a deep wax-seal thunk and a low bell; also the 'three seals' warning."
+  },
+  {
+   "id": "rumpelstiltskin/guessed",
+   "group": "state",
+   "desc": "Name guessed: an outraged floorboard crunch and a poof of straw."
+  },
+  {
+   "id": "rumpelstiltskin/expire",
+   "group": "state",
+   "desc": "A contract runs out: a soft parchment crumple."
+  },
+  {
+   "id": "rumpelstiltskin/whirl",
+   "group": "state",
+   "desc": "Passive whirl: a dry rustle of spinning straw as an M1 passes through; also the Awaken whirlwind."
+  },
+  {
+   "id": "rumpelstiltskin/hero_Z",
+   "group": "warning",
+   "desc": "The phantom spinning wheel flickering up: a wooden creak and a rising hum."
+  },
+  {
+   "id": "rumpelstiltskin/whirr",
+   "group": "warning",
+   "desc": "The wheel's crank going round: a quick wooden whirr."
+  },
+  {
+   "id": "rumpelstiltskin/thread",
+   "group": "swing",
+   "desc": "A gold thread fired or lashed: a bright humming twang-crack."
+  },
+  {
+   "id": "rumpelstiltskin/reel",
+   "group": "swing",
+   "desc": "Threads hauled in: a ratcheting bobbin reel."
+  },
+  {
+   "id": "rumpelstiltskin/straw",
+   "group": "warning",
+   "desc": "The straw room bursting up: a rustling whoomph with a glow hum."
+  },
+  {
+   "id": "rumpelstiltskin/gold",
+   "group": "payoff",
+   "desc": "Straw turning to gold: a shimmering sweep of tiny bells."
+  },
+  {
+   "id": "rumpelstiltskin/ledger",
+   "group": "warning",
+   "desc": "The ledger flicked open: a long parchment unroll and snap."
+  },
+  {
+   "id": "rumpelstiltskin/kaching",
+   "group": "payoff",
+   "desc": "Contracts cashed: a cash-drawer ka-ching and a cascade of coins."
+  },
+  {
+   "id": "rumpelstiltskin/hero_V",
+   "group": "warning",
+   "desc": "The giant wheel rising: creaking timber and a deep bell-like hum."
+  },
+  {
+   "id": "rumpelstiltskin/bells",
+   "group": "payoff",
+   "desc": "The Last Turn: a hundred tiny bells ringing at once."
+  },
+  {
+   "id": "rumpelstiltskin/fire",
+   "group": "warning",
+   "desc": "The gold campfire roaring up: a whoomph of crackling flame."
+  },
+  {
+   "id": "rumpelstiltskin/jig",
+   "group": "warning",
+   "desc": "The song: a jaunty fiddle jig round the fire (instrumental, no words)."
+  },
+  {
+   "id": "rumpelstiltskin/hero_F",
+   "group": "warning",
+   "desc": "His name spelling itself in the sky: fifteen rising glockenspiel notes."
+  },
+  {
+   "id": "rumpelstiltskin/stamp",
+   "group": "swing",
+   "desc": "The stamp through the floor: a cracking floorboard boom and a burst of straw."
+  },
+  {
+   "id": "rumpelstiltskin/pop",
+   "group": "swing",
+   "desc": "Popping out of the floor: a cork-like pop."
+  },
+  {
+   "id": "rumpelstiltskin/hero_Awaken",
+   "group": "state",
+   "desc": "The awakening whirlwind of spun gold: a swelling shimmer of strings and bells."
+  }
+ ]
+}

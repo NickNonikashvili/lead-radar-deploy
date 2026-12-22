@@ -1,0 +1,302 @@
+{
+ "kit": "The_Frog_Prince",
+ "identity": "Hop, bonk and slurp as a slippery little frog until the curse breaks, then fight as a dashing prince while Faithful Henry's iron bands crack like thunder for joy. The Frog chains splashes and bounces; breaking the curse (a wall, or the golden ball caught) is the goal every Frog move feeds.",
+ "signature": {
+  "name": "The Curse Breaks",
+  "rule": "He starts every life as the Frog (smaller hitbox, +40% jump) wearing Iron Henry's three bands: each absorbs one hit of up to 8% of his max health and snaps in a 10-stud shockwave (knockback 8), regrowing one every 8 s while he's a Frog. The curse breaks when he is knocked into a wall (by anyone) or catches his golden ball after it hit an enemy (X Catch!, V tail): CurseBreaks plays, he becomes the Prince for 14 s (+20% damage, Rapier1-4 M1s, the Prince variants of Z, X and C; Z and X cooldowns reset) and every band left snaps for joy at once. Then CurseReturns plays and the curse can break again after 20 s.",
+  "hud": "Three small iron bands around a heart icon by his health bar (each greys out when it snaps and refills with an 8 s ring as it regrows), and a golden-ball meter: as the Frog it shows whether the ball has bonked an enemy (glowing = catch it to break the curse); as the Prince it becomes a 14 s gold crown timer, then a 20 s grey cooldown before the curse can break again.",
+  "body_tell": "As the Frog, three grey iron bands of light circle his chest (enemies can count them) and a little gold crown hovers when the ball is 'live'; as the Prince he stands tall in a pond-green coat with a gold crown and his en garde stance, gold ribbons trailing his rapier. The change itself is a big pond-green flash with the bands cracking (CurseBreaks), and the return a puff of green smoke (CurseReturns).",
+  "marks": "Enemies bonked by the golden ball show a small spinning gold ball with a 0.5 s ring; enemies he's sitting on (C) wear him as a soggy crown with a 3 s ring; enemies in the well show a ring of mossy stones with a 1.0 s ring; Henry's shockwave targets show an iron-band crack icon.",
+  "sound": "A ringing iron CRACK for each band that snaps (three in a row when the curse breaks), a sparkling pop and rising harp glissando when the curse breaks, a deflating croak-poof when it returns, and a small anvil tink as a band regrows."
+ },
+ "passive": "The Well Under the Linden Tree: he swims as fast as he sprints and never runs out of breath. As the Frog, every landing from a jump or hop makes a 6-stud splash (light damage, the plitsch sound). Standing in water or rain doubles how fast Iron Henry's bands regrow (one every 4 s). No extra clip: the splash rides on his landings.",
+ "m1": "Frog: the four v4 clips are kept (squat-hop right slap and sideways backhand slap with the wet slap sound, the leaping two-palm slap into a splash, and the 10-stud tongue flick that tugs 3 studs, with the thwip), hitstops Light. Prince (new form extras): Rapier1 a quick straight extension, Rapier2 a moulinet cut over the head and down across, Rapier3 a spinning full-circle cut, Rapier4 a balestra hop into the fullest lunge that pushes 8 studs (into a wall: wall-splat), each with the rapier ting; Light, Light, Light, Medium.",
+ "moves": {
+  "Z": {
+   "stage1": "A bottom-wiggling crouch and the first frog hop, 18 studs, into a lily-pad splash (8-stud puddle hit, tier 2, the plitsch). Lock 0.88 s. Landing on an enemy bounces off their head (0.4 s stagger) for a free extra hop. Hold: spring 30 studs to a wall and stick (the v4 hold clip: all three hops, bigger). Variant Prince: three gliding fencing lunges of 14 studs, each piercing the line (tier 2), lock about 1.0 s, tail: a rapier salute.",
+   "recasts": [
+    {
+     "name": "Platsch",
+     "desc": "1.0 s window: the second hop, 18 studs, star-splayed, another 8-stud splash. 0.66 s.",
+     "new": false
+    },
+    {
+     "name": "Plitsch, Platsch!",
+     "desc": "1.0 s window after the second: the third and biggest hop with a forward somersault, landing in a great 12-stud splash (knock-up). 0.74 s.",
+     "new": false
+    }
+   ],
+   "tail": "The proud sit: upright, hands planted between his feet, chin up.",
+   "hitstop": "Splashes Light, Light, Medium; Prince lunges Light, Light, Medium",
+   "warning": "The wiggling crouch, then low fixed arcs with a lily-pad ripple where each hop will land: step out of the splash or swat him mid-hop."
+  },
+  "X": {
+   "stage1": "He dribbles the golden ball, cradles it low and tosses it two-handed 50 studs (the first bonk stuns 0.5 s, tier 3); his head follows every 'tink' as it banks off walls, floors and enemies (up to 4). Lock 1.27 s. Variant Prince: drops the ball onto his foot and volleys it 70 studs (first enemy knocked 18 studs back; into a wall: wall-splat 0.8 s), catches the rebound one-handed, lock about 0.8 s, tail: spins it on a fingertip.",
+   "recasts": [
+    {
+     "name": "Catch!",
+     "desc": "1.5 s window (the ball keeps rolling back for 4 s in game code): a crouch and a leaping overhead catch. If the ball bonked an enemy first, the curse breaks and every band he still wears snaps for joy in a 10-stud shockwave (knockback 8). 0.64 s.",
+     "new": false
+    }
+   ],
+   "tail": "He hugs the golden ball tight, swaying side to side.",
+   "hitstop": "Toss and bounces Light; the catch shockwave Medium + Payoff; Prince volley Medium",
+   "warning": "A gleaming golden ball tracing a sparkling arc with a bright tink on every bounce: fight in the open, or stand between him and the rolling ball and swat it away."
+  },
+  "C": {
+   "stage1": "Cheeks puff, the tongue zips 25 studs (thwip) and sticks; he dives along it and plops onto the target's head like a soggy crown, then two slurping bobs (tier 1 each). While he rides they're 20% slower and can't sprint. Lock 1.24 s. Hold: hop onto an ally's shoulder instead. Variant Prince: 'Henry!', a sweep of the hand and Faithful Henry steps in for 5 s (takes the next 2 hits aimed at the Prince, each a 12-stud shockwave, knockback 10), lock about 0.7 s, tail: en garde behind him.",
+   "recasts": [
+    {
+     "name": "Last Slurp",
+     "desc": "1.5 s window: two more bobs and one big final slurp (tier 2, knocked down) and he backflips off their head. Skip it and he rides on for the rest of the 3 s, until a dash shakes him off 15 studs (into a wall: the curse breaks), so the recast trades the chance of a curse break for a sure knockdown. 1.31 s.",
+     "new": true
+    }
+   ],
+   "tail": "He licks his lips, pleased with himself.",
+   "hitstop": "THWIP Medium; plop and slurps Light; Last Slurp Medium",
+   "warning": "Cheeks puffing with a gold glint before the thwip; dash to shake him off, away from walls."
+  },
+  "V": {
+   "stage1": "Kneeling, his finger draws a ring of mossy stones 30 studs ahead (18-stud circle, the stone-grind warning, 0.8 s); he stands, drops the golden ball in and peers over the edge as the bottomless well opens: everyone inside drops in (1.0 s stun, can't act or be targeted, tier 2). Lock 1.33 s. Hold: the well overflows around him (35-stud ring wave, 20-stud push).",
+   "recasts": [
+    {
+     "name": "Whoosh!",
+     "desc": "1.5 s window: he cups an ear for the plink and the fountain shoots everyone in the well 18 studs up now (tier 4); untouched, it blows by itself when the 1.0 s stun ends, so the recast picks the moment to launch them. 0.61 s.",
+     "new": true
+    }
+   ],
+   "tail": "The golden ball rains down out of the fountain: he catches it overhead and holds it up proudly (the curse breaks).",
+   "hitstop": "The drop Light; Whoosh Heavy + Payoff",
+   "warning": "The ring of old stones and linden leaves 0.8 s ahead: step out of it."
+  },
+  "F": {
+   "stage1": "Super armour throughout: a puffed frog croak, the carriage of eight white horses sweeps up (the carriage sound, 1.0 s tell), he hops onto its step and unfurls to full height as the Restored Prince (the change, curse_break; +30% damage and 40% bonus health for 20 s), a rapier salute, en garde; then Henry's three bands crack with a fencing lunge (25-stud ring, knockback 10), a spinning thrust (40 studs, knockback 15) and a leaping plant on one knee (55 studs, 1.2 s stun, tier 5). Lock 4.52 s.",
+   "recasts": [],
+   "tail": "He rises for a courtly bow, the hat swept out.",
+   "hitstop": "Cracks Medium, Medium; the plant Ultimate + Payoff",
+   "warning": "The white-horse carriage arriving (1 s) and each band's iron crack: get past 55 studs before the third, or jump each low ring. When the 20 s end he's a Frog with no bands for 8 s."
+  },
+  "Awaken": {
+   "stage1": "Seated swaying in the carriage (the carriage sound), he stands and waves, crouches and leaps into a somersault as the white horse charges past (the change at the model swap).",
+   "recasts": [],
+   "tail": "A courtly bow, one playful frog hop, en garde.",
+   "hitstop": "none",
+   "warning": "The white horse of light charging past."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X toss: first bonk (0.5 s stun)",
+   "payoff": "Z hop onto their head (bounce, 0.4 s stagger) then M1 x3",
+   "result": "A stunned target can't step out of the landing; the head-bounce refunds a hop and chains into slaps."
+  },
+  {
+   "setup": "C sit on their head (20% slow, no sprint)",
+   "payoff": "Last Slurp knockdown, or wait for their dash to fling him into a wall",
+   "result": "Either a sure knockdown, or a curse break with every band snapping in their face."
+  },
+  {
+   "setup": "V well drop (1.0 s stun)",
+   "payoff": "Whoosh! launch, then the ball caught in the tail",
+   "result": "Everyone launched 18 studs up at tier 4 and the curse breaks: Z and X cooldowns reset for the Prince."
+  },
+  {
+   "setup": "Curse broken (Prince, 14 s)",
+   "payoff": "Prince X volley into a wall",
+   "result": "18-stud knockback into a 0.8 s wall-splat, then Rapier1-4 with the last thrust pinning them again."
+  },
+  {
+   "setup": "Henry steps in (Prince C)",
+   "payoff": "Prince Z lunges through the line",
+   "result": "Henry's 12-stud shockwaves knock attackers back while the three lunges pierce the regrouping crowd."
+  },
+  {
+   "setup": "X catch after a bonk (curse breaks, bands snap)",
+   "payoff": "F while the bands are already gone",
+   "result": "The ultimate's three cracks still fire from Henry; the Prince lasts its full 20 s with the bonus health covering the bandless Frog window."
+  }
+ ],
+ "status": [
+  {
+   "id": "Iron_Bands",
+   "on": "self",
+   "icon": "A heart with three iron bands",
+   "duration_s": null,
+   "sound": "the_frog_prince/band_snap",
+   "desc": "Up to three bands (Frog only): each absorbs one hit up to 8% max health and snaps in a 10-stud shockwave; one regrows every 8 s (4 s in water or rain)."
+  },
+  {
+   "id": "Prince",
+   "on": "self",
+   "icon": "A small gold crown",
+   "duration_s": 14,
+   "sound": "the_frog_prince/curse_break",
+   "desc": "Curse broken: +20% damage, rapier M1s, Prince Z/X/C; Z and X cooldowns reset."
+  },
+  {
+   "id": "Curse_Returns",
+   "on": "self",
+   "icon": "A grey frog silhouette",
+   "duration_s": 20,
+   "sound": "the_frog_prince/curse_return",
+   "desc": "Back to a frog; the curse can't break again for 20 s."
+  },
+  {
+   "id": "Bonked",
+   "on": "target",
+   "icon": "A spinning gold ball",
+   "duration_s": 0.5,
+   "sound": "the_frog_prince/tink",
+   "desc": "Stunned by the first bounce of the golden ball."
+  },
+  {
+   "id": "Soggy_Crown",
+   "on": "target",
+   "icon": "A frog sitting on a head",
+   "duration_s": 3,
+   "sound": "the_frog_prince/slurp",
+   "desc": "He's sitting on their head: 20% slower, can't sprint, slurped 6 times."
+  },
+  {
+   "id": "In_The_Well",
+   "on": "target",
+   "icon": "A ring of mossy stones",
+   "duration_s": 1.0,
+   "sound": "the_frog_prince/plink",
+   "desc": "Dropped into the well: stunned, can't act or be targeted, then launched 18 studs up."
+  },
+  {
+   "id": "Faithful_Henry",
+   "on": "self",
+   "icon": "An iron-banded heart",
+   "duration_s": 5,
+   "sound": "the_frog_prince/henry",
+   "desc": "Prince C: Henry takes the next 2 hits aimed at the Prince, each snapping a 12-stud shockwave (knockback 10)."
+  },
+  {
+   "id": "Restored_Prince",
+   "on": "self",
+   "icon": "A crown over eight white horses",
+   "duration_s": 20,
+   "sound": "the_frog_prince/carriage",
+   "desc": "F: curse broken, +30% damage, 40% bonus health, Prince Z/X/C."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "the_frog_prince/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a bright golden-ball ting over a deep, happy iron crack."
+  },
+  {
+   "id": "the_frog_prince/curse_break",
+   "group": "state",
+   "desc": "The curse breaks: a sparkling pop and a rising harp glissando."
+  },
+  {
+   "id": "the_frog_prince/curse_return",
+   "group": "state",
+   "desc": "The curse returns: a deflating croak-poof."
+  },
+  {
+   "id": "the_frog_prince/band_snap",
+   "group": "state",
+   "desc": "One of Henry's iron bands snapping: a ringing iron CRACK."
+  },
+  {
+   "id": "the_frog_prince/band_regrow",
+   "group": "state",
+   "desc": "A band regrows: a small anvil tink."
+  },
+  {
+   "id": "the_frog_prince/croak",
+   "group": "warning",
+   "desc": "The great frog croak that opens F: a deep, puffed ribbit."
+  },
+  {
+   "id": "the_frog_prince/carriage",
+   "group": "warning",
+   "desc": "The white-horse carriage arriving: hooves and jingling gold harness."
+  },
+  {
+   "id": "the_frog_prince/plitsch",
+   "group": "swing",
+   "desc": "A frog landing: a wet plitsch splash (also the passive landing splash and M1 3)."
+  },
+  {
+   "id": "the_frog_prince/splash",
+   "group": "swing",
+   "desc": "The great third-hop splash: a big plitsch-platsch."
+  },
+  {
+   "id": "the_frog_prince/slap",
+   "group": "swing",
+   "desc": "A webbed slap: a wet smack."
+  },
+  {
+   "id": "the_frog_prince/thwip",
+   "group": "swing",
+   "desc": "The tongue: a cartoon thwip."
+  },
+  {
+   "id": "the_frog_prince/slurp",
+   "group": "swing",
+   "desc": "Sitting on a head: a squelchy slurp."
+  },
+  {
+   "id": "the_frog_prince/tink",
+   "group": "warning",
+   "desc": "The golden ball bouncing: a bright tink."
+  },
+  {
+   "id": "the_frog_prince/catch",
+   "group": "state",
+   "desc": "The golden ball caught: a soft golden chime."
+  },
+  {
+   "id": "the_frog_prince/stones",
+   "group": "warning",
+   "desc": "The ring of mossy stones grinding up out of the ground."
+  },
+  {
+   "id": "the_frog_prince/plink",
+   "group": "warning",
+   "desc": "The ball dropping into the well: a far-off plink and echo."
+  },
+  {
+   "id": "the_frog_prince/fountain",
+   "group": "payoff",
+   "desc": "The fountain erupting: a whooshing geyser of water and sparkles."
+  },
+  {
+   "id": "the_frog_prince/rapier",
+   "group": "swing",
+   "desc": "The Prince's rapier: a thin bright swish and ting."
+  },
+  {
+   "id": "the_frog_prince/kick",
+   "group": "swing",
+   "desc": "The Prince's volley: a ringing golden-ball thump."
+  },
+  {
+   "id": "the_frog_prince/henry",
+   "group": "state",
+   "desc": "Faithful Henry steps in: a heavy iron footfall and a warm hum."
+  },
+  {
+   "id": "the_frog_prince/hero_C",
+   "group": "state",
+   "desc": "The soggy crown appearing as he plops onto a head: a wet plop and a tiny fanfare."
+  },
+  {
+   "id": "the_frog_prince/hero_F",
+   "group": "payoff",
+   "desc": "The iron chains snapping on the third crack: a cascade of breaking links."
+  },
+  {
+   "id": "the_frog_prince/hero_Awaken",
+   "group": "state",
+   "desc": "The white horse charging past: galloping hooves and a bright trumpet call."
+  }
+ ]
+}

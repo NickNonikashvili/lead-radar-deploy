@@ -1,0 +1,157 @@
+{
+ "kit": "Shapeshifting_Trickster",
+ "identity": "The gods' blood-brother who lies, laughs and changes skins: never standing square, weight on one hip, head cocked, a grin in every hold and a bit of mockery at the end of every attack. Light, quick and sly in four animal shapes, until they bind him, and then he shakes the earth.",
+ "signature": {
+  "name": "Many Shapes",
+  "rule": "Tap X to burst into the next animal (fly, salmon, seal, mare; hold X to choose) with that shape's entry move. Each shape has its own M1 and one trick, used by recasting X (once per shape): Fly stings an eyelid within 30 studs (cancels a hold or channel), Salmon leaps 50 studs (through water and windows), Seal snatches a shield of up to 15% max health from the nearest enemy, Mare gallops 60 studs drawing monsters and tugging nearby players' cameras. A shape lasts until he turns back (hold X: a 12-stud wildfire burst) or one hit takes 15% of his max health.",
+  "hud": "A four-segment shape wheel by his ability bar: the current animal's segment glows wildfire green, the next one (what a tap of X brings) is outlined orange, and each animal shows a small trick pip that greys out once its trick is spent. Under the wheel a thin crack bar fills with the damage of the biggest single hit he takes; at 15% of his max health it shatters and he drops out of the shape. A small neck icon with a 45 s ring shows his passive.",
+  "body_tell": "The animal itself is the tell (a glittering fly, a silver salmon, a sleek grey seal, a chestnut mare with a flame-orange mane), always with a wisp of green-orange wildfire trailing from it and his own cocked grin stitched faintly into its face. Each shift is a green-orange flash and a puff of wildfire coloured for the coming shape, so enemies read it before it lands. When a hit pushes the crack bar past half, his own silhouette flickers through the animal. Knocked out of a shape, he tumbles out of the flash holding his head (X_ShapeBroken): the moment to punish.",
+  "marks": "Targets: Sprigged enemies carry a tiny mistletoe sprig with white berries on their shoulder (Z, 4 s); a cracked-ice ring shows on anyone whose shield the dart popped; Mocked enemies wear a sneering orange rune-word over the head (C, 4 s), turned red and pinned on the one he singles out (Exposed, outlined through walls); netted enemies show green thread with orange knots over them (V), plus his footprint while he stands on the catch; chained attackers during F wear a green shackle. Zones: the 25-stud ash outline of the burned net, the 120-stud tremor lines 0.6 s before each quake and the 50-stud rune ring of the break-free blast.",
+  "sound": "Each shift is a wildfire pop with the coming animal's call layered on top (shapeshifting_trickster/shift: a buzz, a splash, a bark or a whinny); using a trick is a sly two-note whistle (trick); turning back is a whoomp of green wildfire (turn_back); being knocked out of a shape is a glassy crack and a yelp (shape_broken)."
+ },
+ "passive": "My Head, Not My Neck: once every 45 s a single hit over 25% of his max health deals only 25%. Visible action (NotMyNeck): the hit snaps his head back in a green flash, he clutches his throat, then taps his neck with two fingers and wags one at the attacker, laughing (not_my_neck, then laugh). The neck icon on his frame greys for 45 s. Form: +12% max health.",
+ "m1": "The four-trick knife string in his own shape is kept: a sly crouch whipping the knife up and out, a duck under the counter with a waist-high backhand slice, a spin into a roundhouse kick thumbing his nose, and a wildfire palm shoved into the chest (8 studs). The palm now keeps his yaw in the shoulders instead of the hips (it no longer sinks through the floor). Each animal's own M1 (stings, tail slaps, body slams, kicks) plays on its model. No hold M1 in the design text, so none was added.",
+ "moves": {
+  "Z": {
+   "stage1": "He plucks the mistletoe sprig from behind his ear (a leaf rustle and a giggle: the warning, shapeshifting_trickster/sprig_pluck), twirls it before his grin, throws one sly glance on tiptoe, cocks it by his shoulder and flicks it: a dart 100 studs (tier 2) that hits through invulnerability, immunity frames, revival windows and untargetable layers and pops one shield layer (two from an animal shape). Lock 1.12 s.",
+   "recasts": [
+    {
+     "name": "The Sprig Comes Home",
+     "desc": "On hit, 0.8 s window: he crooks a finger and snaps his hand shut at his chest: the sprig springs back out of the target to his hand, tugging them 8 studs his way (Payoff if it popped their shield). Choice: pull them into his net or knife now, or leave the sprig lodged (Sprigged 4 s) so the next hit anyone lands on them pops another shield layer, with the 20% refund.",
+     "new": true
+    }
+   ],
+   "tail": "A glance the other way on tiptoe, then a finger to his lips: shh.",
+   "hitstop": "Dart Light; The Sprig Comes Home Light + Payoff",
+   "warning": "The sprig plucked from behind his ear with a leaf rustle and a giggle, then a faint glint as it leaves his fingers."
+  },
+  "X": {
+   "stage1": "The Salmon (the plain tap): he curls small (the wildfire gathering: the warning), springs into a salmon's leap, flips head over heels through the green-orange flash of the shift (shift) and lands on all fours 45 studs on in a splash that knocks enemies 12 studs (tier 3), a combo starter. Lock 1.09 s. The Seal variant (X_Seal): belly-low, he dives into the ground through the shift and bursts up under the nearest enemy within 20 studs (tier 3, launch 6), then two flipper claps; lock 0.83 s. The Fly blinks 15 studs and the Mare rears and gallops 50 studs (X_FlyEntry, X_MareEntry).",
+   "recasts": [
+    {
+     "name": "Up the Waterfall (the shape's trick)",
+     "desc": "1.5 s window after the lock (the game keeps it open while he stays in the shape; once per shape): as the Salmon, he coils on all fours and arcs a 50-stud leap that doubles through water and windows, landing in a small splash that only pushes 4 studs (no damage). Choice: spend the trick now to chase or escape, or keep it for the getaway; the other shapes' tricks (sting, snatch a shield, gallop) take the same recast.",
+     "new": false
+    }
+   ],
+   "tail": "A shake of the head the other way, then he sits up on his heels, pleased with himself.",
+   "hitstop": "Salmon splash Medium; Seal burst Medium; trick splash Light",
+   "warning": "Curling small with green-orange wildfire gathering round him; the shift flash is coloured for the coming shape."
+  },
+  "C": {
+   "stage1": "A cup raised to the table (a clink: the warning, toast), head thrown back laughing, hands cupped to his mouth (0.3 s to leave the cone) and he roars the worst secret: a 40-stud cone (tier 3) that drops invisibility and disguises, halves each target's strongest buff and Mocks them for 4 s (20% less damage to anyone but him). Lock 1.33 s.",
+   "recasts": [
+    {
+     "name": "You, You and You",
+     "desc": "On hit, 0.8 s window: he jabs his finger at three guests in turn, and the last, long point singles out the Mocked enemy nearest it: their strongest buff is stripped outright and they are Exposed (outlined through walls) for 4 s (Payoff), but every other Mock ends at once. Choice: spread the shame over the whole cone, or pin it on the one who matters.",
+     "new": true
+    }
+   ],
+   "tail": "A deep, flourishing, entirely insincere bow.",
+   "hitstop": "Roar Medium; the singling-out point Medium + Payoff",
+   "warning": "The cup clink and laugh, then the cupped hands and a deep breath, 0.3 s before the roar (roar_insult)."
+  },
+  "V": {
+   "stage1": "The net whirled over his head (its hum: the warning, net_whirl), flung wide with both hands: a net of green fire 45 studs out catches every enemy in a 20-stud spread (tier 4), and he hauls it in hand over hand, dragging them 15 studs toward him (root 1 s). Lock 1.33 s.",
+   "recasts": [
+    {
+     "name": "Foot On It",
+     "desc": "On hit, 0.8 s window: he plants his front foot up on the catch, arms folded, grinning down: the root becomes 2 s and the caught can't use movement moves (Payoff). Choice: hold them for the team (and stand still himself), or skip it: the net lets go after 1 s, 20% of the cooldown comes back, and he is free to act at once.",
+     "new": true
+    }
+   ],
+   "tail": "He hops off the catch and dusts his palms together, smirking.",
+   "hitstop": "Net cast Medium; Foot On It Medium + Payoff",
+   "warning": "The net whirling over his head with a rising hum; the cast is a wide, slow throw."
+  },
+  "F": {
+   "stage1": "Committed under super armour (bound: rooted, CC-immune, 50% less damage): chains strike him to his knees with his arms dragged down behind him under the vast serpent (chains; the 1.5 s windup). Three times the venom falls and he writhes: each quake crosses 120 studs behind its tremor lines (0.6 s ahead, quake: jump to avoid it, tier 4, knockdown 0.5 s), and anyone who hits him is chained (root 1 s). He curls as the chains crack (chains_crack, 1.2 s warning) and bursts free in a 50-stud wildfire blast (tier 6, 1.5 s stun; Ultimate, Payoff on the knocked-down and the chained), super armour ending 0.3 s after. Lock 5.35 s.",
+   "recasts": [],
+   "tail": "He straightens, hands on his hips, and laughs at the sky.",
+   "hitstop": "First two quakes Medium; third quake Heavy; break-free blast Ultimate + Payoff",
+   "warning": "The chains striking with a clank and the serpent overhead; a rumble 0.3 s before each quake under the tremor lines; the chains cracking 1.2 s before the blast."
+  },
+  "Awaken": {
+   "stage1": "Kneeling with his wrists shackled (chains), he chuckles, throws his head back laughing (laugh), strains his wrists apart (chains_crack) until the chains snap (the change, wildfire_blast); the lock ends at the change. Then he backflips up out of the wildfire, lands and beckons them on.",
+   "recasts": [],
+   "tail": "The knife twirled up, the left hand beckoning: come on, then.",
+   "hitstop": "None (no hit; the snap of the chains freezes 0.2 s)",
+   "warning": "The chuckle and the straining chains."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X as the Salmon: the splash knocks enemies 12 studs (combo starter), then M1 tail slaps",
+   "payoff": "Tap X to the Seal: it bursts up under the nearest of them, then Z",
+   "result": "The Seal's launch (6 studs) leaves them in the air for the dart, which pops two shield layers because it is thrown from an animal shape: the design's combo."
+  },
+  {
+   "setup": "Z hits: The Sprig Comes Home tugs the target 8 studs toward him",
+   "payoff": "V: the net",
+   "result": "The pulled target is inside the 20-stud spread at the net's centre: caught, dragged 15 more studs and, with Foot On It, held 2 s (Payoff)."
+  },
+  {
+   "setup": "C: the roar Mocks the cone; You, You and You singles out one target (buff stripped, Exposed)",
+   "payoff": "Z dart at the Exposed target",
+   "result": "Seen through walls and with no buff left, the dart hits through any 'can't be hurt' layer they still have and pops their shield (The Sprig Comes Home Payoff)."
+  },
+  {
+   "setup": "V with Foot On It: the catch rooted 2 s and unable to use movement moves",
+   "payoff": "F: Bound Beneath the Serpent",
+   "result": "Rooted enemies cannot jump the first tremor lines: knocked down by the quake, and the break-free blast lands on them for its Payoff."
+  },
+  {
+   "setup": "F: attackers who hit him while he is bound are chained (root 1 s)",
+   "payoff": "The break-free blast (1.2 s warning)",
+   "result": "The last attackers are still chained when the 50-stud wildfire blast goes off: Ultimate hitstop, Payoff, 1.5 s stun."
+  },
+  {
+   "setup": "Z without the recast: the sprig stays lodged (Sprigged, 4 s)",
+   "payoff": "X as the Seal: its trick snatches a shield from the nearest enemy",
+   "result": "The Seal's burst pops the Sprigged target's second shield layer and the trick takes what is left of it for himself (up to 15% of their max health)."
+  }
+ ],
+ "status": [
+  {"id": "Trickster_Shape", "on": "self", "icon": "The shape wheel: fly, salmon, seal or mare segment lit", "duration_s": null, "sound": "shapeshifting_trickster/shift", "desc": "In an animal shape: its own M1 and one trick on recasting X."},
+  {"id": "Trickster_TrickReady", "on": "self", "icon": "A trick pip on the shape's segment", "duration_s": null, "sound": "shapeshifting_trickster/trick", "desc": "The shape's trick is unspent (once per shape; every 6 s when awakened)."},
+  {"id": "Trickster_Crack", "on": "self", "icon": "A crack bar under the wheel", "duration_s": null, "sound": "shapeshifting_trickster/shape_broken", "desc": "The biggest single hit taken in this shape; at 15% of max health the shape breaks."},
+  {"id": "Trickster_NotMyNeck", "on": "self", "icon": "A neck with a 45 s ring", "duration_s": 45, "sound": "shapeshifting_trickster/not_my_neck", "desc": "Passive: the next hit over 25% of max health deals 25%; then 45 s to recharge."},
+  {"id": "Trickster_Giantess", "on": "self", "icon": "A grey shawl", "duration_s": 3, "sound": "shapeshifting_trickster/giantess", "desc": "C hold: he looks like a harmless old giantess; enemies within 25 studs can't be healed or revived."},
+  {"id": "Trickster_Bound", "on": "self", "icon": "Green chains on three stones", "duration_s": 10, "sound": "shapeshifting_trickster/chains", "desc": "F: rooted, CC-immune, 50% less damage; quakes every 2 s (1.5 s awakened)."},
+  {"id": "Sprigged", "on": "target", "icon": "A mistletoe sprig with white berries", "duration_s": 4, "sound": "shapeshifting_trickster/sprig_pluck", "desc": "Z left lodged: the next hit on them pops another shield layer."},
+  {"id": "ShieldPopped", "on": "target", "icon": "A cracked-ice ring", "duration_s": 1, "sound": "shapeshifting_trickster/shield_pop", "desc": "The dart (or the next hit on a Sprigged target) popped a shield layer."},
+  {"id": "Mocked", "on": "target", "icon": "A sneering orange rune-word", "duration_s": 4, "sound": "shapeshifting_trickster/roar_insult", "desc": "C: 20% less damage to anyone but him; invisibility and disguises dropped, strongest buff halved."},
+  {"id": "Exposed", "on": "target", "icon": "A red rune-word and a through-walls outline", "duration_s": 4, "sound": "shapeshifting_trickster/you_jab", "desc": "C recast: the singled-out target's strongest buff is stripped and they are seen through walls."},
+  {"id": "Netted", "on": "target", "icon": "Green thread with orange knots", "duration_s": 1, "sound": "shapeshifting_trickster/net_haul", "desc": "V: dragged 15 studs toward him and rooted 1 s (1.5 s from the hold's re-formed net)."},
+  {"id": "Pinned", "on": "target", "icon": "His footprint over the net", "duration_s": 2, "sound": "shapeshifting_trickster/foot_stamp", "desc": "V recast: rooted 2 s and unable to use movement moves."},
+  {"id": "AshOutline", "on": "zone", "icon": "A 25-stud smouldering net outline", "duration_s": 2, "sound": "shapeshifting_trickster/net_whirl", "desc": "V hold: after 2 s the gods' net re-forms from the ashes and snaps shut (tier 5)."},
+  {"id": "TremorLines", "on": "zone", "icon": "Green-orange fault lines rippling out", "duration_s": 0.6, "sound": "shapeshifting_trickster/quake", "desc": "F: 0.6 s before each quake across 120 studs; jump to avoid the knockdown."},
+  {"id": "Chained", "on": "target", "icon": "A green shackle", "duration_s": 1, "sound": "shapeshifting_trickster/chains", "desc": "F: attackers who hit him while he is bound are rooted 1 s."}
+ ],
+ "sounds": [
+  {"id": "shapeshifting_trickster/shift", "group": "state", "desc": "Signature: a green-orange wildfire pop with the coming animal's call on top (a fly's buzz, a salmon's splash, a seal's bark, a mare's whinny)."},
+  {"id": "shapeshifting_trickster/trick", "group": "state", "desc": "Signature: a sly two-note whistle as a shape's trick is used (the Salmon's leap here)."},
+  {"id": "shapeshifting_trickster/turn_back", "group": "state", "desc": "Signature: turning back into himself, a whoomp of green wildfire."},
+  {"id": "shapeshifting_trickster/shape_broken", "group": "state", "desc": "Signature: knocked out of a shape, a glassy crack and a surprised yelp."},
+  {"id": "shapeshifting_trickster/not_my_neck", "group": "state", "desc": "Passive: a green flash ping as the big hit is capped at 25%."},
+  {"id": "shapeshifting_trickster/laugh", "group": "voice", "desc": "His laugh: after the passive, the F tail and the Awakening."},
+  {"id": "shapeshifting_trickster/payoff", "group": "payoff", "desc": "Payoff sting: a mischievous plucked-string flourish over a wildfire crackle."},
+  {"id": "shapeshifting_trickster/sprig_pluck", "group": "telegraph", "desc": "Z warning: a leaf rustle and a giggle as the sprig comes from behind his ear."},
+  {"id": "shapeshifting_trickster/shield_pop", "group": "impact", "desc": "Z: a shield cracking like thin ice with a little laugh."},
+  {"id": "shapeshifting_trickster/sprig_return", "group": "impact", "desc": "Z recast: a twig snap and a whip of air as the sprig springs home to his hand."},
+  {"id": "shapeshifting_trickster/splash", "group": "impact", "desc": "X: the Salmon's landing splash, the trick splash and the Seal bursting up."},
+  {"id": "shapeshifting_trickster/toast", "group": "telegraph", "desc": "C warning: a cup clink to the table and a snort of laughter."},
+  {"id": "shapeshifting_trickster/roar_insult", "group": "impact", "desc": "C: the roared secret, a booming jeer with a babble of sneering voices."},
+  {"id": "shapeshifting_trickster/you_jab", "group": "impact", "desc": "C recast: a sharp 'You!' stab and a mocking gasp from an invisible table."},
+  {"id": "shapeshifting_trickster/giantess", "group": "loop", "desc": "C hold: the old giantess's slow, creaky hum and shuffling steps (loop)."},
+  {"id": "shapeshifting_trickster/net_whirl", "group": "telegraph", "desc": "V warning: the net whirling over his head with a rising hum."},
+  {"id": "shapeshifting_trickster/net_haul", "group": "impact", "desc": "V: thread straining and knots creaking as he hauls the catch in."},
+  {"id": "shapeshifting_trickster/foot_stamp", "group": "impact", "desc": "V recast: a smug stamp onto the net and a creak of rope."},
+  {"id": "shapeshifting_trickster/chains", "group": "telegraph", "desc": "F windup and the Awakening: heavy green chains striking and dragging."},
+  {"id": "shapeshifting_trickster/quake", "group": "impact", "desc": "F: a rumble building 0.3 s ahead into an earthquake crack, once per writhe."},
+  {"id": "shapeshifting_trickster/chains_crack", "group": "telegraph", "desc": "F: the chains cracking link by link, the 1.2 s warning before the blast (also the Awakening strain)."},
+  {"id": "shapeshifting_trickster/wildfire_blast", "group": "impact", "desc": "F break-free and the Awakening change: a roaring burst of green wildfire."},
+  {"id": "shapeshifting_trickster/hero_F", "group": "loop", "desc": "The vast serpent overhead: a slow hiss and venom dripping into a bowl (loop for the binding)."},
+  {"id": "shapeshifting_trickster/hero_Awaken", "group": "state", "desc": "The snapping chains: links bursting apart with a bright metallic ring."}
+ ]
+}

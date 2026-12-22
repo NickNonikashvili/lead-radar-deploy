@@ -90,7 +90,7 @@ M1 = [
                   aim=(0.1, 0.5, 0.85), L=(-0.6, 0.6, -0.3, 0.85), feet=air(0.5, 0.8), air=True)),
         K(0.1, S(lt=(-30, 0, 0), lt_p=(0, -0.85, 0), ut=(-14, 0, 0), head=(14, 0, 0), R=(0.1, -0.45, -0.9, 1),
                  aim=(0.05, -0.75, -0.65), L=(-0.7, -0.2, 0.3, 0.8), feet=lunge("R", 1.45)),
-          ease="in", hitstop=0.07, hit=True, mark="ComboWindow@+0.12",
+          ease="inout", hitstop=0.07, hit=True, mark="ComboWindow@+0.12",
           fx=[FX("slash", anchor="root", radius=8, arc=150, tilt=86, spin=-1, width=1.3, dur=0.22, color="main",
                  particles=True),
               FX("ring", anchor="front", dist=3.5, radius=4, width=0.8, dur=0.35, color="accent")]),
@@ -145,9 +145,9 @@ Z = Move(
         # the blade drawn across to the left hip, low and coiled (the warning: the 22-stud arc shows)
         K(0.14, S(lt=(-14, 38, 0), lt_p=(0, -0.95, 0), ut=(-6, 24, 0), head=(8, -20, 0), R=(-0.6, -0.75, -0.1, 0.8),
                   aim=(-0.45, -0.55, 0.7), L=(-0.4, -0.5, -0.4, 0.6), feet=lunge("L", 1.3)), label="gather",
-          hold=0.12, tremble=1.6, sfx=["alexander/blade_coil"],
+          hold=0.2, tremble=1.6, sfx=["alexander/blade_coil"],
           fx=[FX("charge", anchor="tip", size=2.2, dur=0.3, color="second"),
-              FX("cone", anchor="front", length=22, angle=120, dur=0.3, color="dark")]),
+              FX("cone", anchor="front", length=22, angle=120, dur=0.38, color="dark")]),
         # THE CUT: a rising bronze cleave through 120 degrees, onto the toes
         K(0.1, S(lt=(10, -36, 0), lt_p=(0, -0.05, 0), ut=(12, -26, 0), head=(-6, 20, 0), R=(0.65, 0.85, -0.3, 1),
                  aim=(0.45, 0.85, -0.2), L=(-0.65, -0.45, -0.25, 0.75), feet=tiptoe(0.65)),
@@ -270,7 +270,7 @@ X = Move(
                   aim=(0.05, 0.1, -1), L=(-0.05, -0.3, -0.55, 0.55), legs=RIDE, air=True), ease="inout"),
         K(0.18, S(lt=(-14, 0, 0), lt_p=(0, 1.9, 0), ut=(-4, 0, 0), head=(10, 0, 0), R=(0.35, 0.05, -0.9, 0.9),
                   aim=(0.05, 0.15, -1), L=(-0.05, -0.25, -0.55, 0.55), legs=RIDE, air=True), ease="inout",
-          hold=0.1),
+          hold=0.25),
     ], end_rest=False,
         notes="Hold version: the vault onto Bucephalus and the first trampling stride, then he sits up with the reins "
               "in his fist: up to 4 s of free riding (the X_Ride loop; M1 becomes X_MountedThrust)."),
@@ -599,6 +599,7 @@ RIDE_LOOP = Extra("Ride", Clip([
 
 # X hold's M1: a 16-stud mounted sarissa thrust from the saddle
 MOUNTED_THRUST = Extra("MountedThrust", Clip([
+    K(0, _RIDE_A),
     K(0.12, S(lt=(-10, -26, 0), lt_p=(0, 1.85, 0), ut=(-2, -18, 0), head=(6, 22, 0), R=(0.45, -0.25, 0.45, 0.6),
               aim=(0.05, 0.05, -1), L=(0.2, -0.3, 0.1, 0.5), legs=RIDE, air=True), ease="out"),
     K(0.08, S(lt=(-32, 8, 0), lt_p=(0, 1.6, 0), ut=(-10, 6, 0), head=(12, 0, 0), R=(0.05, -0.05, -1, 1),
@@ -616,15 +617,15 @@ CAUGHT = Extra("Caught", Clip([
     K(0.08, S(lt=(-4, 40, 0), lt_p=(0, -0.6, 0), ut=(0, 24, 0), head=(0, -40, 0), R=(0.3, -0.1, -0.95, 0.9),
               aim=(0.05, 0.05, -1), L=(-1, 0.1, 0.2, 1), feet=wide(1.1))),
     # he pivots into the gap and drives the blade in two-handed, the pike wall slamming shut around it
-    K(0.1, S(lt=(-24, -40, 0), lt_p=(0, -0.8, 0), ut=(-8, -26, 0), head=(10, 20, 0), R=(0.35, -0.1, -0.95, 1),
-             aim=(0.4, 0.0, -0.9), L=(0.3, -0.15, -0.85, 0.95), feet=lunge("R", 1.5)), snap=0.22, hitstop=0.2,
+    K(0.1, S(lt=(-22, -8, 0), lt_p=(0, -0.75, 0), ut=(-8, -6, 0), head=(10, 4, 0), R=(0.2, -0.1, -1, 1),
+             aim=(0.05, 0.0, -1), L=(0.05, -0.12, -0.95, 0.95), feet=lunge("L", 1.45)), snap=0.15, hitstop=0.2,
       tier="Heavy", hit=True, payoff=True, mark="VFX_Caught", sfx=["alexander/ranks_open"],
       fx=[FX("spikes", anchor="front", dist=4, pattern="ring", length=6, count=8, height=6, dur=1.0, color="main"),
           FX("burst", anchor="front", dist=4, size=2.6, count=26, dur=0.7, color="accent", motif="ember"),
           FX("shake", intensity=0.5, dur=0.25)]),
     # and holds them there on the points
-    K(0.2, S(lt=(-16, -36, 0), lt_p=(0, -0.75, 0), ut=(-4, -22, 0), head=(6, 18, 0), R=(0.35, 0.15, -0.9, 0.95),
-             aim=(0.4, 0.3, -0.85), L=(0.3, 0.1, -0.8, 0.9), feet=lunge("R", 1.45)), ease="inout", hold=0.35,
+    K(0.2, S(lt=(-12, -6, 0), lt_p=(0, -0.7, 0), ut=(-2, -4, 0), head=(4, 4, 0), R=(0.2, 0.15, -0.95, 0.95),
+             aim=(0.05, 0.4, -0.9), L=(0.05, 0.12, -0.9, 0.9), feet=lunge("L", 1.4)), ease="inout", hold=0.35,
       tremble=1.2),
     K(0.3, GUARD, ease="inout", hold=0.1),
 ], notes="Open the Ranks caught something: he pivots into the gap and drives the blade in as the pike wall slams "

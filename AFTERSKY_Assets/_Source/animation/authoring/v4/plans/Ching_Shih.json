@@ -1,0 +1,295 @@
+{
+ "kit": "Ching_Shih",
+ "identity": "A pirate queen with twin dao and a ghost flagship that answers every order: she points, and 0.5 s later the ship 40 studs behind her speaks with cannon, grapnel and boarders. Read where the ship is, and you can hide from it.",
+ "signature": {
+  "name": "The Red Flag Flagship",
+  "rule": "A phantom red-sailed junk, 60 studs long, sails 40 studs behind her (6 studs up over land) and turns to follow her. Every command comes from the ship: Z's ball, X's grapnel, C's boarders, V's volleys and ram all launch from its position after a 0.5 s tell (gun ports glow, crew line the rail). The ship can't be damaged, but solid cover between the ship and a target blocks its fire: the shot thuds into the wall and she waves the ship round (the Blocked outcome). Awakened, a second junk sails beside the first and every command fires from both.",
+  "hud": "Under her cooldowns, a small red sail on a compass ring shows where the flagship sits relative to her and her aim; its lantern lights for the 0.5 s tell while a command loads, and flashes grey when cover blocks a shot. Marked enemies get a red pennant counter, and the Plunder ledger (a coin chest icon) ticks up with the healing paid out to her and her allies.",
+  "body_tell": "Every order is given with the dao: pointed at the spot (Z), whirling the grapnel (X), two fingers to her lips (C), a foot up on the rail (V), the dao planted like a flag (F). When the ship's fire hits cover she slaps the flat of the dao on her thigh and waves the ship round (Blocked overlay). When an enemy below 30% runs from her she snaps the dao point after them and a red flag pops over their head (FlagMark overlay).",
+  "marks": "On the ground: Z's red marker (10 studs, 0.6 s before the ball lands), V's 70 by 20 stud lane outline with glowing gun ports, the concentrate spot (15 studs, marked a full second), F's red broadside markers (0.6 s each) and the 80-stud ring of six fleets. On targets: Marked (a red flag, 5 s), Wrapped (chain around the legs, root 1 s), Staggered (0.5 s), On Deck (stunned 1.0 s under the deck gun), Boarders (a little boarder clinging on per stack, 8% slow each, 3 s), Knocked Down (0.6 s). On allies inside F: the Confederation's six-colour pennant (+10% damage).",
+  "sound": "Every command's 0.5 s tell rings the ship's bell (ship_bell); fire blocked by cover thuds into the wall (blocked_thud); an enemy Marked gets a flag snapping in the wind (flag_mark); plunder paid out jingles into a chest (plunder_heal); the ship itself creaks and its sails flap as a quiet loop while she is in combat (ship_creak)."
+ },
+ "passive": "Plunder Registered: enemies below 30% health who move away from her are Marked for 5 s (red flag; the FlagMark overlay, flag_mark): she and her allies deal +15% damage to them. 15% of the damage she deals to Marked enemies is paid out as healing (plunder_heal): a fifth to her, four fifths split among allies within 30 studs.",
+ "m1": "Kept as v4: a rising backhand cut, the left dao's cross-cut from high left to low right, a jumping turn into an X-chop, and the deck-kick, a straight push-kick from a chambered knee that knocks back 8 studs.",
+ "moves": {
+  "Z": {
+   "stage1": "Bow Chaser: side-on, the dao pointed at the spot (ship_bell; the bow gun glows and a red 10-stud marker appears), raised as a signal and chopped down: fire! (dao_signal, Release at 0.63 s from the ship behind her). She ducks as the ball whistles over her head and watches with a hand at her brow as it bursts at 0.99 s (cannon_boom, Medium, knockback 10). Lock 1.09 s.",
+   "recasts": [],
+   "hold": "Chain shot: she spins with the dao out flat like the whirling chain (chain_shot) and cuts across (Release at 0.47 s): two balls on a chain fly flat 50 studs from the ship and wrap the first enemy at 0.72 s (Medium, root 1 s, dash/sprint/mount buffs stripped). Combo starter.",
+   "tail": "A twirl, and the dao laid on her shoulder.",
+   "hitstop": "Ball burst Medium; chain shot Medium",
+   "warning": "The red marker shows for 0.6 s before the ball lands; the shot comes from the ship behind her, so a wall between you and the ship stops it."
+  },
+  "X": {
+   "stage1": "Grapnels from the Rail: the grapnel whirled once overhead (grapnel_whirl), cocked back as the crew lines the rail (ship_bell, 0.5 s), slung at 0.71 s: the line flies 45 studs from the rail and bites the first enemy (rope_sling, grapnel_bite, Light, GrabStart). Two hard hauls hand over hand, sitting back, and they are dropped staggered at her feet at 1.17 s (deck_slam, Medium, GrabEnd, 15-stud pull, 0.5 s stagger). Lock 1.27 s.",
+   "recasts": [],
+   "hold": "Into the rigging: the line slung up into the flagship's rigging (rope_sling, VFX_Swing), a 40-stud swing along the hull hanging from one hand, let go over the target with the knee up and a deck-stomp at 1.01 s (deck_slam, Heavy, Land) that knocks down everyone within 8 studs for 0.6 s. Mobility.",
+   "tail": "The dao kept pointed down at the catch, then lifted to guard.",
+   "hitstop": "Bite Light; drop Medium; deck-stomp Heavy",
+   "warning": "The crew lines the rail for 0.5 s before the line flies: sidestep it or stand behind cover from the ship. Block the stomp like any heavy."
+  },
+  "C": {
+   "stage1": "Taken for Ransom: two fingers to her lips (whistle), the boarders swing down from the flagship on visible ropes (0.5 s) and she lunges and seizes the target at 0.59 s (boarders_swing, Medium, GrabStart: grab beats block); swung round her in a full turn, hauled 20 studs back onto the deck and slammed down at 0.95 s (deck_slam, Heavy, 1.0 s stun), and her fist raised under the deck gun. Lock 1.31 s.",
+   "recasts": [
+    {
+     "name": "Deck Gun",
+     "desc": "Within 1.0 s of the grab: the fist drops and the deck gun fires point-blank at 1.46 s (deck_gun, Heavy, Payoff, full tier 4). Or let them drop and save 4 s of the 14 s cooldown (the refund). Damage now, or the next grab sooner.",
+     "new": false
+    }
+   ],
+   "hold": "\"Board!\": the dao swept up (boarders_swing) and chopped at a 12-stud area, then five quick jabs conducting six boarding-axe hits (Light, 0.29-1.24 s); boarders cling to each enemy hit for 3 s, slowing them 8% each (up to 24%).",
+   "tail": "She straightens over her captive, a hand on her hip, the dao point resting on them.",
+   "hitstop": "Seize Medium; deck slam Heavy; Deck Gun Heavy (Payoff); boarding axes Light",
+   "warning": "The boarders swing in on visible ropes for 0.5 s: attack them (attacks beat grabs) or dash away. Cover between you and the ship stops them."
+  },
+  "V": {
+   "stage1": "Battle of the Tiger's Mouth: one foot up on the rail, the dao out (war_drum, hero wave): the flagship sails into full view broadside to her aim and the gun ports glow red (ship_bell) for 0.8 s, then three volleys signalled down-left, right and dead ahead at 0.81, 1.00 and 1.19 s (broadside, Medium, knockback 8 each) across a 70-stud lane 20 wide. The ends of the hull and the gaps between volleys are safe. Lock 1.39 s.",
+   "recasts": [
+    {
+     "name": "Ram",
+     "desc": "Within 1.0 s of the third volley: she dives off the rail (ram_surge, super armour) and the hull rams 40 studs forward through the lane; she lands in a driving thrust at 1.85 s (ship_ram, Heavy, Payoff, knockdown 0.6 s), carried 40 studs into the fight. Finish the lane and close in, or stay on the rail at range.",
+     "new": false
+    }
+   ],
+   "hold": "Concentrate fire: she sights along the dao at one 15-stud spot within 70 studs for a full second (ship_bell, the spot marked), then chops: every gun fires a single massive volley on it at 1.02 s (broadside, cannon_boom, Heavy).",
+   "tail": "She rises from the thrust and lays the dao on her shoulder as the smoke drifts.",
+   "hitstop": "Volleys Medium; Ram Heavy (Payoff); concentrated volley Heavy",
+   "warning": "0.8 s of glowing gun ports along the lane: reach either end of the ship or slip between volleys. The concentrated spot is marked for a full second: leave it."
+  },
+  "F": {
+   "stage1": "Six Flags of the Confederation: she drives the dao point-down into the ground like the red flag (war_drum, hero wave over 80 studs, 1.2 s windup) and five more phantom flagships rise on an 80-stud ring. In five fifth-turns she calls the Black, White, Green, Blue and Yellow fleets (conch, broadside): each fires onto red ground markers that land 0.6 s after they show (Medium at 1.52, 1.84, 2.16, 2.48 and 2.80 s, knockback 8). A leap with the blade overhead (ram_surge) as the six ships turn inward, and she drives it in at 3.70 s as all six ram the centre (fleet_ram, Ultimate, Payoff, 1.2 s stun). Allies inside deal +10% damage. At most 55% of a same-level player's max health per cast. Lock 4.2 s.",
+   "recasts": [],
+   "tail": "She rises, the dao on her shoulder, defiant, as the six fleets fade.",
+   "hitstop": "Broadsides Medium; final ram Ultimate (Payoff)",
+   "warning": "Every broadside lands on a marker 0.6 s after it shows: keep moving off the markers. The leap is the cue for the final ram through the centre: leave it as the six ships turn inward."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z hold chain shot: Wrapped (root 1 s, dash and sprint buffs stripped)",
+   "payoff": "X grapnel haul",
+   "result": "They can't sidestep the line, so they are hauled 15 studs and dropped staggered at her feet for M1 x3."
+  },
+  {
+   "setup": "X grapnel: dropped staggered (0.5 s) at her feet",
+   "payoff": "C Taken for Ransom, then the Deck Gun recast",
+   "result": "The stagger means the boarders land before they can attack them back; the grab beats any block, and the Deck Gun fires point-blank on the 1.0 s stun."
+  },
+  {
+   "setup": "Passive: a beaten enemy below 30% runs and is Marked (+15% damage, plunder healing)",
+   "payoff": "V Tiger's Mouth down the line they are fleeing on, then the Ram recast",
+   "result": "Three volleys and the ram all deal +15%, and 15% of it heals her and her crew."
+  },
+  {
+   "setup": "C hold boarders: up to 24% slow for 3 s",
+   "payoff": "V hold concentrate fire",
+   "result": "The spot is marked for a full second, but slowed by three clinging boarders they can't get out of 15 studs in time."
+  },
+  {
+   "setup": "V Ram: knockdown 0.6 s at the end of the lane",
+   "payoff": "Z Bow Chaser on where they lie",
+   "result": "The 0.6 s red marker lands on them as they get up: the knockback throws them back into the lane."
+  }
+ ],
+ "status": [
+  {
+   "id": "Ching_Shih_Flagship",
+   "on": "self",
+   "icon": "Red junk sail on a compass ring",
+   "duration_s": null,
+   "sound": "ching_shih/ship_creak",
+   "desc": "Where the flagship is (40 studs behind her); the lantern lights for each command's 0.5 s tell, grey when cover blocks a shot (blocked_thud). Awakened: two sails."
+  },
+  {
+   "id": "Ching_Shih_Marked",
+   "on": "enemy",
+   "icon": "Red flag",
+   "duration_s": 5,
+   "sound": "ching_shih/flag_mark",
+   "desc": "Below 30% and moving away from her: she and her allies deal +15% damage to them."
+  },
+  {
+   "id": "Ching_Shih_Plunder",
+   "on": "self",
+   "icon": "Coin chest",
+   "duration_s": null,
+   "sound": "ching_shih/plunder_heal",
+   "desc": "15% of her damage to Marked enemies paid out as healing: a fifth to her, four fifths to allies within 30 studs."
+  },
+  {
+   "id": "Ching_Shih_Wrapped",
+   "on": "enemy",
+   "icon": "Chain shot round the legs",
+   "duration_s": 1,
+   "sound": "ching_shih/chain_shot",
+   "desc": "Z hold: rooted, and any dash, sprint or mount buff is lost."
+  },
+  {
+   "id": "Ching_Shih_Staggered",
+   "on": "enemy",
+   "icon": "Grapnel hook",
+   "duration_s": 0.5,
+   "sound": "ching_shih/deck_slam",
+   "desc": "X: hauled 15 studs and dropped staggered at her feet."
+  },
+  {
+   "id": "Ching_Shih_OnDeck",
+   "on": "enemy",
+   "icon": "Deck gun over a figure",
+   "duration_s": 1.0,
+   "sound": "ching_shih/deck_slam",
+   "desc": "C: stunned on the deck under the deck gun; the Deck Gun recast is live."
+  },
+  {
+   "id": "Ching_Shih_Boarders",
+   "on": "enemy",
+   "icon": "Little boarder with an axe (stacks to 3)",
+   "duration_s": 3,
+   "sound": "ching_shih/boarders_swing",
+   "desc": "C hold: 8% slow per boarder clinging on, up to 24%."
+  },
+  {
+   "id": "Ching_Shih_KnockedDown",
+   "on": "enemy",
+   "icon": "Ship's prow",
+   "duration_s": 0.6,
+   "sound": "ching_shih/ship_ram",
+   "desc": "X hold deck-stomp or V Ram: knocked down."
+  },
+  {
+   "id": "Ching_Shih_Confederation",
+   "on": "ally",
+   "icon": "Six-colour pennant",
+   "duration_s": null,
+   "sound": "ching_shih/conch",
+   "desc": "F: allies inside the 80-stud ring deal +10% damage."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "ching_shih/ship_bell",
+   "group": "telegraph",
+   "desc": "The flagship's bronze bell struck twice: a command is loading (0.5 s tell)."
+  },
+  {
+   "id": "ching_shih/war_drum",
+   "group": "telegraph",
+   "desc": "Deep war drums rolling up as the fleet answers (V, F)."
+  },
+  {
+   "id": "ching_shih/conch",
+   "group": "telegraph",
+   "desc": "A long conch-shell call summoning the fleets (F, Awakening)."
+  },
+  {
+   "id": "ching_shih/whistle",
+   "group": "telegraph",
+   "desc": "A sharp two-finger whistle to the boarders."
+  },
+  {
+   "id": "ching_shih/grapnel_whirl",
+   "group": "telegraph",
+   "desc": "A rope whooshing round overhead with a clinking iron hook."
+  },
+  {
+   "id": "ching_shih/dao_signal",
+   "group": "swing",
+   "desc": "A dao chopped down through the air: the order to fire."
+  },
+  {
+   "id": "ching_shih/rope_sling",
+   "group": "swing",
+   "desc": "A rope paying out fast with a whip-crack."
+  },
+  {
+   "id": "ching_shih/chain_shot",
+   "group": "swing",
+   "desc": "Two balls on a chain whirring flat through the air."
+  },
+  {
+   "id": "ching_shih/boarders_swing",
+   "group": "swing",
+   "desc": "Ropes creaking and a cheer as boarders swing down."
+  },
+  {
+   "id": "ching_shih/ram_surge",
+   "group": "swing",
+   "desc": "A hull surging through water, sails snapping full."
+  },
+  {
+   "id": "ching_shih/cannon_boom",
+   "group": "impact",
+   "desc": "A single deep cannon boom and a ball bursting in a puff of smoke."
+  },
+  {
+   "id": "ching_shih/grapnel_bite",
+   "group": "impact",
+   "desc": "An iron hook biting and the rope going taut."
+  },
+  {
+   "id": "ching_shih/deck_slam",
+   "group": "impact",
+   "desc": "A body-thump on hollow deck planks."
+  },
+  {
+   "id": "ching_shih/deck_gun",
+   "group": "impact",
+   "desc": "A short, close deck-gun blast with a rattle of planks."
+  },
+  {
+   "id": "ching_shih/broadside",
+   "group": "impact",
+   "desc": "A rolling broadside: a ripple of cannon down the hull."
+  },
+  {
+   "id": "ching_shih/ship_ram",
+   "group": "impact",
+   "desc": "A wooden prow crashing through with splintering timbers."
+  },
+  {
+   "id": "ching_shih/fleet_ram",
+   "group": "impact",
+   "desc": "Six hulls meeting at once: a huge timber crash and a roar of spray."
+  },
+  {
+   "id": "ching_shih/payoff",
+   "group": "payoff",
+   "desc": "A bright gong strike over the hit: the order carried out."
+  },
+  {
+   "id": "ching_shih/hero_V",
+   "group": "payoff",
+   "desc": "Tiger's Mouth: the flagship's hull rising out of a wave with drums."
+  },
+  {
+   "id": "ching_shih/hero_F",
+   "group": "payoff",
+   "desc": "Six Flags: six banners unfurling at once on the wind and a swell of conches."
+  },
+  {
+   "id": "ching_shih/hero_Awaken",
+   "group": "payoff",
+   "desc": "Retired Undefeated: silk robes swirling and a triumphant gong."
+  },
+  {
+   "id": "ching_shih/flag_mark",
+   "group": "state",
+   "desc": "A red flag snapping in the wind over a fleeing enemy."
+  },
+  {
+   "id": "ching_shih/blocked_thud",
+   "group": "state",
+   "desc": "A ball thudding into cover and her annoyed slap of the dao on her thigh."
+  },
+  {
+   "id": "ching_shih/plunder_heal",
+   "group": "state",
+   "desc": "Coins jingling into a chest as plunder is paid out."
+  },
+  {
+   "id": "ching_shih/ship_creak",
+   "group": "loop",
+   "desc": "Quiet loop of creaking timbers and flapping sails behind her."
+  }
+ ]
+}

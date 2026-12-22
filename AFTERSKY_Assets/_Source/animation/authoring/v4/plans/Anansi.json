@@ -1,0 +1,354 @@
+{
+  "kit": "Anansi",
+  "identity": "The spider trickster: he strings the fight with silk, steals the last trick every enemy used and tells it back in gold thread, then becomes the Story Spider and snaps Nyame's box shut on them all.",
+  "signature": {
+    "name": "Owner of All Stories",
+    "rule": "Whenever one of his moves hits an enemy, he steals the Story of the last move that enemy cast in the past 15 s. It waits on the key that stole it for 12 s: the next press of that key tells it instead (same shape, range and telegraph, rewoven in violet silk and gold; Fable strength; tier capped at 4; stolen cc capped at 1.0 s; ultimates told as a tier-4 short version). Monsters and Strays have Stories too: their signature attack.",
+    "hud": "Each of Z/X/C/V shows a gold page tab over its icon while a Story waits there: the stolen move's icon in gold thread, the victim's name, and a 12 s ring. A telling press flashes the tab open.",
+    "body_tell": "Enemies read his Stories from any angle: one glowing gold page pinned to his back for each Story held (up to four), and the StealStory overlay plays as he snatches a page from the air and tucks it over his shoulder. When he tells one, the TellStory overlay flicks a page open and flings it, and the stolen move appears in violet silk with gold kente stripes, never in its owner's colours.",
+    "marks": "An enemy he just robbed shows a torn gold page over its head for 2 s. Tied enemies (Z) show a gold-beaded string to his hands; snared enemies (X) hang upside down with a 1.0 s ring; gummed enemies (M1 4th, C) show amber drips and a ring; enemies whose move was swallowed by the rain (V) show a little calabash icon.",
+    "sound": "A paper snatch and a two-note kalimba pluck as each Story is stolen (steal_page); a page flick and a talking-drum roll as one is told (tell_story)."
+  },
+  "passive": "Up in the Rafters (form body): he clings to any wall or ceiling with no time limit and runs 30% faster on his own silk; while clinging his name tag hides beyond 30 studs and his first move launched from a wall or ceiling deals +15%. Its visible action is the Rafters passive clip: he coils, springs and splats onto the wall with every limb spread, then peeks back down with his fingers wiggling (cling sound).",
+  "m1": "The four v4 talking-drum strikes are kept (two-palm drum slap, turned-side spider kick, two-hand scoop, spread-eagle pounce) at 9 studs; the drum slap now beats the talking drum and the pounce splats a blob of gum that slows the target 20% for 1.5 s (gum_squelch). Every M1 hit can steal a Story. The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "Silk spun between his fingers like a cat's cradle, then both arms fling open at 0.59 s and three strings fan out 40 studs, tying to the first enemy or surface each touches (the tie is a Light hit, so it steals). He crouches on the taut strings. Lock 0.97 s.",
+      "recasts": [
+        {
+          "name": "All Pull Together",
+          "desc": "Press Z again (1.5 s window here; the design asks 3 s, see the report): he leans back, yanks with his whole body (1.38 s, Medium) and every tied enemy is pulled 12 studs toward the middle of the strings; he claps as any two who meet bonk heads (1.57 s, Heavy, Payoff) for a 0.6 s stun, a combo starter. A string tied to a wall flings him along it instead. The choice: pull now while two are tied, or wait to tie better (or skip it and keep the 20% refund).",
+          "new": false
+        }
+      ],
+      "tail": "He plucks one string like a kora, head cocked to hear it hum.",
+      "hitstop": "The tie Light; the yank Medium; the bonk Heavy + Payoff (it cashes two ties)",
+      "warning": "The cat's-cradle silk between his fingers, then three gold-beaded strings flying visibly: put a pillar between you, or cut a string with any melee hit before he pulls.",
+      "hold": "Charge up to 1 s. Hand-authored release: the strings tied to the ground round him, drawn back like a slingshot, then he is flung 50 studs in the aim direction, landing splayed and leaving a silk line he can run along for 6 s. The library makes every hold release carry a hit window: the Light one on landing is where game code lays the silk line; it deals no damage."
+    },
+    "X": {
+      "stage1": "Two quick cartoon tiptoe sneak steps, down on one knee with the rolled leaf mat, and at 0.81 s a sidearm flick lays it 30 studs off; it lands at 1.14 s and becomes a 12-stud hidden pit for 10 s (its HitStart marks the pit arming; it deals no damage). Up on his toes he reaches for the bent sapling. The first enemy to step on the pit drops waist-deep and is hoisted upside down 8 studs in a silk snare for 1.0 s (can't act, +15% from Anansi): tier 3, game-timed. Lock 1.21 s.",
+      "recasts": [
+        {
+          "name": "Let the Sapling Go",
+          "desc": "Press X again within 0.8 s: he hauls the sapling down to his hip and lets go with a hop, and the snare pings up at the pit now (1.62 s, Medium, Payoff), hanging anyone already over the mat upside down for 0.6 s; the pit is spent. The choice: spring it on enemies a Z bonk just left stunned on top of it, or leave it hidden 10 s for the full 1.0 s hang.",
+          "new": true
+        }
+      ],
+      "tail": "He points at the catch spinning upside down, rocking back with laughter.",
+      "hitstop": "The pit arming Light (no damage); the sprung snare Medium + Payoff",
+      "warning": "The two sneaky tiptoe steps and the flicked leaf mat; the pit's gold weave glints when you come within 8 studs: walk round it, or set it off with a summon.",
+      "hold": "Hand-authored release: no pit; the bent sapling hauled back over his shoulder (0.3 s windup) and whipped straight out in a 25-stud lash that hoists the first enemy hit upside down for 0.8 s (Medium); he yanks his arm up and laughs. Cast from a wall or ceiling, the snare hangs them from his silk 12 studs up instead."
+    },
+    "C": {
+      "stage1": "Kneeling, he pats a gum doll of himself into shape (it appears at the aim point within 20 studs at the press), sets the yam bowl in its hands with a little bow at 0.53 s (the doll goes live: its Light HitStart arms the gum and deals no damage) and ducks behind it giggling. The doll lasts 8 s; the first enemy move that touches it sticks: that exact Story is stolen whole onto C, the attacker is glued in place 1.0 s and the doll pops (tier 3, the C_Pop outcome). Three M1s pop it harmlessly. Lock 1.01 s.",
+      "recasts": [],
+      "tail": "He peeks out from behind it, fingers wiggling at whoever comes near.",
+      "hitstop": "The doll going live Light; the pop (C_Pop) Heavy + Payoff",
+      "warning": "A glossy amber doll with his grin and a steaming yam bowl: its feet never move and it has no name tag; check before you swing, and pop it with three M1s.",
+      "hold": "Hand-authored release: he slaps gum on his arms and chest and stands stiff as the doll for 1.2 s, holding out an invisible bowl, with an amber gleam on his body. The next enemy move that hits him sticks: half damage, its Story stolen onto C, the attacker glued 1.0 s. The Light hit window (0.6 s) is where game code applies the stick; it deals no damage."
+    },
+    "V": {
+      "stage1": "The gourd whirled round his head with a full turn, wound low, and slung underarm 40 studs into the sky at 0.85 s. He mimes 'The rains have come!' through cupped hands and slaps a lid on as it lands at 1.29 s: a 30-stud shower falls there for 5 s round a humming calabash and golden hornets loose (first sting at 1.30 s, Medium; tier 4 over the 5 s). The first move each enemy casts inside the rain flies into the calabash: it fizzles, goes on half cooldown, and its Story waits on V. Lock 1.46 s.",
+      "recasts": [],
+      "tail": "He lifts a little calabash from his hip to his ear and shakes it, grinning at the buzz.",
+      "hitstop": "Hornet stings Medium",
+      "warning": "The gourd whirled overhead and slung high, then the obvious 30-stud rain cloud: step out before you cast, or bait it with your cheapest move. From outside the rain, one move or three M1s crack the calabash and end the shower.",
+      "hold": "Hand-authored release: the lid slapped on, the calabash shaken by his ear, then hurled 35 studs: it bursts in an 18-stud cloud of hornets (tier 5, Heavy + Payoff, knockback 10) and tells every Story he holds at once, each at half strength."
+    },
+    "F": {
+      "stage1": "Both arms sweep out and a 60-stud web spins round him; at 0.48 s it catches everyone inside (Light: they are on the web for the snap). He leaps for a thread at 0.77 s, climbs it hand over hand (top at 1.45 s), spins down it as the Story Spider (model swap 1.89 s, i-frames to the landing) and lands huge and splayed at 2.08 s (Medium, 30-stud ring). For 14 s he is the Story Spider (eight silk limbs, 1.25x size, +40% bonus health): every hit, M1s too, steals a Story (he holds four, told from any key); he moves with the F_Scuttle loop. Lock 2.48 s.",
+      "recasts": [
+        {
+          "name": "Snap the Box Shut",
+          "desc": "Press F again (or at 14 s): the F_BoxSnap form clip. He rises tall with arms flung wide as Nyame's house-sized box opens over the web, then claps it shut on every enemy on the web (0.79 s, Ultimate, Payoff, tier 5, +6% per Story told, knockback 15) and is Anansi again. The choice: snap early on a full web, or keep stealing and telling to grow the snap. Player cap 55% of same-level max health.",
+          "new": false
+        }
+      ],
+      "tail": "Up into the splayed spider stance, elbows out, fingers wiggling: the 14 s form begins.",
+      "hitstop": "The web Light; the landing Medium; the box snap Ultimate + Payoff (it cashes every Story told)",
+      "warning": "The darkening sky and the 60-stud web spinning out for 1.2 s as he rises on a thread: leave the web. In the form, his stored Stories show as gold pages on his back, so you can see how big the snap will be.",
+      "hold": "Charge up to 1 s: the web field spreads wider as he holds (auto release from the tap)."
+    },
+    "Awaken": {
+      "stage1": "Kneeling low before Nyame and the sky court, he rises on his knees to receive the box and flings it open (every story pours out with a page-flick and drum roll), floats up in a cloak-spin into the kente cloak of silk pages (model swap), lands on the talking drum's beat and tells the tale with both hands.",
+      "recasts": [],
+      "tail": "Both hands spread wide, palms up, then splayed spider-ready, fingers wiggling.",
+      "hitstop": "none",
+      "warning": "The darkening sky and the sky court's light round him as he kneels."
+    }
+  },
+  "extras": [
+    {
+      "clip": "Anansi_Rafters",
+      "role": "passive",
+      "desc": "Up in the Rafters: he coils, springs and splats onto a wall or ceiling with every limb spread, then peeks back down, fingers wiggling."
+    },
+    {
+      "clip": "Anansi_StealStory",
+      "role": "overlay",
+      "desc": "A Story stolen (upper body): he snatches a glowing page out of the air, tucks it over his shoulder onto his back and rubs his hands."
+    },
+    {
+      "clip": "Anansi_TellStory",
+      "role": "overlay",
+      "desc": "Telling a stolen Story (upper body): a page plucked from his back, flicked open and flung like a card as the stolen move plays in silk and gold."
+    },
+    {
+      "clip": "Anansi_C_Pop",
+      "role": "outcome",
+      "desc": "The gum doll pops: he springs up with knees tucked as the attacker sticks fast, tugs a foot stuck in the gum and rocks back laughing."
+    },
+    {
+      "clip": "Anansi_F_BoxSnap",
+      "role": "form",
+      "desc": "The F recast (or at 14 s): arms flung wide under Nyame's box, then a clap that snaps it shut on the web; the form ends."
+    },
+    {
+      "clip": "Anansi_F_Scuttle",
+      "role": "form",
+      "desc": "The Story Spider's movement (looping): side to side to the talking drum, raking forward with alternate arms."
+    }
+  ],
+  "pairs": [
+    {
+      "setup": "Z: three strings tied to two or more enemies",
+      "payoff": "Z recast: All Pull Together",
+      "result": "They are yanked 12 studs together and bonk heads: Heavy + Payoff and a 0.6 s stun, the combo starter."
+    },
+    {
+      "setup": "Z bonk (two enemies stunned in one spot)",
+      "payoff": "X: the pit flicked under them, then Let the Sapling Go",
+      "result": "The snare pings up on the stunned pair before they can step off: Medium + Payoff, hung upside down 0.6 s."
+    },
+    {
+      "setup": "Any hit (the tie, a sting, an M1): a Story stolen",
+      "payoff": "The same key pressed again: TellStory",
+      "result": "Their own last move turned on them in violet silk and gold, from a key they didn't see coming."
+    },
+    {
+      "setup": "V: the rain swallows each enemy's first move inside it",
+      "payoff": "C: the gum doll in the rain",
+      "result": "Their panic move hits the doll instead: it pops (Heavy + Payoff), the attacker is glued 1.0 s and that exact Story is his."
+    },
+    {
+      "setup": "Stories held (C doll, V rain, every hit)",
+      "payoff": "V hold: the plugged calabash",
+      "result": "It bursts in hornets and tells every held Story at once at half strength: Heavy + Payoff."
+    },
+    {
+      "setup": "F: Stories stolen and told as the Story Spider",
+      "payoff": "F recast: Snap the Box Shut",
+      "result": "Nyame's box claps shut on everyone on the web: Ultimate + Payoff, +6% per Story told."
+    }
+  ],
+  "status": [
+    {
+      "id": "Story_Held",
+      "on": "self",
+      "icon": "A gold page tab over the key that stole it, with the stolen move's icon and a 12 s ring; a glowing page on his back",
+      "duration_s": 12,
+      "sound": "anansi/steal_page",
+      "desc": "The next press of that key tells the stolen move instead (Fable strength, tier cap 4, cc cap 1.0 s)."
+    },
+    {
+      "id": "Robbed",
+      "on": "target",
+      "icon": "A torn gold page over the head, 2 s",
+      "duration_s": 2,
+      "sound": "anansi/steal_page",
+      "desc": "Shows who just lost a Story to him (their move is copied, not removed)."
+    },
+    {
+      "id": "Tied",
+      "on": "target",
+      "icon": "A gold-beaded violet string from them to his hands, 3 s ring",
+      "duration_s": 3,
+      "sound": "anansi/strings_fan",
+      "desc": "Z: pulled 12 studs on the recast; any melee hit on the string cuts it."
+    },
+    {
+      "id": "Bonked",
+      "on": "target",
+      "icon": "Gold stars and drum glyphs circling the head, 0.6 s ring",
+      "duration_s": 0.6,
+      "sound": "anansi/bonk",
+      "desc": "Z recast: stunned when two tied enemies collide."
+    },
+    {
+      "id": "Snared",
+      "on": "target",
+      "icon": "Hung upside down in a silk loop, spinning slowly, 1.0 s ring",
+      "duration_s": 1.0,
+      "sound": "anansi/sapling_ping",
+      "desc": "X: can't act and take +15% from Anansi (0.6 s from the recast, 0.8 s from the hold lash)."
+    },
+    {
+      "id": "Gummed",
+      "on": "target",
+      "icon": "Amber drips on the feet, 1.5 s ring",
+      "duration_s": 1.5,
+      "sound": "anansi/gum_squelch",
+      "desc": "M1 4th hit: slowed 20%."
+    },
+    {
+      "id": "Glued",
+      "on": "target",
+      "icon": "Amber gum stretched like taffy from the hands to the doll, 1.0 s ring",
+      "duration_s": 1.0,
+      "sound": "anansi/gum_squelch",
+      "desc": "C: the attacker who touched the doll (or hit him in the gum coat) is rooted."
+    },
+    {
+      "id": "Swallowed",
+      "on": "target",
+      "icon": "A little calabash icon over the cast bar",
+      "duration_s": 5,
+      "sound": "anansi/hornet_buzz",
+      "desc": "V: their first move inside the rain fizzles and goes on half cooldown; its Story waits on V."
+    },
+    {
+      "id": "Story_Spider",
+      "on": "self",
+      "icon": "A gold spider over the portrait with a 14 s ring and four page slots",
+      "duration_s": 14,
+      "sound": "anansi/talking_drum",
+      "desc": "F form: eight silk limbs, 1.25x size, +40% bonus health; every hit steals; ends in the box snap."
+    },
+    {
+      "id": "In_the_Rafters",
+      "on": "self",
+      "icon": "A small spider on a thread by the portrait while clinging",
+      "duration_s": null,
+      "sound": "anansi/cling",
+      "desc": "Passive: clinging to a wall or ceiling, name tag hidden beyond 30 studs, +15% on the first move launched from it."
+    }
+  ],
+  "sounds": [
+    {
+      "id": "anansi/talking_drum",
+      "group": "impact",
+      "desc": "M1 drum slap, the Story Spider's landing and scuttle: a talking-drum beat that bends in pitch."
+    },
+    {
+      "id": "anansi/silk_spin",
+      "group": "telegraph",
+      "desc": "Z: silk spun between his fingers, a fine thrumming whirr."
+    },
+    {
+      "id": "anansi/strings_fan",
+      "group": "telegraph",
+      "desc": "Z: three strings flung out and tying on, a fan of plucked kora notes."
+    },
+    {
+      "id": "anansi/strings_yank",
+      "group": "swing",
+      "desc": "Z recast and hold: the strings yanked taut, a deep twanging snap."
+    },
+    {
+      "id": "anansi/bonk",
+      "group": "impact",
+      "desc": "Z recast: two heads bonking, a hollow wooden knock and a drum beat."
+    },
+    {
+      "id": "anansi/kora_pluck",
+      "group": "state",
+      "desc": "Z tail: one string plucked like a kora, a bright humming note."
+    },
+    {
+      "id": "anansi/sneak_step",
+      "group": "telegraph",
+      "desc": "X: cartoon tiptoe steps, soft woodblock pips."
+    },
+    {
+      "id": "anansi/leaf_mat",
+      "group": "swing",
+      "desc": "X: the leaf mat flicked and settling, a rustle of leaves and a soft thump."
+    },
+    {
+      "id": "anansi/sapling_ping",
+      "group": "impact",
+      "desc": "X recast and hold: the bent sapling let go, a wooden creak and a twang as the snare pings up."
+    },
+    {
+      "id": "anansi/doll_set",
+      "group": "state",
+      "desc": "C: the gum doll patted into shape and the yam bowl set down, a gloopy plop and a wooden clunk."
+    },
+    {
+      "id": "anansi/giggle",
+      "group": "state",
+      "desc": "His laughter as music only (no voice): a quick tumbling kalimba run."
+    },
+    {
+      "id": "anansi/gum_squelch",
+      "group": "impact",
+      "desc": "M1 gum blob, C pop and gum coat: a sticky squelch and stretching taffy."
+    },
+    {
+      "id": "anansi/gourd_whirl",
+      "group": "telegraph",
+      "desc": "V: the gourd whirled overhead and slung, a sloshing whoosh."
+    },
+    {
+      "id": "anansi/rain_fall",
+      "group": "loop",
+      "desc": "V: the 30-stud shower, a hiss of rain spattering on leaves."
+    },
+    {
+      "id": "anansi/lid_slap",
+      "group": "impact",
+      "desc": "V: the calabash lid slapped on, a hollow gourd pop."
+    },
+    {
+      "id": "anansi/hornet_buzz",
+      "group": "loop",
+      "desc": "V: golden hornets humming in loops round the calabash."
+    },
+    {
+      "id": "anansi/calabash_burst",
+      "group": "impact",
+      "desc": "V hold: the plugged calabash bursting, a crack and a rush of hornets and fluttering pages."
+    },
+    {
+      "id": "anansi/web_spin",
+      "group": "telegraph",
+      "desc": "F: the 60-stud web spinning out, a rising shimmer of silk strings."
+    },
+    {
+      "id": "anansi/box_snap",
+      "group": "impact",
+      "desc": "F recast: Nyame's house-sized box slamming shut, a huge wooden clap and a drum roll."
+    },
+    {
+      "id": "anansi/steal_page",
+      "group": "state",
+      "desc": "Signature: a Story stolen, a paper snatch and a two-note kalimba pluck."
+    },
+    {
+      "id": "anansi/tell_story",
+      "group": "state",
+      "desc": "Signature and Awakening: a Story told, a page flick and a talking-drum roll."
+    },
+    {
+      "id": "anansi/cling",
+      "group": "state",
+      "desc": "Passive: splatting onto a wall or ceiling, a soft sticky tap of eight feet."
+    },
+    {
+      "id": "anansi/payoff",
+      "group": "payoff",
+      "desc": "Payoff sting: a bright drum hit and a rising kalimba flourish."
+    },
+    {
+      "id": "anansi/hero_F",
+      "group": "state",
+      "desc": "Nyame's giant carved box opening over the web, a creaking lid and a choir of drums."
+    },
+    {
+      "id": "anansi/hero_Awaken",
+      "group": "state",
+      "desc": "Anansesem: the ring of story glyphs turning over his head, a swelling chord of kora and drums."
+    }
+  ]
+}

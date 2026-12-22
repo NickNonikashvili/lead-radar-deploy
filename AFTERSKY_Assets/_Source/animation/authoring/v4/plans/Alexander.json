@@ -1,0 +1,293 @@
+{
+ "kit": "Alexander",
+ "identity": "A boy-king who grows with every new face he strikes, and when no one new is left he weeps once and swings a move the size of the world.",
+ "signature": {
+  "name": "No More Worlds to Conquer",
+  "rule": "The first time each enemy (player, elite or monster) is hit by one of his moves this fight, it is Conquered and he gains 1 Conquest (max 8; 12 Awakened): +5% damage, +3% size and +5% move range each. With 3+ Conquest and no un-Conquered enemy within 60 studs he weeps for 0.8 s (0.4 s Awakened): kneels, a gold tear falls, 25% less damage taken, no actions. His next move within 6 s is World-Sized: double range and area, +1 damage tier (never above the slot's max), and the Conquered list clears so everyone is new again. Conquest fades 1 stack per 4 s after 8 s out of combat.",
+  "hud": "Eight bronze rays of a Vergina sun around his portrait, one lit per Conquest (twelve Awakened), with the count in the middle. When the weep is available the sun dims and a single gold tear icon pulses; after the weep every move key wears a burning bronze sun border with a 6 s ring (World-Sized). A small counter under the sun shows how many enemies within 60 studs are still un-Conquered.",
+  "body_tell": "He visibly grows (+3% size per Conquest) and his crimson cloak flares longer at 4+ and 8. The weep plays the Weep clip: down on one knee, hand to his eyes, a gold tear. While World-Sized he carries the WorldSized overlay: the blade point-up beside his head with a sun glint at its tip, the open left hand tracing the horizon.",
+  "marks": "Conquered: a small bronze sun disc over each enemy he has already hit this fight (only he and his team see it), so un-Conquered enemies stand out bare. King: a gold crown outline over the V target for the 0.6 s lock-on. Caught: crossed pikes over an attacker held by Open the Ranks.",
+  "sound": "A bright bronze coin-clink rising in pitch with each Conquest; the weep is a single soft choir note and a falling tear chime; World-Sized is a deep horn swell under a ringing bronze sun; the Conquered list clearing is a sweep of the same coin-clinks running backwards."
+ },
+ "passive": "The Mallian Wall: when he lands from a dash or charge with 3+ enemies within 15 studs he gains a shield of 12% max health for 4 s (once per 15 s); below 30% health each new Conquest also heals him 5% max health. Visible: the MallianWall clip (feet planted wide, back straight, blade up and forearm braced, a bronze shield shimmer), and a crimson flash on each healing Conquest.",
+ "m1": "Kept from v4: a backhand cut from over the left shoulder, a jumping overhead cut, a low cavalry sweep dropping to one knee (three crimson sword cuts), then the 14-stud sarissa thrust that shoves 6 and counts as a move hit for Conquest. No hold attack in the design. During the X hold ride, M1 becomes X_MountedThrust (16 studs).",
+ "moves": {
+  "Z": {
+   "stage1": "He leans in to study the knot and picks at it, a shrug, the blade coiled at his left hip (the 22-stud, 120-degree arc shows 0.38 s), the rising bronze cleave that cuts every root, net, tether, chain and built shield in it (Medium, 0.4 s stagger; +50% on a broken shield): lock 1.05 s.",
+   "recasts": [],
+   "tail": "Blade held high while the severed gold cords hang in the air and fade.",
+   "hitstop": "The cleave Medium; the hold chop Heavy",
+   "warning": "The blade coiled at his hip with the blade_coil cord-creak and the dark 120-degree arc on the ground."
+  },
+  "X": {
+   "stage1": "Sword up into the sun-flash (Bucephalus bursts out), a crouch and a vault into the saddle, three galloping strides down the 45-stud lane, blade levelled; unstoppable, enemies in the path flung 10 studs aside (Light, each Conquered): lock 1.03 s.",
+   "recasts": [
+    {
+     "name": "Rear and Stomp",
+     "desc": "0.8 s window: Bucephalus rears, he leans far back with the sword high, and the hooves stamp a 12-stud ring that launches 10 studs (Heavy), his combo starter. He stops dead and is easy to hit while rearing; skipping it rides on out of the lane and returns 20% of the cooldown.",
+     "new": false
+    }
+   ],
+   "tail": "He swings down out of the saddle into his guard; amber hoofprints fade behind him.",
+   "hitstop": "Strides Light; the stomp Heavy; the mounted thrust Light",
+   "warning": "The sun-flash and the horse bursting from it, with a dark 45-stud lane shown for 0.3 s."
+  },
+  "C": {
+   "stage1": "Down on one knee the sword tip touches the ground and the barley grid appears (the 0.8 s warning), the street line drawn across, two sowing flings, and 0.8 s after the grid both arms fly up as the white birds dive (6 strikes over 2 s from the HitStart, 30% slow; allies inside heal 2%/s for 5 s): lock 1.26 s.",
+   "recasts": [],
+   "tail": "Head bowed while the birds devour the streets and the city fills with light.",
+   "hitstop": "Bird strikes Light (six ticks)",
+   "warning": "The pale gold street grid on the ground for 0.8 s, with the hiss of barley being sown."
+  },
+  "V": {
+   "stage1": "The sword levelled at the King while the gold line locks on (0.6 s), the wedge charge with the Companions behind (super armour), the left arm flinging riders 15 studs aside twice (Light), the flying thrust into the King (Heavy, knockdown 0.6 s), landing past him: lock 1.42 s.",
+   "recasts": [
+    {
+     "name": "Over the King",
+     "desc": "Only if the thrust struck the King, 0.6 s window: he springs back onto the knocked-down King and drives the blade point-down (Heavy + Payoff, +20% if already Conquered). It trades his clean exit for more damage, leaving him in the middle of the crowd he just split.",
+     "new": true
+    }
+   ],
+   "tail": "He straightens over the King, blade lowered, the ghost banners snapping past.",
+   "hitstop": "Riders flung Light; the thrust Heavy; Over the King Heavy + Payoff; Caught Heavy + Payoff",
+   "warning": "The 0.6 s gold line from his blade to the King, with the gold_line hum and a crown outline over the King."
+  },
+  "F": {
+   "stage1": "One tear brushed away and the blade raised to the Vergina sun (1.2 s windup, interruptible by a knockdown), a full circle with the blade that sends gold roads to every enemy within 70 studs (super armour from here), a gallop on Bucephalus while, 1 s after the roads, a spectral general rides each one down (Heavy, knockdown), a spring from the saddle into a front flip and the sun-burst thrust on the healthiest enemy (Ultimate + Payoff, 1.2 s stun): lock 3.32 s.",
+   "recasts": [],
+   "tail": "Down in the thrust a moment, then he rises with an open left hand held out: to the strongest.",
+   "hitstop": "The generals' strikes Heavy; the sun-burst Ultimate + Payoff",
+   "warning": "The darkened sky and the 16-ray bronze sun for 1.2 s with the sun_blaze swell; each gold road shows its rider's path for 1 s."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X charge through a crowd (each flung enemy Conquered)",
+   "payoff": "V The Gap at Gaugamela on the King",
+   "result": "+20% on a Conquered King, and every Conquest has already made him bigger and longer-reaching."
+  },
+  {
+   "setup": "X recast Rear and Stomp (launched 10)",
+   "payoff": "Z Gordian Cut, then M1 x3",
+   "result": "The rising cleave catches them in the air: the design's combo route."
+  },
+  {
+   "setup": "Z Gordian Cut breaks a shield or frees an ally",
+   "payoff": "The cut itself and the next hits",
+   "result": "+50% damage from the cut on the broken shield, and 1 Conquest per shield or freed ally."
+  },
+  {
+   "setup": "3+ Conquest, no new enemy within 60 studs: the Weep (0.8 s)",
+   "payoff": "Any move within 6 s",
+   "result": "World-Sized: double range and area, +1 damage tier, and the Conquered list clears so every enemy is new again."
+  },
+  {
+   "setup": "V hold: Open the Ranks",
+   "payoff": "An enemy charges, dashes or shoots through the gap",
+   "result": "V_Caught: held on the sarissas 0.8 s (Heavy + Payoff), free for M1 x3."
+  },
+  {
+   "setup": "V thrust knocks the King down",
+   "payoff": "V recast Over the King",
+   "result": "The blade driven point-down into the downed King (Heavy + Payoff)."
+  },
+  {
+   "setup": "F gold roads: each general's knockdown",
+   "payoff": "The sun-burst leap",
+   "result": "The healthiest enemy, already knocked down, takes the Ultimate sun-burst (Payoff) and everyone hit is Conquered."
+  },
+  {
+   "setup": "X or V lands him among 3+ enemies",
+   "payoff": "The Mallian Wall",
+   "result": "A 12% shield for 4 s exactly when he is surrounded; below 30% health each new Conquest heals 5%."
+  }
+ ],
+ "status": [
+  {
+   "id": "Alexander_Conquest",
+   "on": "self",
+   "icon": "Eight bronze sun rays, one lit per stack",
+   "duration_s": null,
+   "sound": "alexander/conquest",
+   "desc": "0-8 (12 Awakened): +5% damage, +3% size, +5% move range each; fades 1 per 4 s after 8 s out of combat."
+  },
+  {
+   "id": "Alexander_Weeping",
+   "on": "self",
+   "icon": "A single gold tear",
+   "duration_s": 0.8,
+   "sound": "alexander/weep",
+   "desc": "Kneeling, 25% less damage taken, no actions (0.4 s Awakened)."
+  },
+  {
+   "id": "Alexander_WorldSized",
+   "on": "self",
+   "icon": "A burning bronze sun border on every move key",
+   "duration_s": 6,
+   "sound": "alexander/world_sized",
+   "desc": "The next move is World-Sized: double range and area, +1 damage tier; the Conquered list clears."
+  },
+  {
+   "id": "Alexander_Conquered",
+   "on": "enemy",
+   "icon": "A small bronze sun disc over their head",
+   "duration_s": null,
+   "sound": "alexander/conquest",
+   "desc": "Already hit by one of his moves this fight; no more Conquest from them until the list clears."
+  },
+  {
+   "id": "Alexander_King",
+   "on": "enemy",
+   "icon": "A gold crown outline",
+   "duration_s": 0.6,
+   "sound": "alexander/gold_line",
+   "desc": "Locked by The Gap at Gaugamela: the wedge is coming down the gold line at them."
+  },
+  {
+   "id": "Alexander_Caught",
+   "on": "enemy",
+   "icon": "Crossed pikes",
+   "duration_s": 0.8,
+   "sound": "alexander/ranks_open",
+   "desc": "Caught on the sarissas by Open the Ranks: 0.8 s stun."
+  },
+  {
+   "id": "Alexander_MallianWall",
+   "on": "self",
+   "icon": "A bronze round shield with a tree",
+   "duration_s": 4,
+   "sound": "alexander/mallian_wall",
+   "desc": "Shield of 12% max health (once per 15 s)."
+  },
+  {
+   "id": "Alexander_Barley",
+   "on": "enemy",
+   "icon": "Pale gold grain at their feet",
+   "duration_s": 2,
+   "sound": "alexander/bird_wings",
+   "desc": "Inside Barley-Meal City as the birds strike: slowed 30%."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "alexander/conquest",
+   "group": "state",
+   "desc": "A bright bronze coin-clink, a step higher with each Conquest."
+  },
+  {
+   "id": "alexander/weep",
+   "group": "state",
+   "desc": "A single soft choir note and a small falling tear chime."
+  },
+  {
+   "id": "alexander/world_sized",
+   "group": "state",
+   "desc": "A deep horn swell under a ringing bronze sun: World-Sized is ready."
+  },
+  {
+   "id": "alexander/blade_coil",
+   "group": "telegraph",
+   "desc": "Gold cord creaking taut round the blade as it is coiled at his hip (the Z warning)."
+  },
+  {
+   "id": "alexander/knot_cut",
+   "group": "impact",
+   "desc": "A rope-snap crack with a bronze ring as the knot and cords are cut; the hold's seam splitting."
+  },
+  {
+   "id": "alexander/sun_flash",
+   "group": "telegraph",
+   "desc": "A bright shimmer and a horse's whinny as Bucephalus bursts from the sun-flash."
+  },
+  {
+   "id": "alexander/hoofbeats",
+   "group": "swing",
+   "desc": "A heavy galloping beat of a warhorse with bronze barding jingling."
+  },
+  {
+   "id": "alexander/rear_stomp",
+   "group": "impact",
+   "desc": "The horse rearing and both hooves stamping down: a ground thud and an ember crackle."
+  },
+  {
+   "id": "alexander/barley_sow",
+   "group": "telegraph",
+   "desc": "A soft hiss of barley meal poured in lines on the ground (the C warning)."
+  },
+  {
+   "id": "alexander/bird_wings",
+   "group": "impact",
+   "desc": "A roaring rush of hundreds of white wings diving in."
+  },
+  {
+   "id": "alexander/gold_line",
+   "group": "telegraph",
+   "desc": "A rising golden hum along the line to the King (the V warning)."
+  },
+  {
+   "id": "alexander/wedge_charge",
+   "group": "swing",
+   "desc": "Spectral cavalry thundering down the gap, banners snapping."
+  },
+  {
+   "id": "alexander/ranks_open",
+   "group": "state",
+   "desc": "A wall of pikes parting and slamming shut with a wooden clatter."
+  },
+  {
+   "id": "alexander/sun_blaze",
+   "group": "telegraph",
+   "desc": "A swelling bronze drone as the 16-ray sun blazes (the F warning)."
+  },
+  {
+   "id": "alexander/sun_burst",
+   "group": "impact",
+   "desc": "A blade driven down into a ring of gold fire: a deep boom and a bright ring."
+  },
+  {
+   "id": "alexander/helm",
+   "group": "state",
+   "desc": "A lion's low growl-like rumble of bronze as the helm is lifted (Awakening)."
+  },
+  {
+   "id": "alexander/mallian_wall",
+   "group": "state",
+   "desc": "A bronze shield ringing as he braces his back to the wall."
+  },
+  {
+   "id": "alexander/payoff",
+   "group": "payoff",
+   "desc": "Alexander's payoff sting: a bronze trumpet stab over a coin-clink cascade."
+  },
+  {
+   "id": "alexander/hero_Z",
+   "group": "state",
+   "desc": "The great knot sigil hanging in the air, then cut apart."
+  },
+  {
+   "id": "alexander/hero_X",
+   "group": "swing",
+   "desc": "The spectral black warhorse bursting out of the sun-flash."
+  },
+  {
+   "id": "alexander/hero_C",
+   "group": "impact",
+   "desc": "The great white dove flock forming over the city."
+  },
+  {
+   "id": "alexander/hero_V",
+   "group": "swing",
+   "desc": "The ghost Companion army forming behind him in a wedge."
+  },
+  {
+   "id": "alexander/hero_F",
+   "group": "impact",
+   "desc": "The giant bronze Vergina sun orb blazing over the leap."
+  },
+  {
+   "id": "alexander/hero_Awaken",
+   "group": "state",
+   "desc": "His shadow rising into a whole army behind him (Awakening)."
+  }
+ ]
+}

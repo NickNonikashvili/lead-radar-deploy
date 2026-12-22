@@ -1,0 +1,195 @@
+{
+  "kit": "The Boy Who Cried Wolf",
+  "identity": "A bored shepherd boy whose every cry is a bluff you have to call: two fakes, then a real one, unless he's lying, and by the time you know which, the wolf already has you.",
+  "signature": {
+    "name": "Wolf! Wolf!",
+    "rule": "Every cry summons a wolf that is Fake or Real in a fixed cycle of Fake, Fake, Real, shown to everyone as a tally of 3 notches over his head. Fakes look identical and lunge, then burst into wool: harmless, but they taunt (enemy lock-on and auto-aim snap to them for 1.5 s) and linger 8 s, snarling. Real wolves bite for full damage. He can Lie (tap Block while crying) to flip the next wolf's truth without the tally showing it.",
+    "hud": "His own HUD shows a little crook with three notches, the next one glowing; it shows the TRUE next wolf (wool-white for Fake, red with a fang for Real), including a Lie, plus up to three grey Doubt drops with their 20 s rings. A row of small wool tufts counts his lingering Fakes (for C). Enemies see the public tally only.",
+    "body_tell": "Over his head, visible to everyone, three wooden notches on a floating tally stick: each cry lights the next one, white, white, then red, and the stick snaps back to white after the Real one. A Lie doesn't change the tally, but his free hand slips behind his back with the fingers crossed and he glances away with a grin (the CrossedFingers clip, a tell readable from behind). His Doubt shows as a small grey storm cloud over the tally with 1-3 drops; at 3 Doubt the cloud rumbles and his next cry fails (the CryFails clip). Awakened: a red beacon glow round his feet and the battered horn at his hip; his allies see the true tally.",
+    "marks": "Every cry paints a red howl-burst marker with a shout ring at the spot. Fakes and Real wolves look the same until contact: only a Real wolf's fangs flash, as it bites. Lingering Fakes carry a little wool-tuft icon and an 8 s ring, and snarl. The villagers' circle is marked by trampled grass for 0.4 s. V's zone shows a red ring for 1 s. F turns the sky warning-red over 60 studs, and targets inside carry a broken-heart icon (no heals, shields or revives from allies).",
+    "sound": "A wooden click as each notch lights, and a low drum thump on the red (Real) notch; a fake bursting into wool with a bleat; a Real wolf's fang snap; a tiny sly pizzicato only he hears when he Lies; a grumbling low woodwind as Doubt builds and a sad little horn when a cry fails."
+  },
+  "passive": "No One Believes a Liar: each Lie adds 1 Doubt for 20 s (max 3): Real wolves deal +12% per Doubt, and The Villagers Come Running weakens with every Doubt (their lanterns dim). At 3 Doubt his next cry fails silently: no wolf comes, he plays CryFails (cries, looks round, shrugs palms up, scratches his head, the sad_horn) and Doubt resets to 0.",
+  "m1": "The four v4 crook strikes are kept: the high backhand (crook_swish), the overhead bonk from a hop (crook_thwack), the golf-swing scoop onto the toes (crook_swish) and the two-handed hook that yanks the target 5 studs in (crook_thwack, 0.4 s stagger), each shedding tufts of fleece-light. No hold M1 in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "A hop onto a rock, a look under his hand, a deep breath with his hands cupped (the shepherd's-horn call is the warning), then 'WOLF!' (a text cue over his head) thrown forward on one leg at 0.81 s: the cycle's wolf bursts out of the grass up to 70 studs away and lunges at the nearest enemy within 15 studs (Real: tier 3 bite, 0.6 s stun; Fake: no damage, 1.5 s taunt, lingers 8 s; Medium hitstop): lock 0.98 s.",
+      "recasts": [
+        {
+          "name": "Sic 'Em!",
+          "desc": "On hit, 0.6 s window: he points the crook and the same wolf turns and lunges at a second enemy of his aim within 15 studs (Real: a tier 1 nip and 0.3 s stun; Fake: a second 1.5 s taunt). On a target X stunned it's a Payoff. Skip it to keep the 20% refund. (v4's crook point, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "He doubles over laughing, slapping his knee.",
+      "hitstop": "The cry's bite Medium; Sic 'Em! Medium + Payoff.",
+      "warning": "The shepherd's-horn call while he leans back with his hands cupped, then the red howl-burst marker at the spot. Count his notches: the third is Real unless he lied (watch his free hand)."
+    },
+    "X": {
+      "stage1": "The crook waved overhead like a flag, the call on tiptoe with a hand cupped (running feet and clanking pitchforks), he points out a spot up to 50 studs away at 0.69 s (spectral villagers pour over the rim of a 30-stud circle; trampled grass marks it) and slams the crook butt down as they converge 0.6 s later at 1.28 s: tier 4 at 0 Doubt, 0.8 s stun at the centre, others pulled 10 studs in (Heavy hitstop); tier 3 at 1-2 Doubt, one old villager at 3 (tier 2, no stun): lock 1.28 s.",
+      "recasts": [],
+      "tail": "Arms folded, the crook tucked under one, chin up: told you.",
+      "hitstop": "The converge Heavy.",
+      "warning": "The trampled-grass circle and the villagers' footsteps for the 0.6 s rush: step out of the middle."
+    },
+    "C": {
+      "stage1": "A sly 'shh' (a tiptoe pizzicato), glances left and right at his fakes, then a low spinning sweep at 0.96 s: every lingering Fake within 20 studs flashes crimson, grows fangs and lunges at the nearest enemy (tier 3 per bite, 0.4 s stun per bite); two thrusts send them in at 1.11 and 1.28 s, the second bite on one target capping it at tier 4 total (Heavy + Payoff). The cycle resets to Fake, Fake, Real: lock 1.28 s. Hold: Only joking, every Real wolf vanishes in a 12-stud wool burst (blind 1 s), +30% speed for 3 s, Z's cooldown -3 s.",
+      "recasts": [],
+      "tail": "The crook raised in triumph, a fist on his hip, on his toes.",
+      "hitstop": "The sweep Light; the first bite Medium; the second bite on the same target Heavy + Payoff.",
+      "warning": "The 'shh' and his glances at each fake: kill the lingering fakes (one hit each) before he cashes them in."
+    },
+    "V": {
+      "stage1": "Crouched with the crook across his knees while a red ring marks a 30-stud zone up to 60 studs away for 1 s, three cries in one breath on three hops (left, right, forward): the next three wolves in the cycle, lies included, charge the zone from three sides; a leaping crook swing at 1.2 s as the Real one launches its target 12 studs and stuns 0.8 s (tier 4, Heavy) while a flock of ghost sheep bolts out of the zone, shoving enemies 10 studs outward; the Fakes taunt and linger: lock 1.2 s. Hold (1+ Doubt): spend all Doubt, every wolf in the pack is Real (tier 5 total).",
+      "recasts": [
+        {
+          "name": "Herd Them!",
+          "desc": "0.7 s window: a low herding spin of the crook turns the bolting flock, and the sheep shove everyone in the zone 10 studs toward its centre instead (Medium), onto the lingering fakes, ready for C or X. Skip it to let the flock scatter them outward and keep the 20% refund. (v4's herding spin, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "He shades his eyes, crook on his shoulder, watching the flock scatter.",
+      "hitstop": "The Real wolf's launch Heavy; Herd Them! Medium.",
+      "warning": "The red 30-stud zone ring for 1 s and three horn calls; leave the zone on the side the sheep run."
+    },
+    "F": {
+      "stage1": "He plants the crook and fills his lungs, then cries with all his might for 1.2 s (a rising horn drone heard across the arena; super armour) as the sky turns warning-red over 60 studs; he drops to his knees screaming at the sky, looks round for help while the villager silhouettes at the edge turn their backs, slumps, and the truck-sized alpha bursts out of the hillside at 3.13 s (Heavy, a knock round it) while he stumbles back. Every lingering Fake turns Real; for 8 s no enemy inside the red sky can be healed, shielded or revived by allies: lock 3.39 s, cinematic.",
+      "recasts": [
+        {
+          "name": "Hunt!",
+          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out the alpha starts on the nearest enemy by itself): he rallies and points the crook, and the alpha's hunt starts on the enemy he aims at: its first bite 1.4 s stun (Ultimate + Payoff), then two crook swings as it hunts up to 4 enemies for 8 s. Tier 5 total, capped at 60% of a same-level player's max HP. Recast at once to catch a fleeing target before it leaves the red sky, or wait for the healer.",
+          "new": true
+        }
+      ],
+      "tail": "He kneels, both hands on the planted crook, head bowed, under the red sky.",
+      "hitstop": "The alpha's burst Heavy; Hunt!'s first bite Ultimate + Payoff; the two swings Medium.",
+      "warning": "The 1.2 s cry and the sky turning red over 60 studs: leave it to be healed again; the alpha bites one target at a time and can be burst down."
+    },
+    "Awaken": {
+      "stage1": "Kneeling with the crook across his lap he rises, lifts the battered horn and blows one long note (horn_note), slams the crook down and the beacon lights (ModelSwap: red firelight round him, the horn at his hip), springs up spinning with the crook held high like a torch and lands ready. Lock ends at the change.",
+      "recasts": [],
+      "tail": "He lands low, crook forward in both hands, ready.",
+      "hitstop": "None (no contact).",
+      "warning": "The long horn note and the darkening field."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Fake wolves lingering from Z and V (8 s, snarling, taunting)",
+      "payoff": "C: This Time It's Real",
+      "result": "Every fake flashes crimson and lunges; a target bitten by a second wolf takes the Heavy + Payoff bite (tier 4 total) and the wool-tuft icons burst red."
+    },
+    {
+      "setup": "X: the villagers converge, 0.8 s stun at the centre and a 10-stud pull",
+      "payoff": "Z recast Sic 'Em! (or the cry itself)",
+      "result": "The wolf's second lunge on a stunned target plays the Payoff sting; a Real one stacks its 0.6 s stun onto the villagers' (the design's combo: Z, then X, then C)."
+    },
+    {
+      "setup": "V recast Herd Them!: the sheep shove everyone 10 studs toward the zone's centre",
+      "payoff": "C tap, or X centred on the same zone",
+      "result": "They land among the lingering fakes for C's bites, or in X's stun centre; the herded flock's bleat rises into the Payoff sting on the first stun."
+    },
+    {
+      "setup": "Lies: each adds 1 Doubt (max 3), shown as the grey cloud over his tally",
+      "payoff": "V hold (spend all Doubt) or any Real wolf",
+      "result": "Real wolves deal +12% per Doubt; V's hold makes the whole pack Real (tier 5 total) and the cloud bursts with the Payoff sting. At 3 Doubt the next cry fails instead (CryFails)."
+    },
+    {
+      "setup": "F: the red sky (no heals, shields or revives from allies for 8 s)",
+      "payoff": "F recast Hunt!",
+      "result": "The alpha's first bite on the target he points at: Ultimate + Payoff and a 1.4 s stun, with nobody able to heal them; the villager silhouettes stay turned away."
+    }
+  ],
+  "status": [
+    {
+      "id": "BoyWolf_Tally",
+      "on": "self",
+      "icon": "A floating tally stick with three notches (white, white, red)",
+      "duration_s": null,
+      "sound": "the_boy_who_cried_wolf/tally_tick",
+      "desc": "The public cycle Fake, Fake, Real; the next notch glows. His own HUD shows the true next wolf, Lies included."
+    },
+    {
+      "id": "BoyWolf_Lie",
+      "on": "self",
+      "icon": "Crossed fingers (his HUD only)",
+      "duration_s": null,
+      "sound": "the_boy_who_cried_wolf/lie",
+      "desc": "Tapped Block while crying: the next wolf's truth is flipped; the public tally doesn't show it. Body: CrossedFingers."
+    },
+    {
+      "id": "BoyWolf_Doubt",
+      "on": "self",
+      "icon": "A small grey storm cloud with 1-3 drops",
+      "duration_s": 20,
+      "sound": "the_boy_who_cried_wolf/doubt",
+      "desc": "+1 per Lie (max 3): Real wolves +12% each, villagers weaker. At 3 the next cry fails (CryFails) and Doubt resets."
+    },
+    {
+      "id": "BoyWolf_FakeWolf",
+      "on": "zone",
+      "icon": "A wolf with a wool-tuft icon and an 8 s ring",
+      "duration_s": 8,
+      "sound": "the_boy_who_cried_wolf/snarl",
+      "desc": "A lingering Fake: harmless, taunts on its lunge, bursts into wool on any hit; C turns it Real."
+    },
+    {
+      "id": "BoyWolf_Taunted",
+      "on": "target",
+      "icon": "A wolf's head with a 1.5 s ring",
+      "duration_s": 1.5,
+      "sound": "the_boy_who_cried_wolf/wool_pop",
+      "desc": "Lunged at by a Fake: lock-on and auto-aim snap to the fake wolf."
+    },
+    {
+      "id": "BoyWolf_Bitten",
+      "on": "target",
+      "icon": "Crossed fang marks",
+      "duration_s": 0.6,
+      "sound": "the_boy_who_cried_wolf/fang_snap",
+      "desc": "A Real bite: stunned (0.6 s from Z, 0.4 s per C bite, 0.8 s from V, 1.4 s from the alpha's first bite)."
+    },
+    {
+      "id": "BoyWolf_RedSky",
+      "on": "zone",
+      "icon": "A warning-red sky over 60 studs; targets inside carry a broken heart",
+      "duration_s": 8,
+      "sound": "the_boy_who_cried_wolf/red_sky",
+      "desc": "F: no heals, shields or revives from allies for enemies inside; the alpha hunts up to 4 (6 awakened, 10 s)."
+    },
+    {
+      "id": "BoyWolf_VillagerCircle",
+      "on": "zone",
+      "icon": "A 30-stud ring of trampled grass",
+      "duration_s": 0.6,
+      "sound": "the_boy_who_cried_wolf/villagers_rush",
+      "desc": "X: the villagers converge on its centre (0.8 s stun there, 10-stud pull)."
+    }
+  ],
+  "sounds": [
+    {"id": "the_boy_who_cried_wolf/crook_swish", "group": "swing", "desc": "A wooden crook whooshing through the air with a flutter of fleece."},
+    {"id": "the_boy_who_cried_wolf/crook_thwack", "group": "impact", "desc": "A hollow wooden thwack: the bonk and the hook."},
+    {"id": "the_boy_who_cried_wolf/wolf_call", "group": "telegraph", "desc": "Two sharp notes on a shepherd's horn and an echo off the hills; the word 'WOLF!' is a text cue, not a voice. Carries 60 studs."},
+    {"id": "the_boy_who_cried_wolf/wolf_burst", "group": "impact", "desc": "A wolf bursting out of long grass with a snarl and a rush of paws."},
+    {"id": "the_boy_who_cried_wolf/wool_pop", "group": "state", "desc": "A fake wolf popping into a puff of wool with a startled bleat."},
+    {"id": "the_boy_who_cried_wolf/fang_snap", "group": "impact", "desc": "A Real wolf's jaws snapping shut, with a growl."},
+    {"id": "the_boy_who_cried_wolf/snarl", "group": "loop", "desc": "A lingering fake's low, steady snarl."},
+    {"id": "the_boy_who_cried_wolf/tally_tick", "group": "state", "desc": "A wooden click as the next notch lights."},
+    {"id": "the_boy_who_cried_wolf/tally_real", "group": "state", "desc": "A low drum thump and a red glint: the Real notch (also the Awakening's torch)."},
+    {"id": "the_boy_who_cried_wolf/lie", "group": "state", "desc": "A tiny sly pizzicato only he hears: the Lie."},
+    {"id": "the_boy_who_cried_wolf/doubt", "group": "state", "desc": "A grumbling low woodwind and a distant thunder rumble as Doubt builds."},
+    {"id": "the_boy_who_cried_wolf/sad_horn", "group": "state", "desc": "A sad little descending horn: the cry fails at 3 Doubt."},
+    {"id": "the_boy_who_cried_wolf/villagers_rush", "group": "telegraph", "desc": "Running feet, clanking pitchforks and swinging lanterns pouring over the rise (no voices)."},
+    {"id": "the_boy_who_cried_wolf/villagers_stomp", "group": "impact", "desc": "A crowd of sticks and pitchforks thumping the ground at once."},
+    {"id": "the_boy_who_cried_wolf/sneak", "group": "telegraph", "desc": "A sly tiptoe pizzicato while he hushes."},
+    {"id": "the_boy_who_cried_wolf/turn_real", "group": "impact", "desc": "A howling minor chord as the fakes flash crimson and grow fangs."},
+    {"id": "the_boy_who_cried_wolf/flock", "group": "loop", "desc": "A stampede of bleating sheep and drumming hooves."},
+    {"id": "the_boy_who_cried_wolf/red_sky", "group": "telegraph", "desc": "A long rising horn drone as the sky turns red; heard across the arena."},
+    {"id": "the_boy_who_cried_wolf/horn_note", "group": "state", "desc": "The battered horn's one long, true note."},
+    {"id": "the_boy_who_cried_wolf/payoff", "group": "payoff", "desc": "The payoff sting: a wolf's howl rising into a bright horn chord."},
+    {"id": "the_boy_who_cried_wolf/hero_X", "group": "impact", "desc": "The spectral villagers arriving: a rumble of feet and a lantern-glow whoosh."},
+    {"id": "the_boy_who_cried_wolf/hero_V", "group": "impact", "desc": "Three wolves streaking in on dust trails, paws drumming."},
+    {"id": "the_boy_who_cried_wolf/hero_F", "group": "impact", "desc": "The alpha bursting out of the hillside: earth cracking and a huge, deep howl."},
+    {"id": "the_boy_who_cried_wolf/hero_Awaken", "group": "impact", "desc": "The beacon lighting: a whoomp of fire and crackling embers."}
+  ]
+}

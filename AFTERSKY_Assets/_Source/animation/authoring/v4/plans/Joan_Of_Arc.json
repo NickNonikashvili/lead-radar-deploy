@@ -1,0 +1,324 @@
+{
+ "kit": "Joan of Arc",
+ "identity": "Listen for the saints and answer them in time: every heeded call turns a move into its brighter Heard version, and five of them set the banner on fire.",
+ "signature": {
+  "name": "Heed the Voices",
+  "rule": "Every 6 s in combat one of her three saints names one of her ready moves. Casting it within 5 s gives its Heard version and 1 Faith (max 5). At 5 Faith the banner ignites for 8 s: every move is Heard and her M1s leave burning lilies, then Faith resets to 0.",
+  "hud": "Above the hotbar: the speaking saint's halo (Michael gold, Catherine ruby, Margaret sapphire) rings the named move's icon with a 5 s timer ring. Five white lilies beside the health bar light gold one per Faith; at 5 they catch fire and burn down over the 8 s.",
+  "body_tell": "While a Heard window is open, a halo in the saint's colour hangs over her head with the named move's glyph turning inside it, visible to enemies from any angle. When the saint speaks she plays the SaintSpeaks upper-body overlay (head lifted to the voice, hand to her heart). Faith shows as 1-5 small gold lilies circling the standard's tip. At 5 Faith the silk burns (the BannerAblaze upper-body loop over walking: standard high, chin up).",
+  "marks": "A Heard cast flares the saint's colour through its effects (sky-blue silk becomes the saint's gold, ruby or sapphire) with a burst of fleurs-de-lis. While the banner burns, each M1 hit leaves a burning lily on the ground for 3 s.",
+  "sound": "A soft three-note chime in the saint's register when a saint names a move (joan_of_arc/saint_call, heard within 40 studs, so enemies know a Heard cast is coming); a bright organ-and-bell chord on every Heard cast (joan_of_arc/heard); a small bell per Faith (joan_of_arc/faith); a whoomph of catching silk when the banner ignites (joan_of_arc/banner_ignite). No voices: the saint's words show only as a text cue on her HUD."
+ },
+ "passive": "Forty Times My Banner: her M1s and moves use the white standard, never a sword. Allies within 20 studs regain stamina 25% faster and shrug off 30% of every slow; she takes 3% less damage per Faith. Shown as a faint sky-blue ring on the ground round her (20 studs) and the Faith lilies circling the standard's tip; no clip of its own.",
+ "m1": "Kept: the standard-spear string (a high thrust, a pivoting thrust, the wide flag sweep that pushes 4 studs, now with a crack of silk, and the rising pole lift that pops 5). Hold M1 (FlagGuard, new): the butt planted and the silk spun round her in a 10-stud guard, a tick each turn (0.96 s loop). While the banner burns each M1 hit leaves a burning lily (game code).",
+ "moves": {
+  "Z": {
+   "stage1": "Re-cut: a 0.25 s glance to the sky with the standard lifted (the tell), the banner leant back over her shoulder, the great diagonal unfurl (hit 1 at 0.58 s) and the backhand drag (hit 2 at 0.78 s) that hauls them 6 studs toward the flag's tip, cleansing one slow from allies it passes. Lock 1.0 s. The v4 0.7 s listen now lives in the hold.",
+   "hold": "Z_Charge, listening (up to 2 s): the standard raised, eyes on the sky; a saint speaks at once and the named move's Heard window stretches to 6 s. Once per voice. Z_Release unfurls straight from the listen.",
+   "recasts": [],
+   "variants": "Z_Heard (selector 'heard'; the plain tap is 'Plain'): the standard wound back with a bright chord, then a full 360-degree spin with the silk flat at waist height that launches everyone round her 6 studs (Heavy + Payoff: it cashes in the saint's call).",
+   "tail": "The standard twirled flat over her head as she turns once, then planted upright, hand on hip, petals coming down.",
+   "hitstop": "Unfurl Medium, drag Medium; Heard spin Heavy + Payoff.",
+   "warning": "The glance to the sky and a high shimmer (joan_of_arc/listen, heard at 40 studs), then the crack of the silk."
+  },
+  "X": {
+   "stage1": "Re-timed: she points the standard at the wall with a trumpet note (0.26 s, the tell), couches it and charges 22 studs in two running strides, the lance hit at 0.79 s and the wrench at 0.96 s that launches the target 7 studs (her combo starter) and flares the fringe: she and allies within 25 studs gain 25% speed and 15% damage for 4 s (Heard: it also cleanses roots and slows). Lock 1.12 s.",
+   "hold": "X_Release, the ladder: from the pointing tell a gold scaling ladder swings up against any wall or enemy within 25 studs, she runs up it in 0.5 s (three strides), crouches on the top rung and dives 20 studs further banner-first into a 14-stud slam that knocks down. Game code reads the ladder target for the travel (the move's motion marks VFX_Dash to Impact, 22 studs by default).",
+   "recasts": [],
+   "tail": "'All is yours, go in!': the standard upright, her free arm flung out toward the wall (text cue only, no voice).",
+   "hitstop": "Lance Medium; the launching wrench Heavy; ladder slam Heavy.",
+   "warning": "The point at the wall with a trumpet note (joan_of_arc/trumpet, heard at 50 studs); the ladder shows her landing circle."
+  },
+  "C": {
+   "stage1": "Castable while stunned or rooted. Struck and hunched, she grips the bolt and strains (0.35 s, the tell), then wrenches it free at 0.67 s in a burst of light and lily petals: every stun, root, slow and damage-over-time is cleansed and she heals 10% max health (+2% per Faith; Heard: allies within 15 studs too). The petal burst shoves anyone at arm's length off her (a Light 6-stud hit, so the stage has a HitStart). She ends with the bolt cocked behind her head. Lock 0.97 s.",
+   "hold": "C_Charge, leave it in (up to 2 s): hunched and gripping the bolt, 30% less damage taken; release (C_Release) wrenches and throws at once, +1 tier if she was hit during the hold.",
+   "recasts": [
+    {
+     "name": "Hurl",
+     "desc": "Within 0.8 s: aim and hurl the bolt 50 studs, a sky-blue streak that pierces one enemy per Faith (tier 3, 0.4 s stagger each). Not recast: she lets it fall as a lily and 20% of the cooldown comes back (the heal and cleanse already happened).",
+     "new": true
+    }
+   ],
+   "tail": "Upright again, her free hand pressed to the dressed wound, petals drifting.",
+   "hitstop": "Petal burst Light; the hurl Medium.",
+   "warning": "The strain with a creak of the shaft (joan_of_arc/bolt_wrench), then the thrown bolt's ringing note (joan_of_arc/bolt_ring)."
+  },
+  "V": {
+   "stage1": "The standard lifted overhead on her toes as a ring of gold bells appears (the 0.8 s warning, joan_of_arc/bells_appear), then planted at 0.8 s: the first toll and the 35-stud dome; enemies inside pushed 8 studs out, allies healed 3% max health. Lock 1.0 s.",
+   "hold": "The Siege Lifts (V_Charge holds the standard up; V_Release): the standard strained higher and one great haul 0.74 s into the release: every bell at once, a tier-5 toll that throws every enemy inside 30 studs out of the dome (Heavy hitstop, the tap's cap). The 1.4 s windup is the shortest charge (0.65 s, game code) plus the release's 0.74 s.",
+   "recasts": [
+    {
+     "name": "Ring On",
+     "desc": "Within 0.5 s: she stays and rings the standard like a bell rope, three more tolls 0.75 s apart, the first 0.75 s after the opening toll when recast at once (four in all; Heard six, Awakened eight: game code plays V_Toll for each extra pull), the dome staying up while she rings. Not recast: one toll, she pulls the standard free and moves on with 20% of the cooldown back.",
+     "new": true
+    }
+   ],
+   "tail": "She rises beside the standard while lilies bloom round her allies.",
+   "hitstop": "Tolls Medium; the last toll Medium (bigger shake); the great toll Heavy.",
+   "warning": "The ring of gold bells appearing with a shimmering chime, 0.8 s before the first toll (joan_of_arc/bells_appear, heard at 50 studs)."
+  },
+  "F": {
+   "stage1": "She kneels with both hands on the standard as the 55-stud rose window draws itself (1.2 s telegraph, joan_of_arc/rose_window; a grab here cancels it all), rises and lifts it into the sky at 1.7 s (an organ chord; SuperArmor from here to the end of stage 1), then waves the banner in two great arcs and turns once beneath eleven petal beams spiralling down (0.3 s stagger each, allies beneath anointed with a 20% max-health shield), and brings the banner down to point. Lock 3.55 s; the last beam lands 0.12 s after the recast.",
+   "hold": "Aim the rose window anywhere within 60 studs instead of centring it on herself (F_Charge kneeling, F_Release from the rise).",
+   "recasts": [
+    {
+     "name": "The Last Beam",
+     "desc": "Within 1.0 s: point the banner and the twelfth beam falls where you aim (Ultimate, launch 8 studs, a crowning bell) and sets her banner alight (full Faith). Not recast: it falls on the window's centre when the window closes.",
+     "new": true
+    }
+   ],
+   "tail": "Crowned: the burning standard upright, her hand on her heart, chin high.",
+   "hitstop": "Beams Light; the last beam Ultimate.",
+   "warning": "The rose window drawing itself in chiming glass across the ground, heard across the arena (joan_of_arc/rose_window)."
+  },
+  "Awaken": {
+   "stage1": "Prayer with the standard on her shoulder (a saint's chime), the flames rise as she sinks to one knee curled over her heart (the banner catching), and at the model swap she rises arching back, arms wide, the ember blazing through her breastplate (an ember heartbeat and the payoff sting).",
+   "recasts": [],
+   "tail": "She floats up out of the fire with the banner alight, turns once in the air and lands planting it in a ring of fire.",
+   "hitstop": "The rise 0.2 (no damage); the landing a light accent.",
+   "warning": "The prayer and the flames rising round her."
+  }
+ },
+ "extras": {
+  "M1Hold": "Joan_Of_Arc_FlagGuard, m1_hold: the butt planted, the silk spun round her in a 10-stud guard, one tick per turn (loop, 0.96 s).",
+  "SaintSpeaks": "overlay (upper body): when a saint names a move she lifts her head to the voice at her shoulder, hand to her heart, the halo flaring in the saint's colour (1.28 s).",
+  "BannerAblaze": "overlay (upper body loop): at 5 Faith, the standard held high with the silk burning, chin up, over walking and idling (1.2 s).",
+  "V_Toll": "loop: one pull of the bell rope with a toll every 0.75 s, for the Heard (six) and Awakened (eight) extra tolls."
+ },
+ "pairs": [
+  {
+   "setup": "A saint names a move (halo over her head, SaintSpeaks, the chime)",
+   "payoff": "Cast that move within 5 s",
+   "result": "Its Heard version, +1 Faith and the joan_of_arc/heard chord; the Z Heard spin carries the Payoff hitstop."
+  },
+  {
+   "setup": "5 Faith (from heeded calls, or F's last beam)",
+   "payoff": "The banner ignites for 8 s",
+   "result": "Every move is Heard without waiting for a saint, M1s leave burning lilies; BannerAblaze plays."
+  },
+  {
+   "setup": "X's launching wrench (7 studs up)",
+   "payoff": "Z Heard's 360 spin, or M1 x2 in the air",
+   "result": "The launched target is caught by the spin's 6-stud launch: the combo from the design."
+  },
+  {
+   "setup": "An enemy stuns or roots her",
+   "payoff": "C, castable while stunned",
+   "result": "Cleansed and healed at once; the Hurl recast pierces one enemy per Faith, so a high-Faith Joan punishes the stun twice."
+  },
+  {
+   "setup": "C held while being hit",
+   "payoff": "Release",
+   "result": "The bolt is thrown at +1 tier for the punishment she soaked."
+  },
+  {
+   "setup": "F's twelfth beam (The Last Beam)",
+   "payoff": "V straight after",
+   "result": "The banner is alight, so the Bells are Heard: six tolls with the Ring On recast."
+  }
+ ],
+ "status": [
+  {
+   "id": "Faith",
+   "on": "self",
+   "icon": "Five white lilies by the health bar, lit gold one per Faith; 1-5 lilies circling the standard",
+   "duration_s": null,
+   "sound": "joan_of_arc/faith",
+   "desc": "0-5. +1 for each heeded call; 3% less damage taken per Faith; at 5 the banner ignites and Faith resets."
+  },
+  {
+   "id": "Heard_Window",
+   "on": "self",
+   "icon": "The saint's halo over her head with the named move's glyph and a 5 s timer ring",
+   "duration_s": 5.0,
+   "sound": "joan_of_arc/saint_call",
+   "desc": "The named move is Heard if cast in time (6 s after the Z hold, 7 s Awakened)."
+  },
+  {
+   "id": "Banner_Aflame",
+   "on": "self",
+   "icon": "The burning standard, timer ring on the lilies",
+   "duration_s": 8.0,
+   "sound": "joan_of_arc/banner_ignite",
+   "desc": "Every move Heard; M1 hits leave burning lilies (3 s). 12 s Awakened, with immunity to damage-over-time."
+  },
+  {
+   "id": "Fringe_Flare",
+   "on": "self",
+   "icon": "A gold fleur-de-lis with a timer ring, on her and each ally in 25 studs",
+   "duration_s": 4.0,
+   "sound": "joan_of_arc/fringe_flare",
+   "desc": "X's fringe touched an enemy or a wall: +25% speed and +15% damage; Heard also cleanses roots and slows."
+  },
+  {
+   "id": "Bolt_Ward",
+   "on": "self",
+   "icon": "A bolt in a shield, timer ring",
+   "duration_s": 2.0,
+   "sound": "joan_of_arc/bolt_wrench",
+   "desc": "C held: 30% less damage taken; a hit during it makes the throw +1 tier."
+  },
+  {
+   "id": "Bells_Dome",
+   "on": "zone",
+   "icon": "A ring of gold bells over a 35-stud dome",
+   "duration_s": 3.0,
+   "sound": "joan_of_arc/toll",
+   "desc": "V: a toll every 0.75 s while she rings (4, Heard 6), pushing enemies 8 studs out and healing allies 3%; the planted standard can be broken (25% of her max health)."
+  },
+  {
+   "id": "Rose_Window",
+   "on": "zone",
+   "icon": "A stained-glass rose window, 55 studs, with the beam spiral drawn on it",
+   "duration_s": 3.0,
+   "sound": "joan_of_arc/beam_fall",
+   "desc": "F: twelve petal beams spiral down, each striking once per target (0.3 s stagger); the last launches 8."
+  },
+  {
+   "id": "Anointed",
+   "on": "self",
+   "icon": "A gold crown over each ally's name, with a shield bar",
+   "duration_s": 8.0,
+   "sound": "joan_of_arc/organ",
+   "desc": "Allies beneath the rose window: a shield of 20% max health."
+  },
+  {
+   "id": "Knocked_Down",
+   "on": "target",
+   "icon": "A gold ladder, timer ring",
+   "duration_s": 0.8,
+   "sound": null,
+   "desc": "X hold: the ladder dive's 14-stud slam."
+  },
+  {
+   "id": "Burning_Lily",
+   "on": "zone",
+   "icon": "A small burning lily on the ground",
+   "duration_s": 3.0,
+   "sound": "joan_of_arc/banner_ignite",
+   "desc": "Left by her M1 hits while the banner burns; burns enemies who stand in it."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "joan_of_arc/saint_call",
+   "group": "state",
+   "desc": "A soft three-note chime in the speaking saint's register (gold, ruby or sapphire): a saint names a move (game code), the Awakening's prayer. No voice."
+  },
+  {
+   "id": "joan_of_arc/heard",
+   "group": "payoff",
+   "desc": "A bright organ-and-bell chord: every Heard cast."
+  },
+  {
+   "id": "joan_of_arc/faith",
+   "group": "state",
+   "desc": "A small clear bell, a step higher per Faith (game code)."
+  },
+  {
+   "id": "joan_of_arc/banner_ignite",
+   "group": "state",
+   "desc": "A whoomph of catching silk and a soft crackle: the banner ignites (game code at 5 Faith, F's last beam, the Awakening)."
+  },
+  {
+   "id": "joan_of_arc/listen",
+   "group": "telegraph",
+   "desc": "A high soft shimmer as she lifts the standard to the sky: Z's warning and hold."
+  },
+  {
+   "id": "joan_of_arc/silk_unfurl",
+   "group": "swing",
+   "desc": "A huge silk banner cracking open in the air: Z's unfurl, the Heard spin, M1 3's sweep."
+  },
+  {
+   "id": "joan_of_arc/trumpet",
+   "group": "telegraph",
+   "desc": "One bright trumpet note: X's point at the wall, heard at 50 studs."
+  },
+  {
+   "id": "joan_of_arc/fringe_flare",
+   "group": "impact",
+   "desc": "A burst of chiming gold: the fringe flares (X's launch, the ladder slam)."
+  },
+  {
+   "id": "joan_of_arc/ladder",
+   "group": "state",
+   "desc": "Glowing gold timber knocking into place: the X hold's ladder."
+  },
+  {
+   "id": "joan_of_arc/bolt_wrench",
+   "group": "telegraph",
+   "desc": "A creak of the shaft and a bright ping as the bolt pulls free (no gore): C."
+  },
+  {
+   "id": "joan_of_arc/bolt_ring",
+   "group": "swing",
+   "desc": "A ringing note on a sky-blue streak: the hurled bolt."
+  },
+  {
+   "id": "joan_of_arc/bells_appear",
+   "group": "telegraph",
+   "desc": "A ring of gold bells shimmering into the air: V's 0.8 s warning, heard at 50 studs."
+  },
+  {
+   "id": "joan_of_arc/toll",
+   "group": "impact",
+   "desc": "A deep church-bell toll with a sky-blue ripple: each V toll."
+  },
+  {
+   "id": "joan_of_arc/great_toll",
+   "group": "impact",
+   "desc": "Every bell at once, rising to a crash: the V hold."
+  },
+  {
+   "id": "joan_of_arc/rose_window",
+   "group": "telegraph",
+   "desc": "Chiming glass drawing itself across the ground: F's 1.2 s telegraph, heard across the arena."
+  },
+  {
+   "id": "joan_of_arc/organ",
+   "group": "state",
+   "desc": "A swelling organ chord: the rose window lifting into the sky."
+  },
+  {
+   "id": "joan_of_arc/beam_fall",
+   "group": "impact",
+   "desc": "A pure glassy note as a coloured petal beam falls: the F beams."
+  },
+  {
+   "id": "joan_of_arc/crowning_bell",
+   "group": "impact",
+   "desc": "A single great crowning bell: F's last beam."
+  },
+  {
+   "id": "joan_of_arc/heart_ember",
+   "group": "state",
+   "desc": "A warm ember heartbeat: the Awakening's heart that would not burn."
+  },
+  {
+   "id": "joan_of_arc/flag_spin",
+   "group": "loop",
+   "desc": "Silk whirring round a planted pole: the M1-hold flag guard."
+  },
+  {
+   "id": "joan_of_arc/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a bright bell over a shimmer of fleurs-de-lis: Heard payoffs and the Awakening."
+  },
+  {
+   "id": "joan_of_arc/hero_V",
+   "group": "state",
+   "desc": "The ring of gold bells swinging overhead (hero FX, V)."
+  },
+  {
+   "id": "joan_of_arc/hero_F",
+   "group": "state",
+   "desc": "The cathedral rose window blooming in sapphire, ruby and gold (hero FX, F)."
+  },
+  {
+   "id": "joan_of_arc/hero_Awaken",
+   "group": "state",
+   "desc": "Wings of light opening behind her (hero FX, Awakening)."
+  }
+ ]
+}

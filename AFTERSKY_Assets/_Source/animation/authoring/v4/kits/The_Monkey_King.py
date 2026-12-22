@@ -130,13 +130,13 @@ Z = Move(
               FX("burst", anchor="tip", size=1.2, count=14, dur=0.4, color="accent", motif="star"),
               FX("flash", intensity=0.15, dur=0.1, color="main")]),
         # the back leg folds up behind him as he rises out of the lunge...
-        K(0.06, S(lt=(-10, 22, 0), lt_p=(0, -0.3, 0), ut=(-4, 18, 0), head=(4, -4, 0), R=(0.0, 0.08, -1, 0.97),
-                  aim=(0, 0.08, -1), one_hand=True, L=(-0.15, 0.2, -0.1, 0.7), feet=one_leg("L"),
-                  legs={"RightUpperLeg": (-15, 0, 0), "RightLowerLeg": (-95, 0, 0)}), ease="inout"),
+        K(0.07, S(lt=(-10, 22, 0), lt_p=(0, -0.25, 0), ut=(-4, 18, 0), head=(4, -4, 0), R=(0.0, 0.08, -1, 0.97),
+                  aim=(0, 0.08, -1), one_hand=True, L=(-0.15, 0.2, -0.1, 0.7),
+                  feet={"L": (-0.55, 0.0, 0), "R": (0.6, 0.55, 0.55, 15)}), ease="inout"),
         # ...onto one leg, shading his eyes, watching it fly
         K(0.12, S(lt=(-4, 15, 0), lt_p=(0, -0.1, 0), ut=(0, 10, 0), head=(0, -10, 0), R=(0.1, 0.1, -1, 0.95),
                   aim=(0, 0.1, -1), one_hand=True, L=SHADE, feet=one_leg("L"), legs=knee_lift("R", 80, -90)),
-          hold=0.12),
+          hold=0.11),
         Cut("Come Back!", window=0.8,
             strike=strike("line", knock="pull", power=10, reach=90, width=4),
             notes="The needle reverses wherever it is and zips back through everyone between, dragging the first "
@@ -519,11 +519,13 @@ CLOUD_SOMERSAULT = Extra("CloudSomersault", Clip([
 # Signature, The Ruyi Staff: the body tell at each size step of a held move. He pushes the staff up in both hands and
 # it jolts longer, its crimson bands flaring (0.4 s: Staff; 1 s: Pillar). Upper body only, so it plays over a walk.
 GROW_STAFF = Extra("GrowStaff", Clip([
-    K(0.1, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(-4, 0, 0), head=(4, 0, 0), R=(0.2, 0.0, -0.45, 0.6),
-             aim=(1, 0.1, 0), feet=stand()), ease="inout"),
-    # pushed up overhead in both hands: it grows with a jolt
-    K(0.07, S(lt=(0, 0, 0), lt_p=(0, -0.15, 0), ut=(8, 0, 0), head=(-12, 0, 0), R=(0.25, 1, -0.1, 0.95),
-              aim=(1, 0.05, 0), feet=stand()), snap=0.2, tremble=1.2, mark="VFX_Grow",
+    # both hands together on the upright staff at his chest
+    K(0.1, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(-4, 0, 0), head=(4, 0, 0), R=(0.25, 0.35, -0.4, 0.62),
+             aim=(0, 1, 0.05), one_hand=True, L=(-0.15, 0.2, -0.42, 0.6), feet=stand()), ease="inout"),
+    # pushed straight up overhead in both hands: it grows with a jolt
+    K(0.07, S(lt=(0, 0, 0), lt_p=(0, -0.15, 0), ut=(8, 0, 0), head=(-14, 0, 0), R=(0.18, 1, -0.05, 1),
+              aim=(0, 1, 0), one_hand=True, L=(-0.12, 0.82, -0.08, 0.85), feet=stand()), snap=0.2, tremble=1.2,
+      mark="VFX_Grow",
       sfx=["the_monkey_king/size_staff"],
       fx=[FX("flash", intensity=0.2, dur=0.12, color="main"),
           FX("burst", anchor="tip", size=1.4, count=14, dur=0.5, color="accent", motif="star"),

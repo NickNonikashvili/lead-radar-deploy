@@ -1,0 +1,329 @@
+{
+ "kit": "Archimedes",
+ "identity": "Draw the battlefield like a geometry problem: every move drops a chalk point, three points close a Triangle, and the levers, claw, circle and mirrors all hit harder on his own geometry.",
+ "signature": {
+  "name": "Circles in the Sand",
+  "rule": "Each move leaves a glowing chalk point where it lands (M1 4 once per 6 s, Z's fulcrum, X's drop, V's focus, the Z hold's takeoff and landing; max 3, the oldest fades after 20 s). Three points join into a Triangle for 8 s: enemies inside take 20% more from him and his projectiles ricochet once off its edges. Levers pivot on points (Z launches 30 instead of 16), mirrors stand on them, X swings its target into the vertices, and F throws everyone in the Triangle toward its centre.",
+  "hud": "Three chalk-circle pips above the hotbar fill white as points are laid, each with a 20 s fade ring; when all three are lit they join into a gold triangle icon with an 8 s timer ring. Ability icons gain a small triangle corner while a Triangle stands (their Triangle version is ready).",
+  "body_tell": "Points glow chalk-white on the ground with a Greek letter (alpha, beta, gamma) for everyone. When a Triangle closes he plays the QED upper-body overlay (the rod pointed at it, two taps on the air, one finger raised), and the Triangle's edges stand as faint gold light walls 1 stud high, visible from any angle.",
+  "marks": "Chalk points: a white chalk circle with a Greek letter and a glint at its centre. The Triangle: gold lines joining them, the floor inside shimmering with prism light. Hits inside the Triangle flash a small gold triangle glyph.",
+  "sound": "A dry chalk tap when a point is laid (archimedes/chalk_point); three rising bell-like tones as the Triangle closes (archimedes/triangle_close, heard within 50 studs); a faint glassy hum while it stands (archimedes/triangle_hum). No voices: 'Eureka!' and 'Do not disturb my circles' appear only as text cues."
+ },
+ "passive": "The Law of the Lever: an Element body, so M1s from players without Iron Will pass through him as refracted light (4 stamina each; the Refract passive clip plays: he sways aside with his hand behind his back, a prism burst where the hit passed). His knockback ignores mass, he sees the landing arc of everything he launches, and launched enemies or objects hit 25% harder on impact (game code).",
+ "m1": "Kept: the compass-and-rod string (a fencer's jab, an overhead rap, a two-handed low sweep with a smaller hip turn so his feet stay planted, and the spinning chalk arc whose landing now taps archimedes/chalk_point and leaves the 4th-hit chalk point). Hold M1 (Sunbeam, new): a bronze lens raised in his free hand throws a 16-stud sunbeam lance that heats over 1 s, with one light tick per loop (1.0 s loop).",
+ "moves": {
+  "Z": {
+   "stage1": "Re-timed: he sights the target down the upright rod (0.14 s), plants the rod's tip far out as the fulcrum glows under them (archimedes/fulcrum, the 0.3 s warning), hops onto the near end and presses it down: the slab flips the target 16 studs up at 0.6 s (30 on a chalk point; his combo starter). Lock 0.82 s, cut from 2.23 s.",
+   "hold": "Z_Release, the catapult: the fulcrum under himself, a crouch on the lever's end, flung 50 studs along the shown arc with the rod held level at the top, landing rod-first on a new chalk point in a 10-stud ring that knocks enemies 10 studs back (Land/Impact Heavy at 1.17 s). The travel is game code (the move's single motion would have to name markers in the tap).",
+   "recasts": [],
+   "tail": "He leans on the rod, shading his eyes to watch the target fly.",
+   "hitstop": "Flip Heavy; catapult landing Heavy.",
+   "warning": "The fulcrum's glow under the target with a deep wooden creak (archimedes/fulcrum, heard at 30 studs), then the lever's slam."
+  },
+  "X": {
+   "stage1": "Re-cut: the rod raised as a crane jib with his left hand the claw while its shadow spreads on the ground (the 0.6 s warning, archimedes/crane_creak), the claw drop and grab at 0.6 s (archimedes/claw_clamp), two hauls up the chain (hoist 25 studs) and the let-go at 1.19 s: the target drops (fall damage is game code). Lock 1.19 s, cut from 2.98 s.",
+   "hold": "X_Release, the wrecking flail: the claw grabs a boulder, car or wreck (or an enemy), the jib wound back, a 30-stud wrecking swing (Heavy, at 0.75 s) and the load flung 50 studs along the shown arc (GrabEnd/Throw at 1.04 s).",
+   "recasts": [],
+   "outcome": "X_VertexSwing, inside his Triangle: instead of the plain let-go the claw swings the target into each vertex in turn (two Medium hits and a Heavy slam with the Payoff sting), then drops it. Game code plays it in place of the tail when the grab happens inside a Triangle.",
+   "tail": "Arms flung open he watches it fall, then shoulders the rod, his free hand behind his back.",
+   "hitstop": "Grab Heavy; flail swing Heavy; vertex slam Heavy + Payoff.",
+   "warning": "The claw's dark hand-shaped shadow on the ground for 0.6 s with a creak of the crane (archimedes/crane_creak)."
+  },
+  "C": {
+   "stage1": "On one knee he turns once and scores the 20-stud circle round himself in 0.6 s (archimedes/chalk_scratch); anyone standing on the line as it closes is stabbed (Medium, 0.76 s). He rises palm-out: DO NOT DISTURB MY CIRCLES (a text cue, no voice). Lock 1.2 s, cut from 2.84 s. The circle then stands 5 s and stabs each enemy on their first crossing (game code), shoving them 6 studs back across it.",
+   "hold": "C_Charge, inscribing (rooted, up to 1.5 s): still on one knee he draws the polygon inside the circle chord by chord (32 sides per 0.5 s, a loop). C_Release at 96 sides: he rises rod high and drives it into the centre: the lens flash fills the whole circle (Heavy, 0.44 s, archimedes/lens_flash).",
+   "recasts": [
+    {
+     "name": "Needle Ring",
+     "desc": "Within 0.8 s: he stabs the line twice and every compass needle round the rim fires at once (tier 3 on anyone within 3 studs of the line, 0.5 s stagger, shoved 10 studs), and the circle ends early. Not recast: the circle stands 5 s and stabs each enemy on their first crossing.",
+     "new": true
+    }
+   ],
+   "tail": "A wagging finger, the rod tucked under his arm.",
+   "hitstop": "Closing stab Medium; needles Medium; lens flash Heavy.",
+   "warning": "The rod scratching the circle into the ground (archimedes/chalk_scratch), then the needles' ringing (archimedes/needle)."
+  },
+  "V": {
+   "stage1": "He squints up at the sun with a hand over his eyes (a bright glint, archimedes/sun_glint, the warning), stamps the rod three times without shifting his stance as three bronze mirrors rise on his chalk points (archimedes/mirror_rise each), raises the rod like a mirror frame and the beams meet at 1.16 s: the hot spot that ramps tier 2 to 4 over 3 s and drifts toward the nearest enemy at 8 studs/s (Light tick, so the stage has a HitStart; the ramp is game code). Lock 1.36 s, cut from 3.53 s.",
+   "hold": "V_Release, Set the Sails Alight: he steers the focus by hand, a burning line dragged across the field in three sweeps (a Light tick each, about 0.55 s apart) for 2 s, leaving a 4 s fire trail, and a Medium flare where it ends.",
+   "recasts": [
+    {
+     "name": "Ignite",
+     "desc": "Within 1.5 s: tilt the mirrors together and the focus ignites now as a column of white-gold fire at the current ramp +1 tier (Heavy + Payoff, archimedes/sails_alight), and the mirrors fold. Not recast: the spot ramps on for the full 3 s.",
+     "new": true
+    }
+   ],
+   "tail": "He leans on the rod and watches the smoke rise.",
+   "hitstop": "Focus Light; steering ticks Light; Ignite Heavy + Payoff.",
+   "warning": "The glint off the rising mirrors and the beam's rising whine (archimedes/sun_glint, archimedes/sunbeam), heard at 50 studs."
+  },
+  "F": {
+   "stage1": "On one knee he scribbles the diagram (three strokes), rises - 'give me a place to stand' as a text cue - feet wide, a finger raised, while the colossal lever and the split line draw themselves across the disc (the 1.3 s telegraph, archimedes/earth_groan). He leaps to the lever's end (SuperArmor from 1.66 s to the quake) and hauls it down: the far half heaves up and launches everyone on it 35 studs (Heavy, Land at 1.94 s), and he strains on it while the high side hangs. Lock 2.44 s.",
+   "hold": "Turn the fulcrum to choose which half rises and hold the slam for up to 1.5 s while the high side tilts further (launch up to 50, game code; F_Charge holds the gather, F_Release plays from the leap).",
+   "recasts": [
+    {
+     "name": "Let It Fall",
+     "desc": "Within 1.5 s: let go and stamp: both halves slam down in the quake that hits every enemy inside (Ultimate, knockdown), timed to catch the launched as they land; enemies in his Triangle fly to its centre. Not recast: the halves slam on their own when the window ends.",
+     "new": true
+    }
+   ],
+   "tail": "He brushes the sand off his hands and leans on the rod.",
+   "hitstop": "Heave Heavy; quake Ultimate.",
+   "warning": "The chalk diagram and the giant lever drawn across the disc with a deep groan of the ground (archimedes/earth_groan), heard across the arena."
+  },
+  "Awaken": {
+   "stage1": "Cross-legged, drawing circles in the sand (archimedes/chalk_scratch); EUREKA (a text cue): he leaps up, arms flung high, as the sphere inside the cylinder of light opens round him (archimedes/eureka and the payoff sting at the model swap).",
+   "recasts": [],
+   "tail": "He lands and draws a rainbow circle in the air with the rod.",
+   "hitstop": "None on the rise; a light accent on the landing.",
+   "warning": "The quiet drawing in the sand, then the eureka chime."
+  }
+ },
+ "extras": {
+  "M1Hold": "Archimedes_Sunbeam, m1_hold: a bronze lens raised in his free hand throws a 16-stud sunbeam lance that heats over 1 s, a Light tick per loop (1.0 s loop).",
+  "Refract": "passive: an M1 passes through his Element body as refracted light; he sways aside, hand behind his back, eyebrow raised (1.2 s).",
+  "QED": "overlay (upper body): a Triangle closes; he points the rod at it, taps the air twice and lifts one finger (1.62 s).",
+  "VertexSwing": "outcome, key X: inside his Triangle the claw swings the target into each vertex in turn (Medium, Medium, Heavy + Payoff) before the drop (1.93 s)."
+ },
+ "pairs": [
+  {
+   "setup": "Three chalk points (M1 4, Z's fulcrum, X's drop)",
+   "payoff": "The Triangle closes",
+   "result": "+20% damage from him inside it and his projectiles ricochet; QED plays and archimedes/triangle_close sounds."
+  },
+  {
+   "setup": "Z's flip (16 studs up)",
+   "payoff": "X The Iron Hand where they fall",
+   "result": "The claw's 0.6 s shadow lands as they do: the grab and the third point close the Triangle (the design combo)."
+  },
+  {
+   "setup": "A target grabbed by X inside the Triangle",
+   "payoff": "X's Triangle version",
+   "result": "VertexSwing: three vertex slams, the last with the Payoff sting."
+  },
+  {
+   "setup": "Z's fulcrum placed on an existing chalk point",
+   "payoff": "The longer lever",
+   "result": "A 30-stud launch in the aimed direction; with the passive, the landing hits 25% harder."
+  },
+  {
+   "setup": "V's mirrors standing on a Triangle",
+   "payoff": "The Ignite recast",
+   "result": "The focus sits at the Triangle's centre, twice as wide; Ignite fires it at tier 5 with the Payoff sting."
+  },
+  {
+   "setup": "C's circle drawn inside the Triangle",
+   "payoff": "Allies step inside",
+   "result": "They share the Triangle's damage bonus while the circle stands; the Needle Ring recast stabs anyone at the line."
+  },
+  {
+   "setup": "F's heave (launch 35)",
+   "payoff": "Let It Fall timed to their landing",
+   "result": "The quake catches the launched as they land; in the Triangle everyone is thrown to its centre for the next lever."
+  }
+ ],
+ "status": [
+  {
+   "id": "Chalk_Point",
+   "on": "zone",
+   "icon": "A white chalk circle with a Greek letter, with a 20 s fade ring",
+   "duration_s": 20.0,
+   "sound": "archimedes/chalk_point",
+   "desc": "Max 3 (4 Awakened); levers pivot on them, mirrors stand on them."
+  },
+  {
+   "id": "Triangle",
+   "on": "zone",
+   "icon": "A gold triangle with an 8 s timer ring",
+   "duration_s": 8.0,
+   "sound": "archimedes/triangle_close",
+   "desc": "Enemies inside take 20% more from him; his projectiles ricochet once off its edges. 12 s Awakened, two at once."
+  },
+  {
+   "id": "Launched",
+   "on": "target",
+   "icon": "A bronze lever with an arc",
+   "duration_s": 0.4,
+   "sound": "archimedes/lever_slam",
+   "desc": "Z's flip (16 studs, 30 on a point) or F's heave (35): sidestep after 0.4 s; landing-roll halves the fall. Hits 25% harder on impact (passive)."
+  },
+  {
+   "id": "Iron_Hand",
+   "on": "target",
+   "icon": "A bronze claw on a chain",
+   "duration_s": 0.6,
+   "sound": "archimedes/claw_clamp",
+   "desc": "X: grabbed (beats block), hoisted 25 studs and dropped."
+  },
+  {
+   "id": "Circle",
+   "on": "zone",
+   "icon": "A chalk circle with Greek letters round its rim, 5 s timer",
+   "duration_s": 5.0,
+   "sound": "archimedes/needle",
+   "desc": "C: the first crossing either way stabs (tier 3, 0.5 s stagger) and shoves 6 studs back across; projectiles glance along it."
+  },
+  {
+   "id": "Rooted_Drawing",
+   "on": "self",
+   "icon": "A polygon inside a circle, filling to 96 sides",
+   "duration_s": 1.5,
+   "sound": "archimedes/chalk_scratch",
+   "desc": "C hold: rooted while he inscribes; at 96 sides the lens flash (tier 4)."
+  },
+  {
+   "id": "Hot_Spot",
+   "on": "zone",
+   "icon": "A white-gold sun point with a ramp meter (tier 2 to 4)",
+   "duration_s": 3.0,
+   "sound": "archimedes/sunbeam",
+   "desc": "V: drifts 8 studs/s toward the nearest enemy, 20% slow inside; tier 5 and twice as wide on a Triangle."
+  },
+  {
+   "id": "Burning_Line",
+   "on": "zone",
+   "icon": "A burning streak on the ground",
+   "duration_s": 4.0,
+   "sound": "archimedes/sails_alight",
+   "desc": "V hold: the steered focus leaves a 4 s fire trail."
+  },
+  {
+   "id": "Lens_Heat",
+   "on": "self",
+   "icon": "A bronze lens with a heat bar",
+   "duration_s": 1.0,
+   "sound": "archimedes/sunbeam",
+   "desc": "Hold M1: the 16-stud lance heats over 1 s."
+  },
+  {
+   "id": "Quake_Down",
+   "on": "target",
+   "icon": "A cracked disc split by a chalk line",
+   "duration_s": 0.8,
+   "sound": "archimedes/quake",
+   "desc": "F: the halves slam down; knocked down. Player cap 50% of max health per cast."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "archimedes/chalk_point",
+   "group": "state",
+   "desc": "A dry chalk tap and a tiny glint: a chalk point is laid (M1 4, the Z hold's landing, game code)."
+  },
+  {
+   "id": "archimedes/triangle_close",
+   "group": "payoff",
+   "desc": "Three rising bell-like tones as the gold lines join: a Triangle closes (QED), heard within 50 studs."
+  },
+  {
+   "id": "archimedes/triangle_hum",
+   "group": "loop",
+   "desc": "A faint glassy hum while a Triangle stands (game code)."
+  },
+  {
+   "id": "archimedes/fulcrum",
+   "group": "telegraph",
+   "desc": "A deep wooden creak and a warm glow tone: Z's fulcrum glowing under the target (the 0.3 s warning) and the catapult crouch."
+  },
+  {
+   "id": "archimedes/lever_slam",
+   "group": "impact",
+   "desc": "A bronze beam pivoting hard and a slab flipping in a spray of sand: Z's flip, the catapult takeoff, F's heave."
+  },
+  {
+   "id": "archimedes/crane_creak",
+   "group": "telegraph",
+   "desc": "A timber crane creaking and a chain running out: X's 0.6 s shadow warning."
+  },
+  {
+   "id": "archimedes/claw_clamp",
+   "group": "impact",
+   "desc": "A heavy bronze claw snapping shut on a chain: X's grab and the vertex slams."
+  },
+  {
+   "id": "archimedes/flail",
+   "group": "swing",
+   "desc": "A chain whirring under a great swinging weight: the X hold's wind-up."
+  },
+  {
+   "id": "archimedes/chalk_scratch",
+   "group": "telegraph",
+   "desc": "A rod scoring a line into sand and stone: C's circle, the polygon draw, F's diagram, the Awakening's circles."
+  },
+  {
+   "id": "archimedes/needle",
+   "group": "impact",
+   "desc": "A bright ringing of compass needles springing from the line: C's stabs and the Needle Ring."
+  },
+  {
+   "id": "archimedes/lens_flash",
+   "group": "impact",
+   "desc": "A rising glassy whine to a white-out flash: the C hold's 96-sided lens."
+  },
+  {
+   "id": "archimedes/sun_glint",
+   "group": "telegraph",
+   "desc": "A sharp sparkling glint off polished bronze: V's warning, heard at 50 studs."
+  },
+  {
+   "id": "archimedes/mirror_rise",
+   "group": "state",
+   "desc": "A tall bronze mirror rising out of the ground with a low ring: each of V's three mirrors."
+  },
+  {
+   "id": "archimedes/sunbeam",
+   "group": "loop",
+   "desc": "A focused beam's rising whine with a sizzle: V's focus, the steered line, the M1-hold lance."
+  },
+  {
+   "id": "archimedes/sails_alight",
+   "group": "impact",
+   "desc": "A whoomph of white-gold fire standing up in a column: V's Ignite and the end of the steered line."
+  },
+  {
+   "id": "archimedes/earth_groan",
+   "group": "telegraph",
+   "desc": "A deep groan of the ground and pouring sand: F's 1.3 s telegraph and the high side hanging."
+  },
+  {
+   "id": "archimedes/quake",
+   "group": "impact",
+   "desc": "Both halves of the ground slamming down in a booming quake: F's Let It Fall."
+  },
+  {
+   "id": "archimedes/refract",
+   "group": "state",
+   "desc": "A glassy prism shimmer: an M1 passing through his Element body (the passive)."
+  },
+  {
+   "id": "archimedes/eureka",
+   "group": "state",
+   "desc": "A bright rising chime with a splash of bath water: the Awakening's EUREKA (text cue only, no voice)."
+  },
+  {
+   "id": "archimedes/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a clean bronze bell over a shimmer of prism light: the Ignite recast, the vertex slam, the Awakening."
+  },
+  {
+   "id": "archimedes/hero_Z",
+   "group": "state",
+   "desc": "A chalk sigil of the lever and fulcrum drawing itself under the target (hero FX, Z)."
+  },
+  {
+   "id": "archimedes/hero_X",
+   "group": "state",
+   "desc": "A huge bronze claw on a golden chain swinging out from a chalk-line crane (hero FX, X)."
+  },
+  {
+   "id": "archimedes/hero_F",
+   "group": "state",
+   "desc": "The colossal golden lever settling on its glowing triangular fulcrum (hero FX, F)."
+  },
+  {
+   "id": "archimedes/hero_Awaken",
+   "group": "state",
+   "desc": "A gold sphere inside a cylinder of light turning slowly round him (hero FX, Awakening)."
+  }
+ ]
+}

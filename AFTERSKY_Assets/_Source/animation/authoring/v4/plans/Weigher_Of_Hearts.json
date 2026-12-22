@@ -1,0 +1,341 @@
+{
+ "kit": "Weigher_Of_Hearts",
+ "identity": "The judge at the plumb line. He fights in two registers: the stiff, frieze-flat poses of a temple wall (profile strides, crossed arms, his own arms held out as the beam of a scale) and, when a verdict falls, the low, sudden spring of the jackal. Every enemy carries a heart he can see and weigh; each move reads that weight and does one thing to the guilty and another to the innocent, so the fight is about whose heart is heavy and when the scale tips.",
+ "signature": {
+  "name": "Heavy Hearts",
+  "rule": "Every enemy's heart is weighed by the damage they dealt in the last 20 s. Above 15% of their own max health they are Judged: +20% damage taken from him, and the Devourer (V, and the F form's bite) takes them first, heaviest heart first. Otherwise they are Spared: his moves deal 15% less to them, and each of his moves that hits a Spared target heals him 4% of max health (once per move). The heart is re-weighed continuously; the scale only changes side when it crosses 15%.",
+  "hud": "Over every enemy within 80 studs: a small gold scale icon with a heart on one pan and a feather on the other. The heart pan sinks as their 20 s damage climbs; crossing 15% tips it fully, the icon turns gold-red and a JUDGED glyph sits on it; Spared shows the pans level in pale lapis. On his own bar, a ring of five linen pips per targeted enemy shows the Linen strips, and a Spared-heal counter flashes +4% when it triggers. His move icons show a tiny gold or blue pan when the move's main effect currently favours Judged or Spared targets in range.",
+  "body_tell": "Whenever an enemy within 80 studs turns Judged, he plays the Judgement overlay over whatever he is doing: his head snaps to them and the beam of his arms tips their way, the low palm turned down like a sinking pan (upper body, 1.5 s), with the judged chime. In the rest of his kit the balance pose (arms held out level as the beam) is the idle between moves and the tail of Z, F and the Awakening, so the enemy always sees the scale. When the fifth linen strip binds a Judged enemy he pulls the linen taut between his fists (BindLinen).",
+  "marks": "Judged: a gold-red scale glyph and a heart drawn heavy over the head; Spared: a pale lapis feather over the head. Linen: one white strip wound round the target per hit on a Judged enemy (5 = Wrapped). Scale shown (Z hit): the big gold scale emblem stands over the target 5 s, both pans visible to everyone. Weighing circle (hold Z): 15-stud lapis rune circle for 5 s. Gates (X): two lapis-and-gold pylons 6 s, the gold path between them. Hall (C): a 30-stud ring of 42 seated judges for 5 s. Pit (V): gold cracks over 25 studs 1 s before the jaws. Verdict ring (F): a 0.7 s gold ring before each verdict falls. Chained (F hold): a gold chain from the heart to the giant balance.",
+  "sound": "A single clear chime as an enemy turns Judged (judged), a soft lifted harp note when one is Spared or when he heals off a Spared hit (spared). Linen creak per strip (linen) and a taut snap at five (wrapped). Every weighing is the wooden creak and settle of the beam (scale_tip)."
+ },
+ "passive": "Linen of the First Mummy: every hit of his on a Judged enemy winds one strip of linen round them (white strip marks). At 5 strips they are Wrapped for 2 s: slowed 30% and their healing halved; he plays BindLinen (upper body) as the fifth strip binds, with the wrapped snap. Strips fall off 4 s after his last hit on them. Spared targets never gather linen. In the F form he has +15% max health and the claw M1 (F_ClawSweep) reaches 10 studs.",
+ "m1": "The judge's string is kept as it was: the scale tips (arms out as the beam, body rolled hard to one side, the low arm chops), a one-legged crook hook with the knee high, an upright statue-stiff spinning backhand, and the gavel: a fist raised over an open palm and hammered shut as he drops to one knee (a lunging bite of gold dust, 0.35 s stagger). Hits 1-3 Light, hit 4 Medium. Each hit on a Judged target adds a linen strip. No M1 hold.",
+ "moves": {
+  "Z": {
+   "stage1": "Feather of Truth. He draws the gold feather from behind his ear with a faint chime (the warning) and turns side-on like a wall carving, sighting down his left arm. The dart flick at 0.77 s (Release): the feather flies 80 studs (hit window 0.97-1.17 s, Medium). On a Judged target it cuts like a blade (tier 3) and stands the scale emblem over them for 5 s; on a Spared target it brushes them (tier 2) and he heals 4%. He squares up with the left palm open toward the target like a pan. Lock ends 1.19 s.",
+   "recasts": [
+    {
+     "name": "Tip the Scale",
+     "desc": "0.8 s window, only if the feather hit: he turns square, his arms become the beam (the scale emblem rises over the target) and he tips it hard toward the struck at 0.33 s: on a Judged target the feather drives down again like a blade (Medium, Payoff, one more linen strip); on a Spared target it lifts back to him and heals him another 4% (no damage). S2 lock 0.45 s. The choice: spend 0.45 s for a second hit or heal, or skip it and move on with the scale still shown over them for 5 s.",
+     "new": true
+    }
+   ],
+   "tail": "The beam rocks back the other way and settles level; he holds it a moment.",
+   "hitstop": "Flick Medium; Tip the Scale Medium + Payoff. Hold release: Light per weighing.",
+   "warning": "The feather chime and the side-on sighting pose 0.6 s before the flick: break line or step off its line. Hold: Z_Release lobs the feather 30 studs and stands it point-down as a 15-stud weighing circle for 5 s (lands at 0.87 s, Light); he holds the beam over it and tips it each way (Light ticks at 1.12 and 1.47 s): Judged inside are slowed 25% and re-weighed every second. Walk out of the circle."
+  },
+  "X": {
+   "stage1": "Between the Gates of the Dead. Arms flung wide, palms out: two pylons grind up out of gold sand, one at his feet and one up to 60 studs ahead (the warning), for 6 s. Palms pressed together, then the rigid processional glide through the near gate and down the corridor of gold (60 studs, invulnerable 0.70-0.94 s, the path's Light window 0.70-1.10 s), and out of the far gate a palm thrown to the sky at 1.13 s: everyone on the path is weighed and flung 8 studs up (Medium, tier 3). Lock ends 1.25 s.",
+   "recasts": [
+    {
+     "name": "Walk Back Through",
+     "desc": "0.8 s window: he glides back through the gates the way he came, never turning his back (60 studs back, invulnerable 0.12-0.32 s, Light on the path), and flings the palm up again at 0.49 s: a second launch (Medium; Payoff on anyone still airborne from the first). S2 lock 0.61 s. The choice: end back where he started with a second launch and the gates behind him, or stay at the far gate on top of the launched.",
+     "new": true
+    }
+   ],
+   "tail": "A temple-wall stride, held while the gold dust settles. While the gates stand (6 s), each later pass through them plays X_GateStep (teleport between the pylons, the path flashes, Medium launch at 0.31 s).",
+   "hitstop": "Path Light, launch Medium; Walk Back Through Medium + Payoff; X_GateStep Medium. Hold release: haul Light, slam Medium.",
+   "warning": "The pylons rise first and the gold path between them is the danger: stand off the line. Hold: X_Release opens a single gate on one enemy within 40 studs: his arm thrown out, the fist hauled back at 0.47 s: a Judged target is dragged through and slammed down at his feet (0.57 s, Medium, 0.6 s stun); a Spared one is pushed 15 studs away and he heals 4%. Keep your heart light or keep out of 40 studs."
+  },
+  "C": {
+   "stage1": "The Forty-Two Judges. Arms crossed like a king on his coffin: the 30-stud ring of the hall draws on the ground (the warning). He opens his arms and the forty-two seated judges rise round the ring (5 s), turns one brisk circle among them and brings his fist down on his palm like a gavel at 1.36 s: the verdict falls on every Judged enemy inside (Heavy, tier 4, 0.8 s stun; Payoff on the Wrapped). Spared enemies inside are pushed out of the ring and he heals 4% each. Lock ends 1.36 s.",
+   "recasts": [],
+   "tail": "He pushes the Spared out with both palms and crosses his arms again.",
+   "hitstop": "The gavel Heavy + Payoff on Wrapped. Hold release: the gavel Heavy.",
+   "warning": "The ring and the rising judges give about 1.1 s: leave the 30-stud ring, or drop your heart under 15% (stop dealing damage) to be Spared. Hold (up to 2 s, C_Charge loop): the Negative Confession, right palm raised to swear and left hand on his heart: every hit he takes adds double its damage to the attacker's heart. On release (C_Release) the gavel falls at 0.32 s on everyone who struck him during the oath (tier 4). Stop hitting him while his palm is raised."
+  },
+  "V": {
+   "stage1": "Jaws of the Devourer. He drops onto all fours like the beast in the pit and gold cracks spread over a 25-stud circle up to 60 studs ahead at 0.22 s (the warning, 1 s). He rears with his arms opened top and bottom like jaws as the Devourer bursts out, and snaps them shut at 1.22 s: the heaviest Judged enemy inside is caught and held 1.2 s (Heavy, tier 5), everyone else inside knocked down (tier 4). If no one inside is Judged it snaps on the empty air (tier 4) and he heals 8%. Lock ends 1.42 s.",
+   "recasts": [
+    {
+     "name": "Shake and Fling",
+     "desc": "0.7 s window, only if the jaws hit: he worries the catch side to side and flings the jaws open at 0.47 s: the Devourer tosses whoever it caught 20 studs (Heavy, Payoff on a Wrapped target) and lets go early. S2 lock 0.47 s. The choice: the big throw now (into a wall, off a ledge, out of their team), or skip it and the jaws hold them the full 1.2 s for his allies and his M1s.",
+     "new": true
+    }
+   ],
+   "tail": "He straightens, arms lowered, as the beast sinks back into the pit.",
+   "hitstop": "The snap Heavy; Shake and Fling Heavy + Payoff. Hold release: the charge Medium, the far snap Heavy.",
+   "warning": "The gold cracks a full second early: get out of the 25-stud circle, and if you are the heaviest heart, get out first. Hold: V_Release sends the Devourer prowling: he rears and throws an arm forward and it charges 70 studs at the heaviest heart in range (Medium on anyone in its path from 0.54 s), its jaws snapping shut on the target at 1.04 s (Heavy, 1.2 s catch). Break line of sight or put an ally between you."
+  },
+  "F": {
+   "stage1": "Hall of Two Truths. Kneeling on his heels, head bowed, he turns the sky over 120 studs dusk-gold (super armor from 0.4 s): rises off his heels through a crouch into the balance beam of his own arms, dips and springs up into the 40-stud jackal-headed judge at 1.59 s (ModelSwap, the form lasts 14 s: +40% max health). The giant lands at 2.02 s with one huge two-armed claw sweep at 2.16 s (25 studs, Heavy, tier 4), tips the beam once each way as the first 0.7 s verdict ring shows at 2.46 s, and brings down a two-fisted verdict at 3.04 s (Ultimate, tier 5 on the Judged; Spared knocked down and he heals 5%). Lock ends 3.04 s.",
+   "recasts": [],
+   "tail": "He straightens into the level scale, the giant judge looking down on the hall. For the rest of the 14 s form game code plays F_ClawSweep (his claw M1: 25 studs, Heavy at 0.38 s) and the F_Weigh overlay every 3 s: the verdict ring shows 0.7 s and falls on the Judged (tier 5), the Devourer bites the heaviest, the Spared are knocked down and he heals 5%.",
+   "hitstop": "Spring 0.18 s; claw Heavy; verdict Ultimate. F_ClawSweep Heavy.",
+   "warning": "The dusk-gold sky and the kneeling pose give 1.5 s to get out of 40 studs before the giant lands; each weighing's gold ring shows 0.7 s before the verdict falls: step out of it, and stop dealing damage to drop under 15% and be Spared. Hold: the heaviest heart within 60 studs is chained to the giant balance (gold tether) for the whole form: every weighing counts them Judged and the Devourer bites them first."
+  },
+  "Awaken": {
+   "stage1": "Guardian of the Scales: on one knee with a heart cupped in both hands, he rises and sets the heart on one pan and the feather on the other (feather_draw), the plumb line wavers twice (scale_tip) and settles; his arms swing up into the ka as the jackal head of lapis and gold rises (ModelSwap at 4.93 s, the scale emblem hero), then he writes the verdict on his open palm with a reed like the ibis-headed scribe (judged) and steps into a temple-wall stride.",
+   "recasts": [],
+   "tail": "From the ModelSwap: the ka held, the scribe's writing and the stride.",
+   "hitstop": "ModelSwap 0.22 s.",
+   "warning": "The heart cupped in his hands is the tell. Awakened: the feather threshold drops to 10% (more enemies Judged) and Spared hits heal him 6%; Z throws three feathers in a fan; the X gates stand 10 s and reach 90 studs apart; V catches the two heaviest hearts; the F form weighs every 2 s."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z tap on a Judged target (tier 3, the scale shown 5 s)",
+   "payoff": "X tap through them, M1 x4, then C tap",
+   "result": "The design's combo: the gates launch them, the four M1s wind four linen strips, and the C gavel falls on a target already inside the ring: tier 4, 0.8 s stun, then V while they are stunned."
+  },
+  {
+   "setup": "M1 string and any hits on a Judged enemy (5 linen strips: Wrapped)",
+   "payoff": "C tap gavel / V recast Shake and Fling",
+   "result": "Payoff on the Wrapped: the gavel's Heavy verdict or the Devourer's 20-stud toss gets the payoff sting and bonus while they are slowed 30%."
+  },
+  {
+   "setup": "C tap verdict (0.8 s stun on the Judged)",
+   "payoff": "V tap",
+   "result": "Stunned inside the hall, they cannot walk out of the gold cracks in time: the jaws catch the heaviest heart for 1.2 s (tier 5)."
+  },
+  {
+   "setup": "Z tap hit",
+   "payoff": "Z recast Tip the Scale",
+   "result": "A second blade on a Judged target (Medium + Payoff + one linen strip), or another 4% heal off a Spared one."
+  },
+  {
+   "setup": "X tap launch (8 studs up)",
+   "payoff": "X recast Walk Back Through",
+   "result": "The second launch catches them still airborne: Payoff, and he ends back where he started."
+  },
+  {
+   "setup": "Hold C: the Negative Confession (attackers' hearts doubled)",
+   "payoff": "C release / V tap",
+   "result": "Whoever struck him during the oath is pushed over 15% and turns Judged: the gavel falls on them, and the Devourer takes them first."
+  },
+  {
+   "setup": "Hold X single gate on a Judged target (dragged to his feet)",
+   "payoff": "C tap / V tap at his feet",
+   "result": "Pulled into the centre of his 30-stud hall or onto the pit: the verdict or the jaws cannot miss."
+  },
+  {
+   "setup": "F hold: the heaviest heart chained to the balance",
+   "payoff": "F_Weigh every 3 s",
+   "result": "The chained enemy counts Judged at every weighing and the Devourer bites them first, all form long."
+  }
+ ],
+ "status": [
+  {
+   "id": "Weigher_Heart",
+   "on": "enemy",
+   "icon": "A small gold scale over the head, the heart pan sinking with their last-20 s damage",
+   "duration_s": null,
+   "sound": "weigher_of_hearts/scale_tip",
+   "desc": "Each enemy's heart weight: damage they dealt in the last 20 s as a share of their own max health."
+  },
+  {
+   "id": "Weigher_Judged",
+   "on": "enemy",
+   "icon": "Gold-red scale glyph and a heavy heart over the head",
+   "duration_s": null,
+   "sound": "weigher_of_hearts/judged",
+   "desc": "Heart above 15%: +20% damage taken from him, first for the Devourer, gathers linen. Triggers the Judgement overlay."
+  },
+  {
+   "id": "Weigher_Spared",
+   "on": "enemy",
+   "icon": "A pale lapis feather over the head",
+   "duration_s": null,
+   "sound": "weigher_of_hearts/spared",
+   "desc": "Heart at 15% or below: his moves deal 15% less to them; each move that hits them heals him 4% (once per move)."
+  },
+  {
+   "id": "Weigher_Linen",
+   "on": "enemy",
+   "icon": "Up to five white linen strips wound round the body; five pips on his bar",
+   "duration_s": 4,
+   "sound": "weigher_of_hearts/linen",
+   "desc": "One strip per hit on a Judged enemy; strips fall off 4 s after his last hit."
+  },
+  {
+   "id": "Weigher_Wrapped",
+   "on": "enemy",
+   "icon": "Wound in white linen, gold knot at the chest",
+   "duration_s": 2,
+   "sound": "weigher_of_hearts/wrapped",
+   "desc": "Five strips: slowed 30%, healing halved. Payoff target for C and the V recast."
+  },
+  {
+   "id": "Weigher_ScaleShown",
+   "on": "enemy",
+   "icon": "The gold scale emblem standing over them",
+   "duration_s": 5,
+   "sound": "weigher_of_hearts/scale_tip",
+   "desc": "Z hit: their heart's weight is shown to everyone; Z recast Tip the Scale can follow."
+  },
+  {
+   "id": "Weigher_WeighingCircle",
+   "on": "ground",
+   "icon": "15-stud lapis rune circle with the feather standing point-down",
+   "duration_s": 5,
+   "sound": "weigher_of_hearts/feather_draw",
+   "desc": "Hold Z: Judged inside slowed 25% and re-weighed each second (Light tick)."
+  },
+  {
+   "id": "Weigher_Gates",
+   "on": "ground",
+   "icon": "Two lapis-and-gold pylons, the gold path between",
+   "duration_s": 6,
+   "sound": "weigher_of_hearts/gate_rise",
+   "desc": "X: passing through teleports between them and flashes the path (X_GateStep), launching 8 studs."
+  },
+  {
+   "id": "Weigher_Hall",
+   "on": "ground",
+   "icon": "30-stud ring of 42 seated judges",
+   "duration_s": 5,
+   "sound": "weigher_of_hearts/judges_rise",
+   "desc": "C: the verdict falls on the Judged inside; Spared pushed out (he heals 4% each)."
+  },
+  {
+   "id": "Weigher_Confession",
+   "on": "self",
+   "icon": "Right palm raised, a gold oath glyph at his chest",
+   "duration_s": 2,
+   "sound": "weigher_of_hearts/confession",
+   "desc": "Hold C: hits he takes add double their damage to the attacker's heart; the release judges everyone who struck him."
+  },
+  {
+   "id": "Weigher_Caught",
+   "on": "enemy",
+   "icon": "Held in the Devourer's gold jaws",
+   "duration_s": 1.2,
+   "sound": "weigher_of_hearts/jaws",
+   "desc": "V: the heaviest Judged heart is caught (tier 5); the recast flings them 20 studs."
+  },
+  {
+   "id": "Weigher_JudgeForm",
+   "on": "self",
+   "icon": "The 40-stud jackal-headed judge, the dusk-gold sky",
+   "duration_s": 14,
+   "sound": "weigher_of_hearts/dusk",
+   "desc": "F: +40% max health, claw M1 (F_ClawSweep), a weighing every 3 s (F_Weigh)."
+  },
+  {
+   "id": "Weigher_Chained",
+   "on": "enemy",
+   "icon": "A gold chain from the heart to the giant balance",
+   "duration_s": 14,
+   "sound": "weigher_of_hearts/verdict_fall",
+   "desc": "F hold: always counted Judged at each weighing; the Devourer bites them first."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "weigher_of_hearts/judged",
+   "group": "state",
+   "desc": "A single clear bronze chime with a low weight under it: an enemy's heart tips the scale (Judgement overlay, Awakening scribe)."
+  },
+  {
+   "id": "weigher_of_hearts/spared",
+   "group": "state",
+   "desc": "A soft lifted harp note: a Spared heal, the Spared pushed out of the hall (C tail)."
+  },
+  {
+   "id": "weigher_of_hearts/linen",
+   "group": "state",
+   "desc": "A dry linen creak as a strip winds round a Judged enemy."
+  },
+  {
+   "id": "weigher_of_hearts/wrapped",
+   "group": "payoff",
+   "desc": "Linen pulled taut with a hard snap and a muffled thump: Wrapped (BindLinen)."
+  },
+  {
+   "id": "weigher_of_hearts/scale_tip",
+   "group": "state",
+   "desc": "The wooden creak of a great beam tipping and the clink of two bronze pans settling: every weighing (Z recast, Z hold, F, F_Weigh, Awakening)."
+  },
+  {
+   "id": "weigher_of_hearts/feather_draw",
+   "group": "telegraph",
+   "desc": "A faint high chime and a feather's whisper: the feather drawn from behind his ear (Z warning, Z hold, Awakening)."
+  },
+  {
+   "id": "weigher_of_hearts/gate_rise",
+   "group": "telegraph",
+   "desc": "Stone grinding up out of sand with a low horn: the pylons rise (X, X hold)."
+  },
+  {
+   "id": "weigher_of_hearts/gate_pass",
+   "group": "swing",
+   "desc": "A rushing sand-whisper with a doorway's hollow boom: passing through the gates (X glide, X recast, X_GateStep, X hold haul)."
+  },
+  {
+   "id": "weigher_of_hearts/judges_rise",
+   "group": "telegraph",
+   "desc": "Forty-two low voices drawing one breath and stone seats scraping: the hall rises (C warning)."
+  },
+  {
+   "id": "weigher_of_hearts/gavel",
+   "group": "impact",
+   "desc": "A huge wooden gavel-drum strike with a stone echo: the verdict (C, C release)."
+  },
+  {
+   "id": "weigher_of_hearts/confession",
+   "group": "loop",
+   "desc": "A low murmured oath under a held reed-pipe note, looping: the Negative Confession (C hold)."
+  },
+  {
+   "id": "weigher_of_hearts/pit_crack",
+   "group": "telegraph",
+   "desc": "Ground splitting with gold light hissing up through the cracks, a beast's low growl under it (V warning)."
+  },
+  {
+   "id": "weigher_of_hearts/jaws",
+   "group": "impact",
+   "desc": "A deep crocodile-jaw clap with a lion's snarl: the Devourer's snap and fling (V, V recast, V hold)."
+  },
+  {
+   "id": "weigher_of_hearts/dusk",
+   "group": "telegraph",
+   "desc": "A slow rising drone and a sistrum shimmer as the sky turns dusk-gold (F windup)."
+  },
+  {
+   "id": "weigher_of_hearts/claw",
+   "group": "swing",
+   "desc": "A giant's heavy claw sweep, air torn in a long arc (F, F_ClawSweep)."
+  },
+  {
+   "id": "weigher_of_hearts/verdict_fall",
+   "group": "impact",
+   "desc": "A falling bronze bell-tone into a crushing gold slam: a verdict from the sky (F, F_Weigh)."
+  },
+  {
+   "id": "weigher_of_hearts/payoff",
+   "group": "payoff",
+   "desc": "Two pans striking level with a bright ring: the kit sting on every Payoff (Z, X, V recasts, C on the Wrapped)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_Z",
+   "group": "impact",
+   "desc": "The giant gold scale rising out of the air over the target with a bronze shimmer (Z recast, Z hold)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_X",
+   "group": "impact",
+   "desc": "Two pylons grinding up out of gold sand, a temple door's boom (X, X hold)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_C",
+   "group": "impact",
+   "desc": "Forty-two seated judges appearing round the ring with one shared murmur (C)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_V",
+   "group": "impact",
+   "desc": "The Devourer bursting out of the pit: lion roar, hippo bellow, crocodile hiss in one (V, V hold)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_F",
+   "group": "impact",
+   "desc": "The 40-stud jackal-headed judge rising with a temple-sized thud and a choir (F)."
+  },
+  {
+   "id": "weigher_of_hearts/hero_Awaken",
+   "group": "impact",
+   "desc": "The great lapis-and-gold scale emblem blooming at his feet with a ringing gong (Awakening)."
+  }
+ ]
+}

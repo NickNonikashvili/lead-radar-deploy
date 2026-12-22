@@ -47,15 +47,15 @@ M1 = [
     ], notes="A pivot on the spot with the pole flat, finishing in a thrust off the right foot."),
     # 3. the flag sweep: pole hauled to her right, then the silk swept wide across the front (push 4)
     Clip([
-        K(0.14, S(lt=(4, -24, 0), lt_p=(0, -0.5, 0), ut=(4, -26, 0), R=(0.8, 0.2, 0.3, 0.85), aim=(0.75, 0.3, 0.55),
+        K(0.14, S(lt=(4, -16, 0), lt_p=(0, -0.5, 0), ut=(4, -32, 0), R=(0.8, 0.2, 0.3, 0.85), aim=(0.75, 0.3, 0.55),
                   feet=wide(1.0))),
-        K(0.11, S(lt=(-10, 30, 0), lt_p=(0, -0.68, 0), ut=(-2, 26, 0), R=(-0.6, 0.2, -0.75, 1), aim=(-0.9, 0.15, -0.35),
+        K(0.11, S(lt=(-10, 20, 0), lt_p=(0, -0.64, 0), ut=(-2, 34, 0), R=(-0.6, 0.2, -0.75, 1), aim=(-0.9, 0.15, -0.35),
                   feet=wide(1.05)),
           snap=0.18, hitstop=0.06, hit=True, mark="ComboWindow@+0.12", sfx=[J + "silk_unfurl"],
           fx=[FX("slash", anchor="root", radius=10, arc=220, tilt=6, spin=1, width=2.2, dur=0.3, color="main",
                  particles=True),
               FX("burst", anchor="front", dist=5, size=1.6, count=16, dur=0.5, color="second", motif="petal")]),
-        K(0.18, S(lt=(-6, 26, 0), lt_p=(0, -0.6, 0), ut=(0, 20, 0), R=(-0.55, 0.3, -0.6, 0.95), aim=(-0.8, 0.4, -0.3),
+        K(0.18, S(lt=(-6, 18, 0), lt_p=(0, -0.58, 0), ut=(0, 26, 0), R=(-0.55, 0.3, -0.6, 0.95), aim=(-0.8, 0.4, -0.3),
                   feet=wide(1.05)), hold=0.08),
     ], notes="The pole hauled to the right, then the flag swept wide right-to-left across the front."),
     # 4. the rising pole lift: scoop low under the target, then lift it to the sky on her toes (pop 5)
@@ -108,16 +108,16 @@ Z = Move(
         K(0.14, S(lt=(6, -34, 0), lt_p=(0, -0.35, 0), ut=(6, -10, 0), R=(0.55, 0.7, 0.3, 0.9), aim=(0.45, 0.6, 0.65),
                   feet=lunge("L", 1.1)), label="release", sfx=[J + "silk_unfurl"]),
         # ...and unfurls in a great diagonal sweep down across the front: first hit
-        K(0.12, S(lt=(-20, 40, 0), lt_p=(0, -0.85, 0), ut=(-8, 14, 0), R=(-0.4, -0.2, -0.85, 1),
-                  aim=(-0.7, -0.4, -0.6), feet=lunge("L", 1.6)),
-          snap=0.2, hitstop=0.12, hit=(0.0, 0.08),
+        K(0.12, S(lt=(-16, 30, 0), lt_p=(0, -0.72, 0), ut=(-8, 24, 0), R=(-0.4, -0.2, -0.85, 1),
+                  aim=(-0.7, -0.4, -0.6), feet=lunge("L", 1.55)),
+          snap=0.1, hitstop=0.12, hit=(0.0, 0.08),
           fx=[FX("slash", anchor="root", radius=18, arc=200, tilt=40, spin=-1, width=4.0, dur=0.4, color="main",
                  particles=True),
               FX("burst", anchor="front", dist=8, size=2.6, count=26, dur=0.7, color="second", motif="petal"),
               FX("shake", intensity=0.35, dur=0.25)]),
         # the backhand drag: low across to the right, the flag's tip hauling them 6 studs in
-        K(0.13, S(lt=(-14, -40, 0), lt_p=(0, -0.8, 0), ut=(-4, -16, 0), R=(0.75, -0.2, -0.45, 1),
-                  aim=(0.85, -0.15, -0.5), feet=wide(1.1)),
+        K(0.13, S(lt=(-14, -24, 0), lt_p=(0, -0.74, 0), ut=(-4, -30, 0), R=(0.75, -0.2, -0.45, 1),
+                  aim=(0.85, -0.15, -0.5), feet=lunge("L", 1.55)),
           snap=0.15, hitstop=0.1, hit=(0.0, 0.08),
           fx=[FX("slash", anchor="root", radius=18, arc=200, tilt=-14, spin=1, width=3.6, dur=0.4, color="main",
                  particles=True),
@@ -333,7 +333,7 @@ V = Move(
                   "apart (six in all when Heard). Not recast: one toll, she pulls the standard free and 20% of "
                   "the cooldown comes back."),
         # rung like a bell rope: up the pole, haul down - three more tolls, 0.75 s apart
-        K(0.36, _PULL_UP, ease="inout"),
+        K(0.43, _PULL_UP, ease="inout"),
         K(0.12, _PULL_DOWN, ease="in", hitstop=0.1, hold=0.23, hit=(0.0, 0.08), sfx=[J + "toll"], fx=_toll(1)),
         K(0.4, _PULL_UP, ease="inout"),
         K(0.12, _PULL_DOWN, ease="in", hitstop=0.1, hold=0.23, hit=(0.0, 0.08), sfx=[J + "toll"], fx=_toll(2)),
@@ -404,17 +404,17 @@ F = Move(
         K(0.4, S(lt=(6, -26, 0), lt_p=(0, -0.3, 0), ut=(8, -10, 0), head=(12, 0, 0), R=(0.6, 0.75, -0.2, 0.95),
                  aim=(0.7, 0.7, 0.0), feet=stand(0.8)), ease="inout", hit=(0.0, 0.6), hitstop=0.05,
           sfx=[J + "beam_fall"], fx=_beams(1, (28, 8, 40, 14))),
-        K(0.8, tweak(_HIGH, aim=(0.2, 1, 0.1)), spin=-360, hit=(-0.5, 0.1), hitstop=0.05,
+        K(0.7, tweak(_HIGH, aim=(0.2, 1, 0.1)), spin=-360, hit=(-0.45, 0.1), hitstop=0.05,
           sfx=[SFX(J + "beam_fall", delay=-0.5)],
           fx=[FX("cyclone", anchor="root", radius=16, height=14, dur=1.0, color="second", delay=-0.6),
               FX("burst", anchor="root", size=4.0, count=40, dur=1.4, color="accent", motif="shard", delay=-0.4)]
           + _beams(2, (30, 12, 46))),
         # the banner comes down to point: the twelfth beam waits on her
         K(0.3, S(lt=(10, 0, 0), lt_p=(0, -0.15, 0), ut=(12, 0, 0), R=(0.25, 0.9, 0.2, 0.92), aim=(0, 0.6, 0.8),
-                 feet=lunge("L", 1.1)), ease="inout", hold=0.1, tremble=1.4, mark="SuperArmorEnd@+0.08"),
-        Cut("The Last Beam", window=1.5,
+                 feet=lunge("L", 1.1)), ease="inout", hold=0.05, tremble=1.4, mark="SuperArmorEnd@+0.04"),
+        Cut("The Last Beam", window=1.0,
             strike=strike("circle", knock="up", power=12, at="Impact", radius=14, launch=8),
-            notes="Recast within 1.5 s: point the banner and the twelfth beam falls where you aim, launching 8 "
+            notes="Recast within 1.0 s: point the banner and the twelfth beam falls where you aim, launching 8 "
                   "studs and setting her banner alight. Not recast: it falls on the centre when the window ends."),
         # the last beam: the banner thrust at them, and it catches fire
         K(0.12, S(lt=(-28, 0, 0), lt_p=(0, -0.85, 0), ut=(-10, 0, 0), R=(0.2, 0.05, -1, 1), aim=(0, 0.05, -1),
@@ -491,26 +491,26 @@ AWAKEN = Clip([
 # Hold M1, the flag guard: the butt planted, the standard spun round her so the silk sweeps a 10-stud circle.
 _GUARD = dict(lt=(-4, 0, 0), lt_p=(0, -0.5, 0), ut=(2, 0, 0), head=(4, 0, 0), feet=wide(1.0))
 FLAG_GUARD = Extra("FlagGuard", Clip([
-    K(0, S(R=(0.35, 0.75, -0.25, 0.85), aim=(0.45, 0.85, -0.1), **_GUARD), sfx=[J + "flag_spin"]),
-    K(0.24, S(R=(0.05, 0.8, -0.45, 0.85), aim=(0.0, 0.85, -0.45), **_GUARD), ease="linear", hit=(0.0, 0.05),
+    K(0, S(R=(0.45, 0.65, -0.3, 0.88), aim=(0.75, 0.6, -0.1), **_GUARD), sfx=[J + "flag_spin"]),
+    K(0.24, S(R=(0.05, 0.65, -0.6, 0.9), aim=(0.0, 0.6, -0.8), **_GUARD), ease="linear", hit=(0.0, 0.05),
       hitstop=0.04,
       fx=[FX("cyclone", anchor="root", radius=10, height=8, dur=0.5, color="main"),
           FX("burst", anchor="root", size=2.0, count=14, dur=0.5, color="second", motif="petal")]),
-    K(0.24, S(R=(-0.3, 0.75, -0.25, 0.85), aim=(-0.45, 0.85, -0.1), **_GUARD), ease="linear"),
-    K(0.24, S(R=(-0.05, 0.8, 0.0, 0.8), aim=(0.0, 0.85, 0.35), **_GUARD), ease="linear"),
-    K(0.24, S(R=(0.35, 0.75, -0.25, 0.85), aim=(0.45, 0.85, -0.1), **_GUARD), ease="linear"),
+    K(0.24, S(R=(-0.4, 0.65, -0.3, 0.88), aim=(-0.75, 0.6, -0.1), **_GUARD), ease="linear"),
+    K(0.24, S(R=(0.0, 0.75, 0.0, 0.8), aim=(0.0, 0.6, 0.75), **_GUARD), ease="linear"),
+    K(0.24, S(R=(0.45, 0.65, -0.3, 0.88), aim=(0.75, 0.6, -0.1), **_GUARD), ease="linear"),
 ], loop=True, notes="Hold M1: the standard's butt planted, the silk spun round her in a 10-stud guard."), "m1_hold",
     strike=strike("circle", knock="back", power=3, radius=10))
 
 # Signature tell, a saint speaks (upper body, over walking): her head lifts and turns as if to a voice at her
 # shoulder, her free hand going to her heart; the halo above her takes the saint's colour.
 SAINT_SPEAKS = Extra("SaintSpeaks", Clip([
-    K(0.2, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(6, -8, 0), head=(16, -26, 0), R=(0.45, -0.2, -0.4, 0.7),
+    K(0.2, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(10, -12, 0), head=(26, -36, 0), R=(0.45, -0.2, -0.4, 0.7),
              aim=(-0.1, 0.55, -0.85), one_hand=True, L=(0.8, 0.1, -0.5, 0.75), feet=stand(0.6)), ease="out",
       sfx=[J + "saint_call"],
       fx=[FX("ring", anchor="head", radius=1.6, width=0.4, dur=1.0, color="accent"),
           FX("burst", anchor="head", size=1.2, count=10, dur=0.8, color="second", motif="star")]),
-    K(0.45, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(8, -10, 0), head=(20, -30, 0), R=(0.45, -0.2, -0.4, 0.7),
+    K(0.45, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(12, -14, 0), head=(30, -40, 0), R=(0.45, -0.2, -0.4, 0.7),
               aim=(-0.1, 0.55, -0.85), one_hand=True, L=(0.85, 0.12, -0.5, 0.72), feet=stand(0.6)), ease="inout",
       tremble=0.6),
     K(0.25, READY, ease="inout"),
