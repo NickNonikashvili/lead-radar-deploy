@@ -22,20 +22,20 @@ def C(name, dur=None, loops=1, cut=None, fade=FADE, cap=None):
 
 
 def ess(el):
-    out = [C("P_Essence_Hold", dur=0.7)]
+    out = [C("P_Essence_Hold", dur=0.5)]
     for n in range(1, 6):
         aid = "%s_%d" % (el, n)
         out.append(C("P_" + aid))
         if aid == "Fire_4":
-            out.append(C("P_Fire_4_Hold", loops=3, fade=0.06))
+            out.append(C("P_Fire_4_Hold", loops=2, fade=0.06))
         if aid == "Water_4":
-            out.append(C("P_Water_4_Hold", dur=1.2))
+            out.append(C("P_Water_4_Hold", dur=0.9))
             out.append(C("P_Water_4_Fire", fade=0.08))
         if aid == "Acid_4":
             out.append(C("P_Acid_4_Channel", loops=2, fade=0.06))
         if aid == "Lightning_5":
-            out.append(C("P_Lightning_5_Form", dur=1.8, fade=0.2))
-        out.append(C("P_Essence_Hold", dur=0.45))
+            out.append(C("P_Lightning_5_Form", dur=1.4, fade=0.2))
+        out.append(C("P_Essence_Hold", dur=0.35))
     return out
 
 
