@@ -48,7 +48,8 @@ The pack is now **v5** (`ABILITY_UPGRADE_PLAN.md`, applied to all 57 kits; per-k
 | **Sound cue sheet** and **status marks** | `Spec/Powers_SFX.json`, `Spec/Powers_Status.json` | `PowerSFX` (+`PowerSFXMap`), `PowerStatus` (+`PowerStatusMap`) | `PowerSFX.Start()` on clients and fill `PowerSFX.Assets` as audio arrives; apply and consume marks with `PowerStatus` on the server |
 
 **Rules decided for every kit:**
-- **Locks:** stage 1 holds the player at most 1.3 s on Z/X and 1.5 s on C/V (F and Awakenings are longer). After the
+- **Locks:** stage 1 holds the player at most 1.3 s on Z/X and 1.5 s on C/V (F and Awakenings are longer; the Smith of
+  the Burning Mountain's X is 3.3 s on purpose: he can't be hit while he falls). After the
   lock (`TailAt`, or `RecastOpen` while a recast is open) a dash, a move or an M1 cancels the rest of the clip.
 - **Cooldown starts when the chain ends** (after the last stage, or when a window closes unused). Stopping after a
   stage with `RefundIfStopped = 0.2` refunds 20% of the cooldown. This replaces step 2.3 below.
@@ -230,6 +231,23 @@ end
 | `line` | 0 <= distance along the look vector <= `reach`, sideways distance <= `width` / 2 |
 | `circle` | distance <= `radius` around the caster |
 | `point` | distance <= `radius` around the point `centre` studs ahead (or the aim point, if closer) |
+
+**Extra fields (v5).** Many strikes carry more than shape and knock, taken from the kit's design. They are numbers for
+your code; nothing in the pack reads them. The common ones:
+| Field | Meaning |
+|---|---|
+| `damage = false` | harmless: apply the effect, no damage, no hitstop |
+| `launch`, `pull`, `shove`, `throw`, `carry` | studs up, towards the caster, away, thrown, carried along |
+| `stun`, `stagger`, `root`, `flinch`, `knockdown`, `blind`, `pin` | seconds (`knockdown = true`: the usual time) |
+| `slow` | share of speed lost (0.3 = 30%) |
+| `duration`, `delay`, `every`, `ticks`, `over`, and names ending in `_s` | seconds the effect lasts, before it starts, between ticks; tick count; seconds the ticks are spread over |
+| `origin`, `aimed`, `homing`, `pierce`, `targets`, `target`, `only` | where the shape starts if not at the caster; aimed by the player; tracks; goes through; how many or who it hits |
+| `grab`, `wall_splat`, `reveal` | the hit grabs; walls hurt; shows hidden enemies |
+| `trap = { ... }` | the strike lays a trap: these are the trap's own radius, duration and hit |
+| `note` | a reminder in words |
+
+Other fields belong to one kit and are named after its rule (`devotion` for Cleopatra, `judged_first` for the Weigher of
+Hearts). `../Animations/Spec/Ability_Upgrades.md` describes each move in words.
 
 - Vertical band: +-10 studs, +-20 for circles of radius 40 or more, so launched targets still get juggled.
 - **Travel time** (the reels do this; keep it so hits land with the visuals): circles reach a target after
