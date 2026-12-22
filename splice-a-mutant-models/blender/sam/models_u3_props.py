@@ -25,8 +25,9 @@ def slot(b, n, loc):
     b.meta.setdefault("markers", {})["Slot%d" % n] = [round(float(c), 3) for c in loc]
 
 
-def preview_weapon(b, name, M, loc):
-    """Build weapon `name` into this builder as preview-only geometry, rotated by M and moved to loc."""
+def preview_weapon(b, name, M, loc, center=False):
+    """Build weapon `name` into this builder as preview-only geometry, rotated (and scaled) by M and moved so that
+    its grip (or, with center=True, its bounding-box centre) lands on loc."""
     start = len(b.parts)
     meta = copy.deepcopy(b.meta)
     g = b.group
@@ -43,7 +44,16 @@ def preview_weapon(b, name, M, loc):
         if ob not in keep:
             ob.data.clear_geometry()
     K.rotate_parts(b, start, M)
-    K.translate_parts(b, start, loc)
+    off = Vector(loc)
+    if center:
+        mn = Vector((1e9, 1e9, 1e9))
+        mx = -mn
+        for ob in keep:
+            for vt in ob.data.vertices:
+                mn = Vector(map(min, mn, vt.co))
+                mx = Vector(map(max, mx, vt.co))
+        off = off - (mn + mx) / 2
+    K.translate_parts(b, start, off)
     for ob in b.parts[start:]:
         ob["sam_group"] = "%s_Preview" % b.name
     ex = b.meta.setdefault("export_exclude_groups", [])
@@ -131,13 +141,14 @@ def _sword_stand(b, accent, theme, swords):
         b.set_group(b.name + "_Accent")
         b.torus((x, y, z + 0.5), 0.6, 0.07, accent, rot=(0, 0, 30), segs=6, rsegs=4, cls="neon")
         b.set_group(b.name + "_Beam%d" % (i + 1))
-        b.cyl((x, y, z + 0.5), 0.5, 4.2, "GlassTint", segs=12, cls="glass", alpha=0.12, cap=False)
+        b.cyl((x, y, z + 0.5), 0.5, 5.0, "GlassTint", segs=12, cls="glass", alpha=0.12, cap=False)
         b.set_group(b.name)
-        g = (x, y, z + 1.8)
+        g = (x, y, z + 1.3)
         slot(b, i + 1, g)
         if swords:
-            # preview only: the sword floats blade-up, flat side to the front, its grip on the slot
-            preview_weapon(b, swords[i], Matrix.Rotation(math.radians(-90), 3, "Z") @ UP, g)
+            # preview only: the sword floats blade-up, flat side to the front, shown 1.2x, its grip on the slot
+            M = Matrix.Rotation(math.radians(-90), 3, "Z") @ UP @ Matrix.Diagonal((1.2, 1.2, 1.2))
+            preview_weapon(b, swords[i], M, g)
     # back wall with the sign and a big glowing sword emblem
     for x in (-4.6, 4.6):
         K.post(b, (x, 3.3, top), 6.4, 0.7, "Graphite", "Verdigris")
@@ -161,7 +172,7 @@ def _sword_stand(b, accent, theme, swords):
 for _sfx, _acc, _theme, _swords in SWORD_STANDS:
     def _mk(sfx=_sfx, acc=_acc, theme=_theme, swords=_swords):
         @model("Stand_Sword_%s" % sfx, CAT, "Sword Stand for %s: a slab plinth with five hover pads in an arc (glass "
-               "light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword "
+               "light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword "
                "emblem and trim (_Accent, %s), a roll button (_Button) and %s decorations. 12.5 x 8, about 9.8 "
                "tall." % (sfx, acc, theme))
         def fn(b):
@@ -192,28 +203,31 @@ def _pistol_stand(b, theme, accent, pistols):
     top = 1.12
     b.box((0, -3.8, 0.22), (4.6, 0.9, 0.44), light, bevel=0.14)
     # the rack wall: a board with five pegs; pistols hang in front of it
-    b.box((0, 2.2, top + 2.4), (8.4, 0.5, 4.8), wood_d, bevel=0.14)
-    b.box((0, 1.92, top + 2.4), (7.8, 0.12, 4.2), wood, bevel=0.04)
-    xs = [-3.0, -1.5, 0.0, 1.5, 3.0]
-    for i, x in enumerate(xs):
-        zz = top + 2.5 + 0.15 * i                       # Common (left) .. Legendary (right), each a bit higher
-        b.cyl((x, 1.86, zz + 0.25), 0.07, 0.4, "Steel", rot=(90, 0, 0), segs=8)
+    b.box((0, 2.2, top + 2.8), (8.4, 0.5, 5.6), wood_d, bevel=0.14)
+    b.box((0, 1.92, top + 2.8), (7.8, 0.12, 5.0), wood, bevel=0.04)
+    # top row: Common, Uncommon, Rare; bottom row: Epic, Legendary (more room for the big ones)
+    spots = [(-2.7, top + 4.1), (0.0, top + 4.1), (2.7, top + 4.1), (-2.0, top + 1.9), (2.0, top + 1.9)]
+    for i, (x, zz) in enumerate(spots):
+        for dx in (-0.45, 0.45):
+            b.cyl((x + dx, 1.86, zz - 0.55), 0.06, 0.42, "Steel", rot=(90, 0, 0), segs=8)
         b.set_group(b.name + "_Accent")
-        b.box((x, 1.84, zz - 0.95), (1.2, 0.06, 0.08), accent, cls="neon", bevel=0.02)
+        b.box((x, 1.84, zz - 1.15), (1.7 if i < 3 else 2.8, 0.06, 0.08), accent, cls="neon", bevel=0.02)
         b.set_group(b.name)
-        g = (x - 0.3, 1.5, zz - 0.2)
+        g = (x, 1.45, zz)
         slot(b, i + 1, g)
         if pistols:
-            M = Matrix.Rotation(math.radians(90), 3, "Z")       # barrel pointing +X (right), left side to the front
-            preview_weapon(b, pistols[i], M, g)
-    K.board(b, (0, 2.2, top + 5.55), 7.4, 1.6, trim=wood_d, depth=0.4, group=b.name + "_Sign", face="Screen")
-    # counter crate with the roll button
-    b.box((0, -1.2, top + 0.6), (3.6, 1.6, 1.2), wood, bevel=0.12)
-    for x in (-1.5, 1.5):
-        b.box((x, -1.2, top + 0.6), (0.25, 1.66, 1.26), wood_d, bevel=0.05)
-    b.box((0, -1.2, top + 1.24), (3.8, 1.75, 0.12), wood_d, bevel=0.04)
+            # barrel pointing +X (right), left side to the front, shown 1.5x, centred on the slot
+            M = Matrix.Rotation(math.radians(90), 3, "Z") @ Matrix.Diagonal((1.5, 1.5, 1.5))
+            preview_weapon(b, pistols[i], M, g, center=True)
+    K.board(b, (0, 2.2, top + 6.4), 7.4, 1.6, trim=wood_d, depth=0.4, group=b.name + "_Sign", face="Screen")
+    # counter crate with the roll button, front right (keeps the rack in view)
+    cx, cy = 2.5, -1.9
+    b.box((cx, cy, top + 0.55), (2.2, 1.3, 1.1), wood, bevel=0.12)
+    for x in (-0.9, 0.9):
+        b.box((cx + x, cy, top + 0.55), (0.22, 1.36, 1.16), wood_d, bevel=0.05)
+    b.box((cx, cy, top + 1.14), (2.4, 1.45, 0.12), wood_d, bevel=0.04)
     b.set_group(b.name + "_Button")
-    b.cyl((0.9, -1.2, top + 1.28), 0.32, 0.18, "NeonRed", segs=16, cls="neon", bevel=0.05)
+    b.cyl((cx, cy, top + 1.18), 0.34, 0.18, "NeonRed", segs=16, cls="neon", bevel=0.05)
     b.set_group(b.name)
     b.set_group(b.name + "_Accent")
     K.glow_strip(b, (-4.4, -3.12, top - 0.05), (4.4, -3.12, top - 0.05), 0.11, accent)
@@ -224,13 +238,13 @@ def _pistol_stand(b, theme, accent, pistols):
             _horn(b, [(sx * 4.4, 2.1, top), (sx * 4.7, 1.8, top + 2.8), (sx * 4.1, 1.4, top + 5.2)], 0.3, 0.06,
                   "Bone", sides=7)
             _rock(b, (sx * 4.2, -2.4, top + 0.2), (0.8, 0.75, 0.6), "BasaltLight", seed=3 + sx)
-        K.moss(b, (-2.6, 2.3, top + 4.85), 0.7, seed=2, n=3)
+        K.moss(b, (-2.6, 2.3, top + 5.65), 0.7, seed=2, n=3)
         K.moss(b, (3.0, -2.2, top), 0.6, seed=5, n=3)
     elif theme == "Frozen":
         for k in range(9):
             x = -3.9 + k * 0.97
-            icicle(b, (x, 2.0, top + 4.75), 0.35 + 0.35 * rnd.random(), 0.1, "Ice")
-        snowcap(b, (0, 2.2, top + 4.85), 1.4, h=0.25, seed=1)
+            icicle(b, (x, 2.0, top + 5.55), 0.35 + 0.35 * rnd.random(), 0.1, "Ice")
+        snowcap(b, (0, 2.2, top + 5.65), 1.4, h=0.25, seed=1)
         for sx in (-1, 1):
             _rock(b, (sx * 4.2, -2.4, top + 0.2), (0.8, 0.75, 0.6), "FrostDark", seed=7 + sx)
             b.crystal((sx * 4.3, 1.4, top), 0.28, 1.8, "IceBlue", rot=align((sx * 0.25, 0, 1)), sides=6)
@@ -247,7 +261,7 @@ def _pistol_stand(b, theme, accent, pistols):
                 b.sphere(tp, 0.1, ("Coral", "Pink", "CoralDark")[k], segs=8, rings=6)
         for k in range(5):
             x = -3.4 + k * 1.7
-            b.sphere((x, 2.0, top + 4.85), 0.16, "NeonPurple", cls="neon", segs=8, rings=6)
+            b.sphere((x, 2.0, top + 5.65), 0.16, "NeonPurple", cls="neon", segs=8, rings=6)
         b.sphere((-3.0, -2.6, top + 0.1), (0.35, 0.3, 0.15), "Peach", segs=10, rings=6)
     b.meta["render"] = dict(view=(0.4, -1.0, 0.38))
 
@@ -255,9 +269,9 @@ def _pistol_stand(b, theme, accent, pistols):
 for _theme, _acc, _pistols in PISTOL_STANDS:
     def _mkp(theme=_theme, acc=_acc, pistols=_pistols):
         @model("Stand_Pistol_%s" % theme, CAT, "Pistol Stand, %s theme: a plinth, a wooden rack wall with five pegs "
-               "(_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate "
+               "(_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate "
                "with the roll button (_Button), glowing trim (_Accent, %s) and theme decorations. 10 x 7, about "
-               "7.6 tall." % (theme, acc))
+               "8.4 tall." % (theme, acc))
         def fn(b):
             _pistol_stand(b, theme, acc, pistols)
         return fn

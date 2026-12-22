@@ -47,7 +47,7 @@ def fmt(x, nd=3):
 def pose_xml(name, R, t, weight, ease, children):
     v = [t.x, t.y, t.z] + [R[i][j] for i in range(3) for j in range(3)]
     tags = ("X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22")
-    cf = "".join("<%s>%s</%s>" % (k, fmt(x, 5), k) for k, x in zip(tags, v))
+    cf = "".join("<%s>%s</%s>" % (k, fmt(x, 4), k) for k, x in zip(tags, v))
     return ('<Item class="Pose" referent="%s"><Properties><CoordinateFrame name="CFrame">%s</CoordinateFrame>'
             '<token name="EasingDirection">0</token><token name="EasingStyle">%d</token>'
             '<float name="MaskWeight">0</float><string name="Name">%s</string><float name="Weight">%s</float>'

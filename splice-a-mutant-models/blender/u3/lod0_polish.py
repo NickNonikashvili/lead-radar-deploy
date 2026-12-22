@@ -40,10 +40,12 @@ PAL_DIR = os.path.join(SCR, "pal")
 
 # ---- hand tuning: body -> [(bone or bone prefix*, (sx, sy, sz))], scale about the bone's joint in Blender axes
 # (x = side, y = front/back, z = up). Small changes only; every group riding on that bone scales with it.
-TUNE = {}
+TUNE = {}   # filled in after looking at the before sheet
 
 # ---- AO settings
 N_RAYS = 14
+CLOSE_RES = 720
+SHADOW_MIN = 0.5      # studs: a paint part smaller than this in every direction casts no shadow
 
 
 def fib_dirs(n):
@@ -86,25 +88,50 @@ def build_tree(objs):
     return tree
 
 
+def _bone_axis_end(bn, objs):
+    """Far end of a bone: the path point farthest from its joint, else its farthest vertex."""
+    pv = Vector(bn.pivot)
+    pts = [Vector(p) for pl in (bn.paths or []) for p in pl]
+    if pts:
+        e = max(pts, key=lambda q: (q - pv).length)
+        if (e - pv).length > 0.05:
+            return e
+    best, e = 0.0, pv + Vector((0, 0, -0.5))
+    for o in objs:
+        if o.name.startswith("Rig_") or bone_of(o) != bn.name:
+            continue
+        for v in o.data.vertices:
+            d = (v.co - pv).length
+            if d > best:
+                best, e = d, v.co.copy()
+    return e
+
+
 def apply_tune(body, objs, rig):
-    rules = TUNE.get(body, [])
-    if not rules:
-        return []
+    """TUNE ops: ("scale", bone, (sx, sy, sz)) about the bone's joint; ("thick", bone, f) widens a limb around
+    the line from its joint to its far end (the joint and the foot stay where they are)."""
     done = []
-    for pat, sc in rules:
+    for op, pat, val in TUNE.get(body, []):
         for bn in rig.bones.values():
             if not (bn.name == pat or (pat.endswith("*") and bn.name.startswith(pat[:-1]))):
                 continue
             pv = Vector(bn.pivot)
-            M = (Matrix.Translation(pv) @ Matrix.Diagonal((*sc, 1.0)) @ Matrix.Translation(-pv))
-            n = 0
-            for o in objs:
-                if o.name.startswith("Rig_") or bone_of(o) != bn.name:
-                    continue
-                o.data.transform(M)
-                o.data.update()
-                n += 1
-            done.append((bn.name, sc, n))
+            mine = [o for o in objs if not o.name.startswith("Rig_") and bone_of(o) == bn.name]
+            if op == "scale":
+                M = Matrix.Translation(pv) @ Matrix.Diagonal((*val, 1.0)) @ Matrix.Translation(-pv)
+                for o in mine:
+                    o.data.transform(M)
+                    o.data.update()
+            elif op == "thick":
+                e = _bone_axis_end(bn, objs)
+                d = (e - pv).normalized()
+                for o in mine:
+                    for v in o.data.vertices:
+                        q = v.co - pv
+                        a = pv + d * q.dot(d)
+                        v.co = a + (v.co - a) * val
+                    o.data.update()
+            done.append("%s:%s" % (op, bn.name))
     return done
 
 
@@ -142,7 +169,7 @@ def bake_light_uvs(objs, height):
             ao = open_ / sum(d.z for d in HEMI)
             up = 0.5 + 0.5 * nn.z
             h = max(0.0, min(1.0, p.z / max(height, 0.01)))
-            t = ao ** 1.25 * (0.58 + 0.30 * up + 0.12 * h)
+            t = ao ** 1.5 * (0.46 + 0.34 * up + 0.20 * h)
             light[v.index] = max(0.0, min(1.0, t * 1.08))
             wob[v.index] = noise.noise(p * nfreq) * 1.6
         for poly in me.polygons:
@@ -178,10 +205,81 @@ def count_parts(objs):
     neon = [o for o in body if "__Neon_" in o.name]
     glass = [o for o in body if "__Glass_" in o.name]
     bones_neon = {bone_of(o) for o in neon}
+    shadow = 0
+    for o in body:
+        if "__Neon_" in o.name or "__Glass_" in o.name or not o.data.vertices:
+            continue
+        xs = [v.co for v in o.data.vertices]
+        ext = max(max(c[i] for c in xs) - min(c[i] for c in xs) for i in range(3))
+        shadow += ext >= SHADOW_MIN
     return dict(parts=len(body), paint=len(body) - len(neon) - len(glass), neon=len(neon), glass=len(glass),
+                cast_shadow=shadow,
                 neon_if_one_per_bone=len(bones_neon),
                 parts_if_neon_merged=len(body) - len(neon) + len(bones_neon),
                 tris=tris(body))
+
+
+def fast_finalize(b):
+    """Same result as core.Builder.finalize (same buckets, names, materials, triangulate modifier), but joins
+    with bmesh instead of bpy.ops.object.join, which gets very slow with a few hundred objects in the scene."""
+    from sam import core
+    buckets = {}
+    for ob in b.parts:
+        key = (ob["sam_group"], ob["sam_cls"],
+               ob["sam_color"] if ob["sam_cls"] != "paint" else None,
+               round(ob["sam_alpha"], 2) if ob["sam_cls"] == "glass" else None)
+        buckets.setdefault(key, []).append(ob)
+    result = []
+    for (group, cls, color, alpha), obs in buckets.items():
+        if cls == "paint":
+            nm = group
+        elif cls == "neon":
+            nm = "%s__Neon_%s" % (group, color)
+        else:
+            nm = "%s__Glass_%s_%02d" % (group, color, int(round(alpha * 100)))
+        bm = bmesh.new()
+        for o in obs:
+            if o.matrix_world == Matrix.Identity(4):
+                bm.from_mesh(o.data)
+            else:
+                tmp = o.data.copy()
+                tmp.transform(o.matrix_world)
+                bm.from_mesh(tmp)
+                bpy.data.meshes.remove(tmp)
+        me = bpy.data.meshes.new(nm)
+        bm.to_mesh(me)
+        bm.free()
+        target = obs[0]
+        old = target.data
+        target.data = me
+        target.matrix_world = Matrix.Identity(4)
+        for o in obs[1:]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        if old.users == 0:
+            bpy.data.meshes.remove(old)
+        target.name = nm
+        me.name = nm
+        me.materials.clear()
+        me.materials.append(core.get_material(cls, color, alpha if alpha is not None else 1.0))
+        for k in ("sam_color", "sam_alpha"):
+            if k in target:
+                del target[k]
+        target["sam_group"] = group
+        target["sam_cls"] = cls
+        target["sam_model"] = b.name
+        mod = target.modifiers.new("Triangulate", "TRIANGULATE")
+        mod.quad_method = "BEAUTY"
+        result.append(target)
+    bake = b.meta.get("bake_scale")
+    if bake and bake != 1.0:
+        M = Matrix.Scale(bake, 4)
+        for ob in result:
+            ob.data.transform(M)
+            ob.data.update()
+        bpy.context.view_layer.update()
+    b.objects = result
+    b.parts = []
+    return result
 
 
 def render(objs, path, res, view=(0.55, -1.0, 0.42)):
@@ -189,8 +287,48 @@ def render(objs, path, res, view=(0.55, -1.0, 0.42)):
     C_render_objects(vis, path, view, res)
 
 
+def setup_roblox_light():
+    """Roblox-like light for the before/after pictures (Cycles, no GPU here): albedo x (flat ambient + sun with a
+    shadow + a shadowless fill), no ambient occlusion and no bounce light - Roblox has neither on meshes - so the
+    pictures show what the baked light adds in the game."""
+    from sam import core
+    sc = bpy.context.scene
+    sc.cycles.max_bounces = 0
+    sc.cycles.diffuse_bounces = 0
+    sc.cycles.glossy_bounces = 0
+    w = sc.world
+    bg = w.node_tree.nodes.get("Background")
+    bg.inputs[1].default_value = 0.0
+    sun, fill = core._RIG["sun"], core._RIG["fill"]
+    sun.data.energy = 2.6
+    sun.data.angle = math.radians(4)
+    fill.data.energy = 0.55
+    fill.data.use_shadow = False
+    for m in bpy.data.materials:
+        if not m.name.startswith("SAM_Palette") or not m.node_tree or m.get("u3_amb"):
+            continue
+        nt = m.node_tree
+        tex = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs[0].default_value = 1.0
+        nt.links.new(tex.outputs["Color"], mul.inputs[6])
+        mul.inputs[7].default_value = (0.40, 0.42, 0.46, 1.0)
+        em = nt.nodes.new("ShaderNodeEmission")
+        nt.links.new(mul.outputs[2], em.inputs["Color"])
+        add = nt.nodes.new("ShaderNodeAddShader")
+        nt.links.new(bsdf.outputs[0], add.inputs[0])
+        nt.links.new(em.outputs[0], add.inputs[1])
+        nt.links.new(add.outputs[0], out.inputs["Surface"])
+        m["u3_amb"] = 1
+
+
 def C_render_objects(objs, path, view, res):
     from sam import core
+    setup_roblox_light()
     core.render_objects(objs, path, view=view, res=res)
 
 
@@ -228,15 +366,17 @@ def main():
         rig = build_rig(core, mm, body, coll, traits=True)
         rig.apply()
         rig.add_markers()
-        objs = rig.b.finalize()
+        objs = fast_finalize(rig.b)
         bodyobjs = [o for o in objs if not o.name.startswith("Rig_") and is_body_group(o.name)]
         before = count_parts(objs)
         kit_tris_before = tris([o for o in objs if not o.name.startswith("Rig_")])
         if do_render:
             set_palette(old_pal, False)
-            render(objs, os.path.join(rdir, "before", body + ".png"), res)
+            bp = os.path.join(rdir, "before", body + ".png")
+            if not os.path.exists(bp) or "--rerender" in flags:
+                render(objs, bp, res)
             if body in closeups:
-                render(objs, os.path.join(rdir, "close_before", body + ".png"), 900)
+                render(objs, os.path.join(rdir, "close_before", body + ".png"), CLOSE_RES)
         if before_only:
             counts[body] = dict(before=before)
         else:
@@ -246,19 +386,19 @@ def main():
             after = count_parts(objs)
             counts[body] = dict(bones=len(rig.bones), base_body=after,
                                 kit_tris=tris([o for o in objs if not o.name.startswith("Rig_")]),
-                                kit_tris_old=kit_tris_before, tuned=[t[0] for t in tuned],
+                                kit_tris_old=kit_tris_before, tuned=tuned,
                                 size_studs=[round(mx.x - mn.x, 2), round(mx.z - mn.z, 2), round(mx.y - mn.y, 2)])
             if do_render:
                 set_palette(grad_pal, True)
                 render(objs, os.path.join(rdir, "after", body + ".png"), res)
                 if body in closeups:
-                    render(objs, os.path.join(rdir, "close_after", body + ".png"), 900)
+                    render(objs, os.path.join(rdir, "close_after", body + ".png"), CLOSE_RES)
             if do_fbx:
                 set_palette(grad_pal, True)
                 core.export_fbx(objs, os.path.join(out, "fbx", "Kit_%s_LOD0.fbx" % body))
         print("lod0 %-11s parts=%2d neon=%2d tris=%6d %s %.1fs" % (
             body, before["parts"], before["neon"], before["tris"],
-            "tuned=" + ",".join(counts[body].get("tuned", [])) if counts[body].get("tuned") else "",
+            "tuned=%d" % len(counts[body].get("tuned", [])) if counts[body].get("tuned") else "",
             time.time() - t0), flush=True)
         for ob in list(coll.objects):
             bpy.data.objects.remove(ob, do_unlink=True)

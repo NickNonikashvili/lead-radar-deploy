@@ -1,0 +1,1316 @@
+{
+ "version": "Update3",
+ "fadeIn": 0.12,
+ "fadeOut": 0.15,
+ "comboFade": 0.08,
+ "grips": {
+  "Sword": {
+   "pos": [
+    0,
+    -0.05,
+    0
+   ],
+   "rotDeg": [
+    0,
+    0,
+    0
+   ],
+   "note": "weapon grip CFrame = RightHand.CFrame * CFrame.new(pos) * CFrame.Angles(rad(rot)); blade along the model's -Z"
+  },
+  "Pistol": {
+   "pos": [
+    0,
+    -0.1,
+    0
+   ],
+   "rotDeg": [
+    -90,
+    0,
+    0
+   ],
+   "note": "barrel (-Z of the model) runs along the forearm, top of the gun toward the thumb"
+  }
+ },
+ "sets": {
+  "Sword": {
+   "equip": "P_Sword_Equip",
+   "idle": "P_Sword_Idle",
+   "combo": [
+    "P_Sword_Slash1",
+    "P_Sword_Slash2",
+    "P_Sword_Slash3"
+   ],
+   "comboWhileMoving": [
+    "P_Sword_Slash1_Upper",
+    "P_Sword_Slash2_Upper",
+    "P_Sword_Slash3_Upper"
+   ],
+   "heavyCharge": "P_Sword_HeavyCharge",
+   "heavyRelease": "P_Sword_HeavyRelease"
+  },
+  "Pistol": {
+   "equip": "P_Pistol_Equip",
+   "idle": "P_Pistol_Hold",
+   "shoot": "P_Pistol_Shoot",
+   "reload": "P_Pistol_Reload"
+  },
+  "Essence": {
+   "idle": "P_Essence_Hold",
+   "abilities": {
+    "Fire_1": {
+     "key": "Z",
+     "name": "Blaze Shot",
+     "cast": "P_Fire_1"
+    },
+    "Fire_2": {
+     "key": "X",
+     "name": "Flame Dash",
+     "cast": "P_Fire_2"
+    },
+    "Fire_3": {
+     "key": "C",
+     "name": "Fire Pillar",
+     "cast": "P_Fire_3"
+    },
+    "Fire_4": {
+     "key": "V",
+     "name": "Blaze Barrage",
+     "cast": "P_Fire_4",
+     "holdLoop": "P_Fire_4_Hold"
+    },
+    "Fire_5": {
+     "key": "F",
+     "name": "Inferno Meteor",
+     "cast": "P_Fire_5"
+    },
+    "Lightning_1": {
+     "key": "Z",
+     "name": "Spark Bolt",
+     "cast": "P_Lightning_1"
+    },
+    "Lightning_2": {
+     "key": "X",
+     "name": "Thunder Step",
+     "cast": "P_Lightning_2"
+    },
+    "Lightning_3": {
+     "key": "C",
+     "name": "Chain Lightning",
+     "cast": "P_Lightning_3"
+    },
+    "Lightning_4": {
+     "key": "V",
+     "name": "Storm Strike",
+     "cast": "P_Lightning_4"
+    },
+    "Lightning_5": {
+     "key": "F",
+     "name": "Storm Form",
+     "cast": "P_Lightning_5",
+     "formLoop": "P_Lightning_5_Form"
+    },
+    "Water_1": {
+     "key": "Z",
+     "name": "Water Whip",
+     "cast": "P_Water_1"
+    },
+    "Water_2": {
+     "key": "X",
+     "name": "Tidal Push",
+     "cast": "P_Water_2"
+    },
+    "Water_3": {
+     "key": "C",
+     "name": "Ice Spikes",
+     "cast": "P_Water_3"
+    },
+    "Water_4": {
+     "key": "V",
+     "name": "Water Orbs",
+     "cast": "P_Water_4",
+     "holdLoop": "P_Water_4_Hold",
+     "onRelease": "P_Water_4_Fire"
+    },
+    "Water_5": {
+     "key": "F",
+     "name": "Tsunami",
+     "cast": "P_Water_5"
+    },
+    "Acid_1": {
+     "key": "Z",
+     "name": "Acid Spit",
+     "cast": "P_Acid_1"
+    },
+    "Acid_2": {
+     "key": "X",
+     "name": "Corrosion Cloud",
+     "cast": "P_Acid_2"
+    },
+    "Acid_3": {
+     "key": "C",
+     "name": "Toxic Geyser",
+     "cast": "P_Acid_3"
+    },
+    "Acid_4": {
+     "key": "V",
+     "name": "Melt Beam",
+     "cast": "P_Acid_4",
+     "holdLoop": "P_Acid_4_Channel"
+    },
+    "Acid_5": {
+     "key": "F",
+     "name": "Acid Apocalypse",
+     "cast": "P_Acid_5"
+    }
+   }
+  }
+ },
+ "anims": {
+  "P_Sword_Equip": {
+   "animationId": "",
+   "length": 0.4333,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Show",
+     "time": 0.1
+    },
+    {
+     "name": "End",
+     "time": 0.3333
+    }
+   ],
+   "usedBy": "Sword",
+   "note": "Sword appears in the hand (Show) and swings up into guard."
+  },
+  "P_Sword_Idle": {
+   "animationId": "",
+   "length": 2.4,
+   "looped": true,
+   "priority": "Action",
+   "upperBodyOnly": true,
+   "markers": [],
+   "usedBy": "Sword",
+   "note": "Guard: blade up and forward, slow breathing. Upper body only."
+  },
+  "P_Sword_Slash1": {
+   "animationId": "",
+   "length": 0.4667,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2
+    },
+    {
+     "name": "End",
+     "time": 0.3333
+    }
+   ],
+   "usedBy": "Sword",
+   "whileMoving": "P_Sword_Slash1_Upper",
+   "note": "Combo hit 1: forehand cut, right to left, with a step in."
+  },
+  "P_Sword_Slash2": {
+   "animationId": "",
+   "length": 0.4667,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2
+    },
+    {
+     "name": "End",
+     "time": 0.3333
+    }
+   ],
+   "usedBy": "Sword",
+   "whileMoving": "P_Sword_Slash2_Upper",
+   "note": "Combo hit 2: rising backhand, left to right, right foot steps in."
+  },
+  "P_Sword_Slash3": {
+   "animationId": "",
+   "length": 0.5,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2667
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Sword",
+   "whileMoving": "P_Sword_Slash3_Upper",
+   "note": "Combo finisher: two-hand overhead chop with a big lunge."
+  },
+  "P_Sword_HeavyCharge": {
+   "animationId": "",
+   "length": 0.8,
+   "looped": true,
+   "priority": "Action2",
+   "upperBodyOnly": false,
+   "markers": [],
+   "usedBy": "Sword",
+   "note": "Hold to charge: low two-hand wind-up, trembling. Loop. Slow the player while it plays."
+  },
+  "P_Sword_HeavyRelease": {
+   "animationId": "",
+   "length": 0.6,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2
+    },
+    {
+     "name": "End",
+     "time": 0.5
+    }
+   ],
+   "usedBy": "Sword",
+   "note": "Release: jumping 360 spin slash that hits all around (Hit)."
+  },
+  "P_Pistol_Equip": {
+   "animationId": "",
+   "length": 0.3667,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Show",
+     "time": 0.1
+    },
+    {
+     "name": "End",
+     "time": 0.3
+    }
+   ],
+   "usedBy": "Pistol",
+   "note": "Quick draw from the hip into aim."
+  },
+  "P_Pistol_Hold": {
+   "animationId": "",
+   "length": 1.6,
+   "looped": true,
+   "priority": "Action",
+   "upperBodyOnly": true,
+   "markers": [],
+   "usedBy": "Pistol",
+   "note": "One-hand aim, the other arm out for balance. Upper body only; turn the Waist to aim."
+  },
+  "P_Pistol_Shoot": {
+   "animationId": "",
+   "length": 0.2,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.0333
+    },
+    {
+     "name": "End",
+     "time": 0.1333
+    }
+   ],
+   "usedBy": "Pistol",
+   "note": "Recoil kick. 3 shots a second fits (0.2 s)."
+  },
+  "P_Pistol_Reload": {
+   "animationId": "",
+   "length": 1.2,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "MagOut",
+     "time": 0.3
+    },
+    {
+     "name": "MagIn",
+     "time": 0.7333
+    },
+    {
+     "name": "Rack",
+     "time": 1.0
+    },
+    {
+     "name": "End",
+     "time": 1.1667
+    }
+   ],
+   "usedBy": "Pistol",
+   "note": "1.2 s reload: tilt, mag out, new mag in, rack."
+  },
+  "P_Essence_Hold": {
+   "animationId": "",
+   "length": 2.0,
+   "looped": true,
+   "priority": "Action",
+   "upperBodyOnly": true,
+   "markers": [],
+   "usedBy": "Essence",
+   "note": "Ready stance with an essence: hands up at the chest, slow bob. Upper body only."
+  },
+  "P_Fire_1": {
+   "animationId": "",
+   "length": 0.5,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.2333
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_1",
+   "note": "Blaze Shot: step-in straight punch, fireball leaves the fist."
+  },
+  "P_Fire_2": {
+   "animationId": "",
+   "length": 0.4667,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.1
+    },
+    {
+     "name": "DashEnd",
+     "time": 0.3667
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_2",
+   "note": "Flame Dash: crouch, then a low dash pose with the arms swept back. The code moves the player from Release to DashEnd."
+  },
+  "P_Fire_3": {
+   "animationId": "",
+   "length": 0.7,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3667
+    },
+    {
+     "name": "End",
+     "time": 0.5667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_3",
+   "note": "Fire Pillar: knee up, big stomp, eruption ahead."
+  },
+  "P_Fire_4": {
+   "animationId": "",
+   "length": 0.3667,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "End",
+     "time": 0.3
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_4",
+   "note": "Blaze Barrage start: wide stance, fists up. Then loop P_Fire_4_Hold."
+  },
+  "P_Fire_4_Hold": {
+   "animationId": "",
+   "length": 0.4,
+   "looped": true,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.0667
+    },
+    {
+     "name": "Release",
+     "time": 0.2667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_4",
+   "note": "Blaze Barrage hold: alternating jabs, a fireball at each Release (5 a second). Loop."
+  },
+  "P_Fire_5": {
+   "animationId": "",
+   "length": 1.2,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.8
+    },
+    {
+     "name": "End",
+     "time": 1.0667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Fire_5",
+   "note": "Inferno Meteor: both hands overhead to call the meteor, then throw it down ahead."
+  },
+  "P_Lightning_1": {
+   "animationId": "",
+   "length": 0.4,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.1667
+    },
+    {
+     "name": "End",
+     "time": 0.3
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Lightning_1",
+   "note": "Spark Bolt: quick finger point, instant bolt."
+  },
+  "P_Lightning_2": {
+   "animationId": "",
+   "length": 0.3667,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.1
+    },
+    {
+     "name": "End",
+     "time": 0.3
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Lightning_2",
+   "note": "Thunder Step: crouch, flash (Release: the code teleports the player), land low."
+  },
+  "P_Lightning_3": {
+   "animationId": "",
+   "length": 0.6,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.2667
+    },
+    {
+     "name": "End",
+     "time": 0.4667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Lightning_3",
+   "note": "Chain Lightning: both hands thrust forward."
+  },
+  "P_Lightning_4": {
+   "animationId": "",
+   "length": 0.9,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.5333
+    },
+    {
+     "name": "End",
+     "time": 0.7333
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Lightning_4",
+   "note": "Storm Strike: raise a hand to the sky, then point down at the area."
+  },
+  "P_Lightning_5": {
+   "animationId": "",
+   "length": 1.1,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.6
+    },
+    {
+     "name": "End",
+     "time": 0.9
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Lightning_5",
+   "note": "Storm Form: crouch, then burst with arms wide. Then loop P_Lightning_5_Form for 6 s."
+  },
+  "P_Lightning_5_Form": {
+   "animationId": "",
+   "length": 1.2,
+   "looped": true,
+   "priority": "Action",
+   "upperBodyOnly": true,
+   "markers": [],
+   "usedBy": "Essence",
+   "ability": "Lightning_5",
+   "note": "Storm Form idle: arms out, hands open, crackling jitter. Upper body only. Loop for the 6 s form."
+  },
+  "P_Water_1": {
+   "animationId": "",
+   "length": 0.7,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.2
+    },
+    {
+     "name": "Release",
+     "time": 0.4667
+    },
+    {
+     "name": "End",
+     "time": 0.6
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_1",
+   "note": "Water Whip: two lashes, right to left, then back."
+  },
+  "P_Water_2": {
+   "animationId": "",
+   "length": 0.6,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.2667
+    },
+    {
+     "name": "End",
+     "time": 0.4667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_2",
+   "note": "Tidal Push: both palms shove forward, a wave knocks back."
+  },
+  "P_Water_3": {
+   "animationId": "",
+   "length": 0.6667,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3333
+    },
+    {
+     "name": "End",
+     "time": 0.5333
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_3",
+   "note": "Ice Spikes: drop to a knee and slam a palm, spikes run ahead."
+  },
+  "P_Water_4": {
+   "animationId": "",
+   "length": 0.5,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_4",
+   "note": "Water Orbs: palms up, orbs appear. Then loop P_Water_4_Hold; let go = P_Water_4_Fire."
+  },
+  "P_Water_4_Hold": {
+   "animationId": "",
+   "length": 1.2,
+   "looped": true,
+   "priority": "Action3",
+   "upperBodyOnly": true,
+   "markers": [],
+   "usedBy": "Essence",
+   "ability": "Water_4",
+   "note": "Water Orbs hold: palms up, hands circle slowly. Upper body only. Loop."
+  },
+  "P_Water_4_Fire": {
+   "animationId": "",
+   "length": 0.3667,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.1333
+    },
+    {
+     "name": "End",
+     "time": 0.2667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_4",
+   "note": "Water Orbs fire: both palms push, the orbs fly."
+  },
+  "P_Water_5": {
+   "animationId": "",
+   "length": 1.2,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.8
+    },
+    {
+     "name": "End",
+     "time": 1.0667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Water_5",
+   "note": "Tsunami: scoop low behind, lift the wave overhead, crash it forward."
+  },
+  "P_Acid_1": {
+   "animationId": "",
+   "length": 0.5,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.2667
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Acid_1",
+   "note": "Acid Spit: overhand lob, a glob of acid flies."
+  },
+  "P_Acid_2": {
+   "animationId": "",
+   "length": 0.6,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3
+    },
+    {
+     "name": "End",
+     "time": 0.4667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Acid_2",
+   "note": "Corrosion Cloud: cup the hands, then fling them wide."
+  },
+  "P_Acid_3": {
+   "animationId": "",
+   "length": 0.7,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3667
+    },
+    {
+     "name": "End",
+     "time": 0.5667
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Acid_3",
+   "note": "Toxic Geyser: palms down low, then lift sharply."
+  },
+  "P_Acid_4": {
+   "animationId": "",
+   "length": 0.4,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.3333
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Acid_4",
+   "note": "Melt Beam start: wide stance, right palm out, left hand steadies the wrist. Then loop P_Acid_4_Channel."
+  },
+  "P_Acid_4_Channel": {
+   "animationId": "",
+   "length": 0.6,
+   "looped": true,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [],
+   "usedBy": "Essence",
+   "ability": "Acid_4",
+   "note": "Melt Beam channel: braced, the arm shakes. Loop."
+  },
+  "P_Acid_5": {
+   "animationId": "",
+   "length": 1.1,
+   "looped": false,
+   "priority": "Action3",
+   "upperBodyOnly": false,
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.7
+    },
+    {
+     "name": "End",
+     "time": 0.9333
+    }
+   ],
+   "usedBy": "Essence",
+   "ability": "Acid_5",
+   "note": "Acid Apocalypse: arms to the sky, then sweep down: acid rain."
+  },
+  "P_Sword_Slash1_Upper": {
+   "animationId": "",
+   "length": 0.4667,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2
+    },
+    {
+     "name": "End",
+     "time": 0.3333
+    }
+   ],
+   "usedBy": "Sword",
+   "note": "Same as P_Sword_Slash1, upper body only: play this one while the player is moving."
+  },
+  "P_Sword_Slash2_Upper": {
+   "animationId": "",
+   "length": 0.4667,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2
+    },
+    {
+     "name": "End",
+     "time": 0.3333
+    }
+   ],
+   "usedBy": "Sword",
+   "note": "Same as P_Sword_Slash2, upper body only: play this one while the player is moving."
+  },
+  "P_Sword_Slash3_Upper": {
+   "animationId": "",
+   "length": 0.5,
+   "looped": false,
+   "priority": "Action2",
+   "upperBodyOnly": true,
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.2667
+    },
+    {
+     "name": "End",
+     "time": 0.4
+    }
+   ],
+   "usedBy": "Sword",
+   "note": "Same as P_Sword_Slash3, upper body only: play this one while the player is moving."
+  }
+ },
+ "rig": {
+  "note": "R15 dummy the animations were made on (studs). Motor6D C0/C1 have no rotation.",
+  "parts": {
+   "HumanoidRootPart": {
+    "centre": [
+     0,
+     3.0,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     1
+    ]
+   },
+   "LowerTorso": {
+    "centre": [
+     0,
+     2.2,
+     0
+    ],
+    "size": [
+     2,
+     0.4,
+     1
+    ]
+   },
+   "UpperTorso": {
+    "centre": [
+     0,
+     3.2,
+     0
+    ],
+    "size": [
+     2,
+     1.6,
+     1
+    ]
+   },
+   "Head": {
+    "centre": [
+     0,
+     4.6,
+     0
+    ],
+    "size": [
+     1.2,
+     1.2,
+     1.2
+    ]
+   },
+   "RightUpperArm": {
+    "centre": [
+     1.5,
+     3.369,
+     0
+    ],
+    "size": [
+     1,
+     1.169,
+     1
+    ]
+   },
+   "RightLowerArm": {
+    "centre": [
+     1.5,
+     2.776,
+     0
+    ],
+    "size": [
+     1,
+     1.052,
+     1
+    ]
+   },
+   "RightHand": {
+    "centre": [
+     1.5,
+     2.15,
+     0
+    ],
+    "size": [
+     1,
+     0.3,
+     1
+    ]
+   },
+   "RightUpperLeg": {
+    "centre": [
+     0.5,
+     1.55,
+     0
+    ],
+    "size": [
+     1,
+     1.217,
+     1
+    ]
+   },
+   "RightLowerLeg": {
+    "centre": [
+     0.5,
+     0.78,
+     0
+    ],
+    "size": [
+     1,
+     1.193,
+     1
+    ]
+   },
+   "RightFoot": {
+    "centre": [
+     0.5,
+     0.15,
+     0
+    ],
+    "size": [
+     1,
+     0.3,
+     1
+    ]
+   },
+   "LeftUpperArm": {
+    "centre": [
+     -1.5,
+     3.369,
+     0
+    ],
+    "size": [
+     1,
+     1.169,
+     1
+    ]
+   },
+   "LeftLowerArm": {
+    "centre": [
+     -1.5,
+     2.776,
+     0
+    ],
+    "size": [
+     1,
+     1.052,
+     1
+    ]
+   },
+   "LeftHand": {
+    "centre": [
+     -1.5,
+     2.15,
+     0
+    ],
+    "size": [
+     1,
+     0.3,
+     1
+    ]
+   },
+   "LeftUpperLeg": {
+    "centre": [
+     -0.5,
+     1.55,
+     0
+    ],
+    "size": [
+     1,
+     1.217,
+     1
+    ]
+   },
+   "LeftLowerLeg": {
+    "centre": [
+     -0.5,
+     0.78,
+     0
+    ],
+    "size": [
+     1,
+     1.193,
+     1
+    ]
+   },
+   "LeftFoot": {
+    "centre": [
+     -0.5,
+     0.15,
+     0
+    ],
+    "size": [
+     1,
+     0.3,
+     1
+    ]
+   }
+  },
+  "motors": {
+   "Root": {
+    "part0": "HumanoidRootPart",
+    "part1": "LowerTorso",
+    "C0": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     -0.2,
+     0.0
+    ]
+   },
+   "Waist": {
+    "part0": "LowerTorso",
+    "part1": "UpperTorso",
+    "C0": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     -0.8,
+     0.0
+    ]
+   },
+   "Neck": {
+    "part0": "UpperTorso",
+    "part1": "Head",
+    "C0": [
+     0.0,
+     0.8,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     -0.6,
+     0.0
+    ]
+   },
+   "RightShoulder": {
+    "part0": "UpperTorso",
+    "part1": "RightUpperArm",
+    "C0": [
+     1.0,
+     0.563,
+     0.0
+    ],
+    "C1": [
+     -0.5,
+     0.394,
+     0.0
+    ]
+   },
+   "RightElbow": {
+    "part0": "RightUpperArm",
+    "part1": "RightLowerArm",
+    "C0": [
+     0.0,
+     -0.334,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.259,
+     0.0
+    ]
+   },
+   "RightWrist": {
+    "part0": "RightLowerArm",
+    "part1": "RightHand",
+    "C0": [
+     0.0,
+     -0.501,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.125,
+     0.0
+    ]
+   },
+   "RightHip": {
+    "part0": "LowerTorso",
+    "part1": "RightUpperLeg",
+    "C0": [
+     0.5,
+     -0.2,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.45,
+     0.0
+    ]
+   },
+   "RightKnee": {
+    "part0": "RightUpperLeg",
+    "part1": "RightLowerLeg",
+    "C0": [
+     0.0,
+     -0.4,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.37,
+     0.0
+    ]
+   },
+   "RightAnkle": {
+    "part0": "RightLowerLeg",
+    "part1": "RightFoot",
+    "C0": [
+     0.0,
+     -0.48,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.15,
+     0.0
+    ]
+   },
+   "LeftShoulder": {
+    "part0": "UpperTorso",
+    "part1": "LeftUpperArm",
+    "C0": [
+     -1.0,
+     0.563,
+     0.0
+    ],
+    "C1": [
+     0.5,
+     0.394,
+     0.0
+    ]
+   },
+   "LeftElbow": {
+    "part0": "LeftUpperArm",
+    "part1": "LeftLowerArm",
+    "C0": [
+     0.0,
+     -0.334,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.259,
+     0.0
+    ]
+   },
+   "LeftWrist": {
+    "part0": "LeftLowerArm",
+    "part1": "LeftHand",
+    "C0": [
+     0.0,
+     -0.501,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.125,
+     0.0
+    ]
+   },
+   "LeftHip": {
+    "part0": "LowerTorso",
+    "part1": "LeftUpperLeg",
+    "C0": [
+     -0.5,
+     -0.2,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.45,
+     0.0
+    ]
+   },
+   "LeftKnee": {
+    "part0": "LeftUpperLeg",
+    "part1": "LeftLowerLeg",
+    "C0": [
+     0.0,
+     -0.4,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.37,
+     0.0
+    ]
+   },
+   "LeftAnkle": {
+    "part0": "LeftLowerLeg",
+    "part1": "LeftFoot",
+    "C0": [
+     0.0,
+     -0.48,
+     0.0
+    ],
+    "C1": [
+     0.0,
+     0.15,
+     0.0
+    ]
+   }
+  }
+ }
+}

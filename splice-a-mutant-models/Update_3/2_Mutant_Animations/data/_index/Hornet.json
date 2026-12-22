@@ -1,0 +1,401 @@
+{
+ "family": "float",
+ "bodyType": "Flyer",
+ "attack": "Dive",
+ "walkSpeed": 3.2,
+ "runSpeed": 6.08,
+ "hoverHeight": 0.0,
+ "anims": [
+  {
+   "name": "Idle",
+   "length": 2.4,
+   "loop": true,
+   "priority": "Idle",
+   "keys": 37,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fidget",
+   "length": 2.2,
+   "loop": false,
+   "priority": "Idle",
+   "keys": 34,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Walk",
+   "length": 1.5,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 25,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Run",
+   "length": 0.9,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 19,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Jump",
+   "length": 0.45,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 8,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fall",
+   "length": 0.6,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 10,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Land",
+   "length": 0.45,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 8,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Land",
+     "time": 0.059
+    }
+   ]
+  },
+  {
+   "name": "Happy",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Hit",
+   "length": 0.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 7,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Death",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Dodge",
+   "length": 0.4,
+   "loop": false,
+   "priority": "Action",
+   "keys": 9,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Attack1",
+   "length": 0.85,
+   "loop": false,
+   "priority": "Action",
+   "keys": 18,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.45
+    }
+   ]
+  },
+  {
+   "name": "Attack2",
+   "length": 0.6,
+   "loop": false,
+   "priority": "Action",
+   "keys": 13,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.3
+    }
+   ]
+  },
+  {
+   "name": "Hover",
+   "length": 0.8,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 17,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fly",
+   "length": 0.7,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 15,
+   "easing": "Linear",
+   "markers": []
+  }
+ ],
+ "attach": {
+  "Mouth": {
+   "bone": "Head",
+   "offset": [
+    0.0,
+    -0.072,
+    0.668
+   ],
+   "rest": [
+    0.0,
+    2.348,
+    1.168
+   ]
+  },
+  "HeadTop": {
+   "bone": "Head",
+   "offset": [
+    0.0,
+    0.49,
+    0.24
+   ],
+   "rest": [
+    0.0,
+    2.91,
+    0.74
+   ]
+  },
+  "Chest": {
+   "bone": "Body",
+   "offset": [
+    0.001,
+    0.39,
+    -0.073
+   ],
+   "rest": [
+    0.001,
+    2.69,
+    -0.073
+   ]
+  },
+  "HitCentre": {
+   "bone": "Body",
+   "offset": [
+    0.001,
+    -0.194,
+    -0.09
+   ],
+   "rest": [
+    0.001,
+    2.106,
+    -0.09
+   ]
+  },
+  "TailTip": {
+   "bone": "Tail",
+   "offset": [
+    0.0,
+    -0.752,
+    0.561
+   ],
+   "rest": [
+    0.0,
+    0.151,
+    -0.778
+   ]
+  },
+  "Stinger": {
+   "bone": "Tail",
+   "offset": [
+    0.0,
+    -0.752,
+    0.561
+   ],
+   "rest": [
+    0.0,
+    0.151,
+    -0.778
+   ]
+  },
+  "ClawL": {
+   "bone": "LegL",
+   "offset": [
+    0.344,
+    -1.472,
+    -0.63
+   ],
+   "rest": [
+    0.544,
+    0.528,
+    -0.61
+   ]
+  },
+  "ClawR": {
+   "bone": "LegR",
+   "offset": [
+    -0.344,
+    -1.472,
+    -0.63
+   ],
+   "rest": [
+    -0.544,
+    0.528,
+    -0.61
+   ]
+  },
+  "FeetCentre": {
+   "bone": "Root",
+   "offset": [
+    0.0,
+    0.0,
+    -0.09
+   ],
+   "rest": [
+    0.0,
+    0.0,
+    -0.09
+   ]
+  }
+ },
+ "checks": {
+  "Idle": {
+   "maxDegPerSec": 216.5,
+   "worst": "WingL@12(14deg)",
+   "minBelowGround": 0.095,
+   "loopGap": 0.0
+  },
+  "Fidget": {
+   "maxDegPerSec": 217.0,
+   "worst": "WingL@1(14deg)",
+   "minBelowGround": 0.0
+  },
+  "Walk": {
+   "maxDegPerSec": 347.6,
+   "worst": "WingL@4(22deg)",
+   "minBelowGround": 0.111,
+   "loopGap": 0.0
+  },
+  "Run": {
+   "maxDegPerSec": 1019.3,
+   "worst": "WingL@5(51deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Jump": {
+   "maxDegPerSec": 169.5,
+   "worst": "Tail@6(11deg)",
+   "minBelowGround": 0.0
+  },
+  "Fall": {
+   "maxDegPerSec": 143.6,
+   "worst": "WingL@5(10deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Land": {
+   "maxDegPerSec": 148.1,
+   "worst": "LegL@2(10deg)",
+   "minBelowGround": 0.0
+  },
+  "Happy": {
+   "maxDegPerSec": 769.1,
+   "worst": "Body@9(50deg)",
+   "minBelowGround": 0.0
+  },
+  "Hit": {
+   "maxDegPerSec": 744.5,
+   "worst": "WingL@1(37deg)",
+   "minBelowGround": 0.0
+  },
+  "Death": {
+   "maxDegPerSec": 449.0,
+   "worst": "Body@9(29deg)",
+   "deathRest": -0.0,
+   "minBelowGround": 0.0
+  },
+  "Dodge": {
+   "maxDegPerSec": 642.7,
+   "worst": "WingL@3(32deg)",
+   "minBelowGround": 0.0
+  },
+  "Attack1": {
+   "maxDegPerSec": 1190.3,
+   "worst": "LegR@9(60deg)",
+   "minBelowGround": 0.0
+  },
+  "Attack2": {
+   "maxDegPerSec": 1111.4,
+   "worst": "LegR@4(56deg)",
+   "minBelowGround": 0.0
+  },
+  "Hover": {
+   "maxDegPerSec": 981.1,
+   "worst": "WingL@6(49deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Fly": {
+   "maxDegPerSec": 574.2,
+   "worst": "WingL@4(29deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  }
+ },
+ "weaponArm": null,
+ "joints": {
+  "Body": [
+   0.0,
+   2.3,
+   0.0
+  ],
+  "Head": [
+   0.0,
+   2.42,
+   0.5
+  ],
+  "LegL": [
+   0.2,
+   2.0,
+   0.02
+  ],
+  "LegR": [
+   -0.2,
+   2.0,
+   0.02
+  ],
+  "Tail": [
+   0.0,
+   0.903,
+   -1.338
+  ],
+  "WingL": [
+   0.21,
+   2.72,
+   -0.135
+  ],
+  "WingR": [
+   -0.21,
+   2.72,
+   -0.135
+  ]
+ }
+}

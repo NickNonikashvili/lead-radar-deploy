@@ -61,8 +61,8 @@ All have the pivot at the bottom centre and the front facing forward. Parts the 
 
 | Model | Size (w x d x h) | Parts for the code |
 |---|---|---|
-| `Stand_Sword_Island<N>` (N = 1, 4, 7, 10, 12) | 12.5 x 8.9 x 10.7 | `_Slot1`..`_Slot5`: where each sword's grip goes, blade up, flat side to the front; Slot1 = Common (left, lowest pad) to Slot5 = Legendary (right, highest). `_Beam1`..`_Beam5`: glass light columns (tint to the rarity colour). `_Accent`: neon trim and sword emblem. `_Sign`: face for the SurfaceGui (name, odds, price). `_Button`: roll button (ProximityPrompt). |
-| `Stand_Pistol_Feral/Frozen/Abyss` | 10 x 7.8 x 7.5 | `_Slot1`..`_Slot5`: where each pistol's grip goes, barrel to the right, left side to the front; Common (left) to Legendary (right). `_Accent`, `_Sign`, `_Button` as above. |
+| `Stand_Sword_Island<N>` (N = 1, 4, 7, 10, 12) | 12.5 x 8.9 x 10.7 | `_Slot1`..`_Slot5`: where each sword's grip goes, blade up, flat side to the front, sword shown at 1.2x (`Model:ScaleTo(1.2)`); Slot1 = Common (left, lowest pad) to Slot5 = Legendary (right, highest). `_Beam1`..`_Beam5`: glass light columns (tint to the rarity colour). `_Accent`: neon trim and sword emblem. `_Sign`: face for the SurfaceGui (name, odds, price). `_Button`: roll button (ProximityPrompt). |
+| `Stand_Pistol_Feral/Frozen/Abyss` | 10 x 7.8 x 8.4 | `_Slot1`..`_Slot5`: the centre of each hanging pistol (use its bounding-box centre, not the grip), barrel to the right, left side to the front, shown at 1.5x. Top row Common, Uncommon, Rare; bottom row Epic, Legendary. `_Accent`, `_Sign`, `_Button` as above. |
 | `Machine_EssenceShop` | 11 x 11 x 8.3 | `_Chamber` (glass), `_Core` (spin it; tint it the rolled essence), `_Ring` (spins on top), `_Orb_Fire/_Orb_Lightning/_Orb_Water/_Orb_Acid` (light the rolled one, dim the rest), `_Pipe_<Essence>`, `_Button`, `_Sign` |
 | `Arena_Gate` | 12.6 x 3.4 x 10 | `_Door` (slide up 7 studs to release a wave, 0.6 s), `_Void` (dark back), `_Trim` (neon red), `_Light1`, `_Light2` (slow pulse when a wave starts, never a strobe) |
 

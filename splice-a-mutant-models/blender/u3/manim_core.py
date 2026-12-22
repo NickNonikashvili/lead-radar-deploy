@@ -415,14 +415,27 @@ class Mut:
         elif self.fam != "roll":
             o.update(speed=k0["speed"] * r["speedf"])
         old = W.BODY.get(self.body)
-        W.BODY[self.body] = dict(old or {}, **o)
-        try:
-            RP = W.make_plan(rig)
-        finally:
-            if old is None:
-                del W.BODY[self.body]
-            else:
-                W.BODY[self.body] = old
+
+        def plan_with(o):
+            W.BODY[self.body] = dict(old or {}, **o)
+            try:
+                return W.make_plan(rig)
+            finally:
+                if old is None:
+                    del W.BODY[self.body]
+                else:
+                    W.BODY[self.body] = old
+
+        if self.fam in STEPPING:
+            o["crouch"] = max(k0.get("crouch", 0.1), 0.16)    # a run sits a little lower
+        RP = plan_with(o)
+        if self.fam in STEPPING and RP.speed < 1.5 * self.plan.speed:
+            # short legs cannot reach a longer stride: less bob, then a quicker cadence (never under 0.45 x walk T)
+            o["bob"] = 0.02
+            RP = plan_with(o)
+            if RP.speed < 1.5 * self.plan.speed:
+                o["T"] = max(0.45 * k0["T"], o["T"] * RP.speed / (1.6 * self.plan.speed))
+                RP = plan_with(o)
         if self.fam == "quad" and self.body in GALLOP:      # transverse gallop: hind pair, then fore pair
             ph = {("L", 2): 0.0, ("R", 2): 0.09, ("L", 1): 0.5, ("R", 1): 0.59}
             for lg in RP.legs:
@@ -549,12 +562,24 @@ def _follow(M, s, t, gen, L, loop):
         s.rot(n, pitch=0.5 * d1[0] - 4.0 * vy - 3.0 * vz)
 
 
+BEND_AT_NECK = {"serpent", "glide"}
+
+
 def pose_at(M, spec, t):
     s = spec.gen(M, t)
     if isinstance(s, dict):          # a finished pose (walk)
         return s
     if spec.follow:
         _follow(M, s, t, spec.gen, spec.length, spec.loop)
+    if M.style in BEND_AT_NECK and spec.name not in ("Death", "Run"):
+        # snakes and slugs lie on the ground: they bend at the neck instead of tipping the whole body
+        e = s.e[M.main]
+        moved = 0.65 * e[0]
+        e[0] -= moved
+        for n in M.heads:
+            s.rot(n, pitch=moved)
+    if not spec.loop or spec.name in ("Fall", "Hover", "Fly"):
+        s.clamp = True
     return solve(M, s, spec.plan)
 
 

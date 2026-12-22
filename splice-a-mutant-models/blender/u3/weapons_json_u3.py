@@ -14,7 +14,7 @@ from weapons_data_u3 import WEAPONS, STANDS, RARITY_COLOURS  # noqa: E402
 def mk(off):
     """Blender (x, y, z) -> distances the code can read without frame guessing."""
     x, y, z = off
-    return {"forward": round(-y, 3), "up": round(z, 3), "right": round(x, 3)}
+    return {"forward": round(-y, 3) + 0.0, "up": round(z, 3) + 0.0, "right": round(x, 3) + 0.0}
 
 
 def main(out):

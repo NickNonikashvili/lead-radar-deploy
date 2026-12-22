@@ -380,7 +380,7 @@ def g_jump(M, t):
         for n in M.stalks:
             s.rot(n, pitch=kf(u, [(0, 0), (1.0, -10)]))
     elif st in ("float", "swim", "tentacle"):
-        s.move(m, y=kf(u, [(0, 0), (0.35, -0.08 * M.size), (0.7, 0.1 * M.size, "in"), (1.0, 0)]))
+        s.move(m, y=kf(u, [(0, 0), (0.3, -0.03 * M.size), (0.7, 0.12 * M.size, "in"), (1.0, 0.04 * M.size)]))
         M.tents_out(s, kf(u, [(0, 0), (0.35, 14), (0.7, -14, "in"), (1.0, -12)]))
         M.arms_rot(s, out=kf(u, [(0, 0), (0.35, -6), (1.0, 10)]))
         M.tails_rot(s, pitch=kf(u, [(0, 0), (1.0, -8)]))
@@ -423,7 +423,7 @@ def g_land(M, t):
         M.tails_rot(s, pitch=kf(u, [(0, -6), (0.3, 8), (1.0, 0)]))
         s.clamp = True
     elif st in ("float", "swim", "tentacle"):
-        s.move(m, y=kf(u, [(0, 0), (0.3, -0.08 * M.size), (0.65, 0.02 * M.size), (1.0, 0)]))
+        s.move(m, y=kf(u, [(0, 0.04 * M.size), (0.3, -0.04 * M.size), (0.65, 0.01 * M.size), (1.0, 0)]))
         M.tents_out(s, kf(u, [(0, -12), (0.3, 16), (0.65, -4), (1.0, 0)]))
         M.arms_rot(s, out=kf(u, [(0, 10), (0.3, -8), (1.0, 0)]))
         M.tails_rot(s, pitch=kf(u, [(0, -8), (0.3, 6), (1.0, 0)]))
@@ -547,6 +547,22 @@ def _death_core(M, s, t):
     flip = st == "legs" and M.fam in INSECT_FLIP or M.body == "Frog" or st == "swim" and M.body != "Skyserpent"
     if st == "roll":
         s.rot("Hub", pitch=kf(t, [(0.1, 0), (0.62, -88, "in"), (0.72, -80), (0.84, -88)]))
+        return
+    if st in ("serpent", "glide"):
+        # one rigid body holds the coil and the raised neck: slump over a little, the head flops down
+        lean = 46.0 if st == "serpent" else 8.0
+        dip = -14.0 if st == "serpent" else 0.0
+        s.rot(m, pitch=kf(t, [(0, 0), (0.08, 5, "snap"), (0.3, 0), (0.62, dip, "in"), (0.72, dip * 0.7),
+                              (0.84, dip)]),
+              roll=kf(t, [(0.15, 0), (0.62, lean, "in"), (0.72, lean - 7), (0.84, lean)]))
+        w = seg(t, 0.12, 0.6)
+        M.heads_rot(s, pitch=kf(t, [(0, 0), (0.08, 16, "snap"), (0.3, 6), (0.66, -42, "in"), (0.76, -34),
+                                    (0.9, -42)]), roll=18.0 * w)
+        M.tails_rot(s, pitch=kf(t, [(0, 0), (0.2, 6), (0.8, -4)]), yaw=kf(t, [(0, 0), (0.25, -14), (0.8, 22)]))
+        M.wings_flap(s, kf(t, [(0, 0), (0.2, 20), (0.8, -10)]))
+        M.arms_rot(s, out=15.0 * w, pitch=10.0 * w)
+        for n in M.stalks:
+            s.rot(n, pitch=-50.0 * w)
         return
     # recoil
     s.rot(m, pitch=kf(t, [(0, 0), (0.08, 8, "snap"), (0.3, 2)]))

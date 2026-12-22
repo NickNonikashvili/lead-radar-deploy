@@ -1,0 +1,11814 @@
+{
+ "version": "Update3-VFX-1",
+ "units": "studs, seconds; sizes for the base size named in each effect",
+ "caps": {
+  "aliveParticlesPerEmitter": {
+   "High": 120,
+   "Medium": 40,
+   "Low": 10
+  },
+  "qualityScale": {
+   "High": 1.0,
+   "Medium": 0.33,
+   "Low": 0.08
+  }
+ },
+ "rules": {
+  "lod": "Full effects only within 120 studs of the camera (LOD0). 120-250 studs: only Beams, the projectile mesh and the hit flash. Beyond 250: nothing (damage numbers have MaxDistance 120).",
+  "pooling": "Pool emitters, beams, projectile meshes and damage numbers; never Instance.new in a hit.",
+  "reducedMotion": "Settings toggle: no camera shake, no light flashes, particle counts x0.5, the listed per-effect changes.",
+  "noFullScreenFlash": "No effect covers the screen or flashes it; flashes stay local to the world point.",
+  "flatParticles": "flat=True layers lie on the ground: Orientation VelocityPerpendicular, EmissionDirection Top, Speed 0.01, SpreadAngle 0 and the emitter's part level.",
+  "cameraShake": "Only for the local player's own abilities and boss events; amplitude in studs of camera offset with a decaying random shake at `frequency` Hz."
+ },
+ "effects": {
+  "Hit_Flash": {
+   "category": "Combat",
+   "title": "Hit flash on the target (every hit)",
+   "trigger": "the `Hit` marker of any attack animation",
+   "layers": [
+    {
+     "type": "Highlight",
+     "FillColor": "#FFFFFF",
+     "FillTransparency": 0.35,
+     "OutlineColor": "#FFFFFF",
+     "OutlineTransparency": 1.0,
+     "DepthMode": "Occluded",
+     "time": 0.12,
+     "note": "Pool at most 8 Highlights per client (Roblox draws only 31); tween FillTransparency 0.35 -> 1 over 0.12 s, then park the Highlight."
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.8
+      ],
+      [
+       1,
+       4.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "short soft smack; pitch up 5% per combo hit",
+   "cameraShake": null,
+   "reducedMotion": "Highlight at 0.6 only, no star or sparks."
+  },
+  "Knockback_Puff": {
+   "category": "Combat",
+   "title": "Dust puff at the feet when a target is knocked back",
+   "trigger": "when the knockback starts",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 5
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 3
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    }
+   ],
+   "sound": "light whoosh + scuff",
+   "cameraShake": null,
+   "reducedMotion": "One puff of 2 particles."
+  },
+  "Death_Dissolve": {
+   "category": "Combat",
+   "title": "Calm-down dissolve: the monster falls asleep and fades into soft sparkles (never called a 'death' in player text)",
+   "trigger": "the end of the Death animation (it ends lying still): fade all parts 0 -> 1 over 0.8 s with the sparkles",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparkles",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "burst": 30
+      },
+      "Medium": {
+       "burst": 10
+      },
+      "Low": {
+       "burst": 2
+      }
+     },
+     "Lifetime": [
+      0.8,
+      1.3
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      6,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "Shape Box sized to the model's bounding box; Color = the mutant's main colour"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "DissolveCard",
+     "Texture": "textures/VFX_Dissolve_4x4.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.8,
+      0.8
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.6,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "Size = model height; optional, it reads best on small monsters"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_RingThin.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.6
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    }
+   ],
+   "sound": "soft chime going down + small 'poof'",
+   "cameraShake": null,
+   "reducedMotion": "Fade the parts only (Transparency 0 -> 1 over 0.8 s) with 5 sparkles."
+  },
+  "DamageNumber_Pop": {
+   "category": "Combat",
+   "title": "Damage number (pooled BillboardGui, 20 per client)",
+   "trigger": "every damage event on the client that sees it (merge hits on the same target within 0.1 s)",
+   "layers": [
+    {
+     "type": "Billboard",
+     "pool": 20,
+     "font": "FredokaOne (Enum.Font.FredokaOne)",
+     "size": "UDim2 4 x 2 studs",
+     "StudsOffset": [
+      0,
+      2.5,
+      0
+     ],
+     "AlwaysOnTop": true,
+     "MaxDistance": 120,
+     "anim": "TextLabel scale 0 -> 1.25 in 0.08 s (Back out) -> 1.0 in 0.08 s; rise 3 studs and fade over 0.6 s; random X offset +-1 stud",
+     "colors": {
+      "normal": "#FFFFFF",
+      "crit_or_weakpoint": "#FFD23F",
+      "essence": "essence main colour",
+      "poison_tick": "#86FF3D (70% size)",
+      "pet": "#BDF4FF (80% size)",
+      "player_hurt": "#FF5B5B"
+     },
+     "stroke": "UIStroke 2 px #14121C",
+     "numbers": "short form: 1.2K, 3.4M, 5.6B"
+    }
+   ],
+   "sound": "none (the hit sound covers it)",
+   "cameraShake": null,
+   "reducedMotion": "No scale pop: fade in place, rise 1 stud."
+  },
+  "Poison_Tick": {
+   "category": "Combat",
+   "title": "Poison damage over time (Strike attacks, Acid essence)",
+   "trigger": "while the DoT runs",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "PoisonBubbles",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.7
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      2,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "LockedToPart": true
+    },
+    {
+     "type": "Highlight",
+     "FillColor": "#86FF3D",
+     "FillTransparency": 0.85,
+     "OutlineColor": "#86FF3D",
+     "OutlineTransparency": 0.4,
+     "DepthMode": "Occluded",
+     "time": 0,
+     "note": "while poisoned; outline green"
+    }
+   ],
+   "sound": "tiny fizz on each tick",
+   "cameraShake": null,
+   "reducedMotion": "Outline only, no bubbles."
+  },
+  "Slow_Debuff": {
+   "category": "Combat",
+   "title": "Web slow (-30% for 2 s)",
+   "trigger": "when a Web hit lands",
+   "layers": [
+    {
+     "type": "GroundDecal",
+     "name": "WebSplat",
+     "Texture": "textures/VFX_WebSplat.png",
+     "size": "1.6 x target width",
+     "lifetime": 2.0,
+     "Color3": "#F4F4FF",
+     "note": "flat Part (Transparency 1, CanCollide/CanQuery/CanTouch false) with a Decal on Top; fade Decal.Transparency 0 -> 1 over the last 30%"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "WebBits",
+     "Texture": "textures/VFX_WebSplat.png",
+     "count": {
+      "High": {
+       "burst": 3
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      2.0,
+      2.0
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       1.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.85,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#F4F4FF"
+      ],
+      [
+       1,
+       "#F4F4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      -40,
+      40
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "LockedToPart": true
+    },
+    {
+     "type": "Highlight",
+     "FillColor": "#D8DEE6",
+     "FillTransparency": 0.7,
+     "OutlineColor": "#D8DEE6",
+     "OutlineTransparency": 1.0,
+     "DepthMode": "Occluded",
+     "time": 0,
+     "note": "while slowed"
+    }
+   ],
+   "sound": "sticky stretch",
+   "cameraShake": null,
+   "reducedMotion": "Decal only."
+  },
+  "Atk_Default": {
+   "category": "MutantAttack",
+   "title": "Headbutt / body slam (Default)",
+   "trigger": "Attack1 / Attack2 `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.56
+      ],
+      [
+       1,
+       3.64
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 4
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 5
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFF4DC"
+      ],
+      [
+       1,
+       "#FFF4DC"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "cartoon 'bonk' thump",
+   "cameraShake": null,
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_ClawBite": {
+   "category": "MutantAttack",
+   "title": "Claw swipe + bite lunge (ClawBite)",
+   "trigger": "Attack1 = claw, Attack2 = bite lunge; `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "ClawMarks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 3
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.16,
+      0.2
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.6
+      ],
+      [
+       1,
+       2.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FF5B5B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      -38,
+      -32
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "Squash": [
+      [
+       0,
+       -0.4
+      ],
+      [
+       1,
+       -0.4
+      ]
+     ],
+     "ZOffset": 1.5,
+     "note": "spawn 3 marks side by side 0.5 studs apart (Attack1 = claws)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "BiteSnap",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.1,
+      0.12
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.6
+      ],
+      [
+       1,
+       3.0
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF5B5B"
+      ],
+      [
+       1,
+       "#FF5B5B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5,
+     "note": "Attack2 = bite"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF8A7A"
+      ],
+      [
+       1,
+       "#FF8A7A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "swipe 'shhk' (claw), wet chomp (bite)",
+   "cameraShake": null,
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Tongue": {
+   "category": "MutantAttack",
+   "title": "Tongue whip (Tongue): pulls small targets",
+   "trigger": "Attack1 `Release` -> `Hit`",
+   "layers": [
+    {
+     "type": "Beam",
+     "name": "Tongue",
+     "Texture": "textures/VFX_TongueBeam.png",
+     "Width0": 0.55,
+     "Width1": 0.4,
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Stretch",
+     "TextureLength": 1.0,
+     "TextureSpeed": 0.0,
+     "Segments": 12,
+     "CurveSize0": 1.5,
+     "CurveSize1": -1.0,
+     "FaceCamera": true,
+     "note": "Attachment0 = the `Mouth` attachment, Attachment1 = a tip Attachment that the code moves: out to the target in 0.12 s, holds 0.05 s, back in 0.15 s. Tween CurveSize0 1.5 -> 0 while it goes out."
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "TipSplat",
+     "Texture": "textures/VFX_SlimeSplat.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.25
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1,
+       1.6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7B93"
+      ],
+      [
+       1,
+       "#FF7B93"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       2.8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7B93"
+      ],
+      [
+       1,
+       "#FF7B93"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    }
+   ],
+   "sound": "elastic 'thwip' out, wet 'slurp' back",
+   "cameraShake": null,
+   "reducedMotion": "Beam only, no splat.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Web": {
+   "category": "MutantAttack",
+   "title": "Web shot (slows 30% for 2 s) + bite (Web)",
+   "trigger": "Attack1 = web shot (`Release`), Attack2 = bite (use Atk_ClawBite's BiteSnap)",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Projectile",
+     "file": "fbx/VFX_Projectiles/Proj_WebBall.fbx",
+     "note": "flies 45 studs/s from the mouth `Release` marker; spin 360 deg/s; pooled (8)"
+    },
+    {
+     "type": "Trail",
+     "name": "WebTrail",
+     "Texture": "textures/VFX_WebStrandBeam.png",
+     "Lifetime": 0.25,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#F4F4FF"
+      ],
+      [
+       1,
+       "#F4F4FF"
+      ]
+     ],
+     "LightEmission": 0.2,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments 0.4 studs apart across the moving part"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "ImpactStrands",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.4
+     ],
+     "Speed": [
+      6,
+      10
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#F4F4FF"
+      ],
+      [
+       1,
+       "#F4F4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "Effect",
+     "name": "Slow_Debuff",
+     "note": "on hit, play Slow_Debuff"
+    }
+   ],
+   "sound": "'pfft' shot, sticky splat",
+   "cameraShake": null,
+   "reducedMotion": "Projectile only; decal on hit.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Strike": {
+   "category": "MutantAttack",
+   "title": "Fast strike + poison (Strike)",
+   "trigger": "Attack1 / Attack2 `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "LungeLines",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.18
+     ],
+     "Speed": [
+      20,
+      30
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E2FFB0"
+      ],
+      [
+       1,
+       "#E2FFB0"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      10,
+      10
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Back",
+     "Orientation": "VelocityParallel",
+     "note": "emitted backwards from the head"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.44
+      ],
+      [
+       1,
+       3.36
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "VenomBurst",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "burst": 5
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.5
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.5,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "Effect",
+     "name": "Poison_Tick",
+     "note": "the DoT that follows"
+    }
+   ],
+   "sound": "hiss + snap",
+   "cameraShake": null,
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Pincer": {
+   "category": "MutantAttack",
+   "title": "Pincer / blade snap (Pincer)",
+   "trigger": "Attack1 / Attack2 `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "SnapArcs",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 2
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.0
+      ],
+      [
+       1,
+       1.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD3B4"
+      ],
+      [
+       1,
+       "#FFD3B4"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      60,
+      60
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "Squash": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       1,
+       -0.3
+      ]
+     ],
+     "ZOffset": 1.5,
+     "note": "two marks mirrored: Rotation 60 and -60 (second emitter)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.44
+      ],
+      [
+       1,
+       3.36
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF8B6A"
+      ],
+      [
+       1,
+       "#FF8B6A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD3B4"
+      ],
+      [
+       1,
+       "#FFD3B4"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "hard 'clack'",
+   "cameraShake": null,
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Dive": {
+   "category": "MutantAttack",
+   "title": "Dive from the air (Dive)",
+   "trigger": "Attack1 starts the dive; `Hit` at the ground",
+   "layers": [
+    {
+     "type": "Trail",
+     "name": "DiveTrail",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Lifetime": 0.22,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#8FE3FF"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments 1.4 studs apart across the moving part"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "SpeedLines",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "rate": 30
+      },
+      "Medium": {
+       "rate": 9.9
+      },
+      "Low": {
+       "rate": 2.4
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.2
+     ],
+     "Speed": [
+      25,
+      35
+     ],
+     "Size": [
+      [
+       0,
+       1.4
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.6,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      15,
+      15
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Back",
+     "Orientation": "VelocityParallel",
+     "note": "only while diving"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.35
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#8FE3FF"
+      ],
+      [
+       1,
+       "#8FE3FF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.56
+      ],
+      [
+       1,
+       3.64
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#8FE3FF"
+      ],
+      [
+       1,
+       "#8FE3FF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    }
+   ],
+   "sound": "rising whistle, then thud",
+   "cameraShake": null,
+   "reducedMotion": "Trail and ring only.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Ram": {
+   "category": "MutantAttack",
+   "title": "Charge / ram + bite (Ram)",
+   "trigger": "Attack1 = charge (impact `Hit`), Attack2 = bite (ClawBite BiteSnap)",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "ChargeDust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       2.6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 3,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      30,
+      30
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Back",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "at the feet while charging"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.3
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFB020"
+      ],
+      [
+       1,
+       "#FFB020"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.8
+      ],
+      [
+       1,
+       4.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFB020"
+      ],
+      [
+       1,
+       "#FFB020"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 8
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE58A"
+      ],
+      [
+       1,
+       "#FFE58A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "hoof drum roll, heavy thump",
+   "cameraShake": null,
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Electric": {
+   "category": "MutantAttack",
+   "title": "Electric sting AoE (Electric)",
+   "trigger": "Attack1 `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Arcs",
+     "Texture": "textures/VFX_Electric_4x4.png",
+     "count": {
+      "High": {
+       "burst": 8
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.2
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.0
+      ],
+      [
+       1,
+       2.6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Surface",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Random",
+     "note": "Shape radius = AoE radius (base 6)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.3
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       12
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#7FDBFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "PointLight",
+     "Color": "#7FDBFF",
+     "Brightness": 3,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0.15,
+     "note": "tween Brightness to 0 over `time` s"
+    }
+   ],
+   "sound": "electric crackle + zap",
+   "cameraShake": null,
+   "reducedMotion": "Ring only, no light flash.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Slam": {
+   "category": "MutantAttack",
+   "title": "Ground slam AoE (Slam)",
+   "trigger": "Attack1 `Hit` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Crack",
+     "Texture": "textures/VFX_GroundCrack.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      1.2,
+      1.2
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true,
+     "note": "Size = AoE diameter (base 8)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.35
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE6C2"
+      ],
+      [
+       1,
+       "#FFE6C2"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 12
+      },
+      "Medium": {
+       "burst": 4
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Rocks",
+     "Texture": "textures/VFX_Spike.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.7
+     ],
+     "Speed": [
+      10,
+      16
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#8A7B6A"
+      ],
+      [
+       1,
+       "#8A7B6A"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -200,
+      200
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -50,
+      0
+     ],
+     "SpreadAngle": [
+      35,
+      35
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    }
+   ],
+   "sound": "deep 'whump' + rubble",
+   "cameraShake": null,
+   "reducedMotion": "Crack and ring only.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Spikes": {
+   "category": "MutantAttack",
+   "title": "Spike volley (Spikes)",
+   "trigger": "Attack1 `Release` marker",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Projectile",
+     "file": "fbx/VFX_Projectiles/Proj_Spike.fbx",
+     "note": "5 spikes in a 30-degree fan, 60 studs/s, pooled (20)"
+    },
+    {
+     "type": "Trail",
+     "name": "SpikeTrail",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Lifetime": 0.12,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E9E2CF"
+      ],
+      [
+       1,
+       "#E9E2CF"
+      ]
+     ],
+     "LightEmission": 0.5,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments 0.25 studs apart across the moving part"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       0.96
+      ],
+      [
+       1,
+       2.24
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E9E2CF"
+      ],
+      [
+       1,
+       "#E9E2CF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    }
+   ],
+   "sound": "quick 'fft-fft-fft'",
+   "cameraShake": null,
+   "reducedMotion": "3 spikes, no trails.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Atk_Sword": {
+   "category": "MutantAttack",
+   "title": "Blade combo, 3 hits, the last one wide (Sword: Reaper, Sentinel)",
+   "trigger": "Attack1/2/3, AttackHeavy (wide arc: add the ring)",
+   "layers": [
+    {
+     "type": "Trail",
+     "name": "BladeTrail",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Lifetime": 0.18,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#B04DFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments blade length studs apart across the moving part",
+     "note": "Attachments at the blade's base and tip (Reaper scythe, Prop_Sentinel_Blade). Enable from the wind-up end to the `Hit` marker."
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitStar",
+     "Texture": "textures/VFX_HitStar.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.14
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.56
+      ],
+      [
+       1,
+       3.64
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E8DAFF"
+      ],
+      [
+       1,
+       "#E8DAFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "ZOffset": 1.5
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E8DAFF"
+      ],
+      [
+       1,
+       "#E8DAFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.3
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       10
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#B04DFF"
+      ],
+      [
+       1,
+       "#B04DFF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    }
+   ],
+   "sound": "steel swish x3, the last one heavier",
+   "cameraShake": null,
+   "reducedMotion": "Trail only.",
+   "sizes": "Sizes are for a 4-stud mutant: multiply every Size, Speed and radius by (mutant height / 4)."
+  },
+  "Fire_1": {
+   "category": "Essence",
+   "title": "Blaze Shot: fireball",
+   "trigger": "P_Fire_1 `Release` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "CastFlash",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.15,
+      0.15
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "at the RightHand attachment"
+    },
+    {
+     "type": "Mesh",
+     "name": "Projectile",
+     "file": "fbx/VFX_Projectiles/Proj_Fireball.fbx",
+     "note": "80 studs/s, range 70; pooled (6)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FlameTrail",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 40
+      },
+      "Medium": {
+       "rate": 13.2
+      },
+      "Low": {
+       "rate": 3.2
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.35
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       1.6
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       0.5,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      32
+     ]
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Smoke",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "rate": 10
+      },
+      "Medium": {
+       "rate": 3.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.8
+     ],
+     "Speed": [
+      2,
+      5
+     ],
+     "Size": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1,
+       2.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#4A4552"
+      ],
+      [
+       1,
+       "#4A4552"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -30,
+      30
+     ],
+     "Drag": 2,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 2,
+     "Range": 10,
+     "Shadows": false,
+     "time": 0,
+     "note": "on the projectile, steady"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FireBurst",
+     "Texture": "textures/VFX_Fire_4x4.png",
+     "count": {
+      "High": {
+       "burst": 10
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.55
+     ],
+     "Speed": [
+      8,
+      14
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 5,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 12
+      },
+      "Medium": {
+       "burst": 4
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.3
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "GroundDecal",
+     "name": "Scorch",
+     "Texture": "textures/VFX_GroundCrackGlow.png",
+     "size": "5 x 5",
+     "lifetime": 1.5,
+     "Color3": "#FF7A1A",
+     "note": "flat Part (Transparency 1, CanCollide/CanQuery/CanTouch false) with a Decal on Top; fade Decal.Transparency 0 -> 1 over the last 30%"
+    }
+   ],
+   "sound": "whoosh on cast, soft boom on hit",
+   "cameraShake": {
+    "amplitude": 0.15,
+    "duration": 0.1,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base hit radius 4."
+  },
+  "Fire_2": {
+   "category": "Essence",
+   "title": "Flame Dash: dash with a fire trail",
+   "trigger": "P_Fire_2 `Release`",
+   "layers": [
+    {
+     "type": "Trail",
+     "name": "DashTrail",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Lifetime": 0.35,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments 2.5 studs apart across the moving part",
+     "note": "on the UpperTorso, 2.5 studs between the attachments"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FirePatch",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 12
+      },
+      "Medium": {
+       "rate": 4.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.8
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       1.8
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      30
+     ],
+     "note": "one emitter per patch: drop a patch every 2.5 studs along the dash (8 patches max), each lives 2 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 4
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 2,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0.4,
+     "note": "tween Brightness to 0 over `time` s"
+    }
+   ],
+   "sound": "roaring whoosh",
+   "cameraShake": {
+    "amplitude": 0.1,
+    "duration": 0.15,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Dash 20 studs in 0.25 s."
+  },
+  "Fire_3": {
+   "category": "Essence",
+   "title": "Fire Pillar: eruption under the target",
+   "trigger": "P_Fire_3 `Release` (+0.35 s)",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Warn",
+     "Texture": "textures/VFX_RingThin.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.35
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true,
+     "note": "0.35 s warning ring; player abilities never use the red boss telegraph"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Pillar",
+     "Texture": "textures/VFX_Fire_4x4.png",
+     "count": {
+      "High": {
+       "rate": 110
+      },
+      "Medium": {
+       "rate": 36.3
+      },
+      "Low": {
+       "rate": 8.8
+      }
+     },
+     "Lifetime": [
+      0.55,
+      0.7
+     ],
+     "Speed": [
+      30,
+      40
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      32
+     ],
+     "note": "runs 0.6 s; Shape radius 5"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 20
+      },
+      "Medium": {
+       "burst": 7
+      },
+      "Low": {
+       "burst": 2
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      20,
+      35
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.4
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       12
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 5,
+     "Range": 18,
+     "Shadows": false,
+     "time": 0.6,
+     "note": "tween Brightness to 0 over `time` s"
+    },
+    {
+     "type": "GroundDecal",
+     "name": "Scorch",
+     "Texture": "textures/VFX_GroundCrackGlow.png",
+     "size": "10 x 10",
+     "lifetime": 2.0,
+     "Color3": "#FF7A1A",
+     "note": "flat Part (Transparency 1, CanCollide/CanQuery/CanTouch false) with a Decal on Top; fade Decal.Transparency 0 -> 1 over the last 30%"
+    }
+   ],
+   "sound": "rumble, then a roaring burst",
+   "cameraShake": {
+    "amplitude": 0.3,
+    "duration": 0.2,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 5."
+  },
+  "Fire_4": {
+   "category": "Essence",
+   "title": "Blaze Barrage: hold to fire rapid fireballs",
+   "trigger": "P_Fire_4_Hold loop; one shot per 0.12 s",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "HandFlame",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.4
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      30
+     ],
+     "LockedToPart": true,
+     "note": "on both hands while held"
+    },
+    {
+     "type": "Mesh",
+     "name": "Projectile",
+     "file": "fbx/VFX_Projectiles/Proj_Fireball.fbx",
+     "note": "scale 0.7; one every 0.12 s while held (max 2.4 s = 20 shots); 90 studs/s; pooled (10)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FlameTrail",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.35
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       1.1
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       0.5,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      32
+     ]
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FireBurst",
+     "Texture": "textures/VFX_Fire_4x4.png",
+     "count": {
+      "High": {
+       "burst": 4
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.55
+     ],
+     "Speed": [
+      8,
+      14
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 5,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "rapid 'fwoom' loop, small pops",
+   "cameraShake": {
+    "amplitude": 0.05,
+    "duration": 0.05,
+    "frequency": 18
+   },
+   "reducedMotion": "Every 2nd fireball has a trail; no shake.",
+   "sizes": "Hit radius per fireball 2.5."
+  },
+  "Fire_5": {
+   "category": "Essence",
+   "title": "Inferno Meteor: a huge meteor",
+   "trigger": "P_Fire_5 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Warn",
+     "Texture": "textures/VFX_RingThin.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      1.0,
+      1.0
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.7
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "Mesh",
+     "name": "Meteor",
+     "file": "fbx/VFX_Projectiles/Proj_Meteor.fbx",
+     "note": "starts 60 studs up and 35 degrees back, lands in 0.9 s, spins 90 deg/s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "MeteorFlames",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 80
+      },
+      "Medium": {
+       "rate": 26.4
+      },
+      "Low": {
+       "rate": 6.4
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       0.5,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      32
+     ]
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Smoke",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "rate": 30
+      },
+      "Medium": {
+       "rate": 9.9
+      },
+      "Low": {
+       "rate": 2.4
+      }
+     },
+     "Lifetime": [
+      1.0,
+      1.4
+     ],
+     "Speed": [
+      2,
+      5
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#4A4552"
+      ],
+      [
+       1,
+       "#4A4552"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -30,
+      30
+     ],
+     "Drag": 2,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 6,
+     "Range": 40,
+     "Shadows": false,
+     "time": 0,
+     "note": "on the meteor"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.45
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       32
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FireBurst",
+     "Texture": "textures/VFX_Fire_4x4.png",
+     "count": {
+      "High": {
+       "burst": 40
+      },
+      "Medium": {
+       "burst": 13
+      },
+      "Low": {
+       "burst": 3
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.55
+     ],
+     "Speed": [
+      8,
+      14
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 5,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Smoke",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 30
+      },
+      "Medium": {
+       "burst": 10
+      },
+      "Low": {
+       "burst": 2
+      }
+     },
+     "Lifetime": [
+      0.9,
+      1.3
+     ],
+     "Speed": [
+      2,
+      5
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       10
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#4A4552"
+      ],
+      [
+       1,
+       "#4A4552"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -30,
+      30
+     ],
+     "Drag": 2,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 40
+      },
+      "Medium": {
+       "burst": 13
+      },
+      "Low": {
+       "burst": 3
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      30,
+      55
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "GroundDecal",
+     "name": "Crater",
+     "Texture": "textures/VFX_GroundCrackGlow.png",
+     "size": "28 x 28",
+     "lifetime": 3.0,
+     "Color3": "#FF7A1A",
+     "note": "flat Part (Transparency 1, CanCollide/CanQuery/CanTouch false) with a Decal on Top; fade Decal.Transparency 0 -> 1 over the last 30%"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "LingerFire",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 10
+      },
+      "Medium": {
+       "rate": 3.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       2.5
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      30
+     ],
+     "note": "3 s after the impact, Shape radius 12"
+    }
+   ],
+   "sound": "falling roar that grows, then a huge boom",
+   "cameraShake": {
+    "amplitude": 0.8,
+    "duration": 0.5,
+    "frequency": 18
+   },
+   "reducedMotion": "No shake; 50% particles; the light does not flash.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 14."
+  },
+  "Lightning_1": {
+   "category": "Essence",
+   "title": "Spark Bolt: instant bolt",
+   "trigger": "P_Lightning_1 `Release`",
+   "layers": [
+    {
+     "type": "Beam",
+     "name": "Bolt",
+     "Texture": "textures/VFX_BoltBeam_A.png",
+     "Width0": 1.2,
+     "Width1": 0.5,
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Stretch",
+     "TextureLength": 1.0,
+     "TextureSpeed": 0.0,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true,
+     "lifetime": 0.2,
+     "note": "hand -> target; swap Texture between VFX_BoltBeam_A and _B every 0.05 s; tween Width0 1.2 -> 0.3 and Transparency 0 -> 1 over 0.2 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "ImpactArcs",
+     "Texture": "textures/VFX_Electric_4x4.png",
+     "count": {
+      "High": {
+       "burst": 3
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.18
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Random"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 10
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      15,
+      25
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#7FDBFF",
+     "Brightness": 4,
+     "Range": 14,
+     "Shadows": false,
+     "time": 0.12,
+     "note": "tween Brightness to 0 over `time` s"
+    }
+   ],
+   "sound": "sharp crack",
+   "cameraShake": {
+    "amplitude": 0.1,
+    "duration": 0.08,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Range 60, instant."
+  },
+  "Lightning_2": {
+   "category": "Essence",
+   "title": "Thunder Step: flash dash",
+   "trigger": "P_Lightning_2 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Flash",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.15,
+      0.15
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "at the start point and again at the end point"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Arcs",
+     "Texture": "textures/VFX_Electric_4x4.png",
+     "count": {
+      "High": {
+       "burst": 4
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.2
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Random"
+    },
+    {
+     "type": "Beam",
+     "name": "Streak",
+     "Texture": "textures/VFX_BoltBeam_B.png",
+     "Width0": 2,
+     "Width1": 2,
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Stretch",
+     "TextureLength": 1.0,
+     "TextureSpeed": 0.0,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true,
+     "lifetime": 0.15,
+     "note": "start -> end point"
+    },
+    {
+     "type": "Ghost",
+     "count": 2,
+     "note": "2 afterimages: clone the avatar's visible parts (pooled), Material ForceField, Color #FFE83D, fade 0.25 s, 0.06 s apart"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#7FDBFF",
+     "Brightness": 3,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0.15,
+     "note": "tween Brightness to 0 over `time` s"
+    }
+   ],
+   "sound": "'zip' + small thunder pop",
+   "cameraShake": {
+    "amplitude": 0.12,
+    "duration": 0.1,
+    "frequency": 18
+   },
+   "reducedMotion": "No ghosts; one flash.",
+   "sizes": "Teleport-dash 25 studs."
+  },
+  "Lightning_3": {
+   "category": "Essence",
+   "title": "Chain Lightning: jumps to 4 targets",
+   "trigger": "P_Lightning_3 `Release`",
+   "layers": [
+    {
+     "type": "Beam",
+     "name": "ChainBolt",
+     "Texture": "textures/VFX_BoltBeam_A.png",
+     "Width0": 1.0,
+     "Width1": 0.8,
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Stretch",
+     "TextureLength": 1.0,
+     "TextureSpeed": 0.0,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true,
+     "lifetime": 0.25,
+     "note": "one beam per jump, 0.08 s apart: hand -> 1 -> 2 -> 3 -> 4; swap A/B textures every 0.05 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "ImpactArcs",
+     "Texture": "textures/VFX_Electric_4x4.png",
+     "count": {
+      "High": {
+       "burst": 3
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.12,
+      0.18
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.2
+      ],
+      [
+       1,
+       2.8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Random",
+     "note": "on every target"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 8
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#7FDBFF",
+     "Brightness": 3,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0.12,
+     "note": "one per target"
+    }
+   ],
+   "sound": "crackle that jumps (4 quick zaps, rising pitch)",
+   "cameraShake": {
+    "amplitude": 0.12,
+    "duration": 0.15,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Jump range 18 studs."
+  },
+  "Lightning_4": {
+   "category": "Essence",
+   "title": "Storm Strike: lightning rain",
+   "trigger": "P_Lightning_4 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "StormCloud",
+     "Texture": "textures/VFX_FogSheet.png",
+     "count": {
+      "High": {
+       "rate": 8
+      },
+      "Medium": {
+       "rate": 2.6
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      2.0,
+      3.0
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       12
+      ],
+      [
+       1,
+       18
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.35
+      ],
+      [
+       0.8,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#2A3670"
+      ],
+      [
+       1,
+       "#2A3670"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -10,
+      10
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "30 studs above the target point; Shape radius 14; runs 2 s"
+    },
+    {
+     "type": "Beam",
+     "name": "StrikeBolt",
+     "Texture": "textures/VFX_BoltBeam_B.png",
+     "Width0": 1.6,
+     "Width1": 1.0,
+     "Color": [
+      [
+       0,
+       "#7FDBFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Stretch",
+     "TextureLength": 1.0,
+     "TextureSpeed": 0.0,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true,
+     "lifetime": 0.12,
+     "note": "every 0.15 s for 2 s: cloud -> a random point within radius 12 (13 bolts)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.25
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#7FDBFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      12,
+      20
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#7FDBFF",
+     "Brightness": 4,
+     "Range": 16,
+     "Shadows": false,
+     "time": 0.12,
+     "note": "per bolt"
+    }
+   ],
+   "sound": "rolling thunder + crack per bolt",
+   "cameraShake": {
+    "amplitude": 0.15,
+    "duration": 2.0,
+    "frequency": 10
+   },
+   "reducedMotion": "5 bolts, no light flashes, no shake.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 12."
+  },
+  "Lightning_5": {
+   "category": "Essence",
+   "title": "Storm Form: 6 s form, every attack chains",
+   "trigger": "P_Lightning_5 `Release`; P_Lightning_5_Form loops",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.45
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       20
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "EnterFlash",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.25
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       14
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "BodyArcs",
+     "Texture": "textures/VFX_Electric_4x4.png",
+     "count": {
+      "High": {
+       "rate": 14
+      },
+      "Medium": {
+       "rate": 4.6
+      },
+      "Low": {
+       "rate": 1.1
+      }
+     },
+     "Lifetime": [
+      0.15,
+      0.25
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#7FDBFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Random",
+     "LockedToPart": true,
+     "note": "Shape = the avatar's box; 6 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Motes",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "rate": 10
+      },
+      "Medium": {
+       "rate": 3.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      1.0
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE83D"
+      ],
+      [
+       1,
+       "#FFE83D"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      4,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "Highlight",
+     "FillColor": "#FFE83D",
+     "FillTransparency": 0.85,
+     "OutlineColor": "#FFE83D",
+     "OutlineTransparency": 0.2,
+     "DepthMode": "Occluded",
+     "time": 6,
+     "note": "for the 6 s"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FFE83D",
+     "Brightness": 2,
+     "Range": 14,
+     "Shadows": false,
+     "time": 0,
+     "note": "steady for 6 s"
+    },
+    {
+     "type": "Effect",
+     "name": "Lightning_3",
+     "note": "every attack in the form adds a 2-jump chain"
+    }
+   ],
+   "sound": "power-up roar of thunder, then a buzzing hum loop",
+   "cameraShake": {
+    "amplitude": 0.4,
+    "duration": 0.3,
+    "frequency": 18
+   },
+   "reducedMotion": "Outline only plus 3 arcs per second."
+  },
+  "Water_1": {
+   "category": "Essence",
+   "title": "Water Whip: 2-hit lash",
+   "trigger": "P_Water_1 `Hit` markers (2)",
+   "layers": [
+    {
+     "type": "Beam",
+     "name": "Whip",
+     "Texture": "textures/VFX_WaterTrailBeam.png",
+     "Width0": 1.0,
+     "Width1": 0.35,
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#3DA9FF"
+      ]
+     ],
+     "LightEmission": 0.3,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Wrap",
+     "TextureLength": 6,
+     "TextureSpeed": 3,
+     "Segments": 16,
+     "CurveSize0": 6,
+     "CurveSize1": -4,
+     "FaceCamera": true,
+     "lifetime": 0.3,
+     "note": "hand -> a tip attachment the code swings through the arc; tween CurveSize0 6 -> -4 over 0.18 s; the 2nd hit mirrors the curve"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "TipSplash",
+     "Texture": "textures/VFX_WaterSplash_4x4.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.3
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#3DA9FF"
+      ],
+      [
+       1,
+       "#3DA9FF"
+      ]
+     ],
+     "LightEmission": 0.2,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Droplets",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.5
+     ],
+     "Speed": [
+      8,
+      14
+     ],
+     "Size": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -40,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    }
+   ],
+   "sound": "wet whip-crack x2",
+   "cameraShake": {
+    "amplitude": 0.08,
+    "duration": 0.06,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Reach 14 studs."
+  },
+  "Water_2": {
+   "category": "Essence",
+   "title": "Tidal Push: wave knockback",
+   "trigger": "P_Water_2 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "WaveWall",
+     "Texture": "textures/VFX_WaterSplash_4x4.png",
+     "count": {
+      "High": {
+       "rate": 60
+      },
+      "Medium": {
+       "rate": 19.8
+      },
+      "Low": {
+       "rate": 4.8
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.4
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#3DA9FF"
+      ],
+      [
+       1,
+       "#3DA9FF"
+      ]
+     ],
+     "LightEmission": 0.2,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "on an invisible Part (12 x 1 x 1) that moves forward 30 studs/s for 0.5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Foam",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "rate": 40
+      },
+      "Medium": {
+       "rate": 13.2
+      },
+      "Low": {
+       "rate": 3.2
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.4
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       1.5
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.3,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "Effect",
+     "name": "Knockback_Puff",
+     "note": "on every target hit"
+    }
+   ],
+   "sound": "rushing wave whoosh",
+   "cameraShake": {
+    "amplitude": 0.15,
+    "duration": 0.2,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Wave 12 wide, travels 15 studs."
+  },
+  "Water_3": {
+   "category": "Essence",
+   "title": "Ice Spikes: freezing line (slow)",
+   "trigger": "P_Water_3 `Release`",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Spikes",
+     "file": "fbx/VFX_Projectiles/Proj_IceSpike.fbx",
+     "note": "8 spikes pointing up along a 30-stud line, 0.05 s apart; each rises out of the ground in 0.1 s, tilt +-15 deg, scale 1.2-1.8; shatter after 1.0 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FrostPuff",
+     "Texture": "textures/VFX_FrostMist_4x4.png",
+     "count": {
+      "High": {
+       "burst": 4
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      1,
+      3
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "per spike"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Shatter",
+     "Texture": "textures/VFX_IceShard.png",
+     "count": {
+      "High": {
+       "burst": 8
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      10,
+      18
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -300,
+      300
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -40,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "per spike when it breaks"
+    },
+    {
+     "type": "Highlight",
+     "FillColor": "#8FE3FF",
+     "FillTransparency": 0.7,
+     "OutlineColor": "#8FE3FF",
+     "OutlineTransparency": 0.3,
+     "DepthMode": "Occluded",
+     "time": 0,
+     "note": "on slowed targets for the slow time"
+    }
+   ],
+   "sound": "crackling freeze, glassy shatter",
+   "cameraShake": {
+    "amplitude": 0.12,
+    "duration": 0.15,
+    "frequency": 18
+   },
+   "reducedMotion": "4 spikes, no shatter shards.",
+   "sizes": "Line 30 studs long, 5 wide."
+  },
+  "Water_4": {
+   "category": "Essence",
+   "title": "Water Orbs: orbiting orbs, fire on release",
+   "trigger": "P_Water_4_Hold loop, release on key up",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Orbs",
+     "file": "fbx/VFX_Projectiles/Proj_WaterOrb.fbx",
+     "note": "up to 5 orbs orbit the player (radius 4, 1 turn/s, one more every 0.4 s while held); on release each flies to the aim point at 70 studs/s, 0.05 s apart"
+    },
+    {
+     "type": "Trail",
+     "name": "OrbTrail",
+     "Texture": "textures/VFX_WaterTrailBeam.png",
+     "Lifetime": 0.2,
+     "WidthScale": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.3,
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "FaceCamera": true,
+     "MinLength": 0.05,
+     "attachments": "two attachments 0.8 studs apart across the moving part"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "OrbBubbles",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "rate": 4
+      },
+      "Medium": {
+       "rate": 1.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      0.5,
+      1.5
+     ],
+     "Size": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "per orb"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Splash",
+     "Texture": "textures/VFX_WaterSplash_4x4.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.35
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       2.5
+      ],
+      [
+       1,
+       3.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#3DA9FF"
+      ],
+      [
+       1,
+       "#3DA9FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "per hit"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "SplashDrops",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.5
+     ],
+     "Speed": [
+      8,
+      14
+     ],
+     "Size": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -40,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    }
+   ],
+   "sound": "bubbling hum while held, 'plip' per orb, splash on hits",
+   "cameraShake": null,
+   "reducedMotion": "Orbs and splash only."
+  },
+  "Water_5": {
+   "category": "Essence",
+   "title": "Tsunami: a giant wave",
+   "trigger": "P_Water_5 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "WaveWall",
+     "Texture": "textures/VFX_WaterSplash_4x4.png",
+     "count": {
+      "High": {
+       "rate": 90
+      },
+      "Medium": {
+       "rate": 29.7
+      },
+      "Low": {
+       "rate": 7.2
+      }
+     },
+     "Lifetime": [
+      0.35,
+      0.5
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#3DA9FF"
+      ],
+      [
+       1,
+       "#3DA9FF"
+      ]
+     ],
+     "LightEmission": 0.2,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "on an invisible Part 32 x 2 x 2 moving forward 40 studs over 1.2 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Spray",
+     "Texture": "textures/VFX_FogSheet.png",
+     "count": {
+      "High": {
+       "rate": 30
+      },
+      "Medium": {
+       "rate": 9.9
+      },
+      "Low": {
+       "rate": 2.4
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.8
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       12
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      6,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Drops",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "rate": 40
+      },
+      "Medium": {
+       "rate": 13.2
+      },
+      "Low": {
+       "rate": 3.2
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      10,
+      18
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.25
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -40,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "GroundDecal",
+     "name": "WetGround",
+     "Texture": "hazards/HZ_IcePool.png",
+     "size": "32 x 40 (stretched)",
+     "lifetime": 2.0,
+     "Color3": "#9FD8FF",
+     "note": "optional: a fading wet sheet on the path, Transparency 0.6 -> 1"
+    }
+   ],
+   "sound": "deep rumble rising into a crash",
+   "cameraShake": {
+    "amplitude": 0.5,
+    "duration": 0.6,
+    "frequency": 18
+   },
+   "reducedMotion": "Half the wall particles, no spray, no shake.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base width 32."
+  },
+  "Acid_1": {
+   "category": "Essence",
+   "title": "Acid Spit: a puddle that burns",
+   "trigger": "P_Acid_1 `Release`",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Projectile",
+     "file": "fbx/VFX_Projectiles/Proj_AcidOrb.fbx",
+     "note": "lobbed arc, 60 studs/s; pooled (6)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "SpitTrail",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 15
+      },
+      "Medium": {
+       "rate": 5.0
+      },
+      "Low": {
+       "rate": 1.2
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.5
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Puddle",
+     "Texture": "textures/VFX_SlimeSplat.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      3.0,
+      3.0
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       0.06,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.3,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true,
+     "note": "the burning puddle, 3 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "PuddleBubbles",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.7
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       0.7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "3 s, Shape radius 2.5"
+    }
+   ],
+   "sound": "wet 'ptoo', sizzle loop for the puddle",
+   "cameraShake": {
+    "amplitude": 0.06,
+    "duration": 0.06,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Puddle radius 3."
+  },
+  "Acid_2": {
+   "category": "Essence",
+   "title": "Corrosion Cloud: damage cloud, armour shred",
+   "trigger": "P_Acid_2 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Cloud",
+     "Texture": "textures/VFX_PoisonCloud_4x4.png",
+     "count": {
+      "High": {
+       "rate": 12
+      },
+      "Medium": {
+       "rate": 4.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      2.0,
+      2.6
+     ],
+     "Speed": [
+      0.5,
+      1.5
+     ],
+     "Size": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.9
+      ],
+      [
+       0.2,
+       0.35
+      ],
+      [
+       0.8,
+       0.45
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#3FA81E"
+      ]
+     ],
+     "LightEmission": 0.2,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -20,
+      20
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "4 s; Shape radius 8, height 3"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Motes",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 8
+      },
+      "Medium": {
+       "rate": 2.6
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.7
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#E2FFB0"
+      ],
+      [
+       1,
+       "#E2FFB0"
+      ]
+     ],
+     "LightEmission": 0.5,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      2,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "Highlight",
+     "FillColor": "#86FF3D",
+     "FillTransparency": 0.85,
+     "OutlineColor": "#86FF3D",
+     "OutlineTransparency": 0.3,
+     "DepthMode": "Occluded",
+     "time": 0,
+     "note": "on shredded targets while the shred lasts"
+    }
+   ],
+   "sound": "hissing cloud loop",
+   "cameraShake": null,
+   "reducedMotion": "Half the cloud particles.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 8."
+  },
+  "Acid_3": {
+   "category": "Essence",
+   "title": "Toxic Geyser: knock-up and damage over time",
+   "trigger": "P_Acid_3 `Release` (+0.4 s)",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Warn",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.4
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1.4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "0.4 s bubbling before the burst"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Jet",
+     "Texture": "textures/VFX_WaterSplash_4x4.png",
+     "count": {
+      "High": {
+       "rate": 80
+      },
+      "Medium": {
+       "rate": 26.4
+      },
+      "Low": {
+       "rate": 6.4
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      35,
+      45
+     ],
+     "Size": [
+      [
+       0,
+       2.5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      8,
+      8
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "0.5 s; Shape radius 3"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Drops",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "burst": 20
+      },
+      "Medium": {
+       "burst": 7
+      },
+      "Low": {
+       "burst": 2
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      20,
+      35
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -60,
+      0
+     ],
+     "SpreadAngle": [
+      35,
+      35
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Splat",
+     "Texture": "textures/VFX_SlimeSplat.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      2.0,
+      2.0
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       0.1,
+       8
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.3,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    }
+   ],
+   "sound": "bubbling, then a big 'fwoosh' blast",
+   "cameraShake": {
+    "amplitude": 0.25,
+    "duration": 0.2,
+    "frequency": 18
+   },
+   "reducedMotion": "Particles x0.5, no camera shake, no light flash.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 4."
+  },
+  "Acid_4": {
+   "category": "Essence",
+   "title": "Melt Beam: channelled beam, damage ramps up",
+   "trigger": "P_Acid_4_Channel loop",
+   "layers": [
+    {
+     "type": "Beam",
+     "name": "Core",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Width0": 1.2,
+     "Width1": 1.2,
+     "Color": [
+      [
+       0,
+       "#E2FFB0"
+      ],
+      [
+       1,
+       "#E2FFB0"
+      ]
+     ],
+     "LightEmission": 1,
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "TextureMode": "Wrap",
+     "TextureLength": 8,
+     "TextureSpeed": 2,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true,
+     "note": "hand -> hit point, up to 3 s; Width x (1 + 0.5 x time / 3) as damage ramps"
+    },
+    {
+     "type": "Beam",
+     "name": "Outer",
+     "Texture": "textures/VFX_EnergyBeam.png",
+     "Width0": 3.0,
+     "Width1": 3.0,
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.8,
+     "Transparency": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "TextureMode": "Wrap",
+     "TextureLength": 10,
+     "TextureSpeed": -1.5,
+     "Segments": 1,
+     "CurveSize0": 0,
+     "CurveSize1": 0,
+     "FaceCamera": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "HitBubbles",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.5
+     ],
+     "Speed": [
+      3,
+      6
+     ],
+     "Size": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1,
+       1.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.6,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Drips",
+     "Texture": "textures/VFX_Bubble.png",
+     "count": {
+      "High": {
+       "rate": 10
+      },
+      "Medium": {
+       "rate": 3.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      0,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       0.25
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      -30,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "on a thin Part stretched along the beam"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#86FF3D",
+     "Brightness": 2,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0,
+     "note": "at the hit point"
+    }
+   ],
+   "sound": "sizzling hum, pitch rises with the ramp",
+   "cameraShake": {
+    "amplitude": 0.04,
+    "duration": 3.0,
+    "frequency": 25
+   },
+   "reducedMotion": "Core beam only, no drips.",
+   "sizes": "Range 40."
+  },
+  "Acid_5": {
+   "category": "Essence",
+   "title": "Acid Apocalypse: acid rain",
+   "trigger": "P_Acid_5 `Release`",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Cloud",
+     "Texture": "textures/VFX_FogSheet.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      3.0,
+      4.0
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       18
+      ],
+      [
+       1,
+       26
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.8,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#1E5A2A"
+      ],
+      [
+       1,
+       "#1E5A2A"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -8,
+      8
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "28 studs above the area; Shape radius 18; 5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Rain",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "rate": 100
+      },
+      "Medium": {
+       "rate": 33.0
+      },
+      "Low": {
+       "rate": 8.0
+      }
+     },
+     "Lifetime": [
+      0.4,
+      0.6
+     ],
+     "Speed": [
+      60,
+      70
+     ],
+     "Size": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       1.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.5,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      5,
+      5
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Bottom",
+     "Orientation": "VelocityParallel",
+     "note": "from the cloud; 5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundHits",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.3,
+      0.5
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1,
+       1.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot",
+     "note": "on the ground, Shape radius 18"
+    },
+    {
+     "type": "GroundDecal",
+     "name": "Puddles",
+     "Texture": "textures/VFX_SlimeSplat.png",
+     "size": "5 decals, 5-8 studs, random",
+     "lifetime": 5.0,
+     "Color3": "#86FF3D",
+     "note": "flat Part (Transparency 1, CanCollide/CanQuery/CanTouch false) with a Decal on Top; fade Decal.Transparency 0 -> 1 over the last 30%"
+    }
+   ],
+   "sound": "thunder rumble + heavy acid rain hiss",
+   "cameraShake": {
+    "amplitude": 0.3,
+    "duration": 0.3,
+    "frequency": 18
+   },
+   "reducedMotion": "Rain x0.3, no ground hits, no shake.",
+   "sizes": "Sizes are for the base radius named here; scale Size and Shape by (config radius / base radius). Base radius 18."
+  },
+  "Telegraph_Circle": {
+   "category": "Boss",
+   "title": "Boss telegraph: Circle",
+   "trigger": "the boss attack's wind-up start",
+   "layers": [
+    {
+     "type": "Telegraph",
+     "outline": "telegraphs/TG_Circle_Outline.png",
+     "fill": "telegraphs/TG_Circle_Fill.png",
+     "outline_cb": "telegraphs/TG_Circle_Outline_CB.png",
+     "fill_cb": "telegraphs/TG_Circle_Fill_CB.png",
+     "parts": "two flat Parts 0.05 thick on the ground (Transparency 1, no collisions, no queries) with a Decal on Top; the fill Part sits 0.01 above the outline",
+     "timing": "outline fades in over 0.12 s; the fill grows over the wind-up (0.8-1.2 s, from the boss config); at the hit the fill goes to Transparency 0 for 0.06 s, then both fade out in 0.15 s",
+     "grow": "Fill Part scales from 0 to full size about the centre",
+     "colourBlind": "Settings toggle 'Colour-blind telegraphs' swaps to the _CB textures"
+    }
+   ],
+   "sound": "rising whine during the wind-up; a tick at 0.3 s left",
+   "cameraShake": null,
+   "reducedMotion": "Same telegraph (it is gameplay information); no pulsing."
+  },
+  "Telegraph_Line": {
+   "category": "Boss",
+   "title": "Boss telegraph: Line",
+   "trigger": "the boss attack's wind-up start",
+   "layers": [
+    {
+     "type": "Telegraph",
+     "outline": "telegraphs/TG_Line_Outline.png",
+     "fill": "telegraphs/TG_Line_Fill.png",
+     "outline_cb": "telegraphs/TG_Line_Outline_CB.png",
+     "fill_cb": "telegraphs/TG_Line_Fill_CB.png",
+     "parts": "two flat Parts 0.05 thick on the ground (Transparency 1, no collisions, no queries) with a Decal on Top; the fill Part sits 0.01 above the outline",
+     "timing": "outline fades in over 0.12 s; the fill grows over the wind-up (0.8-1.2 s, from the boss config); at the hit the fill goes to Transparency 0 for 0.06 s, then both fade out in 0.15 s",
+     "grow": "Fill Part grows from the start edge to the far end (scale Z 0 -> 1 and move its centre forward by half the growth)",
+     "colourBlind": "Settings toggle 'Colour-blind telegraphs' swaps to the _CB textures"
+    }
+   ],
+   "sound": "rising whine during the wind-up; a tick at 0.3 s left",
+   "cameraShake": null,
+   "reducedMotion": "Same telegraph (it is gameplay information); no pulsing."
+  },
+  "Telegraph_Cone": {
+   "category": "Boss",
+   "title": "Boss telegraph: Cone",
+   "trigger": "the boss attack's wind-up start",
+   "layers": [
+    {
+     "type": "Telegraph",
+     "outline": "telegraphs/TG_Cone90_Outline.png",
+     "fill": "telegraphs/TG_Cone90_Fill.png",
+     "outline_cb": "telegraphs/TG_Cone90_Outline_CB.png",
+     "fill_cb": "telegraphs/TG_Cone90_Fill_CB.png",
+     "parts": "two flat Parts 0.05 thick on the ground (Transparency 1, no collisions, no queries) with a Decal on Top; the fill Part sits 0.01 above the outline",
+     "timing": "outline fades in over 0.12 s; the fill grows over the wind-up (0.8-1.2 s, from the boss config); at the hit the fill goes to Transparency 0 for 0.06 s, then both fade out in 0.15 s",
+     "grow": "Fill Part scales from the apex (pivot the Part at the apex); use TG_Cone60_* for 60-degree cones",
+     "colourBlind": "Settings toggle 'Colour-blind telegraphs' swaps to the _CB textures"
+    }
+   ],
+   "sound": "rising whine during the wind-up; a tick at 0.3 s left",
+   "cameraShake": null,
+   "reducedMotion": "Same telegraph (it is gameplay information); no pulsing."
+  },
+  "Telegraph_Ring": {
+   "category": "Boss",
+   "title": "Boss telegraph: Ring",
+   "trigger": "the boss attack's wind-up start",
+   "layers": [
+    {
+     "type": "Telegraph",
+     "outline": "telegraphs/TG_Ring_Outline.png",
+     "fill": "telegraphs/TG_Ring_Fill.png",
+     "outline_cb": "telegraphs/TG_Ring_Outline_CB.png",
+     "fill_cb": "telegraphs/TG_Ring_Fill_CB.png",
+     "parts": "two flat Parts 0.05 thick on the ground (Transparency 1, no collisions, no queries) with a Decal on Top; the fill Part sits 0.01 above the outline",
+     "timing": "outline fades in over 0.12 s; the fill grows over the wind-up (0.8-1.2 s, from the boss config); at the hit the fill goes to Transparency 0 for 0.06 s, then both fade out in 0.15 s",
+     "grow": "Fill stays full size; tween its Decal.Transparency 0.9 -> 0.35 (a ring cannot grow from the centre)",
+     "colourBlind": "Settings toggle 'Colour-blind telegraphs' swaps to the _CB textures"
+    }
+   ],
+   "sound": "rising whine during the wind-up; a tick at 0.3 s left",
+   "cameraShake": null,
+   "reducedMotion": "Same telegraph (it is gameplay information); no pulsing."
+  },
+  "Hazard_Fire": {
+   "category": "Boss",
+   "title": "Area denial pool: Fire",
+   "trigger": "when the pool lands",
+   "layers": [
+    {
+     "type": "GroundDecal",
+     "name": "Pool",
+     "Texture": "hazards/HZ_FirePool.png",
+     "size": "pool diameter (config)",
+     "lifetime": "pool time (config)",
+     "Color3": "#FFFFFF",
+     "note": "flat Part + Decal on Top; Decal.Transparency pulses 0.1 <-> 0.3 at 1 Hz; fade in 0.3 s, out 0.5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Flames",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 10
+      },
+      "Medium": {
+       "rate": 3.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       2.2
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#C2260B"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      30
+     ]
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 1.5,
+     "Range": 14,
+     "Shadows": false,
+     "time": 0,
+     "note": "steady"
+    }
+   ],
+   "sound": "crackling fire loop",
+   "cameraShake": null,
+   "reducedMotion": "No pulse; half the particles.",
+   "sizes": "Shape radius = pool radius."
+  },
+  "Hazard_Ice": {
+   "category": "Boss",
+   "title": "Area denial pool: Ice",
+   "trigger": "when the pool lands",
+   "layers": [
+    {
+     "type": "GroundDecal",
+     "name": "Pool",
+     "Texture": "hazards/HZ_IcePool.png",
+     "size": "pool diameter (config)",
+     "lifetime": "pool time (config)",
+     "Color3": "#FFFFFF",
+     "note": "flat Part + Decal on Top; Decal.Transparency pulses 0.1 <-> 0.3 at 1 Hz; fade in 0.3 s, out 0.5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Mist",
+     "Texture": "textures/VFX_FrostMist_4x4.png",
+     "count": {
+      "High": {
+       "rate": 4
+      },
+      "Medium": {
+       "rate": 1.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      1.5,
+      2.0
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Glints",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "rate": 3
+      },
+      "Medium": {
+       "rate": 1
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.8
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    }
+   ],
+   "sound": "cold wind + ice creak",
+   "cameraShake": null,
+   "reducedMotion": "No pulse; half the particles.",
+   "sizes": "Shape radius = pool radius."
+  },
+  "Hazard_Acid": {
+   "category": "Boss",
+   "title": "Area denial pool: Acid",
+   "trigger": "when the pool lands",
+   "layers": [
+    {
+     "type": "GroundDecal",
+     "name": "Pool",
+     "Texture": "hazards/HZ_AcidPool.png",
+     "size": "pool diameter (config)",
+     "lifetime": "pool time (config)",
+     "Color3": "#FFFFFF",
+     "note": "flat Part + Decal on Top; Decal.Transparency pulses 0.1 <-> 0.3 at 1 Hz; fade in 0.3 s, out 0.5 s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Bubbles",
+     "Texture": "textures/VFX_AcidBubble_4x4.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.7
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1,
+       1.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#86FF3D"
+      ],
+      [
+       1,
+       "#86FF3D"
+      ]
+     ],
+     "LightEmission": 0.4,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Cylinder",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#86FF3D",
+     "Brightness": 1,
+     "Range": 12,
+     "Shadows": false,
+     "time": 0,
+     "note": "steady"
+    }
+   ],
+   "sound": "bubbling hiss loop",
+   "cameraShake": null,
+   "reducedMotion": "No pulse; half the particles.",
+   "sizes": "Shape radius = pool radius."
+  },
+  "Boss_IntroRoar": {
+   "category": "Boss",
+   "title": "Boss intro roar (with the name banner from the UI)",
+   "trigger": "the boss Intro animation `Roar` marker",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.6
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       60
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Dust",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 30
+      },
+      "Medium": {
+       "burst": 10
+      },
+      "Low": {
+       "burst": 2
+      }
+     },
+     "Lifetime": [
+      0.45,
+      0.65
+     ],
+     "Speed": [
+      4,
+      8
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       10
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.35
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C9BFAE"
+      ],
+      [
+       1,
+       "#C9BFAE"
+      ]
+     ],
+     "LightEmission": 0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -40,
+      40
+     ],
+     "Drag": 4,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      90,
+      90
+     ],
+     "Shape": "Disc",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "MouthGlow",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.8,
+      0.8
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       0.3,
+       8
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "at the head; colour = island accent"
+    }
+   ],
+   "sound": "deep roar + low bass hit",
+   "cameraShake": {
+    "amplitude": 1.0,
+    "duration": 0.6,
+    "frequency": 14
+   },
+   "reducedMotion": "Ring only; no shake."
+  },
+  "Boss_Enrage": {
+   "category": "Boss",
+   "title": "Enrage look (phase 3 and enraged Monster Arena bosses)",
+   "trigger": "phase 3 starts (25% HP)",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "Shell",
+     "file": "fbx/VFX_Boss/Aura_Enrage.fbx",
+     "note": "Material ForceField, Color #FF2846, Transparency 0.4; scale to 1.2 x the boss; spin 20 deg/s"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "RageFlames",
+     "Texture": "textures/VFX_FireMask_4x4.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.8
+     ],
+     "Speed": [
+      3,
+      6
+     ],
+     "Size": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF8A7A"
+      ],
+      [
+       1,
+       "#B8302C"
+      ]
+     ],
+     "LightEmission": 0.9,
+     "Rotation": [
+      -10,
+      10
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "Loop",
+     "FlipbookFramerate": [
+      24,
+      30
+     ],
+     "LockedToPart": true
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF2846",
+     "Brightness": 2,
+     "Range": 24,
+     "Shadows": false,
+     "time": 0,
+     "note": "steady"
+    },
+    {
+     "type": "Recolor",
+     "note": "eye and neon parts -> NeonRed (#FF2846)"
+    }
+   ],
+   "sound": "low growl loop under the music",
+   "cameraShake": null,
+   "reducedMotion": "Shell without spin; flames x0.3."
+  },
+  "Boss_PhaseBurst": {
+   "category": "Boss",
+   "title": "Phase change burst (at 60% and 25% HP)",
+   "trigger": "HP crosses 60% or 25%",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "GroundRing",
+     "Texture": "textures/VFX_Shockwave.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.5
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       50
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1.0,
+     "Rotation": [
+      0,
+      0
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Sparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "burst": 40
+      },
+      "Medium": {
+       "burst": 13
+      },
+      "Low": {
+       "burst": 3
+      }
+     },
+     "Lifetime": [
+      0.18,
+      0.32
+     ],
+     "Speed": [
+      30,
+      50
+     ],
+     "Size": [
+      [
+       0,
+       1.4
+      ],
+      [
+       1,
+       0.05
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 6,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Flash",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.25,
+      0.25
+     ],
+     "Speed": [
+      0,
+      0
+     ],
+     "Size": [
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       22
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "local to the boss, never full-screen"
+    }
+   ],
+   "sound": "roar + heavy bass hit",
+   "cameraShake": {
+    "amplitude": 0.6,
+    "duration": 0.4,
+    "frequency": 18
+   },
+   "reducedMotion": "Ring only, no shake."
+  },
+  "Boss_WeakPoint": {
+   "category": "Boss",
+   "title": "Glowing weak points",
+   "trigger": "always on while the boss is alive",
+   "layers": [
+    {
+     "type": "Mesh",
+     "name": "WeakPoint",
+     "file": "fbx/VFX_Boss/WeakPoint_<Feral|Frozen|Abyss>.fbx",
+     "note": "weld 2-4 per boss with up (+Y in Roblox) out of the skin; pulse the Neon parts' Transparency 0 <-> 0.25 at 1.5 Hz"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Motes",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "rate": 3
+      },
+      "Medium": {
+       "rate": 1
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.8,
+      1.2
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFE15C"
+      ],
+      [
+       1,
+       "#FFE15C"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Sphere",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "Effect",
+     "name": "Hit_Flash",
+     "note": "on a weak-point hit use HitStar x1.5 and the crit damage colour"
+    }
+   ],
+   "sound": "a glassy 'ting' on weak-point hits",
+   "cameraShake": null,
+   "reducedMotion": "No pulse."
+  },
+  "Boss_Summon": {
+   "category": "Boss",
+   "title": "Minion summon circle",
+   "trigger": "the boss Summon attack",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Circle",
+     "Texture": "textures/VFX_SummonCircle.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      1.2,
+      1.2
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       0.2,
+       8
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.8,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF3B3B"
+      ],
+      [
+       1,
+       "#FF3B3B"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      90,
+      90
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true,
+     "note": "one per minion; Color = island accent (Feral #8CF06E, Frozen #AAE1FF, Abyss #3DFFB5)"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Smoke",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 8
+      },
+      "Medium": {
+       "burst": 3
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.9,
+      1.3
+     ],
+     "Speed": [
+      2,
+      5
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#2A2A33"
+      ],
+      [
+       1,
+       "#2A2A33"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -30,
+      30
+     ],
+     "Drag": 2,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    }
+   ],
+   "sound": "rising magical hum, pop as the minion appears",
+   "cameraShake": null,
+   "reducedMotion": "No rotation."
+  },
+  "Event_LowGravity": {
+   "category": "Arena",
+   "title": "Low gravity event",
+   "trigger": "event start; ends with the event",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "FloatMotes",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "rate": 20
+      },
+      "Medium": {
+       "rate": 6.6
+      },
+      "Low": {
+       "rate": 1.6
+      }
+     },
+     "Lifetime": [
+      4.0,
+      6.0
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.5,
+       0.7
+      ],
+      [
+       1,
+       0.2
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#BDF4FF"
+      ],
+      [
+       1,
+       "#BDF4FF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      1.5,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "note": "Shape = the arena floor box, 6 studs tall"
+    }
+   ],
+   "sound": "airy chime on start; quiet whoosh loop",
+   "cameraShake": null,
+   "reducedMotion": "Rate 8.",
+   "note": "Workspace.Gravity 196.2 -> 70 over 1 s (gameplay, not VFX)"
+  },
+  "Event_LavaFloor": {
+   "category": "Arena",
+   "title": "Lava floor event",
+   "trigger": "event start (after a 3 s warning)",
+   "layers": [
+    {
+     "type": "Texture",
+     "Texture": "hazards/HZ_LavaTile.png",
+     "StudsPerTileU": 16,
+     "StudsPerTileV": 16,
+     "note": "on the arena floor's Top face; 3 s warning: Transparency 1 -> 0.4, then 0; scroll OffsetStudsU by 1.5 studs/s; safe platforms get VFX_RingThin rings tinted #8CF06E"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Embers",
+     "Texture": "textures/VFX_Mote.png",
+     "count": {
+      "High": {
+       "rate": 8
+      },
+      "Medium": {
+       "rate": 2.6
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      1.5,
+      2.5
+     ],
+     "Speed": [
+      2,
+      4
+     ],
+     "Size": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    },
+    {
+     "type": "PointLight",
+     "Color": "#FF7A1A",
+     "Brightness": 1,
+     "Range": 30,
+     "Shadows": false,
+     "time": 0,
+     "note": "2-3 steady lights spread over the floor"
+    }
+   ],
+   "sound": "warning rumble, then lava bubbling loop",
+   "cameraShake": null,
+   "reducedMotion": "No scrolling, no embers."
+  },
+  "Event_DoubleDamage": {
+   "category": "Arena",
+   "title": "Double damage event",
+   "trigger": "event start",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "PowerAura",
+     "Texture": "textures/VFX_SoftGlow.png",
+     "count": {
+      "High": {
+       "rate": 4
+      },
+      "Medium": {
+       "rate": 1.3
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.6,
+      0.9
+     ],
+     "Speed": [
+      1,
+      2
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FF7A1A"
+      ],
+      [
+       1,
+       "#FF7A1A"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "LockedToPart": true,
+     "note": "on every player"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "RisingSparks",
+     "Texture": "textures/VFX_SparkStreak.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      0.5,
+      0.8
+     ],
+     "Speed": [
+      3,
+      6
+     ],
+     "Size": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#FFD23F"
+      ],
+      [
+       1,
+       "#FFD23F"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      0,
+      0
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityParallel"
+    }
+   ],
+   "sound": "power-up sting on start",
+   "cameraShake": null,
+   "reducedMotion": "Aura only.",
+   "note": "damage numbers turn orange and 20% bigger while it lasts"
+  },
+  "Event_Fog": {
+   "category": "Arena",
+   "title": "Fog event",
+   "trigger": "event start",
+   "layers": [
+    {
+     "type": "Atmosphere",
+     "Density": 0.45,
+     "Haze": 2,
+     "Color": "#9AA6B8",
+     "tween": "2 s in, 2 s out"
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "FogBanks",
+     "Texture": "textures/VFX_FogSheet.png",
+     "count": {
+      "High": {
+       "rate": 6
+      },
+      "Medium": {
+       "rate": 2.0
+      },
+      "Low": {
+       "rate": 1
+      }
+     },
+     "Lifetime": [
+      6.0,
+      8.0
+     ],
+     "Speed": [
+      0.5,
+      1
+     ],
+     "Size": [
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       40
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       1
+      ],
+      [
+       0.3,
+       0.75
+      ],
+      [
+       0.7,
+       0.75
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#C8D0DC"
+      ],
+      [
+       1,
+       "#C8D0DC"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -3,
+      3
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera"
+    }
+   ],
+   "sound": "soft wind loop",
+   "cameraShake": null,
+   "reducedMotion": "Atmosphere only."
+  },
+  "Arena_EnemySpawn": {
+   "category": "Arena",
+   "title": "Enemy spawn at the arena gates",
+   "trigger": "each enemy spawn",
+   "layers": [
+    {
+     "type": "ParticleEmitter",
+     "name": "Circle",
+     "Texture": "textures/VFX_SummonCircle.png",
+     "count": {
+      "High": {
+       "burst": 1
+      },
+      "Medium": {
+       "burst": 1
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      1.0,
+      1.0
+     ],
+     "Speed": [
+      0.01,
+      0.01
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       0.2,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.8,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#B04DFF"
+      ],
+      [
+       1,
+       "#B04DFF"
+      ]
+     ],
+     "LightEmission": 1,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      120,
+      120
+     ],
+     "Drag": 0.0,
+     "Acceleration": [
+      0,
+      0,
+      0
+     ],
+     "SpreadAngle": [
+      0,
+      0
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "VelocityPerpendicular",
+     "LockedToPart": true
+    },
+    {
+     "type": "ParticleEmitter",
+     "name": "Smoke",
+     "Texture": "textures/VFX_Smoke_4x4.png",
+     "count": {
+      "High": {
+       "burst": 6
+      },
+      "Medium": {
+       "burst": 2
+      },
+      "Low": {
+       "burst": 1
+      }
+     },
+     "Lifetime": [
+      0.9,
+      1.3
+     ],
+     "Speed": [
+      2,
+      5
+     ],
+     "Size": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "Transparency": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "Color": [
+      [
+       0,
+       "#2A2A33"
+      ],
+      [
+       1,
+       "#2A2A33"
+      ]
+     ],
+     "LightEmission": 0.0,
+     "Rotation": [
+      0,
+      360
+     ],
+     "RotSpeed": [
+      -30,
+      30
+     ],
+     "Drag": 2,
+     "Acceleration": [
+      0,
+      3,
+      0
+     ],
+     "SpreadAngle": [
+      180,
+      180
+     ],
+     "Shape": "Box",
+     "ShapeStyle": "Volume",
+     "EmissionDirection": "Top",
+     "Orientation": "FacingCamera",
+     "FlipbookLayout": "Grid4x4",
+     "FlipbookMode": "OneShot"
+    }
+   ],
+   "sound": "short portal 'vwoom'",
+   "cameraShake": null,
+   "reducedMotion": "No rotation."
+  }
+ }
+}

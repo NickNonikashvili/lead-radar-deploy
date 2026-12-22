@@ -48,9 +48,10 @@ def spark():
 
 
 def spark_streak():
-    """Long thin streak, long axis vertical (use Orientation = VelocityParallel)."""
-    x, y = grid(64, 256)
-    a = np.exp(-np.abs(x) / 0.18) * np.clip(1 - np.abs(y), 0, 1) ** 1.2
+    """Long thin streak, long axis vertical (use Orientation = VelocityParallel). Square image: Roblox draws every
+    particle on a square quad, so the thin shape lives inside a square texture (Size = streak length)."""
+    x, y = grid(256, 256)
+    a = np.exp(-np.abs(x) / 0.045) * np.clip(1 - np.abs(y), 0, 1) ** 1.2
     a *= np.clip(0.35 + 0.65 * (y + 1) / 2, 0, 1)  # brighter head at the top
     out("VFX_SparkStreak", grey(np.ones_like(a), np.clip(a * 1.3, 0, 1)))
 
@@ -105,10 +106,10 @@ def ring_thin():
 
 
 def spike_sprite():
-    W, H = 128, 256
+    W, H = 256, 256  # square: particles are drawn on square quads
     x, y = grid(W, H)
-    half = 0.9 * np.clip((1 - (y + 1) / 2) ** 0.9, 0, 1) * (y > -0.95)
-    half = np.where(y < -0.82, 0.9 * np.clip((y + 0.95) / 0.13, 0, 1) * 0.85 + 0.0, half)
+    half = 0.45 * np.clip((1 - (y + 1) / 2) ** 0.9, 0, 1) * (y > -0.95)
+    half = np.where(y < -0.82, 0.45 * np.clip((y + 0.95) / 0.13, 0, 1) * 0.85 + 0.0, half)
     body = smoothstep(half + 0.03, half - 0.03, np.abs(x)) * (y < 0.97)
     shade = 0.62 + 0.38 * np.clip((x / (half + 1e-3) + 1) / 2, 0, 1)
     tipdark = 0.55 + 0.45 * smoothstep(0.98, 0.45, y)

@@ -59,6 +59,8 @@ def setup(res_x, res_y, samples):
     sc.render.threads_mode = "FIXED"
     sc.render.threads = 1
     sc.cycles.use_adaptive_sampling = False
+    sc.cycles.max_bounces = 2
+    sc.render.use_persistent_data = True
     C.add_lights()
     sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.11, 0.13, 0.17, 1)
     sc.world.node_tree.nodes["Background"].inputs[1].default_value = 1.4
@@ -87,6 +89,19 @@ def build(core, mm, body, coll):
         e["rest"] = tuple(bn.pivot - ppv)
         e.location = bn.pivot - ppv
         e.rotation_mode = "QUATERNION"
+    if M.body == "Sentinel":
+        import manim_prop
+        import manim_export as EX
+        grip = EX.attach_points(M, rig)["WeaponGrip"]
+        g = Vector(grip["rest"])
+        gb = Vector((g.x, -g.z, g.y))                   # kit frame -> Blender
+        for ob in manim_prop.build(core, coll, marker=False):
+            ob.name = ob.name.replace("Prop_Sentinel_Blade", "Blade@" + G.weapon_arm(M))
+            ob.location = gb
+            objs.append(ob)
+    for img in bpy.data.images:
+        if img.source == "FILE" and not img.packed_file:
+            img.pack()
     for ob in objs:
         m = re.search(r"@(\w+?)(?:__|$)", ob.name)
         bone = m.group(1) if m else "Root"
@@ -113,7 +128,7 @@ def camera(M, objs, root, aspect=1.0, extra_up=0.0, zoom=1.0):
     span = max((mx - mn).x, (mx - mn).y, (mx - mn).z + extra_up)
     look = Vector((0.72, 0.6, -0.34)).normalized()
     ctr = Vector((0, (mn.y + mx.y) / 2, (mn.z + mx.z + extra_up) / 2 * 0.95))
-    cam = C.ortho_cam("Cam", ctr - look * 40, look, (0, 0, 1), span * 1.55 * zoom * max(1.0, aspect))
+    cam = C.ortho_cam("Cam", ctr - look * 40, look, (0, 0, 1), span * 1.3 * zoom * max(1.0, aspect))
     cam.parent = root
     bpy.context.scene.camera = cam
     return cam
@@ -196,7 +211,8 @@ def do_clip(core, mm, body, out, fps, only):
             bpy.ops.render.render(write_still=True)
             f += 1
         empties["Root"].location = (0, 0, 0)
-        caps.append(dict(name=spec.name, start=f0, end=f - 1, markers=[list(m[:2]) for m in spec.markers]))
+        caps.append(dict(name=spec.name, start=f0, end=f - 1, length=round(spec.length, 3), loop=spec.loop,
+                         markers=[list(m[:2]) for m in spec.markers]))
     with open(os.path.join(d, "captions.json"), "w") as fh:
         json.dump(dict(body=body, fps=fps, family=M.fam, bodyType=M.type, attack=M.attack, clips=caps), fh)
     bpy.data.objects.remove(cam, do_unlink=True)
@@ -223,6 +239,9 @@ def main():
     only = arg("--anims", "").split(",") if "--anims" in sys.argv else None
     C.fresh_scene()
     core, mm = C.load_mutants()
+    # own copy of the palette textures: other jobs rewrite the shared folder while we render
+    own = os.path.join(os.path.dirname(os.path.abspath(out)), "_tex_%d" % os.getpid())
+    core.PALETTE_IMAGE_PATH = core.save_palette_textures(own)["Normal"]
     if mode == "poses":
         r = arg("--res", 200)
         setup(r, r, arg("--samples", 6))

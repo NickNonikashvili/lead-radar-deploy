@@ -1,0 +1,1998 @@
+{
+ "about": "Update 3 weapon art. Numbers are studs. Weapon markers are measured from the grip: forward = along the blade or barrel, up = towards the blade's back edge / the top of the gun. Use the _Att_ parts in the FBX as the truth (put Attachments at their centres, then hide them); these numbers are for checking. Prop slots are measured from the prop's pivot (bottom centre): right as you face its front, back = away from the front, up. Colours are hex. Rarity frame colours match the egg and Upgrader UI.",
+ "stands": [
+  {
+   "id": "Sword1",
+   "kind": "Sword",
+   "label": "Sword Stand 1",
+   "place": "Island 1 \u00b7 Crystal Field",
+   "accent": "#96E1FF"
+  },
+  {
+   "id": "Sword2",
+   "kind": "Sword",
+   "label": "Sword Stand 2",
+   "place": "Island 4 \u00b7 Frozen Mine",
+   "accent": "#AAE1FF"
+  },
+  {
+   "id": "Sword3",
+   "kind": "Sword",
+   "label": "Sword Stand 3",
+   "place": "Island 7 \u00b7 Thunder Peak",
+   "accent": "#FFDE46"
+  },
+  {
+   "id": "Sword4",
+   "kind": "Sword",
+   "label": "Sword Stand 4",
+   "place": "Island 10 \u00b7 Coral Kingdom",
+   "accent": "#FF8A76"
+  },
+  {
+   "id": "Sword5",
+   "kind": "Sword",
+   "label": "Sword Stand 5",
+   "place": "Island 12 \u00b7 Black Hole",
+   "accent": "#FFB040"
+  },
+  {
+   "id": "Pistol1",
+   "kind": "Pistol",
+   "label": "Pistol Stand 1",
+   "place": "Feral Wild I \u00b7 Feral Wilds",
+   "accent": "#86FF3D"
+  },
+  {
+   "id": "Pistol2",
+   "kind": "Pistol",
+   "label": "Pistol Stand 2",
+   "place": "Feral Wild II \u00b7 Frozen Wild",
+   "accent": "#9ADFFF"
+  },
+  {
+   "id": "Pistol3",
+   "kind": "Pistol",
+   "label": "Pistol Stand 3",
+   "place": "Feral Wild III \u00b7 Abyss Wild",
+   "accent": "#B04DFF"
+  }
+ ],
+ "weapons": {
+  "Sword_RustyBlade": {
+   "name": "Rusty Blade",
+   "kind": "Sword",
+   "stand": "Sword1",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A short, chipped, rusty sword with a plain iron guard and a leather grip.",
+   "fbx": "fbx/Swords/Sword_RustyBlade.fbx",
+   "icon": "icons/Icon_Sword_RustyBlade.png",
+   "sizeStuds": {
+    "width": 0.26,
+    "length": 3.56,
+    "height": 0.82
+   },
+   "tris": 1840,
+   "hitSpark": "#FFC58A",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.615,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 2.835,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#D08A55",
+    "finish": "#7A4A2E"
+   }
+  },
+  "Sword_BoneKnife": {
+   "name": "Bone Knife",
+   "kind": "Sword",
+   "stand": "Sword1",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A curved bone blade with a jagged, tooth-like back, horn guard spurs and a cord-wrapped grip.",
+   "fbx": "fbx/Swords/Sword_BoneKnife.fbx",
+   "icon": "icons/Icon_Sword_BoneKnife.png",
+   "sizeStuds": {
+    "width": 0.3,
+    "length": 3.78,
+    "height": 0.81
+   },
+   "tris": 1290,
+   "hitSpark": "#FFF4DC",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.585,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 2.905,
+     "up": 0.2,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#F3EBD6",
+    "finish": "#B8AC8E"
+   }
+  },
+  "Sword_SlimeSaber": {
+   "name": "Slime Saber",
+   "kind": "Sword",
+   "stand": "Sword1",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A curved green slime blade with a glowing core and slime drips, on a lab-steel guard with a small glowing vial.",
+   "fbx": "fbx/Swords/Sword_SlimeSaber.fbx",
+   "icon": "icons/Icon_Sword_SlimeSaber.png",
+   "sizeStuds": {
+    "width": 0.52,
+    "length": 4.12,
+    "height": 0.88
+   },
+   "tris": 1964,
+   "hitSpark": "#C2F9DF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.62,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.19,
+     "up": 0.2,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#9DF26B",
+    "finish": "#39FF88"
+   }
+  },
+  "Sword_ToxicKatana": {
+   "name": "Toxic Katana",
+   "kind": "Sword",
+   "stand": "Sword1",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A long curved dark blade with a glowing toxic-green edge, a hexagon hazard guard, a wrapped grip and a hanging hazard tag.",
+   "fbx": "fbx/Swords/Sword_ToxicKatana.fbx",
+   "icon": "icons/Icon_Sword_ToxicKatana.png",
+   "sizeStuds": {
+    "width": 0.52,
+    "length": 4.46,
+    "height": 0.97
+   },
+   "tris": 2312,
+   "hitSpark": "#D6FF9E",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.67,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.59,
+     "up": 0.32,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#86FF3D",
+    "finish": "#3FA81E"
+   }
+  },
+  "Sword_MutantCleaver": {
+   "name": "Mutant Cleaver",
+   "kind": "Sword",
+   "stand": "Sword1",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A huge chipped cleaver overgrown with purple mutant flesh: watching eyes, bone spikes and glowing green veins.",
+   "fbx": "fbx/Swords/Sword_MutantCleaver.fbx",
+   "icon": "icons/Icon_Sword_MutantCleaver.png",
+   "sizeStuds": {
+    "width": 0.42,
+    "length": 4.59,
+    "height": 1.54
+   },
+   "tris": 5616,
+   "hitSpark": "#E0B3FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.71,
+     "up": 0.32,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.68,
+     "up": 0.62,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#B04DFF",
+    "finish": "#39FF88"
+   }
+  },
+  "Sword_IronSword": {
+   "name": "Iron Sword",
+   "kind": "Sword",
+   "stand": "Sword2",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A plain straight iron sword: double edge, dark fuller, simple cross-guard.",
+   "fbx": "fbx/Swords/Sword_IronSword.fbx",
+   "icon": "icons/Icon_Sword_IronSword.png",
+   "sizeStuds": {
+    "width": 0.26,
+    "length": 3.84,
+    "height": 1.09
+   },
+   "tris": 1212,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.64,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.11,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#D3DCE6",
+    "finish": "#7F8E9E"
+   }
+  },
+  "Sword_SporeBlade": {
+   "name": "Spore Blade",
+   "kind": "Sword",
+   "stand": "Sword2",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A wavy purple fungus blade with spore pods, a red mushroom-cap guard and a stalk grip.",
+   "fbx": "fbx/Swords/Sword_SporeBlade.fbx",
+   "icon": "icons/Icon_Sword_SporeBlade.png",
+   "sizeStuds": {
+    "width": 0.7,
+    "length": 3.8,
+    "height": 0.72
+   },
+   "tris": 2252,
+   "hitSpark": "#E8DAFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.62,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.09,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#C79BFF",
+    "finish": "#A8FF7A"
+   }
+  },
+  "Sword_CrystalEdge": {
+   "name": "Crystal Edge",
+   "kind": "Sword",
+   "stand": "Sword2",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A blade of stacked cyan crystal shards with a glowing core, a rock guard that sprouts crystals and a crystal pommel.",
+   "fbx": "fbx/Swords/Sword_CrystalEdge.fbx",
+   "icon": "icons/Icon_Sword_CrystalEdge.png",
+   "sizeStuds": {
+    "width": 0.36,
+    "length": 4.25,
+    "height": 1.01
+   },
+   "tris": 666,
+   "hitSpark": "#DDF6FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.68,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.4,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#7FF0FF",
+    "finish": "#39C3E6"
+   }
+  },
+  "Sword_VenomFang": {
+   "name": "Venom Fang",
+   "kind": "Sword",
+   "stand": "Sword2",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A blade shaped like a giant curved fang with a glowing venom groove, a snake-head guard and a scaled grip.",
+   "fbx": "fbx/Swords/Sword_VenomFang.fbx",
+   "icon": "icons/Icon_Sword_VenomFang.png",
+   "sizeStuds": {
+    "width": 0.44,
+    "length": 4.32,
+    "height": 0.76
+   },
+   "tris": 3320,
+   "hitSpark": "#FF9BEA",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.825,
+     "up": 0.05,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.445,
+     "up": 0.5,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF00D4",
+    "finish": "#B04DFF"
+   }
+  },
+  "Sword_GeneSplitter": {
+   "name": "Gene Splitter",
+   "kind": "Sword",
+   "stand": "Sword2",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A forked lab blade: two white prongs with teal edges and a glowing DNA ladder between them, a capsule guard and a hex pommel.",
+   "fbx": "fbx/Swords/Sword_GeneSplitter.fbx",
+   "icon": "icons/Icon_Sword_GeneSplitter.png",
+   "sizeStuds": {
+    "width": 0.26,
+    "length": 4.65,
+    "height": 1.2
+   },
+   "tris": 2748,
+   "hitSpark": "#BDF9FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.73,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.85,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#2EF2FF",
+    "finish": "#FF7AD9"
+   }
+  },
+  "Sword_MagmaBrand": {
+   "name": "Magma Brand",
+   "kind": "Sword",
+   "stand": "Sword3",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A broad, rough basalt blade with thin glowing magma cracks and a rock guard.",
+   "fbx": "fbx/Swords/Sword_MagmaBrand.fbx",
+   "icon": "icons/Icon_Sword_MagmaBrand.png",
+   "sizeStuds": {
+    "width": 0.36,
+    "length": 4.0,
+    "height": 0.9
+   },
+   "tris": 1180,
+   "hitSpark": "#FFD23F",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.66,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.23,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF7A1A",
+    "finish": "#FF2846"
+   }
+  },
+  "Sword_ObsidianEdge": {
+   "name": "Obsidian Edge",
+   "kind": "Sword",
+   "stand": "Sword3",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A black glassy blade with a jagged knapped edge, bound to a leather grip with cord.",
+   "fbx": "fbx/Swords/Sword_ObsidianEdge.fbx",
+   "icon": "icons/Icon_Sword_ObsidianEdge.png",
+   "sizeStuds": {
+    "width": 0.3,
+    "length": 4.09,
+    "height": 0.5
+   },
+   "tris": 1840,
+   "hitSpark": "#C7A6F7",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.71,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.28,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#6C5592",
+    "finish": "#17151C"
+   }
+  },
+  "Sword_FrostRapier": {
+   "name": "Frost Rapier",
+   "kind": "Sword",
+   "stand": "Sword3",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A thin, long ice rapier with a silver swept hilt, a cup guard with a cyan gem and an icicle pommel.",
+   "fbx": "fbx/Swords/Sword_FrostRapier.fbx",
+   "icon": "icons/Icon_Sword_FrostRapier.png",
+   "sizeStuds": {
+    "width": 0.6,
+    "length": 4.39,
+    "height": 0.62
+   },
+   "tris": 1450,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.625,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.545,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#DDF6FF",
+    "finish": "#9ADFFF"
+   }
+  },
+  "Sword_PlasmaSaber": {
+   "name": "Plasma Saber",
+   "kind": "Sword",
+   "stand": "Sword3",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A curved open-frame blade: a dark metal spine and edge rail with hot pink plasma between them, and a coil-wrapped hilt.",
+   "fbx": "fbx/Swords/Sword_PlasmaSaber.fbx",
+   "icon": "icons/Icon_Sword_PlasmaSaber.png",
+   "sizeStuds": {
+    "width": 0.24,
+    "length": 4.46,
+    "height": 0.73
+   },
+   "tris": 1400,
+   "hitSpark": "#FFC6E6",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.73,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.6,
+     "up": 0.28,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF4FA0",
+    "finish": "#FF00D4"
+   }
+  },
+  "Sword_DNAHelixBlade": {
+   "name": "DNA Helix Blade",
+   "kind": "Sword",
+   "stand": "Sword3",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "Two golden and pink strands twist around a glowing core into a crystal point; glowing rungs; a gold double-ring guard with small wings.",
+   "fbx": "fbx/Swords/Sword_DNAHelixBlade.fbx",
+   "icon": "icons/Icon_Sword_DNAHelixBlade.png",
+   "sizeStuds": {
+    "width": 0.46,
+    "length": 4.82,
+    "height": 1.25
+   },
+   "tris": 2476,
+   "hitSpark": "#FFF3A6",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.75,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.92,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FFC93D",
+    "finish": "#FF7AD9"
+   }
+  },
+  "Sword_StormBlade": {
+   "name": "Storm Blade",
+   "kind": "Sword",
+   "stand": "Sword4",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A navy steel blade with a zig-zag lightning edge, a thin yellow stripe and a storm-cloud guard.",
+   "fbx": "fbx/Swords/Sword_StormBlade.fbx",
+   "icon": "icons/Icon_Sword_StormBlade.png",
+   "sizeStuds": {
+    "width": 0.33,
+    "length": 4.07,
+    "height": 0.96
+   },
+   "tris": 1988,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.7,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.32,
+     "up": 0.18,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FFE83D",
+    "finish": "#3D7BFF"
+   }
+  },
+  "Sword_VoidCutter": {
+   "name": "Void Cutter",
+   "kind": "Sword",
+   "stand": "Sword4",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A wide black blade with a ring opening that shows a purple void, and a sharp angular guard.",
+   "fbx": "fbx/Swords/Sword_VoidCutter.fbx",
+   "icon": "icons/Icon_Sword_VoidCutter.png",
+   "sizeStuds": {
+    "width": 0.2,
+    "length": 4.24,
+    "height": 1.1
+   },
+   "tris": 984,
+   "hitSpark": "#C79BFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.66,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.45,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#4B2380",
+    "finish": "#B04DFF"
+   }
+  },
+  "Sword_NeonKatana": {
+   "name": "Neon Katana",
+   "kind": "Sword",
+   "stand": "Sword4",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A long, almost straight dark blade with a chisel tip, a hot pink glowing edge, cyan spine marks, a square tech guard and a see-through cyan tassel.",
+   "fbx": "fbx/Swords/Sword_NeonKatana.fbx",
+   "icon": "icons/Icon_Sword_NeonKatana.png",
+   "sizeStuds": {
+    "width": 0.22,
+    "length": 4.62,
+    "height": 0.71
+   },
+   "tris": 1280,
+   "hitSpark": "#FFD1EE",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.69,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.76,
+     "up": 0.17,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF3DB8",
+    "finish": "#2EF2FF"
+   }
+  },
+  "Sword_Dragonbone": {
+   "name": "Dragonbone",
+   "kind": "Sword",
+   "stand": "Sword4",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A bone greatsword with a vertebra ridge, curved claw guards and a dragon-skull pommel with glowing orange eyes.",
+   "fbx": "fbx/Swords/Sword_Dragonbone.fbx",
+   "icon": "icons/Icon_Sword_Dragonbone.png",
+   "sizeStuds": {
+    "width": 0.32,
+    "length": 4.97,
+    "height": 1.25
+   },
+   "tris": 2820,
+   "hitSpark": "#FFE58A",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.755,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.925,
+     "up": 0.12,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF9C3E",
+    "finish": "#DF4A1B"
+   }
+  },
+  "Sword_CelestialSword": {
+   "name": "Celestial Sword",
+   "kind": "Sword",
+   "stand": "Sword4",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A white and gold blade with glowing star inlays, a floating gold halo, feathered wing guards and a star pommel.",
+   "fbx": "fbx/Swords/Sword_CelestialSword.fbx",
+   "icon": "icons/Icon_Sword_CelestialSword.png",
+   "sizeStuds": {
+    "width": 0.79,
+    "length": 5.01,
+    "height": 1.48
+   },
+   "tris": 1732,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.735,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 4.005,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FFF3A6",
+    "finish": "#8FE3FF"
+   }
+  },
+  "Sword_CosmicEdge": {
+   "name": "Cosmic Edge",
+   "kind": "Sword",
+   "stand": "Sword5",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A deep navy blade with a lighter edge and a few tiny glowing stars; a simple dark guard.",
+   "fbx": "fbx/Swords/Sword_CosmicEdge.fbx",
+   "icon": "icons/Icon_Sword_CosmicEdge.png",
+   "sizeStuds": {
+    "width": 0.22,
+    "length": 4.12,
+    "height": 0.85
+   },
+   "tris": 1152,
+   "hitSpark": "#AEE3FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.64,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.36,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#3E58B8",
+    "finish": "#F4F7FF"
+   }
+  },
+  "Sword_NebulaSaber": {
+   "name": "Nebula Saber",
+   "kind": "Sword",
+   "stand": "Sword5",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A curved saber banded in swirling purple, violet and rose, with a swirl guard.",
+   "fbx": "fbx/Swords/Sword_NebulaSaber.fbx",
+   "icon": "icons/Icon_Sword_NebulaSaber.png",
+   "sizeStuds": {
+    "width": 0.22,
+    "length": 4.23,
+    "height": 0.66
+   },
+   "tris": 1168,
+   "hitSpark": "#E8DAFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.685,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.455,
+     "up": 0.22,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#6A2DB8",
+    "finish": "#FF8DB6"
+   }
+  },
+  "Sword_StarSplitter": {
+   "name": "Star Splitter",
+   "kind": "Sword",
+   "stand": "Sword5",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A royal blue blade with a gold edge that ends in a big gold star, plus a star guard and small glowing stars.",
+   "fbx": "fbx/Swords/Sword_StarSplitter.fbx",
+   "icon": "icons/Icon_Sword_StarSplitter.png",
+   "sizeStuds": {
+    "width": 0.2,
+    "length": 4.55,
+    "height": 0.8
+   },
+   "tris": 1048,
+   "hitSpark": "#FFF3A6",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.725,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.725,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FFE83D",
+    "finish": "#FFC93D"
+   }
+  },
+  "Sword_BlackHoleBlade": {
+   "name": "Black Hole Blade",
+   "kind": "Sword",
+   "stand": "Sword5",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A dark blade with a glowing purple edge; at its base a black sphere inside a swirling orange and gold disc, with small orbiting stones.",
+   "fbx": "fbx/Swords/Sword_BlackHoleBlade.fbx",
+   "icon": "icons/Icon_Sword_BlackHoleBlade.png",
+   "sizeStuds": {
+    "width": 0.66,
+    "length": 4.59,
+    "height": 1.08
+   },
+   "tris": 1918,
+   "hitSpark": "#FFC93D",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.65,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 3.77,
+     "up": 0.0,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#FF7A1A",
+    "finish": "#B04DFF"
+   }
+  },
+  "Sword_OmegaMutantBlade": {
+   "name": "Omega Mutant Blade",
+   "kind": "Sword",
+   "stand": "Sword5",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "The top blade: a huge dark blade with a magenta edge, cyan veins, mutant flesh with a big eye on its back, floating crystal shards and an omega-shaped guard.",
+   "fbx": "fbx/Swords/Sword_OmegaMutantBlade.fbx",
+   "icon": "icons/Icon_Sword_OmegaMutantBlade.png",
+   "sizeStuds": {
+    "width": 0.37,
+    "length": 5.32,
+    "height": 1.38
+   },
+   "tris": 3438,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeBase": {
+     "forward": 0.93,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "BladeTip": {
+     "forward": 4.15,
+     "up": 0.12,
+     "right": 0.0
+    }
+   },
+   "trail": {
+    "start": "#00F0FF",
+    "finish": "#FF00D4"
+   }
+  },
+  "Pistol_SlimePistol": {
+   "name": "Slime Pistol",
+   "kind": "Pistol",
+   "stand": "Pistol1",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A chunky grey toy-like blaster with a green slime tank on top.",
+   "fbx": "fbx/Pistols/Pistol_SlimePistol.fbx",
+   "icon": "icons/Icon_Pistol_SlimePistol.png",
+   "sizeStuds": {
+    "width": 0.22,
+    "length": 1.16,
+    "height": 1.03
+   },
+   "tris": 1240,
+   "hitSpark": "#9DF26B",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.85,
+     "up": 0.38,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#9DF26B",
+   "tracer": {
+    "start": "#C2F9DF",
+    "finish": "#9DF26B"
+   }
+  },
+  "Pistol_SporeShooter": {
+   "name": "Spore Shooter",
+   "kind": "Pistol",
+   "stand": "Pistol1",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A mushroom blaster: a red spotted cap on a stalk-coloured body, a flared purple barrel with spore holes and a few spores on top.",
+   "fbx": "fbx/Pistols/Pistol_SporeShooter.fbx",
+   "icon": "icons/Icon_Pistol_SporeShooter.png",
+   "sizeStuds": {
+    "width": 0.49,
+    "length": 1.34,
+    "height": 1.07
+   },
+   "tris": 1512,
+   "hitSpark": "#A8FF7A",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.9,
+     "up": 0.34,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#C79BFF",
+   "tracer": {
+    "start": "#A8FF7A",
+    "finish": "#C79BFF"
+   }
+  },
+  "Pistol_AcidBlaster": {
+   "name": "Acid Blaster",
+   "kind": "Pistol",
+   "stand": "Pistol1",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A boxy dark blaster with hazard stripes, a glowing acid canister on its side and a flared green muzzle.",
+   "fbx": "fbx/Pistols/Pistol_AcidBlaster.fbx",
+   "icon": "icons/Icon_Pistol_AcidBlaster.png",
+   "sizeStuds": {
+    "width": 0.44,
+    "length": 1.4,
+    "height": 0.97
+   },
+   "tris": 1464,
+   "hitSpark": "#86FF3D",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.03,
+     "up": 0.37,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#86FF3D",
+   "tracer": {
+    "start": "#D6FF9E",
+    "finish": "#86FF3D"
+   }
+  },
+  "Pistol_ToxinRevolver": {
+   "name": "Toxin Revolver",
+   "kind": "Pistol",
+   "stand": "Pistol1",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A long-barrel revolver whose cylinder holds six glowing toxin vials, with a green stripe along the barrel.",
+   "fbx": "fbx/Pistols/Pistol_ToxinRevolver.fbx",
+   "icon": "icons/Icon_Pistol_ToxinRevolver.png",
+   "sizeStuds": {
+    "width": 0.32,
+    "length": 1.54,
+    "height": 0.91
+   },
+   "tris": 1592,
+   "hitSpark": "#3DFFB5",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.15,
+     "up": 0.4,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#39FF88",
+   "tracer": {
+    "start": "#B5F23D",
+    "finish": "#39FF88"
+   }
+  },
+  "Pistol_GeneGun": {
+   "name": "Gene Gun",
+   "kind": "Pistol",
+   "stand": "Pistol1",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A white lab gun with a see-through barrel holding a glowing DNA helix, teal rings, an energy cell at the back and a three-prong emitter.",
+   "fbx": "fbx/Pistols/Pistol_GeneGun.fbx",
+   "icon": "icons/Icon_Pistol_GeneGun.png",
+   "sizeStuds": {
+    "width": 0.32,
+    "length": 1.81,
+    "height": 0.97
+   },
+   "tris": 3258,
+   "hitSpark": "#FF7AD9",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.27,
+     "up": 0.39,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#2EF2FF",
+   "tracer": {
+    "start": "#2EF2FF",
+    "finish": "#FF7AD9"
+   }
+  },
+  "Pistol_FrostPistol": {
+   "name": "Frost Pistol",
+   "kind": "Pistol",
+   "stand": "Pistol2",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A blocky icy-blue pistol with a frosted barrel and a few frost bumps.",
+   "fbx": "fbx/Pistols/Pistol_FrostPistol.fbx",
+   "icon": "icons/Icon_Pistol_FrostPistol.png",
+   "sizeStuds": {
+    "width": 0.25,
+    "length": 1.12,
+    "height": 0.92
+   },
+   "tris": 1204,
+   "hitSpark": "#DDF6FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.8,
+     "up": 0.37,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#AEE3FF",
+   "tracer": {
+    "start": "#F7FCFF",
+    "finish": "#9ADFFF"
+   }
+  },
+  "Pistol_IcicleLauncher": {
+   "name": "Icicle Launcher",
+   "kind": "Pistol",
+   "stand": "Pistol2",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A navy launcher with an open rail that holds a big loaded icicle and a crystal magazine under the front.",
+   "fbx": "fbx/Pistols/Pistol_IcicleLauncher.fbx",
+   "icon": "icons/Icon_Pistol_IcicleLauncher.png",
+   "sizeStuds": {
+    "width": 0.28,
+    "length": 1.2,
+    "height": 0.98
+   },
+   "tris": 1210,
+   "hitSpark": "#DDF6FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.88,
+     "up": 0.52,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#DDF6FF",
+   "tracer": {
+    "start": "#FFFFFF",
+    "finish": "#7FF0FF"
+   }
+  },
+  "Pistol_BlizzardBlaster": {
+   "name": "Blizzard Blaster",
+   "kind": "Pistol",
+   "stand": "Pistol2",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A wide-barrel blaster with a fan turbine at the back, a snowflake muzzle and small glowing cyan vents.",
+   "fbx": "fbx/Pistols/Pistol_BlizzardBlaster.fbx",
+   "icon": "icons/Icon_Pistol_BlizzardBlaster.png",
+   "sizeStuds": {
+    "width": 0.35,
+    "length": 1.56,
+    "height": 0.96
+   },
+   "tris": 1496,
+   "hitSpark": "#FFFFFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.99,
+     "up": 0.39,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#F7FCFF",
+   "tracer": {
+    "start": "#F7FCFF",
+    "finish": "#AEE3FF"
+   }
+  },
+  "Pistol_CryoRevolver": {
+   "name": "Cryo Revolver",
+   "kind": "Pistol",
+   "stand": "Pistol2",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A frosted revolver with a cylinder of glowing cyan cryo capsules, ice spikes along the top and frost rings on the long barrel.",
+   "fbx": "fbx/Pistols/Pistol_CryoRevolver.fbx",
+   "icon": "icons/Icon_Pistol_CryoRevolver.png",
+   "sizeStuds": {
+    "width": 0.32,
+    "length": 1.48,
+    "height": 0.98
+   },
+   "tris": 1674,
+   "hitSpark": "#7FF0FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.15,
+     "up": 0.4,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#2EF2FF",
+   "tracer": {
+    "start": "#DDF6FF",
+    "finish": "#2EF2FF"
+   }
+  },
+  "Pistol_AbsoluteZero": {
+   "name": "Absolute Zero",
+   "kind": "Pistol",
+   "stand": "Pistol2",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A sleek white crystal gun: a glowing cyan core barrel inside floating ice rings, an ice crown on top and a glowing white muzzle crystal.",
+   "fbx": "fbx/Pistols/Pistol_AbsoluteZero.fbx",
+   "icon": "icons/Icon_Pistol_AbsoluteZero.png",
+   "sizeStuds": {
+    "width": 0.34,
+    "length": 1.85,
+    "height": 1.1
+   },
+   "tris": 1218,
+   "hitSpark": "#2EF2FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.41,
+     "up": 0.4,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#F4F7FF",
+   "tracer": {
+    "start": "#FFFFFF",
+    "finish": "#2EF2FF"
+   }
+  },
+  "Pistol_BubbleGun": {
+   "name": "Bubble Gun",
+   "kind": "Pistol",
+   "stand": "Pistol3",
+   "rarity": "Common",
+   "rarityColour": "#9EA3B8",
+   "look": "A round coral-pink bubble gun with a glass bubble tank on top and a wand-ring muzzle.",
+   "fbx": "fbx/Pistols/Pistol_BubbleGun.fbx",
+   "icon": "icons/Icon_Pistol_BubbleGun.png",
+   "sizeStuds": {
+    "width": 0.33,
+    "length": 1.2,
+    "height": 1.06
+   },
+   "tris": 1428,
+   "hitSpark": "#D6F7FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.82,
+     "up": 0.36,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#AEE3FF",
+   "tracer": {
+    "start": "#D6F7FF",
+    "finish": "#FF9DB5"
+   }
+  },
+  "Pistol_CoralShooter": {
+   "name": "Coral Shooter",
+   "kind": "Pistol",
+   "stand": "Pistol3",
+   "rarity": "Uncommon",
+   "rarityColour": "#5CC23A",
+   "look": "A coral-red blaster with branching coral growing on top and a lumpy coral barrel.",
+   "fbx": "fbx/Pistols/Pistol_CoralShooter.fbx",
+   "icon": "icons/Icon_Pistol_CoralShooter.png",
+   "sizeStuds": {
+    "width": 0.23,
+    "length": 1.21,
+    "height": 1.26
+   },
+   "tris": 1424,
+   "hitSpark": "#FF8B6A",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.91,
+     "up": 0.35,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#FF8B6A",
+   "tracer": {
+    "start": "#FFD3B4",
+    "finish": "#FF8B6A"
+   }
+  },
+  "Pistol_TideBlaster": {
+   "name": "Tide Blaster",
+   "kind": "Pistol",
+   "stand": "Pistol3",
+   "rarity": "Rare",
+   "rarityColour": "#4FA8FF",
+   "look": "A blue blaster with a curling wave fin and foam on top, a see-through water barrel with swirl rings and a glowing cyan muzzle ring.",
+   "fbx": "fbx/Pistols/Pistol_TideBlaster.fbx",
+   "icon": "icons/Icon_Pistol_TideBlaster.png",
+   "sizeStuds": {
+    "width": 0.25,
+    "length": 1.33,
+    "height": 1.17
+   },
+   "tris": 1628,
+   "hitSpark": "#6CCBFF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 0.97,
+     "up": 0.37,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#6CCBFF",
+   "tracer": {
+    "start": "#D6F7FF",
+    "finish": "#3D7BFF"
+   }
+  },
+  "Pistol_AbyssRevolver": {
+   "name": "Abyss Revolver",
+   "kind": "Pistol",
+   "stand": "Pistol3",
+   "rarity": "Epic",
+   "rarityColour": "#A27BFF",
+   "look": "A dark purple revolver with a glowing angler lure hanging over the barrel, bone teeth around the muzzle and glowing purple cells.",
+   "fbx": "fbx/Pistols/Pistol_AbyssRevolver.fbx",
+   "icon": "icons/Icon_Pistol_AbyssRevolver.png",
+   "sizeStuds": {
+    "width": 0.32,
+    "length": 1.44,
+    "height": 1.17
+   },
+   "tris": 1838,
+   "hitSpark": "#9D5CBA",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.15,
+     "up": 0.4,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#B04DFF",
+   "tracer": {
+    "start": "#2EF2FF",
+    "finish": "#B04DFF"
+   }
+  },
+  "Pistol_LeviathanCannon": {
+   "name": "Leviathan Cannon",
+   "kind": "Pistol",
+   "stand": "Pistol3",
+   "rarity": "Legendary",
+   "rarityColour": "#FFB020",
+   "look": "A big sea-monster hand cannon: the muzzle is an open jaw with teeth and a glowing throat, with glowing eyes, fins and scales.",
+   "fbx": "fbx/Pistols/Pistol_LeviathanCannon.fbx",
+   "icon": "icons/Icon_Pistol_LeviathanCannon.png",
+   "sizeStuds": {
+    "width": 1.01,
+    "length": 2.36,
+    "height": 1.43
+   },
+   "tris": 4104,
+   "hitSpark": "#2EF2FF",
+   "markers": {
+    "Grip": {
+     "forward": -0.0,
+     "up": 0.0,
+     "right": 0.0
+    },
+    "Muzzle": {
+     "forward": 1.58,
+     "up": 0.5,
+     "right": 0.0
+    }
+   },
+   "muzzleFlash": "#2EF2FF",
+   "tracer": {
+    "start": "#2EF2FF",
+    "finish": "#3E58B8"
+   }
+  }
+ },
+ "props": {
+  "Stand_Sword_Island1": {
+   "desc": "Sword Stand for Island1: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonCyan), a roll button (_Button) and crystal decorations. 12.5 x 8, about 9.8 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Sword_Island1.fbx",
+   "preview": "previews/Stand_Sword_Island1.png",
+   "sizeStuds": {
+    "width": 12.5,
+    "depth": 8.85,
+    "height": 10.73
+   },
+   "tris": 3402,
+   "parts": [
+    "Stand_Sword_Island1",
+    "Stand_Sword_Island1_Accent__Neon_NeonCyan",
+    "Stand_Sword_Island1_Beam1__Glass_GlassTint_12",
+    "Stand_Sword_Island1_Slot1",
+    "Stand_Sword_Island1_Beam2__Glass_GlassTint_12",
+    "Stand_Sword_Island1_Slot2",
+    "Stand_Sword_Island1_Beam3__Glass_GlassTint_12",
+    "Stand_Sword_Island1_Slot3",
+    "Stand_Sword_Island1_Beam4__Glass_GlassTint_12",
+    "Stand_Sword_Island1_Slot4",
+    "Stand_Sword_Island1_Beam5__Glass_GlassTint_12",
+    "Stand_Sword_Island1_Slot5",
+    "Stand_Sword_Island1_Sign",
+    "Stand_Sword_Island1_Button__Neon_NeonRed"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -4.4,
+     "back": 0.9,
+     "up": 2.88
+    },
+    "Slot2": {
+     "right": -2.2,
+     "back": 0.35,
+     "up": 3.13
+    },
+    "Slot3": {
+     "right": 0.0,
+     "back": 0.1,
+     "up": 3.38
+    },
+    "Slot4": {
+     "right": 2.2,
+     "back": 0.35,
+     "up": 3.63
+    },
+    "Slot5": {
+     "right": 4.4,
+     "back": 0.9,
+     "up": 3.93
+    }
+   }
+  },
+  "Stand_Sword_Island4": {
+   "desc": "Sword Stand for Island4: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonBlue), a roll button (_Button) and ice decorations. 12.5 x 8, about 9.8 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Sword_Island4.fbx",
+   "preview": "previews/Stand_Sword_Island4.png",
+   "sizeStuds": {
+    "width": 12.5,
+    "depth": 8.85,
+    "height": 10.73
+   },
+   "tris": 4404,
+   "parts": [
+    "Stand_Sword_Island4",
+    "Stand_Sword_Island4_Accent__Neon_NeonBlue",
+    "Stand_Sword_Island4_Beam1__Glass_GlassTint_12",
+    "Stand_Sword_Island4_Slot1",
+    "Stand_Sword_Island4_Beam2__Glass_GlassTint_12",
+    "Stand_Sword_Island4_Slot2",
+    "Stand_Sword_Island4_Beam3__Glass_GlassTint_12",
+    "Stand_Sword_Island4_Slot3",
+    "Stand_Sword_Island4_Beam4__Glass_GlassTint_12",
+    "Stand_Sword_Island4_Slot4",
+    "Stand_Sword_Island4_Beam5__Glass_GlassTint_12",
+    "Stand_Sword_Island4_Slot5",
+    "Stand_Sword_Island4_Sign",
+    "Stand_Sword_Island4_Button__Neon_NeonRed"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -4.4,
+     "back": 0.9,
+     "up": 2.88
+    },
+    "Slot2": {
+     "right": -2.2,
+     "back": 0.35,
+     "up": 3.13
+    },
+    "Slot3": {
+     "right": 0.0,
+     "back": 0.1,
+     "up": 3.38
+    },
+    "Slot4": {
+     "right": 2.2,
+     "back": 0.35,
+     "up": 3.63
+    },
+    "Slot5": {
+     "right": 4.4,
+     "back": 0.9,
+     "up": 3.93
+    }
+   }
+  },
+  "Stand_Sword_Island7": {
+   "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Sword_Island7.fbx",
+   "preview": "previews/Stand_Sword_Island7.png",
+   "sizeStuds": {
+    "width": 12.5,
+    "depth": 8.85,
+    "height": 10.73
+   },
+   "tris": 4242,
+   "parts": [
+    "Stand_Sword_Island7",
+    "Stand_Sword_Island7_Accent__Neon_NeonYellow",
+    "Stand_Sword_Island7_Beam1__Glass_GlassTint_12",
+    "Stand_Sword_Island7_Slot1",
+    "Stand_Sword_Island7_Beam2__Glass_GlassTint_12",
+    "Stand_Sword_Island7_Slot2",
+    "Stand_Sword_Island7_Beam3__Glass_GlassTint_12",
+    "Stand_Sword_Island7_Slot3",
+    "Stand_Sword_Island7_Beam4__Glass_GlassTint_12",
+    "Stand_Sword_Island7_Slot4",
+    "Stand_Sword_Island7_Beam5__Glass_GlassTint_12",
+    "Stand_Sword_Island7_Slot5",
+    "Stand_Sword_Island7_Sign",
+    "Stand_Sword_Island7_Button__Neon_NeonRed",
+    "Stand_Sword_Island7__Neon_NeonYellow"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -4.4,
+     "back": 0.9,
+     "up": 2.88
+    },
+    "Slot2": {
+     "right": -2.2,
+     "back": 0.35,
+     "up": 3.13
+    },
+    "Slot3": {
+     "right": 0.0,
+     "back": 0.1,
+     "up": 3.38
+    },
+    "Slot4": {
+     "right": 2.2,
+     "back": 0.35,
+     "up": 3.63
+    },
+    "Slot5": {
+     "right": 4.4,
+     "back": 0.9,
+     "up": 3.93
+    }
+   }
+  },
+  "Stand_Sword_Island10": {
+   "desc": "Sword Stand for Island10: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonOrange), a roll button (_Button) and coral decorations. 12.5 x 8, about 9.8 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Sword_Island10.fbx",
+   "preview": "previews/Stand_Sword_Island10.png",
+   "sizeStuds": {
+    "width": 12.5,
+    "depth": 8.85,
+    "height": 10.73
+   },
+   "tris": 4458,
+   "parts": [
+    "Stand_Sword_Island10",
+    "Stand_Sword_Island10_Accent__Neon_NeonOrange",
+    "Stand_Sword_Island10_Beam1__Glass_GlassTint_12",
+    "Stand_Sword_Island10_Slot1",
+    "Stand_Sword_Island10_Beam2__Glass_GlassTint_12",
+    "Stand_Sword_Island10_Slot2",
+    "Stand_Sword_Island10_Beam3__Glass_GlassTint_12",
+    "Stand_Sword_Island10_Slot3",
+    "Stand_Sword_Island10_Beam4__Glass_GlassTint_12",
+    "Stand_Sword_Island10_Slot4",
+    "Stand_Sword_Island10_Beam5__Glass_GlassTint_12",
+    "Stand_Sword_Island10_Slot5",
+    "Stand_Sword_Island10_Sign",
+    "Stand_Sword_Island10_Button__Neon_NeonRed"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -4.4,
+     "back": 0.9,
+     "up": 2.88
+    },
+    "Slot2": {
+     "right": -2.2,
+     "back": 0.35,
+     "up": 3.13
+    },
+    "Slot3": {
+     "right": 0.0,
+     "back": 0.1,
+     "up": 3.38
+    },
+    "Slot4": {
+     "right": 2.2,
+     "back": 0.35,
+     "up": 3.63
+    },
+    "Slot5": {
+     "right": 4.4,
+     "back": 0.9,
+     "up": 3.93
+    }
+   }
+  },
+  "Stand_Sword_Island12": {
+   "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Sword_Island12.fbx",
+   "preview": "previews/Stand_Sword_Island12.png",
+   "sizeStuds": {
+    "width": 12.5,
+    "depth": 8.85,
+    "height": 10.73
+   },
+   "tris": 4284,
+   "parts": [
+    "Stand_Sword_Island12",
+    "Stand_Sword_Island12_Accent__Neon_NeonPurple",
+    "Stand_Sword_Island12_Beam1__Glass_GlassTint_12",
+    "Stand_Sword_Island12_Slot1",
+    "Stand_Sword_Island12_Beam2__Glass_GlassTint_12",
+    "Stand_Sword_Island12_Slot2",
+    "Stand_Sword_Island12_Beam3__Glass_GlassTint_12",
+    "Stand_Sword_Island12_Slot3",
+    "Stand_Sword_Island12_Beam4__Glass_GlassTint_12",
+    "Stand_Sword_Island12_Slot4",
+    "Stand_Sword_Island12_Beam5__Glass_GlassTint_12",
+    "Stand_Sword_Island12_Slot5",
+    "Stand_Sword_Island12_Sign",
+    "Stand_Sword_Island12_Button__Neon_NeonRed",
+    "Stand_Sword_Island12__Neon_NeonPurple"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -4.4,
+     "back": 0.9,
+     "up": 2.88
+    },
+    "Slot2": {
+     "right": -2.2,
+     "back": 0.35,
+     "up": 3.13
+    },
+    "Slot3": {
+     "right": 0.0,
+     "back": 0.1,
+     "up": 3.38
+    },
+    "Slot4": {
+     "right": 2.2,
+     "back": 0.35,
+     "up": 3.63
+    },
+    "Slot5": {
+     "right": 4.4,
+     "back": 0.9,
+     "up": 3.93
+    }
+   }
+  },
+  "Stand_Pistol_Feral": {
+   "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 7.6 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Pistol_Feral.fbx",
+   "preview": "previews/Stand_Pistol_Feral.png",
+   "sizeStuds": {
+    "width": 10.0,
+    "depth": 7.75,
+    "height": 7.47
+   },
+   "tris": 3228,
+   "parts": [
+    "Stand_Pistol_Feral",
+    "Stand_Pistol_Feral_Accent__Neon_NeonOrange",
+    "Stand_Pistol_Feral_Slot1",
+    "Stand_Pistol_Feral_Slot2",
+    "Stand_Pistol_Feral_Slot3",
+    "Stand_Pistol_Feral_Slot4",
+    "Stand_Pistol_Feral_Slot5",
+    "Stand_Pistol_Feral_Sign",
+    "Stand_Pistol_Feral_Button__Neon_NeonRed"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -3.3,
+     "back": 1.5,
+     "up": 3.42
+    },
+    "Slot2": {
+     "right": -1.8,
+     "back": 1.5,
+     "up": 3.57
+    },
+    "Slot3": {
+     "right": -0.3,
+     "back": 1.5,
+     "up": 3.72
+    },
+    "Slot4": {
+     "right": 1.2,
+     "back": 1.5,
+     "up": 3.87
+    },
+    "Slot5": {
+     "right": 2.7,
+     "back": 1.5,
+     "up": 4.02
+    }
+   }
+  },
+  "Stand_Pistol_Frozen": {
+   "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 7.6 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Pistol_Frozen.fbx",
+   "preview": "previews/Stand_Pistol_Frozen.png",
+   "sizeStuds": {
+    "width": 10.05,
+    "depth": 7.77,
+    "height": 7.47
+   },
+   "tris": 2820,
+   "parts": [
+    "Stand_Pistol_Frozen",
+    "Stand_Pistol_Frozen_Accent__Neon_NeonCyan",
+    "Stand_Pistol_Frozen_Slot1",
+    "Stand_Pistol_Frozen_Slot2",
+    "Stand_Pistol_Frozen_Slot3",
+    "Stand_Pistol_Frozen_Slot4",
+    "Stand_Pistol_Frozen_Slot5",
+    "Stand_Pistol_Frozen_Sign",
+    "Stand_Pistol_Frozen_Button__Neon_NeonRed"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -3.3,
+     "back": 1.5,
+     "up": 3.42
+    },
+    "Slot2": {
+     "right": -1.8,
+     "back": 1.5,
+     "up": 3.57
+    },
+    "Slot3": {
+     "right": -0.3,
+     "back": 1.5,
+     "up": 3.72
+    },
+    "Slot4": {
+     "right": 1.2,
+     "back": 1.5,
+     "up": 3.87
+    },
+    "Slot5": {
+     "right": 2.7,
+     "back": 1.5,
+     "up": 4.02
+    }
+   }
+  },
+  "Stand_Pistol_Abyss": {
+   "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 7.6 tall.",
+   "fbx": "fbx/WeaponProps/Stand_Pistol_Abyss.fbx",
+   "preview": "previews/Stand_Pistol_Abyss.png",
+   "sizeStuds": {
+    "width": 10.0,
+    "depth": 7.75,
+    "height": 7.47
+   },
+   "tris": 3472,
+   "parts": [
+    "Stand_Pistol_Abyss",
+    "Stand_Pistol_Abyss_Accent__Neon_NeonPurple",
+    "Stand_Pistol_Abyss_Slot1",
+    "Stand_Pistol_Abyss_Slot2",
+    "Stand_Pistol_Abyss_Slot3",
+    "Stand_Pistol_Abyss_Slot4",
+    "Stand_Pistol_Abyss_Slot5",
+    "Stand_Pistol_Abyss_Sign",
+    "Stand_Pistol_Abyss_Button__Neon_NeonRed",
+    "Stand_Pistol_Abyss__Neon_NeonPurple"
+   ],
+   "slots": {
+    "Slot1": {
+     "right": -3.3,
+     "back": 1.5,
+     "up": 3.42
+    },
+    "Slot2": {
+     "right": -1.8,
+     "back": 1.5,
+     "up": 3.57
+    },
+    "Slot3": {
+     "right": -0.3,
+     "back": 1.5,
+     "up": 3.72
+    },
+    "Slot4": {
+     "right": 1.2,
+     "back": 1.5,
+     "up": 3.87
+    },
+    "Slot5": {
+     "right": 2.7,
+     "back": 1.5,
+     "up": 4.02
+    }
+   }
+  },
+  "Machine_EssenceShop": {
+   "desc": "Essence Shop machine for the Mutant Arena: a round base, a glass spin chamber (_Chamber) with a floating core (_Core: the code spins it and tints it the rolled essence), a spinning top ring (_Ring), four orb sockets with glowing orbs (_Orb_Fire, _Orb_Lightning, _Orb_Water, _Orb_Acid) linked by glowing pipes (_Pipe_<Essence>), a console with the spin button (_Button) and a sign (_Sign). 11 x 11, about 9.5 tall.",
+   "fbx": "fbx/WeaponProps/Machine_EssenceShop.fbx",
+   "preview": "previews/Machine_EssenceShop.png",
+   "sizeStuds": {
+    "width": 11.0,
+    "depth": 11.0,
+    "height": 8.3
+   },
+   "tris": 8924,
+   "parts": [
+    "Machine_EssenceShop",
+    "Machine_EssenceShop_Chamber__Glass_GlassTint_22",
+    "Machine_EssenceShop_Core__Neon_NeonWhite",
+    "Machine_EssenceShop_Ring",
+    "Machine_EssenceShop__Glass_GlassTint_25",
+    "Machine_EssenceShop_Orb_Fire__Neon_NeonOrange",
+    "Machine_EssenceShop_Pipe_Fire__Neon_NeonOrange",
+    "Machine_EssenceShop_Orb_Lightning__Neon_NeonYellow",
+    "Machine_EssenceShop_Pipe_Lightning__Neon_NeonYellow",
+    "Machine_EssenceShop_Orb_Water__Neon_NeonBlue",
+    "Machine_EssenceShop_Pipe_Water__Neon_NeonBlue",
+    "Machine_EssenceShop_Orb_Acid__Neon_ToxicGreen",
+    "Machine_EssenceShop_Pipe_Acid__Neon_ToxicGreen",
+    "Machine_EssenceShop_Button__Neon_NeonRed",
+    "Machine_EssenceShop_Sign",
+    "Machine_EssenceShop__Neon_NeonOrange",
+    "Machine_EssenceShop__Neon_NeonYellow",
+    "Machine_EssenceShop__Neon_NeonBlue",
+    "Machine_EssenceShop__Neon_ToxicGreen"
+   ],
+   "slots": {}
+  },
+  "Arena_Gate": {
+   "desc": "Monster Arena enemy spawn gate: two heavy pillars with hazard stripes, a lintel with claw marks and spikes, a heavy shutter (_Door: the code slides it up 7 studs to let enemies out), a dark opening behind it (_Void), glowing red trim around the opening (_Trim) and two warning lamps (_Light1, _Light2: a slow pulse when a wave starts, never a strobe). 12 x 3.4, about 11 tall.",
+   "fbx": "fbx/WeaponProps/Arena_Gate.fbx",
+   "preview": "previews/Arena_Gate.png",
+   "sizeStuds": {
+    "width": 12.6,
+    "depth": 3.4,
+    "height": 9.95
+   },
+   "tris": 3830,
+   "parts": [
+    "Arena_Gate",
+    "Arena_Gate_Light1__Neon_NeonRed",
+    "Arena_Gate_Light2__Neon_NeonRed",
+    "Arena_Gate_Void",
+    "Arena_Gate_Trim__Neon_NeonRed",
+    "Arena_Gate_Door"
+   ],
+   "slots": {}
+  }
+ }
+}

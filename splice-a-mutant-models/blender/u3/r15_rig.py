@@ -387,10 +387,14 @@ def solve_arm(pose, s, side, spec, prev, notes):
         else:
             o = np.array(spec["gun"], float)
             g = ch + Rh @ (PISTOL_GRIP_POS + o)
-            fing = Rh @ np.array(spec.get("gf", (0, -1, 0)), float)
-            palm = Rh @ np.array(spec.get("gp", (0, 0, -1)), float)
-            spec = {"ik": tuple(g), "fingers": tuple(fing), "palm": tuple(palm),
-                    "pole": spec.get("pole", (-0.5, -0.6, 0.6))}
+            if spec.get("mag"):              # fist round the magazine: roll about it is free
+                spec = {"ik": tuple(g), "blade": tuple(-Rh[:, 2]), "edge": tuple(-Rh[:, 1]), "we": 0.05,
+                        "pole": spec.get("pole", (-0.5, -0.6, 0.6))}
+            else:
+                fing = Rh @ np.array(spec.get("gf", (0, -1, 0)), float)
+                palm = Rh @ np.array(spec.get("gp", (0, 0, -1)), float)
+                spec = {"ik": tuple(g), "fingers": tuple(fing), "palm": tuple(palm),
+                        "pole": spec.get("pole", (-0.5, -0.6, 0.6))}
     H = None if "blade" in spec else (spec["H"] if "H" in spec else hand_frame(spec, s))
     tgt = np.array(spec["ik"], float)
     pole = np.array(spec.get("pole", (0.5 * s, -0.4, 0.8)), float)

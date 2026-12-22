@@ -170,3 +170,27 @@ def icons_sheets():
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("icons", "all"):
     icons_sheets()
+
+
+MESH_INFO = {
+    "Proj_Fireball": "398 tris, 0.9 x 1.6", "Proj_Meteor": "1318 tris, 5.5 across", "Proj_IceSpike": "124 tris, 2.6 long",
+    "Proj_AcidOrb": "796 tris, 1.0 x 1.7", "Proj_WaterOrb": "844 tris, 1.3 across", "Proj_Spike": "148 tris, 1.5 long",
+    "Proj_WebBall": "1296 tris, 1.3 across", "WeakPoint_Feral": "862 tris, 2.6 x 1.9 tall",
+    "WeakPoint_Frozen": "294 tris, 2.4 x 3.0 tall", "WeakPoint_Abyss": "1004 tris, 2.4 x 2.5 tall",
+    "Aura_Enrage": "500 tris, 10 across (ForceField)", "Orb_Fire": "1024 tris, 1.4", "Orb_Lightning": "972 tris, 1.4",
+    "Orb_Water": "1200 tris, 1.4", "Orb_Acid": "1840 tris, 1.4"}
+
+
+def meshes_sheet():
+    order = [n for n in MESH_INFO]
+    items = []
+    for n in order:
+        p = os.path.join(PREV, "meshes", n + ".png")
+        if os.path.exists(p):
+            items.append((Image.open(p).convert("RGBA"), n, MESH_INFO[n] + " studs"))
+    sheet(items, "VFX MESHES (FBX)", os.path.join(PREV, "Sheet_Meshes.png"), cols=5, cell=(300, 300),
+          bg=(28, 30, 40), subtitle="projectiles fly toward -Z in Roblox; weak points stand on their base with the glow up")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("meshes", "all"):
+    meshes_sheet()

@@ -31,7 +31,7 @@ LIGHT_RANGE = {             # name -> (darkest factor, brightest factor)
     "Bone": (0.82, 1.08), "OffWhite": (0.80, 1.06), "Cream": (0.80, 1.06), "Snow": (0.78, 1.04),
     "Mouth": (0.70, 1.02), "Maw": (0.62, 1.0), "Gum": (0.70, 1.05), "Tongue": (0.72, 1.05),
 }
-DEFAULT_RANGE = (0.60, 1.12)
+DEFAULT_RANGE = (0.52, 1.14)
 # dark claws and talons get a lighter sheen on their lit side so they read against dark fur
 SHEEN = {"Claw": 0.34, "Talon": 0.18, "TalonDark": 0.22, "Black": 0.0, "Obsidian": 0.2, "VoidBlack": 0.14}
 
@@ -84,8 +84,8 @@ def make(aura="Normal"):
 def uv_for(cell_index, t, wob):
     """UV (Blender, v up) inside a cell for light t (0..1) and wobble (-1..1): pixel centres of the inner block."""
     cx, cy = cell_index % GRID, cell_index // GRID
-    row = IN0 + (1.0 - max(0.0, min(1.0, t))) * SPAN + 0.5
-    col = IN0 + (max(-1.0, min(1.0, wob)) + 1) / 2 * SPAN + 0.5
+    row = IN0 + round((1.0 - max(0.0, min(1.0, t))) * SPAN) + 0.5          # texel centres: 16 x 16 steps
+    col = IN0 + round((max(-1.0, min(1.0, wob)) + 1) / 2 * SPAN) + 0.5
     return ((cx * CELL + col) / TEX, 1.0 - (cy * CELL + row) / TEX)
 
 

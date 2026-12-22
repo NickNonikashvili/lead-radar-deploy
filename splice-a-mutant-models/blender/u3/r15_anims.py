@@ -162,8 +162,8 @@ def sword_set():
         (f(5), {"hip": (0, -0.04, 0.12), "waist": (-16, -8, 0), "neck": (-10, 4, 0),
                 "ra": sw((0.15, 4.95, 0.25), over_b, (0, 1, 0)), "la": sw2()},
          "io"),
-        (f(7), {"lf": lf_big}, "i"),
-        (f(8), {"hip": (0, -0.58, -0.45), "hipr": (6, 0, 0), "waist": (24, 4, 0), "neck": (-14, 0, 0),
+        (f(6), {"lf": (-0.5, 0.5, -0.65, 0, 8)}, "io"),
+        (f(8), {"lf": lf_big, "hip": (0, -0.58, -0.45), "hipr": (6, 0, 0), "waist": (24, 4, 0), "neck": (-14, 0, 0),
                 "ra": sw((0.2, 2.6, -1.95), (0, -0.45, -0.9), (0, -1, 0.3)),
                 "la": sw2((0.2, 2.6, -1.95), (0, -0.45, -0.9), (0, -1, 0.3))}, "i"),
         (f(10), {"hip": (0, -0.62, -0.5), "ra": sw((0.15, 2.4, -1.9), (0, -0.62, -0.78), (0, -1, 0.5)),
@@ -256,10 +256,10 @@ def pistol_set():
     ], priority="Action2", upper=True, markers=[("Release", f(1)), ("End", f(4))], uses="Pistol",
         glow=[(f(1), "muzzle", MUZZLE, 0.5)], desc="Recoil kick. 3 shots a second fits (0.2 s)."))
 
-    tilt_g, tilt_a, tilt_t = (0.25, 3.0, -1.05), (-0.42, 0.5, -0.75), (0.7, 0.55, 0.25)
-    tilt = {"ra": gun(tilt_g, tilt_a, tilt_t, (0.6, -1, 0.2)), "waist": (6, 10, 0), "neck": (16, -6, 0)}
-    well = {"gun": (0, 0.05, 0.45), "gf": (0, -1, 0), "gp": (0, 0, -1)}
-    below = {"gun": (0, 0.05, 0.8), "gf": (0, -1, 0), "gp": (0, 0, -1)}
+    tilt_g, tilt_a, tilt_t = (0.02, 2.95, -0.9), (-0.42, 0.5, -0.75), (0.7, 0.55, 0.25)
+    tilt = {"ra": gun(tilt_g, tilt_a, tilt_t, (0.6, -1, 0.2)), "waist": (6, -4, 0), "neck": (16, 6, 0)}
+    well = {"gun": (0, 0.05, 0.45), "mag": True}
+    below = {"gun": (0, 0.05, 0.8), "mag": True}
     belt = (-0.95, 2.25, -0.3)
     rl = [
         (0, dict(PISTOL_HOLD), "io"),
@@ -513,6 +513,7 @@ def water_set():
                  "ra": hand((0.62, 0.7, -1.75), (0, -0.1, -1), (0, -1, 0)), "la": fk(-25, 0, 40, 30)}, "i"),
         (f(14), {"hip": (0, -1.15, -0.32)}, "o"),
         (f(17), {"hip": (0, -0.4, -0.1), "rf": mid(kneel_rf, REST_R, 0.1), "waist": (10, 0, 0), "neck": (-6, 0, 0),
+                 "ra": hand((0.85, 2.45, -1.05), pole=(0.6, -0.6, 0.6)),
                  "lf": mid((-0.55, 0.3, -0.6, 2, 0), REST_L)}, "io"),
         (f(20), dict(ESS_HOLD), "io"),
     ]), 10, 16, "Water_3", WATER, [(f(10), "line", 1.2)], "Ice Spikes: drop to a knee and slam a palm, spikes run ahead."))
@@ -599,13 +600,13 @@ def acid_set():
         (f(21), dict(ESS_HOLD), "io"),
     ], 11, 17, "Acid_3", ACID, [(f(11), "ground", 1.4)], "Toxic Geyser: palms down low, then lift sharply."))
 
-    beam_st = {"rf": (0.66, 0.3, 0.25, -20, 0), "lf": (-0.6, 0.3, -0.45, 0, 0), "hip": (0, -0.4, -0.1), "waist": (6, 5, 0),
-               "neck": (-4, -5, 0)}
+    beam_st = {"rf": (0.66, 0.3, 0.25, -20, 0), "lf": (-0.6, 0.3, -0.45, 0, 0), "hip": (0, -0.4, -0.1), "waist": (6, -14, 0),
+               "neck": (-4, 14, 0)}
 
     def beam(j=0.0, w=0.0):
-        return dict(beam_st, waist=(6 + w, 5, 0),
-                    ra=hand((0.45, 3.3 + j, -2.0 - abs(j)), (0, 0.1, -1), (0, 0, -1), (0.5, -1, 0.2)),
-                    la=lh((0.38, 3.08 + j, -1.55), (1, 0.4, -0.3), (0, 1, 0), (-0.4, -1, 0.3)))
+        return dict(beam_st, waist=(6 + w, -14, 0),
+                    ra=hand((0.3, 3.3 + j, -1.62 - abs(j)), (0, 0.1, -1), (0, 0, -1), (0.5, -1, 0.2)),
+                    la={"gun": (0, 0.62, 0.05), "mag": True, "pole": (-0.4, -1, 0.3)})
 
     A.append(cast("P_Acid_4", 12, [
         (0, dict(ESS_HOLD), "io"),
