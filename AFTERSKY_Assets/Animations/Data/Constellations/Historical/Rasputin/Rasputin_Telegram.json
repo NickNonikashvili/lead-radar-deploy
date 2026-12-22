@@ -1,0 +1,113 @@
+{
+  "name": "Rasputin_Telegram", "length": 1.35, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "staff", "style": "Historical",
+  "markers": [{"t": 0.18, "name": "VFX_passive_1"}, {"t": 0.6, "name": "VFX_Telegram"}, {"t": 0.6, "name": "VFX_passive_2"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [1.3, -2.6, 12.4]},
+      "RightLowerArm": {"r": [5.2, 0, 0]},
+      "RightHand": {"r": [-60.5, 1.5, 1.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.165, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4, 10, 0]}}},
+    {"t": 0.18, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [18.8, -29.5, 22]},
+      "RightLowerArm": {"r": [106.4, 0, 0]},
+      "RightHand": {"r": [-36.7, -17.6, 49.8]},
+      "LeftUpperArm": {"r": [79.6, -13.7, 19.3]},
+      "LeftLowerArm": {"r": [124.6, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.205, "ease": "Linear", "pose": {
+      "Head": {"r": [-10.3, 2.5, 0]}}},
+    {"t": 0.242, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-3.5, 10.3, -0.4]},
+      "Head": {"r": [-10.9, 2.5, 0.2]},
+      "RightUpperArm": {"r": [21.6, -29.9, 24.1]},
+      "RightLowerArm": {"r": [107.2, 0, 0]},
+      "RightHand": {"r": [-40.1, -17.6, 49.8]},
+      "LeftUpperArm": {"r": [79.6, -13.7, 19.3]},
+      "LeftLowerArm": {"r": [124.6, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.305, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-4.5, 9.7, 0.4]},
+      "Head": {"r": [-9.8, 2.5, -0.2]},
+      "RightUpperArm": {"r": [15.4, -29.1, 19.6]},
+      "RightLowerArm": {"r": [107.2, 0, 0]},
+      "RightHand": {"r": [-34.2, -18.2, 49.9]},
+      "LeftUpperArm": {"r": [79.6, -13.7, 19.3]},
+      "LeftLowerArm": {"r": [124.6, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.367, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-3.5, 10.3, -0.4]},
+      "Head": {"r": [-10.9, 2.5, 0.2]},
+      "RightUpperArm": {"r": [21.5, -29.8, 24.2]},
+      "RightLowerArm": {"r": [107.3, 0, 0]},
+      "RightHand": {"r": [-40.1, -17.8, 49.8]},
+      "LeftUpperArm": {"r": [79.6, -13.7, 19.3]},
+      "LeftLowerArm": {"r": [124.6, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.43, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-4, 10, 0]},
+      "Head": {"r": [-10.3, 2.5, 0]},
+      "RightUpperArm": {"r": [18.5, -29.5, 22]},
+      "RightLowerArm": {"r": [107.3, 0, 0]},
+      "RightHand": {"r": [-37.2, -18.1, 49.8]},
+      "LeftUpperArm": {"r": [79.6, -13.7, 19.3]},
+      "LeftLowerArm": {"r": [124.6, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.515, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [2.9, 26.1, 0]}}},
+    {"t": 0.53, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [14, -42.3, 29.1]},
+      "RightLowerArm": {"r": [103, 0, 0]},
+      "RightHand": {"r": [-34.2, -22.7, 50]},
+      "LeftUpperArm": {"r": [88.9, -1.1, -44.2]},
+      "LeftLowerArm": {"r": [30.6, 0, 0]},
+      "LeftHand": {"r": [-40, 0, 0]}}},
+    {"t": 0.555, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [0.6, -5, 0]}}},
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2, 24, 0]},
+      "Head": {"r": [-0.8, -4, 0]},
+      "RightUpperArm": {"r": [12.6, -41.3, 26.8]},
+      "RightLowerArm": {"r": [107.5, 0, 0]},
+      "RightHand": {"r": [-36.7, -21.9, 50]},
+      "LeftUpperArm": {"r": [88, -0.3, -43.4]},
+      "LeftLowerArm": {"r": [39.7, 0, 0]},
+      "LeftHand": {"r": [-40, 0, 0]}}},
+    {"t": 0.805, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [0, 16, 0]}}},
+    {"t": 0.82, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [14.1, -35.3, 23.7]},
+      "RightLowerArm": {"r": [108, 0, 0]},
+      "RightHand": {"r": [-37.2, -19.5, 46.7]},
+      "LeftUpperArm": {"r": [77.2, 8.6, -41.6]},
+      "LeftLowerArm": {"r": [50.5, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 0.845, "ease": "Linear", "pose": {
+      "Head": {"r": [0, -2, 0]}}},
+    {"t": 0.97, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 16, 0]},
+      "Head": {"r": [0, -2, 0]},
+      "RightUpperArm": {"r": [14.1, -35.3, 23.7]},
+      "RightLowerArm": {"r": [108, 0, 0]},
+      "RightHand": {"r": [-37.2, -19.5, 46.7]},
+      "LeftUpperArm": {"r": [77.2, 8.6, -41.6]},
+      "LeftLowerArm": {"r": [50.5, 0, 0]},
+      "LeftHand": {"r": [-20, 0, 0]}}},
+    {"t": 1.35, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-1.3, -31.7, 7.9]},
+      "RightLowerArm": {"r": [21.3, 0, 0]},
+      "RightHand": {"r": [-71.9, 15.9, 30.5]},
+      "LeftUpperArm": {"r": [54.2, 75.6, -54.8]},
+      "LeftLowerArm": {"r": [10.9, 0, 0]},
+      "LeftHand": {"r": [-33.8, 29.7, -32.5]}}}
+  ],
+  "notes": "Passive (upper body): two fingers to his temple, then the hand flung out toward the ally: the telegram flies (heal 15% over 3 s, damage-over-time ended)."
+}

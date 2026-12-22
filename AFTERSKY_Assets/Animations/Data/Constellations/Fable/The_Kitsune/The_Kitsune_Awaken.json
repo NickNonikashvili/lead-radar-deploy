@@ -1,7 +1,7 @@
 {
   "name": "The_Kitsune_Awaken", "length": 7.9, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "none", "style": "Fable",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.6, "name": "VFX_Awaken_2"}, {"t": 2, "name": "VFX_Awaken_3"}, {"t": 2.4, "name": "VFX_Awaken_4"}, {"t": 3.6, "name": "VFX_Rise"}, {"t": 3.6, "name": "VFX_Awaken_5"}, {"t": 3.87, "name": "ModelSwap"}, {"t": 3.87, "name": "VFX_Awaken"}, {"t": 3.87, "name": "VFX_Awaken_6"}, {"t": 4.07, "name": "VFX_Awaken_7"}, {"t": 4.87, "name": "VFX_Awaken_8"}, {"t": 5.52, "name": "Land"}, {"t": 5.52, "name": "VFX_Awaken_9"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.6, "name": "VFX_Awaken_2"}, {"t": 2, "name": "VFX_Awaken_3"}, {"t": 2.4, "name": "VFX_Awaken_4"}, {"t": 3.6, "name": "VFX_Rise"}, {"t": 3.6, "name": "VFX_Awaken_5"}, {"t": 3.87, "name": "ModelSwap"}, {"t": 3.87, "name": "VFX_Awaken"}, {"t": 3.87, "name": "VFX_Awaken_6"}, {"t": 3.87, "name": "StageEnd"}, {"t": 3.87, "name": "TailStart"}, {"t": 4.07, "name": "VFX_Awaken_7"}, {"t": 4.87, "name": "VFX_Awaken_8"}, {"t": 5.52, "name": "Land"}, {"t": 5.52, "name": "VFX_Awaken_9"}, {"t": 6.37, "name": "SFX_Awaken_1"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

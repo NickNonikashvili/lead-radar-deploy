@@ -1,7 +1,7 @@
 {
   "name": "Lord_Below_M1_3", "length": 1.13, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "spear", "style": "God Tier",
-  "markers": [{"t": 0.17, "name": "VFX_M1_1"}, {"t": 0.22, "name": "HitStart"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.48, "name": "VFX_M1_2"}, {"t": 0.5, "name": "ComboWindow"}],
+  "markers": [{"t": 0.17, "name": "VFX_M1_1"}, {"t": 0.22, "name": "Hitstop_Light"}, {"t": 0.22, "name": "HitStart"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.48, "name": "VFX_M1_2"}, {"t": 0.5, "name": "ComboWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

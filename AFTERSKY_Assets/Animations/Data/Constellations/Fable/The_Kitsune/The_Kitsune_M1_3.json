@@ -1,7 +1,7 @@
 {
   "name": "The_Kitsune_M1_3", "length": 1.18, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "none", "style": "Fable",
-  "markers": [{"t": 0.17, "name": "VFX_M1_1"}, {"t": 0.28, "name": "HitStart"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.5, "name": "ComboWindow"}, {"t": 0.56, "name": "VFX_M1_2"}],
+  "markers": [{"t": 0.17, "name": "VFX_M1_1"}, {"t": 0.28, "name": "Hitstop_Light"}, {"t": 0.28, "name": "HitStart"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.5, "name": "ComboWindow"}, {"t": 0.56, "name": "VFX_M1_2"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

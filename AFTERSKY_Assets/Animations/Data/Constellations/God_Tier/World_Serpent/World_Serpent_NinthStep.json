@@ -1,0 +1,77 @@
+{
+  "name": "World_Serpent_NinthStep", "length": 1.14, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "none", "style": "God Tier",
+  "markers": [{"t": 0.31, "name": "VFX_passive_1"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.125, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [4, 0, 0]}}},
+    {"t": 0.14, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [73.5, 15, 68.6]},
+      "RightLowerArm": {"r": [93.8, 0, 0]},
+      "RightHand": {"r": [37.1, 14.8, 36]},
+      "LeftUpperArm": {"r": [-80.1, 45.3, -18.1]},
+      "LeftLowerArm": {"r": [105.4, 0, 0]},
+      "LeftHand": {"r": [44.9, -3.9, -5.5]}}},
+    {"t": 0.165, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [-2.5, 0, 6]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-5.6, 0, 0]}}},
+    {"t": 0.24, "ease": "Cubic", "dir": "Out", "pose": {
+      "RightUpperArm": {"r": [54.7, 30.9, 45.1]},
+      "RightLowerArm": {"r": [62.8, 0, 0]},
+      "RightHand": {"r": [10.5, 9.4, 13.1]},
+      "LeftUpperArm": {"r": [-68.1, 41.8, -20.2]},
+      "LeftLowerArm": {"r": [106.6, 0, 0]},
+      "LeftHand": {"r": [38.3, -3.2, -6.4]}}},
+    {"t": 0.265, "ease": "Cubic", "dir": "Out", "pose": {
+      "Head": {"r": [10.2, 0, -1.2]}}},
+    {"t": 0.31, "ease": "Cubic", "dir": "Out", "pose": {
+      "UpperTorso": {"r": [-4, 0, 0]},
+      "Head": {"r": [8.1, 0, 0]},
+      "RightUpperArm": {"r": [55.2, 26.3, 47.9]},
+      "RightLowerArm": {"r": [69.1, 0, 0]},
+      "RightHand": {"r": [16.9, 11.2, 18]},
+      "LeftUpperArm": {"r": [-73, 42.5, -19.1]},
+      "LeftLowerArm": {"r": [108.9, 0, 0]},
+      "LeftHand": {"r": [43.8, -3.7, -5.6]}}},
+    {"t": 0.595, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]}}},
+    {"t": 0.61, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [42.8, 17.1, 44.5]},
+      "RightLowerArm": {"r": [74.1, 0, 0]},
+      "RightHand": {"r": [26.2, 14.7, 23.1]},
+      "LeftUpperArm": {"r": [-76.2, 43, -18.5]},
+      "LeftLowerArm": {"r": [108.3, 0, 0]},
+      "LeftHand": {"r": [45.9, -3.9, -5.1]}}},
+    {"t": 0.635, "ease": "Linear", "pose": {
+      "Head": {"r": [4.5, 0, 0]}}},
+    {"t": 0.76, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [-2, 0, 0]},
+      "Head": {"r": [4.5, 0, 0]},
+      "RightUpperArm": {"r": [42.8, 17.1, 44.5]},
+      "RightLowerArm": {"r": [74.1, 0, 0]},
+      "RightHand": {"r": [26.2, 14.7, 23.1]},
+      "LeftUpperArm": {"r": [-76.2, 43, -18.5]},
+      "LeftLowerArm": {"r": [108.3, 0, 0]},
+      "LeftHand": {"r": [45.9, -3.9, -5.1]}}},
+    {"t": 1.14, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-25.7, 8.6, 15.6]},
+      "RightLowerArm": {"r": [35.7, 0, 0]},
+      "RightHand": {"r": [1, 12, 7]},
+      "LeftUpperArm": {"r": [-21.7, 34.4, -0.5]},
+      "LeftLowerArm": {"r": [40.4, 0, 0]},
+      "LeftHand": {"r": [0.4, -5.1, 1.6]}}}
+  ],
+  "notes": "A poisoned enemy bursts (upper body): the finger raised, then the fist snapped shut on the pop."
+}

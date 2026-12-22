@@ -12,6 +12,7 @@ return {
 	weapon = "sword",
 	style = "Historical",
 	markers = {
+		{ t = 0.2, name = "Hitstop_Light" },
 		{ t = 0.2, name = "HitStart" },
 		{ t = 0.2, name = "VFX_M1_1" },
 		{ t = 0.42, name = "HitEnd" },

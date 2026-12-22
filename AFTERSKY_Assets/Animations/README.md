@@ -184,17 +184,20 @@ tremble and snap on every beat, and its own effect cues on the exact frames they
 (`powers_v4_lib.py`) solves the arms with IK, keeps feet out of the floor, adds the hold versions and checks every
 marker; `v4/uniq.py` measures how alike two clips move (mean angle between body parts over 32 moments, mirror-aware):
 v3 clips built from one base sat 6-14 degrees apart, every pair of different v4 moves is at least 22 degrees apart
-(closest pair in the pack: 23.2).
+(closest pair in the pack: 22.1).
 
 The moves are long and loud on purpose, several strikes and set-pieces each:
 
 | Clips | Count | Length (shortest / median / longest) |
 |---|---|---|
-| M1 hits | 235 | 0.90 / 1.02 / 1.38 s |
-| Z X C V taps | 228 | 2.54 / 3.54 / 4.47 s |
-| F ultimates | 57 | 5.02 / 6.81 / 8.77 s |
+| M1 hits | 235 | 0.84 / 0.96 / 1.36 s |
+| Z X C V, all stages and the tail | 228 | 2.00 / 2.94 / 4.50 s |
+| F ultimates | 57 | 3.71 / 5.82 / 8.78 s |
 | Awakenings | 57 | 6.23 / 7.27 / 9.66 s |
-| hold releases (`_Release`) | 250 | 1.68 / 2.94 / 8.88 s |
+| stage clips (`_S1`, `_S2`, ...) | 350 | 1.37 / 2.19 / 5.27 s |
+| kit-state variants | 23 | 1.63 / 2.41 / 2.88 s |
+| extra clips | 234 | 0.36 / 1.23 / 2.94 s |
+| hold releases (`_Release`) | 250 | 1.39 / 2.46 / 7.92 s |
 
 Per kit, under `Data/Constellations/<Historical|Fable|God_Tier|Outer_God>/<Kit>/`:
 
@@ -243,7 +246,7 @@ effect cues its choreographer staged on the clip's own beats (a ring where the f
 cut, the set-piece where the arms fling it out, a camera shake on the landing), coloured from the ability's
 identity (`v4/vfx_identity.json`: palette, element, particle motif such as maple leaves, feathers, coins or notes).
 Hold releases get their own, 35% bigger layers (`ReleaseLayers`, `ReleaseStrike`) that `PowerVFX` plays when the
-`_Release` clip runs. 27 effect types, 399 recipes, about 6,000 staged cues and 210 set-pieces spread over 198 moves.
+`_Release` clip runs. 27 effect types, 656 recipes, about 9,500 staged cues and 223 set-pieces spread over 208 recipes.
 
 Recipes v2 (big, full-range effects):
 - **Hero set-pieces** (`fx = "hero"`): each ability gets one, drawn from its description: a dragon arcing over and

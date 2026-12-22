@@ -1,0 +1,47 @@
+{
+  "name": "The_Pied_Piper_F_HuntsmanPlay", "length": 1, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "staff", "style": "Fable",
+  "markers": [{"t": 0, "name": "VFX_overlay_1"}, {"t": 0.5, "name": "VFX_overlay_2"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [6, 6, 4]},
+      "Head": {"r": [1.9, -9, -9.6]},
+      "RightUpperArm": {"r": [46, -62.2, -17.8]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-88.9, -32.4, -50.1]},
+      "LeftUpperArm": {"r": [-16.3, 14.9, -15.6]},
+      "LeftLowerArm": {"r": [25.9, 0, 0]},
+      "LeftHand": {"r": [-18.3, 9.9, -37.4]}}},
+    {"t": 0.485, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [6, -6, -4]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [29.1, -44.7, -32]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-82.3, -31.3, -50.1]},
+      "LeftUpperArm": {"r": [-22.8, 12.3, 4.2]},
+      "LeftLowerArm": {"r": [22.3, 0, 0]},
+      "LeftHand": {"r": [-25.1, 15.2, -39.6]}}},
+    {"t": 0.525, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.9, 9, 9.6]}}},
+    {"t": 0.985, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [6, 6, 4]}}},
+    {"t": 0.988, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [1.9, -9, -9.6]},
+      "RightUpperArm": {"r": [33.2, -68.7, -29]},
+      "RightLowerArm": {"r": [2.6, 0, 0]},
+      "RightHand": {"r": [-86.2, -32.1, -50]},
+      "LeftUpperArm": {"r": [-16.9, 12.2, -15.7]},
+      "LeftLowerArm": {"r": [25.6, 0, 0]},
+      "LeftHand": {"r": [-20.6, 11.3, -40]}}},
+    {"t": 1, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [6, 6, 4]},
+      "Head": {"r": [1.9, -9, -9.6]},
+      "RightUpperArm": {"r": [46, -62.2, -17.8]},
+      "RightLowerArm": {"r": [0, 0, 0]},
+      "RightHand": {"r": [-88.9, -32.4, -50.1]},
+      "LeftUpperArm": {"r": [-16.3, 14.9, -15.6]},
+      "LeftLowerArm": {"r": [25.9, 0, 0]},
+      "LeftHand": {"r": [-18.3, 9.9, -37.4]}}}
+  ],
+  "notes": "F song (upper body loop): the huntsman marches to the quickened 0.5 s beat, piping, the beat ring flooding 70 studs."
+}

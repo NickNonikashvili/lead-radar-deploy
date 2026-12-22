@@ -1,7 +1,7 @@
 {
   "name": "Momotaro_Awaken", "length": 6.42, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "katana", "style": "Fable",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.8, "name": "VFX_Windup"}, {"t": 1.8, "name": "VFX_Awaken_2"}, {"t": 2.25, "name": "ModelSwap"}, {"t": 2.25, "name": "VFX_Awaken"}, {"t": 2.25, "name": "VFX_Awaken_3"}, {"t": 2.39, "name": "VFX_Awaken_4"}, {"t": 3.04, "name": "Land"}, {"t": 3.04, "name": "VFX_Awaken_5"}, {"t": 3.39, "name": "VFX_Awaken_6"}, {"t": 3.89, "name": "VFX_Awaken_7"}, {"t": 4.44, "name": "VFX_Awaken_8"}, {"t": 5.44, "name": "VFX_Awaken_9"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.5, "name": "SFX_Awaken_1"}, {"t": 1.8, "name": "VFX_Windup"}, {"t": 1.8, "name": "VFX_Awaken_2"}, {"t": 2.25, "name": "ModelSwap"}, {"t": 2.25, "name": "VFX_Awaken"}, {"t": 2.25, "name": "VFX_Awaken_3"}, {"t": 2.25, "name": "StageEnd"}, {"t": 2.25, "name": "TailStart"}, {"t": 2.39, "name": "VFX_Awaken_4"}, {"t": 3.04, "name": "Land"}, {"t": 3.04, "name": "VFX_Awaken_5"}, {"t": 3.39, "name": "VFX_Awaken_6"}, {"t": 3.89, "name": "VFX_Awaken_7"}, {"t": 4.44, "name": "VFX_Awaken_8"}, {"t": 5.44, "name": "VFX_Awaken_9"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

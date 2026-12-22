@@ -1,7 +1,7 @@
 {
   "name": "Jack_And_The_Beanstalk_Awaken", "length": 6.66, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "axe", "style": "Fable",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.52, "name": "VFX_Awaken_2"}, {"t": 2.16, "name": "VFX_Awaken_3"}, {"t": 2.99, "name": "ModelSwap"}, {"t": 2.99, "name": "VFX_Awaken"}, {"t": 2.99, "name": "VFX_Awaken_4"}, {"t": 3.2, "name": "VFX_Awaken_5"}, {"t": 4.5, "name": "Land"}, {"t": 4.5, "name": "VFX_Awaken_6"}, {"t": 5.43, "name": "VFX_Awaken_7"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.52, "name": "VFX_Awaken_2"}, {"t": 2.16, "name": "VFX_Awaken_3"}, {"t": 2.99, "name": "ModelSwap"}, {"t": 2.99, "name": "VFX_Awaken"}, {"t": 2.99, "name": "VFX_Awaken_4"}, {"t": 2.99, "name": "StageEnd"}, {"t": 2.99, "name": "TailStart"}, {"t": 3.2, "name": "VFX_Awaken_5"}, {"t": 4.5, "name": "Land"}, {"t": 4.5, "name": "VFX_Awaken_6"}, {"t": 4.6, "name": "SFX_Awaken_1"}, {"t": 5.43, "name": "VFX_Awaken_7"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

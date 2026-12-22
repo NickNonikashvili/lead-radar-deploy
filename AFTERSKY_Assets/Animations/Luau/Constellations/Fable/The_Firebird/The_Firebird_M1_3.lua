@@ -13,6 +13,7 @@ return {
 	style = "Fable",
 	markers = {
 		{ t = 0.17, name = "VFX_M1_1" },
+		{ t = 0.2, name = "Hitstop_Light" },
 		{ t = 0.2, name = "HitStart" },
 		{ t = 0.42, name = "HitEnd" },
 		{ t = 0.48, name = "ComboWindow" },

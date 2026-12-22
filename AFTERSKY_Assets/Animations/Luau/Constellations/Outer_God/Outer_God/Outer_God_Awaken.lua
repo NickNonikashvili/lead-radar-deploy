@@ -12,6 +12,7 @@ return {
 	weapon = "staff",
 	style = "???",
 	markers = {
+		{ t = 0, name = "SFX_Awaken_1" },
 		{ t = 0.6, name = "VFX_Awaken_1" },
 		{ t = 1.8, name = "VFX_Awaken_2" },
 		{ t = 2.32, name = "VFX_Awaken_3" },
@@ -19,6 +20,8 @@ return {
 		{ t = 3.07, name = "ModelSwap" },
 		{ t = 3.07, name = "VFX_Awaken" },
 		{ t = 3.07, name = "VFX_Awaken_5" },
+		{ t = 3.07, name = "StageEnd" },
+		{ t = 3.07, name = "TailStart" },
 		{ t = 6.17, name = "VFX_Awaken_6" },
 	},
 	keys = {

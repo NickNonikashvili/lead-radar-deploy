@@ -34,6 +34,4150 @@
     "sound": "shared/impact_heavy",
     "desc": "Guard broken by Earth."
    }
+  ],
+  "Leonidas": [
+   {
+    "id": "Three_Hundred",
+    "on": "self",
+    "icon": "Bronze 300 counter with a row of crested helmets",
+    "duration_s": null,
+    "sound": "leonidas/spartan_fall",
+    "desc": "Spartans left, 0-300. Frontal and blocked hits spend them instead of health; holds commit them; refill 30/s after 6 s out of combat, +10 per wall-splat or ledge-out."
+   },
+   {
+    "id": "Last_Stand",
+    "on": "self",
+    "icon": "Crimson counter rimmed LAST STAND",
+    "duration_s": null,
+    "sound": "leonidas/last_stand",
+    "desc": "Below 100 Spartans (150 Awakened): +20% damage, immune to knockback, commits cost nothing; the LastStand overlay plays."
+   },
+   {
+    "id": "Wall_Splat",
+    "on": "enemy",
+    "icon": "Bronze lambda on the wall",
+    "duration_s": 0.5,
+    "sound": "leonidas/bronze_clang",
+    "desc": "Driven or thrown into a wall by Z or V: stunned 0.5 s; returns 10 Spartans."
+   },
+   {
+    "id": "Launched",
+    "on": "enemy",
+    "icon": "none (airborne)",
+    "duration_s": 0.8,
+    "sound": null,
+    "desc": "X's rip or V's shattering thrust: launched 8 studs."
+   },
+   {
+    "id": "Dare",
+    "on": "self",
+    "icon": "Crimson half-circle on the ground before him",
+    "duration_s": 1.5,
+    "sound": "leonidas/dare",
+    "desc": "X held: the first enemy within 10 studs of his front or landing a melee hit on it is met by thirty spears (0.8 s stun); that hit costs no Spartans."
+   },
+   {
+    "id": "Bronze_Dome",
+    "on": "zone",
+    "icon": "Roof of bronze shields with crimson lambdas",
+    "duration_s": 4.0,
+    "sound": "leonidas/shield_lock",
+    "desc": "C: 22 studs (32 and 6 s on hold). Catches enemy projectiles (1 Spartan each, up to 30); allies under it are covered by his Spartans; on hold they also take 25% less damage."
+   },
+   {
+    "id": "Seized",
+    "on": "enemy",
+    "icon": "Two ghost hands of amber light",
+    "duration_s": 1.4,
+    "sound": null,
+    "desc": "V Bare Hands or the V hold: held, pounded (hold only), then thrown 45 studs (60 in the Last Stand)."
+   },
+   {
+    "id": "Colossus",
+    "on": "self",
+    "icon": "A bronze crested helm",
+    "duration_s": 18.0,
+    "sound": "leonidas/colossus_stamp",
+    "desc": "F: 4x size, bonus health 0.2% per Spartan fused, immune to knockback; M1 is F_ColossusSweep, Z shoves 50, X's lane is 45; every step rings frost and ash. 24 s Awakened."
+   },
+   {
+    "id": "Last_Hill",
+    "on": "zone",
+    "icon": "The hillock of Kolonos",
+    "duration_s": 12.0,
+    "sound": "leonidas/colossus_stamp",
+    "desc": "F hold: 30 studs; he and his allies can't be moved, he refills 10 Spartans/s, enemies climbing it are slowed 30%."
+   },
+   {
+    "id": "Covered",
+    "on": "ally",
+    "icon": "A small bronze shield over the ally's name",
+    "duration_s": null,
+    "sound": "leonidas/bronze_clang",
+    "desc": "An ally within 10 studs behind him: hits from his front are absorbed by his Spartans (the CoverTwo clip plays)."
+   }
+  ],
+  "Joan of Arc": [
+   {
+    "id": "Faith",
+    "on": "self",
+    "icon": "Five white lilies by the health bar, lit gold one per Faith; 1-5 lilies circling the standard",
+    "duration_s": null,
+    "sound": "joan_of_arc/faith",
+    "desc": "0-5. +1 for each heeded call; 3% less damage taken per Faith; at 5 the banner ignites and Faith resets."
+   },
+   {
+    "id": "Heard_Window",
+    "on": "self",
+    "icon": "The saint's halo over her head with the named move's glyph and a 5 s timer ring",
+    "duration_s": 5.0,
+    "sound": "joan_of_arc/saint_call",
+    "desc": "The named move is Heard if cast in time (6 s after the Z hold, 7 s Awakened)."
+   },
+   {
+    "id": "Banner_Aflame",
+    "on": "self",
+    "icon": "The burning standard, timer ring on the lilies",
+    "duration_s": 8.0,
+    "sound": "joan_of_arc/banner_ignite",
+    "desc": "Every move Heard; M1 hits leave burning lilies (3 s). 12 s Awakened, with immunity to damage-over-time."
+   },
+   {
+    "id": "Fringe_Flare",
+    "on": "self",
+    "icon": "A gold fleur-de-lis with a timer ring, on her and each ally in 25 studs",
+    "duration_s": 4.0,
+    "sound": "joan_of_arc/fringe_flare",
+    "desc": "X's fringe touched an enemy or a wall: +25% speed and +15% damage; Heard also cleanses roots and slows."
+   },
+   {
+    "id": "Bolt_Ward",
+    "on": "self",
+    "icon": "A bolt in a shield, timer ring",
+    "duration_s": 2.0,
+    "sound": "joan_of_arc/bolt_wrench",
+    "desc": "C held: 30% less damage taken; a hit during it makes the throw +1 tier."
+   },
+   {
+    "id": "Bells_Dome",
+    "on": "zone",
+    "icon": "A ring of gold bells over a 35-stud dome",
+    "duration_s": 3.0,
+    "sound": "joan_of_arc/toll",
+    "desc": "V: a toll every 0.75 s while she rings (4, Heard 6), pushing enemies 8 studs out and healing allies 3%; the planted standard can be broken (25% of her max health)."
+   },
+   {
+    "id": "Rose_Window",
+    "on": "zone",
+    "icon": "A stained-glass rose window, 55 studs, with the beam spiral drawn on it",
+    "duration_s": 3.0,
+    "sound": "joan_of_arc/beam_fall",
+    "desc": "F: twelve petal beams spiral down, each striking once per target (0.3 s stagger); the last launches 8."
+   },
+   {
+    "id": "Anointed",
+    "on": "self",
+    "icon": "A gold crown over each ally's name, with a shield bar",
+    "duration_s": 8.0,
+    "sound": "joan_of_arc/organ",
+    "desc": "Allies beneath the rose window: a shield of 20% max health."
+   },
+   {
+    "id": "Knocked_Down",
+    "on": "target",
+    "icon": "A gold ladder, timer ring",
+    "duration_s": 0.8,
+    "sound": null,
+    "desc": "X hold: the ladder dive's 14-stud slam."
+   },
+   {
+    "id": "Burning_Lily",
+    "on": "zone",
+    "icon": "A small burning lily on the ground",
+    "duration_s": 3.0,
+    "sound": "joan_of_arc/banner_ignite",
+    "desc": "Left by her M1 hits while the banner burns; burns enemies who stand in it."
+   }
+  ],
+  "Tesla": [
+   {
+    "id": "Tesla_Polarity",
+    "on": "self",
+    "icon": "A switch lamp: + cyan or - violet",
+    "duration_s": null,
+    "sound": "tesla/relay_click",
+    "desc": "His current polarity; flips after every move or by the M1 hold."
+   },
+   {
+    "id": "Charge_Plus",
+    "on": "target",
+    "icon": "A cyan + glyph with a timer ring",
+    "duration_s": 6,
+    "sound": "tesla/arc",
+    "desc": "Charged +: a - hit completes a circuit, a + hit repels."
+   },
+   {
+    "id": "Charge_Minus",
+    "on": "target",
+    "icon": "A violet - glyph with a timer ring",
+    "duration_s": 6,
+    "sound": "tesla/arc",
+    "desc": "Charged -: a + hit completes a circuit, a - hit repels."
+   },
+   {
+    "id": "Wall_Splat",
+    "on": "target",
+    "icon": "A cracked-wall star",
+    "duration_s": 0.5,
+    "sound": "tesla/repel",
+    "desc": "Repelled into a wall: stunned."
+   },
+   {
+    "id": "Magnetic_Field",
+    "on": "zone",
+    "icon": "A turning iron-filing ring",
+    "duration_s": 3,
+    "sound": "tesla/field_whum",
+    "desc": "C's 24-stud field: sorts by charge, fires its final strike at 3 s or on the Yank."
+   },
+   {
+    "id": "Live_Plate",
+    "on": "zone",
+    "icon": "A cyan-violet grid that flips colour",
+    "duration_s": 3,
+    "sound": "tesla/tower_buzz",
+    "desc": "V's plate: a pulse every 0.5 s (0.25 s while he conducts) flips everyone on it."
+   },
+   {
+    "id": "Live_Metal",
+    "on": "zone",
+    "icon": "A crackling glow on water or metal",
+    "duration_s": 2,
+    "sound": "tesla/arc",
+    "desc": "Passive: water and metal he hits charge anyone touching them."
+   }
+  ],
+  "Archimedes": [
+   {
+    "id": "Chalk_Point",
+    "on": "zone",
+    "icon": "A white chalk circle with a Greek letter, with a 20 s fade ring",
+    "duration_s": 20.0,
+    "sound": "archimedes/chalk_point",
+    "desc": "Max 3 (4 Awakened); levers pivot on them, mirrors stand on them."
+   },
+   {
+    "id": "Triangle",
+    "on": "zone",
+    "icon": "A gold triangle with an 8 s timer ring",
+    "duration_s": 8.0,
+    "sound": "archimedes/triangle_close",
+    "desc": "Enemies inside take 20% more from him; his projectiles ricochet once off its edges. 12 s Awakened, two at once."
+   },
+   {
+    "id": "Launched",
+    "on": "target",
+    "icon": "A bronze lever with an arc",
+    "duration_s": 0.4,
+    "sound": "archimedes/lever_slam",
+    "desc": "Z's flip (16 studs, 30 on a point) or F's heave (35): sidestep after 0.4 s; landing-roll halves the fall. Hits 25% harder on impact (passive)."
+   },
+   {
+    "id": "Iron_Hand",
+    "on": "target",
+    "icon": "A bronze claw on a chain",
+    "duration_s": 0.6,
+    "sound": "archimedes/claw_clamp",
+    "desc": "X: grabbed (beats block), hoisted 25 studs and dropped."
+   },
+   {
+    "id": "Circle",
+    "on": "zone",
+    "icon": "A chalk circle with Greek letters round its rim, 5 s timer",
+    "duration_s": 5.0,
+    "sound": "archimedes/needle",
+    "desc": "C: the first crossing either way stabs (tier 3, 0.5 s stagger) and shoves 6 studs back across; projectiles glance along it."
+   },
+   {
+    "id": "Rooted_Drawing",
+    "on": "self",
+    "icon": "A polygon inside a circle, filling to 96 sides",
+    "duration_s": 1.5,
+    "sound": "archimedes/chalk_scratch",
+    "desc": "C hold: rooted while he inscribes; at 96 sides the lens flash (tier 4)."
+   },
+   {
+    "id": "Hot_Spot",
+    "on": "zone",
+    "icon": "A white-gold sun point with a ramp meter (tier 2 to 4)",
+    "duration_s": 3.0,
+    "sound": "archimedes/sunbeam",
+    "desc": "V: drifts 8 studs/s toward the nearest enemy, 20% slow inside; tier 5 and twice as wide on a Triangle."
+   },
+   {
+    "id": "Burning_Line",
+    "on": "zone",
+    "icon": "A burning streak on the ground",
+    "duration_s": 4.0,
+    "sound": "archimedes/sails_alight",
+    "desc": "V hold: the steered focus leaves a 4 s fire trail."
+   },
+   {
+    "id": "Lens_Heat",
+    "on": "self",
+    "icon": "A bronze lens with a heat bar",
+    "duration_s": 1.0,
+    "sound": "archimedes/sunbeam",
+    "desc": "Hold M1: the 16-stud lance heats over 1 s."
+   },
+   {
+    "id": "Quake_Down",
+    "on": "target",
+    "icon": "A cracked disc split by a chalk line",
+    "duration_s": 0.8,
+    "sound": "archimedes/quake",
+    "desc": "F: the halves slam down; knocked down. Player cap 50% of max health per cast."
+   }
+  ],
+  "Boudica": [
+   {
+    "id": "Boudica_Rebellion",
+    "on": "self",
+    "icon": "A gold torc with 10 notches; lit notches glow orange",
+    "duration_s": null,
+    "sound": "boudica/rebellion",
+    "desc": "+3% damage per point, max 10 (15 Awakened); fades 1 per 3 s out of combat."
+   },
+   {
+    "id": "Boudica_OnTrail",
+    "on": "self",
+    "icon": "A blue pawprint",
+    "duration_s": null,
+    "sound": "boudica/hare_patter",
+    "desc": "Standing on the hare's trail: +25% speed, her fire spreads 50% wider."
+   },
+   {
+    "id": "Boudica_QueenInFlame",
+    "on": "self",
+    "icon": "A burning crown of flame over the torc",
+    "duration_s": 10,
+    "sound": "boudica/ignite",
+    "desc": "F: 1.5x size, fire spreading double, every hit Erupts; ends in the Finale."
+   },
+   {
+    "id": "Foretold",
+    "on": "target",
+    "icon": "A woad-blue running hare",
+    "duration_s": 8,
+    "sound": "boudica/foretold",
+    "desc": "Her moves on this target Erupt and give her Rebellion (12 s while she is Awakened)."
+   },
+   {
+    "id": "Boudica_HareTrail",
+    "on": "zone",
+    "icon": "Glowing blue pawprints on the ground",
+    "duration_s": 6,
+    "sound": "boudica/hare_patter",
+    "desc": "The hare's path: speeds her up and lets X follow its shape."
+   },
+   {
+    "id": "Boudica_Grove",
+    "on": "zone",
+    "icon": "A ring of blue-burning trees",
+    "duration_s": 5,
+    "sound": "boudica/grove_rise",
+    "desc": "Everyone inside is Foretold; her hits inside give double Rebellion; collapses at the end (or on the recast)."
+   },
+   {
+    "id": "Boudica_RedLayer",
+    "on": "zone",
+    "icon": "Dull red ground under drifting ash",
+    "duration_s": 8,
+    "sound": "boudica/red_layer",
+    "desc": "She moves 15% faster on it; enemies on it heal 50% less (10 s from V)."
+   }
+  ],
+  "Sun Tzu": [
+   {
+    "id": "SunTzu_Advantage",
+    "on": "self",
+    "icon": "Three red seal stamps; inked ones glow",
+    "duration_s": null,
+    "sound": "sun_tzu/advantage",
+    "desc": "1 per Deceive, max 3 (5 Awakened); spent by Z's launch and C's Current."
+   },
+   {
+    "id": "SunTzu_Act",
+    "on": "self",
+    "icon": "A cracked posture bar edged in jade",
+    "duration_s": 0.8,
+    "sound": "sun_tzu/fake_break",
+    "desc": "Z's act: blows on him hit a husk of smoke and Deceive the attacker."
+   },
+   {
+    "id": "Deceived",
+    "on": "target",
+    "icon": "An ink eye split by a brush crack",
+    "duration_s": 3,
+    "sound": "sun_tzu/deceive",
+    "desc": "His next hit on them can't be blocked and deals +30% (4 s while he is Awakened)."
+   },
+   {
+    "id": "SunTzu_Read",
+    "on": "target",
+    "icon": "A small closed war fan",
+    "duration_s": null,
+    "sound": "sun_tzu/deceive",
+    "desc": "Passive: once Deceived, he sees their stamina, posture and last cooldown for the rest of the fight."
+   },
+   {
+    "id": "SunTzu_River",
+    "on": "zone",
+    "icon": "A ribbon of jade ink with reeds",
+    "duration_s": 6,
+    "sound": "sun_tzu/river",
+    "desc": "30% slow and no sidestep inside; the middle line strikes and Deceives once per enemy."
+   },
+   {
+    "id": "SunTzu_Banners",
+    "on": "zone",
+    "icon": "Four jade banners at the corners",
+    "duration_s": 4,
+    "sound": "sun_tzu/drum",
+    "desc": "Volleys between banner pairs every 1 s; 20% slow inside; each banner breaks in two hits."
+   },
+   {
+    "id": "SunTzu_CoiledBolt",
+    "on": "zone",
+    "icon": "A coiled brushstroke of lightning",
+    "duration_s": 4,
+    "sound": "sun_tzu/crackle",
+    "desc": "X hold: the first enemy to step on it is struck and launched."
+   }
+  ],
+  "Hannibal": [
+   {
+    "id": "Flanked",
+    "on": "target",
+    "icon": "A purple half-ring on the side they were hit from",
+    "duration_s": 2,
+    "sound": "hannibal/flanked",
+    "desc": "One side has hit them; a second hit from at least 120 degrees away within 2 s Encircles them."
+   },
+   {
+    "id": "Pocketed",
+    "on": "target",
+    "icon": "A ring of ghost shields",
+    "duration_s": 2,
+    "sound": "hannibal/pocket",
+    "desc": "Inside a 12-stud purple ring: no dash or move-cast out, walking out slowed 50%; +15% damage taken while he is Awakened."
+   },
+   {
+    "id": "Encircled",
+    "on": "target",
+    "icon": "A shut crescent, greyed",
+    "duration_s": 8,
+    "sound": "hannibal/encircled",
+    "desc": "The closing hit dealt +35%; they can't be Encircled again for 8 s."
+   },
+   {
+    "id": "Hannibal_Surus",
+    "on": "self",
+    "icon": "A one-tusked elephant head",
+    "duration_s": 6,
+    "sound": "hannibal/trumpet",
+    "desc": "Surus guards, stomping a 12-stud circle every 1.5 s (10 s while Awakened); 20% of his max health."
+   },
+   {
+    "id": "Hannibal_Riding",
+    "on": "self",
+    "icon": "A howdah",
+    "duration_s": 4,
+    "sound": "hannibal/trumpet",
+    "desc": "Z hold: 40% faster, immune to knockback, Surus's tusk sweeping 14 studs."
+   },
+   {
+    "id": "Hannibal_Hoofprints",
+    "on": "zone",
+    "icon": "Burning hoofprints",
+    "duration_s": 3,
+    "sound": "hannibal/herd",
+    "desc": "The herd's trail burns for 3 s."
+   },
+   {
+    "id": "Hannibal_IceLane",
+    "on": "zone",
+    "icon": "A lane of purple-veined ice",
+    "duration_s": 6,
+    "sound": "hannibal/ice_lane",
+    "desc": "He and Surus +40% speed, enemies -25%; melted by Back Down the Road."
+   },
+   {
+    "id": "Hannibal_AtTheGates",
+    "on": "self",
+    "icon": "An elephant with a fortress tower",
+    "duration_s": 18,
+    "sound": "hannibal/trumpet",
+    "desc": "The war-elephant form: bonus health 60% of max, immune to knockback, tower archers."
+   }
+  ],
+  "Spartacus": [
+   {
+    "id": "Spartacus_Defiance",
+    "on": "self",
+    "icon": "A cracking iron manacle, four cracks",
+    "duration_s": null,
+    "sound": "spartacus/defiance",
+    "desc": "0-100 from control on him (40/s, at least 15) and Break Free (+20); fades after 10 s out of combat."
+   },
+   {
+    "id": "Spartacus_Unchained",
+    "on": "self",
+    "icon": "A broken chain, sunrise orange",
+    "duration_s": null,
+    "sound": "spartacus/unchained",
+    "desc": "The next move (two Awakened): +1 damage tier, uninterruptible, a 14-stud chain lash on every target."
+   },
+   {
+    "id": "Spartacus_ChainTaut",
+    "on": "self",
+    "icon": "A chain pulled taut between two fists",
+    "duration_s": 1.5,
+    "sound": "spartacus/chain_strain",
+    "desc": "Z hold: control on him lasts half as long and gives double Defiance."
+   },
+   {
+    "id": "Oppressor",
+    "on": "target",
+    "icon": "A cracked iron collar",
+    "duration_s": 8,
+    "sound": "spartacus/defiance",
+    "desc": "Stunned, rooted or grabbed Spartacus in the last 8 s: hunted by Break It Over the Knee."
+   },
+   {
+    "id": "Pinned",
+    "on": "target",
+    "icon": "An iron spit through a wall",
+    "duration_s": 1.0,
+    "sound": "spartacus/spit_clang",
+    "desc": "Skewered against a wall by the spit: stunned."
+   },
+   {
+    "id": "Spartacus_VineCurtain",
+    "on": "zone",
+    "icon": "A curtain of vines with glowing knots",
+    "duration_s": 5,
+    "sound": "spartacus/vine_snap",
+    "desc": "C hold: roots any enemy who walks into it for 1 s."
+   }
+  ],
+  "Nzinga": [
+   {
+    "id": "Nzinga_Throne",
+    "on": "self",
+    "icon": "A high-backed teal-and-gold throne with an 18 s ring and a health bar",
+    "duration_s": 18,
+    "sound": "nzinga/throne_burst",
+    "desc": "One throne (two Awakened); 30% of her max health; recasting Z moves it and the old one crumbles."
+   },
+   {
+    "id": "Nzinga_Decreed",
+    "on": "self",
+    "icon": "A gold crown pip on the throne icon",
+    "duration_s": null,
+    "sound": "nzinga/decreed_loop",
+    "desc": "Within 28 studs of a throne (or anywhere in the F court for 8 s): every move gets its Decreed bonus."
+   },
+   {
+    "id": "Nzinga_Retreat",
+    "on": "self",
+    "icon": "A teal droplet pip under the throne icon",
+    "duration_s": null,
+    "sound": "nzinga/water_rush",
+    "desc": "Once per throne: Z hold flows her back from up to 90 studs, arriving with a 15% max-health shield."
+   },
+   {
+    "id": "Nzinga_Dethroned",
+    "on": "self",
+    "icon": "A cracked grey throne with a 6 s timer",
+    "duration_s": 6,
+    "sound": "nzinga/dethroned",
+    "desc": "The throne was broken: no Decreed bonuses and no Retreat for 6 s."
+   },
+   {
+    "id": "Nzinga_Seated",
+    "on": "enemy",
+    "icon": "A woven gold-and-teal mat under them, then a crossed-out jump arrow",
+    "duration_s": 1.0,
+    "sound": "nzinga/mat_slap",
+    "desc": "Seated by the mat: 1.0 s stun (1.2 s Awakened), then no jumping for 3 s; +20% damage from her while seated."
+   },
+   {
+    "id": "Nzinga_Kneeling",
+    "on": "enemy",
+    "icon": "A small gold axe pointing down over their head",
+    "duration_s": 1.2,
+    "sound": "nzinga/kneel",
+    "desc": "Made to kneel: 0.6 s from a Decreed V splash, 1.2 s from the F summons; +20% damage from her."
+   },
+   {
+    "id": "Nzinga_Hooked",
+    "on": "enemy",
+    "icon": "A glowing teal cord from her hand",
+    "duration_s": 1.5,
+    "sound": "nzinga/cord_hum",
+    "desc": "Tied by Raid and Withdraw: within 1.5 s she can snap it (CordSnap). Hit her or break line of sight to cut it."
+   },
+   {
+    "id": "Nzinga_Flooded",
+    "on": "enemy",
+    "icon": "Teal ripples at their feet",
+    "duration_s": 5,
+    "sound": "nzinga/flood",
+    "desc": "In the Kindonga flood: slowed 30% for the 5 s the islands stand."
+   }
+  ],
+  "Alexander": [
+   {
+    "id": "Alexander_Conquest",
+    "on": "self",
+    "icon": "Eight bronze sun rays, one lit per stack",
+    "duration_s": null,
+    "sound": "alexander/conquest",
+    "desc": "0-8 (12 Awakened): +5% damage, +3% size, +5% move range each; fades 1 per 4 s after 8 s out of combat."
+   },
+   {
+    "id": "Alexander_Weeping",
+    "on": "self",
+    "icon": "A single gold tear",
+    "duration_s": 0.8,
+    "sound": "alexander/weep",
+    "desc": "Kneeling, 25% less damage taken, no actions (0.4 s Awakened)."
+   },
+   {
+    "id": "Alexander_WorldSized",
+    "on": "self",
+    "icon": "A burning bronze sun border on every move key",
+    "duration_s": 6,
+    "sound": "alexander/world_sized",
+    "desc": "The next move is World-Sized: double range and area, +1 damage tier; the Conquered list clears."
+   },
+   {
+    "id": "Alexander_Conquered",
+    "on": "enemy",
+    "icon": "A small bronze sun disc over their head",
+    "duration_s": null,
+    "sound": "alexander/conquest",
+    "desc": "Already hit by one of his moves this fight; no more Conquest from them until the list clears."
+   },
+   {
+    "id": "Alexander_King",
+    "on": "enemy",
+    "icon": "A gold crown outline",
+    "duration_s": 0.6,
+    "sound": "alexander/gold_line",
+    "desc": "Locked by The Gap at Gaugamela: the wedge is coming down the gold line at them."
+   },
+   {
+    "id": "Alexander_Caught",
+    "on": "enemy",
+    "icon": "Crossed pikes",
+    "duration_s": 0.8,
+    "sound": "alexander/ranks_open",
+    "desc": "Caught on the sarissas by Open the Ranks: 0.8 s stun."
+   },
+   {
+    "id": "Alexander_MallianWall",
+    "on": "self",
+    "icon": "A bronze round shield with a tree",
+    "duration_s": 4,
+    "sound": "alexander/mallian_wall",
+    "desc": "Shield of 12% max health (once per 15 s)."
+   },
+   {
+    "id": "Alexander_Barley",
+    "on": "enemy",
+    "icon": "Pale gold grain at their feet",
+    "duration_s": 2,
+    "sound": "alexander/bird_wings",
+    "desc": "Inside Barley-Meal City as the birds strike: slowed 30%."
+   }
+  ],
+  "Cleopatra": [
+   {
+    "id": "Cleopatra_Devotion",
+    "on": "enemy",
+    "icon": "One to three lapis petals",
+    "duration_s": null,
+    "sound": "cleopatra/devotion",
+    "desc": "0-3 (Enthralled at 3; at 2 Awakened in fights with 3+ enemies); decays 1 per 5 s without her hitting them (cleopatra/devotion_fade)."
+   },
+   {
+    "id": "Cleopatra_Enthralled",
+    "on": "enemy",
+    "icon": "A gold lotus in full bloom",
+    "duration_s": 6.0,
+    "sound": "cleopatra/enthrall",
+    "desc": "Their next attack on her is redirected into the nearest other enemy within 25 studs, or misses in a duel and leaves them open 0.4 s (cleopatra/redirect)."
+   },
+   {
+    "id": "Cleopatra_Learned",
+    "on": "enemy",
+    "icon": "A small gold glyph under the lotus",
+    "duration_s": null,
+    "sound": "cleopatra/nine_tongues",
+    "desc": "Nine Tongues: their Devotion never drops below 1 for the rest of the fight."
+   },
+   {
+    "id": "Cleopatra_Dazzled",
+    "on": "enemy",
+    "icon": "Gold dust and a petal",
+    "duration_s": 0.3,
+    "sound": "cleopatra/unroll",
+    "desc": "Z unroll: 0.3 s stagger and 2 Devotion."
+   },
+   {
+    "id": "Cleopatra_RolledUp",
+    "on": "enemy",
+    "icon": "A rolled lapis carpet",
+    "duration_s": 1.0,
+    "sound": "cleopatra/carpet_roll",
+    "desc": "Z hold: rooted inside the carpet, can't act, hauled 20 studs to her feet."
+   },
+   {
+    "id": "Cleopatra_Venom",
+    "on": "enemy",
+    "icon": "An emerald asp",
+    "duration_s": 3.0,
+    "sound": "cleopatra/asp_bite",
+    "desc": "X: 2% max health per second; fire or a cleanse knocks the asp off."
+   },
+   {
+    "id": "Cleopatra_Wager",
+    "on": "self",
+    "icon": "A white pearl in a gold cup",
+    "duration_s": 6.0,
+    "sound": "cleopatra/pearl_fizz",
+    "desc": "Enthrall anyone within 6 s to win: heal 15% and reset X and V (and C, Awakened)."
+   },
+   {
+    "id": "Cleopatra_WagerWon",
+    "on": "self",
+    "icon": "A pearl bursting into light",
+    "duration_s": null,
+    "sound": "cleopatra/wager_won",
+    "desc": "Instant: the heal and the cooldown resets."
+   },
+   {
+    "id": "Cleopatra_WagerLost",
+    "on": "self",
+    "icon": "A cracked cup",
+    "duration_s": 4.0,
+    "sound": "cleopatra/wager_lost",
+    "desc": "She takes 15% more damage."
+   },
+   {
+    "id": "Cleopatra_QueenOfKings",
+    "on": "self",
+    "icon": "A cobra in the double crown",
+    "duration_s": 18.0,
+    "sound": "cleopatra/hero_F",
+    "desc": "The cobra-queen form: +40% max health, 25-stud fang-strike M1s, redirected attacks +50%; recast for the Asp's Kiss (24 s Awakened)."
+   }
+  ],
+  "Rasputin": [
+   {
+    "id": "Rasputin_Deaths",
+    "on": "self",
+    "icon": "Three candles (violet, gold, teal); used ones snuffed",
+    "duration_s": null,
+    "sound": "rasputin/candle_snuff",
+    "desc": "Which Deaths can still save him this life."
+   },
+   {
+    "id": "Rasputin_SaveLockout",
+    "on": "self",
+    "icon": "A frost ring closing around the three candles",
+    "duration_s": 60,
+    "sound": "rasputin/candle_flare",
+    "desc": "No save can trigger until it is full (40 s when Awakened)."
+   },
+   {
+    "id": "Rasputin_IceSealed",
+    "on": "self",
+    "icon": "Black ice over the health bar",
+    "duration_s": 0.6,
+    "sound": "rasputin/death_save",
+    "desc": "Invulnerable inside the river ice after a save (DeathSave clip)."
+   },
+   {
+    "id": "Grudge",
+    "on": "target",
+    "icon": "A black candle with 1-3 wax drips; three-segment ring that fills per Grudge",
+    "duration_s": null,
+    "sound": "rasputin/grudge",
+    "desc": "+15% damage from Rasputin per Grudge (max 3); he sees them through walls; moves spend them."
+   },
+   {
+    "id": "Cyanide",
+    "on": "target",
+    "icon": "A pink rose cake with 1-3 pips",
+    "duration_s": 4,
+    "sound": "rasputin/cake_flick",
+    "desc": "2% max health per second per stack (max 3)."
+   },
+   {
+    "id": "Prophesied",
+    "on": "target",
+    "icon": "A violet scroll; the payback number counts up inside the ring",
+    "duration_s": 5,
+    "sound": "rasputin/prophecy_tick",
+    "desc": "At the end, 60% of the damage they dealt him comes back as river ice (tier 4-5; +1 on Grudge targets)."
+   },
+   {
+    "id": "Dunked",
+    "on": "target",
+    "icon": "A teal ripple",
+    "duration_s": 1,
+    "sound": "rasputin/splash",
+    "desc": "Rooted in a hole in the ice (stepped in, thrown in, or Back Under)."
+   },
+   {
+    "id": "Chilled",
+    "on": "target",
+    "icon": "A violet snowflake",
+    "duration_s": 1.5,
+    "sound": "rasputin/splash",
+    "desc": "15% slow from the M1 river-water shove."
+   },
+   {
+    "id": "Telegram",
+    "on": "target",
+    "icon": "A gold telegram slip (on an ally)",
+    "duration_s": 3,
+    "sound": "rasputin/telegraph_key",
+    "desc": "Heals 15% max health over 3 s and ends their damage-over-time."
+   }
+  ],
+  "Houdini": [
+   {
+    "id": "Houdini_Trunk",
+    "on": "enemy, ally, object or construct",
+    "icon": "Brass padlock; the newest has a red curtain tab",
+    "duration_s": 12,
+    "sound": "houdini/padlock_click",
+    "desc": "A Trunk he can swap with (max 2, 3 Awakened). Swapping uses it up; breaking the object removes it (padlock_open)."
+   },
+   {
+    "id": "Houdini_SwapCuffed",
+    "on": "enemy",
+    "icon": "Silver cuffs, small",
+    "duration_s": 0.5,
+    "sound": "houdini/cuffs_snap",
+    "desc": "Swapped with Houdini: can't attack."
+   },
+   {
+    "id": "Houdini_MirrorCuffs",
+    "on": "enemy",
+    "icon": "Silver cuffs with a mirror crest",
+    "duration_s": 1.5,
+    "sound": "houdini/cuffs_snap",
+    "desc": "Hit by X: can move and dash, but can't M1 or use moves. Also a Trunk."
+   },
+   {
+    "id": "Houdini_Chained",
+    "on": "two enemies",
+    "icon": "Lilac chain link, with a line between the pair",
+    "duration_s": 3,
+    "sound": "houdini/chain_rattle",
+    "desc": "X hold: the pair can't be more than 10 studs apart and share 30% of damage."
+   },
+   {
+    "id": "Houdini_NailedIn",
+    "on": "enemy",
+    "icon": "Pine crate",
+    "duration_s": 1.2,
+    "sound": "houdini/crate_slam",
+    "desc": "V: stunned inside the crate; allies can break it early with a heavy hit."
+   },
+   {
+    "id": "Houdini_Straitjacket",
+    "on": "enemy",
+    "icon": "Buckled straitjacket, upside down",
+    "duration_s": 1.0,
+    "sound": "houdini/crane",
+    "desc": "V hold: stunned and hoisted 20 studs, then dropped (a landing roll halves the drop)."
+   },
+   {
+    "id": "Houdini_Spotlight",
+    "on": "enemy",
+    "icon": "Gold spotlight cone",
+    "duration_s": 0.3,
+    "sound": "houdini/spotlight",
+    "desc": "F: he arrives behind this target in 0.3 s."
+   },
+   {
+    "id": "Houdini_Exposed",
+    "on": "illusion, clone or invisible enemy",
+    "icon": "Lilac outline and an eye",
+    "duration_s": null,
+    "sound": "houdini/expose_chime",
+    "desc": "Passive: outlined while within 40 studs; hitting a fake pops it and tags its caster."
+   }
+  ],
+  "Leonardo": [
+   {
+    "id": "Leonardo_Blueprint",
+    "on": "zone",
+    "icon": "Sepia diagram of the machine on the ground",
+    "duration_s": 20,
+    "sound": "leonardo/quill_scratch",
+    "desc": "A Sketch's blueprint: cast the same move within 12 studs to Build. Enemies can see it."
+   },
+   {
+    "id": "Leonardo_Machine",
+    "on": "zone",
+    "icon": "Brass gear with a health bar",
+    "duration_s": null,
+    "sound": "leonardo/build_clockwork",
+    "desc": "A built invention: organ 8 s, car 6 s, ornithopter 6 s, crossbow 10 s (Mirror builds half as long). Breaks with gear_spill."
+   },
+   {
+    "id": "Leonardo_NearBlueprint",
+    "on": "self",
+    "icon": "Glowing blue notebook page",
+    "duration_s": null,
+    "sound": "leonardo/scribble",
+    "desc": "Within 12 studs of a blueprint: the next cast of that move Builds (the Scribble overlay)."
+   },
+   {
+    "id": "Leonardo_Popped",
+    "on": "target",
+    "icon": "Little ink cannon",
+    "duration_s": 0.6,
+    "sound": "leonardo/cannon_ring",
+    "desc": "X Sketch: popped 6 studs up."
+   },
+   {
+    "id": "Leonardo_Pinned",
+    "on": "target",
+    "icon": "Crossbow bolt with a 0.8 s ring",
+    "duration_s": 0.8,
+    "sound": "leonardo/twang",
+    "desc": "V Build within 10 studs of a wall: stunned against it."
+   },
+   {
+    "id": "Leonardo_Winched",
+    "on": "target",
+    "icon": "Coiled rope",
+    "duration_s": 1.0,
+    "sound": "leonardo/windlass",
+    "desc": "V hold: being winched 40 studs to the bow."
+   },
+   {
+    "id": "Leonardo_LionForm",
+    "on": "self",
+    "icon": "Brass lion head with a 20 s ring",
+    "duration_s": 20,
+    "sound": "leonardo/lion_roar",
+    "desc": "F: +50% max health, lion attacks; recast opens the chest."
+   },
+   {
+    "id": "Leonardo_LilyStun",
+    "on": "target",
+    "icon": "White lily with a 1.0 s ring",
+    "duration_s": 1.0,
+    "sound": "leonardo/lilies",
+    "desc": "F Lilies: stunned (allies in the cone heal 15% instead)."
+   }
+  ],
+  "Galileo": [
+   {
+    "id": "Galileo_MoonOut",
+    "on": "self",
+    "icon": "Hollow moon pip with a draining ring",
+    "duration_s": 4,
+    "sound": "galileo/moon_return",
+    "desc": "A launched moon is away; it returns 4 s after it lands (2 s Awakened) and is caught on the staff tip (MoonCatch overlay)."
+   },
+   {
+    "id": "Galileo_GanymedeGuard",
+    "on": "self",
+    "icon": "Grey-brown moon pip with a small shield",
+    "duration_s": null,
+    "sound": "galileo/ganymede_block",
+    "desc": "While Ganymede is in orbit (and not swinging on X) it blocks the next projectile, then must return like a launched moon."
+   },
+   {
+    "id": "Galileo_IoBurning",
+    "on": "target",
+    "icon": "Sulfur-orange flame moon",
+    "duration_s": 3,
+    "sound": "galileo/io_burn",
+    "desc": "Io's burn: 3% max health per second for 3 s."
+   },
+   {
+    "id": "Galileo_EuropaChilled",
+    "on": "target",
+    "icon": "Cracked-ice moon",
+    "duration_s": 2,
+    "sound": "galileo/europa_chill",
+    "desc": "40% slow for 2 s; a second Europa hit within 4 s freezes."
+   },
+   {
+    "id": "Galileo_EuropaFrozen",
+    "on": "target",
+    "icon": "Ice shell",
+    "duration_s": 0.8,
+    "sound": "galileo/europa_freeze",
+    "desc": "Frozen: a 0.8 s stun."
+   },
+   {
+    "id": "Galileo_CallistoMarked",
+    "on": "target",
+    "icon": "Dark cratered eye",
+    "duration_s": 6,
+    "sound": "galileo/callisto_mark",
+    "desc": "Revealed through walls for 6 s and marked: his next hit deals +20%, then the mark pops."
+   },
+   {
+    "id": "Galileo_KnockedDown",
+    "on": "target",
+    "icon": "Bronze lamp",
+    "duration_s": 0.6,
+    "sound": "galileo/bronze_lamp",
+    "desc": "X Third Swing knockdown."
+   },
+   {
+    "id": "Galileo_JupiterStunned",
+    "on": "target",
+    "icon": "Banded planet",
+    "duration_s": 1.2,
+    "sound": "galileo/jupiter_land",
+    "desc": "F landing stun."
+   },
+   {
+    "id": "Galileo_LensBlinded",
+    "on": "target",
+    "icon": "Lens with a sun point",
+    "duration_s": 0.5,
+    "sound": "galileo/io_burn",
+    "desc": "Under the V hold lens point: burning and unable to lock on (refreshed while under it)."
+   }
+  ],
+  "Ada Lovelace": [
+   {
+    "id": "Ada_Lovelace_Recording",
+    "on": "self",
+    "icon": "Blank card with a gold 5 s ring",
+    "duration_s": 5,
+    "sound": "ada_lovelace/record_open",
+    "desc": "Record is open: her next 3 moves are punched onto cards (Recording overlay; CardPunched on each)."
+   },
+   {
+    "id": "Ada_Lovelace_Program",
+    "on": "self",
+    "icon": "Punched cards with a brass Engine",
+    "duration_s": null,
+    "sound": "ada_lovelace/card_punched",
+    "desc": "A program is loaded (1-3 cards, 4 Awakened): +4% damage and 4% faster cooldowns per card; Z will Run."
+   },
+   {
+    "id": "Ada_Lovelace_Engine",
+    "on": "zone",
+    "icon": "Brass gear Engine with its next card glowing",
+    "duration_s": 2,
+    "sound": "ada_lovelace/program_run",
+    "desc": "The Engine stands where she Ran it and runs the cards 0.6 s apart; one heavy hit breaks it and cancels the rest."
+   },
+   {
+    "id": "Ada_Lovelace_Ordered",
+    "on": "target",
+    "icon": "Spinning ivory card showing one move",
+    "duration_s": 2.5,
+    "sound": "ada_lovelace/ordered",
+    "desc": "Only the last move used is allowed (at 70%); M1, blocking and movement still work. 1.5 s from the hold ring, 3.5 s Awakened."
+   },
+   {
+    "id": "Ada_Lovelace_KnockedDown",
+    "on": "target",
+    "icon": "Paper wing",
+    "duration_s": 0.6,
+    "sound": "ada_lovelace/dive_kick",
+    "desc": "X dive kick knockdown."
+   },
+   {
+    "id": "Ada_Lovelace_Stitched",
+    "on": "target",
+    "icon": "Gold silk threads round the legs",
+    "duration_s": 1.2,
+    "sound": "ada_lovelace/silk_stitch",
+    "desc": "Rooted in the woven portrait (1 s from walking through the tapestry)."
+   },
+   {
+    "id": "Ada_Lovelace_CardStagger",
+    "on": "target",
+    "icon": "Small card pinned to the chest",
+    "duration_s": 0.3,
+    "sound": "ada_lovelace/card_fan",
+    "desc": "0.3 s stagger per card from Z and F volleys."
+   }
+  ],
+  "Mansa Musa": [
+   {
+    "id": "Mansa_Musa_Gold",
+    "on": "self",
+    "icon": "Coin stack with a number",
+    "duration_s": null,
+    "sound": "mansa_musa/gold_earned",
+    "desc": "Gold 0-100 (150 Awakened): +5 per move hit, +2 per M1 hit, +2 per second in combat."
+   },
+   {
+    "id": "Mansa_Musa_Payment",
+    "on": "self",
+    "icon": "Coins pouring from a price tag",
+    "duration_s": 0.5,
+    "sound": "mansa_musa/gold_pay",
+    "desc": "A hold Paid its Gold cost (Payment overlay); half the payment scatters as a patch."
+   },
+   {
+    "id": "Mansa_Musa_Debt",
+    "on": "self",
+    "icon": "Red ledger with a 10 s ring",
+    "duration_s": 10,
+    "sound": "mansa_musa/debt_signed",
+    "desc": "Owes 75 Gold; earnings repay it first (InDebt overlay)."
+   },
+   {
+    "id": "Mansa_Musa_DebtDue",
+    "on": "self",
+    "icon": "Ledger slammed shut",
+    "duration_s": 3,
+    "sound": "mansa_musa/debt_due",
+    "desc": "Debt not repaid in 10 s: slowed 30% for 3 s."
+   },
+   {
+    "id": "Mansa_Musa_GoldPatch",
+    "on": "zone",
+    "icon": "Disc of glittering coins",
+    "duration_s": 6,
+    "sound": "mansa_musa/inflation",
+    "desc": "Inflation: enemies inside deal 20% less damage and pay 30% more stamina to dash or sidestep; allies pick up a 3% heal coin once."
+   },
+   {
+    "id": "Mansa_Musa_Inflated",
+    "on": "target",
+    "icon": "Spinning coin at the feet",
+    "duration_s": null,
+    "sound": "mansa_musa/inflation",
+    "desc": "Standing in his gold (30% in the F gilded area, where cooldowns also tick 25% slower)."
+   },
+   {
+    "id": "Mansa_Musa_KnockedDown",
+    "on": "target",
+    "icon": "Gold boulder",
+    "duration_s": 0.6,
+    "sound": "mansa_musa/boulder_roll",
+    "desc": "Boulder or bullion knockdown."
+   },
+   {
+    "id": "Mansa_Musa_Slowed",
+    "on": "target",
+    "icon": "Scattered coins",
+    "duration_s": 1.5,
+    "sound": "mansa_musa/inflation",
+    "desc": "M1 4: 20% slow."
+   }
+  ],
+  "Ching Shih": [
+   {
+    "id": "Ching_Shih_Flagship",
+    "on": "self",
+    "icon": "Red junk sail on a compass ring",
+    "duration_s": null,
+    "sound": "ching_shih/ship_creak",
+    "desc": "Where the flagship is (40 studs behind her); the lantern lights for each command's 0.5 s tell, grey when cover blocks a shot (blocked_thud). Awakened: two sails."
+   },
+   {
+    "id": "Ching_Shih_Marked",
+    "on": "enemy",
+    "icon": "Red flag",
+    "duration_s": 5,
+    "sound": "ching_shih/flag_mark",
+    "desc": "Below 30% and moving away from her: she and her allies deal +15% damage to them."
+   },
+   {
+    "id": "Ching_Shih_Plunder",
+    "on": "self",
+    "icon": "Coin chest",
+    "duration_s": null,
+    "sound": "ching_shih/plunder_heal",
+    "desc": "15% of her damage to Marked enemies paid out as healing: a fifth to her, four fifths to allies within 30 studs."
+   },
+   {
+    "id": "Ching_Shih_Wrapped",
+    "on": "enemy",
+    "icon": "Chain shot round the legs",
+    "duration_s": 1,
+    "sound": "ching_shih/chain_shot",
+    "desc": "Z hold: rooted, and any dash, sprint or mount buff is lost."
+   },
+   {
+    "id": "Ching_Shih_Staggered",
+    "on": "enemy",
+    "icon": "Grapnel hook",
+    "duration_s": 0.5,
+    "sound": "ching_shih/deck_slam",
+    "desc": "X: hauled 15 studs and dropped staggered at her feet."
+   },
+   {
+    "id": "Ching_Shih_OnDeck",
+    "on": "enemy",
+    "icon": "Deck gun over a figure",
+    "duration_s": 1.0,
+    "sound": "ching_shih/deck_slam",
+    "desc": "C: stunned on the deck under the deck gun; the Deck Gun recast is live."
+   },
+   {
+    "id": "Ching_Shih_Boarders",
+    "on": "enemy",
+    "icon": "Little boarder with an axe (stacks to 3)",
+    "duration_s": 3,
+    "sound": "ching_shih/boarders_swing",
+    "desc": "C hold: 8% slow per boarder clinging on, up to 24%."
+   },
+   {
+    "id": "Ching_Shih_KnockedDown",
+    "on": "enemy",
+    "icon": "Ship's prow",
+    "duration_s": 0.6,
+    "sound": "ching_shih/ship_ram",
+    "desc": "X hold deck-stomp or V Ram: knocked down."
+   },
+   {
+    "id": "Ching_Shih_Confederation",
+    "on": "ally",
+    "icon": "Six-colour pennant",
+    "duration_s": null,
+    "sound": "ching_shih/conch",
+    "desc": "F: allies inside the 80-stud ring deal +10% damage."
+   }
+  ],
+  "Tomoe Gozen": [
+   {
+    "id": "Tomoe_Thousand",
+    "on": "self",
+    "icon": "A row of six crimson banner pips, filled per stack",
+    "duration_s": null,
+    "sound": "tomoe_gozen/taiko",
+    "desc": "Stacks from enemies within 20 studs (max 6, 8 awakened): damage, reduction, reach."
+   },
+   {
+    "id": "Tomoe_DemonOrGod",
+    "on": "self",
+    "icon": "The banner pips with a gold edge",
+    "duration_s": null,
+    "sound": "tomoe_gozen/demon_or_god",
+    "desc": "4+ stacks: knockdowns on her become 0.3 s staggers (Unbroken)."
+   },
+   {
+    "id": "Challenged",
+    "on": "target",
+    "icon": "White crossed naginata",
+    "duration_s": 6,
+    "sound": "tomoe_gozen/challenge",
+    "desc": "Her Duel target: +20% from her, Duel versions of her moves. 6 s from the Nanori hold; otherwise while it stays one-on-one."
+   },
+   {
+    "id": "Kabura_Pinned",
+    "on": "target",
+    "icon": "A red-fletched arrow",
+    "duration_s": 4,
+    "sound": "tomoe_gozen/petal_split",
+    "desc": "Z Duel: 0.4 s stagger, then her next hit on them deals +15%."
+   },
+   {
+    "id": "Kabura_Counted",
+    "on": "target",
+    "icon": "A small crimson banner",
+    "duration_s": 5,
+    "sound": "tomoe_gozen/taiko",
+    "desc": "Z hold: pierced foes count toward her stacks however far away."
+   },
+   {
+    "id": "Tomoe_BannerRing",
+    "on": "zone",
+    "icon": "A ring of crimson war banners on the ground (25 studs)",
+    "duration_s": 3,
+    "sound": "tomoe_gozen/banners",
+    "desc": "V without the recast: enemies inside keep counting toward her stacks."
+   },
+   {
+    "id": "Tomoe_RidersRing",
+    "on": "zone",
+    "icon": "Ghost riders circling a 50-stud ring",
+    "duration_s": 6,
+    "sound": "tomoe_gozen/riders",
+    "desc": "F: the riders count as 6 enemies and push 8 studs inward per wave."
+   }
+  ],
+  "The Tortoise": [
+   {
+    "id": "Tortoise_Steady",
+    "on": "self",
+    "icon": "An arc of ten hexagon shell plates, filled jade per stack",
+    "duration_s": null,
+    "sound": "the_tortoise/steady_tick",
+    "desc": "+1 per second of moving or attacking without dashing (max 10, 15 awakened): +3% damage reduction and +4% damage each."
+   },
+   {
+    "id": "Tortoise_Unhurried",
+    "on": "self",
+    "icon": "The plate arc with a laurel-gold rim",
+    "duration_s": null,
+    "sound": "the_tortoise/unhurried",
+    "desc": "At 10 Steady: immune to knockback and slows. Body: the gold shell rim and the Unhurried stroll."
+   },
+   {
+    "id": "Tortoise_Passed",
+    "on": "self",
+    "icon": "A laurel leaf",
+    "duration_s": null,
+    "sound": "the_tortoise/passed",
+    "desc": "Walked past the napping hare: next move +25% damage and heals 6% max HP."
+   },
+   {
+    "id": "Tortoise_Drowsy",
+    "on": "target",
+    "icon": "A Zzz with 1-3 pips (gold at 2+)",
+    "duration_s": 1,
+    "sound": "the_tortoise/snore",
+    "desc": "In the Hare's zone: +1 per second (max 3), lost 1 s after leaving. 2+ means the wake-up will hit."
+   },
+   {
+    "id": "Tortoise_Flagged",
+    "on": "target",
+    "icon": "A chequered flag",
+    "duration_s": 0.8,
+    "sound": "the_tortoise/fox_flag",
+    "desc": "Hauled to the starting line and stunned (1.0 s at 6+ Steady)."
+   },
+   {
+    "id": "Tortoise_HareZone",
+    "on": "zone",
+    "icon": "A sleeping hare with a 4 s ring",
+    "duration_s": 4,
+    "sound": "the_tortoise/snore",
+    "desc": "The 25-stud drowsy zone: 30% slow (45% during Lullaby); he gains +2 Steady per second inside."
+   },
+   {
+    "id": "Tortoise_NappingHare",
+    "on": "zone",
+    "icon": "A small sleeping hare with a 6 s ring",
+    "duration_s": 6,
+    "sound": "the_tortoise/snore",
+    "desc": "The passive's hare, 40 studs ahead: walk past within 6 studs for Passed; any enemy hit wakes it."
+   },
+   {
+    "id": "Tortoise_Ribbon",
+    "on": "zone",
+    "icon": "A gold finish ribbon across the field",
+    "duration_s": 18,
+    "sound": "the_tortoise/ribbon",
+    "desc": "Marks the Break the Ribbon quake while he is the Champion Tortoise."
+   }
+  ],
+  "Icarus": [
+   {
+    "id": "Icarus_Heat",
+    "on": "self",
+    "icon": "A wing-shaped gauge, sky-blue to sun-orange, notched at 50 and 100",
+    "duration_s": null,
+    "sound": "icarus/heat_tick",
+    "desc": "0-100 (150 awakened): +12/s above 50 studs, +25/s above 100, -15/s below 15 studs; +10 per move cast above 50 studs."
+   },
+   {
+    "id": "Icarus_Hot",
+    "on": "self",
+    "icon": "The gauge's HOT notch lit gold, dripping wax",
+    "duration_s": null,
+    "sound": "icarus/hot",
+    "desc": "At 50+ Heat (40+ awakened): +30% damage and every move's Hot effect. Body: glowing wax drips off the wings."
+   },
+   {
+    "id": "Icarus_Wingless",
+    "on": "self",
+    "icon": "A greyed wing with a regrow ring",
+    "duration_s": 5,
+    "sound": "icarus/meltdown",
+    "desc": "After a Meltdown (3 s awakened, 2 s less in water) or Let Go (4 s): no flight, Heat locked at 0. Ends with the regrow whoosh."
+   },
+   {
+    "id": "Icarus_Glory",
+    "on": "self",
+    "icon": "A blazing sun halo with an 8 s ring",
+    "duration_s": 8,
+    "sound": "icarus/sun_halo",
+    "desc": "F: Heat locked at 100 without melting (11 s awakened), every move Hot and sheds molten drips; he shows through walls."
+   },
+   {
+    "id": "Icarus_MiddleCourse",
+    "on": "self",
+    "icon": "The middle altitude tick glowing white",
+    "duration_s": null,
+    "sound": "icarus/wingbeat",
+    "desc": "Between 15 and 50 studs: 15% less projectile damage and 50% faster stamina recovery."
+   },
+   {
+    "id": "Icarus_Vented",
+    "on": "self",
+    "icon": "A small steam cloud",
+    "duration_s": 3,
+    "sound": "icarus/steam_vent",
+    "desc": "C: 25% less damage taken."
+   },
+   {
+    "id": "Icarus_Sealed",
+    "on": "target",
+    "icon": "A cracked gold wax crust with a thumbprint",
+    "duration_s": 1.0,
+    "sound": "icarus/wax_splat",
+    "desc": "Rooted 1.0 s (1.5 s Hot; 1.2 s from the X hold, whose Sealed targets' next dash goes 50% shorter)."
+   },
+   {
+    "id": "Icarus_Dripped",
+    "on": "target",
+    "icon": "A glowing wax drop",
+    "duration_s": 8,
+    "sound": "icarus/wax_drip",
+    "desc": "Hit by a molten drip in the glory phase: Let Go's crash finds them with its Payoff."
+   },
+   {
+    "id": "Icarus_SunMarker",
+    "on": "zone",
+    "icon": "A 22-stud gold ring filling over 0.8 s (32 studs on Higher Still)",
+    "duration_s": 0.8,
+    "sound": "icarus/choir",
+    "desc": "V: where the pillar of sunlight will fall."
+   },
+   {
+    "id": "Icarus_CrashRing",
+    "on": "zone",
+    "icon": "A red 45-stud ring (55 on an instant Let Go)",
+    "duration_s": 1.0,
+    "sound": "icarus/comet",
+    "desc": "F: where the comet will crash, shown 1 s before impact."
+   }
+  ],
+  "The Big Bad Wolf": [
+   {
+    "id": "Wolf_Huff",
+    "on": "self",
+    "icon": "Three house icons (straw, sticks, bricks) and 1-3 frosty clouds at his muzzle",
+    "duration_s": null,
+    "sound": "the_big_bad_wolf/sniff",
+    "desc": "Banked Huff, 0-3 (4 when Awakened). Spent by Blows on houses; at 3 the swollen chest shows."
+   },
+   {
+    "id": "Grandmothers_Nightcap",
+    "on": "self",
+    "icon": "A frilled nightcap",
+    "duration_s": null,
+    "sound": "the_big_bad_wolf/granny_hum",
+    "desc": "The disguise after 6 s calm: no name tag, a Huff every 2 s, the first Blow counts as 3 Huff. Ends on any move or damage."
+   },
+   {
+    "id": "Soot_Mark",
+    "on": "target",
+    "icon": "A sooty ring on the ground",
+    "duration_s": 0.6,
+    "sound": "the_big_bad_wolf/soot_puff",
+    "desc": "X's target: he drops on them 0.6 s later. Sidestep out of the ring or hit him as he drops."
+   },
+   {
+    "id": "Pinned",
+    "on": "target",
+    "icon": "Two paw prints pressing down",
+    "duration_s": 0.8,
+    "sound": "shared/impact_heavy",
+    "desc": "X's pin: stunned under his paws."
+   },
+   {
+    "id": "Swallowed",
+    "on": "target",
+    "icon": "A wolf's closed jaws",
+    "duration_s": 1.2,
+    "sound": "the_big_bad_wolf/gulp",
+    "desc": "Inside the wolf: untargetable and stunned, taking tier 4 over the swallow, then spat 30 studs (aimed with the Spit recast)."
+   },
+   {
+    "id": "Guard_Broken",
+    "on": "target",
+    "icon": "A snapped bundle of sticks",
+    "duration_s": 0.8,
+    "sound": "the_big_bad_wolf/stick_crack",
+    "desc": "Sticks broke their guard: a 0.8 s stagger, counters and stances cancelled."
+   },
+   {
+    "id": "Blown_Down",
+    "on": "target",
+    "icon": "A toppled brick",
+    "duration_s": 1.0,
+    "sound": "the_big_bad_wolf/brick_crumble",
+    "desc": "Bricks knocked them down (1 s from C, 1.4 s from F); cover and summons near them flattened."
+   },
+   {
+    "id": "Scalded",
+    "on": "self",
+    "icon": "A steaming paw",
+    "duration_s": 0.6,
+    "sound": "the_big_bad_wolf/pot_hiss",
+    "desc": "X countered while dropping: he landed in his own pot and is stunned."
+   },
+   {
+    "id": "Great_Wolf",
+    "on": "self",
+    "icon": "A howling wolf's head with a 16 s timer",
+    "duration_s": 16,
+    "sound": "the_big_bad_wolf/footfall",
+    "desc": "F's form: 26 studs tall, Huff held at 3, M1 becomes 15-stud claw sweeps."
+   }
+  ],
+  "The Monkey King": [
+   {
+    "id": "MonkeyKing_Size",
+    "on": "self",
+    "icon": "A staff gauge with needle, staff and pillar notches",
+    "duration_s": null,
+    "sound": "the_monkey_king/size_staff",
+    "desc": "While a move key is held: Needle on tap, Staff at 0.4 s, Pillar at 1 s (0.6 s awakened; Heaven Pillar at 1.6 s). Body: the staff lengthens, the GrowStaff jolt at each step."
+   },
+   {
+    "id": "MonkeyKing_FreeSize",
+    "on": "self",
+    "icon": "A little cloud over the gauge's first notch with a 1 s ring",
+    "duration_s": 1,
+    "sound": "the_monkey_king/free_size",
+    "desc": "Landed a cloud somersault: the next move grows one size for free."
+   },
+   {
+    "id": "MonkeyKing_Somersault",
+    "on": "self",
+    "icon": "A cloud with a 3 s recharge ring",
+    "duration_s": 3,
+    "sound": "the_monkey_king/cloud_puff",
+    "desc": "The double jump's recharge (once per airtime)."
+   },
+   {
+    "id": "MonkeyKing_Deflect",
+    "on": "self",
+    "icon": "A spinning gold ring",
+    "duration_s": 0.8,
+    "sound": "the_monkey_king/deflect",
+    "desc": "V: projectiles that touch the whirl are knocked away."
+   },
+   {
+    "id": "MonkeyKing_Swarmed",
+    "on": "target",
+    "icon": "A pile of tiny monkey faces with a 2 s ring",
+    "duration_s": 2,
+    "sound": "the_monkey_king/monkey_chatter",
+    "desc": "C: jabbed for tier 3 total, 40% slow, channels interrupted. Any area hit scatters them."
+   },
+   {
+    "id": "MonkeyKing_Pinned",
+    "on": "target",
+    "icon": "The monkey pile with a pin",
+    "duration_s": 2,
+    "sound": "the_monkey_king/pile_on",
+    "desc": "Pile On!: 60% slow, no jumping or dashing for the rest of the swarm's 2 s."
+   },
+   {
+    "id": "MonkeyKing_Ripple",
+    "on": "zone",
+    "icon": "A small gold ripple (a 20-stud sea-spray ring at Pillar)",
+    "duration_s": 0.45,
+    "sound": "the_monkey_king/sea_rumble",
+    "desc": "X: where the spike will erupt."
+   },
+   {
+    "id": "MonkeyKing_GoldenShadow",
+    "on": "zone",
+    "icon": "A golden fallen-pillar or 180-degree arc shadow",
+    "duration_s": 0.7,
+    "sound": "the_monkey_king/size_pillar",
+    "desc": "Any Pillar-size move: where it will land."
+   },
+   {
+    "id": "MonkeyKing_Calligraphy",
+    "on": "target",
+    "icon": "Glowing gold brush characters with a 1.2 s ring",
+    "duration_s": 1.2,
+    "sound": "the_monkey_king/calligraphy",
+    "desc": "F: a pillar; the heaven staff will slam here (1.2 s stun, once each)."
+   }
+  ],
+  "The Boy Who Cried Wolf": [
+   {
+    "id": "BoyWolf_Tally",
+    "on": "self",
+    "icon": "A floating tally stick with three notches (white, white, red)",
+    "duration_s": null,
+    "sound": "the_boy_who_cried_wolf/tally_tick",
+    "desc": "The public cycle Fake, Fake, Real; the next notch glows. His own HUD shows the true next wolf, Lies included."
+   },
+   {
+    "id": "BoyWolf_Lie",
+    "on": "self",
+    "icon": "Crossed fingers (his HUD only)",
+    "duration_s": null,
+    "sound": "the_boy_who_cried_wolf/lie",
+    "desc": "Tapped Block while crying: the next wolf's truth is flipped; the public tally doesn't show it. Body: CrossedFingers."
+   },
+   {
+    "id": "BoyWolf_Doubt",
+    "on": "self",
+    "icon": "A small grey storm cloud with 1-3 drops",
+    "duration_s": 20,
+    "sound": "the_boy_who_cried_wolf/doubt",
+    "desc": "+1 per Lie (max 3): Real wolves +12% each, villagers weaker. At 3 the next cry fails (CryFails) and Doubt resets."
+   },
+   {
+    "id": "BoyWolf_FakeWolf",
+    "on": "zone",
+    "icon": "A wolf with a wool-tuft icon and an 8 s ring",
+    "duration_s": 8,
+    "sound": "the_boy_who_cried_wolf/snarl",
+    "desc": "A lingering Fake: harmless, taunts on its lunge, bursts into wool on any hit; C turns it Real."
+   },
+   {
+    "id": "BoyWolf_Taunted",
+    "on": "target",
+    "icon": "A wolf's head with a 1.5 s ring",
+    "duration_s": 1.5,
+    "sound": "the_boy_who_cried_wolf/wool_pop",
+    "desc": "Lunged at by a Fake: lock-on and auto-aim snap to the fake wolf."
+   },
+   {
+    "id": "BoyWolf_Bitten",
+    "on": "target",
+    "icon": "Crossed fang marks",
+    "duration_s": 0.6,
+    "sound": "the_boy_who_cried_wolf/fang_snap",
+    "desc": "A Real bite: stunned (0.6 s from Z, 0.4 s per C bite, 0.8 s from V, 1.4 s from the alpha's first bite)."
+   },
+   {
+    "id": "BoyWolf_RedSky",
+    "on": "zone",
+    "icon": "A warning-red sky over 60 studs; targets inside carry a broken heart",
+    "duration_s": 8,
+    "sound": "the_boy_who_cried_wolf/red_sky",
+    "desc": "F: no heals, shields or revives from allies for enemies inside; the alpha hunts up to 4 (6 awakened, 10 s)."
+   },
+   {
+    "id": "BoyWolf_VillagerCircle",
+    "on": "zone",
+    "icon": "A 30-stud ring of trampled grass",
+    "duration_s": 0.6,
+    "sound": "the_boy_who_cried_wolf/villagers_rush",
+    "desc": "X: the villagers converge on its centre (0.8 s stun there, 10-stud pull)."
+   }
+  ],
+  "Baba Yaga": [
+   {
+    "id": "BabaYaga_SweepTheYard",
+    "on": "target",
+    "icon": "A little broom with a 3 s birch-bark ring",
+    "duration_s": 3,
+    "sound": "baba_yaga/chore_set",
+    "desc": "Keep moving: standing still for 0.5 s breaks it (curse plus root 1.5 s)."
+   },
+   {
+    "id": "BabaYaga_SortThePoppySeeds",
+    "on": "target",
+    "icon": "A sieve with a 1.5 s ring",
+    "duration_s": 1.5,
+    "sound": "baba_yaga/chore_set",
+    "desc": "Stand still: moving breaks it (curse plus root 1.5 s)."
+   },
+   {
+    "id": "BabaYaga_MindTheStove",
+    "on": "target",
+    "icon": "An iron stove door with a 4 s ring",
+    "duration_s": 4,
+    "sound": "baba_yaga/chore_set",
+    "desc": "Don't dash: dashing breaks it (curse plus 1.0 s stun)."
+   },
+   {
+    "id": "BabaYaga_AskNoQuestions",
+    "on": "target",
+    "icon": "A stitched-shut mouth with a 3 s ring",
+    "duration_s": 3,
+    "sound": "baba_yaga/chore_set",
+    "desc": "Don't use a move: using one breaks it (curse, and that move's cooldown grows 3 s)."
+   },
+   {
+    "id": "BabaYaga_Cursed",
+    "on": "target",
+    "icon": "A green skull",
+    "duration_s": 8,
+    "sound": "baba_yaga/cursed",
+    "desc": "Broke a chore: a witchfire burst on breaking; she sees them through walls within 80 studs; C and F's Red rider spend it."
+   },
+   {
+    "id": "BabaYaga_Gift",
+    "on": "target",
+    "icon": "A birch leaf",
+    "duration_s": 2,
+    "sound": "baba_yaga/chore_kept",
+    "desc": "Kept the chore to the end: 4% max HP healed (2% while she is Awakened) and 10% speed for 2 s."
+   },
+   {
+    "id": "BabaYaga_HutCover",
+    "on": "zone",
+    "icon": "A hut on chicken legs with a 5 s ring",
+    "duration_s": 5,
+    "sound": "baba_yaga/hut_stomp",
+    "desc": "V: the hut stands as cover and kicks enemies within 12 studs (Mind the Stove)."
+   },
+   {
+    "id": "BabaYaga_SkullStake",
+    "on": "zone",
+    "icon": "A skull on a bone stake, 30-stud ring",
+    "duration_s": 6,
+    "sound": "baba_yaga/skull_hum",
+    "desc": "C hold: anyone who breaks a chore inside is struck at once (+1 tier on their curse)."
+   },
+   {
+    "id": "BabaYaga_DarkNight",
+    "on": "zone",
+    "icon": "A black horse's head over the fence ring",
+    "duration_s": 4,
+    "sound": "baba_yaga/rider_black",
+    "desc": "F recast: enemy sight 15 studs; every broken chore curses twice."
+   }
+  ],
+  "The Snow Queen": [
+   {
+    "id": "SnowQueen_EyeSplinter",
+    "on": "target",
+    "icon": "A silver diamond pip (up to 3) with a 10 s ring",
+    "duration_s": 10,
+    "sound": "the_snow_queen/sliver_ping",
+    "desc": "Each shows that target alone one silent false image of her that copies her moves without effect."
+   },
+   {
+    "id": "SnowQueen_HeartSplinter",
+    "on": "target",
+    "icon": "A pale-blue heart pip (up to 3) with a 10 s ring",
+    "duration_s": 10,
+    "sound": "the_snow_queen/heart_crack",
+    "desc": "Each slows movement and attacks 10% and drains 1% max HP per second into her frost shield."
+   },
+   {
+    "id": "SnowQueen_ThreeHearts",
+    "on": "target",
+    "icon": "A frosted heart outline, pulsing",
+    "duration_s": null,
+    "sound": "the_snow_queen/splinter_three",
+    "desc": "3 heart splinters: C freezes them solid, and her next M1 can be the Second Kiss."
+   },
+   {
+    "id": "SnowQueen_Frozen",
+    "on": "target",
+    "icon": "Clear ice with a frost rose",
+    "duration_s": 1.0,
+    "sound": "the_snow_queen/frozen",
+    "desc": "Stunned: 1.0 s from C, 1.2 s from Eternity!, 1.5 s from the Third Kiss."
+   },
+   {
+    "id": "SnowQueen_Forgotten",
+    "on": "target",
+    "icon": "A frost rose on the brow",
+    "duration_s": 4,
+    "sound": "the_snow_queen/forget",
+    "desc": "The Second Kiss: hotbar icons and cooldown timers vanish (moves still work); heart splinters last 10 s longer."
+   },
+   {
+    "id": "SnowQueen_FrostShield",
+    "on": "self",
+    "icon": "A glassy shell bar under her health",
+    "duration_s": null,
+    "sound": "the_snow_queen/heart_crack",
+    "desc": "Fed by the heart splinters' drain."
+   },
+   {
+    "id": "SnowQueen_Slivers",
+    "on": "self",
+    "icon": "A number of silver slivers on her Z icon (max 6)",
+    "duration_s": null,
+    "sound": "the_snow_queen/pull_stream",
+    "desc": "After a Pull, her next Z fires one sliver per splinter pulled."
+   },
+   {
+    "id": "SnowQueen_Palace",
+    "on": "zone",
+    "icon": "A 70-stud ring of aurora-lit snow walls",
+    "duration_s": 10,
+    "sound": "the_snow_queen/snow_walls",
+    "desc": "F: a heart splinter per second to enemies inside (max 3), snowflake beasts, Shatter has no cooldown."
+   }
+  ],
+  "The Headless Horseman": [
+   {
+    "id": "Horseman_Head",
+    "on": "zone",
+    "icon": "A grinning jack-o'-lantern with green eyes, a 12 s ring and a small HP bar",
+    "duration_s": 12,
+    "sound": "the_headless_horseman/head_land",
+    "desc": "His head on the field: his eye, and the source of C and V."
+   },
+   {
+    "id": "Horseman_HeadBroken",
+    "on": "self",
+    "icon": "A cracked, dark pumpkin with an 8 s regrow ring",
+    "duration_s": 8,
+    "sound": "the_headless_horseman/head_break",
+    "desc": "No head: C and V can't be cast until it regrows."
+   },
+   {
+    "id": "Revealed",
+    "on": "target",
+    "icon": "A green open eye",
+    "duration_s": null,
+    "sound": null,
+    "desc": "Within 30 studs of his head: shown to him through walls (45 studs while Awakened)."
+   },
+   {
+    "id": "Hunted",
+    "on": "target",
+    "icon": "A green lantern with a 4 s ring",
+    "duration_s": 4,
+    "sound": "the_headless_horseman/hunt_toll",
+    "desc": "X's quarry: the charger gains speed while they flee."
+   },
+   {
+    "id": "Burning",
+    "on": "target",
+    "icon": "An orange flame with a 2 s ring",
+    "duration_s": 2,
+    "sound": null,
+    "desc": "Z's pumpkin fire; a recall through them is a Payoff."
+   },
+   {
+    "id": "Terror",
+    "on": "target",
+    "icon": "A white-eyed pumpkin with a 0.8 s ring",
+    "duration_s": 0.8,
+    "sound": "the_headless_horseman/shadow_neigh",
+    "desc": "Feared: bolting 8 studs away from the head."
+   },
+   {
+    "id": "Unhorsed",
+    "on": "self",
+    "icon": "An empty saddle with a 3 s ring",
+    "duration_s": 3,
+    "sound": "the_headless_horseman/unhorsed",
+    "desc": "Thrown from the saddle by a tier 4+ hit: on foot at normal speed."
+   },
+   {
+    "id": "Galloping_Hessian",
+    "on": "self",
+    "icon": "A burning horse's head with a 16 s ring",
+    "duration_s": 16,
+    "sound": "the_headless_horseman/cannon",
+    "desc": "The F form: +40% max HP, 18-stud arcs, Z has no cooldown, recast for Back Before Daybreak."
+   }
+  ],
+  "The Pied Piper": [
+   {
+    "id": "Piper_Melody",
+    "on": "self",
+    "icon": "A staff over his head with 0-4 golden notes",
+    "duration_s": null,
+    "sound": "the_pied_piper/note_in",
+    "desc": "Notes from In Tune casts; C spends them; an off-beat cast drops them all."
+   },
+   {
+    "id": "Piper_Skipped",
+    "on": "self",
+    "icon": "A broken staff, greyed beat ring, 2-beat ring",
+    "duration_s": 1.5,
+    "sound": "the_pied_piper/skip",
+    "desc": "A hard stun or explosion skipped his tune: no In Tune casts for 2 beats."
+   },
+   {
+    "id": "In_Step",
+    "on": "target",
+    "icon": "A small golden metronome with a 3 s ring",
+    "duration_s": 3,
+    "sound": "the_pied_piper/tick",
+    "desc": "Attacks and dashes only start on his beat; drawn 2 studs toward him each beat."
+   },
+   {
+    "id": "Debt",
+    "on": "target",
+    "icon": "1-3 gold coins stacked over the head",
+    "duration_s": null,
+    "sound": "the_pied_piper/coin",
+    "desc": "Each 10% of his HP they dealt; his next In Tune move on them collects."
+   },
+   {
+    "id": "Rat_Dragged",
+    "on": "target",
+    "icon": "Grey rat glyphs at the feet with a 0.6 s ring",
+    "duration_s": 0.6,
+    "sound": "the_pied_piper/rats",
+    "desc": "Being dragged toward him by the rats (Z In Tune, Come Along, the C tide)."
+   },
+   {
+    "id": "Koppen_Door",
+    "on": "zone",
+    "icon": "A glowing stone arch with a one-beat ring",
+    "duration_s": 0.75,
+    "sound": "the_pied_piper/door_open",
+    "desc": "The open door pulling at 10 studs/s; it slams on the next beat."
+   },
+   {
+    "id": "Huntsman_Song",
+    "on": "self",
+    "icon": "A red huntsman's hat with an 8 s ring",
+    "duration_s": 8,
+    "sound": "the_pied_piper/huntsman_horn",
+    "desc": "F: beat 0.5 s, everyone within 70 studs In Step, on-beat moves free."
+   }
+  ],
+  "Rip Van Winkle": [
+   {
+    "id": "Years",
+    "on": "target",
+    "icon": "A small hourglass over the head with the count 0-20, frost-grey streaks in the hair",
+    "duration_s": null,
+    "sound": "rip_van_winkle/year_tick",
+    "desc": "+1.5% slower attacks and casts per Year; fade 2 per second after 4 s without a hit."
+   },
+   {
+    "id": "Grey_Bearded",
+    "on": "target",
+    "icon": "A long silver beard glyph at the chin, a half-length grey dash trail",
+    "duration_s": null,
+    "sound": "rip_van_winkle/grey_beard",
+    "desc": "At 20 Years: the next dash goes half as far; V hits a tier harder. Lasts until Years fall below 20."
+   },
+   {
+    "id": "Drenched",
+    "on": "target",
+    "icon": "Amber bubbles and a nodding head with a 0.8 s ring",
+    "duration_s": 0.8,
+    "sound": "rip_van_winkle/keg_burst",
+    "desc": "X: dozing (stunned); Hic! stretches it 0.4 s."
+   },
+   {
+    "id": "Toppled",
+    "on": "target",
+    "icon": "A small spinning ninepin with a 0.5 s ring",
+    "duration_s": 0.5,
+    "sound": "rip_van_winkle/ball_roll",
+    "desc": "Knocked down by a ball (Z, V, the passive's crew ball)."
+   },
+   {
+    "id": "Dozing",
+    "on": "self",
+    "icon": "Zzz over his head with a ring for the doze (1.2 s tap, up to 3 s hold)",
+    "duration_s": 1.2,
+    "sound": "rip_van_winkle/snore",
+    "desc": "C: 50% less damage, can't act; the glen ages everything around him."
+   },
+   {
+    "id": "Twenty_Years",
+    "on": "self",
+    "icon": "A clock face with hands spinning, a 3 s ring",
+    "duration_s": 3,
+    "sound": "rip_van_winkle/seasons",
+    "desc": "F: asleep, 60% less damage; 20% of his max HP wakes him early."
+   },
+   {
+    "id": "Wide_Awake",
+    "on": "self",
+    "icon": "A gold thunderbolt over a silver beard, an 8 s ring",
+    "duration_s": 8,
+    "sound": "rip_van_winkle/sky_crack",
+    "desc": "After F's thunderclap: +25% damage."
+   }
+  ],
+  "The Kitsune": [
+   {
+    "id": "Kitsune_Tails",
+    "on": "self",
+    "icon": "Nine tail pips fanned over the health bar, gold at nine",
+    "duration_s": null,
+    "sound": "the_kitsune/tail_grow",
+    "desc": "+3% damage per tail; each stores a wisp. Tier 4+ hits and stuns cost 2; fade 1 per 8 s out of combat."
+   },
+   {
+    "id": "Foxfire_Wisps",
+    "on": "self",
+    "icon": "Small blue flames orbiting her waist",
+    "duration_s": null,
+    "sound": "the_kitsune/tail_grow",
+    "desc": "Spent by C (all), the Z hold and the V hold; X widens 2 studs per wisp."
+   },
+   {
+    "id": "Possessed",
+    "on": "target",
+    "icon": "A fox-mask glyph with a 3 s ring, blue foxfire at the feet",
+    "duration_s": 3,
+    "sound": "the_kitsune/possess",
+    "desc": "Their next dash goes half as far and veers 4 studs toward her."
+   },
+   {
+    "id": "Dazzled",
+    "on": "target",
+    "icon": "A white starburst over the eyes with a 0.8 s ring",
+    "duration_s": 0.8,
+    "sound": "the_kitsune/blaze",
+    "desc": "X: stunned (1.0 s from the hold)."
+   },
+   {
+    "id": "Killing_Stone",
+    "on": "zone",
+    "icon": "A black rock with a straw shrine rope and an 18-stud violet haze, 6 s ring",
+    "duration_s": 6,
+    "sound": "the_kitsune/poison_hiss",
+    "desc": "Tier 1 poison per second inside 18 studs; touching the stone: tier 2 and a 12-stud throw."
+   },
+   {
+    "id": "Golden_Fox",
+    "on": "self",
+    "icon": "A white fox mask with a gold rim, 15 s ring and the remaining bound charges",
+    "duration_s": 15,
+    "sound": "the_kitsune/nine_tails",
+    "desc": "F form: +40% max HP, tail sweeps, a wisp every 2 s; each 2 tails lost cost 2 s."
+   }
+  ],
+  "The Little Match Girl": [
+   {
+    "id": "Match_Box",
+    "on": "self",
+    "icon": "A matchbox with 20 matchstick pips over the health bar, glowing orange, gold or white-gold",
+    "duration_s": null,
+    "sound": "the_little_match_girl/refill",
+    "desc": "Matches left; each move strikes some; refills to 20 after Grandmother, or 1 per 1.5 s out of combat."
+   },
+   {
+    "id": "Brightness",
+    "on": "self",
+    "icon": "The box's glow: Ember (orange), Flame (gold), Blaze (white-gold, flickering)",
+    "duration_s": null,
+    "sound": "the_little_match_girl/flame_up",
+    "desc": "Flame +20% damage and area; Blaze +45% damage and area, burns last twice as long."
+   },
+   {
+    "id": "Burning",
+    "on": "target",
+    "icon": "A small match flame over the head with a timer ring, scarlet embers at the feet",
+    "duration_s": 3,
+    "sound": "the_little_match_girl/fuse",
+    "desc": "Z fuse burn (3 s, 6 s at Blaze); the M1 finisher's smoulder is the same icon for 2 s."
+   },
+   {
+    "id": "Last_Star",
+    "on": "target",
+    "icon": "A white star over the head with a 0.8 s ring",
+    "duration_s": 0.8,
+    "sound": "the_little_match_girl/brightest_star",
+    "desc": "V: stunned by the last, brightest star (1.2 s from the recast)."
+   },
+   {
+    "id": "Grandmother",
+    "on": "self",
+    "icon": "A grandmother of white light in a shawl of stars, 5 s ring (60 s cooldown ring on the box)",
+    "duration_s": 5,
+    "sound": "the_little_match_girl/hero_Grandmother",
+    "desc": "Absorbs 30% of incoming damage and heals her 3% max HP per second; once per 60 s."
+   },
+   {
+    "id": "Iron_Stove",
+    "on": "zone",
+    "icon": "A black iron stove with brass knobs and a 12-stud warm glow, 3 s ring",
+    "duration_s": 3,
+    "sound": "the_little_match_girl/stove_puff",
+    "desc": "X hold: heals her 3% max HP per second within 12 studs, scorches enemies beside it, then a 20-stud implosion (pull 8)."
+   },
+   {
+    "id": "Candle_Tree",
+    "on": "zone",
+    "icon": "A gold 40-stud ring under a candlelit fir (1 s marker), then falling stars for 2 s",
+    "duration_s": 3,
+    "sound": "the_little_match_girl/tree_chime",
+    "desc": "V: stars fall across the area from 1.0 s; the last one seeks the lowest-health enemy inside."
+   },
+   {
+    "id": "Carried_Up",
+    "on": "self",
+    "icon": "Grandmother's shawl of stars with a 6 s ring",
+    "duration_s": 6,
+    "sound": "the_little_match_girl/hero_F",
+    "desc": "F: flying 25 studs up, heals 4% max HP per second, rains starlight; Set Down Gently ends it early."
+   }
+  ],
+  "King Arthur": [
+   {
+    "id": "Round_Table",
+    "on": "self",
+    "icon": "Twelve seat pips round his portrait (gold = Sworn ally, silver-blue = spectral knight)",
+    "duration_s": null,
+    "sound": "king_arthur/seat_filled",
+    "desc": "+2.5% damage per filled seat (max +30%); scales X reach, C heal, V knights, F echo-blades."
+   },
+   {
+    "id": "Sworn",
+    "on": "target",
+    "icon": "A small gold seat glyph at the ally's feet and a gold thread to Arthur",
+    "duration_s": null,
+    "sound": "king_arthur/seat_filled",
+    "desc": "Allies within 35 studs: 10% less damage, 40% less damage over time within 15 studs of him."
+   },
+   {
+    "id": "Spectral_Knight",
+    "on": "self",
+    "icon": "A silver-blue knight silhouette in a seat pip, fading 8 s after combat",
+    "duration_s": 8,
+    "sound": "king_arthur/seat_filled",
+    "desc": "Fills an empty seat when no ally is Sworn: one every 3 s in combat, max 6."
+   },
+   {
+    "id": "Kneel",
+    "on": "target",
+    "icon": "A gold ring pressing them to one knee, 0.6 s ring; then a chained-boot icon, 1.5 s ring",
+    "duration_s": 0.6,
+    "sound": "king_arthur/kneel",
+    "desc": "Can't act 0.6 s, then no jump or dash 1.5 s; +15% from Arthur's next hit."
+   },
+   {
+    "id": "Dazzled",
+    "on": "target",
+    "icon": "A white sun over the head with a 2 s ring",
+    "duration_s": 2,
+    "sound": "king_arthur/thunderclap",
+    "desc": "C: far vision washes white beyond 15 studs."
+   },
+   {
+    "id": "Sought",
+    "on": "target",
+    "icon": "A gold chalice over the head with a 6 s ring, outlined through walls",
+    "duration_s": 6,
+    "sound": "king_arthur/quest_ride",
+    "desc": "C hold: revealed and +12% damage from Arthur and Sworn allies."
+   },
+   {
+    "id": "Knight_of_the_Table",
+    "on": "target",
+    "icon": "A gold surcoat with a red dragon on the ally, 8 s ring",
+    "duration_s": 8,
+    "sound": "king_arthur/seat_filled",
+    "desc": "X hold: fills two seats, a 12% shield, +15% to enemies he made Kneel."
+   },
+   {
+    "id": "Sword_in_the_Stone",
+    "on": "zone",
+    "icon": "A grey stone and anvil with the sword in it and a ring of gold letters, 4 s ring",
+    "duration_s": 4,
+    "sound": "king_arthur/stone_burst",
+    "desc": "Z: where he lands if he draws; the hold version slows enemies within 10 studs by 30%."
+   },
+   {
+    "id": "Scabbard_Ward",
+    "on": "self",
+    "icon": "A gold scabbard over the health bar with a 3 s ring (45 s cooldown)",
+    "duration_s": 3,
+    "sound": "king_arthur/scabbard_ward",
+    "desc": "Worth Ten Swords: the save at 25% health and a 12% ward."
+   }
+  ],
+  "Anansi": [
+   {
+    "id": "Story_Held",
+    "on": "self",
+    "icon": "A gold page tab over the key that stole it, with the stolen move's icon and a 12 s ring; a glowing page on his back",
+    "duration_s": 12,
+    "sound": "anansi/steal_page",
+    "desc": "The next press of that key tells the stolen move instead (Fable strength, tier cap 4, cc cap 1.0 s)."
+   },
+   {
+    "id": "Robbed",
+    "on": "target",
+    "icon": "A torn gold page over the head, 2 s",
+    "duration_s": 2,
+    "sound": "anansi/steal_page",
+    "desc": "Shows who just lost a Story to him (their move is copied, not removed)."
+   },
+   {
+    "id": "Tied",
+    "on": "target",
+    "icon": "A gold-beaded violet string from them to his hands, 3 s ring",
+    "duration_s": 3,
+    "sound": "anansi/strings_fan",
+    "desc": "Z: pulled 12 studs on the recast; any melee hit on the string cuts it."
+   },
+   {
+    "id": "Bonked",
+    "on": "target",
+    "icon": "Gold stars and drum glyphs circling the head, 0.6 s ring",
+    "duration_s": 0.6,
+    "sound": "anansi/bonk",
+    "desc": "Z recast: stunned when two tied enemies collide."
+   },
+   {
+    "id": "Snared",
+    "on": "target",
+    "icon": "Hung upside down in a silk loop, spinning slowly, 1.0 s ring",
+    "duration_s": 1.0,
+    "sound": "anansi/sapling_ping",
+    "desc": "X: can't act and take +15% from Anansi (0.6 s from the recast, 0.8 s from the hold lash)."
+   },
+   {
+    "id": "Gummed",
+    "on": "target",
+    "icon": "Amber drips on the feet, 1.5 s ring",
+    "duration_s": 1.5,
+    "sound": "anansi/gum_squelch",
+    "desc": "M1 4th hit: slowed 20%."
+   },
+   {
+    "id": "Glued",
+    "on": "target",
+    "icon": "Amber gum stretched like taffy from the hands to the doll, 1.0 s ring",
+    "duration_s": 1.0,
+    "sound": "anansi/gum_squelch",
+    "desc": "C: the attacker who touched the doll (or hit him in the gum coat) is rooted."
+   },
+   {
+    "id": "Swallowed",
+    "on": "target",
+    "icon": "A little calabash icon over the cast bar",
+    "duration_s": 5,
+    "sound": "anansi/hornet_buzz",
+    "desc": "V: their first move inside the rain fizzles and goes on half cooldown; its Story waits on V."
+   },
+   {
+    "id": "Story_Spider",
+    "on": "self",
+    "icon": "A gold spider over the portrait with a 14 s ring and four page slots",
+    "duration_s": 14,
+    "sound": "anansi/talking_drum",
+    "desc": "F form: eight silk limbs, 1.25x size, +40% bonus health; every hit steals; ends in the box snap."
+   },
+   {
+    "id": "In_the_Rafters",
+    "on": "self",
+    "icon": "A small spider on a thread by the portrait while clinging",
+    "duration_s": null,
+    "sound": "anansi/cling",
+    "desc": "Passive: clinging to a wall or ceiling, name tag hidden beyond 30 studs, +15% on the first move launched from it."
+   }
+  ],
+  "Scheherazade": [
+   {
+    "id": "Scheherazade_Cliffhanger",
+    "on": "self",
+    "icon": "A gold bookmark with the key's letter, circling the lamp",
+    "duration_s": 6,
+    "sound": "scheherazade/bookmark",
+    "desc": "A held finale (up to 3; unlimited and untimed during the F night)."
+   },
+   {
+    "id": "Scheherazade_Nesting",
+    "on": "self",
+    "icon": "A gold bar filling under the bookmarks",
+    "duration_s": 1,
+    "sound": "scheherazade/nest",
+    "desc": "The next finale told inside this second nests (+20%)."
+   },
+   {
+    "id": "Hooked",
+    "on": "target",
+    "icon": "A gold hook over an open book, with a timer ring",
+    "duration_s": 6,
+    "sound": "scheherazade/bookmark",
+    "desc": "Hit by an opening: seen through walls by her, +10% from that finale."
+   },
+   {
+    "id": "Jinni_Jar",
+    "on": "target",
+    "icon": "A rattling brass jar with a gold seal",
+    "duration_s": 6,
+    "sound": "scheherazade/jar_rattle",
+    "desc": "The Z finale launches the wearer; a dash roll shakes it loose after 0.5 s."
+   },
+   {
+    "id": "Gold_Word",
+    "on": "target",
+    "icon": "A small gold glyph",
+    "duration_s": 6,
+    "sound": "scheherazade/gold_word",
+    "desc": "Pops for a small extra hit on her next finale."
+   },
+   {
+    "id": "Frozen_Sketch",
+    "on": "target",
+    "icon": "A gold-ink outline of the frozen pose",
+    "duration_s": 0.8,
+    "sound": "scheherazade/rooster",
+    "desc": "Caught by the hush: frozen mid-swing."
+   },
+   {
+    "id": "Palace_Inside",
+    "on": "zone",
+    "icon": "Six gold arches on the ground",
+    "duration_s": 6,
+    "sound": "scheherazade/hero_V",
+    "desc": "26-stud palace: 30% slow inside until the finale carries it off."
+   },
+   {
+    "id": "Thousand_Nights",
+    "on": "zone",
+    "icon": "A crescent moon over a 70-stud dome; a sky lamp per held finale",
+    "duration_s": 10,
+    "sound": "scheherazade/book_open",
+    "desc": "Her cooldowns recover twice as fast; finales never tell themselves until dawn."
+   }
+  ],
+  "Medusa": [
+   {
+    "id": "Stone",
+    "on": "target",
+    "icon": "A marble eye with 1-5 pips; the pips drain while they look away",
+    "duration_s": null,
+    "sound": "medusa/stone_tick",
+    "desc": "-6% speed per stack; at 5 they Petrify. Sheds 2 per second while looking away."
+   },
+   {
+    "id": "Petrified",
+    "on": "target",
+    "icon": "A white statue silhouette with a timer ring",
+    "duration_s": 1.0,
+    "sound": "medusa/stone_crack",
+    "desc": "A statue: can't act, takes 20% less damage (1.2 s from V, 1.5 s from The Last Reflection)."
+   },
+   {
+    "id": "Stone_Immune",
+    "on": "target",
+    "icon": "A greyed, cracked marble eye",
+    "duration_s": 6,
+    "sound": "medusa/shed",
+    "desc": "Just broke free of Petrify: no Stone for 6 s."
+   },
+   {
+    "id": "Facing_Lock",
+    "on": "target",
+    "icon": "A green serpent coiled under a chin, with a thread to her eyes",
+    "duration_s": 1.0,
+    "sound": "medusa/coil",
+    "desc": "Camera and body locked on her; they can still move and attack (0.5 s from the X hold)."
+   },
+   {
+    "id": "Monument",
+    "on": "target",
+    "icon": "A statue on a plinth",
+    "duration_s": 4,
+    "sound": "medusa/stone_crack",
+    "desc": "V hold: their statue holds her gaze; teammates who face it build Stone."
+   },
+   {
+    "id": "Gorgon_Unveiled",
+    "on": "self",
+    "icon": "A gold-winged Gorgon face",
+    "duration_s": 10,
+    "sound": "medusa/eye_flash",
+    "desc": "F: 1.2x size, 80-stud gaze; The Last Reflection is ready."
+   },
+   {
+    "id": "Mirrored_Shields",
+    "on": "zone",
+    "icon": "Eight bronze shields in a ring",
+    "duration_s": 10,
+    "sound": "medusa/shields_rise",
+    "desc": "Each shield carries her gaze; each breaks after 3 hits or one move."
+   }
+  ],
+  "Jack and the Beanstalk": [
+   {
+    "id": "Anger",
+    "on": "self",
+    "icon": "The Giant's frowning face behind a cloud, filling 0-100",
+    "duration_s": null,
+    "sound": "jack_and_the_beanstalk/grumble",
+    "desc": "+15 per move hit, +5 per M1 hit; Fee, Fi, Fo at 25, 50, 75; Fum at 100 (80 when Awakened). Fades 5/s after 6 s without a theft."
+   },
+   {
+    "id": "Giants_Target",
+    "on": "target",
+    "icon": "A gold coin with a boot print",
+    "duration_s": null,
+    "sound": "jack_and_the_beanstalk/coin",
+    "desc": "The enemy Jack hit most recently: where the next Fum lands."
+   },
+   {
+    "id": "Fum_Shadow",
+    "on": "target",
+    "icon": "A swelling cloud shadow with a timer ring",
+    "duration_s": 1.2,
+    "sound": "jack_and_the_beanstalk/sniff",
+    "desc": "The boot comes down here: 20-stud circle, tier 4, 0.8 s knockdown (26 studs when Awakened)."
+   },
+   {
+    "id": "Weighed_Down",
+    "on": "target",
+    "icon": "A patched gold sack on their back",
+    "duration_s": 2,
+    "sound": "jack_and_the_beanstalk/clonk",
+    "desc": "After a 0.6 s flatten: no jumping or dashing, 25% slower."
+   },
+   {
+    "id": "Blamed",
+    "on": "target",
+    "icon": "The gold coin outlined in red, a pointing hatchet",
+    "duration_s": 6,
+    "sound": "jack_and_the_beanstalk/whistle",
+    "desc": "X recast: the next Fum stomps them whoever Jack hits after."
+   },
+   {
+    "id": "Heard",
+    "on": "target",
+    "icon": "A gold outline and a little harp",
+    "duration_s": 2,
+    "sound": "jack_and_the_beanstalk/harp",
+    "desc": "Revealed (no invisibility or disguise); every hit they land on Jack adds +10 Anger."
+   },
+   {
+    "id": "In_The_Pot",
+    "on": "self",
+    "icon": "A copper pot with its lid",
+    "duration_s": 1.5,
+    "sound": "jack_and_the_beanstalk/lid",
+    "desc": "No damage; each hit on the pot bongs (attacker dazed 0.4 s, max 1.2 s; +15 Anger)."
+   },
+   {
+    "id": "Hidden",
+    "on": "self",
+    "icon": "A tiny Jack with a finger to his lips",
+    "duration_s": null,
+    "sound": "jack_and_the_beanstalk/hide",
+    "desc": "20+ studs above an enemy: out of their lock-on, name tag hidden."
+   },
+   {
+    "id": "Beanstalk",
+    "on": "zone",
+    "icon": "A twisting green stalk",
+    "duration_s": 10,
+    "sound": "jack_and_the_beanstalk/thwump",
+    "desc": "45 studs tall; falls after 3 hits or one move, bringing him down with it."
+   },
+   {
+    "id": "Giant_Climbing",
+    "on": "zone",
+    "icon": "A pair of patched boots on a stalk",
+    "duration_s": 6,
+    "sound": "jack_and_the_beanstalk/boot",
+    "desc": "F: the boot stomps his latest target every 1.5 s (every 1 s when Awakened)."
+   }
+  ],
+  "Hansel and Gretel": [
+   {
+    "id": "Together",
+    "on": "self",
+    "icon": "Two hands clasped under a white pebble",
+    "duration_s": null,
+    "sound": "hansel_and_gretel/together",
+    "desc": "Within 25 studs or joined by the trail: both +15% damage, 10% less taken."
+   },
+   {
+    "id": "Apart",
+    "on": "self",
+    "icon": "Two hands with a broken pebble chain",
+    "duration_s": null,
+    "sound": "hansel_and_gretel/apart",
+    "desc": "More than 25 studs apart with the trail broken: both deal 20% less."
+   },
+   {
+    "id": "Pebble_Trail",
+    "on": "zone",
+    "icon": "A dotted line of moon-white pebbles",
+    "duration_s": 10,
+    "sound": "hansel_and_gretel/trail",
+    "desc": "One pebble every 3 studs behind Hansel; either sibling runs 60% faster along it."
+   },
+   {
+    "id": "Tripped",
+    "on": "target",
+    "icon": "A tumbling white pebble",
+    "duration_s": 0.6,
+    "sound": "hansel_and_gretel/trip",
+    "desc": "Knocked flat and bounced 4 studs up by the pebble line (0.4 s from Skip!)."
+   },
+   {
+    "id": "Iced",
+    "on": "target",
+    "icon": "A drip of pink icing",
+    "duration_s": 2,
+    "sound": "hansel_and_gretel/crumble",
+    "desc": "Inside the crumbled house: 30% slower (0.6 s stun at the center)."
+   },
+   {
+    "id": "Sugar_Crystal",
+    "on": "target",
+    "icon": "A pink sugar crystal",
+    "duration_s": 1.5,
+    "sound": "hansel_and_gretel/clang",
+    "desc": "Within 10 studs of the oven door when it slams: stunned."
+   },
+   {
+    "id": "Gingerbread_House",
+    "on": "zone",
+    "icon": "A little gingerbread cottage",
+    "duration_s": 8,
+    "sound": "hansel_and_gretel/hero_V",
+    "desc": "Cover: its walls block projectiles; siblings on the roof deal +25%."
+   },
+   {
+    "id": "Little_Bone",
+    "on": "self",
+    "icon": "A little bone with a 30 s cooldown ring",
+    "duration_s": 30,
+    "sound": "hansel_and_gretel/bone",
+    "desc": "Ready: the next grab, stun or root on either sibling misses."
+   }
+  ],
+  "Rumpelstiltskin": [
+   {
+    "id": "Contract_Necklace",
+    "on": "target",
+    "icon": "A scroll with one wax seal stamped with a pearl necklace",
+    "duration_s": 12,
+    "sound": "rumpelstiltskin/necklace",
+    "desc": "First contract: their newest buff is taken for 8 s (or he gains +10% damage if they have none)."
+   },
+   {
+    "id": "Contract_Ring",
+    "on": "target",
+    "icon": "A scroll with a second seal stamped with a ring",
+    "duration_s": 12,
+    "sound": "rumpelstiltskin/ring",
+    "desc": "Second contract: +2 s on each of their running cooldowns, -2 s on his."
+   },
+   {
+    "id": "Contract_Promise",
+    "on": "target",
+    "icon": "A red-gold scroll with three seals and a '?'",
+    "duration_s": 12,
+    "sound": "rumpelstiltskin/promise",
+    "desc": "Third contract: their next summon, construct or clone serves him and their next move restarts at double cooldown. One move from them on him guesses his name."
+   },
+   {
+    "id": "Name_Guessed",
+    "on": "self",
+    "icon": "A broken quill over a puff of straw",
+    "duration_s": 1.0,
+    "sound": "rumpelstiltskin/guessed",
+    "desc": "A three-contract target landed a move: their contracts void and he is stuck to the knees in the floor (stun)."
+   },
+   {
+    "id": "Nobody_Knows",
+    "on": "self",
+    "icon": "A nameplate reading '???'",
+    "duration_s": null,
+    "sound": "rumpelstiltskin/whirl",
+    "desc": "+4% damage reduction per contract held (max 20%); non-Iron-Will M1s pass through his straw whirl for 5 stamina."
+   },
+   {
+    "id": "Straw_Room",
+    "on": "zone",
+    "icon": "A ring of piled straw",
+    "duration_s": 4,
+    "sound": "rumpelstiltskin/straw",
+    "desc": "X room: 25% slow inside; 14, 18 then 22 studs when chained within 15 s."
+   },
+   {
+    "id": "Gold_Sheaf",
+    "on": "target",
+    "icon": "A sheaf of gold straw",
+    "duration_s": 0.8,
+    "sound": "rumpelstiltskin/gold",
+    "desc": "Wrapped by Turn to Gold!: stunned and signed."
+   },
+   {
+    "id": "Spun_Gold",
+    "on": "target",
+    "icon": "A gold spinning wheel",
+    "duration_s": 1.0,
+    "sound": "rumpelstiltskin/bells",
+    "desc": "Caught by The Last Turn: stunned and signed."
+   },
+   {
+    "id": "Gold_Tangle",
+    "on": "target",
+    "icon": "A tangled gold bobbin",
+    "duration_s": 2,
+    "sound": "rumpelstiltskin/reel",
+    "desc": "Z hold: slowed 30% and signed."
+   }
+  ],
+  "The Frog Prince": [
+   {
+    "id": "Iron_Bands",
+    "on": "self",
+    "icon": "A heart with three iron bands",
+    "duration_s": null,
+    "sound": "the_frog_prince/band_snap",
+    "desc": "Up to three bands (Frog only): each absorbs one hit up to 8% max health and snaps in a 10-stud shockwave; one regrows every 8 s (4 s in water or rain)."
+   },
+   {
+    "id": "Prince",
+    "on": "self",
+    "icon": "A small gold crown",
+    "duration_s": 14,
+    "sound": "the_frog_prince/curse_break",
+    "desc": "Curse broken: +20% damage, rapier M1s, Prince Z/X/C; Z and X cooldowns reset."
+   },
+   {
+    "id": "Curse_Returns",
+    "on": "self",
+    "icon": "A grey frog silhouette",
+    "duration_s": 20,
+    "sound": "the_frog_prince/curse_return",
+    "desc": "Back to a frog; the curse can't break again for 20 s."
+   },
+   {
+    "id": "Bonked",
+    "on": "target",
+    "icon": "A spinning gold ball",
+    "duration_s": 0.5,
+    "sound": "the_frog_prince/tink",
+    "desc": "Stunned by the first bounce of the golden ball."
+   },
+   {
+    "id": "Soggy_Crown",
+    "on": "target",
+    "icon": "A frog sitting on a head",
+    "duration_s": 3,
+    "sound": "the_frog_prince/slurp",
+    "desc": "He's sitting on their head: 20% slower, can't sprint, slurped 6 times."
+   },
+   {
+    "id": "In_The_Well",
+    "on": "target",
+    "icon": "A ring of mossy stones",
+    "duration_s": 1.0,
+    "sound": "the_frog_prince/plink",
+    "desc": "Dropped into the well: stunned, can't act or be targeted, then launched 18 studs up."
+   },
+   {
+    "id": "Faithful_Henry",
+    "on": "self",
+    "icon": "An iron-banded heart",
+    "duration_s": 5,
+    "sound": "the_frog_prince/henry",
+    "desc": "Prince C: Henry takes the next 2 hits aimed at the Prince, each snapping a 12-stud shockwave (knockback 10)."
+   },
+   {
+    "id": "Restored_Prince",
+    "on": "self",
+    "icon": "A crown over eight white horses",
+    "duration_s": 20,
+    "sound": "the_frog_prince/carriage",
+    "desc": "F: curse broken, +30% damage, 40% bonus health, Prince Z/X/C."
+   }
+  ],
+  "Cinderella": [
+   {
+    "id": "Belle_of_the_Ball",
+    "on": "self",
+    "icon": "A midnight-blue gown under a clock face",
+    "duration_s": 15,
+    "sound": "cinderella/ball_begin",
+    "desc": "+25% damage, +25% speed, Ball moves; the clock counts down to midnight."
+   },
+   {
+    "id": "Midnight_Clock",
+    "on": "self",
+    "icon": "A clock face at five to twelve",
+    "duration_s": 3,
+    "sound": "cinderella/clock_tick",
+    "desc": "The last 3 s of the ball: twelve chimes, then the Midnight crystal ring (knockback 12) and she is Cinder again."
+   },
+   {
+    "id": "Glass_Slipper",
+    "on": "ground",
+    "icon": "A glass slipper",
+    "duration_s": 30,
+    "sound": "cinderella/midnight",
+    "desc": "Left where she changed: step on it to start the ball again for 10 s (once); an enemy standing on it for 1 s shatters it."
+   },
+   {
+    "id": "Banked_Lentils",
+    "on": "self",
+    "icon": "Glowing lentils round the clock",
+    "duration_s": null,
+    "sound": "cinderella/dove",
+    "desc": "+0.5 s on her next ball per Cinder hit or dove-picked debuff (max +6 s)."
+   },
+   {
+    "id": "Hobbled",
+    "on": "target",
+    "icon": "A glowing blue foot",
+    "duration_s": 2,
+    "sound": "cinderella/slipper",
+    "desc": "The glass slipper won't fit: 0.6 s stun, then 35% slow and no dashing (+1 s from Squeeze! or the second Ball slipper)."
+   },
+   {
+    "id": "Ashed",
+    "on": "target",
+    "icon": "A grey ash puff",
+    "duration_s": 0.5,
+    "sound": "cinderella/ash_blind",
+    "desc": "M1 4's ash cloud: blinded."
+   },
+   {
+    "id": "Pecked",
+    "on": "target",
+    "icon": "A white feather",
+    "duration_s": null,
+    "sound": "cinderella/peck",
+    "desc": "The doves pick one buff off each enemy the ash hit."
+   },
+   {
+    "id": "Pumpkined",
+    "on": "target",
+    "icon": "A pumpkin",
+    "duration_s": 4,
+    "sound": "cinderella/twelve",
+    "desc": "V's twelfth stroke: enemy summons and constructs become harmless pumpkins, mice or lizards."
+   },
+   {
+    "id": "Princess_of_the_Kingdom",
+    "on": "self",
+    "icon": "A crown of stars",
+    "duration_s": 20,
+    "sound": "cinderella/fits",
+    "desc": "F: no clock, +35% damage, +30% speed, 40% bonus health, every Ball move, 25% bigger."
+   }
+  ],
+  "Momotaro": [
+   {
+    "id": "Momotaro_Dumplings",
+    "on": "self",
+    "icon": "A cloth pouch with 3 dumpling pips; an empty pip refills behind a ring",
+    "duration_s": 10,
+    "sound": "momotaro/dumpling_pop",
+    "desc": "Dumplings left to feed or eat; one regrows every 10 s, all refill out of combat (4 when Awakened)."
+   },
+   {
+    "id": "Momotaro_Dog",
+    "on": "self",
+    "icon": "A white dog's head in a peach-pink scarf",
+    "duration_s": 12,
+    "sound": "momotaro/bark",
+    "desc": "The Dog follows him and joins every hit (20 s when Awakened)."
+   },
+   {
+    "id": "Momotaro_Monkey",
+    "on": "self",
+    "icon": "A gold monkey's face",
+    "duration_s": 12,
+    "sound": "momotaro/chatter",
+    "desc": "The Monkey follows him, joins every hit and steals one buff per enemy it scratches."
+   },
+   {
+    "id": "Momotaro_Pheasant",
+    "on": "self",
+    "icon": "A copper-and-green pheasant in flight",
+    "duration_s": 12,
+    "sound": "momotaro/cry",
+    "desc": "The Pheasant follows him and joins every hit."
+   },
+   {
+    "id": "Peach_Strong",
+    "on": "self",
+    "icon": "An open peach blossom",
+    "duration_s": 6,
+    "sound": "momotaro/blossom_flare",
+    "desc": "+30% damage, 14-stud cleaving M1s, no knockback or grabs; the next hit is the blossom smash."
+   },
+   {
+    "id": "Momotaro_Companion",
+    "on": "target",
+    "icon": "A dumpling on a skewer (allies only)",
+    "duration_s": 12,
+    "sound": "momotaro/dumpling_pop",
+    "desc": "An ally fed a dumpling: +15% damage and the animal's gift (speed and reveal, wall-climb and a stolen buff, or a double jump and sight through walls)."
+   },
+   {
+    "id": "Momotaro_Bitten",
+    "on": "target",
+    "icon": "A paw print",
+    "duration_s": 5,
+    "sound": "momotaro/bark",
+    "desc": "Rooted 0.8 s by the Dog, then revealed through walls for 5 s."
+   },
+   {
+    "id": "Momotaro_Spotted",
+    "on": "target",
+    "icon": "A copper feather",
+    "duration_s": 4,
+    "sound": "momotaro/cry",
+    "desc": "Revealed by the Pheasant's cry."
+   },
+   {
+    "id": "Momotaro_Kneeling",
+    "on": "target",
+    "icon": "A small bowing head",
+    "duration_s": 1.0,
+    "sound": "momotaro/bow",
+    "desc": "Stunned, kneeling and bowing to Momotaro (V)."
+   },
+   {
+    "id": "Momotaro_Treasure",
+    "on": "zone",
+    "icon": "A tiny glittering chest on the ground",
+    "duration_s": 8,
+    "sound": "momotaro/treasure",
+    "desc": "Pick up: heal 6% or a dumpling."
+   }
+  ],
+  "John Henry": [
+   {
+    "id": "JohnHenry_Race",
+    "on": "self",
+    "icon": "A brass gauge with two needles (his count, the drill's pace)",
+    "duration_s": null,
+    "sound": "john_henry/gauge",
+    "desc": "His hits in the last 10 s against the drill's pace."
+   },
+   {
+    "id": "JohnHenry_Ahead",
+    "on": "self",
+    "icon": "The gauge glowing orange with AHEAD under it",
+    "duration_s": null,
+    "sound": "john_henry/ahead",
+    "desc": "+20% damage, +10% speed, the AHEAD moves."
+   },
+   {
+    "id": "JohnHenry_Behind",
+    "on": "self",
+    "icon": "The gauge glowing steel blue with BEHIND under it",
+    "duration_s": null,
+    "sound": "john_henry/behind",
+    "desc": "Moves recharge 25% faster but deal 10% less; C becomes the steam shove."
+   },
+   {
+    "id": "JohnHenry_Steel",
+    "on": "target",
+    "icon": "A steel spike with three notches (two when Ahead)",
+    "duration_s": 5,
+    "sound": "john_henry/ting",
+    "desc": "Rooted 1 s; each of his hits drives the steel a notch, and the last bursts it (0.8 s stun, launch 8)."
+   },
+   {
+    "id": "JohnHenry_Dumped",
+    "on": "target",
+    "icon": "A cracked rock",
+    "duration_s": 0.8,
+    "sound": "john_henry/tunnel",
+    "desc": "Dragged down the Big Bend tunnel and knocked down at its end."
+   },
+   {
+    "id": "JohnHenry_PollyAnn",
+    "on": "self",
+    "icon": "A small hammer in a ring of rim-light",
+    "duration_s": null,
+    "sound": "john_henry/polly_ann",
+    "desc": "While he's stunned, rooted or knocked down, Polly Ann keeps swinging: +1 to his count every 0.5 s."
+   },
+   {
+    "id": "JohnHenry_RaceF",
+    "on": "zone",
+    "icon": "A giant gauge: feet dug against the drill's nine",
+    "duration_s": 8,
+    "sound": "john_henry/gauge",
+    "desc": "The last race: every hit digs a foot; the finale's power depends on the feet."
+   },
+   {
+    "id": "JohnHenry_Monument",
+    "on": "zone",
+    "icon": "Two hammers crossed in the earth",
+    "duration_s": 8,
+    "sound": "john_henry/lay_down",
+    "desc": "Allies within 20 studs deal +15% damage; he fights bare-fisted until it fades."
+   },
+   {
+    "id": "JohnHenry_Tunnel",
+    "on": "zone",
+    "icon": "A glowing tunnel lane",
+    "duration_s": 6,
+    "sound": "john_henry/tunnel",
+    "desc": "Awakened only: the Big Bend tunnel stays open, allies run 25% faster in it."
+   }
+  ],
+  "The Firebird": [
+   {
+    "id": "Firebird_Feathers",
+    "on": "self",
+    "icon": "A fan of feather pips over her health bar, one lit per feather on the field",
+    "duration_s": null,
+    "sound": "the_firebird/shed",
+    "desc": "Feathers on the field (max 12, 18 awakened); C calls them all home."
+   },
+   {
+    "id": "Firebird_Feather",
+    "on": "zone",
+    "icon": "An upright burning feather with a 6-stud glow ring",
+    "duration_s": 15,
+    "sound": "the_firebird/stamp",
+    "desc": "Reveals and burns enemies, heals allies 1%/s; 1 s standing on it stamps it out (the hiss)."
+   },
+   {
+    "id": "Firebird_Flight",
+    "on": "self",
+    "icon": "A gold wing-arc under the feather fan",
+    "duration_s": 4,
+    "sound": "the_firebird/wingbeat",
+    "desc": "Flying at sprint speed; refills on landing; water or ice hits end it."
+   },
+   {
+    "id": "Firebird_Aglow",
+    "on": "target",
+    "icon": "A gold outline with flame wisps",
+    "duration_s": 4,
+    "sound": "the_firebird/aglow",
+    "desc": "Hit by all three Z feathers: revealed and burning; Light the Candles pays off on it."
+   },
+   {
+    "id": "Firebird_Caged",
+    "on": "target",
+    "icon": "A golden birdcage hung with bells",
+    "duration_s": 1.2,
+    "sound": "the_firebird/cage_shut",
+    "desc": "Rooted (can still attack out); revealed 4 s; bursts when it ends or on recast."
+   },
+   {
+    "id": "Firebird_Pierced",
+    "on": "target",
+    "icon": "Small feather pips stacking over the head",
+    "duration_s": 1,
+    "sound": "the_firebird/catch",
+    "desc": "Feathers recalled through them; at 4 (3 awakened) a 0.8 s stun."
+   },
+   {
+    "id": "Firebird_Dancing",
+    "on": "target",
+    "icon": "A spinning firelight ring at their feet",
+    "duration_s": 1.2,
+    "sound": "the_firebird/court_chord",
+    "desc": "Whirled along the ring, can't attack or cast (counts as a stun), then flung 12 studs."
+   },
+   {
+    "id": "Firebird_Dizzy",
+    "on": "target",
+    "icon": "Dizzy stars circling the head",
+    "duration_s": 2,
+    "sound": "the_firebird/court_chord",
+    "desc": "20% slow after the dance."
+   },
+   {
+    "id": "Firebird_Drowsy",
+    "on": "target",
+    "icon": "A slow drifting 'z'",
+    "duration_s": 2,
+    "sound": "the_firebird/lullaby",
+    "desc": "35% slow, then asleep."
+   },
+   {
+    "id": "Firebird_Asleep",
+    "on": "target",
+    "icon": "Sparkling 'z's",
+    "duration_s": 1.5,
+    "sound": "the_firebird/lullaby",
+    "desc": "Asleep until an ally's hit wakes them; the egg breaks as it ends."
+   },
+   {
+    "id": "Firebird_Gifted",
+    "on": "target",
+    "icon": "Three feathers circling an ally",
+    "duration_s": 10,
+    "sound": "the_firebird/answer",
+    "desc": "C hold: +10% damage, their hits burn; once, they can wave them and she comes (the Answer clip)."
+   }
+  ],
+  "The Thunder Sovereign": [
+   {
+    "id": "Sovereign_Overreaching",
+    "on": "target",
+    "icon": "A flickering gold crown-glint over the head",
+    "duration_s": null,
+    "sound": "thunder_sovereign/crown_glint",
+    "desc": "More than 5 studs above his feet within 100 studs: his bolts turn to them and deal +15%."
+   },
+   {
+    "id": "Sovereign_Grounded",
+    "on": "target",
+    "icon": "A gold chain of sparks round the ankles",
+    "duration_s": 1.5,
+    "sound": "thunder_sovereign/grounded",
+    "desc": "Struck down by Z: can't jump, glide or fly."
+   },
+   {
+    "id": "Sovereign_Launched",
+    "on": "target",
+    "icon": "A gold up-arrow spark",
+    "duration_s": 1.0,
+    "sound": "thunder_sovereign/thunder_snap",
+    "desc": "Launched 12 studs by the X landing (Overreaching while up)."
+   },
+   {
+    "id": "Sovereign_Seized",
+    "on": "target",
+    "icon": "A stone hand closed round them",
+    "duration_s": 1.2,
+    "sound": "thunder_sovereign/stone_wake",
+    "desc": "C hold: dragged to the ground and rooted."
+   },
+   {
+    "id": "Sovereign_Smoulder",
+    "on": "zone",
+    "icon": "A 30-stud crater with glowing orange vents",
+    "duration_s": 4,
+    "sound": "thunder_sovereign/smoulder",
+    "desc": "Tier 1 per second and 20% slow inside."
+   },
+   {
+    "id": "Sovereign_Storm",
+    "on": "zone",
+    "icon": "120 studs of violet-black sky; a gold ring under each enemy",
+    "duration_s": 9,
+    "sound": "thunder_sovereign/throne",
+    "desc": "Airborne enemies are struck; a ring and a bolt on each enemy every 1.5 s."
+   },
+   {
+    "id": "Sovereign_Throne",
+    "on": "self",
+    "icon": "A throne of thunderheads under him, with a 3 s damage meter",
+    "duration_s": 9,
+    "sound": "thunder_sovereign/throne",
+    "desc": "Hangs 50 studs up for the storm; 30% of his max health in 3 s knocks him off (Unthroned)."
+   },
+   {
+    "id": "Sovereign_Stunned",
+    "on": "target",
+    "icon": "Gold sparks spinning over the head",
+    "duration_s": 1.5,
+    "sound": "thunder_sovereign/payoff",
+    "desc": "Centre of the last thunder (1.5 s) or the V crater (0.8 s)."
+   }
+  ],
+  "The One-Eyed Wanderer": [
+   {
+    "id": "Wanderer_Debt",
+    "on": "self",
+    "icon": "A blue segment eating into his health bar from the right, chevron blue while flowing back",
+    "duration_s": null,
+    "sound": "one_eyed_wanderer/debt_return",
+    "desc": "Health paid for holds; returns at 1.5% of max health per second after 3 s without taking damage. Paying never drops him below 10%."
+   },
+   {
+    "id": "Wanderer_Runes",
+    "on": "self",
+    "icon": "Five rune pips beside the health bar; the carved runes glow along his spear shaft",
+    "duration_s": null,
+    "sound": "one_eyed_wanderer/rune_carve",
+    "desc": "+3% damage per rune carved this fight (one per paid hold), up to +15%."
+   },
+   {
+    "id": "Wanderer_SeizedRunes",
+    "on": "self",
+    "icon": "Three gold rune pips on the hold icons; the left fist glows",
+    "duration_s": null,
+    "sound": "one_eyed_wanderer/rune_carve",
+    "desc": "After the C hold: the next 3 holds cost no health."
+   },
+   {
+    "id": "Wanderer_Hanging",
+    "on": "self",
+    "icon": "Rune-light pouring down the ash trunk he hangs from",
+    "duration_s": 2.0,
+    "sound": "one_eyed_wanderer/tree_wind",
+    "desc": "C hold: rooted, 50% less damage taken, immune to stuns; ends in the 20-stud ring."
+   },
+   {
+    "id": "Wanderer_Given",
+    "on": "target",
+    "icon": "A faint blue spear-rune over the head",
+    "duration_s": 5.0,
+    "sound": "one_eyed_wanderer/given",
+    "desc": "Struck by the hold Z arc: +15% damage taken from him and his allies."
+   },
+   {
+    "id": "Wanderer_Hoisted",
+    "on": "target",
+    "icon": "Held 10 studs up in the ash branch's grip",
+    "duration_s": 1.0,
+    "sound": "one_eyed_wanderer/branch_whip",
+    "desc": "C tap: stunned in the air; The Branch Whips Down slams them."
+   },
+   {
+    "id": "Wanderer_Rooted",
+    "on": "target",
+    "icon": "Eight blue hoof-prints round the feet",
+    "duration_s": 1.0,
+    "sound": "one_eyed_wanderer/gate_stamp",
+    "desc": "Hold X eight-hoof stamp: can't move."
+   },
+   {
+    "id": "Wanderer_Chosen",
+    "on": "target",
+    "icon": "A single white-gold shaft of light",
+    "duration_s": 0.8,
+    "sound": "one_eyed_wanderer/chosen",
+    "desc": "V: the one the nine strike together (tier 5), then stunned 0.8 s."
+   },
+   {
+    "id": "Wanderer_Memory",
+    "on": "target",
+    "icon": "A black raven perched on the shoulder",
+    "duration_s": 4.0,
+    "sound": "one_eyed_wanderer/memory_perch",
+    "desc": "The last enemy hit by a rune move: he sees their move cooldowns."
+   },
+   {
+    "id": "Wanderer_Revealed",
+    "on": "target",
+    "icon": "A raven-black outline",
+    "duration_s": 2.0,
+    "sound": "one_eyed_wanderer/thought_out",
+    "desc": "Thought's flight: hidden or invisible enemies within 60 studs are shown."
+   },
+   {
+    "id": "Wanderer_ShieldmaidenGuard",
+    "on": "ally",
+    "icon": "A white-gold rider circling the ally",
+    "duration_s": 3.0,
+    "sound": "one_eyed_wanderer/horn",
+    "desc": "Hold V: each guard blocks one incoming hit and strikes the attacker back (tier 2)."
+   },
+   {
+    "id": "Wanderer_Charmed",
+    "on": "area",
+    "icon": "The World Tree's blue shadow on the ground",
+    "duration_s": 9.0,
+    "sound": "one_eyed_wanderer/chant",
+    "desc": "F: enemy projectiles stop and fall, enemies deal 25% less, allies shake off roots and stuns."
+   }
+  ],
+  "The Weigher of Hearts": [
+   {
+    "id": "Weigher_Heart",
+    "on": "enemy",
+    "icon": "A small gold scale over the head, the heart pan sinking with their last-20 s damage",
+    "duration_s": null,
+    "sound": "weigher_of_hearts/scale_tip",
+    "desc": "Each enemy's heart weight: damage they dealt in the last 20 s as a share of their own max health."
+   },
+   {
+    "id": "Weigher_Judged",
+    "on": "enemy",
+    "icon": "Gold-red scale glyph and a heavy heart over the head",
+    "duration_s": null,
+    "sound": "weigher_of_hearts/judged",
+    "desc": "Heart above 15%: +20% damage taken from him, first for the Devourer, gathers linen. Triggers the Judgement overlay."
+   },
+   {
+    "id": "Weigher_Spared",
+    "on": "enemy",
+    "icon": "A pale lapis feather over the head",
+    "duration_s": null,
+    "sound": "weigher_of_hearts/spared",
+    "desc": "Heart at 15% or below: his moves deal 15% less to them; each move that hits them heals him 4% (once per move)."
+   },
+   {
+    "id": "Weigher_Linen",
+    "on": "enemy",
+    "icon": "Up to five white linen strips wound round the body; five pips on his bar",
+    "duration_s": 4,
+    "sound": "weigher_of_hearts/linen",
+    "desc": "One strip per hit on a Judged enemy; strips fall off 4 s after his last hit."
+   },
+   {
+    "id": "Weigher_Wrapped",
+    "on": "enemy",
+    "icon": "Wound in white linen, gold knot at the chest",
+    "duration_s": 2,
+    "sound": "weigher_of_hearts/wrapped",
+    "desc": "Five strips: slowed 30%, healing halved. Payoff target for C and the V recast."
+   },
+   {
+    "id": "Weigher_ScaleShown",
+    "on": "enemy",
+    "icon": "The gold scale emblem standing over them",
+    "duration_s": 5,
+    "sound": "weigher_of_hearts/scale_tip",
+    "desc": "Z hit: their heart's weight is shown to everyone; Z recast Tip the Scale can follow."
+   },
+   {
+    "id": "Weigher_WeighingCircle",
+    "on": "ground",
+    "icon": "15-stud lapis rune circle with the feather standing point-down",
+    "duration_s": 5,
+    "sound": "weigher_of_hearts/feather_draw",
+    "desc": "Hold Z: Judged inside slowed 25% and re-weighed each second (Light tick)."
+   },
+   {
+    "id": "Weigher_Gates",
+    "on": "ground",
+    "icon": "Two lapis-and-gold pylons, the gold path between",
+    "duration_s": 6,
+    "sound": "weigher_of_hearts/gate_rise",
+    "desc": "X: passing through teleports between them and flashes the path (X_GateStep), launching 8 studs."
+   },
+   {
+    "id": "Weigher_Hall",
+    "on": "ground",
+    "icon": "30-stud ring of 42 seated judges",
+    "duration_s": 5,
+    "sound": "weigher_of_hearts/judges_rise",
+    "desc": "C: the verdict falls on the Judged inside; Spared pushed out (he heals 4% each)."
+   },
+   {
+    "id": "Weigher_Confession",
+    "on": "self",
+    "icon": "Right palm raised, a gold oath glyph at his chest",
+    "duration_s": 2,
+    "sound": "weigher_of_hearts/confession",
+    "desc": "Hold C: hits he takes add double their damage to the attacker's heart; the release judges everyone who struck him."
+   },
+   {
+    "id": "Weigher_Caught",
+    "on": "enemy",
+    "icon": "Held in the Devourer's gold jaws",
+    "duration_s": 1.2,
+    "sound": "weigher_of_hearts/jaws",
+    "desc": "V: the heaviest Judged heart is caught (tier 5); the recast flings them 20 studs."
+   },
+   {
+    "id": "Weigher_JudgeForm",
+    "on": "self",
+    "icon": "The 40-stud jackal-headed judge, the dusk-gold sky",
+    "duration_s": 14,
+    "sound": "weigher_of_hearts/dusk",
+    "desc": "F: +40% max health, claw M1 (F_ClawSweep), a weighing every 3 s (F_Weigh)."
+   },
+   {
+    "id": "Weigher_Chained",
+    "on": "enemy",
+    "icon": "A gold chain from the heart to the giant balance",
+    "duration_s": 14,
+    "sound": "weigher_of_hearts/verdict_fall",
+    "desc": "F hold: always counted Judged at each weighing; the Devourer bites them first."
+   }
+  ],
+  "The World Serpent": [
+   {
+    "id": "Serpent_Trail",
+    "on": "ground",
+    "icon": "A glowing teal ribbon on the ground, fading",
+    "duration_s": 6,
+    "sound": "world_serpent/loop_close",
+    "desc": "Laid by his body wherever he moves (and under the ground in the X hold); crossing it closes a loop."
+   },
+   {
+    "id": "Serpent_Encircled",
+    "on": "enemy",
+    "icon": "A teal coil-ring at the feet and a band round the waist",
+    "duration_s": 4,
+    "sound": "world_serpent/loop_close",
+    "desc": "Inside a closed loop: the coil is a solid wall to them; 12% of his max health to one segment opens a gap."
+   },
+   {
+    "id": "Serpent_NineSteps",
+    "on": "enemy",
+    "icon": "Nine green fang-marks circling the feet, winking out one by one",
+    "duration_s": 6,
+    "sound": "world_serpent/mark_tick",
+    "desc": "One mark per 4 studs moved, a dash ticks 3; the ninth bursts (tier 3, 0.5 s stagger, ninth_pop). Fades after 6 s standing still."
+   },
+   {
+    "id": "Serpent_Coils",
+    "on": "self",
+    "icon": "Five coil pips beside his health bar",
+    "duration_s": null,
+    "sound": "world_serpent/loop_close",
+    "desc": "Grew in the Deep: +5% M1 reach per second inside his loop (max 5) and 1.5% health regen a second; lost on leaving the loop."
+   },
+   {
+    "id": "Serpent_VenomMist",
+    "on": "ground",
+    "icon": "A green haze over a 30-stud cone",
+    "duration_s": 3,
+    "sound": "world_serpent/venom_mist",
+    "desc": "Hold Z: anyone touching it counts Nine Steps from 6."
+   },
+   {
+    "id": "Serpent_Swimming",
+    "on": "self",
+    "icon": "A sea-green ripple racing under the ground",
+    "duration_s": 2,
+    "sound": "world_serpent/ripple",
+    "desc": "Hold X: he swims up to 70 studs under the ground; the path counts as trail; he bursts up under the cursor."
+   },
+   {
+    "id": "Serpent_GreyCat",
+    "on": "self",
+    "icon": "The giant grey cat with sea-green eyes round him",
+    "duration_s": 1.5,
+    "sound": "world_serpent/purr",
+    "desc": "C: can't be knocked back, launched, pulled or grabbed; anyone who tries is stunned 0.8 s and counts from 6. Hold: up to 3 s, drawing a 25-stud circle."
+   },
+   {
+    "id": "Serpent_Stunned",
+    "on": "enemy",
+    "icon": "Grey paw-print over the head",
+    "duration_s": 0.8,
+    "sound": "world_serpent/paw",
+    "desc": "Tried to move the cat. Payoff target for the Uncoil recast."
+   },
+   {
+    "id": "Serpent_Crater",
+    "on": "ground",
+    "icon": "A 30-stud crater ringed with trail; a 50-stud surge outside",
+    "duration_s": 4,
+    "sound": "world_serpent/crash",
+    "desc": "V: Encircles everyone inside; the surge knocks enemies outside 18 studs away."
+   },
+   {
+    "id": "Serpent_Girdle",
+    "on": "self",
+    "icon": "The 120-stud serpent ringing the field, sea flooding in, venom rain",
+    "duration_s": 12,
+    "sound": "world_serpent/flood",
+    "desc": "F: Encircles everyone inside (1.5 s gap), 20% slow, venom rain; head and tail strikes (F_Strike); tightens 15 studs every 3 s (F_Tighten). Hold: no gap, 80 studs, 9 s."
+   }
+  ],
+  "The Broken Moon": [
+   {
+    "id": "Moon_Alignment",
+    "on": "self",
+    "icon": "Three moon pieces over her portrait, the lit one glowing, a 12 s ring",
+    "duration_s": 12,
+    "sound": "broken_moon/wheel",
+    "desc": "Crescent / Half / Full; turns every 12 s and on C. Plays AlignCrescent / AlignHalf / AlignFull with its own note."
+   },
+   {
+    "id": "Moon_Grounded",
+    "on": "enemy",
+    "icon": "A silver weight-ring at the feet",
+    "duration_s": 1.5,
+    "sound": "broken_moon/glass_chime",
+    "desc": "Z under Full: slammed down and can't jump."
+   },
+   {
+    "id": "Moon_Weightless",
+    "on": "enemy",
+    "icon": "Floating, a violet ring under the feet",
+    "duration_s": 1,
+    "sound": "broken_moon/align_half",
+    "desc": "C under Half: lifted weightless. Payoff target for Crash Down, Turn Again and Fling Them Out."
+   },
+   {
+    "id": "Moon_Pinned",
+    "on": "enemy",
+    "icon": "A silver light band round the ankles",
+    "duration_s": 0.6,
+    "sound": "broken_moon/road",
+    "desc": "Crossed her Z hold road (once each)."
+   },
+   {
+    "id": "Moon_Road",
+    "on": "ground",
+    "icon": "A 70-stud ribbon of pale moonlight with drifting motes",
+    "duration_s": 5,
+    "sound": "broken_moon/road",
+    "desc": "Hold Z: allies on it +25% speed; enemies crossing it pinned 0.6 s."
+   },
+   {
+    "id": "Moon_InOrbit",
+    "on": "enemy",
+    "icon": "Circling her in the debris belt, a rose streak",
+    "duration_s": 1.2,
+    "sound": "broken_moon/orbit",
+    "desc": "V: stunned in orbit, then flung 30 studs (45 Crescent, slammed under Full)."
+   },
+   {
+    "id": "Moon_Shield",
+    "on": "ally",
+    "icon": "A cracked silver disc over the shielded",
+    "duration_s": 6,
+    "sound": "broken_moon/shield_crack",
+    "desc": "Half (5% on touch), C hold (up to 30%, bursts on release), F (40% for 6 s); 25% stronger under Half."
+   },
+   {
+    "id": "Moon_Lantern",
+    "on": "ally",
+    "icon": "Moonlit health bar over allies within 40 studs",
+    "duration_s": null,
+    "sound": "broken_moon/mist",
+    "desc": "She sees their health and moves 30% faster toward any below 30%."
+   },
+   {
+    "id": "Moon_Hover",
+    "on": "self",
+    "icon": "Legs together, toes pointed, silver dust below",
+    "duration_s": 1.5,
+    "sound": "broken_moon/mist",
+    "desc": "She falls at 60% speed and can hover 1.5 s (Hover)."
+   }
+  ],
+  "The Fire-Thief": [
+   {
+    "id": "FireThief_Fire",
+    "on": "self",
+    "icon": "Ember pips (0-10) beside the health bar; embers in his chest",
+    "duration_s": null,
+    "sound": "fire_thief/steal",
+    "desc": "Banked Fire; never lost on a knockdown."
+   },
+   {
+    "id": "FireThief_Kindled",
+    "on": "self",
+    "icon": "The fennel stalk, lit",
+    "duration_s": null,
+    "sound": "fire_thief/kindle",
+    "desc": "5+ Fire: his M1s ignite for 2 s."
+   },
+   {
+    "id": "FireThief_Regrow",
+    "on": "self",
+    "icon": "A broken chain link with a green pulse",
+    "duration_s": null,
+    "sound": "fire_thief/regrow",
+    "desc": "While stunned, rooted, grabbed or slowed: 3% health per second."
+   },
+   {
+    "id": "Robbed",
+    "on": "target",
+    "icon": "An ember with a downward arrow",
+    "duration_s": 3,
+    "sound": "fire_thief/steal",
+    "desc": "Their running cooldowns were lengthened (0.4 s per hit, 1.2 s from Z)."
+   },
+   {
+    "id": "Chained",
+    "on": "target",
+    "icon": "A chain link",
+    "duration_s": 1.5,
+    "sound": "fire_thief/chain_clank",
+    "desc": "Rooted to the peak; loses 1 Fire every 0.5 s if he doesn't call the eagle."
+   },
+   {
+    "id": "Ignited",
+    "on": "target",
+    "icon": "A small orange flame",
+    "duration_s": 2,
+    "sound": "fire_thief/kindle",
+    "desc": "Burning from a Kindled M1 (3 s from the Z hold stream)."
+   },
+   {
+    "id": "Gifted",
+    "on": "target",
+    "icon": "A gold open hand (shown on the ally)",
+    "duration_s": 6,
+    "sound": "fire_thief/give",
+    "desc": "On the ally he gave Fire to: their next hits ignite and they carry the shield."
+   }
+  ],
+  "The Lord Below": [
+   {
+    "id": "LordBelow_Below",
+    "on": "self",
+    "icon": "The lower half of the two-layer badge lit",
+    "duration_s": 3,
+    "sound": "lord_below/below_hum",
+    "desc": "Below: untargetable, 60% speed; the ripple shows where he is."
+   },
+   {
+    "id": "LordBelow_Garnet",
+    "on": "self",
+    "icon": "Garnet slots in a small crown (0-3)",
+    "duration_s": null,
+    "sound": "lord_below/garnet",
+    "desc": "Each garnet absorbs one hit of up to 8% of his max health."
+   },
+   {
+    "id": "Seeded",
+    "on": "target",
+    "icon": "A garnet seed with a count (1-6)",
+    "duration_s": 8,
+    "sound": "lord_below/seed_stick",
+    "desc": "Seeds from Z; six makes Bound Below."
+   },
+   {
+    "id": "BoundBelow",
+    "on": "target",
+    "icon": "A split pomegranate",
+    "duration_s": 8,
+    "sound": "lord_below/bound",
+    "desc": "C reaches them from 40 studs; surfacing beside them roots them half under for 1 s."
+   },
+   {
+    "id": "Duel",
+    "on": "target",
+    "icon": "A dark glass pane",
+    "duration_s": 4,
+    "sound": "lord_below/duel_glass",
+    "desc": "Dragged Below: no one above can touch either duellist."
+   },
+   {
+    "id": "Chasm",
+    "on": "zone",
+    "icon": "A violet rift line on the ground",
+    "duration_s": 4,
+    "sound": "lord_below/rift_groan",
+    "desc": "Pulls everyone within 12 studs of the edge at 4 studs/s."
+   }
+  ],
+  "The Grey-Eyed Strategist": [
+   {
+    "id": "Studied",
+    "on": "target",
+    "icon": "A small move icon (Z X C V F) with one or two silver ticks under the enemy's name",
+    "duration_s": null,
+    "sound": "grey_eyed_strategist/studied",
+    "desc": "That enemy move deals 25% less to her (40% at two ticks) and shows its hitbox to her 0.3 s early; C turns it back."
+   },
+   {
+    "id": "GuidedHome",
+    "on": "target",
+    "icon": "A silver owl-eye glyph with a thin thread",
+    "duration_s": 4,
+    "sound": "grey_eyed_strategist/mark",
+    "desc": "The next attack aimed within 20 studs curves to them, pierces and deals +25% (6 s if they last cast a Studied move)."
+   },
+   {
+    "id": "GreyEyed_Dome",
+    "on": "self",
+    "icon": "A golden dome",
+    "duration_s": 1.5,
+    "sound": "grey_eyed_strategist/dome",
+    "desc": "X hold: rooted inside the dome, -50% damage taken; every move that strikes it is Studied."
+   },
+   {
+    "id": "Stalled",
+    "on": "target",
+    "icon": "A grey cloud",
+    "duration_s": 2,
+    "sound": "grey_eyed_strategist/stall",
+    "desc": "X recast: pushed 10 studs and slowed 40%."
+   },
+   {
+    "id": "GreyEyed_Mirror",
+    "on": "self",
+    "icon": "A round bronze mirror",
+    "duration_s": 0.8,
+    "sound": "grey_eyed_strategist/shield_up",
+    "desc": "C: guarding from the front; the first move to touch it is Studied or turned back."
+   },
+   {
+    "id": "WoodenHorse",
+    "on": "zone",
+    "icon": "A wooden horse",
+    "duration_s": 6,
+    "sound": "grey_eyed_strategist/wheels",
+    "desc": "V: climbable cover with 25% of her max health; bursts (25-stud ring) on recast or when broken."
+   },
+   {
+    "id": "Victory",
+    "on": "zone",
+    "icon": "A winged figure in a laurel ring",
+    "duration_s": 10,
+    "sound": "grey_eyed_strategist/victory_wings",
+    "desc": "F: allies inside share Studied; Victory dives on casters of Studied moves."
+   },
+   {
+    "id": "Laurel",
+    "on": "target",
+    "icon": "A laurel crown (ally)",
+    "duration_s": 2,
+    "sound": "grey_eyed_strategist/laurel",
+    "desc": "F: an ally crowned every 2 s deals +20% damage."
+   },
+   {
+    "id": "GreyEyed_Armor",
+    "on": "self",
+    "icon": "A bronze plate over the health bar",
+    "duration_s": null,
+    "sound": "grey_eyed_strategist/rearm",
+    "desc": "Armor worth 15% of max health that absorbs damage first; rebuilds after 8 s out of combat."
+   }
+  ],
+  "The Smith of the Burning Mountain": [
+   {
+    "id": "Smith_Heat",
+    "on": "self",
+    "icon": "A 10-notch anvil gauge (red, orange, white)",
+    "duration_s": null,
+    "sound": "smith_of_the_burning_mountain/heat_tick",
+    "desc": "Heat 0-10 from hits; moves spend it on forged pieces; 10 makes a Masterwork."
+   },
+   {
+    "id": "Smith_Masterwork",
+    "on": "self",
+    "icon": "A gold hammer star",
+    "duration_s": null,
+    "sound": "smith_of_the_burning_mountain/masterwork",
+    "desc": "At 10 Heat: the next piece forged is +50%."
+   },
+   {
+    "id": "Greaves",
+    "on": "target",
+    "icon": "Bronze greaves",
+    "duration_s": 12,
+    "sound": "smith_of_the_burning_mountain/tink",
+    "desc": "Z hold: +25% speed and one free 20-stud dash (on him or an ally)."
+   },
+   {
+    "id": "WorldShield",
+    "on": "target",
+    "icon": "A round shield with a blue rim",
+    "duration_s": 12,
+    "sound": "smith_of_the_burning_mountain/shield_done",
+    "desc": "C: absorbs 20% of max health, blocks projectiles from the front, bursts on breaking."
+   },
+   {
+    "id": "CrestedHelm",
+    "on": "target",
+    "icon": "A crested helm",
+    "duration_s": 12,
+    "sound": "smith_of_the_burning_mountain/shield_done",
+    "desc": "C hold: the next stun on the wearer is ignored."
+   },
+   {
+    "id": "Burning",
+    "on": "target",
+    "icon": "An ember",
+    "duration_s": 2,
+    "sound": "smith_of_the_burning_mountain/forge_blow",
+    "desc": "Z sparks: burn damage over 2 s."
+   },
+   {
+    "id": "Bound",
+    "on": "target",
+    "icon": "A gold shackle",
+    "duration_s": 1.5,
+    "sound": "smith_of_the_burning_mountain/bonds",
+    "desc": "V throne: rooted by invisible bonds."
+   },
+   {
+    "id": "Netted",
+    "on": "target",
+    "icon": "A bronze mesh",
+    "duration_s": 5,
+    "sound": "smith_of_the_burning_mountain/bonds",
+    "desc": "V hold: hoisted 1.2 s, then revealed to everyone for 5 s."
+   },
+   {
+    "id": "Throne",
+    "on": "zone",
+    "icon": "A golden throne",
+    "duration_s": 20,
+    "sound": "smith_of_the_burning_mountain/throne_rise",
+    "desc": "Seizes the first enemy within 10 studs; an ally may sit 2 s for -40% damage and repairs."
+   },
+   {
+    "id": "MoltenCrater",
+    "on": "zone",
+    "icon": "A molten ring",
+    "duration_s": 5,
+    "sound": "smith_of_the_burning_mountain/crater",
+    "desc": "X: tier 1 damage per second inside 25 studs."
+   },
+   {
+    "id": "Lamed",
+    "on": "self",
+    "icon": "A dragging foot",
+    "duration_s": 3,
+    "sound": "smith_of_the_burning_mountain/limp",
+    "desc": "After the crater: 20% slower (X_LamedWalk)."
+   },
+   {
+    "id": "BronzeGiant",
+    "on": "zone",
+    "icon": "A bronze giant",
+    "duration_s": 14,
+    "sound": "smith_of_the_burning_mountain/giant_step",
+    "desc": "F: three laps of a 120-stud ring, boulders every 2 s at his mark, then the red-hot embrace."
+   }
+  ],
+  "The Feathered Serpent": [
+   {
+    "id": "FS_Departed",
+    "on": "self",
+    "icon": "A jade feather swirl with a draining bar",
+    "duration_s": 6,
+    "sound": "feathered_serpent/depart",
+    "desc": "Departed as wind: 1.8x sprint, through enemies, not single-target lockable, 50% from area moves, cannot attack (X 6 s, V hang 4 s, F 6 s)."
+   },
+   {
+    "id": "FS_ReturnPower",
+    "on": "self",
+    "icon": "The six-feather ring, one gold feather per second gone",
+    "duration_s": null,
+    "sound": "feathered_serpent/return_charge",
+    "desc": "Next move +10% damage and +5% area per second gone, up to +60% (full at 3 s at dawn and dusk); spent by the next move."
+   },
+   {
+    "id": "FS_FullReturn",
+    "on": "self",
+    "icon": "A white-gold shield-star on the next move's key",
+    "duration_s": null,
+    "sound": "feathered_serpent/full_return",
+    "desc": "A full Return: the next move is unstoppable; the shoulder plumes flare and stay lit until it lands."
+   },
+   {
+    "id": "FS_MorningStar",
+    "on": "self",
+    "icon": "A small sunrise glyph",
+    "duration_s": 120,
+    "sound": "feathered_serpent/dawn",
+    "desc": "Passive at dawn and dusk: Return power fills in 3 s; projectiles 15% faster and ignore wind."
+   },
+   {
+    "id": "FS_Gathering",
+    "on": "zone",
+    "icon": "A growing swirl of jade feathers on the ground",
+    "duration_s": 6,
+    "sound": "feathered_serpent/wind_loop",
+    "desc": "Under him while he is Departed: its ring grows with his Return power and shows where the Return will land."
+   },
+   {
+    "id": "FS_Carried",
+    "on": "target",
+    "icon": "A jade wind-ribbon",
+    "duration_s": 1,
+    "sound": "feathered_serpent/serpent_hiss",
+    "desc": "Z: carried 12 studs along the serpent's S (pulled 12 studs back toward him by The Road Turns Back)."
+   },
+   {
+    "id": "FS_Launched",
+    "on": "target",
+    "icon": "A rising feather",
+    "duration_s": 1.2,
+    "sound": "feathered_serpent/return_gust",
+    "desc": "Launched 8 studs by the Return gust or the bone ring: the combo window."
+   },
+   {
+    "id": "FS_Powered",
+    "on": "target",
+    "icon": "A gold feather with the percent",
+    "duration_s": 1,
+    "sound": "feathered_serpent/payoff",
+    "desc": "Struck by a Return-powered move: shows how much power it carried."
+   },
+   {
+    "id": "FS_Shards",
+    "on": "zone",
+    "icon": "Glittering bone shards with turquoise glyphs",
+    "duration_s": 4,
+    "sound": "feathered_serpent/shatter",
+    "desc": "C Shatter: anyone stepping on the shards trips for 0.4 s."
+   },
+   {
+    "id": "FS_BoneWall",
+    "on": "zone",
+    "icon": "A ring of standing bones",
+    "duration_s": 5,
+    "sound": "feathered_serpent/bones_erupt",
+    "desc": "C without Shatter (or the hold with no fallen ally): the bones stand as walls."
+   },
+   {
+    "id": "FS_Raised",
+    "on": "target",
+    "icon": "A bone glyph in a column of jade light",
+    "duration_s": 2,
+    "sound": "feathered_serpent/raise_ally",
+    "desc": "C hold: a fallen ally rises where they fell at 30% health (45% awakened), once per ally every 3 minutes."
+   },
+   {
+    "id": "FS_Pyre",
+    "on": "zone",
+    "icon": "Turquoise and gold flames with ash-birds",
+    "duration_s": 3,
+    "sound": "feathered_serpent/pyre",
+    "desc": "V: ash-birds peck within 15 studs (tier 2); hold: he stands in it with 40% less damage, each second counting 2 s gone."
+   },
+   {
+    "id": "FS_StarMarker",
+    "on": "zone",
+    "icon": "A gold marker, 30 studs (V) or 40 studs (F)",
+    "duration_s": 1.2,
+    "sound": "feathered_serpent/star_call",
+    "desc": "Where the morning star (1 s) or the serpent's arrival (1.2 s) will land: leave it."
+   },
+   {
+    "id": "FS_Stunned",
+    "on": "target",
+    "icon": "Circling gold feathers",
+    "duration_s": 1.5,
+    "sound": "feathered_serpent/comet",
+    "desc": "Stunned by the comet (1 s), a serpent dive (1 s) or the arrival crash (1.5 s)."
+   }
+  ],
+  "The Shapeshifting Trickster": [
+   {
+    "id": "Trickster_Shape",
+    "on": "self",
+    "icon": "The shape wheel: fly, salmon, seal or mare segment lit",
+    "duration_s": null,
+    "sound": "shapeshifting_trickster/shift",
+    "desc": "In an animal shape: its own M1 and one trick on recasting X."
+   },
+   {
+    "id": "Trickster_TrickReady",
+    "on": "self",
+    "icon": "A trick pip on the shape's segment",
+    "duration_s": null,
+    "sound": "shapeshifting_trickster/trick",
+    "desc": "The shape's trick is unspent (once per shape; every 6 s when awakened)."
+   },
+   {
+    "id": "Trickster_Crack",
+    "on": "self",
+    "icon": "A crack bar under the wheel",
+    "duration_s": null,
+    "sound": "shapeshifting_trickster/shape_broken",
+    "desc": "The biggest single hit taken in this shape; at 15% of max health the shape breaks."
+   },
+   {
+    "id": "Trickster_NotMyNeck",
+    "on": "self",
+    "icon": "A neck with a 45 s ring",
+    "duration_s": 45,
+    "sound": "shapeshifting_trickster/not_my_neck",
+    "desc": "Passive: the next hit over 25% of max health deals 25%; then 45 s to recharge."
+   },
+   {
+    "id": "Trickster_Giantess",
+    "on": "self",
+    "icon": "A grey shawl",
+    "duration_s": 3,
+    "sound": "shapeshifting_trickster/giantess",
+    "desc": "C hold: he looks like a harmless old giantess; enemies within 25 studs can't be healed or revived."
+   },
+   {
+    "id": "Trickster_Bound",
+    "on": "self",
+    "icon": "Green chains on three stones",
+    "duration_s": 10,
+    "sound": "shapeshifting_trickster/chains",
+    "desc": "F: rooted, CC-immune, 50% less damage; quakes every 2 s (1.5 s awakened)."
+   },
+   {
+    "id": "Sprigged",
+    "on": "target",
+    "icon": "A mistletoe sprig with white berries",
+    "duration_s": 4,
+    "sound": "shapeshifting_trickster/sprig_pluck",
+    "desc": "Z left lodged: the next hit on them pops another shield layer."
+   },
+   {
+    "id": "ShieldPopped",
+    "on": "target",
+    "icon": "A cracked-ice ring",
+    "duration_s": 1,
+    "sound": "shapeshifting_trickster/shield_pop",
+    "desc": "The dart (or the next hit on a Sprigged target) popped a shield layer."
+   },
+   {
+    "id": "Mocked",
+    "on": "target",
+    "icon": "A sneering orange rune-word",
+    "duration_s": 4,
+    "sound": "shapeshifting_trickster/roar_insult",
+    "desc": "C: 20% less damage to anyone but him; invisibility and disguises dropped, strongest buff halved."
+   },
+   {
+    "id": "Exposed",
+    "on": "target",
+    "icon": "A red rune-word and a through-walls outline",
+    "duration_s": 4,
+    "sound": "shapeshifting_trickster/you_jab",
+    "desc": "C recast: the singled-out target's strongest buff is stripped and they are seen through walls."
+   },
+   {
+    "id": "Netted",
+    "on": "target",
+    "icon": "Green thread with orange knots",
+    "duration_s": 1,
+    "sound": "shapeshifting_trickster/net_haul",
+    "desc": "V: dragged 15 studs toward him and rooted 1 s (1.5 s from the hold's re-formed net)."
+   },
+   {
+    "id": "Pinned",
+    "on": "target",
+    "icon": "His footprint over the net",
+    "duration_s": 2,
+    "sound": "shapeshifting_trickster/foot_stamp",
+    "desc": "V recast: rooted 2 s and unable to use movement moves."
+   },
+   {
+    "id": "AshOutline",
+    "on": "zone",
+    "icon": "A 25-stud smouldering net outline",
+    "duration_s": 2,
+    "sound": "shapeshifting_trickster/net_whirl",
+    "desc": "V hold: after 2 s the gods' net re-forms from the ashes and snaps shut (tier 5)."
+   },
+   {
+    "id": "TremorLines",
+    "on": "zone",
+    "icon": "Green-orange fault lines rippling out",
+    "duration_s": 0.6,
+    "sound": "shapeshifting_trickster/quake",
+    "desc": "F: 0.6 s before each quake across 120 studs; jump to avoid the knockdown."
+   },
+   {
+    "id": "Chained",
+    "on": "target",
+    "icon": "A green shackle",
+    "duration_s": 1,
+    "sound": "shapeshifting_trickster/chains",
+    "desc": "F: attackers who hit him while he is bound are rooted 1 s."
+   }
+  ],
+  "The Sun Who Sails": [
+   {
+    "id": "Sun_Hour",
+    "on": "self",
+    "icon": "The 12-hour dial with the gold boat on the current hour",
+    "duration_s": null,
+    "sound": "sun_who_sails/hour_tick",
+    "desc": "The hour: Day (1-6) burns, Night (7-12) coils and pins with 15% less damage taken."
+   },
+   {
+    "id": "Sun_Day",
+    "on": "self",
+    "icon": "A gold sun disc",
+    "duration_s": null,
+    "sound": "sun_who_sails/sunrise",
+    "desc": "Day hours: +15% damage, burns 3 s; the Day face of each move."
+   },
+   {
+    "id": "Sun_Night",
+    "on": "self",
+    "icon": "A lapis ring of stars",
+    "duration_s": null,
+    "sound": "sun_who_sails/sunset",
+    "desc": "Night hours: moves coil and pin, 15% less damage taken; the Night face of each move."
+   },
+   {
+    "id": "Sun_Age",
+    "on": "self",
+    "icon": "The age bar under the dial",
+    "duration_s": null,
+    "sound": "sun_who_sails/hour_tick",
+    "desc": "Passive: +2% damage reduction per hour since Sunrise (max +22%); he idles old, leaning on an unseen staff, late in the dial."
+   },
+   {
+    "id": "Sun_Sunrise",
+    "on": "self",
+    "icon": "A rising sun with rays",
+    "duration_s": 3,
+    "sound": "sun_who_sails/sunrise",
+    "desc": "Passing hour 12: 30-stud flare (tier 2), cleanse, heal 8%, 20% faster for 3 s."
+   },
+   {
+    "id": "Sun_Burn",
+    "on": "target",
+    "icon": "A gold heat shimmer",
+    "duration_s": 3,
+    "sound": "sun_who_sails/sunspear",
+    "desc": "Day hits burn for 3 s."
+   },
+   {
+    "id": "Sun_Tether",
+    "on": "target",
+    "icon": "A rope of stars to his hand",
+    "duration_s": 2,
+    "sound": "sun_who_sails/harpoon",
+    "desc": "Z Night: tethered; Haul Them In pulls them 20 studs. Broken by 70 studs or line of sight."
+   },
+   {
+    "id": "Sun_Pinned",
+    "on": "target",
+    "icon": "A white-gold knife at their feet",
+    "duration_s": 1.5,
+    "sound": "sun_who_sails/knives",
+    "desc": "V Night: rooted 1.5 s (ended early by The Ring Drawn Tight's pull)."
+   },
+   {
+    "id": "Sun_Glint",
+    "on": "zone",
+    "icon": "A 35-stud ring of glinting knives",
+    "duration_s": 0.8,
+    "sound": "sun_who_sails/knives",
+    "desc": "V: where the knives (or noon blades) fall in 0.8 s: leave it."
+   },
+   {
+    "id": "Sun_Knockdown",
+    "on": "target",
+    "icon": "A lioness paw",
+    "duration_s": 0.8,
+    "sound": "sun_who_sails/lioness",
+    "desc": "C Day: the last pounce (and Let Her Rage) knocks down."
+   },
+   {
+    "id": "Sun_Cobra",
+    "on": "target",
+    "icon": "A rearing blue cobra",
+    "duration_s": 4,
+    "sound": "sun_who_sails/cobra",
+    "desc": "C Night on him or an ally: a 15% max health shield; the cobra spits fire at attackers (tier 2)."
+   },
+   {
+    "id": "Sun_RedBeer",
+    "on": "zone",
+    "icon": "A shining red lake",
+    "duration_s": 5,
+    "sound": "sun_who_sails/eye_wake",
+    "desc": "C hold: enemies inside are drowsy: 35% slower, moves 0.3 s slower to come out."
+   },
+   {
+    "id": "Sun_Gates",
+    "on": "zone",
+    "icon": "Twelve glowing gates in a 120-stud ring",
+    "duration_s": 12,
+    "sound": "sun_who_sails/night_fall",
+    "desc": "F: serpent strikes (0.8 s markers), sunfire rings (0.6 s), the dawn glow (1.2 s)."
+   }
+  ],
+  "???": [
+   {
+    "id": "OG_Dominion",
+    "on": "self",
+    "icon": "A thin white crown on his portrait",
+    "duration_s": null,
+    "sound": "outer_god/dominion_in",
+    "desc": "In darkness: +20% damage, 1% max health regen per second, hidden from minimap and lock-on beyond 30 studs, Dominion effects on every move."
+   },
+   {
+    "id": "OG_DominionBroken",
+    "on": "self",
+    "icon": "The crown with a gap",
+    "duration_s": null,
+    "sound": "outer_god/dominion_out",
+    "desc": "A light carves a 12-stud circle of ordinary ground out of his Dominion while it burns."
+   },
+   {
+    "id": "OG_EmperorsNight",
+    "on": "zone",
+    "icon": "A starless dome with a hairline white rim",
+    "duration_s": 6,
+    "sound": "outer_god/night_falls",
+    "desc": "Z: 100 studs of night; it is Dominion. Enemies see again 1 s after leaving it."
+   },
+   {
+    "id": "OG_Blind",
+    "on": "target",
+    "icon": "A closed eye",
+    "duration_s": 6,
+    "sound": "outer_god/night_falls",
+    "desc": "Z: sight limited to 4 studs, nameplates, health bars, minimap, lock-on and damage numbers hidden."
+   },
+   {
+    "id": "OG_Pinhole",
+    "on": "zone",
+    "icon": "A black pinhole with faint stars",
+    "duration_s": 0.3,
+    "sound": "outer_god/pinhole",
+    "desc": "X: where he is about to unfold, 0.3 s ahead."
+   },
+   {
+    "id": "OG_Door",
+    "on": "zone",
+    "icon": "A 3-stud black disc with a white rim",
+    "duration_s": 8,
+    "sound": "outer_god/door_back",
+    "desc": "X hold: the open door; X again steps back through it (breaks after 3 hits)."
+   },
+   {
+    "id": "OG_Stagger",
+    "on": "target",
+    "icon": "A crease",
+    "duration_s": 0.4,
+    "sound": "shared/impact_medium",
+    "desc": "X: the first hit within 1 s of arriving deals tier 3 and staggers."
+   },
+   {
+    "id": "OG_Tithed",
+    "on": "target",
+    "icon": "Their own star, dimmed",
+    "duration_s": 12,
+    "sound": "outer_god/tithe",
+    "desc": "C: 15% of each stat drawn to him (Dominion 20 s); every hit they land on him takes back 3%."
+   },
+   {
+    "id": "OG_Tribute",
+    "on": "self",
+    "icon": "Up to 3 small dimmed stars",
+    "duration_s": 12,
+    "sound": "outer_god/tithe",
+    "desc": "C: the stats he holds from each tithed enemy; the empty ring glows while he holds any."
+   },
+   {
+    "id": "OG_CastDown",
+    "on": "target",
+    "icon": "A palm of night",
+    "duration_s": 0.6,
+    "sound": "outer_god/cast_down",
+    "desc": "C recast: knocked down at his feet."
+   },
+   {
+    "id": "OG_Silenced",
+    "on": "target",
+    "icon": "A snuffed candle with a curl of white smoke",
+    "duration_s": 2.5,
+    "sound": "outer_god/snuff",
+    "desc": "V: constellation moves silenced, their last move back on full cooldown, their star dark in the server sky (Dominion: also blind 1.5 s)."
+   },
+   {
+    "id": "OG_LastStar",
+    "on": "target",
+    "icon": "A pinched-out star",
+    "duration_s": 4,
+    "sound": "outer_god/last_star",
+    "desc": "V recast: this one star out for 4 s; every other silence from the cone ends."
+   },
+   {
+    "id": "OG_StarFlicker",
+    "on": "target",
+    "icon": "A flickering star over the chest",
+    "duration_s": 6,
+    "sound": "outer_god/scepter_tap",
+    "desc": "M1 finisher: their next constellation move's cooldown +1 s (once per target every 6 s)."
+   },
+   {
+    "id": "OG_Eye",
+    "on": "zone",
+    "icon": "A vast closed eye of night",
+    "duration_s": 8,
+    "sound": "outer_god/eye_open",
+    "desc": "F: 150 studs of Dominion; no enemy F under it; a gaze every second (white ring 0.5 s ahead); the final weight on all under open sky."
+   },
+   {
+    "id": "OG_Outlined",
+    "on": "self",
+    "icon": "His silhouette in white",
+    "duration_s": 1,
+    "sound": "outer_god/outlined",
+    "desc": "Any hit on him outlines him in white for 1 s, even in his own dark."
+   }
   ]
  }
 }

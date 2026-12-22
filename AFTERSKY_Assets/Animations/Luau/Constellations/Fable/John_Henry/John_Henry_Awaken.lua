@@ -21,6 +21,8 @@ return {
 		{ t = 3.41, name = "ModelSwap" },
 		{ t = 3.41, name = "VFX_Awaken" },
 		{ t = 3.41, name = "VFX_Awaken_6" },
+		{ t = 3.41, name = "StageEnd" },
+		{ t = 3.41, name = "TailStart" },
 		{ t = 3.78, name = "VFX_Awaken_7" },
 		{ t = 4.93, name = "VFX_Awaken_8" },
 		{ t = 5.23, name = "VFX_Awaken_9" },
@@ -929,5 +931,5 @@ return {
 			LeftHand = { r = { 17.7, -13.9, -11.7 } },
 		} },
 	},
-	notes = "Kneeling on his hammer, swaying to the work song, rising into a slow windmill wind-up and the slam (swap), hammer to the shoulder, two stomps, ready.",
+	notes = "Kneeling on his hammer, swaying to the work rhythm, rising into a slow windmill wind-up and the slam (swap), hammer to the shoulder, two stomps, ready.",
 }

@@ -14,7 +14,7 @@ on its own beats. This page is how to turn that into working combat in Roblox. R
 | `data/power_animations.json` | The same spec as data (one record per move, with clip lengths and every marker time) | Tests and tools |
 | `Power_Animations/stills/<Kit>_<Key>.jpg` | The 3-frame strip of every move | Side-by-side checks in Studio |
 | `../Animations/Previews/Constellations/<Grade>/<Kit>/<Kit>_Showcase.mp4` | Each kit's showcase reel: every move in an arena with training dummies at real range (floor grid 10 studs, rings 25 studs apart). Chapter times in `Showcase_Chapters.json` | The reference for timing, scale and hit reactions |
-| `../Animations/AFTERSKY_Animations.rbxmx` | The runtime and all 1,452 animations (1,077 of them power clips) | Drag into Studio |
+| `../Animations/AFTERSKY_Animations.rbxmx` | The runtime and all 2,059 animations (1,684 of them power clips) | Drag into Studio |
 | `../Animations/README.md` | Runtime manual: DataAnimator, AnimationReplication, PowerVFX (sections 2, 3, 6) | API details |
 | `../Animations/Spec/Constellation_Powers.md`, `Powers_VFX.md` | What every clip does (the choreographer's note), its length and markers; every effect recipe in full | Deep detail |
 | `../Animations/Previews/Constellations/<Grade>/<Kit>/` | `<Clip>.jpg` contact sheet of every tap, M1 hit and Awakening (14 frames, times and markers); `<Kit>_Abilities.gif` all moves side by side | Pose-by-pose checks |

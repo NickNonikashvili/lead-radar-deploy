@@ -13,6 +13,7 @@ return {
 	style = "God Tier",
 	markers = {
 		{ t = 0.16, name = "VFX_M1_1" },
+		{ t = 0.19, name = "Hitstop_Light" },
 		{ t = 0.19, name = "HitStart" },
 		{ t = 0.41, name = "HitEnd" },
 		{ t = 0.47, name = "ComboWindow" },

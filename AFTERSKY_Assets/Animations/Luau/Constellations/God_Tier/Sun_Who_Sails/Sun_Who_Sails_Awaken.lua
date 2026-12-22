@@ -20,6 +20,8 @@ return {
 		{ t = 4.99, name = "ModelSwap" },
 		{ t = 4.99, name = "VFX_Awaken" },
 		{ t = 4.99, name = "VFX_Awaken_5" },
+		{ t = 4.99, name = "StageEnd" },
+		{ t = 4.99, name = "TailStart" },
 		{ t = 5.49, name = "VFX_Awaken_6" },
 	},
 	keys = {

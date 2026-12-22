@@ -13,10 +13,13 @@ return {
 	style = "Historical",
 	markers = {
 		{ t = 0.5, name = "VFX_Awaken_1" },
+		{ t = 1.2, name = "SFX_Awaken_1" },
 		{ t = 2.1, name = "VFX_Awaken_2" },
 		{ t = 2.61, name = "ModelSwap" },
 		{ t = 2.61, name = "VFX_Awaken" },
 		{ t = 2.61, name = "VFX_Awaken_3" },
+		{ t = 2.61, name = "StageEnd" },
+		{ t = 2.61, name = "TailStart" },
 		{ t = 3.01, name = "VFX_Awaken_4" },
 		{ t = 3.31, name = "VFX_Awaken_5" },
 		{ t = 3.71, name = "VFX_Awaken_6" },

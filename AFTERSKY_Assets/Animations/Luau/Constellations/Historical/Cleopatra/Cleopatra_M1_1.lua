@@ -5,13 +5,14 @@ return {
 	name = "Cleopatra_M1_1",
 	group = "Constellations/Historical/Cleopatra",
 	path = "Constellations/Historical/Cleopatra/Cleopatra_M1_1",
-	length = 0.98,
+	length = 0.92,
 	loop = false,
 	priority = "Action",
 	mask = "full",
 	weapon = "none",
 	style = "Historical",
 	markers = {
+		{ t = 0.3, name = "Hitstop_Light" },
 		{ t = 0.3, name = "HitStart" },
 		{ t = 0.3, name = "VFX_M1_1" },
 		{ t = 0.4, name = "HitEnd" },
@@ -119,7 +120,7 @@ return {
 		{ t = 0.255, ease = "Cubic", dir = "Out", pose = {
 			Head = { r = { -16.4, 24.2, 0 } },
 		} },
-		{ t = 0.3, ease = "Linear", pose = {
+		{ t = 0.3, ease = "Cubic", dir = "Out", pose = {
 			LowerTorso = { r = { 12, -16, 0 }, p = { 0, -0.5, 0 } },
 			RightUpperLeg = { r = { 4.2, 0, 29.2 } },
 			RightLowerLeg = { r = { -96.6, 0, 0 } },
@@ -136,44 +137,10 @@ return {
 			LeftLowerArm = { r = { 91, 0, 0 } },
 			LeftHand = { r = { 94.8, -60.7, -46.6 } },
 		} },
-		{ t = 0.33, ease = "Linear", pose = {
-			LowerTorso = { r = { 12, -16, 0 }, p = { 0.01, -0.52, 0 } },
-			RightUpperLeg = { r = { 4.2, 0, 29.1 } },
-			RightLowerLeg = { r = { -98.2, 0, 0 } },
-			RightFoot = { r = { 112.1, 0.2, -28.3 } },
-			LeftUpperLeg = { r = { 41.6, 0, -15.7 } },
-			LeftLowerLeg = { r = { -71, 0, 0 } },
-			LeftFoot = { r = { 17.5, -6.6, 12.6 } },
-			UpperTorso = { r = { 10.5, -9.7, -0.5 } },
-			Head = { r = { -13.7, 19.5, 0.2 } },
-			RightUpperArm = { r = { -30, 0.9, 46.1 } },
-			RightLowerArm = { r = { 81.6, 0, 0 } },
-			RightHand = { r = { -80, 0, 0 } },
-			LeftUpperArm = { r = { -79.9, 41, 4.9 } },
-			LeftLowerArm = { r = { 91, 0, 0 } },
-			LeftHand = { r = { 94.8, -60.7, -46.6 } },
-		} },
-		{ t = 0.36, ease = "Cubic", dir = "Out", pose = {
-			LowerTorso = { r = { 12, -16, 0 }, p = { 0, -0.5, 0 } },
-			RightUpperLeg = { r = { 4.2, 0, 29.2 } },
-			RightLowerLeg = { r = { -96.6, 0, 0 } },
-			RightFoot = { r = { 110.5, 0.2, -28.4 } },
-			LeftUpperLeg = { r = { 40.6, 0, -14.9 } },
-			LeftLowerLeg = { r = { -69.3, 0, 0 } },
-			LeftFoot = { r = { 16.8, -5.8, 12.3 } },
-			UpperTorso = { r = { 10, -10, 0 } },
-			Head = { r = { -13.1, 19.5, 0 } },
-			RightUpperArm = { r = { -31.7, 1.4, 44.3 } },
-			RightLowerArm = { r = { 81.4, 0, 0 } },
-			RightHand = { r = { -80, 0, 0 } },
-			LeftUpperArm = { r = { -79.9, 41, 4.9 } },
-			LeftLowerArm = { r = { 91, 0, 0 } },
-			LeftHand = { r = { 94.8, -60.7, -46.6 } },
-		} },
-		{ t = 0.505, ease = "Linear", pose = {
+		{ t = 0.445, ease = "Linear", pose = {
 			UpperTorso = { r = { 6, -8, 0 } },
 		} },
-		{ t = 0.52, ease = "Linear", pose = {
+		{ t = 0.46, ease = "Linear", pose = {
 			LowerTorso = { r = { 8, -12, 0 }, p = { 0, -0.45, 0 } },
 			RightUpperLeg = { r = { 1.6, 0, 22.6 } },
 			RightLowerLeg = { r = { -89.1, 0, 0 } },
@@ -188,10 +155,10 @@ return {
 			LeftLowerArm = { r = { 91.5, 0, 0 } },
 			LeftHand = { r = { 85.5, -56.1, -39.1 } },
 		} },
-		{ t = 0.545, ease = "Linear", pose = {
+		{ t = 0.485, ease = "Linear", pose = {
 			Head = { r = { -5.8, 15, 0 } },
 		} },
-		{ t = 0.6, ease = "Cubic", dir = "InOut", pose = {
+		{ t = 0.54, ease = "Cubic", dir = "InOut", pose = {
 			LowerTorso = { r = { 8, -12, 0 }, p = { 0, -0.45, 0 } },
 			RightUpperLeg = { r = { 1.6, 0, 22.6 } },
 			RightLowerLeg = { r = { -89.1, 0, 0 } },
@@ -208,7 +175,7 @@ return {
 			LeftLowerArm = { r = { 91.5, 0, 0 } },
 			LeftHand = { r = { 85.5, -56.1, -39.1 } },
 		} },
-		{ t = 0.98, ease = "Linear", pose = {
+		{ t = 0.92, ease = "Linear", pose = {
 			LowerTorso = { r = { 0, 0, 0 }, p = { 0, -0.12, 0 } },
 			RightUpperLeg = { r = { 13.5, 0, 4.4 } },
 			RightLowerLeg = { r = { -41.5, 0, 0 } },

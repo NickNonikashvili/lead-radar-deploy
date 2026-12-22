@@ -1,7 +1,7 @@
 {
   "name": "Archimedes_M1_4", "length": 1.31, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "staff", "style": "Historical",
-  "markers": [{"t": 0.21, "name": "VFX_M1_1"}, {"t": 0.23, "name": "HitStart"}, {"t": 0.45, "name": "HitEnd"}, {"t": 0.55, "name": "Land"}, {"t": 0.55, "name": "VFX_M1_2"}],
+  "markers": [{"t": 0.21, "name": "VFX_M1_1"}, {"t": 0.23, "name": "Hitstop_Light"}, {"t": 0.23, "name": "HitStart"}, {"t": 0.45, "name": "HitEnd"}, {"t": 0.55, "name": "Land"}, {"t": 0.55, "name": "VFX_M1_2"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

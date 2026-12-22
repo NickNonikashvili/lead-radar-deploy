@@ -56,7 +56,7 @@ local IS_SERVER = RunService:IsServer()
 function Hitstop.SecondsFor(tier, payoff)
 	local s = Hitstop.Seconds[tier] or Hitstop.Seconds.Medium
 	if payoff then
-		s += Hitstop.Seconds.Payoff
+		s = s + Hitstop.Seconds.Payoff
 	end
 	return s * Hitstop.Scale
 end

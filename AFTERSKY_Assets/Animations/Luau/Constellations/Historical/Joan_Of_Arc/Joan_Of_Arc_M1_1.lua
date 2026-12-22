@@ -5,13 +5,14 @@ return {
 	name = "Joan_Of_Arc_M1_1",
 	group = "Constellations/Historical/Joan_Of_Arc",
 	path = "Constellations/Historical/Joan_Of_Arc/Joan_Of_Arc_M1_1",
-	length = 0.96,
+	length = 0.9,
 	loop = false,
 	priority = "Action",
 	mask = "full",
 	weapon = "spear",
 	style = "Historical",
 	markers = {
+		{ t = 0.28, name = "Hitstop_Light" },
 		{ t = 0.28, name = "HitStart" },
 		{ t = 0.28, name = "VFX_M1_1" },
 		{ t = 0.38, name = "HitEnd" },
@@ -164,7 +165,7 @@ return {
 		{ t = 0.268, ease = "Linear", pose = {
 			Head = { r = { 8.4, 17.3, 0 } },
 		} },
-		{ t = 0.28, ease = "Linear", pose = {
+		{ t = 0.28, ease = "Cubic", dir = "Out", pose = {
 			LowerTorso = { r = { -14, -14, 0 }, p = { 0, -0.62, 0 } },
 			RightUpperLeg = { r = { -3.8, 0, 19.5 } },
 			RightLowerLeg = { r = { -66.7, 0, 0 } },
@@ -181,44 +182,10 @@ return {
 			LeftLowerArm = { r = { 34, 0, 0 } },
 			LeftHand = { r = { 8.6, -0.2, -2.4 } },
 		} },
-		{ t = 0.31, ease = "Linear", pose = {
-			LowerTorso = { r = { -14, -14, 0 }, p = { 0.01, -0.59, 0 } },
-			RightUpperLeg = { r = { -4.1, 0, 18.6 } },
-			RightLowerLeg = { r = { -64.5, 0, 0 } },
-			RightFoot = { r = { 109.6, -10.3, -18.4 } },
-			LeftUpperLeg = { r = { 64.6, 0, -21.5 } },
-			LeftLowerLeg = { r = { -1.2, 0, 0 } },
-			LeftFoot = { r = { -48.7, -11.4, 10.3 } },
-			UpperTorso = { r = { -5.5, -7.7, -0.5 } },
-			Head = { r = { 7.7, 16.5, 0.2 } },
-			RightUpperArm = { r = { -260.2, -79.7, -22.7 } },
-			RightLowerArm = { r = { 0, 0, 0 } },
-			RightHand = { r = { -95.2, 2.4, 36.8 } },
-			LeftUpperArm = { r = { -8, 5.6, -14.3 } },
-			LeftLowerArm = { r = { 33.9, 0, 0 } },
-			LeftHand = { r = { 8.6, -0.2, -2.4 } },
-		} },
-		{ t = 0.34, ease = "Cubic", dir = "Out", pose = {
-			LowerTorso = { r = { -14, -14, 0 }, p = { 0, -0.62, 0 } },
-			RightUpperLeg = { r = { -3.8, 0, 19.5 } },
-			RightLowerLeg = { r = { -66.7, 0, 0 } },
-			RightFoot = { r = { 111.4, -10.9, -19.2 } },
-			LeftUpperLeg = { r = { 65.4, 0, -21.1 } },
-			LeftLowerLeg = { r = { -1.2, 0, 0 } },
-			LeftFoot = { r = { -49.6, -11.3, 9.8 } },
-			UpperTorso = { r = { -6, -8, 0 } },
-			Head = { r = { 8.2, 16.5, 0 } },
-			RightUpperArm = { r = { -260.3, -79.7, -22.7 } },
-			RightLowerArm = { r = { 0, 0, 0 } },
-			RightHand = { r = { -95.2, 2.4, 36.8 } },
-			LeftUpperArm = { r = { -7.6, 5.7, -14.9 } },
-			LeftLowerArm = { r = { 34.1, 0, 0 } },
-			LeftHand = { r = { 8.6, -0.2, -2.4 } },
-		} },
-		{ t = 0.485, ease = "Linear", pose = {
+		{ t = 0.425, ease = "Linear", pose = {
 			UpperTorso = { r = { -2, -4, 0 } },
 		} },
-		{ t = 0.5, ease = "Linear", pose = {
+		{ t = 0.44, ease = "Linear", pose = {
 			LowerTorso = { r = { -8, -8, 0 }, p = { 0, -0.52, 0 } },
 			RightUpperLeg = { r = { -11.1, 0, 15.2 } },
 			RightLowerLeg = { r = { -62.1, 0, 0 } },
@@ -230,13 +197,13 @@ return {
 			RightLowerArm = { r = { 21, 0, 0 } },
 			RightHand = { r = { -95.5, -0.4, 50.1 } },
 			LeftUpperArm = { r = { -14.6, 6.1, -11.7 } },
-			LeftLowerArm = { r = { 33.6, 0, 0 } },
+			LeftLowerArm = { r = { 33.5, 0, 0 } },
 			LeftHand = { r = { 9.4, -0.2, -1.3 } },
 		} },
-		{ t = 0.525, ease = "Linear", pose = {
+		{ t = 0.465, ease = "Linear", pose = {
 			Head = { r = { 4.1, 9, 0 } },
 		} },
-		{ t = 0.58, ease = "Cubic", dir = "In", pose = {
+		{ t = 0.52, ease = "Cubic", dir = "In", pose = {
 			LowerTorso = { r = { -8, -8, 0 }, p = { 0, -0.52, 0 } },
 			RightUpperLeg = { r = { -11.1, 0, 15.2 } },
 			RightLowerLeg = { r = { -62.1, 0, 0 } },
@@ -250,13 +217,13 @@ return {
 			RightLowerArm = { r = { 21, 0, 0 } },
 			RightHand = { r = { -95.5, -0.4, 50.1 } },
 			LeftUpperArm = { r = { -14.6, 6.1, -11.7 } },
-			LeftLowerArm = { r = { 33.6, 0, 0 } },
+			LeftLowerArm = { r = { 33.5, 0, 0 } },
 			LeftHand = { r = { 9.4, -0.2, -1.3 } },
 		} },
-		{ t = 0.755, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.695, ease = "Cubic", dir = "Out", pose = {
 			UpperTorso = { r = { -1, -2, 0 } },
 		} },
-		{ t = 0.77, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.71, ease = "Cubic", dir = "Out", pose = {
 			LowerTorso = { r = { -4, -4, 0 }, p = { 0, -0.32, 0 } },
 			RightUpperLeg = { r = { 13.2, 0, 14.4 } },
 			RightLowerLeg = { r = { -102.5, 0, 0 } },
@@ -271,10 +238,10 @@ return {
 			LeftLowerArm = { r = { 33.6, 0, 0 } },
 			LeftHand = { r = { 10.1, -0.2, -1 } },
 		} },
-		{ t = 0.795, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.735, ease = "Cubic", dir = "Out", pose = {
 			Head = { r = { 2.1, 4.5, 0 } },
 		} },
-		{ t = 0.96, ease = "Linear", pose = {
+		{ t = 0.9, ease = "Linear", pose = {
 			LowerTorso = { r = { 0, 0, 0 }, p = { 0, -0.12, 0 } },
 			RightUpperLeg = { r = { 13.5, 0, 4.4 } },
 			RightLowerLeg = { r = { -41.5, 0, 0 } },
@@ -287,7 +254,7 @@ return {
 			RightUpperArm = { r = { -358.9, -9.1, 12.7 } },
 			RightLowerArm = { r = { 8.8, 0, 0 } },
 			RightHand = { r = { -62.7, 5.4, 2.3 } },
-			LeftUpperArm = { r = { -21.6, 7.2, -10.5 } },
+			LeftUpperArm = { r = { -21.6, 7.1, -10.5 } },
 			LeftLowerArm = { r = { 33.2, 0, 0 } },
 			LeftHand = { r = { 10.4, -0.2, -1 } },
 		} },

@@ -375,3 +375,55 @@ The questions as they were asked:
    - pick from the Roblox Creator Store's free audio;
    - commission a sound designer;
    - or let me synthesize **placeholder sounds** for the prototype so the reels and the test place have audio right away, to be replaced later.
+
+## 7. Rolled out to all 57 kits
+
+The three prototypes became the template, and every other kit was converted with it. What the pack holds now:
+
+| | Count |
+|---|---|
+| Power clips | **1,684** (v4 had 1,077) |
+| Moves with a follow-up press | 172 of 285 (6 of them have two follow-ups) |
+| ...that need the first part to hit | 62 |
+| ...that stay available past the 1.5 s window, up to 30 s | 46 |
+| Clips chosen by a kit state (Musashi's rings, ...) | 23 |
+| Extra clips | 234: 6 hold-M1 attacks, 46 passive actions, 71 upper-body overlays, 51 moves of a transformed form, 44 special outcomes, 16 held loops |
+| Moves whose hold version hits differently / travels differently | 205 / 47 |
+| Abilities with a harmless moment (`damage = false`) | 85 |
+| Sounds in the cue sheet / status marks | 1,391 / 508 |
+
+**Stage 1 lock** (how long a press holds the player):
+
+| Key | Average | Longest | Limit |
+|---|---|---|---|
+| Z | 1.08 s | 1.27 s | 1.3 s |
+| X | 1.18 s | 3.32 s | 1.3 s |
+| C | 1.24 s | 1.49 s | 1.5 s |
+| V | 1.34 s | 1.49 s | 1.5 s |
+| F | 3.69 s | 7.05 s | none (super armor or i-frames) |
+
+The one move over its limit is the Smith of the Burning Mountain's X (3.3 s), on purpose: he falls from the sky and can't be hit until he lands.
+
+**Checked on every kit:** feet and body stay above the floor, no joint flips, the locks above, every hit and movement marker exists, every sound is in the cue sheet, and no two clips in the pack move alike (the closest pair differs by 22.1 degrees on average per body part; the limit is 22).
+
+**Not tested yet:**
+
+- The Roblox modules (`PowerStages`, `PowerHitstop`, `PowerSFX`, `PowerStatus`, `PowerVFX`) have not been run in Roblox Studio. Test them on one kit first (Musashi), then the rest.
+- The targets in section 5 that need players (recast use, the five-second test, hitstop on or off) still need a playtest.
+- No audio exists yet: the cue sheet lists what to record or pick.
+
+**Left for game code.** The data covers hits, travel and timing. These few things it can't express:
+
+| Kit | What game code does |
+|---|---|
+| Cinderella | Z hold: the doves can catch projectiles; check for incoming ones while the clip plays. |
+| Hansel and Gretel | X hold: the rope stays taut for 3 s after the clip; keep its trip zone alive from a timer. |
+| Houdini | F: the clip swaps through three Trunks; with more on the field, repeat the swap strike once per extra Trunk. |
+| Jack and the Beanstalk | V hold: he carries the harp for 5 s; keep its effect on him from a timer. |
+| Rip Van Winkle | X hold: the scramble happens during the charge loop; move him 40 studs while the key is held. |
+| Scheherazade | Z hold: the jar trap waits 6 s; the clip marks only its landing (harmless), so its trigger is a timer and a zone. |
+| The Headless Horseman | C hold: start the move at the head's position, not the body's. |
+| The Kitsune | C hold: turn off enemy lock-on during the 2 s walk; use the stronger burst with 6 or more wisps. |
+| The Little Match Girl | X: the implosion comes 3 s after the shove (effect and sound are cued); deal that hit from a timer. |
+| The Pied Piper | C hold: the ride covers 60 studs; add 15 studs for each note spent. |
+| Tomoe Gozen | C hold: when the thrown enemy lands, use stage 2's knockdown circle; the hold's own strike only covers the lunge. |

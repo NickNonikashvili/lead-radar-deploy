@@ -1,7 +1,7 @@
 {
   "name": "The_Monkey_King_M1_5", "length": 1.3, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "staff", "style": "Fable",
-  "markers": [{"t": 0.12, "name": "VFX_M1_1"}, {"t": 0.17, "name": "VFX_M1_2"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.46, "name": "HitEnd"}, {"t": 0.56, "name": "Land"}, {"t": 0.56, "name": "VFX_M1_3"}],
+  "markers": [{"t": 0.12, "name": "VFX_M1_1"}, {"t": 0.17, "name": "VFX_M1_2"}, {"t": 0.26, "name": "Hitstop_Light"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.26, "name": "SFX_M1_1"}, {"t": 0.46, "name": "HitEnd"}, {"t": 0.56, "name": "Land"}, {"t": 0.56, "name": "VFX_M1_3"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

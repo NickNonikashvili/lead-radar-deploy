@@ -1,7 +1,7 @@
 {
   "name": "Hannibal_Awaken", "length": 8.67, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "sword_shield", "style": "Historical",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2.05, "name": "VFX_Awaken_2"}, {"t": 2.95, "name": "VFX_Awaken_3"}, {"t": 3.95, "name": "VFX_Awaken_4"}, {"t": 4.65, "name": "VFX_Windup"}, {"t": 4.65, "name": "VFX_Awaken_5"}, {"t": 5.24, "name": "ModelSwap"}, {"t": 5.24, "name": "VFX_Awaken"}, {"t": 5.24, "name": "VFX_Awaken_6"}, {"t": 6.59, "name": "VFX_Awaken_7"}, {"t": 6.89, "name": "VFX_Awaken_8"}, {"t": 7.29, "name": "VFX_Awaken_9"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2.05, "name": "VFX_Awaken_2"}, {"t": 2.95, "name": "VFX_Awaken_3"}, {"t": 3.95, "name": "VFX_Awaken_4"}, {"t": 4.65, "name": "VFX_Windup"}, {"t": 4.65, "name": "VFX_Awaken_5"}, {"t": 5.24, "name": "ModelSwap"}, {"t": 5.24, "name": "VFX_Awaken"}, {"t": 5.24, "name": "VFX_Awaken_6"}, {"t": 5.24, "name": "StageEnd"}, {"t": 5.24, "name": "TailStart"}, {"t": 6.59, "name": "VFX_Awaken_7"}, {"t": 6.89, "name": "VFX_Awaken_8"}, {"t": 7.29, "name": "VFX_Awaken_9"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

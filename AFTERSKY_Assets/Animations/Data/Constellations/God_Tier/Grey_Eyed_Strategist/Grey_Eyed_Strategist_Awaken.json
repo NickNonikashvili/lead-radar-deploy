@@ -1,7 +1,7 @@
 {
   "name": "Grey_Eyed_Strategist_Awaken", "length": 6.62, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "spear", "style": "God Tier",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2, "name": "VFX_Awaken_2"}, {"t": 3.2, "name": "VFX_Windup"}, {"t": 3.2, "name": "VFX_Awaken_3"}, {"t": 3.63, "name": "VFX_Awaken_4"}, {"t": 4.14, "name": "ModelSwap"}, {"t": 4.14, "name": "VFX_Awaken"}, {"t": 4.14, "name": "VFX_Awaken_5"}, {"t": 4.24, "name": "VFX_Awaken_6"}, {"t": 5.64, "name": "Land"}, {"t": 5.64, "name": "VFX_Awaken_7"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2, "name": "VFX_Awaken_2"}, {"t": 3.2, "name": "VFX_Windup"}, {"t": 3.2, "name": "VFX_Awaken_3"}, {"t": 3.63, "name": "VFX_Awaken_4"}, {"t": 4.14, "name": "ModelSwap"}, {"t": 4.14, "name": "VFX_Awaken"}, {"t": 4.14, "name": "VFX_Awaken_5"}, {"t": 4.14, "name": "StageEnd"}, {"t": 4.14, "name": "TailStart"}, {"t": 4.24, "name": "VFX_Awaken_6"}, {"t": 5.64, "name": "Land"}, {"t": 5.64, "name": "VFX_Awaken_7"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "In", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

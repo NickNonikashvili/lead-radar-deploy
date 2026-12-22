@@ -206,7 +206,7 @@ function PowerStatus.Start()
 	started = true
 	local acc = 0
 	RunService.Heartbeat:Connect(function(dt)
-		acc += dt
+		acc = acc + dt
 		if acc < 0.1 then
 			return
 		end

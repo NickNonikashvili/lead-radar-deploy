@@ -1,7 +1,7 @@
 {
   "name": "The_Frog_Prince_Awaken", "length": 7.4, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "none", "style": "Fable",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.3, "name": "VFX_Awaken_2"}, {"t": 2.39, "name": "VFX_Awaken_3"}, {"t": 2.84, "name": "VFX_Awaken_4"}, {"t": 3.24, "name": "VFX_Windup"}, {"t": 3.56, "name": "ModelSwap"}, {"t": 3.56, "name": "VFX_Awaken"}, {"t": 3.56, "name": "VFX_Awaken_5"}, {"t": 3.74, "name": "VFX_Awaken_6"}, {"t": 3.94, "name": "Land"}, {"t": 3.94, "name": "VFX_Awaken_7"}, {"t": 4.74, "name": "VFX_Awaken_8"}, {"t": 6.07, "name": "VFX_Awaken_9"}, {"t": 6.47, "name": "VFX_Awaken_10"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 1.3, "name": "VFX_Awaken_2"}, {"t": 2.39, "name": "VFX_Awaken_3"}, {"t": 2.84, "name": "VFX_Awaken_4"}, {"t": 3.24, "name": "VFX_Windup"}, {"t": 3.56, "name": "ModelSwap"}, {"t": 3.56, "name": "VFX_Awaken"}, {"t": 3.56, "name": "VFX_Awaken_5"}, {"t": 3.56, "name": "StageEnd"}, {"t": 3.56, "name": "TailStart"}, {"t": 3.74, "name": "VFX_Awaken_6"}, {"t": 3.94, "name": "Land"}, {"t": 3.94, "name": "VFX_Awaken_7"}, {"t": 4.74, "name": "VFX_Awaken_8"}, {"t": 6.07, "name": "VFX_Awaken_9"}, {"t": 6.47, "name": "VFX_Awaken_10"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

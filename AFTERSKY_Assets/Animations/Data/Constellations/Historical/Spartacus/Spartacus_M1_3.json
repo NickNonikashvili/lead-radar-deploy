@@ -1,7 +1,7 @@
 {
   "name": "Spartacus_M1_3", "length": 1.11, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "sword", "style": "Historical",
-  "markers": [{"t": 0.2, "name": "HitStart"}, {"t": 0.2, "name": "VFX_M1_1"}, {"t": 0.42, "name": "HitEnd"}, {"t": 0.48, "name": "ComboWindow"}, {"t": 0.48, "name": "VFX_M1_2"}],
+  "markers": [{"t": 0.2, "name": "Hitstop_Light"}, {"t": 0.2, "name": "HitStart"}, {"t": 0.2, "name": "VFX_M1_1"}, {"t": 0.42, "name": "HitEnd"}, {"t": 0.48, "name": "ComboWindow"}, {"t": 0.48, "name": "VFX_M1_2"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

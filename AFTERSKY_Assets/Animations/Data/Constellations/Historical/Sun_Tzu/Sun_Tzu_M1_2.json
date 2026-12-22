@@ -1,7 +1,7 @@
 {
-  "name": "Sun_Tzu_M1_2", "length": 1.08, "loop": false, "priority": "Action", "mask": "full",
+  "name": "Sun_Tzu_M1_2", "length": 1, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "none", "style": "Historical",
-  "markers": [{"t": 0.3, "name": "HitStart"}, {"t": 0.3, "name": "VFX_M1_1"}, {"t": 0.4, "name": "HitEnd"}, {"t": 0.42, "name": "ComboWindow"}],
+  "markers": [{"t": 0.3, "name": "Hitstop_Light"}, {"t": 0.3, "name": "HitStart"}, {"t": 0.3, "name": "VFX_M1_1"}, {"t": 0.4, "name": "HitEnd"}, {"t": 0.42, "name": "ComboWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
@@ -47,12 +47,12 @@
       "LeftUpperLeg": {"r": [119.1, 0, 7.6]},
       "LeftLowerLeg": {"r": [-110.1, 0, 0]},
       "LeftFoot": {"r": [2.4, 0.5, 6.5]},
-      "RightUpperArm": {"r": [6.6, 79.7, 65.5]},
-      "RightLowerArm": {"r": [16.6, 0, 0]},
+      "RightUpperArm": {"r": [5.9, 78.9, 66.6]},
+      "RightLowerArm": {"r": [18.1, 0, 0]},
       "RightHand": {"r": [-31.2, 0, 0]},
       "LeftUpperArm": {"r": [22.1, 62.9, -77.9]},
       "LeftLowerArm": {"r": [80.9, 0, 0]},
-      "LeftHand": {"r": [32.2, -31.6, -41.8]}}},
+      "LeftHand": {"r": [32.2, -31.4, -41.8]}}},
     {"t": 0.215, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-14, 13.6, 0]}}},
     {"t": 0.215, "ease": "Linear", "pose": {
@@ -73,7 +73,7 @@
       "LeftHand": {"r": [47.6, -29.9, -50]}}},
     {"t": 0.255, "ease": "Cubic", "dir": "Out", "pose": {
       "Head": {"r": [6.7, -27, 0]}}},
-    {"t": 0.3, "ease": "Linear", "pose": {
+    {"t": 0.3, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [-14, 16, 0], "p": [0, -0.89, 0]},
       "RightUpperLeg": {"r": [-39.2, 0, -5.5]},
       "RightLowerLeg": {"r": [-33.5, 0, 0]},
@@ -89,41 +89,9 @@
       "LeftUpperArm": {"r": [-5.9, 59.4, -72.1]},
       "LeftLowerArm": {"r": [85.9, 0, 0]},
       "LeftHand": {"r": [49.1, -30, -50]}}},
-    {"t": 0.34, "ease": "Linear", "pose": {
-      "LowerTorso": {"r": [-14, 16, 0], "p": [0.01, -0.89, 0]},
-      "RightUpperLeg": {"r": [-39.1, 0, -5.9]},
-      "RightLowerLeg": {"r": [-33.5, 0, 0]},
-      "RightFoot": {"r": [116.4, 2.6, 7]},
-      "LeftUpperLeg": {"r": [95, 0, 4.7]},
-      "LeftLowerLeg": {"r": [-83.5, 0, 0]},
-      "LeftFoot": {"r": [2.3, -1.3, 3.1]},
-      "UpperTorso": {"r": [-9.5, 10.3, -0.5]},
-      "Head": {"r": [5.3, -19.5, 0.2]},
-      "RightUpperArm": {"r": [24.3, 82, 48.5]},
-      "RightLowerArm": {"r": [17.4, 0, 0]},
-      "RightHand": {"r": [-40, 0, 0]},
-      "LeftUpperArm": {"r": [-4.8, 58.4, -68.7]},
-      "LeftLowerArm": {"r": [85.7, 0, 0]},
-      "LeftHand": {"r": [49.2, -31.2, -48.5]}}},
-    {"t": 0.38, "ease": "Cubic", "dir": "Out", "pose": {
-      "LowerTorso": {"r": [-14, 16, 0], "p": [0, -0.89, 0]},
-      "RightUpperLeg": {"r": [-39.2, 0, -5.5]},
-      "RightLowerLeg": {"r": [-33.5, 0, 0]},
-      "RightFoot": {"r": [116.6, 2.3, 7]},
-      "LeftUpperLeg": {"r": [95.2, 0, 5.2]},
-      "LeftLowerLeg": {"r": [-83.9, 0, 0]},
-      "LeftFoot": {"r": [2.5, -0.8, 3.1]},
-      "UpperTorso": {"r": [-10, 10, 0]},
-      "Head": {"r": [5.9, -19.5, 0]},
-      "RightUpperArm": {"r": [24, 83.9, 48]},
-      "RightLowerArm": {"r": [17.3, 0, 0]},
-      "RightHand": {"r": [-40, 0, 0]},
-      "LeftUpperArm": {"r": [-6, 59.4, -72.1]},
-      "LeftLowerArm": {"r": [85.9, 0, 0]},
-      "LeftHand": {"r": [49.2, -30.2, -50]}}},
-    {"t": 0.565, "ease": "Linear", "pose": {
+    {"t": 0.485, "ease": "Linear", "pose": {
       "UpperTorso": {"r": [-6, 6, 0]}}},
-    {"t": 0.58, "ease": "Linear", "pose": {
+    {"t": 0.5, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [-10, 12, 0], "p": [0, -0.9, 0]},
       "RightUpperLeg": {"r": [-41.5, 0, -2.9]},
       "RightLowerLeg": {"r": [-36.9, 0, 0]},
@@ -131,15 +99,15 @@
       "LeftUpperLeg": {"r": [92.6, 0, 0.4]},
       "LeftLowerLeg": {"r": [-88.9, 0, 0]},
       "LeftFoot": {"r": [6.3, -4.2, 2]},
-      "RightUpperArm": {"r": [18.6, 73.8, 45.6]},
-      "RightLowerArm": {"r": [36.5, 0, 0]},
+      "RightUpperArm": {"r": [18.7, 73, 45.8]},
+      "RightLowerArm": {"r": [37.9, 0, 0]},
       "RightHand": {"r": [-30, 0, 0]},
       "LeftUpperArm": {"r": [-6, 62.3, -71.9]},
-      "LeftLowerArm": {"r": [85.6, 0, 0]},
-      "LeftHand": {"r": [49.8, -30.5, -50]}}},
-    {"t": 0.605, "ease": "Linear", "pose": {
+      "LeftLowerArm": {"r": [85.7, 0, 0]},
+      "LeftHand": {"r": [49.7, -30.4, -50]}}},
+    {"t": 0.525, "ease": "Linear", "pose": {
       "Head": {"r": [10.6, -13.5, 0]}}},
-    {"t": 0.7, "ease": "Cubic", "dir": "In", "pose": {
+    {"t": 0.62, "ease": "Cubic", "dir": "In", "pose": {
       "LowerTorso": {"r": [-10, 12, 0], "p": [0, -0.9, 0]},
       "RightUpperLeg": {"r": [-41.5, 0, -2.9]},
       "RightLowerLeg": {"r": [-36.9, 0, 0]},
@@ -149,15 +117,15 @@
       "LeftFoot": {"r": [6.3, -4.2, 2]},
       "UpperTorso": {"r": [-6, 6, 0]},
       "Head": {"r": [10.6, -13.5, 0]},
-      "RightUpperArm": {"r": [18.6, 73.8, 45.6]},
-      "RightLowerArm": {"r": [36.5, 0, 0]},
+      "RightUpperArm": {"r": [18.7, 73, 45.8]},
+      "RightLowerArm": {"r": [37.9, 0, 0]},
       "RightHand": {"r": [-30, 0, 0]},
       "LeftUpperArm": {"r": [-6, 62.3, -71.9]},
-      "LeftLowerArm": {"r": [85.6, 0, 0]},
-      "LeftHand": {"r": [49.8, -30.5, -50]}}},
-    {"t": 0.875, "ease": "Cubic", "dir": "Out", "pose": {
+      "LeftLowerArm": {"r": [85.7, 0, 0]},
+      "LeftHand": {"r": [49.7, -30.4, -50]}}},
+    {"t": 0.795, "ease": "Cubic", "dir": "Out", "pose": {
       "UpperTorso": {"r": [-3, 3, 0]}}},
-    {"t": 0.89, "ease": "Cubic", "dir": "Out", "pose": {
+    {"t": 0.81, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [-5, 6, 0], "p": [0, -0.51, 0]},
       "RightUpperLeg": {"r": [-4, 0, 6]},
       "RightLowerLeg": {"r": [-106.5, 0, 0]},
@@ -165,15 +133,15 @@
       "LeftUpperLeg": {"r": [77.2, 0, -7.4]},
       "LeftLowerLeg": {"r": [-107, 0, 0]},
       "LeftFoot": {"r": [35, -9.4, 2.8]},
-      "RightUpperArm": {"r": [-19.4, 71.8, 43.6]},
-      "RightLowerArm": {"r": [20.2, 0, 0]},
-      "RightHand": {"r": [42.7, 11.5, 16.2]},
+      "RightUpperArm": {"r": [-20.2, 70.3, 45.3]},
+      "RightLowerArm": {"r": [22.6, 0, 0]},
+      "RightHand": {"r": [43, 6.6, 7.4]},
       "LeftUpperArm": {"r": [49.9, 90, -50]},
       "LeftLowerArm": {"r": [59.2, 0, 0]},
-      "LeftHand": {"r": [32, -31.1, -41.9]}}},
-    {"t": 0.915, "ease": "Cubic", "dir": "Out", "pose": {
+      "LeftHand": {"r": [31.9, -30.9, -41.9]}}},
+    {"t": 0.835, "ease": "Cubic", "dir": "Out", "pose": {
       "Head": {"r": [5.3, -6.8, 0]}}},
-    {"t": 1.08, "ease": "Linear", "pose": {
+    {"t": 1, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
       "RightUpperLeg": {"r": [13.5, 0, 4.4]},
       "RightLowerLeg": {"r": [-41.5, 0, 0]},
@@ -183,12 +151,12 @@
       "LeftFoot": {"r": [19.7, -1.6, 4.1]},
       "UpperTorso": {"r": [0, 0, 0]},
       "Head": {"r": [0, 0, 0]},
-      "RightUpperArm": {"r": [-33.9, 44.4, 28.5]},
-      "RightLowerArm": {"r": [13.3, 0, 0]},
-      "RightHand": {"r": [39, 9.3, 16.2]},
-      "LeftUpperArm": {"r": [38, 99, -37.2]},
+      "RightUpperArm": {"r": [-34.7, 42.7, 29.8]},
+      "RightLowerArm": {"r": [16.1, 0, 0]},
+      "RightHand": {"r": [38.6, 6.8, 8.8]},
+      "LeftUpperArm": {"r": [38, 99, -37.3]},
       "LeftLowerArm": {"r": [30.7, 0, 0]},
-      "LeftHand": {"r": [9.2, -20.2, -18.1]}}}
+      "LeftHand": {"r": [9.1, -20, -18.2]}}}
   ],
   "notes": "Drawn up tall, fan high, then dropping onto one knee as it falls diagonally to the left hip."
 }

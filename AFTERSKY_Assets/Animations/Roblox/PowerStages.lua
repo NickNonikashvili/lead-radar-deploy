@@ -140,7 +140,7 @@ function PowerStages:_cooldown(key, fraction)
 	elseif type(o.Cooldown) == "table" then
 		cd = tonumber(o.Cooldown[key]) or 0
 	end
-	cd *= fraction
+	cd = cd * fraction
 	self.CooldownUntil[key] = now() + cd
 	if o.OnCooldown then
 		task.spawn(o.OnCooldown, key, cd)

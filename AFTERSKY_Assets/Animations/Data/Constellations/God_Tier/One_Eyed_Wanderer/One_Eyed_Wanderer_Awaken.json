@@ -1,7 +1,7 @@
 {
   "name": "One_Eyed_Wanderer_Awaken", "length": 7.33, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "spear", "style": "God Tier",
-  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2.1, "name": "VFX_Awaken_2"}, {"t": 3, "name": "VFX_Awaken_3"}, {"t": 3.9, "name": "VFX_Windup"}, {"t": 4, "name": "ModelSwap"}, {"t": 4, "name": "VFX_Awaken"}, {"t": 4, "name": "VFX_Awaken_4"}, {"t": 5.65, "name": "VFX_Awaken_5"}, {"t": 6.15, "name": "VFX_Awaken_6"}],
+  "markers": [{"t": 0.6, "name": "VFX_Awaken_1"}, {"t": 2.1, "name": "VFX_Awaken_2"}, {"t": 3, "name": "VFX_Awaken_3"}, {"t": 3.9, "name": "VFX_Windup"}, {"t": 4, "name": "ModelSwap"}, {"t": 4, "name": "VFX_Awaken"}, {"t": 4, "name": "VFX_Awaken_4"}, {"t": 4, "name": "StageEnd"}, {"t": 4, "name": "TailStart"}, {"t": 5.65, "name": "VFX_Awaken_5"}, {"t": 6.15, "name": "VFX_Awaken_6"}],
   "keys": [
     {"t": 0, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},

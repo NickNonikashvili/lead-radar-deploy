@@ -14,7 +14,9 @@ return {
 	markers = {
 		{ t = 0.12, name = "VFX_M1_1" },
 		{ t = 0.17, name = "VFX_M1_2" },
+		{ t = 0.26, name = "Hitstop_Light" },
 		{ t = 0.26, name = "HitStart" },
+		{ t = 0.26, name = "SFX_M1_1" },
 		{ t = 0.46, name = "HitEnd" },
 		{ t = 0.56, name = "Land" },
 		{ t = 0.56, name = "VFX_M1_3" },

@@ -1,7 +1,7 @@
 {
-  "name": "Ada_Lovelace_M1_3", "length": 1.04, "loop": false, "priority": "Action", "mask": "full",
+  "name": "Ada_Lovelace_M1_3", "length": 0.98, "loop": false, "priority": "Action", "mask": "full",
   "weapon": "none", "style": "Historical",
-  "markers": [{"t": 0.13, "name": "VFX_M1_1"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.38, "name": "VFX_M1_2"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.48, "name": "ComboWindow"}],
+  "markers": [{"t": 0.13, "name": "VFX_M1_1"}, {"t": 0.26, "name": "Hitstop_Light"}, {"t": 0.26, "name": "HitStart"}, {"t": 0.38, "name": "VFX_M1_2"}, {"t": 0.44, "name": "HitEnd"}, {"t": 0.48, "name": "ComboWindow"}],
   "keys": [
     {"t": 0, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [0, 0, 0], "p": [0, -0.12, 0]},
@@ -103,7 +103,7 @@
       "LeftUpperArm": {"r": [-17.3, 22.3, -50.6]},
       "LeftLowerArm": {"r": [63.5, 0, 0]},
       "LeftHand": {"r": [37.8, -14.3, -30.8]}}},
-    {"t": 0.38, "ease": "Linear", "pose": {
+    {"t": 0.38, "ease": "Cubic", "dir": "Out", "pose": {
       "LowerTorso": {"r": [-8, -370, 0], "p": [0, -0.3, 0]},
       "RightUpperLeg": {"r": [56.7, 0, 7.8]},
       "RightLowerLeg": {"r": [-121.8, 0, 0]},
@@ -119,41 +119,9 @@
       "LeftUpperArm": {"r": [-13.7, 21.7, -59.9]},
       "LeftLowerArm": {"r": [61.2, 0, 0]},
       "LeftHand": {"r": [33.8, -11.6, -32.3]}}},
-    {"t": 0.41, "ease": "Linear", "pose": {
-      "LowerTorso": {"r": [-8, -370, 0], "p": [0.01, -0.32, 0]},
-      "RightUpperLeg": {"r": [56.9, 0, 7.1]},
-      "RightLowerLeg": {"r": [-123.3, 0, 0]},
-      "RightFoot": {"r": [44.4, 11, -0.6]},
-      "LeftUpperLeg": {"r": [57.4, 0, -14.6]},
-      "LeftLowerLeg": {"r": [-124.9, 0, 0]},
-      "LeftFoot": {"r": [45.5, -10.3, 3.4]},
-      "UpperTorso": {"r": [0.5, 0.3, -0.5]},
-      "Head": {"r": [2.7, 7.5, 0.2]},
-      "RightUpperArm": {"r": [91.9, 1.8, 68.9]},
-      "RightLowerArm": {"r": [18.3, 0, 0]},
-      "RightHand": {"r": [0, 0, 30]},
-      "LeftUpperArm": {"r": [-14.9, 22.4, -57.4]},
-      "LeftLowerArm": {"r": [60.9, 0, 0]},
-      "LeftHand": {"r": [34.3, -12, -31.8]}}},
-    {"t": 0.44, "ease": "Cubic", "dir": "Out", "pose": {
-      "LowerTorso": {"r": [-8, -370, 0], "p": [0, -0.3, 0]},
-      "RightUpperLeg": {"r": [56.7, 0, 7.8]},
-      "RightLowerLeg": {"r": [-121.8, 0, 0]},
-      "RightFoot": {"r": [43.1, 11.8, -0.8]},
-      "LeftUpperLeg": {"r": [57.1, 0, -13.2]},
-      "LeftLowerLeg": {"r": [-123.6, 0, 0]},
-      "LeftFoot": {"r": [44.5, -8.9, 3.2]},
-      "UpperTorso": {"r": [0, 0, 0]},
-      "Head": {"r": [3.3, 7.5, 0]},
-      "RightUpperArm": {"r": [91.6, 0.9, 69.1]},
-      "RightLowerArm": {"r": [17.3, 0, 0]},
-      "RightHand": {"r": [0, 0, 30]},
-      "LeftUpperArm": {"r": [-13.7, 21.7, -59.9]},
-      "LeftLowerArm": {"r": [61.1, 0, 0]},
-      "LeftHand": {"r": [33.8, -11.6, -32.3]}}},
-    {"t": 0.585, "ease": "Linear", "pose": {
+    {"t": 0.525, "ease": "Linear", "pose": {
       "UpperTorso": {"r": [-4, -10, 0]}}},
-    {"t": 0.6, "ease": "Linear", "pose": {
+    {"t": 0.54, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [-10, -376, 0], "p": [0, -0.55, 0]},
       "RightUpperLeg": {"r": [58.1, 0, 16.1]},
       "RightLowerLeg": {"r": [-84.3, 0, 0]},
@@ -161,15 +129,15 @@
       "LeftUpperLeg": {"r": [38.8, 0, -25.4]},
       "LeftLowerLeg": {"r": [-89.5, 0, 0]},
       "LeftFoot": {"r": [60.6, -6.3, 19.5]},
-      "RightUpperArm": {"r": [68.5, 6.5, 27.4]},
-      "RightLowerArm": {"r": [27.4, 0, 0]},
-      "RightHand": {"r": [9.4, -12.7, -33.4]},
-      "LeftUpperArm": {"r": [-32.6, 41.1, -31.3]},
-      "LeftLowerArm": {"r": [48.5, 0, 0]},
+      "RightUpperArm": {"r": [66.8, 5.5, 26.8]},
+      "RightLowerArm": {"r": [31.4, 0, 0]},
+      "RightHand": {"r": [7.5, -11.2, -26.7]},
+      "LeftUpperArm": {"r": [-32.6, 41.2, -31.3]},
+      "LeftLowerArm": {"r": [48.6, 0, 0]},
       "LeftHand": {"r": [49.3, -22.8, -46.6]}}},
-    {"t": 0.625, "ease": "Linear", "pose": {
+    {"t": 0.565, "ease": "Linear", "pose": {
       "Head": {"r": [5.8, 19.5, 0]}}},
-    {"t": 0.66, "ease": "Cubic", "dir": "InOut", "pose": {
+    {"t": 0.6, "ease": "Cubic", "dir": "InOut", "pose": {
       "LowerTorso": {"r": [-10, -376, 0], "p": [0, -0.55, 0]},
       "RightUpperLeg": {"r": [58.1, 0, 16.1]},
       "RightLowerLeg": {"r": [-84.3, 0, 0]},
@@ -179,13 +147,13 @@
       "LeftFoot": {"r": [60.6, -6.3, 19.5]},
       "UpperTorso": {"r": [-4, -10, 0]},
       "Head": {"r": [5.8, 19.5, 0]},
-      "RightUpperArm": {"r": [68.5, 6.5, 27.4]},
-      "RightLowerArm": {"r": [27.4, 0, 0]},
-      "RightHand": {"r": [9.4, -12.7, -33.4]},
-      "LeftUpperArm": {"r": [-32.6, 41.1, -31.3]},
-      "LeftLowerArm": {"r": [48.5, 0, 0]},
+      "RightUpperArm": {"r": [66.8, 5.5, 26.8]},
+      "RightLowerArm": {"r": [31.4, 0, 0]},
+      "RightHand": {"r": [7.5, -11.2, -26.7]},
+      "LeftUpperArm": {"r": [-32.6, 41.2, -31.3]},
+      "LeftLowerArm": {"r": [48.6, 0, 0]},
       "LeftHand": {"r": [49.3, -22.8, -46.6]}}},
-    {"t": 1.04, "ease": "Linear", "pose": {
+    {"t": 0.98, "ease": "Linear", "pose": {
       "LowerTorso": {"r": [0, -360, 0], "p": [0, -0.12, 0]},
       "RightUpperLeg": {"r": [13.5, 0, 4.4]},
       "RightLowerLeg": {"r": [-41.5, 0, 0]},
@@ -195,12 +163,12 @@
       "LeftFoot": {"r": [19.7, -1.6, 4.1]},
       "UpperTorso": {"r": [0, 0, 0]},
       "Head": {"r": [0, 0, 0]},
-      "RightUpperArm": {"r": [-0.2, -19.4, 18.6]},
-      "RightLowerArm": {"r": [0, 0, 0]},
-      "RightHand": {"r": [5.6, -7.6, -50.1]},
+      "RightUpperArm": {"r": [-0.3, -18.6, 18.6]},
+      "RightLowerArm": {"r": [0.3, 0, 0]},
+      "RightHand": {"r": [3.3, -6.4, -50]},
       "LeftUpperArm": {"r": [-16.6, 31.5, -1.8]},
       "LeftLowerArm": {"r": [27.3, 0, 0]},
-      "LeftHand": {"r": [19.6, -16.2, -16.7]}}}
+      "LeftHand": {"r": [19.6, -16.1, -16.7]}}}
   ],
   "notes": "A turning lash: the thread circles her on tiptoe and cracks out front."
 }

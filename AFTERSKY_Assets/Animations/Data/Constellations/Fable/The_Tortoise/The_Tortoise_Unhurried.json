@@ -1,0 +1,48 @@
+{
+  "name": "The_Tortoise_Unhurried", "length": 0.8, "loop": false, "priority": "Action", "mask": "upper",
+  "weapon": "none", "style": "Fable",
+  "markers": [{"t": 0.2, "name": "VFX_overlay_1"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [0, 0, 0]},
+      "Head": {"r": [0, 0, 0]},
+      "RightUpperArm": {"r": [-20.9, -7.6, 10.2]},
+      "RightLowerArm": {"r": [32.4, 0, 0]},
+      "RightHand": {"r": [9.3, 0.4, 2.7]},
+      "LeftUpperArm": {"r": [-20.8, 8.1, -10.2]},
+      "LeftLowerArm": {"r": [32.4, 0, 0]},
+      "LeftHand": {"r": [9.3, -0.2, -1.3]}}},
+    {"t": 0.185, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4, 0, 0]}}},
+    {"t": 0.2, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [-46.4, -12.2, 9.8]},
+      "RightLowerArm": {"r": [38.5, 0, 0]},
+      "RightHand": {"r": [27.6, 2.7, 7.2]},
+      "LeftUpperArm": {"r": [-46.3, 13.2, -10]},
+      "LeftLowerArm": {"r": [38.7, 0, 0]},
+      "LeftHand": {"r": [27.8, -1.3, -3.4]}}},
+    {"t": 0.225, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-4.5, 0, 0]}}},
+    {"t": 0.485, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [8, 0, 0]}}},
+    {"t": 0.5, "ease": "Linear", "pose": {
+      "RightUpperArm": {"r": [-80.1, 24, -17]},
+      "RightLowerArm": {"r": [67, 0, 0]},
+      "RightHand": {"r": [56.7, 4.9, 7.3]},
+      "LeftUpperArm": {"r": [-80, -26.5, 13]},
+      "LeftLowerArm": {"r": [65.9, 0, 0]},
+      "LeftHand": {"r": [66.2, -0.7, 0.8]}}},
+    {"t": 0.525, "ease": "Linear", "pose": {
+      "Head": {"r": [-12.9, 0, 0]}}},
+    {"t": 0.8, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [8, 0, 0]},
+      "Head": {"r": [-12.9, 0, 0]},
+      "RightUpperArm": {"r": [-80.1, 24.1, -17]},
+      "RightLowerArm": {"r": [67, 0, 0]},
+      "RightHand": {"r": [56.7, 4.9, 7.3]},
+      "LeftUpperArm": {"r": [-80, -26.5, 13]},
+      "LeftLowerArm": {"r": [65.9, 0, 0]},
+      "LeftHand": {"r": [66.2, -0.7, 0.8]}}}
+  ],
+  "notes": "Unhurried at 10 Steady (upper body, held): hands clasped behind his back, chest out and chin up, strolling on, immune to knockback and slows."
+}

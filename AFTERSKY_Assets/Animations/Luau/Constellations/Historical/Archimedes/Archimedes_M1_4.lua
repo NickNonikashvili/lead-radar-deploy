@@ -13,6 +13,7 @@ return {
 	style = "Historical",
 	markers = {
 		{ t = 0.21, name = "VFX_M1_1" },
+		{ t = 0.23, name = "Hitstop_Light" },
 		{ t = 0.23, name = "HitStart" },
 		{ t = 0.45, name = "HitEnd" },
 		{ t = 0.55, name = "Land" },

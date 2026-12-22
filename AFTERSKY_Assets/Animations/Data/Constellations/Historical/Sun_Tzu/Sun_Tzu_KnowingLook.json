@@ -1,0 +1,47 @@
+{
+  "name": "Sun_Tzu_KnowingLook", "length": 1.6, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "none", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_overlay_1"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2, 0, 0]},
+      "Head": {"r": [-6.8, 0, 0]},
+      "RightUpperArm": {"r": [54.5, 7.7, 9]},
+      "RightLowerArm": {"r": [120.1, 0, 0]},
+      "RightHand": {"r": [-80, 0, 0]},
+      "LeftUpperArm": {"r": [-4.6, -22.7, -0.1]},
+      "LeftLowerArm": {"r": [109.9, 0, 0]},
+      "LeftHand": {"r": [-10, 0, 0]}}},
+    {"t": 0.785, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2, 0, 0]}}},
+    {"t": 0.8, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [54.5, 7.7, 9]},
+      "RightLowerArm": {"r": [120.1, 0, 0]},
+      "RightHand": {"r": [-80, 0, 0]},
+      "LeftUpperArm": {"r": [-4.6, -22.7, -0.1]},
+      "LeftLowerArm": {"r": [109.9, 0, 0]},
+      "LeftHand": {"r": [-10, 0, 0]}}},
+    {"t": 0.825, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-6.8, -14, 4]}}},
+    {"t": 1.585, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [2, 0, 0]}}},
+    {"t": 1.588, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-6.8, 14, -4]},
+      "RightUpperArm": {"r": [54.5, 7.7, 9]},
+      "RightLowerArm": {"r": [120.1, 0, 0]},
+      "RightHand": {"r": [-80, 0, 0]},
+      "LeftUpperArm": {"r": [-4.6, -22.7, -0.1]},
+      "LeftLowerArm": {"r": [109.9, 0, 0]},
+      "LeftHand": {"r": [-10, 0, 0]}}},
+    {"t": 1.6, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [2, 0, 0]},
+      "Head": {"r": [-6.8, 0, 0]},
+      "RightUpperArm": {"r": [54.5, 7.7, 9]},
+      "RightLowerArm": {"r": [120.1, 0, 0]},
+      "RightHand": {"r": [-80, 0, 0]},
+      "LeftUpperArm": {"r": [-4.6, -22.7, -0.1]},
+      "LeftLowerArm": {"r": [109.9, 0, 0]},
+      "LeftHand": {"r": [-10, 0, 0]}}}
+  ],
+  "notes": "Full Advantage (upper body loop): the fan open across his lower face, eyes moving over it from one enemy to the next."
+}

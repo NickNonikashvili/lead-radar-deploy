@@ -5,13 +5,14 @@ return {
 	name = "Rumpelstiltskin_M1_2",
 	group = "Constellations/Fable/Rumpelstiltskin",
 	path = "Constellations/Fable/Rumpelstiltskin/Rumpelstiltskin_M1_2",
-	length = 0.98,
+	length = 0.92,
 	loop = false,
 	priority = "Action",
 	mask = "full",
 	weapon = "none",
 	style = "Fable",
 	markers = {
+		{ t = 0.28, name = "Hitstop_Light" },
 		{ t = 0.28, name = "HitStart" },
 		{ t = 0.28, name = "VFX_M1_1" },
 		{ t = 0.38, name = "ComboWindow" },
@@ -49,8 +50,8 @@ return {
 			RightUpperArm = { r = { -9.5, -8.2, 37.3 } },
 			RightLowerArm = { r = { 50.9, 0, 0 } },
 			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { 27.2, 27.8, 35.1 } },
-			LeftLowerArm = { r = { 35.9, 0, 0 } },
+			LeftUpperArm = { r = { 27.3, 27.3, 34.9 } },
+			LeftLowerArm = { r = { 36.4, 0, 0 } },
 			LeftHand = { r = { 0, 0, 0 } },
 		} },
 		{ t = 0.09, ease = "Linear", pose = {
@@ -98,7 +99,7 @@ return {
 		{ t = 0.235, ease = "Cubic", dir = "Out", pose = {
 			Head = { r = { 22.7, -73.3, 0 } },
 		} },
-		{ t = 0.28, ease = "Linear", pose = {
+		{ t = 0.28, ease = "Cubic", dir = "Out", pose = {
 			LowerTorso = { r = { -22, 10, 0 }, p = { 0, -0.85, 0 } },
 			RightUpperLeg = { r = { 70.5, 0, 45.4 } },
 			RightLowerLeg = { r = { -112.5, 0, 0 } },
@@ -115,44 +116,10 @@ return {
 			LeftLowerArm = { r = { 18.5, 0, 0 } },
 			LeftHand = { r = { 0, 0, 50 } },
 		} },
-		{ t = 0.31, ease = "Linear", pose = {
-			LowerTorso = { r = { -22, 10, 0 }, p = { 0.01, -0.87, 0 } },
-			RightUpperLeg = { r = { 71.1, 0, 45.7 } },
-			RightLowerLeg = { r = { -114.3, 0, 0 } },
-			RightFoot = { r = { 73.2, 30.1, -29 } },
-			LeftUpperLeg = { r = { 81.8, 0, -29.1 } },
-			LeftLowerLeg = { r = { -107.7, 0, 0 } },
-			LeftFoot = { r = { 52.2, -28.1, 19.8 } },
-			UpperTorso = { r = { -7.5, 34.3, -0.5 } },
-			Head = { r = { 21.8, -53, 0.2 } },
-			RightUpperArm = { r = { -76.1, -16.4, 15.6 } },
-			RightLowerArm = { r = { 43.3, 0, 0 } },
-			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { 83.3, 1.9, -17.2 } },
-			LeftLowerArm = { r = { 17.2, 0, 0 } },
-			LeftHand = { r = { 0, 0, 50 } },
-		} },
-		{ t = 0.34, ease = "Cubic", dir = "Out", pose = {
-			LowerTorso = { r = { -22, 10, 0 }, p = { 0, -0.85, 0 } },
-			RightUpperLeg = { r = { 70.5, 0, 45.4 } },
-			RightLowerLeg = { r = { -112.5, 0, 0 } },
-			RightFoot = { r = { 71.9, 29.5, -29 } },
-			LeftUpperLeg = { r = { 80.8, 0, -27.7 } },
-			LeftLowerLeg = { r = { -106.7, 0, 0 } },
-			LeftFoot = { r = { 52, -26.6, 19.3 } },
-			UpperTorso = { r = { -8, 34, 0 } },
-			Head = { r = { 22.4, -53, 0 } },
-			RightUpperArm = { r = { -74, -15.3, 15.2 } },
-			RightLowerArm = { r = { 44, 0, 0 } },
-			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { 85.3, 1.3, -17.2 } },
-			LeftLowerArm = { r = { 17.3, 0, 0 } },
-			LeftHand = { r = { 0, 0, 50 } },
-		} },
-		{ t = 0.485, ease = "Linear", pose = {
+		{ t = 0.425, ease = "Linear", pose = {
 			UpperTorso = { r = { -6, 28, 0 } },
 		} },
-		{ t = 0.5, ease = "Linear", pose = {
+		{ t = 0.44, ease = "Linear", pose = {
 			LowerTorso = { r = { -18, 8, 0 }, p = { 0, -0.8, 0 } },
 			RightUpperLeg = { r = { 64.4, 0, 40 } },
 			RightLowerLeg = { r = { -108.5, 0, 0 } },
@@ -163,14 +130,14 @@ return {
 			RightUpperArm = { r = { -69, -15.5, 21.5 } },
 			RightLowerArm = { r = { 45.7, 0, 0 } },
 			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { 65.3, 11.2, -19.6 } },
-			LeftLowerArm = { r = { 28.1, 0, 0 } },
+			LeftUpperArm = { r = { 64.7, 11.5, -19.9 } },
+			LeftLowerArm = { r = { 29.4, 0, 0 } },
 			LeftHand = { r = { 0, 0, 30 } },
 		} },
-		{ t = 0.525, ease = "Linear", pose = {
+		{ t = 0.465, ease = "Linear", pose = {
 			Head = { r = { 17.9, -43, 0 } },
 		} },
-		{ t = 0.6, ease = "Cubic", dir = "In", pose = {
+		{ t = 0.54, ease = "Cubic", dir = "In", pose = {
 			LowerTorso = { r = { -18, 8, 0 }, p = { 0, -0.8, 0 } },
 			RightUpperLeg = { r = { 64.4, 0, 40 } },
 			RightLowerLeg = { r = { -108.5, 0, 0 } },
@@ -183,14 +150,14 @@ return {
 			RightUpperArm = { r = { -69, -15.5, 21.5 } },
 			RightLowerArm = { r = { 45.7, 0, 0 } },
 			RightHand = { r = { 0, 0, 0 } },
-			LeftUpperArm = { r = { 65.3, 11.2, -19.6 } },
-			LeftLowerArm = { r = { 28.1, 0, 0 } },
+			LeftUpperArm = { r = { 64.7, 11.5, -19.9 } },
+			LeftLowerArm = { r = { 29.4, 0, 0 } },
 			LeftHand = { r = { 0, 0, 30 } },
 		} },
-		{ t = 0.775, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.715, ease = "Cubic", dir = "Out", pose = {
 			UpperTorso = { r = { -3, 14, 0 } },
 		} },
-		{ t = 0.79, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.73, ease = "Cubic", dir = "Out", pose = {
 			LowerTorso = { r = { -9, 4, 0 }, p = { 0, -0.46, 0 } },
 			RightUpperLeg = { r = { 49.1, 0, 22 } },
 			RightLowerLeg = { r = { -107.2, 0, 0 } },
@@ -201,14 +168,14 @@ return {
 			RightUpperArm = { r = { -33.8, -12.9, 20.1 } },
 			RightLowerArm = { r = { 37.5, 0, 0 } },
 			RightHand = { r = { 36.2, 23, 33.5 } },
-			LeftUpperArm = { r = { 31.2, 29, -20.7 } },
-			LeftLowerArm = { r = { 24.9, 0, 0 } },
-			LeftHand = { r = { 18.7, -18, -29.5 } },
+			LeftUpperArm = { r = { 31, 28.7, -20.7 } },
+			LeftLowerArm = { r = { 25, 0, 0 } },
+			LeftHand = { r = { 18.7, -17.4, -29.6 } },
 		} },
-		{ t = 0.815, ease = "Cubic", dir = "Out", pose = {
+		{ t = 0.755, ease = "Cubic", dir = "Out", pose = {
 			Head = { r = { 8.9, -21.5, 0 } },
 		} },
-		{ t = 0.98, ease = "Linear", pose = {
+		{ t = 0.92, ease = "Linear", pose = {
 			LowerTorso = { r = { 0, 0, 0 }, p = { 0, -0.12, 0 } },
 			RightUpperLeg = { r = { 13.5, 0, 4.4 } },
 			RightLowerLeg = { r = { -41.5, 0, 0 } },
@@ -221,9 +188,9 @@ return {
 			RightUpperArm = { r = { -22.3, -1.6, 10.6 } },
 			RightLowerArm = { r = { 29.9, 0, 0 } },
 			RightHand = { r = { 18.2, 15.3, 13.9 } },
-			LeftUpperArm = { r = { 6.6, 45.2, -10.2 } },
+			LeftUpperArm = { r = { 6.2, 44.3, -9.9 } },
 			LeftLowerArm = { r = { 0, 0, 0 } },
-			LeftHand = { r = { 17.3, -5.1, -46.3 } },
+			LeftHand = { r = { 18, -4.8, -47.3 } },
 		} },
 	},
 	notes = "Low backhand lash with the left hand, from his right hip across to the left.",

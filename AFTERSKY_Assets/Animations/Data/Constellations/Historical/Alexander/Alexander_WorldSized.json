@@ -1,0 +1,47 @@
+{
+  "name": "Alexander_WorldSized", "length": 1, "loop": true, "priority": "Action", "mask": "upper",
+  "weapon": "sword", "style": "Historical",
+  "markers": [{"t": 0, "name": "VFX_overlay_1"}],
+  "keys": [
+    {"t": 0, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4, 4, 0]},
+      "Head": {"r": [-7.7, -7.5, 0]},
+      "RightUpperArm": {"r": [94.3, 22, 58.9]},
+      "RightLowerArm": {"r": [81.9, 0, 0]},
+      "RightHand": {"r": [-95.2, -10.3, 41.7]},
+      "LeftUpperArm": {"r": [49.8, -5.6, -67.1]},
+      "LeftLowerArm": {"r": [36.6, 0, 0]},
+      "LeftHand": {"r": [40, 0, 0]}}},
+    {"t": 0.485, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4, 4, 0]}}},
+    {"t": 0.5, "ease": "Cubic", "dir": "InOut", "pose": {
+      "RightUpperArm": {"r": [94.3, 22, 58.9]},
+      "RightLowerArm": {"r": [81.9, 0, 0]},
+      "RightHand": {"r": [-95.2, -10.3, 41.7]},
+      "LeftUpperArm": {"r": [49.8, -29.8, -49.4]},
+      "LeftLowerArm": {"r": [38.8, 0, 0]},
+      "LeftHand": {"r": [40, 0, 0]}}},
+    {"t": 0.525, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-7.7, 4.5, 0]}}},
+    {"t": 0.985, "ease": "Cubic", "dir": "InOut", "pose": {
+      "UpperTorso": {"r": [4, 4, 0]}}},
+    {"t": 0.988, "ease": "Cubic", "dir": "InOut", "pose": {
+      "Head": {"r": [-7.7, -15.5, 0]},
+      "RightUpperArm": {"r": [94.3, 22, 58.9]},
+      "RightLowerArm": {"r": [81.9, 0, 0]},
+      "RightHand": {"r": [-95.2, -10.3, 41.7]},
+      "LeftUpperArm": {"r": [52.8, 5.8, -80.1]},
+      "LeftLowerArm": {"r": [31.8, 0, 0]},
+      "LeftHand": {"r": [40, 0, 0]}}},
+    {"t": 1, "ease": "Linear", "pose": {
+      "UpperTorso": {"r": [4, 4, 0]},
+      "Head": {"r": [-7.7, -7.5, 0]},
+      "RightUpperArm": {"r": [94.3, 22, 58.9]},
+      "RightLowerArm": {"r": [81.9, 0, 0]},
+      "RightHand": {"r": [-95.2, -10.3, 41.7]},
+      "LeftUpperArm": {"r": [49.8, -5.6, -67.1]},
+      "LeftLowerArm": {"r": [36.6, 0, 0]},
+      "LeftHand": {"r": [40, 0, 0]}}}
+  ],
+  "notes": "World-Sized (upper body loop): the blade point-up beside his head, the open left hand tracing the horizon; his next move is double size."
+}

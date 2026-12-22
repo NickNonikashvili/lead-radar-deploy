@@ -20,6 +20,8 @@ return {
 		{ t = 3.85, name = "ModelSwap" },
 		{ t = 3.85, name = "VFX_Awaken" },
 		{ t = 3.85, name = "VFX_Awaken_5" },
+		{ t = 3.85, name = "StageEnd" },
+		{ t = 3.85, name = "TailStart" },
 		{ t = 4.51, name = "VFX_Awaken_6" },
 		{ t = 5.16, name = "VFX_Awaken_7" },
 		{ t = 5.56, name = "Land" },
