@@ -1,0 +1,379 @@
+{
+ "family": "tentacle",
+ "bodyType": "Swimmer",
+ "attack": "Slam",
+ "walkSpeed": 2.4,
+ "runSpeed": 4.32,
+ "hoverHeight": 1.39,
+ "anims": [
+  {
+   "name": "Idle",
+   "length": 3.0,
+   "loop": true,
+   "priority": "Idle",
+   "keys": 46,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fidget",
+   "length": 2.2,
+   "loop": false,
+   "priority": "Idle",
+   "keys": 34,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Walk",
+   "length": 1.3,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 25,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Run",
+   "length": 0.78,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 17,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Jump",
+   "length": 0.55,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 10,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fall",
+   "length": 0.6,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 10,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Land",
+   "length": 0.55,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 10,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Land",
+     "time": 0.072
+    }
+   ]
+  },
+  {
+   "name": "Happy",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Hit",
+   "length": 0.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 7,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Death",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Dodge",
+   "length": 0.4,
+   "loop": false,
+   "priority": "Action",
+   "keys": 9,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Attack1",
+   "length": 0.95,
+   "loop": false,
+   "priority": "Action",
+   "keys": 20,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.55
+    }
+   ]
+  },
+  {
+   "name": "Attack2",
+   "length": 0.7,
+   "loop": false,
+   "priority": "Action",
+   "keys": 15,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.36
+    }
+   ]
+  },
+  {
+   "name": "Hover",
+   "length": 2.0,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 31,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fly",
+   "length": 1.0,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  }
+ ],
+ "attach": {
+  "Mouth": {
+   "bone": "Body",
+   "offset": [
+    0.0,
+    0.862,
+    0.852
+   ],
+   "rest": [
+    0.0,
+    1.862,
+    0.652
+   ]
+  },
+  "HeadTop": {
+   "bone": "Body",
+   "offset": [
+    0.0,
+    2.05,
+    -0.05
+   ],
+   "rest": [
+    0.0,
+    3.05,
+    -0.25
+   ]
+  },
+  "Chest": {
+   "bone": "Body",
+   "offset": [
+    0.004,
+    0.501,
+    1.017
+   ],
+   "rest": [
+    0.004,
+    1.501,
+    0.817
+   ]
+  },
+  "HitCentre": {
+   "bone": "Body",
+   "offset": [
+    0.0,
+    0.936,
+    -0.171
+   ],
+   "rest": [
+    0.0,
+    1.936,
+    -0.371
+   ]
+  },
+  "FeetCentre": {
+   "bone": "Root",
+   "offset": [
+    0.0,
+    0.0,
+    -0.371
+   ],
+   "rest": [
+    0.0,
+    0.0,
+    -0.371
+   ]
+  }
+ },
+ "checks": {
+  "Idle": {
+   "maxDegPerSec": 21.3,
+   "worst": "Tent2@39(1deg)",
+   "minBelowGround": 0.215,
+   "loopGap": 0.0
+  },
+  "Fidget": {
+   "maxDegPerSec": 201.3,
+   "worst": "Body@14(13deg)",
+   "minBelowGround": 0.0
+  },
+  "Walk": {
+   "maxDegPerSec": 72.9,
+   "worst": "Tent2@21(4deg)",
+   "minBelowGround": 0.095,
+   "loopGap": 0.0
+  },
+  "Run": {
+   "maxDegPerSec": 121.3,
+   "worst": "Tent2@6(6deg)",
+   "minBelowGround": 0.21,
+   "loopGap": 0.0
+  },
+  "Jump": {
+   "maxDegPerSec": 273.5,
+   "worst": "Tent4@6(17deg)",
+   "minBelowGround": 0.0
+  },
+  "Fall": {
+   "maxDegPerSec": 143.6,
+   "worst": "WingL@5(10deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Land": {
+   "maxDegPerSec": 246.8,
+   "worst": "Tent4@2(15deg)",
+   "minBelowGround": 0.0
+  },
+  "Happy": {
+   "maxDegPerSec": 272.7,
+   "worst": "Tent2@11(18deg)",
+   "minBelowGround": 0.0
+  },
+  "Hit": {
+   "maxDegPerSec": 247.2,
+   "worst": "Head@1(12deg)",
+   "minBelowGround": 0.0
+  },
+  "Death": {
+   "maxDegPerSec": 449.0,
+   "worst": "Body@9(29deg)",
+   "deathRest": -0.0,
+   "minBelowGround": 0.0
+  },
+  "Dodge": {
+   "maxDegPerSec": 264.1,
+   "worst": "Body@2(13deg)",
+   "minBelowGround": 0.0
+  },
+  "Attack1": {
+   "maxDegPerSec": 1086.3,
+   "worst": "Tent8@9(54deg)",
+   "minBelowGround": 0.0
+  },
+  "Attack2": {
+   "maxDegPerSec": 620.1,
+   "worst": "Tent8@7(31deg)",
+   "minBelowGround": 0.0
+  },
+  "Hover": {
+   "maxDegPerSec": 32.1,
+   "worst": "Tent2@11(2deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Fly": {
+   "maxDegPerSec": 140.6,
+   "worst": "Tent1@18(7deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  }
+ },
+ "weaponArm": null,
+ "joints": {
+  "Body": [
+   0.0,
+   1.0,
+   -0.2
+  ],
+  "Head": [
+   0.0,
+   1.9,
+   0.2
+  ],
+  "Tent1": [
+   -0.146,
+   1.073,
+   -0.779
+  ],
+  "Tent2": [
+   -0.315,
+   0.85,
+   -0.563
+  ],
+  "Tent3": [
+   -0.663,
+   1.16,
+   -0.086
+  ],
+  "Tent4": [
+   -0.406,
+   0.733,
+   0.198
+  ],
+  "Tent5": [
+   0.406,
+   0.733,
+   0.198
+  ],
+  "Tent6": [
+   0.663,
+   1.16,
+   -0.086
+  ],
+  "Tent7": [
+   0.315,
+   0.85,
+   -0.563
+  ],
+  "Tent8": [
+   0.146,
+   1.073,
+   -0.779
+  ],
+  "Tail": [
+   0.0,
+   1.1,
+   -0.2
+  ],
+  "WingL": [
+   0.0,
+   2.2,
+   -0.3
+  ],
+  "WingR": [
+   0.0,
+   2.2,
+   -0.3
+  ]
+ }
+}

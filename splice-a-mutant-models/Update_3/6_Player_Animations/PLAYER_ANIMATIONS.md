@@ -107,8 +107,8 @@ Weapons are modelled with the grip at the origin and the blade or barrel along �
 
 | Weapon | Grip CFrame (in RightHand space) | Result |
 |---|---|---|
-| Sword | `CFrame.new(0, -0.05, 0)` | The blade comes out of the thumb side of the fist. The edge faces down the fingers. |
-| Pistol | `CFrame.new(0, -0.1, 0) * CFrame.Angles(math.rad(-90), 0, 0)` | The barrel runs along the forearm direction, and the top of the gun faces the thumb. |
+| Sword | `CFrame.new(0, -0.05, 0)` | The blade comes out of the thumb side of the fist (hand −Z). The edge faces the way the fingertips point (hand −Y). |
+| Pistol | `CFrame.new(0, -0.1, 0) * CFrame.Angles(math.rad(-90), 0, 0)` | The barrel points the way the fingertips point (hand −Y). The top of the gun faces the thumb side (hand −Z). |
 
 - **Motor6D or Weld:** `Part0 = RightHand`, `Part1 = Handle`, `C0 = GRIP`, `C1 = CFrame.new()`.
   - If the mesh import moved the handle's origin to the centre of the mesh, put the grip offset in `C1`.
