@@ -1,0 +1,104 @@
+{
+  "kit": "Spartacus",
+  "identity": "A gladiator who turns every chain put on him into the weapon that breaks them: stun him, root him, grab him, and the next thing he does comes back Unchained.",
+  "signature": {
+    "name": "Unbroken",
+    "rule": "Every stun, root or grab on him becomes Defiance: 40 per second it lasts (at least 15 per instance); Break Free costs him no stamina and gives 20. At 100 Defiance (70 Awakened) his next move (two moves Awakened) is Unchained: +1 damage tier, it can't be interrupted, and his broken shackle chains lash out with it (a 14-stud chain hit on every target it strikes). Defiance fades after 10 s out of combat.",
+    "hud": "An iron manacle around his portrait that cracks as Defiance fills, four cracks for 0-100; at 100 it bursts open and the next move key shows a sunrise-orange broken-chain border (Unchained). Enemies who controlled him in the last 8 s are listed under it as small collar icons (the V hold's targets).",
+    "body_tell": "From 50 Defiance loose links hang glowing orange from both wrists. At 100 he carries the Unchained overlay: the loose end of the broken chain swinging from his left fist, the sica cocked, sparks dripping off the links. Breaking free plays the BreakFree clip: down on a knee, then up through it with the links bursting.",
+    "marks": "Oppressor: anyone who stunned, rooted or grabbed him carries a cracked iron collar over their head for 8 s, visible to everyone (they are the V hold's targets, and the Defiance came from them). Pinned: a spit-through-the-wall icon for the 1 s pin.",
+    "sound": "A chain rattle that tightens as Defiance rises; at 100 a chain snapping and an anvil ring (Unchained ready); every Unchained move's lash is a whip-crack of iron; Break Free is a burst of links."
+  },
+  "passive": "Every Chain Is Mine: allies within 25 studs suffer stuns, roots and grabs 20% shorter, and each one gives him half the usual Defiance. Visible: the ChainsTaken clip, in which he turns his head to the ally and wrenches the chain on his own wrist toward them until a link snaps, with an orange tether to them for a moment.",
+  "m1": "Kept from v4: a low backhand sica hook, a hooking cut over the shield, a full-turn lash of the manacle chain (14 studs), a parmula shoulder-check with a stamp (0.4 s stagger). Unchained, the chain lash hits twice (a second damage tick on the same turn, with the chain-lash layer).",
+  "moves": {
+    "Z": {
+      "stage1": "Wrists bound low, straining (the chain glows: the telegraph), wrenched apart in a 16-stud ring of links, a hop, both fists hammered into the ground for the second ring (knockback 10, wall-splat 0.5 s): lock 1.13 s. Unchained, the links fly on to 30 studs as shrapnel.",
+      "recasts": [],
+      "tail": "Up into defiance: both fists raised, the broken chains hanging, sparks drifting down.",
+      "hitstop": "First ring Medium; the hammer Heavy",
+      "warning": "The chain creaking taut between his bound wrists (it glows orange while held on the hold)."
+    },
+    "X": {
+      "stage1": "The spit plucked from his hip, a crossover hop, the 0.3 s javelin wind-up, the whip throw (40 studs, skewers and carries 12; pinned 1 s on a wall, else knocked down), the sica pointed at the target: lock 1.2 s. Unchained, a fan of three spits.",
+      "recasts": [
+        {"name": "Drag Them Back", "desc": "Only if the spit struck, 0.6 s window: the broken chain looped through the spit's eye is hauled in hand over hand and the skewered enemy is dragged 12 studs back to him into a rising sica cut (Heavy, Payoff). It trades the pin or knockdown at range for a target at his feet, ready for the M1 string.", "new": true}
+      ],
+      "tail": "He flicks the sica clean and settles into the thracian guard.",
+      "hitstop": "Spit Medium; the drag-in cut Heavy + Payoff; Cleaver Rush chops Light, the launch Heavy",
+      "warning": "The 0.3 s javelin wind-up with the spit glowing in his left hand, then a ringing whistle."
+    },
+    "C": {
+      "stage1": "The vine whirled overhead and cast 40 studs, a crouch on the taut rope, the swing (feet first through anyone in the arc, Light) to the top of the swing: lock 1.15 s.",
+      "recasts": [
+        {"name": "Fall on the Camp", "desc": "0.6 s at the top of the swing, with an enemy within 12 studs below: he lets go into a front flip and drops behind them with the falling sica strike (tier 3, Heavy, Payoff, 0.5 s stagger). Skip it and the swing carries him on to the ledge, out of the fight: attack or escape.", "new": true}
+      ],
+      "tail": "He rises to a low guard while leaves and ash come down.",
+      "hitstop": "The swing Light; the falling strike Heavy + Payoff",
+      "warning": "The vine's anchor point shows on the wall or ledge; he hangs visibly at the top of the swing before he drops."
+    },
+    "V": {
+      "stage1": "Both hands reach up and seize the giant ghost fasces, it is hauled back (0.6 s: the 22-stud footprint shows), the axe smashed down (launch 10), then a starburst leap as the binding bursts and twelve rods fly out to 45 studs: lock 1.31 s. Unchained, the rods are chains that drag each target 8 studs back toward him.",
+      "recasts": [],
+      "tail": "The sica held upright before his face like a lictor's rod, left fist on his chest.",
+      "hitstop": "Axe Heavy; rods Medium; Break It Over the Knee Heavy + Payoff",
+      "warning": "The fasces towering over him and its footprint on the ground for 0.6 s."
+    },
+    "F": {
+      "stage1": "He waves away the horse, kneels and drives his fist into the earth: every shackle in the 60-stud circle rises for 1.2 s (super armour), they erupt as he springs up, then the 70-stud charge carving three cuts, the leap at the marked enemy and the two-handed chain-and-sica blow (Ultimate, 1.2 s stun): lock 3.8 s. Always Unchained; each 10 Defiance adds 5%.",
+      "recasts": [],
+      "tail": "Down on one knee in the blow, breathing; then he rises, left fist in the air, broken chains falling.",
+      "hitstop": "Eruption Heavy; cuts Light; the final blow Ultimate + Payoff",
+      "warning": "The darkened field and the chains rising in the 60-stud circle for 1.2 s; the charge line at the marked enemy."
+    },
+    "Awaken": {
+      "stage1": "Kneeling in shackles, he strains them apart and stands; they burst into molten gauntlets (model swap) and his army rises behind him.",
+      "recasts": [],
+      "tail": "He hammers the gauntlets together like an anvil twice, then a fist raised over his army, and back to his guard.",
+      "hitstop": "none",
+      "warning": "The darkened field and the creaking chain."
+    }
+  },
+  "pairs": [
+    {"setup": "They stun, root or grab him (Oppressor marked)", "payoff": "Any move at 100 Defiance", "result": "Unchained: +1 damage tier, uninterruptible, the chain lash on every target (Payoff sting on its first hit)."},
+    {"setup": "Z hold: the chain pulled taut", "payoff": "Their control lands on him during it", "result": "Half as long and double Defiance: Unchained comes sooner."},
+    {"setup": "Z: the second ring knocks them back 10 studs into a wall (0.5 s splat)", "payoff": "X: the spit", "result": "Pinned to the wall for 1.0 s."},
+    {"setup": "X: the spit skewers them", "payoff": "X recast: Drag Them Back", "result": "Dragged 12 studs to his feet into the rising cut (Payoff), then the M1 string."},
+    {"setup": "X hold: Cleaver Rush launches 8 studs", "payoff": "M1 x3 then Z", "result": "The design combo: launch, string, ring into a wall."},
+    {"setup": "C: hanging at the top of the vine swing", "payoff": "C recast: Fall on the Camp", "result": "He drops behind them with the falling strike (Payoff)."},
+    {"setup": "Oppressor marks (whoever controlled him in 8 s)", "payoff": "V hold: Break It Over the Knee", "result": "Three rods each at up to 4 of them (tier 5, Payoff)."},
+    {"setup": "Defiance banked", "payoff": "F: The Charge at the Silarus", "result": "Always Unchained, +5% per 10 Defiance held."}
+  ],
+  "status": [
+    {"id": "Spartacus_Defiance", "on": "self", "icon": "A cracking iron manacle, four cracks", "duration_s": null, "sound": "spartacus/defiance", "desc": "0-100 from control on him (40/s, at least 15) and Break Free (+20); fades after 10 s out of combat."},
+    {"id": "Spartacus_Unchained", "on": "self", "icon": "A broken chain, sunrise orange", "duration_s": null, "sound": "spartacus/unchained", "desc": "The next move (two Awakened): +1 damage tier, uninterruptible, a 14-stud chain lash on every target."},
+    {"id": "Spartacus_ChainTaut", "on": "self", "icon": "A chain pulled taut between two fists", "duration_s": 1.5, "sound": "spartacus/chain_strain", "desc": "Z hold: control on him lasts half as long and gives double Defiance."},
+    {"id": "Oppressor", "on": "target", "icon": "A cracked iron collar", "duration_s": 8, "sound": "spartacus/defiance", "desc": "Stunned, rooted or grabbed Spartacus in the last 8 s: hunted by Break It Over the Knee."},
+    {"id": "Pinned", "on": "target", "icon": "An iron spit through a wall", "duration_s": 1.0, "sound": "spartacus/spit_clang", "desc": "Skewered against a wall by the spit: stunned."},
+    {"id": "Spartacus_VineCurtain", "on": "zone", "icon": "A curtain of vines with glowing knots", "duration_s": 5, "sound": "spartacus/vine_snap", "desc": "C hold: roots any enemy who walks into it for 1 s."}
+  ],
+  "sounds": [
+    {"id": "spartacus/chain_strain", "group": "telegraph", "desc": "Iron links creaking taut between his wrists (the Z warning, the hold, the Awakening)."},
+    {"id": "spartacus/chain_snap", "group": "impact", "desc": "A shackle chain snapping: a heavy clank and a bright snap with sparks."},
+    {"id": "spartacus/ground_pound", "group": "impact", "desc": "Both fists hammered into the ground: a deep iron thud and rattling links."},
+    {"id": "spartacus/spit_whistle", "group": "telegraph", "desc": "The iron spit drawn back and loosed: a scrape, then a rising whistle (the X warning)."},
+    {"id": "spartacus/spit_clang", "group": "impact", "desc": "The spit striking home or into a wall: a ringing clang."},
+    {"id": "spartacus/chain_yank", "group": "swing", "desc": "A chain hauled hand over hand: a fast rattle and a jerk."},
+    {"id": "spartacus/cleaver", "group": "swing", "desc": "Kitchen cleavers chopping: a quick clatter of iron."},
+    {"id": "spartacus/vine_whirl", "group": "telegraph", "desc": "A vine rope whirled overhead: a whooshing hum with leaves."},
+    {"id": "spartacus/vine_snap", "group": "swing", "desc": "The vine lashing out and snapping taut on its anchor."},
+    {"id": "spartacus/leaves", "group": "swing", "desc": "Letting go into the drop: a rush of leaves and ash."},
+    {"id": "spartacus/fasces_rise", "group": "telegraph", "desc": "The giant ghost fasces seized: bound rods creaking and a bronze axe humming (the V warning)."},
+    {"id": "spartacus/axe_fall", "group": "impact", "desc": "The fasces' axe coming down: a crushing bronze boom."},
+    {"id": "spartacus/rods_burst", "group": "impact", "desc": "The crimson binding bursting and twelve rods whistling out."},
+    {"id": "spartacus/chains_rise", "group": "telegraph", "desc": "Hundreds of shackles scraping up through the earth (the F warning)."},
+    {"id": "spartacus/defiance", "group": "state", "desc": "A chain rattle that tightens: Defiance rising, or someone marked Oppressor."},
+    {"id": "spartacus/unchained", "group": "state", "desc": "A chain snapping and an anvil ring: Unchained ready, and the F blow."},
+    {"id": "spartacus/break_free", "group": "state", "desc": "Links bursting apart as he breaks free."},
+    {"id": "spartacus/anvil", "group": "impact", "desc": "Molten gauntlets hammered together like an anvil (the Awakening)."},
+    {"id": "spartacus/payoff", "group": "payoff", "desc": "Payoff sting: an iron whip-crack into a ringing anvil."},
+    {"id": "spartacus/hero_V", "group": "impact", "desc": "The towering fasces: bound rods groaning and a bronze axe ringing."},
+    {"id": "spartacus/hero_F", "group": "impact", "desc": "The wall of chains: hundreds of links rising and exploding into sparks."},
+    {"id": "spartacus/hero_Awaken", "group": "state", "desc": "The army of the unchained: a great tramp of feet and chains falling away."}
+  ]
+}

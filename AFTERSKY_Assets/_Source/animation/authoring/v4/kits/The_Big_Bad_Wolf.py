@@ -684,12 +684,12 @@ GRANNY_WALK = Extra("GrannyWalk", Clip([
 
 # Signature body tell at 3 Huff (upper body, over walking): the chest stays swollen, shoulders up, the breath held.
 SWOLLEN_CHEST = Extra("SwollenChest", Clip([
-    K(0, S(lt=(4, 0, 0), ut=(18, 0, 0), head=(10, 0, 0), R=(0.6, -0.45, -0.05, 0.72), L=(-0.6, -0.45, -0.05, 0.72),
-           feet=stand(0.7))),
-    K(0.6, S(lt=(6, 0, 0), ut=(22, 0, 0), head=(12, 0, 0), R=(0.66, -0.4, 0.0, 0.75), L=(-0.66, -0.4, 0.0, 0.75),
-             feet=stand(0.7)), ease="inout", hold=0.1, tremble=1.0),
-    K(0.6, S(lt=(4, 0, 0), ut=(18, 0, 0), head=(10, 0, 0), R=(0.6, -0.45, -0.05, 0.72), L=(-0.6, -0.45, -0.05, 0.72),
-             feet=stand(0.7)), ease="inout"),
+    K(0, S(lt=(6, 0, 0), ut=(24, 0, 0), head=(14, 0, 0), R=(0.72, -0.3, 0.05, 0.75), rw=(0, 0, -20),
+           L=(-0.72, -0.3, 0.05, 0.75), lw=(0, 0, 20), feet=stand(0.7))),
+    K(0.6, S(lt=(8, 0, 0), ut=(30, 0, 0), head=(18, 0, 0), R=(0.8, -0.22, 0.1, 0.78), rw=(0, 0, -25),
+             L=(-0.8, -0.22, 0.1, 0.78), lw=(0, 0, 25), feet=stand(0.7)), ease="inout", hold=0.1, tremble=1.0),
+    K(0.6, S(lt=(6, 0, 0), ut=(24, 0, 0), head=(14, 0, 0), R=(0.72, -0.3, 0.05, 0.75), rw=(0, 0, -20),
+             L=(-0.72, -0.3, 0.05, 0.75), lw=(0, 0, 20), feet=stand(0.7)), ease="inout"),
 ], loop=True, mask="upper", notes="At 3 Huff (upper body loop): the chest stays swollen with the held breath, shoulders "
                                   "up, arms pushed out from the sides."), "overlay")
 

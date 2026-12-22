@@ -1,0 +1,237 @@
+{
+  "kit": "The Big Bad Wolf",
+  "identity": "Nothing they hide behind survives your breath: blow away the shield, then the guard, then the wall, and eat whoever is left standing in the open.",
+  "signature": {
+    "name": "Huff, Puff, Blow It Down",
+    "rule": "He banks up to 3 Huff: Z hold inhales them (1 per 0.4 s), every 3rd landed M1 hit banks 1, and the disguise banks 1 every 2 s. Blow moves (Z, X, C, F) spend Huff on houses: 1 Straw strips shields and damage absorbs and blows away projectiles; 2 Sticks also breaks guard (0.8 s stagger) and cancels counters and stances; 3 Bricks also topples cover, walls, constructs and summons (400% damage to them) and knocks the target down. C spends its Huff one puff at a time (each recast spends the next).",
+    "hud": "Three house icons beside the health bar, straw, sticks and bricks, lighting one by one as Huff is banked and going dark as they are spent.",
+    "body_tell": "1-3 small frosty clouds circle his muzzle, one per Huff, visible from any angle. At 3 Huff his chest stays swollen with the held breath (the SwollenChest upper-body overlay over walking and idling).",
+    "marks": "Each Blow shows the house it spent where it lands: Straw throws wisps of straw, Sticks a burst of twigs, Bricks a spray of brick chunks. X's soot ring marks its one target for 0.6 s.",
+    "sound": "A short sniff-inhale each time a Huff is banked (the_big_bad_wolf/sniff, audible to enemies); each Blow carries its house: a straw rustle, a stick crack or a brick crumble."
+  },
+  "passive": "Grandmother's Nightcap: after 6 s without dealing or taking damage he wears grandmother's nightcap and shawl. Enemies see a frail old woman with no name tag (GrannyIdle: hunched, paws clasped, head tilting; GrannyWalk: bent double, a paw at the small of the back, short shuffling steps). While disguised he banks a Huff every 2 s and hums sweetly (the_big_bad_wolf/granny_hum, heard only within 20 studs: the fair tell). His first Blow out of disguise counts as 3 Huff. Any move, or taking damage, ends it; the nightcap rip at the start of V doubles as the reveal.",
+  "m1": "Kept: three raking claw swipes (high diagonal, a shin sweep onto three limbs, a two-claw rake down from a hop) and the snapping lunge that carries him 6 studs (now with a jaw snap). Every 3rd landed hit banks a Huff (game code, with the sniff). No hold attack. In the Great Wolf form the M1 string becomes F_GreatClaw1-3: three 15-stud claw sweeps.",
+  "moves": {
+    "Z": {
+      "stage1": "Re-timed: a 0.35 s chest swell (arms flung wide, the frosty breath streaming in: the tell) and one roaring blow at 0.57 s, a 30-stud cone (knockback 12, spending banked Huff on its houses); the gust held to 0.75 s. Lock 0.75 s. The v4 sniff and big swell now live in the hold.",
+      "hold": "Z_Charge, the inhale (up to 1.2 s): a sniff with the nose down, then the chest swells huge on tiptoe, 1 Huff banked per 0.4 s (game code plays the sniff on each bank), enemies in a 25-stud cone dragged 8 studs toward him, projectiles in it swallowed. Release blows the gust at once (Z_Release, tier 3 at 3 Huff).",
+      "recasts": [],
+      "tail": "He wipes his muzzle with the back of a paw, the other on his hip, while the straw comes down.",
+      "hitstop": "Medium; + Payoff when the gust spends 3 Huff (state-based, game code).",
+      "warning": "The chest swell and the deep wheezing inhale (the_big_bad_wolf/inhale, heard at 40 studs)."
+    },
+    "X": {
+      "stage1": "On all fours, he sinks onto his haunches and springs out of sight at 0.7 s in a puff of chimney soot; the soot ring marks ONE target within 40 studs for 0.6 s; a back flip over the chimney pot, the pencil drop (visible again from 1.05 s) and the two-paw pin lands at 1.3 s, 0.6 s after the spring: tier 3 and a 0.8 s pin, inside shields, cover and blocks. Lock 1.3 s. I-frames 0.7-1.05 s only, so the drop can be hit.",
+      "hold": "X_Release (auto, from the spring): the same drop, bigger; he kicks a boiling pot over at their feet, a 10-stud scald for 3 s (25% slow).",
+      "recasts": [],
+      "outcome": "X_ScaldedHop: hit while dropping (1.05-1.3 s), he lands in his own boiling pot instead: a splash and a hiss, trembling in the pot, a hop out shaking the scalded paw, then he blows on it. Stunned 0.6 s from the splash; the target takes nothing.",
+      "tail": "He keeps the pin a moment, then springs back off the target into a ready crouch and the prowl.",
+      "hitstop": "Pin Heavy.",
+      "warning": "The soot ring on the target and the chimney-soot whump of the spring (the_big_bad_wolf/soot_puff, heard at 40 studs)."
+    },
+    "C": {
+      "stage1": "Knock-knock on the air (a wooden door knock), paws cupped round his muzzle for a sing-song two-note call (the warning; the words 'Little pig, little pig' show as a text cue over him), a tiptoe inhale and puff one at 1.07 s: Straw, a hurricane down a 50-stud lane 18 wide, knockback 15, shields stripped. Lock 1.25 s.",
+      "hold": "C_Charge / C_Release (auto): puff steadily for up to 3 s in a 40-stud cone, spending 1 Huff per second, pushing 10 studs per second; the last second blows all three puffs at full force.",
+      "recasts": [
+        {
+          "name": "Sticks",
+          "desc": "Within 0.5 s, if a Huff is banked: spend it on a deeper puff (0.31 s after the press) with twigs in it, knockback 25 and a guard break (0.8 s stagger on blockers). Stopping here keeps the rest of the Huff and refunds 20% of the cooldown.",
+          "new": true
+        },
+        {
+          "name": "Bricks",
+          "desc": "Within 0.5 s, if another Huff is banked: the big wind-up and the lunging hurricane (0.39 s after the press), knockback 40, a 1 s knockdown, and every wall, construct and summon on the lane flattened. Always a 3-Huff payoff.",
+          "new": true
+        }
+      ],
+      "tail": "He dusts off his paws: done.",
+      "hitstop": "Straw Light (0.05), Sticks Light (0.07), Bricks Medium (0.10) + Payoff: rising.",
+      "warning": "The knock-knock and a muffled sing-song two-note whistle through the door (the_big_bad_wolf/door_knock, the_big_bad_wolf/little_pig, heard at 40 studs; the words show as a text cue, no voice), then the tiptoe inhale."
+    },
+    "V": {
+      "stage1": "The nightcap and shawl ripped off overhead (from the disguise this is the reveal), the 0.6 s growl with the arms open like enormous jaws (the warning), the 25-stud lunge from 0.6 s and the grab at 0.79 s: the jaws snap shut. He lands with full cheeks at 0.95 s; the victim is swallowed whole for 1.2 s (untargetable, tier 4 over the swallow). Lock 1.0 s. The sweet-grandmother opening now only plays from the disguise (GrannyIdle).",
+      "hold": "V_Charge, lying in wait: kneeling small in grandmother's clothes, paws clasped, humming, up to 3 s; the first enemy within 15 studs triggers V_Release: the reveal sting, the bite (+30% damage), a gulp, and they are spat at his feet (knockdown 1 s).",
+      "recasts": [
+        {
+          "name": "Spit",
+          "desc": "During the 1.2 s swallow (he plays the Swallow loop, rubbing his rumbling belly), aim and recast: he leans back and spits them 30 studs where you aim (0.35 s after the press), into a wall for a wall-splat or into C's lane. Not recast: he spits straight ahead when the swallow ends (game code plays S2).",
+          "new": true
+        }
+      ],
+      "tail": "He pats his belly, quite satisfied, and wipes his mouth with a grin.",
+      "hitstop": "Grab Heavy; Spit Medium.",
+      "warning": "The rumbling growl (the_big_bad_wolf/growl, loud and 3D, from the press) under the 'what big teeth' arm-jaws."
+    },
+    "F": {
+      "stage1": "On all fours under a darkening sky, the 1.2 s howl (0.5-1.7 s; enemies within 20 studs flinch), a crouch and the leap into the 26-stud Great Wolf (model swap at 2.22 s), landing at 2.57 s, then the Straw breath from a crouch at 2.92 s, aimed where the player faces: a 35-stud cone that strips every shield. Super armour from the press to the end of the Bricks breath. The form lasts 16 s, Huff stays at 3 and his M1 becomes the GreatClaw sweeps.",
+      "recasts": [
+        {
+          "name": "Sticks",
+          "desc": "Aim and recast within 1.5 s: the Sticks breath from a lunge (0.39 s after the press), a 50-stud cone that breaks guard. Not recast: it blows straight ahead when the window ends.",
+          "new": true
+        },
+        {
+          "name": "Bricks",
+          "desc": "Aim and recast within 1.5 s: the biggest breath, a bound up and the gale blown down from the air (0.73 s after the press), a 70-stud cone that flattens all cover, constructs and summons and knocks down for 1.4 s. Not recast: it blows straight ahead.",
+          "new": true
+        }
+      ],
+      "tail": "He rises tall and thumps his chest, then drops into the Great Wolf's prowl and stance.",
+      "hitstop": "Straw Light (0.08), Sticks Medium (0.10), Bricks Ultimate.",
+      "warning": "The howl (the_big_bad_wolf/howl, heard across the arena) and the darkening sky, 1.2 s before the change.",
+      "deviation": "The plan asks for all three breaths as aimed recasts within 4 s. The v5 rules allow at most 2 Cuts per move, so Straw fires at the end of stage 1 (aimed by his facing as he lands) and Sticks and Bricks are the two recasts (1.5 s windows each, about 4 s from the landing to the last breath)."
+    },
+    "Awaken": {
+      "stage1": "Curled asleep on one knee, a sniff, the brick house rises and he strains both palms against it, steps back for the deepest fists-down inhale, and the house finally falls: the change at the model swap (4.79 s).",
+      "recasts": [],
+      "tail": "Up onto the rubble: a howl with both claws raised in ember-bright fur, then he lands prowling (4.79-8.27 s).",
+      "hitstop": "none",
+      "warning": "The brick wall rising and the inhale, then the house falling with a gale and a crumble."
+    }
+  },
+  "extras": {
+    "X_ScaldedHop": "outcome: hit while dropping in X, he lands in his own boiling pot: stunned 0.6 s.",
+    "F_GreatClaw1": "form: Great Wolf M1 1, the right claw sweeps flat across from a braced crouch, 15 studs.",
+    "F_GreatClaw2": "form: Great Wolf M1 2, the left claw rips up and across, low right to high left, 15 studs (knocks up).",
+    "F_GreatClaw3": "form: Great Wolf M1 3, a hop-spin with both claws flung wide, a 15-stud ring, landing low.",
+    "F_GreatIdle": "form: the Great Wolf at rest, hunched, claws hanging, shoulders heaving, head swinging (loop).",
+    "F_GreatRun": "form: the Great Wolf's bounding lope, arms reaching like forelegs, a footfall on each contact (loop).",
+    "F_GreatJump": "form: a deep crouch, a huge tucked leap and a ground-shaking landing.",
+    "GrannyIdle": "passive: the disguise idle, a frail old woman tilting her head, humming (loop).",
+    "GrannyWalk": "passive: the disguise walk, bent double, short shuffling steps (loop).",
+    "SwollenChest": "overlay (upper body): at 3 Huff the chest stays swollen, shoulders up, arms pushed out (loop).",
+    "V_Swallow": "loop: the 1.2 s swallow while the Spit is aimed, leaning back with full cheeks, rubbing the rumbling belly."
+  },
+  "pairs": [
+    {
+      "setup": "Bank Huff (M1 every 3rd hit, the Z inhale, the disguise)",
+      "payoff": "Any Blow (Z, X, C, F)",
+      "result": "The house tier shows and sounds where it lands (straw, sticks, bricks); a Blow that spends 3 Huff gets the Payoff hitstop and the wolf's payoff sting."
+    },
+    {
+      "setup": "Straw strips the shield, or Bricks flattens the cover (C or F)",
+      "payoff": "X Down the Chimney",
+      "result": "Nothing left to hide behind: the drop lands clean on an exposed target and pins it 0.8 s."
+    },
+    {
+      "setup": "X's 0.8 s pin",
+      "payoff": "V All the Better to Eat You With",
+      "result": "The pin guarantees the grab (the designed combo): swallowed whole, then spat where he aims."
+    },
+    {
+      "setup": "6 s in the grandmother disguise",
+      "payoff": "A Blow out of disguise, or the V hold ambush",
+      "result": "His first Blow counts as 3 Huff (Bricks and the Payoff); or V_Charge waits humming in the bed and the reveal sting is followed straight by the bite (+30%)."
+    },
+    {
+      "setup": "V Spit, aimed",
+      "payoff": "A wall, or C's lane",
+      "result": "Spat into a wall: wall-splat (0.5 s stun). Spat into C's lane: straight into the hurricane's next puff."
+    },
+    {
+      "setup": "C's first two puffs (Straw, Sticks) strip the shield and break the guard",
+      "payoff": "C recast: Bricks",
+      "result": "The lunging hurricane lands on a target with no shield and no guard: knockdown 1 s and the Payoff."
+    }
+  ],
+  "status": [
+    {
+      "id": "Wolf_Huff",
+      "on": "self",
+      "icon": "Three house icons (straw, sticks, bricks) and 1-3 frosty clouds at his muzzle",
+      "duration_s": null,
+      "sound": "the_big_bad_wolf/sniff",
+      "desc": "Banked Huff, 0-3 (4 when Awakened). Spent by Blows on houses; at 3 the swollen chest shows."
+    },
+    {
+      "id": "Grandmothers_Nightcap",
+      "on": "self",
+      "icon": "A frilled nightcap",
+      "duration_s": null,
+      "sound": "the_big_bad_wolf/granny_hum",
+      "desc": "The disguise after 6 s calm: no name tag, a Huff every 2 s, the first Blow counts as 3 Huff. Ends on any move or damage."
+    },
+    {
+      "id": "Soot_Mark",
+      "on": "target",
+      "icon": "A sooty ring on the ground",
+      "duration_s": 0.6,
+      "sound": "the_big_bad_wolf/soot_puff",
+      "desc": "X's target: he drops on them 0.6 s later. Sidestep out of the ring or hit him as he drops."
+    },
+    {
+      "id": "Pinned",
+      "on": "target",
+      "icon": "Two paw prints pressing down",
+      "duration_s": 0.8,
+      "sound": "shared/impact_heavy",
+      "desc": "X's pin: stunned under his paws."
+    },
+    {
+      "id": "Swallowed",
+      "on": "target",
+      "icon": "A wolf's closed jaws",
+      "duration_s": 1.2,
+      "sound": "the_big_bad_wolf/gulp",
+      "desc": "Inside the wolf: untargetable and stunned, taking tier 4 over the swallow, then spat 30 studs (aimed with the Spit recast)."
+    },
+    {
+      "id": "Guard_Broken",
+      "on": "target",
+      "icon": "A snapped bundle of sticks",
+      "duration_s": 0.8,
+      "sound": "the_big_bad_wolf/stick_crack",
+      "desc": "Sticks broke their guard: a 0.8 s stagger, counters and stances cancelled."
+    },
+    {
+      "id": "Blown_Down",
+      "on": "target",
+      "icon": "A toppled brick",
+      "duration_s": 1.0,
+      "sound": "the_big_bad_wolf/brick_crumble",
+      "desc": "Bricks knocked them down (1 s from C, 1.4 s from F); cover and summons near them flattened."
+    },
+    {
+      "id": "Scalded",
+      "on": "self",
+      "icon": "A steaming paw",
+      "duration_s": 0.6,
+      "sound": "the_big_bad_wolf/pot_hiss",
+      "desc": "X countered while dropping: he landed in his own pot and is stunned."
+    },
+    {
+      "id": "Great_Wolf",
+      "on": "self",
+      "icon": "A howling wolf's head with a 16 s timer",
+      "duration_s": 16,
+      "sound": "the_big_bad_wolf/footfall",
+      "desc": "F's form: 26 studs tall, Huff held at 3, M1 becomes 15-stud claw sweeps."
+    }
+  ],
+  "sounds": [
+    { "id": "the_big_bad_wolf/sniff", "group": "state", "desc": "A short sniff-inhale: a Huff banked (game code on every bank; the Awakening's sniff)." },
+    { "id": "the_big_bad_wolf/inhale", "group": "telegraph", "desc": "A deep, wheezing inhale with a frosty hiss: Z's chest swell and hold, the Awakening's great breath." },
+    { "id": "the_big_bad_wolf/gale_roar", "group": "swing", "desc": "A roaring gust of breath: every Blow." },
+    { "id": "the_big_bad_wolf/straw_rustle", "group": "impact", "desc": "A dry rustle and scatter of straw: Straw spent (shields stripped)." },
+    { "id": "the_big_bad_wolf/stick_crack", "group": "impact", "desc": "A sharp crack of snapping twigs: Sticks spent (guard broken)." },
+    { "id": "the_big_bad_wolf/brick_crumble", "group": "impact", "desc": "A heavy crumble of falling bricks: Bricks spent (cover flattened)." },
+    { "id": "the_big_bad_wolf/door_knock", "group": "telegraph", "desc": "Two raps on a wooden door: C's warning." },
+    { "id": "the_big_bad_wolf/little_pig", "group": "telegraph", "desc": "A muffled, sing-song two-note whistle through a door, no words (the 'Little pig, little pig' line is a text cue): C's warning." },
+    { "id": "the_big_bad_wolf/granny_hum", "group": "loop", "desc": "A sweet, wavering old-lady hum, heard only within 20 studs: the disguise's fair tell." },
+    { "id": "the_big_bad_wolf/reveal", "group": "state", "desc": "Cloth ripping and a sting: the nightcap flies off (the V hold ambush)." },
+    { "id": "the_big_bad_wolf/growl", "group": "telegraph", "desc": "A long rumbling growl, loud and 3D: V's 0.6 s warning." },
+    { "id": "the_big_bad_wolf/jaw_snap", "group": "impact", "desc": "Huge jaws clacking shut: the V grab and the M1 lunge." },
+    { "id": "the_big_bad_wolf/gulp", "group": "state", "desc": "A cartoon gulp: swallowed whole." },
+    { "id": "the_big_bad_wolf/belly_rumble", "group": "loop", "desc": "A gurgling belly rumble: the swallow." },
+    { "id": "the_big_bad_wolf/ptoo", "group": "swing", "desc": "A cartoon 'ptoo' spit: the victim spat out." },
+    { "id": "the_big_bad_wolf/howl", "group": "telegraph", "desc": "A long wolf howl, heard across the arena: F's warning, the Awakening's rubble howl." },
+    { "id": "the_big_bad_wolf/footfall", "group": "loop", "desc": "A ground-shaking Great Wolf footfall: the form's run and jump landing." },
+    { "id": "the_big_bad_wolf/soot_puff", "group": "telegraph", "desc": "A chimney-soot whump as he vanishes upward: X's spring and soot ring." },
+    { "id": "the_big_bad_wolf/pot_hiss", "group": "state", "desc": "A boiling-pot splash, a hiss of steam and a yelp: X's scalded outcome." },
+    { "id": "the_big_bad_wolf/payoff", "group": "payoff", "desc": "A whole house collapsing in one whump under a satisfied huff: 3 Huff spent, the Bricks puff." },
+    { "id": "the_big_bad_wolf/hero_C", "group": "impact", "desc": "The hurricane funnel spinning up down the lane, full of straw." },
+    { "id": "the_big_bad_wolf/hero_V", "group": "impact", "desc": "The huge shadow-wolf head snapping its jaws shut." },
+    { "id": "the_big_bad_wolf/hero_F", "group": "payoff", "desc": "The towering storm-grey Great Wolf rising with a roar." },
+    { "id": "the_big_bad_wolf/hero_Awaken", "group": "payoff", "desc": "The brick house rising, straining and finally falling." }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+ "kit": "Feathered_Serpent",
+ "identity": "The wind that sweeps the road and the morning star that always comes back: he leaves the fight as a gust of jade feathers and returns as a storm. His body is wind and snake: an undulating spine, arms that are wings or a serpent's head of pressed hands, spirals that leave the ground easily, and every departure answered by a heavier return.",
+ "signature": {
+  "name": "The Return",
+  "rule": "X, V and F make him Depart as jade wind (up to 6 s on X, 4 s on V's hang, 6 s on F): 1.8x sprint, through enemies, not single-target lockable, 50% from area moves, cannot attack. When he returns, his next move gains Return power for each second he was gone: +10% damage and +5% area per second, up to +60% at 6 s (3 s at dawn and dusk); a full Return makes that move unstoppable. Each second in V's pyre (hold) counts as 2 s gone. C's held bones raise a fallen ally.",
+  "hud": "A ring of six jade feathers around his ability bar: one feather lights gold for each second gone, and the ring fills twice as fast at dawn and dusk (a small sunrise glyph beside it). While a powered move is ready its key icon wears a gold plume with the percent (+10% to +60%); at full power the whole ring burns white-gold and the key shows a shield-star for unstoppable. While Departed a thin 6 s (or 4 s) bar drains under the ring.",
+  "body_tell": "Departed, he is a swirl of jade and gold feathers riding a woven raft of serpents, side-on and swaying (X_Departed loop), so everyone can see where he is and that he cannot strike. The plumes on his shoulders grow longer and brighter with every second of Return power he carries; at a full Return they flare out from his shoulders and fold back with a horn of wind (FullReturn overlay) and stay lit gold until the powered move lands.",
+  "marks": "Zone: while he is Departed, feathers gather on the ground under him in a jade swirl whose ring grows with his Return power (the area his Return gust and powered move will cover): enemies can read it and leave. Targets: enemies the Z serpent carries wear a jade wind-ribbon icon for the 12 studs; enemies struck by a powered move flash a gold feather with the percent; enemies launched by Return wear a small rising-feather icon for the combo window. Allies raised by the bones stand in a column of jade light with a bone-glyph icon. V and F landing spots show gold markers (1 s and 1.2 s).",
+  "sound": "Departing is a rising wind gust with a flute breath (feathered_serpent/depart); each second gone adds one soft bone-flute note, higher each time (return_charge); a full Return is a bright conch-horn of wind (full_return); returning is the horn-rush gust (return_gust), and a powered move landing plays the payoff sting."
+ },
+ "passive": "The Morning Star: at in-game dawn and dusk (2 real minutes each) the HUD ring fills in 3 s instead of 6 and a small sunrise glyph lights beside it; his projectiles fly 15% faster and ignore wind; holding jump in the air he glides on wide feathered wings, tilting into the wind (Glide loop, a soft feathered whoosh). Form: +15% max health.",
+ "m1": "The four-hit wind-and-feather string is kept: the right arm coiled across his chest and cracked out like a feathered tail, the right knee drawn up into a high crescent kick (the tail again), a double pirouette on his toes ending in a two-palm gust that pushes 6 studs, and a corkscrew leap from a deep coil with both hands striking up as the serpent's head (lift 5). All four Light hitstop. The M1 text has no hold, so none was added.",
+ "moves": {
+  "Z": {
+   "stage1": "Crouched low, both arms sweep the ground left, then right (the S of the road: the warning, feathered_serpent/sweep), the hands press together into a serpent's head at his right hip and tremble, then shoot forward: a wind serpent slithers 75 studs in an S-curve (tier 3), carrying enemies 12 studs along and sweeping away enemy ground zones, traps and clouds; twice as wide with Return power. Lock 1.17 s.",
+   "recasts": [
+    {
+     "name": "The Road Turns Back",
+     "desc": "0.7 s window: his joined hands weave left, right and yank back to his chest: the serpent coils round at the end of its road and sweeps back toward him, pulling whoever it carries 12 studs his way (tier 2 pull). Choice: bring them home to his feet for C's ring or an M1 string, or skip it and leave them carried off 12 studs away for space and the 20% refund.",
+     "new": true
+    }
+   ],
+   "tail": "The serpent's head held low and coiled, swaying as the road settles.",
+   "hitstop": "Serpent release Medium; The Road Turns Back Medium",
+   "warning": "Both arms sweeping the ground left then right with a dust-and-leaves whoosh (sweep), then a hiss as the head shoots (serpent_hiss)."
+  },
+  "X": {
+   "stage1": "Wings spread up on his toes (the feathers gather: the warning), a two-turn spiral up into the wind: he Departs with i-frames (the departing whirl only pushes enemies within 8 studs, no damage), and drops onto the woven raft of serpents. Lock 1.02 s, then he steers the raft (X_Departed loop, 1.8x sprint) for up to 6 s.",
+   "recasts": [
+    {
+     "name": "Return",
+     "desc": "1.5 s window after the lock (the game keeps it open for the whole 6 s Depart): the raft rears and he bursts into a star shape in the air: a 15-stud gust (tier 3) launching 8 studs, the combo starter, and his next move gains Return power. Choice: Return early for a quick launch with little power, or stay gone up to 6 s for +60% and an unstoppable next move while the gathering feathers warn everyone where he is.",
+     "new": false
+    }
+   ],
+   "tail": "He straightens with his wings folding back along his body.",
+   "hitstop": "Departing push Light; Return gust Heavy + Payoff",
+   "warning": "Wings spread on his toes with a rising feather rustle, then the depart gust; for the Return the swirl of feathers on the ground grows where he is."
+  },
+  "C": {
+   "stage1": "The jade conch lifted to his lips in both hands and a long, deep note blown leaning far back (0.5 s before the ring: the warning, feathered_serpent/conch), then down on one knee with both palms slammed on the floor: a ring of ancient bones erupts in a 25-stud circle within 50 studs (tier 4, launch 8). Lock 1.16 s.",
+   "recasts": [
+    {
+     "name": "Shatter",
+     "desc": "0.8 s window: he rises sweeping both arms up and apart: the whole ring cracks into glittering shards at once (tier 2 inside the circle) that trip anyone who steps on them (0.4 s trip) for 4 s. Choice: shards to punish movement in the circle, or skip it and the bones stand as a ring of walls that blocks the enemies inside for a V landing.",
+     "new": true
+    }
+   ],
+   "tail": "The conch held at his chest, looking over the broken field.",
+   "hitstop": "Bones erupt Heavy; Shatter Light",
+   "warning": "The deep conch note leaning back, 0.5 s before the ring, and a bone rattle under the circle."
+  },
+  "V": {
+   "stage1": "Arms crossed over his chest and head bowed, the pyre flares under him (feathered_serpent/pyre) and bright-feathered ash-birds peck everyone within 15 studs (tier 2); he rises 50 studs on opened wings as the morning star and hangs there Departed. Lock 1.32 s.",
+   "recasts": [
+    {
+     "name": "The Morning Star Falls",
+     "desc": "1.5 s window (the design hangs him up to 4 s: the game keeps it open): he tucks his wings, aims his head at a point within 90 studs (the 1 s gold marker and a falling star-call), corkscrews down head-first and lands on both fists: a 30-stud blast (tier 5, 1 s stun, knockback 20) with his Return power (Payoff). Choice: fall at once onto a chosen spot, or hang longer to charge Return power, and if he lets the window close he drops straight back onto the pyre.",
+     "new": false
+    }
+   ],
+   "tail": "Still crouched, he opens his arms low like spread wings while the ash-birds settle.",
+   "hitstop": "Ash-birds Light; comet landing Heavy + Payoff",
+   "warning": "The pyre's roar and a scatter of bird calls (ash_birds) on the cast; a falling star-call as the gold marker lights 1 s before the comet (star_call)."
+  },
+  "F": {
+   "stage1": "Committed under super armour: kneeling to the east with cupped hands as dawn floods 120 studs of sky (the 1.5 s windup, feathered_serpent/dawn), he opens his arms, spirals up and Departs (i-frames), swims the sky like a serpent while the arrival marker tolls 1.2 s ahead, and comes back as the colossal plumed serpent (the change): the 40-stud crash (tier 6 + Return power, Ultimate, Payoff), the wind-breath (tier 4) and a diving bite, super armour ending 0.3 s after the bite. Lock 4.27 s.",
+   "recasts": [],
+   "tail": "The coiled sway of the plumed serpent, held.",
+   "hitstop": "Arrival crash Ultimate + Payoff; wind-breath Heavy; bite Heavy",
+   "warning": "Dawn light flooding the sky with a rising choir-like wind (dawn); the arrival marker's deep toll 1.2 s before the crash (arrival_toll)."
+  },
+  "Awaken": {
+   "stage1": "Kneeling, he gathers the broken bones in cupped hands, warms them at his chest (raise_ally), lifts them overhead to the dawn (dawn), and bursts into jade-and-gold flame on spread wings (the change, full_return); the lock ends at the change. Then two slow wing-beats as he floats down with folded wings.",
+   "recasts": [],
+   "tail": "Two slow wing-beats down and a landing with folded wings.",
+   "hitstop": "None (no hit)",
+   "warning": "The dawn swell under his lifted hands."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X: Depart and stay gone 3-6 s (the HUD ring fills, the plumes grow)",
+   "payoff": "Recast Return, then Z",
+   "result": "The Return launches everyone in 15 studs (Payoff hitstop), and the Z serpent goes out twice as wide with up to +60% and unstoppable at a full Return: the design's combo starter."
+  },
+  {
+   "setup": "Z: the serpent carries enemies 12 studs, then The Road Turns Back pulls them 12 studs home",
+   "payoff": "C on his own feet",
+   "result": "The pulled enemies land inside the 25-stud bone ring as it erupts: all of them launched 8 studs together."
+  },
+  {
+   "setup": "C: Shatter carpets the circle with shards (0.4 s trip for 4 s), or the unshattered ring walls them in",
+   "payoff": "V: The Morning Star Falls onto the circle",
+   "result": "Tripped or walled-in enemies cannot leave the 1 s gold marker: the comet lands on them (stun 1 s, Payoff hitstop) with his Return power from the hang."
+  },
+  {
+   "setup": "V hold: stand in the pyre up to 3 s (each second counts as 2 s gone), then rise and hang",
+   "payoff": "The Morning Star Falls",
+   "result": "A full Return without a long X absence: the plumes flare (FullReturn) and the 30-stud comet lands unstoppable at +60%."
+  },
+  {
+   "setup": "Dawn or dusk (the passive's sunrise glyph lit) and a 3 s X Depart",
+   "payoff": "F: The Promised Return",
+   "result": "He arrives at full power: the 40-stud crash (Ultimate, Payoff) carries +60% and the serpent form cannot be knocked back from its first breath."
+  },
+  {
+   "setup": "X Return launches enemies 8 studs (rising-feather icon)",
+   "payoff": "M1 x4 ending in the rising coil",
+   "result": "The coil strike catches them in the air and lifts them 5 more studs, keeping the juggle for Z."
+  }
+ ],
+ "status": [
+  {
+   "id": "FS_Departed",
+   "on": "self",
+   "icon": "A jade feather swirl with a draining bar",
+   "duration_s": 6,
+   "sound": "feathered_serpent/depart",
+   "desc": "Departed as wind: 1.8x sprint, through enemies, not single-target lockable, 50% from area moves, cannot attack (X 6 s, V hang 4 s, F 6 s)."
+  },
+  {
+   "id": "FS_ReturnPower",
+   "on": "self",
+   "icon": "The six-feather ring, one gold feather per second gone",
+   "duration_s": null,
+   "sound": "feathered_serpent/return_charge",
+   "desc": "Next move +10% damage and +5% area per second gone, up to +60% (full at 3 s at dawn and dusk); spent by the next move."
+  },
+  {
+   "id": "FS_FullReturn",
+   "on": "self",
+   "icon": "A white-gold shield-star on the next move's key",
+   "duration_s": null,
+   "sound": "feathered_serpent/full_return",
+   "desc": "A full Return: the next move is unstoppable; the shoulder plumes flare and stay lit until it lands."
+  },
+  {
+   "id": "FS_MorningStar",
+   "on": "self",
+   "icon": "A small sunrise glyph",
+   "duration_s": 120,
+   "sound": "feathered_serpent/dawn",
+   "desc": "Passive at dawn and dusk: Return power fills in 3 s; projectiles 15% faster and ignore wind."
+  },
+  {
+   "id": "FS_Gathering",
+   "on": "zone",
+   "icon": "A growing swirl of jade feathers on the ground",
+   "duration_s": 6,
+   "sound": "feathered_serpent/wind_loop",
+   "desc": "Under him while he is Departed: its ring grows with his Return power and shows where the Return will land."
+  },
+  {
+   "id": "FS_Carried",
+   "on": "target",
+   "icon": "A jade wind-ribbon",
+   "duration_s": 1,
+   "sound": "feathered_serpent/serpent_hiss",
+   "desc": "Z: carried 12 studs along the serpent's S (pulled 12 studs back toward him by The Road Turns Back)."
+  },
+  {
+   "id": "FS_Launched",
+   "on": "target",
+   "icon": "A rising feather",
+   "duration_s": 1.2,
+   "sound": "feathered_serpent/return_gust",
+   "desc": "Launched 8 studs by the Return gust or the bone ring: the combo window."
+  },
+  {
+   "id": "FS_Powered",
+   "on": "target",
+   "icon": "A gold feather with the percent",
+   "duration_s": 1,
+   "sound": "feathered_serpent/payoff",
+   "desc": "Struck by a Return-powered move: shows how much power it carried."
+  },
+  {
+   "id": "FS_Shards",
+   "on": "zone",
+   "icon": "Glittering bone shards with turquoise glyphs",
+   "duration_s": 4,
+   "sound": "feathered_serpent/shatter",
+   "desc": "C Shatter: anyone stepping on the shards trips for 0.4 s."
+  },
+  {
+   "id": "FS_BoneWall",
+   "on": "zone",
+   "icon": "A ring of standing bones",
+   "duration_s": 5,
+   "sound": "feathered_serpent/bones_erupt",
+   "desc": "C without Shatter (or the hold with no fallen ally): the bones stand as walls."
+  },
+  {
+   "id": "FS_Raised",
+   "on": "target",
+   "icon": "A bone glyph in a column of jade light",
+   "duration_s": 2,
+   "sound": "feathered_serpent/raise_ally",
+   "desc": "C hold: a fallen ally rises where they fell at 30% health (45% awakened), once per ally every 3 minutes."
+  },
+  {
+   "id": "FS_Pyre",
+   "on": "zone",
+   "icon": "Turquoise and gold flames with ash-birds",
+   "duration_s": 3,
+   "sound": "feathered_serpent/pyre",
+   "desc": "V: ash-birds peck within 15 studs (tier 2); hold: he stands in it with 40% less damage, each second counting 2 s gone."
+  },
+  {
+   "id": "FS_StarMarker",
+   "on": "zone",
+   "icon": "A gold marker, 30 studs (V) or 40 studs (F)",
+   "duration_s": 1.2,
+   "sound": "feathered_serpent/star_call",
+   "desc": "Where the morning star (1 s) or the serpent's arrival (1.2 s) will land: leave it."
+  },
+  {
+   "id": "FS_Stunned",
+   "on": "target",
+   "icon": "Circling gold feathers",
+   "duration_s": 1.5,
+   "sound": "feathered_serpent/comet",
+   "desc": "Stunned by the comet (1 s), a serpent dive (1 s) or the arrival crash (1.5 s)."
+  }
+ ],
+ "sounds": [
+  {"id": "feathered_serpent/depart", "group": "state", "desc": "Signature: Departing as wind, a rising gust with a breathy flute note (X spiral, F spiral)."},
+  {"id": "feathered_serpent/return_charge", "group": "state", "desc": "Signature: one soft bone-flute note per second gone, a step higher each time (the HUD ring filling)."},
+  {"id": "feathered_serpent/full_return", "group": "state", "desc": "Signature: a full Return, a bright conch-horn of wind as the plumes flare (FullReturn; the Awakening change)."},
+  {"id": "feathered_serpent/return_gust", "group": "impact", "desc": "X recast Return: the horn-like rush of wind and a burst of feathers launching enemies."},
+  {"id": "feathered_serpent/payoff", "group": "payoff", "desc": "Payoff sting: a gold chime over a gust, when a powered move or a set-up lands."},
+  {"id": "feathered_serpent/sweep", "group": "telegraph", "desc": "Z warning: both arms sweeping the ground, a dust-and-leaves whoosh left then right."},
+  {"id": "feathered_serpent/serpent_hiss", "group": "swing", "desc": "Z release: a long windy hiss as the serpent of wind slithers away."},
+  {"id": "feathered_serpent/road_turns", "group": "impact", "desc": "Z recast The Road Turns Back: the wind serpent whipping round and rushing home."},
+  {"id": "feathered_serpent/wind_loop", "group": "loop", "desc": "X Departed: the raft of serpents riding a soft roaring wind (loop)."},
+  {"id": "feathered_serpent/glide", "group": "loop", "desc": "Passive Glide: a feathered flutter and gentle air under the wings (loop)."},
+  {"id": "feathered_serpent/conch", "group": "telegraph", "desc": "C warning: the jade conch's deep, humming note, 0.5 s before the ring."},
+  {"id": "feathered_serpent/bones_erupt", "group": "impact", "desc": "C: palms on the floor and a ring of old bones bursting up with a hollow clatter."},
+  {"id": "feathered_serpent/shatter", "group": "impact", "desc": "C recast Shatter: the whole ring cracking into glittering shards like glass chimes."},
+  {"id": "feathered_serpent/raise_ally", "group": "state", "desc": "C hold: the bones warming and a fallen ally rising in jade light (a low rising hum); also the Awakening's gathered bones."},
+  {"id": "feathered_serpent/pyre", "group": "telegraph", "desc": "V warning: the pyre flaring under him, a turquoise roar."},
+  {"id": "feathered_serpent/ash_birds", "group": "impact", "desc": "V: a flurry of bird calls and wingbeats as the ash-birds peck."},
+  {"id": "feathered_serpent/star_call", "group": "telegraph", "desc": "V recast: a rising star chime as the gold marker lights, 1 s before the comet."},
+  {"id": "feathered_serpent/comet", "group": "impact", "desc": "V recast landing: a streaking whistle into a booming star-impact."},
+  {"id": "feathered_serpent/dawn", "group": "telegraph", "desc": "F windup and the Awakening: dawn flooding the sky, a warm swelling choir-like wind."},
+  {"id": "feathered_serpent/arrival_toll", "group": "telegraph", "desc": "F: the arrival marker's deep, slow toll, 1.2 s before the crash."},
+  {"id": "feathered_serpent/serpent_roar", "group": "impact", "desc": "F arrival: the colossal plumed serpent crashing down with a wind-roar (Ultimate)."},
+  {"id": "feathered_serpent/wind_breath", "group": "impact", "desc": "F: the serpent's 40-stud wind-breath, a roaring gale."},
+  {"id": "feathered_serpent/hero_Z", "group": "voice", "desc": "The wind serpent's form: a feathered rattle and a sibilant whisper along its S."},
+  {"id": "feathered_serpent/hero_F", "group": "loop", "desc": "The colossal plumed serpent in the sky: a vast rush of feathers and a low wind-song (loop for its stay)."},
+  {"id": "feathered_serpent/hero_Awaken", "group": "state", "desc": "The morning star on his brow: a clear rising bell of light."}
+ ]
+}

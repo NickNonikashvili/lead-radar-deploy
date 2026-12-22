@@ -183,7 +183,7 @@ X = Move(
         # THE THROW: the left arm whips over the top, the body pitches through
         K(0.09, S(lt=(-32, -40, 0), lt_p=(0, -0.8, 0), ut=(-12, -24, 0), head=(12, 20, 0), L=(0.25, -0.05, -1, 1),
                   R=(0.6, -0.6, 0.4, 0.85), aim=(0.4, -0.6, 0.6), feet=lunge("R", 1.75)),
-          snap=0.25, hitstop=0.12, mark="Release", label="release", hit=(0.2, 0.42),
+          snap=0.15, ease="inout", hitstop=0.12, mark="Release", label="release", hit=(0.2, 0.34),
           sfx=[SFX("spartacus/spit_clang", delay=0.27)],
           fx=[FX("projectile", anchor="hand_l", size=3.2, range=40, speed=150, trail=True, impact=True,
                  color="main"),
@@ -206,13 +206,13 @@ X = Move(
                   "the skewered enemy is dragged 12 studs back to him, into a rising sica cut (no pin, no "
                   "knockdown). Skip it to leave them pinned on the wall or knocked down far away."),
         # the haul: the left fist ripped back past his hip, leaning away from the line
-        K(0.12, S(lt=(14, 30, 0), lt_p=(0, -0.6, 0), ut=(10, 20, 0), head=(4, -10, 0), L=(-0.6, -0.3, 0.6, 0.95),
+        K(0.12, S(lt=(14, 30, 0), lt_p=(0, -0.6, 0), ut=(10, 20, 0), head=(4, -10, 0), L=(-0.5, -0.4, 0.5, 0.8),
                   R=(0.45, -0.4, -0.6, 0.8), aim=(0.2, 0.0, -1), feet=lunge("R", 1.3)),
           snap=0.15, mark="VFX_Yank", sfx=["spartacus/chain_yank"],
           fx=[FX("tether", anchor="hand_l", dist=12, width=0.9, dur=0.45, color="main"),
               FX("burst", anchor="hand_l", size=1.4, count=14, dur=0.4, color="second", motif="spark")]),
         # hand over hand: once more, the blade cocked low across his body
-        K(0.14, S(lt=(18, 36, 0), lt_p=(0, -0.65, 0), ut=(12, 24, 0), head=(2, -14, 0), L=(-0.5, -0.5, 0.75, 0.95),
+        K(0.14, S(lt=(18, 36, 0), lt_p=(0, -0.65, 0), ut=(12, 24, 0), head=(2, -14, 0), L=(-0.45, -0.55, 0.6, 0.9),
                   R=(-0.4, -0.5, -0.4, 0.9), aim=(-0.6, -0.5, -0.5), feet=lunge("R", 1.35)), hold=0.06,
           tremble=1.4),
         # they arrive on the end of it: a rising sica cut

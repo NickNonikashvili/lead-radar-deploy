@@ -1,0 +1,299 @@
+{
+ "kit": "Nzinga",
+ "identity": "A queen who raises her own throne wherever she fights, rules the ground around it, hooks enemies on a cord of river water and flows back to her seat when the fight turns.",
+ "signature": {
+  "name": "The Throne She Made",
+  "rule": "Her Z raises a throne (one at a time, 18 s, health 30% of her max). Within 28 studs of it her moves are Decreed: each gets its Decreed bonus (bigger, and commanding enemies to kneel or come). Once per throne she can Retreat to it (Z hold) from up to 90 studs. If the throne is broken she is Dethroned: no Decreed moves for 6 s.",
+  "hud": "A throne icon beside her portrait with an 18 s ring and a thin bar for the throne's health. While she stands within 28 studs of it the icon wears a gold crown pip (Decreed) and every move key shows a small gold crown corner. A teal droplet pip under the icon is the Retreat, spent once per throne. When the throne breaks the icon cracks and greys with a 6 s timer (Dethroned). Enemies see the throne's health bar over the throne itself.",
+  "body_tell": "On Decreed ground she carries the Decreed overlay: the axe resting on her shoulder, chin raised, the open left hand low and commanding, with a faint gold glow at her head. Dethroned, the glow goes out and she drops the overlay. Knockdowns play the Stumble clip instead of a fall: she never ends up on the floor.",
+  "marks": "Kneeling: a small gold axe pointing down over enemies her Decreed moves forced to kneel (V splashes, the F summons). Seated: a woven mat icon under enemies the mat seated (1 s stun), then a crossed-out jump arrow for the 3 s they can't jump. Hooked: a glowing teal cord from her hand to the enemy for the 1.5 s CordSnap window after Raid and Withdraw.",
+  "sound": "Raising the throne is a stone eruption in a burst of water; entering Decreed ground plays a short gold chime and a low river hum loops while she stays on it; enemies kneeling get a herald's single horn note; the throne breaking is a stone crack and a falling crown (Dethroned)."
+ },
+ "passive": "Never Below Him: knockdowns and launches on her become 0.3 s stumbles, so she never ends up on the floor; her hits on enemies who are knocked down, kneeling or seated deal 20% more. Visible: the Stumble clip (knocked back onto one planted foot, then straight up, chin high), and a gold spark on each +20% hit.",
+ "m1": "Kept from v4: a low horizontal axe sweep pivoting on the left foot, a high backhand return stepping through, a skip-hop into a vertical chop (all 9 studs), the axe-beard hook that drags 3 studs, a full turn flinging a throwing knife (24 studs, 0.3 s stagger). Decreed, the knife splits into three (game code: three projectiles in a fan from the same Release). No hold attack in the design.",
+ "moves": {
+  "Z": {
+   "stage1": "Palm on the earth calling the stone (the 12-stud eruption circle shows at 20 studs), ripped upward as the throne bursts out (launch 8, Medium), the axe whirled overhead as it settles: lock 1.04 s.",
+   "recasts": [
+    {
+     "name": "Take the Seat",
+     "desc": "0.8 s window: she springs 20 studs onto the throne she just raised and lands seated in state (Medium, enemies within 8 studs knocked back 8). While she stays seated the throne takes no damage, but she is a fixed target; skipping it keeps her on her feet and saves the Retreat for later.",
+     "new": true
+    }
+   ],
+   "tail": "Seated in state, eye to eye with them, chin high, the axe across her lap.",
+   "hitstop": "Throne eruption Medium; Take the Seat landing Medium; Retreat arrival Heavy",
+   "warning": "The dark rune circle and cracks at the throne point while her palm is on the earth (0.55 s), with the stone_rise rumble."
+  },
+  "X": {
+   "stage1": "Arms crossed and coiled, the two 30-stud arcs showing for 0.3 s, both axes flung on the river cord (Release), hauled in hand over hand (the hooked target yanked 10 studs and popped 8, Medium + Payoff), the axes caught: lock 1.25 s. Decreed, the yank goes toward the throne, up to 16 studs.",
+   "recasts": [
+    {
+     "name": "Cord Snap (after Raid and Withdraw)",
+     "desc": "The hold version, Raid and Withdraw, cuts the nearest enemy and springs 20 studs back with the cord still tied to them. Within 1.5 s, X again plays the CordSnap clip: both fists rip the cord back, yanking them 12 studs after her and launching 8 (Heavy + Payoff). Leave it and she keeps the distance and her throne-side position.",
+     "new": false
+    }
+   ],
+   "tail": "The axes caught; one rests on her shoulder while river water falls off the cord.",
+   "hitstop": "Fling Medium; the yank Medium + Payoff; Raid cut Medium; CordSnap Heavy + Payoff",
+   "warning": "The two arcs (dark cones) for 0.3 s while her arms cross, with the cord_hum."
+  },
+  "C": {
+   "stage1": "The rolled mat taken from under her arm and held high behind her like a whip, cracked forward (Release, 35 studs), the flat palm that presses the target down to sit (Medium, 1.0 s seated stun, no jumping 3 s): lock 1.3 s. Decreed, a mat lands under every enemy within 18 studs of the first.",
+   "recasts": [],
+   "tail": "She turns half away, chin up, hand on hip, the axe on her shoulder: the insult returned.",
+   "hitstop": "The seat Medium; the trap mat (hold) Light when laid",
+   "warning": "The mat held high behind her, glowing, with the mat_swish, then the whip-crack."
+  },
+  "V": {
+   "stage1": "The haft stamped and the 34-stud circle floods (1 s ring, five islands rise), a crouch and the first leap to an island, a two-handed chop landing in a crown of water (Medium, pull 6): lock 1.2 s.",
+   "recasts": [
+    {
+     "name": "Second Island",
+     "desc": "1.0 s window: a spinning sweep through the air to another island, the splash hitting and pulling enemies 6 studs toward it (Medium; Decreed, they kneel 0.6 s). Skip it and she keeps her footing on this island while the water slows them.",
+     "new": false
+    },
+    {
+     "name": "Third Island",
+     "desc": "1.0 s window: the last leap, tucked high, into a kneeling plunge of the axe: the biggest splash (Heavy + Payoff on anyone already pulled once). Skip it to keep the islands as cover for the rest of the 5 s.",
+     "new": false
+    }
+   ],
+   "tail": "She stands on the last island, axe raised to the sky.",
+   "hitstop": "First chop Medium; Second Island Medium; Third Island Heavy + Payoff",
+   "warning": "The teal flood ring spreading over 34 studs for 1 s with the flood rush; the islands show where she can land."
+  },
+  "F": {
+   "stage1": "Two war-drum beats of the haft, she rises onto the 20-stud dais as the 70-stud court ripples out (1.3 s telegraph, super armour), beckons with a closing fist (pull 15, Medium), points the axe down (kneel 1.2 s, Heavy), raises the axe in both hands for the decree (the hero axe), brings it down as seven gold axes fall (Ultimate + Payoff), holds over the kneeling court: lock 4.04 s.",
+   "recasts": [],
+   "tail": "She steps down from the dais and stands in state, axe planted, left hand open over the court.",
+   "hitstop": "The beckon Medium; the kneel Heavy; the seven axes Ultimate + Payoff",
+   "warning": "The darkened field, two drum beats and the herald's horn as the terraces ripple out 70 studs (1.3 s)."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z raises the throne (launch 8)",
+   "payoff": "X Two Axes, One River while Decreed",
+   "result": "The cord yanks them toward the throne (up to 16 studs) and pops them up 8: the design's combo starter, Payoff sting on the yank."
+  },
+  {
+   "setup": "C seats them (1 s stun, no jumping 3 s)",
+   "payoff": "Any hit, M1s first",
+   "result": "Never Below Him: +20% damage on seated targets (gold spark on each hit)."
+  },
+  {
+   "setup": "X yank (launched 8)",
+   "payoff": "M1 string",
+   "result": "Three axe sweeps on a falling target; the hook drags them back in as they land."
+  },
+  {
+   "setup": "V near the throne (Decreed islands)",
+   "payoff": "Each island splash",
+   "result": "Every splash makes them kneel 0.6 s; the Third Island plunge on a kneeling target is the Payoff hit (+20% from the passive)."
+  },
+  {
+   "setup": "Z throne standing, she is far from it",
+   "payoff": "Z hold: Retreat",
+   "result": "She flows back 90 studs, arrives seated with a 15% shield and knocks everyone at the throne back 12 (Heavy)."
+  },
+  {
+   "setup": "F summons: pulled 15 and kneeling 1.2 s",
+   "payoff": "The seven decree axes",
+   "result": "All seven land on kneeling targets: Ultimate + Payoff, +20% from the passive."
+  },
+  {
+   "setup": "X hold: Raid and Withdraw (the cord tied, Hooked mark)",
+   "payoff": "X again within 1.5 s: CordSnap",
+   "result": "Yanked 12 studs after her and launched 8 (Heavy + Payoff), right onto Decreed ground."
+  },
+  {
+   "setup": "Z then Take the Seat",
+   "payoff": "Enemies trying to break the throne",
+   "result": "While she sits the throne takes no damage, so they must move her first; she answers with C or the Decreed X from the seat."
+  }
+ ],
+ "status": [
+  {
+   "id": "Nzinga_Throne",
+   "on": "self",
+   "icon": "A high-backed teal-and-gold throne with an 18 s ring and a health bar",
+   "duration_s": 18,
+   "sound": "nzinga/throne_burst",
+   "desc": "One throne (two Awakened); 30% of her max health; recasting Z moves it and the old one crumbles."
+  },
+  {
+   "id": "Nzinga_Decreed",
+   "on": "self",
+   "icon": "A gold crown pip on the throne icon",
+   "duration_s": null,
+   "sound": "nzinga/decreed_loop",
+   "desc": "Within 28 studs of a throne (or anywhere in the F court for 8 s): every move gets its Decreed bonus."
+  },
+  {
+   "id": "Nzinga_Retreat",
+   "on": "self",
+   "icon": "A teal droplet pip under the throne icon",
+   "duration_s": null,
+   "sound": "nzinga/water_rush",
+   "desc": "Once per throne: Z hold flows her back from up to 90 studs, arriving with a 15% max-health shield."
+  },
+  {
+   "id": "Nzinga_Dethroned",
+   "on": "self",
+   "icon": "A cracked grey throne with a 6 s timer",
+   "duration_s": 6,
+   "sound": "nzinga/dethroned",
+   "desc": "The throne was broken: no Decreed bonuses and no Retreat for 6 s."
+  },
+  {
+   "id": "Nzinga_Seated",
+   "on": "enemy",
+   "icon": "A woven gold-and-teal mat under them, then a crossed-out jump arrow",
+   "duration_s": 1.0,
+   "sound": "nzinga/mat_slap",
+   "desc": "Seated by the mat: 1.0 s stun (1.2 s Awakened), then no jumping for 3 s; +20% damage from her while seated."
+  },
+  {
+   "id": "Nzinga_Kneeling",
+   "on": "enemy",
+   "icon": "A small gold axe pointing down over their head",
+   "duration_s": 1.2,
+   "sound": "nzinga/kneel",
+   "desc": "Made to kneel: 0.6 s from a Decreed V splash, 1.2 s from the F summons; +20% damage from her."
+  },
+  {
+   "id": "Nzinga_Hooked",
+   "on": "enemy",
+   "icon": "A glowing teal cord from her hand",
+   "duration_s": 1.5,
+   "sound": "nzinga/cord_hum",
+   "desc": "Tied by Raid and Withdraw: within 1.5 s she can snap it (CordSnap). Hit her or break line of sight to cut it."
+  },
+  {
+   "id": "Nzinga_Flooded",
+   "on": "enemy",
+   "icon": "Teal ripples at their feet",
+   "duration_s": 5,
+   "sound": "nzinga/flood",
+   "desc": "In the Kindonga flood: slowed 30% for the 5 s the islands stand."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "nzinga/stone_rise",
+   "group": "telegraph",
+   "desc": "A deep stone grinding underground with water seeping: the Z warning while her palm is on the earth."
+  },
+  {
+   "id": "nzinga/throne_burst",
+   "group": "impact",
+   "desc": "River-stone erupting from the ground in a spray of water and red earth; the Retreat arrival."
+  },
+  {
+   "id": "nzinga/water_rush",
+   "group": "swing",
+   "desc": "A rushing river stream: the Retreat flow, the cord haul, the Withdraw spring."
+  },
+  {
+   "id": "nzinga/cord_hum",
+   "group": "telegraph",
+   "desc": "A taut glassy hum of the river cord: the X arcs showing, and the Hooked cord."
+  },
+  {
+   "id": "nzinga/axe_whirl",
+   "group": "swing",
+   "desc": "Two battle-axes spinning away through the air with a whirring double whistle."
+  },
+  {
+   "id": "nzinga/cord_snap",
+   "group": "impact",
+   "desc": "The water cord snapping taut: a wet whip-crack and a splash."
+  },
+  {
+   "id": "nzinga/mat_swish",
+   "group": "telegraph",
+   "desc": "Woven reeds rustling as the mat is lifted high behind her: the C warning."
+  },
+  {
+   "id": "nzinga/mat_crack",
+   "group": "swing",
+   "desc": "The mat unrolling through the air with a whip-crack of woven reeds."
+  },
+  {
+   "id": "nzinga/mat_slap",
+   "group": "impact",
+   "desc": "The mat slapping flat on the ground and a soft puff of gold dust (Seated)."
+  },
+  {
+   "id": "nzinga/flood",
+   "group": "telegraph",
+   "desc": "River water rushing outward in a ring and stone islands shouldering up: the V warning."
+  },
+  {
+   "id": "nzinga/splash",
+   "group": "impact",
+   "desc": "A landing on an island throwing up a crown of water."
+  },
+  {
+   "id": "nzinga/war_drum",
+   "group": "telegraph",
+   "desc": "A war-drum roll struck with the haft: the F warning, heard across the court."
+  },
+  {
+   "id": "nzinga/herald_horn",
+   "group": "telegraph",
+   "desc": "A herald's long horn call as the dais and terraces rise."
+  },
+  {
+   "id": "nzinga/kneel",
+   "group": "state",
+   "desc": "A single horn note and a low choral swell as the court kneels (Kneeling)."
+  },
+  {
+   "id": "nzinga/decree",
+   "group": "impact",
+   "desc": "A gold gong-like ring of a decree: the seven axes, taking the seat, the Awakening sweep."
+  },
+  {
+   "id": "nzinga/decreed_loop",
+   "group": "loop",
+   "desc": "A low river hum with a faint gold shimmer while she stands on Decreed ground."
+  },
+  {
+   "id": "nzinga/dethroned",
+   "group": "state",
+   "desc": "Stone cracking and a small crown clattering down: the throne is broken (Dethroned)."
+  },
+  {
+   "id": "nzinga/stumble",
+   "group": "state",
+   "desc": "A scuff of a planted foot and a sharp cloth snap as she refuses to fall (Never Below Him)."
+  },
+  {
+   "id": "nzinga/knife_throw",
+   "group": "swing",
+   "desc": "A small throwing knife whistling out sidearm (M1 five; three whistles Decreed)."
+  },
+  {
+   "id": "nzinga/crown",
+   "group": "state",
+   "desc": "Gold beads chiming and a rising stone dais: the Awakening change."
+  },
+  {
+   "id": "nzinga/payoff",
+   "group": "payoff",
+   "desc": "Nzinga's payoff sting: a bright gold axe ring over a deep river splash."
+  },
+  {
+   "id": "nzinga/hero_F",
+   "group": "impact",
+   "desc": "The huge gold decree axe of light gathering and falling (F)."
+  },
+  {
+   "id": "nzinga/hero_Awaken",
+   "group": "state",
+   "desc": "The great gold crown emblem forming under her feet (Awakening)."
+  }
+ ]
+}

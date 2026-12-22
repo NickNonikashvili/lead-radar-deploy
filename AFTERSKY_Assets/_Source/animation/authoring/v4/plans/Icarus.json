@@ -1,0 +1,206 @@
+{
+  "kit": "Icarus",
+  "identity": "The boy who owns the sky and gambles with it: every wingbeat higher makes him hotter and deadlier, right up to the moment his wax wings come apart and he falls like a meteor.",
+  "signature": {
+    "name": "Wax and Sun",
+    "rule": "Heat (0-100) builds 12 per second above 50 studs of altitude and 25 per second above 100, cools 15 per second below 15 studs and holds in between; every move cast above 50 studs adds 10. At 50+ Heat his moves are Hot (+30% damage and their Hot effect). At 100 the wax melts: the Meltdown crash (25-stud ring, tier 3, knockdown) and 5 s wingless (no flight, Heat locked at 0).",
+    "hud": "A curved wing-shaped Heat gauge beside the health bar, filling from sky-blue through honey-yellow to sun-orange, with a gold notch at 50 (HOT) and a red notch at 100. At 50+ the word HOT glows over the notch and the gauge drips small wax beads; from 80 the gauge shakes and loose feathers flick off its edge. Three altitude ticks beside it (15, 50, 100 studs) show which band he is in: blue arrow cooling, grey holding, orange arrow heating. Wingless: the gauge greys out with a 5 s (3 s awakened) regrow ring.",
+    "body_tell": "His wing feathers glow along their edges, sky-blue when cool and shading to sun-orange as Heat climbs, readable from every side. At 50+ (Hot) the wax between the feathers shines gold and drips glowing beads that fall behind him as he flies; from 80 single feathers peel off and spiral down, and a heat shimmer hangs over him. During F's glory phase the whole wing blazes white and he is outlined through walls. Wingless after a Meltdown: bare arms with a few stuck feathers and a wisp of steam, so enemies can see he cannot fly (PowerVFX: a 'heat' state on the wing and drip layers).",
+    "marks": "Sealed targets wear a cracked golden wax crust round their feet with a 1.0 s (1.5 s Hot) root ring; when Hot it also shows a small thumbprint icon (next dash 50% shorter on the X hold). Drawn to the Open Sky paints a 22-stud gold ground marker (32 studs on Higher Still) that fills over 0.8 s before the pillar falls. The Wax Gives Way paints a red crash ring at the aimed point 1 s before impact, and targets marked by his molten drips in the glory phase carry a small glowing drop icon.",
+    "sound": "A soft sizzle tick every 10 Heat, rising in pitch; a bright brassy flare as he turns Hot at 50; dripping wax pops while Hot; at 100 a tearing rip and falling feathers (the Meltdown); a soft whoosh of new feathers when his wings regrow."
+  },
+  "passive": "The Middle Course: between 15 and 50 studs of altitude he takes 15% less damage from projectiles and recovers stamina 50% faster (the middle altitude tick glows white and his wings beat in a calm, even rhythm). A Meltdown that lands in water cuts the wingless time by 2 s (a big sea splash), and the first move after his wings regrow is Hot whatever his Heat (the regrow whoosh and a gold glint on the HUD).",
+  "m1": "On the ground, the four wing-edge cuts are kept: the banking airplane cut with one leg trailing, the one-footed pirouette that whips the left wing out, the double-wing scissor and the hard downstroke that lifts him off the ground (the buffet is the hit). Airborne (new form extras on M1): AirSlash1 a flat spinning cut, AirSlash2 a barrel-roll cut, AirSlash3 a front somersault, then AirSpike, both wings slapped down to spike the target 10 studs (Heavy + Payoff on a target Z launched). Each air slash plays the feather_blade swish; when Hot every M1 sheds glowing wax drips.",
+  "moves": {
+    "Z": {
+      "stage1": "On his toes with the wings spread, a deep crouch with the wings cocked (the takeoff ring of dust is the warning), he springs straight up arms first at 0.47 s: the hot-wind spiral hits 12 studs round the takeoff (tier 2, Heavy hitstop) and carries enemies 15 studs up with him; he corkscrews two turns and flares his wings open at the top with a gull's cry: lock 1.2 s. Air version (variant 'Air'): wings swept back, a 35-stud wing-burst toward his aim from 0.31 s that buffets anyone it passes (tier 2, knockback 10, Medium hitstop), flared to brake: lock 0.79 s.",
+      "recasts": [],
+      "tail": "He hangs at the top of the climb, gliding with his wings tilting (air: he hovers, wings beating slowly, feathers drifting off the burst).",
+      "hitstop": "Takeoff Heavy; the air wing-burst Medium.",
+      "warning": "A ring of dust and a rising gust round his feet during the 0.3 s crouch: step out of 12 studs. Air: the wings sweep back with a wingbeat before the burst."
+    },
+    "X": {
+      "stage1": "He kneels kneading the wax, presses his thumb in, springs up onto one leg and flicks the glowing ball high at 0.75 s (a lob, 65 studs, arcing down from altitude), balances like a plane and pumps his fist as it splats at 1.28 s: tier 3, Sealed (root 1.0 s; Hot: 12-stud splash, root 1.5 s): lock 1.28 s.",
+      "recasts": [],
+      "tail": "He dusts off his hands while the golden crust cracks as it sets.",
+      "hitstop": "The splat Heavy.",
+      "warning": "The wet knead and a bright flick as the ball leaves his thumb; the glowing drop arcs slowly, so sidestep late."
+    },
+    "C": {
+      "stage1": "He hugs himself, shaking with heat (the kettle starts to shriek), squeezes, then bursts open in a star jump at 0.65 s that blows a ring of steam 20 studs out: tier 3 (tier 4 and the Payoff sting if he vented 50+ Heat), knockback 15, 25% less damage for 3 s, Heat down by what he vented (up to 60); he lands at 1.11 s: lock 1.11 s.",
+      "recasts": [],
+      "tail": "He shakes the loose feathers off and catches his breath, hands on his knees, steam curling off him.",
+      "hitstop": "The vent Medium (the 50+ vent gets the Payoff sting from game code).",
+      "warning": "The kettle shriek and his glowing wings shaking for 0.4 s: get 20 studs away when he hugs himself."
+    },
+    "V": {
+      "stage1": "He reaches for the sun, crouches as the 22-stud gold marker glows on the ground below (the choir rises), corkscrews two turns up 70 studs, makes a cross in the sky with his head back and thrusts his palms down at 1.25 s: the pillar of sunlight falls after the 0.8 s marker, tier 4 (tier 5 Hot), knockdown 1 s, +35 Heat (Heavy hitstop): lock 1.37 s.",
+      "recasts": [
+        {
+          "name": "Higher Still",
+          "desc": "0.7 s window: two big wingbeats up to 110 studs, the cross again and a second thrust: the pillar widens to 32 studs and strikes again (tier 5 total when Hot; Heavy + Payoff on targets the first pillar knocked down or Sealed), but the climb adds 60 Heat in all, so a Meltdown is close. Skip it to stay out of Meltdown range and cast C to vent instead. (v4's hold, keep climbing to 110 studs, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "He drifts down with his wings out, glowing wax dripping off them.",
+      "hitstop": "Both thrusts Heavy; Higher Still Heavy + Payoff.",
+      "warning": "The 22-stud (32-stud) gold ground marker that fills for 0.8 s and the choir swell: leave the circle."
+    },
+    "F": {
+      "stage1": "Arms raised in a V as the sun halo flares behind him (1 s telegraph, super armour), then a spinning climb that sheds molten drips (Light ticks) and a fist to the sky at 1.65 s: the 8 s glory phase begins (Heat locked at 100 without melting, every move Hot, every move sheds drips): lock 1.95 s, cinematic under super armour.",
+      "recasts": [
+        {
+          "name": "Let Go",
+          "desc": "Any time in the glory phase (the lib gives 1.5 s; game code keeps it live for the full 8 s, and it fires by itself when the 8 s run out): the wings tear apart in a spiral of feathers, he dives as a sun-orange comet toward an aimed point up to 60 studs away, steering as he drops, and crashes in a 45-stud meteor impact: tier 5 total (capped at 60% of a same-level player's max HP), 1.3 s stun at the centre, knockback 25 at the edge (Ultimate + Payoff). He is wingless for 4 s after. Casting it at once skips the glory phase and grows the crash to 55 studs (v4's hold).",
+          "new": true
+        }
+      ],
+      "tail": "He kneels, looking at his bare arms, as the last feathers drift down.",
+      "hitstop": "Glory drips Light; the crash Ultimate + Payoff.",
+      "warning": "The sun halo flaring for 1 s; during the glory phase he is lit up through walls; a red crash ring at the aimed point 1 s before impact."
+    },
+    "Awaken": {
+      "stage1": "He kneels as his arms are fitted with wings, kneads and seals each one, a single slow giant wingbeat lifts him, he reaches up and touches the sun (ModelSwap: molten-gold wings that never fully set, trailing light), a backflip to show off and a glide down ready. Lock ends at the change.",
+      "recasts": [],
+      "tail": "He glides down, wings out, molten light trailing off them.",
+      "hitstop": "None (no contact).",
+      "warning": "A sunrise glow and the gull's cry as the wings are fitted."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Z: the takeoff carries enemies within 12 studs 15 studs up with him (the air combo starter)",
+      "payoff": "Airborne M1: AirSlash1-3, then AirSpike",
+      "result": "The spike slams a Z-launched target 10 studs into the ground with Heavy hitstop, the Payoff sting and a burst of feathers; the target is knocked down for X."
+    },
+    {
+      "setup": "X: the wax ball Seals the target (root 1.0 s, 1.5 s Hot)",
+      "payoff": "V: Drawn to the Open Sky, and its recast Higher Still",
+      "result": "Rooted, they cannot leave the gold marker in its 0.8 s: the pillar knocks them down, and Higher Still's second strike hits them with the Payoff tier and sting as the wax crust shatters."
+    },
+    {
+      "setup": "Heat 50+ (Hot), built by flying high and casting above 50 studs (V adds 35, Higher Still 60)",
+      "payoff": "C: Neither Sea Nor Sun vents it",
+      "result": "Venting 50+ Heat makes the steam ring tier 4 with the Payoff sting, and drops him back out of Meltdown range (the design's combo ends with this vent)."
+    },
+    {
+      "setup": "F: the 8 s glory phase (every move Hot; molten drips mark the targets they hit)",
+      "payoff": "F recast Let Go",
+      "result": "The comet crash (Ultimate + Payoff): 1.3 s stun at the centre; drip-marked targets inside the ring take the full tier and their drop icons burst into sea-blue light."
+    },
+    {
+      "setup": "Signature: a Meltdown (100 Heat) leaves him wingless, 5 s (3 s in water)",
+      "payoff": "Passive: his first move after the wings regrow",
+      "result": "It is Hot whatever his Heat: +30% damage and its Hot effect, the regrow whoosh and a gold glint on the HUD; the first hit plays the Payoff sting."
+    }
+  ],
+  "status": [
+    {
+      "id": "Icarus_Heat",
+      "on": "self",
+      "icon": "A wing-shaped gauge, sky-blue to sun-orange, notched at 50 and 100",
+      "duration_s": null,
+      "sound": "icarus/heat_tick",
+      "desc": "0-100 (150 awakened): +12/s above 50 studs, +25/s above 100, -15/s below 15 studs; +10 per move cast above 50 studs."
+    },
+    {
+      "id": "Icarus_Hot",
+      "on": "self",
+      "icon": "The gauge's HOT notch lit gold, dripping wax",
+      "duration_s": null,
+      "sound": "icarus/hot",
+      "desc": "At 50+ Heat (40+ awakened): +30% damage and every move's Hot effect. Body: glowing wax drips off the wings."
+    },
+    {
+      "id": "Icarus_Wingless",
+      "on": "self",
+      "icon": "A greyed wing with a regrow ring",
+      "duration_s": 5,
+      "sound": "icarus/meltdown",
+      "desc": "After a Meltdown (3 s awakened, 2 s less in water) or Let Go (4 s): no flight, Heat locked at 0. Ends with the regrow whoosh."
+    },
+    {
+      "id": "Icarus_Glory",
+      "on": "self",
+      "icon": "A blazing sun halo with an 8 s ring",
+      "duration_s": 8,
+      "sound": "icarus/sun_halo",
+      "desc": "F: Heat locked at 100 without melting (11 s awakened), every move Hot and sheds molten drips; he shows through walls."
+    },
+    {
+      "id": "Icarus_MiddleCourse",
+      "on": "self",
+      "icon": "The middle altitude tick glowing white",
+      "duration_s": null,
+      "sound": "icarus/wingbeat",
+      "desc": "Between 15 and 50 studs: 15% less projectile damage and 50% faster stamina recovery."
+    },
+    {
+      "id": "Icarus_Vented",
+      "on": "self",
+      "icon": "A small steam cloud",
+      "duration_s": 3,
+      "sound": "icarus/steam_vent",
+      "desc": "C: 25% less damage taken."
+    },
+    {
+      "id": "Icarus_Sealed",
+      "on": "target",
+      "icon": "A cracked gold wax crust with a thumbprint",
+      "duration_s": 1.0,
+      "sound": "icarus/wax_splat",
+      "desc": "Rooted 1.0 s (1.5 s Hot; 1.2 s from the X hold, whose Sealed targets' next dash goes 50% shorter)."
+    },
+    {
+      "id": "Icarus_Dripped",
+      "on": "target",
+      "icon": "A glowing wax drop",
+      "duration_s": 8,
+      "sound": "icarus/wax_drip",
+      "desc": "Hit by a molten drip in the glory phase: Let Go's crash finds them with its Payoff."
+    },
+    {
+      "id": "Icarus_SunMarker",
+      "on": "zone",
+      "icon": "A 22-stud gold ring filling over 0.8 s (32 studs on Higher Still)",
+      "duration_s": 0.8,
+      "sound": "icarus/choir",
+      "desc": "V: where the pillar of sunlight will fall."
+    },
+    {
+      "id": "Icarus_CrashRing",
+      "on": "zone",
+      "icon": "A red 45-stud ring (55 on an instant Let Go)",
+      "duration_s": 1.0,
+      "sound": "icarus/comet",
+      "desc": "F: where the comet will crash, shown 1 s before impact."
+    }
+  ],
+  "sounds": [
+    {"id": "icarus/wingbeat", "group": "swing", "desc": "A big soft whump of a feathered wing: the M1 downstroke, the air burst's coil, Higher Still's beats."},
+    {"id": "icarus/feather_blade", "group": "swing", "desc": "A fast feathery swish with a thin whistle: each air slash."},
+    {"id": "icarus/spike", "group": "impact", "desc": "Both wings slapping down with a deep thump and a burst of loose feathers: the air spike."},
+    {"id": "icarus/takeoff_gust", "group": "telegraph", "desc": "A rising rush of hot wind and dust swirling round his feet during the crouch."},
+    {"id": "icarus/gull_cry", "group": "state", "desc": "A gull's cry over a wind gust as the wings flare open at the top."},
+    {"id": "icarus/wax_knead", "group": "telegraph", "desc": "Soft, warm wax squished and kneaded, with a faint sizzle."},
+    {"id": "icarus/wax_flick", "group": "swing", "desc": "A bright flick and a glowing hum as the wax ball sails up."},
+    {"id": "icarus/wax_splat", "group": "impact", "desc": "A thick wet splat that crackles as the wax hardens into a crust."},
+    {"id": "icarus/kettle", "group": "telegraph", "desc": "A kettle starting to shriek, rising while he hugs himself."},
+    {"id": "icarus/steam_vent", "group": "impact", "desc": "A huge hiss of steam bursting out in a ring, with flapping feathers."},
+    {"id": "icarus/choir", "group": "telegraph", "desc": "A swelling wordless choir chord while the gold ground marker fills."},
+    {"id": "icarus/sunbeam", "group": "impact", "desc": "A white-gold sunbeam slamming down: a bright roar and a ringing chime."},
+    {"id": "icarus/sun_halo", "group": "telegraph", "desc": "A blazing sun halo flaring behind him: a rising brass swell, heard across the arena."},
+    {"id": "icarus/wax_drip", "group": "loop", "desc": "Hot molten drips pattering and sizzling as they fall (the glory phase and Hot moves)."},
+    {"id": "icarus/wings_tear", "group": "swing", "desc": "Threads snapping and feathers ripping away in a spiral: the wings coming apart."},
+    {"id": "icarus/comet", "group": "telegraph", "desc": "A falling comet's rising whistle and roar during the dive."},
+    {"id": "icarus/meltdown", "group": "state", "desc": "100 Heat: a sharp tearing rip, a flurry of falling feathers and a heavy crash (the Meltdown)."},
+    {"id": "icarus/regrow", "group": "state", "desc": "A soft whoosh of new feathers fanning out: the wings are back (and the Awakening's fitting)."},
+    {"id": "icarus/hot", "group": "state", "desc": "A bright brassy flare and a sizzle: Heat reached 50, moves are Hot."},
+    {"id": "icarus/heat_tick", "group": "state", "desc": "A small sizzle tick every 10 Heat, rising a step in pitch each time."},
+    {"id": "icarus/sea_splash", "group": "state", "desc": "A Meltdown landing in water: a big splash and a cooling hiss (2 s less wingless)."},
+    {"id": "icarus/payoff", "group": "payoff", "desc": "The payoff sting: a bright sun-flare chord with a crack of hardening wax."},
+    {"id": "icarus/hero_Z", "group": "swing", "desc": "The great wax wings flaring open: a broad feathery whoosh and a gust."},
+    {"id": "icarus/hero_F", "group": "impact", "desc": "The sun-orange comet's crash: a deep boom, sea-blue shimmer and floating feathers."},
+    {"id": "icarus/hero_Awaken", "group": "impact", "desc": "Touching the sun: a rising brass-and-choir flourish into a molten-gold shimmer."}
+  ]
+}

@@ -693,8 +693,8 @@ LION_POUNCE = Extra("LionPounce", Clip([
 
 LION_ROAR = Extra("LionRoar", Clip([
     # rears up on its hind legs, claws high, head thrown back
-    K(0.24, S(lt=(14, 0, 0), lt_p=(0, -0.1, 0), ut=(16, 0, 0), head=(20, 0, 0), R=(0.5, 0.95, -0.2, 0.95),
-              rw=(60, 0, 0), L=(-0.5, 0.95, -0.2, 0.95), lw=(60, 0, 0), feet=tiptoe(0.6)), ease="out", hold=0.14,
+    K(0.24, S(lt=(18, 0, 0), lt_p=(0, 0.0, 0), ut=(18, 0, 0), head=(24, 0, 0), R=(0.85, 0.75, -0.1, 0.95),
+              rw=(60, 0, 0), L=(-0.85, 0.75, -0.1, 0.95), lw=(60, 0, 0), feet=tiptoe(0.6)), ease="out", hold=0.3,
       tremble=2.0),
     # crashes down roaring: a 20-stud cone of sound
     K(0.1, S(lt=(-30, 0, 0), lt_p=(0, -0.75, 0), ut=(-12, 0, 0), head=(26, 0, 0), R=(0.55, -0.3, -0.8, 0.95),
@@ -703,19 +703,24 @@ LION_ROAR = Extra("LionRoar", Clip([
       fx=[FX("cone", anchor="front", length=20, angle=70, dur=0.6, color="second"),
           FX("ring", anchor="front", dist=6, radius=12, width=3.0, dur=0.6, air=True, color="second"),
           FX("shake", intensity=0.8, dur=0.4)]),
+    # the mane shaken side to side as the roar rolls on
+    K(0.14, S(lt=(-24, 14, 0), lt_p=(0, -0.75, 0), ut=(-10, 10, 0), head=(24, 16, 0), R=(0.55, -0.3, -0.8, 0.95),
+              rw=(60, 0, 0), L=(-0.55, -0.3, -0.8, 0.95), lw=(60, 0, 0), feet=wide(1.15)), ease="inout"),
+    K(0.14, S(lt=(-24, -14, 0), lt_p=(0, -0.75, 0), ut=(-10, -10, 0), head=(24, -16, 0), R=(0.55, -0.3, -0.8, 0.95),
+              rw=(60, 0, 0), L=(-0.55, -0.3, -0.8, 0.95), lw=(60, 0, 0), feet=wide(1.15)), ease="inout"),
     K(0.3, S(lt=(-14, 0, 0), lt_p=(0, -0.7, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.5, 0.0, -0.7, 0.85),
-             rw=(60, 0, 0), L=(-0.5, 0.0, -0.7, 0.85), lw=(60, 0, 0), feet=wide(1.1)), ease="inout", hold=0.15),
+             rw=(60, 0, 0), L=(-0.5, 0.0, -0.7, 0.85), lw=(60, 0, 0), feet=wide(1.1)), ease="inout"),
 ], notes="Lion form X: it rears up on its hind legs and crashes down roaring (20 studs, knockback 20)."),
     role="form", key="F", strike=strike("cone", knock="back", power=20, reach=20, angle=70))
 
 # The driver's seat (X Build's car and C Build's ornithopter): low, a hand on each crank, pumping them in turn.
 PILOT = Extra("Pilot", Clip([
-    K(0, S(lt=(-14, 0, 0), lt_p=(0, -0.8, 0), ut=(-8, 0, 0), head=(10, 0, 0), R=(0.3, -0.1, -0.85, 0.7),
+    K(0, S(lt=(-26, 0, 0), lt_p=(0, -0.8, 0), ut=(-14, 0, 0), head=(22, 0, 0), R=(0.3, -0.1, -0.85, 0.7),
            rw=(0, 0, -90), L=(-0.3, -0.4, -0.75, 0.6), lw=(0, 0, 90), feet=squat(0.9))),
-    K(0.22, S(lt=(-14, 6, 0), lt_p=(0, -0.82, 0), ut=(-8, 4, 0), head=(10, 0, 0), R=(0.3, -0.4, -0.75, 0.6),
+    K(0.22, S(lt=(-26, 8, 0), lt_p=(0, -0.82, 0), ut=(-14, 6, 0), head=(22, -6, 0), R=(0.3, -0.4, -0.75, 0.6),
               rw=(0, 0, -90), L=(-0.3, -0.1, -0.85, 0.7), lw=(0, 0, 90), feet=squat(0.9)), ease="inout",
       fx=[FX("burst", anchor="hands", size=0.8, count=4, dur=0.3, color="accent", motif="spark")]),
-    K(0.22, S(lt=(-14, -6, 0), lt_p=(0, -0.8, 0), ut=(-8, -4, 0), head=(10, 0, 0), R=(0.3, -0.1, -0.85, 0.7),
+    K(0.22, S(lt=(-26, -8, 0), lt_p=(0, -0.8, 0), ut=(-14, -6, 0), head=(22, 6, 0), R=(0.3, -0.1, -0.85, 0.7),
               rw=(0, 0, -90), L=(-0.3, -0.4, -0.75, 0.6), lw=(0, 0, 90), feet=squat(0.9)), ease="inout"),
 ], loop=True, notes="Loop while he drives the Carro Armato or flies the ornithopter: low in the seat, pumping the two "
                     "cranks in turn."), role="loop")

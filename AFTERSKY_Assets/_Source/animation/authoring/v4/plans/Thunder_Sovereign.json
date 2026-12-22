@@ -1,0 +1,301 @@
+{
+ "kit": "The Thunder Sovereign",
+ "identity": "The ceiling of the sky: upright, chin high, every gesture a royal command. Anyone who jumps, flies or climbs above him gets the bolt, and the bigger they are, the harder they fall.",
+ "signature": {
+  "name": "King of the Sky",
+  "rule": "Any enemy more than 5 studs above his feet within 100 studs is Overreaching (3 studs when awakened). His bolt moves (Z, the F bolts) turn on their own to the nearest Overreaching enemy and deal +15% to them (+25% awakened). He deals +5% per 10 levels a target has above his and +20% to anything larger than a player (Forms, giants, bosses), capped at +30% in total.",
+  "hud": "A slim sky-gauge beside his health bar: a gold line for his own height with a gold crown pip for each Overreaching enemy within 100 studs, stacked by how high they are. The Z and F icons glow gold while a bolt would turn on its own, and a small +% tag (up to +30) shows his size/level bonus on the targeted enemy's health bar.",
+  "body_tell": "Whenever someone is Overreaching he looks up at the highest of them, chin raised and the right palm lifting, crackling (the SkyGlance overlay), so anyone above him can see they're marked. His storm-palms throw sparks upward while any crown is lit.",
+  "marks": "Overreaching enemies wear a flickering gold crown-glint over their heads. A Z bolt victim is Grounded: a gold chain of sparks at the ankles for 1.5 s (no jumping, gliding or flying). The X and Z hold landing points show a crackling gold ring first (0.3 s / 0.5 s), the C shadow and the V mountain shadow grow on the ground, and the V crater smoulders with orange vents for 4 s.",
+  "sound": "A thin high crackle-chime when an enemy becomes Overreaching (the crown-glint), a low rolling thunder when a bolt turns on its own toward one, and a dull iron clank when a struck flier is Grounded."
+ },
+ "passive": "The Cyclopes' Gift: M1 hits from players without Iron Will pass through him as sparks (3 stamina each; the sparks fizz). Natural lightning never strikes him; in storms one natural bolt every 8 s hits an Overreaching enemy for him (tier 2, a 0.6 s gold ring first). Landing from a fall onto lower ground plays the ThunderLanding clip: a wide straddle, arms flung out palms-down, and a 10-stud thunder-shock (tier 1) with no fall damage.",
+ "m1": "The four-hit storm-palm string is kept: a bladed left palm jab, a low right palm from a horse stance, a rising backhand that hops him off the floor and pops the target 5 studs up (Overreaching for 0.6 s: the crown-glint chime), and a sideways-leaning thunder-chop that slams them down. Hits 1-3 Light, hit 4 Medium. No M1 hold in the design.",
+ "moves": {
+  "Z": {
+   "stage1": "He catches the bolt out of the sky in his raised hand (a crackle: the warning), lays it back like a discus, whirls and slings it at 0.92 s: a forked bolt in a straight line, 90 studs, near-instant (tier 2). If anyone within 90 studs is Overreaching, the bolt ignores his aim and strikes the highest one for tier 3, slamming them down: Grounded 1.5 s. He wraps round in the follow-through. Lock ends 1.16 s.",
+   "recasts": [
+    {
+     "name": "Point to the Sky",
+     "desc": "0.7 s window, only if the bolt hit: he points up and sweeps the hand down, and a second fork drops straight onto whoever the first bolt hit (Medium, Payoff if they are Grounded). The choice: the extra fork on a target that can't jump away, or the 20% refund and his hands free for M1s.",
+     "new": true
+    }
+   ],
+   "tail": "He draws himself up, fists on his hips, chin high, while the fallen flier hits the ground.",
+   "hitstop": "The bolt Medium (Heavy feel from the slam is game-side on Overreaching targets); Point to the Sky Medium + Payoff.",
+   "warning": "The crackle of the bolt caught in his raised hand; at or below his height the tap is only a straight line you can strafe. The hold's gold ring shows 0.5 s before its bolt."
+  },
+  "X": {
+   "stage1": "A crouch thick with static (the hiss: the warning), up as a reversed bolt at 0.52 s (i-frames), a tuck over the top, head-first, while a crackling gold ring marks the landing point at 0.79 s (0.28 s first), the dive and a one-knee fist landing at 1.07 s up to 70 studs away: enemies within 12 studs take tier 3 and are launched 12 studs up (now Overreaching for Z and C). Lock ends 1.25 s.",
+   "recasts": [
+    {
+     "name": "Second Descent",
+     "desc": "0.7 s window, only if the landing hit: he springs up after the launched (a 10-stud hop) and a double-fisted hammer smashes them back down into the ring (Heavy + Payoff). The choice: cash the launch in now, or leave them up there, Overreaching, for the Z auto-bolt or the C hold drag-down, and keep the refund.",
+     "new": true
+    }
+   ],
+   "tail": "He rises tall out of the crater, fist still crackling, chin up.",
+   "hitstop": "Landing Heavy; Second Descent Heavy + Payoff.",
+   "warning": "The crackling gold ring at the landing point 0.3 s early: step out or swing into it."
+  },
+  "C": {
+   "stage1": "Palms slammed flat on the earth (a deep grinding rumble: the warning) and the 30-stud shadow starts falling within 70 studs; he sweeps his arms up as three hundred-armed giants of storm-stone loom round the circle, then three royal commands: volleys land at 0.81 s (the shadow's 0.7 s is up), 1.08 s and 1.37 s (tier 3; Overreaching and larger-than-player targets take every boulder at +30% and fliers are knocked out of the air; 0.5 s knockdown). Lock ends 1.47 s.",
+   "recasts": [],
+   "tail": "Arms folded, chin up, he watches the stones finish it.",
+   "hitstop": "Volleys Medium, Medium, Heavy.",
+   "warning": "The grinding rumble and the 30-stud shadow on the ground for 0.7 s before the first volley. Against the hold, stay grounded: grounded players are never grabbed."
+  },
+  "V": {
+   "stage1": "The straddle under the mountain (rock groaning as the roots tear: the warning; a stun during the lift cancels the throw), the deadlift, the press overhead and the hurl at 1.47 s (loose rubble shaken off on a 10-stud cone, Light). The shadow grows for 1.2 s and the mountain crashes down at about 2.67 s: a 30-stud crater (tier 5, 0.8 s stun within 10 studs), then 4 s of smoulder (tier 1 per second, 20% slow). Lock ends 1.47 s.",
+   "recasts": [
+    {
+     "name": "Bring It Down",
+     "desc": "0.6 s window: both fists hauled down and the mountain plunges at once, landing 0.3 s later (Heavy + Payoff) instead of after its full 1.2 s shadow, but it shatters instead of smouldering. The choice: catch a target who was about to walk out of the shadow, or the 4 s smouldering zone and the refund.",
+     "new": true
+    }
+   ],
+   "tail": "He straightens and dusts off his palms while the dust settles.",
+   "hitstop": "Rubble Light; Bring It Down crash Heavy + Payoff; the normal crash is game-timed from Release (+1.2 s).",
+   "warning": "The groan of the mountain tearing loose during the slow lift, then the growing shadow showing the exact landing 1.2 s early (faster and flashing gold if he brings it down)."
+  },
+  "F": {
+   "stage1": "Hand to the sky (rolling thunder: the warning) as 120 studs of sky turn violet-black; he rises 50 studs on a thunder throne from 0.7 s (super armour) and is seated at 1.5 s, the end of the windup. Three aimed bolts at the cursor from the seat at 1.86, 2.24 and 2.62 s (tier 5, Heavy; they turn to Overreaching enemies on their own), then he sits back (lock 3.12 s). Game code plays F_Throne while the 9 s storm strikes anyone airborne and drops a gold ring and a bolt on every enemy every 1.5 s, then F_LastThunder: he stands, hurls the last bolt down at his aim (60 studs, tier 6, Ultimate; 1.5 s stun at the centre, knockback 25) and drops into the burning ground. If 30% of his max health is taken in 3 s, F_Unthroned plays instead and the storm ends. Hold: the bolts are skipped and after 2 s of gathering the release is the LastThunder throw, bigger (90 studs). Caps at 65% of a same-level player's health.",
+   "recasts": [],
+   "tail": "He sits back on the throne, chin high, looking down on the storm he made.",
+   "hitstop": "Aimed bolts Heavy x3; the last thunder Ultimate.",
+   "warning": "The sky going violet-black and the rolling thunder during the 1.5 s rise; roofs and overhangs block the ring bolts."
+  },
+  "Awaken": {
+   "stage1": "Head bowed over the lot he drew; he opens his hand on the sky (the crown-glint chime), raises the arm and the lightning comes down into it (a whip-crack), rises with the rolling thunder and crowns himself: the change at the model swap.",
+   "recasts": [],
+   "tail": "Arms flung wide in the air, the golden eagle circling, then he settles and offers it his forearm (the eagle's cry).",
+   "hitstop": "none",
+   "warning": "The darkening sky and the lightning pillar into his raised hand."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "M1 x3 rising backhand (target popped 5 studs: Overreaching 0.6 s)",
+   "payoff": "Z tap",
+   "result": "The bolt turns on its own to the popped target (+15%, tier 3) and slams them down, Grounded 1.5 s (the design's combo)."
+  },
+  {
+   "setup": "X landing (launched 12 studs: Overreaching)",
+   "payoff": "Z tap, the C hold, or the X recast Second Descent",
+   "result": "Z auto-bolts them down; the C hold seizes them and drags them to the ground (root 1.2 s); Second Descent smashes them down at once with Heavy + Payoff hitstop."
+  },
+  {
+   "setup": "Z bolt on an Overreaching target (Grounded 1.5 s)",
+   "payoff": "The Z recast Point to the Sky",
+   "result": "A second fork drops on a target that can't jump away: Payoff marker and the king's sting."
+  },
+  {
+   "setup": "C hold (root 1.2 s) or C tap knockdown 0.5 s",
+   "payoff": "V, or V with Bring It Down",
+   "result": "The mountain's shadow can't be walked out of: the crater lands on them (tier 5, 0.8 s stun in the centre), or Bring It Down lands it 0.3 s after the haul with Payoff."
+  },
+  {
+   "setup": "A Form, giant or boss (larger than a player: +20%)",
+   "payoff": "C volleys or the V crater",
+   "result": "Every boulder hits them at +30% and the crater takes +30% (within the +30% King of the Sky cap)."
+  },
+  {
+   "setup": "F storm (anyone airborne is struck)",
+   "payoff": "X launch, then the F bolts",
+   "result": "Launched enemies are airborne and Overreaching: the storm strikes them and the aimed bolts turn to them on their own."
+  }
+ ],
+ "status": [
+  {
+   "id": "Sovereign_Overreaching",
+   "on": "target",
+   "icon": "A flickering gold crown-glint over the head",
+   "duration_s": null,
+   "sound": "thunder_sovereign/crown_glint",
+   "desc": "More than 5 studs above his feet within 100 studs: his bolts turn to them and deal +15%."
+  },
+  {
+   "id": "Sovereign_Grounded",
+   "on": "target",
+   "icon": "A gold chain of sparks round the ankles",
+   "duration_s": 1.5,
+   "sound": "thunder_sovereign/grounded",
+   "desc": "Struck down by Z: can't jump, glide or fly."
+  },
+  {
+   "id": "Sovereign_Launched",
+   "on": "target",
+   "icon": "A gold up-arrow spark",
+   "duration_s": 1.0,
+   "sound": "thunder_sovereign/thunder_snap",
+   "desc": "Launched 12 studs by the X landing (Overreaching while up)."
+  },
+  {
+   "id": "Sovereign_Seized",
+   "on": "target",
+   "icon": "A stone hand closed round them",
+   "duration_s": 1.2,
+   "sound": "thunder_sovereign/stone_wake",
+   "desc": "C hold: dragged to the ground and rooted."
+  },
+  {
+   "id": "Sovereign_Smoulder",
+   "on": "zone",
+   "icon": "A 30-stud crater with glowing orange vents",
+   "duration_s": 4,
+   "sound": "thunder_sovereign/smoulder",
+   "desc": "Tier 1 per second and 20% slow inside."
+  },
+  {
+   "id": "Sovereign_Storm",
+   "on": "zone",
+   "icon": "120 studs of violet-black sky; a gold ring under each enemy",
+   "duration_s": 9,
+   "sound": "thunder_sovereign/throne",
+   "desc": "Airborne enemies are struck; a ring and a bolt on each enemy every 1.5 s."
+  },
+  {
+   "id": "Sovereign_Throne",
+   "on": "self",
+   "icon": "A throne of thunderheads under him, with a 3 s damage meter",
+   "duration_s": 9,
+   "sound": "thunder_sovereign/throne",
+   "desc": "Hangs 50 studs up for the storm; 30% of his max health in 3 s knocks him off (Unthroned)."
+  },
+  {
+   "id": "Sovereign_Stunned",
+   "on": "target",
+   "icon": "Gold sparks spinning over the head",
+   "duration_s": 1.5,
+   "sound": "thunder_sovereign/payoff",
+   "desc": "Centre of the last thunder (1.5 s) or the V crater (0.8 s)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "thunder_sovereign/crown_glint",
+   "group": "state",
+   "desc": "A thin, high crackle-chime as an enemy becomes Overreaching."
+  },
+  {
+   "id": "thunder_sovereign/retarget",
+   "group": "state",
+   "desc": "A low rolling thunder as a bolt turns on its own toward an Overreaching enemy."
+  },
+  {
+   "id": "thunder_sovereign/grounded",
+   "group": "state",
+   "desc": "A dull iron clank and a fizz as a struck flier is Grounded."
+  },
+  {
+   "id": "thunder_sovereign/bolt_catch",
+   "group": "telegraph",
+   "desc": "A sharp crackle and rising hum as he catches the bolt out of the sky (Z warning)."
+  },
+  {
+   "id": "thunder_sovereign/whip_crack",
+   "group": "swing",
+   "desc": "The forked bolt's whip-crack (Z, the F bolts, the last thunder)."
+  },
+  {
+   "id": "thunder_sovereign/sky_point",
+   "group": "impact",
+   "desc": "A straight-down thunderclap as the second fork falls (Z recast)."
+  },
+  {
+   "id": "thunder_sovereign/static",
+   "group": "telegraph",
+   "desc": "A rising static hiss around his crouch (X warning)."
+  },
+  {
+   "id": "thunder_sovereign/summit_ring",
+   "group": "telegraph",
+   "desc": "A crackling ring of sparks at the landing point, 0.3 s before he arrives."
+  },
+  {
+   "id": "thunder_sovereign/thunder_snap",
+   "group": "impact",
+   "desc": "A huge thunder snap as his fist meets the ground (X landing, Second Descent)."
+  },
+  {
+   "id": "thunder_sovereign/stone_wake",
+   "group": "telegraph",
+   "desc": "A deep grinding rumble as the stone giants wake (C warning)."
+  },
+  {
+   "id": "thunder_sovereign/volley",
+   "group": "swing",
+   "desc": "A stone-on-stone crack and a whoosh of boulders on each royal command."
+  },
+  {
+   "id": "thunder_sovereign/mountain_tear",
+   "group": "telegraph",
+   "desc": "Rock groaning and roots tearing as he lifts the mountain (V warning)."
+  },
+  {
+   "id": "thunder_sovereign/mountain_fall",
+   "group": "impact",
+   "desc": "An earth-shaking boom as the mountain lands."
+  },
+  {
+   "id": "thunder_sovereign/smoulder",
+   "group": "loop",
+   "desc": "Hissing vents and low rumbles while the crater smoulders."
+  },
+  {
+   "id": "thunder_sovereign/storm_call",
+   "group": "telegraph",
+   "desc": "Wide rolling thunder as the sky turns violet-black (F warning, also the last thunder)."
+  },
+  {
+   "id": "thunder_sovereign/throne",
+   "group": "loop",
+   "desc": "A low, steady storm-rumble with crackles under the thunder throne."
+  },
+  {
+   "id": "thunder_sovereign/unthroned",
+   "group": "state",
+   "desc": "The throne cracking apart with a thunder pop as he is knocked off."
+  },
+  {
+   "id": "thunder_sovereign/landing_shock",
+   "group": "impact",
+   "desc": "A short thunder-shock thump from his feet as he lands from a fall."
+  },
+  {
+   "id": "thunder_sovereign/sparks",
+   "group": "state",
+   "desc": "A fizz of sparks as an M1 passes through him."
+  },
+  {
+   "id": "thunder_sovereign/eagle",
+   "group": "state",
+   "desc": "The golden eagle's cry as it lands on his forearm (Awaken)."
+  },
+  {
+   "id": "thunder_sovereign/payoff",
+   "group": "payoff",
+   "desc": "The king's sting: a sharp crack of thunder resolving into a bright brass chord."
+  },
+  {
+   "id": "thunder_sovereign/hero_C",
+   "group": "impact",
+   "desc": "The stone giants looming: a deep stony groan under crackling lightning."
+  },
+  {
+   "id": "thunder_sovereign/hero_V",
+   "group": "impact",
+   "desc": "The burning mountain overhead: a roaring rumble that deepens as its shadow grows."
+  },
+  {
+   "id": "thunder_sovereign/hero_F",
+   "group": "payoff",
+   "desc": "The crown of standing lightning: a colossal, continuous thunder chord."
+  },
+  {
+   "id": "thunder_sovereign/hero_Awaken",
+   "group": "payoff",
+   "desc": "The crown blazing and the eagle spreading its wings: a bright fanfare of thunder."
+  }
+ ]
+}

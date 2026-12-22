@@ -1,0 +1,149 @@
+{
+  "kit": "Galileo",
+  "identity": "The man who saw moons circle another world: four living moons orbit his staff as ammunition, each with its own trick, and every move is an experiment you can time (a pulse, a pendulum, a ramp, a projected Sun).",
+  "signature": {
+    "name": "The Four Medicean Moons",
+    "rule": "Io, Europa, Ganymede and Callisto orbit him, and each move launches a specific moon. Io burns (3% max health per second for 3 s); Europa chills (40% slow for 2 s, and a second Europa hit within 4 s freezes for a 0.8 s stun); Ganymede shields (in orbit it blocks the next projectile; launched it hits hardest and knocks back 12 studs); Callisto scouts (reveals the target through walls for 6 s and marks it for +20% from his next hit). A launched moon returns 4 s after it lands (2 s Awakened).",
+    "hud": "A tilted orbit ring beside the cooldowns with four marbled pips: sulfur-orange Io, cracked-ice Europa, grey-brown Ganymede, dark cratered Callisto. The pip at the front of the ring is drawn larger with a brass bracket (that is the moon Z fires). A launched moon's pip goes hollow with a 4 s ring draining round it and relights with a chime when it is caught. While Z is held the ring turns a quarter with each click.",
+    "body_tell": "The four moons visibly circle his head on a tilted indigo ring, the front one riding just ahead of the staff tip, so an opponent can read which moon comes next. A returning moon is caught on the raised staff tip with a little dip (the MoonCatch upper-body overlay, over walking or idling). While Z is held he stirs the orbit overhead one-handed. On the Ganymede guard, Ganymede sits low in front of his chest instead of in the ring.",
+    "marks": "On targets: Io Burning (a sulfur flame ring, 3 s), Europa Chilled (frost crackle at the feet, 2 s; turns into an ice shell on Frozen, 0.8 s), Ganymede Knocked Back (a grey-brown dust trail), Callisto Marked (a dark cratered eye above the head, seen through walls for 6 s; it pops when his next hit cashes the +20%). Knocked Down (X third swing, 0.6 s) and Jupiter Stunned (F landing, 1.2 s). On the ground: the C ramp with tick marks at 1, 4, 9, 16 and the V disc of the Sun with its drifting sunspots.",
+    "sound": "Every launch: moon_launch (a whoosh and a chime pitched per moon). Every return: moon_return (the same chime falling back into a soft catch). Orbit turned: orbit_click (a brass ratchet). Io: io_burn; Europa: europa_chill, then europa_freeze; Ganymede guard: ganymede_block; Callisto: callisto_mark."
+  },
+  "passive": "They Fall Together: M1s from players without Iron Will slip round him in a gravity eddy (6 stamina each, gravity_eddy). He takes no fall damage: from a height he slows at the last moment and touches down on his toes with the staff tip first in a ring of indigo (the SoftLanding passive clip, soft_land). His knockbacks ignore mass.",
+  "m1": "Kept as v4: the one-handed fencer's thrust (a pebble into orbit), a full turn stabbing low at the shins, a hop spearing the staff at their feet, and the wound-back flat sweep that fires every orbiting pebble 15 studs.",
+  "moves": {
+    "Z": {
+      "stage1": "Starry Messenger: a quick one-handed stir of the orbit overhead (orbit_click, the front pip lights), the staff sighted like a telescope (lens_glint), cocked over the shoulder and whipped over the top at 0.73 s (moon_launch, Release): the front moon homes up to 55 studs and applies its effect (Light, contact 0.95 s). Up on his toes, he shades his eyes and watches it. Lock 1.11 s.",
+      "recasts": [
+        {
+          "name": "Recall",
+          "desc": "Within 1.0 s of a hit: he spins a full turn and calls the moon home through the target - a second, light hit that re-applies the moon's effect (Europa's second hit freezes; Callisto's mark is cashed), caught on the raised staff tip (moon_return, Light, Payoff). Recall now for the second effect, or let the moon fly on and keep the orbit full sooner.",
+          "new": true
+        }
+      ],
+      "hold": "Turn the orbit: each 0.3 s held the orbit is stirred a quarter turn with a click and the next moon comes to the front; releasing whips that moon out charged, 80 studs and one tier higher (Medium).",
+      "tail": "The staff brought back to rest on his shoulder.",
+      "hitstop": "Launch Light; Recall Light (Payoff); charged hold release Medium",
+      "warning": "The orbit stirred overhead and the brass bracket on the front pip; then the staff cocked over the shoulder."
+    },
+    "X": {
+      "stage1": "Pendulum of Pisa: two fingers on his pulse (pulse_beat), the staff held out high as a gallows arm with Ganymede hanging from the tip (pendulum_tick), then the whole body sways with it: tick right, tock left, each swing exactly 0.42 s and each hitting the 22-stud arc equally hard (bronze_lamp, Medium at 0.71 s and 1.13 s). Lock 1.28 s.",
+      "recasts": [
+        {
+          "name": "Third Swing",
+          "desc": "Within 0.5 s of a hit, on the beat: the third swing, exactly as long, dropped low and heavy across the arc - it knocks down for 0.6 s (Heavy). Take it for the knockdown into Z Europa, or skip it to keep Ganymede back in orbit (and blocking projectiles) sooner.",
+          "new": true
+        }
+      ],
+      "hold": "The staff drawn back and cast forward: the pendulum is hung from a point up to 30 studs away and keeps swinging there for 4 s across a 20-stud arc, every pass knocking back 8 studs (Medium on the first pass), while he simply counts his pulse.",
+      "tail": "Back to two fingers on his pulse, counting.",
+      "hitstop": "Each swing Medium; Third Swing Heavy",
+      "warning": "Two fingers on the wrist and a heartbeat, then the staff raised out as a gallows arm: every swing takes the same time, so step in behind it."
+    },
+    "C": {
+      "stage1": "Inclined Plane: the staff tip set down and drawn out along the ground (ramp_lay): a 45-stud ramp of indigo light lays itself out with ticks at 1, 4, 9 and 16. He curls into a ball at the top (trembling, his vulnerable 0.3 s), tips over as a sphere of starlight (roll_hum) and rolls three times, each roll faster (0.3, 0.2, 0.14 s, light contacts), then unfurls into a ramming thrust at 1.38 s (Heavy, Impact, knockback 15, up to +100% for the distance rolled). Lock 1.48 s.",
+      "recasts": [],
+      "hold": "Callisto bowled underarm down the ramp instead: it scouts 60 studs, reveals everyone within 15 studs of its path and marks the first enemy it touches (callisto_mark), then returns; he watches it go with a hand shading his eyes.",
+      "tail": "He skids to a stop leaning back with the staff across his body, then straightens.",
+      "hitstop": "Rolls Light; ram Heavy",
+      "warning": "The ramp's tick marks laid out along his whole path, and the slow curl at the top."
+    },
+    "V": {
+      "stage1": "Projecting the Sun: down on one knee, the telescope aimed at the sky (lens_glint); the disc's outline glows on the ground during the 1.0 s windup; then up into a lunge, the image swung down: the 30-stud Sun blooms (sun_bloom, hero Sun, Medium at 1.0 s) and burns for 3 s while five sunspots drift across it. Lock 1.26 s.",
+      "recasts": [
+        {
+          "name": "Sunspots",
+          "desc": "Within 1.5 s: five jerks of the scope burst the five drifting sunspots where they are now (6-stud blasts, 0.3 s flinch each, sunspot_pop; the last is Medium with the Payoff). Pop them now on whoever is standing in the disc, or leave them to drift and burst at the end on their own.",
+          "new": true
+        }
+      ],
+      "hold": "The image focused to a 10-stud lens point close in front (lens_glint, io_burn) and dragged for 2 s at walking pace, right, left and out ahead: enemies under it burn and lose lock-on.",
+      "tail": "He plants the scope and shades his eyes from the blazing disc.",
+      "hitstop": "Bloom Medium; sunspots Light, the fifth Medium (Payoff); lens point Light",
+      "warning": "The kneel with the telescope pointed skyward and the disc's glowing outline on the ground for 1.0 s."
+    },
+    "F": {
+      "stage1": "Jupiter Descends: he kneels at the planted telescope (organ_hum) and the sky goes indigo; Jupiter appears in the lens at 1.2 s and its shadow spreads. He rises and lifts the sky on the staff (orbit rings at 20 and 35 studs, the 50-stud pull begins), conducts the giant moons with a ground spin and an air spin (Medium contacts, moon_launch), leaps and drives the staff into the earth as Jupiter lands at 4.23 s (Ultimate, jupiter_land, 1.2 s stun). Lock 4.38 s.",
+      "recasts": [],
+      "tail": "Still on one knee, then he rises leaning on the staff and looks up at the empty sky.",
+      "hitstop": "Moon passes Medium; landing Ultimate",
+      "warning": "The planet's shadow growing for 1.2 s and the organ hum; the landing hits the shadow's centre, so be at its edge."
+    },
+    "Awaken": {
+      "stage1": "The Sun at the Center: on one knee before the verdict, both hands on the upright staff; his palm pressed to the ground, which shivers (gravity_eddy: and yet it moves); the small sun ignites between his cupped hands, he floats up turning with the planets, and the robe of stars is flung open (ModelSwap at 4.87 s).",
+      "recasts": [],
+      "tail": "Lands ready, the staff angled at the sky across his body.",
+      "hitstop": "None (non-contact)",
+      "warning": "The ground shivering under his palm and the small sun igniting."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "Z with Callisto at the front: the target is revealed through walls and marked for 6 s",
+      "payoff": "C Inclined Plane from the far end of the ramp",
+      "result": "The ram arrives at full speed for up to +100% from the distance rolled, plus Callisto's +20%; the mark pops with the Heavy hitstop and they fly 15 studs."
+    },
+    {
+      "setup": "Z with Europa at the front: chilled (40% slow)",
+      "payoff": "Recall within 1.0 s: Europa flies back through them",
+      "result": "The second Europa hit within 4 s freezes them for 0.8 s; the Recall carries the Payoff hitstop and the ice shell forms as the moon is caught."
+    },
+    {
+      "setup": "X: two equal swings, then the Third Swing knocks down (0.6 s)",
+      "payoff": "Z with Europa (then Recall) while they are down",
+      "result": "The design combo's middle: the moon homes onto a grounded target that cannot dodge, and the Recall freeze keeps them in place for V."
+    },
+    {
+      "setup": "Europa chill or freeze on a group",
+      "payoff": "V Projecting the Sun on them, then recast Sunspots",
+      "result": "Slowed targets cannot walk out of the 30-stud disc during the 1.0 s windup; the five sunspots are popped on them where they stand, the fifth with the Payoff hitstop."
+    },
+    {
+      "setup": "C hold: Callisto bowled down the ramp reveals everyone within 15 studs of its path and marks the first",
+      "payoff": "X hold: the pendulum hung over the revealed group behind cover",
+      "result": "Every pass knocks back 8 studs for 4 s on targets who thought they were hidden; the marked one takes +20% on the first pass."
+    },
+    {
+      "setup": "Io kept in orbit (its pip lit)",
+      "payoff": "V Projecting the Sun",
+      "result": "Io dives into the disc and it flares for +25% damage, and everyone inside starts Io's 3 s burn."
+    }
+  ],
+  "status": [
+    {"id": "Galileo_MoonOut", "on": "self", "icon": "Hollow moon pip with a draining ring", "duration_s": 4, "sound": "galileo/moon_return", "desc": "A launched moon is away; it returns 4 s after it lands (2 s Awakened) and is caught on the staff tip (MoonCatch overlay)."},
+    {"id": "Galileo_GanymedeGuard", "on": "self", "icon": "Grey-brown moon pip with a small shield", "duration_s": null, "sound": "galileo/ganymede_block", "desc": "While Ganymede is in orbit (and not swinging on X) it blocks the next projectile, then must return like a launched moon."},
+    {"id": "Galileo_IoBurning", "on": "target", "icon": "Sulfur-orange flame moon", "duration_s": 3, "sound": "galileo/io_burn", "desc": "Io's burn: 3% max health per second for 3 s."},
+    {"id": "Galileo_EuropaChilled", "on": "target", "icon": "Cracked-ice moon", "duration_s": 2, "sound": "galileo/europa_chill", "desc": "40% slow for 2 s; a second Europa hit within 4 s freezes."},
+    {"id": "Galileo_EuropaFrozen", "on": "target", "icon": "Ice shell", "duration_s": 0.8, "sound": "galileo/europa_freeze", "desc": "Frozen: a 0.8 s stun."},
+    {"id": "Galileo_CallistoMarked", "on": "target", "icon": "Dark cratered eye", "duration_s": 6, "sound": "galileo/callisto_mark", "desc": "Revealed through walls for 6 s and marked: his next hit deals +20%, then the mark pops."},
+    {"id": "Galileo_KnockedDown", "on": "target", "icon": "Bronze lamp", "duration_s": 0.6, "sound": "galileo/bronze_lamp", "desc": "X Third Swing knockdown."},
+    {"id": "Galileo_JupiterStunned", "on": "target", "icon": "Banded planet", "duration_s": 1.2, "sound": "galileo/jupiter_land", "desc": "F landing stun."},
+    {"id": "Galileo_LensBlinded", "on": "target", "icon": "Lens with a sun point", "duration_s": 0.5, "sound": "galileo/io_burn", "desc": "Under the V hold lens point: burning and unable to lock on (refreshed while under it)."}
+  ],
+  "sounds": [
+    {"id": "galileo/orbit_click", "group": "telegraph", "desc": "A brass ratchet click as the orbit turns a quarter and a new moon comes to the front."},
+    {"id": "galileo/lens_glint", "group": "telegraph", "desc": "A bright glassy glint as the telescope catches the light."},
+    {"id": "galileo/pulse_beat", "group": "telegraph", "desc": "A soft heartbeat thump under two fingers on the wrist."},
+    {"id": "galileo/pendulum_tick", "group": "telegraph", "desc": "A heavy clock tick as Ganymede is hung from the staff."},
+    {"id": "galileo/ramp_lay", "group": "telegraph", "desc": "A rising glassy chalk-line hum as the ramp lays out, with four ticks spaced 1, 4, 9, 16."},
+    {"id": "galileo/organ_hum", "group": "telegraph", "desc": "A deep cathedral organ chord that swells as the sky turns indigo."},
+    {"id": "galileo/moon_launch", "group": "swing", "desc": "A whoosh with a clear chime pitched per moon (Io high, Callisto low)."},
+    {"id": "galileo/roll_hum", "group": "swing", "desc": "A rising, accelerating hum of a brass sphere rolling faster and faster."},
+    {"id": "galileo/bronze_lamp", "group": "impact", "desc": "A struck bronze lamp: a heavy ring on every pendulum pass."},
+    {"id": "galileo/sunspot_pop", "group": "impact", "desc": "A dull solar pop with a crackle of flare."},
+    {"id": "galileo/jupiter_land", "group": "impact", "desc": "A huge soft boom with a starlight shimmer and the organ chord resolving."},
+    {"id": "galileo/sun_bloom", "group": "impact", "desc": "A warm whooshing bloom as the projected Sun lands on the ground."},
+    {"id": "galileo/payoff", "group": "payoff", "desc": "Payoff sting: two crystal chimes in a perfect fifth, like moons lining up."},
+    {"id": "galileo/hero_V", "group": "payoff", "desc": "The Sun disc: a bright choir-like shimmer under the burn."},
+    {"id": "galileo/hero_F", "group": "payoff", "desc": "Jupiter descending: a slow layered drone with the giant moons whooshing past."},
+    {"id": "galileo/hero_Awaken", "group": "payoff", "desc": "The small sun igniting at the center: a rising choral swell."},
+    {"id": "galileo/moon_return", "group": "state", "desc": "A falling chime and a soft catch as a moon returns to the staff tip; its pip relights."},
+    {"id": "galileo/io_burn", "group": "state", "desc": "A sulfur hiss and crackle."},
+    {"id": "galileo/europa_chill", "group": "state", "desc": "A cracking-ice tinkle."},
+    {"id": "galileo/europa_freeze", "group": "state", "desc": "A hard ice lock-up clunk with a crystalline ring."},
+    {"id": "galileo/ganymede_block", "group": "state", "desc": "A dull stone thunk as Ganymede swallows a projectile."},
+    {"id": "galileo/callisto_mark", "group": "state", "desc": "A low dark ping, like sonar, as a target is revealed and marked."},
+    {"id": "galileo/gravity_eddy", "group": "state", "desc": "A soft swirling whoosh as an attack slips round him or the ground shivers."},
+    {"id": "galileo/soft_land", "group": "state", "desc": "A feather-light tap and a soft indigo ripple on landing from a height."}
+  ]
+}

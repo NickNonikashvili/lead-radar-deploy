@@ -1,0 +1,102 @@
+{
+  "kit": "Hansel_And_Gretel",
+  "identity": "Fight as two: brother and sister swap the lead, keep the moonlit pebble trail between them, and finish together at the iron oven door.",
+  "signature": {
+    "name": "Never Apart",
+    "rule": "You control Hansel (pebble sling, 30 studs) while Gretel fights beside you as an AI partner with 50% of your max health (baker's peel, close and heavy); Z swaps which one you control. Together (within 25 studs, or joined by an unbroken pebble trail) both deal +15% and take 10% less; Apart, both deal 20% less. Hansel drops a moonlit pebble every 3 studs (10 s each) and either sibling runs 60% faster along the trail. A fallen partner returns after 10 s at the trail's end.",
+    "hud": "Two small portraits (Hansel and Gretel) joined by a chain of white pebbles that glows when Together and breaks grey when Apart, with the partner's health under their portrait and the distance between them counting toward 25.",
+    "body_tell": "A gold star floats over the sibling being controlled; while Together a thin moon-white thread of light runs between the two (visible to everyone), and the pebble trail glows on the ground behind Hansel.",
+    "marks": "Enemies tripped by the pebble line show a tumbling white pebble with a 0.6 s timer ring; enemies caught in the sugar crystal show a pink crystal with a 1.5 s ring; enemies inside the gingerbread house's icing show a dripping-icing slow icon.",
+    "sound": "A silvery chime when the siblings become Together, a soft snapped-thread pluck when they fall Apart, a sugar-dust puff on every swap, and a light pattering run when either sibling sprints the trail."
+  },
+  "passive": "A Little Bone Instead: once every 30 s the first grab, stun or root on either sibling closes on a little bone instead: LittleBone, a full-body clip where he holds the bone out with a cheeky grin (a dry wooden tock) and hops 8 studs toward his sister.",
+  "m1": "Hansel's four v4 pebble hits are kept (overhead sling, side-arm skip-stone, underhand lob, fistful spray) with the sling whirr on the first and the spray. Gretel's chain is new as form extras: Peel1 (the peel driven out on a lunge and lifted, like a loaf from the oven), Peel2 (rising backhand), Peel3 (overhead flip-down), Broom (spinning low sweep, knockback 6). When Together the partner adds a matching hit. No M1 hold in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "He reaches for his sister's hand (0.2 s), is twirled round by it (the swap at 0.48 s, camera hops) and comes out as Gretel with the peel swept through a 12-stud arc (0.74 s: tier 2, knockback 8). Lock 0.97 s. Variant Hansel (taking Hansel back): she twirls out as Hansel and slings a three-pebble volley (30 studs, tier 2), lock about 1.0 s, tail: a pebble tossed and caught.",
+      "recasts": [{"name": "Shove!", "desc": "Only if Gretel's sweep connected, 0.5 s window: both palms drive the peel straight out, knocking them 6 studs more (tier 1) toward Hansel when Together. Costs the 20% refund and 0.39 s.", "new": true}],
+      "tail": "Gretel dusts her hands off, chin up.",
+      "hitstop": "Sweep Medium; Shove Medium; Hansel's volley Medium",
+      "warning": "A puff of sugar-dust and moonlight between the two as control hops; the gold star jumps to the other sibling."
+    },
+    "X": {
+      "stage1": "A hand in his pocket, pebbles scattered low along a line, the line hauled taut and SNAPPED (0.9 s): every enemy on or crossing the line between the siblings is tripped flat (tier 3, 0.6 s knockdown, bounced 4 studs up). Lock 1.07 s.",
+      "recasts": [{"name": "Skip!", "desc": "0.7 s window: the line whips round like a skipping rope as he skips over it; anyone who jumped or stepped over the first line is tripped now (0.4 s, tier 1) and anyone still down is bounced again. Costs the 20% refund.", "new": true}],
+      "tail": "Arms out to both ends of the moonlit line.",
+      "hitstop": "The snap Heavy; Skip Medium + Payoff",
+      "warning": "The line always runs between the two siblings: the hauled-taut pebbles shimmer and tug for 0.24 s before the snap."
+    },
+    "C": {
+      "stage1": "A quack, he hops onto the white duck and rides it seated and bobbing 40 studs (i-frames from 0.3 to 1.36 s), waves, springs off and lands in the duck's sparkling splash (16-stud ring, tier 3, knockback 10). Lock 1.34 s. His sister follows on the duck 1 s later and lands beside him.",
+      "recasts": [],
+      "tail": "He stands and waves back across the water for his sister.",
+      "hitstop": "Splash Heavy",
+      "warning": "The quack and the duck rising under him; the splash lands beside whoever crossed first."
+    },
+    "V": {
+      "stage1": "A two-finger whistle, his finger traces the snow-white bird's circle over the 26-stud spot (the 0.8 s warning), a crouch, and the gingerbread house springs up under his raised arms (1.24 s): enemies on its floor are thrown out through the windows 16 studs (tier 4). It stands 8 s as cover; siblings on its roof deal +25%. Lock 1.31 s.",
+      "recasts": [{"name": "Nibble, Nibble", "desc": "1.0 s window: he breaks a bit off and munches and the house crumbles inward (tier 3, 0.6 s stun at the center, icing slows 30% for 2 s), trading its 8 s of cover and the roof bonus for the stun. (The hold version, Together only, is the design's bigger crumble.)", "new": true}],
+      "tail": "'Only the wind!': a big shrug.",
+      "hitstop": "The house Heavy; the crumble Medium + Payoff",
+      "warning": "The white bird circling the exact spot with its sweet song for 0.8 s: leave the circle."
+    },
+    "F": {
+      "stage1": "One committed stage under super armour (partner within 30 studs): Gretel plays innocent as the witch's iron oven rises 20 studs ahead, leans back against its sugary draft (2 s of pull, 4 studs/s within 35), bends to peer in, grips the door, heaves it round and slams it with both palms at 2.19 s: CLANG, a 40-stud blast (tier 5, knockback 20; 50 studs if you play Gretel), enemies within 10 studs crystallized in sugar for 1.5 s. Lock 2.76 s.",
+      "recasts": [],
+      "tail": "She leans her back on the shut door while the seams spray pearls, then claps twice.",
+      "hitstop": "The slam Ultimate + Payoff",
+      "warning": "The oven rising with its door glowing open and the sugary draft hissing for 2 s: sprint against it and be 10+ studs from the door before it slams."
+    },
+    "Awaken": {
+      "stage1": "Kneeling with cupped pearls (a pearl jingle), he rises as the moon-white pebbles begin to orbit, and flings the pearls skyward in a star jump (the change at the model swap).",
+      "recasts": [],
+      "tail": "A cloak-swirling twirl, a deep bow (the Together chime), and the sling stance.",
+      "hitstop": "none",
+      "warning": "Moon-white pebbles lifting into orbit."
+    }
+  },
+  "pairs": [
+    {"setup": "X trip (0.6 s knockdown, bounced 4 up)", "payoff": "M1 x3 as Hansel with Gretel's matching hits (Together)", "result": "Six free hits at +15% on a target that can't get up."},
+    {"setup": "X: enemies jump the first pebble line", "payoff": "X recast Skip!", "result": "They land straight into the second pass and are tripped anyway (Payoff)."},
+    {"setup": "Z swap into Gretel's sweep (knockback 8)", "payoff": "Z recast Shove! toward Hansel", "result": "The enemy is pushed into Hansel's 30-stud sling lane, still Together."},
+    {"setup": "C duck ride (40 studs, i-frames) away from a fight that pulled them Apart", "payoff": "The partner lands beside him 1 s later", "result": "Together again (+15%), and the splash knocks pursuers back 10 studs."},
+    {"setup": "V house (thrown out 16 studs; enemies come back to fight round its walls)", "payoff": "V recast Nibble, Nibble", "result": "The crumble stuns anyone at the center and slows the rest in icing (Payoff)."},
+    {"setup": "V Nibble crumble (stun and 30% icing slow)", "payoff": "F The Iron Door Slams Shut", "result": "Slowed enemies can't sprint out of the sugary draft: they are inside 10 studs at the CLANG and crystallize for 1.5 s (Ultimate + Payoff)."},
+    {"setup": "Passive Little Bone: the grab misses and he hops 8 studs toward his sister", "payoff": "Z swap or X line", "result": "He lands Together, the line between them already short and strong."}
+  ],
+  "status": [
+    {"id": "Together", "on": "self", "icon": "Two hands clasped under a white pebble", "duration_s": null, "sound": "hansel_and_gretel/together", "desc": "Within 25 studs or joined by the trail: both +15% damage, 10% less taken."},
+    {"id": "Apart", "on": "self", "icon": "Two hands with a broken pebble chain", "duration_s": null, "sound": "hansel_and_gretel/apart", "desc": "More than 25 studs apart with the trail broken: both deal 20% less."},
+    {"id": "Pebble_Trail", "on": "zone", "icon": "A dotted line of moon-white pebbles", "duration_s": 10, "sound": "hansel_and_gretel/trail", "desc": "One pebble every 3 studs behind Hansel; either sibling runs 60% faster along it."},
+    {"id": "Tripped", "on": "target", "icon": "A tumbling white pebble", "duration_s": 0.6, "sound": "hansel_and_gretel/trip", "desc": "Knocked flat and bounced 4 studs up by the pebble line (0.4 s from Skip!)."},
+    {"id": "Iced", "on": "target", "icon": "A drip of pink icing", "duration_s": 2, "sound": "hansel_and_gretel/crumble", "desc": "Inside the crumbled house: 30% slower (0.6 s stun at the center)."},
+    {"id": "Sugar_Crystal", "on": "target", "icon": "A pink sugar crystal", "duration_s": 1.5, "sound": "hansel_and_gretel/clang", "desc": "Within 10 studs of the oven door when it slams: stunned."},
+    {"id": "Gingerbread_House", "on": "zone", "icon": "A little gingerbread cottage", "duration_s": 8, "sound": "hansel_and_gretel/hero_V", "desc": "Cover: its walls block projectiles; siblings on the roof deal +25%."},
+    {"id": "Little_Bone", "on": "self", "icon": "A little bone with a 30 s cooldown ring", "duration_s": 30, "sound": "hansel_and_gretel/bone", "desc": "Ready: the next grab, stun or root on either sibling misses."}
+  ],
+  "sounds": [
+    {"id": "hansel_and_gretel/payoff", "group": "payoff", "desc": "Payoff sting: a bright sugar-glass tinkle over a warm gingerbread thump."},
+    {"id": "hansel_and_gretel/together", "group": "state", "desc": "Becoming Together: a silvery two-note chime."},
+    {"id": "hansel_and_gretel/apart", "group": "state", "desc": "Falling Apart: a soft snapped-thread pluck."},
+    {"id": "hansel_and_gretel/trail", "group": "loop", "desc": "Running the pebble trail: a light, quick pitter-patter over clicking pebbles."},
+    {"id": "hansel_and_gretel/swap", "group": "state", "desc": "Control hops between the siblings: a puff of sugar-dust and a moonlight shimmer."},
+    {"id": "hansel_and_gretel/sling", "group": "swing", "desc": "Hansel's sling: a quick leather whirr and a snap."},
+    {"id": "hansel_and_gretel/peel", "group": "swing", "desc": "Gretel's baker's peel: a broad wooden whoomph."},
+    {"id": "hansel_and_gretel/broom", "group": "swing", "desc": "Gretel's spinning broom sweep: a bristly swish."},
+    {"id": "hansel_and_gretel/trip", "group": "impact", "desc": "The pebble line snapping taut: a silvery chime and a tumble of sparkles."},
+    {"id": "hansel_and_gretel/skip", "group": "swing", "desc": "The line whipping round like a skipping rope: a whirring slap on the ground."},
+    {"id": "hansel_and_gretel/quack", "group": "telegraph", "desc": "The white duck's happy quack as it rises under him."},
+    {"id": "hansel_and_gretel/splash", "group": "impact", "desc": "The duck's splash-down: a sparkling splash of glittering droplets."},
+    {"id": "hansel_and_gretel/whistle", "group": "telegraph", "desc": "Hansel's two-finger whistle for the white bird."},
+    {"id": "hansel_and_gretel/bird", "group": "telegraph", "desc": "The snow-white bird's sweet song as it circles the spot for 0.8 s (the V warning)."},
+    {"id": "hansel_and_gretel/crumble", "group": "impact", "desc": "The house crumbling inward: a sugary crash of candy and crumbs."},
+    {"id": "hansel_and_gretel/draft", "group": "telegraph", "desc": "The oven's sugary draft: a warm, rising hiss pulling inward for 2 s (the F warning)."},
+    {"id": "hansel_and_gretel/clang", "group": "impact", "desc": "The iron door slammed shut: a huge CLANG with a ring of gold sparks."},
+    {"id": "hansel_and_gretel/pearls", "group": "state", "desc": "The witch's pearls spilling and jingling."},
+    {"id": "hansel_and_gretel/bone", "group": "state", "desc": "A Little Bone Instead: a dry wooden tock as the grab closes on the bone."},
+    {"id": "hansel_and_gretel/hero_C", "group": "state", "desc": "The plump white duck paddling through the air on a ribbon of shimmering water."},
+    {"id": "hansel_and_gretel/hero_V", "group": "impact", "desc": "The gingerbread house springing up: a crunchy, sugary bloom with chiming sugar-glass windows."},
+    {"id": "hansel_and_gretel/hero_F", "group": "impact", "desc": "The witch's iron oven rising: a heavy iron groan and crackling amber grates."},
+    {"id": "hansel_and_gretel/hero_Awaken", "group": "state", "desc": "The moon rising behind them: a soft, bright swell with orbiting pebbles chiming."}
+  ]
+}

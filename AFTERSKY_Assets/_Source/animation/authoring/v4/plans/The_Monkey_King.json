@@ -1,0 +1,204 @@
+{
+  "kit": "The Monkey King",
+  "identity": "One staff, every size: he flicks a needle across the map, grows it into a pillar that flattens an army, and laughs on his cloud the whole time.",
+  "signature": {
+    "name": "The Ruyi Staff",
+    "rule": "Every move has three sizes, set by how long its key is held. Tap: Needle (fastest cast, 60% size, pierces, that cast's cooldown -25%). Hold 0.4 s: Staff (normal size). Hold 1 s: Pillar (2.5x length and area, +1 tier up to the slot's max, knocks down, 0.4 s slower, and its golden shadow telegraphs the hit). Awakened: Pillar at 0.6 s and a fourth size, Heaven Pillar, at 1.6 s (4x length).",
+    "hud": "A small staff gauge under the move icons with three notches drawn as a needle, a staff and a pillar (a fourth, a cloud-topped pillar, when awakened); it fills gold while any move key is held and each notch flashes as it is reached. When the passive's free size is live, the first notch is pre-lit with a little cloud icon and a 1 s ring.",
+    "body_tell": "The staff in his hands visibly lengthens and thickens while he holds a key, its crimson bands glowing brighter at each size; at each step he pushes it overhead in both hands and it jolts longer (the GrowStaff clip, upper body, so it plays while he walks). At Pillar size the staff throws a long golden shadow on the ground along its path before it lands. Awakened: the bands blaze with flame-gold light and his cap's two pheasant feathers stand up (PowerVFX: a 'size' state on the staff layer).",
+    "marks": "X shows a small gold ripple on the ground under its target (a 20-stud sea-spray ring at Pillar). Pillar-size Z and V paint their golden shadow (a 40-stud fallen pillar; a 180-degree arc) 0.7 s before they hit. C's target wears a little pile of monkey faces with a 2 s ring (a pin icon while Pile On! holds them). F writes glowing gold calligraphy over each marked enemy, one stroke per pillar, with a 1.2 s ring.",
+    "sound": "Each size step rings one note of a temple bell, rising: a bright needle ping at the tap, a middle bell at Staff, a deep bell boom at Pillar (and a gong at Heaven Pillar). The free size from a somersault plays a cloud puff into a soft chime."
+  },
+  "passive": "The Cloud Somersault: his double jump is the CloudSomersault clip, a 30-stud forward flip off a puff of cloud, once per airtime (3 s recharge), coming out of it standing on a little cloud shading his eyes while the staff's bands flash. Any move cast within 1 s of landing a somersault grows one size for free (Needle to Staff, Staff to Pillar) with no extra charge time (the free_size chime and the cloud icon on the gauge).",
+  "m1": "The five v4 whirling strikes are kept and still lengthen (6, 8, 10, 12, 14 studs): the squatting one-handed poke, the kneeling spin-sweep, the rising swat onto one leg, the helicopter whirl from a hop, and the planted-staff flying kick. The pokes and swats crack (staff_crack); the spins whirl (staff_whirl); the kick's landing cracks again (Medium hitstop, 0.4 s stagger). No hold M1 in the design.",
+  "moves": {
+    "Z": {
+      "stage1": "Crouched like a monkey on a rock, shading his eyes, the needle glints behind his ear (the warning); cocked back and flicked at 0.59 s: a 90-stud golden streak that pierces up to 3 enemies (tier 2, Medium hitstop); he watches it fly on one leg: lock 0.89 s. Hold to Pillar (1 s): it grows in flight and topples as a 40-stud iron pillar along his aim (0.7 s golden shadow), tier 3, knockdown 0.8 s.",
+      "recasts": [
+        {
+          "name": "Come Back!",
+          "desc": "0.8 s window: his free hand thrown out, the needle reverses wherever it is and zips back through everyone between (tier 1 again, Medium hitstop), dragging the first enemy it pierced 10 studs toward him; he catches it and twirls it overhead. Skip it and the needle flies its full 90 studs and drops back to him harmlessly, keeping the 20% refund. (v4's catch, cut into a recast; awakened, the return also hits without the recast.)",
+          "new": true
+        }
+      ],
+      "tail": "He tucks the needle back behind his ear, a hand on his hip, and grins.",
+      "hitstop": "The flick Medium; the catch on Come Back! Medium.",
+      "warning": "A glint and a tiny chime at his ear while he crouches shading his eyes; the streak flies dead straight, so strafe it."
+    },
+    "X": {
+      "stage1": "A hop, the staff driven down like a stake (Impact), pressed and twisted while a small gold ripple marks the spot under a target up to 40 studs away (the sea rumbles), then yanked up onto his toes at 0.83 s: a thin spike shoots up under the target, tier 3, launch 15 studs (Heavy hitstop, the kit's combo starter): lock 0.83 s. Hold to Staff, then Pillar at 1 s: a 20-stud pillar in a ring of sea-spray, tier 4, launch 25, smashes constructs.",
+      "recasts": [],
+      "tail": "A celebratory twirl overhead, then he leans on the planted staff, ankles crossed, while the spike sinks back.",
+      "hitstop": "The stake Light (no contact); the spike Heavy.",
+      "warning": "The gold ripple under the target for 0.45 s and a deep sea rumble: dash off it."
+    },
+    "C": {
+      "stage1": "He plucks hairs from his crown, chews, then spits them out at 0.81 s (a cymbal puff; the word 'Change!' pops up as a text cue): 30 thumb-sized monkeys with needle staves pile onto the nearest enemy within 30 studs and jab for 2 s, tier 3 total, interrupting channels, 40% slow (Medium hitstop): lock 0.99 s. Hold to Pillar (1 s): a hundred monkeys whirl round him in a 20-stud cloud for 3 s that blocks shots from outside and jabs everyone inside.",
+      "recasts": [
+        {
+          "name": "Pile On!",
+          "desc": "0.8 s window: he hops and pumps the staff twice, cheering them on: two more jab bursts (Light, then Heavy), the slow deepens to 60% and the target is pinned (no jumping or dashing) for the rest of the 2 s; a target X launched is dragged out of the air into a knockdown (Heavy + Payoff). Skip it to keep the 20% refund and act at once. (v4's cheering hops, cut into a recast.)",
+          "new": true
+        }
+      ],
+      "tail": "He squats on his heels scratching his head while the little monkeys chatter and jab.",
+      "hitstop": "The spit Medium; Pile On!'s first pump Light, the second Heavy + Payoff.",
+      "warning": "Chewing with his cheeks puffed and a rising chatter; any area hit scatters the swarm."
+    },
+    "V": {
+      "stage1": "Coiled far round with the staff pointing back while a golden arc shows on the ground (the whirl hum), then three spins that climb, low, standing and airborne, at 0.52, 0.76 and 1.02 s: a 30-stud whirl that hits 3 times (tier 4 total, knockback 15) and deflects projectiles for 0.8 s; the airborne third spin sweeps anyone already in the air (Payoff); a slam to land: lock 1.24 s. Hold to Pillar (1 s): the staff grows to 70 studs and sweeps a 180-degree arc over 1.2 s, shown first as a golden arc: tier 5, knockdown 1 s, knockback 30, flattens constructs.",
+      "recasts": [],
+      "tail": "He leans back with a booming laugh, staff planted, a hand on his belly.",
+      "hitstop": "Spins one and two Light; the airborne third spin Medium + Payoff on launched targets; the landing slam Light (no contact).",
+      "warning": "The golden arc on the ground and the rising whirl hum while he coils; the Pillar sweep covers 180 degrees, so get behind him."
+    },
+    "F": {
+      "stage1": "Squatting with a hand over his eyes he scans the field (a deep temple bell), coils and cloud-somersaults high into the sky at 1.21 s (untargetable; the cloud's takeoff puff buffets anyone at his feet), then sits on his cloud writing five strokes, each one glowing gold calligraphy over a marked enemy within 80 studs (up to 5): lock 2.54 s, cinematic under i-frames.",
+      "recasts": [
+        {
+          "name": "Grow!",
+          "desc": "Any time in the 1.5 s window (it fires by itself when the window runs out): the staff grows to the height of heaven above him, slams the four pillars 0.4 s apart in 25-stud impacts (each at least 1.2 s after its stroke, 1.2 s stun each), and he back-flips off the cloud onto the fifth: tier 5 total, capped at 60% of a same-level player's max HP (Ultimate + Payoff on the last). Recast early to catch them before they spread; wait to let them bunch.",
+          "new": true
+        }
+      ],
+      "tail": "The Great Sage on one leg, shading his eyes, staff upright, peach petals falling.",
+      "hitstop": "The four slams Medium; the fifth Ultimate + Payoff.",
+      "warning": "The gold calligraphy over each marked enemy with its 1.2 s ring, and the giant staff's shadow growing over the field; ranged fire still reaches him on his cloud."
+    },
+    "Awaken": {
+      "stage1": "Curled inside the stone egg, it trembles and cracks, he bursts out arms flung wide (ModelSwap: phoenix-feather cap, golden chain mail, cloud-walking boots, blazing bands), back-flips onto a cloud to meditate palms together, somersaults down and beckons. Lock ends at the change.",
+      "recasts": [],
+      "tail": "He lands low with the staff behind him and beckons: come on.",
+      "hitstop": "None (no contact).",
+      "warning": "The stone egg's cracks and the darkened sky."
+    }
+  },
+  "pairs": [
+    {
+      "setup": "X: the spike launches the target 15 studs (25 at Pillar)",
+      "payoff": "V's airborne third spin, or C's Pile On!",
+      "result": "The airborne spin sweeps the launched target with Medium + Payoff (knockback 25 instead of 15); or Pile On! drags them out of the air into a knockdown with Heavy + Payoff. Either way the gold ripple bursts into sea-spray."
+    },
+    {
+      "setup": "Passive: landing a cloud somersault (1 s window, the cloud icon on the gauge)",
+      "payoff": "The next move, one size bigger for free",
+      "result": "Needle becomes Staff, Staff becomes Pillar with no extra charge time; a free Pillar plays the Payoff sting as it lands (the design's combo: X launch, somersault, Z at free Staff size)."
+    },
+    {
+      "setup": "Z recast Come Back!: the first pierced enemy is dragged 10 studs toward him",
+      "payoff": "V tap at point blank, or the M1 string",
+      "result": "They land inside the 30-stud whirl's first spin; the whirl's three hits all connect and its last one gets the Payoff sting if they were still pinned by the swarm."
+    },
+    {
+      "setup": "C: the swarm (40% slow, 60% and pinned after Pile On!)",
+      "payoff": "Any Pillar-size move",
+      "result": "Pinned under the monkeys they can't leave the golden shadow: the Pillar lands with the Payoff tier and sting, and the swarm leaps off cheering."
+    },
+    {
+      "setup": "F: the five strokes of gold calligraphy (one per marked enemy)",
+      "payoff": "F recast Grow!",
+      "result": "Each pillar slam stuns its marked enemy 1.2 s; the fifth, from the back flip, is Ultimate + Payoff and the calligraphy over it flares and bursts into peach petals."
+    }
+  ],
+  "status": [
+    {
+      "id": "MonkeyKing_Size",
+      "on": "self",
+      "icon": "A staff gauge with needle, staff and pillar notches",
+      "duration_s": null,
+      "sound": "the_monkey_king/size_staff",
+      "desc": "While a move key is held: Needle on tap, Staff at 0.4 s, Pillar at 1 s (0.6 s awakened; Heaven Pillar at 1.6 s). Body: the staff lengthens, the GrowStaff jolt at each step."
+    },
+    {
+      "id": "MonkeyKing_FreeSize",
+      "on": "self",
+      "icon": "A little cloud over the gauge's first notch with a 1 s ring",
+      "duration_s": 1,
+      "sound": "the_monkey_king/free_size",
+      "desc": "Landed a cloud somersault: the next move grows one size for free."
+    },
+    {
+      "id": "MonkeyKing_Somersault",
+      "on": "self",
+      "icon": "A cloud with a 3 s recharge ring",
+      "duration_s": 3,
+      "sound": "the_monkey_king/cloud_puff",
+      "desc": "The double jump's recharge (once per airtime)."
+    },
+    {
+      "id": "MonkeyKing_Deflect",
+      "on": "self",
+      "icon": "A spinning gold ring",
+      "duration_s": 0.8,
+      "sound": "the_monkey_king/deflect",
+      "desc": "V: projectiles that touch the whirl are knocked away."
+    },
+    {
+      "id": "MonkeyKing_Swarmed",
+      "on": "target",
+      "icon": "A pile of tiny monkey faces with a 2 s ring",
+      "duration_s": 2,
+      "sound": "the_monkey_king/monkey_chatter",
+      "desc": "C: jabbed for tier 3 total, 40% slow, channels interrupted. Any area hit scatters them."
+    },
+    {
+      "id": "MonkeyKing_Pinned",
+      "on": "target",
+      "icon": "The monkey pile with a pin",
+      "duration_s": 2,
+      "sound": "the_monkey_king/pile_on",
+      "desc": "Pile On!: 60% slow, no jumping or dashing for the rest of the swarm's 2 s."
+    },
+    {
+      "id": "MonkeyKing_Ripple",
+      "on": "zone",
+      "icon": "A small gold ripple (a 20-stud sea-spray ring at Pillar)",
+      "duration_s": 0.45,
+      "sound": "the_monkey_king/sea_rumble",
+      "desc": "X: where the spike will erupt."
+    },
+    {
+      "id": "MonkeyKing_GoldenShadow",
+      "on": "zone",
+      "icon": "A golden fallen-pillar or 180-degree arc shadow",
+      "duration_s": 0.7,
+      "sound": "the_monkey_king/size_pillar",
+      "desc": "Any Pillar-size move: where it will land."
+    },
+    {
+      "id": "MonkeyKing_Calligraphy",
+      "on": "target",
+      "icon": "Glowing gold brush characters with a 1.2 s ring",
+      "duration_s": 1.2,
+      "sound": "the_monkey_king/calligraphy",
+      "desc": "F: a pillar; the heaven staff will slam here (1.2 s stun, once each)."
+    }
+  ],
+  "sounds": [
+    {"id": "the_monkey_king/staff_crack", "group": "impact", "desc": "A hard wooden-iron crack with a little bell ring: M1 pokes and swats, V's landing slam."},
+    {"id": "the_monkey_king/staff_whirl", "group": "swing", "desc": "A whirling staff whoosh, rising in pitch: the M1 spins."},
+    {"id": "the_monkey_king/needle_glint", "group": "telegraph", "desc": "A tiny high chime and a glint behind his ear."},
+    {"id": "the_monkey_king/needle_ping", "group": "swing", "desc": "A bright ping and a thin golden zip as the needle flies."},
+    {"id": "the_monkey_king/needle_return", "group": "swing", "desc": "The zip reversed and rushing in, ending in a smack into his palm."},
+    {"id": "the_monkey_king/size_staff", "group": "state", "desc": "A middle temple-bell note: the staff grows to Staff size."},
+    {"id": "the_monkey_king/size_pillar", "group": "state", "desc": "A deep temple-bell boom: Pillar size (and F's opening)."},
+    {"id": "the_monkey_king/free_size", "group": "state", "desc": "A soft cloud puff into a bright chime: the passive's free size is live."},
+    {"id": "the_monkey_king/stake", "group": "impact", "desc": "An iron stake driven into stone with a deep clank."},
+    {"id": "the_monkey_king/sea_rumble", "group": "telegraph", "desc": "A low undersea rumble and bubbling under the gold ripple."},
+    {"id": "the_monkey_king/sea_spray", "group": "impact", "desc": "A column of iron bursting up through a wave: a crash of sea-spray."},
+    {"id": "the_monkey_king/pluck", "group": "telegraph", "desc": "A tiny pluck and a fuzzy chewing crunch."},
+    {"id": "the_monkey_king/change_puff", "group": "swing", "desc": "A puff of magic smoke and a cymbal crash as the hairs become monkeys (no voice)."},
+    {"id": "the_monkey_king/monkey_chatter", "group": "loop", "desc": "A chattering swarm of tiny monkeys and the tick-tick of needle staves."},
+    {"id": "the_monkey_king/pile_on", "group": "impact", "desc": "A pile of little monkeys landing all at once, with a cheering chatter."},
+    {"id": "the_monkey_king/whirl", "group": "telegraph", "desc": "A rising whirling hum as he coils; carries 40 studs."},
+    {"id": "the_monkey_king/deflect", "group": "impact", "desc": "A bright metallic ping as a projectile is knocked off the whirl."},
+    {"id": "the_monkey_king/cloud_puff", "group": "swing", "desc": "A soft whump of cloud and a rushing whoosh: the somersault."},
+    {"id": "the_monkey_king/calligraphy", "group": "telegraph", "desc": "Big brush strokes swishing across the sky with a rising gong hum, heard across the arena."},
+    {"id": "the_monkey_king/heaven_slam", "group": "impact", "desc": "A tower-sized staff crashing down: a temple-bell boom and falling petals."},
+    {"id": "the_monkey_king/egg_crack", "group": "telegraph", "desc": "A stone egg trembling and cracking."},
+    {"id": "the_monkey_king/payoff", "group": "payoff", "desc": "The payoff sting: a gong crash with a flourish of little bells."},
+    {"id": "the_monkey_king/hero_X", "group": "impact", "desc": "The iron pillar rising out of the sea: a grinding roar and a far-off dragon's rumble."},
+    {"id": "the_monkey_king/hero_F", "group": "impact", "desc": "The staff growing to the height of heaven: a long rising drone of temple bells."},
+    {"id": "the_monkey_king/hero_Awaken", "group": "impact", "desc": "The stone egg's glow: a deep heartbeat drum under a rising choir of bells."}
+  ]
+}

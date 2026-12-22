@@ -1,0 +1,344 @@
+{
+  "kit": "The Little Match Girl",
+  "identity": "A small, cold girl with a box of 20 matches: every move strikes some, every match left burns brighter than the last, and the very last one calls her grandmother.",
+  "signature": {
+    "name": "The Last Matches",
+    "rule": "A box of 20 matches: Z strikes 1, X 2, C 3, V 4, F the whole bundle (holds cost the same as the text says). Ember (20-14) normal; Flame (13-7) +20% damage and area; Blaze (6-1) +45% damage and area, burns last twice as long. The last match calls Grandmother for 5 s (absorbs 30% of damage, heals 3% max HP per second, once per 60 s), then the box refills to 20. Out of combat it refills 1 per 1.5 s. Each match struck heals her 1% max HP.",
+    "hud": "A little matchbox over her health bar with 20 matchstick pips that burn out one by one as she strikes them. The box glows by brightness: dim orange at Ember, gold at Flame, white-gold at Blaze (the last 6 pips flicker). At the last pip a small grandmother icon lights with a 60 s cooldown ring.",
+    "body_tell": "Enemies read her brightness on her body from any angle: at Ember she is hunched and shivering, snow on her shoulders, one small flame in her fingers; at Flame a steady gold glow and a bigger flame; at Blaze she shines white-gold with sparks streaming off her hands. Each step plays the Blaze overlay (the match flares, lifted high over her head, then held out burning on her palm). With the last match a tall grandmother of white light stands behind her for 5 s, wrapping her in a shawl of stars (Grandmother overlay).",
+    "marks": "Burning enemies (Z fuse 3 s, the M1 finisher's smoulder 2 s) show a small match flame over the head with a timer ring, and scarlet embers at their feet. Enemies stunned by the last, brightest star show a white star with a 0.8 s ring.",
+    "sound": "A crisp match scratch on every move; a warm whoosh a step higher at each brightness step (Flame, Blaze); at the last match a tiny box rattle and a bright music-box chime, then Grandmother's gentle chord; the box refilling is a soft tinkle of matches."
+  },
+  "passive": "Barefoot in the Snow: M1s from players without Iron Will pass through her element body. Its visible action is the SparkPass passive clip: she flickers into sparks, rocks onto one bare foot with her arms flung out, then steadies hugging herself (spark_pass sound). Snow and ice never slow her, and every match she strikes heals 1% max HP (a tiny gold flicker at her chest).",
+  "m1": "The four v4 spark flicks are kept (from the lips, the shake-out whipped down into a lunge, both hands flicking sparks from a crouch, and the finisher thrust out on a hop that sets the target smouldering 2 s). M1s strike no matches, so they carry no match sound. The m1 text has no hold attack, so no M1 hold clip.",
+  "moves": {
+    "Z": {
+      "stage1": "1 match. A quick shiver, then down on one knee scraping the match along the ground (the scratch is the warning): at 0.67 s the scrape races off as a 35-stud fuse of sparks along the ground (tier 2, burn 3 s), climbing any wall it reaches. She stays low watching it run. Lock 0.97 s.",
+      "recasts": [
+        {
+          "name": "Flare Up",
+          "desc": "On hit only, a 0.7 s window: she springs up on her toes and lifts the match like a torch, and the whole 35-stud fuse flares at once, popping up everyone it burned (tier 1, Payoff, burn reset to 3 s). The choice: pop them up into X's cone or C's line, or stay low and keep the 20% refund.",
+          "new": true
+        }
+      ],
+      "tail": "She cups the little flame by her face with both hands, shivering a little less.",
+      "hitstop": "Fuse Medium; Flare Up Medium + Payoff (it cashes the burn the fuse just left)",
+      "warning": "The crisp scratch and the kneeling scrape, 0.4 s before the fuse: jump the line of sparks.",
+      "hold": "1 match. Hand-authored release: up out of the kneel into a barefoot dart 30 studs forward as two spectral black coaches with gold lamps thunder past on either side, trampling everyone near her path (tier 2, knockback 10); she skids out the far end and looks back over her shoulder."
+    },
+    "X": {
+      "stage1": "2 matches. She draws the stove in the air: it stands there from the press (the warning), she grips the handle, and at 0.83 s yanks the door open with her whole body: a 25-stud cone of heat (tier 3) that launches enemies 12 studs (the combo starter). She leans into the warmth with both palms out. Lock 1.17 s.",
+      "recasts": [
+        {
+          "name": "Gone in a Puff",
+          "desc": "On hit only, a 0.7 s window: as in the tale, the stove vanishes in a soft white puff that slams the launched enemies straight down where they hang (tier 2, Payoff, knockdown) and she starts back a step. The choice: pin them close for Z and C, or let them fall 12 studs away and keep the 20% refund.",
+          "new": true
+        }
+      ],
+      "tail": "She hugs herself again in the cold, shivering, snow settling where the stove stood.",
+      "hitstop": "Door Heavy (a launch); Gone in a Puff Medium + Payoff (it cashes the launch)",
+      "warning": "The black iron stove standing in front of her for 0.83 s before the door bangs open: step out of the cone.",
+      "hold": "3 matches. Hand-authored release: both palms shove the stove out to a point up to 40 studs away (it scorches whoever is beside it, tier 1); for 3 s it warms her 3% max HP per second within 12 studs; she points at it and is free to run to it. 3 s later it vanishes in a 20-stud implosion of heat (tier 4, pull 8; the puff is cued 3 s after the shove)."
+    },
+    "C": {
+      "stage1": "3 matches, struck in a flourish. She points out the goose 60 studs away (it hops off its dish and honks: the warning), crouches and beckons, and claps it on at 1.04 s: it waddles straight toward her, trampling every enemy on the line (tier 3, tier 4 at Blaze, knockdown 0.6 s; hits at 1.04, 1.20, 1.34 s), and bursts into the feast in her arms as it spins her round (she heals 1% max HP per match missing from the box). Lock 1.46 s.",
+      "recasts": [],
+      "tail": "Bouncing on her toes, hands clasped with delight, the feast glowing round her.",
+      "hitstop": "Trample Light, Light; the feast burst Medium",
+      "warning": "A cheerful honk from 60 studs away and the goose on its line: step off the line, or break the goose (one hit) to deny the heal.",
+      "hold": "3 matches. Hand-authored release: the goose waddles a 15-stud circle round her for 3 s as she turns on her toes pointing it on; its knife and fork fly out right, then left, at anyone close (tier 3 total, knockdown 0.6 s each)."
+    },
+    "V": {
+      "stage1": "4 matches. On tiptoe she lights the top of a towering candlelit tree up to 50 studs away: the 40-stud gold marker lasts exactly 1 s from the press. She kneels to wish, flings her arms up as the candles rise, and from 1.0 s the stars fall across the 40-stud area as her fingers flutter down (tier 4 over 2 s, tier 5 at Blaze); the last, brightest star falls on the lowest-health enemy inside at the end (0.8 s stun). Lock 1.44 s.",
+      "recasts": [
+        {
+          "name": "The Brightest Star",
+          "desc": "A 0.7 s window: she points the last, brightest star down now. Every star still falling gathers into it and it lands at once on the weakest enemy inside (tier 3, Payoff, stun 1.2 s). The choice: one early, heavy, sure hit on the weakest before they can heal or step out, or 2 s of stars over the whole area and the 20% refund.",
+          "new": true
+        }
+      ],
+      "tail": "Hands to her chest, face lifted to the long streak going up into the sky.",
+      "hitstop": "Falling stars Light; the Brightest Star Heavy + Payoff (it cashes the whole tree)",
+      "warning": "Tiny bells and the 40-stud gold marker under the tree for a full second: leave it; the last star seeks the weakest, so heal up or step out first.",
+      "hold": "4 matches. Hand-authored release: she springs up to catch the falling star and rides it 50 studs along her aim, stretched flat in a trail of fire (tier 4 to everything on the line), landing in a 15-stud burst (Heavy)."
+    },
+    "F": {
+      "stage1": "Strikes every match left (at least 1). Super armour from the press. The 1.2 s hush: the snow stops in mid-air and she freezes, then kneels round the bundle; she strikes it all in one sweep at 1.2 s and at 1.38 s the nova blooms from her cupped hands, 30 studs wide + 2 per match (max 70), with her brightness bonus (1.3 s stun at the centre). Grandmother of white light rises behind her; she reaches up and is lifted 25 studs (super armour ends at the top, 2.36 s): for 6 s she flies in Grandmother's arms, heals 4% max HP per second and rains starlight. Tier 5 total, capped at 60% of a same-level player's max HP. The box then refills.",
+      "recasts": [
+        {
+          "name": "Set Down Gently",
+          "desc": "F recast during the flight (SetDown form clip): Grandmother lowers her early, arms open, and she lands in a 20-stud ring of warm light (tier 3, knockback 12, Payoff) and the box refills at once. The choice: stay up for the full 6 s of healing and starlight (and stay a target in the open), or come down now on the enemies her starlight softened.",
+          "new": true
+        }
+      ],
+      "tail": "Held up in the light in Grandmother's arms, her own arms opened wide: no cold at all.",
+      "hitstop": "Nova Ultimate; starlight Light; Set Down Gently Heavy + Payoff",
+      "warning": "The sky darkens, the falling snow stops dead and the wind goes silent for 1.2 s: leave the nova's radius.",
+      "hold": "No hold: the bundle strikes on the press. In the flight her M1 is the Starlight form clip (leaning out over Grandmother's shoulder, flicking starlight down right then left, 10 studs below)."
+    },
+    "Awaken": {
+      "stage1": "Huddled in the corner between two houses hugging her knees, she strikes one last match (the match scratch), a halo of match flames lights over her head (the flame swell), she rises and opens wide into the dawn as she floats up off the snow (model swap, the dawn sun).",
+      "recasts": [],
+      "tail": "A slow, happy turn in the air with her arms open, then she lands softly and offers a flame in her open palm.",
+      "hitstop": "none",
+      "warning": "The darkening sky and the snow, then the halo of flames lighting one ring at a time."
+    }
+  },
+  "extras": [
+    {
+      "clip": "The_Little_Match_Girl_SparkPass",
+      "role": "passive",
+      "desc": "Barefoot in the Snow: an M1 passes through her in a flicker of sparks; she rocks onto one bare foot, then steadies hugging herself."
+    },
+    {
+      "clip": "The_Little_Match_Girl_Blaze",
+      "role": "overlay",
+      "desc": "The brightness-step tell (upper body): her match flares, lifted high over her head, then held out burning on her open palm."
+    },
+    {
+      "clip": "The_Little_Match_Girl_Grandmother",
+      "role": "overlay",
+      "desc": "The last match (upper body): she looks up and back as Grandmother appears behind her, leans into her arms, then folds her hands at her heart."
+    },
+    {
+      "clip": "The_Little_Match_Girl_F_Starlight",
+      "role": "form",
+      "desc": "F flight M1: carried in Grandmother's arms she leans out and flicks starlight down, right hand then left."
+    },
+    {
+      "clip": "The_Little_Match_Girl_F_SetDown",
+      "role": "form",
+      "desc": "Set Down Gently (F recast): lowered early, arms open, she lands in a 20-stud ring of warm light and rises with her hands at her heart."
+    }
+  ],
+  "pairs": [
+    {
+      "setup": "M1 x3 > X tap (launch 12 studs)",
+      "payoff": "X recast: Gone in a Puff",
+      "result": "The stove vanishes and slams them down where they hang: Medium + Payoff, a knockdown right in front of her for Z's fuse and C's line."
+    },
+    {
+      "setup": "Z fuse (burn 3 s)",
+      "payoff": "Z recast: Flare Up",
+      "result": "The whole 35-stud line flares at once and pops up everyone still burning: Payoff, burn reset, a juggle into C."
+    },
+    {
+      "setup": "X knockdown or Z pop-up",
+      "payoff": "C: The Goose with Knife and Fork",
+      "result": "Downed enemies can't step off the goose's fixed line: all three trample hits land and the feast heals her for every missing match."
+    },
+    {
+      "setup": "Striking matches down to Blaze (6 or fewer left)",
+      "payoff": "V: Candles That Became Stars",
+      "result": "The stars go from tier 4 to tier 5 over a 45% bigger area, and the burns last twice as long (the designed combo: V at Blaze)."
+    },
+    {
+      "setup": "V's stars falling on a group",
+      "payoff": "V recast: The Brightest Star",
+      "result": "Every star left gathers into one that lands at once on the weakest enemy: Heavy + Payoff, a 1.2 s stun before they can heal or step out."
+    },
+    {
+      "setup": "The last match (Grandmother, then the box refills to 20)",
+      "payoff": "F: The Whole Bundle at Once",
+      "result": "Twenty matches in the bundle: the nova reaches its full 70 studs, then the flight and the starlight."
+    },
+    {
+      "setup": "F flight (starlight rained on enemies below)",
+      "payoff": "F recast: Set Down Gently",
+      "result": "She lands among the enemies her starlight softened: a 20-stud ring, Heavy + Payoff, and the box refills at once."
+    }
+  ],
+  "status": [
+    {
+      "id": "Match_Box",
+      "on": "self",
+      "icon": "A matchbox with 20 matchstick pips over the health bar, glowing orange, gold or white-gold",
+      "duration_s": null,
+      "sound": "the_little_match_girl/refill",
+      "desc": "Matches left; each move strikes some; refills to 20 after Grandmother, or 1 per 1.5 s out of combat."
+    },
+    {
+      "id": "Brightness",
+      "on": "self",
+      "icon": "The box's glow: Ember (orange), Flame (gold), Blaze (white-gold, flickering)",
+      "duration_s": null,
+      "sound": "the_little_match_girl/flame_up",
+      "desc": "Flame +20% damage and area; Blaze +45% damage and area, burns last twice as long."
+    },
+    {
+      "id": "Burning",
+      "on": "target",
+      "icon": "A small match flame over the head with a timer ring, scarlet embers at the feet",
+      "duration_s": 3,
+      "sound": "the_little_match_girl/fuse",
+      "desc": "Z fuse burn (3 s, 6 s at Blaze); the M1 finisher's smoulder is the same icon for 2 s."
+    },
+    {
+      "id": "Last_Star",
+      "on": "target",
+      "icon": "A white star over the head with a 0.8 s ring",
+      "duration_s": 0.8,
+      "sound": "the_little_match_girl/brightest_star",
+      "desc": "V: stunned by the last, brightest star (1.2 s from the recast)."
+    },
+    {
+      "id": "Grandmother",
+      "on": "self",
+      "icon": "A grandmother of white light in a shawl of stars, 5 s ring (60 s cooldown ring on the box)",
+      "duration_s": 5,
+      "sound": "the_little_match_girl/hero_Grandmother",
+      "desc": "Absorbs 30% of incoming damage and heals her 3% max HP per second; once per 60 s."
+    },
+    {
+      "id": "Iron_Stove",
+      "on": "zone",
+      "icon": "A black iron stove with brass knobs and a 12-stud warm glow, 3 s ring",
+      "duration_s": 3,
+      "sound": "the_little_match_girl/stove_puff",
+      "desc": "X hold: heals her 3% max HP per second within 12 studs, scorches enemies beside it, then a 20-stud implosion (pull 8)."
+    },
+    {
+      "id": "Candle_Tree",
+      "on": "zone",
+      "icon": "A gold 40-stud ring under a candlelit fir (1 s marker), then falling stars for 2 s",
+      "duration_s": 3,
+      "sound": "the_little_match_girl/tree_chime",
+      "desc": "V: stars fall across the area from 1.0 s; the last one seeks the lowest-health enemy inside."
+    },
+    {
+      "id": "Carried_Up",
+      "on": "self",
+      "icon": "Grandmother's shawl of stars with a 6 s ring",
+      "duration_s": 6,
+      "sound": "the_little_match_girl/hero_F",
+      "desc": "F: flying 25 studs up, heals 4% max HP per second, rains starlight; Set Down Gently ends it early."
+    }
+  ],
+  "sounds": [
+    {
+      "id": "the_little_match_girl/match_strike",
+      "group": "swing",
+      "desc": "A crisp match scratch and a little flare: every move that strikes matches."
+    },
+    {
+      "id": "the_little_match_girl/fuse",
+      "group": "telegraph",
+      "desc": "Z: a hissing line of sparks racing along the ground and up a wall."
+    },
+    {
+      "id": "the_little_match_girl/flare",
+      "group": "impact",
+      "desc": "Z recast: the whole fuse flaring up at once with a warm whump."
+    },
+    {
+      "id": "the_little_match_girl/coaches",
+      "group": "swing",
+      "desc": "Z hold: two ghostly coaches thundering past, rattling wheels, hooves and jingling lamps."
+    },
+    {
+      "id": "the_little_match_girl/stove_appear",
+      "group": "telegraph",
+      "desc": "X: an iron stove clanking into shape out of snow-light, brass knobs ringing."
+    },
+    {
+      "id": "the_little_match_girl/stove_door",
+      "group": "impact",
+      "desc": "X: the stove door banging open on a gold-red roar of heat."
+    },
+    {
+      "id": "the_little_match_girl/stove_puff",
+      "group": "impact",
+      "desc": "X recast and hold: the stove vanishing in a soft white puff, air rushing in."
+    },
+    {
+      "id": "the_little_match_girl/goose_honk",
+      "group": "telegraph",
+      "desc": "C: a cheerful honk far away and a clattering dish as the goose hops off."
+    },
+    {
+      "id": "the_little_match_girl/goose_feast",
+      "group": "state",
+      "desc": "C: the goose bursting into the feast, clinking plates and a warm swell."
+    },
+    {
+      "id": "the_little_match_girl/knife_fork",
+      "group": "swing",
+      "desc": "C hold: a knife and fork whirling out with a bright cutlery ting."
+    },
+    {
+      "id": "the_little_match_girl/tree_chime",
+      "group": "telegraph",
+      "desc": "V: a thousand tiny bells as every candle on the tree lights at once."
+    },
+    {
+      "id": "the_little_match_girl/star_fall",
+      "group": "impact",
+      "desc": "V and F: soft bells and falling streaks of light."
+    },
+    {
+      "id": "the_little_match_girl/brightest_star",
+      "group": "impact",
+      "desc": "V recast and hold: one deep bell and a long bright streak."
+    },
+    {
+      "id": "the_little_match_girl/hush",
+      "group": "telegraph",
+      "desc": "F: the wind cut off to silence, snow hanging in the air, a held breath (no voice)."
+    },
+    {
+      "id": "the_little_match_girl/bundle_strike",
+      "group": "swing",
+      "desc": "F: the whole bundle struck at once, a roaring crackle of match heads."
+    },
+    {
+      "id": "the_little_match_girl/set_down",
+      "group": "impact",
+      "desc": "F recast: a soft whoomp of warm light as she touches down."
+    },
+    {
+      "id": "the_little_match_girl/flame_up",
+      "group": "state",
+      "desc": "A brightness step (Flame, Blaze): the flame swelling with a warm whoosh, a step higher each time."
+    },
+    {
+      "id": "the_little_match_girl/last_match",
+      "group": "state",
+      "desc": "The last match: a tiny empty-box rattle, then a bright music-box chime."
+    },
+    {
+      "id": "the_little_match_girl/refill",
+      "group": "state",
+      "desc": "The box refilling: a soft tinkle of matches tumbling in."
+    },
+    {
+      "id": "the_little_match_girl/spark_pass",
+      "group": "state",
+      "desc": "Passive: a quick flicker of sparks as a blow passes through her."
+    },
+    {
+      "id": "the_little_match_girl/payoff",
+      "group": "payoff",
+      "desc": "Payoff sting: a warm music-box chime over a crackle of match flame."
+    },
+    {
+      "id": "the_little_match_girl/hero_V",
+      "group": "state",
+      "desc": "The candlelit fir rising: creaking branches and a shimmer of bells."
+    },
+    {
+      "id": "the_little_match_girl/hero_F",
+      "group": "state",
+      "desc": "Grandmother of white light rising behind her: a gentle, swelling chord."
+    },
+    {
+      "id": "the_little_match_girl/hero_Grandmother",
+      "group": "state",
+      "desc": "Grandmother appearing at the last match: a soft chord and a rustle of a shawl of stars."
+    },
+    {
+      "id": "the_little_match_girl/hero_Awaken",
+      "group": "state",
+      "desc": "The dawn sun rising: a warm, bright swell, the snow melting away."
+    }
+  ]
+}

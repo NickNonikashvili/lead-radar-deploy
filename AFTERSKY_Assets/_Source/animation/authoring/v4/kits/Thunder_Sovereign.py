@@ -8,8 +8,8 @@ v5: everything he throws looks UP first (King of the Sky), and the natural secon
   Z    Bolt for the Sun-Chariot: he catches the bolt out of the sky (a crackle: the warning), lays it back, whirls a
        discus turn and slings it 90 studs, wrapping round in the follow-through (stage 1). Recast Point to the Sky (on
        hit): he points up and sweeps the hand down, and a second fork drops on the target the first one grounded.
-  X    Down from the High Summit: a crouch thick with static, he shoots up as a reversed bolt, somersaults (the gold
-       ring crackles at the landing 0.3 s first), dives and lands in a one-knee fist-strike that launches the ring
+  X    Down from the High Summit: a crouch thick with static, he shoots up as a reversed bolt, tucks over the top (the
+       gold ring crackles at the landing 0.3 s first), dives and lands in a one-knee fist-strike that launches the ring
        (stage 1). Recast Second Descent (on hit): a spring up after the launched and a double-fisted hammer that smashes
        them back down; then he rises tall.
   C    Three Hundred Stones: palms slammed flat on the earth to wake the Hundred-Handed (the 0.7 s shadow), arms swept
@@ -182,8 +182,8 @@ Z = Move(
 
 
 # =========================================================================================== X: Down from the High Summit
-# Stage 1 (lock ~1.25 s): a static-thick crouch (the hiss: the warning), up as a reversed bolt at 0.5 s, a somersault
-# at the top (the gold ring crackles at the landing point at ~0.8 s, 0.3 s first), the dive and a one-knee fist landing
+# Stage 1 (lock ~1.25 s): a static-thick crouch (the hiss: the warning), up as a reversed bolt at 0.5 s, a tuck over
+# the top (the gold ring crackles at the landing point at ~0.8 s, 0.3 s first), the dive and a one-knee fist landing
 # at ~1.07 s: 12 studs, launched 12 up (Overreaching). Recast (0.7 s, on hit): Second Descent - he springs up after
 # them and a double-fisted hammer smashes them back down (Payoff); without it they stay up there for Z and the C hold.
 X_TOP = S(lt=(-10, 0, 0), lt_p=(0, 3.8, 0), ut=(-10, 0, 0), R=(0.3, -0.2, -0.8, 0.6), L=(-0.3, -0.2, -0.8, 0.6),
@@ -203,24 +203,24 @@ X = Move(
               FX("trail", anchor="root", dur=0.5, width=3.0, afterimages=5, color="main"),
               FX("ring", anchor="feet", radius=12, dur=0.6, width=1.6, color="main"),
               FX("shake", intensity=0.3, dur=0.2)]),
-        # a forward somersault at the top of the sky, tucked tight
-        K(0.09, roll(X_TOP, -100), ease="linear",
+        # at the top of the sky he tucks tight and pitches over, head-first
+        K(0.09, roll(X_TOP, -35), ease="linear",
           fx=[FX("ring", anchor="root", radius=12, dur=0.6, width=1.4, air=True, color="second")]),
-        K(0.09, roll(tweak(X_TOP, lt_p=(0, 3.7, 0)), -200), ease="linear"),
+        K(0.09, roll(tweak(X_TOP, lt_p=(0, 3.7, 0)), -65), ease="linear"),
         # the gold ring crackles at the landing point, 0.3 s before he arrives
-        K(0.09, roll(tweak(X_TOP, lt_p=(0, 3.4, 0)), -300), ease="linear", sfx=["thunder_sovereign/summit_ring"],
+        K(0.09, roll(tweak(X_TOP, lt_p=(0, 3.4, 0)), -85), ease="linear", sfx=["thunder_sovereign/summit_ring"],
           fx=[FX("ring", anchor="front", dist=70, radius=12, dur=0.35, width=1.6, color="accent"),
               FX("lightning", anchor="front", dist=70, count=3, dur=0.3, color="accent")]),
         # he forks down: a diving fist
-        K(0.12, roll(S(lt=(-55, 0, 0), lt_p=(0, 2.2, 0), ut=(-10, 0, 0), R=(0.15, -0.5, -0.85, 0.92),
-                       L=(-0.6, 0.3, 0.5, 0.9), legs=DIVE_AIR, air=True), -360), ease="in",
+        K(0.12, S(lt=(-55, 0, 0), lt_p=(0, 2.2, 0), ut=(-10, 0, 0), R=(0.15, -0.5, -0.85, 0.92),
+                       L=(-0.6, 0.3, 0.5, 0.9), legs=DIVE_AIR, air=True), ease="in",
           fx=[FX("lightning", anchor="front", dist=12, count=5, dur=0.35, sky=True, color="accent")]),
         # pulling out of the dive just above the ground, knees coming under him
-        K(0.08, roll(S(lt=(-14, 0, 0), lt_p=(0, 0.9, 0), ut=(-6, 0, 0), R=(0.2, -0.2, -0.9, 0.9),
-                      L=(-0.65, 0.3, 0.45, 0.9), feet=air(0.6, 1.0), air=True), -360), ease="in"),
+        K(0.08, S(lt=(-14, 0, 0), lt_p=(0, 0.9, 0), ut=(-6, 0, 0), R=(0.2, -0.2, -0.9, 0.9),
+                      L=(-0.65, 0.3, 0.45, 0.9), feet=air(0.6, 1.0), air=True), ease="in"),
         # superhero landing: one knee, the right fist driven into the ring, left arm flung back
-        K(0.08, roll(S(lt=(-22, 0, 0), lt_p=(0, -0.9, 0), ut=(-8, 0, 0), head=(14, 0, 0), R=(0.15, -1, -0.35, 0.92),
-                       L=(-0.75, 0.25, 0.45, 0.9), feet=kneel("L")), -360),
+        K(0.08, S(lt=(-22, 0, 0), lt_p=(0, -0.9, 0), ut=(-8, 0, 0), head=(14, 0, 0), R=(0.15, -1, -0.35, 0.92),
+                       L=(-0.75, 0.25, 0.45, 0.9), feet=kneel("L")),
           ease="in", tier="Heavy", hit=True, mark=["Impact", "IFrameEnd", "Land"],
           sfx=["thunder_sovereign/thunder_snap"],
           fx=[FX("lightning", anchor="feet", dist=0, count=5, dur=0.4, sky=True, color="accent"),
@@ -230,44 +230,40 @@ X = Move(
               FX("debris", anchor="feet", count=16, size=1.6, dur=1.2),
               FX("flash", intensity=0.4, dur=0.15, color="core"),
               FX("shake", intensity=0.85, dur=0.45)]),
-        K(0.1, roll(S(lt=(-20, 0, 0), lt_p=(0, -0.9, 0), ut=(-6, 0, 0), head=(4, 0, 0), R=(0.3, -0.85, -0.4, 0.85),
-                      L=(-0.7, 0.1, 0.4, 0.85), feet=kneel("L")), -360), hold=0.08, tremble=1.0),
+        K(0.1, S(lt=(-20, 0, 0), lt_p=(0, -0.9, 0), ut=(-6, 0, 0), head=(4, 0, 0), R=(0.3, -0.85, -0.4, 0.85),
+                      L=(-0.7, 0.1, 0.4, 0.85), feet=kneel("L")), hold=0.08, tremble=1.0),
         Cut("Second Descent", window=0.7, on_hit=True,
             strike=strike("circle", knock="down", power=10, radius=12),
             motion=hop("VFX_Hop", 10, 0.4),
             notes="He springs up after the launched and a double-fisted hammer smashes them back down (Payoff). Skip "
                   "it to leave them up there, Overreaching, for Z and the C hold."),
         # he springs up after them, both fists locked together high over his head
-        K(0.14, roll(S(lt=(14, 0, 0), lt_p=(0, 2.6, 0), ut=(14, 0, 0), head=(-14, 0, 0), R=(0.12, 0.95, 0.25, 0.85),
-                       L=(-0.12, 0.95, 0.25, 0.85), feet=air(0.5, 0.6), legs=TUCK, air=True), -360),
+        K(0.14, S(lt=(14, 0, 0), lt_p=(0, 2.6, 0), ut=(14, 0, 0), head=(-14, 0, 0), R=(0.12, 0.95, 0.25, 0.85),
+                       L=(-0.12, 0.95, 0.25, 0.85), feet=air(0.5, 0.6), legs=TUCK, air=True),
           ease="out", mark="VFX_Hop"),
         # the double-fisted hammer: they are smashed back down into the ring
-        K(0.09, roll(S(lt=(-30, 0, 0), lt_p=(0, 2.0, 0), ut=(-14, 0, 0), head=(14, 0, 0), R=(0.1, -0.45, -0.85, 0.85),
-                      L=(-0.1, -0.45, -0.85, 0.85), feet=air(0.5, 0.6), air=True), -360),
+        K(0.09, S(lt=(-30, 0, 0), lt_p=(0, 2.0, 0), ut=(-14, 0, 0), head=(14, 0, 0), R=(0.1, -0.45, -0.85, 0.85),
+                      L=(-0.1, -0.45, -0.85, 0.85), feet=air(0.5, 0.6), air=True),
           snap=0.2, tier="Heavy", payoff=True, hit=True, sfx=["thunder_sovereign/thunder_snap"],
           fx=[FX("lightning", anchor="front", dist=4, count=5, dur=0.4, sky=True, color="accent"),
               FX("ring", anchor="feet", radius=12, dur=0.6, width=2.2, color="main", delay=0.12),
               FX("burst", anchor="front", dist=4, size=3.0, count=30, dur=0.8, color="second", motif="spark"),
               FX("shake", intensity=0.7, dur=0.35)]),
         # he lands wide beneath them
-        K(0.14, roll(S(lt=(-16, 0, 0), lt_p=(0, -0.8, 0), ut=(-6, 0, 0), head=(8, 0, 0), R=(0.25, -0.75, -0.5, 0.85),
-                      L=(-0.25, -0.75, -0.5, 0.85), feet=wide(1.2)), -360), ease="in", mark="Land", hold=0.08),
+        K(0.14, S(lt=(-16, 0, 0), lt_p=(0, -0.8, 0), ut=(-6, 0, 0), head=(8, 0, 0), R=(0.25, -0.75, -0.5, 0.85),
+                      L=(-0.25, -0.75, -0.5, 0.85), feet=wide(1.2)), ease="in", mark="Land", hold=0.08),
         Tail("He rises tall out of the crater, fist still crackling, chin up."),
-        K(0.42, roll(S(lt=(4, -10, 0), lt_p=(0, -0.1, 0), ut=(8, -6, 0), head=(-8, 0, 0), R=(0.4, -0.3, -0.4, 0.6),
-                       L=(-0.45, -0.55, 0.1, 0.55), feet=stand(0.8)), -360), ease="inout", hold=0.35,
+        K(0.42, S(lt=(4, -10, 0), lt_p=(0, -0.1, 0), ut=(8, -6, 0), head=(-8, 0, 0), R=(0.4, -0.3, -0.4, 0.6),
+                       L=(-0.45, -0.55, 0.1, 0.55), feet=stand(0.8)), ease="inout", hold=0.35,
           fx=[FX("burst", anchor="hand_r", size=1.6, count=14, dur=1.2, color="accent", motif="spark")]),
-        K(0.38, roll(REST, -360), ease="inout"),
-    ], notes="Crouch, up as a reversed bolt, somersault, dive, a one-knee fist landing; recast: a double-fisted hammer "
-             "after the launched; rise tall.", end_rest=False),
+    ], notes="Crouch, up as a reversed bolt, a tuck over the top, the dive, a one-knee fist landing; recast: a double-fisted hammer "
+             "after the launched; rise tall."),
     strike=strike("circle", knock="up", power=11, radius=12, launch=12),
     motion=leap("VFX_Rise", "Impact", 70, 40),
-    release=None,
     hold_fx=[FX("charge", anchor="root", size=2.6, dur=0.4, loop=True, color="accent"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main")],
 )
 
-X.release = _auto_release(X.tap)      # the auto release, ending on the clip's own (rolled) rest pose
-X.release.end_rest = False
 
 # =========================================================================================== C: Three Hundred Stones
 # Stage 1 (lock ~1.45 s): palms slammed flat on the earth (a deep grinding rumble: the warning; the 30-stud shadow
@@ -543,6 +539,7 @@ THRONE_IDLE = Extra("Throne", Clip([
 # F, when the storm ends: he stands on the throne with the last bolt behind his head, hurls it down in a jackknife (the
 # 60-stud strike at his aim, tier 6) and drops into the burning ground. Also the hold version's throw, bigger.
 LAST_BEATS = [
+    K(0, THRONE),
     K(0.45, S(lt=(12, 0, 0), lt_p=(0, 3.8, 0), ut=(14, 0, 0), head=(-12, 0, 0), R=(0.2, 0.85, 0.45, 0.88),
               L=(-0.2, 0.85, 0.45, 0.88), feet=air(0.5, 0.2), air=True), ease="inout", label="release", hold=0.4,
       tremble=2.4, mark="SuperArmorStart", sfx=["thunder_sovereign/storm_call"],

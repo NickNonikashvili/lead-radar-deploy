@@ -1,0 +1,328 @@
+{
+ "kit": "Leonidas",
+ "identity": "A bronze wall with three hundred ghosts at your back: let them take the hits from the front, spend your men on huge plays, and fight hardest when only a handful are left.",
+ "signature": {
+  "name": "The Three Hundred",
+  "rule": "A counter of 300 spectral Spartans. Blocked hits and hits on his front 160 degrees spend Spartans instead of health (1 Spartan per 0.2% of max health). Moves commit Spartans for their hold versions (Z 20, C 40, V 60 on tap and 30 on hold). Below 100 he makes the Last Stand: +20% damage, immune to knockback, commits cost nothing, X's lane reaches 30 studs and hits 3 times, V's throw reaches 60. Refill 30 per second after 6 s out of combat; each wall-splat or ledge-out he causes returns 10.",
+  "hud": "A bronze '300' counter beside the health bar with a row of tiny crimson-crested helmets that go dark in tens; below 100 the counter turns crimson and the word LAST STAND rims it.",
+  "body_tell": "A translucent ghost phalanx at his back, its ranks thinning as Spartans are spent (from five rows to one). Below 100 he plays the LastStand upper-body overlay over walking and idling: the shield clamped to his chest, the dory cocked high, the chest heaving.",
+  "marks": "Every hit that spends Spartans sends a ghost hoplite falling away from his front in amber sparks. Wall-splats he causes flash a bronze lambda on the wall and one ghost marches back into the phalanx (+10).",
+  "sound": "Spartans spent: a short bronze clank and a falling breath (leonidas/spartan_fall, audible to enemies); entering the Last Stand: a low war-horn over three hundred shields struck at once (leonidas/last_stand)."
+ },
+ "passive": "Each Shield Covers Two: heavy (+20% max health, double mass: half knockback taken, his knockback hits harder). Allies within 10 studs behind him have hits from his front absorbed by his Spartans at the same rate. When that happens he plays CoverTwo once (at most every 3 s): the aspis punched out to cover them with a bronze clang, a brace and a glance back over his shoulder.",
+ "m1": "Kept: the dory-and-aspis string (overhand thrust over the rim, a low two-handed gut thrust, a hop with a downward stab, all 11 studs) and the aspis bash, now with a bronze clang, that staggers 0.4 s. Hold M1 (M1Hold, new): the shield wall, step-and-drag behind the raised aspis at 70% speed with the dory cocked over the rim; frontal hits feed the Three Hundred (they cost Spartans, not health). In the colossus form the M1 becomes F_ColossusSweep.",
+ "moves": {
+  "Z": {
+   "stage1": "Braced deep behind the aspis as the ghost ranks form up behind him (0.3 s, the tell), then two shoving drive-steps 16 studs: the first shove at 0.46 s, the second at 0.87 s; enemies in the 10-stud-wide front are carried with him. Frontal hits during the drive cost half the Spartans. Lock 1.05 s.",
+   "hold": "Commit 20 Spartans (Z_Charge braced behind the shield, then Z_Release): the ghost phalanx bursts ahead as a 20-stud-wide wall of shields that shoves everything 30 studs (tier 3) while he drives behind it; anyone shoved off a ledge keeps falling.",
+   "recasts": [
+    {
+     "name": "Heave",
+     "desc": "On hit, 0.6 s window: he sinks and throws shield and spear out together, the carried line flung 14 studs on into any wall for a wall-splat (0.5 s stun, +10 Spartans). Heavy hitstop.",
+     "new": true
+    }
+   ],
+   "tail": "He straightens behind the raised shield, spear high, the cloak still snapping.",
+   "hitstop": "Shoves Medium; Heave Heavy.",
+   "warning": "The brace with the ghost ranks forming and the rolling bronze of locking shields (leonidas/phalanx_form, heard at 40 studs)."
+  },
+  "X": {
+   "stage1": "Re-cut: the 0.3 s drawback with the spear hauled past the hip as thirty ghost spears level behind him (the tell), the stab down the 22-by-8 lane at 0.45 s and the wrenching rip at 0.62 s that launches 8 studs (his combo starter). Lock 0.82 s. In the Last Stand the lane is 30 studs and a third hit is added (game code repeats the rip tick).",
+   "hold": "X_Charge, the dare (moved here from the v4 tap's point-first offer): standing tall, chin up, the dory held out point-first over a crimson half-circle, up to 1.5 s. The first enemy who steps within 10 studs of his front or lands a melee hit on it triggers X_Release: thirty spears at once (tier 4, 0.8 s stun) and that hit costs no Spartans. If nobody comes, he releases into the same thrust when the hold ends.",
+   "recasts": [],
+   "tail": "MOLON LABE: the dory slammed upright at his side, the shield flung wide, head back, three hundred spear butts stamping as one; the words MOLON LABE flash in bronze letters over him (text cue, no voice).",
+   "hitstop": "Stab Medium; launching rip Heavy.",
+   "warning": "The drawback and the rasp of thirty spears levelling (leonidas/thirty_spears, heard at 40 studs); the dare shows its crimson half-circle and the taunt (leonidas/dare)."
+  },
+  "C": {
+   "stage1": "He looks up as the arrows darken the sky, then drops to one knee with the aspis punched up overhead as the Three Hundred lock shields into the 22-stud bronze dome (locks at 0.5 s), shuddering once as the hail lands. Lock 1.06 s; the dome lasts 4 s (game code), catching every enemy projectile (1 Spartan each, up to 30) and absorbing outside hits on allies under it. Stage 1 has one Light hit: the aspis rim lift pops anyone standing in his face (6-stud circle, 3 studs ahead, knock up 2), there so the stage has a HitStart.",
+   "hold": "Commit 40 Spartans (C_Charge kneeling under the shield): the dome grows to 32 studs, lasts 6 s, and allies inside take 25% less damage from every direction. C_Release rises straight into the volley when the hold ends.",
+   "recasts": [
+    {
+     "name": "Return Volley",
+     "desc": "Any time under the dome (the clip window is 1.5 s, the library's cap; game code keeps the recast open for the dome's full 4 s): he rises with the dory cocked like a javelin and hurls every caught projectile back now as ghost spears at enemies within 40 studs (0.3 s stagger each). Not recast: the dome throws them back by itself when it ends (game code). Payoff hitstop when it throws 10 or more.",
+     "new": true
+    }
+   ],
+   "tail": "He comes back up behind the shield while the spears land.",
+   "hitstop": "Rim lift Light; the volley Medium + Payoff.",
+   "warning": "The look up and the rising hiss of arrows (leonidas/arrow_hail), then the shields locking (leonidas/shield_lock)."
+  },
+  "V": {
+   "stage1": "Commit 60 Spartans (free in the Last Stand). The 0.5 s windup with the spear drawn far back at his right (the warning), then the sweeping thrust round the 18-stud front at 0.69 s: the dory shatters into bronze splinters and launches 8 (the ghosts echo it across a 36-stud cone). Lock 0.88 s. Parrying the thrust stops the whole chain.",
+   "hold": "Skip straight to the hands (commits 30 Spartans): V_Charge holds the windup, V_Release lunges 24 studs from 0.14 s (game code moves him from VFX_Lunge to GrabStart; a Move has one motion for tap and release, see the library notes), seizes the first enemy at 0.31 s (a grab: beats block, loses to any attack during the lunge), pounds them three times with the right fist, hauls them overhead and hurls them 45 studs on a spin (60 in the Last Stand), wall-splat.",
+   "recasts": [
+    {
+     "name": "Sword",
+     "desc": "On hit, 0.6 s window: up after them with the xiphos, four cuts in the air (Light ticks, the ghosts echoing each across the 36-stud cone), landing ready in a crouch.",
+     "new": true
+    },
+    {
+     "name": "Bare Hands",
+     "desc": "On hit, 0.6 s window: he lunges, seizes the target bare-handed (two ghost hands of amber light close), hauls them overhead and hurls them 45 studs on a spin (60 in the Last Stand): wall-splat, +10 Spartans.",
+     "new": true
+    }
+   ],
+   "tail": "Chest heaving, arms wide: still standing.",
+   "hitstop": "Spear Heavy; sword cuts Light; seize Heavy; hurl Heavy + Payoff.",
+   "warning": "The windup with the spear drawn back and the scrape of bronze (leonidas/spear_draw, heard at 40 studs)."
+  },
+  "F": {
+   "stage1": "He plants the dory and kneels before it, head bowed, as the epitaph's letters circle him (1.5 s, leonidas/epitaph: a grab interrupts it), cracks with amber light twice (leonidas/bronze_crack), and every remaining Spartan fuses into him: he rises as the 4x bronze colossus at the model swap (2.83 s), stamps at 3.72 s (a 50-stud shockwave of frost and ash, Ultimate, knockback 20) and sweeps the spear across the front at 3.95 s. SuperArmor from the rise to just after the sweep. Lock 4.09 s. Colossus for 18 s (game code): bonus health 0.2% per Spartan fused, immune to knockback, M1 becomes F_ColossusSweep (26 studs, 0.4 s stagger), Othismos shoves 50, Molon Labe's lane reaches 45.",
+   "hold": "The Last Hill (F_Charge, kneeling; F_Release): instead of growing he raises the 30-stud hillock of Kolonos under him for 12 s: he and his allies can't be moved, he refills 10 Spartans per second, enemies climbing it are slowed 30% (game code; the release clip plays the rise and the stamp as the hill heaves up).",
+   "recasts": [],
+   "tail": "New: the spear comes up through the front and the bronze king roars, spear high, crest streaming, then settles into the guard.",
+   "hitstop": "Shudders Medium; the stamp Ultimate; the sweep Medium.",
+   "warning": "The kneel and the epitaph's low wind and carving scrape as its letters circle him (leonidas/epitaph), then the bronze cracking."
+  },
+  "Awaken": {
+   "stage1": "At attention on the hill, head bowed to the fallen; he sinks into the stone lion's crouch, prowls left and right with a growl under the ground (leonidas/lion_roar rising), and rears up roaring at the model swap as the mane of crimson light bursts out (lion roar and the payoff sting).",
+   "recasts": [],
+   "tail": "The pounce, landing in the hoplite guard with the lion's roar rolling under his feet.",
+   "hitstop": "The roar 0.2 (no damage); the landing Medium-sized freeze.",
+   "warning": "The lion's crouch and the growl under the ground."
+  }
+ },
+ "extras": {
+  "M1Hold": "m1_hold: the shield wall, step-and-drag behind the raised aspis at 70% speed, the dory over the rim, a Footstep on each plant (loop, 0.88 s).",
+  "LastStand": "overlay: below 100 Spartans, the upper-body Last Stand tell over walking and idling: the shield clamped to his chest, the dory cocked high, the chest heaving (upper loop, 1.2 s).",
+  "CoverTwo": "passive: an ally behind him is hit from his front: the aspis punched out with a clang, a brace and a glance back over his shoulder (one-shot, 1.22 s).",
+  "F_ColossusSweep": "form: the colossus's M1, the spear drawn far back at his right and swept across the whole front right to left, 26 studs, 160 degrees, 0.4 s stagger, the turn in the chest (1.23 s)."
+ },
+ "pairs": [
+  {
+   "setup": "X Molon Labe's launching rip (8 studs up)",
+   "payoff": "M1 x2 in the air, or V's Sword recast",
+   "result": "The launched target is still in the air when the xiphos cuts land; the combo string from the design."
+  },
+  {
+   "setup": "Z Othismos carries the front into a wall (the Heave recast)",
+   "payoff": "V Spear, Sword, Bare Hands on the stunned target",
+   "result": "The wall-splat holds them 0.5 s for V's 0.5 s windup and returns 10 Spartans; the Bare Hands throw into the same wall splats again (another +10)."
+  },
+  {
+   "setup": "C Fight in the Shade catches enemy projectiles in the dome",
+   "payoff": "The Return Volley recast",
+   "result": "Every caught projectile comes back as a ghost spear; 10 or more caught gives the Payoff hitstop and the leonidas/payoff sting."
+  },
+  {
+   "setup": "Spartans spent below 100 (the Last Stand)",
+   "payoff": "Any hold version (Z, C, V commits)",
+   "result": "Commits cost nothing in the Last Stand: the 30-stud phalanx shove, the 32-stud dome and the seize-and-pound come free, with +20% damage."
+  },
+  {
+   "setup": "Allies stand within 10 studs behind him (the passive)",
+   "payoff": "C's dome over the same allies",
+   "result": "Their outside hits are absorbed by his Spartans twice over: covered from the front by the shield and from every side by the dome."
+  },
+  {
+   "setup": "X held: the dare",
+   "payoff": "A melee rusher steps in",
+   "result": "Thirty spears at once (tier 4, 0.8 s stun) and the hit that triggered it costs no Spartans: a free opener for Z into a wall."
+  }
+ ],
+ "status": [
+  {
+   "id": "Three_Hundred",
+   "on": "self",
+   "icon": "Bronze 300 counter with a row of crested helmets",
+   "duration_s": null,
+   "sound": "leonidas/spartan_fall",
+   "desc": "Spartans left, 0-300. Frontal and blocked hits spend them instead of health; holds commit them; refill 30/s after 6 s out of combat, +10 per wall-splat or ledge-out."
+  },
+  {
+   "id": "Last_Stand",
+   "on": "self",
+   "icon": "Crimson counter rimmed LAST STAND",
+   "duration_s": null,
+   "sound": "leonidas/last_stand",
+   "desc": "Below 100 Spartans (150 Awakened): +20% damage, immune to knockback, commits cost nothing; the LastStand overlay plays."
+  },
+  {
+   "id": "Wall_Splat",
+   "on": "enemy",
+   "icon": "Bronze lambda on the wall",
+   "duration_s": 0.5,
+   "sound": "leonidas/bronze_clang",
+   "desc": "Driven or thrown into a wall by Z or V: stunned 0.5 s; returns 10 Spartans."
+  },
+  {
+   "id": "Launched",
+   "on": "enemy",
+   "icon": "none (airborne)",
+   "duration_s": 0.8,
+   "sound": null,
+   "desc": "X's rip or V's shattering thrust: launched 8 studs."
+  },
+  {
+   "id": "Dare",
+   "on": "self",
+   "icon": "Crimson half-circle on the ground before him",
+   "duration_s": 1.5,
+   "sound": "leonidas/dare",
+   "desc": "X held: the first enemy within 10 studs of his front or landing a melee hit on it is met by thirty spears (0.8 s stun); that hit costs no Spartans."
+  },
+  {
+   "id": "Bronze_Dome",
+   "on": "zone",
+   "icon": "Roof of bronze shields with crimson lambdas",
+   "duration_s": 4.0,
+   "sound": "leonidas/shield_lock",
+   "desc": "C: 22 studs (32 and 6 s on hold). Catches enemy projectiles (1 Spartan each, up to 30); allies under it are covered by his Spartans; on hold they also take 25% less damage."
+  },
+  {
+   "id": "Seized",
+   "on": "enemy",
+   "icon": "Two ghost hands of amber light",
+   "duration_s": 1.4,
+   "sound": null,
+   "desc": "V Bare Hands or the V hold: held, pounded (hold only), then thrown 45 studs (60 in the Last Stand)."
+  },
+  {
+   "id": "Colossus",
+   "on": "self",
+   "icon": "A bronze crested helm",
+   "duration_s": 18.0,
+   "sound": "leonidas/colossus_stamp",
+   "desc": "F: 4x size, bonus health 0.2% per Spartan fused, immune to knockback; M1 is F_ColossusSweep, Z shoves 50, X's lane is 45; every step rings frost and ash. 24 s Awakened."
+  },
+  {
+   "id": "Last_Hill",
+   "on": "zone",
+   "icon": "The hillock of Kolonos",
+   "duration_s": 12.0,
+   "sound": "leonidas/colossus_stamp",
+   "desc": "F hold: 30 studs; he and his allies can't be moved, he refills 10 Spartans/s, enemies climbing it are slowed 30%."
+  },
+  {
+   "id": "Covered",
+   "on": "ally",
+   "icon": "A small bronze shield over the ally's name",
+   "duration_s": null,
+   "sound": "leonidas/bronze_clang",
+   "desc": "An ally within 10 studs behind him: hits from his front are absorbed by his Spartans (the CoverTwo clip plays)."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "leonidas/phalanx_form",
+   "group": "telegraph",
+   "desc": "Rolling thunder of bronze as the ghost ranks lock shields: Z's brace."
+  },
+  {
+   "id": "leonidas/bronze_clang",
+   "group": "impact",
+   "desc": "A struck-bell bronze clang: the aspis bash, Z's Heave, the third pound, CoverTwo, a wall-splat."
+  },
+  {
+   "id": "leonidas/thirty_spears",
+   "group": "telegraph",
+   "desc": "The rasp of thirty spear shafts levelling at once: X's drawback."
+  },
+  {
+   "id": "leonidas/molon_labe",
+   "group": "state",
+   "desc": "Three hundred spear butts stamping as one and a ringing of bronze, no voice (the words are a text cue): X's tail."
+  },
+  {
+   "id": "leonidas/dare",
+   "group": "loop",
+   "desc": "A low bronze drone and the crimson half-circle humming: the X hold."
+  },
+  {
+   "id": "leonidas/arrow_hail",
+   "group": "telegraph",
+   "desc": "The rising hiss of a sky full of arrows: C's look up."
+  },
+  {
+   "id": "leonidas/shield_lock",
+   "group": "state",
+   "desc": "Three hundred shields clacking into a roof: the dome locks."
+  },
+  {
+   "id": "leonidas/arrow_patter",
+   "group": "loop",
+   "desc": "Arrows clattering on bronze like hail: projectiles caught by the dome (game code repeats it per catch)."
+  },
+  {
+   "id": "leonidas/volley",
+   "group": "swing",
+   "desc": "A flight of ghost spears whooshing out at once: the Return Volley."
+  },
+  {
+   "id": "leonidas/spear_draw",
+   "group": "telegraph",
+   "desc": "Bronze scraping as the dory is drawn back: V's windup and the colossus sweep."
+  },
+  {
+   "id": "leonidas/dory_shatter",
+   "group": "impact",
+   "desc": "A spear shaft snapping into bronze splinters: V's Spear."
+  },
+  {
+   "id": "leonidas/xiphos_draw",
+   "group": "swing",
+   "desc": "A short sword ringing from its sheath: V's Sword."
+  },
+  {
+   "id": "leonidas/epitaph",
+   "group": "telegraph",
+   "desc": "A low wind and a stone-carving scrape as the epitaph's letters circle him, no voice: F's kneel, heard across the arena."
+  },
+  {
+   "id": "leonidas/bronze_crack",
+   "group": "state",
+   "desc": "Bronze cracking with amber light: F's shudders."
+  },
+  {
+   "id": "leonidas/colossus_stamp",
+   "group": "impact",
+   "desc": "A giant bronze foot on stone, frost and ash: the colossus's stamp and footfalls."
+  },
+  {
+   "id": "leonidas/lion_roar",
+   "group": "state",
+   "desc": "A stone lion's roar rolling under the ground: the Awakening."
+  },
+  {
+   "id": "leonidas/spartan_fall",
+   "group": "state",
+   "desc": "A short bronze clank and a falling breath: Spartans spent (game code, audible to enemies)."
+  },
+  {
+   "id": "leonidas/last_stand",
+   "group": "state",
+   "desc": "A low war-horn over three hundred shields struck at once: entering the Last Stand (game code)."
+  },
+  {
+   "id": "leonidas/payoff",
+   "group": "payoff",
+   "desc": "A bronze bell struck hard over a rolling war drum: the Return Volley, the Bare Hands throw and the Awakening's model swap."
+  },
+  {
+   "id": "leonidas/hero_Z",
+   "group": "state",
+   "desc": "The ghost phalanx forming at his shoulders (hero FX, Z)."
+  },
+  {
+   "id": "leonidas/hero_C",
+   "group": "state",
+   "desc": "The arrow rain and the ghost spear flight (hero FX, C)."
+  },
+  {
+   "id": "leonidas/hero_V",
+   "group": "state",
+   "desc": "Two ghost hands of amber light closing (hero FX, V)."
+  },
+  {
+   "id": "leonidas/hero_F",
+   "group": "state",
+   "desc": "The bronze colossus rising, three hundred shields welding (hero FX, F)."
+  },
+  {
+   "id": "leonidas/hero_Awaken",
+   "group": "state",
+   "desc": "The mane of crimson light bursting out (hero FX, Awakening)."
+  }
+ ]
+}

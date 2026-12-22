@@ -145,7 +145,7 @@ Z = Move(
                   rw=(30, 0, 0), L=(0.2, -0.6, 0.75, 0.8), feet=stand(0.5)), ease="inout", hold=0.4,
           fx=[FX("aura", anchor="hand_r", size=1.4, dur=1.2, color="main"),
               FX("burst", anchor="hand_r", size=1.2, count=10, dur=1.0, color="second", motif="star")]),
-    ], notes="Breathes on the pearl, raises it on one leg, the spinning throw at 0.68 s, shades her eyes (stage 1, "
+    ], notes="Breathes on the pearl, raises it on one leg, the spinning throw at 0.70 s, shades her eyes (stage 1, "
              "0.98 s); recast on hit: Leap for It (a bound to snatch the returning pearl overhead); tail: the pearl "
              "by her cheek."),
     # the hold: the pearl whirled on a foxfire thread in a 14-stud orbit around her for 2 s
@@ -535,18 +535,20 @@ PEARL_PICKUP = Extra("PearlPickup", Clip([
 
 # F form: the golden fox's own attack, a low spin on all fours sweeping 16 studs with nine burning tails.
 TAIL_SWEEP = Extra("TailSweep", Clip([
-    K(0.14, tweak(FOX, lt=(-44, -40, 0), ut=(-14, -20, 0), lt_p=(0, -1.3, 0)), ease="inout", hold=0.06),
-    K(0.12, tweak(FOX, lt=(-44, 45, 0), ut=(-14, 20, 0), lt_p=(0, -1.25, 0)), snap=0.2, hit=True, tier="Medium",
+    K(0, FOX),
+    K(0.16, tweak(FOX, lt=(-42, -22, 0), ut=(-14, -24, 0), lt_p=(0, -1.2, 0)), ease="inout", hold=0.06),
+    K(0.12, tweak(FOX, lt=(-42, 24, 0), ut=(-14, 26, 0), lt_p=(0, -1.2, 0)), snap=0.2, hit=True, tier="Medium",
       fx=[FX("slash", anchor="root", radius=16, arc=360, tilt=0, spin=1, width=3.0, dur=0.35, color="main",
              particles=True),
           FX("burst", anchor="root", size=3.0, count=24, dur=0.6, color="accent", motif="ember")]),
     K(0.22, FOX, ease="inout", hold=0.12),
-], notes="Golden fox M1: crouched on all fours she whips her hips round, nine tails of blue fire sweeping a full "
+], end_rest=False, notes="Golden fox M1: crouched on all fours she whips her hips round, nine tails of blue fire sweeping a full "
          "16-stud circle."),
     role="form", key="F", strike=strike("circle", knock="back", power=8, radius=16))
 
 # F recast in the form (one tail a charge): Flight Across Nasu, a 25-stud bound into a 12-stud blast.
 BOUND = Extra("Bound", Clip([
+    K(0, FOX),
     K(0.12, tweak(FOX, lt=(-50, 0, 0), lt_p=(0, -1.4, 0)), ease="inout", hold=0.1, tremble=2.0, mark="VFX_Bound"),
     K(0.24, S(lt=(-38, 0, 0), lt_p=(0, 3.0, 0), ut=(-6, 0, 0), head=(26, 0, 0), R=(0.25, 0.1, -1, 0.92),
               L=(-0.25, 0.1, -1, 0.92), legs=DIVE_AIR, air=True), ease="out", sfx=[KID + "bound"],
@@ -558,13 +560,14 @@ BOUND = Extra("Bound", Clip([
           FX("burst", anchor="root", size=3.0, count=20, dur=0.8, color="accent", motif="star"),
           FX("shake", intensity=0.6, dur=0.35)]),
     K(0.25, FOX, ease="inout", hold=0.15),
-], notes="Flight Across Nasu (F recast, one tail per bound): coiled low, a 25-stud bound stretched flat in the air, "
+], end_rest=False, notes="Flight Across Nasu (F recast, one tail per bound): coiled low, a 25-stud bound stretched flat in the air, "
          "landing on all fours into a 12-stud blast."),
     role="form", key="F", strike=strike("circle", knock="back", power=10, radius=12),
     motion=leap("VFX_Bound", "VFX_Blast", 25, 9))
 
 # The 9th bound: a longer crouch (dodge it), a higher arc, and an eruption 45 studs wide (1.4 s stun).
 NINTH_BOUND = Extra("NinthBound", Clip([
+    K(0, FOX),
     K(0.2, tweak(FOX, lt=(-50, 0, 0), lt_p=(0, -1.4, 0), head=(34, 0, 0)), ease="inout", hold=0.3, tremble=2.6,
       mark="VFX_Bound", sfx=[KID + "foxfire_spin"],
       fx=[FX("charge", anchor="root", size=6.0, dur=0.5, color="accent"),
