@@ -206,12 +206,13 @@ Z = Move(
                   one_hand=True, L=(-0.4, -0.6, -0.1, 0.7), feet=stand(0.7))),
         K(0.16, S(lt=(2, 0, 0), lt_p=(0, -0.2, 0), ut=(4, 0, 0), R=(0.2, 0.95, -0.15, 0.85), aim=(0.1, 0.05, -1),
                   one_hand=True, L=(-0.4, -0.6, -0.1, 0.7), feet=stand(0.7)), ease="linear"),
-        Tail("He plants the spear beside him and leans on it like a staff, then lifts it to walk on."),
-        K(0.24, STAFF, ease="in", hold=0.4,
+        # the spear brought down out of the twirl in front of him...
+        K(0.12, S(lt=(2, 0, 0), lt_p=(0, -0.18, 0), ut=(4, 0, 0), R=(0.3, 0.2, -0.45, 0.65), aim=(0.05, 0.6, -0.8),
+                  one_hand=True, L=(-0.4, -0.6, -0.1, 0.7), feet=stand(0.7)), ease="inout"),
+        Tail("He plants the spear beside him and leans on it like a staff."),
+        K(0.26, STAFF, ease="in", hold=0.5,
           fx=[FX("ring", anchor="feet", radius=8, dur=0.6, width=1.0, color="second"),
               FX("burst", anchor="root", size=2.0, count=14, dur=1.4, color="main", motif="dust")]),
-        K(0.3, S(lt=(2, 0, 0), lt_p=(0, -0.15, 0), ut=(2, 0, 0), R=(0.3, -0.8, -0.25, 0.9), aim=(0.1, -0.2, -1),
-                 one_hand=True, L=(-0.25, -1, 0.05, 0.95), feet=stand(0.65)), ease="inout", hold=0.1),
     ], notes="Javelin cocked, two crossover steps, the throw, a one-leg follow-through, standing square; recast: reach "
              "back and catch it as it tears home; a twirl, the staff."),
     strike=strike("line", knock="back", power=10, reach=110, width=5, homing=True, returns=True),
@@ -350,8 +351,11 @@ HANG = S(lt=(0, 0, 0), lt_p=(0, 1.8, 0), ut=(2, 0, 0), head=(-30, 0, 0), R=(1, 0
          aim=(0.1, -1, 0), one_hand=True, L=(-1, 0.25, -0.05, 0.92), legs=DIVE_AIR, air=True)
 C = Move(
     tap=Clip([
-        # down on one knee, he drives the spear point-first into the earth: the rune circle cracks open
-        K(0.24, KNEEL_DRIVE, ease="in", label="gather", hold=0.06, tremble=1.4,
+        # he lifts the spear two-handed, point down...
+        K(0.1, S(lt=(-6, 0, 0), lt_p=(0, -0.4, 0), ut=(4, 0, 0), head=(-6, 0, 0), R=(0.2, 0.05, -0.55, 0.6),
+                 aim=(0, -0.7, -0.6), feet=lunge("L", 0.8)), ease="out"),
+        # ...and down on one knee drives it point-first into the earth: the rune circle cracks open
+        K(0.14, KNEEL_DRIVE, ease="in", label="gather", hold=0.06, tremble=1.4,
           sfx=["one_eyed_wanderer/circle_crack"],
           fx=[FX("zone", anchor="front", dist=20, radius=10, dur=1.4, runes=True, color="main"),
               FX("cracks", anchor="front", dist=20, radius=10, dur=1.2, color="dark"),
@@ -407,11 +411,11 @@ C.release = Clip([
           FX("burst", anchor="feet", size=3.0, count=24, dur=0.8, color="second", motif="glyph"),
           FX("shake", intensity=0.5, dur=0.4)]),
     # he sways in a wind that blows only round him, three times
-    K(0.42, tweak(HANG, lt=(0, 8, 10), lt_p=(0.3, 1.9, 0), head=(-30, 0, 6)), ease="inout",
-      fx=[FX("cyclone", anchor="root", radius=8, height=14, dur=1.6, color="second")]),
-    K(0.42, tweak(HANG, lt=(0, -8, -10), lt_p=(-0.3, 2.0, 0), head=(-30, 0, -6)), ease="inout",
+    K(0.5, tweak(HANG, lt=(0, 8, 10), lt_p=(0.3, 1.9, 0), head=(-30, 0, 6)), ease="inout",
+      fx=[FX("cyclone", anchor="root", radius=8, height=14, dur=1.8, color="second")]),
+    K(0.5, tweak(HANG, lt=(0, -8, -10), lt_p=(-0.3, 2.0, 0), head=(-30, 0, -6)), ease="inout",
       fx=[FX("burst", anchor="root", size=2.4, count=16, dur=1.2, color="main", motif="drop")]),
-    K(0.42, tweak(HANG, lt=(0, 4, 6), lt_p=(0.15, 2.1, 0), head=(-34, 0, 4)), ease="inout", hold=0.15,
+    K(0.5, tweak(HANG, lt=(0, 4, 6), lt_p=(0.15, 2.1, 0), head=(-34, 0, 4)), ease="inout", hold=0.3,
       tremble=0.8, fx=[FX("ring", anchor="feet", radius=20, dur=0.5, width=1.4, color="accent")]),
     # he drops and seizes the runes: one fist slammed to the ground, and the branch whips down in a 20-stud ring
     K(0.16, SEIZE, ease="in", tier="Heavy", hit=True, mark=["Land", "Impact", "SuperArmorEnd"],
@@ -495,7 +499,9 @@ V = Move(
               FX("flash", intensity=0.35, dur=0.15, color="core"),
               FX("shake", intensity=0.7, dur=0.4)]),
         Tail("He stands and lifts the spear to the sky: a salute for the Chosen."),
-        K(0.4, S(lt=(6, 0, 0), lt_p=(0, -0.05, 0), ut=(10, 0, 0), head=(-12, 0, 0), R=(0.2, 0.95, -0.15, 0.92),
+        K(0.2, S(lt=(-4, 0, 0), lt_p=(0, -0.3, 0), ut=(2, 0, 0), R=(0.3, -0.2, -0.6, 0.75), aim=(0, 0.1, -1),
+                 one_hand=True, L=(-0.45, -0.6, 0.0, 0.7), feet=stand(0.75)), ease="inout"),
+        K(0.3, S(lt=(6, 0, 0), lt_p=(0, -0.05, 0), ut=(10, 0, 0), head=(-12, 0, 0), R=(0.2, 0.95, -0.15, 0.92),
                  aim=(0, 0.9, -0.4), one_hand=True, L=(-0.45, -0.6, 0.0, 0.7), feet=stand(0.75)), ease="inout",
           hold=0.5,
           fx=[FX("rays", anchor="front", dist=40, radius=20, count=7, height=150, dur=1.6, color="main")]),

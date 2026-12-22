@@ -129,10 +129,14 @@ Z = Move(
           fx=[FX("projectile", anchor="tip", size=2.8, range=90, speed=225, color="main"),
               FX("burst", anchor="tip", size=1.2, count=14, dur=0.4, color="accent", motif="star"),
               FX("flash", intensity=0.15, dur=0.1, color="main")]),
-        # on one leg, shading his eyes, watching it fly
-        K(0.16, S(lt=(-4, 15, 0), lt_p=(0, -0.1, 0), ut=(0, 10, 0), head=(0, -10, 0), R=(0.1, 0.1, -1, 0.95),
+        # the back leg folds up behind him as he rises out of the lunge...
+        K(0.06, S(lt=(-10, 22, 0), lt_p=(0, -0.3, 0), ut=(-4, 18, 0), head=(4, -4, 0), R=(0.0, 0.08, -1, 0.97),
+                  aim=(0, 0.08, -1), one_hand=True, L=(-0.15, 0.2, -0.1, 0.7), feet=one_leg("L"),
+                  legs={"RightUpperLeg": (-15, 0, 0), "RightLowerLeg": (-95, 0, 0)}), ease="inout"),
+        # ...onto one leg, shading his eyes, watching it fly
+        K(0.12, S(lt=(-4, 15, 0), lt_p=(0, -0.1, 0), ut=(0, 10, 0), head=(0, -10, 0), R=(0.1, 0.1, -1, 0.95),
                   aim=(0, 0.1, -1), one_hand=True, L=SHADE, feet=one_leg("L"), legs=knee_lift("R", 80, -90)),
-          hold=0.14),
+          hold=0.12),
         Cut("Come Back!", window=0.8,
             strike=strike("line", knock="pull", power=10, reach=90, width=4),
             notes="The needle reverses wherever it is and zips back through everyone between, dragging the first "
@@ -406,7 +410,7 @@ F = Move(
               FX("rays", anchor="feet", radius=40, count=9, height=160, dur=2.0, color="main"),
               FX("flash", intensity=0.3, dur=0.2, color="main")]),
         # four slams, 0.4 s apart, each turned toward a different pillar
-        *_slam(35, 30), *_slam(-35, 45), *_slam(18, 60), *_slam(-18, 75),
+        *_slam(35, 30), *_slam(-35, 45), *_slam(18, 60), *_slam(-24, 75),
         # the fifth: a back flip off the cloud, the staff carried down onto the last pillar
         K(0.34, S(lt=(10, 0, 0), lt_p=(0, 2.2, 0), ut=(10, 0, 0), R=(0.15, 1, 0.2, 0.95), aim=(0, 0.95, 0.3),
                   feet=air(0.5, 0.8), air=True), flip=360, mark="VFX_Drop"),
@@ -504,13 +508,13 @@ CLOUD_SOMERSAULT = Extra("CloudSomersault", Clip([
     # out of it standing on a small cloud, shading his eyes, the staff's bands flashing gold
     K(0.16, S(lt=(4, 0, 0), lt_p=(0, 1.2, 0), ut=(4, 0, 0), head=(-2, -10, 0), R=(0.45, -0.2, -0.3, 0.65),
               aim=(0.05, 1, 0.05), one_hand=True, L=SHADE, legs=CLOUD_STAND, air=True), ease="inout", hold=0.14,
-      mark="SomersaultEnd", sfx=["the_monkey_king/free_size"],
+      mark="VFX_CloudStand", sfx=["the_monkey_king/free_size"],
       fx=[FX("burst", anchor="feet", size=2.4, count=20, dur=1.0, color="second", motif="smoke"),
           FX("charge", anchor="tip", size=1.6, dur=0.6, color="main"),
           FX("burst", anchor="tip", size=0.8, count=8, dur=0.5, color="accent", motif="star")]),
 ], end_rest=False, notes="The double jump: a forward flip off a puff of cloud, out of it standing on a little "
                          "cloud shading his eyes, the staff's bands flashing (the next move grows a size)."),
-    role="passive", motion=leap("VFX_Cloud", "SomersaultEnd", 30, 6))
+    role="passive", motion=leap("VFX_Cloud", "VFX_CloudStand", 30, 6))
 
 # Signature, The Ruyi Staff: the body tell at each size step of a held move. He pushes the staff up in both hands and
 # it jolts longer, its crimson bands flaring (0.4 s: Staff; 1 s: Pillar). Upper body only, so it plays over a walk.

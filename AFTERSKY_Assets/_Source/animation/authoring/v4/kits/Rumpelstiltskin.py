@@ -161,7 +161,7 @@ Z = Move(
         # ...and yanks them back to his chest: reeled in
         K(0.1, S(lt=(16, 0, 0), lt_p=(0, -0.55, 0.3), ut=(10, 0, 0), head=(-6, 0, 0), R=(0.2, -0.1, -0.45, 0.45),
                  rw=(0, 0, 0), L=(-0.2, -0.1, -0.45, 0.45), lw=(0, 0, 0), feet=lunge("L", 1.4)),
-          snap=0.2, hitstop=0.1, hit=True, sfx=[snd("reel")],
+          snap=0.2, hitstop=0.1, hit=True, mark="Release", sfx=[snd("reel")],
           fx=[FX("tether", anchor="hands", dist=30, width=1.6, dur=0.5, color="main", hand=True),
               FX("burst", anchor="front", dist=8, size=2.0, count=16, dur=0.6, color="main", motif="star"),
               FX("shake", intensity=0.35, dur=0.2)]),
@@ -322,7 +322,7 @@ C = Move(
 V = Move(
     tap=Clip([
         # knee up, then a stamp, pointing at the spot: the wheel rises there (0.8 s)
-        K(0.14, S(lt=(8, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(-6, 0, 0), R=(0.5, 0.2, -0.6, 0.7),
+        K(0.2, S(lt=(8, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(-6, 0, 0), R=(0.5, 0.2, -0.6, 0.7),
                   rw=(0, 0, 0), L=(-0.5, -0.4, -0.3, 0.7), lw=(0, 0, 0), feet=one_leg("L", 1.0), legs=knee_lift("R")),
           ease="inout"),
         K(0.1, S(lt=(-12, 0, 0), lt_p=(0, -0.5, 0), ut=(-8, 0, 0), head=(10, 0, 0), R=(0.15, 0.0, -1, 1),
@@ -440,7 +440,7 @@ F = Move(
                  air=True), ease="inout", hit=True,
           fx=[FX("burst", anchor="front", dist=20, size=3.0, count=20, dur=0.8, color="main", motif="glyph")]),
         # down on both feet, rubbing his hands and giggling while the last letters fall
-        K(0.16, tweak(IMP, lt_p=(0, -0.6, 0)), ease="in", hold=0.06, tremble=1.6, mark="SuperArmorEnd@+0.1"),
+        K(0.16, tweak(IMP, lt_p=(0, -0.6, 0)), ease="in", hold=0.06, tremble=1.6, mark="SuperArmorEnd"),
         Cut("Stamp!", window=1.5,
             strike=strike("circle", knock="down", power=12, at="VFX_Ultimate", radius=60),
             notes="He picks the moment (game code keeps the recast open through the 3 s of letters and stamps by "

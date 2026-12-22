@@ -1,0 +1,349 @@
+{
+ "kit": "One_Eyed_Wanderer",
+ "identity": "The grey king who pays for every power. Untouched, he is an old traveller leaning on a spear-staff; every hold is a bargain struck in front of the enemy: the free hand pressed over the empty eye, blue rune-light pouring off him, and then the whole sky answers (the spear that never misses, the eight-legged steed, the World Tree, the shieldmaidens, the charms). Taps are honest and quick; holds are paid, carved and bigger, and the price is always on show.",
+ "signature": {
+  "name": "The Price of Wisdom",
+  "rule": "Holding any move pays health instead of charging: 6% of max health (12% for C and F) leaves him as blue rune-light the moment the hold commits and is carved into the move as its rune version (the move's _Charge loop plays while held, the _Release on letting go). Paid health becomes Debt, which flows back at 1.5% of max health per second after 3 s without taking damage. Paying never takes him below 10% health: the price is capped at what is left above 10%. Each rune carved this fight gives +3% damage, up to +15% (5 runes). Awakened: 4% / 8%, and the first hold every 15 s is free. After the C hold (Nine Nights) his next 3 holds cost nothing.",
+  "hud": "A blue Debt segment eats into his health bar from the right (the paid health), with a thin white-gold tick at the 10% floor and a small chevron that turns from grey to blue when the 3 s clock starts it flowing back. Five rune pips beside the bar fill one per rune carved (+3% each). Each hold icon (Z X C V F) shows its price (6 / 12) in a corner, greys its price when the cost is capped by the floor, and shows a gold 'free' rune while Seized Runes charges remain (3 pips) or while the awakened free hold is up.",
+  "body_tell": "Every hold starts the same way, readable from across the field: his free left hand presses over the empty eye, his head bows and blue rune-light streams up off him (each move's _Charge loop plus rune_light hold effects) while the move's own pose holds underneath, so enemies see which move is coming and that he just paid for it. While he carries Debt the empty socket leaks a thin blue glow and the carved runes (one per rune, up to five) glow along the spear shaft. Every 8 s (5 s with Debt) he flings his left forearm out and Thought flies off it (RavenSend).",
+  "marks": "Given (hold Z): a faint blue spear-rune over the head for 5 s. Hoisted (C tap): held 10 studs up in the branch's grip for 1 s. Rooted (hold X): eight blue hoof-prints round the feet for 1 s. Chosen (V): a single white-gold shaft of light on the one the nine will strike. Memory: a black raven perched on the shoulder of the last enemy hit by a rune move for 4 s (he sees their cooldowns). Thought's reveal: hidden enemies within 60 studs outlined in raven black for 2 s. Ground marks: the C rune circle cracks 0.4 s before the branch, the V gold rings 0.8 s before the dive, each F rune-stone's ring 0.6 s before it lands, the Eighteenth's 40-stud circle glows 1 s.",
+  "sound": "The price: a deep toll and a breath of rune-wind as the health leaves (pay), and the rune-drain hiss under every Charge loop. A stone-chisel ring as a rune is carved (rune_carve). A soft wind-chime as the Debt starts flowing back (debt_return). A raven croak and wingbeats as Thought flies out, a low raven click as Memory perches."
+ },
+ "passive": "Thought and Memory: two ravens circle him. Every 8 s (5 s while he carries Debt) he flings his left forearm out and Thought flies off it (the RavenSend clip, upper body, over whatever he is doing): hidden or invisible enemies within 60 studs are revealed for 2 s. Memory perches on the last enemy hit by a rune (hold) version and shows him their move cooldowns for 4 s. Awakened, the ravens grow to the size of eagles.",
+ "m1": "The five-hit spear-and-staff string is kept as it was: a short high staff jab, a low jab at the knee from a crouch, a full-turn sweep at shin height, a long one-handed thrust with the body flat behind it, and a reversed rune-lit butt-strike stepping through that knocks the target 8 studs. Hits 1-4 Light, hit 5 Medium. The m1 text has no hold, so there is no M1 hold.",
+ "moves": {
+  "Z": {
+   "stage1": "Thrown Over the Host. The javelin cocked side-on (the runes on the shaft wake with a homing whine: the warning), two crossover steps, the throw at 0.74 s (Release): the spear homes at a steady speed for up to 110 studs, losing the target only if they break line of sight; its out-flight hit window is 0.89-1.14 s (Medium). A one-leg follow-through and he sets the foot down, standing square with the palm open at his shoulder. Lock ends 1.2 s.",
+   "recasts": [
+    {
+     "name": "Call It Home",
+     "desc": "0.8 s window, only if the spear hit: he reaches back over his shoulder and the spear turns in the air and tears home through whoever it hit (Medium, pulled toward him; Payoff on a Given or hoisted target), then slaps into his palm 0.29 s in; a twirl and the spear brought down. S2 lock 0.75 s. The choice: the strong, early return hit that drags them in, or skip it and have his hands free at once while the spear finishes its flight and comes back on its own for a Light return hit.",
+     "new": true
+    }
+   ],
+   "tail": "He plants the spear beside him and leans on it like a staff.",
+   "hitstop": "Out-flight Medium; Call It Home Medium + Payoff. Hold (rune) version: the whole throw bigger, everything under the high arc Given.",
+   "warning": "The homing whine as the shaft's runes light while he cocks it. Break line of sight behind a wall or pillar to shake the tap. Hold (6%): the hand-over-eye pay pose first, then the arc is slow and high: leave its 25-stud blue shadow (the hold zone) before it falls."
+  },
+  "X": {
+   "stage1": "Eight Hooves Over the Gate. A two-finger whistle with the spear upright (the mist puffs down the 60-stud lane: the warning), a vault onto the grey steed (invulnerable 0.42-0.54 s), four galloping strides with the spear couched (trample window from 0.54 s, Light), a rearing sweep at 1.02 s that knocks the whole line 6 studs up (Medium), and a spinning dismount into a low landing at 1.28 s. 60 studs of dash between VFX_Dash and VFX_Dismount. Lock ends 1.28 s.",
+   "recasts": [
+    {
+     "name": "Whistle Him Round",
+     "desc": "0.7 s window, only if the gallop hit: a whistle over his shoulder and a chop of the spear, and the riderless steed wheels and thunders back down the lane, its hooves bringing down everyone it knocked up (Medium at 0.29 s, Payoff on airborne targets). S2 lock 0.41 s. The choice: cash the knock-up in now, or skip it and leave them 6 studs up for the Z spear and the C hoist (the design's combo).",
+     "new": true
+    }
+   ],
+   "tail": "He rises into a low spear guard while the grey steed fades into mist.",
+   "hitstop": "Trample Light, rear Medium; Whistle Him Round Medium + Payoff. Hold (rune) gate stamp Heavy.",
+   "warning": "The mist puff along the lane a beat early: sidestep it. Hold (6%): X_Release - he vaults on, the steed gathers on its haunches (0.36-0.9 s), clears the gate in a 45-stud-high leap and lands up to 70 studs away with an eight-hoof stamp at 1.34 s (15 studs, Heavy, root 1 s; a blue 15-stud ring shows on the way down): stand at the edge of the shadow and hit him as he lands. The release rides the Move's dash markers for the forward travel; game code adds the arc's height (a hold release can't carry its own motion)."
+  },
+  "C": {
+   "stage1": "Nine Nights on the Windy Tree. He lifts the spear two-handed and drives it point-first into the earth on one knee: the rune circle cracks open at the target point 0.24 s in (within 40 studs; the warning). He wrenches it free and flings his fist up as the ash branch tears up out of the circle at 0.64 s, exactly 0.4 s later: everyone within 10 studs is hoisted 10 studs and hangs there 1 s (Medium, stunned). He holds the fist up, trembling. Lock ends 1.02 s.",
+   "recasts": [
+    {
+     "name": "The Branch Whips Down",
+     "desc": "0.7 s window, only if the branch hoisted someone: he snatches the fist shut and drags it down to the earth, and the branch whips the hoisted into the ground (Heavy at 0.2 s, Payoff on the hoisted). S2 lock 0.3 s. The choice: the slam now, or skip it and let them hang the full 1 s, helpless for the spear (the design's combo: hold Z on them for Given).",
+     "new": true
+    }
+   ],
+   "tail": "He rises with the fist held up before his face: the runes are his.",
+   "hitstop": "Hoist Medium; The Branch Whips Down Heavy + Payoff. Hold (rune) ring Heavy.",
+   "warning": "The rune circle cracks 0.4 s before the branch: step out of it. Hold (12%, the full price): C_Release - the branch tears up under him and he hangs on it about 2 s (super armor 0.55-2.5 s: rooted, 50% less damage, stun-immune), swaying three times in a wind that blows only round him, then drops and seizes the runes: a 20-stud ring (Heavy) that glows blue in his last sway, and his next 3 holds cost nothing (Seized Runes). Back off instead of hitting him while he hangs and punish the slam; his Debt is high afterwards."
+  },
+  "V": {
+   "stage1": "Choosers of the Slain. The horn at his lips: gold rings open over a 40-stud area within 80 studs at 0.24 s (the warning). The spear wheeled round over his head as the nine shieldmaidens spiral down, then raised and driven down twice as they dive: Light hits at 1.04 s and 1.2 s on everyone below (tier 2). He straightens with the point held on the area and a single shaft of light picks out the Chosen, the lowest-health enemy inside (chosen chord). Lock ends 1.42 s.",
+   "recasts": [
+    {
+     "name": "Name the Chosen",
+     "desc": "0.7 s window: he swings the spear onto the enemy he names (under the cursor, inside the rings), the shaft of light jumps to them, and one two-handed drive brings all nine down on them together (Heavy at 0.55 s, tier 5, 0.8 s stun; Payoff on a Given target). S2 lock 0.65 s. Skip it and the nine strike the lowest-health enemy inside when the window closes while he is already free. The choice: finish the weakest for free, or spend 0.65 s to put the nine on the real threat.",
+     "new": true
+    }
+   ],
+   "tail": "He stands and lifts the spear to the sky: a salute for the Chosen.",
+   "hitstop": "Dives Light x2; Name the Chosen Heavy + Payoff.",
+   "warning": "The gold rings 0.8 s before the dive, and the Chosen is always the lowest-health enemy inside unless he names another: heal or step out. Hold (6%): V_Release - the horn blown to the sky (not the ground), the spear wheeled round him and planted, his arm swept wide: the nine ring him and every ally within 20 studs for 3 s, each blocking one hit and striking the attacker back (tier 2; their first spear-flash at 1.25 s is a Light hit on anyone already at the ring). The guard blocks only nine hits: spread damage with fast attacks."
+  },
+  "F": {
+   "stage1": "Song of the Eighteen Charms. 0-1.5 s windup: the spear planted, both hands on it, head thrown back while the World Tree's silhouette fills the sky over 120 studs (super armor from 0.5 s, rooted). The song begins at 1.5 s: three runes carved in the air with the spear-point, each stone's ring showing 0.6 s before it lands (Light hits at 2.55, 2.78, 3.01 s), the spear wheeled flat overhead as more stones rain all round, back to the planted chant. Lock ends 3.51 s; the tail holds the chant pose with no return to rest. Game code then loops F_Chant (upper body: rooted the first 4 s, then he may walk while he sings) for the rest of the 9 s song: enemy projectiles inside stop and fall, enemies deal 25% less, allies shake off roots and stuns, 18 rune-stones in all (tier 3, 0.3 s flinch). When the song ends it plays F_Eighteenth: the 40-stud circle glows at his aim for 1 s while he rises with the spear held up in offering, then he hurls the Eighteenth down out of the sky at 1.17 s (Ultimate, tier 6, 1.5 s stun, 20 studs back, capped at 65% of a same-level player's health) and kneels in the blast, head bowed.",
+   "recasts": [],
+   "tail": "The chant goes on: he stands over the planted spear, both hands on it, head back (F_Chant follows).",
+   "hitstop": "Rune-stones Light; the Eighteenth Ultimate (in F_Eighteenth).",
+   "warning": "The World Tree's silhouette 1.5 s before the song; every stone's ring 0.6 s early; the Eighteenth's circle glows 1 s. Projectiles fail inside the Tree's shadow, so close to melee while he's rooted in the first 4 s. Hold (12%): the pay pose over the planted spear, then F_Release plays the carving bigger; the spear's rune-light double flies between the three nearest enemies through the song (tier 2 per pass, game-side projectile) and the Eighteenth grows to 60 studs."
+  },
+  "Awaken": {
+   "stage1": "The Allfather on the High Seat: seated, a hand over the missing eye; he lowers it and the socket burns like a blue star (rune_carve), spreads his arms and Thought and Memory come down to his shoulders the size of eagles (thought_out, the raven hero), stands and strikes the spear-butt down (ModelSwap), and turns a slow full circle over all nine worlds before leaning on the spear again.",
+   "recasts": [],
+   "tail": "From the ModelSwap: the slow turn and the staff stance.",
+   "hitstop": "ModelSwap 0.25 s.",
+   "warning": "The seated hand-over-eye is the tell: the awakened price drops to 4% / 8% and the first hold every 15 s is free."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "X tap rearing sweep (the line knocked 6 studs up)",
+   "payoff": "Z tap, then C tap",
+   "result": "The design's combo: the homing spear can't miss the airborne, and the C branch hoists them again before they land, so they never touch the ground."
+  },
+  {
+   "setup": "C tap (hoisted 10 studs for 1 s)",
+   "payoff": "Hold Z (rune, 6%)",
+   "result": "The design's combo: the high arc lands on the helpless hoisted and Gives them (+15% damage from him and his allies for 5 s); Memory perches on them (a rune move hit)."
+  },
+  {
+   "setup": "Hold Z (Given, 5 s)",
+   "payoff": "V recast Name the Chosen on the Given target",
+   "result": "All nine strike the target he names instead of the lowest-health one: tier 5 + Given's 15% + Payoff."
+  },
+  {
+   "setup": "Hold Z (Given) or C tap (hoisted)",
+   "payoff": "Z recast Call It Home",
+   "result": "The returning spear tears through them and drags them in: Payoff on Given or hoisted, straight into his M1 string."
+  },
+  {
+   "setup": "X tap knock-up",
+   "payoff": "X recast Whistle Him Round",
+   "result": "The riderless steed wheels back and its hooves slam the risen into the ground: Payoff on airborne (the alternative to the juggle above)."
+  },
+  {
+   "setup": "C tap hoist",
+   "payoff": "C recast The Branch Whips Down",
+   "result": "Heavy slam on the hoisted with Payoff (the alternative to leaving them hung for hold Z)."
+  },
+  {
+   "setup": "Hold C (Seized Runes: next 3 holds free)",
+   "payoff": "Hold Z, hold X, hold V",
+   "result": "Three rune versions for no health, three more runes carved (+9% damage), and his Debt stops climbing: the bargain he made on the Tree pays out."
+  },
+  {
+   "setup": "Any rune (hold) hit: Memory perches on them",
+   "payoff": "V tap / F",
+   "result": "He reads their cooldowns for 4 s and drops the shieldmaidens or the song when their escape is down."
+  }
+ ],
+ "status": [
+  {
+   "id": "Wanderer_Debt",
+   "on": "self",
+   "icon": "A blue segment eating into his health bar from the right, chevron blue while flowing back",
+   "duration_s": null,
+   "sound": "one_eyed_wanderer/debt_return",
+   "desc": "Health paid for holds; returns at 1.5% of max health per second after 3 s without taking damage. Paying never drops him below 10%."
+  },
+  {
+   "id": "Wanderer_Runes",
+   "on": "self",
+   "icon": "Five rune pips beside the health bar; the carved runes glow along his spear shaft",
+   "duration_s": null,
+   "sound": "one_eyed_wanderer/rune_carve",
+   "desc": "+3% damage per rune carved this fight (one per paid hold), up to +15%."
+  },
+  {
+   "id": "Wanderer_SeizedRunes",
+   "on": "self",
+   "icon": "Three gold rune pips on the hold icons; the left fist glows",
+   "duration_s": null,
+   "sound": "one_eyed_wanderer/rune_carve",
+   "desc": "After the C hold: the next 3 holds cost no health."
+  },
+  {
+   "id": "Wanderer_Hanging",
+   "on": "self",
+   "icon": "Rune-light pouring down the ash trunk he hangs from",
+   "duration_s": 2.0,
+   "sound": "one_eyed_wanderer/tree_wind",
+   "desc": "C hold: rooted, 50% less damage taken, immune to stuns; ends in the 20-stud ring."
+  },
+  {
+   "id": "Wanderer_Given",
+   "on": "target",
+   "icon": "A faint blue spear-rune over the head",
+   "duration_s": 5.0,
+   "sound": "one_eyed_wanderer/given",
+   "desc": "Struck by the hold Z arc: +15% damage taken from him and his allies."
+  },
+  {
+   "id": "Wanderer_Hoisted",
+   "on": "target",
+   "icon": "Held 10 studs up in the ash branch's grip",
+   "duration_s": 1.0,
+   "sound": "one_eyed_wanderer/branch_whip",
+   "desc": "C tap: stunned in the air; The Branch Whips Down slams them."
+  },
+  {
+   "id": "Wanderer_Rooted",
+   "on": "target",
+   "icon": "Eight blue hoof-prints round the feet",
+   "duration_s": 1.0,
+   "sound": "one_eyed_wanderer/gate_stamp",
+   "desc": "Hold X eight-hoof stamp: can't move."
+  },
+  {
+   "id": "Wanderer_Chosen",
+   "on": "target",
+   "icon": "A single white-gold shaft of light",
+   "duration_s": 0.8,
+   "sound": "one_eyed_wanderer/chosen",
+   "desc": "V: the one the nine strike together (tier 5), then stunned 0.8 s."
+  },
+  {
+   "id": "Wanderer_Memory",
+   "on": "target",
+   "icon": "A black raven perched on the shoulder",
+   "duration_s": 4.0,
+   "sound": "one_eyed_wanderer/memory_perch",
+   "desc": "The last enemy hit by a rune move: he sees their move cooldowns."
+  },
+  {
+   "id": "Wanderer_Revealed",
+   "on": "target",
+   "icon": "A raven-black outline",
+   "duration_s": 2.0,
+   "sound": "one_eyed_wanderer/thought_out",
+   "desc": "Thought's flight: hidden or invisible enemies within 60 studs are shown."
+  },
+  {
+   "id": "Wanderer_ShieldmaidenGuard",
+   "on": "ally",
+   "icon": "A white-gold rider circling the ally",
+   "duration_s": 3.0,
+   "sound": "one_eyed_wanderer/horn",
+   "desc": "Hold V: each guard blocks one incoming hit and strikes the attacker back (tier 2)."
+  },
+  {
+   "id": "Wanderer_Charmed",
+   "on": "area",
+   "icon": "The World Tree's blue shadow on the ground",
+   "duration_s": 9.0,
+   "sound": "one_eyed_wanderer/chant",
+   "desc": "F: enemy projectiles stop and fall, enemies deal 25% less, allies shake off roots and stuns."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "one_eyed_wanderer/pay",
+   "group": "state",
+   "desc": "A deep toll and a breath of rune-wind as the price leaves him (game code, the moment a hold commits)."
+  },
+  {
+   "id": "one_eyed_wanderer/rune_drain",
+   "group": "loop",
+   "desc": "A low hiss of blue rune-light streaming off him under every Charge loop."
+  },
+  {
+   "id": "one_eyed_wanderer/rune_carve",
+   "group": "state",
+   "desc": "A stone-chisel ring and a hum: a rune carved (+3%), the F carving strokes, the seized runes, the awakened eye."
+  },
+  {
+   "id": "one_eyed_wanderer/debt_return",
+   "group": "state",
+   "desc": "A soft wind-chime as the Debt starts flowing back after 3 s untouched."
+  },
+  {
+   "id": "one_eyed_wanderer/thought_out",
+   "group": "state",
+   "desc": "A raven's croak and quick wingbeats as Thought flies off his forearm."
+  },
+  {
+   "id": "one_eyed_wanderer/memory_perch",
+   "group": "state",
+   "desc": "A low raven click as Memory perches on the enemy he hit."
+  },
+  {
+   "id": "one_eyed_wanderer/given",
+   "group": "state",
+   "desc": "A soft spear-rune hum over a target as it is Given."
+  },
+  {
+   "id": "one_eyed_wanderer/spear_whine",
+   "group": "telegraph",
+   "desc": "The homing whine of the spear's runes waking as he cocks it."
+  },
+  {
+   "id": "one_eyed_wanderer/spear_catch",
+   "group": "impact",
+   "desc": "The spear tearing home and the hard wooden slap into his palm (Call It Home)."
+  },
+  {
+   "id": "one_eyed_wanderer/whistle",
+   "group": "telegraph",
+   "desc": "A sharp two-finger whistle and a puff of mist."
+  },
+  {
+   "id": "one_eyed_wanderer/hooves",
+   "group": "impact",
+   "desc": "An eight-hoof drumroll over hard ground (the gallop, the steed wheeling back)."
+  },
+  {
+   "id": "one_eyed_wanderer/gate_stamp",
+   "group": "impact",
+   "desc": "Eight hooves landing at once from the gate leap: a deep double thud with rune-sparks."
+  },
+  {
+   "id": "one_eyed_wanderer/circle_crack",
+   "group": "telegraph",
+   "desc": "Stone cracking open in a ring with a rune hum: 0.4 s before the branch."
+  },
+  {
+   "id": "one_eyed_wanderer/branch_whip",
+   "group": "impact",
+   "desc": "A great ash branch whipping down through the air and slamming the ground."
+  },
+  {
+   "id": "one_eyed_wanderer/tree_wind",
+   "group": "loop",
+   "desc": "A cold wind creaking a great branch, blowing only round him as he hangs."
+  },
+  {
+   "id": "one_eyed_wanderer/horn",
+   "group": "telegraph",
+   "desc": "A long war-horn call as the gold rings open (and for the guard ring)."
+  },
+  {
+   "id": "one_eyed_wanderer/chosen",
+   "group": "state",
+   "desc": "A clear bright chord as the shaft of light picks out the Chosen."
+  },
+  {
+   "id": "one_eyed_wanderer/chant",
+   "group": "loop",
+   "desc": "A deep echoing chant in a voice too big for one man."
+  },
+  {
+   "id": "one_eyed_wanderer/eighteenth",
+   "group": "impact",
+   "desc": "The Eighteenth: a rising chord cut off by a rune-blast boom."
+  },
+  {
+   "id": "one_eyed_wanderer/payoff",
+   "group": "payoff",
+   "desc": "The kit's payoff sting: a raven cry over a struck rune-stone."
+  },
+  {
+   "id": "one_eyed_wanderer/hero_X",
+   "group": "telegraph",
+   "desc": "The grey steed bursting out of the mist: a snort and eight hooves striking."
+  },
+  {
+   "id": "one_eyed_wanderer/hero_C",
+   "group": "impact",
+   "desc": "The ash branch tearing up through the earth: roots ripping, wood groaning."
+  },
+  {
+   "id": "one_eyed_wanderer/hero_V",
+   "group": "telegraph",
+   "desc": "The nine riders diving out of the clouds: horns and rushing wings."
+  },
+  {
+   "id": "one_eyed_wanderer/hero_F",
+   "group": "loop",
+   "desc": "The World Tree rising over the sky: a vast creak and a low choir."
+  },
+  {
+   "id": "one_eyed_wanderer/hero_Awaken",
+   "group": "state",
+   "desc": "Two eagle-sized ravens landing on his shoulders: heavy wingbeats and a double croak."
+  }
+ ]
+}

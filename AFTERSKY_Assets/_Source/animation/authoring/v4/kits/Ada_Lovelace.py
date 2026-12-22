@@ -226,7 +226,7 @@ X = Move(
         K(0.16, S(lt=(10, 0, 0), lt_p=(0, 3.4, 0), ut=(8, 0, 0), R=(0.7, 0.6, 0.35, 1), L=(-0.7, 0.6, 0.35, 1),
                   legs=knee_lift("R", 110, -120), air=True), ease="out", hold=0.06, tremble=1.2),
         # the diving kick: straight-legged, leaning back, wings swept up behind
-        K(0.14, S(lt=(18, 0, 0), lt_p=(0, 0.0, 0), ut=(8, 0, 0), head=(-14, 0, 0), R=(0.6, 0.7, 0.5, 1),
+        K(0.14, S(lt=(18, 0, 0), lt_p=(0, 0.18, 0), ut=(8, 0, 0), head=(-14, 0, 0), R=(0.6, 0.7, 0.5, 1),
                   L=(-0.6, 0.7, 0.5, 1),
                   legs={"RightUpperLeg": (48, 0, 4), "RightLowerLeg": (-4, 0, 0), "LeftUpperLeg": (70, 0, -6),
                         "LeftLowerLeg": (-115, 0, 0)}, air=True), ease="in", hit=True, tier="Heavy",
@@ -272,10 +272,10 @@ X = Move(
     charge=Clip([
         K(0, _WHISTLE, mark="VFX_ChargeLoop"),
         # two fingers to her lips, the other arm waving the steam horse in
-        K(0.3, tweak(_WHISTLE, L=(-0.8, 0.7, -0.05, 0.95), head=(-10, -14, 0)), ease="inout",
+        K(0.4, tweak(_WHISTLE, L=(-0.8, 0.7, -0.05, 0.95), head=(-10, -14, 0)), ease="inout",
           sfx=["ada_lovelace/steam_whistle"],
           fx=[FX("burst", anchor="hand_l", size=1.4, count=10, dur=0.5, color="second", motif="smoke")]),
-        K(0.3, _WHISTLE, ease="inout"),
+        K(0.4, _WHISTLE, ease="inout"),
     ], loop=True, notes="Hold loop: two fingers to her lips whistling, the other arm waving the steam horse in."),
     release=Clip([
         K(0, _WHISTLE),
@@ -334,7 +334,9 @@ C = Move(
           fx=[FX("charge", anchor="hand_r", size=1.6, dur=0.4, color="main"),
               FX("burst", anchor="hand_r", size=0.8, count=8, dur=0.6, color="second", motif="glyph")]),
         # en garde: side on, sword-hand bent forward, the free arm curved up behind her head
-        K(0.16, _GUARD, label="gather", hold=0.1, tremble=1.2,
+        K(0.08, S(lt=(0, 30, 0), lt_p=(0, -0.35, 0), ut=(2, 6, 0), head=(4, -30, 0), R=(0.2, 0.45, -0.6, 0.7),
+                  L=(-0.5, 0.2, 0.2, 0.6), feet=lunge("R", 0.9)), ease="inout"),
+        K(0.1, _GUARD, label="gather", hold=0.08, tremble=1.2,
           fx=[FX("charge", anchor="hand_r", size=2.0, dur=0.4, color="main")]),
         # the full lunge: the gold thread shoots 30 studs
         K(0.08, _LUNGE, snap=0.2, hit=True, tier="Medium", mark="Release", label="release",
@@ -433,10 +435,13 @@ V = Move(
         _weave(0.08, (-8, -34, 0), (0.6, -0.05, 0.25, 0.75), (0.95, 0.3, -0.2, 1), 29),
         _weave(0.08, (18, 0, 0), (0.2, -0.25, -0.45, 0.45), (-0.2, -0.25, -0.45, 0.45), 25, "second"),
         _weave(0.08, (-10, 36, 0), (-0.95, 0.45, -0.1, 1), (-0.6, -0.05, 0.25, 0.75), 24),
-        # she rises and stamps both palms down: the portrait is stitched
-        K(0.14, S(lt=(-26, 0, 0), lt_p=(0, -0.55, 0), ut=(-10, 0, 0), head=(10, 0, 0), R=(0.15, -0.45, -0.9, 1),
+        # she rises, palms lifted high off the loom...
+        K(0.1, S(lt=(-4, 0, 0), lt_p=(0, -0.7, 0), ut=(4, 0, 0), head=(-6, 0, 0), R=(0.3, 0.6, -0.5, 0.85),
+                 L=(-0.3, 0.6, -0.5, 0.85), feet=squat(0.9)), ease="out"),
+        # ...and stamps both palms down: the portrait is stitched
+        K(0.12, S(lt=(-26, 0, 0), lt_p=(0, -0.55, 0), ut=(-10, 0, 0), head=(10, 0, 0), R=(0.15, -0.45, -0.9, 1),
                   rw=(-50, 0, 0), L=(-0.15, -0.45, -0.9, 1), lw=(-50, 0, 0), feet=lunge("L", 1.3)),
-          snap=0.15, hit=True, tier="Heavy", payoff=True, sfx=["ada_lovelace/silk_stitch"],
+          ease="in", hit=True, tier="Heavy", payoff=True, sfx=["ada_lovelace/silk_stitch"],
           fx=[FX("burst", anchor="front", dist=25, size=6.0, count=44, dur=1.0, color="main", motif="card"),
               FX("ring", anchor="front", dist=25, radius=20, width=2.4, count=2, dur=0.7, color="second"),
               FX("flash", intensity=0.3, dur=0.12, color="core"),
@@ -635,7 +640,8 @@ CARD_PUNCHED = Extra("CardPunched", Clip([
       fx=[FX("burst", anchor="hand_l", size=0.9, count=8, dur=0.3, color="second", motif="card")]),
     K(0.14, S(lt=(0, 0, 0), lt_p=(0, -0.2, 0), ut=(2, 14, 0), head=(4, 18, 0), L=(-0.4, 0.7, 0.3, 0.75),
               lw=(0, 0, -20), R=(0.3, -0.5, 0.1, 0.6), feet=stand(0.6)), ease="out",
-      fx=[FX("projectile", anchor="hand_l", size=1.2, range=6, speed=30, trail=True, impact=False, color="main")]),
+      fx=[FX("trail", anchor="hand_l", dur=0.3, width=0.8, color="main"),
+          FX("burst", anchor="hand_l", size=0.8, count=6, dur=0.4, color="second", motif="card")]),
     K(0.2, _REC, ease="inout"),
 ], mask="upper", end_rest=False, notes="A move recorded: the punched card flicked back over her shoulder into the "
                                        "program."), role="overlay")
