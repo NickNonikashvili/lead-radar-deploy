@@ -45,7 +45,8 @@
       "recasts": [],
       "tail": "Up on one foot, shaking the river water off the other.",
       "hitstop": "Splash Heavy; Payoff with 3+ notes spent",
-      "warning": "The tide itself: a rushing wall of squeaks and rising river water, 1.45 s of travel to step sideways out of."
+      "warning": "The tide itself: a rushing wall of squeaks and rising river water, 1.45 s of travel to step sideways out of.",
+      "hold": "Hand-authored release, the rat ride: the pipe sweeps down and the rats boil up round his feet; he hops on at VFX_Ride (0.37 s) and rides the tide 60 studs along your aim at double speed for 2 s (release_motion: a 60-stud dash from VFX_Ride to Land, 2.37 s; game code adds 15 studs per note spent), crouched with one hand on his hat, conducting the rats with the pipe. They bite enemies he passes four times, every 0.4 s (its own strike: an 8-stud circle round him, Light hitstop, no knockback; tier 3 in total). The tide dives into the ground, he springs off it, lands with a heel stamp and tips his hat."
     },
     "V": {
       "stage1": "Two strokes of the pipe trace the arch; the stone doors are flung open 45 studs away on a beat (0.55 s); he plays them exactly one beat (0.75 s, the pull at 10 studs/s within 20 studs) and claps them shut with a stamp on the next beat (1.30 s): tier 4, tier 5 In Tune, 1.0 s stun within 8 studs. Lock 1.42 s.",

@@ -54,7 +54,7 @@
       "tail": "A cut up through the falling shards (no hit), both hands at the empty collar as a new head kindles, back to the reins.",
       "hitstop": "Blast Heavy; Payoff when it catches feared (C) targets",
       "warning": "A rising kettle-whistle hiss for the whole 1 s swell, heard 60 studs away; the head glowing white.",
-      "hold": "Auto release: he grabs the head, gallops 40 studs and hurls it point-blank: a 25-stud blast (its own strike: tier 4, 1.0 s stun on the direct hit). The 40-stud gallop is still game-driven: the replayed clip starts at the smash, 0.17 s before the hit, so it has no gallop to carry travel markers; it needs a hand-authored release."
+      "hold": "Hand-authored release, the charge: the white-hot head flies back into his glove, then he gallops 40 studs posting hard with it held out ahead like a lantern (release_motion: a 40-stud dash from VFX_Gallop, 0.43 s, to VFX_Hurl, 1.32 s), rises in the stirrups and hurls it point-blank at the end of the charge: it shatters in a 25-stud blast (its own strike at the hurl: tier 4, Heavy hitstop, 1.0 s stun on the direct hit). The charger rears out of the blast and a new head kindles."
     },
     "F": {
       "stage1": "Saber raised (super armour from here to the landing), the cannon booms at 0.57 s, and 1.2 s later the charger leaps and horse and rider fuse into the 24-stud Galloping Hessian (model swap 1.77 s); a bounding gallop, two huge 18-stud arcs, rearing at the sky, the trampling landing at 3.66 s. Lock 4.08 s.",
