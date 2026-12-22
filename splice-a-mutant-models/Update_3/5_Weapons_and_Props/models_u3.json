@@ -2137,12 +2137,12 @@
    8.85,
    10.73
   ],
-  "tris": 3198,
+  "tris": 3402,
   "parts": [
    {
     "name": "Stand_Sword_Island1",
     "cls": "paint",
-    "tris": 2242
+    "tris": 2446
    },
    {
     "name": "Stand_Sword_Island1_Accent__Neon_NeonCyan",
@@ -2219,22 +2219,22 @@
    "Slot2": [
     -2.2,
     0.35,
-    2.88
+    3.13
    ],
    "Slot3": [
     0.0,
     0.1,
-    3.48
+    3.38
    ],
    "Slot4": [
     2.2,
     0.35,
-    2.88
+    3.63
    ],
    "Slot5": [
     4.4,
     0.9,
-    2.88
+    3.93
    ]
   },
   "names": {}

@@ -382,8 +382,8 @@ def solve_arm(pose, s, side, spec, prev, notes):
         Rh, ch = Wn["RightHand"]
         if "handle" in spec:
             g = ch + Rh @ SWORD_GRIP_POS
-            spec = {"ik": tuple(g - (-Rh[:, 2]) * spec["handle"]), "H": Rh.copy(),
-                    "pole": spec.get("pole", (-0.6, -0.6, 0.6))}
+            spec = {"ik": tuple(g - (-Rh[:, 2]) * spec["handle"]), "blade": tuple(-Rh[:, 2]),
+                    "edge": tuple(-Rh[:, 1]), "we": 0.15, "pole": spec.get("pole", (-0.6, -0.6, 0.6))}
         else:
             o = np.array(spec["gun"], float)
             g = ch + Rh @ (PISTOL_GRIP_POS + o)
