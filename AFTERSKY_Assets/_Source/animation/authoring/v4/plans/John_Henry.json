@@ -37,7 +37,7 @@
    "recasts": [],
    "tail": "He shades his eyes to watch it fly and goes up on his toes as it bursts (Behind: he shakes the hammer back at the puffing drill).",
    "hitstop": "Cannonball Heavy (Payoff at 4+ hits ahead, game code); Behind bowl-over: no damage, a shove aside",
-   "warning": "The palm tap beside the looming drill, then the drill's whistle as it flies."
+   "warning": "The palm tap beside the looming drill, then the drill's whistle as it flies. Hold: C_Release - back braced against the drill, crouched, the piston hisses (0.14 s) and fires him at 0.22 s (VFX_Dash) 40 studs in any direction, even up a wall, crouched like a rail cart (release_motion: a dash from VFX_Dash to Land at 0.70 s); he lands low and comes up with a hammer uppercut at Impact that launches 8 studs (Heavy, release_strike at Impact). Mobility: the steam blast behind him is the tell, and the uppercut only catches whoever is at the landing spot."
   },
   "V": {
    "stage1": "The lean-back wind-up on his toes while the drill whistles (the design's 0.9 s: the slam lands at 0.96 s), a jumping slam bores a 55-stud, 10-stud-wide tunnel through walls and cover (70 Ahead); everyone in it is dragged to the far end and knocked down 0.8 s. Lock ends 1.2 s.",

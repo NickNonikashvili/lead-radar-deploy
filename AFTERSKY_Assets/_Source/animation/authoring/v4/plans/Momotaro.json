@@ -36,7 +36,7 @@
    ],
    "tail": "Arms still flung wide while the gate's light fades, then the sword back up into hasso.",
    "hitstop": "Line cut Heavy; gate Medium + Payoff",
-   "warning": "The 0.35 s jodan raise with the knee up and the iron-chain rattle; the line follows the way he faces."
+   "warning": "The 0.35 s jodan raise with the knee up and the iron-chain rattle; the line follows the way he faces. Hold (feed the Monkey): X_Release - the Monkey drops onto his raised left arm and grabs the sleeve (chatter, 0.14 s), yanks him off his feet at 0.24 s (VFX_Swing) and swings him 40 studs to a wall top or an enemy (release_motion: a 12-stud-high leap from VFX_Swing to Land); he lets go at the top and lands in a crouch at 0.83 s while the Monkey scratches whoever is there: one buff stolen, no damage (release_strike at Land, damage=False). The Monkey then stays 12 s; with no dumpling it still swings him, then leaves. Watch for the Monkey on his raised arm: he is coming to you."
   },
   "C": {
    "stage1": "A dumpling from the pouch, eaten at 0.4 s (the design's eat: Peach-Strong starts, the blossom aura flares, +30% damage, 14-stud cleaving M1s, no knockback or grabs for 6 s), one sumo shiko stomp that shoves off anyone within 6 studs (new, so nobody stays hugging him; a shove with no damage: damage=False). Lock ends 1.07 s.",

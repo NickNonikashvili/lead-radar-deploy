@@ -259,9 +259,53 @@ X = Move(
     ], notes="The jodan raise with the knee up, a stomping overhead cut splits a 32-stud line (stage 1, 0.75 s); "
              "recast on hit: Throw Open the Gate; tail: arms wide, then hasso."),
     strike=strike("line", knock="none", power=9, reach=32, width=6),
+    release_strike=strike("point", knock="none", power=0, at="Land", radius=6, damage=False, steal_buff=1,
+                          monkey_s=12),
+    release_motion=leap("VFX_Swing", "Land", 40, 12),
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="second")],
 )
+
+# Hold (feed the Monkey): the Monkey drops onto his raised left arm, grabs the sleeve and swings him 40 studs to a wall
+# top or an enemy (release_motion: a leap from VFX_Swing to Land); as he lands it scratches whoever is there (one buff
+# stolen, no damage) and stays 12 s.
+_SWING_LEGS = {"RightUpperLeg": (60, 0, 6), "RightLowerLeg": (-30, 0, 0), "LeftUpperLeg": (45, 0, -6),
+               "LeftLowerLeg": (-45, 0, 0)}
+X.release = Clip([
+    K(0, S(lt=(6, -8, 0), lt_p=(0, -0.4, 0), ut=(8, -6, 0), head=(-6, 0, 0), feet=lunge("L", 1.0), **JODAN)),
+    # the Monkey drops onto his raised left arm and grabs the sleeve; the sword comes down onto his shoulder
+    K(0.14, S(lt=(4, 0, 0), lt_p=(0, -0.3, 0), ut=(6, 10, 0), head=(-18, -10, 0), L=(-0.2, 1, -0.2, 0.95),
+              lw=(0, 0, 0), feet=tiptoe(0.6), **SHOULDER), ease="inout", label="release", tremble=0.8,
+      sfx=["momotaro/chatter"],
+      fx=[FX("burst", anchor="hand_l", size=1.6, count=14, dur=0.6, color="second", motif="spark"),
+          FX("ring", anchor="hand_l", radius=2, dur=0.4, width=0.6, air=True, color="second")]),
+    # yanked off his feet
+    K(0.1, S(lt=(-18, 0, 0), lt_p=(0, 1.1, 0), ut=(-6, 0, 0), head=(-12, 0, 0), L=(-0.1, 1, -0.4, 1), lw=(0, 0, 0),
+             feet=air(0.4, 0.6), legs=TUCK, air=True, **SHOULDER), ease="out", mark="VFX_Swing",
+      sfx=["shared/launch"],
+      fx=[FX("trail", anchor="root", dur=0.9, width=2.6, afterimages=5, color="second"),
+          FX("burst", anchor="feet", size=2.0, count=16, dur=0.6, color="second", motif="leaf")]),
+    # the swing: hanging from the Monkey's grip, legs swung through under him
+    K(0.3, S(lt=(14, 0, 0), lt_p=(0, 2.2, 0), ut=(6, 0, 0), head=(-16, 0, 0), L=(0.0, 1, -0.15, 1), lw=(0, 0, 0),
+             feet=air(0.4, 0.3), legs=_SWING_LEGS, air=True, **SHOULDER), ease="inout",
+      fx=[FX("trail", anchor="hand_l", dur=0.5, width=1.6, afterimages=4, color="second")]),
+    # let go at the top: knees tucked, the free hand out for balance
+    K(0.18, S(lt=(-8, 0, 0), lt_p=(0, 1.7, 0), ut=(-4, 0, 0), head=(4, 0, 0), L=(-0.85, 0.3, 0.1, 0.9), lw=(0, 0, 0),
+              feet=air(0.4, 0.6), legs=TUCK, air=True, **SHOULDER), ease="inout"),
+    # down in a crouch on the wall top or beside the enemy: the Monkey leaps off and scratches
+    K(0.12, S(lt=(-20, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(12, 0, 0), R=(0.55, -0.6, -0.25, 0.85),
+              aim=(0.4, -0.3, -0.85), rw=(0, 0, 0), L=(-0.6, -0.7, 0.1, 0.8), lw=(0, 0, 0), feet=squat(1.1)),
+      ease="in", hit=True, mark="Land", sfx=["momotaro/chatter"],
+      fx=[FX("burst", anchor="feet", size=2.4, count=20, dur=0.7, color="main", motif="leaf"),
+          FX("ring", anchor="feet", radius=6, dur=0.5, width=1.2, color="second"),
+          FX("burst", anchor="front", dist=4, size=1.8, count=14, dur=0.5, color="second", motif="spark")]),
+    K(0.25, S(lt=(-14, 0, 0), lt_p=(0, -0.75, 0), ut=(-4, 0, 0), head=(6, 0, 0), R=(0.55, -0.6, -0.25, 0.85),
+              aim=(0.4, -0.3, -0.85), rw=(0, 0, 0), L=(-0.6, -0.6, 0.1, 0.8), lw=(0, 0, 0), feet=squat(1.1)),
+      hold=0.1),
+    K(0.4, tweak(HASSO, feet=lunge("L", 1.0)), ease="inout", hold=0.2),
+], notes="Hold (feed the Monkey): the Monkey grabs his raised left sleeve and swings him 40 studs; he lets go at the "
+         "top, lands in a crouch as it scratches, and rises into hasso.")
+
 
 # =========================================================================================== C: Strength of a Hundred
 # Stage 1 (ends ~1.07 s): a dumpling from the pouch, eaten at 0.4 s (Peach-Strong starts: the blossom aura flares),

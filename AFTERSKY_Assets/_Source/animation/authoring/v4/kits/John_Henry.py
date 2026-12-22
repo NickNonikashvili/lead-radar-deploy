@@ -337,10 +337,55 @@ C = Move(
              "follow-through (stage 1, 1.25 s); tail: he shades his eyes and watches it burst."),
     variants={"Behind": C_BEHIND}, selector="race", tap_variant="Ahead",
     strike=strike("point", knock="back", power=15, radius=16, centre=40),
-    release_strike=strike("circle", knock="up", power=10, radius=8, launch=8),
+    release_strike=strike("circle", knock="up", power=10, at="Impact", radius=8, launch=8),
+    release_motion=dash("VFX_Dash", "Land", 40),
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.0, count=5, dur=0.4, loop=True, color="accent", motif="smoke")],
 )
+
+# Hold: he braces his back against the drill and lets its piston fire him 40 studs in any direction, even up a wall
+# (release_motion: a dash from VFX_Dash to Land), and comes out of it with a hammer uppercut that launches 8 studs
+# (release_strike at Impact).
+C.release = Clip([
+    K(0, S(lt=(4, -24, 0), lt_p=(0, -0.65, 0), ut=(4, -46, 0), head=(0, 44, 0), R=(0.65, 0.65, 0.3, 0.75),
+           aim=(0.3, 0.6, 0.75), feet=wide(1.15))),
+    # back to the drill, crouched low, the hammer held low across his body: the piston hisses and cocks
+    K(0.14, S(lt=(-16, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(14, 0, 0), R=(0.25, -0.5, -0.5, 0.8),
+              aim=(-0.6, -0.2, -0.75), feet=wide(1.1)), ease="inout", label="release", tremble=1.6,
+      sfx=["john_henry/drill_chug"],
+      fx=[FX("burst", anchor="root", size=3.0, count=26, dur=0.8, color="accent", motif="smoke"),
+          FX("charge", anchor="root", size=2.0, dur=0.3, color="accent")]),
+    # the piston fires: he shoots off like a rail cart, crouched, the hammer trailing low behind
+    K(0.08, S(lt=(-30, 0, 0), lt_p=(0, 0.7, 0), ut=(-10, 0, 0), head=(20, 0, 0), R=(0.55, -0.45, 0.4, 0.85),
+              aim=(0.2, 0.3, 0.9), one_hand=True, L=(-0.55, -0.4, 0.45, 0.85), lw=(0, 0, 0), feet=air(0.5, 0.8),
+              legs=TUCK, air=True), ease="out", mark="VFX_Dash", sfx=["john_henry/steam_shove"],
+      fx=[FX("trail", anchor="root", dur=0.6, width=3.0, afterimages=5, color="accent"),
+          FX("cone", anchor="root", dist=-2, length=16, angle=40, dur=0.5, color="accent"),
+          FX("burst", anchor="root", size=3.4, count=34, dur=1.0, color="accent", motif="smoke"),
+          FX("shake", intensity=0.4, dur=0.25)]),
+    K(0.3, S(lt=(-34, 0, 0), lt_p=(0, 0.8, 0), ut=(-10, 0, 0), head=(22, 0, 0), R=(0.55, -0.45, 0.45, 0.85),
+             aim=(0.2, 0.35, 0.9), one_hand=True, L=(-0.55, -0.35, 0.5, 0.85), lw=(0, 0, 0), feet=air(0.5, 0.8),
+             legs=TUCK, air=True), ease="linear", tremble=1.0),
+    # touching down low, the hammer swung down and back, ready to come up
+    K(0.1, S(lt=(-22, -10, 0), lt_p=(0, -0.8, 0), ut=(-8, -24, 0), head=(14, 24, 0), R=(0.55, -0.75, 0.35, 0.95),
+             aim=(0.1, -0.6, 0.8), feet=wide(1.15, 0.3)), ease="in", mark="Land",
+      fx=[FX("burst", anchor="feet", size=2.6, count=22, dur=0.7, color="accent", motif="dust")]),
+    # UPPERCUT: the hammer swung up from the ground under them, up onto his toes
+    K(0.08, S(lt=(10, 6, 0), lt_p=(0, -0.2, 0), ut=(12, 14, 0), head=(-14, -6, 0), R=(0.2, 0.9, -0.35, 0.95),
+              aim=(0.0, 0.95, -0.25), feet=tiptoe(0.6)), snap=0.12, tier="Heavy", hit=True, mark="Impact",
+      sfx=["john_henry/bust"],
+      fx=[FX("pillar", anchor="front", dist=3, radius=4, height=30, dur=0.6, color="main"),
+          FX("burst", anchor="front", dist=3, size=3.4, count=30, dur=0.9, color="second", motif="spark"),
+          FX("ring", anchor="front", dist=3, radius=8, dur=0.5, width=2.0, color="main"),
+          FX("flash", intensity=0.3, dur=0.12, color="core"),
+          FX("shake", intensity=0.6, dur=0.3)]),
+    K(0.25, S(lt=(8, 6, 0), lt_p=(0, -0.25, 0), ut=(10, 14, 0), head=(-12, -6, 0), R=(0.2, 0.92, -0.3, 0.95),
+              aim=(0.0, 0.95, -0.2), feet=tiptoe(0.6)), hold=0.12),
+    K(0.45, S(lt=(4, 4, 0), lt_p=(0, -0.4, 0), ut=(6, 4, 0), head=(-6, 0, 0), L=(-0.4, -0.6, -0.1, 0.7), lw=(0, 0, 0),
+              feet=stand(0.7), **ON_SHOULDER), ease="inout", hold=0.3),
+], notes="Hold: back braced against the drill, the piston fires him 40 studs crouched like a rail cart; he lands low "
+         "and comes up with a hammer uppercut, then shoulders the hammer.")
+
 
 # =========================================================================================== V: Through the Big Bend Mountain
 # Stage 1 (ends ~1.2 s): the lean-back wind-up on his toes with the drill's whistle (the design's 0.9 s: the slam lands

@@ -514,7 +514,7 @@ F = Move(
         # she settles to the ground as the cobra-queen, hood still spread
         K(0.5, _HOOD, ease="inout", mark=["Land", "SuperArmorEnd"], hold=0.1,
           fx=[FX("ring", anchor="feet", radius=20, width=2.0, dur=0.8, color="main")]),
-        Cut("The Asp's Kiss", window=1.5, reoffer=18.0,
+        Cut("The Asp's Kiss", window=1.5, reoffer=16.8,
             strike=strike("line", knock="none", power=14, reach=45, width=8, stun=1.2, enthrall=True),
             notes="Any time in the 18 s form: the hood flares, then she strikes down a 45-stud line that Enthralls "
                   "everyone it hits (1.2 s stun) and ends the form."),

@@ -67,7 +67,7 @@
    "recasts": [
     {
      "name": "The Asp's Kiss",
-     "desc": "Stage 2 of F, a Cut held 1.5 s in the ready pose and then offered for the whole 18 s form (reoffer 18): recast to end it: her hood flares for 0.6 s (cleopatra/hood_flare, the telegraph), then she strikes down a 45-stud line that Enthralls everyone it hits with a 1.2 s stun (Ultimate + Payoff) and steps out of the cobra. Cashing it early trades the rest of the form for a mass Enthrall.",
+     "desc": "Stage 2 of F, a Cut held 1.5 s in the ready pose and then kept on offer for the rest of the 18 s form (reoffer 16.8 s from the end of stage 1): recast to end it: her hood flares for 0.6 s (cleopatra/hood_flare, the telegraph), then she strikes down a 45-stud line that Enthralls everyone it hits with a 1.2 s stun (Ultimate + Payoff) and steps out of the cobra. Cashing it early trades the rest of the form for a mass Enthrall.",
      "new": true
     }
    ],
