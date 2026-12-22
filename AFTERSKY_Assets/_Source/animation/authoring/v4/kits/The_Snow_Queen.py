@@ -135,6 +135,8 @@ Z = Move(
           fx=[FX("burst", anchor="root", size=2.0, count=14, dur=1.2, color="second", motif="snow")]),
     ], notes="Plucks a sliver from the air, peers through it, pirouettes, flicks it 80 studs in arabesque | curtsy."),
     strike=strike("line", knock="none", power=4, reach=80, width=4),
+    # the hold: a heavier shard (0.6 s) flies 60 studs and pierces everyone in its path, a heart splinter in each
+    release_strike=strike("line", knock="none", power=4, reach=60, width=5, pierce=True),
     hold_fx=[FX("charge", anchor="hand_r", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_r", size=1.0, count=6, dur=0.4, loop=True, color="second", motif="shard")],
 )
@@ -190,6 +192,8 @@ X = Move(
     ], notes="Speed-skater crouch, rides the swan sleigh, flings a tether, drags | Away With You! | a queen's wave."),
     strike=strike("line", knock="none", power=4, reach=50, width=8),
     motion=dash("VFX_Glide", "VFX_GlideEnd", 50),
+    # the hold: the frost tether catches an enemy within 30 studs and tows them behind the glide (SleighTow, up to 3 s)
+    release_strike=strike("line", knock="pull", power=4, reach=30, width=6, tow=3.0),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="second"),
              FX("tether", anchor="hand_l", dist=20, width=1.0, dur=0.4, loop=True, color="main")],
 )
@@ -335,6 +339,8 @@ V = Move(
           fx=[FX("burst", anchor="front", dist=35, size=3.0, count=20, dur=1.6, color="second", motif="snow")]),
     ], notes="Kneels tracing the word, conjures the letters with alternating hands as she rises | Eternity! | hands down."),
     strike=strike("line", knock="up", power=10, reach=70, width=10),
+    # the hold: the letters orbit her once in a 20-stud ring over 2 s, hitting each enemy up to twice
+    release_strike=strike("circle", knock="none", power=4, radius=20, centre=0, orbit=2.0, max_hits=2),
     hold_fx=[FX("ring", anchor="feet", radius=20, dur=0.4, width=0.8, loop=True, color="main"),
              FX("burst", anchor="root", size=2.0, count=8, dur=0.4, loop=True, color="second", motif="glyph")],
 )
@@ -371,10 +377,10 @@ F = Move(
           fx=[FX("summon", anchor="front", dist=50, count=3, size=4, dur=2.4, color="main")]),
         K(0.2, S(lt=(2, 0, 0), lt_p=(0, -0.15, 0), ut=(4, 0, 0), head=(6, 0, 0), R=FOLDED_R, rw=(0, 0, 0),
                  L=FOLDED_L, lw=(0, 0, 0), feet=stand(0.5)), ease="inout", hold=0.1),
-        Cut("The Third Kiss", window=1.5,
+        Cut("The Third Kiss", window=1.5, reoffer=9.0,
             strike=strike("circle", knock="none", power=8, at="VFX_Ultimate", radius=30, centre=20),
             motion=dash("VFX_Glide", "Impact", 25),
-            notes="Any time in the window (the lib gives 1.5 s; when it runs out she goes by herself): she glides to "
+            notes="Any time while the palace stands (9 s; when it runs out she goes by herself): she glides to "
                   "the enemy with the most splinters and blows the Third Kiss, frozen 1.5 s."),
         # she glides in a low arabesque toward the one with the most splinters
         K(0.35, S(lt=(-26, 0, 0), lt_p=(0, -0.2, 0), ut=(-6, 0, 0), head=(22, 0, 0), R=(0.85, 0.0, -0.45, 1),
@@ -408,7 +414,8 @@ F = Move(
           fx=[FX("burst", anchor="root", size=4.0, count=30, dur=2.2, color="second", motif="snow"),
               FX("zone", anchor="feet", radius=70, dur=2.4, color="main")]),
     ], notes="Arms arc up (aurora), pirouette (snow walls), flicks free the snowflakes | The Third Kiss | turns away."),
-    strike=strike("circle", knock="none", power=2, radius=70),
+    # the walls rise harmlessly: the palace holds, it doesn't hit
+    strike=strike("circle", knock="none", power=0, radius=70, damage=False),
 )
 
 

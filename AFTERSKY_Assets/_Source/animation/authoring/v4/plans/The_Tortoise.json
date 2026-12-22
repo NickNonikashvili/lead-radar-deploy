@@ -49,12 +49,12 @@
         },
         {
           "name": "Wake Up!",
-          "desc": "0.7 s window after Lullaby: arms spread wide and a CLAP: the hare jolts awake now instead of at 4 s and bowls over everyone with 2+ Drowsy (tier 4, knockdown 1 s, Heavy + Payoff). Skip it and the hare naps on and wakes by itself at 4 s with the same hit; clap early to catch drowsy enemies before they walk out.",
+          "desc": "After Lullaby, any time until the hare would wake by itself (0.7 s in the pose, then open 2 s in all while he walks): arms spread wide and a CLAP: the hare jolts awake now instead of at 4 s and bowls over everyone with 2+ Drowsy (tier 4, knockdown 1 s, Heavy + Payoff). Skip it and the hare naps on and wakes by itself at 4 s with the same hit; clap early to catch drowsy enemies before they walk out.",
           "new": true
         }
       ],
       "tail": "He laughs, holding his belly, while the hare scrambles off too late.",
-      "hitstop": "Snore waves Light (slow and Drowsy only, no damage); the wake-up Heavy + Payoff (on 2+ Drowsy only).",
+      "hitstop": "Snore waves and Lullaby deal no damage and no hitstop (slow and Drowsy only); the wake-up Heavy + Payoff (on 2+ Drowsy only).",
       "warning": "The hare's deep snore and drifting Zzz motes over a hazy jade ring: leave the zone within 2 s and the wake-up can't touch you."
     },
     "F": {
@@ -62,7 +62,7 @@
       "recasts": [
         {
           "name": "Break the Ribbon",
-          "desc": "Recast while the ribbon is up: three slow plodding steps, his chest to the ribbon, he bursts through it jumping with his arms in a V and lands in a 60-stud quake (tier 5 total, capped at 60% of a same-level player's max HP, 1.4 s stun at the centre; Ultimate + Payoff). The design keeps this recast live for the whole form; skip it to keep walking and raising milestones.",
+          "desc": "Recast while the ribbon is up: three slow plodding steps, his chest to the ribbon, he bursts through it jumping with his arms in a V and lands in a 60-stud quake (tier 5 total, capped at 60% of a same-level player's max HP, 1.4 s stun at the centre; Ultimate + Payoff). It stays open 17 s, the rest of the form, while he walks and stomps; skip it to keep walking and raising milestones.",
           "new": false
         }
       ],
@@ -177,30 +177,130 @@
     }
   ],
   "sounds": [
-    {"id": "the_tortoise/drumbeat", "group": "impact", "desc": "A deep, dry drum thud with a puff of sand: every M1 hit, every Plod On step and the Champion's stomps."},
-    {"id": "the_tortoise/drum_roll", "group": "telegraph", "desc": "A low war-drum roll as his knee comes up before Plod On; carries 50 studs."},
-    {"id": "the_tortoise/fox_flag", "group": "telegraph", "desc": "The fox judge's sharp whistle and the flap of a chequered flag, 0.4 s before it drops."},
-    {"id": "the_tortoise/line_draw", "group": "swing", "desc": "A finger scraping a line through sand."},
-    {"id": "the_tortoise/haul", "group": "swing", "desc": "A taut rope-like snap and a heavy drag through sand: each haul."},
-    {"id": "the_tortoise/false_start", "group": "impact", "desc": "Two fists thumping the ground, the line cracking up, and the fox's double whistle."},
-    {"id": "the_tortoise/shell_ring", "group": "telegraph", "desc": "A rising jade hum, like a finger round a bowl, that climbs with the Steady being spent."},
-    {"id": "the_tortoise/shell_slam", "group": "impact", "desc": "A huge hollow shell landing: a deep gong and a wash of sand."},
-    {"id": "the_tortoise/snore", "group": "loop", "desc": "The giant hare's slow, deep snore with a soft whistle on each breath out: the drowsy zone and the passive's napping hare."},
-    {"id": "the_tortoise/lullaby", "group": "loop", "desc": "A slow music-box lullaby with a wooden flute, played while he rocks (no voice)."},
-    {"id": "the_tortoise/clap", "group": "impact", "desc": "One enormous, echoing hand clap."},
-    {"id": "the_tortoise/hare_wake", "group": "impact", "desc": "The hare's startled squeal and a scramble of kicked sand."},
-    {"id": "the_tortoise/ribbon", "group": "telegraph", "desc": "A huge ribbon stretched taut, cloth creaking, with a hush from the animal crowd; heard across the arena."},
-    {"id": "the_tortoise/ribbon_snap", "group": "swing", "desc": "The ribbon snapping with a bright gold twang."},
-    {"id": "the_tortoise/milestone", "group": "impact", "desc": "A stone milestone grinding up out of the ground with a jade chime."},
-    {"id": "the_tortoise/cheer", "group": "state", "desc": "The fable's animals cheering: hoots, brays, chirps and stamping feet (no words)."},
-    {"id": "the_tortoise/meditation", "group": "state", "desc": "A dry desert wind with a single soft chime."},
-    {"id": "the_tortoise/steady_tick", "group": "state", "desc": "A soft wooden drum tap per Steady gained, rising a step in pitch each time."},
-    {"id": "the_tortoise/unhurried", "group": "state", "desc": "A deep, calm gong: 10 Steady, Unhurried (also the Awakening's crown)."},
-    {"id": "the_tortoise/steady_lost", "group": "state", "desc": "A hollow shell clunk and a trickle of falling sand: Steady reset to 0."},
-    {"id": "the_tortoise/passed", "group": "state", "desc": "A sneaky pizzicato tiptoe and a small triumphant pluck: Passed."},
-    {"id": "the_tortoise/payoff", "group": "payoff", "desc": "The payoff sting: one huge taiko hit with a shimmer of laurel chimes."},
-    {"id": "the_tortoise/hero_V", "group": "loop", "desc": "The giant spectral hare settling down to sleep: a big soft flump and a yawn-like breath."},
-    {"id": "the_tortoise/hero_F", "group": "impact", "desc": "The Champion Tortoise rising: a long stone groan, a jade swell and the crowd's roar."},
-    {"id": "the_tortoise/hero_Awaken", "group": "impact", "desc": "The laurel crown forming over the gleaming dome: a rising brass-and-chime flourish."}
+    {
+      "id": "the_tortoise/drumbeat",
+      "group": "impact",
+      "desc": "A deep, dry drum thud with a puff of sand: every M1 hit, every Plod On step and the Champion's stomps."
+    },
+    {
+      "id": "the_tortoise/drum_roll",
+      "group": "telegraph",
+      "desc": "A low war-drum roll as his knee comes up before Plod On; carries 50 studs."
+    },
+    {
+      "id": "the_tortoise/fox_flag",
+      "group": "telegraph",
+      "desc": "The fox judge's sharp whistle and the flap of a chequered flag, 0.4 s before it drops."
+    },
+    {
+      "id": "the_tortoise/line_draw",
+      "group": "swing",
+      "desc": "A finger scraping a line through sand."
+    },
+    {
+      "id": "the_tortoise/haul",
+      "group": "swing",
+      "desc": "A taut rope-like snap and a heavy drag through sand: each haul."
+    },
+    {
+      "id": "the_tortoise/false_start",
+      "group": "impact",
+      "desc": "Two fists thumping the ground, the line cracking up, and the fox's double whistle."
+    },
+    {
+      "id": "the_tortoise/shell_ring",
+      "group": "telegraph",
+      "desc": "A rising jade hum, like a finger round a bowl, that climbs with the Steady being spent."
+    },
+    {
+      "id": "the_tortoise/shell_slam",
+      "group": "impact",
+      "desc": "A huge hollow shell landing: a deep gong and a wash of sand."
+    },
+    {
+      "id": "the_tortoise/snore",
+      "group": "loop",
+      "desc": "The giant hare's slow, deep snore with a soft whistle on each breath out: the drowsy zone and the passive's napping hare."
+    },
+    {
+      "id": "the_tortoise/lullaby",
+      "group": "loop",
+      "desc": "A slow music-box lullaby with a wooden flute, played while he rocks (no voice)."
+    },
+    {
+      "id": "the_tortoise/clap",
+      "group": "impact",
+      "desc": "One enormous, echoing hand clap."
+    },
+    {
+      "id": "the_tortoise/hare_wake",
+      "group": "impact",
+      "desc": "The hare's startled squeal and a scramble of kicked sand."
+    },
+    {
+      "id": "the_tortoise/ribbon",
+      "group": "telegraph",
+      "desc": "A huge ribbon stretched taut, cloth creaking, with a hush from the animal crowd; heard across the arena."
+    },
+    {
+      "id": "the_tortoise/ribbon_snap",
+      "group": "swing",
+      "desc": "The ribbon snapping with a bright gold twang."
+    },
+    {
+      "id": "the_tortoise/milestone",
+      "group": "impact",
+      "desc": "A stone milestone grinding up out of the ground with a jade chime."
+    },
+    {
+      "id": "the_tortoise/cheer",
+      "group": "state",
+      "desc": "The fable's animals cheering: hoots, brays, chirps and stamping feet (no words)."
+    },
+    {
+      "id": "the_tortoise/meditation",
+      "group": "state",
+      "desc": "A dry desert wind with a single soft chime."
+    },
+    {
+      "id": "the_tortoise/steady_tick",
+      "group": "state",
+      "desc": "A soft wooden drum tap per Steady gained, rising a step in pitch each time."
+    },
+    {
+      "id": "the_tortoise/unhurried",
+      "group": "state",
+      "desc": "A deep, calm gong: 10 Steady, Unhurried (also the Awakening's crown)."
+    },
+    {
+      "id": "the_tortoise/steady_lost",
+      "group": "state",
+      "desc": "A hollow shell clunk and a trickle of falling sand: Steady reset to 0."
+    },
+    {
+      "id": "the_tortoise/passed",
+      "group": "state",
+      "desc": "A sneaky pizzicato tiptoe and a small triumphant pluck: Passed."
+    },
+    {
+      "id": "the_tortoise/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: one huge taiko hit with a shimmer of laurel chimes."
+    },
+    {
+      "id": "the_tortoise/hero_V",
+      "group": "loop",
+      "desc": "The giant spectral hare settling down to sleep: a big soft flump and a yawn-like breath."
+    },
+    {
+      "id": "the_tortoise/hero_F",
+      "group": "impact",
+      "desc": "The Champion Tortoise rising: a long stone groan, a jade swell and the crowd's roar."
+    },
+    {
+      "id": "the_tortoise/hero_Awaken",
+      "group": "impact",
+      "desc": "The laurel crown forming over the gleaming dome: a rising brass-and-chime flourish."
+    }
   ]
 }

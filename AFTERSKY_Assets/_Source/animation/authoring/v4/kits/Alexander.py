@@ -189,6 +189,8 @@ Z = Move(
              "50-stud crimson seam through walls and up to 2 constructs; enemies either side are thrown 10 studs "
              "apart (tier 3)."),
     strike=strike("cone", knock="none", power=9, reach=22, angle=120, stagger=0.4),
+    release_strike=strike("line", knock="back", power=9, at="VFX_Seam", reach=50, width=6, side_throw=10,
+                          constructs=2, through_walls=True),
     hold_fx=[FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="second"),
              FX("tether", anchor="tip", dist=4, width=0.4, dur=0.4, loop=True, color="second")],
 )
@@ -322,6 +324,8 @@ C = Move(
     ], notes="Street line drawn on one knee, two sowing flings of barley, arms up as the birds dive (stage 1); tail: "
              "a bowed head."),
     strike=strike("circle", knock="none", power=6, radius=16, at="VFX_Birds", ticks=6, over=2.0, slow=0.3),
+    release_strike=strike("circle", knock="none", power=6, radius=16, centre=40, at="VFX_Birds", ticks=6, over=2.0,
+                          slow=0.3, waves_per_conquest=1, tier4_at=5),
     hold_fx=[FX("zone", anchor="feet", radius=12, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hand_l", size=0.9, count=6, dur=0.4, loop=True, color="second", motif="star")],
 )
@@ -411,6 +415,9 @@ V = Move(
              "0.8 s stun). If nothing comes, the ranks close with a light jab."),
     strike=strike("line", knock="back", power=15, reach=70, width=16),
     motion=dash("VFX_Dash", "Impact", 70),
+    release_strike=strike("point", knock="none", power=0, damage=False, stun=0.8, catch="first charge, dash or "
+                                                                                       "projectile"),
+    release_motion=False,
     hold_fx=[FX("tether", anchor="tip", dist=30, width=0.6, dur=0.4, loop=True, color="accent"),
              FX("shield", anchor="root", radius=6, dur=0.4, loop=True, color="second")],
 )

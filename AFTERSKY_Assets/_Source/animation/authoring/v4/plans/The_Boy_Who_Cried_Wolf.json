@@ -44,12 +44,12 @@
       "recasts": [
         {
           "name": "Herd Them!",
-          "desc": "0.7 s window: a low herding spin of the crook turns the bolting flock, and the sheep shove everyone in the zone 10 studs toward its centre instead (Medium), onto the lingering fakes, ready for C or X. Skip it to let the flock scatter them outward and keep the 20% refund. (v4's herding spin, cut into a recast.)",
+          "desc": "0.7 s window: a low herding spin of the crook turns the bolting flock, and the sheep shove everyone in the zone 10 studs toward its centre instead (a shove, no damage), onto the lingering fakes, ready for C or X. Skip it to let the flock scatter them outward and keep the 20% refund. (v4's herding spin, cut into a recast.)",
           "new": true
         }
       ],
       "tail": "He shades his eyes, crook on his shoulder, watching the flock scatter.",
-      "hitstop": "The Real wolf's launch Heavy; Herd Them! Medium.",
+      "hitstop": "The Real wolf's launch Heavy; Herd Them! is a shove: no damage, no hitstop.",
       "warning": "The red 30-stud zone ring for 1 s and three horn calls; leave the zone on the side the sheep run."
     },
     "F": {
@@ -57,7 +57,7 @@
       "recasts": [
         {
           "name": "Hunt!",
-          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out the alpha starts on the nearest enemy by itself): he rallies and points the crook, and the alpha's hunt starts on the enemy he aims at: its first bite 1.4 s stun (Ultimate + Payoff), then two crook swings as it hunts up to 4 enemies for 8 s. Tier 5 total, capped at 60% of a same-level player's max HP. Recast at once to catch a fleeing target before it leaves the red sky, or wait for the healer.",
+          "desc": "Any time in the 8 s hunt (open 7.5 s while he moves and casts; until then the alpha hunts the nearest enemies by itself, up to 4): he rallies and points the crook and the alpha pounces on the enemy he aims at: a 1.4 s stun bite (Ultimate + Payoff), then two crook swings as it hunts on. Tier 5 total, capped at 60% of a same-level player's max HP. Recast at once to catch a fleeing target before it leaves the red sky, or wait for the healer.",
           "new": true
         }
       ],
@@ -167,29 +167,125 @@
     }
   ],
   "sounds": [
-    {"id": "the_boy_who_cried_wolf/crook_swish", "group": "swing", "desc": "A wooden crook whooshing through the air with a flutter of fleece."},
-    {"id": "the_boy_who_cried_wolf/crook_thwack", "group": "impact", "desc": "A hollow wooden thwack: the bonk and the hook."},
-    {"id": "the_boy_who_cried_wolf/wolf_call", "group": "telegraph", "desc": "Two sharp notes on a shepherd's horn and an echo off the hills; the word 'WOLF!' is a text cue, not a voice. Carries 60 studs."},
-    {"id": "the_boy_who_cried_wolf/wolf_burst", "group": "impact", "desc": "A wolf bursting out of long grass with a snarl and a rush of paws."},
-    {"id": "the_boy_who_cried_wolf/wool_pop", "group": "state", "desc": "A fake wolf popping into a puff of wool with a startled bleat."},
-    {"id": "the_boy_who_cried_wolf/fang_snap", "group": "impact", "desc": "A Real wolf's jaws snapping shut, with a growl."},
-    {"id": "the_boy_who_cried_wolf/snarl", "group": "loop", "desc": "A lingering fake's low, steady snarl."},
-    {"id": "the_boy_who_cried_wolf/tally_tick", "group": "state", "desc": "A wooden click as the next notch lights."},
-    {"id": "the_boy_who_cried_wolf/tally_real", "group": "state", "desc": "A low drum thump and a red glint: the Real notch (also the Awakening's torch)."},
-    {"id": "the_boy_who_cried_wolf/lie", "group": "state", "desc": "A tiny sly pizzicato only he hears: the Lie."},
-    {"id": "the_boy_who_cried_wolf/doubt", "group": "state", "desc": "A grumbling low woodwind and a distant thunder rumble as Doubt builds."},
-    {"id": "the_boy_who_cried_wolf/sad_horn", "group": "state", "desc": "A sad little descending horn: the cry fails at 3 Doubt."},
-    {"id": "the_boy_who_cried_wolf/villagers_rush", "group": "telegraph", "desc": "Running feet, clanking pitchforks and swinging lanterns pouring over the rise (no voices)."},
-    {"id": "the_boy_who_cried_wolf/villagers_stomp", "group": "impact", "desc": "A crowd of sticks and pitchforks thumping the ground at once."},
-    {"id": "the_boy_who_cried_wolf/sneak", "group": "telegraph", "desc": "A sly tiptoe pizzicato while he hushes."},
-    {"id": "the_boy_who_cried_wolf/turn_real", "group": "impact", "desc": "A howling minor chord as the fakes flash crimson and grow fangs."},
-    {"id": "the_boy_who_cried_wolf/flock", "group": "loop", "desc": "A stampede of bleating sheep and drumming hooves."},
-    {"id": "the_boy_who_cried_wolf/red_sky", "group": "telegraph", "desc": "A long rising horn drone as the sky turns red; heard across the arena."},
-    {"id": "the_boy_who_cried_wolf/horn_note", "group": "state", "desc": "The battered horn's one long, true note."},
-    {"id": "the_boy_who_cried_wolf/payoff", "group": "payoff", "desc": "The payoff sting: a wolf's howl rising into a bright horn chord."},
-    {"id": "the_boy_who_cried_wolf/hero_X", "group": "impact", "desc": "The spectral villagers arriving: a rumble of feet and a lantern-glow whoosh."},
-    {"id": "the_boy_who_cried_wolf/hero_V", "group": "impact", "desc": "Three wolves streaking in on dust trails, paws drumming."},
-    {"id": "the_boy_who_cried_wolf/hero_F", "group": "impact", "desc": "The alpha bursting out of the hillside: earth cracking and a huge, deep howl."},
-    {"id": "the_boy_who_cried_wolf/hero_Awaken", "group": "impact", "desc": "The beacon lighting: a whoomp of fire and crackling embers."}
+    {
+      "id": "the_boy_who_cried_wolf/crook_swish",
+      "group": "swing",
+      "desc": "A wooden crook whooshing through the air with a flutter of fleece."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/crook_thwack",
+      "group": "impact",
+      "desc": "A hollow wooden thwack: the bonk and the hook."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/wolf_call",
+      "group": "telegraph",
+      "desc": "Two sharp notes on a shepherd's horn and an echo off the hills; the word 'WOLF!' is a text cue, not a voice. Carries 60 studs."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/wolf_burst",
+      "group": "impact",
+      "desc": "A wolf bursting out of long grass with a snarl and a rush of paws."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/wool_pop",
+      "group": "state",
+      "desc": "A fake wolf popping into a puff of wool with a startled bleat."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/fang_snap",
+      "group": "impact",
+      "desc": "A Real wolf's jaws snapping shut, with a growl."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/snarl",
+      "group": "loop",
+      "desc": "A lingering fake's low, steady snarl."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/tally_tick",
+      "group": "state",
+      "desc": "A wooden click as the next notch lights."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/tally_real",
+      "group": "state",
+      "desc": "A low drum thump and a red glint: the Real notch (also the Awakening's torch)."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/lie",
+      "group": "state",
+      "desc": "A tiny sly pizzicato only he hears: the Lie."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/doubt",
+      "group": "state",
+      "desc": "A grumbling low woodwind and a distant thunder rumble as Doubt builds."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/sad_horn",
+      "group": "state",
+      "desc": "A sad little descending horn: the cry fails at 3 Doubt."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/villagers_rush",
+      "group": "telegraph",
+      "desc": "Running feet, clanking pitchforks and swinging lanterns pouring over the rise (no voices)."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/villagers_stomp",
+      "group": "impact",
+      "desc": "A crowd of sticks and pitchforks thumping the ground at once."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/sneak",
+      "group": "telegraph",
+      "desc": "A sly tiptoe pizzicato while he hushes."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/turn_real",
+      "group": "impact",
+      "desc": "A howling minor chord as the fakes flash crimson and grow fangs."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/flock",
+      "group": "loop",
+      "desc": "A stampede of bleating sheep and drumming hooves."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/red_sky",
+      "group": "telegraph",
+      "desc": "A long rising horn drone as the sky turns red; heard across the arena."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/horn_note",
+      "group": "state",
+      "desc": "The battered horn's one long, true note."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: a wolf's howl rising into a bright horn chord."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/hero_X",
+      "group": "impact",
+      "desc": "The spectral villagers arriving: a rumble of feet and a lantern-glow whoosh."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/hero_V",
+      "group": "impact",
+      "desc": "Three wolves streaking in on dust trails, paws drumming."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/hero_F",
+      "group": "impact",
+      "desc": "The alpha bursting out of the hillside: earth cracking and a huge, deep howl."
+    },
+    {
+      "id": "the_boy_who_cried_wolf/hero_Awaken",
+      "group": "impact",
+      "desc": "The beacon lighting: a whoomp of fire and crackling embers."
+    }
   ]
 }

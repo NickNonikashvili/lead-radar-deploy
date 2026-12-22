@@ -186,6 +186,9 @@ X = Move(
           fx=[FX("burst", anchor="front", dist=40, size=3.0, count=18, dur=1.4, color="accent", motif="ember")]),
     ], notes="Waves the crook like a flag, calls on tiptoe, points, slams it down as they converge | tail: smug."),
     strike=strike("circle", knock="pull", power=10, radius=30, centre=40),
+    # the hold: the villagers search the hill, lanterns sweeping a 40-stud circle round him for 4 s; the first enemy
+    # revealed is struck by their sticks (tier 3)
+    release_strike=strike("circle", knock="none", power=6, radius=40, centre=0, duration=4, reveal=True),
     hold_fx=[FX("zone", anchor="feet", radius=40, dur=0.4, loop=True, color="accent"),
              FX("ring", anchor="feet", radius=40, dur=0.4, width=0.6, loop=True, color="main")],
 )
@@ -235,6 +238,8 @@ C = Move(
     ], notes="A sly 'shh', glances at the fakes, a low spin turns them real, two thrusts send them in | tail: crook "
              "raised."),
     strike=strike("circle", knock="none", power=8, radius=20),
+    # the hold, Only joking: every Real wolf vanishes in a 12-stud wool burst (blind 1 s): no bite, no damage
+    release_strike=strike("circle", knock="none", power=0, radius=12, blind=1.0, at_real_wolves=True, damage=False),
     hold_fx=[FX("burst", anchor="root", size=2.0, count=10, dur=0.4, loop=True, color="second", motif="smoke"),
              FX("charge", anchor="head", size=1.6, dur=0.4, loop=True, color="main")],
 )
@@ -288,7 +293,7 @@ V = Move(
                  delay=0.1),
               FX("shake", intensity=0.5, dur=0.3)]),
         Cut("Herd Them!", window=0.7,
-            strike=strike("circle", knock="pull", power=10, radius=30, centre=60),
+            strike=strike("circle", knock="pull", power=10, radius=30, centre=60, damage=False),
             notes="A low herding spin of the crook turns the bolting flock: the sheep shove everyone in the zone 10 "
                   "studs toward its centre instead of outward, onto the lingering fakes."),
         # the flock turns: a low herding spin of the crook
@@ -361,11 +366,11 @@ F = Move(
         K(0.16, S(lt=(10, 0, 0), lt_p=(0, -0.42, 0.3), ut=(8, 0, 0), head=(-4, 0, 0), R=(0.35, 0.45, -0.45, 0.78),
                   aim=(0.2, 1, -0.1), one_hand=True, L=(-0.3, 0.35, -0.5, 0.7), feet=lunge("L", 1.1)), ease="inout",
           hold=0.1),
-        Cut("Hunt!", window=1.5,
+        Cut("Hunt!", window=1.5, reoffer=7.5,
             strike=strike("circle", knock="down", power=10, at="VFX_Ultimate", radius=30, centre=14),
-            notes="He rallies and points the crook: the alpha's hunt starts on the enemy he aims at (first bite "
-                  "Ultimate, 1.4 s stun) and two crook swings follow it in; the alpha picks the nearest enemy by "
-                  "itself when the window runs out."),
+            notes="Any time in the 8 s hunt: he rallies and points the crook and the alpha pounces on the enemy he "
+                  "aims at (Ultimate, 1.4 s stun), two crook swings following it in; until then the alpha hunts the "
+                  "nearest enemies by itself."),
         # ...then rallies and points the crook: the first bite lands
         K(0.2, S(lt=(-22, 10, 0), lt_p=(0, -0.55, 0), ut=(-8, 8, 0), head=(16, 0, 0), R=(0.15, 0.15, -1, 1),
                  aim=(0, 0.05, -1), one_hand=True, L=(-0.5, -0.3, 0.5, 0.8), feet=lunge("L", 1.6)),

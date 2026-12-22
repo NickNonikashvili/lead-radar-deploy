@@ -241,6 +241,9 @@ Z = Move(
     tap=Z_TAP, release=_release_planted(Z_TAP),
     strike=strike("circle", knock="up", power=8, radius=8),
     motion=leap("VFX_Hop1", "VFX_Splash1", 18, 10),
+    # hold: he springs 30 studs to a wall and sticks there up to 3 s (no splash damage)
+    release_strike=strike("circle", knock="none", power=0, radius=8, damage=False),
+    release_motion=leap("VFX_Hop1", "VFX_Impact", 30, 12),
     selector="form", tap_variant="Frog", variants={"Prince": Z_PRINCE},
     hold_fx=[FX("ring", anchor="feet", radius=6, dur=0.4, width=0.8, loop=True, color="second"),
              FX("burst", anchor="feet", size=0.8, count=4, dur=0.4, loop=True, color="second", motif="leaf")],
@@ -283,9 +286,9 @@ X = Move(
           hold=0.1, sfx=[snd("tink")],
           fx=[FX("ring", anchor="front", dist=36, radius=6, dur=0.4, width=1.0, color="main"),
               FX("burst", anchor="front", dist=36, size=1.6, count=14, dur=0.5, color="core", motif="spark")]),
-        Cut("Catch!", window=1.5,
+        Cut("Catch!", window=1.5, reoffer=4.0,
             strike=strike("circle", knock="back", power=8, radius=10),
-            notes="As the ball rolls back (game code keeps it rolling for 4 s): a crouch and a leaping overhead "
+            notes="As the ball rolls back (the catch stays offered for its 4 s): a crouch and a leaping overhead "
                   "catch. If it bonked an enemy first, the curse breaks and every band Henry still wears snaps for "
                   "joy at once in a 10-stud shockwave (knockback 8)."),
         # a last tink far off, and it comes sailing back: a crouch, and a leaping catch high over his head
@@ -317,6 +320,8 @@ X = Move(
     ], notes="Dribbles the golden ball, an underhand two-handed toss, head follows each bounce (stage 1); recast: a "
              "leaping overhead catch, the bands snap; tail: hugs it."),
     strike=strike("line", knock="back", power=12, reach=50, width=8),
+    # hold: lobbed high to a mark up to 45 studs, it bounces three times in a 10-stud circle (0.3 s stagger each)
+    release_strike=strike("circle", knock="none", power=4, radius=10, centre=45),
     selector="form", tap_variant="Frog",
     variants={"Prince": Move(tap=Clip([
         # the ball held out in his left hand at waist height, rapier hand on his hip
@@ -389,10 +394,10 @@ C_TAP = Clip([
         K(0.14, _BOB_DOWN, ease="inout", hit=True, sfx=[snd("slurp")], fx=_SLURP),
         K(0.12, S(lt=(-4, 0, -6), lt_p=(0, 3.1, 0), head=(6, 0, -8), R=(0.3, -0.7, -0.5, 0.8),
                   L=(-0.3, -0.7, -0.5, 0.8), **_SITTING), ease="inout", hold=0.04),
-        Cut("Last Slurp", window=1.5,
+        Cut("Last Slurp", window=1.5, reoffer=2.2,
             strike=strike("point", knock="down", power=8, radius=8),
             notes="He clutches on for two more bobs and one big final slurp (tier 2, knocked down) and backflips "
-                  "off their head. Skip it and he rides on for the rest of the 3 s (game code), 20% slower and no "
+                  "off their head. Skip it and he rides on for the rest of the 3 s (the recast stays offered), 20% slower and no "
                   "sprint for them, until a dash shakes him off 15 studs (into a wall: the curse breaks)."),
         K(0.14, _BOB_DOWN, ease="inout", hit=True, sfx=[snd("slurp")], fx=_SLURP),
         K(0.12, S(lt=(-4, 0, 6), lt_p=(0, 3.1, 0), head=(6, 0, 8), R=(0.3, -0.7, -0.5, 0.8),
@@ -439,12 +444,14 @@ C_PRINCE = Move(tap=Clip([
     K(0.3, GARDE, ease="inout", hold=0.3),
 ], notes="Prince: 'Henry!': a sweep of the hand and Faithful Henry steps in front of him (takes the next 2 hits, "
          "each snapping a 12-stud shockwave); hand on heart; tail: en garde behind him."),
-    strike=strike("point", knock="none", power=0, radius=0))
+    strike=strike("point", knock="none", power=0, radius=0, damage=False))
 
 C = Move(
     tap=C_TAP, release=_release_planted(C_TAP),
     strike=strike("point", knock="none", power=4, radius=8, centre=25),
     motion=dash("VFX_Grab", "VFX_Plop", 25),
+    # hold: he hops onto an ally's shoulder instead and rides up to 6 s (no damage)
+    release_strike=strike("point", knock="none", power=0, radius=8, centre=25, damage=False),
     selector="form", tap_variant="Frog", variants={"Prince": C_PRINCE},
     hold_fx=[FX("charge", anchor="head", size=1.6, dur=0.4, loop=True, color="main"),
              FX("tether", anchor="head", dist=12, width=0.7, dur=0.4, loop=True, color="main")],
@@ -522,6 +529,8 @@ V = Move(
              "the ball."),
     # stage 1: the drop into the well (1.0 s stun); the launch is the Cut's strike
     strike=strike("circle", knock="none", power=6, radius=18, centre=30),
+    # hold: the well overflows around him: a 35-stud ring wave pushing every enemy 20 studs
+    release_strike=strike("circle", knock="back", power=8, radius=35),
     hold_fx=[FX("ring", anchor="front", dist=30, radius=18, dur=0.4, width=0.8, loop=True, color="second"),
              FX("charge", anchor="hand_r", size=1.6, dur=0.4, loop=True, color="main")],
 )

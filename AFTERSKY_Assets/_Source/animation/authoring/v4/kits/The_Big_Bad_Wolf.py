@@ -217,6 +217,8 @@ X = Move(
     ], notes="On all fours, the spring out of sight at 0.7 s with the soot ring, a back flip, the pencil drop and the pin "
              "at 1.22 s (stage 1, 1.3 s); tail: the pin held, a quick crouch recover."),
     strike=strike("circle", knock="down", power=8, radius=10, pin=0.8),
+    # the hold: the boiling pot kicked over at their feet, a 10-stud scald for 3 s (25% slow)
+    release_strike=strike("circle", knock="down", power=10, radius=10, pin=0.8, scald=3.0, slow=0.25),
     motion=leap("VFX_Jump", "Impact", 40, 16),
     hold_fx=[FX("ring", anchor="front", dist=40, radius=6, dur=0.4, width=1.0, loop=True, color="dark"),
              FX("charge", anchor="feet", size=2.4, dur=0.4, loop=True, color="main")],
@@ -297,6 +299,8 @@ C = Move(
     ], notes="Knock-knock, 'little pig, little pig', a tiptoe inhale and puff one, Straw (stage 1, 1.25 s); recasts "
              "spend Huff: Sticks (deeper), Bricks (the lunging hurricane); tail: dusts off."),
     strike=strike("line", knock="back", power=15, reach=50, width=18, house="Straw: strips shields"),
+    # the hold: a steady puff in a 40-stud cone, 10 studs of push per second, shields in it can't regenerate
+    release_strike=strike("cone", knock="back", power=10, reach=40, angle=50, push_per_s=10, no_shield_regen=True),
     hold_fx=[FX("cone", anchor="head", length=40, angle=40, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="front", dist=20, size=2.0, count=10, dur=0.4, loop=True, color="second",
                 motif="dust")],
@@ -386,6 +390,9 @@ V = Move(
     release=V_AMBUSH,
     strike=strike("line", knock="none", power=6, reach=25, width=8),
     motion=dash("VFX_Lunge", "GrabStart", 25),
+    # the hold, grandmother's bed: the first enemy within 15 studs is bitten (+30%) and spat at his feet
+    release_strike=strike("point", knock="down", power=8, grab=True, bonus=0.3, knockdown=1.0),
+    release_motion=dash("VFX_Lunge", "GrabStart", 15),
     hold_fx=[FX("aura", anchor="root", size=1.3, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=15, dur=0.4, width=0.6, loop=True, color="dark")],
 )

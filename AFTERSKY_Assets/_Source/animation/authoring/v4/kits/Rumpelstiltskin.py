@@ -182,6 +182,8 @@ Z = Move(
     ], notes="Plops down at the wheel and cranks it round, springs up and fires three threads in a sweep (stage 1); "
              "recast on hit: winds them round his fist and reels the target in; tail: cackles on one leg."),
     strike=strike("line", knock="none", power=8, reach=35, width=5),
+    # hold: the three threads wound into one bobbin, lobbed 45 studs: a 10-stud gold tangle that signs and slows 30%
+    release_strike=strike("circle", knock="none", power=6, radius=10, centre=45),
     hold_fx=[FX("charge", anchor="hand_r", size=2.0, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="front", dist=3, radius=5, dur=0.4, width=0.6, air=True, loop=True, color="main")],
 )
@@ -242,6 +244,10 @@ X = Move(
              "(stage 1); recast: fists shut, the straw turns to gold; tail: rubs his hands and points."),
     # stage 1: the bursting straw walls (tier 1, the 25% slow); the gold turn is the Cut's strike
     strike=strike("circle", knock="none", power=3, radius=14, centre=40),
+    # hold: Out the Window on a Cooking Spoon: he flies 40 studs where he aims, dropping a small 10-stud straw room
+    # where he took off (no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=10, damage=False),
+    release_motion=leap("Release", "TailStart", 40, 10),
     hold_fx=[FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=4, dur=0.4, loop=True, color="main", motif="leaf")],
 )
@@ -312,6 +318,8 @@ C = Move(
              "recast: hand over hand and a ka-ching clap that cashes in; tail: hat-tip bow."),
     # stage 1: the yank (every contract holder within 40 studs pulled 10 studs in, tier 1); the cash-in is the Cut's
     strike=strike("circle", knock="pull", power=3, radius=40),
+    # hold: The Third Night: one aimed enemy within 40 studs is raised to all three contracts and pays every price
+    release_strike=strike("point", knock="pull", power=8, radius=4, centre=40),
     hold_fx=[FX("tether", anchor="hands", dist=30, width=0.8, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=20, dur=0.4, loop=True, color="second")],
 )
@@ -357,11 +365,11 @@ V = Move(
         # he sinks into a crouch, coiled for the last turn
         K(0.12, S(lt=(-16, 0, 0), lt_p=(0, -0.66, 0), ut=(-8, 0, 0), R=(0.6, -0.4, -0.4, 0.8), rw=(0, 0, 0),
                   L=(-0.6, -0.4, -0.4, 0.8), lw=(0, 0, 0), feet=squat(0.8)), ease="inout", hold=0.04, tremble=0.8),
-        Cut("The Last Turn", window=1.5,
+        Cut("The Last Turn", window=1.5, reoffer=2.4,
             strike=strike("circle", knock="none", power=10, radius=30, centre=30),
             notes="He leaps into the heel-click and the wheel makes its last turn now: everyone still within 30 "
                   "studs is spun into gold straw (1.0 s stun, tier 4) and signed. Untouched, the last turn comes by "
-                  "itself when the wheel's 3 s run out (game code keeps the recast open)."),
+                  "itself when the wheel's 3 s run out (the recast stays offered until then)."),
         # the last turn: a leap into a sideways heel-click
         K(0.18, S(lt=(0, 0, 18), lt_p=(-0.3, 1.8, 0), ut=(6, 0, -6), head=(-10, 0, -10), R=(0.9, 0.35, -0.2, 0.95),
                   rw=(0, 0, 0), L=(-0.85, 0.5, -0.2, 0.95), lw=(0, 0, 0),
@@ -384,6 +392,8 @@ V = Move(
              "heel-click leap, the last turn; tail: 'ta-da'."),
     # stage 1: the wheel's lashes and its gentle pull (3 studs per second); the stun is the Cut's strike
     strike=strike("circle", knock="pull", power=6, radius=30, centre=30),
+    # hold: Spin It Overnight: the wheel rises at full size with a 36-stud pull and two contracts on everyone caught
+    release_strike=strike("circle", knock="pull", power=6, radius=36, centre=30),
     hold_fx=[FX("ring", anchor="front", dist=30, radius=10, dur=0.4, width=0.8, loop=True, color="main"),
              FX("charge", anchor="hands", size=1.8, dur=0.4, loop=True, color="main")],
 )
@@ -441,10 +451,10 @@ F = Move(
           fx=[FX("burst", anchor="front", dist=20, size=3.0, count=20, dur=0.8, color="main", motif="glyph")]),
         # down on both feet, rubbing his hands and giggling while the last letters fall
         K(0.16, tweak(IMP, lt_p=(0, -0.6, 0)), ease="in", hold=0.06, tremble=1.6, mark="SuperArmorEnd"),
-        Cut("Stamp!", window=1.5,
+        Cut("Stamp!", window=1.5, reoffer=3.0,
             strike=strike("circle", knock="down", power=12, at="VFX_Ultimate", radius=60),
-            notes="He picks the moment (game code keeps the recast open through the 3 s of letters and stamps by "
-                  "itself when the last one lands): a high leap and a stamp so hard he sinks into the floor; every "
+            notes="He picks the moment (the recast stays offered through the 3 s of letters; he stamps by itself "
+                  "when the last one lands): a high leap and a stamp so hard he sinks into the floor; every "
                   "contract in the 60-stud circle cashes in as a gold-straw blast (tier 5, 1.2 s stun on "
                   "three-contract holders). Super armour from the crouch to the pop."),
         # crouch for the big leap

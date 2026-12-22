@@ -147,6 +147,9 @@ Z = Move(
              "slab flips (stage 1, 0.8 s); tail: watches it fly."),
     release=Z_CATAPULT,
     strike=strike("circle", knock="up", power=10, radius=12, centre=20, launch=16),
+    # the hold: flung 50 studs along the shown arc, landing in a 10-stud ring that knocks enemies 10 studs back
+    release_strike=strike("circle", knock="back", power=10, at="Impact", radius=10),
+    release_motion=leap("VFX_Jump", "Land", 50, 14),
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=8, width=0.8, dur=0.4, loop=True, color="accent")],
 )
@@ -224,6 +227,8 @@ X = Move(
              "the let-go (stage 1, 1.2 s); tail: watching it fall."),
     release=X_FLAIL,
     strike=strike("circle", knock="none", power=6, radius=8, centre=30, grab=True, lift=25),
+    # the hold: the grabbed load swung as a wrecking flail through a 30-stud arc, then flung 50 studs
+    release_strike=strike("circle", knock="back", power=14, radius=30, grab=True, throw=50),
     hold_fx=[FX("tether", anchor="tip", dist=30, width=0.8, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="main")],
 )
@@ -280,9 +285,10 @@ C = Move(
           snap=0.15, hold=0.15, tremble=1.0, label="release",
           fx=[FX("burst", anchor="hand_l", size=2.0, count=20, dur=0.6, color="main", motif="glyph"),
               FX("ring", anchor="feet", radius=20, width=1.6, dur=0.5, color="accent")]),
-        Cut("Needle Ring", window=0.8,
+        Cut("Needle Ring", window=0.8, reoffer=5.0,
             strike=strike("circle", knock="back", power=10, radius=20, stagger=0.5),
-            notes="Recast within 0.8 s: stab the line and every compass needle round the rim fires at once (tier 3 "
+            notes="Recast while the circle stands (0.8 s in the ready pose, 5 s in all): stab the line and every "
+                  "compass needle round the rim fires at once (tier 3 "
                   "on anyone within 3 studs of the line), and the circle ends. Not recast: it stands 5 s and stabs "
                   "each enemy on their first crossing."),
         # the compass needles: the rod stabbed down into the line, twice
@@ -315,6 +321,8 @@ C = Move(
              "Needle Ring, two stabs into the line; tail: a wagging finger."),
     charge=C_INSCRIBE, release=C_LENS,
     strike=strike("circle", knock="back", power=8, radius=20, note="anyone standing on the line as it closes"),
+    # the hold: at 96 sides the lens flash fills the whole circle (tier 4)
+    release_strike=strike("circle", knock="back", power=12, at="Impact", radius=20),
     hold_fx=[FX("zone", anchor="feet", radius=20, runes=True, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -384,9 +392,10 @@ V = Move(
               FX("flash", intensity=0.25, dur=0.12, color="core")]),
         K(0.14, S(lt=(-12, -10, 0), lt_p=(0, -0.6, 0), ut=(-6, -6, 0), R=(0.55, 0.5, -0.7, 1),
                   aim=(-0.85, -0.35, -0.4), feet=lunge("L", 1.35)), ease="inout", hold=0.06, tremble=1.6),
-        Cut("Ignite", window=1.5,
+        Cut("Ignite", window=1.5, reoffer=3.0,
             strike=strike("circle", knock="back", power=12, radius=10, centre=30),
-            notes="Recast within 1.5 s: tilt the mirrors together and the focus ignites now, a column of white-gold "
+            notes="Recast while the spot ramps (1.5 s in the ready pose, 3 s in all): tilt the mirrors together and "
+                  "the focus ignites now, a column of white-gold "
                   "fire at the current ramp +1 tier, and the mirrors fold. Not recast: the spot ramps on for the "
                   "full 3 s."),
         # the sails catch: he tilts the rod hard and a column of white-gold fire stands at the focus
@@ -406,7 +415,10 @@ V = Move(
     ], notes="Shades his eyes at the sun, raises three mirrors with three stamps, angles the light and the beams meet "
              "(stage 1, 1.4 s); recast: Ignite, the column of fire now; tail: watching the smoke."),
     release=V_SAILS,
-    strike=strike("circle", knock="none", power=6, radius=10, centre=30, slow=0.2),
+    # stage 1: the beams meeting only lights the hot spot - a harmless window (its ramp, tier 2 to 4, is the damage)
+    strike=strike("circle", knock="none", power=0, radius=10, centre=30, damage=False, slow=0.2),
+    # the hold, Set the Sails Alight: the steered 60-stud burning line, leaving a 4 s fire trail
+    release_strike=strike("line", knock="none", power=6, reach=60, width=6, trail=4.0),
     hold_fx=[FX("beam", anchor="hands", length=30, width=3.5, dur=0.4, loop=True, color="core"),
              FX("zone", anchor="front", dist=30, radius=8, dur=0.4, loop=True, color="accent")],
 )
@@ -485,6 +497,8 @@ F = Move(
              "half heaves (stage 1); recast: Let It Fall, the quake; tail: brushing off his hands."),
     strike=strike("circle", knock="up", power=12, at="Land", radius=30, centre=35, launch=35),
     motion=hop("VFX_Rise", 4, 0.6),
+    # the hold: the chosen half held high for up to 1.5 s, launching up to 50 studs
+    release_strike=strike("circle", knock="up", power=12, at="Land", radius=30, centre=35, launch=50),
     hold_fx=[FX("field", anchor="front", dist=20, radius=40, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hand_l", size=2.4, dur=0.4, loop=True, color="accent")],
 )

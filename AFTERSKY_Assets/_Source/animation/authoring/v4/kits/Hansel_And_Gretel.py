@@ -161,6 +161,8 @@ Z = Move(
     ], notes="Reaches for her hand, is twirled round by it (swap) and comes out as Gretel with the peel sweep "
              "(stage 1); recast on hit: the two-palm shove; tail: dusts her hands."),
     strike=strike("cone", knock="back", power=8, reach=12, angle=180),
+    # hold: the partner runs to you along the pebble trail and both spin into a 14-stud double strike (tier 3)
+    release_strike=strike("circle", knock="back", power=10, radius=14),
     selector="controlled", tap_variant="Gretel",
     variants={"Hansel": Move(tap=Clip([
         # she reaches out to her right for his hand
@@ -313,6 +315,8 @@ C = Move(
              "back for his sister."),
     strike=strike("circle", knock="back", power=10, radius=16),
     motion=dash("VFX_Ride", "VFX_Hop", 40),
+    # hold: the partner is carried across first, then the duck comes back for you: you still ride the 40 studs
+    release_motion=dash("IFrameStart", "VFX_Hop", 40),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.0, loop=True, color="main"),
              FX("burst", anchor="feet", size=0.8, count=4, dur=0.4, loop=True, color="main", motif="drop")],
 )
@@ -356,7 +360,7 @@ V = Move(
               FX("shake", intensity=0.55, dur=0.3)]),
         K(0.14, S(lt=(-10, 0, 0), lt_p=(0, -0.6, 0), ut=(-2, 0, 0), R=(0.4, -0.2, -0.75, 0.8), rw=(0, 0, 0),
                   L=(-0.4, -0.2, -0.75, 0.8), lw=(0, 0, 0), feet=stand(0.75)), ease="in", mark="Land"),
-        Cut("Nibble, Nibble", window=1.0,
+        Cut("Nibble, Nibble", window=1.0, reoffer=8.0,
             strike=strike("circle", knock="none", power=8, radius=13, centre=30),
             notes="Press V again while the house stands: he breaks a bit off and munches, and the house crumbles "
                   "inward in a sugary crash (tier 3, 0.6 s stun at the center, icing slows 30% for 2 s) - trading "
@@ -381,6 +385,8 @@ V = Move(
     ], notes="Whistle, his finger traces the bird's circle, the house springs up under his arms (stage 1); recast: "
              "a nibble and the house crumbles inward; tail: a big shrug."),
     strike=strike("circle", knock="up", power=16, radius=13, centre=30),
+    # hold (Together only): both nibble as it rises and it crumbles inward instead: tier 5 over 26 studs, 1.0 s stun
+    release_strike=strike("circle", knock="none", power=18, radius=26, centre=30),
     hold_fx=[FX("ring", anchor="front", dist=30, radius=13, dur=0.4, width=0.8, loop=True, color="main"),
              FX("charge", anchor="hands", size=1.6, dur=0.4, loop=True, color="second")],
 )

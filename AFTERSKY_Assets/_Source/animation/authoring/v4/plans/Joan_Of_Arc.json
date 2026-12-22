@@ -23,15 +23,15 @@
   },
   "X": {
    "stage1": "Re-timed: she points the standard at the wall with a trumpet note (0.26 s, the tell), couches it and charges 22 studs in two running strides, the lance hit at 0.79 s and the wrench at 0.96 s that launches the target 7 studs (her combo starter) and flares the fringe: she and allies within 25 studs gain 25% speed and 15% damage for 4 s (Heard: it also cleanses roots and slows). Lock 1.12 s.",
-   "hold": "X_Release, the ladder: from the pointing tell a gold scaling ladder swings up against any wall or enemy within 25 studs, she runs up it in 0.5 s (three strides), crouches on the top rung and dives 20 studs further banner-first into a 14-stud slam that knocks down. Game code reads the ladder target for the travel (the move's motion marks VFX_Dash to Impact, 22 studs by default).",
+   "hold": "X_Release, the ladder: from the pointing tell a gold scaling ladder swings up against any wall or enemy within 25 studs, she runs up it in 0.5 s (three strides), crouches on the top rung and dives 20 studs further banner-first into a 14-stud slam that knocks down. release_motion: a leap from VFX_Dash to Impact, 45 studs (25 up the ladder and the 20-stud dive; game code shortens it to the ladder's target); release_strike: the 14-stud slam, knock down.",
    "recasts": [],
    "tail": "'All is yours, go in!': the standard upright, her free arm flung out toward the wall (text cue only, no voice).",
    "hitstop": "Lance Medium; the launching wrench Heavy; ladder slam Heavy.",
    "warning": "The point at the wall with a trumpet note (joan_of_arc/trumpet, heard at 50 studs); the ladder shows her landing circle."
   },
   "C": {
-   "stage1": "Castable while stunned or rooted. Struck and hunched, she grips the bolt and strains (0.35 s, the tell), then wrenches it free at 0.67 s in a burst of light and lily petals: every stun, root, slow and damage-over-time is cleansed and she heals 10% max health (+2% per Faith; Heard: allies within 15 studs too). The petal burst shoves anyone at arm's length off her (a Light 6-stud hit, so the stage has a HitStart). She ends with the bolt cocked behind her head. Lock 0.97 s.",
-   "hold": "C_Charge, leave it in (up to 2 s): hunched and gripping the bolt, 30% less damage taken; release (C_Release) wrenches and throws at once, +1 tier if she was hit during the hold.",
+   "stage1": "Castable while stunned or rooted. Struck and hunched, she grips the bolt and strains (0.35 s, the tell), then wrenches it free at 0.67 s in a burst of light and lily petals: every stun, root, slow and damage-over-time is cleansed and she heals 10% max health (+2% per Faith; Heard: allies within 15 studs too). The petal burst shoves anyone at arm's length off her (6 studs): a harmless window (damage=False), no damage. She ends with the bolt cocked behind her head. Lock 0.97 s.",
+   "hold": "C_Charge, leave it in (up to 2 s): hunched and gripping the bolt, 30% less damage taken; release (C_Release) wrenches and throws at once, +1 tier if she was hit during the hold (the move's release_strike: the 50-stud hurl).",
    "recasts": [
     {
      "name": "Hurl",
@@ -40,16 +40,16 @@
     }
    ],
    "tail": "Upright again, her free hand pressed to the dressed wound, petals drifting.",
-   "hitstop": "Petal burst Light; the hurl Medium.",
+   "hitstop": "Petal burst none (harmless window); the hurl Medium.",
    "warning": "The strain with a creak of the shaft (joan_of_arc/bolt_wrench), then the thrown bolt's ringing note (joan_of_arc/bolt_ring)."
   },
   "V": {
    "stage1": "The standard lifted overhead on her toes as a ring of gold bells appears (the 0.8 s warning, joan_of_arc/bells_appear), then planted at 0.8 s: the first toll and the 35-stud dome; enemies inside pushed 8 studs out, allies healed 3% max health. Lock 1.0 s.",
-   "hold": "The Siege Lifts (V_Charge holds the standard up; V_Release): the standard strained higher and one great haul 0.74 s into the release: every bell at once, a tier-5 toll that throws every enemy inside 30 studs out of the dome (Heavy hitstop, the tap's cap). The 1.4 s windup is the shortest charge (0.65 s, game code) plus the release's 0.74 s.",
+   "hold": "The Siege Lifts (V_Charge holds the standard up; V_Release): the standard strained higher and one great haul 0.74 s into the release: every bell at once, a tier-5 toll that throws every enemy inside 30 studs out of the dome (Heavy hitstop; its own release_strike, radius 30). The 1.4 s windup is the shortest charge (0.65 s, game code) plus the release's 0.74 s.",
    "recasts": [
     {
      "name": "Ring On",
-     "desc": "Within 0.5 s: she stays and rings the standard like a bell rope, three more tolls 0.75 s apart, the first 0.75 s after the opening toll when recast at once (four in all; Heard six, Awakened eight: game code plays V_Toll for each extra pull), the dome staying up while she rings. Not recast: one toll, she pulls the standard free and moves on with 20% of the cooldown back.",
+     "desc": "Within 0.5 s, or by coming back to the planted standard while the dome stands (reoffer 3.0 s in all; she may walk and fight meanwhile): she rings the standard like a bell rope, three more tolls 0.75 s apart, the first 0.75 s after the opening toll when recast at once (four in all; Heard six, Awakened eight: game code plays V_Toll for each extra pull), the dome staying up while she rings. Not recast by then: one toll only, the standard fades and 20% of the cooldown comes back.",
      "new": true
     }
    ],
@@ -59,7 +59,7 @@
   },
   "F": {
    "stage1": "She kneels with both hands on the standard as the 55-stud rose window draws itself (1.2 s telegraph, joan_of_arc/rose_window; a grab here cancels it all), rises and lifts it into the sky at 1.7 s (an organ chord; SuperArmor from here to the end of stage 1), then waves the banner in two great arcs and turns once beneath eleven petal beams spiralling down (0.3 s stagger each, allies beneath anointed with a 20% max-health shield), and brings the banner down to point. Lock 3.55 s; the last beam lands 0.12 s after the recast.",
-   "hold": "Aim the rose window anywhere within 60 studs instead of centring it on herself (F_Charge kneeling, F_Release from the rise).",
+   "hold": "Aim the rose window anywhere within 60 studs instead of centring it on herself (F_Charge kneeling, F_Release from the rise; release_strike marks it aimed, range 60).",
    "recasts": [
     {
      "name": "The Last Beam",

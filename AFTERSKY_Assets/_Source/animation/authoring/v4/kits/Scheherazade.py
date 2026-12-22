@@ -53,10 +53,9 @@ def opening(clip):
     return _auto_release(Clip(beats, notes=clip.notes))
 
 
-# Library workaround: a stage clip inherits its move's "damaging" flag, and a damaging clip must have a HitStart.
-# Openings that deal no damage (X's flight, F's nightfall) therefore carry one 0.1 s touch window with this strike:
-# zero power and zero radius, so it reaches nobody. (Reported to the lead: the flag should follow the stage's hits.)
-TOUCH = strike("point", knock="none", power=0, radius=0)
+# Openings that deal no damage (X's flight, F's nightfall) carry one 0.1 s touch window with this harmless strike
+# (damage=False: no damage, no hitstop; game code applies the opening's effect at that moment).
+TOUCH = strike("point", knock="none", power=0, radius=0, damage=False)
 
 # =========================================================================================== M1: ribbon of night
 M1 = [
@@ -165,7 +164,7 @@ Z = Move(
         K(0.25, S(lt=(-6, 0, 4), lt_p=(0, -0.35, 0), ut=(-2, 0, 4), head=(2, 0, 6), R=(-0.35, 0.55, -0.75, 0.8),
                   rw=(30, 0, 0), L=(-0.4, -0.85, 0.25, 0.75), feet=stand(0.55)), ease="inout", hold=0.25,
           sfx=[SFX("scheherazade/bookmark", delay=0.14)]),
-        Cut("The Seal Pops", window=0.8, on_hit=True,
+        Cut("The Seal Pops", window=0.8, on_hit=True, reoffer=6.0,
             strike=strike("circle", knock="up", power=12, radius=8, centre=0),
             notes="Tell the finale (now, or press Z any time in the next 6 s, from anywhere): a finger-snap pops "
                   "the seal and the jinni bursts out of the jar on its wearer, launching them 12 studs up."),
@@ -199,6 +198,8 @@ Z = Move(
     ], notes="Hauls the net, peers at the seal, hurls the jar, raises a finger 'not yet' (opening, 1.27 s); finale: "
              "finger-snap, arms flung up as the jinni bursts out; tail: dusts her palms."),
     strike=strike("point", knock="none", power=6, radius=4, centre=35),
+    # hold: the jar is lobbed 50 studs onto the ground as a rattling trap (no damage on landing)
+    release_strike=strike("circle", knock="none", power=0, radius=10, centre=50, damage=False),
     hold_fx=[FX("zone", anchor="front", dist=50, radius=10, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -246,7 +247,7 @@ X = Move(
           sfx=[SFX("scheherazade/bookmark", delay=0.05)],
           fx=[FX("ring", anchor="feet", radius=10, width=1.2, dur=0.5, color="accent"),
               FX("burst", anchor="root", size=2.0, count=16, dur=0.8, color="accent", motif="spark")]),
-        Cut("The Second Pin", window=0.8, strike=strike("cone", knock="back", power=14, reach=20, angle=70),
+        Cut("The Second Pin", window=0.8, reoffer=6.0, strike=strike("cone", knock="back", power=14, reach=20, angle=70),
             notes="Tell the finale (now, or press X any time in the next 6 s, from wherever she is): she turns the "
                   "second pin, the spectral horse rears beside her and its hooves strike a 20-stud cone ahead."),
         # the second pin: the spectral horse rears beside her; she rises tall, both fists up like forehooves
@@ -284,6 +285,8 @@ X = Move(
              "pin, rears with fists up and pounds down twice; tail: strokes the horse's neck."),
     strike=TOUCH,
     motion=leap("VFX_Fly", "Land", 40, 20),
+    # hold: she rises straight up 30 studs and hovers up to 2 s (then glides up to 50 studs where she aims)
+    release_motion=rise("IFrameStart", "Land", 30, 2.0),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.4, afterimages=2, loop=True, color="accent"),
              FX("ring", anchor="feet", radius=10, dur=0.4, width=0.9, loop=True, color="main")],
 )
@@ -315,7 +318,7 @@ C = Move(
                   rw=(-20, 0, 0), L=(-0.6, -0.5, -0.4, 0.7), feet=stand(0.5)), ease="linear", hold=0.05,
           sfx=[SFX("scheherazade/bookmark", delay=0.02)],
           fx=[FX("burst", anchor="front", dist=6, size=1.4, count=12, dur=1.0, color="main", motif="card")]),
-        Cut("The Sketch Bursts", window=0.8, on_hit=True, strike=strike("circle", knock="back", power=10, radius=16),
+        Cut("The Sketch Bursts", window=0.8, on_hit=True, reoffer=6.0, strike=strike("circle", knock="back", power=10, radius=16),
             notes="Only after the hush caught an attack. Tell it (now, or press C within 6 s): the frozen sketch "
                   "bursts into whirling pages round the attacker, wherever they are (16 studs)."),
         # her palm cupped before her lips...
@@ -345,7 +348,9 @@ C = Move(
           fx=[FX("burst", anchor="root", size=1.6, count=12, dur=1.4, color="main", motif="card")]),
     ], notes="Finger to her lips for the 0.8 s hush, traces the frozen sketch (opening, 1.36 s); finale after a "
              "catch: blows the pages away, stirs the whirl; tail: curtsy."),
-    strike=strike("point", knock="none", power=0),       # the opening's contact is the freeze (0.8 s), no damage
+    strike=strike("point", knock="none", power=0, damage=False),   # the opening's contact is the 0.8 s freeze
+    # hold: Dunyazad's nested tale tells every held finale at once: the bursts hit
+    release_strike=strike("circle", knock="back", power=10, radius=16),
     hold_fx=[FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=12, dur=0.4, width=0.8, loop=True, color="accent")],
 )
@@ -387,7 +392,7 @@ V = Move(
         K(0.2, S(lt=(8, 0, 0), lt_p=(0, -0.3, 0), ut=(8, 0, 0), head=(-10, 0, 0), R=(0.8, 0.05, -0.45, 0.88),
                  L=(-0.8, 0.05, -0.45, 0.88), rw=(20, 0, 0), lw=(20, 0, 0), feet=wide(0.9)), ease="inout",
           hold=0.15, sfx=[SFX("scheherazade/bookmark", delay=0.1)]),
-        Cut("New Lamps for Old!", window=0.8,
+        Cut("New Lamps for Old!", window=0.8, reoffer=6.0,
             strike=strike("circle", knock="down", power=8, radius=26, centre=40, at="VFX_Lift"),
             notes="Tell the finale (now, or press V within 6 s, from wherever she is): 'New lamps for old!' - a gold "
                   "arrow shows on the roof 0.5 s, then the jinni carries the palace and everyone inside 40 studs "
@@ -426,6 +431,8 @@ V = Move(
     ], notes="Rubs the lamp 0.6 s, holds it high as the jinni bursts out, sweeps open as the palace blooms (opening, "
              "1.38 s); finale 'New lamps for old!': the offer, the fling, the carry, the crash; tail: salaam."),
     strike=strike("circle", knock="none", power=8, radius=26, centre=40),
+    # hold: the palace rises around herself as a shelter (walls block projectiles), no damage
+    release_strike=strike("circle", knock="none", power=0, radius=26, damage=False),
     hold_fx=[FX("zone", anchor="feet", radius=26, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="second")],
 )
@@ -465,7 +472,7 @@ F = Move(
                   L=(-0.4, -0.6, -0.5, 0.7), feet=tiptoe(0.55)), snap=0.15, hold=0.15, sfx=["scheherazade/sky_lamp"],
           mark="SuperArmorEnd@+0.14",
           fx=[FX("rays", anchor="feet", radius=40, count=8, height=160, dur=2.0, color="main")]),
-        Cut("Dawn", window=0.8, strike=strike("circle", knock="up", power=14, at="VFX_Ultimate", radius=70),
+        Cut("Dawn", window=0.8, reoffer=7.0, strike=strike("circle", knock="up", power=14, at="VFX_Ultimate", radius=70),
             notes="Press F again during the 10 s night (or it breaks by itself at 10 s): the lamps flare, she sinks "
                   "hugging the book, and dawn rolls out from her telling every held finale at once, nested."),
         # the lamps flare: night at its deepest, she sinks low hugging the book, trembling (0.5 s warning)

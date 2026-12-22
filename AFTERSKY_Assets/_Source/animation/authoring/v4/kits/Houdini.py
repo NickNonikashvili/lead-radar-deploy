@@ -127,7 +127,7 @@ M1 = [
 # Stage 1 (lock about 0.75 s, mobility and combo starter): the padlock whirled once overhead (the chain's whirr is the
 # warning) and thrown 40 studs on its gold chain; it clicks shut on whatever it hits (a Trunk). Recast (the design's):
 # Swap - one overhead snap, the 0.1 s curtain flash, and he stands where the Trunk stood (ta-da); a swapped enemy is
-# cuffed 0.5 s. The design keeps the swap open for 12 s: game code re-offers Z as this clip while a Trunk lives.
+# cuffed 0.5 s (a harmless hit window: damage=False). The design keeps the swap open for 12 s: reoffer=12.
 # Tail: a hand on his heart, a nod. Hold: the three claps (Bess on the trunk) swap his two Trunks with each other.
 ARMS_OPEN = S(lt=(4, 0, 0), lt_p=(0, -0.3, 0), ut=(6, 0, 0), head=(4, 0, 0), R=(0.75, 0.35, -0.5, 0.9),
               L=(-0.75, 0.35, -0.5, 0.9), feet=stand(0.7))
@@ -154,11 +154,11 @@ Z = Move(
                  delay=0.36)]),
         K(0.16, S(lt=(-10, 6, 0), lt_p=(0, -0.55, 0), ut=(-4, 4, 0), head=(4, 0, 0), R=(0.15, 0.05, -0.9, 0.9),
                   rw=(-30, 0, 0), L=(-0.5, -0.35, -0.25, 0.6), feet=lunge("L", 1.3)), ease="inout", hold=0.36),
-        Cut("Swap", window=1.0,
-            strike=strike("point", knock="none", power=4, radius=5),
+        Cut("Swap", window=1.0, reoffer=12,
+            strike=strike("point", knock="none", power=0, radius=5, damage=False),
             motion=teleport("Teleport", 40),
             notes="Snap overhead: a 0.1 s curtain flash and he stands where his newest Trunk stood; it takes his "
-                  "place (and anything aimed at him). A swapped enemy is cuffed 0.5 s. Open 12 s in game code."),
+                  "place (and anything aimed at him). A swapped enemy is cuffed 0.5 s (no damage). Offered 12 s (reoffer)."),
         # one snap above his head: the curtain flickers and he is gone
         K(0.08, S(lt=(6, 0, 0), lt_p=(0, -0.2, 0), ut=(8, 0, 0), head=(10, 0, 0), R=(0.1, 0.95, -0.3, 0.9),
                   rw=(-20, 0, 0), L=(-0.4, -0.4, -0.35, 0.55), feet=tiptoe(0.5)), snap=0.2,
@@ -217,6 +217,8 @@ Z = Move(
     ], notes="Hold: three claps, the last overhead at 0.9 s, and his two Trunks trade places; he presents the result."),
     strike=strike("point", knock="none", power=6, at="Release", radius=5, centre=40),
     motion=teleport("Teleport", 40),
+    release_strike=strike("point", knock="none", power=0, at="VFX_TrunkSwap", radius=5, damage=False),
+    release_motion=False,
     hold_fx=[FX("burst", anchor="hands", size=1.0, count=6, dur=0.4, loop=True, color="accent", motif="spark"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main")],
 )
@@ -275,6 +277,7 @@ X = Move(
     ], notes="Twirls the cuffs, a full-turn discus throw in a slow arc (stage 1, 1.05 s); recast on hit: Yank, two "
              "hand-over-hand hauls; tail: tips his hat."),
     strike=strike("point", knock="none", power=10, at="Release", radius=6, centre=40),
+    release_strike=strike("circle", knock="none", power=10, at="Release", radius=10, centre=40),
     hold_fx=[FX("charge", anchor="hand_r", size=1.6, dur=0.4, loop=True, color="accent"),
              FX("burst", anchor="hand_r", size=0.8, count=5, dur=0.4, loop=True, color="main", motif="spark")],
 )
@@ -284,7 +287,8 @@ X = Move(
 # wall stacks itself in front of him (14 x 10 studs, 6 s, a Trunk; anyone standing where it rises is shoved aside),
 # then the mime: palms flat on it. Recast (the design's): Topple - a finger snap over his shoulder; the wall creaks for
 # 0.4 s, then falls forward over 14 x 10 studs (knockdown 0.6 s). Toppling gives up the cover and the Trunk. The design
-# keeps it open while the wall stands (6 s): game code re-offers C as this clip. Tail: he dusts off his hands.
+# keeps it open while the wall stands (6 s): reoffer=6. Tail: he dusts off his hands. The wall rising only shoves
+# people aside (damage=False).
 # Hold (hand-authored release): he slips sideways through up to 30 studs of walls and enemies, untargetable 0.5 s.
 MIME = S(lt=(-8, 0, 0), lt_p=(0, -0.3, 0), ut=(-4, 0, 0), head=(0, 0, -10), R=(0.3, 0.0, -0.75, 0.8),
          rw=(-80, 0, 0), L=(-0.2, 0.4, -0.75, 0.8), lw=(-80, 0, 0), feet=stand(0.7))
@@ -308,10 +312,10 @@ C = Move(
           hold=0.08),
         K(0.14, MIME, ease="out", label="gather", hold=0.05, tremble=0.8,
           fx=[FX("burst", anchor="hands", size=1.2, count=8, dur=0.5, color="main", motif="smoke")]),
-        Cut("Topple", window=1.5,
+        Cut("Topple", window=1.5, reoffer=6,
             strike=strike("line", knock="down", power=6, reach=14, width=14, centre=6),
             notes="A finger snap over his shoulder: the wall creaks 0.4 s and falls forward over 14 x 10 studs "
-                  "(knockdown 0.6 s). He loses the cover and the Trunk. Open while the wall stands in game code."),
+                  "(knockdown 0.6 s). He loses the cover and the Trunk. Offered while the wall stands, 6 s (reoffer)."),
         # he turns away, unbothered, and snaps his fingers over his shoulder: the creak...
         K(0.14, S(lt=(2, 24, 0), lt_p=(0, -0.35, 0), ut=(4, 16, 0), head=(0, -30, 0), R=(-0.1, 0.6, -0.5, 0.6),
                   rw=(-30, 0, 0), L=(-0.45, -0.45, -0.3, 0.55), feet=stand(0.7)), snap=0.2, hit=(0.4, 0.5),
@@ -362,7 +366,9 @@ C = Move(
           fx=[FX("burst", anchor="hands", size=1.6, count=14, dur=1.2, color="second", motif="dust")]),
     ], notes="Hold: he turns sideways and slips straight through up to 30 studs of walls and enemies (untargetable "
              "0.5 s; everyone he passes through becomes a Trunk), turns back out and dusts off his hands."),
-    strike=strike("line", knock="none", power=0, reach=14, width=4, centre=6),
+    strike=strike("line", knock="none", power=0, reach=14, width=4, centre=6, damage=False),
+    release_strike=strike("line", knock="none", power=0, reach=30, width=4, damage=False),
+    release_motion=dash("VFX_Through", "VFX_Out", 30),
     hold_fx=[FX("burst", anchor="root", size=1.2, count=6, dur=0.4, loop=True, color="main", motif="smoke"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main")],
 )
@@ -461,6 +467,7 @@ V = Move(
     ], notes="Hold: hands up on the crane chain, the hook buckles the first enemy into a straitjacket, three hauls "
              "hoist them 20 studs upside down, and he lets go with a flourish."),
     strike=strike("circle", knock="down", power=8, at="Impact", radius=10, centre=40),
+    release_strike=strike("point", knock="up", power=20, at="Impact", radius=6, centre=40),
     hold_fx=[FX("zone", anchor="front", dist=40, radius=10, dur=0.4, loop=True, color="core"),
              FX("burst", anchor="hand_r", size=0.8, count=5, dur=0.4, loop=True, color="main", motif="spark")],
 )

@@ -17,14 +17,14 @@
       "recasts": [
         {
           "name": "Draw the Sword",
-          "desc": "Press Z again (1.5 s window here; the design asks 4 s, see the report): he flies 35 studs to the stone, strains at the hilt and rips Excalibur free in a rising cut: a 12-stud arc that pops enemies 6 studs up (Heavy, Payoff) and gives every Sworn ally within 35 studs a 6%-max-health shield for 4 s. The choice: dive in for the pop-up and the shields (and land where enemies are waiting by the stone), or stay back, let the sword fly home (Recall) and keep the 20% refund.",
+          "desc": "Press Z again within 4 s (he holds the ready pose 1.5 s, then the recast stays offered for the full 4 s while he walks and uses other moves): he flies 35 studs to the stone, strains at the hilt and rips Excalibur free in a rising cut: a 12-stud arc that pops enemies 6 studs up (Heavy, Payoff) and gives every Sworn ally within 35 studs a 6%-max-health shield for 4 s. The choice: dive in for the pop-up and the shields (and land where enemies are waiting by the stone), or stay back, let the sword fly home (Recall) and keep the 20% refund.",
           "new": false
         }
       ],
       "tail": "Rightwise king born: the sword held up to the sky, a fist at his chest.",
       "hitstop": "Stone burst Medium; the draw Heavy + Payoff (it cashes the stone)",
       "warning": "The javelin wind-up and the whirring throw: the sword flies straight, so sidestep it; the stone then shows where he will land.",
-      "hold": "Charge up to 1 s. Hand-authored release: a two-handed heave from behind his head throws it 55 studs; a bigger stone heaves up (14-stud burst, tier 3) and the sword stands in it for 4 s, slowing everyone within 10 studs by 30% as they strain at the hilt. Draw the Sword works from it too."
+      "hold": "Charge up to 1 s. Hand-authored release: a two-handed heave from behind his head throws it 55 studs; a bigger stone heaves up (14-stud burst, tier 3) and the sword stands in it for 4 s, slowing everyone within 10 studs by 30% as they strain at the hilt. Draw the Sword works from it too. The hold has its own strike: the 14-stud burst 55 studs out."
     },
     "X": {
       "stage1": "The blade raised flat overhead (the 0.34 s tell), laid on the left shoulder at 0.53 s, swung over and laid on the right at 0.88 s, in a 12-stud arc (+1 stud per filled seat, max +12): enemies hit Kneel 0.6 s (can't act), then can't jump or dash for 1.5 s and take +15% from his next hit. A combo starter that pins instead of launching. Lock 1.16 s.",
@@ -32,7 +32,7 @@
       "tail": "Arise: the point planted before him, both hands on the pommel, chin up.",
       "hitstop": "First tap Medium; the second tap Heavy (the pin)",
       "warning": "The blade raised flat overhead with a shimmering ring: step out of the 12-stud arc, or block (a block stops the Kneel).",
-      "hold": "Hand-authored release (aim at an ally within 30 studs): the flat laid gently on their left shoulder, then the right, then the hilt raised to his lips in salute: for 8 s they are a Knight of the Table (two seats, a 12% shield, +15% to enemies he made Kneel). The library makes every hold release carry a hit window, so the salute has a Light one: game code applies the knighting there and deals no damage."
+      "hold": "Hand-authored release (aim at an ally within 30 studs): the flat laid gently on their left shoulder, then the right, then the hilt raised to his lips in salute: for 8 s they are a Knight of the Table (two seats, a 12% shield, +15% to enemies he made Kneel). The salute's hit window is harmless (release_strike with damage=False): the knighting applies there, with no damage or hitstop."
     },
     "C": {
       "stage1": "Kneeling in prayer on the planted sword as the sky darkens (a faint 24-stud ring at the press), his head snaps up at the thunderclap at 0.49 s and a 24-stud sunbeam falls round him for 4 s; he rises into it reaching for the veiled Grail and turns after it round the rim. Radiant ticks at 0.49, 0.79 and 1.09 s (tier 3 total), enemies inside are dazzled 2 s (far vision washes white), Sworn allies inside heal 2% max health per filled seat over the 4 s and are cleansed. Lock 1.39 s.",
@@ -40,7 +40,7 @@
       "tail": "Both hands on the hilt, the sword raised straight up into the light as the beam pours down.",
       "hitstop": "Radiant ticks Light",
       "warning": "The sky darkens over him kneeling, then the thunderclap: the beam doesn't move, step out of its 24 studs.",
-      "hold": "Swear the Quest. Hand-authored release: the hilt raised to his lips, the sword swept round the circle as a knight of light rides out to each enemy within 40 studs (one per filled seat, max 6), then levelled ahead: they are Sought for 6 s. The required release hit window (Light) is where game code applies Sought; it deals no damage."
+      "hold": "Swear the Quest. Hand-authored release: the hilt raised to his lips, the sword swept round the circle as a knight of light rides out to each enemy within 40 studs (one per filled seat, max 6), then levelled ahead: they are Sought for 6 s. The sweep's hit window is harmless (release_strike with damage=False): Sought applies there, with no damage or hitstop."
     },
     "V": {
       "stage1": "A leap and the sword driven into the floor: at 0.32 s a 40-stud round table of gold light and its 12 seat-marks draw on the ground 30 studs ahead (the 1 s warning). He blows the hunting horn as a knight of light rises at every filled seat, signals with the sword and sweeps it down at the centre: at 1.30 s every knight strikes inward at once (tier 4, tier 5 with 8+ seats) and pulls everyone 10 studs toward the centre. Lock 1.46 s.",
@@ -54,7 +54,7 @@
       "tail": "He rests the blade on his shoulder and surveys the table.",
       "hitstop": "The inward strike Heavy; Blades Crossed Medium + Payoff (it cashes the pull)",
       "warning": "The gold rim and twelve seat-marks drawn on the ground and the hunting horn, a full second before the strike: leave the circle.",
-      "hold": "Hand-authored release: he drives the sword in at his own feet and a 30-stud table forms round him; he wrenches it up and sweeps it round as every knight thrusts outward, knocking enemies 20 studs away, while Sworn allies inside gain a 10% shield for 5 s."
+      "hold": "Hand-authored release: he drives the sword in at his own feet and a 30-stud table forms round him; he wrenches it up and sweeps it round as every knight thrusts outward, knocking enemies 20 studs away, while Sworn allies inside gain a 10% shield for 5 s. The hold has its own strike: a 30-stud circle round him, knockback 20 outward."
     },
     "F": {
       "stage1": "Super armour from the press to the draw-under. A deep crouch and at 0.49 s he hurls Excalibur at the sky as lake mist floods a 70-stud circle and a bell tolls (1.2 s). The arm in white samite rises with a 60-stud blade; each stroke is traced in mist first: LEFT at 1.66 s, RIGHT at 1.92 s, a leap and OVERHEAD at 2.51 s with an echo-blade per filled seat (+4% each), knockback 8 per stroke. At 2.81 s the hand draws the sword under, pulling everyone inside 15 studs inward (1.0 s stun at the centre). Player cap 55% of max health per cast.",

@@ -17,17 +17,17 @@
       "recasts": [
         {
           "name": "All Pull Together",
-          "desc": "Press Z again (1.5 s window here; the design asks 3 s, see the report): he leans back, yanks with his whole body (1.38 s, Medium) and every tied enemy is pulled 12 studs toward the middle of the strings; he claps as any two who meet bonk heads (1.57 s, Heavy, Payoff) for a 0.6 s stun, a combo starter. A string tied to a wall flings him along it instead. The choice: pull now while two are tied, or wait to tie better (or skip it and keep the 20% refund).",
+          "desc": "Press Z again within 3 s (the ready pose holds 1.5 s, then the recast stays offered for the full 3 s while he moves): he leans back, yanks with his whole body (1.38 s, Medium) and every tied enemy is pulled 12 studs toward the middle of the strings; he claps as any two who meet bonk heads (1.57 s, Heavy, Payoff) for a 0.6 s stun, a combo starter. A string tied to a wall flings him along it instead. The choice: pull now while two are tied, or wait to tie better (or skip it and keep the 20% refund).",
           "new": false
         }
       ],
       "tail": "He plucks one string like a kora, head cocked to hear it hum.",
       "hitstop": "The tie Light; the yank Medium; the bonk Heavy + Payoff (it cashes two ties)",
       "warning": "The cat's-cradle silk between his fingers, then three gold-beaded strings flying visibly: put a pillar between you, or cut a string with any melee hit before he pulls.",
-      "hold": "Charge up to 1 s. Hand-authored release: the strings tied to the ground round him, drawn back like a slingshot, then he is flung 50 studs in the aim direction, landing splayed and leaving a silk line he can run along for 6 s. The library makes every hold release carry a hit window: the Light one on landing is where game code lays the silk line; it deals no damage."
+      "hold": "Charge up to 1 s. Hand-authored release: the strings tied to the ground round him, drawn back like a slingshot, then he is flung 50 studs in the aim direction, landing splayed and leaving a silk line he can run along for 6 s. The fling is its own travel (a 50-stud leap from VFX_Dash to Land) and the landing's hit window is harmless (damage=False): the silk line is laid there."
     },
     "X": {
-      "stage1": "Two quick cartoon tiptoe sneak steps, down on one knee with the rolled leaf mat, and at 0.81 s a sidearm flick lays it 30 studs off; it lands at 1.14 s and becomes a 12-stud hidden pit for 10 s (its HitStart marks the pit arming; it deals no damage). Up on his toes he reaches for the bent sapling. The first enemy to step on the pit drops waist-deep and is hoisted upside down 8 studs in a silk snare for 1.0 s (can't act, +15% from Anansi): tier 3, game-timed. Lock 1.21 s.",
+      "stage1": "Two quick cartoon tiptoe sneak steps, down on one knee with the rolled leaf mat, and at 0.81 s a sidearm flick lays it 30 studs off; it lands at 1.14 s and becomes a 12-stud hidden pit for 10 s (its hit window arms the pit and is harmless: damage=False). Up on his toes he reaches for the bent sapling. The first enemy to step on the pit drops waist-deep and is hoisted upside down 8 studs in a silk snare for 1.0 s (can't act, +15% from Anansi): tier 3, game-timed. Lock 1.21 s.",
       "recasts": [
         {
           "name": "Let the Sapling Go",
@@ -36,17 +36,17 @@
         }
       ],
       "tail": "He points at the catch spinning upside down, rocking back with laughter.",
-      "hitstop": "The pit arming Light (no damage); the sprung snare Medium + Payoff",
+      "hitstop": "The pit arming: none (a harmless window); the sprung snare Medium + Payoff; the hold lash Medium",
       "warning": "The two sneaky tiptoe steps and the flicked leaf mat; the pit's gold weave glints when you come within 8 studs: walk round it, or set it off with a summon.",
-      "hold": "Hand-authored release: no pit; the bent sapling hauled back over his shoulder (0.3 s windup) and whipped straight out in a 25-stud lash that hoists the first enemy hit upside down for 0.8 s (Medium); he yanks his arm up and laughs. Cast from a wall or ceiling, the snare hangs them from his silk 12 studs up instead."
+      "hold": "Hand-authored release: no pit; the bent sapling hauled back over his shoulder (0.3 s windup) and whipped straight out in a 25-stud lash that hoists the first enemy hit upside down for 0.8 s (Medium); he yanks his arm up and laughs. Cast from a wall or ceiling, the snare hangs them from his silk 12 studs up instead. The lash has its own strike: a 25-stud line that knocks up."
     },
     "C": {
-      "stage1": "Kneeling, he pats a gum doll of himself into shape (it appears at the aim point within 20 studs at the press), sets the yam bowl in its hands with a little bow at 0.53 s (the doll goes live: its Light HitStart arms the gum and deals no damage) and ducks behind it giggling. The doll lasts 8 s; the first enemy move that touches it sticks: that exact Story is stolen whole onto C, the attacker is glued in place 1.0 s and the doll pops (tier 3, the C_Pop outcome). Three M1s pop it harmlessly. Lock 1.01 s.",
+      "stage1": "Kneeling, he pats a gum doll of himself into shape (it appears at the aim point within 20 studs at the press), sets the yam bowl in its hands with a little bow at 0.53 s (the doll goes live: a harmless hit window, damage=False, arms the gum) and ducks behind it giggling. The doll lasts 8 s; the first enemy move that touches it sticks: that exact Story is stolen whole onto C, the attacker is glued in place 1.0 s and the doll pops (tier 3, the C_Pop outcome). Three M1s pop it harmlessly. Lock 1.01 s.",
       "recasts": [],
       "tail": "He peeks out from behind it, fingers wiggling at whoever comes near.",
-      "hitstop": "The doll going live Light; the pop (C_Pop) Heavy + Payoff",
+      "hitstop": "The doll going live: none (a harmless window); the pop (C_Pop) Heavy + Payoff",
       "warning": "A glossy amber doll with his grin and a steaming yam bowl: its feet never move and it has no name tag; check before you swing, and pop it with three M1s.",
-      "hold": "Hand-authored release: he slaps gum on his arms and chest and stands stiff as the doll for 1.2 s, holding out an invisible bowl, with an amber gleam on his body. The next enemy move that hits him sticks: half damage, its Story stolen onto C, the attacker glued 1.0 s. The Light hit window (0.6 s) is where game code applies the stick; it deals no damage."
+      "hold": "Hand-authored release: he slaps gum on his arms and chest and stands stiff as the doll for 1.2 s, holding out an invisible bowl, with an amber gleam on his body. The next enemy move that hits him sticks: half damage, its Story stolen onto C, the attacker glued 1.0 s. Its 0.6 s hit window is harmless (damage=False, a 4-stud circle on himself): the stick applies there."
     },
     "V": {
       "stage1": "The gourd whirled round his head with a full turn, wound low, and slung underarm 40 studs into the sky at 0.85 s. He mimes 'The rains have come!' through cupped hands and slaps a lid on as it lands at 1.29 s: a 30-stud shower falls there for 5 s round a humming calabash and golden hornets loose (first sting at 1.30 s, Medium; tier 4 over the 5 s). The first move each enemy casts inside the rain flies into the calabash: it fizzles, goes on half cooldown, and its Story waits on V. Lock 1.46 s.",
@@ -54,10 +54,10 @@
       "tail": "He lifts a little calabash from his hip to his ear and shakes it, grinning at the buzz.",
       "hitstop": "Hornet stings Medium",
       "warning": "The gourd whirled overhead and slung high, then the obvious 30-stud rain cloud: step out before you cast, or bait it with your cheapest move. From outside the rain, one move or three M1s crack the calabash and end the shower.",
-      "hold": "Hand-authored release: the lid slapped on, the calabash shaken by his ear, then hurled 35 studs: it bursts in an 18-stud cloud of hornets (tier 5, Heavy + Payoff, knockback 10) and tells every Story he holds at once, each at half strength."
+      "hold": "Hand-authored release: the lid slapped on, the calabash shaken by his ear, then hurled 35 studs: it bursts in an 18-stud cloud of hornets (tier 5, Heavy + Payoff, knockback 10) and tells every Story he holds at once, each at half strength. The hold has its own strike: an 18-stud circle 35 studs out, knockback 10."
     },
     "F": {
-      "stage1": "Both arms sweep out and a 60-stud web spins round him; at 0.48 s it catches everyone inside (Light: they are on the web for the snap). He leaps for a thread at 0.77 s, climbs it hand over hand (top at 1.45 s), spins down it as the Story Spider (model swap 1.89 s, i-frames to the landing) and lands huge and splayed at 2.08 s (Medium, 30-stud ring). For 14 s he is the Story Spider (eight silk limbs, 1.25x size, +40% bonus health): every hit, M1s too, steals a Story (he holds four, told from any key); he moves with the F_Scuttle loop. Lock 2.48 s.",
+      "stage1": "Both arms sweep out and a 60-stud web spins round him; at 0.48 s it catches everyone inside (a harmless hit window: they are on the web for the snap). He leaps for a thread at 0.77 s, climbs it hand over hand (top at 1.45 s), spins down it as the Story Spider (model swap 1.89 s, i-frames to the landing) and lands huge and splayed at 2.08 s (a harmless 30-stud ring: the tap deals no damage, the snap does). For 14 s he is the Story Spider (eight silk limbs, 1.25x size, +40% bonus health): every hit, M1s too, steals a Story (he holds four, told from any key); he moves with the F_Scuttle loop. Lock 2.48 s.",
       "recasts": [
         {
           "name": "Snap the Box Shut",
@@ -66,7 +66,7 @@
         }
       ],
       "tail": "Up into the splayed spider stance, elbows out, fingers wiggling: the 14 s form begins.",
-      "hitstop": "The web Light; the landing Medium; the box snap Ultimate + Payoff (it cashes every Story told)",
+      "hitstop": "The web and the landing: none (harmless windows); the box snap Ultimate + Payoff (it cashes every Story told)",
       "warning": "The darkening sky and the 60-stud web spinning out for 1.2 s as he rises on a thread: leave the web. In the form, his stored Stories show as gold pages on his back, so you can see how big the snap will be.",
       "hold": "Charge up to 1 s: the web field spreads wider as he holds (auto release from the tap)."
     },

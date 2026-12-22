@@ -148,6 +148,7 @@ Z = Move(
     ], notes="A swaying trill, an arched breath, the shrill note-dart on tiptoe (stage 1, 1.0 s); recast on hit: "
              "Come Along, skipping back beckoning as the rats drag the target in; tail: a bow."),
     strike=strike("line", knock="pull", power=10, reach=70, width=4),
+    release_strike=strike("line", knock="pull", power=6, reach=70, width=4),
     hold_fx=[FX("ring", anchor="head", radius=5, dur=0.4, width=0.6, air=True, loop=True, color="main"),
              FX("burst", anchor="tip", size=1.2, count=6, dur=0.4, loop=True, color="second", motif="note")],
 )
@@ -224,6 +225,7 @@ X = Move(
     ], notes="A jig while playing, a crouch, the heel-click leap: the ribbon cone (stage 1, 1.15 s); recast on hit: "
              "Follow the Leader, a skip back and a stamped note; tail: a twirl and a dancer's pose."),
     strike=strike("cone", knock="back", power=4, reach=25, angle=70),
+    release_strike=strike("circle", knock="pull", power=5, radius=25),
     hold_fx=[FX("ring", anchor="feet", radius=25, dur=0.4, width=0.8, loop=True, color="main"),
              FX("burst", anchor="tip", size=1.2, count=6, dur=0.4, loop=True, color="second", motif="note")],
 )

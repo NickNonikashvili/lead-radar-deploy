@@ -26,10 +26,9 @@ from powers_v4_lib import *  # noqa: F401,F403
 COBRA = S(lt=(-16, 14, 0), lt_p=(0, -0.75, 0), ut=(-6, 8, 0), head=(14, -12, 0), R=(0.3, 0.55, -0.55, 0.62),
           rw=(-60, 0, 0), L=(-0.3, -0.2, -0.9, 0.8), lw=(-60, 0, 0), feet=wide(1.2))
 
-# Library workaround: a stage clip inherits its move's "damaging" flag, and a damaging clip must have a HitStart.
-# F's first stage (the shields rising) deals no damage, so it carries one 0.1 s touch window with this strike: zero
-# power and zero radius, so it reaches nobody. (Reported to the lead: the flag should follow the stage's own hits.)
-TOUCH = strike("point", knock="none", power=0, radius=0)
+# F's first stage (the shields rising) deals no damage: its one 0.1 s touch window uses this harmless strike
+# (damage=False: no damage, no hitstop).
+TOUCH = strike("point", knock="none", power=0, radius=0, damage=False)
 
 # =========================================================================================== M1: serpent-hair lashes
 M1 = [
@@ -148,6 +147,8 @@ Z = Move(
     ], notes="Serpents rear and hiss, hands frame her eyes, the flash and its 0.5 s sweeping surge (stage 1, 1.13 s); "
              "recast: Second Glance, a stamp and a narrower flash; tail: serpent sway."),
     strike=strike("cone", knock="none", power=8, reach=50, angle=90),
+    # hold: the narrowed 15-degree stare reaching 70 studs, released as a flash
+    release_strike=strike("cone", knock="none", power=8, reach=70, angle=15),
     hold_fx=[FX("charge", anchor="head", size=2.4, dur=0.4, loop=True, color="main"),
              FX("beam", anchor="head", length=70, width=1.2, dur=0.4, loop=True, color="second")],
 )
@@ -217,6 +218,8 @@ X = Move(
     ], notes="Plucks a serpent, javelin gather, whip-casts it, 'look at me' locks their head (stage 1, 1.12 s); recast "
              "on hit: Come Closer, two beckons reel them in; tail: the serpent back into her hair."),
     strike=strike("point", knock="none", power=10, at="VFX_Grab", radius=4, centre=30),
+    # hold: a hundred serpents hiss in a 25-stud ring: everyone inside snaps round to face her (no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=25, damage=False),
     hold_fx=[FX("ring", anchor="feet", radius=25, dur=0.4, width=1.2, loop=True, color="main"),
              FX("charge", anchor="head", size=2.2, dur=0.4, loop=True, color="second")],
 )
@@ -272,6 +275,9 @@ C = Move(
              "with wings spread (stage 1, 1.39 s); tail: folds them away."),
     strike=strike("circle", knock="back", power=12, at="VFX_Impact", radius=16),
     motion=leap("VFX_Wing", "Land", 45, 18),
+    # hold: she hovers 20 studs up for up to 3 s (drifting where she steers), her gaze a 30-stud circle below
+    release_strike=strike("circle", knock="none", power=0, radius=30, damage=False),
+    release_motion=rise("VFX_Wing", "Land", 20, 3.0),
     hold_fx=[FX("aura", anchor="root", size=2.0, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=30, dur=0.4, loop=True, color="second")],
 )
@@ -323,6 +329,8 @@ V = Move(
     ], notes="Gaze sweeps the fan as the marble veins race out (1 s), palms to the ground, the statues surge up, the "
              "petrifying flash (stage 1, 1.42 s); tail: she poses as a statue."),
     strike=strike("cone", knock="back", power=10, reach=50, angle=90),
+    # hold: Make Them a Monument: one aimed enemy within 50 studs (3+ Stone) petrifies 1.2 s at tier 5
+    release_strike=strike("point", knock="none", power=16, radius=4),
     hold_fx=[FX("charge", anchor="head", size=2.6, dur=0.4, loop=True, color="accent"),
              FX("zone", anchor="front", dist=30, radius=10, dur=0.4, loop=True, color="main")],
 )
@@ -367,7 +375,7 @@ F = Move(
           fx=[FX("ring", anchor="feet", radius=20, width=1.6, dur=0.6, color="main")]),
         K(0.14, S(lt=(-16, 0, 0), lt_p=(0, -0.85, 0), ut=(-4, 0, 0), head=(8, 0, 0), R=(0.68, 0.25, -0.5, 0.86),
                   L=(-0.68, 0.25, -0.5, 0.86), feet=wide(1.3)), hold=0.06),
-        Cut("The Last Reflection", window=0.8,
+        Cut("The Last Reflection", window=0.8, reoffer=9.0,
             strike=strike("circle", knock="back", power=10, at="VFX_Ultimate", radius=60),
             notes="Press F again during the 10 s (or it fires as the shields fall): four quarter-turns, every shield "
                   "flashes (tier 5 to all inside), petrifying anyone at 3+ Stone for 1.5 s."),

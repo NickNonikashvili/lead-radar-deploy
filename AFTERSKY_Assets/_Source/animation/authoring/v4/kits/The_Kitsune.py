@@ -173,6 +173,7 @@ Z = Move(
                   rw=(30, 0, 0), L=(0.2, -0.6, 0.75, 0.8), feet=stand(0.5)), ease="inout", hold=0.35),
     ], notes="Hold: the pearl whirled round her on a foxfire thread, three turns in 2 s (14-stud orbit), caught."),
     strike=strike("line", knock="none", power=6, at="Release", reach=55, width=6),
+    release_strike=strike("circle", knock="none", power=4, radius=14),
     hold_fx=[FX("ring", anchor="feet", radius=14, dur=0.4, width=0.9, loop=True, color="main"),
              FX("charge", anchor="hand_r", size=2.4, dur=0.4, loop=True, color="second"),
              FX("trail", anchor="root", dur=0.4, width=1.6, afterimages=0, loop=True, color="main")],

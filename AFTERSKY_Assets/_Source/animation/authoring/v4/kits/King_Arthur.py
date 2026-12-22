@@ -119,7 +119,7 @@ Z = Move(
         # upright again, the free hand pointing at the stone where his sword stands: the ready pose
         K(0.2, S(lt=(2, -10, 0), lt_p=(0, -0.4, 0), ut=(4, -6, 0), head=(-4, 8, 0), R=(0.6, -0.6, 0.0, 0.8),
                  aim=(0.3, -0.5, -0.8), L=(0.0, 0.2, -1, 0.95), feet=lunge("L", 1.1)), ease="inout", hold=0.1),
-        Cut("Draw the Sword", window=1.5,
+        Cut("Draw the Sword", window=1.5, reoffer=4.0,
             strike=strike("circle", knock="up", power=6, radius=12),
             motion=leap("VFX_Fly", "PropAttach", 35, 8),
             notes="He flies 35 studs to the stone and rips Excalibur free in a rising cut: a 12-stud arc that pops "
@@ -181,6 +181,7 @@ Z = Move(
     ], notes="Hold: a two-handed heave from behind his head throws Excalibur 55 studs; a bigger stone heaves up "
              "(14-stud burst) and the sword stands in it 4 s, slowing everyone within 10 studs."),
     strike=strike("circle", knock="back", power=8, radius=8, centre=35),
+    release_strike=strike("circle", knock="back", power=8, radius=14, centre=55),
     hold_fx=[FX("charge", anchor="tip", size=2.6, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=8, dur=0.4, width=0.8, loop=True, color="second")],
 )
@@ -243,6 +244,7 @@ X = Move(
     ], notes="Hold: he knights an ally: the flat laid gently on the left shoulder, then the right, then the hilt "
              "raised to his lips in salute as a gold surcoat with a red dragon settles on them."),
     strike=strike("cone", knock="down", power=9, reach=12, angle=90),
+    release_strike=strike("cone", knock="none", power=0, reach=30, angle=40, damage=False),
     hold_fx=[FX("charge", anchor="tip", size=2.2, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.2, dur=0.4, loop=True, color="main")],
 )
@@ -312,6 +314,7 @@ C = Move(
     ], notes="Hold: Swear the Quest: the hilt raised to his lips, the sword swept round the circle as a knight of "
              "light rides out to each enemy (one per filled seat, max 6), then levelled ahead."),
     strike=strike("circle", knock="none", power=8, radius=24),
+    release_strike=strike("circle", knock="none", power=0, radius=40, damage=False),
     hold_fx=[FX("pillar", anchor="feet", radius=10, height=80, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="second")],
 )
@@ -400,6 +403,7 @@ V = Move(
     ], notes="Hold: he drives the sword in at his own feet and the 30-stud table forms round him; he wrenches it up "
              "and sweeps it round as every knight thrusts outward (knockback 20); Sworn allies inside are shielded."),
     strike=strike("circle", knock="pull", power=11, radius=40, centre=30),
+    release_strike=strike("circle", knock="back", power=20, radius=30),
     hold_fx=[FX("zone", anchor="feet", radius=30, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="second")],
 )

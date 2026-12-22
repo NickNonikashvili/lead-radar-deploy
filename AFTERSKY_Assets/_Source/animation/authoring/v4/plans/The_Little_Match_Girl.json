@@ -24,7 +24,7 @@
       "tail": "She cups the little flame by her face with both hands, shivering a little less.",
       "hitstop": "Fuse Medium; Flare Up Medium + Payoff (it cashes the burn the fuse just left)",
       "warning": "The crisp scratch and the kneeling scrape, 0.4 s before the fuse: jump the line of sparks.",
-      "hold": "1 match. Hand-authored release: up out of the kneel into a barefoot dart 30 studs forward as two spectral black coaches with gold lamps thunder past on either side, trampling everyone near her path (tier 2, knockback 10); she skids out the far end and looks back over her shoulder."
+      "hold": "1 match. Hand-authored release: up out of the kneel into a barefoot dart 30 studs forward as two spectral black coaches with gold lamps thunder past on either side, trampling everyone near her path (tier 2, knockback 10); she skids out the far end and looks back over her shoulder. Its own strike (a 30-stud line, knockback 10) and travel (a 30-stud dash from VFX_Dash to Land)."
     },
     "X": {
       "stage1": "2 matches. She draws the stove in the air: it stands there from the press (the warning), she grips the handle, and at 0.83 s yanks the door open with her whole body: a 25-stud cone of heat (tier 3) that launches enemies 12 studs (the combo starter). She leans into the warmth with both palms out. Lock 1.17 s.",
@@ -38,7 +38,7 @@
       "tail": "She hugs herself again in the cold, shivering, snow settling where the stove stood.",
       "hitstop": "Door Heavy (a launch); Gone in a Puff Medium + Payoff (it cashes the launch)",
       "warning": "The black iron stove standing in front of her for 0.83 s before the door bangs open: step out of the cone.",
-      "hold": "3 matches. Hand-authored release: both palms shove the stove out to a point up to 40 studs away (it scorches whoever is beside it, tier 1); for 3 s it warms her 3% max HP per second within 12 studs; she points at it and is free to run to it. 3 s later it vanishes in a 20-stud implosion of heat (tier 4, pull 8; the puff is cued 3 s after the shove)."
+      "hold": "3 matches. Hand-authored release: both palms shove the stove out to a point up to 40 studs away (it scorches whoever is beside it, tier 1); for 3 s it warms her 3% max HP per second within 12 studs; she points at it and is free to run to it. 3 s later it vanishes in a 20-stud implosion of heat (tier 4, pull 8; the puff is cued 3 s after the shove). Its own strike is the shove's scorch beside the stove (a 12-stud circle 40 studs out, tier 1); the implosion 3 s later is cued by effect and sound only, so game code deals that hit."
     },
     "C": {
       "stage1": "3 matches, struck in a flourish. She points out the goose 60 studs away (it hops off its dish and honks: the warning), crouches and beckons, and claps it on at 1.04 s: it waddles straight toward her, trampling every enemy on the line (tier 3, tier 4 at Blaze, knockdown 0.6 s; hits at 1.04, 1.20, 1.34 s), and bursts into the feast in her arms as it spins her round (she heals 1% max HP per match missing from the box). Lock 1.46 s.",
@@ -46,7 +46,7 @@
       "tail": "Bouncing on her toes, hands clasped with delight, the feast glowing round her.",
       "hitstop": "Trample Light, Light; the feast burst Medium",
       "warning": "A cheerful honk from 60 studs away and the goose on its line: step off the line, or break the goose (one hit) to deny the heal.",
-      "hold": "3 matches. Hand-authored release: the goose waddles a 15-stud circle round her for 3 s as she turns on her toes pointing it on; its knife and fork fly out right, then left, at anyone close (tier 3 total, knockdown 0.6 s each)."
+      "hold": "3 matches. Hand-authored release: the goose waddles a 15-stud circle round her for 3 s as she turns on her toes pointing it on; its knife and fork fly out right, then left, at anyone close (tier 3 total, knockdown 0.6 s each). Its own strike: a 15-stud circle round her, knockdown."
     },
     "V": {
       "stage1": "4 matches. On tiptoe she lights the top of a towering candlelit tree up to 50 studs away: the 40-stud gold marker lasts exactly 1 s from the press. She kneels to wish, flings her arms up as the candles rise, and from 1.0 s the stars fall across the 40-stud area as her fingers flutter down (tier 4 over 2 s, tier 5 at Blaze); the last, brightest star falls on the lowest-health enemy inside at the end (0.8 s stun). Lock 1.44 s.",
@@ -60,7 +60,7 @@
       "tail": "Hands to her chest, face lifted to the long streak going up into the sky.",
       "hitstop": "Falling stars Light; the Brightest Star Heavy + Payoff (it cashes the whole tree)",
       "warning": "Tiny bells and the 40-stud gold marker under the tree for a full second: leave it; the last star seeks the weakest, so heal up or step out first.",
-      "hold": "4 matches. Hand-authored release: she springs up to catch the falling star and rides it 50 studs along her aim, stretched flat in a trail of fire (tier 4 to everything on the line), landing in a 15-stud burst (Heavy)."
+      "hold": "4 matches. Hand-authored release: she springs up to catch the falling star and rides it 50 studs along her aim, stretched flat in a trail of fire (tier 4 to everything on the line), landing in a 15-stud burst (Heavy). Its own strike (a 50-stud line) and travel (a 50-stud dash from VFX_Dash to Land)."
     },
     "F": {
       "stage1": "Strikes every match left (at least 1). Super armour from the press. The 1.2 s hush: the snow stops in mid-air and she freezes, then kneels round the bundle; she strikes it all in one sweep at 1.2 s and at 1.38 s the nova blooms from her cupped hands, 30 studs wide + 2 per match (max 70), with her brightness bonus (1.3 s stun at the centre). Grandmother of white light rises behind her; she reaches up and is lifted 25 studs (super armour ends at the top, 2.36 s): for 6 s she flies in Grandmother's arms, heals 4% max HP per second and rains starlight. Tier 5 total, capped at 60% of a same-level player's max HP. The box then refills.",

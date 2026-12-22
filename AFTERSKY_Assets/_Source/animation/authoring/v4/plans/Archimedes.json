@@ -14,7 +14,7 @@
  "moves": {
   "Z": {
    "stage1": "Re-timed: he sights the target down the upright rod (0.14 s), plants the rod's tip far out as the fulcrum glows under them (archimedes/fulcrum, the 0.3 s warning), hops onto the near end and presses it down: the slab flips the target 16 studs up at 0.6 s (30 on a chalk point; his combo starter). Lock 0.82 s, cut from 2.23 s.",
-   "hold": "Z_Release, the catapult: the fulcrum under himself, a crouch on the lever's end, flung 50 studs along the shown arc with the rod held level at the top, landing rod-first on a new chalk point in a 10-stud ring that knocks enemies 10 studs back (Land/Impact Heavy at 1.17 s). The travel is game code (the move's single motion would have to name markers in the tap).",
+   "hold": "Z_Release, the catapult: the fulcrum under himself, a crouch on the lever's end, flung 50 studs along the shown arc with the rod held level at the top, landing rod-first on a new chalk point in a 10-stud ring that knocks enemies 10 studs back (Land/Impact Heavy at 1.17 s). Data: release_motion, a 50-stud leap from VFX_Jump to Land (14 high); release_strike, the 10-stud landing ring at Impact.",
    "recasts": [],
    "tail": "He leans on the rod, shading his eyes to watch the target fly.",
    "hitstop": "Flip Heavy; catapult landing Heavy.",
@@ -22,7 +22,7 @@
   },
   "X": {
    "stage1": "Re-cut: the rod raised as a crane jib with his left hand the claw while its shadow spreads on the ground (the 0.6 s warning, archimedes/crane_creak), the claw drop and grab at 0.6 s (archimedes/claw_clamp), two hauls up the chain (hoist 25 studs) and the let-go at 1.19 s: the target drops (fall damage is game code). Lock 1.19 s, cut from 2.98 s.",
-   "hold": "X_Release, the wrecking flail: the claw grabs a boulder, car or wreck (or an enemy), the jib wound back, a 30-stud wrecking swing (Heavy, at 0.75 s) and the load flung 50 studs along the shown arc (GrabEnd/Throw at 1.04 s).",
+   "hold": "X_Release, the wrecking flail: the claw grabs a boulder, car or wreck (or an enemy), the jib wound back, a 30-stud wrecking swing (Heavy, at 0.75 s) and the load flung 50 studs along the shown arc (GrabEnd/Throw at 1.04 s; the move's release_strike: a 30-stud swing, grab, throw 50).",
    "recasts": [],
    "outcome": "X_VertexSwing, inside his Triangle: instead of the plain let-go the claw swings the target into each vertex in turn (two Medium hits and a Heavy slam with the Payoff sting), then drops it. Game code plays it in place of the tail when the grab happens inside a Triangle.",
    "tail": "Arms flung open he watches it fall, then shoulders the rod, his free hand behind his back.",
@@ -31,11 +31,11 @@
   },
   "C": {
    "stage1": "On one knee he turns once and scores the 20-stud circle round himself in 0.6 s (archimedes/chalk_scratch); anyone standing on the line as it closes is stabbed (Medium, 0.76 s). He rises palm-out: DO NOT DISTURB MY CIRCLES (a text cue, no voice). Lock 1.2 s, cut from 2.84 s. The circle then stands 5 s and stabs each enemy on their first crossing (game code), shoving them 6 studs back across it.",
-   "hold": "C_Charge, inscribing (rooted, up to 1.5 s): still on one knee he draws the polygon inside the circle chord by chord (32 sides per 0.5 s, a loop). C_Release at 96 sides: he rises rod high and drives it into the centre: the lens flash fills the whole circle (Heavy, 0.44 s, archimedes/lens_flash).",
+   "hold": "C_Charge, inscribing (rooted, up to 1.5 s): still on one knee he draws the polygon inside the circle chord by chord (32 sides per 0.5 s, a loop). C_Release at 96 sides: he rises rod high and drives it into the centre: the lens flash fills the whole circle (Heavy, 0.44 s, archimedes/lens_flash; release_strike at tier 4).",
    "recasts": [
     {
      "name": "Needle Ring",
-     "desc": "Within 0.8 s: he stabs the line twice and every compass needle round the rim fires at once (tier 3 on anyone within 3 studs of the line, 0.5 s stagger, shoved 10 studs), and the circle ends early. Not recast: the circle stands 5 s and stabs each enemy on their first crossing.",
+     "desc": "While the circle stands (window 0.8 s in the ready pose, reoffer 5.0 s in all: he may walk and fight meanwhile): he stabs the line twice and every compass needle round the rim fires at once (tier 3 on anyone within 3 studs of the line, 0.5 s stagger, shoved 10 studs), and the circle ends early. Not recast: the circle stands 5 s and stabs each enemy on their first crossing.",
      "new": true
     }
    ],
@@ -44,22 +44,22 @@
    "warning": "The rod scratching the circle into the ground (archimedes/chalk_scratch), then the needles' ringing (archimedes/needle)."
   },
   "V": {
-   "stage1": "He squints up at the sun with a hand over his eyes (a bright glint, archimedes/sun_glint, the warning), stamps the rod three times without shifting his stance as three bronze mirrors rise on his chalk points (archimedes/mirror_rise each), raises the rod like a mirror frame and the beams meet at 1.16 s: the hot spot that ramps tier 2 to 4 over 3 s and drifts toward the nearest enemy at 8 studs/s (Light tick, so the stage has a HitStart; the ramp is game code). Lock 1.36 s, cut from 3.53 s.",
-   "hold": "V_Release, Set the Sails Alight: he steers the focus by hand, a burning line dragged across the field in three sweeps (a Light tick each, about 0.55 s apart) for 2 s, leaving a 4 s fire trail, and a Medium flare where it ends.",
+   "stage1": "He squints up at the sun with a hand over his eyes (a bright glint, archimedes/sun_glint, the warning), stamps the rod three times without shifting his stance as three bronze mirrors rise on his chalk points (archimedes/mirror_rise each), raises the rod like a mirror frame and the beams meet at 1.16 s: the hot spot that ramps tier 2 to 4 over 3 s and drifts toward the nearest enemy at 8 studs/s (the beams meeting is a harmless window, damage=False; the ramp's damage over time is game code). Lock 1.36 s, cut from 3.53 s.",
+   "hold": "V_Release, Set the Sails Alight: he steers the focus by hand, a burning line dragged across the field in three sweeps (a Light tick each, about 0.55 s apart) for 2 s, leaving a 4 s fire trail, and a Medium flare where it ends (release_strike: a 60-stud burning line with a 4 s trail).",
    "recasts": [
     {
      "name": "Ignite",
-     "desc": "Within 1.5 s: tilt the mirrors together and the focus ignites now as a column of white-gold fire at the current ramp +1 tier (Heavy + Payoff, archimedes/sails_alight), and the mirrors fold. Not recast: the spot ramps on for the full 3 s.",
+     "desc": "While the spot ramps (window 1.5 s in the ready pose, reoffer 3.0 s in all): tilt the mirrors together and the focus ignites now as a column of white-gold fire at the current ramp +1 tier (Heavy + Payoff, archimedes/sails_alight), and the mirrors fold. Not recast: the spot ramps on for the full 3 s.",
      "new": true
     }
    ],
    "tail": "He leans on the rod and watches the smoke rise.",
-   "hitstop": "Focus Light; steering ticks Light; Ignite Heavy + Payoff.",
+   "hitstop": "Focus none (harmless window); steering ticks Light; Ignite Heavy + Payoff.",
    "warning": "The glint off the rising mirrors and the beam's rising whine (archimedes/sun_glint, archimedes/sunbeam), heard at 50 studs."
   },
   "F": {
    "stage1": "On one knee he scribbles the diagram (three strokes), rises - 'give me a place to stand' as a text cue - feet wide, a finger raised, while the colossal lever and the split line draw themselves across the disc (the 1.3 s telegraph, archimedes/earth_groan). He leaps to the lever's end (SuperArmor from 1.66 s to the quake) and hauls it down: the far half heaves up and launches everyone on it 35 studs (Heavy, Land at 1.94 s), and he strains on it while the high side hangs. Lock 2.44 s.",
-   "hold": "Turn the fulcrum to choose which half rises and hold the slam for up to 1.5 s while the high side tilts further (launch up to 50, game code; F_Charge holds the gather, F_Release plays from the leap).",
+   "hold": "Turn the fulcrum to choose which half rises and hold the slam for up to 1.5 s while the high side tilts further (launch up to 50, the move's release_strike; F_Charge holds the gather, F_Release plays from the leap).",
    "recasts": [
     {
      "name": "Let It Fall",

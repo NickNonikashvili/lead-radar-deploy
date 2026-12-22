@@ -176,6 +176,7 @@ Z = Move(
     ], notes="Catch the bolt, lay it back, a discus whirl, sling it 90 studs; recast: point to the sky and a second fork "
              "falls; fists on hips."),
     strike=strike("line", knock="down", power=10, reach=90, width=6, retarget="overreaching"),
+    release_strike=strike("circle", knock="down", power=10, radius=12, origin="cursor", delay=0.5, bounce=3),
     hold_fx=[FX("ring", anchor="front", dist=40, radius=12, dur=0.4, width=1.2, loop=True, color="second"),
              FX("charge", anchor="hand_r", size=2.4, dur=0.4, loop=True, color="accent")],
 )
@@ -313,6 +314,7 @@ C = Move(
           fx=[FX("burst", anchor="front", dist=30, size=4.0, count=30, dur=1.8, color="main", motif="rock")]),
     ], notes="Palms slammed on the earth, arms swept up to raise the giants, three royal commands to loose; arms folded."),
     strike=strike("circle", knock="down", power=12, radius=30, centre=30, knockdown=0.5),
+    release_strike=strike("point", knock="down", power=12, radius=70, targets="overreaching", root=1.2),
     hold_fx=[FX("cracks", anchor="front", dist=30, radius=16, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="second")],
 )
@@ -376,6 +378,7 @@ V = Move(
                   L=(0.1, -0.15, -0.85, 0.55), feet=stand(0.8)), hold=0.25),
     ], notes="Straddle the mountain, deadlift it, press it overhead, hurl it; recast: haul it down at once; dust off."),
     strike=strike("circle", knock="down", power=16, radius=30, centre=50, at="Release", delay=1.2, smoulder=4),
+    release_strike=strike("circle", knock="back", power=20, radius=50, centre=50, at="Release", ground_fliers=2),
     hold_fx=[FX("zone", anchor="front", dist=50, radius=30, dur=0.4, loop=True, color="dark"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="accent")],
 )
@@ -434,6 +437,7 @@ F = Move(
     ], notes="Hand to the sky, rise on a thunder throne (1.5 s), three aimed bolts from the seat; he sits back on the "
              "throne for the storm.", end_rest=False),
     strike=strike("circle", knock="down", power=10, radius=10, centre=40, aimed=True, storm_s=9, storm_radius=120),
+    release_strike=strike("circle", knock="back", power=25, radius=90, at="VFX_Ultimate", aimed=True),
     motion=rise("VFX_Rise", "VFX_Windup", 50, 9.0),
     hold_fx=[FX("field", anchor="feet", radius=60, dur=0.4, loop=True, color="main"),
              FX("lightning", anchor="root", dist=0, count=3, dur=0.4, loop=True, color="accent"),

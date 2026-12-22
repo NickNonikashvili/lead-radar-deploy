@@ -17,11 +17,11 @@
    "recasts": [
     {
      "name": "Swap",
-     "desc": "One overhead finger snap: a 0.1 s red curtain flash and he stands where his newest Trunk stood, arms flung wide in a ta-da (Payoff, Medium); the Trunk stands where he stood and takes whatever was coming at him. An enemy swapped is cuffed 0.5 s. The chained clip opens a 1.0 s window; game code keeps the recast offered for the Trunk's 12 s and plays Houdini_Z_S2 whenever it is used. The choice: swap at once to close 40 studs, or wait with the key twirling until their big projectile is in the air.",
+     "desc": "One overhead finger snap: a 0.1 s red curtain flash and he stands where his newest Trunk stood, arms flung wide in a ta-da (Payoff, Medium; no damage: the swap only cuffs, damage=False); the Trunk stands where he stood and takes whatever was coming at him. An enemy swapped is cuffed 0.5 s. The chained clip holds the ready pose 1.0 s, then the recast stays offered for the Trunk's 12 s (reoffer=12) while he walks and fights. The choice: swap at once to close 40 studs, or wait with the key twirling until their big projectile is in the air.",
      "new": false
     }
    ],
-   "hold": "Three claps at 0.3, 0.6 and 0.9 s, the last overhead: his two Trunks trade places with each other (two enemies swap, or an enemy is swapped onto the wall padlock and takes what was aimed there). Third clap Medium, Payoff.",
+   "hold": "Three claps at 0.3, 0.6 and 0.9 s, the last overhead: his two Trunks trade places with each other (two enemies swap, or an enemy is swapped onto the wall padlock and takes what was aimed there). Third clap Medium, Payoff, no damage (release_strike damage=False); he stays put (release_motion=False).",
    "tail": "A hand on his heart and a little nod to the crowd.",
    "hitstop": "Padlock Light; Swap ta-da Medium (Payoff); the hold's third clap Medium (Payoff)",
    "warning": "The chain whirling at his hand (0.16 s), then a gold padlock arc; on the recast, the snap overhead and a curtain flicker at both spots."
@@ -35,7 +35,7 @@
      "new": false
     }
    ],
-   "hold": "The auto release of the throw: two enemies within 20 studs of each other are chained together for 3 s (10 studs apart at most, 30% of damage shared, both Trunks).",
+   "hold": "The auto release of the throw: two enemies within 20 studs of each other are chained together for 3 s (10 studs apart at most, 30% of damage shared, both Trunks); release_strike: a 10-stud circle 40 studs out catches both.",
    "tail": "He tips an imaginary hat.",
    "hitstop": "Cuffs Medium; first haul Medium; second haul Heavy (Payoff)",
    "warning": "The cuffs twirling on his finger and a full-turn wind-up; they fly in a slow, visible arc with a rattle."
@@ -45,13 +45,13 @@
    "recasts": [
     {
      "name": "Topple",
-     "desc": "A finger snap over his shoulder: the wall creaks for 0.4 s and falls forward over 14 x 10 studs (Heavy, knockdown 0.6 s, a crash of bricks). The chained clip opens 1.5 s after the wall rises; game code keeps the recast offered for the wall's 6 s. The choice: topple it on the enemies in front, or leave it standing as a shield and a Trunk to swap to.",
+     "desc": "A finger snap over his shoulder: the wall creaks for 0.4 s and falls forward over 14 x 10 studs (Heavy, knockdown 0.6 s, a crash of bricks). The chained clip holds the ready pose 1.5 s, then the recast stays offered for the wall's 6 s (reoffer=6). The choice: topple it on the enemies in front, or leave it standing as a shield and a Trunk to swap to.",
      "new": false
     }
    ],
-   "hold": "Walk Through: he turns sideways and slips straight through up to 30 studs of walls, terrain and enemies, untargetable for the first 0.5 s, every enemy passed becomes a Trunk (Light tag). The 30-stud move is game-driven between the release clip's VFX_Through and VFX_Out markers (the library gives a Move one motion, so the release can't carry its own).",
+   "hold": "Walk Through: he turns sideways and slips straight through up to 30 studs of walls, terrain and enemies, untargetable for the first 0.5 s, every enemy passed becomes a Trunk (a harmless tag: release_strike, a 30-stud line, damage=False). He travels 30 studs between the release clip's VFX_Through and VFX_Out markers (release_motion).",
    "tail": "He dusts off his hands.",
-   "hitstop": "Wall rising Light; topple Heavy",
+   "hitstop": "Wall rising: a harmless shove (damage=False); topple Heavy",
    "warning": "Bricks stacking with mortar puffs; before the topple the wall creaks and tilts for 0.4 s."
   },
   "V": {
@@ -63,7 +63,7 @@
      "new": false
     }
    ],
-   "hold": "The crane: he hauls on a crane chain, the hook buckles the first enemy on the mark into a straitjacket (Heavy, 1.0 s stun), three hauls hoist them 20 studs upside down, and he lets go. A finger to his lips.",
+   "hold": "The crane: he hauls on a crane chain, the hook buckles the first enemy on the mark into a straitjacket (Heavy, 1.0 s stun; release_strike knocks them up 20 studs), three hauls hoist them 20 studs upside down, and he lets go. A finger to his lips.",
    "tail": "A finger to his lips: a magician never tells.",
    "hitstop": "Crate Heavy; chain blast Heavy (Payoff); crane hook Heavy",
    "warning": "The white chalk square and the spotlight sweep for 0.7 s before the crate falls."

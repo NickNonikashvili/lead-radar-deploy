@@ -136,7 +136,9 @@ Z = Move(
           fx=[FX("burst", anchor="feet", size=2.0, count=12, dur=1.4, color="second", motif="petal")]),
     ], notes="The naginata upright as a bow stave: a quick draw, the whistling arrow loosed, the follow-through "
              "(stage 1, 1.1 s); tail: a flat twirl into a low guard."),
-    strike=strike("line", knock="back", power=10, reach=100, width=7),
+    strike=strike("line", knock="back", power=10, reach=60, width=7),
+    # the full-draw hold: the arrow pierces a 100-stud line and everyone it passes counts toward her stacks for 5 s
+    release_strike=strike("line", knock="back", power=10, reach=100, width=7, pierce=True, counted=5.0),
     hold_fx=[FX("charge", anchor="hand_r", size=2.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_l", size=1.0, count=6, dur=0.4, loop=True, color="second", motif="petal")],
 )
@@ -322,6 +324,8 @@ C = Move(
     variants={"Duel": C_DUEL}, selector="worth", tap_variant="Crowd",
     strike=strike("line", knock="none", power=6, reach=15, width=5),
     motion=dash("VFX_Lunge", "GrabStart", 15),
+    # the hold: she hauls the foe onto the horse and rides 30 studs before the throw
+    release_motion=dash("GrabStart", "Throw", 30),
     hold_fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.4, count=6, dur=0.4, loop=True, color="second", motif="petal")],
 )
@@ -434,6 +438,9 @@ V = Move(
     selector="worth", tap_variant="Crowd",
     release=_V_REL,
     strike=strike("circle", knock="none", power=6, radius=25, centre=0),
+    # the Nanori hold ends in the Duel dash-cut through the foe she just Challenged
+    release_strike=strike("line", knock="none", power=9, reach=30, width=6),
+    release_motion=dash("VFX_Dash", "VFX_DashCut", 30),
     hold_fx=[FX("ring", anchor="feet", radius=25, width=1.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="head", size=1.4, count=6, dur=0.4, loop=True, color="accent", motif="spark")],
 )

@@ -150,7 +150,7 @@ Z = Move(
         # sitting back down, the saber points out the landing spot: the ready pose
         K(0.22, ride(lt=(-2, 0, 0), ut=(-6, 0, 0), head=(6, 0, 0), R=(0.15, 0.25, -1, 0.95), aim=(0.05, 0.12, -1)),
           ease="inout", hold=0.12),
-        Cut("Call It Home", window=0.7,
+        Cut("Call It Home", window=0.7, reoffer=12.0,
             strike=strike("line", knock="pull", power=3, reach=80, width=8),
             notes="Call the head home at once: it flies straight back to his hand, scorching everyone on the line "
                   "(tier 1, Payoff on anyone still burning). Without it the head stays 12 s as his eye."),
@@ -196,6 +196,7 @@ Z = Move(
           ease="inout", hold=0.2),
     ], notes="Hold: leaning low out of the saddle, he bowls the head underhand along the ground (up to 60 studs)."),
     strike=strike("circle", knock="back", power=8, radius=12, centre=80),
+    release_strike=strike("line", knock="back", power=4, reach=60, width=8),
     hold_fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hand_l", size=1.2, count=6, dur=0.4, loop=True, color="main", motif="ember")],
 )
@@ -269,6 +270,8 @@ X = Move(
     ], notes="Marks the quarry, posts faster and faster, the passing cut (stage 1, 1.2 s); recast on hit: Wheel "
              "About, rearing over the downed quarry into a backhand chop; tail: a saber salute."),
     strike=strike("line", knock="down", power=6, reach=50, width=10),
+    release_strike=strike("line", knock="none", power=0, reach=30, width=10, damage=False),
+    release_motion=leap("VFX_Gallop", "HitStart", 30, 8),
     motion=dash("VFX_Gallop", "HitStart", 50),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="dark"),
              FX("zone", anchor="front", dist=40, radius=6, dur=0.4, loop=True, color="main")],
@@ -316,6 +319,7 @@ C = Move(
     ], notes="Hunched in the gloom, unfolds tall as the head's eyes flash, flings his arms: the fire ring and the "
              "Terror around the head (stage 1, 1.27 s); tail: a pirouette, then stillness."),
     strike=strike("circle", knock="back", power=8, radius=20, centre=30),
+    release_strike=strike("line", knock="down", power=6, reach=40, width=10),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="dark"),
              FX("zone", anchor="front", dist=30, radius=20, dur=0.4, loop=True, color="main")],
 )
@@ -364,6 +368,7 @@ V = Move(
     ], notes="Reaches at the head, raises the fist while it swells white-hot for 1 s, smashes it down: it shatters "
              "(stage 1, 1.37 s); tail: a cut through the shards, a new head grows."),
     strike=strike("circle", knock="back", power=20, radius=30, centre=30),
+    release_strike=strike("circle", knock="back", power=12, radius=25, centre=4),
     hold_fx=[FX("charge", anchor="hand_l", size=2.4, dur=0.4, loop=True, color="core"),
              FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="dark")],
 )

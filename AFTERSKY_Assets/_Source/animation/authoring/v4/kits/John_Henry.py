@@ -168,6 +168,7 @@ Z = Move(
                              "on the handle catching his breath."),
     variants={"Ahead": Z_AHEAD}, selector="race", tap_variant="Behind",
     strike=strike("circle", knock="pull", power=4, radius=14),
+    release_strike=strike("cone", knock="back", power=4, reach=10, angle=60, rooted=True),
     hold_fx=[FX("ring", anchor="front", dist=4, radius=10, dur=0.4, width=1.0, loop=True, color="main"),
              FX("burst", anchor="front", dist=4, size=1.0, count=6, dur=0.4, loop=True, color="second",
                 motif="spark")],
@@ -231,6 +232,7 @@ X = Move(
     ], notes="Eyes the steel drill, hurls it like a javelin (stage 1, 0.95 s); recast: Drive It Home, two rhythmic "
              "blows from afar, the second bursts it; tail: an ear cupped to hear it ring."),
     strike=strike("line", knock="none", power=5, reach=35, width=4),
+    release_strike=strike("line", knock="back", power=8, reach=35, width=4, origin="steel"),
     hold_fx=[FX("charge", anchor="hand_l", size=1.6, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main")],
 )
@@ -303,7 +305,7 @@ C_BEHIND = Move(tap=Clip(_c_windup(0.24, taps=False) + [
       ease="inout", hold=0.25),
 ], notes="BEHIND: the hammer rings off the drill, which won't budge; its steam shoves him 35 studs forward, crouched "
          "low (new: bowling aside anyone in his path); tail: he shakes the hammer at it."),
-    strike=strike("line", knock="back", power=2, reach=35, width=6),
+    strike=strike("line", knock="back", power=2, reach=35, width=6, damage=False),
     motion=dash("VFX_Dash", "VFX_Stop", 35))
 
 C = Move(
@@ -335,6 +337,7 @@ C = Move(
              "follow-through (stage 1, 1.25 s); tail: he shades his eyes and watches it burst."),
     variants={"Behind": C_BEHIND}, selector="race", tap_variant="Ahead",
     strike=strike("point", knock="back", power=15, radius=16, centre=40),
+    release_strike=strike("circle", knock="up", power=10, radius=8, launch=8),
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.0, count=5, dur=0.4, loop=True, color="accent", motif="smoke")],
 )
@@ -400,6 +403,7 @@ V = Move(
     ], notes="A lean-back wind-up on his toes, a jumping slam bores a 55-stud tunnel (stage 1, 1.2 s); recast: Drive "
              "On, two more driving blows on the far end; tail: he wipes his brow."),
     strike=strike("line", knock="pull", power=6, reach=55, width=10),
+    release_strike=strike("circle", knock="down", power=6, radius=24, knockdown=0.6, ahead_s=4),
     hold_fx=[FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=8, dur=0.4, width=0.8, loop=True, color="second")],
 )

@@ -133,6 +133,8 @@ Z = Move(
              "recast on hit: Heave, into the wall; tail: straightens behind the shield."),
     strike=strike("line", knock="back", power=6, reach=16, width=10, carry=16),
     motion=dash("VFX_Dash", "VFX_Drive", 16),
+    # the hold: the ghost phalanx bursts ahead as a 20-stud-wide wall of shields shoving everything 30 studs
+    release_strike=strike("line", knock="back", power=14, reach=30, width=20, shove=30),
     hold_fx=[FX("charge", anchor="hand_l", size=2.6, dur=0.4, loop=True, color="accent"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=9, dur=0.4, width=0.8, loop=True, color="second")],
@@ -190,6 +192,8 @@ X = Move(
              "point-first offer is the hold (the dare)."),
     charge=X_DARE,
     strike=strike("line", knock="up", power=10, reach=22, width=8, launch=8),
+    # the hold, the dare: thirty spears at once on the first enemy within 10 studs of his front
+    release_strike=strike("cone", knock="back", power=16, reach=10, angle=120, stun=0.8),
     hold_fx=[FX("zone", anchor="front", dist=5, radius=10, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -221,9 +225,9 @@ C = Move(
         K(0.14, S(lt=(-6, -12, 0), lt_p=(0, -1.05, 0), ut=(-4, 10, 0), head=(8, 0, 0), R=(0.55, -0.3, -0.35, 0.8),
                   aim=(0, 0.05, -1), one_hand=True, L=(0.0, 1, -0.18, 0.75), feet=kneel("R")), hold=0.22,
           tremble=1.0),
-        Cut("Return Volley", window=1.5,
+        Cut("Return Volley", window=1.5, reoffer=4.0,
             strike=strike("circle", knock="back", power=8, radius=40, at="Release", stagger=0.3),
-            notes="Any time under the dome (the clip's window is 1.5 s; game code keeps it open for the dome's 4 s): "
+            notes="Any time under the dome (1.5 s in the ready pose, then offered while the dome stands, 4 s in all): "
                   "rise and hurl every caught projectile back now as ghost spears at enemies within 40 studs. Not "
                   "recast: the dome throws them back by itself when it ends."),
         # up, the dory cocked back like a javelin, shield arm pointing the way
@@ -249,7 +253,10 @@ C = Move(
           fx=[FX("burst", anchor="feet", size=3.0, count=22, dur=1.4, color="second", motif="star")]),
     ], notes="Looks up at the arrows, kneels with the aspis punched up as the bronze dome locks (stage 1, 1.0 s); "
              "recast: Return Volley, the caught arrows hurled back now; tail: back behind the shield."),
-    strike=strike("circle", knock="up", power=2, radius=6, centre=3, note="the aspis rim lift at his front"),
+    # stage 1: the aspis rim lift only nudges anyone in his face - a harmless window
+    strike=strike("circle", knock="up", power=0, radius=6, centre=3, damage=False, note="the aspis rim lift"),
+    # the hold's release rises straight into the volley
+    release_strike=strike("circle", knock="back", power=8, radius=40, at="Release", stagger=0.3),
     hold_fx=[FX("zone", anchor="feet", radius=22, dur=0.4, loop=True, color="main"),
              FX("shield", anchor="root", radius=8, dur=0.4, loop=True, color="accent")],
 )
@@ -384,6 +391,10 @@ V = Move(
              "the air; Bare Hands, the seize and the spinning hurl; tail: chest heaving."),
     release=V_HANDS,
     strike=strike("cone", knock="up", power=12, reach=18, angle=70, launch=8),
+    # the hold: straight to the hands - lunge 24 studs, seize, three pounds, the 45-stud hurl
+    release_strike=strike("point", knock="back", power=45, at="Throw", grab=True, pounds=3, throw=45,
+                          wall_splat=True),
+    release_motion=dash("VFX_Lunge", "GrabStart", 24),
     hold_fx=[FX("charge", anchor="hands", size=2.6, dur=0.4, loop=True, color="accent"),
              FX("aura", anchor="root", size=1.5, dur=0.4, loop=True, color="second")],
 )
@@ -459,6 +470,8 @@ F = Move(
           fx=[FX("burst", anchor="feet", size=3.0, count=26, dur=1.8, color="second", motif="snow")]),
     ], notes="Kneels at the planted dory as the epitaph circles, cracks with amber light, rises a colossus, stamps, sweeps, roars."),
     strike=strike("circle", knock="back", power=20, at="VFX_Ultimate", radius=50),
+    # the hold, the Last Hill: the hillock heaves up under him - no damage; enemies climbing it are slowed 30%
+    release_strike=strike("circle", knock="up", power=0, at="VFX_Ultimate", radius=30, damage=False, slow=0.3),
     hold_fx=[FX("field", anchor="feet", radius=30, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="accent")],
 )

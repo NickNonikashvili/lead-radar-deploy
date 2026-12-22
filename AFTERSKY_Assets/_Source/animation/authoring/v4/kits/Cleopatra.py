@@ -162,7 +162,7 @@ Z = Move(
               FX("flash", intensity=0.35, dur=0.12, color="core"),
               FX("burst", anchor="root", size=3.0, count=24, dur=0.8, color="accent", motif="dust", delay=0.05)]),
         Cut("Roll Back", window=0.6, motion=dash("VFX_RollBack", "VFX_RollBackEnd", -15),
-            strike=strike("line", knock="back", power=0, reach=15, width=4, nudge=4),
+            strike=strike("line", knock="back", power=0, reach=15, width=4, nudge=4, damage=False),
             notes="Roll up again and tumble 15 studs back the way she came, projectiles glancing off: out of the crowd "
                   "she just dazzled, but no second dazzle and no cooldown refund."),
         # down into the crouch, arms crossed, and a back somersault rolled in the carpet
@@ -215,6 +215,8 @@ Z = Move(
              "enemy is rolled up inside (root 1 s), hauled 20 studs home and unrolled at her feet with 1 Devotion."),
     strike=strike("circle", knock="none", power=6, radius=10, stagger=0.3, devotion=2),
     motion=dash("VFX_Roll", "Land", 25),
+    release_strike=strike("line", knock="pull", power=7, reach=30, width=6, root=1.0, pull=20, devotion=1),
+    release_motion=False,
     hold_fx=[FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=6, dur=0.4, loop=True, color="second", motif="petal")],
 )
@@ -301,6 +303,8 @@ X = Move(
     ], notes="Hold version: the basket set down as a hidden trap for 12 s, a peek under the lid and a finger to her "
              "lips; the first enemy within 6 studs is struck by 3 asps at once (3 Devotion, Enthralled)."),
     strike=strike("circle", knock="none", power=7, radius=10, centre=35, ticks=3, every=0.5, devotion=1, venom=3.0),
+    release_strike=strike("circle", knock="none", power=0, radius=6, centre=3, damage=False,
+                          trap=dict(duration=12.0, radius=6, asps=3, devotion=3, power=7)),
     hold_fx=[FX("zone", anchor="feet", radius=6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=5, dur=0.4, loop=True, color="main", motif="shard")],
 )
@@ -367,7 +371,8 @@ C = Move(
         K(0.3, GUARD, ease="inout", hold=0.35),
     ], notes="Hold version, Make Them Drink: the cup flicked at an Enthralled enemy within 30 studs; she beckons as "
              "they walk to her (1.0 s stun), then a finger-snap bursts the dissolving pearl (tier 4)."),
-    strike=strike("point", knock="none", power=8, radius=6, centre=30, stun=1.0, needs="Enthralled"),
+    strike=strike("circle", knock="none", power=0, radius=1, damage=False, wager=6.0),
+    release_strike=strike("point", knock="none", power=8, radius=6, centre=30, stun=1.0, needs="Enthralled"),
     hold_fx=[FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="core"),
              FX("charge", anchor="hand_l", size=1.6, dur=0.4, loop=True, color="accent")],
 )
@@ -417,7 +422,8 @@ V = Move(
               FX("ring", anchor="front", dist=10, radius=12, width=2.4, dur=0.6, air=True, color="main"),
               FX("burst", anchor="front", dist=12, size=4.0, count=40, dur=0.9, color="accent", motif="dust"),
               FX("shake", intensity=0.7, dur=0.35)]),
-        Cut("Sway to the Flutes", window=0.8, strike=strike("circle", knock="none", power=0, radius=20, devotion=1),
+        Cut("Sway to the Flutes", window=0.8,
+            strike=strike("circle", knock="none", power=0, radius=20, devotion=1, damage=False),
             notes="Stay and sway to the flutes as the barge glides on: everyone still within 20 studs gains 1 more "
                   "Devotion (Enthralled at 3), but she is rooted beside the crowd she just rammed."),
         # she sways to the flutes as the barge glides past
@@ -455,6 +461,8 @@ V = Move(
                              "(the Sail loop: 4 s at 35 studs/s, up to 2 allies aboard, perfume clouds off the "
                              "stern give 1 Devotion per second)."),
     strike=strike("line", knock="back", power=11, reach=60, width=12, pull=8, devotion=2),
+    release_strike=strike("circle", knock="none", power=0, radius=8, damage=False, devotion_per_s=1, ride_s=4.0,
+                          speed=35),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=6.0, afterimages=0, loop=True, color="second"),
              FX("burst", anchor="root", size=1.2, count=6, dur=0.4, loop=True, color="accent", motif="smoke")],
 )
@@ -504,12 +512,40 @@ F = Move(
         # she settles to the ground as the cobra-queen, hood still spread
         K(0.5, _HOOD, ease="inout", mark=["Land", "SuperArmorEnd"], hold=0.1,
           fx=[FX("ring", anchor="feet", radius=20, width=2.0, dur=0.8, color="main")]),
-        Tail("The cobra-queen draws herself up, hood spread, gold lotus ribbons drifting toward every Devoted foe."),
-        K(0.35, tweak(_HOOD, head=(10, 0, 0), ut=(14, 0, 0)), ease="inout", hold=0.5,
-          fx=[FX("burst", anchor="root", size=4.0, count=30, dur=2.0, color="second", motif="petal")]),
-        K(0.5, GUARD, ease="inout", hold=0.3),
+        Cut("The Asp's Kiss", window=1.5, reoffer=18.0,
+            strike=strike("line", knock="none", power=14, reach=45, width=8, stun=1.2, enthrall=True),
+            notes="Any time in the 18 s form: the hood flares, then she strikes down a 45-stud line that Enthralls "
+                  "everyone it hits (1.2 s stun) and ends the form."),
+        # the hood flares: arms spread wide and high, she rears back
+        K(0.24, S(lt=(26, 0, 0), lt_p=(0, 0.05, 0), ut=(20, 0, 0), head=(-16, 0, 0), R=(0.95, 0.45, 0.3, 1),
+                  rw=(0, 0, 70), L=(-0.95, 0.45, 0.3, 1), lw=(0, 0, -70), feet=tiptoe(0.55)), ease="out",
+          hold=0.35, tremble=1.6, mark="VFX_HoodFlare", sfx=["cleopatra/hood_flare"],
+          fx=[FX("cone", anchor="front", length=45, angle=10, dur=0.6, color="dark"),
+              FX("charge", anchor="head", size=2.6, dur=0.6, color="second"),
+              FX("aura", anchor="root", size=2.4, dur=0.6, color="main")]),
+        # THE ASP'S KISS: both hands together as fangs, the whole body lunging down the 45-stud line
+        K(0.13, S(lt=(-36, 0, 0), lt_p=(0, -0.75, 0), ut=(-14, 0, 0), head=(22, 0, 0), R=(0.08, -0.3, -1, 0.97),
+                  rw=(40, 0, 0), L=(-0.08, -0.3, -1, 0.97), lw=(40, 0, 0), feet=lunge("L", 1.55)), ease="in",
+          hitstop=0.3, tier="Ultimate", hit=True, payoff=True, mark=["Impact", "VFX_Kiss"],
+          sfx=["cleopatra/asps_kiss", "cleopatra/enthrall"],
+          fx=[FX("flash", intensity=0.8, dur=0.3, color="core"),
+              FX("beam", anchor="front", length=45, width=8.0, dur=0.6, color="main", impact=True),
+              FX("ring", anchor="feet", radius=20, width=4.0, count=2, dur=0.8, color="second"),
+              FX("burst", anchor="front", dist=20, size=7.0, count=50, dur=1.2, color="second", motif="petal"),
+              FX("shake", intensity=1.0, dur=0.6)]),
+        K(0.2, S(lt=(-30, 0, 0), lt_p=(0, -0.7, 0), ut=(-12, 0, 0), head=(18, 0, 0), R=(0.08, -0.25, -0.95, 0.95),
+                 rw=(40, 0, 0), L=(-0.08, -0.25, -0.95, 0.95), lw=(40, 0, 0), feet=lunge("L", 1.5)), hold=0.3),
+        Tail("She steps out of the cobra: the hood folds into a crown of arms and lowers into her charming guard."),
+        # she coils back up, the hood folds into a crown of arms, and the queen steps out of the cobra
+        K(0.4, S(lt=(4, 0, 0), lt_p=(0, -0.1, 0), ut=(6, 0, 0), head=(8, 0, 0), R=(0.25, 0.9, -0.2, 0.75),
+                 rw=(0, 0, 40), L=(-0.25, 0.9, -0.2, 0.75), lw=(0, 0, -40), feet=tiptoe(0.45)), ease="inout", hold=0.2,
+          mark="VFX_FormEnd",
+          fx=[FX("burst", anchor="root", size=4.0, count=34, dur=1.6, color="second", motif="petal"),
+              FX("pillar", anchor="feet", radius=4, height=30, dur=0.6, color="second")]),
+        K(0.4, GUARD, ease="inout", hold=0.2),
     ], notes="Kneels with crook and flail crossed, rises in gold sand (1.0 s), the hood opens (the change), sways and "
-             "settles as the cobra-queen; tail: hood spread."),
+             "settles as the cobra-queen (stage 1); recast any time in the form: the hood flares and the Asp's Kiss "
+             "strikes down a 45-stud line; tail: she steps out of the cobra."),
     strike=strike("circle", knock="none", power=12, radius=40, devotion=2),
     motion=rise("VFX_Rise", "Land", 4, 0.8),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="dark"),
@@ -628,39 +664,5 @@ FANG_STRIKE = Extra("FangStrike", Clip([
                          "25 studs (+1 Devotion)."), role="form", key="F",
     strike=strike("line", knock="back", power=5, reach=25, width=4, devotion=1))
 
-# The cobra-queen's recast: the Asp's Kiss ends the form - the hood flares (the telegraph), then a 45-stud strike
-# line that Enthralls everyone it hits (1.2 s stun)
-ASPS_KISS = Extra("AspsKiss", Clip([
-    K(0, _HOOD),
-    # the hood flares: arms spread wide and high, she rears back
-    K(0.24, S(lt=(26, 0, 0), lt_p=(0, 0.05, 0), ut=(20, 0, 0), head=(-16, 0, 0), R=(0.95, 0.45, 0.3, 1),
-              rw=(0, 0, 70), L=(-0.95, 0.45, 0.3, 1), lw=(0, 0, -70), feet=tiptoe(0.55)), ease="out",
-      hold=0.35, tremble=1.6, mark="VFX_HoodFlare", sfx=["cleopatra/hood_flare"],
-      fx=[FX("cone", anchor="front", length=45, angle=10, dur=0.6, color="dark"),
-          FX("charge", anchor="head", size=2.6, dur=0.6, color="second"),
-          FX("aura", anchor="root", size=2.4, dur=0.6, color="main")]),
-    # THE ASP'S KISS: both hands together as fangs, the whole body lunging down the 45-stud line
-    K(0.13, S(lt=(-36, 0, 0), lt_p=(0, -0.75, 0), ut=(-14, 0, 0), head=(22, 0, 0), R=(0.08, -0.3, -1, 0.97),
-              rw=(40, 0, 0), L=(-0.08, -0.3, -1, 0.97), lw=(40, 0, 0), feet=lunge("L", 1.55)), ease="in",
-      hitstop=0.3, tier="Ultimate", hit=True, payoff=True, mark=["Impact", "VFX_Kiss"],
-      sfx=["cleopatra/asps_kiss", "cleopatra/enthrall"],
-      fx=[FX("flash", intensity=0.8, dur=0.3, color="core"),
-          FX("beam", anchor="front", length=45, width=8.0, dur=0.6, color="main", impact=True),
-          FX("ring", anchor="feet", radius=20, width=4.0, count=2, dur=0.8, color="second"),
-          FX("burst", anchor="front", dist=20, size=7.0, count=50, dur=1.2, color="second", motif="petal"),
-          FX("shake", intensity=1.0, dur=0.6)]),
-    K(0.2, S(lt=(-30, 0, 0), lt_p=(0, -0.7, 0), ut=(-12, 0, 0), head=(18, 0, 0), R=(0.08, -0.25, -0.95, 0.95),
-             rw=(40, 0, 0), L=(-0.08, -0.25, -0.95, 0.95), lw=(40, 0, 0), feet=lunge("L", 1.5)), hold=0.3),
-    # she coils back up, the hood folds into a crown of arms, and the queen steps out of the cobra
-    K(0.4, S(lt=(4, 0, 0), lt_p=(0, -0.1, 0), ut=(6, 0, 0), head=(8, 0, 0), R=(0.25, 0.9, -0.2, 0.75),
-             rw=(0, 0, 40), L=(-0.25, 0.9, -0.2, 0.75), lw=(0, 0, -40), feet=tiptoe(0.45)), ease="inout", hold=0.2,
-      mark="VFX_FormEnd",
-      fx=[FX("burst", anchor="root", size=4.0, count=34, dur=1.6, color="second", motif="petal"),
-          FX("pillar", anchor="feet", radius=4, height=30, dur=0.6, color="second")]),
-    K(0.4, GUARD, ease="inout", hold=0.2),
-], notes="Queen of Kings recast: the hood flares, then she strikes down a 45-stud line as the Asp's Kiss, "
-         "Enthralling everyone it hits (1.2 s stun), and steps out of the cobra."), role="form", key="F",
-    strike=strike("line", knock="none", power=14, reach=45, width=8, stun=1.2, enthrall=True))
-
 KIT = settle_floor(Kit("Cleopatra", M1=M1, Z=Z, X=X, C=C, V=V, F=F, Awaken=AWAKEN,
-                       extras=[REDIRECT, CHARMING, NINE_TONGUES, SAIL, FANG_STRIKE, ASPS_KISS]))
+                       extras=[REDIRECT, CHARMING, NINE_TONGUES, SAIL, FANG_STRIKE]))

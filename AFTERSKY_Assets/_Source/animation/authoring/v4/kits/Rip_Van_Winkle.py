@@ -183,6 +183,7 @@ Z = Move(
     ], notes="Hold: the ball spun off his fingers; he leans to coax the hook, and wheels to watch it thunder back "
              "past him (two passes)."),
     strike=strike("line", knock="down", power=7, at="Release", reach=70, width=8),
+    release_strike=strike("line", knock="none", power=6, reach=50, width=8),
     hold_fx=[FX("charge", anchor="hand_l", size=2.6, dur=0.4, loop=True, color="main"),
              FX("lightning", anchor="hand_l", dist=0, count=4, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=6, dur=0.4, width=0.8, loop=True, color="second")],
@@ -277,6 +278,8 @@ X = Move(
           hold=0.35, tremble=0.5),
     ], notes="Hold release: the keg hoisted from his shoulder and slammed down where he stopped (16-stud splash)."),
     strike=strike("circle", knock="none", power=9, radius=14, centre=50),
+    release_strike=strike("circle", knock="none", power=9, radius=16, centre=3),
+    release_motion=False,
     hold_fx=[FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=1.2, count=6, dur=0.4, loop=True, color="core", motif="bubble")],
 )
@@ -434,6 +437,7 @@ V = Move(
     ], notes="Hold: the captain's giant ball: the gun swung back like a bowler's arm and swept low down the 70-stud "
              "lane; the pins fall at the far end; he laughs on his gun."),
     strike=strike("circle", knock="down", power=8, radius=40, centre=30),
+    release_strike=strike("line", knock="down", power=10, reach=70, width=16),
     hold_fx=[FX("zone", anchor="front", dist=30, radius=30, dur=0.4, loop=True, color="main"),
              FX("lightning", anchor="front", dist=30, count=4, dur=0.4, loop=True, color="main")],
 )

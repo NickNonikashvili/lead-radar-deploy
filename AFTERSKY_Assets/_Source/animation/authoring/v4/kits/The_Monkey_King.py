@@ -165,6 +165,8 @@ Z = Move(
     ], notes="Crouched shading his eyes, needle from behind the ear, flick, watch on one leg | Come Back!: catch, "
              "twirl | tail: tucked behind the ear."),
     strike=strike("line", knock="none", power=6, reach=90, width=4),
+    # Pillar hold: the needle grows in flight and topples as a 40-stud iron pillar along his aim (0.7 s shadow)
+    release_strike=strike("line", knock="down", power=8, reach=40, width=6, telegraph=0.7),
     hold_fx=[FX("charge", anchor="hand_r", size=1.8, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.1, dur=0.4, loop=True, color="second")],
 )
@@ -220,6 +222,8 @@ X = Move(
     ], notes="Hop, staff driven down like a stake, pressed and twisted, yanked up as the spike erupts | tail: a "
              "twirl, then he leans on it."),
     strike=strike("circle", knock="up", power=15, radius=6, centre=40),
+    # Pillar hold: a 20-stud-wide pillar in a ring of sea-spray, launch 25, smashes constructs
+    release_strike=strike("circle", knock="up", power=25, radius=10, centre=40, smash_constructs=True),
     hold_fx=[FX("ring", anchor="front", dist=40, radius=5, dur=0.4, width=0.8, loop=True, color="second"),
              FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -281,6 +285,8 @@ C = Move(
     ], notes="Plucks hairs from his crown, chews, spits them out ('Change!') | Pile On!: hops cheering, pumps the "
              "staff twice | tail: squats scratching his head."),
     strike=strike("circle", knock="none", power=4, radius=8, centre=20),
+    # Pillar hold: a hundred monkeys whirl round him in a 20-stud cloud for 3 s that blocks shots from outside
+    release_strike=strike("circle", knock="none", power=4, radius=20, centre=0, duration=3, block_projectiles=True),
     hold_fx=[FX("cyclone", anchor="root", radius=10, height=10, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="head", size=1.6, dur=0.4, loop=True, color="second")],
 )
@@ -331,6 +337,8 @@ V = Move(
     ], notes="Coiled with the staff behind, three climbing spins (low, standing, airborne), a slam | tail: a belly "
              "laugh."),
     strike=strike("circle", knock="back", power=15, radius=30),
+    # Pillar hold: the staff grows to 70 studs and sweeps a 180-degree arc: knockdown, knockback 30, flattens constructs
+    release_strike=strike("cone", knock="back", power=30, reach=70, angle=180, knockdown=1.0, smash_constructs=True),
     hold_fx=[FX("slash", anchor="root", radius=30, arc=180, tilt=0, spin=1, width=0.6, dur=0.4, loop=True,
                 color="second"),
              FX("charge", anchor="tip", size=2.6, dur=0.4, loop=True, color="main")],
@@ -434,8 +442,11 @@ F = Move(
               FX("zone", anchor="front", dist=8, radius=30, dur=2.4, color="second")]),
     ], notes="Scans under his hand, cloud-somersaults up, writes five strokes on his cloud | Grow!: the staff grows, "
              "four slams, the fifth from a back flip | tail: on one leg, shading his eyes."),
-    strike=strike("circle", knock="none", power=2, radius=8, centre=0),
+    # the cloud's takeoff puff only buffets: no damage
+    strike=strike("circle", knock="none", power=2, radius=8, centre=0, damage=False),
     motion=rise("VFX_Cloud", "VFX_Write", 18, hold=1.5),
+    # the hold writes on a single enemy: all five slams fall on them in one 35-stud column (still capped)
+    release_strike=strike("circle", knock="down", power=8, at="Impact", radius=35, centre=40, single_target=True),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )

@@ -53,7 +53,7 @@
       "warning": "The golden arc on the ground and the rising whirl hum while he coils; the Pillar sweep covers 180 degrees, so get behind him."
     },
     "F": {
-      "stage1": "Squatting with a hand over his eyes he scans the field (a deep temple bell), coils and cloud-somersaults high into the sky at 1.21 s (untargetable; the cloud's takeoff puff buffets anyone at his feet), then sits on his cloud writing five strokes, each one glowing gold calligraphy over a marked enemy within 80 studs (up to 5): lock 2.54 s, cinematic under i-frames.",
+      "stage1": "Squatting with a hand over his eyes he scans the field (a deep temple bell), coils and cloud-somersaults high into the sky at 1.21 s (untargetable; the cloud's takeoff puff buffets anyone at his feet, no damage), then sits on his cloud writing five strokes, each one glowing gold calligraphy over a marked enemy within 80 studs (up to 5): lock 2.54 s, cinematic under i-frames.",
       "recasts": [
         {
           "name": "Grow!",
@@ -175,30 +175,130 @@
     }
   ],
   "sounds": [
-    {"id": "the_monkey_king/staff_crack", "group": "impact", "desc": "A hard wooden-iron crack with a little bell ring: M1 pokes and swats, V's landing slam."},
-    {"id": "the_monkey_king/staff_whirl", "group": "swing", "desc": "A whirling staff whoosh, rising in pitch: the M1 spins."},
-    {"id": "the_monkey_king/needle_glint", "group": "telegraph", "desc": "A tiny high chime and a glint behind his ear."},
-    {"id": "the_monkey_king/needle_ping", "group": "swing", "desc": "A bright ping and a thin golden zip as the needle flies."},
-    {"id": "the_monkey_king/needle_return", "group": "swing", "desc": "The zip reversed and rushing in, ending in a smack into his palm."},
-    {"id": "the_monkey_king/size_staff", "group": "state", "desc": "A middle temple-bell note: the staff grows to Staff size."},
-    {"id": "the_monkey_king/size_pillar", "group": "state", "desc": "A deep temple-bell boom: Pillar size (and F's opening)."},
-    {"id": "the_monkey_king/free_size", "group": "state", "desc": "A soft cloud puff into a bright chime: the passive's free size is live."},
-    {"id": "the_monkey_king/stake", "group": "impact", "desc": "An iron stake driven into stone with a deep clank."},
-    {"id": "the_monkey_king/sea_rumble", "group": "telegraph", "desc": "A low undersea rumble and bubbling under the gold ripple."},
-    {"id": "the_monkey_king/sea_spray", "group": "impact", "desc": "A column of iron bursting up through a wave: a crash of sea-spray."},
-    {"id": "the_monkey_king/pluck", "group": "telegraph", "desc": "A tiny pluck and a fuzzy chewing crunch."},
-    {"id": "the_monkey_king/change_puff", "group": "swing", "desc": "A puff of magic smoke and a cymbal crash as the hairs become monkeys (no voice)."},
-    {"id": "the_monkey_king/monkey_chatter", "group": "loop", "desc": "A chattering swarm of tiny monkeys and the tick-tick of needle staves."},
-    {"id": "the_monkey_king/pile_on", "group": "impact", "desc": "A pile of little monkeys landing all at once, with a cheering chatter."},
-    {"id": "the_monkey_king/whirl", "group": "telegraph", "desc": "A rising whirling hum as he coils; carries 40 studs."},
-    {"id": "the_monkey_king/deflect", "group": "impact", "desc": "A bright metallic ping as a projectile is knocked off the whirl."},
-    {"id": "the_monkey_king/cloud_puff", "group": "swing", "desc": "A soft whump of cloud and a rushing whoosh: the somersault."},
-    {"id": "the_monkey_king/calligraphy", "group": "telegraph", "desc": "Big brush strokes swishing across the sky with a rising gong hum, heard across the arena."},
-    {"id": "the_monkey_king/heaven_slam", "group": "impact", "desc": "A tower-sized staff crashing down: a temple-bell boom and falling petals."},
-    {"id": "the_monkey_king/egg_crack", "group": "telegraph", "desc": "A stone egg trembling and cracking."},
-    {"id": "the_monkey_king/payoff", "group": "payoff", "desc": "The payoff sting: a gong crash with a flourish of little bells."},
-    {"id": "the_monkey_king/hero_X", "group": "impact", "desc": "The iron pillar rising out of the sea: a grinding roar and a far-off dragon's rumble."},
-    {"id": "the_monkey_king/hero_F", "group": "impact", "desc": "The staff growing to the height of heaven: a long rising drone of temple bells."},
-    {"id": "the_monkey_king/hero_Awaken", "group": "impact", "desc": "The stone egg's glow: a deep heartbeat drum under a rising choir of bells."}
+    {
+      "id": "the_monkey_king/staff_crack",
+      "group": "impact",
+      "desc": "A hard wooden-iron crack with a little bell ring: M1 pokes and swats, V's landing slam."
+    },
+    {
+      "id": "the_monkey_king/staff_whirl",
+      "group": "swing",
+      "desc": "A whirling staff whoosh, rising in pitch: the M1 spins."
+    },
+    {
+      "id": "the_monkey_king/needle_glint",
+      "group": "telegraph",
+      "desc": "A tiny high chime and a glint behind his ear."
+    },
+    {
+      "id": "the_monkey_king/needle_ping",
+      "group": "swing",
+      "desc": "A bright ping and a thin golden zip as the needle flies."
+    },
+    {
+      "id": "the_monkey_king/needle_return",
+      "group": "swing",
+      "desc": "The zip reversed and rushing in, ending in a smack into his palm."
+    },
+    {
+      "id": "the_monkey_king/size_staff",
+      "group": "state",
+      "desc": "A middle temple-bell note: the staff grows to Staff size."
+    },
+    {
+      "id": "the_monkey_king/size_pillar",
+      "group": "state",
+      "desc": "A deep temple-bell boom: Pillar size (and F's opening)."
+    },
+    {
+      "id": "the_monkey_king/free_size",
+      "group": "state",
+      "desc": "A soft cloud puff into a bright chime: the passive's free size is live."
+    },
+    {
+      "id": "the_monkey_king/stake",
+      "group": "impact",
+      "desc": "An iron stake driven into stone with a deep clank."
+    },
+    {
+      "id": "the_monkey_king/sea_rumble",
+      "group": "telegraph",
+      "desc": "A low undersea rumble and bubbling under the gold ripple."
+    },
+    {
+      "id": "the_monkey_king/sea_spray",
+      "group": "impact",
+      "desc": "A column of iron bursting up through a wave: a crash of sea-spray."
+    },
+    {
+      "id": "the_monkey_king/pluck",
+      "group": "telegraph",
+      "desc": "A tiny pluck and a fuzzy chewing crunch."
+    },
+    {
+      "id": "the_monkey_king/change_puff",
+      "group": "swing",
+      "desc": "A puff of magic smoke and a cymbal crash as the hairs become monkeys (no voice)."
+    },
+    {
+      "id": "the_monkey_king/monkey_chatter",
+      "group": "loop",
+      "desc": "A chattering swarm of tiny monkeys and the tick-tick of needle staves."
+    },
+    {
+      "id": "the_monkey_king/pile_on",
+      "group": "impact",
+      "desc": "A pile of little monkeys landing all at once, with a cheering chatter."
+    },
+    {
+      "id": "the_monkey_king/whirl",
+      "group": "telegraph",
+      "desc": "A rising whirling hum as he coils; carries 40 studs."
+    },
+    {
+      "id": "the_monkey_king/deflect",
+      "group": "impact",
+      "desc": "A bright metallic ping as a projectile is knocked off the whirl."
+    },
+    {
+      "id": "the_monkey_king/cloud_puff",
+      "group": "swing",
+      "desc": "A soft whump of cloud and a rushing whoosh: the somersault."
+    },
+    {
+      "id": "the_monkey_king/calligraphy",
+      "group": "telegraph",
+      "desc": "Big brush strokes swishing across the sky with a rising gong hum, heard across the arena."
+    },
+    {
+      "id": "the_monkey_king/heaven_slam",
+      "group": "impact",
+      "desc": "A tower-sized staff crashing down: a temple-bell boom and falling petals."
+    },
+    {
+      "id": "the_monkey_king/egg_crack",
+      "group": "telegraph",
+      "desc": "A stone egg trembling and cracking."
+    },
+    {
+      "id": "the_monkey_king/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: a gong crash with a flourish of little bells."
+    },
+    {
+      "id": "the_monkey_king/hero_X",
+      "group": "impact",
+      "desc": "The iron pillar rising out of the sea: a grinding roar and a far-off dragon's rumble."
+    },
+    {
+      "id": "the_monkey_king/hero_F",
+      "group": "impact",
+      "desc": "The staff growing to the height of heaven: a long rising drone of temple bells."
+    },
+    {
+      "id": "the_monkey_king/hero_Awaken",
+      "group": "impact",
+      "desc": "The stone egg's glow: a deep heartbeat drum under a rising choir of bells."
+    }
   ]
 }

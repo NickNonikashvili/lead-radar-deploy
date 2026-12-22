@@ -134,9 +134,9 @@ Z = Move(
                   one_hand=True, L=(-0.55, -0.2, 0.1, 0.7), feet=wide(1.0)), ease="in", mark="Land",
           fx=[FX("ring", anchor="feet", radius=10, dur=0.5, width=1.4, color="accent")]),
         Cut("Sweep My Tracks", window=0.6,
-            strike=strike("circle", knock="none", power=2, radius=18, centre=-18),
+            strike=strike("circle", knock="none", power=0, radius=18, centre=-18, damage=False),
             notes="She turns her back and sweeps her tracks away: a pale dust trail along the 35 studs she lurched "
-                  "hangs Sweep the Yard on every enemy in it."),
+                  "hangs Sweep the Yard on every enemy in it (no damage)."),
         # she turns her back and glances over her shoulder, the broom down behind her
         K(0.14, S(lt=(-16, -35, 0), lt_p=(0, -0.5, 0), ut=(-10, -30, 0), head=(8, -40, 0),
                   R=(0.75, -0.55, 0.35, 1), aim=(0.5, -0.7, 0.5), feet=wide(1.05)), ease="inout"),
@@ -161,6 +161,8 @@ Z = Move(
     ], notes="Squats on the pestle, hops into the mortar, punts 35 studs, bonks, hops out | Sweep My Tracks | cackle."),
     strike=strike("line", knock="back", power=10, reach=35, width=8),
     motion=dash("VFX_Lurch", "HitStart", 35),
+    # the hold flies the mortar (MortarRide, up to 4 s): no bonk, only the broom's dust trail hanging Sweep the Yard
+    release_strike=strike("line", knock="none", power=0, reach=35, width=8, trail=True, damage=False),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.6, count=8, dur=0.4, loop=True, color="second", motif="dust")],
 )
@@ -228,6 +230,8 @@ X = Move(
     ], notes="Shakes the sieve, flings the poppy seeds in a fan (Sort the Poppy Seeds) | tail: tsk, tsk."),
     release=X_HANDS,
     strike=strike("cone", knock="none", power=2, reach=30, angle=70),
+    # the hold: three pairs of hands press down in a 16-stud circle 40 studs out, 0.8 s stun
+    release_strike=strike("circle", knock="none", power=2, radius=16, centre=40, stun=0.8),
     hold_fx=[FX("zone", anchor="front", dist=40, radius=16, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hand_l", size=1.2, count=8, dur=0.4, loop=True, color="main", motif="drop")],
 )
@@ -292,6 +296,8 @@ C = Move(
     ], notes="Lifts the skull high, thrusts it out (twin beams), sweeps the stare right and left | tail: cackles."),
     release=C_STAKE,
     strike=strike("circle", knock="none", power=2, radius=50),
+    # the hold plants the skull on its stake: the thump arms a 30-stud watch for 6 s and hurts no one
+    release_strike=strike("circle", knock="none", power=0, radius=30, centre=0, duration=6, damage=False),
     hold_fx=[FX("charge", anchor="tip", size=1.8, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=30, dur=0.4, loop=True, color="second")],
 )
@@ -359,6 +365,8 @@ V = Move(
           fx=[FX("burst", anchor="front", dist=50, size=3.0, count=18, dur=1.6, color="accent", motif="spark")]),
     ], notes="Beckons, twirls, does the chicken as the hut leaps in, stamps with it | Kick Them Out! | points."),
     strike=strike("circle", knock="back", power=20, radius=22, centre=50),
+    # the hold: the hut squats on the point and turns for 4 s, a 25-stud ring of stamping legs (no knockback)
+    release_strike=strike("circle", knock="none", power=2, radius=25, centre=50, duration=4),
     hold_fx=[FX("ring", anchor="front", dist=50, radius=25, dur=0.4, width=1.0, loop=True, color="main"),
              FX("burst", anchor="front", dist=50, size=2.0, count=8, dur=0.4, loop=True, color="second",
                 motif="spark")],
@@ -415,9 +423,9 @@ F = Move(
               FX("shake", intensity=1.1, dur=0.8)]),
         K(0.25, S(lt=(-22, 0, 0), lt_p=(0, -0.58, 0), ut=(-10, 0, 0), head=(14, 0, 0), R=(0.35, -0.35, -0.75, 0.95),
                   aim=(-1, 0, -0.1), feet=squat(1.1)), hold=0.2),
-        Cut("My Dark Night", window=1.5,
+        Cut("My Dark Night", window=1.5, reoffer=2.0,
             strike=strike("circle", knock="none", power=2, at="VFX_Night", radius=70),
-            notes="Any time in the window (it falls by itself when the window ends): she hides in her cloak and "
+            notes="Any time in the 2 s after the Red rider (it falls by itself then): she hides in her cloak and "
                   "spins it open, and the Black rider drags 4 s of night over the fence ring (sight 15 studs; "
                   "every broken chore curses twice)."),
         # she hides her face behind her cloak...

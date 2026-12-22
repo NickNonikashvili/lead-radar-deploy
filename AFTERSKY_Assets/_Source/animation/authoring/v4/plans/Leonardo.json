@@ -17,11 +17,11 @@
    "recasts": [
     {
      "name": "Build",
-     "desc": "Within 12 studs of the blueprint: three strokes draw the triangle frame, the quill rises like a conductor's baton (the tap of the baton is the warning) and comes down; the real 33-barrel organ gun fires its first rank 0.97 s in (Medium, Payoff) and he steps aside presenting it. It stands 8 s, firing a rank of 11 at the nearest enemy within 45 studs every 1.2 s. The chained clip opens a 1.5 s window; game code keeps the recast offered while the blueprint lasts and he is near it. Build now to zone the spot, or save the blueprint for F's roar.",
+     "desc": "Within 12 studs of the blueprint: three strokes draw the triangle frame, the quill rises like a conductor's baton (the tap of the baton is the warning) and comes down; the real 33-barrel organ gun fires its first rank 0.97 s in (Medium, Payoff) and he steps aside presenting it. It stands 8 s, firing a rank of 11 at the nearest enemy within 45 studs every 1.2 s. The chained clip holds the ready pose 1.5 s, then the recast stays offered for the blueprint's 20 s (reoffer=20) whenever he is within 12 studs of it. Build now to zone the spot, or save the blueprint for F's roar.",
      "new": true
     }
    ],
-   "hold": "Mirror Writing: from the cocked quill straight into the downbeat: the ranks fold together and all 33 barrels fire at once in a 50-stud fan (8-stud knockback), then the organ crumples into ink.",
+   "hold": "Mirror Writing: from the cocked quill straight into the downbeat: the ranks fold together and all 33 barrels fire at once in a 50-stud fan (8-stud knockback: release_strike, a 50-stud cone), then the organ crumples into ink.",
    "tail": "He leans back from the smoke with an arm across his face, then a hand on his chin, admiring the machine.",
    "hitstop": "Sketch rank Light; Build first rank Medium (Payoff)",
    "warning": "The quill scratch of the stroke, then the quill cocked by his ear; for the Build, the baton raised high with a tap."
@@ -31,11 +31,11 @@
    "recasts": [
     {
      "name": "Build",
-     "desc": "Within 12 studs of the ring: his hands meet over his head as the riveted turtle shell folds up round him, he drops into the driver's crouch and shoves the cranks: the first cannon volley rings out to 20 studs (Medium, Payoff; knockback 10). For 6 s he drives it (the Pilot loop): 40% damage reduction, rams for 10-stud knockback, a ring every 1 s. Take it at once to catch the popped-up enemies as they land, or keep the ring for later.",
+     "desc": "Within 12 studs of the ring: his hands meet over his head as the riveted turtle shell folds up round him, he drops into the driver's crouch and shoves the cranks: the first cannon volley rings out to 20 studs (Medium, Payoff; knockback 10). For 6 s he drives it (the Pilot loop): 40% damage reduction, rams for 10-stud knockback, a ring every 1 s. Take it at once to catch the popped-up enemies as they land, or keep the ring for later. The recast stays offered for the blueprint's 20 s (reoffer=20) whenever he is within 12 studs of it.",
      "new": true
     }
    ],
-   "hold": "Mirror Writing: the shell folds up backward, the gears turn the wrong way and he whirls in place like a top for four volleys (every 0.45 s; the game loops the spin to 3 s), flinging everyone within 8 studs outward 10 studs, then wobbles dizzy with a hand to his head.",
+   "hold": "Mirror Writing: the shell folds up backward, the gears turn the wrong way and he whirls in place like a top for four volleys (every 0.45 s; the game loops the spin to 3 s), flinging everyone within 8 studs outward 10 studs (release_strike, an 8-stud circle), then wobbles dizzy with a hand to his head.",
    "tail": "He leans up out of the hatch and ticks it off in the air.",
    "hitstop": "Sketch ring Medium; Build volley Medium (Payoff); hold volleys Medium x3, last Heavy",
    "warning": "The quill scratching the ring on the floor during the spin, then the arms crossed tight."
@@ -49,10 +49,10 @@
      "new": true
     }
    ],
-   "variants": "Build (selector 'blueprint'): cast on the ground within 12 studs of a C blueprint, Leonardo_C_Build plays instead of the Sketch: brass ribs rise along his arms, two wing beats and lift-off at 0.76 s (Light downdraft); then 6 s of free flight at 40 studs/s with 3 climbs (the Pilot loop), M1 dropping 8-stud ink bombs. Lock 1.16 s.",
-   "hold": "Mirror Writing: the auto release plays the leap straight into the fold and the pyramid drop onto the same area (the landing should use the Pyramid Drop's knockdown: see the report).",
+   "variants": "Build (selector 'blueprint'): cast on the ground within 12 studs of a C blueprint, Leonardo_C_Build plays instead of the Sketch: brass ribs rise along his arms, two wing beats and lift-off at 0.76 s (a harmless downdraft, damage=False); then 6 s of free flight at 40 studs/s with 3 climbs (the Pilot loop), M1 dropping 8-stud ink bombs. Lock 1.16 s.",
+   "hold": "Mirror Writing: the auto release plays the leap straight into the fold and the pyramid drop onto the same area (release_motion: straight up 25 studs and straight back down between VFX_Jump and VFX_Impact; release_strike at Land: a 10-stud knockdown, 0.6 s; the take-off contact before it does nothing).",
    "tail": "He stands and brushes the ink feathers off his sleeve.",
-   "hitstop": "Take-off downdraft Light; pyramid landing Heavy",
+   "hitstop": "Take-off downdraft: harmless (damage=False); pyramid landing Heavy",
    "warning": "The parchment wings snapping open, then the crouch; for the drop, the folding linen and its shadow on the ground."
   },
   "V": {
@@ -60,11 +60,11 @@
    "recasts": [
     {
      "name": "Build",
-     "desc": "Within 12 studs of the outline: his hands slam down on the stock as it hardens into oak and brass on six wheels, three turns of the windlass crank, the trigger lever yanked: the massive bolt flies 120 studs, piercing, 0.98 s in (Heavy, Payoff); anyone within 10 studs of a wall is pinned to it (0.8 s stun), others knocked back 10. The bow stays 10 s and he or an ally can crank it again every 2.5 s (each shot replays this clip). Build it at once while they are lined up, or wait until they back toward a wall.",
+     "desc": "Within 12 studs of the outline: his hands slam down on the stock as it hardens into oak and brass on six wheels, three turns of the windlass crank, the trigger lever yanked: the massive bolt flies 120 studs, piercing, 0.98 s in (Heavy, Payoff); anyone within 10 studs of a wall is pinned to it (0.8 s stun), others knocked back 10. The bow stays 10 s and he or an ally can crank it again every 2.5 s (each shot replays this clip). Build it at once while they are lined up, or wait until they back toward a wall. The recast stays offered for the blueprint's 20 s (reoffer=20) whenever he is within 12 studs of it.",
      "new": true
     }
    ],
-   "hold": "Mirror Writing: strung backward, the bolt flies out trailing a rope and hooks the first enemy; three reverse turns of the windlass winch them 40 studs back to the bow, landing at 1.0 s (Medium).",
+   "hold": "Mirror Writing: strung backward, the bolt flies out trailing a rope and hooks the first enemy; three reverse turns of the windlass winch them 40 studs back to the bow (release_strike: a 40-stud pull along the 80-stud line), landing at 1.0 s (Medium).",
    "tail": "He shades his eyes to watch the bolt fly.",
    "hitstop": "Sketch bolt Medium; Build bolt Heavy (Payoff); hold hook and catch Medium",
    "warning": "The sepia aim line and the creak of the string drawn back (0.26 s before the Sketch bolt); for the Build, three ratchets of the windlass."
@@ -74,7 +74,7 @@
    "recasts": [
     {
      "name": "Lilies",
-     "desc": "Any time in the form (the chained clip opens 1.5 s; game code keeps it offered for the 20 s): arms crossed on his chest while the lion's chest glows and creaks (0.5 s), then flung open like cathedral doors: lilies pour out in a 45-stud cone, healing allies 15% and striking enemies with a 1.0 s stun (Ultimate, Payoff), and the form ends. Open early to save an ally, or stay a lion for the full 20 s.",
+     "desc": "Any time in the form (the chained clip holds the ready pose 1.5 s, then it stays offered for the form's 20 s: reoffer=20): arms crossed on his chest while the lion's chest glows and creaks (0.5 s), then flung open like cathedral doors: lilies pour out in a 45-stud cone, healing allies 15% and striking enemies with a 1.0 s stun (Ultimate, Payoff), and the form ends. Open early to save an ally, or stay a lion for the full 20 s.",
      "new": false
     }
    ],

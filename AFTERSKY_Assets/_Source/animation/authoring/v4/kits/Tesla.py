@@ -132,6 +132,8 @@ Z = Move(
     ], notes="Finger to the sky catches lightning, whips down, the bolt at 0.8 s (stage 1, 1.0 s); recast on hit: "
              "Alternate, the violet flick; tail: tugs his lapels."),
     strike=strike("line", knock="back", power=9, reach=45, width=4, at="Release"),
+    # the hold: the slower twin-helix bolt, 30 studs, + then -, chaining to every charged enemy within 20 studs
+    release_strike=strike("line", knock="back", power=12, reach=30, width=4, at="Release", helix=True, chain=20),
     hold_fx=[FX("charge", anchor="hand_r", size=2.2, dur=0.4, loop=True, color="main"),
              FX("lightning", anchor="root", dist=0, count=3, dur=0.4, loop=True, color="second")],
 )
@@ -202,13 +204,16 @@ X = Move(
              "0.4 s apart); recast: Ride the Pulse, onto the drum and launched by the 3rd pulse; tail: ears covered."),
     strike=strike("circle", knock="up", power=10, radius=22, at="Impact", times=[0.0, 0.4, 0.8],
                   launch="3rd pulse only (10 studs)"),
+    # the hold, Tune it: the oscillator tossed up to 30 studs quakes a 28-stud circle, knocking every enemy down
+    release_strike=strike("circle", knock="down", power=12, radius=28, centre=30, at="Impact", knockdown=True,
+                          charged_double=True),
     hold_fx=[FX("ring", anchor="feet", radius=12, width=0.9, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main")],
 )
 
 # =========================================================================================== C: Rotating Magnetic Field
 # Stage 1 (ends 0.75 s): the raised forefinger draws the circle; the field appears at 0.7 s (it charges the uncharged:
-# a Light tick). He's free while it spins its 3 s (game code keeps the recast open all that time). Recast: Yank - he
+# a harmless window, damage=False). He's free while it spins its 3 s (reoffer keeps the recast open). Recast: Yank - he
 # rolls his arms like a motor and yanks both fists to his chest: the final strike fires now, while + and
 # - are paired. Without the recast the field fires it by itself at 3 s. Tail: a short hold, fists lowering.
 _ROLL_A = S(lt=(-6, 18, 0), lt_p=(0, -0.65, 0), ut=(-4, 10, 0), R=(-0.1, 0.25, -0.85, 0.7), rw=(-30, 0, 0),
@@ -238,9 +243,9 @@ C = Move(
           fx=[FX("zone", anchor="front", dist=18, radius=24, dur=3.0, color="second"),
               FX("ring", anchor="front", dist=18, radius=24, width=1.6, dur=0.6, color="main"),
               FX("cyclone", anchor="front", dist=18, radius=20, height=10, dur=1.0, color="main")]),
-        Cut("Yank", window=1.5,
+        Cut("Yank", window=1.5, reoffer=3.0,
             strike=strike("circle", knock="pull", power=8, radius=24, centre=18),
-            notes="Any time while the field spins (game code keeps it open the full 3 s): roll the arms like a motor "
+            notes="Any time while the field spins (open 3 s in all; he may walk and use other moves meanwhile): roll the arms like a motor "
                   "and yank both fists in - the final strike fires now, while + and - are paired, and arcs jump "
                   "between opposite charges."),
         # the motor: his forearms roll round each other, the body rocking with it - the field turns
@@ -266,7 +271,10 @@ C = Move(
                   L=(-0.25, -0.8, -0.3, 0.75), lw=(0, 0, 0), feet=stand(0.65)), ease="inout"),
     ], notes="Draws a circle in the air, the field appears at 0.7 s (stage 1, 0.75 s; he's free while it spins 3 s); "
              "recast: Yank, the motor roll and the yank that fires the final strike now; tail: fists lowered."),
-    strike=strike("circle", knock="pull", power=2, radius=24, centre=18),
+    # stage 1: the field snapping on only charges the uncharged - a harmless window
+    strike=strike("circle", knock="none", power=0, radius=24, centre=18, damage=False, charges=True),
+    # the hold, Induction Motor: he is the dynamo, sparks lashing everything within 12 studs
+    release_strike=strike("circle", knock="none", power=3, radius=12, interval=0.5, alternating=True),
     hold_fx=[FX("cyclone", anchor="root", radius=8, height=8, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=12, width=0.8, dur=0.4, loop=True, color="second")],
 )
@@ -289,7 +297,8 @@ def _beat(R, L, lt_y, c, accent=False):
 
 
 # Stage 1 (ends 1.45 s): down on one knee, palm on the earth (the ground glows: the warning), he lifts the tower out
-# of the ground and sets it: up at 1.4 s, first pulse. He's free while it stands 3 s, pulsing every 0.5 s. Recast:
+# of the ground and sets it: up at 1.4 s, first pulse (harmless, damage=False: it only flips polarity). He's free
+# while it stands 3 s, pulsing every 0.5 s. Recast (offered while the tower stands, reoffer 3 s):
 # Conduct - he conducts it for 1.5 s, standing still, and the pulses come every 0.25 s. Tail: folds his arms.
 V = Move(
     tap=Clip([
@@ -315,7 +324,7 @@ V = Move(
           hit=(0.0, 0.05), tier="Light", hold=0.05,
           sfx=[SFX("tesla/tower_tick", delay=-0.1), "tesla/relay_click", "tesla/tower_buzz"],
           fx=_pulse("main")),
-        Cut("Conduct", window=0.8,
+        Cut("Conduct", window=0.8, reoffer=3.0,
             strike=strike("circle", knock="none", power=3, radius=35, centre=25),
             notes="Conduct the tower for 1.5 s, standing still: the pulses come every 0.25 s instead of 0.5 s, each "
                   "flipping polarity on everyone on the plate."),
@@ -338,7 +347,9 @@ V = Move(
         K(0.25, HANDS_DOWN, ease="inout"),
     ], notes="Palm on the earth, lifts the tower out of the ground, sets it at 1.4 s (stage 1, 1.45 s; it pulses every "
              "0.5 s for 3 s by itself); recast: Conduct, six beats 0.25 s apart; tail: folds his arms."),
-    strike=strike("circle", knock="none", power=3, radius=35, centre=25),
+    # stage 1: the tower's first pulse only flips polarity - a harmless window (the hold, Free Power for All, only
+    # powers allies, so its release stays harmless too)
+    strike=strike("circle", knock="none", power=0, radius=35, centre=25, damage=False, flips=True),
     hold_fx=[FX("zone", anchor="feet", radius=18, dur=0.4, loop=True, color="accent"),
              FX("lightning", anchor="root", dist=0, count=3, dur=0.4, loop=True, color="main")],
 )
@@ -421,6 +432,9 @@ F = Move(
     strike=strike("line", knock="none", power=3, at="VFX_Ultimate", reach=90, width=7,
                   times=[0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75], tick="polarity flip, no hitstop"),
     motion=rise("VFX_Rise", "VFX_Ultimate", 10, 3.0),
+    # the hold: the beam locked on the painted target for 1.2 s at half width
+    release_strike=strike("line", knock="none", power=3, at="VFX_Ultimate", reach=90, width=3.5, track=1.2,
+                          tick="polarity flip, no hitstop"),
     hold_fx=[FX("charge", anchor="root", size=3.0, dur=0.4, loop=True, color="main"),
              FX("tether", anchor="hands", dist=40, width=0.5, dur=0.4, loop=True, color="main")],
 )

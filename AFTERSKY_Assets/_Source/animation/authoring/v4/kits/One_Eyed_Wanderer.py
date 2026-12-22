@@ -216,6 +216,7 @@ Z = Move(
     ], notes="Javelin cocked, two crossover steps, the throw, a one-leg follow-through, standing square; recast: reach "
              "back and catch it as it tears home; a twirl, the staff."),
     strike=strike("line", knock="back", power=10, reach=110, width=5, homing=True, returns=True),
+    release_strike=strike("circle", knock="down", power=10, radius=25, origin="target", given=5),
     hold_fx=[FX("zone", anchor="front", dist=40, radius=25, dur=0.4, loop=True, runes=True, color="second"),
              FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main")] + rune_light("second"),
 )
@@ -296,6 +297,8 @@ X = Move(
              "spinning dismount; recast: whistle the steed round to ride them down; a low guard."),
     strike=strike("line", knock="up", power=10, reach=60, width=8, launch=6),
     motion=dash("VFX_Dash", "VFX_Dismount", 60),
+    release_strike=strike("circle", knock="none", power=10, at="Impact", radius=15, root=1.0),
+    release_motion=leap("VFX_Dash", "Impact", 70, 45),
     hold_fx=[FX("burst", anchor="feet", size=1.2, count=6, dur=0.4, loop=True, color="rim", motif="smoke"),
              FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="main")] + rune_light("second"),
 )
@@ -394,6 +397,7 @@ C = Move(
     ], notes="Kneel and drive the spear in, wrench it free, fling a fist up as the branch hoists them; recast: drag the "
              "fist down and the branch whips them into the ground; the fist before his face."),
     strike=strike("circle", knock="up", power=10, radius=10, centre=20, launch=10, stun=1.0),
+    release_strike=strike("circle", knock="down", power=14, at="Impact", radius=20),
     hold_fx=[FX("zone", anchor="feet", radius=12, dur=0.4, loop=True, runes=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")] + rune_light("main"),
 )
@@ -508,6 +512,7 @@ V = Move(
     ], notes="Horn call, the spear wheeled overhead, driven down twice as the nine dive; recast: the spear swung onto "
              "the one he names and one two-handed drive; a salute to the sky."),
     strike=strike("circle", knock="down", power=6, radius=40, centre=40),
+    release_strike=strike("circle", knock="none", power=0, radius=20, damage=False, ward_s=3, allies=True),
     hold_fx=[FX("ring", anchor="feet", radius=20, dur=0.4, width=1.2, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")] + rune_light("second"),
 )

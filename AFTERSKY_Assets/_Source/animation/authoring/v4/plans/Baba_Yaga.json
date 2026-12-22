@@ -17,12 +17,12 @@
       "recasts": [
         {
           "name": "Sweep My Tracks",
-          "desc": "0.6 s window: she turns her back and sweeps her trail with two brisk strokes, and a pale dust trail lies along the 35 studs she lurched for 4 s: every enemy who is in it or walks through it gets Sweep the Yard (Light). Skip it to keep the 20% refund. (v4's track-sweep, cut into a recast.)",
+          "desc": "0.6 s window: she turns her back and sweeps her trail with two brisk strokes, and a pale dust trail lies along the 35 studs she lurched for 4 s: every enemy who is in it or walks through it gets Sweep the Yard (no damage, no hitstop). Skip it to keep the 20% refund. (v4's track-sweep, cut into a recast.)",
           "new": true
         }
       ],
       "tail": "She cackles, head thrown back, a clawed hand up.",
-      "hitstop": "The bonk Medium; the sweep Light.",
+      "hitstop": "The bonk Medium; the sweep deals no damage (it only hangs the chore).",
       "warning": "The squat on the pestle with the broom charm glowing, then the mortar's creak and lurch: sidestep the straight line. If the broom icon is over you, keep moving."
     },
     "X": {
@@ -36,7 +36,7 @@
       "stage1": "She lifts the skull lantern high on tiptoe while its eyes kindle (skull_hum), then thrusts it out at 0.52 s: twin eye-beams stare at every Cursed enemy within 50 studs (tier 3 each, tier 4 if they broke 2+ chores in the last 8 s; Medium + Payoff), spending their Curse; she sweeps the stare right and left (Light ticks on any she missed). Enemies who kept their chores are untouched: lock 1.18 s. Hold: C_Release, the skull planted on a bone stake with a thump; for 6 s it watches a 30-stud circle and strikes anyone who breaks a chore inside (+1 tier).",
       "recasts": [],
       "tail": "Cradling the skull lantern under her chin, she cackles into its glow.",
-      "hitstop": "The stare Medium + Payoff; the sweeps Light; the stake's thump a short freeze.",
+      "hitstop": "The stare Medium + Payoff; the sweeps Light; the stake's thump deals no damage (it arms the watch).",
       "warning": "The skull raised high with its eyes kindling. Keep your chores and it can't touch you; break line of sight, or smash the planted skull with one strong hit."
     },
     "V": {
@@ -57,7 +57,7 @@
       "recasts": [
         {
           "name": "My Dark Night",
-          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out the night falls by itself): she hides her face in her cloak and spins it open, and the Black rider drags 4 s of darkness over the ring (enemy sight 15 studs) in which every broken chore curses twice. Recast at once to catch enemies still inside the fence, or wait for the White rider's Ask No Questions to make them break it. Tier 5 total, capped at 60% of a same-level player's max HP.",
+          "desc": "Any time in the 2 s after the Red rider, as the design spaces the riders (when it runs out the night falls by itself): she hides her face in her cloak and spins it open, and the Black rider drags 4 s of darkness over the ring (enemy sight 15 studs) in which every broken chore curses twice. Recast at once to catch enemies still inside the fence, or wait for the White rider's Ask No Questions to make them break it. Tier 5 total, capped at 60% of a same-level player's max HP.",
           "new": true
         }
       ],
@@ -175,30 +175,130 @@
     }
   ],
   "sounds": [
-    {"id": "baba_yaga/pestle_bonk", "group": "impact", "desc": "A heavy wooden pestle bonk with a puff of dusty bone."},
-    {"id": "baba_yaga/broom_swish", "group": "swing", "desc": "A birch broom whisking hard across the ground."},
-    {"id": "baba_yaga/mortar_lurch", "group": "swing", "desc": "A wooden mortar thudding off the ground and lurching forward with a creak."},
-    {"id": "baba_yaga/mortar_creak", "group": "loop", "desc": "The flying mortar: creaking wood, rushing air and a soft witchfire flutter."},
-    {"id": "baba_yaga/chore_set", "group": "state", "desc": "A knock on wood and a tiny cracked bell: a chore is hung (the icon appears)."},
-    {"id": "baba_yaga/chore_broken", "group": "state", "desc": "A stove door slamming and a rattle of bones: a chore is broken, the curse lands."},
-    {"id": "baba_yaga/chore_kept", "group": "state", "desc": "A soft birch-chime and a rustle of leaves: a chore kept, the gift given."},
-    {"id": "baba_yaga/cursed", "group": "loop", "desc": "A low bone-rattle and green fire crackle on a Cursed enemy near her."},
-    {"id": "baba_yaga/sniff", "group": "state", "desc": "Two sharp sniffs and a low hum: she smells a Cursed soul (the text cue 'Fie, fie!')."},
-    {"id": "baba_yaga/seeds_fling", "group": "swing", "desc": "A dry spray of seeds and dirt rattling across the ground."},
-    {"id": "baba_yaga/hands_press", "group": "impact", "desc": "The earth cracking and a deep heavy press as the pale hands slam down."},
-    {"id": "baba_yaga/skull_hum", "group": "telegraph", "desc": "A rising two-note hum as the skull's eyes kindle green: heard 50 studs out."},
-    {"id": "baba_yaga/skull_stare", "group": "impact", "desc": "Twin humming beams and a sizzle as the stare lands."},
-    {"id": "baba_yaga/hut_cluck", "group": "telegraph", "desc": "A giant cluck and thudding three-toed strides getting closer: the hut is coming, 1 s."},
-    {"id": "baba_yaga/hut_stomp", "group": "impact", "desc": "A huge scaly foot slamming down, shutters clapping, chimney puffing."},
-    {"id": "baba_yaga/hut_kick", "group": "impact", "desc": "A whooshing chicken-leg kick and a solid thump."},
-    {"id": "baba_yaga/fence_rise", "group": "telegraph", "desc": "Bones clattering up out of the earth in a ring, skull lanterns lighting one by one: heard across the arena."},
-    {"id": "baba_yaga/rider_white", "group": "impact", "desc": "Hoofbeats and a bright dawn chord as the White rider passes."},
-    {"id": "baba_yaga/rider_red", "group": "impact", "desc": "Galloping hooves and a roar of sunfire as the Red rider detonates the Cursed."},
-    {"id": "baba_yaga/rider_black", "group": "impact", "desc": "Slow heavy hoofbeats and a hush as the Black rider drags the night in."},
-    {"id": "baba_yaga/payoff", "group": "payoff", "desc": "The payoff sting: a rattle of bones snapping into a bright witchfire whoosh."},
-    {"id": "baba_yaga/hero_X", "group": "impact", "desc": "The three pairs of pale hands bursting out of the ground: cracking earth and a rush of air."},
-    {"id": "baba_yaga/hero_V", "group": "impact", "desc": "The hut landing: timber creaking, a huge flap of wings, scaly legs thudding."},
-    {"id": "baba_yaga/hero_F", "group": "impact", "desc": "The Red rider's horse thundering through: hooves, flame and a long whinny."},
-    {"id": "baba_yaga/hero_Awaken", "group": "impact", "desc": "The Bone Mother rising: a deep wooden groan and a gust through birch leaves."}
+    {
+      "id": "baba_yaga/pestle_bonk",
+      "group": "impact",
+      "desc": "A heavy wooden pestle bonk with a puff of dusty bone."
+    },
+    {
+      "id": "baba_yaga/broom_swish",
+      "group": "swing",
+      "desc": "A birch broom whisking hard across the ground."
+    },
+    {
+      "id": "baba_yaga/mortar_lurch",
+      "group": "swing",
+      "desc": "A wooden mortar thudding off the ground and lurching forward with a creak."
+    },
+    {
+      "id": "baba_yaga/mortar_creak",
+      "group": "loop",
+      "desc": "The flying mortar: creaking wood, rushing air and a soft witchfire flutter."
+    },
+    {
+      "id": "baba_yaga/chore_set",
+      "group": "state",
+      "desc": "A knock on wood and a tiny cracked bell: a chore is hung (the icon appears)."
+    },
+    {
+      "id": "baba_yaga/chore_broken",
+      "group": "state",
+      "desc": "A stove door slamming and a rattle of bones: a chore is broken, the curse lands."
+    },
+    {
+      "id": "baba_yaga/chore_kept",
+      "group": "state",
+      "desc": "A soft birch-chime and a rustle of leaves: a chore kept, the gift given."
+    },
+    {
+      "id": "baba_yaga/cursed",
+      "group": "loop",
+      "desc": "A low bone-rattle and green fire crackle on a Cursed enemy near her."
+    },
+    {
+      "id": "baba_yaga/sniff",
+      "group": "state",
+      "desc": "Two sharp sniffs and a low hum: she smells a Cursed soul (the text cue 'Fie, fie!')."
+    },
+    {
+      "id": "baba_yaga/seeds_fling",
+      "group": "swing",
+      "desc": "A dry spray of seeds and dirt rattling across the ground."
+    },
+    {
+      "id": "baba_yaga/hands_press",
+      "group": "impact",
+      "desc": "The earth cracking and a deep heavy press as the pale hands slam down."
+    },
+    {
+      "id": "baba_yaga/skull_hum",
+      "group": "telegraph",
+      "desc": "A rising two-note hum as the skull's eyes kindle green: heard 50 studs out."
+    },
+    {
+      "id": "baba_yaga/skull_stare",
+      "group": "impact",
+      "desc": "Twin humming beams and a sizzle as the stare lands."
+    },
+    {
+      "id": "baba_yaga/hut_cluck",
+      "group": "telegraph",
+      "desc": "A giant cluck and thudding three-toed strides getting closer: the hut is coming, 1 s."
+    },
+    {
+      "id": "baba_yaga/hut_stomp",
+      "group": "impact",
+      "desc": "A huge scaly foot slamming down, shutters clapping, chimney puffing."
+    },
+    {
+      "id": "baba_yaga/hut_kick",
+      "group": "impact",
+      "desc": "A whooshing chicken-leg kick and a solid thump."
+    },
+    {
+      "id": "baba_yaga/fence_rise",
+      "group": "telegraph",
+      "desc": "Bones clattering up out of the earth in a ring, skull lanterns lighting one by one: heard across the arena."
+    },
+    {
+      "id": "baba_yaga/rider_white",
+      "group": "impact",
+      "desc": "Hoofbeats and a bright dawn chord as the White rider passes."
+    },
+    {
+      "id": "baba_yaga/rider_red",
+      "group": "impact",
+      "desc": "Galloping hooves and a roar of sunfire as the Red rider detonates the Cursed."
+    },
+    {
+      "id": "baba_yaga/rider_black",
+      "group": "impact",
+      "desc": "Slow heavy hoofbeats and a hush as the Black rider drags the night in."
+    },
+    {
+      "id": "baba_yaga/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: a rattle of bones snapping into a bright witchfire whoosh."
+    },
+    {
+      "id": "baba_yaga/hero_X",
+      "group": "impact",
+      "desc": "The three pairs of pale hands bursting out of the ground: cracking earth and a rush of air."
+    },
+    {
+      "id": "baba_yaga/hero_V",
+      "group": "impact",
+      "desc": "The hut landing: timber creaking, a huge flap of wings, scaly legs thudding."
+    },
+    {
+      "id": "baba_yaga/hero_F",
+      "group": "impact",
+      "desc": "The Red rider's horse thundering through: hooves, flame and a long whinny."
+    },
+    {
+      "id": "baba_yaga/hero_Awaken",
+      "group": "impact",
+      "desc": "The Bone Mother rising: a deep wooden groan and a gust through birch leaves."
+    }
   ]
 }

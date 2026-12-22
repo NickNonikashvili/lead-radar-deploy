@@ -190,6 +190,7 @@ Z = Move(
         K(0.3, _SHOULDER, ease="inout", hold=0.2),
     ], notes="Hold release: the moon at the front when he lets go, whipped out charged - 80 studs, one tier higher."),
     strike=strike("point", knock="none", power=0, at="Release", radius=5, centre=55),
+    release_strike=strike("point", knock="none", power=0, at="Release", radius=5, centre=80),
     hold_fx=[FX("ring", anchor="root", radius=5, width=0.6, dur=0.4, loop=True, air=True, color="second"),
              FX("charge", anchor="tip", size=2.2, dur=0.4, loop=True, color="main")],
 )
@@ -270,6 +271,7 @@ X = Move(
                  one_hand=True, L=(0.4, 0.5, -0.35, 0.35), feet=stand(0.65)), ease="inout", hold=0.2),
     ], notes="Hold: the pendulum hung from a point up to 30 studs away (4 s, 20-stud arc); he counts his pulse."),
     strike=strike("cone", knock="back", power=2, reach=22, angle=120),
+    release_strike=strike("circle", knock="back", power=8, at="Release", radius=10, centre=30),
     hold_fx=[FX("tether", anchor="hands", dist=14, width=0.7, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="second")],
 )
@@ -345,8 +347,10 @@ C = Move(
         K(0.3, _SHOULDER, ease="inout", hold=0.15),
     ], notes="Hold: Callisto bowled down the ramp instead - it scouts 60 studs, reveals everyone near its path and "
              "marks the first enemy, then returns."),
-    strike=strike("line", knock="back", power=15, reach=45, width=8),
+    strike=strike("line", knock="back", power=15, at="Impact", reach=45, width=8),
     motion=dash("VFX_Dash", "Impact", 45),
+    release_strike=strike("line", knock="none", power=0, at="Release", reach=60, width=6, damage=False),
+    release_motion=False,
     hold_fx=[FX("beam", anchor="tip", length=30, width=2.5, dur=0.4, loop=True, color="main"),
              FX("shield", anchor="root", radius=3.5, dur=0.4, loop=True, color="second")],
 )
@@ -427,6 +431,7 @@ V = Move(
                  aim=(0.05, 1, 0.05), one_hand=True, L=BROW_L, feet=stand(0.75)), ease="inout", hold=0.3),
     ], notes="Hold: the image focused to a 10-stud lens point and dragged for 2 s at walking pace."),
     strike=strike("circle", knock="none", power=0, radius=15, centre=30),
+    release_strike=strike("circle", knock="none", power=0, at="Release", radius=5, centre=30),
     hold_fx=[FX("zone", anchor="front", dist=12, radius=5, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="second")],
 )

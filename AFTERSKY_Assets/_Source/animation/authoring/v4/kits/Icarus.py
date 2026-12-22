@@ -213,6 +213,9 @@ Z = Move(
     selector="airborne", tap_variant="Ground",
     strike=strike("circle", knock="up", power=15, radius=12, centre=0),
     motion=rise("VFX_Rise", "VFX_Flare", 45, hold=1.0),
+    # the hold: a 0.8 s crouch, then he rockets 90 studs up and the takeoff gust hits an 18-stud ring (+25 Heat)
+    release_strike=strike("circle", knock="up", power=15, radius=18, centre=0),
+    release_motion=rise("VFX_Rise", "VFX_Flare", 90, hold=1.0),
     hold_fx=[FX("ring", anchor="feet", radius=12, width=1.0, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="feet", size=2.6, dur=0.4, loop=True, color="main")],
 )
@@ -266,6 +269,8 @@ X = Move(
     ], notes="Kneads the wax, presses his thumb in, flicks it 65 studs at 0.75 s, balances, a fist pump on the splat "
              "(stage 1, 1.3 s); tail: dusts off his hands."),
     strike=strike("circle", knock="none", power=4, radius=4, centre=65, hot_radius=12, root=1.0, hot_root=1.5),
+    # the hold: a big glob dropped straight below him, a 16-stud splash, root 1.2 s, Sealed dashes 50% shorter
+    release_strike=strike("circle", knock="none", power=4, radius=16, centre=0, below=True, root=1.2, dash_cut=0.5),
     hold_fx=[FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="drop")],
 )
@@ -318,6 +323,9 @@ C = Move(
     ], notes="Hugs himself shaking with heat, bursts open in a star jump (a ring of steam at 0.65 s), lands (stage 1, "
              "1.1 s); tail: shakes off feathers, pants."),
     strike=strike("circle", knock="back", power=15, radius=20, centre=0),
+    # the hold: he skims the sea, racing 50 studs low; everyone he passes is hit and slowed 30% for 2 s
+    release_strike=strike("line", knock="none", power=4, reach=50, width=10, slow=0.3, douse=True),
+    release_motion=dash("VFX_Vent", "Land", 50),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.6, count=6, dur=0.4, loop=True, color="second", motif="smoke")],
 )
@@ -391,6 +399,9 @@ V = Move(
              "sunbeam (stage 1, 1.4 s); recast: Higher Still, two wingbeats and a second thrust; tail: drifts down."),
     strike=strike("circle", knock="down", power=12, radius=11, centre=0),
     motion=rise("VFX_Climb", "VFX_Sunbeam", 70, hold=0.8),
+    # the hold climbs on to 110 studs for the second thrust: the pillar widens to 32 studs and strikes twice
+    release_strike=strike("circle", knock="down", power=12, radius=16, centre=0),
+    release_motion=rise("VFX_Climb", "VFX_Sunbeam2", 110, hold=0.8),
     hold_fx=[FX("rays", anchor="feet", radius=20, count=7, height=120, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -426,7 +437,7 @@ F = Move(
                   L=(-0.8, 0.2, 0.2, 1), legs=STAR_AIR, air=True), ease="out", hold=0.3, tremble=0.8,
           fx=[FX("burst", anchor="hand_r", size=2.0, count=16, dur=0.8, color="core", motif="star"),
               FX("aura", anchor="root", size=2.4, dur=8.0, color="main")]),
-        Cut("Let Go", window=1.5,
+        Cut("Let Go", window=1.5, reoffer=7.5,
             strike=strike("circle", knock="back", power=25, at="VFX_Ultimate", radius=45, centre=0, stun_centre=1.3),
             motion=leap("VFX_Fall", "Impact", 60, 6),
             notes="Let the wings go now instead of after the 8 s glory phase: the feathers peel away and he falls "
@@ -474,6 +485,9 @@ F = Move(
              "under super armour); recast Let Go (or after 8 s): the wings come apart, a comet dive, the crash; "
              "tail: bare arms."),
     strike=strike("circle", knock="none", power=2, radius=12, centre=0),
+    # the hold lets go at once, skipping the glory phase: the comet dive and a bigger, 55-stud crash
+    release_strike=strike("circle", knock="back", power=25, at="VFX_Ultimate", radius=55, centre=0, stun_centre=1.3),
+    release_motion=leap("VFX_Fall", "Impact", 60, 6),
     hold_fx=[FX("charge", anchor="head", size=3.0, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="head", radius=6, width=1.0, dur=0.4, air=True, loop=True, color="main")],
 )

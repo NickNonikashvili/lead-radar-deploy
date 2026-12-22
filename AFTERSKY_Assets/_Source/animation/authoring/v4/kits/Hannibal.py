@@ -247,6 +247,8 @@ X = Move(
     ], notes="Twirls the falcata overhead like a torch, flings it forward, points after the herd (stage 1); recast: "
              "Turn the Herd, the brand wheeled and brought down, the herd back past him as he kneels; tail: guard."),
     strike=strike("point", knock="up", power=7, at="VFX_Summon", radius=17.5, centre=20),
+    release_strike=strike("point", knock="up", power=7, at="VFX_Summon", radius=17.5, centre=20, arc=50,
+                          far_side=True, warn=0.8),
     hold_fx=[FX("charge", anchor="tip", size=2.2, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="feet", size=2.2, count=10, dur=0.4, loop=True, color="main", motif="ember")],
 )
@@ -346,6 +348,8 @@ C = Move(
              "everyone along it down), then he charges down the open road and slides out on the ice."),
     strike=strike("line", knock="up", power=6, reach=35, width=8),
     motion=dash("VFX_Dash", "Impact", 35),
+    release_strike=strike("line", knock="down", power=6, at="VFX_Fissure", reach=35, width=8, charge_knock="up",
+                          charge_launch=6),
     hold_fx=[FX("burst", anchor="front", dist=10, size=2.4, count=10, dur=0.4, loop=True, color="main", motif="smoke"),
              FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="second")],
 )
@@ -399,6 +403,8 @@ V = Move(
     ], notes="Arms spread in a crescent, he gives ground, shield then sword slam shut from both sides, the cavalry "
              "thrust seals it (stage 1, all three sides); tail: sword and shield crossed."),
     strike=strike("circle", knock="pull", power=10, at="VFX_Impact", radius=20, centre=30),
+    release_strike=strike("circle", knock="pull", power=10, at="VFX_Impact", radius=20, centre=30, draw=20,
+                          bow=1.5),
     hold_fx=[FX("tether", anchor="hands", dist=30, width=0.8, dur=0.4, loop=True, color="second"),
              FX("ring", anchor="front", dist=30, radius=20, width=0.9, dur=0.4, loop=True, color="main")],
 )

@@ -120,6 +120,7 @@ Z = Move(
     ], notes="Opens her cloak low, flings the hare out to the carnyx, tracks its zig-zag with the spear point (stage 1, "
              "1.1 s); tail: the war-cry."),
     strike=strike("line", knock="none", power=6, reach=60, width=10, at="Release"),
+    release_strike=strike("circle", knock="none", power=8, radius=12, centre=60, steer=2.5, foretell=8.0),
     hold_fx=[FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.3, dur=0.4, loop=True, color="second")],
 )
@@ -180,6 +181,9 @@ X = Move(
              "Over the Rail, two thrusts at the launched target; tail: the car fades."),
     strike=strike("line", knock="up", power=9, reach=40, width=10),
     motion=dash("VFX_Dash", "Impact", 40),
+    release_strike=strike("circle", knock="back", power=12, at="Impact", radius=16, centre=40, knockback=14,
+                          driverless=True),
+    release_motion=dict(leap("VFX_Dash", "Impact", 12, 4), dir="side"),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="main"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="second")],
 )
@@ -294,6 +298,7 @@ V = Move(
     ], notes="Fire run down the spear, a javelin run-up, the hurl, the streets race out under her raised torch (stage "
              "1, 1.4 s); the block collapses 0.8 s after the streets; tail: her fist closes, torch high."),
     strike=strike("circle", knock="up", power=10, radius=30, centre=50, at="VFX_Collapse"),
+    release_strike=strike("line", knock="up", power=10, reach=60, width=10, along="hare_trail"),
     hold_fx=[FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="main"),
              FX("tether", anchor="hand_r", dist=50, width=0.6, dur=0.4, loop=True, color="second")],
 )

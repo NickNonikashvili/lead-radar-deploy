@@ -141,6 +141,11 @@ Z = Move(
              "(stage 1, 1.1 s); tail: he exhales on his knees."),
     strike=strike("cone", knock="up", power=5, reach=14, angle=60),
     motion=dash("VFX_Plod", "VFX_Step3", 15),
+    # the hold keeps plodding (up to 6 steps): each step widens the wedge 2 studs; at 10 Steady the last step cracks a
+    # 24-stud fissure that knocks down. The release clip starts on the first stomp, so it travels the last two steps.
+    release_strike=strike("cone", knock="up", power=5, reach=14, angle=60, widen_per_step=2, max_steps=6,
+                          fissure_radius=24, fissure_steady=10),
+    release_motion=dash("VFX_Step1", "VFX_Step3", 10),
     hold_fx=[FX("ring", anchor="feet", radius=5, width=1.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.6, count=6, dur=0.4, loop=True, color="accent", motif="dust")],
 )
@@ -207,6 +212,8 @@ X = Move(
     ], notes="The fox's flag drops at 0.4 s: arms out, two hauls to the starting line (stage 1, 1.1 s); recast on "
              "hit: False Start, fists on the line pop them up; tail: a polite bow."),
     strike=strike("line", knock="pull", power=12, reach=40, width=8),
+    # the hold: the fox paints a 60-stud racetrack for 6 s (enemies on it slowed 20%); nothing is hauled or hurt
+    release_strike=strike("line", knock="none", power=0, reach=60, width=10, slow=0.2, duration=6, damage=False),
     hold_fx=[FX("burst", anchor="front", dist=6, size=1.6, count=6, dur=0.4, loop=True, color="accent", motif="dust"),
              FX("charge", anchor="hands", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -258,6 +265,8 @@ C = Move(
     ], notes="Into his shell as the ring grows (0.6 s), a starfish jump and a sit-down shell slam, up into a squat "
              "(stage 1, 1.35 s); tail: up with his arms folded."),
     strike=strike("circle", knock="down", power=10, radius=12, centre=0, per_steady=2, max_radius=32),
+    # the hold keeps the pace instead (5 s: Steady can't be reset, 20% less damage taken): no slam damage
+    release_strike=strike("circle", knock="none", power=0, radius=12, centre=0, duration=5, damage=False),
     hold_fx=[FX("ring", anchor="feet", radius=14, width=1.2, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.6, dur=0.4, loop=True, color="main")],
 )
@@ -290,12 +299,12 @@ V = Move(
         _sway(-12, label="gather", hold=0.1),
         _sway(12),
         Cut("Lullaby", window=0.8,
-            strike=strike("circle", knock="none", power=1, radius=25, centre=30, slow=0.45),
+            strike=strike("circle", knock="none", power=0, radius=25, centre=30, slow=0.45, damage=False),
             notes="Keep rocking (0.8 s): two more snore waves deepen the zone's slow to 45%. Skip it to walk into the "
                   "zone yourself and bank +2 Steady a second."),
         _sway(-12, dt=0.3, hold=0.05, sfx=["the_tortoise/lullaby"]),
         _sway(12, dt=0.3, hold=0.05),
-        Cut("Wake Up!", window=0.7,
+        Cut("Wake Up!", window=0.7, reoffer=2.0,
             strike=strike("circle", knock="down", power=10, radius=25, centre=30),
             notes="Arms wide and a CLAP: the hare jolts awake now, not at 4 s, and bowls over everyone with 2+ "
                   "Drowsy (knockdown 1 s). Skip it and it naps on to 4 s."),
@@ -323,7 +332,9 @@ V = Move(
           fx=[FX("burst", anchor="front", dist=30, size=4.0, count=24, dur=1.6, color="accent", motif="dust")]),
     ], notes="A pillow at his cheek (the hare sleeps), one rock each way (stage 1, 1.15 s); recast: Lullaby, two more "
              "sways; recast: Wake Up!, arms wide and CLAP; tail: a belly laugh."),
-    strike=strike("circle", knock="none", power=1, radius=25, centre=30, slow=0.3),
+    strike=strike("circle", knock="none", power=0, radius=25, centre=30, slow=0.3, damage=False),
+    # the hold (6+ Steady): the zone centres on him and follows him; the wake-up hits tier 5 on 3 Drowsy
+    release_strike=strike("circle", knock="down", power=10, at="VFX_Wake", radius=25, centre=0, follow=True),
     hold_fx=[FX("ring", anchor="front", dist=30, radius=25, width=1.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="front", dist=30, size=1.6, count=6, dur=0.4, loop=True, color="second",
                 motif="note")],
@@ -383,7 +394,7 @@ F = Move(
               FX("burst", anchor="feet", size=5.0, count=36, dur=1.2, color="accent", motif="dust"),
               FX("shake", intensity=0.8, dur=0.4)]),
         K(0.3, _CHAMP, ease="inout", hold=0.15),
-        Cut("Break the Ribbon", window=1.5,
+        Cut("Break the Ribbon", window=1.5, reoffer=17.0,
             strike=strike("circle", knock="none", power=8, at="VFX_Ultimate", radius=60, centre=0, stun_centre=1.4),
             notes="Plod to the ribbon and burst through it: a 60-stud quake (tier 5 total, 1.4 s stun at its centre). "
                   "Skip it to keep walking as the Champion and raise milestones."),

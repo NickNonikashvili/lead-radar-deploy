@@ -184,6 +184,7 @@ Z = Move(
     ], notes="The hood sways, the head darts and spits, a finger raised as the count begins; recast: the finger wags "
              "the fang-marks out and the fist snaps shut on the ninth."),
     strike=strike("line", knock="back", power=10, reach=60, width=8.6),
+    release_strike=strike("cone", knock="none", power=0, reach=30, angle=60, damage=False, linger=3, steps_from=6),
     hold_fx=[FX("cone", anchor="front", length=30, angle=60, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="head", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -265,6 +266,7 @@ X = Move(
              "recast: up into a rising two-fanged bite."),
     strike=strike("line", knock="up", power=10, reach=50, width=8, launch=8),
     motion=dash("VFX_Dash", "Land", 50),
+    release_strike=strike("circle", knock="up", power=10, radius=10, origin="cursor", launch=8),
     hold_fx=[FX("zone", anchor="feet", radius=10, dur=0.4, loop=True, color="accent"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )
@@ -356,7 +358,8 @@ C = Move(
           fx=[FX("burst", anchor="root", size=2.4, count=18, dur=1.6, color="main", motif="smoke")]),
     ], notes="Sits like a cat, washes a paw twice, lifts it a little when struck, settles; recast: the hips-high "
              "stretch and an airborne spinning sweep that closes the circle, landing on one hand."),
-    strike=strike("circle", knock="none", power=6, radius=7, stun=0.8, counter=True),
+    strike=strike("circle", knock="none", power=0, radius=7, stun=0.8, counter=True, damage=False),
+    release_strike=strike("circle", knock="back", power=10, radius=25, loop=True, encircle=True),
     hold_fx=[FX("shield", anchor="root", radius=7, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=25, dur=0.4, loop=True, color="second")],
 )
@@ -546,6 +549,8 @@ F = Move(
              "into the serpent: head strike, tail sweep, two squeezes, the crush, the coiled hood held."),
     strike=strike("circle", knock="back", power=15, at="VFX_Ultimate", radius=120, form_s=12, tighten=15,
                   tighten_every=3, gap_s=1.5),
+    release_strike=strike("circle", knock="back", power=15, at="VFX_Ultimate", radius=80, form_s=9, tighten=15,
+                          tighten_every=3, gap_s=0),
     hold_fx=[FX("field", anchor="feet", radius=80, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="second")],
 )

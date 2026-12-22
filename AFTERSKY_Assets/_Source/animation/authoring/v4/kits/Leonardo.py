@@ -155,7 +155,7 @@ Z = Move(
         K(0.16, S(lt=(8, 8, 0), lt_p=(0, -0.45, 0), ut=(8, 6, 0), head=(-6, 14, 0), R=(0.45, 0.0, -0.6, 0.7),
                   rw=(-30, 0, 0), L=(-0.05, 0.35, -0.55, 0.55), lw=(0, 0, -70), feet=lunge("L", 1.1)), ease="out",
           hold=0.08),
-        Cut("Build", window=1.5,
+        Cut("Build", window=1.5, reoffer=20,
             strike=strike("cone", knock="none", power=2, reach=45, angle=50),
             notes="Within 12 studs of the blueprint: three strokes draw the frame and he conducts the real 33-barrel "
                   "organ gun into its first rank; it stays 8 s, firing a rank of 11 at the nearest enemy every 1.2 s."),
@@ -196,6 +196,7 @@ Z = Move(
     ], notes="Sketch: one stroke lays a rank of barrels, the quill flicked out - one rank fires (stage 1, 0.95 s); "
              "recast Build: three strokes draw the frame, the conductor's downbeat - the organ gun's first rank."),
     strike=strike("cone", knock="none", power=2, reach=40, angle=60),
+    release_strike=strike("cone", knock="back", power=8, reach=50, angle=60),
     hold_fx=[FX("charge", anchor="front", dist=6, size=2.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_r", size=0.8, count=5, dur=0.4, loop=True, color="main", motif="ink")],
 )
@@ -227,7 +228,7 @@ X = Move(
               FX("shake", intensity=0.5, dur=0.25)]),
         K(0.16, S(lt=(-4, 0, 0), lt_p=(0, -0.5, 0), ut=(0, 0, 0), head=(2, 0, 0), R=(0.8, -0.2, -0.3, 0.85),
                   rw=(0, 0, -40), L=(-0.8, -0.2, -0.3, 0.85), lw=(0, 0, 40), feet=wide(1.0)), ease="out", hold=0.1),
-        Cut("Build", window=1.5,
+        Cut("Build", window=1.5, reoffer=20,
             strike=strike("circle", knock="back", power=10, radius=20),
             notes="Within 12 studs of the blueprint: the turtle shell folds up over him and he drops into the "
                   "driver's seat - 6 s of 40% damage reduction, rams, and a cannon ring every 1 s (20 studs)."),
@@ -285,6 +286,7 @@ X = Move(
     ], notes="Hold (Mirror Writing): the shell built backward - he whirls like a top, four volleys flinging everyone "
              "within 8 studs outward, then wobbles dizzy."),
     strike=strike("circle", knock="up", power=6, radius=14),
+    release_strike=strike("circle", knock="back", power=10, radius=8),
     hold_fx=[FX("zone", anchor="feet", radius=14, dur=0.4, loop=True, color="main"),
              FX("shield", anchor="root", radius=7, dur=0.4, loop=True, color="second")],
 )
@@ -385,8 +387,10 @@ C = Move(
           fx=[FX("burst", anchor="hand_l", size=1.6, count=12, dur=1.2, color="main", motif="feather")]),
     ], notes="Sketch: wings drawn along his arms, snapped open, a beat down, LEAP and glide 3 s (stage 1, 1.3 s); "
              "recast Pyramid Drop: folds into the parachute and drops into a blueprint crater."),
-    strike=strike("circle", knock="none", power=2, radius=8),
+    strike=strike("circle", knock="none", power=0, radius=8, damage=False),
     motion=leap("VFX_Jump", "VFX_Glide", 12, 25),
+    release_strike=strike("circle", knock="down", power=6, at="Land", radius=10),
+    release_motion=leap("VFX_Jump", "VFX_Impact", 0, 25),
     hold_fx=[FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="feather")],
     variants={"Build": C_BUILD}, selector="blueprint", tap_variant="Sketch",
@@ -431,7 +435,7 @@ V = Move(
               FX("shake", intensity=0.5, dur=0.25)]),
         K(0.14, S(lt=(10, 0, 0), lt_p=(0, -0.5, 0), ut=(10, 0, 0), head=(-6, 0, 0), R=(0.5, 0.2, -0.3, 0.6),
                   L=(-0.4, 0.2, -0.6, 0.8), feet=lunge("L", 1.2)), ease="out"),
-        Cut("Build", window=1.5,
+        Cut("Build", window=1.5, reoffer=20,
             strike=strike("line", knock="back", power=10, reach=120, width=8),
             notes="Within 12 studs of the outline: it hardens into the real giant crossbow (10 s); three cranks and "
                   "the lever: a massive bolt 120 studs, piercing, pinning anyone within 10 studs of a wall."),
@@ -488,6 +492,7 @@ V = Move(
     ], notes="Hold (Mirror Writing): strung backward - the bolt trails a rope, hooks the first enemy and three reverse "
              "cranks winch them 40 studs back to the bow."),
     strike=strike("line", knock="none", power=0, at="Release", reach=80, width=6),
+    release_strike=strike("line", knock="pull", power=40, at="Release", reach=80, width=6),
     hold_fx=[FX("charge", anchor="front", dist=10, size=2.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=5, dur=0.4, loop=True, color="accent", motif="spark")],
 )
@@ -543,7 +548,7 @@ F = Move(
         # into the lion's stance: low and wide, claws ready
         K(0.2, S(lt=(-14, 0, 0), lt_p=(0, -0.7, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.5, 0.0, -0.7, 0.85),
                  rw=(60, 0, 0), L=(-0.5, 0.0, -0.7, 0.85), lw=(60, 0, 0), feet=wide(1.1)), ease="inout", hold=0.1),
-        Cut("Lilies", window=1.5,
+        Cut("Lilies", window=1.5, reoffer=20,
             strike=strike("cone", knock="none", power=0, reach=45, angle=60),
             notes="Any time in the 20 s form: the chest swings open like cathedral doors - lilies pour out in a "
                   "45-stud cone (allies heal 15%, enemies are struck and stunned 1.0 s) and the form ends."),

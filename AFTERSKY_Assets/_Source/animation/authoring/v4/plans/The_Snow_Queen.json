@@ -53,16 +53,16 @@
       "warning": "The frost crack shows the 70-stud line 0.8 s early: step off it, or melt a letter with fire to leave a gap."
     },
     "F": {
-      "stage1": "One slow arc of both arms raises the aurora (aurora_flare, the 1.2 s telegraph, super armour), a pirouette at 1.50 s lifts her palace of drifted-snow walls in a 70-stud ring for 10 s (Light), and two flicks free the living snowflake beasts (bears, hedgehogs and snakes) from the drifts. Inside, every enemy gains a heart splinter each second (max 3) and Shatter has no cooldown: lock 2.32 s, cinematic.",
+      "stage1": "One slow arc of both arms raises the aurora (aurora_flare, the 1.2 s telegraph, super armour), a pirouette at 1.50 s lifts her palace of drifted-snow walls in a 70-stud ring for 10 s (no damage), and two flicks free the living snowflake beasts (bears, hedgehogs and snakes) from the drifts. Inside, every enemy gains a heart splinter each second (max 3) and Shatter has no cooldown: lock 2.32 s, cinematic.",
       "recasts": [
         {
           "name": "The Third Kiss",
-          "desc": "Any time in the window (the lib gives 1.5 s; when it runs out she goes by herself, as the design's 'recast or wait'): she glides 25 studs in a low arabesque to the enemy with the most splinters, kisses her fingertips and blows the Third Kiss from a deep lunge: frozen 1.5 s with a frost rose on the brow (Ultimate + Payoff). Tier 5 total, capped at 60% of a same-level player's max HP.",
+          "desc": "Any time while the palace stands (open 9 s while she skates and casts; when it runs out she goes by herself, as the design's 'recast or wait'): she glides 25 studs in a low arabesque to the enemy with the most splinters, kisses her fingertips and blows the Third Kiss from a deep lunge: frozen 1.5 s with a frost rose on the brow (Ultimate + Payoff). Tier 5 total, capped at 60% of a same-level player's max HP.",
           "new": true
         }
       ],
       "tail": "She turns away, looking back over her shoulder, a hand lifted.",
-      "hitstop": "The walls Light; the Third Kiss Ultimate + Payoff.",
+      "hitstop": "The walls rise harmlessly (no damage, no hitstop); the Third Kiss Ultimate + Payoff.",
       "warning": "The aurora flare and the snow walls rising in a 70-stud ring: walk out through any wall (30% slow while crossing). Stay under 3 splinters and the kiss finds someone else."
     },
     "Awaken": {
@@ -167,29 +167,125 @@
     }
   ],
   "sounds": [
-    {"id": "the_snow_queen/glass_chime", "group": "impact", "desc": "A flicked shard of mirror chiming like a cracked bell: her M1s (false images are silent)."},
-    {"id": "the_snow_queen/glass_flick", "group": "swing", "desc": "A thin glassy whistle as the sliver leaves her fingertips."},
-    {"id": "the_snow_queen/sliver_ping", "group": "state", "desc": "A high glass ping: an eye splinter lodges."},
-    {"id": "the_snow_queen/heart_crack", "group": "state", "desc": "A low ice-crack: a heart splinter lodges."},
-    {"id": "the_snow_queen/splinter_three", "group": "state", "desc": "A creaking-ice whine on a target at 3 heart splinters."},
-    {"id": "the_snow_queen/sleigh_bells", "group": "loop", "desc": "Tiny sleigh bells and the hiss of ice runners under the glide."},
-    {"id": "the_snow_queen/tether_snap", "group": "swing", "desc": "A braid of frost cracking out like a whip."},
-    {"id": "the_snow_queen/toss", "group": "impact", "desc": "A tumbling thud on snow and a spray of ice."},
-    {"id": "the_snow_queen/mirror_hum", "group": "telegraph", "desc": "A rising glassy hum as every lodged splinter glows: heard 60 studs out."},
-    {"id": "the_snow_queen/shatter", "group": "impact", "desc": "A great mirror shattering, glitter raining down."},
-    {"id": "the_snow_queen/frozen", "group": "impact", "desc": "Ice snapping shut round a body with a hollow crystal knock."},
-    {"id": "the_snow_queen/pull_stream", "group": "loop", "desc": "A storm of silver needles whistling back into her hand."},
-    {"id": "the_snow_queen/frost_crack", "group": "telegraph", "desc": "A long crack racing across ice: V's line, 0.8 s ahead."},
-    {"id": "the_snow_queen/letter_rise", "group": "impact", "desc": "A jagged ice letter grinding up out of the lake."},
-    {"id": "the_snow_queen/word_chime", "group": "impact", "desc": "A deep crystal chime as the whole word locks and flashes (also her crowning)."},
-    {"id": "the_snow_queen/aurora_flare", "group": "telegraph", "desc": "A wide shimmering drone as the aurora flares: heard across the arena."},
-    {"id": "the_snow_queen/snow_walls", "group": "impact", "desc": "Drifts heaving up into walls with a soft, heavy whump."},
-    {"id": "the_snow_queen/snowflake_beasts", "group": "state", "desc": "A glittering tinkle as the crystal beasts shake free of the drifts."},
-    {"id": "the_snow_queen/kiss", "group": "state", "desc": "A soft frosty breath and a tinkle of ice: a kiss blown."},
-    {"id": "the_snow_queen/forget", "group": "state", "desc": "A muffled hush, like sound under snow: the Second Kiss takes their moves."},
-    {"id": "the_snow_queen/payoff", "group": "payoff", "desc": "The payoff sting: a cracked-bell chime blooming into a bright aurora chord."},
-    {"id": "the_snow_queen/hero_X", "group": "impact", "desc": "The swan sleigh appearing: a rush of wings and ringing bells."},
-    {"id": "the_snow_queen/hero_F", "group": "impact", "desc": "The ice palace towering up: a grinding crystal roar and wind through a hundred halls."},
-    {"id": "the_snow_queen/hero_Awaken", "group": "impact", "desc": "The aurora crown forming: a high shimmering swell and cracking lake-ice."}
+    {
+      "id": "the_snow_queen/glass_chime",
+      "group": "impact",
+      "desc": "A flicked shard of mirror chiming like a cracked bell: her M1s (false images are silent)."
+    },
+    {
+      "id": "the_snow_queen/glass_flick",
+      "group": "swing",
+      "desc": "A thin glassy whistle as the sliver leaves her fingertips."
+    },
+    {
+      "id": "the_snow_queen/sliver_ping",
+      "group": "state",
+      "desc": "A high glass ping: an eye splinter lodges."
+    },
+    {
+      "id": "the_snow_queen/heart_crack",
+      "group": "state",
+      "desc": "A low ice-crack: a heart splinter lodges."
+    },
+    {
+      "id": "the_snow_queen/splinter_three",
+      "group": "state",
+      "desc": "A creaking-ice whine on a target at 3 heart splinters."
+    },
+    {
+      "id": "the_snow_queen/sleigh_bells",
+      "group": "loop",
+      "desc": "Tiny sleigh bells and the hiss of ice runners under the glide."
+    },
+    {
+      "id": "the_snow_queen/tether_snap",
+      "group": "swing",
+      "desc": "A braid of frost cracking out like a whip."
+    },
+    {
+      "id": "the_snow_queen/toss",
+      "group": "impact",
+      "desc": "A tumbling thud on snow and a spray of ice."
+    },
+    {
+      "id": "the_snow_queen/mirror_hum",
+      "group": "telegraph",
+      "desc": "A rising glassy hum as every lodged splinter glows: heard 60 studs out."
+    },
+    {
+      "id": "the_snow_queen/shatter",
+      "group": "impact",
+      "desc": "A great mirror shattering, glitter raining down."
+    },
+    {
+      "id": "the_snow_queen/frozen",
+      "group": "impact",
+      "desc": "Ice snapping shut round a body with a hollow crystal knock."
+    },
+    {
+      "id": "the_snow_queen/pull_stream",
+      "group": "loop",
+      "desc": "A storm of silver needles whistling back into her hand."
+    },
+    {
+      "id": "the_snow_queen/frost_crack",
+      "group": "telegraph",
+      "desc": "A long crack racing across ice: V's line, 0.8 s ahead."
+    },
+    {
+      "id": "the_snow_queen/letter_rise",
+      "group": "impact",
+      "desc": "A jagged ice letter grinding up out of the lake."
+    },
+    {
+      "id": "the_snow_queen/word_chime",
+      "group": "impact",
+      "desc": "A deep crystal chime as the whole word locks and flashes (also her crowning)."
+    },
+    {
+      "id": "the_snow_queen/aurora_flare",
+      "group": "telegraph",
+      "desc": "A wide shimmering drone as the aurora flares: heard across the arena."
+    },
+    {
+      "id": "the_snow_queen/snow_walls",
+      "group": "impact",
+      "desc": "Drifts heaving up into walls with a soft, heavy whump."
+    },
+    {
+      "id": "the_snow_queen/snowflake_beasts",
+      "group": "state",
+      "desc": "A glittering tinkle as the crystal beasts shake free of the drifts."
+    },
+    {
+      "id": "the_snow_queen/kiss",
+      "group": "state",
+      "desc": "A soft frosty breath and a tinkle of ice: a kiss blown."
+    },
+    {
+      "id": "the_snow_queen/forget",
+      "group": "state",
+      "desc": "A muffled hush, like sound under snow: the Second Kiss takes their moves."
+    },
+    {
+      "id": "the_snow_queen/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: a cracked-bell chime blooming into a bright aurora chord."
+    },
+    {
+      "id": "the_snow_queen/hero_X",
+      "group": "impact",
+      "desc": "The swan sleigh appearing: a rush of wings and ringing bells."
+    },
+    {
+      "id": "the_snow_queen/hero_F",
+      "group": "impact",
+      "desc": "The ice palace towering up: a grinding crystal roar and wind through a hundred halls."
+    },
+    {
+      "id": "the_snow_queen/hero_Awaken",
+      "group": "impact",
+      "desc": "The aurora crown forming: a high shimmering swell and cracking lake-ice."
+    }
   ]
 }

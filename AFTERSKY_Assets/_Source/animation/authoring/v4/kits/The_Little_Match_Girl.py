@@ -176,6 +176,8 @@ Z = Move(
     ], notes="Hold: up out of the kneel into a barefoot dart 30 studs forward between two spectral coaches "
              "(trampling, knockback 10), a skid, a look back over her shoulder."),
     strike=strike("line", knock="none", power=6, at="Release", reach=35, width=6),
+    release_strike=strike("line", knock="back", power=10, reach=30, width=10),
+    release_motion=dash("VFX_Dash", "Land", 30),
     hold_fx=[FX("charge", anchor="hand_r", size=2.0, dur=0.4, loop=True, color="main"),
              FX("trail", anchor="root", dur=0.4, width=2.0, afterimages=2, loop=True, color="dark")],
 )
@@ -262,6 +264,7 @@ X = Move(
              "for 3 s); she points at it and hugs herself, free to run to it; 3 s later it vanishes in a 20-stud "
              "implosion (tier 4, pull 8)."),
     strike=strike("cone", knock="up", power=12, reach=25, angle=60),
+    release_strike=strike("circle", knock="none", power=2, radius=12, centre=40),
     hold_fx=[FX("aura", anchor="front", dist=6, size=1.6, dur=0.4, loop=True, color="accent"),
              FX("charge", anchor="front", dist=6, size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -345,6 +348,7 @@ C = Move(
     ], notes="Hold: the goose waddles a 15-stud circle round her as she turns on her toes pointing it on; its "
              "knife and fork fly out right, then left."),
     strike=strike("line", knock="down", power=9, reach=60, width=8),
+    release_strike=strike("circle", knock="down", power=4, radius=15),
     hold_fx=[FX("ring", anchor="feet", radius=15, dur=0.4, width=1.0, loop=True, color="main"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="accent")],
 )
@@ -429,6 +433,8 @@ V = Move(
     ], notes="Hold: she springs up to catch the falling star and rides it 50 studs along her aim, stretched flat "
              "in a trail of fire, landing in a 15-stud burst."),
     strike=strike("circle", knock="down", power=11, radius=40, centre=30),
+    release_strike=strike("line", knock="back", power=8, reach=50, width=15),
+    release_motion=dash("VFX_Dash", "Land", 50),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.4, afterimages=2, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="second")],
 )

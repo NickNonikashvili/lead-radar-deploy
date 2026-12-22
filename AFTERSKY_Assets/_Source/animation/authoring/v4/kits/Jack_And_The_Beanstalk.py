@@ -168,10 +168,9 @@ Z_TAP = Clip([
     K(0.12, S(lt=(-14, -18, 0), lt_p=(0, -0.7, 0), ut=(-8, -10, 0), head=(-22, 0, 0),
               L=(0.25, 0.55, -0.55, 0.5), lw=(10, 0, 0), R=(0.65, -0.5, 0.25, 0.9), aim=(0.3, 0.9, 0.2),
               one_hand=True, feet=lunge("R", 0.8)), ease="inout"),
-    Cut("Slide Down", window=1.5,
+    Cut("Slide Down", window=1.5, reoffer=10.0,
         strike=strike("circle", knock="back", power=5, radius=8),
-        notes="Press Z again while he is up on the crown (the stalk stands 10 s; game code keeps the recast open "
-              "that long): he slides the 45 studs down in 0.5 s and lands with a hatchet chop at the base (tier 1, "
+        notes="Press Z again while he is up on the crown (the recast stays offered for the stalk's 10 s): he slides the 45 studs down in 0.5 s and lands with a hatchet chop at the base (tier 1, "
               "8 studs). Staying up keeps him out of lock-on and gives his moves +25% range."),
     # he hops off the crown and grabs the stalk, hatchet held up out of the way
     K(0.1, S(lt=(4, 0, 0), lt_p=(0, 0.6, 0), ut=(2, 0, 0), head=(14, 0, 0), R=(0.3, 0.9, 0.2, 0.75),
@@ -209,6 +208,10 @@ Z = Move(
     strike=strike("circle", knock="back", power=10, radius=8),
     motion=rise("VFX_Erupt", "Land", 45, hold=1.0),
     release=opening(Z_TAP),
+    # hold: the bean thrown 40 studs grows sideways into an arching vine bridge; where it lands enemies take tier 2
+    # and are knocked aside 6 studs; he stays put and runs along the bridge himself (40% faster)
+    release_strike=strike("circle", knock="back", power=8, radius=8, centre=40),
+    release_motion=False,
     hold_fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.4, loop=True, color="main"),
              FX("cracks", anchor="feet", radius=6, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.2, dur=0.4, loop=True, color="second")],
@@ -257,7 +260,7 @@ X_TAP = Clip([
               aim=(0.3, 0.2, -0.9), one_hand=True, L=(-0.6, -0.1, -0.3, 0.85), feet=lunge("R", 1.0)),
       ease="inout", hold=0.06),
     Cut("That's the Thief!", window=0.6, on_hit=True,
-        strike=strike("point", knock="none", power=0, radius=4, centre=35),
+        strike=strike("point", knock="none", power=0, radius=4, centre=35, damage=False),
         notes="Only if the bag flattened someone: he points the hatchet at them and whistles up at the clouds. "
               "That enemy is Blamed: the Giant's next Fum stomps them whoever Jack hits after, and +15 Anger. "
               "Costs the 20% refund."),
@@ -283,6 +286,8 @@ X = Move(
     tap=X_TAP,
     strike=strike("circle", knock="down", power=10, radius=10, centre=35),
     release=opening(X_TAP),
+    # hold: dropped from above (15+ studs higher): a 16-stud crash at tier 4 that flattens everyone inside
+    release_strike=strike("circle", knock="down", power=14, radius=16, centre=15),
     hold_fx=[FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=4, dur=0.4, loop=True, color="main", motif="coin")],
 )
@@ -335,8 +340,10 @@ C = Move(
           fx=[FX("burst", anchor="front", dist=14, size=2.0, count=16, dur=1.2, color="second", motif="star")]),
     ], notes="Ducks into the pot under the hatchet-lid, peeks out and ducks back (stage 1); recast: springs out "
              "with a frisbee backhand swat; tail: watches the lid fly."),
-    # the pot itself: each bong dazes the attacker 0.4 s (game code; the S1 window marks the lid shutting)
-    strike=strike("circle", knock="none", power=0, radius=7),
+    # the pot itself: each bong dazes the attacker 0.4 s (game code; the S1 window marks the lid shutting, no damage)
+    strike=strike("circle", knock="none", power=0, radius=7, damage=False),
+    # hold: the copper flipped over an enemy within 10 studs and banged twice: trapped 1.0 s at tier 3
+    release_strike=strike("circle", knock="none", power=10, radius=5, centre=8),
     # hold (enemy within 10 studs): he heaves the copper up over his head, flips it down over them and bangs it twice
     release=Clip([
         K(0.2, S(lt=(10, 0, 0), lt_p=(0, -0.25, 0), ut=(10, 0, 0), head=(-10, 0, 0), R=(0.3, 0.95, 0.1, 0.9),
@@ -441,7 +448,9 @@ V = Move(
     ], notes="Kneels to set the harp, 'shh', tiptoes away (stage 1); recast: the shriek, hands over his ears; tail: "
              "points the hatchet at the storm."),
     # the harp's ring: everyone inside is Heard (revealed, their hits on Jack add Anger)
-    strike=strike("circle", knock="none", power=0, radius=26, centre=35),
+    strike=strike("circle", knock="none", power=0, radius=26, centre=35, damage=False),
+    # hold: the harp carried on his back plays for 5 s, then cries 'Master!' around him (20 studs, tier 4)
+    release_strike=strike("circle", knock="up", power=12, radius=20),
     hold_fx=[FX("ring", anchor="root", radius=10, dur=0.4, width=0.8, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=4, dur=0.4, loop=True, color="main", motif="note")],
 )
@@ -496,10 +505,9 @@ F = Move(
                  color="accent", color2="second"),
               FX("ring", anchor="front", dist=26, radius=18, dur=1.0, width=1.4, color="dark", delay=0.3),
               FX("shake", intensity=0.4, dur=0.3, delay=0.4)]),
-        Cut("Chop It Down!", window=1.5,
+        Cut("Chop It Down!", window=1.5, reoffer=6.0,
             strike=strike("circle", knock="back", power=15, at="VFX_Ultimate", radius=60),
-            notes="Press F again any time in the Giant's 6 s (game code keeps the recast open; it fires by itself at "
-                  "6 s): two chops and a leaping full-turn chop through the stalk; the Giant topples back and the "
+            notes="Press F again any time in the Giant's 6 s (it fires by itself at 6 s): two chops and a leaping full-turn chop through the stalk; the Giant topples back and the "
                   "cloudbank crashes over 60 studs (tier 5, knockback 20). Staggering him in the 0.6 s chop swing "
                   "stops the crash; super armour from the leap."),
         # wind-up: two hands, hatchet far back over the right shoulder, body coiled

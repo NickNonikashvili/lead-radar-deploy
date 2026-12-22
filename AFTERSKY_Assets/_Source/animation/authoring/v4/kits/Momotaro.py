@@ -194,6 +194,7 @@ Z = Move(
     ], notes="Ear to the river, a low skimming slash sends the peach bobbing off, two bobs to the drum as it bumps "
              "along (stage 1, 1.2 s); recast: Blossom Burst, the chiburi bursts it; tail: bobbing to the drum."),
     strike=strike("line", knock="none", power=3, reach=40, width=8),
+    release_strike=strike("point", knock="none", power=4, radius=4, centre=40, root=0.8, reveal=5),
     hold_fx=[FX("charge", anchor="tip", size=1.8, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=0.8, count=4, dur=0.4, loop=True, color="accent", motif="petal")],
 )
@@ -332,7 +333,8 @@ C = Move(
         K(0.3, tweak(_SHIKO_SQUAT, lt=(-8, 0, 0), lt_p=(0, -0.7, 0), head=(2, 0, 0)), ease="inout", hold=0.2),
     ], notes="A dumpling eaten at 0.4 s, the blossom aura flares, one shiko stomp (stage 1, 1.0 s); recast: Blossom "
              "Smash, a leaping two-handed smash; tail: the second shiko."),
-    strike=strike("circle", knock="back", power=2, radius=6),
+    strike=strike("circle", knock="back", power=2, radius=6, damage=False),
+    release_strike=strike("circle", knock="up", power=6, radius=12, centre=50, pecks=3, launch=5, reveal=4),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=0.8, count=4, dur=0.4, loop=True, color="main", motif="petal")],
 )
@@ -390,6 +392,7 @@ V = Move(
     ], notes="The sword levelled at the target (0.6 s), three signals send in the dog, the pheasant and the monkey, "
              "'kneel!' (stage 1, 1.45 s); tail: a courteous bow and the treasure bursting out."),
     strike=strike("point", knock="pull", power=4, radius=8, centre=30),
+    release_strike=strike("circle", knock="pull", power=4, radius=16, centre=40, herd=6, stun=0.6),
     hold_fx=[FX("zone", anchor="front", dist=30, radius=16, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=1.6, dur=0.4, loop=True, color="second")],
 )

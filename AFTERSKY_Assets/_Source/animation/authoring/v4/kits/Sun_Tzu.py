@@ -174,7 +174,8 @@ Z = Move(
                  L=SLEEVE, lw=(-10, 0, 0), feet=stand(0.6)), ease="inout", hold=0.45, sfx=["sun_tzu/fan_shut"]),
     ], notes="Hold version: the act kept up, then the fan snaps open in a 14-stud smoke burst that Deceives everyone "
              "who attacked him during it."),
-    strike=strike("circle", knock="none", power=0, radius=14),
+    strike=strike("circle", knock="none", power=0, radius=14, damage=False, deceive=True),
+    release_strike=strike("circle", knock="none", power=8, radius=14, deceive=True),
     hold_fx=[FX("burst", anchor="root", size=2.0, count=10, dur=0.4, loop=True, color="second", motif="smoke"),
              FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="main")],
 )
@@ -239,6 +240,9 @@ X = Move(
              "one leg."),
     strike=strike("line", knock="up", power=8, reach=22, width=8),
     motion=dash("VFX_Dash", "Impact", 22),
+    release_strike=strike("circle", knock="none", power=0, radius=4, centre=22, damage=False,
+                          trap=dict(duration=4.0, radius=4, knock="up", launch=8, power=8)),
+    release_motion=dash("VFX_Dash", "Impact", -22),
     hold_fx=[FX("lightning", anchor="root", dist=0, count=3, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="second")],
 )
@@ -302,6 +306,7 @@ C = Move(
     ], notes="One huge brush stroke lays the river, he waits with the fan at his face (stage 1, 1.2 s); recast: The "
              "Current, a single flick crests the wave and the river flows; tail: fan tapped into the palm."),
     strike=strike("line", knock="back", power=10, at="VFX_River", reach=45, width=10),
+    release_strike=strike("line", knock="back", power=10, reach=45, width=10, from_feet=True, lengthwise=True),
     hold_fx=[FX("burst", anchor="front", dist=22, size=2.4, count=10, dur=0.4, loop=True, color="main", motif="ink"),
              FX("charge", anchor="hand_r", size=1.6, dur=0.4, loop=True, color="second")],
 )

@@ -117,7 +117,7 @@ Z = Move(
         # crouched low with a taut string in each fist, grinning down them: the ready pose
         K(0.22, S(lt=(8, 0, 0), lt_p=(0, -0.7, 0), ut=(4, 0, 0), head=(-2, 0, 0), R=(-0.5, -0.15, -0.7, 0.65),
                   L=(0.5, -0.15, -0.7, 0.65), feet=lunge("L", 1.3)), ease="inout", hold=0.1),
-        Cut("All Pull Together", window=1.5,
+        Cut("All Pull Together", window=1.5, reoffer=3.0,
             strike=strike("point", knock="pull", power=12, at="VFX_Grab", radius=17.5, centre=30),
             notes="Every village pulls at once: all three strings yank tied enemies 12 studs toward the middle and any "
                   "two who meet bonk heads for a 0.6 s stun (Payoff); a string tied to a wall flings him along it "
@@ -182,6 +182,8 @@ Z = Move(
     ], notes="Hold: the three strings tied to the ground round him, drawn back like a slingshot, then he is flung 50 "
              "studs, leaving a silk line he can run along for 6 s."),
     strike=strike("cone", knock="none", power=4, reach=40, angle=60),
+    release_strike=strike("circle", knock="none", power=0, radius=6, damage=False),
+    release_motion=leap("VFX_Dash", "Land", 50, 8),
     hold_fx=[FX("ring", anchor="feet", radius=14, dur=0.4, width=0.9, loop=True, color="second"),
              FX("tether", anchor="hands", dist=20, width=1.0, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main")],
@@ -265,7 +267,8 @@ X = Move(
           sfx=[KID + "giggle"]),
     ], notes="Hold: no pit: the bent sapling whipped straight out, a 25-stud lash (0.3 s windup) that hoists the "
              "first enemy hit upside down for 0.8 s; he yanks his arm up and laughs."),
-    strike=strike("circle", knock="up", power=8, radius=12, centre=30),
+    strike=strike("circle", knock="none", power=0, radius=12, centre=30, damage=False),
+    release_strike=strike("line", knock="up", power=8, reach=25, width=4),
     hold_fx=[FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="main"),
              FX("ring", anchor="feet", radius=10, dur=0.4, width=0.8, loop=True, color="second")],
 )
@@ -315,7 +318,8 @@ C = Move(
         K(0.3, tweak(SPIDER, lt_p=(0, -0.85, 0)), ease="inout", hold=0.3),
     ], notes="Hold: he slaps gum on his arms and chest and stands stiff as the doll for 1.2 s; the next enemy move "
              "that hits him sticks (half damage, its Story stolen onto C, the attacker glued 1.0 s)."),
-    strike=strike("circle", knock="none", power=6, radius=6, centre=8),
+    strike=strike("circle", knock="none", power=0, radius=6, centre=8, damage=False),
+    release_strike=strike("circle", knock="none", power=0, radius=4, damage=False),
     hold_fx=[FX("aura", anchor="root", size=2.0, dur=0.4, loop=True, color="main"),
              FX("shield", anchor="root", radius=6, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="second")],
@@ -401,6 +405,7 @@ V = Move(
     ], notes="Hold: the lid slapped on, the calabash shaken by his ear, then hurled 35 studs: it bursts in an 18-stud "
              "cloud of hornets (knockback 10) and tells every Story he holds at half strength."),
     strike=strike("circle", knock="none", power=6, radius=30, centre=40),
+    release_strike=strike("circle", knock="back", power=10, radius=18, centre=35),
     hold_fx=[FX("zone", anchor="front", dist=35, radius=18, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_r", size=2.4, dur=0.4, loop=True, color="accent")],
 )
@@ -454,7 +459,7 @@ F = Move(
     ], notes="Spins a 60-stud web (it catches everyone inside at 0.56 s), leaps for a thread and climbs it, spins down "
              "it as the Story Spider and lands splayed (2.08 s) (stage 1, 2.48 s). The box snap is the F recast "
              "(F_BoxSnap); the form's movement is F_Scuttle."),
-    strike=strike("circle", knock="back", power=8, radius=30),
+    strike=strike("circle", knock="none", power=0, radius=60, damage=False),
     motion=rise("VFX_Lift", "VFX_Top", 12, hold=0.3),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="second")],
 )

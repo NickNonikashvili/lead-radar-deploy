@@ -14,6 +14,7 @@
   "moves": {
     "Z": {
       "stage1": "Finger to the sky (lightning finds it: the warning), the arm whips down and the 45-stud bolt leaves at 0.8 s, the recoil, then a ready stance as his polarity flips (relay click). Lock 1.0 s.",
+      "hold": "Z_Release (auto) carries its own release_strike: the slower twin-helix bolt, 30 studs, struck as + then -, chaining to every charged enemy within 20 studs (tier 3).",
       "recasts": [
         {"name": "Alternate", "desc": "On hit only, 0.6 s window: the violet flick of the left fingers throws a small bolt (tier 1) of his new, flipped polarity, so it completes a circuit on the target stage 1 just charged. Skipping it keeps the 20% refund.", "new": true}
       ],
@@ -23,6 +24,7 @@
     },
     "X": {
       "stage1": "Hoists the brass oscillator overhead (a brass clank), slams it into the floor: pulse 1 at 0.67 s, then up into a crouch with a hand on the crank. Lock 0.85 s: he's free after. The machine fires pulses 2 and 3 by itself at +0.4 s and +0.8 s (strike times from Impact; game code replays the pulse ring with each), its thrum rising in pitch to the third, which launches 10 studs.",
+      "hold": "X_Release (auto) carries its own release_strike, Tune it: the oscillator quakes a 28-stud circle up to 30 studs away, knocking every enemy down (double damage on the charged). The release clip still plays the drum ride from the tap.",
       "recasts": [
         {"name": "Ride the Pulse", "desc": "Before the 3rd pulse (0.6 s window): he hops onto the drum, crouches on it, and the 3rd pulse fires under him (at S2's hit) launching him 10 studs with everyone it throws, for air M1s. The cost: he gives up the refund and ends in the air.", "new": true}
       ],
@@ -31,18 +33,20 @@
       "warning": "The oscillator hoisted overhead, then its thrum rising in pitch over 0.8 s to the 3rd pulse (leave the 22 studs)."
     },
     "C": {
-      "stage1": "The raised forefinger draws a circle in the air (a squeal of current traces it), both palms frame it and the 24-stud field snaps on at 0.7 s, charging the uncharged (a Light tick) and starting to sort: + spirals to the centre, - is flung to the edge. Lock 0.75 s: he's free while it spins 3 s.",
+      "stage1": "The raised forefinger draws a circle in the air (a squeal of current traces it), both palms frame it and the 24-stud field snaps on at 0.7 s, charging the uncharged (a harmless window: damage=False, no damage or hitstop) and starting to sort: + spirals to the centre, - is flung to the edge. Lock 0.75 s: he's free while it spins 3 s.",
+      "hold": "C_Release (auto, the motor roll and yank) carries its own release_strike, Induction Motor: sparks lashing everything within 12 studs of him every 0.5 s in alternating polarity; stage 1 stays harmless.",
       "recasts": [
-        {"name": "Yank", "desc": "Any time while the field spins (the clip's window is 1.5 s; game code keeps the recast open for the whole 3 s): two motor rolls of the forearms and a yank of both fists to the chest fire the final strike now (0.4 s after the press), when + and - are paired, and arcs jump between opposite charges. Without the recast the field fires the same strike by itself at 3 s.", "new": true}
+        {"name": "Yank", "desc": "Any time while the field spins (window 1.5 s in the ready pose, reoffer 3.0 s in all: he may walk and use other moves until the field stops): two motor rolls of the forearms and a yank of both fists to the chest fire the final strike now (0.4 s after the press), when + and - are paired, and arcs jump between opposite charges. Without the recast the field fires the same strike by itself at 3 s.", "new": true}
       ],
       "tail": "A short one (0.5 s): fists held at his chest while the arcs fade, then lowered.",
-      "hitstop": "Field tick Light; final strike Medium; arcs between opposite charges Payoff.",
+      "hitstop": "Field snap none (harmless window); final strike Medium; arcs between opposite charges Payoff.",
       "warning": "The fingertip drawing the circle, and the iron-filing gear ring painting itself on the ground 0.4 s before the field snaps on."
     },
     "V": {
-      "stage1": "Down on one knee, palm flat on the earth (the plate glows with a rising hum: the warning), he lifts the lattice tower out of the ground and presses it into place: up at 1.4 s with its first pulse. Lock 1.45 s: he's free while it stands 3 s, pulsing every 0.5 s by itself (game code), a high tick 0.1 s before each pulse.",
+      "stage1": "Down on one knee, palm flat on the earth (the plate glows with a rising hum: the warning), he lifts the lattice tower out of the ground and presses it into place: up at 1.4 s with its first pulse (a harmless window, damage=False: it only charges and flips polarity). Lock 1.45 s: he's free while it stands 3 s, pulsing every 0.5 s by itself (game code), a high tick 0.1 s before each pulse.",
+      "hold": "V_Release, Free Power for All: the tower powers allies within 35 studs for 6 s; it keeps the harmless strike (damage=False), so the release deals no damage.",
       "recasts": [
-        {"name": "Conduct", "desc": "0.8 s window (game code keeps it open while the tower stands): he raises his hands and conducts for 1.5 s, standing still; the pulses come every 0.25 s instead of 0.5 s, each flipping polarity on everyone on the plate. Letting go of V ends it early into the tail. The cost: he is rooted and open while he conducts.", "new": true}
+        {"name": "Conduct", "desc": "0.8 s window in the ready pose, reoffer 3.0 s (offered the whole time the tower stands): he raises his hands and conducts for 1.5 s, standing still; the pulses come every 0.25 s instead of 0.5 s, each flipping polarity on everyone on the plate. Letting go of V ends it early into the tail. The cost: he is rooted and open while he conducts.", "new": true}
       ],
       "tail": "He folds his arms, quite satisfied, while the tower buzzes on.",
       "hitstop": "Light per pulse (pulses are frequent).",
@@ -50,6 +54,7 @@
     },
     "F": {
       "stage1": "Palms out, he rises 10 studs on a column of current and cups the charge for 1.5 s (the transformer whine rises and a cyan dot paints the target), then fires the 90-stud beam at 2.77 s and leans into it. Super armour from the press to the end of stage 1 (2.89 s). The beam pours for 2 s, aimed by the player (F_BeamAim loop), flipping polarity every 0.25 s; its ticks carry no hitstop.",
+      "hold": "F_Release carries its own release_strike: the beam locked on the painted target for 1.2 s at half width (3.5 studs); breaking line of sight ends it.",
       "recasts": [
         {"name": "Rip it apart", "desc": "During the beam: he rips his hands apart and ends it now with the final flip's 15-stud knockback. Without the recast the same rip comes by itself when the beam's 2 s run out (game code plays S2). Ending early trades damage ticks for a well-timed knockback.", "new": true}
       ],

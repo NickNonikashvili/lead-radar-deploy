@@ -245,6 +245,9 @@ X = Move(
     release=X_LADDER,
     strike=strike("line", knock="up", power=9, reach=22, width=8, launch=7),
     motion=dash("VFX_Dash", "Impact", 22),
+    # the hold: up the ladder (up to 25 studs) and a 20-stud dive into a 14-stud slam that knocks down
+    release_strike=strike("circle", knock="down", power=12, at="Impact", radius=14, knockdown=0.8),
+    release_motion=leap("VFX_Dash", "Impact", 45, 12),
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="second"),
              FX("tether", anchor="hands", dist=25, width=0.7, dur=0.4, loop=True, color="accent")],
 )
@@ -296,7 +299,11 @@ C = Move(
           fx=[FX("burst", anchor="root", size=3.0, count=24, dur=1.6, color="second", motif="petal")]),
     ], notes="Struck and hunched, she wrenches the bolt from her shoulder in petals and light, cleansed and healed, "
              "and cocks it (stage 1, 0.95 s); recast: Hurl, 50 studs; tail: hand on the wound."),
-    strike=strike("circle", knock="back", power=2, radius=6, note="the petal burst as the bolt tears free"),
+    # stage 1: the petal burst only shoves her free - a harmless window (the heal and cleanse are its effect)
+    strike=strike("circle", knock="back", power=0, radius=6, damage=False, note="the petal burst"),
+    # the hold's release wrenches and throws at once (+1 tier if she was hit during the hold)
+    release_strike=strike("line", knock="none", power=10, reach=50, width=5, at="Release", stagger=0.4,
+                          plus_tier_if_hit=True),
     hold_fx=[FX("shield", anchor="root", radius=6, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -328,10 +335,10 @@ V = Move(
           fx=[FX("zone", anchor="feet", radius=35, dome=True, dur=3.2, color="second"),
               FX("cracks", anchor="feet", radius=10, dur=1.4, color="main")] + _toll(0)),
         K(0.14, tweak(_PULL_DOWN, lt_p=(0, -0.9, 0), ut=(-8, 0, 0)), ease="inout", hold=0.06),
-        Cut("Ring On", window=0.5,
-            notes="Recast within 0.5 s to stay and ring the standard like a bell rope: three more tolls, 0.75 s "
-                  "apart (six in all when Heard). Not recast: one toll, she pulls the standard free and 20% of "
-                  "the cooldown comes back."),
+        Cut("Ring On", window=0.5, reoffer=3.0,
+            notes="Recast within 0.5 s to stay and ring the standard like a bell rope, or come back to it while the "
+                  "dome stands (3 s in all): three more tolls, 0.75 s apart (six in all when Heard). Not recast: "
+                  "one toll, the standard fades and 20% of the cooldown comes back."),
         # rung like a bell rope: up the pole, haul down - three more tolls, 0.75 s apart
         K(0.43, _PULL_UP, ease="inout"),
         K(0.12, _PULL_DOWN, ease="in", hitstop=0.1, hold=0.23, hit=(0.0, 0.08), sfx=[J + "toll"], fx=_toll(1)),
@@ -348,6 +355,8 @@ V = Move(
     ], notes="Lifts the standard to the bells and plants it at 0.8 s, the first toll (stage 1, 1.0 s); recast: Ring "
              "On, rung like a bell rope three more times; tail: lilies bloom."),
     strike=strike("circle", knock="back", power=8, radius=35),
+    # the hold, the Siege Lifts: one great toll that throws every enemy inside 30 studs out of the dome
+    release_strike=strike("circle", knock="back", power=30, at="Impact", radius=30, eject=True),
     hold_fx=[FX("zone", anchor="feet", radius=20, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="tip", size=2.6, dur=0.4, loop=True, color="main")],
 )
@@ -438,6 +447,8 @@ F = Move(
     ], notes="Kneels 1.2 s as the rose window draws itself, lifts it to the sky, waves and turns under eleven beams "
              "(stage 1); recast: The Last Beam, aimed, which sets the banner alight; tail: crowned."),
     strike=strike("circle", knock="none", power=4, radius=55, stagger=0.3),
+    # the hold: the rose window aimed anywhere within 60 studs instead of centred on her
+    release_strike=strike("circle", knock="none", power=4, radius=55, stagger=0.3, aimed=True, range=60),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=2.6, dur=0.4, loop=True, color="accent")],
 )

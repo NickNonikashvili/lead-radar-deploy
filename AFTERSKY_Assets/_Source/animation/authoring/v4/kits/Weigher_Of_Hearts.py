@@ -171,6 +171,7 @@ Z = Move(
     ], notes="Feather drawn from behind the ear, a side-on sighting, a dart flick, squaring up palm-open; recast: the "
              "arms as the beam, tipped hard toward the struck; it settles level."),
     strike=strike("line", knock="none", power=9, reach=80, width=5),
+    release_strike=strike("circle", knock="none", power=2, radius=15, centre=8, linger=5, tick=1.0, slow=0.25),
     hold_fx=[FX("zone", anchor="front", dist=30, radius=15, dur=0.4, loop=True, runes=True, color="second"),
              FX("charge", anchor="hand_r", size=1.8, dur=0.4, loop=True, color="main")],
 )
@@ -259,6 +260,8 @@ X = Move(
              "the glide back through and the palm again; a temple-wall stride."),
     strike=strike("line", knock="up", power=10, reach=60, width=8, launch=8, gates_s=6),
     motion=dash("VFX_Dash", "IFrameEnd", 60),
+    release_strike=strike("point", knock="pull", power=8, radius=6, centre=40, spared_push=15),
+    release_motion=False,
     hold_fx=[FX("charge", anchor="hands", size=2.0, dur=0.4, loop=True, color="second"),
              FX("tether", anchor="front", dist=20, width=0.8, dur=0.4, loop=True, color="dark")],
 )
@@ -341,6 +344,7 @@ C = Move(
     ], notes="Arms crossed, opened to raise the hall, a brisk circle among the judges, a gavel fist on the palm; the "
              "Spared pushed out, arms crossed again."),
     strike=strike("circle", knock="down", power=12, radius=30, stun=0.8, judged_only=True),
+    release_strike=strike("point", knock="down", power=12, origin="attackers", stun=0.8),
     hold_fx=[FX("zone", anchor="feet", radius=14, dur=0.4, loop=True, runes=True, color="main"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="dark")],
 )
@@ -426,6 +430,7 @@ V = Move(
     ], notes="On all fours like the beast while the cracks spread, rearing with arms opened as jaws, the snap; recast: "
              "worrying the catch and flinging it open; he straightens."),
     strike=strike("circle", knock="down", power=14, radius=25, centre=40, catch=1.2, judged_first=True),
+    release_strike=strike("line", knock="down", power=14, reach=70, width=12, catch=1.2),
     hold_fx=[FX("cracks", anchor="front", dist=30, radius=14, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="main")],
 )

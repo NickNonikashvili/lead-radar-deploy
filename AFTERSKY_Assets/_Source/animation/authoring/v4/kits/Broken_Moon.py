@@ -184,6 +184,8 @@ Z = Move(
     ], notes="Lantern held high, a hand shading her eyes, she finds the lost and points: the column falls; recast: she "
              "beckons and the column walks toward her; she clasps her hands."),
     strike=strike("circle", knock="down", power=8, radius=12, centre=50, reach=80),
+    release_strike=strike("line", knock="none", power=0, reach=70, width=8, damage=False, road_s=5, pin=0.6,
+                          ally_speed=0.25),
     hold_fx=[FX("beam", anchor="front", length=70, width=4.0, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_r", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -230,7 +232,7 @@ X = Move(
         # hanging upside down at the top, arms spread, drifting
         K(0.2, roll(X_HANG, 200), ease="out", hold=0.12, mark="VFX_Hang",
           fx=[FX("burst", anchor="root", size=2.2, count=20, dur=1.2, color="main", motif="dust")]),
-        Cut("Crash Down", window=0.8,
+        Cut("Crash Down", window=0.8, reoffer=3.0,
             strike=strike("circle", knock="up", power=10, radius=20, launch=10),
             notes="She rolls on round and crashes down on one knee and one palm: the 20-stud shockwave glows round "
                   "her 0.3 s, then launches everyone in it 10 studs (Medium, tier 3; Payoff on the weightless and "
@@ -259,8 +261,10 @@ X = Move(
         K(0.38, roll(REST, 360), ease="inout"),
     ], notes="Crouched, she falls up in a backward tumble and hangs upside down at the top with her arms spread; "
              "recast: she rolls on round and crashes down on one knee and one palm.", end_rest=False),
-    strike=strike("circle", knock="none", power=2, radius=6),
+    strike=strike("circle", knock="none", power=0, radius=6, damage=False),
     motion=rise("SFX_Jump", "VFX_Hang", 30, hold=0.8),
+    release_strike=strike("point", knock="down", power=10, at="GrabEnd", radius=8, grab=True, knockdown=0.8),
+    release_motion=rise("GrabStart", "GrabEnd", 30, hold=0.2),
     hold_fx=[FX("ring", anchor="feet", radius=8, dur=0.4, loop=True, width=1.0, color="second"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )
@@ -343,6 +347,7 @@ C = Move(
     ], notes="She turns her face up, turns the pieces overhead like a wheel, stamps and throws the pulse out with both "
              "palms; recast: the wheel turned again and a second pulse; she touches her cheek."),
     strike=strike("circle", knock="back", power=12, at="VFX_Aura", radius=30),
+    release_strike=strike("circle", knock="back", power=12, radius=20, scales_with_absorbed=True),
     hold_fx=[FX("shield", anchor="root", radius=7, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="accent")],
 )
@@ -410,7 +415,7 @@ V = Move(
               FX("debris", anchor="feet", count=24, size=2.2, dur=1.8, delay=-0.5),
               FX("ring", anchor="feet", radius=40, dur=1.0, width=2.0, color="main", delay=-0.3)]),
         K(0.12, tweak(V_FLOAT, lt_p=(0, 1.35, 0)), hold=0.02),
-        Cut("Fling Them Out", window=0.7,
+        Cut("Fling Them Out", window=0.7, reoffer=2.4,
             strike=strike("circle", knock="back", power=30, radius=40),
             notes="A second, faster orbit and her arms and legs flung wide: everyone in orbit is thrown 30 studs "
                   "outward (Heavy, tier 4; Crescent 45 studs; Full slams them into the ground, tier 5; Payoff on the "
@@ -430,6 +435,7 @@ V = Move(
     ], notes="Hands joined, she floats up cross-legged and turns one orbit with her arms out; recast: a second orbit "
              "and the fling with arms and legs thrown wide; she drifts down onto one knee."),
     strike=strike("circle", knock="none", power=12, radius=40, stun=1.2),
+    release_strike=strike("circle", knock="none", power=12, radius=40, centre=70, stun=1.2, belt_s=3),
     hold_fx=[FX("lift", anchor="feet", radius=30, count=20, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="accent")],
 )
@@ -617,20 +623,20 @@ def align(name, pose, sound, note):
 
 
 ALIGN_CRESCENT = align("AlignCrescent", S(lt=(4, 0, -6), lt_p=(0, -0.15, 0), ut=(6, 0, -20), head=(12, 0, 10),
-                                          R=(-0.5, 1, 0.05, 0.97), rw=(-30, 0, 0), L=(-0.55, -0.55, 0.25, 0.8),
+                                          R=(-0.1, 1, 0.1, 0.93), rw=(-30, 0, 0), L=(0.15, -0.5, -0.5, 0.7),
                                           feet=stand(0.55)),
                        "broken_moon/align_crescent",
-                       "The Crescent lights (upper body): her right arm curved over her head like a crescent, the body "
-                       "bent with it.")
+                       "The Crescent lights (upper body): her right arm raised high and the body bent away under it like a "
+                       "crescent, the left hand curved in front of her waist.")
 ALIGN_HALF = align("AlignHalf", S(lt=(4, 0, 0), lt_p=(0, -0.15, 0), ut=(6, 0, 0), head=(10, -20, 0),
                                   R=(1, 0.15, -0.1, 0.95), rw=(0, 0, 60), L=(-0.25, -0.9, 0.1, 0.9), feet=stand(0.55)),
                    "broken_moon/align_half",
                    "The Half lights (upper body): her right arm held out level like the flat edge of a half moon, the "
                    "left straight down.")
 ALIGN_FULL = align("AlignFull", S(lt=(6, 0, 0), lt_p=(0, -0.12, 0), ut=(10, 0, 0), head=(16, 0, 0),
-                                  R=(-0.35, 1, 0.05, 0.86), L=(0.35, 1, 0.05, 0.86), feet=stand(0.55)),
+                                  R=(-0.15, 1, 0.1, 0.95), L=(0.15, 1, 0.1, 0.95), feet=stand(0.55)),
                    "broken_moon/align_full",
-                   "The Full lights (upper body): both arms raised in a full circle over her head, hands meeting.")
+                   "The Full lights (upper body): both arms raised straight overhead, hands close together.")
 
 # Lantern for Night Travelers (passive): she falls at 60% speed and can hover 1.5 s - legs together, toes pointed,
 # arms low and open, a slow bob.

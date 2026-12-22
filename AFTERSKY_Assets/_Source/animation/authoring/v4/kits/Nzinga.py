@@ -180,6 +180,8 @@ Z = Move(
     ], notes="Hold version, Retreat: she melts into river water and flows back to her throne (0.8 s, a teal trail), "
              "arriving seated with a 15% shield; everyone within 12 studs of the throne is knocked back 12 studs."),
     strike=strike("circle", knock="up", power=8, radius=12, centre=20),
+    release_strike=strike("circle", knock="back", power=9, radius=12, knockback=12, shield=0.15, at_throne=True),
+    release_motion=dict(dash("VFX_Melt", "VFX_Arrive", 90), toward="throne"),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.4, afterimages=0, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.2, count=8, dur=0.4, loop=True, color="main", motif="drop")],
 )
@@ -253,6 +255,8 @@ X = Move(
              "toward her throne with the river cord still tied to them; she lands holding it taut (recast within "
              "1.5 s: the CordSnap extra)."),
     strike=strike("line", knock="pull", power=10, at="Release", reach=30, width=6),
+    release_strike=strike("point", knock="none", power=9, radius=8, tether=True),
+    release_motion=dict(dash("VFX_Withdraw", "Land", -20), toward="throne"),
     hold_fx=[FX("charge", anchor="hands", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hands", size=0.8, count=6, dur=0.4, loop=True, color="main", motif="drop")],
 )
@@ -298,6 +302,8 @@ C = Move(
     ], notes="The rolled mat cracked forward like a whip, a palm pressing the target to sit (stage 1); tail: a "
              "disdainful turn."),
     strike=strike("circle", knock="down", power=7, at="Release", radius=6, centre=35),
+    release_strike=strike("circle", knock="none", power=0, at="Release", radius=6, centre=0, damage=False,
+                          trap=dict(duration=8.0, radius=6, knock="down", power=7, stun=1.0, no_jump=3.0)),
     hold_fx=[FX("zone", anchor="feet", radius=6, dur=0.4, loop=True, color="accent"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="accent")],
 )
@@ -331,7 +337,7 @@ V = Move(
           fx=[FX("ring", anchor="feet", radius=10, width=2.4, dur=0.6, color="main"),
               FX("burst", anchor="feet", size=3.0, count=30, dur=0.8, color="main", motif="drop"),
               FX("shake", intensity=0.4, dur=0.2)]),
-        Cut("Second Island", window=1.0, strike=strike("circle", knock="pull", power=6, radius=10),
+        Cut("Second Island", window=1.0, reoffer=3.8, strike=strike("circle", knock="pull", power=6, radius=10),
             motion=leap("VFX_Leap2", "VFX_Land2", 14, 8),
             notes="1.0 s: tap again to leap to another island in a full spinning sweep; the splash hits and pulls "
                   "enemies 6 studs toward it (Decreed: they kneel 0.6 s). Stay and she keeps her footing on this "
@@ -347,7 +353,7 @@ V = Move(
           sfx=["nzinga/splash"],
           fx=[FX("ring", anchor="feet", radius=10, width=2.4, dur=0.6, color="main"),
               FX("burst", anchor="feet", size=3.0, count=30, dur=0.8, color="accent", motif="drop")]),
-        Cut("Third Island", window=1.0, strike=strike("circle", knock="pull", power=6, radius=10),
+        Cut("Third Island", window=1.0, reoffer=3.2, strike=strike("circle", knock="pull", power=6, radius=10),
             motion=leap("VFX_Leap3", "Impact", 14, 10),
             notes="1.0 s: the last leap, tucked high, into a kneeling plunge of the axe: the biggest splash (Heavy, "
                   "Payoff on anyone already pulled once)."),
@@ -369,6 +375,7 @@ V = Move(
              "sweep; Third Island, a kneeling plunge; tail: axe up."),
     strike=strike("circle", knock="pull", power=6, radius=10),
     motion=leap("VFX_Leap", "Land", 14, 8),
+    release_strike=strike("circle", knock="pull", power=6, radius=10, flood_at="throne"),
     hold_fx=[FX("zone", anchor="feet", radius=17, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="feet", size=2.2, dur=0.4, loop=True, color="second")],
 )

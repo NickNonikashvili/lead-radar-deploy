@@ -182,6 +182,8 @@ Z = Move(
     ], notes="Back turned in her wings, a tail-flick fans three feathers, round in the air to land facing them; "
              "recast: a curtsy lights them as candles."),
     strike=strike("cone", knock="none", power=6, reach=35, angle=40, flinch=0.3),
+    release_strike=strike("line", knock="none", power=0, reach=45, width=6, damage=False, shed_every=10),
+    release_motion=dash("VFX_Dash", "Land", 45),
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="root", size=2.4, dur=0.4, loop=True, color="second"),
              FX("trail", anchor="root", dur=0.4, width=2.0, afterimages=2, loop=True, color="main")],
@@ -246,6 +248,7 @@ X = Move(
     ], notes="Cage held high on one leg, a throw-in heave, a clap as it shuts; recast: the bells jingled and it bursts "
              "into feathers."),
     strike=strike("circle", knock="none", power=6, radius=5, centre=40, root=1.2),
+    release_strike=strike("circle", knock="none", power=0, radius=5, centre=20, damage=False, trap_s=12, root=1.5),
     hold_fx=[FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hands", size=0.8, count=6, dur=0.4, loop=True, color="accent", motif="spark")],
 )
@@ -310,6 +313,7 @@ C = Move(
     ], notes="Beckon the feathers, haul them in hand over hand, arch back as they arrive, fold them in; recast: spin and "
              "open a fan of flame that throws them back out."),
     strike=strike("line", knock="pull", power=9, reach=60, width=10, stun_at=4),
+    release_strike=strike("point", knock="none", power=0, centre=40, damage=False, ally=True, feathers=3, buff_s=10),
     hold_fx=[FX("ring", anchor="feet", radius=14, dur=0.4, width=0.9, loop=True, color="second"),
              FX("charge", anchor="hands", size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -371,6 +375,7 @@ V = Move(
     ], notes="Fifth position on one toe for 0.8 s, three whipping fouette turns; recast: a grand jete that flings the "
              "court in; a reverence."),
     strike=strike("circle", knock="back", power=12, radius=30, whirl=1.2),
+    release_strike=strike("circle", knock="none", power=6, radius=8, origin="feathers", whirl=0.8),
     hold_fx=[FX("ring", anchor="feet", radius=10, dur=0.4, width=1.0, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )

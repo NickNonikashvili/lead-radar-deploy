@@ -51,7 +51,7 @@
       "recasts": [
         {
           "name": "Let Go",
-          "desc": "Any time in the glory phase (the lib gives 1.5 s; game code keeps it live for the full 8 s, and it fires by itself when the 8 s run out): the wings tear apart in a spiral of feathers, he dives as a sun-orange comet toward an aimed point up to 60 studs away, steering as he drops, and crashes in a 45-stud meteor impact: tier 5 total (capped at 60% of a same-level player's max HP), 1.3 s stun at the centre, knockback 25 at the edge (Ultimate + Payoff). He is wingless for 4 s after. Casting it at once skips the glory phase and grows the crash to 55 studs (v4's hold).",
+          "desc": "Any time in the glory phase (open 7.5 s, the rest of the 8 s, while he flies and casts; it fires by itself when the 8 s run out): the wings tear apart in a spiral of feathers, he dives as a sun-orange comet toward an aimed point up to 60 studs away, steering as he drops, and crashes in a 45-stud meteor impact: tier 5 total (capped at 60% of a same-level player's max HP), 1.3 s stun at the centre, knockback 25 at the edge (Ultimate + Payoff). He is wingless for 4 s after. Casting it at once skips the glory phase and grows the crash to 55 studs (v4's hold).",
           "new": true
         }
       ],
@@ -177,30 +177,130 @@
     }
   ],
   "sounds": [
-    {"id": "icarus/wingbeat", "group": "swing", "desc": "A big soft whump of a feathered wing: the M1 downstroke, the air burst's coil, Higher Still's beats."},
-    {"id": "icarus/feather_blade", "group": "swing", "desc": "A fast feathery swish with a thin whistle: each air slash."},
-    {"id": "icarus/spike", "group": "impact", "desc": "Both wings slapping down with a deep thump and a burst of loose feathers: the air spike."},
-    {"id": "icarus/takeoff_gust", "group": "telegraph", "desc": "A rising rush of hot wind and dust swirling round his feet during the crouch."},
-    {"id": "icarus/gull_cry", "group": "state", "desc": "A gull's cry over a wind gust as the wings flare open at the top."},
-    {"id": "icarus/wax_knead", "group": "telegraph", "desc": "Soft, warm wax squished and kneaded, with a faint sizzle."},
-    {"id": "icarus/wax_flick", "group": "swing", "desc": "A bright flick and a glowing hum as the wax ball sails up."},
-    {"id": "icarus/wax_splat", "group": "impact", "desc": "A thick wet splat that crackles as the wax hardens into a crust."},
-    {"id": "icarus/kettle", "group": "telegraph", "desc": "A kettle starting to shriek, rising while he hugs himself."},
-    {"id": "icarus/steam_vent", "group": "impact", "desc": "A huge hiss of steam bursting out in a ring, with flapping feathers."},
-    {"id": "icarus/choir", "group": "telegraph", "desc": "A swelling wordless choir chord while the gold ground marker fills."},
-    {"id": "icarus/sunbeam", "group": "impact", "desc": "A white-gold sunbeam slamming down: a bright roar and a ringing chime."},
-    {"id": "icarus/sun_halo", "group": "telegraph", "desc": "A blazing sun halo flaring behind him: a rising brass swell, heard across the arena."},
-    {"id": "icarus/wax_drip", "group": "loop", "desc": "Hot molten drips pattering and sizzling as they fall (the glory phase and Hot moves)."},
-    {"id": "icarus/wings_tear", "group": "swing", "desc": "Threads snapping and feathers ripping away in a spiral: the wings coming apart."},
-    {"id": "icarus/comet", "group": "telegraph", "desc": "A falling comet's rising whistle and roar during the dive."},
-    {"id": "icarus/meltdown", "group": "state", "desc": "100 Heat: a sharp tearing rip, a flurry of falling feathers and a heavy crash (the Meltdown)."},
-    {"id": "icarus/regrow", "group": "state", "desc": "A soft whoosh of new feathers fanning out: the wings are back (and the Awakening's fitting)."},
-    {"id": "icarus/hot", "group": "state", "desc": "A bright brassy flare and a sizzle: Heat reached 50, moves are Hot."},
-    {"id": "icarus/heat_tick", "group": "state", "desc": "A small sizzle tick every 10 Heat, rising a step in pitch each time."},
-    {"id": "icarus/sea_splash", "group": "state", "desc": "A Meltdown landing in water: a big splash and a cooling hiss (2 s less wingless)."},
-    {"id": "icarus/payoff", "group": "payoff", "desc": "The payoff sting: a bright sun-flare chord with a crack of hardening wax."},
-    {"id": "icarus/hero_Z", "group": "swing", "desc": "The great wax wings flaring open: a broad feathery whoosh and a gust."},
-    {"id": "icarus/hero_F", "group": "impact", "desc": "The sun-orange comet's crash: a deep boom, sea-blue shimmer and floating feathers."},
-    {"id": "icarus/hero_Awaken", "group": "impact", "desc": "Touching the sun: a rising brass-and-choir flourish into a molten-gold shimmer."}
+    {
+      "id": "icarus/wingbeat",
+      "group": "swing",
+      "desc": "A big soft whump of a feathered wing: the M1 downstroke, the air burst's coil, Higher Still's beats."
+    },
+    {
+      "id": "icarus/feather_blade",
+      "group": "swing",
+      "desc": "A fast feathery swish with a thin whistle: each air slash."
+    },
+    {
+      "id": "icarus/spike",
+      "group": "impact",
+      "desc": "Both wings slapping down with a deep thump and a burst of loose feathers: the air spike."
+    },
+    {
+      "id": "icarus/takeoff_gust",
+      "group": "telegraph",
+      "desc": "A rising rush of hot wind and dust swirling round his feet during the crouch."
+    },
+    {
+      "id": "icarus/gull_cry",
+      "group": "state",
+      "desc": "A gull's cry over a wind gust as the wings flare open at the top."
+    },
+    {
+      "id": "icarus/wax_knead",
+      "group": "telegraph",
+      "desc": "Soft, warm wax squished and kneaded, with a faint sizzle."
+    },
+    {
+      "id": "icarus/wax_flick",
+      "group": "swing",
+      "desc": "A bright flick and a glowing hum as the wax ball sails up."
+    },
+    {
+      "id": "icarus/wax_splat",
+      "group": "impact",
+      "desc": "A thick wet splat that crackles as the wax hardens into a crust."
+    },
+    {
+      "id": "icarus/kettle",
+      "group": "telegraph",
+      "desc": "A kettle starting to shriek, rising while he hugs himself."
+    },
+    {
+      "id": "icarus/steam_vent",
+      "group": "impact",
+      "desc": "A huge hiss of steam bursting out in a ring, with flapping feathers."
+    },
+    {
+      "id": "icarus/choir",
+      "group": "telegraph",
+      "desc": "A swelling wordless choir chord while the gold ground marker fills."
+    },
+    {
+      "id": "icarus/sunbeam",
+      "group": "impact",
+      "desc": "A white-gold sunbeam slamming down: a bright roar and a ringing chime."
+    },
+    {
+      "id": "icarus/sun_halo",
+      "group": "telegraph",
+      "desc": "A blazing sun halo flaring behind him: a rising brass swell, heard across the arena."
+    },
+    {
+      "id": "icarus/wax_drip",
+      "group": "loop",
+      "desc": "Hot molten drips pattering and sizzling as they fall (the glory phase and Hot moves)."
+    },
+    {
+      "id": "icarus/wings_tear",
+      "group": "swing",
+      "desc": "Threads snapping and feathers ripping away in a spiral: the wings coming apart."
+    },
+    {
+      "id": "icarus/comet",
+      "group": "telegraph",
+      "desc": "A falling comet's rising whistle and roar during the dive."
+    },
+    {
+      "id": "icarus/meltdown",
+      "group": "state",
+      "desc": "100 Heat: a sharp tearing rip, a flurry of falling feathers and a heavy crash (the Meltdown)."
+    },
+    {
+      "id": "icarus/regrow",
+      "group": "state",
+      "desc": "A soft whoosh of new feathers fanning out: the wings are back (and the Awakening's fitting)."
+    },
+    {
+      "id": "icarus/hot",
+      "group": "state",
+      "desc": "A bright brassy flare and a sizzle: Heat reached 50, moves are Hot."
+    },
+    {
+      "id": "icarus/heat_tick",
+      "group": "state",
+      "desc": "A small sizzle tick every 10 Heat, rising a step in pitch each time."
+    },
+    {
+      "id": "icarus/sea_splash",
+      "group": "state",
+      "desc": "A Meltdown landing in water: a big splash and a cooling hiss (2 s less wingless)."
+    },
+    {
+      "id": "icarus/payoff",
+      "group": "payoff",
+      "desc": "The payoff sting: a bright sun-flare chord with a crack of hardening wax."
+    },
+    {
+      "id": "icarus/hero_Z",
+      "group": "swing",
+      "desc": "The great wax wings flaring open: a broad feathery whoosh and a gust."
+    },
+    {
+      "id": "icarus/hero_F",
+      "group": "impact",
+      "desc": "The sun-orange comet's crash: a deep boom, sea-blue shimmer and floating feathers."
+    },
+    {
+      "id": "icarus/hero_Awaken",
+      "group": "impact",
+      "desc": "Touching the sun: a rising brass-and-choir flourish into a molten-gold shimmer."
+    }
   ]
 }

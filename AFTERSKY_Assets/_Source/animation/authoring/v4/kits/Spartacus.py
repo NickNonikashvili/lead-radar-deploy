@@ -273,6 +273,9 @@ X = Move(
     ], notes="Hold version, Cleaver Rush: two cleavers snatched from his belt, a 20-stud dash, six chops right and left "
              "by turns, the sixth ripped up with both blades (launch 8, his combo starter)."),
     strike=strike("line", knock="back", power=9, at="Release", reach=40, width=4),
+    release_strike=strike("cone", knock="none", power=3, at="Impact", reach=6, angle=70, last_knock="up",
+                          last_launch=8),
+    release_motion=dash("VFX_Dash", "Impact", 20),
     hold_fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.3, dur=0.4, loop=True, color="second")],
 )
@@ -336,8 +339,11 @@ C = Move(
     ], end_rest=False,
         notes="Vine whirled overhead and cast, a crouch on the taut rope, the swing to its top (stage 1); recast: Fall "
               "on the Camp, a front flip and the falling strike behind them; tail: a low guard in the leaves."),
-    strike=strike("circle", knock="none", power=4, radius=6, at="VFX_Swing"),
+    strike=strike("circle", knock="none", power=0, radius=6, at="VFX_Swing", damage=False),
     motion=leap("VFX_Swing", "VFX_Top", 40, 12),
+    release_strike=strike("circle", knock="none", power=10, radius=12, stagger=0.5,
+                          curtain=dict(duration=5.0, root=1.0)),
+    release_motion=leap("VFX_Swing", "Land", 40, 2),
     release=None,  # set below (post-flip landing)
     hold_fx=[FX("tether", anchor="hand_l", dist=12, width=0.8, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="leaf")],
@@ -412,6 +418,8 @@ V = Move(
     ], notes="Hold version, Break It Over the Knee: the fasces brought down across his raised knee and snapped, both arms "
              "flung wide as the twelve rods hunt up to 4 enemies who stunned, rooted or grabbed him."),
     strike=strike("circle", knock="up", power=12, radius=22, centre=11),
+    release_strike=strike("point", knock="none", power=15, at="Release", radius=45, targets=4, rods_each=3,
+                          stagger=0.2, only="who stunned, rooted or grabbed him in the last 8 s"),
     hold_fx=[FX("zone", anchor="front", dist=11, radius=22, dur=0.4, loop=True, color="dark"),
              FX("charge", anchor="hands", size=2.6, dur=0.4, loop=True, color="main")],
 )

@@ -14,7 +14,7 @@
  "moves": {
   "Z": {
    "stage1": "Braced deep behind the aspis as the ghost ranks form up behind him (0.3 s, the tell), then two shoving drive-steps 16 studs: the first shove at 0.46 s, the second at 0.87 s; enemies in the 10-stud-wide front are carried with him. Frontal hits during the drive cost half the Spartans. Lock 1.05 s.",
-   "hold": "Commit 20 Spartans (Z_Charge braced behind the shield, then Z_Release): the ghost phalanx bursts ahead as a 20-stud-wide wall of shields that shoves everything 30 studs (tier 3) while he drives behind it; anyone shoved off a ledge keeps falling.",
+   "hold": "Commit 20 Spartans (Z_Charge braced behind the shield, then Z_Release): the ghost phalanx bursts ahead as a 20-stud-wide wall of shields that shoves everything 30 studs (tier 3) while he drives behind it; anyone shoved off a ledge keeps falling (release_strike: a 20-stud-wide, 30-stud shove).",
    "recasts": [
     {
      "name": "Heave",
@@ -28,29 +28,29 @@
   },
   "X": {
    "stage1": "Re-cut: the 0.3 s drawback with the spear hauled past the hip as thirty ghost spears level behind him (the tell), the stab down the 22-by-8 lane at 0.45 s and the wrenching rip at 0.62 s that launches 8 studs (his combo starter). Lock 0.82 s. In the Last Stand the lane is 30 studs and a third hit is added (game code repeats the rip tick).",
-   "hold": "X_Charge, the dare (moved here from the v4 tap's point-first offer): standing tall, chin up, the dory held out point-first over a crimson half-circle, up to 1.5 s. The first enemy who steps within 10 studs of his front or lands a melee hit on it triggers X_Release: thirty spears at once (tier 4, 0.8 s stun) and that hit costs no Spartans. If nobody comes, he releases into the same thrust when the hold ends.",
+   "hold": "X_Charge, the dare (moved here from the v4 tap's point-first offer): standing tall, chin up, the dory held out point-first over a crimson half-circle, up to 1.5 s. The first enemy who steps within 10 studs of his front or lands a melee hit on it triggers X_Release: thirty spears at once (tier 4, 0.8 s stun, its own release_strike) and that hit costs no Spartans. If nobody comes, he releases into the same thrust when the hold ends.",
    "recasts": [],
    "tail": "MOLON LABE: the dory slammed upright at his side, the shield flung wide, head back, three hundred spear butts stamping as one; the words MOLON LABE flash in bronze letters over him (text cue, no voice).",
    "hitstop": "Stab Medium; launching rip Heavy.",
    "warning": "The drawback and the rasp of thirty spears levelling (leonidas/thirty_spears, heard at 40 studs); the dare shows its crimson half-circle and the taunt (leonidas/dare)."
   },
   "C": {
-   "stage1": "He looks up as the arrows darken the sky, then drops to one knee with the aspis punched up overhead as the Three Hundred lock shields into the 22-stud bronze dome (locks at 0.5 s), shuddering once as the hail lands. Lock 1.06 s; the dome lasts 4 s (game code), catching every enemy projectile (1 Spartan each, up to 30) and absorbing outside hits on allies under it. Stage 1 has one Light hit: the aspis rim lift pops anyone standing in his face (6-stud circle, 3 studs ahead, knock up 2), there so the stage has a HitStart.",
-   "hold": "Commit 40 Spartans (C_Charge kneeling under the shield): the dome grows to 32 studs, lasts 6 s, and allies inside take 25% less damage from every direction. C_Release rises straight into the volley when the hold ends.",
+   "stage1": "He looks up as the arrows darken the sky, then drops to one knee with the aspis punched up overhead as the Three Hundred lock shields into the 22-stud bronze dome (locks at 0.5 s), shuddering once as the hail lands. Lock 1.06 s; the dome lasts 4 s (game code), catching every enemy projectile (1 Spartan each, up to 30) and absorbing outside hits on allies under it. The aspis rim lift nudges anyone standing in his face (6-stud circle, 3 studs ahead): a harmless window (damage=False), no damage.",
+   "hold": "Commit 40 Spartans (C_Charge kneeling under the shield): the dome grows to 32 studs, lasts 6 s, and allies inside take 25% less damage from every direction. C_Release rises straight into the volley when the hold ends (the move's release_strike: the 40-stud volley).",
    "recasts": [
     {
      "name": "Return Volley",
-     "desc": "Any time under the dome (the clip window is 1.5 s, the library's cap; game code keeps the recast open for the dome's full 4 s): he rises with the dory cocked like a javelin and hurls every caught projectile back now as ghost spears at enemies within 40 studs (0.3 s stagger each). Not recast: the dome throws them back by itself when it ends (game code). Payoff hitstop when it throws 10 or more.",
+     "desc": "Any time under the dome (window 1.5 s in the ready pose, reoffer 4.0 s: offered for the dome's full 4 s while he walks and fights): he rises with the dory cocked like a javelin and hurls every caught projectile back now as ghost spears at enemies within 40 studs (0.3 s stagger each). Not recast: the dome throws them back by itself when it ends (game code). Payoff hitstop when it throws 10 or more.",
      "new": true
     }
    ],
    "tail": "He comes back up behind the shield while the spears land.",
-   "hitstop": "Rim lift Light; the volley Medium + Payoff.",
+   "hitstop": "Rim lift none (harmless window); the volley Medium + Payoff.",
    "warning": "The look up and the rising hiss of arrows (leonidas/arrow_hail), then the shields locking (leonidas/shield_lock)."
   },
   "V": {
    "stage1": "Commit 60 Spartans (free in the Last Stand). The 0.5 s windup with the spear drawn far back at his right (the warning), then the sweeping thrust round the 18-stud front at 0.69 s: the dory shatters into bronze splinters and launches 8 (the ghosts echo it across a 36-stud cone). Lock 0.88 s. Parrying the thrust stops the whole chain.",
-   "hold": "Skip straight to the hands (commits 30 Spartans): V_Charge holds the windup, V_Release lunges 24 studs from 0.14 s (game code moves him from VFX_Lunge to GrabStart; a Move has one motion for tap and release, see the library notes), seizes the first enemy at 0.31 s (a grab: beats block, loses to any attack during the lunge), pounds them three times with the right fist, hauls them overhead and hurls them 45 studs on a spin (60 in the Last Stand), wall-splat.",
+   "hold": "Skip straight to the hands (commits 30 Spartans): V_Charge holds the windup, V_Release lunges 24 studs from 0.14 s (release_motion: VFX_Lunge to GrabStart, 24 studs; release_strike: the grab, three pounds and the 45-stud hurl), seizes the first enemy at 0.31 s (a grab: beats block, loses to any attack during the lunge), pounds them three times with the right fist, hauls them overhead and hurls them 45 studs on a spin (60 in the Last Stand), wall-splat.",
    "recasts": [
     {
      "name": "Sword",
@@ -69,7 +69,7 @@
   },
   "F": {
    "stage1": "He plants the dory and kneels before it, head bowed, as the epitaph's letters circle him (1.5 s, leonidas/epitaph: a grab interrupts it), cracks with amber light twice (leonidas/bronze_crack), and every remaining Spartan fuses into him: he rises as the 4x bronze colossus at the model swap (2.83 s), stamps at 3.72 s (a 50-stud shockwave of frost and ash, Ultimate, knockback 20) and sweeps the spear across the front at 3.95 s. SuperArmor from the rise to just after the sweep. Lock 4.09 s. Colossus for 18 s (game code): bonus health 0.2% per Spartan fused, immune to knockback, M1 becomes F_ColossusSweep (26 studs, 0.4 s stagger), Othismos shoves 50, Molon Labe's lane reaches 45.",
-   "hold": "The Last Hill (F_Charge, kneeling; F_Release): instead of growing he raises the 30-stud hillock of Kolonos under him for 12 s: he and his allies can't be moved, he refills 10 Spartans per second, enemies climbing it are slowed 30% (game code; the release clip plays the rise and the stamp as the hill heaves up).",
+   "hold": "The Last Hill (F_Charge, kneeling; F_Release): instead of growing he raises the 30-stud hillock of Kolonos under him for 12 s: he and his allies can't be moved, he refills 10 Spartans per second, enemies climbing it are slowed 30% (the release clip plays the rise and the stamp as the hill heaves up; its release_strike is harmless, damage=False, since the hill deals no damage).",
    "recasts": [],
    "tail": "New: the spear comes up through the front and the bronze king roars, spear high, crest streaming, then settles into the guard.",
    "hitstop": "Shudders Medium; the stamp Ultimate; the sweep Medium.",
