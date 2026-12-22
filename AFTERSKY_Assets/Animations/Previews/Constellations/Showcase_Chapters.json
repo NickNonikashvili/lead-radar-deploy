@@ -2,7 +2,7 @@
  "Musashi": {
   "slug": "Musashi",
   "file": "Musashi_Showcase.mp4",
-  "duration": 45.54,
+  "duration": 60.79,
   "chapters": [
    {
     "key": "Z",
@@ -12,32 +12,52 @@
    {
     "key": "X",
     "name": "Spark from the Flint",
-    "t": 6.12
+    "t": 6.17
    },
    {
     "key": "C",
     "name": "Mountain-Sea Change",
-    "t": 9.88
+    "t": 10.25
+   },
+   {
+    "key": "C_Water",
+    "name": "Mountain-Sea Change (Water)",
+    "t": 13.88
+   },
+   {
+    "key": "C_Fire",
+    "name": "Mountain-Sea Change (Fire)",
+    "t": 17.79
+   },
+   {
+    "key": "C_Wind",
+    "name": "Mountain-Sea Change (Wind)",
+    "t": 22.04
+   },
+   {
+    "key": "C_Void",
+    "name": "Mountain-Sea Change (Void)",
+    "t": 25.88
    },
    {
     "key": "V",
     "name": "The Hanging Pine of Ichijoji",
-    "t": 14.67
+    "t": 30.12
    },
    {
     "key": "F",
     "name": "The Oar at Ganryujima",
-    "t": 19.46
+    "t": 35.08
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 27.75
+    "t": 43.04
    },
    {
     "key": "AWAKEN",
     "name": "Reigando: The Way of the Void",
-    "t": 34.25
+    "t": 49.5
    }
   ]
  },
@@ -926,7 +946,7 @@
  "The Big Bad Wolf": {
   "slug": "The_Big_Bad_Wolf",
   "file": "The_Big_Bad_Wolf_Showcase.mp4",
-  "duration": 50.46,
+  "duration": 45.58,
   "chapters": [
    {
     "key": "Z",
@@ -936,32 +956,32 @@
    {
     "key": "X",
     "name": "Down the Chimney",
-    "t": 6.88
+    "t": 5.5
    },
    {
     "key": "C",
     "name": "Little Pig, Let Me Come In",
-    "t": 12.04
+    "t": 9.58
    },
    {
     "key": "V",
     "name": "All the Better to Eat You With",
-    "t": 18.04
+    "t": 15.04
    },
    {
     "key": "F",
     "name": "Then I'll Blow Your House In",
-    "t": 23.42
+    "t": 19.54
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 33.33
+    "t": 28.58
    },
    {
     "key": "AWAKEN",
     "name": "The Wolf Who Blew Down Brick",
-    "t": 38.83
+    "t": 33.96
    }
   ]
  },
@@ -1850,7 +1870,7 @@
  "The Thunder Sovereign": {
   "slug": "Thunder_Sovereign",
   "file": "Thunder_Sovereign_Showcase.mp4",
-  "duration": 49.5,
+  "duration": 45.42,
   "chapters": [
    {
     "key": "Z",
@@ -1860,32 +1880,32 @@
    {
     "key": "X",
     "name": "Down from the High Summit",
-    "t": 6.5
+    "t": 6.17
    },
    {
     "key": "C",
     "name": "Three Hundred Stones",
-    "t": 11.0
+    "t": 10.58
    },
    {
     "key": "V",
     "name": "Mountain on the Storm-Giant",
-    "t": 16.46
+    "t": 15.29
    },
    {
     "key": "F",
     "name": "Thunder That Ended the Titans",
-    "t": 23.38
+    "t": 21.42
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 33.17
+    "t": 29.17
    },
    {
     "key": "AWAKEN",
     "name": "Victor of the Titans",
-    "t": 38.38
+    "t": 34.29
    }
   ]
  },
@@ -2354,7 +2374,7 @@
  "???": {
   "slug": "Outer_God",
   "file": "Outer_God_Showcase.mp4",
-  "duration": 55.29,
+  "duration": 53.83,
   "chapters": [
    {
     "key": "Z",
@@ -2364,32 +2384,32 @@
    {
     "key": "X",
     "name": "The Door Behind the Stars",
-    "t": 9.62
+    "t": 8.46
    },
    {
     "key": "C",
     "name": "Tithe of Light",
-    "t": 13.88
+    "t": 13.12
    },
    {
     "key": "V",
     "name": "Every Lamp Goes Out",
-    "t": 19.92
+    "t": 18.83
    },
    {
     "key": "F",
     "name": "The Eye Behind the Sky",
-    "t": 25.04
+    "t": 23.75
    },
    {
     "key": "M1",
     "name": "M1 string",
-    "t": 35.79
+    "t": 34.42
    },
    {
     "key": "AWAKEN",
     "name": "The Night Unmasked",
-    "t": 43.42
+    "t": 41.96
    }
   ]
  }
