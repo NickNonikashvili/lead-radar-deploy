@@ -245,8 +245,8 @@ X = Move(
               FX("shake", intensity=0.5, dur=0.3)]),
         # an animal shake of the head
         K(0.12, tweak(ALL_FOURS, head=(26, 28, 18)), ease="inout"),
-        Cut("Up the Waterfall", window=1.5,
-            strike=strike("circle", knock="back", power=4, radius=8, at="VFX_TrickLand"),
+        Cut("Up the Waterfall", window=1.5, reoffer=30.0,
+            strike=strike("circle", knock="back", power=4, radius=8, at="VFX_TrickLand", damage=False),
             motion=leap("VFX_TrickLeap", "VFX_TrickLand", 50, 14),
             notes="The shape's trick (once per shape). As the Salmon: a 50-stud arcing leap that doubles through "
                   "water and windows, landing in a small splash that pushes 4 studs (no damage)."),
@@ -353,7 +353,7 @@ C = Move(
                   aim=(0.1, -0.2, -1), L=(-0.15, 0.35, -0.5, 0.42), lw=(0, 70, 0), feet=lunge("L", 1.4)), hold=0.08,
           tremble=0.8),
         Cut("You, You and You", window=0.8, on_hit=True,
-            strike=strike("cone", knock="none", power=3, reach=40, angle=20),
+            strike=strike("cone", knock="none", power=3, reach=40, angle=20, damage=False),
             notes="He jabs his finger at three guests in turn; the last, long point singles out the Mocked enemy "
                   "nearest it: their strongest buff is stripped outright and they are Exposed for 4 s, but every "
                   "other Mock ends."),
@@ -382,6 +382,8 @@ C = Move(
     ], notes="Raises a cup, laughs, cups his hands and roars the worst secret (stage 1); recast: You, You and You, "
              "three jabs and a long point that singles one out; tail: a deep insincere bow."),
     strike=strike("cone", knock="back", power=8, reach=40, angle=60),
+    # hold: the giantess's lie: 3 s disguised, enemies within 25 studs can't be healed or revived (no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=25, damage=False),
     hold_fx=[FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="head", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="glyph")],
 )
@@ -429,7 +431,7 @@ V = Move(
           fx=[FX("tether", anchor="hands", dist=14, width=1.4, dur=0.6, hand=False, color="main"),
               FX("burst", anchor="front", dist=14, size=2.2, count=20, dur=0.8, color="second", motif="dust")]),
         Cut("Foot On It", window=0.8, on_hit=True,
-            strike=strike("circle", knock="none", power=4, radius=16, centre=4),
+            strike=strike("circle", knock="none", power=4, radius=16, centre=4, damage=False),
             notes="He steps up and plants his foot on the catch, arms folded: the root becomes 2 s and the caught "
                   "can't use movement moves. Skip it and the net lets go after 1 s."),
         # he plants his front foot up on the catch, arms folded, grinning down
@@ -452,6 +454,8 @@ V = Move(
     ], notes="Whirls the net over his head, flings it wide, hauls the catch in hand over hand (stage 1); recast: Foot "
              "On It, a foot planted on the catch, arms folded; tail: dusts his palms."),
     strike=strike("point", knock="pull", power=10, radius=16, centre=45),
+    # hold: the net burned to a 25-stud ash outline (arming); the gods' net snaps shut 2 s later (tier 5)
+    release_strike=strike("circle", knock="none", power=0, radius=25, centre=45, damage=False),
     hold_fx=[FX("zone", anchor="front", dist=25, radius=25, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hands", size=1.0, count=6, dur=0.4, loop=True, color="accent", motif="ember")],
 )

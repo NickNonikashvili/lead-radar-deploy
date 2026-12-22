@@ -189,7 +189,7 @@ Z = Move(
              "50-stud crimson seam through walls and up to 2 constructs; enemies either side are thrown 10 studs "
              "apart (tier 3)."),
     strike=strike("cone", knock="none", power=9, reach=22, angle=120, stagger=0.4),
-    release_strike=strike("line", knock="back", power=9, at="VFX_Seam", reach=50, width=6, side_throw=10,
+    release_strike=strike("line", knock="back", power=10, at="VFX_Seam", reach=50, width=6, sideways=True,
                           constructs=2, through_walls=True),
     hold_fx=[FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="second"),
              FX("tether", anchor="tip", dist=4, width=0.4, dur=0.4, loop=True, color="second")],

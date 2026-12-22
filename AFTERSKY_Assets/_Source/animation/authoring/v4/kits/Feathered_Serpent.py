@@ -161,6 +161,8 @@ Z = Move(
     ], notes="Sweeps the ground left-right in an S, presses his hands into a serpent's head and sends it (stage 1); "
              "recast: The Road Turns Back, steered and yanked home; tail: the coiled head."),
     strike=strike("line", knock="back", power=9, reach=75, width=10),
+    # hold: a sustained 40-stud gale cone that pushes 4 studs every 0.5 s (no damage)
+    release_strike=strike("cone", knock="back", power=4, reach=40, angle=40, damage=False),
     hold_fx=[FX("cone", anchor="front", length=40, angle=60, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hands", size=1.2, count=8, dur=0.4, loop=True, color="main", motif="feather")],
 )
@@ -192,7 +194,7 @@ X = Move(
           sfx=[_K + "wind_loop"],
           fx=[FX("summon", anchor="feet", dist=0, count=3, size=3, dur=1.4, color="main"),
               FX("trail", anchor="root", dur=1.0, width=4.0, afterimages=4, color="main")]),
-        Cut("Return", window=1.5,
+        Cut("Return", window=1.5, reoffer=6.0,
             strike=strike("circle", knock="up", power=10, radius=15, at="VFX_Return"),
             notes="Return wherever he is: a burst into a star shape in the air, a 15-stud gust (tier 3) launching "
                   "8 studs, and his next move gains Return power (+10% damage and +5% area per second gone)."),
@@ -218,7 +220,8 @@ X = Move(
           fx=[FX("burst", anchor="root", size=3.0, count=24, dur=1.6, color="main", motif="feather")]),
     ], notes="Wings spread, a two-turn spiral up into the wind (Depart), onto the raft (stage 1); recast: Return, the "
              "star burst (launch, Return power); tail: wings folding."),
-    strike=strike("circle", knock="back", power=3, radius=8),
+    # the departing whirl only pushes (no damage); the Return gust is the hit
+    strike=strike("circle", knock="back", power=3, radius=8, damage=False),
     hold_fx=[FX("cyclone", anchor="root", radius=6, height=10, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.4, count=10, dur=0.4, loop=True, color="second", motif="feather")],
 )
@@ -276,6 +279,8 @@ C = Move(
     ], notes="The conch to his lips, a long note leaning back, palms slammed down as the bones erupt (stage 1); "
              "recast: Shatter, arms swept up and apart, the ring cracks into shards; tail: the conch at his chest."),
     strike=strike("circle", knock="up", power=10, radius=25, centre=25),
+    # hold: the bones gathered: a fallen ally rises, or a 20-stud wall of bones stands 5 s (no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=20, centre=25, damage=False),
     hold_fx=[FX("ring", anchor="head", radius=8, dur=0.4, width=0.8, loop=True, air=True, color="second"),
              FX("burst", anchor="hands", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="note")],
 )
@@ -306,7 +311,7 @@ V = Move(
                   rw=(0, 0, 30), L=(-1, 0.6, 0.3, 1), lw=(0, 0, -30), feet=air(0.2, 0.2), legs=DIVE_AIR, air=True),
           ease="out", mark="VFX_Top",
           fx=[FX("burst", anchor="root", size=5.0, count=24, dur=1.2, color="core", motif="star")]),
-        Cut("The Morning Star Falls", window=1.5,
+        Cut("The Morning Star Falls", window=1.5, reoffer=4.0,
             strike=strike("circle", knock="back", power=12, radius=30, at="Impact"),
             motion=dash("VFX_Dive", "Impact", 60),
             notes="He picks a point within 90 studs (the 1 s gold marker), corkscrews down head-first and lands on "
@@ -420,6 +425,8 @@ F = Move(
              "serpent (the change, the toll 1.2 s ahead), breathes wind, bites; tail: the coiled sway."),
     strike=strike("circle", knock="back", power=6, at="VFX_Ultimate", radius=40),
     motion=teleport("Teleport", 40),
+    # hold: Return at once without departing (the form lasts 15 s)
+    release_motion=False,
     hold_fx=[FX("rays", anchor="feet", radius=40, count=7, height=160, dur=0.4, loop=True, color="accent"),
              FX("aura", anchor="root", size=2.0, dur=0.4, loop=True, color="main")],
 )

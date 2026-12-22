@@ -120,7 +120,8 @@ Z = Move(
     ], notes="Opens her cloak low, flings the hare out to the carnyx, tracks its zig-zag with the spear point (stage 1, "
              "1.1 s); tail: the war-cry."),
     strike=strike("line", knock="none", power=6, reach=60, width=10, at="Release"),
-    release_strike=strike("circle", knock="none", power=8, radius=12, centre=60, steer=2.5, foretell=8.0),
+    release_strike=strike("circle", knock="none", power=0, at="Release", times=[0.0], radius=12, at_hare=True,
+                          steer=2.5, burst_on_release=True, foretell=8.0),
     hold_fx=[FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.3, dur=0.4, loop=True, color="second")],
 )
@@ -181,8 +182,7 @@ X = Move(
              "Over the Rail, two thrusts at the launched target; tail: the car fades."),
     strike=strike("line", knock="up", power=9, reach=40, width=10),
     motion=dash("VFX_Dash", "Impact", 40),
-    release_strike=strike("circle", knock="back", power=12, at="Impact", radius=16, centre=40, knockback=14,
-                          driverless=True),
+    release_strike=strike("circle", knock="back", power=14, at="Impact", radius=16, centre=40, driverless=True),
     release_motion=dict(leap("VFX_Dash", "Impact", 12, 4), dir="side"),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="main"),
              FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="second")],
@@ -237,7 +237,8 @@ C = Move(
           fx=[FX("burst", anchor="front", dist=20, size=4.0, count=26, dur=1.8, color="accent", motif="dust")]),
     ], notes="Torch to the earth, arms up as the grove bursts (stage 1, 1.3 s); recast: Bring It Down, the rite turn "
              "and the collapse now; tail: torch high in the ash."),
-    strike=strike("circle", knock="none", power=5, radius=26, centre=20),
+    strike=strike("circle", knock="none", power=0, radius=26, centre=20, damage=False, foretell=5.0),
+    release_strike=strike("circle", knock="back", power=10, at="Impact", radius=26, centre=20, spend_rebellion=True),
     hold_fx=[FX("zone", anchor="front", dist=20, radius=18, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_l", size=2.2, dur=0.4, loop=True, color="second")],
 )

@@ -215,7 +215,7 @@ Z = Move(
              "enemy is rolled up inside (root 1 s), hauled 20 studs home and unrolled at her feet with 1 Devotion."),
     strike=strike("circle", knock="none", power=6, radius=10, stagger=0.3, devotion=2),
     motion=dash("VFX_Roll", "Land", 25),
-    release_strike=strike("line", knock="pull", power=7, reach=30, width=6, root=1.0, pull=20, devotion=1),
+    release_strike=strike("line", knock="pull", power=20, reach=30, width=6, root=1.0, devotion=1),
     release_motion=False,
     hold_fx=[FX("charge", anchor="root", size=2.2, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.0, count=6, dur=0.4, loop=True, color="second", motif="petal")],
@@ -546,7 +546,7 @@ F = Move(
     ], notes="Kneels with crook and flail crossed, rises in gold sand (1.0 s), the hood opens (the change), sways and "
              "settles as the cobra-queen (stage 1); recast any time in the form: the hood flares and the Asp's Kiss "
              "strikes down a 45-stud line; tail: she steps out of the cobra."),
-    strike=strike("circle", knock="none", power=12, radius=40, devotion=2),
+    strike=strike("circle", knock="none", power=0, radius=40, devotion=2, damage=False),
     motion=rise("VFX_Rise", "Land", 4, 0.8),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="dark"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],

@@ -397,8 +397,8 @@ C_TAP = Clip([
         Cut("Last Slurp", window=1.5, reoffer=2.2,
             strike=strike("point", knock="down", power=8, radius=8),
             notes="He clutches on for two more bobs and one big final slurp (tier 2, knocked down) and backflips "
-                  "off their head. Skip it and he rides on for the rest of the 3 s (the recast stays offered), 20% slower and no "
-                  "sprint for them, until a dash shakes him off 15 studs (into a wall: the curse breaks)."),
+                  "off their head. Skip it and he rides on for the rest of the 3 s (the recast stays offered), "
+                  "20% slower and no sprint for them, until a dash shakes him off 15 studs (into a wall: the curse breaks)."),
         K(0.14, _BOB_DOWN, ease="inout", hit=True, sfx=[snd("slurp")], fx=_SLURP),
         K(0.12, S(lt=(-4, 0, 6), lt_p=(0, 3.1, 0), head=(6, 0, 8), R=(0.3, -0.7, -0.5, 0.8),
                   L=(-0.3, -0.7, -0.5, 0.8), **_SITTING), ease="inout"),

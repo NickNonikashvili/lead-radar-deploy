@@ -193,6 +193,8 @@ Z = Move(
     ], notes="Weighs six seeds, cocks his arm, flicks them in a wide backhand fan, points, closes his fist on the last "
              "(stage 1, 1.15 s); recast on hit: The Kept Seed, flicked off the thumb; tail: the bident tipped down."),
     strike=strike("cone", knock="none", power=8, reach=50, angle=40),
+    # hold: a whole pomegranate cracked on the ground: a 15-stud burst of juice plants 3 seeds (no damage of its own)
+    release_strike=strike("circle", knock="none", power=0, radius=15, damage=False),
     hold_fx=[FX("charge", anchor="hand_l", size=2.2, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=15, dur=0.4, loop=True, color="main")],
 )
@@ -248,6 +250,9 @@ X = Move(
              "drops back on guard (stage 1, 1.3 s); tail: forks raised, then upright."),
     strike=strike("circle", knock="up", power=10, radius=10),
     motion=dash("VFX_Sink", "VFX_Surface", 45),
+    # hold: the helm worn above ground (invisible beyond 15 studs, faster): no sinking travel, no upthrust damage
+    release_strike=strike("circle", knock="none", power=0, radius=10, damage=False),
+    release_motion=False,
     hold_fx=[FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="dark"),
              FX("zone", anchor="feet", radius=6, dur=0.4, loop=True, color="dark")],
 )
@@ -296,6 +301,8 @@ C = Move(
     ], notes="Reaches for a narcissus, stabs the earth (0.4 s crack), closes his fist and drags the target down; both "
              "sink in a slow turn (stage 1, 1.35 s); tail: he rises Below into the duel."),
     strike=strike("point", knock="pull", power=8, centre=12, radius=5),
+    # hold: a pale narcissus planted within 40 studs for 8 s (a trap arming: the drag comes when someone touches it)
+    release_strike=strike("point", knock="none", power=0, centre=40, radius=3, damage=False),
     hold_fx=[FX("burst", anchor="front", dist=12, size=1.2, count=6, dur=0.4, loop=True, color="main", motif="petal"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -368,6 +375,8 @@ V = Move(
     ], notes="Bident raised on tiptoe, plunged into the earth (0.8 s cracks), levered and ripped open (stage 1, "
              "1.45 s); recast: The Black Horses, the chariot and two whip-cracks; tail: reined in."),
     strike=strike("line", knock="pull", power=10, reach=60, width=10),
+    # hold: the chasm slammed shut, catching everyone within 12 studs of the edge in the seam (tier 4, root 1 s)
+    release_strike=strike("line", knock="down", power=6, reach=60, width=24),
     hold_fx=[FX("cracks", anchor="front", dist=30, radius=20, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="main")],
 )
@@ -459,6 +468,8 @@ F = Move(
     ], notes="Kneels with the forks in the earth, stands as the realm rises (1.5 s), names five rivers in a slow "
              "circle, steps Below (the closing toll), rises above them and buries the bident; tail: he stands."),
     strike=strike("circle", knock="down", power=6, at="VFX_Ultimate", radius=60),
+    # hold: the river of forgetting alone; the closing strike drags the lowest-health enemy into a 4 s duel
+    release_strike=strike("circle", knock="pull", power=6, at="VFX_Ultimate", radius=60),
     motion=teleport("Teleport", 20),
     hold_fx=[FX("field", anchor="feet", radius=60, dur=0.4, loop=True, color="dark"),
              FX("cracks", anchor="feet", radius=40, dur=0.4, loop=True, color="accent"),

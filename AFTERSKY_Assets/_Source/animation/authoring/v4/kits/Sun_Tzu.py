@@ -175,7 +175,7 @@ Z = Move(
     ], notes="Hold version: the act kept up, then the fan snaps open in a 14-stud smoke burst that Deceives everyone "
              "who attacked him during it."),
     strike=strike("circle", knock="none", power=0, radius=14, damage=False, deceive=True),
-    release_strike=strike("circle", knock="none", power=8, radius=14, deceive=True),
+    release_strike=strike("circle", knock="none", power=0, radius=14, stagger=0.5, deceive=True),
     hold_fx=[FX("burst", anchor="root", size=2.0, count=10, dur=0.4, loop=True, color="second", motif="smoke"),
              FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="main")],
 )

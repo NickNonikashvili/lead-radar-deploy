@@ -341,7 +341,7 @@ C = Move(
               "on the Camp, a front flip and the falling strike behind them; tail: a low guard in the leaves."),
     strike=strike("circle", knock="none", power=0, radius=6, at="VFX_Swing", damage=False),
     motion=leap("VFX_Swing", "VFX_Top", 40, 12),
-    release_strike=strike("circle", knock="none", power=10, radius=12, stagger=0.5,
+    release_strike=strike("circle", knock="none", power=10, at="Impact", radius=12, stagger=0.5,
                           curtain=dict(duration=5.0, root=1.0)),
     release_motion=leap("VFX_Swing", "Land", 40, 2),
     release=None,  # set below (post-flip landing)

@@ -180,7 +180,7 @@ Z = Move(
     ], notes="Hold version, Retreat: she melts into river water and flows back to her throne (0.8 s, a teal trail), "
              "arriving seated with a 15% shield; everyone within 12 studs of the throne is knocked back 12 studs."),
     strike=strike("circle", knock="up", power=8, radius=12, centre=20),
-    release_strike=strike("circle", knock="back", power=9, radius=12, knockback=12, shield=0.15, at_throne=True),
+    release_strike=strike("circle", knock="back", power=12, radius=12, shield=0.15, at_throne=True),
     release_motion=dict(dash("VFX_Melt", "VFX_Arrive", 90), toward="throne"),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.4, afterimages=0, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.2, count=8, dur=0.4, loop=True, color="main", motif="drop")],

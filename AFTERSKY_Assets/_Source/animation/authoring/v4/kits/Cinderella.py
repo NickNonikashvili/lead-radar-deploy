@@ -180,6 +180,8 @@ Z = Move(
     ], notes="Two short sweeps gather a pile, a scoop flings it into a 25-stud cone (stage 1); recast: the broom calls "
              "the doves, two pecking points; tail: she leans on the broom."),
     strike=strike("cone", knock="none", power=6, reach=25, angle=70),
+    # hold: the whole flock circles her at 12 studs for up to 2 s, pecking anyone inside 4 times
+    release_strike=strike("circle", knock="none", power=3, radius=12),
     hold_fx=[FX("ring", anchor="root", radius=12, dur=0.4, width=0.8, loop=True, color="second"),
              FX("burst", anchor="root", size=1.0, count=4, dur=0.4, loop=True, color="second", motif="feather")],
 )
@@ -275,6 +277,8 @@ X = Move(
     ], notes="Hops on one foot tugging the slipper off, a skater's spin, a side-arm fling with her left (stage 1); "
              "recast on hit: the mock stepsister hobble as it pinches; tail: a laugh behind her hand."),
     strike=strike("point", knock="back", power=6, radius=8, centre=40),
+    # hold: tossed high to a mark up to 45 studs, it shatters in a 12-stud crystal splash that hobbles everyone 1.5 s
+    release_strike=strike("circle", knock="none", power=6, radius=12, centre=45),
     selector="form", tap_variant="Cinder", variants={"Ball": X_BALL},
     hold_fx=[FX("charge", anchor="hand_l", size=1.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_l", size=0.8, count=4, dur=0.4, loop=True, color="core", motif="star")],
@@ -348,6 +352,10 @@ C = Move(
     ], notes="The broom raised like a wand, the sparkling flick down (swap) and a double pirouette in glitter "
              "(stage 1); tail: ta-da."),
     strike=strike("circle", knock="back", power=10, radius=16),
+    # hold: Bring Me a Pumpkin: the golden coach carries her 45 studs (60 at the Ball), then pops back into a pumpkin
+    # that bursts in 8 studs
+    release_strike=strike("circle", knock="back", power=6, radius=8),
+    release_motion=dash("VFX_Transform", "TailStart", 45),
     selector="form", tap_variant="Cinder", variants={"Ball": C_BALL},
     hold_fx=[FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.0, count=5, dur=0.4, loop=True, color="second", motif="star")],
@@ -371,12 +379,12 @@ V = Move(
               FX("zone", anchor="root", radius=40, dur=3.0, runes=True, color="second"),
               FX("darken", intensity=0.4, dur=4.0)]),
     ] + [_chime(i, 0.14) for i in range(1, 6)] + [_chime(6, 0.14, hold=0.1)] + [
-        Cut("Midnight!", window=1.5,
+        Cut("Midnight!", window=1.5, reoffer=2.0,
             strike=strike("circle", knock="down", power=12, radius=40),
             notes="She sweeps the hand on through seven to eleven and slams the twelfth stroke into the floor now: "
                   "everyone still inside 40 studs is knocked down 0.8 s (tier 4) and enemy summons turn into "
-                  "pumpkins, mice or lizards for 4 s. Untouched, the clock strikes on by itself over the 2.4 s, so "
-                  "the recast trades chime hits for catching them before they leave the circle."),
+                  "pumpkins, mice or lizards for 4 s. Untouched, the clock strikes on by itself over the 2.4 s (the "
+                  "recast stays offered until the twelfth), so the recast trades chime hits for catching them before they leave the circle."),
     ] + [_chime(i, 0.12) for i in range(7, 12)] + [
         # the twelfth stroke: back to twelve, then slammed down into the floor with both hands
         K(0.16, S(lt=(10, 0, 0), lt_p=(0, -0.2, 0), ut=(10, 0, 0), head=(-14, 0, 0), R=(0.25, 0.7, -0.4, 0.85),
@@ -407,6 +415,8 @@ V = Move(
              "eleven and the twelfth slammed into the floor; tail: hands to her cheeks, a tiptoe run looking back."),
     # stage 1: the chimes, light crystal ripples
     strike=strike("circle", knock="none", power=2, radius=40),
+    # hold: Stop the Clock at 11:59: the clock over her, its hands sweeping a 20-stud circle round her twice
+    release_strike=strike("circle", knock="back", power=6, radius=20),
     hold_fx=[FX("ring", anchor="root", radius=20, dur=0.4, width=0.8, loop=True, color="main"),
              FX("charge", anchor="tip", size=1.6, dur=0.4, loop=True, color="second")],
 )

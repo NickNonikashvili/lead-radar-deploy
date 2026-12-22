@@ -137,7 +137,7 @@ Z = Move(
                   aim=(0.2, 1, -0.3), L=(-0.7, 0.05, -0.75, 0.95), lw=(-30, 0, 0), one_hand=True, feet=wide(0.95)),
           ease="inout",
           fx=[FX("tether", anchor="hand_l", dist=36, width=0.7, dur=0.8, color="second")]),
-        Cut("Spear Home", window=0.8, on_hit=True,
+        Cut("Spear Home", window=0.8, on_hit=True, reoffer=4.0,
             strike=strike("line", knock="none", power=6, reach=90, width=4),
             notes="Hit-confirm (0.8 s): she levels the spear at the mark and a silver phantom spear flies the curve "
                   "she traced, spending the mark herself (+25%, pierces shields and damage reduction)."),
@@ -209,7 +209,7 @@ X = Move(
                   aim=(0, -0.12, -1), L=(0.1, 0.0, -0.82, 0.58), lw=(0, 70, 0), one_hand=True, feet=lunge("L", 1.65)),
           ease="out", hold=0.08),
         Cut("The Clouds Stood Still", window=0.6,
-            strike=strike("circle", knock="back", power=6, radius=30),
+            strike=strike("circle", knock="back", power=6, radius=30, damage=False),
             notes="She plants and cries again from the ground: everyone within 30 studs is pushed 10 studs and slowed "
                   "40% for 2 s while the clouds stall. Peel, or skip it to keep them close for the M1 drill."),
         # she cries out again from the ground: chest up, spear and shield thrown wide, the clouds stall
@@ -226,6 +226,9 @@ X = Move(
              "(stage 1, 1.23 s); recast: The Clouds Stood Still, a second cry from the ground; tail: guard."),
     strike=strike("circle", knock="back", power=8, radius=30),
     motion=leap("VFX_Burst", "Land", 25, 6),
+    # hold: rooted in the dome up to 1.5 s, then the dome split by a 40-stud cry where she stands (tier 3)
+    release_strike=strike("circle", knock="back", power=8, radius=40),
+    release_motion=False,
     hold_fx=[FX("shield", anchor="root", radius=6, dur=0.4, loop=True, color="main"),
              FX("zone", anchor="feet", radius=7, dur=0.4, loop=True, dome=True, color="main")],
 )
@@ -265,7 +268,10 @@ C = Move(
           fx=[FX("burst", anchor="hand_l", size=1.6, count=14, dur=1.4, color="second", motif="star")]),
     ], notes="Side-on behind the raised mirror shield for 0.8 s, sweeps it aside and thrusts through the gap (stage 1, "
              "1.47 s); a touch plays C_Studied or C_TurnedBack; tail: the shield back to her face."),
-    strike=strike("line", knock="back", power=8, reach=15, width=6),
+    # the tap's thrust through the gap only shoves (the design's tap deals no damage of its own; the echo does)
+    strike=strike("line", knock="back", power=8, reach=15, width=6, damage=False),
+    # hold: shield set up to 2 s, then the 15-stud bash on release (tier 3)
+    release_strike=strike("line", knock="back", power=8, reach=15, width=6),
     hold_fx=[FX("shield", anchor="front", dist=2, radius=4, dur=0.4, loop=True, color="main"),
              FX("cone", anchor="root", length=15, angle=60, dur=0.4, loop=True, color="second")],
 )
@@ -314,7 +320,7 @@ V = Move(
         K(0.14, S(lt=(-14, 22, 0), lt_p=(0, -0.7, 0), ut=(-4, 16, 0), head=(4, -22, 0), R=(0.38, -0.15, -0.92, 0.95),
                   aim=(0, -0.22, -1), L=(-0.95, 0.05, -0.25, 0.95), lw=(20, 0, 0), one_hand=True,
                   feet=lunge("R", 1.45)), ease="out"),
-        Cut("The Hatch Bursts", window=1.5,
+        Cut("The Hatch Bursts", window=1.5, reoffer=6.0,
             strike=strike("circle", knock="back", power=12, centre=30, radius=25),
             notes="Fist raised for the signal, the spear point dropped at the horse: its hatch bursts and bronze "
                   "warriors pour out in a 25-stud ring (tier 5). Skip it and the horse stands 6 s as cover."),
@@ -343,6 +349,8 @@ V = Move(
     ], notes="Three knocks of the spear butt, an open-armed presentation as the horse rolls 60 studs (stage 1, 1.48 s); "
              "recast: The Hatch Bursts, fist up and the spear dropped, warriors in a ring; tail: triumph."),
     strike=strike("line", knock="down", power=10, reach=60, width=30),
+    # hold: she rides inside the horse with up to 2 allies for its 60-stud roll
+    release_motion=dash("VFX_Horse", "StageEnd", 60),
     hold_fx=[FX("ring", anchor="feet", radius=10, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hands", size=2.0, dur=0.4, loop=True, color="second")],
 )
@@ -423,6 +431,8 @@ F = Move(
     ], notes="The statue's pose; Victory lifts from her raised hand at 1.5 s; three commanded dives; a crowning whirl "
              "(the return called 1 s ahead); the final dive received on one knee; tail: the statue again."),
     strike=strike("circle", knock="back", power=6, at="VFX_Ultimate", radius=60),
+    # hold: Victory rides an ally's shoulder for 12 s instead (no dives of her own)
+    release_strike=strike("circle", knock="none", power=0, at="VFX_Ultimate", radius=60, damage=False),
     hold_fx=[FX("field", anchor="feet", radius=60, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_r", size=2.6, dur=0.4, loop=True, color="core")],
 )

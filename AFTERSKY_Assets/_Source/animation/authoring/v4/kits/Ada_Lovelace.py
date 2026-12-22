@@ -240,10 +240,10 @@ X = Move(
         K(0.16, S(lt=(-14, 0, 0), lt_p=(0, -0.9, 0), ut=(-4, 0, 0), R=(0.6, -0.4, 0.6, 0.95),
                   L=(-0.6, -0.4, 0.6, 0.95), feet=wide(1.0, 0.3)), ease="out", mark="Land", hold=0.12),
         Cut("Take Wing", window=1.0, on_hit=True,
-            strike=strike("circle", knock="none", power=3, radius=8, centre=0),
+            strike=strike("circle", knock="none", power=0, radius=8, centre=0, damage=False),
             motion=leap("VFX_TakeWing", "Land", 15, 8),
             notes="Hit-confirm: one great flap off the ground over the fallen and away, gliding 15 studs on to land "
-                  "on her toes (the downdraft buffets them, Light). Take wing to get clear (and past 25 studs for "
+                  "on her toes (the downdraft buffets them: harmless). Take wing to get clear (and past 25 studs for "
                   "Poetical Science), or stay down in the fight for the knockdown follow-up."),
         # one great downbeat off the ground: up and over them...
         K(0.1, S(lt=(-8, 0, 0), lt_p=(0, 1.8, 0), ut=(-4, 0, 0), feet=air(0.4, 0.4), air=True, **_WING_DOWN),
@@ -303,6 +303,8 @@ X = Move(
              "trampling and launching everyone in its path 8 studs up; hops off as it puffs into steam."),
     strike=strike("circle", knock="down", power=10, radius=8, centre=0),
     motion=leap("VFX_Leap", "Impact", 30, 10),
+    release_strike=strike("circle", knock="up", power=8, radius=8, centre=4),
+    release_motion=dash("VFX_Leap", "Land", 40),
     hold_fx=[FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="root", size=1.2, count=6, dur=0.4, loop=True, color="second", motif="smoke")],
 )
@@ -391,6 +393,7 @@ C = Move(
     ], notes="Hold: the thread whirled once round her and snapped down into a 15-stud ring - everyone inside is "
              "Ordered for 1.5 s."),
     strike=strike("line", knock="none", power=8, reach=30, width=4),
+    release_strike=strike("circle", knock="none", power=8, radius=15, centre=0),
     hold_fx=[FX("ring", anchor="feet", radius=15, width=0.8, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_r", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -476,6 +479,7 @@ V = Move(
     ], notes="Hold: she rises at an upright loom, throws the shuttle right and left and sweeps both hands up - a "
              "30-stud silk tapestry hangs for 5 s (blocks projectiles, stitches whoever walks through)."),
     strike=strike("circle", knock="none", power=10, radius=20, centre=25),
+    release_strike=strike("line", knock="none", power=10, reach=2, width=30, centre=25),
     hold_fx=[FX("zone", anchor="front", dist=15, radius=12, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hands", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="card")],
 )

@@ -162,6 +162,8 @@ Z = Move(
     ], notes="Rises with both arms spread wide and holds utterly still while the lights gutter (0.5 s); then he is "
              "standing on the ground with the scepter planted as night falls; tail: drifts back up."),
     strike=strike("circle", knock="none", power=0, radius=100),
+    # hold: the night follows its emperor: a 60-stud dome round him for 8 s
+    release_strike=strike("circle", knock="none", power=0, radius=60),
     hold_fx=[FX("zone", anchor="feet", radius=60, dur=0.4, loop=True, dome=True, color="dark"),
              FX("charge", anchor="tip", size=1.6, dur=0.4, loop=True, color="dark")],
 )
@@ -199,8 +201,8 @@ X = Move(
                  particles=True)]),
         K(0.1, emp(lt=(0, -10, 0), ut=(0, -18, 0), head=(0, 10, 0), R=(0.9, 0.0, -0.4, 1), aim=(0.85, 0.0, -0.5)),
           ease="linear", hold=0.12),
-        Cut("Back Through the Door", window=1.5,
-            strike=strike("circle", knock="back", power=0, radius=8),
+        Cut("Back Through the Door", window=1.5, reoffer=8.0,
+            strike=strike("circle", knock="back", power=0, radius=8, damage=False),
             motion=teleport("VFX_DoorBack", 60),
             notes="He folds again and unfolds from the door he left, shaking off slows and roots; the door claps shut "
                   "behind him and pushes away anyone standing on it (no damage)."),
@@ -284,6 +286,8 @@ C = Move(
              "drinks their light, opens (stage 1); recast: Cast Down, the hand turned palm down and already pressed "
              "to the ground; tail: the hand behind his back."),
     strike=strike("point", knock="up", power=6, radius=10, centre=30),
+    # hold: tribute from the whole court: every enemy in a 25-stud cone pays (tier 3, no lift)
+    release_strike=strike("cone", knock="none", power=0, reach=25, angle=60),
     hold_fx=[FX("cone", anchor="front", length=25, angle=60, dur=0.4, loop=True, color="dark"),
              FX("charge", anchor="tip", size=1.4, dur=0.4, loop=True, color="accent")],
 )
@@ -344,6 +348,8 @@ V = Move(
              "skipped frames, left, centre, right (stage 1); recast: The Last Star, the ring turned on one of them "
              "and the left hand already pinched shut; tail: down from the unseen throne."),
     strike=strike("cone", knock="back", power=6, reach=50, angle=70),
+    # hold: narrowed to a single 100-stud line of black that puts out one star for 4 s (tier 5)
+    release_strike=strike("line", knock="back", power=6, reach=100, width=6),
     hold_fx=[FX("beam", anchor="tip", length=60, width=3.5, dur=0.5, loop=True, color="dark"),
              FX("charge", anchor="tip", size=1.8, dur=0.4, loop=True, color="dark")],
 )
@@ -409,6 +415,8 @@ F = Move(
              "columns of night; then he is on the ground with the scepter planted as the whole night drops; tail: "
              "he rises again."),
     strike=strike("circle", knock="up", power=14, at="VFX_Ultimate", radius=150),
+    # hold: an 80-stud eye that follows him for 6 s
+    release_strike=strike("circle", knock="up", power=14, at="VFX_Ultimate", radius=80),
     hold_fx=[FX("field", anchor="feet", radius=80, dur=0.4, loop=True, color="dark"),
              FX("charge", anchor="tip", size=2.0, dur=0.4, loop=True, color="dark")],
 )

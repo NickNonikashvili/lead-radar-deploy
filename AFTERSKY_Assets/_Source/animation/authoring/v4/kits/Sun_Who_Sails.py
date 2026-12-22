@@ -134,7 +134,7 @@ Z = Move(
               FX("burst", anchor="hand_r", size=1.8, count=18, dur=0.5, color="second", motif="star")]),
         K(0.14, S(lt=(-14, -8, 0), lt_p=(0, -0.78, 0), ut=(-8, -20, 0), head=(10, 18, 0), R=(0.15, 0.0, -0.95, 0.95),
                   rw=(-20, 0, 0), L=(-0.1, 0.0, -0.75, 0.8), feet=lunge("L", 1.6)), hold=0.04),
-        Cut("Haul Them In", window=1.5, on_hit=True,
+        Cut("Haul Them In", window=1.5, on_hit=True, reoffer=2.0,
             strike=strike("line", knock="pull", power=20, reach=70, width=6),
             notes="Both hands seize the rope of stars and he heaves back: the tethered target is hauled 20 studs to "
                   "him. Skip it and they stay tethered for the rest of the 2 s."),
@@ -160,6 +160,8 @@ Z = Move(
     ], notes="Night: sights, draws the lapis harpoon low from behind his hip and hurls it flat (stage 1); recast: Haul "
              "Them In, both hands on the rope of stars, a full-body heave; tail: the rope looped, the crossed arms."),
     strike=strike("line", knock="none", power=0, reach=70, width=6),
+    # hold (Night): he hauls himself along the rope of stars to the target instead
+    release_motion=dash("Release", "StageEnd", 60),
     variants={"Day": Move(tap=Clip([
         # the left hand sights the target
         K(0.18, S(lt=(2, 24, 0), lt_p=(0, -0.45, 0), ut=(2, 18, 0), head=(-2, -34, 0), R=(0.5, -0.6, -0.1, 0.85),
@@ -347,6 +349,8 @@ C = Move(
              "two-handed pounce (stage 1); recast: Let Her Rage, an arm swept at a new victim and one more pounce; "
              "tail: the crossed arms."),
     strike=strike("point", knock="down", power=6, radius=14, centre=30),
+    # hold: the red beer poured as a 25-stud lake for 5 s (drowsy, slowed; no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=25, centre=40, damage=False),
     variants={"Night": Move(tap=Clip([
         # two fingers to his brow: the Eye wakes, cold and blue
         K(0.22, S(lt=(2, 10, 0), lt_p=(0, -0.3, 0), ut=(2, 6, 0), head=(-6, -6, 0), R=(-0.08, 0.6, -0.3, 0.38),
@@ -438,6 +442,8 @@ V = Move(
              "hammers both fists down to pin it (stage 1); recast: The Ring Drawn Tight, the fists pulled in through "
              "two volleys; tail: the crossed arms."),
     strike=strike("circle", knock="none", power=6, radius=35, centre=40, at="VFX_Erupt"),
+    # hold: the dial jumped to the next Sunset or Sunrise and both versions fired at once: pin and pull (80% each)
+    release_strike=strike("circle", knock="pull", power=12, radius=35, centre=40),
     variants={"Day": Move(tap=Clip([
         # both palms raised to the noon sky: the blades of light gather overhead (the glint)
         K(0.26, S(lt=(10, 0, 0), lt_p=(0, -0.2, 0), ut=(12, 0, 0), head=(-30, 0, 0), R=(0.45, 0.95, -0.25, 1),

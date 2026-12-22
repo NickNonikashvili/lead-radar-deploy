@@ -156,6 +156,9 @@ Z = Move(
              "home and tucked into the stalk (stage 1, 1.15 s); tail: a look left and right, an innocent rock."),
     strike=strike("point", knock="none", power=0, radius=14, centre=15),
     motion=dash("VFX_Lunge", "VFX_Snatch", 15),
+    # hold: the stalk poured out as a 40-stud flame stream where he stands (tier 3)
+    release_strike=strike("line", knock="none", power=0, reach=40, width=6),
+    release_motion=False,
     hold_fx=[FX("cone", anchor="front", length=40, angle=40, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hand_r", size=1.6, dur=0.4, loop=True, color="main")],
 )
@@ -235,6 +238,9 @@ X = Move(
              "recast on hit: Chain-Down, the chain cast up, hauled over his shoulder and slammed; tail: he stands."),
     strike=strike("line", knock="up", power=10, reach=60, width=8),
     motion=dash("VFX_Dash", "VFX_Kick", 55),
+    # hold: the dash to an ally within 60 studs, landing in a 12-stud flame ring that shoves enemies (tier 2)
+    release_strike=strike("circle", knock="back", power=8, radius=12),
+    release_motion=dash("VFX_Dash", "VFX_Kick", 60),
     hold_fx=[FX("charge", anchor="root", size=2.0, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )
@@ -281,6 +287,8 @@ C = Move(
     ], notes="Cups the ember and blows on it, tosses it underhand to a friend far away (stage 1, 1.35 s); tail: a "
              "deep courtier's bow with one arm swept out while it blooms."),
     strike=strike("circle", knock="none", power=6, at="Release", radius=12, centre=60),
+    # hold: the first hearth, a 20-stud ring of firelight round him (no damage; enemies inside lose Fire)
+    release_strike=strike("circle", knock="none", power=0, radius=20, damage=False),
     hold_fx=[FX("zone", anchor="feet", radius=20, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hands", size=1.8, dur=0.4, loop=True, color="second")],
 )
@@ -357,6 +365,8 @@ V = Move(
     ], notes="A sumo stamp cracks the ground, the peak rises as both arms cast the chains (stage 1, 1.45 s); recast: "
              "Eagle from the Peak, haul taut, point up, follow the eagle's dive down; tail: dusts off his hands."),
     strike=strike("circle", knock="none", power=6, radius=20, centre=50),
+    # hold: chained to his own rock for 3 s, the chains shattering in a 20-stud lash round him (tier 4)
+    release_strike=strike("circle", knock="back", power=8, radius=20),
     hold_fx=[FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="rim"),
              FX("cracks", anchor="feet", radius=14, dur=0.4, loop=True, color="second")],
 )
@@ -440,6 +450,8 @@ F = Move(
     ], notes="Climbs the sky hand over hand (the 1.5 s windup), thrusts his torch into the sun's wheel, three torch "
              "swings sweep three walls of sunfire, then he springs up throwing the Gift open; tail: arms open."),
     strike=strike("circle", knock="back", power=12, at="VFX_Ultimate", radius=40),
+    # hold: he keeps the torch and the Gift burst grows to 60 studs
+    release_strike=strike("circle", knock="back", power=12, at="VFX_Ultimate", radius=60),
     hold_fx=[FX("field", anchor="feet", radius=80, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="second")],
 )

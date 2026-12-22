@@ -199,6 +199,8 @@ Z = Move(
     ], notes="Palm slapped down for the anvil, a tap, a swing up from his heels into the horn: a 30-stud spark fan "
              "(stage 1); recast: The Mountain Smokes, straight down on the anvil, a 12-stud ring; tail: shouldered."),
     strike=strike("cone", knock="back", power=10, reach=30, angle=70),
+    # hold: FORGE the greaves onto himself or an ally (no sparks thrown, no damage)
+    release_strike=strike("circle", knock="none", power=0, radius=8, damage=False),
     hold_fx=[FX("charge", anchor="tip", size=2.4, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="front", dist=3, size=0.8, count=6, dur=0.4, loop=True, color="core", motif="spark")],
 )
@@ -260,6 +262,9 @@ X = Move(
              "dive (2.5 s in the air), a crater landing; tail: lamed."),
     strike=strike("circle", knock="down", power=10, radius=25),
     motion=leap("VFX_Launch", "Impact", 100, 100),
+    # hold: caught by the sea-nymphs: he falls only 60 studs away into a 15-stud sea-green splash (tier 3, knock 12)
+    release_strike=strike("circle", knock="back", power=12, radius=15),
+    release_motion=leap("VFX_Launch", "Impact", 60, 100),
     long_lock="The design's fall is 2.5 s from launch to crater, untargetable, under a 25-stud marker everyone sees "
               "the whole time (the counterplay). A Cut cannot split it: every stage of a damaging move needs a hit.",
     hold_fx=[FX("charge", anchor="root", size=2.6, dur=0.4, loop=True, color="main"),
@@ -310,7 +315,7 @@ C = Move(
               FX("ring", anchor="head", radius=6, dur=1.0, width=1.0, air=True, color="accent"),
               FX("flash", intensity=0.25, dur=0.12, color="core")]),
         Cut("To Its Bearer", window=0.8,
-            strike=strike("line", knock="back", power=5, reach=50, width=6),
+            strike=strike("line", knock="back", power=5, reach=50, width=6, damage=False),
             notes="He sends the shield spinning like a discus to the ally he aims at within 50 studs, knocking aside "
                   "enemies in its path. Skip it and he keeps the shield."),
         # wound up: the shield drawn back across his chest
@@ -332,7 +337,8 @@ C = Move(
               FX("burst", anchor="front", dist=50, size=3.0, count=24, dur=1.4, color="main", motif="spark")]),
     ], notes="The plate on his forearm, four quick blows as it turns (sparks off the last), the shield raised high "
              "(stage 1); recast: To Its Bearer, sent spinning like a discus to an ally; tail: shouldered."),
-    strike=strike("circle", knock="none", power=2, radius=8),
+    # the finishing spray of sparks only flashes: the design's shield-forging deals no damage
+    strike=strike("circle", knock="none", power=2, radius=8, damage=False),
     hold_fx=[FX("charge", anchor="hand_l", size=2.4, dur=0.4, loop=True, color="second"),
              FX("burst", anchor="hand_l", size=0.8, count=8, dur=0.4, loop=True, color="main", motif="spark")],
 )
@@ -380,7 +386,10 @@ V = Move(
           fx=[FX("burst", anchor="front", dist=20, size=3.6, count=24, dur=2.0, color="main", motif="ember")]),
     ], notes="A limping step, a sweeping bow as the golden throne rises, a finger-snap for the bonds (stage 1); "
              "tail: a big laugh."),
-    strike=strike("circle", knock="none", power=10, radius=10, centre=20),
+    # the snap arms the throne (the seizing, tier 5, comes when the first enemy steps within 10 studs)
+    strike=strike("circle", knock="none", power=10, radius=10, centre=20, damage=False),
+    # hold: the bronze net drops over 25 studs after its 0.8 s shimmer and hoists everyone inside (tier 4)
+    release_strike=strike("circle", knock="up", power=4, radius=25, centre=40),
     hold_fx=[FX("charge", anchor="hand_l", size=2.0, dur=0.4, loop=True, color="accent"),
              FX("zone", anchor="front", dist=20, radius=12, dur=0.4, loop=True, color="main")],
 )
@@ -463,6 +472,8 @@ F = Move(
     ], notes="Hammers the nail home at the giant's heel (1.5 s), rises as it stands, turns a circle for its laps, "
              "hurls a boulder, the red-hot embrace (glow 1.2 s ahead); tail: wipes his brow."),
     strike=strike("circle", knock="down", power=6, at="VFX_Ultimate", radius=30, centre=30),
+    # hold: the giant guards him, laps at 40 studs, and its embrace closes round him instead of the mark
+    release_strike=strike("circle", knock="down", power=6, at="VFX_Ultimate", radius=30),
     hold_fx=[FX("cracks", anchor="feet", radius=40, dur=0.4, loop=True, color="second"),
              FX("aura", anchor="root", size=1.8, dur=0.4, loop=True, color="main")],
 )
