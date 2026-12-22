@@ -1,0 +1,448 @@
+{
+ "family": "quad",
+ "bodyType": "Quadruped",
+ "attack": "Spikes",
+ "walkSpeed": 2.056,
+ "runSpeed": 5.465,
+ "hoverHeight": 0.0,
+ "anims": [
+  {
+   "name": "Idle",
+   "length": 2.4,
+   "loop": true,
+   "priority": "Idle",
+   "keys": 37,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fidget",
+   "length": 2.2,
+   "loop": false,
+   "priority": "Idle",
+   "keys": 34,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Walk",
+   "length": 0.86,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 25,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Step",
+     "time": 0.0,
+     "value": "LegL1"
+    },
+    {
+     "name": "Step",
+     "time": 0.43,
+     "value": "LegR1"
+    }
+   ]
+  },
+  {
+   "name": "Run",
+   "length": 0.5332,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Step",
+     "time": 0.219,
+     "value": "LegR1"
+    },
+    {
+     "name": "Step",
+     "time": 0.267,
+     "value": "LegL1"
+    }
+   ]
+  },
+  {
+   "name": "Jump",
+   "length": 0.45,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 8,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Fall",
+   "length": 0.6,
+   "loop": true,
+   "priority": "Movement",
+   "keys": 10,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Land",
+   "length": 0.45,
+   "loop": false,
+   "priority": "Movement",
+   "keys": 8,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Land",
+     "time": 0.059
+    }
+   ]
+  },
+  {
+   "name": "Happy",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Hit",
+   "length": 0.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 7,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Death",
+   "length": 1.3,
+   "loop": false,
+   "priority": "Action",
+   "keys": 21,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Dodge",
+   "length": 0.4,
+   "loop": false,
+   "priority": "Action",
+   "keys": 9,
+   "easing": "Linear",
+   "markers": []
+  },
+  {
+   "name": "Attack1",
+   "length": 0.8,
+   "loop": false,
+   "priority": "Action",
+   "keys": 17,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Release",
+     "time": 0.38
+    },
+    {
+     "name": "Release",
+     "time": 0.46
+    },
+    {
+     "name": "Release",
+     "time": 0.54
+    }
+   ]
+  },
+  {
+   "name": "Attack2",
+   "length": 0.72,
+   "loop": false,
+   "priority": "Action",
+   "keys": 16,
+   "easing": "Linear",
+   "markers": [
+    {
+     "name": "Hit",
+     "time": 0.36
+    }
+   ]
+  }
+ ],
+ "attach": {
+  "Mouth": {
+   "bone": "Head",
+   "offset": [
+    0.0,
+    0.3,
+    0.768
+   ],
+   "rest": [
+    0.0,
+    2.35,
+    1.618
+   ]
+  },
+  "HeadTop": {
+   "bone": "Head",
+   "offset": [
+    0.0,
+    0.85,
+    0.35
+   ],
+   "rest": [
+    0.0,
+    2.9,
+    1.2
+   ]
+  },
+  "Chest": {
+   "bone": "Body",
+   "offset": [
+    0.01,
+    0.272,
+    0.53
+   ],
+   "rest": [
+    0.01,
+    2.022,
+    0.43
+   ]
+  },
+  "HitCentre": {
+   "bone": "Body",
+   "offset": [
+    0.0,
+    0.362,
+    -0.056
+   ],
+   "rest": [
+    0.0,
+    2.112,
+    -0.156
+   ]
+  },
+  "TailTip": {
+   "bone": "Tail3",
+   "offset": [
+    0.0,
+    -0.749,
+    1.408
+   ],
+   "rest": [
+    0.0,
+    3.131,
+    0.208
+   ]
+  },
+  "Stinger": {
+   "bone": "Tail3",
+   "offset": [
+    0.0,
+    -0.749,
+    1.408
+   ],
+   "rest": [
+    0.0,
+    3.131,
+    0.208
+   ]
+  },
+  "ClawL": {
+   "bone": "ShinL1",
+   "offset": [
+    0.0,
+    -0.698,
+    0.491
+   ],
+   "rest": [
+    0.5,
+    0.022,
+    1.111
+   ]
+  },
+  "ClawR": {
+   "bone": "ShinR1",
+   "offset": [
+    0.0,
+    -0.698,
+    0.491
+   ],
+   "rest": [
+    -0.5,
+    0.022,
+    1.111
+   ]
+  },
+  "FeetCentre": {
+   "bone": "Root",
+   "offset": [
+    0.0,
+    0.0,
+    0.257
+   ],
+   "rest": [
+    0.0,
+    0.0,
+    0.257
+   ]
+  }
+ },
+ "checks": {
+  "Idle": {
+   "maxDegPerSec": 45.6,
+   "worst": "Tail3@20(3deg)",
+   "feetBelow": 0.024,
+   "minBelowGround": 0.024,
+   "loopGap": 0.0
+  },
+  "Fidget": {
+   "maxDegPerSec": 651.5,
+   "worst": "Tail3@30(43deg)",
+   "feetBelow": 0.051,
+   "minBelowGround": 0.051
+  },
+  "Walk": {
+   "maxDegPerSec": 362.8,
+   "worst": "LegL2@9(13deg)",
+   "feetBelow": 0.107,
+   "minBelowGround": 0.107,
+   "loopGap": 0.0
+  },
+  "Run": {
+   "maxDegPerSec": 851.8,
+   "worst": "ShinL2@1(23deg)",
+   "feetBelow": 0.119,
+   "minBelowGround": 0.119,
+   "loopGap": 0.0
+  },
+  "Jump": {
+   "maxDegPerSec": 541.7,
+   "worst": "ShinL1@5(35deg)",
+   "minBelowGround": 0.034
+  },
+  "Fall": {
+   "maxDegPerSec": 143.6,
+   "worst": "WingL@5(10deg)",
+   "minBelowGround": 0.0,
+   "loopGap": 0.0
+  },
+  "Land": {
+   "maxDegPerSec": 1387.7,
+   "worst": "ShinL2@1(89deg)",
+   "feetBelow": 0.082,
+   "minBelowGround": 0.082
+  },
+  "Happy": {
+   "maxDegPerSec": 1233.3,
+   "worst": "ShinR2@5(80deg)",
+   "minBelowGround": 0.06
+  },
+  "Hit": {
+   "maxDegPerSec": 453.4,
+   "worst": "ShinL1@1(23deg)",
+   "feetBelow": 0.029,
+   "minBelowGround": 0.029
+  },
+  "Death": {
+   "maxDegPerSec": 449.0,
+   "worst": "Body@9(29deg)",
+   "deathRest": -0.0,
+   "minBelowGround": 0.009
+  },
+  "Dodge": {
+   "maxDegPerSec": 1211.3,
+   "worst": "ShinR2@6(61deg)",
+   "feetBelow": 0.09,
+   "minBelowGround": 0.09
+  },
+  "Attack1": {
+   "maxDegPerSec": 1169.7,
+   "worst": "ShinL2@6(58deg)",
+   "minBelowGround": 0.066
+  },
+  "Attack2": {
+   "maxDegPerSec": 1946.8,
+   "worst": "Tail3@5(93deg)",
+   "minBelowGround": 0.074
+  }
+ },
+ "weaponArm": null,
+ "joints": {
+  "Body": [
+   0.0,
+   1.75,
+   -0.1
+  ],
+  "Head": [
+   0.0,
+   2.05,
+   0.85
+  ],
+  "Tail1": [
+   0.0,
+   1.88,
+   -1.15
+  ],
+  "Tail2": [
+   0.0,
+   2.98,
+   -1.8
+  ],
+  "Tail3": [
+   0.0,
+   3.88,
+   -1.2
+  ],
+  "LegL1": [
+   0.48,
+   1.36,
+   0.52
+  ],
+  "ShinL1": [
+   0.5,
+   0.72,
+   0.62
+  ],
+  "LegL2": [
+   0.48,
+   1.28,
+   -0.88
+  ],
+  "ShinL2": [
+   0.5,
+   0.72,
+   -1.14
+  ],
+  "WingL": [
+   0.15,
+   2.421,
+   0.17
+  ],
+  "LegR1": [
+   -0.48,
+   1.36,
+   0.52
+  ],
+  "ShinR1": [
+   -0.5,
+   0.72,
+   0.62
+  ],
+  "LegR2": [
+   -0.48,
+   1.28,
+   -0.88
+  ],
+  "ShinR2": [
+   -0.5,
+   0.72,
+   -1.14
+  ],
+  "WingR": [
+   -0.15,
+   2.421,
+   0.17
+  ]
+ }
+}
