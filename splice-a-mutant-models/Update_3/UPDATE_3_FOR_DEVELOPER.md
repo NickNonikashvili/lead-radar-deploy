@@ -250,6 +250,27 @@ level; "tune" per the spec).
   front within 60 studs (`07_Wilds_HUD_Pistol.png`). Muzzle flash and tracer colours per pistol in `weapons_art.json`.
 - Hit-stop 0.05 s and bigger damage numbers on big hits (section 7.3).
 
+### 6.3b Player animations · `6_Player_Animations/`
+
+40 R15 animations in `PlayerAnims.rbxmx` (a Folder of KeyframeSequences: upload each, keep the ids) and
+`PlayerAnimData.lua` (lengths, loops, priorities, markers, grips, blend times). Full list: `PLAYER_ANIMATIONS.md`.
+
+- **Sword (10):** `P_Sword_Equip`, `_Idle`, `_Slash1..3`, `_HeavyCharge` (loop while held), `_HeavyRelease`, and
+  `_Slash1..3_Upper` (upper body only: use them when the player attacks while moving, so the legs keep walking).
+- **Pistol (4):** `P_Pistol_Equip`, `_Hold`, `_Shoot`, `_Reload` (markers `MagOut`, `MagIn`, `Rack` for sounds).
+- **Essence (26):** `P_Essence_Hold` (ready pose), `P_<Essence>_1..5` casts, and the hold or form loops
+  `P_Fire_4_Hold`, `P_Water_4_Hold`, `P_Water_4_Fire`, `P_Acid_4_Channel`, `P_Lightning_5_Form`.
+- **Priorities:** hold poses `Action` (they override the walk's arm swing); weapon attacks, equips and reload
+  `Action2`; essence casts and their loops `Action3`.
+- **Markers:** damage on `Hit` (weapons), effects and projectiles on `Release` (abilities), `Show` = make the weapon
+  visible during equip, `End` = the next action may start.
+- **Moves stay in place:** the code moves the player. Flame Dash: move 18 studs between `Release` and `DashEnd`.
+  Thunder Step: teleport at `Release`.
+- **Hold abilities:** Blaze Barrage: `P_Fire_4` starts it, then `P_Fire_4_Hold` loops and each fireball fires on its
+  `Release`. Water Orbs: `P_Water_4_Hold` loops while held; play `P_Water_4_Fire` when the key is let go.
+- **Grips** (RightHand space): sword `CFrame.new(0, -0.05, 0)`; pistol
+  `CFrame.new(0, -0.1, 0) * CFrame.Angles(math.rad(-90), 0, 0)`. Check against `previews/1_Sword.mp4`.
+
 ### 6.4 Damage
 
 ```
