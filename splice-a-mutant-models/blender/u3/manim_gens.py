@@ -548,6 +548,17 @@ def _death_core(M, s, t):
     if st == "roll":
         s.rot("Hub", pitch=kf(t, [(0.1, 0), (0.62, -88, "in"), (0.72, -80), (0.84, -88)]))
         return
+    if st in ("float", "tentacle") and M.tents:
+        # jellies and krakens sink: the bell tips a little and the tentacles splay out on the ground
+        s.rot(m, pitch=kf(t, [(0, 0), (0.08, 8, "snap"), (0.3, 2), (0.72, -12, "in"), (0.86, -9), (1.0, -12)]),
+              roll=kf(t, [(0.15, 0), (0.72, 16, "in"), (0.86, 12), (1.0, 16)]))
+        w = seg(t, 0.15, 0.8)
+        M.tents_out(s, 70.0 * w)
+        M.heads_rot(s, pitch=kf(t, [(0, 0), (0.08, 10, "snap"), (0.3, 0), (0.8, -15)]))
+        M.wings_flap(s, -12.0 * w)
+        M.arms_rot(s, out=30.0 * w, pitch=10.0 * w)
+        M.tails_rot(s, pitch=-10.0 * w)
+        return
     if st in ("serpent", "glide"):
         # one rigid body holds the coil and the raised neck: slump over a little, the head flops down
         lean = 46.0 if st == "serpent" else 8.0
