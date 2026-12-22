@@ -22,20 +22,20 @@
     }
    ],
    "tail": "She clasps her hands, head tilted.",
-   "hitstop": "Column Medium; Beckon Them Home Medium + Payoff. Hold release Light.",
+   "hitstop": "Column Medium; Beckon Them Home Medium + Payoff. Hold release: no damage (the road only pins).",
    "warning": "It needs open sky: indoors or under a roof the column can't reach you. The silver circle shows 0.4 s before it falls. Hold: Z_Release sweeps the lantern arm down along her aim and lays a 70-stud road of moonlight for 5 s (from 0.5 s): allies on it move 25% faster and enemies who cross it are pinned 0.6 s (once each). Cross the road where she isn't looking, or go round."
   },
   "X": {
-   "stage1": "The Pieces Fell Upward. Crouched, palms on the air below her, she flips her own gravity (gravity_flip) and falls 55 studs in any direction, straight up included: a backward tumble through a ring of violet light (the take-off ring nudges anyone at her feet, Light at 0.42 s) to hang upside down at the top with her arms spread (VFX_Hang 0.78 s), drifting. Crescent gives one extra flip in the air (a second cast while airborne); Half lets one touched ally fall with her. Lock ends 0.90 s.",
+   "stage1": "The Pieces Fell Upward. Crouched, palms on the air below her, she flips her own gravity (gravity_flip) and falls 55 studs in any direction, straight up included: a backward tumble through a ring of violet light (the take-off ring nudges anyone at her feet at 0.42 s, no damage) to hang upside down at the top with her arms spread (VFX_Hang 0.78 s), drifting. Crescent gives one extra flip in the air (a second cast while airborne); Half lets one touched ally fall with her. Lock ends 0.90 s.",
    "recasts": [
     {
      "name": "Crash Down",
-     "desc": "The design's own recast. 0.8 s window: she rolls on round and crashes down on one knee and one palm: the 20-stud shockwave glows round her 0.3 s, then hits at 0.34 s and launches enemies 10 studs (Medium, tier 3, a combo starter; Payoff on the Weightless and the Grounded; Full doubles the radius to 40). S2 lock 0.64 s. The choice: crash now for the launch, or skip it and drift down slowly (60% fall, 1.5 s hover) out of reach, shooting from above.",
+     "desc": "The design's own recast. 0.8 s in the hang pose, and the crash stays on offer for 3 s in all while she drifts (she can steer and use other moves meanwhile): she rolls on round and crashes down on one knee and one palm: the 20-stud shockwave glows round her 0.3 s, then hits at 0.34 s and launches enemies 10 studs (Medium, tier 3, a combo starter; Payoff on the Weightless and the Grounded; Full doubles the radius to 40). S2 lock 0.64 s. The choice: crash now for the launch, or skip it and drift down slowly (60% fall, 1.5 s hover) out of reach, shooting from above.",
      "new": true
     }
    ],
    "tail": "She rises from the crater.",
-   "hitstop": "Take-off Light; Crash Down Medium + Payoff. Hold release: seize Light, fling Medium.",
+   "hitstop": "Take-off: a nudge, no damage or hitstop; Crash Down Medium + Payoff. Hold release: seize Light, fling Medium.",
    "warning": "She drifts slowly at the top of the fall: shoot her there. The crash shockwave glows around her for 0.3 s before it hits: jump or step out of 20 studs (40 under Full). Hold: X_Release seizes one enemy within 8 studs (0.12 s) and they fall 30 studs upward together; at the top she flings them down (0.89 s, Medium) to a knockdown landing (tier 3, 0.8 s) and drifts down after them. Keep 8 studs away when she crouches and holds."
   },
   "C": {
@@ -56,7 +56,7 @@
    "recasts": [
     {
      "name": "Fling Them Out",
-     "desc": "0.7 s window: a second, faster orbit and her arms and legs flung wide at 0.59 s: everyone in orbit is thrown 30 studs outward (Heavy, tier 4; Crescent 45 studs; Full slams them into the ground instead, tier 5, 1 s stun; Payoff on the Weightless). S2 lock 0.59 s. The choice: throw them now in the direction she faces, or skip it and let the belt swing them round once more and throw them when it ends (3 s) while she drifts down free.",
+     "desc": "0.7 s window in the air, and the fling stays on offer for 2.4 s in all, as long as the belt turns: a second, faster orbit and her arms and legs flung wide at 0.59 s: everyone in orbit is thrown 30 studs outward (Heavy, tier 4; Crescent 45 studs; Full slams them into the ground instead, tier 5, 1 s stun; Payoff on the Weightless). S2 lock 0.59 s. The choice: throw them now in the direction she faces, or skip it and let the belt swing them round once more and throw them when it ends (3 s) while she drifts down free.",
      "new": true
     }
    ],

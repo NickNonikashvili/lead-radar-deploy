@@ -22,8 +22,8 @@
     }
    ],
    "tail": "Back into the coiled guard, swaying.",
-   "hitstop": "Spit Medium; Count Them Out Medium + Payoff. Hold release Light.",
-   "warning": "The hiss and the swaying hood: step off the line of the spit. Once poisoned, stand still or walk carefully (the venom fades in 6 s); don't panic-dash. Hold: Z_Release rears the hood back and sprays a 30-stud cone of venom mist at 0.37 s that hangs 3 s (Light window 0.37-0.87 s): anyone who touches it counts from 6 steps. Go round the haze."
+   "hitstop": "Spit Medium; Count Them Out Medium + Payoff. Hold release: no damage (the mist only marks).",
+   "warning": "The hiss and the swaying hood: step off the line of the spit. Once poisoned, stand still or walk carefully (the venom fades in 6 s); don't panic-dash. Hold: Z_Release rears the hood back and sprays a 30-stud cone of venom mist at 0.37 s that hangs 3 s (window 0.37-0.87 s, no damage: it only marks): anyone who touches it counts from 6 steps. Go round the haze."
   },
   "X": {
    "stage1": "Cast into the Deep. Coiled low with his arms swept back like fins (a teal ripple lights the 50-stud line: the warning), he pushes off and throws himself into a flat dive at 0.58 s (VFX_Dash to Land, 50 studs, laying trail behind him): the first enemy bitten in the 0.58-0.98 s window takes tier 3 (Medium), starts Nine Steps and is knocked 8 studs up. The body undulates through the air and he lands on hands and feet at 1.02 s. Lock ends 1.10 s.",
@@ -39,7 +39,7 @@
    "warning": "The lunge is a straight line shown by the teal ripple: sidestep it. Hold: he sinks into the ground or water and swims up to 70 studs for up to 2 s as a teal ripple (X_Charge, the buried path still counts as trail), then bursts up under the cursor in X_Release at 0.33 s, launching everyone within 10 studs (Medium, tier 3). The ripple shows exactly where he swims: jump as it reaches you."
   },
   "C": {
-   "stage1": "The Giant-King's Grey Cat. He sits like a cat on his heels, heavy as a mountain, from 0.22 s (ParryStart, the grey cat rises round him): for 1.25 s he can't be knocked back, launched, pulled or grabbed. He washes a paw twice; struck, one paw lifts just a little (the counter hit at 1.01-1.13 s, Medium): whoever tried to move him is stunned 0.8 s and counts Nine Steps from 6. He settles (ParryEnd 1.47 s). Lock ends 1.47 s.",
+   "stage1": "The Giant-King's Grey Cat. He sits like a cat on his heels, heavy as a mountain, from 0.22 s (ParryStart, the grey cat rises round him): for 1.25 s he can't be knocked back, launched, pulled or grabbed. He washes a paw twice; struck, one paw lifts just a little (the counter window at 1.01-1.13 s deals no damage): whoever tried to move him is stunned 0.8 s and counts Nine Steps from 6. He settles (ParryEnd 1.47 s). Lock ends 1.47 s.",
    "recasts": [
     {
      "name": "Uncoil",
@@ -48,7 +48,7 @@
     }
    ],
    "tail": "Back into the coiled guard, swaying.",
-   "hitstop": "Paw lift Medium; Uncoil Medium + Payoff. Hold release Medium.",
+   "hitstop": "Paw lift: the counter stun, no damage or hitstop; Uncoil Medium + Payoff. Hold release Medium.",
    "warning": "Plain damage still works on the cat: shoot it, don't grab or push it. Hold (up to 3 s): he stays the cat (C_Charge) while his tail draws a 25-stud circle of trail; on release (C_Release) the uncoil sweep hits at 0.43 s and the 25-stud circle closes at 0.71 s: everyone inside is Encircled. Step out of the 25-stud circle before he lets go."
   },
   "V": {
