@@ -266,9 +266,8 @@ implement it. The caps are absolute: hard stun at most 1.2 s (an F may reach 1.5
 (spec 7.1) ends chains.
 
 **Show the hit:** fire all clients a `PowerHit` event `{ position, kit, key, damage, big }`. Each client calls
-`PowerVFX.HitSpark(position, FxMap.Get(kit, key))` (or `FxMap.M1(kit, i)`) and shows the damage number. On
-`big` hits (tier 4+), each client also adds 60-80 ms of hit-stop: `Rep.Client.GetAnimator(c):SetSpeedMultiplier(0)`
-on the caster and the target, then back to 1.
+`PowerVFX.HitSpark(position, FxMap.Get(kit, key))` (or `FxMap.M1(kit, i)`) and shows the damage number. The hit-stop
+is not part of this event: `PowerHitstop.Confirm` (v5, above) already freezes both bodies for every hit.
 
 ## Step 4. Movement
 `Motion = { type, from, to, dist, height, hold }`. The clips are keyed in place; you move the HumanoidRootPart.
