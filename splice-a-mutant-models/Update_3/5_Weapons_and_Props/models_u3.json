@@ -2776,18 +2776,18 @@
  },
  "Stand_Pistol_Frozen": {
   "category": "WeaponProps",
-  "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 7.6 tall.",
+  "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 8.4 tall.",
   "size_studs": [
    10.05,
    7.77,
-   7.47
+   8.32
   ],
-  "tris": 2820,
+  "tris": 2960,
   "parts": [
    {
     "name": "Stand_Pistol_Frozen",
     "cls": "paint",
-    "tris": 1816
+    "tris": 1956
    },
    {
     "name": "Stand_Pistol_Frozen_Accent__Neon_NeonCyan",
@@ -2832,47 +2832,47 @@
   ],
   "markers": {
    "Slot1": [
-    -3.3,
-    1.5,
-    3.42
+    -2.7,
+    1.45,
+    5.22
    ],
    "Slot2": [
-    -1.8,
-    1.5,
-    3.57
+    0.0,
+    1.45,
+    5.22
    ],
    "Slot3": [
-    -0.3,
-    1.5,
-    3.72
+    2.7,
+    1.45,
+    5.22
    ],
    "Slot4": [
-    1.2,
-    1.5,
-    3.87
+    -2.0,
+    1.45,
+    3.02
    ],
    "Slot5": [
-    2.7,
-    1.5,
-    4.02
+    2.0,
+    1.45,
+    3.02
    ]
   },
   "names": {}
  },
  "Stand_Pistol_Abyss": {
   "category": "WeaponProps",
-  "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 7.6 tall.",
+  "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 8.4 tall.",
   "size_studs": [
    10.0,
    7.75,
-   7.47
+   8.32
   ],
-  "tris": 3472,
+  "tris": 3612,
   "parts": [
    {
     "name": "Stand_Pistol_Abyss",
     "cls": "paint",
-    "tris": 2068
+    "tris": 2208
    },
    {
     "name": "Stand_Pistol_Abyss_Accent__Neon_NeonPurple",
@@ -2922,29 +2922,29 @@
   ],
   "markers": {
    "Slot1": [
-    -3.3,
-    1.5,
-    3.42
+    -2.7,
+    1.45,
+    5.22
    ],
    "Slot2": [
-    -1.8,
-    1.5,
-    3.57
+    0.0,
+    1.45,
+    5.22
    ],
    "Slot3": [
-    -0.3,
-    1.5,
-    3.72
+    2.7,
+    1.45,
+    5.22
    ],
    "Slot4": [
-    1.2,
-    1.5,
-    3.87
+    -2.0,
+    1.45,
+    3.02
    ],
    "Slot5": [
-    2.7,
-    1.5,
-    4.02
+    2.0,
+    1.45,
+    3.02
    ]
   },
   "names": {}

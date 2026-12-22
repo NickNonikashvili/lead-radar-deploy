@@ -60,8 +60,7 @@ def type_sheet(src, out, title, bodies, picks):
     for b in bodies:
         row = []
         for pk in picks:
-            a, i = pk.split(":")
-            p = os.path.join(src, b, "%s_%s.png" % (a, i))
+            p = os.path.join(src, b, "S_%s.png" % pk)
             row.append(p if os.path.exists(p) else None)
             if tile is None and os.path.exists(p):
                 tile = Image.open(p).size[0]
@@ -73,8 +72,7 @@ def type_sheet(src, out, title, bodies, picks):
     dr.text((16, 14), title, font=font(26), fill=INK)
     f1, f2 = font(17), font(14, False)
     for c, pk in enumerate(picks):
-        a, i = pk.split(":")
-        dr.text((lw + c * tile + 8, 60), a, font=f2, fill=DIM)
+        dr.text((lw + c * tile + 8, 66), pk, font=f2, fill=DIM)
     for r, b in enumerate(bodies):
         y = 96 + r * tile
         dr.text((12, y + tile // 2 - 12), b, font=f1, fill=ACC)

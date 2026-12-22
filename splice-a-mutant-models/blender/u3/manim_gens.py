@@ -1314,15 +1314,15 @@ def specs(M):
     add("Happy", g_happy, HAPPY_L, False, "Action")
     add("Hit", g_hit, HIT_L, False, "Action", keys=20 if not glitch else ks)
     add("Death", g_death, DEATH_L, False, "Action")
-    add("Dodge", g_dodge, DODGE_L, False, "Action", keys=20 if not glitch else ks)
+    add("Dodge", g_dodge, DODGE_L, False, "Action", keys=30 if not glitch else ks)
     n_att = 3 if M.attack == "Sword" else 2
     for i in range(1, n_att + 1):
         L = ATTACK_LEN[M.attack][i - 1]
-        add("Attack%d" % i, attack_gen(i), L, False, "Action", keys=20 if not glitch else ks,
+        add("Attack%d" % i, attack_gen(i), L, False, "Action", keys=30 if not glitch else ks,
             markers=attack_markers(M, i))
     if M.attack == "Sword":
         L = ATTACK_LEN["Sword"][3]
-        add("AttackHeavy", attack_gen(4), L, False, "Action", keys=20 if not glitch else ks,
+        add("AttackHeavy", attack_gen(4), L, False, "Action", keys=30 if not glitch else ks,
             markers=attack_markers(M, 4))
     if M.type in ("Flyer", "Swimmer"):
         add("Hover", g_hover, hover_T(M), True, "Movement", keys=20 if air(M) or M.body in ("Hornet", "Angel") else ks)

@@ -77,12 +77,15 @@ def weapons_module():
         for w in s["Weapons"]:
             a = art.get(w["Id"], {}) if isinstance(art, dict) else {}
             ws.append({**w, "Model": w["Id"], "Icon": "Icon_" + w["Id"],
-                       "TrailColours": a.get("trail_colours") or a.get("TrailColours"),
-                       "MuzzleColour": a.get("muzzle_colour") or a.get("MuzzleColour"),
-                       "TracerColour": a.get("tracer_colour") or a.get("TracerColour"),
-                       "HitColour": a.get("hit_colour") or a.get("HitColour")})
-        stands.append({k: v for k, v in s.items() if k != "Weapons"} | {
-            "Model": "Stand_Sword" if s["Kind"] == "Sword" else "Stand_Pistol", "Weapons": ws})
+                       "TrailColours": [a["trail"]["start"], a["trail"]["finish"]] if a.get("trail") else None,
+                       "MuzzleColour": a.get("muzzleFlash"),
+                       "TracerColours": [a["tracer"]["start"], a["tracer"]["finish"]] if a.get("tracer") else None,
+                       "HitColour": a.get("hitSpark"),
+                       "Markers": sorted(a.get("markers", {}))})
+        n = int(s["Id"][-1])
+        model = (f"Stand_Sword_Island{[1, 4, 7, 10, 12][n - 1]}" if s["Kind"] == "Sword"
+                 else f"Stand_Pistol_{['Feral', 'Frozen', 'Abyss'][n - 1]}")
+        stands.append({k: v for k, v in s.items() if k != "Weapons"} | {"Model": model, "Weapons": ws})
     return {
         "Where": {"Sword": "main islands and every Wild (portal) island", "Pistol": "Wild (portal) islands only"},
         "Rarities": D.RARITIES, "RarityColours": D.RARITY_COLOUR, "Odds": D.ODDS,

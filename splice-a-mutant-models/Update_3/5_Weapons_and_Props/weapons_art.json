@@ -77,7 +77,7 @@
    "hitSpark": "#FFC58A",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -115,7 +115,7 @@
    "hitSpark": "#FFF4DC",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -153,7 +153,7 @@
    "hitSpark": "#C2F9DF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -191,7 +191,7 @@
    "hitSpark": "#D6FF9E",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -229,7 +229,7 @@
    "hitSpark": "#E0B3FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -267,7 +267,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -305,7 +305,7 @@
    "hitSpark": "#E8DAFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -343,7 +343,7 @@
    "hitSpark": "#DDF6FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -381,7 +381,7 @@
    "hitSpark": "#FF9BEA",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -419,7 +419,7 @@
    "hitSpark": "#BDF9FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -457,7 +457,7 @@
    "hitSpark": "#FFD23F",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -495,7 +495,7 @@
    "hitSpark": "#C7A6F7",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -533,7 +533,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -571,7 +571,7 @@
    "hitSpark": "#FFC6E6",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -609,7 +609,7 @@
    "hitSpark": "#FFF3A6",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -647,7 +647,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -685,7 +685,7 @@
    "hitSpark": "#C79BFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -723,7 +723,7 @@
    "hitSpark": "#FFD1EE",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -761,7 +761,7 @@
    "hitSpark": "#FFE58A",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -799,7 +799,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -837,7 +837,7 @@
    "hitSpark": "#AEE3FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -875,7 +875,7 @@
    "hitSpark": "#E8DAFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -913,7 +913,7 @@
    "hitSpark": "#FFF3A6",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -951,7 +951,7 @@
    "hitSpark": "#FFC93D",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -989,7 +989,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1027,7 +1027,7 @@
    "hitSpark": "#9DF26B",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1061,7 +1061,7 @@
    "hitSpark": "#A8FF7A",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1095,7 +1095,7 @@
    "hitSpark": "#86FF3D",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1129,7 +1129,7 @@
    "hitSpark": "#3DFFB5",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1163,7 +1163,7 @@
    "hitSpark": "#FF7AD9",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1197,7 +1197,7 @@
    "hitSpark": "#DDF6FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1231,7 +1231,7 @@
    "hitSpark": "#DDF6FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1265,7 +1265,7 @@
    "hitSpark": "#FFFFFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1299,7 +1299,7 @@
    "hitSpark": "#7FF0FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1333,7 +1333,7 @@
    "hitSpark": "#2EF2FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1367,7 +1367,7 @@
    "hitSpark": "#D6F7FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1401,7 +1401,7 @@
    "hitSpark": "#FF8B6A",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1435,7 +1435,7 @@
    "hitSpark": "#6CCBFF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1469,7 +1469,7 @@
    "hitSpark": "#9D5CBA",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1503,7 +1503,7 @@
    "hitSpark": "#2EF2FF",
    "markers": {
     "Grip": {
-     "forward": -0.0,
+     "forward": 0.0,
      "up": 0.0,
      "right": 0.0
     },
@@ -1522,7 +1522,7 @@
  },
  "props": {
   "Stand_Sword_Island1": {
-   "desc": "Sword Stand for Island1: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonCyan), a roll button (_Button) and crystal decorations. 12.5 x 8, about 9.8 tall.",
+   "desc": "Sword Stand for Island1: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonCyan), a roll button (_Button) and crystal decorations. 12.5 x 8, about 9.8 tall.",
    "fbx": "fbx/WeaponProps/Stand_Sword_Island1.fbx",
    "preview": "previews/Stand_Sword_Island1.png",
    "sizeStuds": {
@@ -1551,32 +1551,32 @@
     "Slot1": {
      "right": -4.4,
      "back": 0.9,
-     "up": 2.88
+     "up": 2.38
     },
     "Slot2": {
      "right": -2.2,
      "back": 0.35,
-     "up": 3.13
+     "up": 2.63
     },
     "Slot3": {
      "right": 0.0,
      "back": 0.1,
-     "up": 3.38
+     "up": 2.88
     },
     "Slot4": {
      "right": 2.2,
      "back": 0.35,
-     "up": 3.63
+     "up": 3.13
     },
     "Slot5": {
      "right": 4.4,
      "back": 0.9,
-     "up": 3.93
+     "up": 3.43
     }
    }
   },
   "Stand_Sword_Island4": {
-   "desc": "Sword Stand for Island4: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonBlue), a roll button (_Button) and ice decorations. 12.5 x 8, about 9.8 tall.",
+   "desc": "Sword Stand for Island4: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonBlue), a roll button (_Button) and ice decorations. 12.5 x 8, about 9.8 tall.",
    "fbx": "fbx/WeaponProps/Stand_Sword_Island4.fbx",
    "preview": "previews/Stand_Sword_Island4.png",
    "sizeStuds": {
@@ -1605,32 +1605,32 @@
     "Slot1": {
      "right": -4.4,
      "back": 0.9,
-     "up": 2.88
+     "up": 2.38
     },
     "Slot2": {
      "right": -2.2,
      "back": 0.35,
-     "up": 3.13
+     "up": 2.63
     },
     "Slot3": {
      "right": 0.0,
      "back": 0.1,
-     "up": 3.38
+     "up": 2.88
     },
     "Slot4": {
      "right": 2.2,
      "back": 0.35,
-     "up": 3.63
+     "up": 3.13
     },
     "Slot5": {
      "right": 4.4,
      "back": 0.9,
-     "up": 3.93
+     "up": 3.43
     }
    }
   },
   "Stand_Sword_Island7": {
-   "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
+   "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
    "fbx": "fbx/WeaponProps/Stand_Sword_Island7.fbx",
    "preview": "previews/Stand_Sword_Island7.png",
    "sizeStuds": {
@@ -1660,32 +1660,32 @@
     "Slot1": {
      "right": -4.4,
      "back": 0.9,
-     "up": 2.88
+     "up": 2.38
     },
     "Slot2": {
      "right": -2.2,
      "back": 0.35,
-     "up": 3.13
+     "up": 2.63
     },
     "Slot3": {
      "right": 0.0,
      "back": 0.1,
-     "up": 3.38
+     "up": 2.88
     },
     "Slot4": {
      "right": 2.2,
      "back": 0.35,
-     "up": 3.63
+     "up": 3.13
     },
     "Slot5": {
      "right": 4.4,
      "back": 0.9,
-     "up": 3.93
+     "up": 3.43
     }
    }
   },
   "Stand_Sword_Island10": {
-   "desc": "Sword Stand for Island10: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonOrange), a roll button (_Button) and coral decorations. 12.5 x 8, about 9.8 tall.",
+   "desc": "Sword Stand for Island10: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonOrange), a roll button (_Button) and coral decorations. 12.5 x 8, about 9.8 tall.",
    "fbx": "fbx/WeaponProps/Stand_Sword_Island10.fbx",
    "preview": "previews/Stand_Sword_Island10.png",
    "sizeStuds": {
@@ -1714,32 +1714,32 @@
     "Slot1": {
      "right": -4.4,
      "back": 0.9,
-     "up": 2.88
+     "up": 2.38
     },
     "Slot2": {
      "right": -2.2,
      "back": 0.35,
-     "up": 3.13
+     "up": 2.63
     },
     "Slot3": {
      "right": 0.0,
      "back": 0.1,
-     "up": 3.38
+     "up": 2.88
     },
     "Slot4": {
      "right": 2.2,
      "back": 0.35,
-     "up": 3.63
+     "up": 3.13
     },
     "Slot5": {
      "right": 4.4,
      "back": 0.9,
-     "up": 3.93
+     "up": 3.43
     }
    }
   },
   "Stand_Sword_Island12": {
-   "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
+   "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
    "fbx": "fbx/WeaponProps/Stand_Sword_Island12.fbx",
    "preview": "previews/Stand_Sword_Island12.png",
    "sizeStuds": {
@@ -1769,40 +1769,40 @@
     "Slot1": {
      "right": -4.4,
      "back": 0.9,
-     "up": 2.88
+     "up": 2.38
     },
     "Slot2": {
      "right": -2.2,
      "back": 0.35,
-     "up": 3.13
+     "up": 2.63
     },
     "Slot3": {
      "right": 0.0,
      "back": 0.1,
-     "up": 3.38
+     "up": 2.88
     },
     "Slot4": {
      "right": 2.2,
      "back": 0.35,
-     "up": 3.63
+     "up": 3.13
     },
     "Slot5": {
      "right": 4.4,
      "back": 0.9,
-     "up": 3.93
+     "up": 3.43
     }
    }
   },
   "Stand_Pistol_Feral": {
-   "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 7.6 tall.",
+   "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 8.4 tall.",
    "fbx": "fbx/WeaponProps/Stand_Pistol_Feral.fbx",
    "preview": "previews/Stand_Pistol_Feral.png",
    "sizeStuds": {
     "width": 10.0,
     "depth": 7.75,
-    "height": 7.47
+    "height": 8.32
    },
-   "tris": 3228,
+   "tris": 3368,
    "parts": [
     "Stand_Pistol_Feral",
     "Stand_Pistol_Feral_Accent__Neon_NeonOrange",
@@ -1816,42 +1816,42 @@
    ],
    "slots": {
     "Slot1": {
-     "right": -3.3,
-     "back": 1.5,
-     "up": 3.42
+     "right": -2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot2": {
-     "right": -1.8,
-     "back": 1.5,
-     "up": 3.57
+     "right": 0.0,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot3": {
-     "right": -0.3,
-     "back": 1.5,
-     "up": 3.72
+     "right": 2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot4": {
-     "right": 1.2,
-     "back": 1.5,
-     "up": 3.87
+     "right": -2.0,
+     "back": 1.45,
+     "up": 3.02
     },
     "Slot5": {
-     "right": 2.7,
-     "back": 1.5,
-     "up": 4.02
+     "right": 2.0,
+     "back": 1.45,
+     "up": 3.02
     }
    }
   },
   "Stand_Pistol_Frozen": {
-   "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 7.6 tall.",
+   "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 8.4 tall.",
    "fbx": "fbx/WeaponProps/Stand_Pistol_Frozen.fbx",
    "preview": "previews/Stand_Pistol_Frozen.png",
    "sizeStuds": {
     "width": 10.05,
     "depth": 7.77,
-    "height": 7.47
+    "height": 8.32
    },
-   "tris": 2820,
+   "tris": 2960,
    "parts": [
     "Stand_Pistol_Frozen",
     "Stand_Pistol_Frozen_Accent__Neon_NeonCyan",
@@ -1865,42 +1865,42 @@
    ],
    "slots": {
     "Slot1": {
-     "right": -3.3,
-     "back": 1.5,
-     "up": 3.42
+     "right": -2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot2": {
-     "right": -1.8,
-     "back": 1.5,
-     "up": 3.57
+     "right": 0.0,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot3": {
-     "right": -0.3,
-     "back": 1.5,
-     "up": 3.72
+     "right": 2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot4": {
-     "right": 1.2,
-     "back": 1.5,
-     "up": 3.87
+     "right": -2.0,
+     "back": 1.45,
+     "up": 3.02
     },
     "Slot5": {
-     "right": 2.7,
-     "back": 1.5,
-     "up": 4.02
+     "right": 2.0,
+     "back": 1.45,
+     "up": 3.02
     }
    }
   },
   "Stand_Pistol_Abyss": {
-   "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 7.6 tall.",
+   "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 8.4 tall.",
    "fbx": "fbx/WeaponProps/Stand_Pistol_Abyss.fbx",
    "preview": "previews/Stand_Pistol_Abyss.png",
    "sizeStuds": {
     "width": 10.0,
     "depth": 7.75,
-    "height": 7.47
+    "height": 8.32
    },
-   "tris": 3472,
+   "tris": 3612,
    "parts": [
     "Stand_Pistol_Abyss",
     "Stand_Pistol_Abyss_Accent__Neon_NeonPurple",
@@ -1915,29 +1915,29 @@
    ],
    "slots": {
     "Slot1": {
-     "right": -3.3,
-     "back": 1.5,
-     "up": 3.42
+     "right": -2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot2": {
-     "right": -1.8,
-     "back": 1.5,
-     "up": 3.57
+     "right": 0.0,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot3": {
-     "right": -0.3,
-     "back": 1.5,
-     "up": 3.72
+     "right": 2.7,
+     "back": 1.45,
+     "up": 5.22
     },
     "Slot4": {
-     "right": 1.2,
-     "back": 1.5,
-     "up": 3.87
+     "right": -2.0,
+     "back": 1.45,
+     "up": 3.02
     },
     "Slot5": {
-     "right": 2.7,
-     "back": 1.5,
-     "up": 4.02
+     "right": 2.0,
+     "back": 1.45,
+     "up": 3.02
     }
    }
   },

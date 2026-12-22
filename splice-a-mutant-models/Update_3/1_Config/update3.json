@@ -888,7 +888,7 @@
     "Price": 3000,
     "Currency": "Biomass",
     "FreeFirst": "Rusty Blade",
-    "Model": "Stand_Sword",
+    "Model": "Stand_Sword_Island1",
     "Weapons": [
      {
       "Id": "Sword_RustyBlade",
@@ -898,10 +898,18 @@
       "Chance": 0.6,
       "Model": "Sword_RustyBlade",
       "Icon": "Icon_Sword_RustyBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#D08A55",
+       "#7A4A2E"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFC58A",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_BoneKnife",
@@ -911,10 +919,18 @@
       "Chance": 0.28,
       "Model": "Sword_BoneKnife",
       "Icon": "Icon_Sword_BoneKnife",
-      "TrailColours": null,
+      "TrailColours": [
+       "#F3EBD6",
+       "#B8AC8E"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFF4DC",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_SlimeSaber",
@@ -924,10 +940,18 @@
       "Chance": 0.09,
       "Model": "Sword_SlimeSaber",
       "Icon": "Icon_Sword_SlimeSaber",
-      "TrailColours": null,
+      "TrailColours": [
+       "#9DF26B",
+       "#39FF88"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#C2F9DF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_ToxicKatana",
@@ -937,10 +961,18 @@
       "Chance": 0.027,
       "Model": "Sword_ToxicKatana",
       "Icon": "Icon_Sword_ToxicKatana",
-      "TrailColours": null,
+      "TrailColours": [
+       "#86FF3D",
+       "#3FA81E"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#D6FF9E",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_MutantCleaver",
@@ -950,10 +982,18 @@
       "Chance": 0.003,
       "Model": "Sword_MutantCleaver",
       "Icon": "Icon_Sword_MutantCleaver",
-      "TrailColours": null,
+      "TrailColours": [
+       "#B04DFF",
+       "#39FF88"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#E0B3FF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      }
     ]
    },
@@ -966,7 +1006,7 @@
     "Price": 3500000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Sword",
+    "Model": "Stand_Sword_Island4",
     "Weapons": [
      {
       "Id": "Sword_IronSword",
@@ -976,10 +1016,18 @@
       "Chance": 0.6,
       "Model": "Sword_IronSword",
       "Icon": "Icon_Sword_IronSword",
-      "TrailColours": null,
+      "TrailColours": [
+       "#D3DCE6",
+       "#7F8E9E"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_SporeBlade",
@@ -989,10 +1037,18 @@
       "Chance": 0.28,
       "Model": "Sword_SporeBlade",
       "Icon": "Icon_Sword_SporeBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#C79BFF",
+       "#A8FF7A"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#E8DAFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_CrystalEdge",
@@ -1002,10 +1058,18 @@
       "Chance": 0.09,
       "Model": "Sword_CrystalEdge",
       "Icon": "Icon_Sword_CrystalEdge",
-      "TrailColours": null,
+      "TrailColours": [
+       "#7FF0FF",
+       "#39C3E6"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#DDF6FF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_VenomFang",
@@ -1015,10 +1079,18 @@
       "Chance": 0.027,
       "Model": "Sword_VenomFang",
       "Icon": "Icon_Sword_VenomFang",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF00D4",
+       "#B04DFF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FF9BEA",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_GeneSplitter",
@@ -1028,10 +1100,18 @@
       "Chance": 0.003,
       "Model": "Sword_GeneSplitter",
       "Icon": "Icon_Sword_GeneSplitter",
-      "TrailColours": null,
+      "TrailColours": [
+       "#2EF2FF",
+       "#FF7AD9"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#BDF9FF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      }
     ]
    },
@@ -1044,7 +1124,7 @@
     "Price": 71000000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Sword",
+    "Model": "Stand_Sword_Island7",
     "Weapons": [
      {
       "Id": "Sword_MagmaBrand",
@@ -1054,10 +1134,18 @@
       "Chance": 0.6,
       "Model": "Sword_MagmaBrand",
       "Icon": "Icon_Sword_MagmaBrand",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF7A1A",
+       "#FF2846"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFD23F",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_ObsidianEdge",
@@ -1067,10 +1155,18 @@
       "Chance": 0.28,
       "Model": "Sword_ObsidianEdge",
       "Icon": "Icon_Sword_ObsidianEdge",
-      "TrailColours": null,
+      "TrailColours": [
+       "#6C5592",
+       "#17151C"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#C7A6F7",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_FrostRapier",
@@ -1080,10 +1176,18 @@
       "Chance": 0.09,
       "Model": "Sword_FrostRapier",
       "Icon": "Icon_Sword_FrostRapier",
-      "TrailColours": null,
+      "TrailColours": [
+       "#DDF6FF",
+       "#9ADFFF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_PlasmaSaber",
@@ -1093,10 +1197,18 @@
       "Chance": 0.027,
       "Model": "Sword_PlasmaSaber",
       "Icon": "Icon_Sword_PlasmaSaber",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF4FA0",
+       "#FF00D4"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFC6E6",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_DNAHelixBlade",
@@ -1106,10 +1218,18 @@
       "Chance": 0.003,
       "Model": "Sword_DNAHelixBlade",
       "Icon": "Icon_Sword_DNAHelixBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FFC93D",
+       "#FF7AD9"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFF3A6",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      }
     ]
    },
@@ -1122,7 +1242,7 @@
     "Price": 9400000000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Sword",
+    "Model": "Stand_Sword_Island10",
     "Weapons": [
      {
       "Id": "Sword_StormBlade",
@@ -1132,10 +1252,18 @@
       "Chance": 0.6,
       "Model": "Sword_StormBlade",
       "Icon": "Icon_Sword_StormBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FFE83D",
+       "#3D7BFF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_VoidCutter",
@@ -1145,10 +1273,18 @@
       "Chance": 0.28,
       "Model": "Sword_VoidCutter",
       "Icon": "Icon_Sword_VoidCutter",
-      "TrailColours": null,
+      "TrailColours": [
+       "#4B2380",
+       "#B04DFF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#C79BFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_NeonKatana",
@@ -1158,10 +1294,18 @@
       "Chance": 0.09,
       "Model": "Sword_NeonKatana",
       "Icon": "Icon_Sword_NeonKatana",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF3DB8",
+       "#2EF2FF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFD1EE",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_Dragonbone",
@@ -1171,10 +1315,18 @@
       "Chance": 0.027,
       "Model": "Sword_Dragonbone",
       "Icon": "Icon_Sword_Dragonbone",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF9C3E",
+       "#DF4A1B"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFE58A",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_CelestialSword",
@@ -1184,10 +1336,18 @@
       "Chance": 0.003,
       "Model": "Sword_CelestialSword",
       "Icon": "Icon_Sword_CelestialSword",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FFF3A6",
+       "#8FE3FF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      }
     ]
    },
@@ -1200,7 +1360,7 @@
     "Price": 560000000000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Sword",
+    "Model": "Stand_Sword_Island12",
     "Weapons": [
      {
       "Id": "Sword_CosmicEdge",
@@ -1210,10 +1370,18 @@
       "Chance": 0.6,
       "Model": "Sword_CosmicEdge",
       "Icon": "Icon_Sword_CosmicEdge",
-      "TrailColours": null,
+      "TrailColours": [
+       "#3E58B8",
+       "#F4F7FF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#AEE3FF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_NebulaSaber",
@@ -1223,10 +1391,18 @@
       "Chance": 0.28,
       "Model": "Sword_NebulaSaber",
       "Icon": "Icon_Sword_NebulaSaber",
-      "TrailColours": null,
+      "TrailColours": [
+       "#6A2DB8",
+       "#FF8DB6"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#E8DAFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_StarSplitter",
@@ -1236,10 +1412,18 @@
       "Chance": 0.09,
       "Model": "Sword_StarSplitter",
       "Icon": "Icon_Sword_StarSplitter",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FFE83D",
+       "#FFC93D"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFF3A6",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_BlackHoleBlade",
@@ -1249,10 +1433,18 @@
       "Chance": 0.027,
       "Model": "Sword_BlackHoleBlade",
       "Icon": "Icon_Sword_BlackHoleBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#FF7A1A",
+       "#B04DFF"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFC93D",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      },
      {
       "Id": "Sword_OmegaMutantBlade",
@@ -1262,10 +1454,18 @@
       "Chance": 0.003,
       "Model": "Sword_OmegaMutantBlade",
       "Icon": "Icon_Sword_OmegaMutantBlade",
-      "TrailColours": null,
+      "TrailColours": [
+       "#00F0FF",
+       "#FF00D4"
+      ],
       "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "TracerColours": null,
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "BladeBase",
+       "BladeTip",
+       "Grip"
+      ]
      }
     ]
    },
@@ -1278,7 +1478,7 @@
     "Price": 100000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Pistol",
+    "Model": "Stand_Pistol_Feral",
     "Weapons": [
      {
       "Id": "Pistol_SlimePistol",
@@ -1289,9 +1489,16 @@
       "Model": "Pistol_SlimePistol",
       "Icon": "Icon_Pistol_SlimePistol",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#9DF26B",
+      "TracerColours": [
+       "#C2F9DF",
+       "#9DF26B"
+      ],
+      "HitColour": "#9DF26B",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_SporeShooter",
@@ -1302,9 +1509,16 @@
       "Model": "Pistol_SporeShooter",
       "Icon": "Icon_Pistol_SporeShooter",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#C79BFF",
+      "TracerColours": [
+       "#A8FF7A",
+       "#C79BFF"
+      ],
+      "HitColour": "#A8FF7A",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_AcidBlaster",
@@ -1315,9 +1529,16 @@
       "Model": "Pistol_AcidBlaster",
       "Icon": "Icon_Pistol_AcidBlaster",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#86FF3D",
+      "TracerColours": [
+       "#D6FF9E",
+       "#86FF3D"
+      ],
+      "HitColour": "#86FF3D",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_ToxinRevolver",
@@ -1328,9 +1549,16 @@
       "Model": "Pistol_ToxinRevolver",
       "Icon": "Icon_Pistol_ToxinRevolver",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#39FF88",
+      "TracerColours": [
+       "#B5F23D",
+       "#39FF88"
+      ],
+      "HitColour": "#3DFFB5",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_GeneGun",
@@ -1341,9 +1569,16 @@
       "Model": "Pistol_GeneGun",
       "Icon": "Icon_Pistol_GeneGun",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#2EF2FF",
+      "TracerColours": [
+       "#2EF2FF",
+       "#FF7AD9"
+      ],
+      "HitColour": "#FF7AD9",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      }
     ]
    },
@@ -1356,7 +1591,7 @@
     "Price": 5000000000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Pistol",
+    "Model": "Stand_Pistol_Frozen",
     "Weapons": [
      {
       "Id": "Pistol_FrostPistol",
@@ -1367,9 +1602,16 @@
       "Model": "Pistol_FrostPistol",
       "Icon": "Icon_Pistol_FrostPistol",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#AEE3FF",
+      "TracerColours": [
+       "#F7FCFF",
+       "#9ADFFF"
+      ],
+      "HitColour": "#DDF6FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_IcicleLauncher",
@@ -1380,9 +1622,16 @@
       "Model": "Pistol_IcicleLauncher",
       "Icon": "Icon_Pistol_IcicleLauncher",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#DDF6FF",
+      "TracerColours": [
+       "#FFFFFF",
+       "#7FF0FF"
+      ],
+      "HitColour": "#DDF6FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_BlizzardBlaster",
@@ -1393,9 +1642,16 @@
       "Model": "Pistol_BlizzardBlaster",
       "Icon": "Icon_Pistol_BlizzardBlaster",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#F7FCFF",
+      "TracerColours": [
+       "#F7FCFF",
+       "#AEE3FF"
+      ],
+      "HitColour": "#FFFFFF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_CryoRevolver",
@@ -1406,9 +1662,16 @@
       "Model": "Pistol_CryoRevolver",
       "Icon": "Icon_Pistol_CryoRevolver",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#2EF2FF",
+      "TracerColours": [
+       "#DDF6FF",
+       "#2EF2FF"
+      ],
+      "HitColour": "#7FF0FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_AbsoluteZero",
@@ -1419,9 +1682,16 @@
       "Model": "Pistol_AbsoluteZero",
       "Icon": "Icon_Pistol_AbsoluteZero",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#F4F7FF",
+      "TracerColours": [
+       "#FFFFFF",
+       "#2EF2FF"
+      ],
+      "HitColour": "#2EF2FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      }
     ]
    },
@@ -1434,7 +1704,7 @@
     "Price": 3800000000000,
     "Currency": "Biomass",
     "FreeFirst": null,
-    "Model": "Stand_Pistol",
+    "Model": "Stand_Pistol_Abyss",
     "Weapons": [
      {
       "Id": "Pistol_BubbleGun",
@@ -1445,9 +1715,16 @@
       "Model": "Pistol_BubbleGun",
       "Icon": "Icon_Pistol_BubbleGun",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#AEE3FF",
+      "TracerColours": [
+       "#D6F7FF",
+       "#FF9DB5"
+      ],
+      "HitColour": "#D6F7FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_CoralShooter",
@@ -1458,9 +1735,16 @@
       "Model": "Pistol_CoralShooter",
       "Icon": "Icon_Pistol_CoralShooter",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#FF8B6A",
+      "TracerColours": [
+       "#FFD3B4",
+       "#FF8B6A"
+      ],
+      "HitColour": "#FF8B6A",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_TideBlaster",
@@ -1471,9 +1755,16 @@
       "Model": "Pistol_TideBlaster",
       "Icon": "Icon_Pistol_TideBlaster",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#6CCBFF",
+      "TracerColours": [
+       "#D6F7FF",
+       "#3D7BFF"
+      ],
+      "HitColour": "#6CCBFF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_AbyssRevolver",
@@ -1484,9 +1775,16 @@
       "Model": "Pistol_AbyssRevolver",
       "Icon": "Icon_Pistol_AbyssRevolver",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#B04DFF",
+      "TracerColours": [
+       "#2EF2FF",
+       "#B04DFF"
+      ],
+      "HitColour": "#9D5CBA",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      },
      {
       "Id": "Pistol_LeviathanCannon",
@@ -1497,9 +1795,16 @@
       "Model": "Pistol_LeviathanCannon",
       "Icon": "Icon_Pistol_LeviathanCannon",
       "TrailColours": null,
-      "MuzzleColour": null,
-      "TracerColour": null,
-      "HitColour": null
+      "MuzzleColour": "#2EF2FF",
+      "TracerColours": [
+       "#2EF2FF",
+       "#3E58B8"
+      ],
+      "HitColour": "#2EF2FF",
+      "Markers": [
+       "Grip",
+       "Muzzle"
+      ]
      }
     ]
    }

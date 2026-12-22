@@ -3,6 +3,8 @@ Render the Update 3 mutant animations.
 
     python u3/manim_preview.py poses OUT_DIR Body[,Body..] [--res 200] [--anims A,B] [--cols 5]
         OUT_DIR/<Body>/<Anim>_<i>.png      key poses of every animation (for contact sheets and checks)
+    python u3/manim_preview.py sheet OUT_DIR Body[,Body..] [--res 180]
+        OUT_DIR/<Body>/S_<Anim>.png        one telling pose per animation (body-type contact sheets)
     python u3/manim_preview.py clip OUT_DIR Body [--res 480] [--fps 20] [--anims A,B]
         OUT_DIR/<Body>/clip/f_####.png     every animation in a row (Walk and Run move over a 1-stud checker floor),
         OUT_DIR/<Body>/clip/captions.json  frame ranges per animation (for the captions)
@@ -174,6 +176,38 @@ def do_poses(core, mm, body, out, res, only):
     print("poses", body, len(info), flush=True)
 
 
+def sheet_time(spec):
+    L = spec.length
+    first = [m[1] for m in spec.markers if m[0] in ("Hit", "Release", "Land")]
+    if spec.name.startswith("Attack") and first:
+        return first[0]
+    return {"Idle": 0.3 * L, "Fidget": 0.45 * L, "Walk": 0.25 * L, "Run": 0.25 * L, "Fall": 0.5 * L,
+            "Jump": 0.5 * L, "Land": first[0] if first else 0.13 * L, "Happy": 0.3 * L, "Hit": 0.3 * L,
+            "Death": L, "Dodge": 0.4 * L, "Hover": 0.25 * L, "Fly": 0.25 * L}.get(spec.name, 0.5 * L)
+
+
+def do_sheet(core, mm, body, out, only):
+    sc = bpy.context.scene
+    coll = bpy.data.collections.new(body)
+    sc.collection.children.link(coll)
+    M, empties, objs = build(core, mm, body, coll)
+    cam = camera(M, objs, empties["Root"], extra_up=M.hover_h)
+    d = os.path.join(out, body)
+    os.makedirs(d, exist_ok=True)
+    for spec in G.specs(M):
+        if only and spec.name not in only:
+            continue
+        apply(empties, K.pose_at(M, spec, sheet_time(spec)))
+        bpy.context.view_layer.update()
+        sc.render.filepath = os.path.join(d, "S_%s.png" % spec.name)
+        bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(cam, do_unlink=True)
+    for ob in list(coll.objects):
+        bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.collections.remove(coll)
+    print("sheet", body, flush=True)
+
+
 def do_clip(core, mm, body, out, fps, only):
     sc = bpy.context.scene
     coll = bpy.data.collections.new(body)
@@ -188,7 +222,7 @@ def do_clip(core, mm, body, out, fps, only):
         if only and spec.name not in only:
             continue
         if spec.loop:
-            reps = max(1, int(math.ceil(1.6 / spec.length - 1e-6)))
+            reps = max(1, int(math.ceil(1.2 / spec.length - 1e-6)))
             dur = spec.length * reps
         else:
             dur = spec.length + 0.35                  # hold the last pose a moment
@@ -242,11 +276,14 @@ def main():
     # own copy of the palette textures: other jobs rewrite the shared folder while we render
     own = os.path.join(os.path.dirname(os.path.abspath(out)), "_tex_%d" % os.getpid())
     core.PALETTE_IMAGE_PATH = core.save_palette_textures(own)["Normal"]
-    if mode == "poses":
+    if mode in ("poses", "sheet"):
         r = arg("--res", 200)
         setup(r, r, arg("--samples", 6))
         for b in bodies:
-            do_poses(core, mm, b, out, r, only)
+            if mode == "poses":
+                do_poses(core, mm, b, out, r, only)
+            else:
+                do_sheet(core, mm, b, out, only)
     else:
         r = arg("--res", 480)
         setup(int(r * 16 / 9) // 2 * 2, r, arg("--samples", 6))

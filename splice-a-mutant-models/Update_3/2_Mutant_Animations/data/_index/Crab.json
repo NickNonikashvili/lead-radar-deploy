@@ -3,7 +3,7 @@
  "bodyType": "MultiLeg",
  "attack": "Pincer",
  "walkSpeed": 1.628,
- "runSpeed": 2.518,
+ "runSpeed": 3.377,
  "hoverHeight": 0.0,
  "anims": [
   {
@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.7,
    "loop": false,
    "priority": "Action",
-   "keys": 15,
+   "keys": 22,
    "easing": "Linear",
    "markers": [
     {
@@ -276,8 +276,8 @@
    "loopGap": 0.0
   },
   "Run": {
-   "maxDegPerSec": 565.0,
-   "worst": "ShinR4@11(11deg)",
+   "maxDegPerSec": 614.5,
+   "worst": "ShinL4@2(11deg)",
    "feetBelow": 0.0,
    "minBelowGround": 0.0,
    "loopGap": 0.0
@@ -317,19 +317,19 @@
    "minBelowGround": 0.005
   },
   "Dodge": {
-   "maxDegPerSec": 1057.4,
-   "worst": "ShinL1@2(53deg)",
-   "feetBelow": 0.015,
-   "minBelowGround": 0.015
+   "maxDegPerSec": 1530.9,
+   "worst": "ShinL1@3(51deg)",
+   "feetBelow": 0.018,
+   "minBelowGround": 0.018
   },
   "Attack1": {
-   "maxDegPerSec": 1151.5,
-   "worst": "ShinL4@6(58deg)",
+   "maxDegPerSec": 1481.4,
+   "worst": "ShinL4@9(49deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1038.0,
-   "worst": "ShinL4@7(52deg)",
+   "maxDegPerSec": 1096.7,
+   "worst": "ClawL@7(37deg)",
    "minBelowGround": 0.0
   }
  },

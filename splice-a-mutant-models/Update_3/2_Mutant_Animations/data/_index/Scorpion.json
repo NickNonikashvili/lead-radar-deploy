@@ -128,7 +128,7 @@
    "length": 0.4,
    "loop": false,
    "priority": "Action",
-   "keys": 9,
+   "keys": 13,
    "easing": "Linear",
    "markers": []
   },
@@ -137,7 +137,7 @@
    "length": 0.6,
    "loop": false,
    "priority": "Action",
-   "keys": 13,
+   "keys": 19,
    "easing": "Linear",
    "markers": [
     {
@@ -151,7 +151,7 @@
    "length": 0.7,
    "loop": false,
    "priority": "Action",
-   "keys": 15,
+   "keys": 22,
    "easing": "Linear",
    "markers": [
     {
@@ -343,19 +343,19 @@
    "minBelowGround": 0.004
   },
   "Dodge": {
-   "maxDegPerSec": 656.3,
-   "worst": "ShinL1@2(33deg)",
-   "feetBelow": 0.014,
-   "minBelowGround": 0.014
+   "maxDegPerSec": 979.4,
+   "worst": "ShinL1@3(33deg)",
+   "feetBelow": 0.017,
+   "minBelowGround": 0.017
   },
   "Attack1": {
-   "maxDegPerSec": 1024.1,
-   "worst": "ClawR@5(51deg)",
+   "maxDegPerSec": 1379.0,
+   "worst": "ClawR@7(46deg)",
    "minBelowGround": 0.0
   },
   "Attack2": {
-   "maxDegPerSec": 1333.4,
-   "worst": "Tail2@5(67deg)",
+   "maxDegPerSec": 1634.4,
+   "worst": "Tail2@7(54deg)",
    "minBelowGround": 0.0
   }
  },

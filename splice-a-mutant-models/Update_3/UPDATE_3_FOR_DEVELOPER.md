@@ -222,8 +222,7 @@ level; "tune" per the spec).
 - **Duplicates:** +1 weapon level, max 5, +8% damage per level above 1. A duplicate at Lv 5 gives DNA Shards
   (`DuplicateAtMaxShards` 2 / 5 / 15 / 50 / 200 by rarity, times the stand number) (`03_Weapon_Duplicate.png`).
 - **Free starter:** SwordStand1 shows "Claim free Rusty Blade" until `weapons.freeStarterClaimed` is true.
-- Stand models: `Stand_Sword` (accent colour per island) and `Stand_Pistol` (Feral, Frozen, Abyss looks) in
-  `5_Weapons_and_Props/fbx/`; see its README for part names.
+- Stand models (`5_Weapons_and_Props/fbx/WeaponProps/`): `Stand_Sword_Island1/4/7/10/12` (accent colour per island) and `Stand_Pistol_Feral/Frozen/Abyss`. Put a copy of each weapon model on `_Slot1`..`_Slot5` (Common on the left; swords grip down, blade up, scale 1.2; pistols centred, pointing right, scale 1.5). `_Button` is the ProximityPrompt spot, `_Sign` the name board, `_Beam1..5` light the slots in the rarity colours. Model ids per stand: `Weapons.Stands[i].Model`; weapon colours (trail, muzzle flash, tracer, hit spark) are in each weapon's config row. Weapon models: grip at the origin, blade or barrel toward -Z, markers `_Att_Grip`, `_Att_BladeBase`, `_Att_BladeTip`, `_Att_Muzzle` become Attachments. Details: `5_Weapons_and_Props/README.md`.
 
 ### 6.3 Using them
 
@@ -308,7 +307,7 @@ webs, StrikeTip, Stinger, HitCentre for damage numbers).
 
 ### 8.1 Essence Shop (Mutant Arena) · `08_Essence_Shop.png`, `09_Essence_Confirm.png`
 
-- Machine model `Machine_EssenceShop` (`5_Weapons_and_Props`), placed in the Mutant Arena.
+- Machine model `Machine_EssenceShop` (`5_Weapons_and_Props/fbx/WeaponProps/`), placed in the Mutant Arena. Parts: `_Chamber`, `_Core` (glows in the rolled colour), `_Ring` (spins during the reel), `_Orb_Fire`, `_Orb_Lightning`, `_Orb_Water`, `_Orb_Acid` (light up one by one as the reel passes them), `_Pipe_<Essence>`, `_Button` (prompt).
 - **Cost per spin:** 25% of the player's current Biomass **and** 25% of current DNA Shards, at least 10K Biomass and
   50 DNA Shards. Show both numbers and the odds (25% each: Fire, Lightning, Water, Acid) before the spin. The button
   text updates as Biomass changes.
@@ -401,7 +400,7 @@ mastery 0, then 1.3 / 1.4 / 1.5 / **1.6x** as abilities 2-5 unlock (spec: essenc
 
 Replaces today's fight type with **wave survival**:
 
-- **Enemies** at the party's average level (at most the lowest member's level + 5), from 4 gates (`Arena_Gate` model; its `_Door` opens). Wave n: `4 + floor(1.2 n)`
+- **Enemies** at the party's average level (at most the lowest member's level + 5), from 4 gates (`Arena_Gate` model: `_Door` slides up 7 studs when a wave starts, `_Light1/2` pulse slowly, no strobe). Wave n: `4 + floor(1.2 n)`
   enemies (max 24, at most 14 alive), HP x1.07 and damage x1.05 per wave. Roles: Melee (HP 1, speed 16), Ranged (HP
   0.7, keeps 25 studs), Fast (HP 0.5, speed 26, from wave 3), Tank (HP 3, speed 10, from wave 4). Use the Wild
   monster bodies of the matching level with these roles.
