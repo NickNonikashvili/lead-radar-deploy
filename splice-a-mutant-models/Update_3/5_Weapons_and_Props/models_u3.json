@@ -2576,7 +2576,7 @@
  },
  "Stand_Sword_Island12": {
   "category": "WeaponProps",
-  "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
+  "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front, shown 1.2x; Slot1 Common on the left and lowest pad .. Slot5 Legendary on the right and highest), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
   "size_studs": [
    12.5,
    8.85,
@@ -2664,45 +2664,45 @@
    "Slot1": [
     -4.4,
     0.9,
-    2.88
+    2.38
    ],
    "Slot2": [
     -2.2,
     0.35,
-    3.13
+    2.63
    ],
    "Slot3": [
     0.0,
     0.1,
-    3.38
+    2.88
    ],
    "Slot4": [
     2.2,
     0.35,
-    3.63
+    3.13
    ],
    "Slot5": [
     4.4,
     0.9,
-    3.93
+    3.43
    ]
   },
   "names": {}
  },
  "Stand_Pistol_Feral": {
   "category": "WeaponProps",
-  "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 7.6 tall.",
+  "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = the centre of each displayed pistol, shown 1.5x, barrel to the right; top row Common, Uncommon, Rare, bottom row Epic, Legendary), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 8.4 tall.",
   "size_studs": [
    10.0,
    7.75,
-   7.47
+   8.32
   ],
-  "tris": 3228,
+  "tris": 3368,
   "parts": [
    {
     "name": "Stand_Pistol_Feral",
     "cls": "paint",
-    "tris": 2224
+    "tris": 2364
    },
    {
     "name": "Stand_Pistol_Feral_Accent__Neon_NeonOrange",
@@ -2747,29 +2747,29 @@
   ],
   "markers": {
    "Slot1": [
-    -3.3,
-    1.5,
-    3.42
+    -2.7,
+    1.45,
+    5.22
    ],
    "Slot2": [
-    -1.8,
-    1.5,
-    3.57
+    0.0,
+    1.45,
+    5.22
    ],
    "Slot3": [
-    -0.3,
-    1.5,
-    3.72
+    2.7,
+    1.45,
+    5.22
    ],
    "Slot4": [
-    1.2,
-    1.5,
-    3.87
+    -2.0,
+    1.45,
+    3.02
    ],
    "Slot5": [
-    2.7,
-    1.5,
-    4.02
+    2.0,
+    1.45,
+    3.02
    ]
   },
   "names": {}

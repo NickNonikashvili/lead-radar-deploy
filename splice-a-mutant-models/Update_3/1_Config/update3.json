@@ -2117,7 +2117,7 @@
    "Fire Fist": "Blaze Shot",
    "Thunder God": "Storm Form"
   },
-  "VfxData": null
+  "VfxData": "4_VFX/vfx_data.json"
  },
  "Bosses": {
   "Phases": [

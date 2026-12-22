@@ -1100,17 +1100,17 @@ def render_ability(ess, i, writer, index, still=None):
 def title_card(writer, secs=1.6):
     img = Image.fromarray((np.clip(BG, 0, 1) * 255).astype(np.uint8))
     d = ImageDraw.Draw(img, "RGBA")
-    d.rounded_rectangle((240, 220, 1040, 500), 28, fill=(12, 14, 22, 220), outline=(220, 255, 120, 255), width=4)
-    d.text((W // 2, 280), "UPDATE 3 · ESSENCE ABILITIES", font=font(52, True), fill=(220, 255, 120), anchor="mt")
+    d.rounded_rectangle((190, 220, 1090, 500), 28, fill=(12, 14, 22, 220), outline=(220, 255, 120, 255), width=4)
+    d.text((W // 2, 280), "UPDATE 3 · ESSENCE ABILITIES", font=font(46, True), fill=(220, 255, 120), anchor="mt")
     d.text((W // 2, 362), "20 abilities · 2D mock-ups made from the VFX pack textures", font=font(26),
            fill=(230, 232, 240), anchor="mt")
-    x = 330
+    x = 268
     for e in ("Fire", "Lightning", "Water", "Acid"):
         ic = Image.open(os.path.join(ROOT, "icons", "essences", "Icon_Essence_%s.png" % e)).convert("RGBA")
         ic = ic.resize((64, 64), Image.LANCZOS)
         img.paste(ic, (x, 412), ic)
         d.text((x + 72, 432), e, font=font(22), fill=(230, 232, 240))
-        x += 160
+        x += 190
     for _ in range(int(secs * FPS)):
         writer.write(img.tobytes())
 

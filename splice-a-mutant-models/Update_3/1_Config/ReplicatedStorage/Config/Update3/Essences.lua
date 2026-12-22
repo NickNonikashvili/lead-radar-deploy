@@ -572,5 +572,5 @@ return {
 		["Fire Fist"] = "Blaze Shot",
 		["Thunder God"] = "Storm Form",
 	},
-	VfxData = nil,
+	VfxData = "4_VFX/vfx_data.json",
 }
