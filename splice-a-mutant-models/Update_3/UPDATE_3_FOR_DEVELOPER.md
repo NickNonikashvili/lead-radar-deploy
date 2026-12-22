@@ -182,9 +182,9 @@ Rules for both (spec item 3):
 - **No T-pose, ever:** start `Idle` the frame the model appears; preload before showing.
 - **No sliding:** Walk below the run threshold, Run above (`PetFollow.RunAboveSpeedRatio` 1.35 x the walk speed);
   playback rate = ground speed / the animation's natural speed (from `MutantAnimIndex`), clamped 0.6-1.6.
-- Flyers in the garden and as pets walk on the ground (`Walk`/`Run`); they `Hover`/`Fly` in fights and when the
-  player is in the air for more than 0.6 s. Swimmers always hover a little above the ground.
-- **Reduced Motion:** skip `Fidget` and `Happy`, halve the idle bob.
+- **Flyers and Swimmers** use `Hover` (slow) and `Fly` (moving) **in combat** only. In the garden and as pets they use `Idle`, `Walk` and `Run` like everyone else (Swimmers already float in those). Animations are **in place**: the root never moves, the game moves the model. Legged flyers lift themselves by `hoverHeight` inside the animation, so keep their root on the ground.
+- **Reduced Motion:** never play `Fidget` or `Happy`; halve the bob (positions x0.5) in `Idle`, `Walk`, `Run`, `Hover` and `Fly`. Keep the rest: they are short and show game state.
+- **Special bodies** (read `ANIMATIONS.md`, table "Every body"): Ouroboros needs a 0.3 s fade into and out of `Walk`, `Run` and `Attack1`; Glitch uses Constant easing; Sentinel holds `Prop_Sentinel_Blade` (weld in the doc); Reaper swings its own scythe.
 - **LOD:** full animation at LOD0 only (Update 2). LOD1: `Walk`/`Idle` at 15 Hz. LOD2: none.
 
 ---

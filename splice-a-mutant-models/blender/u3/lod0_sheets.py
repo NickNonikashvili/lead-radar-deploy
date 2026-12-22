@@ -32,16 +32,12 @@ def tile(path, size):
 
 
 def order():
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import ast
-    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sam",
-                            "models_mutants.py")).read()
-    for node in ast.parse(src).body:
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "BODY_ORDER" for t in node.targets):
-            try:
-                return ast.literal_eval(node.value)
-            except Exception:
-                break
+    """Roster order (the walk data lists the 64 bodies in game order)."""
+    import json
+    wd = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                      "Walk_Animations", "3_Animations", "walk_data.json")
+    if os.path.exists(wd):
+        return list(json.load(open(wd)).keys())
     return sorted(f[:-4] for f in os.listdir(os.path.join(sys.argv[1], "after")))
 
 
@@ -53,7 +49,7 @@ def sheet(rd, out, bodies):
     W, H = cols * cw + 20, rows * ch + 110
     im = Image.new("RGB", (W, H), PANEL)
     d = ImageDraw.Draw(im)
-    d.text((20, 18), "GROW A MUTANT  -  LOD0 POLISH  (left: before, right: after)", font=font(34),
+    d.text((20, 18), "GROW A MUTANT  -  CLOSE-VIEW MODEL POLISH  (left: before, right: after)", font=font(34),
            fill=(190, 255, 120))
     d.text((20, 62), "Roblox-like light: sun + flat ambient, no ambient occlusion, no bounce light. "
                      "The after shading is baked into the UVs (one shared texture).", font=font(18),
@@ -78,7 +74,7 @@ def closeups(rd, out, bodies):
         im.paste(tile(os.path.join(rd, "close_after", b + ".png"), S), (S + 20, 70))
         d = ImageDraw.Draw(im)
         d.text((20, 14), b.upper() + "  -  BEFORE", font=font(40), fill=(230, 230, 230))
-        d.text((S + 30, 14), "AFTER (LOD0)", font=font(40), fill=(190, 255, 120))
+        d.text((S + 30, 14), "AFTER (CLOSE VIEW)", font=font(40), fill=(190, 255, 120))
         im.save(os.path.join(od, "%s_Before_After.png" % b), optimize=True)
 
 

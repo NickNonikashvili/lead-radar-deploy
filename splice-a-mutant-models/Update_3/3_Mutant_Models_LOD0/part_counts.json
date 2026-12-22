@@ -1,0 +1,1483 @@
+{
+ "_about": {
+  "base_body": "the body itself (groups Body and BodySlot_*): what every garden mutant shows before traits",
+  "parts": "MeshParts after RigSetup (one per group, bone and material)",
+  "paint": "textured SmoothPlastic parts",
+  "neon": "Neon parts (one per bone and neon colour)",
+  "glass": "Glass parts",
+  "cast_shadow": "paint parts at least 0.5 studs in some direction: the only parts that should cast shadows",
+  "neon_if_one_per_bone": "neon parts if each bone's neon pieces were one part (needs a Studio test, see LOD0_MODELS.md)",
+  "parts_if_neon_merged": "parts with that neon merge",
+  "tris": "base body triangles",
+  "kit_tris": "whole kit triangles (every trait, aura, element and mutation; only the equipped ones show)",
+  "size_studs": "base body width, height, length at model scale 1",
+  "tuned": "hand-tuned bones (thick = limb widened around its own axis, scale = about its joint)",
+  "fbx_mb": "file size"
+ },
+ "bodies": {
+  "Blob": {
+   "bones": 7,
+   "base_body": {
+    "parts": 7,
+    "paint": 5,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 5,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 6,
+    "tris": 7576
+   },
+   "kit_tris": 129907,
+   "tuned": [],
+   "size_studs": [
+    4.04,
+    3.0,
+    3.89
+   ],
+   "fbx_mb": 4.27
+  },
+  "Ant": {
+   "bones": 18,
+   "base_body": {
+    "parts": 21,
+    "paint": 17,
+    "neon": 3,
+    "glass": 1,
+    "cast_shadow": 16,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 20,
+    "tris": 12362
+   },
+   "kit_tris": 134311,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegL3",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:LegR3",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinL3",
+    "thick:ShinR1",
+    "thick:ShinR2",
+    "thick:ShinR3"
+   ],
+   "size_studs": [
+    3.38,
+    2.93,
+    4.46
+   ],
+   "fbx_mb": 4.84
+  },
+  "Beetle": {
+   "bones": 17,
+   "base_body": {
+    "parts": 18,
+    "paint": 15,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 15,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 17,
+    "tris": 11176
+   },
+   "kit_tris": 135678,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegR1",
+    "thick:LegL2",
+    "thick:LegR2",
+    "thick:LegL3",
+    "thick:LegR3",
+    "thick:ShinL1",
+    "thick:ShinR1",
+    "thick:ShinL2",
+    "thick:ShinR2",
+    "thick:ShinL3",
+    "thick:ShinR3"
+   ],
+   "size_studs": [
+    3.77,
+    3.16,
+    4.2
+   ],
+   "fbx_mb": 4.7
+  },
+  "Gecko": {
+   "bones": 13,
+   "base_body": {
+    "parts": 15,
+    "paint": 12,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 15,
+    "tris": 13190
+   },
+   "kit_tris": 135964,
+   "tuned": [],
+   "size_studs": [
+    3.91,
+    3.01,
+    4.5
+   ],
+   "fbx_mb": 4.85
+  },
+  "Rat": {
+   "bones": 11,
+   "base_body": {
+    "parts": 13,
+    "paint": 11,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 10,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 12,
+    "tris": 10632
+   },
+   "kit_tris": 133396,
+   "tuned": [
+    "thick:ArmL",
+    "thick:ArmR",
+    "thick:LegL",
+    "thick:LegR",
+    "thick:ShinL",
+    "thick:ShinR"
+   ],
+   "size_studs": [
+    2.85,
+    2.88,
+    4.04
+   ],
+   "fbx_mb": 4.62
+  },
+  "Slug": {
+   "bones": 7,
+   "base_body": {
+    "parts": 7,
+    "paint": 4,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 4,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 7,
+    "tris": 10726
+   },
+   "kit_tris": 130687,
+   "tuned": [],
+   "size_studs": [
+    1.68,
+    2.82,
+    3.94
+   ],
+   "fbx_mb": 4.18
+  },
+  "Mole": {
+   "bones": 11,
+   "base_body": {
+    "parts": 11,
+    "paint": 9,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 9,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 10,
+    "tris": 11058
+   },
+   "kit_tris": 134257,
+   "tuned": [],
+   "size_studs": [
+    2.57,
+    3.0,
+    3.2
+   ],
+   "fbx_mb": 4.59
+  },
+  "Scorpion": {
+   "bones": 24,
+   "base_body": {
+    "parts": 25,
+    "paint": 22,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 22,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 24,
+    "tris": 13980
+   },
+   "kit_tris": 136481,
+   "tuned": [],
+   "size_studs": [
+    3.77,
+    3.38,
+    4.65
+   ],
+   "fbx_mb": 4.95
+  },
+  "Hornet": {
+   "bones": 7,
+   "base_body": {
+    "parts": 18,
+    "paint": 8,
+    "neon": 7,
+    "glass": 3,
+    "cast_shadow": 8,
+    "neon_if_one_per_bone": 6,
+    "parts_if_neon_merged": 17,
+    "tris": 12582
+   },
+   "kit_tris": 133087,
+   "tuned": [],
+   "size_studs": [
+    2.89,
+    4.07,
+    3.48
+   ],
+   "fbx_mb": 4.39
+  },
+  "Crab": {
+   "bones": 23,
+   "base_body": {
+    "parts": 23,
+    "paint": 20,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 20,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 23,
+    "tris": 10614
+   },
+   "kit_tris": 132308,
+   "tuned": [],
+   "size_studs": [
+    4.43,
+    3.54,
+    3.64
+   ],
+   "fbx_mb": 4.78
+  },
+  "Piranha": {
+   "bones": 9,
+   "base_body": {
+    "parts": 16,
+    "paint": 8,
+    "neon": 3,
+    "glass": 5,
+    "cast_shadow": 6,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 15,
+    "tris": 12920
+   },
+   "kit_tris": 134426,
+   "tuned": [],
+   "size_studs": [
+    2.0,
+    3.86,
+    4.28
+   ],
+   "fbx_mb": 4.39
+  },
+  "Spider": {
+   "bones": 22,
+   "base_body": {
+    "parts": 30,
+    "paint": 19,
+    "neon": 11,
+    "glass": 0,
+    "cast_shadow": 19,
+    "neon_if_one_per_bone": 10,
+    "parts_if_neon_merged": 29,
+    "tris": 10678
+   },
+   "kit_tris": 132042,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegL3",
+    "thick:LegL4",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:LegR3",
+    "thick:LegR4",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinL3",
+    "thick:ShinL4",
+    "thick:ShinR1",
+    "thick:ShinR2",
+    "thick:ShinR3",
+    "thick:ShinR4"
+   ],
+   "size_studs": [
+    4.01,
+    3.29,
+    4.47
+   ],
+   "fbx_mb": 4.85
+  },
+  "Porcupine": {
+   "bones": 13,
+   "base_body": {
+    "parts": 17,
+    "paint": 12,
+    "neon": 5,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 15,
+    "tris": 10724
+   },
+   "kit_tris": 130921,
+   "tuned": [],
+   "size_studs": [
+    2.67,
+    2.92,
+    4.12
+   ],
+   "fbx_mb": 4.44
+  },
+  "Frog": {
+   "bones": 9,
+   "base_body": {
+    "parts": 11,
+    "paint": 6,
+    "neon": 5,
+    "glass": 0,
+    "cast_shadow": 6,
+    "neon_if_one_per_bone": 5,
+    "parts_if_neon_merged": 11,
+    "tris": 11704
+   },
+   "kit_tris": 135549,
+   "tuned": [],
+   "size_studs": [
+    3.28,
+    2.82,
+    3.09
+   ],
+   "fbx_mb": 4.53
+  },
+  "Owl": {
+   "bones": 9,
+   "base_body": {
+    "parts": 12,
+    "paint": 10,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 10,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 11,
+    "tris": 10978
+   },
+   "kit_tris": 133379,
+   "tuned": [],
+   "size_studs": [
+    2.35,
+    3.83,
+    1.91
+   ],
+   "fbx_mb": 4.59
+  },
+  "Mantis": {
+   "bones": 16,
+   "base_body": {
+    "parts": 20,
+    "paint": 16,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 16,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 19,
+    "tris": 10476
+   },
+   "kit_tris": 130814,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinR1",
+    "thick:ShinR2",
+    "thick:ScytheL",
+    "thick:ScytheR"
+   ],
+   "size_studs": [
+    2.46,
+    4.08,
+    3.4
+   ],
+   "fbx_mb": 4.69
+  },
+  "Cobra": {
+   "bones": 5,
+   "base_body": {
+    "parts": 5,
+    "paint": 3,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 3,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 4,
+    "tris": 9042
+   },
+   "kit_tris": 131819,
+   "tuned": [],
+   "size_studs": [
+    2.82,
+    3.53,
+    2.95
+   ],
+   "fbx_mb": 4.25
+  },
+  "Shark": {
+   "bones": 11,
+   "base_body": {
+    "parts": 12,
+    "paint": 10,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 10,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 11,
+    "tris": 9386
+   },
+   "kit_tris": 132846,
+   "tuned": [
+    "thick:ArmL",
+    "thick:ArmR",
+    "thick:LegL1",
+    "thick:LegR1",
+    "thick:ShinL1",
+    "thick:ShinR1"
+   ],
+   "size_studs": [
+    2.45,
+    3.54,
+    3.77
+   ],
+   "fbx_mb": 4.68
+  },
+  "Raptor": {
+   "bones": 11,
+   "base_body": {
+    "parts": 14,
+    "paint": 11,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 11,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 14,
+    "tris": 13224
+   },
+   "kit_tris": 135884,
+   "tuned": [
+    "thick:ArmL",
+    "thick:ArmR",
+    "thick:LegL1",
+    "thick:LegR1",
+    "thick:ShinL1",
+    "thick:ShinR1"
+   ],
+   "size_studs": [
+    1.42,
+    3.63,
+    4.52
+   ],
+   "fbx_mb": 4.71
+  },
+  "Bat": {
+   "bones": 9,
+   "base_body": {
+    "parts": 10,
+    "paint": 8,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 8,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 9,
+    "tris": 8932
+   },
+   "kit_tris": 129864,
+   "tuned": [],
+   "size_studs": [
+    4.58,
+    3.57,
+    1.85
+   ],
+   "fbx_mb": 4.44
+  },
+  "Jellyfish": {
+   "bones": 21,
+   "base_body": {
+    "parts": 38,
+    "paint": 17,
+    "neon": 19,
+    "glass": 2,
+    "cast_shadow": 17,
+    "neon_if_one_per_bone": 18,
+    "parts_if_neon_merged": 37,
+    "tris": 13836
+   },
+   "kit_tris": 131956,
+   "tuned": [],
+   "size_studs": [
+    2.92,
+    3.99,
+    3.47
+   ],
+   "fbx_mb": 4.37
+  },
+  "Wolf": {
+   "bones": 13,
+   "base_body": {
+    "parts": 14,
+    "paint": 11,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 11,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 13,
+    "tris": 11120
+   },
+   "kit_tris": 135764,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinR1",
+    "thick:ShinR2",
+    "scale:Head"
+   ],
+   "size_studs": [
+    1.48,
+    3.28,
+    4.48
+   ],
+   "fbx_mb": 4.77
+  },
+  "Panther": {
+   "bones": 13,
+   "base_body": {
+    "parts": 17,
+    "paint": 13,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 16,
+    "tris": 12458
+   },
+   "kit_tris": 136988,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinR1",
+    "thick:ShinR2",
+    "scale:Head"
+   ],
+   "size_studs": [
+    1.51,
+    3.29,
+    4.38
+   ],
+   "fbx_mb": 4.79
+  },
+  "Angel": {
+   "bones": 9,
+   "base_body": {
+    "parts": 14,
+    "paint": 8,
+    "neon": 6,
+    "glass": 0,
+    "cast_shadow": 8,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 12,
+    "tris": 12028
+   },
+   "kit_tris": 129678,
+   "tuned": [],
+   "size_studs": [
+    4.51,
+    4.36,
+    2.18
+   ],
+   "fbx_mb": 4.36
+  },
+  "Demon": {
+   "bones": 11,
+   "base_body": {
+    "parts": 18,
+    "paint": 12,
+    "neon": 6,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 5,
+    "parts_if_neon_merged": 17,
+    "tris": 13478
+   },
+   "kit_tris": 137632,
+   "tuned": [
+    "thick:ArmL",
+    "thick:ArmR",
+    "thick:LegL",
+    "thick:LegR",
+    "thick:ShinL",
+    "thick:ShinR"
+   ],
+   "size_studs": [
+    3.7,
+    4.45,
+    2.45
+   ],
+   "fbx_mb": 4.86
+  },
+  "Worm": {
+   "bones": 5,
+   "base_body": {
+    "parts": 10,
+    "paint": 7,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 7,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 9,
+    "tris": 9170
+   },
+   "kit_tris": 128645,
+   "tuned": [],
+   "size_studs": [
+    3.0,
+    4.09,
+    3.95
+   ],
+   "fbx_mb": 4.18
+  },
+  "Mammoth": {
+   "bones": 13,
+   "base_body": {
+    "parts": 15,
+    "paint": 12,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 14,
+    "tris": 11418
+   },
+   "kit_tris": 134870,
+   "tuned": [],
+   "size_studs": [
+    2.48,
+    3.79,
+    4.23
+   ],
+   "fbx_mb": 4.65
+  },
+  "Axolotl": {
+   "bones": 13,
+   "base_body": {
+    "parts": 16,
+    "paint": 12,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 15,
+    "tris": 13980
+   },
+   "kit_tris": 137131,
+   "tuned": [],
+   "size_studs": [
+    3.22,
+    2.86,
+    4.02
+   ],
+   "fbx_mb": 4.8
+  },
+  "Yeti": {
+   "bones": 13,
+   "base_body": {
+    "parts": 17,
+    "paint": 12,
+    "neon": 5,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 16,
+    "tris": 12458
+   },
+   "kit_tris": 135894,
+   "tuned": [],
+   "size_studs": [
+    4.07,
+    3.69,
+    2.42
+   ],
+   "fbx_mb": 4.76
+  },
+  "Basilisk": {
+   "bones": 17,
+   "base_body": {
+    "parts": 21,
+    "paint": 17,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 17,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 19,
+    "tris": 12462
+   },
+   "kit_tris": 136458,
+   "tuned": [],
+   "size_studs": [
+    3.42,
+    3.31,
+    4.41
+   ],
+   "fbx_mb": 4.96
+  },
+  "Kraken": {
+   "bones": 13,
+   "base_body": {
+    "parts": 20,
+    "paint": 10,
+    "neon": 10,
+    "glass": 0,
+    "cast_shadow": 10,
+    "neon_if_one_per_bone": 9,
+    "parts_if_neon_merged": 19,
+    "tris": 12832
+   },
+   "kit_tris": 136499,
+   "tuned": [],
+   "size_studs": [
+    3.8,
+    4.06,
+    3.76
+   ],
+   "fbx_mb": 4.69
+  },
+  "Minotaur": {
+   "bones": 11,
+   "base_body": {
+    "parts": 18,
+    "paint": 12,
+    "neon": 6,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 16,
+    "tris": 13982
+   },
+   "kit_tris": 138136,
+   "tuned": [],
+   "size_studs": [
+    3.01,
+    4.54,
+    2.22
+   ],
+   "fbx_mb": 4.8
+  },
+  "Griffin": {
+   "bones": 13,
+   "base_body": {
+    "parts": 16,
+    "paint": 13,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 13,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 16,
+    "tris": 11464
+   },
+   "kit_tris": 135236,
+   "tuned": [],
+   "size_studs": [
+    2.32,
+    3.87,
+    4.17
+   ],
+   "fbx_mb": 4.78
+  },
+  "Hydra": {
+   "bones": 15,
+   "base_body": {
+    "parts": 20,
+    "paint": 16,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 15,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 20,
+    "tris": 12812
+   },
+   "kit_tris": 136307,
+   "tuned": [],
+   "size_studs": [
+    3.73,
+    4.16,
+    3.9
+   ],
+   "fbx_mb": 4.88
+  },
+  "Kitsune": {
+   "bones": 15,
+   "base_body": {
+    "parts": 27,
+    "paint": 13,
+    "neon": 14,
+    "glass": 0,
+    "cast_shadow": 13,
+    "neon_if_one_per_bone": 9,
+    "parts_if_neon_merged": 22,
+    "tris": 13796
+   },
+   "kit_tris": 137021,
+   "tuned": [],
+   "size_studs": [
+    3.0,
+    4.16,
+    4.27
+   ],
+   "fbx_mb": 4.84
+  },
+  "Manticore": {
+   "bones": 15,
+   "base_body": {
+    "parts": 21,
+    "paint": 17,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 17,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 21,
+    "tris": 13604
+   },
+   "kit_tris": 137395,
+   "tuned": [],
+   "size_studs": [
+    4.12,
+    4.22,
+    3.93
+   ],
+   "fbx_mb": 4.92
+  },
+  "Dragon": {
+   "bones": 13,
+   "base_body": {
+    "parts": 18,
+    "paint": 16,
+    "neon": 2,
+    "glass": 0,
+    "cast_shadow": 16,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 18,
+    "tris": 13088
+   },
+   "kit_tris": 137480,
+   "tuned": [],
+   "size_studs": [
+    4.22,
+    4.52,
+    4.51
+   ],
+   "fbx_mb": 4.82
+  },
+  "Unicorn": {
+   "bones": 13,
+   "base_body": {
+    "parts": 18,
+    "paint": 14,
+    "neon": 4,
+    "glass": 0,
+    "cast_shadow": 14,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 16,
+    "tris": 11922
+   },
+   "kit_tris": 135669,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegR1",
+    "thick:LegL2",
+    "thick:LegR2",
+    "thick:ShinL1",
+    "thick:ShinR1",
+    "thick:ShinL2",
+    "thick:ShinR2"
+   ],
+   "size_studs": [
+    1.32,
+    4.21,
+    4.09
+   ],
+   "fbx_mb": 4.77
+  },
+  "Phoenix": {
+   "bones": 9,
+   "base_body": {
+    "parts": 19,
+    "paint": 9,
+    "neon": 10,
+    "glass": 0,
+    "cast_shadow": 9,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 13,
+    "tris": 12462
+   },
+   "kit_tris": 131730,
+   "tuned": [],
+   "size_studs": [
+    3.81,
+    4.51,
+    3.44
+   ],
+   "fbx_mb": 4.49
+  },
+  "Cerberus": {
+   "bones": 15,
+   "base_body": {
+    "parts": 27,
+    "paint": 14,
+    "neon": 13,
+    "glass": 0,
+    "cast_shadow": 14,
+    "neon_if_one_per_bone": 6,
+    "parts_if_neon_merged": 20,
+    "tris": 14680
+   },
+   "kit_tris": 138189,
+   "tuned": [],
+   "size_studs": [
+    3.32,
+    3.87,
+    4.46
+   ],
+   "fbx_mb": 4.9
+  },
+  "Thunderbird": {
+   "bones": 9,
+   "base_body": {
+    "parts": 17,
+    "paint": 10,
+    "neon": 7,
+    "glass": 0,
+    "cast_shadow": 10,
+    "neon_if_one_per_bone": 5,
+    "parts_if_neon_merged": 15,
+    "tris": 11988
+   },
+   "kit_tris": 131177,
+   "tuned": [],
+   "size_studs": [
+    4.28,
+    4.31,
+    2.84
+   ],
+   "fbx_mb": 4.49
+  },
+  "Wyvern": {
+   "bones": 9,
+   "base_body": {
+    "parts": 19,
+    "paint": 12,
+    "neon": 7,
+    "glass": 0,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 5,
+    "parts_if_neon_merged": 17,
+    "tris": 13300
+   },
+   "kit_tris": 137525,
+   "tuned": [],
+   "size_studs": [
+    4.46,
+    4.35,
+    3.92
+   ],
+   "fbx_mb": 4.74
+  },
+  "Reaper": {
+   "bones": 7,
+   "base_body": {
+    "parts": 8,
+    "paint": 5,
+    "neon": 3,
+    "glass": 0,
+    "cast_shadow": 5,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 7,
+    "tris": 8890
+   },
+   "kit_tris": 129243,
+   "tuned": [],
+   "size_studs": [
+    3.8,
+    4.38,
+    3.76
+   ],
+   "fbx_mb": 4.27
+  },
+  "Prismstag": {
+   "bones": 13,
+   "base_body": {
+    "parts": 44,
+    "paint": 14,
+    "neon": 30,
+    "glass": 0,
+    "cast_shadow": 13,
+    "neon_if_one_per_bone": 7,
+    "parts_if_neon_merged": 21,
+    "tris": 11278
+   },
+   "kit_tris": 134217,
+   "tuned": [],
+   "size_studs": [
+    2.64,
+    4.52,
+    3.25
+   ],
+   "fbx_mb": 4.75
+  },
+  "Shardback": {
+   "bones": 13,
+   "base_body": {
+    "parts": 52,
+    "paint": 12,
+    "neon": 22,
+    "glass": 18,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 33,
+    "tris": 14906
+   },
+   "kit_tris": 138136,
+   "tuned": [],
+   "size_studs": [
+    3.1,
+    3.08,
+    4.53
+   ],
+   "fbx_mb": 4.94
+  },
+  "Golem": {
+   "bones": 13,
+   "base_body": {
+    "parts": 22,
+    "paint": 11,
+    "neon": 11,
+    "glass": 0,
+    "cast_shadow": 11,
+    "neon_if_one_per_bone": 8,
+    "parts_if_neon_merged": 19,
+    "tris": 4126
+   },
+   "kit_tris": 128573,
+   "tuned": [],
+   "size_studs": [
+    4.16,
+    3.72,
+    2.23
+   ],
+   "fbx_mb": 4.6
+  },
+  "Glasswing": {
+   "bones": 15,
+   "base_body": {
+    "parts": 34,
+    "paint": 14,
+    "neon": 4,
+    "glass": 16,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 34,
+    "tris": 14832
+   },
+   "kit_tris": 128461,
+   "tuned": [],
+   "size_studs": [
+    3.89,
+    3.99,
+    2.22
+   ],
+   "fbx_mb": 4.44
+  },
+  "Qilin": {
+   "bones": 13,
+   "base_body": {
+    "parts": 31,
+    "paint": 16,
+    "neon": 15,
+    "glass": 0,
+    "cast_shadow": 15,
+    "neon_if_one_per_bone": 8,
+    "parts_if_neon_merged": 24,
+    "tris": 14888
+   },
+   "kit_tris": 136447,
+   "tuned": [
+    "thick:LegL1",
+    "thick:LegL2",
+    "thick:LegR1",
+    "thick:LegR2",
+    "thick:ShinL1",
+    "thick:ShinL2",
+    "thick:ShinR1",
+    "thick:ShinR2"
+   ],
+   "size_studs": [
+    1.92,
+    4.28,
+    4.15
+   ],
+   "fbx_mb": 4.79
+  },
+  "Haloray": {
+   "bones": 7,
+   "base_body": {
+    "parts": 18,
+    "paint": 6,
+    "neon": 10,
+    "glass": 2,
+    "cast_shadow": 6,
+    "neon_if_one_per_bone": 6,
+    "parts_if_neon_merged": 14,
+    "tris": 9756
+   },
+   "kit_tris": 127233,
+   "tuned": [],
+   "size_studs": [
+    4.39,
+    3.36,
+    3.6
+   ],
+   "fbx_mb": 4.2
+  },
+  "Sunscarab": {
+   "bones": 17,
+   "base_body": {
+    "parts": 21,
+    "paint": 15,
+    "neon": 5,
+    "glass": 1,
+    "cast_shadow": 15,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 18,
+    "tris": 11738
+   },
+   "kit_tris": 134277,
+   "tuned": [],
+   "size_studs": [
+    3.41,
+    3.88,
+    3.55
+   ],
+   "fbx_mb": 4.59
+  },
+  "Orbweaver": {
+   "bones": 22,
+   "base_body": {
+    "parts": 35,
+    "paint": 20,
+    "neon": 15,
+    "glass": 0,
+    "cast_shadow": 20,
+    "neon_if_one_per_bone": 12,
+    "parts_if_neon_merged": 32,
+    "tris": 13708
+   },
+   "kit_tris": 134260,
+   "tuned": [],
+   "size_studs": [
+    4.04,
+    4.14,
+    4.59
+   ],
+   "fbx_mb": 4.65
+  },
+  "Moonmoth": {
+   "bones": 15,
+   "base_body": {
+    "parts": 21,
+    "paint": 14,
+    "neon": 7,
+    "glass": 0,
+    "cast_shadow": 14,
+    "neon_if_one_per_bone": 4,
+    "parts_if_neon_merged": 18,
+    "tris": 14682
+   },
+   "kit_tris": 135581,
+   "tuned": [],
+   "size_studs": [
+    4.39,
+    4.29,
+    2.81
+   ],
+   "fbx_mb": 4.82
+  },
+  "Skyserpent": {
+   "bones": 9,
+   "base_body": {
+    "parts": 32,
+    "paint": 14,
+    "neon": 15,
+    "glass": 3,
+    "cast_shadow": 14,
+    "neon_if_one_per_bone": 7,
+    "parts_if_neon_merged": 24,
+    "tris": 14918
+   },
+   "kit_tris": 136509,
+   "tuned": [],
+   "size_studs": [
+    3.31,
+    4.17,
+    4.11
+   ],
+   "fbx_mb": 4.75
+  },
+  "Starwhale": {
+   "bones": 7,
+   "base_body": {
+    "parts": 15,
+    "paint": 5,
+    "neon": 8,
+    "glass": 2,
+    "cast_shadow": 5,
+    "neon_if_one_per_bone": 6,
+    "parts_if_neon_merged": 13,
+    "tris": 11248
+   },
+   "kit_tris": 134249,
+   "tuned": [],
+   "size_studs": [
+    3.91,
+    3.87,
+    4.43
+   ],
+   "fbx_mb": 4.34
+  },
+  "Moonbear": {
+   "bones": 13,
+   "base_body": {
+    "parts": 24,
+    "paint": 12,
+    "neon": 12,
+    "glass": 0,
+    "cast_shadow": 11,
+    "neon_if_one_per_bone": 7,
+    "parts_if_neon_merged": 19,
+    "tris": 12102
+   },
+   "kit_tris": 135452,
+   "tuned": [],
+   "size_studs": [
+    3.84,
+    3.44,
+    2.86
+   ],
+   "fbx_mb": 4.78
+  },
+  "Leviathan": {
+   "bones": 5,
+   "base_body": {
+    "parts": 10,
+    "paint": 2,
+    "neon": 5,
+    "glass": 3,
+    "cast_shadow": 2,
+    "neon_if_one_per_bone": 3,
+    "parts_if_neon_merged": 8,
+    "tris": 11374
+   },
+   "kit_tris": 134283,
+   "tuned": [],
+   "size_studs": [
+    3.34,
+    4.56,
+    3.49
+   ],
+   "fbx_mb": 4.33
+  },
+  "Singularity": {
+   "bones": 13,
+   "base_body": {
+    "parts": 30,
+    "paint": 12,
+    "neon": 16,
+    "glass": 2,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 9,
+    "parts_if_neon_merged": 23,
+    "tris": 13514
+   },
+   "kit_tris": 133135,
+   "tuned": [],
+   "size_studs": [
+    4.11,
+    4.28,
+    2.73
+   ],
+   "fbx_mb": 4.72
+  },
+  "Sentinel": {
+   "bones": 11,
+   "base_body": {
+    "parts": 25,
+    "paint": 8,
+    "neon": 16,
+    "glass": 1,
+    "cast_shadow": 8,
+    "neon_if_one_per_bone": 8,
+    "parts_if_neon_merged": 17,
+    "tris": 11716
+   },
+   "kit_tris": 133045,
+   "tuned": [],
+   "size_studs": [
+    3.88,
+    4.31,
+    1.9
+   ],
+   "fbx_mb": 4.45
+  },
+  "Quasar": {
+   "bones": 13,
+   "base_body": {
+    "parts": 31,
+    "paint": 13,
+    "neon": 17,
+    "glass": 1,
+    "cast_shadow": 12,
+    "neon_if_one_per_bone": 7,
+    "parts_if_neon_merged": 21,
+    "tris": 13884
+   },
+   "kit_tris": 137906,
+   "tuned": [],
+   "size_studs": [
+    1.66,
+    4.46,
+    3.38
+   ],
+   "fbx_mb": 4.87
+  },
+  "Ouroboros": {
+   "bones": 4,
+   "base_body": {
+    "parts": 5,
+    "paint": 1,
+    "neon": 3,
+    "glass": 1,
+    "cast_shadow": 1,
+    "neon_if_one_per_bone": 1,
+    "parts_if_neon_merged": 3,
+    "tris": 13480
+   },
+   "kit_tris": 134788,
+   "tuned": [],
+   "size_studs": [
+    4.5,
+    4.36,
+    1.21
+   ],
+   "fbx_mb": 4.18
+  },
+  "Chronowyrm": {
+   "bones": 13,
+   "base_body": {
+    "parts": 32,
+    "paint": 17,
+    "neon": 10,
+    "glass": 5,
+    "cast_shadow": 15,
+    "neon_if_one_per_bone": 5,
+    "parts_if_neon_merged": 27,
+    "tris": 14674
+   },
+   "kit_tris": 138056,
+   "tuned": [],
+   "size_studs": [
+    3.86,
+    3.7,
+    4.47
+   ],
+   "fbx_mb": 4.86
+  },
+  "Worldroot": {
+   "bones": 11,
+   "base_body": {
+    "parts": 20,
+    "paint": 13,
+    "neon": 7,
+    "glass": 0,
+    "cast_shadow": 13,
+    "neon_if_one_per_bone": 2,
+    "parts_if_neon_merged": 15,
+    "tris": 11440
+   },
+   "kit_tris": 134240,
+   "tuned": [],
+   "size_studs": [
+    3.3,
+    4.01,
+    2.91
+   ],
+   "fbx_mb": 4.66
+  },
+  "Null": {
+   "bones": 11,
+   "base_body": {
+    "parts": 24,
+    "paint": 9,
+    "neon": 14,
+    "glass": 1,
+    "cast_shadow": 9,
+    "neon_if_one_per_bone": 9,
+    "parts_if_neon_merged": 19,
+    "tris": 9668
+   },
+   "kit_tris": 122705,
+   "tuned": [],
+   "size_studs": [
+    3.32,
+    4.25,
+    3.31
+   ],
+   "fbx_mb": 4.01
+  },
+  "Glitch": {
+   "bones": 13,
+   "base_body": {
+    "parts": 25,
+    "paint": 11,
+    "neon": 14,
+    "glass": 0,
+    "cast_shadow": 7,
+    "neon_if_one_per_bone": 8,
+    "parts_if_neon_merged": 19,
+    "tris": 5028
+   },
+   "kit_tris": 124178,
+   "tuned": [],
+   "size_studs": [
+    2.3,
+    3.8,
+    4.78
+   ],
+   "fbx_mb": 4.14
+  }
+ }
+}

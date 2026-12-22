@@ -74,8 +74,10 @@ def main():
     w("| `data/MutantAttachPoints.lua`, `attach_points.json` | attachment points per body (bone + offset) |")
     w("| `rbxmx/MutantAnims_<Body>.rbxmx` | the same animations as KeyframeSequences, if you prefer to upload |")
     w("| `Prop_Sentinel_Blade.fbx` (+ `.png`) | Sentinel's blade, welded to its right arm for the Sword attacks |")
-    w("| `previews/` | one mp4 per walk family (every animation in a row, name on screen) and one contact "
-      "sheet per body type |")
+    w("| `previews/Anims_<family>_<Body>.mp4` | one clip per walk family: every animation of one body in a row, "
+      "its name on screen, markers flash as tags |")
+    w("| `previews/Sheet_<BodyType>.png` | one contact sheet per body type: every body of that type in its key "
+      "poses |")
     w("| `checks.json` | the automatic checks per body and animation (see the end) |")
     w("")
     w("## The animations\n")
@@ -97,7 +99,7 @@ def main():
     w("| `Attack1`, `Attack2` | no | Action | 0.55-0.95 | the attack set of the body's attack type (below) |")
     w("| `Attack3`, `AttackHeavy` | no | Action | 0.7 / 1.1 | Sword bodies only (Sentinel, Reaper) |")
     w("")
-    w("Every attack has a wind-up, a fast strike and a recovery. Lengths are the same for every body of a type.\n")
+    w("Every attack has a wind-up, a fast strike and a recovery. Lengths are the same for every body of an attack type.\n")
     w("| Attack type | Animations | Markers |")
     w("|---|---|---|")
     for k, (txt, mk) in ATTACKS.items():
@@ -108,7 +110,7 @@ def main():
       "as `KeyframeMarker`s (use `AnimationTrack:GetMarkerReachedSignal`).\n")
     w("- `Hit`: deal the damage now. Two `Hit`s (double snap, combo) mean split the damage.")
     w("- `Release`: spawn the projectile or beam now (Web, Spikes, Tongue reach). Spawn it at the attachment "
-      "point named in the attack table below.")
+      "point given under Attachment points.")
     w("- `Step`: a front foot lands in `Walk` and `Run` (value = leg name). For dust puffs and footstep sounds.")
     w("- `Land`: touchdown in `Land`.\n")
     w("## How to play them (data player)\n")
@@ -122,7 +124,9 @@ def main():
       "Bones not in the list stay at identity. Frames are the walk kit frames (X = the creature's left, Y = up, "
       "Z = forward).")
     w("- Quaternions of neighbouring keys are already in the same hemisphere, so a plain lerp + normalise is safe.")
-    w("- `easing = \"Constant\"` (Glitch only): snap to key `i`, no lerp (its jerky look).\n")
+    w("- `easing = \"Constant\"` (Glitch only): snap to key `i`, no lerp (its jerky look).")
+    w("- Ouroboros `Walk` and `Run`: the ring turns a full circle per loop, so the ring's last quaternion is the "
+      "negative of its first. That is the same rotation; never lerp from the last key back to the first.\n")
     w("**Player, per mutant (client, `RunService.RenderStepped`, LOD0 only, i.e. under 120 studs):**\n")
     w("```lua\nlocal function sample(anim, bone, t, scale)\n"
       "\tlocal i = math.floor(t / anim.dt)\n"
@@ -171,8 +175,9 @@ def main():
       "walking when `v < 1.2 * walkSpeed` (the gap stops flicker).")
     w("- Playback rate = `v / walkSpeed` in `Walk`, `v / runSpeed` in `Run`, clamped to 0.6-1.6.")
     w("- Walk to Run and back cross-fade over 0.15 s.")
-    w("- Flyers and Swimmers in the air: `Hover` when slow, `Fly` when moving (rate 1). Floaters and swimmers "
-      "(Jellyfish, Shark-like swimmers ...) use `Walk` and `Run` on the ground the same way.\n")
+    w("- Flyers and Swimmers in combat: `Hover` when slow, `Fly` when moving (rate 1, blend 0.15 s). Elsewhere "
+      "(garden, following the player) they use `Idle`, `Walk` and `Run` like everyone else; Swimmers already "
+      "float in those.\n")
     w("## Uploading the rbxmx instead\n")
     w("If you prefer real Roblox animations: drag `rbxmx/MutantAnims_<Body>.rbxmx` into Studio. It is a Folder "
       "with one `KeyframeSequence` per animation (named like the table above, `Loop` and `Priority` set, "
@@ -197,7 +202,7 @@ def main():
         "Ouroboros": "hub turned 90° in Walk, Run, Attack1: fade 0.3 s",
         "Glitch": "Constant easing (jerky on purpose), 12 keys/s",
         "Sentinel": "Sword: needs Prop_Sentinel_Blade on ArmR",
-        "Reaper": "Sword: swings its own scythe (ArmR)",
+        "Reaper": "Sword: swings its own scythe (the arm in weaponArm)",
         "Cobra": "Death: slumps sideways, head flops down",
         "Worm": "Death: slumps sideways, head flops down",
         "Leviathan": "Death: slumps sideways, head flops down",
@@ -240,8 +245,9 @@ def main():
     w("1. Weld the blade and the neon part to `Grip` (WeldConstraint), make `Grip` invisible, all massless and "
       "CanCollide off.")
     w("2. Add a `Weld` (or `Motor6D`): `Part0 = Rig_ArmR` (Sentinel's right arm joint part), `Part1 = Grip`, "
-      "`C0 = CFrame.new(WeaponGrip.offset * scale) * CFrame.Angles(0, math.pi, 0)`, `C1 = identity`. The turn "
-      "is there because the joint parts face +Z forward and the mesh faces -Z.")
+      "`C0 = CFrame.new(WeaponGrip.offset * scale) * CFrame.Angles(math.rad(-35), math.pi, 0)`, `C1 = identity`. "
+      "The half turn is there because the joint parts face +Z forward and the mesh faces -Z; the -35° raises the "
+      "tip so the blade is held ready instead of dragging on the floor (the previews use exactly this).")
     w("3. Show it while Sentinel fights (it rides the arm through `Attack1-3` and `AttackHeavy`), hide it in the "
       "garden if you like.\n")
     w("## Checks done\n")
@@ -254,6 +260,12 @@ def main():
       "by scaling meshes.")
     w("- Toe tips of rigid shins dip a little into the ground at the back of a stride, as in the v0.4 walks "
       "(worst in tall upright walkers like Worldroot and Sentinel, about 0.3-0.4 studs). Idle has no dip.")
+    w("- Glitch's low head dips up to about 0.35 studs into the ground at one moment of `Run` (0.19 in its v0.4 "
+      "walk); its jerky Constant easing hides most of it.")
+    w("- Squash moments (`Land`, `Dodge`) of heavy bodies (Worldroot, Shardback, Manticore, Cerberus) can dip a "
+      "toe 0.2-0.3 studs for a frame or two.")
+    w("- The preview clips use a quick flat-shaded renderer (Cycles with one shared thread was too slow for 4,000 "
+      "frames); the contact sheets are Cycles renders.")
     w("- The animations were checked in Blender, not yet inside Roblox.")
     with open(os.path.join(out, "ANIMATIONS.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")

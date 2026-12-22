@@ -79,7 +79,7 @@ def type_sheet(src, out, title, bodies, picks):
         for c, p in enumerate(rows[r]):
             if p:
                 im.paste(Image.open(p).convert("RGB"), (lw + c * tile, y))
-    im.save(out)
+    im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out, optimize=True)
 
 
 if __name__ == "__main__":

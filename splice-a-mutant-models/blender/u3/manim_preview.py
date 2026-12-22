@@ -27,6 +27,9 @@ import common as C  # noqa: E402
 from rigbuild import build_rig  # noqa: E402
 
 
+BLADE_TILT = 35.0          # degrees the Sentinel blade's tip is raised above forward (see ANIMATIONS.md weld)
+
+
 def arg(name, default):
     if name in sys.argv:
         return type(default)(sys.argv[sys.argv.index(name) + 1])
@@ -100,6 +103,7 @@ def build(core, mm, body, coll):
         for ob in manim_prop.build(core, coll, marker=False):
             ob.name = ob.name.replace("Prop_Sentinel_Blade", "Blade@" + G.weapon_arm(M))
             ob.location = gb
+            ob.rotation_euler = (math.radians(-BLADE_TILT), 0.0, 0.0)    # tip raised, as in the documented weld
             objs.append(ob)
     for img in bpy.data.images:
         if img.source == "FILE" and not img.packed_file:

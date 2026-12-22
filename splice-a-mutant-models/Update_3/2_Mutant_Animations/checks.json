@@ -2009,9 +2009,9 @@
    "loopGap": 0.0
   },
   "Run": {
-   "maxDegPerSec": 101.1,
-   "worst": "Head@7(5deg)",
-   "minBelowGround": 0.04,
+   "maxDegPerSec": 117.3,
+   "worst": "Tail@12(6deg)",
+   "minBelowGround": 0.029,
    "loopGap": 0.0
   },
   "Jump": {
@@ -2026,9 +2026,9 @@
    "loopGap": 0.0
   },
   "Land": {
-   "maxDegPerSec": 112.9,
-   "worst": "Tail@2(7deg)",
-   "minBelowGround": 0.109
+   "maxDegPerSec": 105.9,
+   "worst": "Tail@1(7deg)",
+   "minBelowGround": 0.024
   },
   "Happy": {
    "maxDegPerSec": 168.7,
@@ -2038,13 +2038,13 @@
   "Hit": {
    "maxDegPerSec": 357.5,
    "worst": "Head@1(18deg)",
-   "minBelowGround": 0.031
+   "minBelowGround": 0.025
   },
   "Death": {
    "maxDegPerSec": 302.4,
    "worst": "Head@10(20deg)",
    "deathRest": 0.0,
-   "minBelowGround": 0.089
+   "minBelowGround": 0.03
   },
   "Dodge": {
    "maxDegPerSec": 230.3,
@@ -2054,7 +2054,7 @@
   "Attack1": {
    "maxDegPerSec": 116.6,
    "worst": "Head@12(4deg)",
-   "minBelowGround": 0.038
+   "minBelowGround": 0.028
   },
   "Attack2": {
    "maxDegPerSec": 557.5,
@@ -3703,7 +3703,7 @@
    "maxDegPerSec": 28.8,
    "worst": "Tail@16(2deg)",
    "feetBelow": 0.001,
-   "minBelowGround": 0.067,
+   "minBelowGround": 0.03,
    "loopGap": 0.0
   },
   "Fidget": {
@@ -3723,7 +3723,7 @@
    "maxDegPerSec": 1147.4,
    "worst": "WingL@16(21deg)",
    "feetBelow": 0.027,
-   "minBelowGround": 0.232,
+   "minBelowGround": 0.071,
    "loopGap": 0.0
   },
   "Jump": {
@@ -4135,7 +4135,7 @@
    "maxDegPerSec": 1205.4,
    "worst": "WingL@16(24deg)",
    "feetBelow": 0.014,
-   "minBelowGround": 0.394,
+   "minBelowGround": 0.02,
    "loopGap": 0.0
   },
   "Jump": {
@@ -5079,7 +5079,7 @@
    "maxDegPerSec": 60.6,
    "worst": "ShinL2@29(5deg)",
    "feetBelow": 0.026,
-   "minBelowGround": 0.054,
+   "minBelowGround": 0.027,
    "loopGap": 0.0
   },
   "Fidget": {
@@ -5099,7 +5099,7 @@
    "maxDegPerSec": 1758.1,
    "worst": "ShinL1@7(39deg)",
    "feetBelow": 0.25,
-   "minBelowGround": 0.44,
+   "minBelowGround": 0.365,
    "loopGap": 0.0
   },
   "Jump": {
