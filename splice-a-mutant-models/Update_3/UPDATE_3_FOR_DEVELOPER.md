@@ -401,7 +401,7 @@ mastery 0, then 1.3 / 1.4 / 1.5 / **1.6x** as abilities 2-5 unlock (spec: essenc
 
 Replaces today's fight type with **wave survival**:
 
-- **Enemies** at the party's level, from 4 gates (`Arena_Gate` model; its `_Door` opens). Wave n: `4 + floor(1.2 n)`
+- **Enemies** at the party's average level (at most the lowest member's level + 5), from 4 gates (`Arena_Gate` model; its `_Door` opens). Wave n: `4 + floor(1.2 n)`
   enemies (max 24, at most 14 alive), HP x1.07 and damage x1.05 per wave. Roles: Melee (HP 1, speed 16), Ranged (HP
   0.7, keeps 25 studs), Fast (HP 0.5, speed 26, from wave 3), Tank (HP 3, speed 10, from wave 4). Use the Wild
   monster bodies of the matching level with these roles.

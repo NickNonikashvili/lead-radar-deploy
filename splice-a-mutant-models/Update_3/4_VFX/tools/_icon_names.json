@@ -1,0 +1,24 @@
+{
+ "abilities": {
+  "Fire_1": "Blaze Shot",
+  "Fire_2": "Flame Dash",
+  "Fire_3": "Fire Pillar",
+  "Fire_4": "Blaze Barrage",
+  "Fire_5": "Inferno Meteor",
+  "Lightning_1": "Spark Bolt",
+  "Lightning_2": "Thunder Step",
+  "Lightning_3": "Chain Lightning",
+  "Lightning_4": "Storm Strike",
+  "Lightning_5": "Storm Form",
+  "Water_1": "Water Whip",
+  "Water_2": "Tidal Push",
+  "Water_3": "Ice Spikes",
+  "Water_4": "Water Orbs",
+  "Water_5": "Tsunami",
+  "Acid_1": "Acid Spit",
+  "Acid_2": "Corrosion Cloud",
+  "Acid_3": "Toxic Geyser",
+  "Acid_4": "Melt Beam",
+  "Acid_5": "Acid Apocalypse"
+ }
+}

@@ -1,0 +1,3105 @@
+{
+ "Sword_RustyBlade": {
+  "category": "Swords",
+  "desc": "Common. A short, chipped, rusty sword with a plain iron guard and a leather grip.",
+  "size_studs": [
+   0.26,
+   3.56,
+   0.82
+  ],
+  "tris": 1840,
+  "parts": [
+   {
+    "name": "Sword_RustyBlade",
+    "cls": "paint",
+    "tris": 1840
+   },
+   {
+    "name": "Sword_RustyBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_RustyBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_RustyBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.615,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -2.835,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_BoneKnife": {
+  "category": "Swords",
+  "desc": "Uncommon. A curved bone blade with a jagged, tooth-like back, horn guard spurs and a cord-wrapped grip.",
+  "size_studs": [
+   0.3,
+   3.78,
+   0.81
+  ],
+  "tris": 1290,
+  "parts": [
+   {
+    "name": "Sword_BoneKnife",
+    "cls": "paint",
+    "tris": 1290
+   },
+   {
+    "name": "Sword_BoneKnife_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_BoneKnife_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_BoneKnife_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.585,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -2.905,
+    0.2
+   ]
+  },
+  "names": {}
+ },
+ "Sword_SlimeSaber": {
+  "category": "Swords",
+  "desc": "Rare. A curved green slime blade with a glowing core and slime drips, on a lab-steel guard with a small glowing vial.",
+  "size_studs": [
+   0.52,
+   4.12,
+   0.88
+  ],
+  "tris": 1964,
+  "parts": [
+   {
+    "name": "Sword_SlimeSaber",
+    "cls": "paint",
+    "tris": 1800
+   },
+   {
+    "name": "Sword_SlimeSaber__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 28
+   },
+   {
+    "name": "Sword_SlimeSaber__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 136
+   },
+   {
+    "name": "Sword_SlimeSaber_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_SlimeSaber_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_SlimeSaber_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.19,
+    0.2
+   ]
+  },
+  "names": {}
+ },
+ "Sword_ToxicKatana": {
+  "category": "Swords",
+  "desc": "Epic. A long curved dark blade with a glowing toxic-green edge, a hexagon hazard guard, a wrapped grip and a hanging hazard tag.",
+  "size_studs": [
+   0.52,
+   4.46,
+   0.97
+  ],
+  "tris": 2312,
+  "parts": [
+   {
+    "name": "Sword_ToxicKatana",
+    "cls": "paint",
+    "tris": 1100
+   },
+   {
+    "name": "Sword_ToxicKatana__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 1212
+   },
+   {
+    "name": "Sword_ToxicKatana_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_ToxicKatana_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_ToxicKatana_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.67,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.59,
+    0.32
+   ]
+  },
+  "names": {}
+ },
+ "Sword_MutantCleaver": {
+  "category": "Swords",
+  "desc": "Legendary. A huge chipped cleaver overgrown with purple mutant flesh: watching eyes, bone spikes and glowing green veins.",
+  "size_studs": [
+   0.42,
+   4.59,
+   1.54
+  ],
+  "tris": 5616,
+  "parts": [
+   {
+    "name": "Sword_MutantCleaver",
+    "cls": "paint",
+    "tris": 4308
+   },
+   {
+    "name": "Sword_MutantCleaver__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 1308
+   },
+   {
+    "name": "Sword_MutantCleaver_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_MutantCleaver_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_MutantCleaver_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.71,
+    0.32
+   ],
+   "BladeTip": [
+    0.0,
+    -3.68,
+    0.62
+   ]
+  },
+  "names": {}
+ },
+ "Sword_IronSword": {
+  "category": "Swords",
+  "desc": "Common. A plain straight iron sword: double edge, dark fuller, simple cross-guard.",
+  "size_studs": [
+   0.26,
+   3.84,
+   1.09
+  ],
+  "tris": 1212,
+  "parts": [
+   {
+    "name": "Sword_IronSword",
+    "cls": "paint",
+    "tris": 1212
+   },
+   {
+    "name": "Sword_IronSword_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_IronSword_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_IronSword_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.64,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.11,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_SporeBlade": {
+  "category": "Swords",
+  "desc": "Uncommon. A wavy purple fungus blade with spore pods, a red mushroom-cap guard and a stalk grip.",
+  "size_studs": [
+   0.7,
+   3.8,
+   0.72
+  ],
+  "tris": 2252,
+  "parts": [
+   {
+    "name": "Sword_SporeBlade",
+    "cls": "paint",
+    "tris": 2252
+   },
+   {
+    "name": "Sword_SporeBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_SporeBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_SporeBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.09,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_CrystalEdge": {
+  "category": "Swords",
+  "desc": "Rare. A blade of stacked cyan crystal shards with a glowing core, a rock guard that sprouts crystals and a crystal pommel.",
+  "size_studs": [
+   0.36,
+   4.25,
+   1.01
+  ],
+  "tris": 666,
+  "parts": [
+   {
+    "name": "Sword_CrystalEdge",
+    "cls": "paint",
+    "tris": 610
+   },
+   {
+    "name": "Sword_CrystalEdge__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 56
+   },
+   {
+    "name": "Sword_CrystalEdge_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CrystalEdge_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CrystalEdge_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.68,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.4,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_VenomFang": {
+  "category": "Swords",
+  "desc": "Epic. A blade shaped like a giant curved fang with a glowing venom groove, a snake-head guard and a scaled grip.",
+  "size_studs": [
+   0.44,
+   4.32,
+   0.76
+  ],
+  "tris": 3320,
+  "parts": [
+   {
+    "name": "Sword_VenomFang",
+    "cls": "paint",
+    "tris": 2324
+   },
+   {
+    "name": "Sword_VenomFang__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 648
+   },
+   {
+    "name": "Sword_VenomFang__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 96
+   },
+   {
+    "name": "Sword_VenomFang__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Sword_VenomFang_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_VenomFang_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_VenomFang_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.825,
+    0.05
+   ],
+   "BladeTip": [
+    0.0,
+    -3.445,
+    0.5
+   ]
+  },
+  "names": {}
+ },
+ "Sword_GeneSplitter": {
+  "category": "Swords",
+  "desc": "Legendary. A forked lab blade: two white prongs with teal edges and a glowing DNA ladder between them, a capsule guard and a hex pommel.",
+  "size_studs": [
+   0.26,
+   4.65,
+   1.2
+  ],
+  "tris": 2748,
+  "parts": [
+   {
+    "name": "Sword_GeneSplitter",
+    "cls": "paint",
+    "tris": 908
+   },
+   {
+    "name": "Sword_GeneSplitter__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 924
+   },
+   {
+    "name": "Sword_GeneSplitter__Glass_GlassTint_40",
+    "cls": "glass",
+    "tris": 72
+   },
+   {
+    "name": "Sword_GeneSplitter__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 844
+   },
+   {
+    "name": "Sword_GeneSplitter_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_GeneSplitter_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_GeneSplitter_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.73,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.85,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_MagmaBrand": {
+  "category": "Swords",
+  "desc": "Common. A broad, rough basalt blade with thin glowing magma cracks and a rock guard.",
+  "size_studs": [
+   0.36,
+   4.0,
+   0.9
+  ],
+  "tris": 1180,
+  "parts": [
+   {
+    "name": "Sword_MagmaBrand",
+    "cls": "paint",
+    "tris": 1036
+   },
+   {
+    "name": "Sword_MagmaBrand__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 144
+   },
+   {
+    "name": "Sword_MagmaBrand_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_MagmaBrand_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_MagmaBrand_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.66,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.23,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_ObsidianEdge": {
+  "category": "Swords",
+  "desc": "Uncommon. A black glassy blade with a jagged knapped edge, bound to a leather grip with cord.",
+  "size_studs": [
+   0.3,
+   4.09,
+   0.5
+  ],
+  "tris": 1840,
+  "parts": [
+   {
+    "name": "Sword_ObsidianEdge",
+    "cls": "paint",
+    "tris": 1840
+   },
+   {
+    "name": "Sword_ObsidianEdge_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_ObsidianEdge_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_ObsidianEdge_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.71,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.28,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_FrostRapier": {
+  "category": "Swords",
+  "desc": "Rare. A thin, long ice rapier with a silver swept hilt, a cup guard with a cyan gem and an icicle pommel.",
+  "size_studs": [
+   0.6,
+   4.39,
+   0.62
+  ],
+  "tris": 1450,
+  "parts": [
+   {
+    "name": "Sword_FrostRapier",
+    "cls": "paint",
+    "tris": 1370
+   },
+   {
+    "name": "Sword_FrostRapier__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Sword_FrostRapier_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_FrostRapier_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_FrostRapier_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.625,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.545,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_PlasmaSaber": {
+  "category": "Swords",
+  "desc": "Epic. A curved open-frame blade: a dark metal spine and edge rail with hot pink plasma between them, and a coil-wrapped hilt.",
+  "size_studs": [
+   0.24,
+   4.46,
+   0.73
+  ],
+  "tris": 1400,
+  "parts": [
+   {
+    "name": "Sword_PlasmaSaber",
+    "cls": "paint",
+    "tris": 1056
+   },
+   {
+    "name": "Sword_PlasmaSaber__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "Sword_PlasmaSaber__Neon_HotPink",
+    "cls": "neon",
+    "tris": 156
+   },
+   {
+    "name": "Sword_PlasmaSaber_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_PlasmaSaber_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_PlasmaSaber_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.73,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.6,
+    0.28
+   ]
+  },
+  "names": {}
+ },
+ "Sword_DNAHelixBlade": {
+  "category": "Swords",
+  "desc": "Legendary. Two golden and pink strands twist around a glowing core into a crystal point; glowing rungs; a gold double-ring guard with small wings.",
+  "size_studs": [
+   0.46,
+   4.82,
+   1.25
+  ],
+  "tris": 2476,
+  "parts": [
+   {
+    "name": "Sword_DNAHelixBlade",
+    "cls": "paint",
+    "tris": 2006
+   },
+   {
+    "name": "Sword_DNAHelixBlade__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 168
+   },
+   {
+    "name": "Sword_DNAHelixBlade__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 172
+   },
+   {
+    "name": "Sword_DNAHelixBlade__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 46
+   },
+   {
+    "name": "Sword_DNAHelixBlade__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 84
+   },
+   {
+    "name": "Sword_DNAHelixBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_DNAHelixBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_DNAHelixBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.75,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.92,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_StormBlade": {
+  "category": "Swords",
+  "desc": "Common. A navy steel blade with a zig-zag lightning edge, a thin yellow stripe and a storm-cloud guard.",
+  "size_studs": [
+   0.33,
+   4.07,
+   0.96
+  ],
+  "tris": 1988,
+  "parts": [
+   {
+    "name": "Sword_StormBlade",
+    "cls": "paint",
+    "tris": 1988
+   },
+   {
+    "name": "Sword_StormBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_StormBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_StormBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.7,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.32,
+    0.18
+   ]
+  },
+  "names": {}
+ },
+ "Sword_VoidCutter": {
+  "category": "Swords",
+  "desc": "Uncommon. A wide black blade with a ring opening that shows a purple void, and a sharp angular guard.",
+  "size_studs": [
+   0.2,
+   4.24,
+   1.1
+  ],
+  "tris": 984,
+  "parts": [
+   {
+    "name": "Sword_VoidCutter",
+    "cls": "paint",
+    "tris": 984
+   },
+   {
+    "name": "Sword_VoidCutter_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_VoidCutter_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_VoidCutter_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.66,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.45,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_NeonKatana": {
+  "category": "Swords",
+  "desc": "Rare. A long, almost straight dark blade with a chisel tip, a hot pink glowing edge, cyan spine marks, a square tech guard and a see-through cyan tassel.",
+  "size_studs": [
+   0.22,
+   4.62,
+   0.71
+  ],
+  "tris": 1280,
+  "parts": [
+   {
+    "name": "Sword_NeonKatana",
+    "cls": "paint",
+    "tris": 988
+   },
+   {
+    "name": "Sword_NeonKatana__Glass_Cyan_50",
+    "cls": "glass",
+    "tris": 32
+   },
+   {
+    "name": "Sword_NeonKatana__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 204
+   },
+   {
+    "name": "Sword_NeonKatana__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 56
+   },
+   {
+    "name": "Sword_NeonKatana_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_NeonKatana_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_NeonKatana_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.69,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.76,
+    0.17
+   ]
+  },
+  "names": {}
+ },
+ "Sword_Dragonbone": {
+  "category": "Swords",
+  "desc": "Epic. A bone greatsword with a vertebra ridge, curved claw guards and a dragon-skull pommel with glowing orange eyes.",
+  "size_studs": [
+   0.32,
+   4.97,
+   1.25
+  ],
+  "tris": 2820,
+  "parts": [
+   {
+    "name": "Sword_Dragonbone",
+    "cls": "paint",
+    "tris": 2576
+   },
+   {
+    "name": "Sword_Dragonbone__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 244
+   },
+   {
+    "name": "Sword_Dragonbone_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_Dragonbone_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_Dragonbone_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.755,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.925,
+    0.12
+   ]
+  },
+  "names": {}
+ },
+ "Sword_CelestialSword": {
+  "category": "Swords",
+  "desc": "Legendary. A white and gold blade with glowing star inlays, a floating gold halo, feathered wing guards and a star pommel.",
+  "size_studs": [
+   0.79,
+   5.01,
+   1.48
+  ],
+  "tris": 1732,
+  "parts": [
+   {
+    "name": "Sword_CelestialSword",
+    "cls": "paint",
+    "tris": 1120
+   },
+   {
+    "name": "Sword_CelestialSword__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 364
+   },
+   {
+    "name": "Sword_CelestialSword__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Sword_CelestialSword__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 168
+   },
+   {
+    "name": "Sword_CelestialSword_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CelestialSword_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CelestialSword_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.735,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -4.005,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_CosmicEdge": {
+  "category": "Swords",
+  "desc": "Common. A deep navy blade with a lighter edge and a few tiny glowing stars; a simple dark guard.",
+  "size_studs": [
+   0.22,
+   4.12,
+   0.85
+  ],
+  "tris": 1152,
+  "parts": [
+   {
+    "name": "Sword_CosmicEdge",
+    "cls": "paint",
+    "tris": 864
+   },
+   {
+    "name": "Sword_CosmicEdge__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 288
+   },
+   {
+    "name": "Sword_CosmicEdge_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CosmicEdge_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_CosmicEdge_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.64,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.36,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_NebulaSaber": {
+  "category": "Swords",
+  "desc": "Uncommon. A curved saber banded in swirling purple, violet and rose, with a swirl guard.",
+  "size_studs": [
+   0.22,
+   4.23,
+   0.66
+  ],
+  "tris": 1168,
+  "parts": [
+   {
+    "name": "Sword_NebulaSaber",
+    "cls": "paint",
+    "tris": 1168
+   },
+   {
+    "name": "Sword_NebulaSaber_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_NebulaSaber_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_NebulaSaber_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.685,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.455,
+    0.22
+   ]
+  },
+  "names": {}
+ },
+ "Sword_StarSplitter": {
+  "category": "Swords",
+  "desc": "Rare. A royal blue blade with a gold edge that ends in a big gold star, plus a star guard and small glowing stars.",
+  "size_studs": [
+   0.2,
+   4.55,
+   0.8
+  ],
+  "tris": 1048,
+  "parts": [
+   {
+    "name": "Sword_StarSplitter",
+    "cls": "paint",
+    "tris": 864
+   },
+   {
+    "name": "Sword_StarSplitter__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 184
+   },
+   {
+    "name": "Sword_StarSplitter_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_StarSplitter_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_StarSplitter_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.725,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.725,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_BlackHoleBlade": {
+  "category": "Swords",
+  "desc": "Epic. A dark blade with a glowing purple edge; at its base a black sphere inside a swirling orange and gold disc, with small orbiting stones.",
+  "size_studs": [
+   0.66,
+   4.59,
+   1.08
+  ],
+  "tris": 1918,
+  "parts": [
+   {
+    "name": "Sword_BlackHoleBlade",
+    "cls": "paint",
+    "tris": 1138
+   },
+   {
+    "name": "Sword_BlackHoleBlade__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 512
+   },
+   {
+    "name": "Sword_BlackHoleBlade__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 76
+   },
+   {
+    "name": "Sword_BlackHoleBlade__Neon_NeonGold",
+    "cls": "neon",
+    "tris": 192
+   },
+   {
+    "name": "Sword_BlackHoleBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_BlackHoleBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_BlackHoleBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.65,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -3.77,
+    0.0
+   ]
+  },
+  "names": {}
+ },
+ "Sword_OmegaMutantBlade": {
+  "category": "Swords",
+  "desc": "Legendary. The top blade: a huge dark blade with a magenta edge, cyan veins, mutant flesh with a big eye on its back, floating crystal shards and an omega-shaped guard.",
+  "size_studs": [
+   0.37,
+   5.32,
+   1.38
+  ],
+  "tris": 3438,
+  "parts": [
+   {
+    "name": "Sword_OmegaMutantBlade",
+    "cls": "paint",
+    "tris": 2416
+   },
+   {
+    "name": "Sword_OmegaMutantBlade__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 622
+   },
+   {
+    "name": "Sword_OmegaMutantBlade__Neon_NeonMagenta",
+    "cls": "neon",
+    "tris": 400
+   },
+   {
+    "name": "Sword_OmegaMutantBlade_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_OmegaMutantBlade_Att_BladeBase",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Sword_OmegaMutantBlade_Att_BladeTip",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BladeBase": [
+    0.0,
+    -0.93,
+    0.0
+   ],
+   "BladeTip": [
+    0.0,
+    -4.15,
+    0.12
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_SlimePistol": {
+  "category": "Pistols",
+  "desc": "Common. A chunky grey toy-like blaster with a green slime tank on top.",
+  "size_studs": [
+   0.22,
+   1.16,
+   1.03
+  ],
+  "tris": 1240,
+  "parts": [
+   {
+    "name": "Pistol_SlimePistol",
+    "cls": "paint",
+    "tris": 1204
+   },
+   {
+    "name": "Pistol_SlimePistol__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 36
+   },
+   {
+    "name": "Pistol_SlimePistol_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_SlimePistol_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.85,
+    0.38
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_SporeShooter": {
+  "category": "Pistols",
+  "desc": "Uncommon. A mushroom blaster: a red spotted cap on a stalk-coloured body, a flared purple barrel with spore holes and a few spores on top.",
+  "size_studs": [
+   0.49,
+   1.34,
+   1.07
+  ],
+  "tris": 1512,
+  "parts": [
+   {
+    "name": "Pistol_SporeShooter",
+    "cls": "paint",
+    "tris": 1512
+   },
+   {
+    "name": "Pistol_SporeShooter_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_SporeShooter_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.9,
+    0.34
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_AcidBlaster": {
+  "category": "Pistols",
+  "desc": "Rare. A boxy dark blaster with hazard stripes, a glowing acid canister on its side and a flared green muzzle.",
+  "size_studs": [
+   0.44,
+   1.4,
+   0.97
+  ],
+  "tris": 1464,
+  "parts": [
+   {
+    "name": "Pistol_AcidBlaster",
+    "cls": "paint",
+    "tris": 1164
+   },
+   {
+    "name": "Pistol_AcidBlaster__Glass_GlassGreen_35",
+    "cls": "glass",
+    "tris": 36
+   },
+   {
+    "name": "Pistol_AcidBlaster__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 264
+   },
+   {
+    "name": "Pistol_AcidBlaster_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_AcidBlaster_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.03,
+    0.37
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_ToxinRevolver": {
+  "category": "Pistols",
+  "desc": "Epic. A long-barrel revolver whose cylinder holds six glowing toxin vials, with a green stripe along the barrel.",
+  "size_studs": [
+   0.32,
+   1.54,
+   0.91
+  ],
+  "tris": 1592,
+  "parts": [
+   {
+    "name": "Pistol_ToxinRevolver",
+    "cls": "paint",
+    "tris": 1244
+   },
+   {
+    "name": "Pistol_ToxinRevolver__Glass_GlassGreen_45",
+    "cls": "glass",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_ToxinRevolver__Neon_NeonGreen",
+    "cls": "neon",
+    "tris": 180
+   },
+   {
+    "name": "Pistol_ToxinRevolver_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_ToxinRevolver_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.15,
+    0.4
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_GeneGun": {
+  "category": "Pistols",
+  "desc": "Legendary. A white lab gun with a see-through barrel holding a glowing DNA helix, teal rings, an energy cell at the back and a three-prong emitter.",
+  "size_studs": [
+   0.32,
+   1.81,
+   0.97
+  ],
+  "tris": 3258,
+  "parts": [
+   {
+    "name": "Pistol_GeneGun",
+    "cls": "paint",
+    "tris": 1634
+   },
+   {
+    "name": "Pistol_GeneGun__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 36
+   },
+   {
+    "name": "Pistol_GeneGun__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 1040
+   },
+   {
+    "name": "Pistol_GeneGun__Glass_GlassTint_30",
+    "cls": "glass",
+    "tris": 44
+   },
+   {
+    "name": "Pistol_GeneGun__Neon_NeonPink",
+    "cls": "neon",
+    "tris": 504
+   },
+   {
+    "name": "Pistol_GeneGun_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_GeneGun_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.27,
+    0.39
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_FrostPistol": {
+  "category": "Pistols",
+  "desc": "Common. A blocky icy-blue pistol with a frosted barrel and a few frost bumps.",
+  "size_studs": [
+   0.25,
+   1.12,
+   0.92
+  ],
+  "tris": 1204,
+  "parts": [
+   {
+    "name": "Pistol_FrostPistol",
+    "cls": "paint",
+    "tris": 1204
+   },
+   {
+    "name": "Pistol_FrostPistol_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_FrostPistol_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.8,
+    0.37
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_IcicleLauncher": {
+  "category": "Pistols",
+  "desc": "Uncommon. A navy launcher with an open rail that holds a big loaded icicle and a crystal magazine under the front.",
+  "size_studs": [
+   0.28,
+   1.2,
+   0.98
+  ],
+  "tris": 1210,
+  "parts": [
+   {
+    "name": "Pistol_IcicleLauncher",
+    "cls": "paint",
+    "tris": 1210
+   },
+   {
+    "name": "Pistol_IcicleLauncher_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_IcicleLauncher_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.88,
+    0.52
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_BlizzardBlaster": {
+  "category": "Pistols",
+  "desc": "Rare. A wide-barrel blaster with a fan turbine at the back, a snowflake muzzle and small glowing cyan vents.",
+  "size_studs": [
+   0.35,
+   1.56,
+   0.96
+  ],
+  "tris": 1496,
+  "parts": [
+   {
+    "name": "Pistol_BlizzardBlaster",
+    "cls": "paint",
+    "tris": 1380
+   },
+   {
+    "name": "Pistol_BlizzardBlaster__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 116
+   },
+   {
+    "name": "Pistol_BlizzardBlaster_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_BlizzardBlaster_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.99,
+    0.39
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_CryoRevolver": {
+  "category": "Pistols",
+  "desc": "Epic. A frosted revolver with a cylinder of glowing cyan cryo capsules, ice spikes along the top and frost rings on the long barrel.",
+  "size_studs": [
+   0.32,
+   1.48,
+   0.98
+  ],
+  "tris": 1674,
+  "parts": [
+   {
+    "name": "Pistol_CryoRevolver",
+    "cls": "paint",
+    "tris": 1338
+   },
+   {
+    "name": "Pistol_CryoRevolver__Glass_Ice_45",
+    "cls": "glass",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_CryoRevolver__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_CryoRevolver_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_CryoRevolver_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.15,
+    0.4
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_AbsoluteZero": {
+  "category": "Pistols",
+  "desc": "Legendary. A sleek white crystal gun: a glowing cyan core barrel inside floating ice rings, an ice crown on top and a glowing white muzzle crystal.",
+  "size_studs": [
+   0.34,
+   1.85,
+   1.1
+  ],
+  "tris": 1218,
+  "parts": [
+   {
+    "name": "Pistol_AbsoluteZero",
+    "cls": "paint",
+    "tris": 1148
+   },
+   {
+    "name": "Pistol_AbsoluteZero__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 36
+   },
+   {
+    "name": "Pistol_AbsoluteZero__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 34
+   },
+   {
+    "name": "Pistol_AbsoluteZero_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_AbsoluteZero_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.41,
+    0.4
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_BubbleGun": {
+  "category": "Pistols",
+  "desc": "Common. A round coral-pink bubble gun with a glass bubble tank on top and a wand-ring muzzle.",
+  "size_studs": [
+   0.33,
+   1.2,
+   1.06
+  ],
+  "tris": 1428,
+  "parts": [
+   {
+    "name": "Pistol_BubbleGun",
+    "cls": "paint",
+    "tris": 1260
+   },
+   {
+    "name": "Pistol_BubbleGun__Glass_GlassTint_35",
+    "cls": "glass",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_BubbleGun_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_BubbleGun_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.82,
+    0.36
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_CoralShooter": {
+  "category": "Pistols",
+  "desc": "Uncommon. A coral-red blaster with branching coral growing on top and a lumpy coral barrel.",
+  "size_studs": [
+   0.23,
+   1.21,
+   1.26
+  ],
+  "tris": 1424,
+  "parts": [
+   {
+    "name": "Pistol_CoralShooter",
+    "cls": "paint",
+    "tris": 1424
+   },
+   {
+    "name": "Pistol_CoralShooter_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_CoralShooter_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.91,
+    0.35
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_TideBlaster": {
+  "category": "Pistols",
+  "desc": "Rare. A blue blaster with a curling wave fin and foam on top, a see-through water barrel with swirl rings and a glowing cyan muzzle ring.",
+  "size_studs": [
+   0.25,
+   1.33,
+   1.17
+  ],
+  "tris": 1628,
+  "parts": [
+   {
+    "name": "Pistol_TideBlaster",
+    "cls": "paint",
+    "tris": 1148
+   },
+   {
+    "name": "Pistol_TideBlaster__Glass_Water_45",
+    "cls": "glass",
+    "tris": 44
+   },
+   {
+    "name": "Pistol_TideBlaster__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 148
+   },
+   {
+    "name": "Pistol_TideBlaster__Glass_Water_60",
+    "cls": "glass",
+    "tris": 288
+   },
+   {
+    "name": "Pistol_TideBlaster_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_TideBlaster_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -0.97,
+    0.37
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_AbyssRevolver": {
+  "category": "Pistols",
+  "desc": "Epic. A dark purple revolver with a glowing angler lure hanging over the barrel, bone teeth around the muzzle and glowing purple cells.",
+  "size_studs": [
+   0.32,
+   1.44,
+   1.17
+  ],
+  "tris": 1838,
+  "parts": [
+   {
+    "name": "Pistol_AbyssRevolver",
+    "cls": "paint",
+    "tris": 1302
+   },
+   {
+    "name": "Pistol_AbyssRevolver__Glass_Lilac_45",
+    "cls": "glass",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_AbyssRevolver__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 168
+   },
+   {
+    "name": "Pistol_AbyssRevolver__Glass_Lilac_40",
+    "cls": "glass",
+    "tris": 120
+   },
+   {
+    "name": "Pistol_AbyssRevolver__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 80
+   },
+   {
+    "name": "Pistol_AbyssRevolver_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_AbyssRevolver_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.15,
+    0.4
+   ]
+  },
+  "names": {}
+ },
+ "Pistol_LeviathanCannon": {
+  "category": "Pistols",
+  "desc": "Legendary. A big sea-monster hand cannon: the muzzle is an open jaw with teeth and a glowing throat, with glowing eyes, fins and scales.",
+  "size_studs": [
+   1.01,
+   2.36,
+   1.43
+  ],
+  "tris": 4104,
+  "parts": [
+   {
+    "name": "Pistol_LeviathanCannon",
+    "cls": "paint",
+    "tris": 3320
+   },
+   {
+    "name": "Pistol_LeviathanCannon__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 784
+   },
+   {
+    "name": "Pistol_LeviathanCannon_Att_Grip",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Pistol_LeviathanCannon_Att_Muzzle",
+    "cls": "paint",
+    "tris": 12
+   }
+  ],
+  "markers": {
+   "Grip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Muzzle": [
+    0.0,
+    -1.58,
+    0.5
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Sword_Island1": {
+  "category": "WeaponProps",
+  "desc": "Sword Stand for Island1: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonCyan), a roll button (_Button) and crystal decorations. 12.5 x 8, about 9.8 tall.",
+  "size_studs": [
+   12.5,
+   8.85,
+   10.73
+  ],
+  "tris": 3198,
+  "parts": [
+   {
+    "name": "Stand_Sword_Island1",
+    "cls": "paint",
+    "tris": 2242
+   },
+   {
+    "name": "Stand_Sword_Island1_Accent__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Stand_Sword_Island1_Beam1__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island1_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island1_Beam2__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island1_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island1_Beam3__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island1_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island1_Beam4__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island1_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island1_Beam5__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island1_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island1_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Sword_Island1_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -4.4,
+    0.9,
+    2.88
+   ],
+   "Slot2": [
+    -2.2,
+    0.35,
+    2.88
+   ],
+   "Slot3": [
+    0.0,
+    0.1,
+    3.48
+   ],
+   "Slot4": [
+    2.2,
+    0.35,
+    2.88
+   ],
+   "Slot5": [
+    4.4,
+    0.9,
+    2.88
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Sword_Island4": {
+  "category": "WeaponProps",
+  "desc": "Sword Stand for Island4: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonBlue), a roll button (_Button) and ice decorations. 12.5 x 8, about 9.8 tall.",
+  "size_studs": [
+   12.5,
+   8.85,
+   10.73
+  ],
+  "tris": 4200,
+  "parts": [
+   {
+    "name": "Stand_Sword_Island4",
+    "cls": "paint",
+    "tris": 3244
+   },
+   {
+    "name": "Stand_Sword_Island4_Accent__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Stand_Sword_Island4_Beam1__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island4_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island4_Beam2__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island4_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island4_Beam3__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island4_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island4_Beam4__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island4_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island4_Beam5__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island4_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island4_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Sword_Island4_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -4.4,
+    0.9,
+    2.88
+   ],
+   "Slot2": [
+    -2.2,
+    0.35,
+    2.88
+   ],
+   "Slot3": [
+    0.0,
+    0.1,
+    3.48
+   ],
+   "Slot4": [
+    2.2,
+    0.35,
+    2.88
+   ],
+   "Slot5": [
+    4.4,
+    0.9,
+    2.88
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Sword_Island7": {
+  "category": "WeaponProps",
+  "desc": "Sword Stand for Island7: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonYellow), a roll button (_Button) and storm decorations. 12.5 x 8, about 9.8 tall.",
+  "size_studs": [
+   12.5,
+   8.85,
+   10.73
+  ],
+  "tris": 4038,
+  "parts": [
+   {
+    "name": "Stand_Sword_Island7",
+    "cls": "paint",
+    "tris": 2842
+   },
+   {
+    "name": "Stand_Sword_Island7_Accent__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Stand_Sword_Island7_Beam1__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island7_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island7_Beam2__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island7_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island7_Beam3__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island7_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island7_Beam4__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island7_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island7_Beam5__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island7_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island7_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Sword_Island7_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "Stand_Sword_Island7__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 240
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -4.4,
+    0.9,
+    2.88
+   ],
+   "Slot2": [
+    -2.2,
+    0.35,
+    2.88
+   ],
+   "Slot3": [
+    0.0,
+    0.1,
+    3.48
+   ],
+   "Slot4": [
+    2.2,
+    0.35,
+    2.88
+   ],
+   "Slot5": [
+    4.4,
+    0.9,
+    2.88
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Sword_Island10": {
+  "category": "WeaponProps",
+  "desc": "Sword Stand for Island10: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonOrange), a roll button (_Button) and coral decorations. 12.5 x 8, about 9.8 tall.",
+  "size_studs": [
+   12.5,
+   8.85,
+   10.73
+  ],
+  "tris": 4254,
+  "parts": [
+   {
+    "name": "Stand_Sword_Island10",
+    "cls": "paint",
+    "tris": 3298
+   },
+   {
+    "name": "Stand_Sword_Island10_Accent__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Stand_Sword_Island10_Beam1__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island10_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island10_Beam2__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island10_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island10_Beam3__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island10_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island10_Beam4__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island10_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island10_Beam5__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island10_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island10_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Sword_Island10_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -4.4,
+    0.9,
+    2.88
+   ],
+   "Slot2": [
+    -2.2,
+    0.35,
+    2.88
+   ],
+   "Slot3": [
+    0.0,
+    0.1,
+    3.48
+   ],
+   "Slot4": [
+    2.2,
+    0.35,
+    2.88
+   ],
+   "Slot5": [
+    4.4,
+    0.9,
+    2.88
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Sword_Island12": {
+  "category": "WeaponProps",
+  "desc": "Sword Stand for Island12: a slab plinth with five hover pads in an arc (glass light beams, _Slot1.._Slot5 = where each sword's grip floats, blade up, flat side to the front), a sign (_Sign), a glowing sword emblem and trim (_Accent, NeonPurple), a roll button (_Button) and void decorations. 12.5 x 8, about 9.8 tall.",
+  "size_studs": [
+   12.5,
+   8.85,
+   10.73
+  ],
+  "tris": 4080,
+  "parts": [
+   {
+    "name": "Stand_Sword_Island12",
+    "cls": "paint",
+    "tris": 2692
+   },
+   {
+    "name": "Stand_Sword_Island12_Accent__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 480
+   },
+   {
+    "name": "Stand_Sword_Island12_Beam1__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island12_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island12_Beam2__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island12_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island12_Beam3__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island12_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island12_Beam4__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island12_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island12_Beam5__Glass_GlassTint_12",
+    "cls": "glass",
+    "tris": 24
+   },
+   {
+    "name": "Stand_Sword_Island12_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Sword_Island12_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Sword_Island12_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "Stand_Sword_Island12__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 432
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -4.4,
+    0.9,
+    2.88
+   ],
+   "Slot2": [
+    -2.2,
+    0.35,
+    2.88
+   ],
+   "Slot3": [
+    0.0,
+    0.1,
+    3.48
+   ],
+   "Slot4": [
+    2.2,
+    0.35,
+    2.88
+   ],
+   "Slot5": [
+    4.4,
+    0.9,
+    2.88
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Pistol_Feral": {
+  "category": "WeaponProps",
+  "desc": "Pistol Stand, Feral theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonOrange) and theme decorations. 10 x 7, about 7.6 tall.",
+  "size_studs": [
+   10.0,
+   7.75,
+   7.47
+  ],
+  "tris": 3228,
+  "parts": [
+   {
+    "name": "Stand_Pistol_Feral",
+    "cls": "paint",
+    "tris": 2224
+   },
+   {
+    "name": "Stand_Pistol_Feral_Accent__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 648
+   },
+   {
+    "name": "Stand_Pistol_Feral_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Feral_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Feral_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Feral_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Feral_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Feral_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Pistol_Feral_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -3.3,
+    1.5,
+    3.62
+   ],
+   "Slot2": [
+    -1.8,
+    1.5,
+    3.62
+   ],
+   "Slot3": [
+    -0.3,
+    1.5,
+    4.12
+   ],
+   "Slot4": [
+    1.2,
+    1.5,
+    3.62
+   ],
+   "Slot5": [
+    2.7,
+    1.5,
+    3.62
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Pistol_Frozen": {
+  "category": "WeaponProps",
+  "desc": "Pistol Stand, Frozen theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonCyan) and theme decorations. 10 x 7, about 7.6 tall.",
+  "size_studs": [
+   10.05,
+   7.77,
+   7.47
+  ],
+  "tris": 2820,
+  "parts": [
+   {
+    "name": "Stand_Pistol_Frozen",
+    "cls": "paint",
+    "tris": 1816
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Accent__Neon_NeonCyan",
+    "cls": "neon",
+    "tris": 648
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Pistol_Frozen_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -3.3,
+    1.5,
+    3.62
+   ],
+   "Slot2": [
+    -1.8,
+    1.5,
+    3.62
+   ],
+   "Slot3": [
+    -0.3,
+    1.5,
+    4.12
+   ],
+   "Slot4": [
+    1.2,
+    1.5,
+    3.62
+   ],
+   "Slot5": [
+    2.7,
+    1.5,
+    3.62
+   ]
+  },
+  "names": {}
+ },
+ "Stand_Pistol_Abyss": {
+  "category": "WeaponProps",
+  "desc": "Pistol Stand, Abyss theme: a plinth, a wooden rack wall with five pegs (_Slot1.._Slot5 = where each pistol's grip goes, barrel to the right), a sign (_Sign), a counter crate with the roll button (_Button), glowing trim (_Accent, NeonPurple) and theme decorations. 10 x 7, about 7.6 tall.",
+  "size_studs": [
+   10.0,
+   7.75,
+   7.47
+  ],
+  "tris": 3472,
+  "parts": [
+   {
+    "name": "Stand_Pistol_Abyss",
+    "cls": "paint",
+    "tris": 2068
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Accent__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 648
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Slot1",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Slot2",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Slot3",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Slot4",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Slot5",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Stand_Pistol_Abyss_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "Stand_Pistol_Abyss__Neon_NeonPurple",
+    "cls": "neon",
+    "tris": 400
+   }
+  ],
+  "markers": {
+   "Slot1": [
+    -3.3,
+    1.5,
+    3.62
+   ],
+   "Slot2": [
+    -1.8,
+    1.5,
+    3.62
+   ],
+   "Slot3": [
+    -0.3,
+    1.5,
+    4.12
+   ],
+   "Slot4": [
+    1.2,
+    1.5,
+    3.62
+   ],
+   "Slot5": [
+    2.7,
+    1.5,
+    3.62
+   ]
+  },
+  "names": {}
+ },
+ "Machine_EssenceShop": {
+  "category": "WeaponProps",
+  "desc": "Essence Shop machine for the Mutant Arena: a round base, a glass spin chamber (_Chamber) with a floating core (_Core: the code spins it and tints it the rolled essence), a spinning top ring (_Ring), four orb sockets with glowing orbs (_Orb_Fire, _Orb_Lightning, _Orb_Water, _Orb_Acid) linked by glowing pipes (_Pipe_<Essence>), a console with the spin button (_Button) and a sign (_Sign). 11 x 11, about 9.5 tall.",
+  "size_studs": [
+   11.0,
+   11.0,
+   8.3
+  ],
+  "tris": 8924,
+  "parts": [
+   {
+    "name": "Machine_EssenceShop",
+    "cls": "paint",
+    "tris": 5304
+   },
+   {
+    "name": "Machine_EssenceShop_Chamber__Glass_GlassTint_22",
+    "cls": "glass",
+    "tris": 40
+   },
+   {
+    "name": "Machine_EssenceShop_Core__Neon_NeonWhite",
+    "cls": "neon",
+    "tris": 20
+   },
+   {
+    "name": "Machine_EssenceShop_Ring",
+    "cls": "paint",
+    "tris": 720
+   },
+   {
+    "name": "Machine_EssenceShop__Glass_GlassTint_25",
+    "cls": "glass",
+    "tris": 1008
+   },
+   {
+    "name": "Machine_EssenceShop_Orb_Fire__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Machine_EssenceShop_Pipe_Fire__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 32
+   },
+   {
+    "name": "Machine_EssenceShop_Orb_Lightning__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Machine_EssenceShop_Pipe_Lightning__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 32
+   },
+   {
+    "name": "Machine_EssenceShop_Orb_Water__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Machine_EssenceShop_Pipe_Water__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 32
+   },
+   {
+    "name": "Machine_EssenceShop_Orb_Acid__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 252
+   },
+   {
+    "name": "Machine_EssenceShop_Pipe_Acid__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 32
+   },
+   {
+    "name": "Machine_EssenceShop_Button__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 188
+   },
+   {
+    "name": "Machine_EssenceShop_Sign",
+    "cls": "paint",
+    "tris": 108
+   },
+   {
+    "name": "Machine_EssenceShop__Neon_NeonOrange",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Machine_EssenceShop__Neon_NeonYellow",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Machine_EssenceShop__Neon_NeonBlue",
+    "cls": "neon",
+    "tris": 100
+   },
+   {
+    "name": "Machine_EssenceShop__Neon_ToxicGreen",
+    "cls": "neon",
+    "tris": 100
+   }
+  ],
+  "markers": {},
+  "names": {}
+ },
+ "Arena_Gate": {
+  "category": "WeaponProps",
+  "desc": "Monster Arena enemy spawn gate: two heavy pillars with hazard stripes, a lintel with claw marks and spikes, a heavy shutter (_Door: the code slides it up 7 studs to let enemies out), a dark opening behind it (_Void), glowing red trim around the opening (_Trim) and two warning lamps (_Light1, _Light2: a slow pulse when a wave starts, never a strobe). 12 x 3.4, about 11 tall.",
+  "size_studs": [
+   12.6,
+   3.4,
+   9.95
+  ],
+  "tris": 3830,
+  "parts": [
+   {
+    "name": "Arena_Gate",
+    "cls": "paint",
+    "tris": 1538
+   },
+   {
+    "name": "Arena_Gate_Light1__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 168
+   },
+   {
+    "name": "Arena_Gate_Light2__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 168
+   },
+   {
+    "name": "Arena_Gate_Void",
+    "cls": "paint",
+    "tris": 12
+   },
+   {
+    "name": "Arena_Gate_Trim__Neon_NeonRed",
+    "cls": "neon",
+    "tris": 324
+   },
+   {
+    "name": "Arena_Gate_Door",
+    "cls": "paint",
+    "tris": 1620
+   }
+  ],
+  "markers": {},
+  "names": {}
+ }
+}
