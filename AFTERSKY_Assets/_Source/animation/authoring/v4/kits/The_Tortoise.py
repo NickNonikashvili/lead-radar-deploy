@@ -174,8 +174,8 @@ X_TRACK = Clip([
           FX("burst", anchor="front", dist=45, size=2.4, count=16, dur=1.0, color="accent", motif="dust",
              delay=0.1)]),
     # the flag drops: GO, up off the line with an arm swung high
-    K(0.1, S(lt=(-20, 0, 0), lt_p=(0, -0.4, 0), ut=(-4, 0, 0), head=(10, 0, 0), R=(0.25, 0.35, -0.85, 0.8),
-             L=(-0.25, -0.5, 0.7, 0.8), feet=lunge("L", 1.3)), ease="out", mark="VFX_Go",
+    K(0.1, S(lt=(-16, 0, 0), lt_p=(0, -0.3, 0), ut=(-4, 0, 0), head=(10, 0, 0), R=(0.25, 0.35, -0.85, 0.8),
+             L=(-0.25, -0.5, 0.7, 0.8), feet=lunge("L", 1.2)), ease="inout", mark="VFX_Go",
       sfx=["the_tortoise/drumbeat"],
       fx=[FX("burst", anchor="feet", size=2.0, count=14, dur=0.7, color="accent", motif="dust")]),
     # marching: the right knee up, arms swinging...
