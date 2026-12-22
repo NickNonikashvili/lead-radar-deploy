@@ -312,7 +312,7 @@ V = Move(
         K(0.3, S(lt=(0, 0, 0), lt_p=(0, -0.1, 0), ut=(4, 0, 0), head=(6, 0, 0), R=(0.9, 0.1, -0.1, 0.95),
                  aim=(0.6, -0.6, -0.3), one_hand=True, L=(-0.9, 0.1, -0.1, 0.95), feet=tiptoe(0.6)), spin=360,
           fx=[FX("cyclone", anchor="feet", radius=8, height=12, dur=0.6, color="main"),
-              FX("hero", shape="tower", species="hut", anchor="feet", dist=50, size=22, strike=0.5, dur=5.0,
+              FX("hero", shape="tower", species="hut", anchor="feet", dist=50, size=22, strike=0.57, dur=5.0,
                  color="main", color2="accent")]),
         # the chicken: up on one leg, elbows flapping
         K(0.12, S(lt=(-10, 0, 0), lt_p=(0, 0.0, 0), ut=(-6, 0, 0), head=(14, 0, 0), R=(0.75, 0.15, 0.15, 0.45),
@@ -397,7 +397,7 @@ F = Move(
         K(0.45, S(lt=(6, 0, 0), lt_p=(0, -0.05, 0), ut=(10, 0, 0), head=(12, 0, 0), R=(0.3, 1, -0.1, 1),
                   aim=(-1, 0.05, 0), feet=tiptoe(0.7)), spin=360, hold=0.25, tremble=2.0,
           fx=[FX("cyclone", anchor="feet", radius=12, height=16, dur=0.9, color="second"),
-              FX("hero", shape="beast", species="horse", anchor="feet", dist=30, size=40, strike=0.37, dur=3.0,
+              FX("hero", shape="beast", species="horse", anchor="feet", dist=30, size=40, strike=0.44, dur=3.0,
                  color="second", color2="core"),
               FX("charge", anchor="hands", size=6.0, dur=0.7, color="second")]),
         # slammed down level: every Cursed soul in the ring goes up in sunfire
