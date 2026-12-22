@@ -13,7 +13,7 @@
  "m1": "Five strokes of the scepter, each a long stillness and then a skipped frame: a turntable sweep left, a tipped sweep right, a thrust with his body laid flat along it like a lance, an overhead whose black afterimage hangs 1 s, and a gentle tap of the empty ring on the chest, held (their star flickers: next constellation move +1 s cooldown, once per target per 6 s; scepter_tap). No hold M1 in the design text, so none was added.",
  "moves": {
   "Z": {
-   "stage1": "He rises with his arms spread wide and holds utterly still for the design's 0.5 s while every light within 100 studs gutters and a cold wind blows (the warning, outer_god/gutter); then with no frame between he is standing on the ground with the scepter's point tapped down and night falls on everything within 100 studs for 6 s (night_falls, then scepter_tap): enemies lose sight beyond 4 studs and their HUD; the first breath chills (tier 2). Lock 1.14 s.",
+   "stage1": "He rises with his arms spread wide and holds utterly still for the design's 0.5 s while every light within 100 studs gutters and a cold wind blows (the warning, outer_god/gutter); then with no frame between he is standing on the ground with the scepter's point tapped down and night falls on everything within 100 studs for 6 s (night_falls, then scepter_tap): enemies lose sight beyond 4 studs and their HUD; the first breath chills (tier 2). Lock 1.14 s. Hold version (release_strike): the night follows its emperor, a 60-stud dome round him for 8 s.",
    "recasts": [],
    "tail": "He lets himself drift back up into his hover, the hand folded behind his back again.",
    "hitstop": "First breath Medium",
@@ -24,16 +24,16 @@
    "recasts": [
     {
      "name": "Back Through the Door",
-     "desc": "1.5 s window (the design's open door stands 8 s; see the report): he folds again and is already standing at the door he left, up to 150 studs away, shaking off slows and roots; the door claps shut behind him and pushes away anyone on it (no damage). Choice: stay at their back for the stagger follow-up (C at point blank), or step home out of the fight.",
+     "desc": "1.5 s window, re-offered for the open door's full 8 s (reoffer: he can walk and act meanwhile): he folds again and is already standing at the door he left, up to 150 studs away, shaking off slows and roots; the door claps shut behind him and pushes away anyone on it (no damage). Choice: stay at their back for the stagger follow-up (C at point blank), or step home out of the fight.",
      "new": false
     }
    ],
    "tail": "Perfectly still, the head tilting slowly the wrong way.",
-   "hitstop": "Backhand Medium; door clap Light",
+   "hitstop": "Backhand Medium; door clap none (damage=False)",
    "warning": "The black pinhole with faint stars at his exit point, 0.3 s before he unfolds."
   },
   "C": {
-   "stage1": "Leaning back, the left hand comes out from behind his back palm up and drifts toward the victim while a black thread draws toward them along the 30-stud line (the design's 0.35 s warning, thread); it closes in a skipped frame (tier 3, tithe), lifts them without effort while the empty ring drinks their light (15% of each stat for 12 s; Dominion 20 s; up to 3 tributes), and opens to let them fall. Lock 1.45 s.",
+   "stage1": "Leaning back, the left hand comes out from behind his back palm up and drifts toward the victim while a black thread draws toward them along the 30-stud line (the design's 0.35 s warning, thread); it closes in a skipped frame (tier 3, tithe), lifts them without effort while the empty ring drinks their light (15% of each stat for 12 s; Dominion 20 s; up to 3 tributes), and opens to let them fall. Lock 1.45 s. Hold version (release_strike): tribute from the whole court, every enemy in a 25-stud cone pays 8% of each stat for 8 s (tier 3, no lift).",
    "recasts": [
     {
      "name": "Cast Down",
@@ -46,7 +46,7 @@
    "warning": "A whispering black thread drawn along the line toward the victim 0.35 s ahead of the hand."
   },
   "V": {
-   "stage1": "Seated cross-legged on nothing, the scepter rises to the sky for the design's 0.6 s while the stars above the cone gutter one by one (the warning, stars_gutter); the sweep happens in three skipped frames, left, centre (the 50-stud, 70-degree cone of absolute black: tier 5, silence 2.5 s, their last move back on full cooldown, snuff), right, and he stays exactly where it ends. Lock 1.28 s.",
+   "stage1": "Seated cross-legged on nothing, the scepter rises to the sky for the design's 0.6 s while the stars above the cone gutter one by one (the warning, stars_gutter); the sweep happens in three skipped frames, left, centre (the 50-stud, 70-degree cone of absolute black: tier 5, silence 2.5 s, their last move back on full cooldown, snuff), right, and he stays exactly where it ends. Lock 1.28 s. Hold version (release_strike): narrowed to a single 100-stud line of black that puts out one star for 4 s (tier 5).",
    "recasts": [
     {
      "name": "The Last Star",
@@ -59,7 +59,7 @@
    "warning": "The scepter raised to the sky and the stars above the cone winking out, 0.6 s."
   },
   "F": {
-   "stage1": "Committed under super armour: he rises with the scepter upright and waits, perfectly still, through the 2 s windup while the sky over 150 studs goes starless and the white edge is drawn on the ground (stars_gutter); his left hand opens to the sky and the eye opens (eye_open); three times his head snaps to the enemy under open sky with the most health and a column of night falls (tier 4, a white ring 0.5 s first, gaze); then he is on the ground with the scepter planted and the whole night drops (tier 6, 1.5 s stun at the centre; Ultimate, Payoff, night_weight), super armour ending 0.4 s after. Lock 6.39 s.",
+   "stage1": "Committed under super armour: he rises with the scepter upright and waits, perfectly still, through the 2 s windup while the sky over 150 studs goes starless and the white edge is drawn on the ground (stars_gutter); his left hand opens to the sky and the eye opens (eye_open); three times his head snaps to the enemy under open sky with the most health and a column of night falls (tier 4, a white ring 0.5 s first, gaze); then he is on the ground with the scepter planted and the whole night drops (tier 6, 1.5 s stun at the centre; Ultimate, Payoff, night_weight), super armour ending 0.4 s after. Lock 6.39 s. Hold version (release_strike): an 80-stud eye that follows him for 6 s.",
    "recasts": [],
    "tail": "In the silence after the weight, he lets himself rise again.",
    "hitstop": "Gazes Heavy; the night's weight Ultimate + Payoff",
@@ -111,46 +111,247 @@
   }
  ],
  "status": [
-  {"id": "OG_Dominion", "on": "self", "icon": "A thin white crown on his portrait", "duration_s": null, "sound": "outer_god/dominion_in", "desc": "In darkness: +20% damage, 1% max health regen per second, hidden from minimap and lock-on beyond 30 studs, Dominion effects on every move."},
-  {"id": "OG_DominionBroken", "on": "self", "icon": "The crown with a gap", "duration_s": null, "sound": "outer_god/dominion_out", "desc": "A light carves a 12-stud circle of ordinary ground out of his Dominion while it burns."},
-  {"id": "OG_EmperorsNight", "on": "zone", "icon": "A starless dome with a hairline white rim", "duration_s": 6, "sound": "outer_god/night_falls", "desc": "Z: 100 studs of night; it is Dominion. Enemies see again 1 s after leaving it."},
-  {"id": "OG_Blind", "on": "target", "icon": "A closed eye", "duration_s": 6, "sound": "outer_god/night_falls", "desc": "Z: sight limited to 4 studs, nameplates, health bars, minimap, lock-on and damage numbers hidden."},
-  {"id": "OG_Pinhole", "on": "zone", "icon": "A black pinhole with faint stars", "duration_s": 0.3, "sound": "outer_god/pinhole", "desc": "X: where he is about to unfold, 0.3 s ahead."},
-  {"id": "OG_Door", "on": "zone", "icon": "A 3-stud black disc with a white rim", "duration_s": 8, "sound": "outer_god/door_back", "desc": "X hold: the open door; X again steps back through it (breaks after 3 hits)."},
-  {"id": "OG_Stagger", "on": "target", "icon": "A crease", "duration_s": 0.4, "sound": "shared/impact_medium", "desc": "X: the first hit within 1 s of arriving deals tier 3 and staggers."},
-  {"id": "OG_Tithed", "on": "target", "icon": "Their own star, dimmed", "duration_s": 12, "sound": "outer_god/tithe", "desc": "C: 15% of each stat drawn to him (Dominion 20 s); every hit they land on him takes back 3%."},
-  {"id": "OG_Tribute", "on": "self", "icon": "Up to 3 small dimmed stars", "duration_s": 12, "sound": "outer_god/tithe", "desc": "C: the stats he holds from each tithed enemy; the empty ring glows while he holds any."},
-  {"id": "OG_CastDown", "on": "target", "icon": "A palm of night", "duration_s": 0.6, "sound": "outer_god/cast_down", "desc": "C recast: knocked down at his feet."},
-  {"id": "OG_Silenced", "on": "target", "icon": "A snuffed candle with a curl of white smoke", "duration_s": 2.5, "sound": "outer_god/snuff", "desc": "V: constellation moves silenced, their last move back on full cooldown, their star dark in the server sky (Dominion: also blind 1.5 s)."},
-  {"id": "OG_LastStar", "on": "target", "icon": "A pinched-out star", "duration_s": 4, "sound": "outer_god/last_star", "desc": "V recast: this one star out for 4 s; every other silence from the cone ends."},
-  {"id": "OG_StarFlicker", "on": "target", "icon": "A flickering star over the chest", "duration_s": 6, "sound": "outer_god/scepter_tap", "desc": "M1 finisher: their next constellation move's cooldown +1 s (once per target every 6 s)."},
-  {"id": "OG_Eye", "on": "zone", "icon": "A vast closed eye of night", "duration_s": 8, "sound": "outer_god/eye_open", "desc": "F: 150 studs of Dominion; no enemy F under it; a gaze every second (white ring 0.5 s ahead); the final weight on all under open sky."},
-  {"id": "OG_Outlined", "on": "self", "icon": "His silhouette in white", "duration_s": 1, "sound": "outer_god/outlined", "desc": "Any hit on him outlines him in white for 1 s, even in his own dark."}
+  {
+   "id": "OG_Dominion",
+   "on": "self",
+   "icon": "A thin white crown on his portrait",
+   "duration_s": null,
+   "sound": "outer_god/dominion_in",
+   "desc": "In darkness: +20% damage, 1% max health regen per second, hidden from minimap and lock-on beyond 30 studs, Dominion effects on every move."
+  },
+  {
+   "id": "OG_DominionBroken",
+   "on": "self",
+   "icon": "The crown with a gap",
+   "duration_s": null,
+   "sound": "outer_god/dominion_out",
+   "desc": "A light carves a 12-stud circle of ordinary ground out of his Dominion while it burns."
+  },
+  {
+   "id": "OG_EmperorsNight",
+   "on": "zone",
+   "icon": "A starless dome with a hairline white rim",
+   "duration_s": 6,
+   "sound": "outer_god/night_falls",
+   "desc": "Z: 100 studs of night; it is Dominion. Enemies see again 1 s after leaving it."
+  },
+  {
+   "id": "OG_Blind",
+   "on": "target",
+   "icon": "A closed eye",
+   "duration_s": 6,
+   "sound": "outer_god/night_falls",
+   "desc": "Z: sight limited to 4 studs, nameplates, health bars, minimap, lock-on and damage numbers hidden."
+  },
+  {
+   "id": "OG_Pinhole",
+   "on": "zone",
+   "icon": "A black pinhole with faint stars",
+   "duration_s": 0.3,
+   "sound": "outer_god/pinhole",
+   "desc": "X: where he is about to unfold, 0.3 s ahead."
+  },
+  {
+   "id": "OG_Door",
+   "on": "zone",
+   "icon": "A 3-stud black disc with a white rim",
+   "duration_s": 8,
+   "sound": "outer_god/door_back",
+   "desc": "X hold: the open door; X again steps back through it (breaks after 3 hits)."
+  },
+  {
+   "id": "OG_Stagger",
+   "on": "target",
+   "icon": "A crease",
+   "duration_s": 0.4,
+   "sound": "shared/impact_medium",
+   "desc": "X: the first hit within 1 s of arriving deals tier 3 and staggers."
+  },
+  {
+   "id": "OG_Tithed",
+   "on": "target",
+   "icon": "Their own star, dimmed",
+   "duration_s": 12,
+   "sound": "outer_god/tithe",
+   "desc": "C: 15% of each stat drawn to him (Dominion 20 s); every hit they land on him takes back 3%."
+  },
+  {
+   "id": "OG_Tribute",
+   "on": "self",
+   "icon": "Up to 3 small dimmed stars",
+   "duration_s": 12,
+   "sound": "outer_god/tithe",
+   "desc": "C: the stats he holds from each tithed enemy; the empty ring glows while he holds any."
+  },
+  {
+   "id": "OG_CastDown",
+   "on": "target",
+   "icon": "A palm of night",
+   "duration_s": 0.6,
+   "sound": "outer_god/cast_down",
+   "desc": "C recast: knocked down at his feet."
+  },
+  {
+   "id": "OG_Silenced",
+   "on": "target",
+   "icon": "A snuffed candle with a curl of white smoke",
+   "duration_s": 2.5,
+   "sound": "outer_god/snuff",
+   "desc": "V: constellation moves silenced, their last move back on full cooldown, their star dark in the server sky (Dominion: also blind 1.5 s)."
+  },
+  {
+   "id": "OG_LastStar",
+   "on": "target",
+   "icon": "A pinched-out star",
+   "duration_s": 4,
+   "sound": "outer_god/last_star",
+   "desc": "V recast: this one star out for 4 s; every other silence from the cone ends."
+  },
+  {
+   "id": "OG_StarFlicker",
+   "on": "target",
+   "icon": "A flickering star over the chest",
+   "duration_s": 6,
+   "sound": "outer_god/scepter_tap",
+   "desc": "M1 finisher: their next constellation move's cooldown +1 s (once per target every 6 s)."
+  },
+  {
+   "id": "OG_Eye",
+   "on": "zone",
+   "icon": "A vast closed eye of night",
+   "duration_s": 8,
+   "sound": "outer_god/eye_open",
+   "desc": "F: 150 studs of Dominion; no enemy F under it; a gaze every second (white ring 0.5 s ahead); the final weight on all under open sky."
+  },
+  {
+   "id": "OG_Outlined",
+   "on": "self",
+   "icon": "His silhouette in white",
+   "duration_s": 1,
+   "sound": "outer_god/outlined",
+   "desc": "Any hit on him outlines him in white for 1 s, even in his own dark."
+  }
  ],
  "sounds": [
-  {"id": "outer_god/dominion_in", "group": "state", "desc": "Signature: Dominion gained, every sound in the world dropping an octave under a low hush."},
-  {"id": "outer_god/dominion_out", "group": "state", "desc": "Signature: light cutting his Dominion, a thin glassy crack."},
-  {"id": "outer_god/sees_you", "group": "state", "desc": "Passive: a hidden enemy outlined to him, one faint high ring."},
-  {"id": "outer_god/outlined", "group": "state", "desc": "Struck: his white outline flickering on, a soft static hiss."},
-  {"id": "outer_god/payoff", "group": "payoff", "desc": "Payoff sting: a deep bell struck once, then silence pressing in."},
-  {"id": "outer_god/scepter_tap", "group": "impact", "desc": "The empty ring's tap (M1 finisher, Z's landing): a small dry iron tick that plays at full volume in his dark."},
-  {"id": "outer_god/gutter", "group": "telegraph", "desc": "Z warning: every light guttering at once and a cold wind rising."},
-  {"id": "outer_god/night_falls", "group": "impact", "desc": "Z: night falling for 100 studs, a vast soft thump and the world's sound cut away."},
-  {"id": "outer_god/fold", "group": "swing", "desc": "X: paper creasing flat, crisp and close."},
-  {"id": "outer_god/pinhole", "group": "telegraph", "desc": "X warning: a soft inward suck as the black pinhole opens at his exit (he himself makes no sound)."},
-  {"id": "outer_god/door_back", "group": "state", "desc": "X recast: the door clapping shut behind him, a hollow hush."},
-  {"id": "outer_god/thread", "group": "telegraph", "desc": "C warning: a whispering string drawn tight along the line."},
-  {"id": "outer_god/tithe", "group": "impact", "desc": "C: the hand of night closing, then a draining glass chime as the ring drinks their light."},
-  {"id": "outer_god/cast_down", "group": "impact", "desc": "C recast: a muffled weight pressing them into the ground."},
-  {"id": "outer_god/stars_gutter", "group": "telegraph", "desc": "V and F warning: stars winking out overhead, a run of tiny glass pings falling silent."},
-  {"id": "outer_god/snuff", "group": "impact", "desc": "V: a fan of candles snuffed at once, a hush with curls of smoke."},
-  {"id": "outer_god/last_star", "group": "impact", "desc": "V recast: one tiny pinch-out, then nothing."},
-  {"id": "outer_god/eye_open", "group": "telegraph", "desc": "F: the eye of night opening, a vast slow creak far above."},
-  {"id": "outer_god/gaze", "group": "impact", "desc": "F: a silent column of night, felt as a deep pressure thud."},
-  {"id": "outer_god/night_weight", "group": "impact", "desc": "F: the whole night landing at once, then 1 s of total silence."},
-  {"id": "outer_god/flicker", "group": "voice", "desc": "Awakening: the broken-picture flicker, a dry glitch."},
-  {"id": "outer_god/crown", "group": "state", "desc": "Awakening change: seven black stars closing round his head, seven low notes in one."},
-  {"id": "outer_god/hero_F", "group": "loop", "desc": "The eye over the field: a sub-bass hum with faint unknown stars turning (loop while it is open)."},
-  {"id": "outer_god/hero_Awaken", "group": "state", "desc": "The crown of seven black stars forming: a cold ringing chord."}
+  {
+   "id": "outer_god/dominion_in",
+   "group": "state",
+   "desc": "Signature: Dominion gained, every sound in the world dropping an octave under a low hush."
+  },
+  {
+   "id": "outer_god/dominion_out",
+   "group": "state",
+   "desc": "Signature: light cutting his Dominion, a thin glassy crack."
+  },
+  {
+   "id": "outer_god/sees_you",
+   "group": "state",
+   "desc": "Passive: a hidden enemy outlined to him, one faint high ring."
+  },
+  {
+   "id": "outer_god/outlined",
+   "group": "state",
+   "desc": "Struck: his white outline flickering on, a soft static hiss."
+  },
+  {
+   "id": "outer_god/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a deep bell struck once, then silence pressing in."
+  },
+  {
+   "id": "outer_god/scepter_tap",
+   "group": "impact",
+   "desc": "The empty ring's tap (M1 finisher, Z's landing): a small dry iron tick that plays at full volume in his dark."
+  },
+  {
+   "id": "outer_god/gutter",
+   "group": "telegraph",
+   "desc": "Z warning: every light guttering at once and a cold wind rising."
+  },
+  {
+   "id": "outer_god/night_falls",
+   "group": "impact",
+   "desc": "Z: night falling for 100 studs, a vast soft thump and the world's sound cut away."
+  },
+  {
+   "id": "outer_god/fold",
+   "group": "swing",
+   "desc": "X: paper creasing flat, crisp and close."
+  },
+  {
+   "id": "outer_god/pinhole",
+   "group": "telegraph",
+   "desc": "X warning: a soft inward suck as the black pinhole opens at his exit (he himself makes no sound)."
+  },
+  {
+   "id": "outer_god/door_back",
+   "group": "state",
+   "desc": "X recast: the door clapping shut behind him, a hollow hush."
+  },
+  {
+   "id": "outer_god/thread",
+   "group": "telegraph",
+   "desc": "C warning: a whispering string drawn tight along the line."
+  },
+  {
+   "id": "outer_god/tithe",
+   "group": "impact",
+   "desc": "C: the hand of night closing, then a draining glass chime as the ring drinks their light."
+  },
+  {
+   "id": "outer_god/cast_down",
+   "group": "impact",
+   "desc": "C recast: a muffled weight pressing them into the ground."
+  },
+  {
+   "id": "outer_god/stars_gutter",
+   "group": "telegraph",
+   "desc": "V and F warning: stars winking out overhead, a run of tiny glass pings falling silent."
+  },
+  {
+   "id": "outer_god/snuff",
+   "group": "impact",
+   "desc": "V: a fan of candles snuffed at once, a hush with curls of smoke."
+  },
+  {
+   "id": "outer_god/last_star",
+   "group": "impact",
+   "desc": "V recast: one tiny pinch-out, then nothing."
+  },
+  {
+   "id": "outer_god/eye_open",
+   "group": "telegraph",
+   "desc": "F: the eye of night opening, a vast slow creak far above."
+  },
+  {
+   "id": "outer_god/gaze",
+   "group": "impact",
+   "desc": "F: a silent column of night, felt as a deep pressure thud."
+  },
+  {
+   "id": "outer_god/night_weight",
+   "group": "impact",
+   "desc": "F: the whole night landing at once, then 1 s of total silence."
+  },
+  {
+   "id": "outer_god/flicker",
+   "group": "voice",
+   "desc": "Awakening: the broken-picture flicker, a dry glitch."
+  },
+  {
+   "id": "outer_god/crown",
+   "group": "state",
+   "desc": "Awakening change: seven black stars closing round his head, seven low notes in one."
+  },
+  {
+   "id": "outer_god/hero_F",
+   "group": "loop",
+   "desc": "The eye over the field: a sub-bass hum with faint unknown stars turning (loop while it is open)."
+  },
+  {
+   "id": "outer_god/hero_Awaken",
+   "group": "state",
+   "desc": "The crown of seven black stars forming: a cold ringing chord."
+  }
  ]
 }

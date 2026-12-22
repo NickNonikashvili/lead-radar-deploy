@@ -13,7 +13,7 @@
  "m1": "The four v4 gold-thread lashes are kept: an overhead whip-crack on one leg, a low backhand lash with the left hand, a hopping double crack that lands in a stamp (each with the gold thread twang), and the finisher, a two-handed spindle jab on a long lunge that signs a contract (quill and seal sound). Hitstops Light, Light, Light, Light; the finisher's sign is the setup for C. No M1 hold in the design.",
  "moves": {
   "Z": {
-   "stage1": "He plops down on a phantom stool as the straw-yellow wheel flickers up beside him (the warning, wheel sound), cranks it round with a whirr, springs up and fires three gold threads 35 studs along his aim, 0.15 s apart, sweeping them right to left (tier 2 each, the first hit signs). Lock 1.21 s. Hold (up to 1.2 s): the three threads are wound into one gleaming bobbin and lobbed 45 studs, bursting in a 10-stud gold tangle that signs everyone inside and slows them 30% for 2 s (the hold clip is the v4 auto release: the fire, bigger, and the wind-in).",
+   "stage1": "He plops down on a phantom stool as the straw-yellow wheel flickers up beside him (the warning, wheel sound), cranks it round with a whirr, springs up and fires three gold threads 35 studs along his aim, 0.15 s apart, sweeping them right to left (tier 2 each, the first hit signs). Lock 1.21 s. Hold (up to 1.2 s): the three threads are wound into one gleaming bobbin and lobbed 45 studs, bursting in a 10-stud gold tangle that signs everyone inside and slows them 30% for 2 s (the hold clip replays the fire and the wind-in; its hits are the tangle's).",
    "recasts": [
     {
      "name": "Wind It In",
@@ -26,7 +26,7 @@
    "warning": "The old wooden wheel of straw-yellow light spinning up beside him with three whirrs; the threads fly straight, so strafe sideways."
   },
   "X": {
-   "stage1": "He squats for a bale, heaves it over his head on wobbling legs, throws it 40 studs like a throw-in and flings his arms wide on tiptoe ('bigger!') as a 14-stud room of straw bursts up there (tier 1, 25% slow inside, 18 then 22 studs when chained within 15 s). Lock 1.14 s.",
+   "stage1": "He squats for a bale, heaves it over his head on wobbling legs, throws it 40 studs like a throw-in and flings his arms wide on tiptoe ('bigger!') as a 14-stud room of straw bursts up there (tier 1, 25% slow inside, 18 then 22 studs when chained within 15 s). Lock 1.14 s. Hold: Out the Window on a Cooking Spoon, a 40-stud flight leaving a small harmless 10-stud straw room where he took off.",
    "recasts": [
     {
      "name": "Turn to Gold!",
@@ -39,7 +39,7 @@
    "warning": "Straw walls burst up in lantern light and glow for at least 0.6 s before they can turn (straw rustle): walk or dash out of the room."
   },
   "C": {
-   "stage1": "He pulls the ledger from his coat and flicks it open (parchment snap, the warning), runs a finger down the signatures, grabs every gold thread in both fists and hauls: every contract holder within 40 studs is yanked 10 studs toward him (tier 1, reel sound). Lock 1.26 s.",
+   "stage1": "He pulls the ledger from his coat and flicks it open (parchment snap, the warning), runs a finger down the signatures, grabs every gold thread in both fists and hauls: every contract holder within 40 studs is yanked 10 studs toward him (tier 1, reel sound). Lock 1.26 s. Hold: The Third Night, one aimed enemy within 40 studs raised to all three contracts.",
    "recasts": [
     {
      "name": "Ka-Ching!",
@@ -52,11 +52,11 @@
    "warning": "A long parchment unrolling in the air with its signatures glowing and gold threads snapping taut to every signed foe: let contracts run out or stay beyond 40 studs."
   },
   "V": {
-   "stage1": "Knee up and a stamp, pointing: a 20-stud spinning wheel of gold rises 30 studs ahead (0.8 s, wheel sound); he cranks its giant handle round with both hands as its threads lash everyone within 30 studs and draw them in (3 studs per second, tier 2 lashes), pirouettes with the threads and sinks into a coiled crouch. Lock 1.44 s. Hold: everything bigger.",
+   "stage1": "Knee up and a stamp, pointing: a 20-stud spinning wheel of gold rises 30 studs ahead (0.8 s, wheel sound); he cranks its giant handle round with both hands as its threads lash everyone within 30 studs and draw them in (3 studs per second, tier 2 lashes), pirouettes with the threads and sinks into a coiled crouch. Lock 1.44 s. Hold: Spin It Overnight, the wheel rises at full size with a 36-stud pull.",
    "recasts": [
     {
      "name": "The Last Turn",
-     "desc": "1.5 s window (game code keeps it open for the wheel's 3 s): he leaps into a sideways heel-click and the wheel makes its last turn now; everyone still within 30 studs is spun into gold straw (1.0 s stun, tier 4) and signed. Untouched, the last turn comes by itself when the 3 s run out. 0.38 s.",
+     "desc": "1.5 s window, offered on until the wheel's 3 s run out: he leaps into a sideways heel-click and the wheel makes its last turn now; everyone still within 30 studs is spun into gold straw (1.0 s stun, tier 4) and signed. Untouched, the last turn comes by itself when the 3 s run out. 0.38 s.",
      "new": true
     }
    ],
@@ -69,7 +69,7 @@
    "recasts": [
     {
      "name": "Stamp!",
-     "desc": "1.5 s window (game code keeps it open through the 3 s of letters and stamps by itself when the last one lands): a high leap and a stamp so hard he sinks into the floor; every contract in the 60-stud circle cashes in as a gold-straw blast (tier 5, 1.2 s stun on three-contract holders). Super armour from the crouch to the pop. 1.67 s.",
+     "desc": "1.5 s window, offered on through the 3 s of letters (it stamps by itself when the last one lands): a high leap and a stamp so hard he sinks into the floor; every contract in the 60-stud circle cashes in as a gold-straw blast (tier 5, 1.2 s stun on three-contract holders). Super armour from the crouch to the pop. 1.67 s.",
      "new": true
     }
    ],
@@ -234,12 +234,12 @@
   },
   {
    "id": "rumpelstiltskin/hero_Z",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The phantom spinning wheel flickering up: a wooden creak and a rising hum."
   },
   {
    "id": "rumpelstiltskin/whirr",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The wheel's crank going round: a quick wooden whirr."
   },
   {
@@ -254,47 +254,47 @@
   },
   {
    "id": "rumpelstiltskin/straw",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The straw room bursting up: a rustling whoomph with a glow hum."
   },
   {
    "id": "rumpelstiltskin/gold",
-   "group": "payoff",
+   "group": "impact",
    "desc": "Straw turning to gold: a shimmering sweep of tiny bells."
   },
   {
    "id": "rumpelstiltskin/ledger",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The ledger flicked open: a long parchment unroll and snap."
   },
   {
    "id": "rumpelstiltskin/kaching",
-   "group": "payoff",
+   "group": "impact",
    "desc": "Contracts cashed: a cash-drawer ka-ching and a cascade of coins."
   },
   {
    "id": "rumpelstiltskin/hero_V",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The giant wheel rising: creaking timber and a deep bell-like hum."
   },
   {
    "id": "rumpelstiltskin/bells",
-   "group": "payoff",
+   "group": "impact",
    "desc": "The Last Turn: a hundred tiny bells ringing at once."
   },
   {
    "id": "rumpelstiltskin/fire",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The gold campfire roaring up: a whoomph of crackling flame."
   },
   {
    "id": "rumpelstiltskin/jig",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The song: a jaunty fiddle jig round the fire (instrumental, no words)."
   },
   {
    "id": "rumpelstiltskin/hero_F",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "His name spelling itself in the sky: fifteen rising glockenspiel notes."
   },
   {

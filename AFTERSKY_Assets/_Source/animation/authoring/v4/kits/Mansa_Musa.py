@@ -143,6 +143,7 @@ Z = Move(
     ], notes="Hold (Pay 20 Gold): the nugget swells into a boulder, shoved rolling 50 studs - knockdown and a gold "
              "trail of Inflation."),
     strike=strike("circle", knock="back", power=7, radius=8, centre=45),
+    release_strike=strike("line", knock="down", power=6, at="Release", reach=50, width=8),
     hold_fx=[FX("charge", anchor="hand_l", size=2.6, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="hand_l", size=1.2, count=6, dur=0.4, loop=True, color="second", motif="coin")],
 )
@@ -284,7 +285,7 @@ C = Move(
     release=Clip([
         K(0, _PALM),
         # a heavy purse drops into his palm and his arm dips with the weight: +50 Gold...
-        # (the library needs a contact in every damaging clip: a Light flick of spilled coins at his feet)
+        # (a contact the clip needs, made harmless by the release_strike's damage=False: spilled coins at his feet)
         K(0.12, tweak(_PALM, lt_p=(0, -0.4, 0), L=(-0.25, -0.4, -0.65, 0.6), head=(16, -12, 0)), ease="in",
           hit=True, tier="Light", sfx=["mansa_musa/debt_signed"],
           fx=[FX("burst", anchor="hand_l", size=2.4, count=24, dur=0.8, color="main", motif="coin"),
@@ -305,6 +306,7 @@ C = Move(
     ], notes="Hold (Borrow): a heavy purse drops into his palm (+50 Gold) and he signs the debt in the air with the "
              "staff tip (owes 75 within 10 s)."),
     strike=strike("circle", knock="up", power=10, radius=50),
+    release_strike=strike("circle", knock="none", power=0, radius=2, damage=False),
     hold_fx=[FX("aura", anchor="root", size=1.4, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="head", size=1.0, count=6, dur=0.4, loop=True, color="main", motif="glyph")],
 )
@@ -383,6 +385,7 @@ V = Move(
     ], notes="Hold (Pay 40 Gold): he sweeps the caravan outward with an open palm, turning a full circle as the ring "
              "grows 10 to 40 studs, then raps the staff: the camels kneel and burst 12 gold patches."),
     strike=strike("circle", knock="back", power=12, radius=18),
+    release_strike=strike("circle", knock="back", power=15, radius=40),
     hold_fx=[FX("ring", anchor="feet", radius=14, width=1.0, dur=0.4, loop=True, color="main"),
              FX("burst", anchor="feet", size=1.6, count=8, dur=0.4, loop=True, color="main", motif="dust")],
 )

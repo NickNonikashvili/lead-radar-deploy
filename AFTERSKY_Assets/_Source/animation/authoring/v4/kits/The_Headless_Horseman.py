@@ -269,9 +269,46 @@ X = Move(
           ease="inout", hold=0.1),
     ], notes="Marks the quarry, posts faster and faster, the passing cut (stage 1, 1.2 s); recast on hit: Wheel "
              "About, rearing over the downed quarry into a backhand chop; tail: a saber salute."),
+    # the hold: the vault. Folded low over the neck in the saddle, the charger springs, clears the wall or the gap in
+    # the air (30 studs, knees clamped, saber swept back high), lands light and rides on.
+    release=Clip([
+        K(0.18, ride(lt=(-10, 0, 0), lt_p=(0, -0.1, 0), ut=(-28, 0, 0), head=(22, 0, 0), R=(0.6, -0.3, 0.4, 0.85),
+                     aim=(0.3, -0.4, 0.9), L=(0.05, -0.35, -0.5, 0.5), legs=GRIP), ease="inout", hold=0.08,
+          tremble=1.4, sfx=[KID + "hoofbeats"],
+          fx=[FX("burst", anchor="feet", size=2.0, count=14, dur=0.5, color="dark", motif="smoke"),
+              FX("trail", anchor="root", dur=0.4, width=4.0, afterimages=3, color="dark")]),
+        # the spring: up out of the saddle as the charger launches, reins and saber thrown forward
+        K(0.12, ride(lt=(-14, 0, 0), lt_p=(0, 0.9, 0), ut=(-20, 0, 0), head=(16, 0, 0), R=(0.5, 0.3, -0.6, 0.9),
+                     aim=(0.3, 0.5, -0.8), L=(0.1, -0.1, -0.7, 0.7), legs=STIRRUPS), snap=0.2, mark="VFX_Vault",
+          sfx=[KID + "neigh"],
+          fx=[FX("ring", anchor="feet", radius=6, width=1.2, dur=0.4, color="accent"),
+              FX("burst", anchor="feet", size=2.4, count=18, dur=0.6, color="dark", motif="smoke")]),
+        # clearing it: high in the air, folded in a jumping seat, knees clamped, the saber swept back high
+        K(0.26, ride(lt=(-18, 0, 0), lt_p=(0, 2.4, 0), ut=(-26, 0, 0), head=(24, 0, 0), R=(0.45, 0.85, 0.35, 0.92),
+                     aim=(0.2, 0.9, 0.4), L=(0.1, -0.2, -0.7, 0.7), legs=GRIP), ease="out", hold=0.06,
+          fx=[FX("trail", anchor="root", dur=0.5, width=5.0, afterimages=5, color="dark"),
+              FX("burst", anchor="root", size=2.0, count=14, dur=0.6, color="main", motif="ember")]),
+        # coming down, sitting back to take the landing
+        K(0.2, ride(lt=(6, 0, 0), lt_p=(0, 1.0, 0), ut=(4, 0, 0), head=(-4, 0, 0), R=(0.65, 0.1, 0.25, 0.85),
+                    aim=(0.4, -0.1, 0.9), L=(0.1, -0.25, -0.6, 0.6), legs=STIRRUPS), ease="in"),
+        # down light, no impact: if his head lies within 30 studs it flies back to him here
+        K(0.12, ride(lt=(-6, 0, 0), lt_p=(0, 0.02, 0), ut=(-14, 0, 0), head=(14, 0, 0), R=(0.55, -0.45, 0.35, 0.85),
+                     aim=(0.3, -0.35, 0.9)), ease="in", mark="Land", hit=(0.0, 0.08), tier="Light",
+          sfx=[KID + "hoof_stamp"],
+          fx=[FX("ring", anchor="feet", radius=8, width=1.0, dur=0.4, color="accent"),
+              FX("ring", anchor="feet", radius=30, width=0.8, dur=0.6, color="main")]),
+        # riding on: one posting stride, then the saber laid back on his shoulder
+        K(0.16, ride(lt=(-4, 0, 0), lt_p=(0, 0.4, 0), ut=(-12, 0, 0), head=(10, 0, 0), R=(0.5, -0.35, 0.3, 0.85),
+                     aim=(0.25, -0.2, 0.95), legs=STIRRUPS), ease="out",
+          fx=[FX("ring", anchor="feet", radius=5, dur=0.35, width=1.0, color="accent")]),
+        K(0.3, ride(lt=(0, 0, 0), ut=(2, 0, 0), head=(2, 0, 0), R=(0.35, 0.3, 0.15, 0.55), aim=(0.1, 0.5, 0.85)),
+          ease="inout", hold=0.35),
+    ], notes="Hold: the vault. Folded low over the neck, the charger springs and clears walls, gaps and enemies "
+             "(30 studs) with him clamped in a jumping seat, lands light with no impact (a head within 30 studs "
+             "flies back to him) and rides on, saber on his shoulder."),
     strike=strike("line", knock="down", power=6, reach=50, width=10),
-    release_strike=strike("line", knock="none", power=0, reach=30, width=10, damage=False),
-    release_motion=leap("VFX_Gallop", "HitStart", 30, 8),
+    release_strike=strike("circle", knock="none", power=0, radius=30, damage=False),
+    release_motion=leap("VFX_Vault", "Land", 30, 8),
     motion=dash("VFX_Gallop", "HitStart", 50),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=3.0, afterimages=2, loop=True, color="dark"),
              FX("zone", anchor="front", dist=40, radius=6, dur=0.4, loop=True, color="main")],

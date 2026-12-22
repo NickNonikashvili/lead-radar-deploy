@@ -23,7 +23,7 @@
    ],
    "tail": "A coy finish: one hand at her chin, the other on her hip, petals drifting down.",
    "hold": "The rolled carpet heaved onto her shoulder and bowled 30 studs, slow and flat; the first enemy is rolled up inside (root 1 s, Heavy), she hauls it 20 studs home and it unrolls at her feet with a ta-da, delivering them with 1 Devotion (Medium): a combo starter.",
-   "hitstop": "Dazzle Medium; Roll Back's nudge Light; hold: the roll-up Heavy, the delivery Medium",
+   "hitstop": "Dazzle Medium; Roll Back's nudge: a harmless window (damage=False: the effect lands, no damage, no hitstop); hold: the roll-up Heavy, the delivery Medium",
    "warning": "The crossed-arm crouch and the soft thump-roll of the carpet (cleopatra/carpet_roll); the unroll's 10-stud ring only shows as she lands. The flung carpet is slow and flat: jump it or block."
   },
   "X": {
@@ -36,7 +36,7 @@
     }
    ],
    "tail": "The asp rises beside her face, swaying, as the gold lotus blooms over the bitten.",
-   "hold": "The basket set down as a hidden trap for 12 s: she kneels, peeks under the lid and puts a finger to her lips; the first enemy within 6 studs is struck by 3 asps at once (instant 3 Devotion, Enthralled).",
+   "hold": "The basket set down as a hidden trap for 12 s: she kneels, peeks under the lid and puts a finger to her lips (laying it is a harmless window); the first enemy within 6 studs is struck by 3 asps at once (instant 3 Devotion, Enthralled).",
    "hitstop": "The basket burst Light; the conducted bites Light, Light, then Medium + Payoff",
    "warning": "Wicker creak and rattling figs (cleopatra/basket_toss) as the basket arcs slowly, and a dark 10-stud ring where it will land. A planted basket shows a faint fig-scent shimmer."
   },
@@ -45,7 +45,7 @@
    "recasts": [],
    "tail": "A twirl on her toes, both arms rising as pearl light showers down.",
    "hold": "Make Them Drink: the cup raised in a toast and flicked 30 studs at an Enthralled enemy (Light splash); she spends their Enthrall: she beckons and they walk toward her, stunned, for 1.0 s, then a finger-snap bursts the dissolving pearl over them (tier 4, Heavy + Payoff) and they drop back to 1 Devotion.",
-   "hitstop": "Hold: the splash Light, the pearl burst Heavy + Payoff",
+   "hitstop": "The drink: a harmless window (damage=False: the effect lands, no damage, no hitstop), it starts the wager; hold: the splash Light, the pearl burst Heavy + Payoff",
    "warning": "The pearl's bright fizz and hiss in the cup; the white pearl ring on her for the 6 s wager. The hold needs an Enthralled target: cleanse or kill the lotus first."
   },
   "V": {
@@ -58,21 +58,21 @@
     }
    ],
    "tail": "Her arms float down and one hand lifts in farewell as the barge glides off on a ripple of light.",
-   "hold": "She springs onto the prow and rides it as its figurehead (the V_Sail loop): steering for 4 s at 35 studs/s with up to 2 allies aboard; perfume clouds off the stern give 1 Devotion per second to enemies they touch.",
-   "hitstop": "The rail pull Light; the prow ram Heavy; Sway Light + Payoff",
+   "hold": "She springs onto the prow and rides it as its figurehead (the V_Sail loop): steering for 4 s at 35 studs/s with up to 2 allies aboard; perfume clouds off the stern give 1 Devotion per second to enemies they touch. The boarding is a harmless window (no 60-stud ram on the hold) and the release stays put: the steering is the loop's.",
+   "hitstop": "The rail pull Light; the prow ram Heavy; Sway: a harmless window (damage=False: the effect lands, no damage, no hitstop), Payoff sound as it Enthralls; hold: boarding is harmless",
    "warning": "The lane glows lapis for 0.6 s before the barge arrives (cleopatra/lane_glow): walk away from the rail and out of the lane. It can't turn while ramming."
   },
   "F": {
-   "stage1": "Kneeling with crook and flail crossed, a hooded shadow unfurls on the ground and a column of gold sand rises (cleopatra/gold_sand, super armour); she rises in it and after exactly 1.0 s the cobra hood opens over her head (the change): every enemy within 40 studs gains 2 Devotion (Heavy). She sways and settles as the 30-stud golden cobra-queen for 18 s (24 Awakened): +40% max health, 25-stud fang-strike M1s (F_FangStrike, +1 Devotion each), and Enthralled enemies' redirected attacks deal +50%: lock 2.51 s.",
+   "stage1": "Kneeling with crook and flail crossed, a hooded shadow unfurls on the ground and a column of gold sand rises (cleopatra/gold_sand, super armour); she rises in it and after exactly 1.0 s the cobra hood opens over her head (the change): every enemy within 40 studs gains 2 Devotion (a harmless window: no damage). She sways and settles as the 30-stud golden cobra-queen for 18 s (24 Awakened): +40% max health, 25-stud fang-strike M1s (F_FangStrike, +1 Devotion each), and Enthralled enemies' redirected attacks deal +50%: lock 2.51 s.",
    "recasts": [
     {
      "name": "The Asp's Kiss",
-     "desc": "Any time in the form, recast to end it (F_AspsKiss): her hood flares for 0.6 s (cleopatra/hood_flare, the telegraph), then she strikes down a 45-stud line that Enthralls everyone it hits with a 1.2 s stun (Ultimate + Payoff) and steps out of the cobra. Cashing it early trades the rest of the form for a mass Enthrall.",
-     "new": false
+     "desc": "Stage 2 of F, a Cut held 1.5 s in the ready pose and then offered for the whole 18 s form (reoffer 18): recast to end it: her hood flares for 0.6 s (cleopatra/hood_flare, the telegraph), then she strikes down a 45-stud line that Enthralls everyone it hits with a 1.2 s stun (Ultimate + Payoff) and steps out of the cobra. Cashing it early trades the rest of the form for a mass Enthrall.",
+     "new": true
     }
    ],
-   "tail": "The cobra-queen draws herself up, hood spread, gold lotus ribbons drifting toward every Devoted foe.",
-   "hitstop": "The hood opening Heavy; fang strikes Medium; the Asp's Kiss Ultimate + Payoff",
+   "tail": "After the Asp's Kiss she steps out of the cobra: the hood folds into a crown of arms and lowers into her charming guard.",
+   "hitstop": "The hood opening: a harmless window (damage=False: the effect lands, no damage, no hitstop) (2 Devotion); fang strikes Medium; the Asp's Kiss Ultimate + Payoff",
    "warning": "The rising column is a clear 1.0 s windup with the gold sand hiss: leave 40 studs. The Kiss line is telegraphed by her hood flaring and a dark 45-stud line."
   },
   "Awaken": {

@@ -143,6 +143,54 @@ Z = Move(
 # fires pulses 2 and 3 by itself, 0.4 s apart (the strike times), its thrum rising to the third. Recast before the 3rd
 # pulse (0.6 s): Ride the Pulse - he hops onto the drum and the 3rd pulse launches him with everyone it throws, for air
 # M1s. Tail: drops down and claps his hands over his ears.
+# The hold, Tune it: from the hoist he heaves the oscillator up to 30 studs away; it whines for 1.5 s while he listens
+# and turns an imaginary dial, finds the resonance and quakes a 28-stud circle round it, knocking every enemy down.
+_X_GATHER = S(lt=(8, 0, 0), lt_p=(0, -0.05, 0), ut=(10, 0, 0), head=(10, 0, 0), R=(0.25, 0.9, -0.25, 0.85),
+              rw=(30, 0, 0), L=(-0.25, 0.9, -0.25, 0.85), lw=(30, 0, 0), feet=tiptoe(0.6))
+_LISTEN = S(lt=(-4, 10, 0), lt_p=(0, -0.45, 0), ut=(0, 8, 0), head=(4, -12, 14), R=(-0.05, 1, 0.1, 0.42),
+            rw=(0, 0, 20), L=(-0.2, 0.3, -1, 0.85), lw=(0, 0, 0), feet=lunge("L", 1.2))
+X_TUNE = Clip([
+    K(0, _X_GATHER),
+    # arched back on his toes, the drum held behind his head
+    K(0.16, S(lt=(16, 0, 0), lt_p=(0, -0.1, 0), ut=(18, 0, 0), head=(14, 0, 0), R=(0.25, 0.95, 0.3, 0.9),
+              rw=(40, 0, 0), L=(-0.25, 0.95, 0.3, 0.9), lw=(40, 0, 0), feet=tiptoe(0.6)),
+      ease="inout", hold=0.05, tremble=1.2, sfx=["tesla/clank"]),
+    # the heave: both arms whip over and the oscillator sails off in a high arc (up to 30 studs)
+    K(0.12, S(lt=(-14, -6, 0), lt_p=(0, -0.5, 0), ut=(-10, 0, 0), head=(16, 0, 0), R=(0.25, 0.75, -0.7, 1),
+              rw=(-10, 0, 0), L=(-0.25, 0.75, -0.7, 1), lw=(-10, 0, 0), feet=lunge("L", 1.2)),
+      snap=0.12, mark="Release", sfx=["tesla/resonance"],
+      fx=[FX("projectile", anchor="hands", size=2.6, range=30, speed=40, trail=True, color="main"),
+          FX("burst", anchor="hands", size=1.6, count=16, dur=0.5, color="second", motif="spark")]),
+    K(0.16, S(lt=(-10, -4, 0), lt_p=(0, -0.45, 0), ut=(-6, 0, 0), head=(18, 0, 0), R=(0.3, 0.6, -0.75, 0.95),
+              rw=(-10, 0, 0), L=(-0.3, 0.6, -0.75, 0.95), lw=(-10, 0, 0), feet=lunge("L", 1.2)),
+      ease="out", hold=0.1),
+    # it whines on the ground for 1.5 s: a hand cupped to his ear, the other turning an unseen dial, searching
+    K(0.3, _LISTEN, ease="inout", hold=0.15,
+      fx=[FX("ring", anchor="front", dist=30, radius=10, width=0.8, count=3, dur=1.4, color="second"),
+          FX("charge", anchor="front", dist=30, size=2.4, dur=1.4, color="main")]),
+    K(0.22, tweak(_LISTEN, head=(6, -16, 18), lw=(0, -45, 0)), ease="inout", tremble=0.8),
+    K(0.22, tweak(_LISTEN, head=(2, -8, 10), lw=(0, 35, 0)), ease="inout", tremble=1.4),
+    # found it: one finger up
+    K(0.12, tweak(_LISTEN, head=(8, 0, 0), L=(-0.3, 0.85, -0.45, 0.9), lw=(0, 0, 0)), snap=0.08, hold=0.06,
+      sfx=["tesla/relay_click"]),
+    # the resonance: the ground bucks round the drum and knocks everyone down; he braces against it
+    K(0.1, S(lt=(-18, 0, 0), lt_p=(0, -0.85, 0), ut=(-8, 0, 0), head=(10, 0, 0), R=(0.6, -0.3, -0.5, 0.95),
+             rw=(-20, 0, 0), L=(-0.6, -0.3, -0.5, 0.95), lw=(-20, 0, 0), feet=lunge("L", 1.4)),
+      ease="in", tier="Heavy", hitstop=0.18, hit=(0.0, 0.1), mark="Impact", sfx=["tesla/clank", "tesla/thrum"],
+      fx=[FX("ring", anchor="front", dist=30, radius=28, width=3.0, count=3, dur=0.9, color="second"),
+          FX("cracks", anchor="front", dist=30, radius=28, dur=2.0, color="main"),
+          FX("debris", anchor="front", dist=30, count=24, size=2.0, dur=1.4),
+          FX("lightning", anchor="front", dist=30, count=5, dur=0.4, color="main"),
+          FX("shake", intensity=0.8, dur=0.5)]),
+    K(0.22, S(lt=(-12, 0, 0), lt_p=(0, -0.7, 0), ut=(-6, 0, 0), head=(8, 0, 0), R=(0.55, -0.35, -0.45, 0.9),
+              rw=(-20, 0, 0), L=(-0.55, -0.35, -0.45, 0.9), lw=(-20, 0, 0), feet=lunge("L", 1.35)),
+      ease="out", hold=0.15, tremble=1.0),
+    # quite satisfied: a tug of the lapels
+    K(0.3, LAPELS, ease="inout", hold=0.25),
+], notes="X hold, Tune it: from the hoist he heaves the oscillator up to 30 studs away, listens to its 1.5 s whine "
+         "turning an unseen dial, raises a finger as it finds the resonance and the 28-stud quake knocks everyone "
+         "down; a tug of the lapels.")
+
 X = Move(
     tap=Clip([
         # the brass oscillator hoisted overhead on his toes
@@ -204,9 +252,10 @@ X = Move(
              "0.4 s apart); recast: Ride the Pulse, onto the drum and launched by the 3rd pulse; tail: ears covered."),
     strike=strike("circle", knock="up", power=10, radius=22, at="Impact", times=[0.0, 0.4, 0.8],
                   launch="3rd pulse only (10 studs)"),
-    # the hold, Tune it: the oscillator tossed up to 30 studs quakes a 28-stud circle, knocking every enemy down
-    release_strike=strike("circle", knock="down", power=12, radius=28, centre=30, at="Impact", knockdown=True,
-                          charged_double=True),
+    # the hold, Tune it: its own clip (the toss, the 1.5 s whine, the quake); the 28-stud quake knocks everyone down
+    release=X_TUNE,
+    release_strike=strike("circle", knock="down", power=12, at="Impact", times=[0.0], radius=28, centre=30,
+                          knockdown=True, charged_double=True),
     hold_fx=[FX("ring", anchor="feet", radius=12, width=0.9, dur=0.4, loop=True, color="second"),
              FX("charge", anchor="hands", size=2.2, dur=0.4, loop=True, color="main")],
 )

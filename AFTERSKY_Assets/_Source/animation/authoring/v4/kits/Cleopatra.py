@@ -21,12 +21,13 @@ marks), contact hitstop and sound cues.
        tail: a farewell wave | hold: she springs onto the prow and rides as its figurehead (the Sail loop).
   F    Queen of Kings: kneeling with crook and flail crossed, she rises in a column of gold sand (1.0 s), the cobra
        hood opens over her head (the change, 2 Devotion to all within 40), she sways and settles as the cobra-queen
-       | tail: hood spread | form: FangStrike (the 25-stud M1) and AspsKiss (the recast that ends the form).
+       | recast (offered the whole 18 s form): The Asp's Kiss, the hood flares and she lunges down a 45-stud line,
+       then steps out of the cobra | form: FangStrike (the 25-stud M1).
   Awaken  Descended of So Many Kings: the sarcophagus pose, arms crossed; the arms open into vulture wings and lift
        (the change); the handmaids rise at her shoulders; a slow pirouette, arms in a crown; her charming guard.
   Extras  Redirect (an Enthralled enemy's attack swept aside into another), Charming (upper-body carry while anyone
           near her is Enthralled), NineTongues (passive: fingers to her lips, then the open hand), V_Sail (the barge
-          ride loop), F_FangStrike and F_AspsKiss (the cobra-queen's M1 and finishing recast).
+          ride loop), F_FangStrike (the cobra-queen's M1).
 """
 from powers_v4_lib import *  # noqa: F401,F403
 
@@ -469,7 +470,8 @@ V = Move(
 
 # =========================================================================================== F: Queen of Kings
 # The column of gold sand rises at 0.3 s; the hood opens (the change, 2 Devotion to all within 40 studs) at 1.31 s:
-# the design's 1.0 s windup. The form's M1 and its finishing recast are the FangStrike and AspsKiss extras.
+# the design's 1.0 s windup. Recast (Cut, 1.5 s window, reoffered for the 18 s form): the Asp's Kiss ends the form.
+# The form's M1 is the FangStrike extra.
 _HOOD = S(lt=(6, 0, 0), lt_p=(0, -0.2, 0), ut=(10, 0, 0), head=(6, 0, 0), R=(0.7, 0.7, 0.05, 0.9), rw=(0, 0, 50),
           L=(-0.7, 0.7, 0.05, 0.9), lw=(0, 0, -50), feet=stand(0.6))
 F = Move(

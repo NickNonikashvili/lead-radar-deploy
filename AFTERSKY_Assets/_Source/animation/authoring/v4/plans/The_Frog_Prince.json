@@ -13,7 +13,7 @@
  "m1": "Frog: the four v4 clips are kept (squat-hop right slap and sideways backhand slap with the wet slap sound, the leaping two-palm slap into a splash, and the 10-stud tongue flick that tugs 3 studs, with the thwip), hitstops Light. Prince (new form extras): Rapier1 a quick straight extension, Rapier2 a moulinet cut over the head and down across, Rapier3 a spinning full-circle cut, Rapier4 a balestra hop into the fullest lunge that pushes 8 studs (into a wall: wall-splat), each with the rapier ting; Light, Light, Light, Medium.",
  "moves": {
   "Z": {
-   "stage1": "A bottom-wiggling crouch and the first frog hop, 18 studs, into a lily-pad splash (8-stud puddle hit, tier 2, the plitsch). Lock 0.88 s. Landing on an enemy bounces off their head (0.4 s stagger) for a free extra hop. Hold: spring 30 studs to a wall and stick (the v4 hold clip: all three hops, bigger). Variant Prince: three gliding fencing lunges of 14 studs, each piercing the line (tier 2), lock about 1.0 s, tail: a rapier salute.",
+   "stage1": "A bottom-wiggling crouch and the first frog hop, 18 studs, into a lily-pad splash (8-stud puddle hit, tier 2, the plitsch). Lock 0.88 s. Landing on an enemy bounces off their head (0.4 s stagger) for a free extra hop. Hold: spring 30 studs to a wall and stick up to 3 s (the hold clip's hops travel 30 studs and deal no splash damage). Variant Prince: three gliding fencing lunges of 14 studs, each piercing the line (tier 2), lock about 1.0 s, tail: a rapier salute.",
    "recasts": [
     {
      "name": "Platsch",
@@ -31,11 +31,11 @@
    "warning": "The wiggling crouch, then low fixed arcs with a lily-pad ripple where each hop will land: step out of the splash or swat him mid-hop."
   },
   "X": {
-   "stage1": "He dribbles the golden ball, cradles it low and tosses it two-handed 50 studs (the first bonk stuns 0.5 s, tier 3); his head follows every 'tink' as it banks off walls, floors and enemies (up to 4). Lock 1.27 s. Variant Prince: drops the ball onto his foot and volleys it 70 studs (first enemy knocked 18 studs back; into a wall: wall-splat 0.8 s), catches the rebound one-handed, lock about 0.8 s, tail: spins it on a fingertip.",
+   "stage1": "He dribbles the golden ball, cradles it low and tosses it two-handed 50 studs (the first bonk stuns 0.5 s, tier 3); his head follows every 'tink' as it banks off walls, floors and enemies (up to 4). Lock 1.27 s. Hold: lob it high to a mark up to 45 studs, where it bounces three times in a 10-stud circle (0.3 s stagger each). Variant Prince: drops the ball onto his foot and volleys it 70 studs (first enemy knocked 18 studs back; into a wall: wall-splat 0.8 s), catches the rebound one-handed, lock about 0.8 s, tail: spins it on a fingertip.",
    "recasts": [
     {
      "name": "Catch!",
-     "desc": "1.5 s window (the ball keeps rolling back for 4 s in game code): a crouch and a leaping overhead catch. If the ball bonked an enemy first, the curse breaks and every band he still wears snaps for joy in a 10-stud shockwave (knockback 8). 0.64 s.",
+     "desc": "1.5 s window, offered on for the ball's 4 s roll back: a crouch and a leaping overhead catch. If the ball bonked an enemy first, the curse breaks and every band he still wears snaps for joy in a 10-stud shockwave (knockback 8). 0.64 s.",
      "new": false
     }
    ],
@@ -44,11 +44,11 @@
    "warning": "A gleaming golden ball tracing a sparkling arc with a bright tink on every bounce: fight in the open, or stand between him and the rolling ball and swat it away."
   },
   "C": {
-   "stage1": "Cheeks puff, the tongue zips 25 studs (thwip) and sticks; he dives along it and plops onto the target's head like a soggy crown, then two slurping bobs (tier 1 each). While he rides they're 20% slower and can't sprint. Lock 1.24 s. Hold: hop onto an ally's shoulder instead. Variant Prince: 'Henry!', a sweep of the hand and Faithful Henry steps in for 5 s (takes the next 2 hits aimed at the Prince, each a 12-stud shockwave, knockback 10), lock about 0.7 s, tail: en garde behind him.",
+   "stage1": "Cheeks puff, the tongue zips 25 studs (thwip) and sticks; he dives along it and plops onto the target's head like a soggy crown, then two slurping bobs (tier 1 each). While he rides they're 20% slower and can't sprint. Lock 1.24 s. Hold: hop onto an ally's shoulder instead and ride up to 6 s (no damage). Variant Prince: 'Henry!', a sweep of the hand and Faithful Henry steps in for 5 s (takes the next 2 hits aimed at the Prince, each a 12-stud shockwave, knockback 10), lock about 0.7 s, tail: en garde behind him.",
    "recasts": [
     {
      "name": "Last Slurp",
-     "desc": "1.5 s window: two more bobs and one big final slurp (tier 2, knocked down) and he backflips off their head. Skip it and he rides on for the rest of the 3 s, until a dash shakes him off 15 studs (into a wall: the curse breaks), so the recast trades the chance of a curse break for a sure knockdown. 1.31 s.",
+     "desc": "1.5 s window, offered on for the rest of his 3 s ride: two more bobs and one big final slurp (tier 2, knocked down) and he backflips off their head. Skip it and he rides on for the rest of the 3 s, until a dash shakes him off 15 studs (into a wall: the curse breaks), so the recast trades the chance of a curse break for a sure knockdown. 1.31 s.",
      "new": true
     }
    ],
@@ -210,12 +210,12 @@
   },
   {
    "id": "the_frog_prince/croak",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The great frog croak that opens F: a deep, puffed ribbit."
   },
   {
    "id": "the_frog_prince/carriage",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The white-horse carriage arriving: hooves and jingling gold harness."
   },
   {
@@ -245,7 +245,7 @@
   },
   {
    "id": "the_frog_prince/tink",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The golden ball bouncing: a bright tink."
   },
   {
@@ -255,17 +255,17 @@
   },
   {
    "id": "the_frog_prince/stones",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The ring of mossy stones grinding up out of the ground."
   },
   {
    "id": "the_frog_prince/plink",
-   "group": "warning",
+   "group": "telegraph",
    "desc": "The ball dropping into the well: a far-off plink and echo."
   },
   {
    "id": "the_frog_prince/fountain",
-   "group": "payoff",
+   "group": "impact",
    "desc": "The fountain erupting: a whooshing geyser of water and sparkles."
   },
   {
@@ -290,7 +290,7 @@
   },
   {
    "id": "the_frog_prince/hero_F",
-   "group": "payoff",
+   "group": "impact",
    "desc": "The iron chains snapping on the third crack: a cascade of breaking links."
   },
   {

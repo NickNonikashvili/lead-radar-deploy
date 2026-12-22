@@ -13,7 +13,7 @@
  "m1": "The four-hit wind-and-feather string is kept: the right arm coiled across his chest and cracked out like a feathered tail, the right knee drawn up into a high crescent kick (the tail again), a double pirouette on his toes ending in a two-palm gust that pushes 6 studs, and a corkscrew leap from a deep coil with both hands striking up as the serpent's head (lift 5). All four Light hitstop. The M1 text has no hold, so none was added.",
  "moves": {
   "Z": {
-   "stage1": "Crouched low, both arms sweep the ground left, then right (the S of the road: the warning, feathered_serpent/sweep), the hands press together into a serpent's head at his right hip and tremble, then shoot forward: a wind serpent slithers 75 studs in an S-curve (tier 3), carrying enemies 12 studs along and sweeping away enemy ground zones, traps and clouds; twice as wide with Return power. Lock 1.17 s.",
+   "stage1": "Crouched low, both arms sweep the ground left, then right (the S of the road: the warning, feathered_serpent/sweep), the hands press together into a serpent's head at his right hip and tremble, then shoot forward: a wind serpent slithers 75 studs in an S-curve (tier 3), carrying enemies 12 studs along and sweeping away enemy ground zones, traps and clouds; twice as wide with Return power. Lock 1.17 s. Hold version (release_strike, damage=False): a sustained 40-stud gale cone that pushes 4 studs every 0.5 s and shoves projectiles off course.",
    "recasts": [
     {
      "name": "The Road Turns Back",
@@ -30,16 +30,16 @@
    "recasts": [
     {
      "name": "Return",
-     "desc": "1.5 s window after the lock (the game keeps it open for the whole 6 s Depart): the raft rears and he bursts into a star shape in the air: a 15-stud gust (tier 3) launching 8 studs, the combo starter, and his next move gains Return power. Choice: Return early for a quick launch with little power, or stay gone up to 6 s for +60% and an unstoppable next move while the gathering feathers warn everyone where he is.",
+     "desc": "1.5 s window after the lock, re-offered for the whole 6 s Depart (reoffer: he steers the raft meanwhile): the raft rears and he bursts into a star shape in the air: a 15-stud gust (tier 3) launching 8 studs, the combo starter, and his next move gains Return power. Choice: Return early for a quick launch with little power, or stay gone up to 6 s for +60% and an unstoppable next move while the gathering feathers warn everyone where he is.",
      "new": false
     }
    ],
    "tail": "He straightens with his wings folding back along his body.",
-   "hitstop": "Departing push Light; Return gust Heavy + Payoff",
+   "hitstop": "Departing push none (damage=False); Return gust Heavy + Payoff",
    "warning": "Wings spread on his toes with a rising feather rustle, then the depart gust; for the Return the swirl of feathers on the ground grows where he is."
   },
   "C": {
-   "stage1": "The jade conch lifted to his lips in both hands and a long, deep note blown leaning far back (0.5 s before the ring: the warning, feathered_serpent/conch), then down on one knee with both palms slammed on the floor: a ring of ancient bones erupts in a 25-stud circle within 50 studs (tier 4, launch 8). Lock 1.16 s.",
+   "stage1": "The jade conch lifted to his lips in both hands and a long, deep note blown leaning far back (0.5 s before the ring: the warning, feathered_serpent/conch), then down on one knee with both palms slammed on the floor: a ring of ancient bones erupts in a 25-stud circle within 50 studs (tier 4, launch 8). Lock 1.16 s. Hold version (release_strike, damage=False): the bones gathered, a fallen ally rising or a 20-stud wall of bones for 5 s.",
    "recasts": [
     {
      "name": "Shatter",
@@ -56,7 +56,7 @@
    "recasts": [
     {
      "name": "The Morning Star Falls",
-     "desc": "1.5 s window (the design hangs him up to 4 s: the game keeps it open): he tucks his wings, aims his head at a point within 90 studs (the 1 s gold marker and a falling star-call), corkscrews down head-first and lands on both fists: a 30-stud blast (tier 5, 1 s stun, knockback 20) with his Return power (Payoff). Choice: fall at once onto a chosen spot, or hang longer to charge Return power, and if he lets the window close he drops straight back onto the pyre.",
+     "desc": "1.5 s window, re-offered while he hangs, up to 4 s (reoffer): he tucks his wings, aims his head at a point within 90 studs (the 1 s gold marker and a falling star-call), corkscrews down head-first and lands on both fists: a 30-stud blast (tier 5, 1 s stun, knockback 20) with his Return power (Payoff). Choice: fall at once onto a chosen spot, or hang longer to charge Return power, and if he lets the window close he drops straight back onto the pyre.",
      "new": false
     }
    ],
@@ -65,7 +65,7 @@
    "warning": "The pyre's roar and a scatter of bird calls (ash_birds) on the cast; a falling star-call as the gold marker lights 1 s before the comet (star_call)."
   },
   "F": {
-   "stage1": "Committed under super armour: kneeling to the east with cupped hands as dawn floods 120 studs of sky (the 1.5 s windup, feathered_serpent/dawn), he opens his arms, spirals up and Departs (i-frames), swims the sky like a serpent while the arrival marker tolls 1.2 s ahead, and comes back as the colossal plumed serpent (the change): the 40-stud crash (tier 6 + Return power, Ultimate, Payoff), the wind-breath (tier 4) and a diving bite, super armour ending 0.3 s after the bite. Lock 4.27 s.",
+   "stage1": "Committed under super armour: kneeling to the east with cupped hands as dawn floods 120 studs of sky (the 1.5 s windup, feathered_serpent/dawn), he opens his arms, spirals up and Departs (i-frames), swims the sky like a serpent while the arrival marker tolls 1.2 s ahead, and comes back as the colossal plumed serpent (the change): the 40-stud crash (tier 6 + Return power, Ultimate, Payoff), the wind-breath (tier 4) and a diving bite, super armour ending 0.3 s after the bite. Lock 4.27 s. Hold version (release_motion=False): he Returns at once without departing; the form lasts 15 s.",
    "recasts": [],
    "tail": "The coiled sway of the plumed serpent, held.",
    "hitstop": "Arrival crash Ultimate + Payoff; wind-breath Heavy; bite Heavy",
@@ -226,30 +226,130 @@
   }
  ],
  "sounds": [
-  {"id": "feathered_serpent/depart", "group": "state", "desc": "Signature: Departing as wind, a rising gust with a breathy flute note (X spiral, F spiral)."},
-  {"id": "feathered_serpent/return_charge", "group": "state", "desc": "Signature: one soft bone-flute note per second gone, a step higher each time (the HUD ring filling)."},
-  {"id": "feathered_serpent/full_return", "group": "state", "desc": "Signature: a full Return, a bright conch-horn of wind as the plumes flare (FullReturn; the Awakening change)."},
-  {"id": "feathered_serpent/return_gust", "group": "impact", "desc": "X recast Return: the horn-like rush of wind and a burst of feathers launching enemies."},
-  {"id": "feathered_serpent/payoff", "group": "payoff", "desc": "Payoff sting: a gold chime over a gust, when a powered move or a set-up lands."},
-  {"id": "feathered_serpent/sweep", "group": "telegraph", "desc": "Z warning: both arms sweeping the ground, a dust-and-leaves whoosh left then right."},
-  {"id": "feathered_serpent/serpent_hiss", "group": "swing", "desc": "Z release: a long windy hiss as the serpent of wind slithers away."},
-  {"id": "feathered_serpent/road_turns", "group": "impact", "desc": "Z recast The Road Turns Back: the wind serpent whipping round and rushing home."},
-  {"id": "feathered_serpent/wind_loop", "group": "loop", "desc": "X Departed: the raft of serpents riding a soft roaring wind (loop)."},
-  {"id": "feathered_serpent/glide", "group": "loop", "desc": "Passive Glide: a feathered flutter and gentle air under the wings (loop)."},
-  {"id": "feathered_serpent/conch", "group": "telegraph", "desc": "C warning: the jade conch's deep, humming note, 0.5 s before the ring."},
-  {"id": "feathered_serpent/bones_erupt", "group": "impact", "desc": "C: palms on the floor and a ring of old bones bursting up with a hollow clatter."},
-  {"id": "feathered_serpent/shatter", "group": "impact", "desc": "C recast Shatter: the whole ring cracking into glittering shards like glass chimes."},
-  {"id": "feathered_serpent/raise_ally", "group": "state", "desc": "C hold: the bones warming and a fallen ally rising in jade light (a low rising hum); also the Awakening's gathered bones."},
-  {"id": "feathered_serpent/pyre", "group": "telegraph", "desc": "V warning: the pyre flaring under him, a turquoise roar."},
-  {"id": "feathered_serpent/ash_birds", "group": "impact", "desc": "V: a flurry of bird calls and wingbeats as the ash-birds peck."},
-  {"id": "feathered_serpent/star_call", "group": "telegraph", "desc": "V recast: a rising star chime as the gold marker lights, 1 s before the comet."},
-  {"id": "feathered_serpent/comet", "group": "impact", "desc": "V recast landing: a streaking whistle into a booming star-impact."},
-  {"id": "feathered_serpent/dawn", "group": "telegraph", "desc": "F windup and the Awakening: dawn flooding the sky, a warm swelling choir-like wind."},
-  {"id": "feathered_serpent/arrival_toll", "group": "telegraph", "desc": "F: the arrival marker's deep, slow toll, 1.2 s before the crash."},
-  {"id": "feathered_serpent/serpent_roar", "group": "impact", "desc": "F arrival: the colossal plumed serpent crashing down with a wind-roar (Ultimate)."},
-  {"id": "feathered_serpent/wind_breath", "group": "impact", "desc": "F: the serpent's 40-stud wind-breath, a roaring gale."},
-  {"id": "feathered_serpent/hero_Z", "group": "voice", "desc": "The wind serpent's form: a feathered rattle and a sibilant whisper along its S."},
-  {"id": "feathered_serpent/hero_F", "group": "loop", "desc": "The colossal plumed serpent in the sky: a vast rush of feathers and a low wind-song (loop for its stay)."},
-  {"id": "feathered_serpent/hero_Awaken", "group": "state", "desc": "The morning star on his brow: a clear rising bell of light."}
+  {
+   "id": "feathered_serpent/depart",
+   "group": "state",
+   "desc": "Signature: Departing as wind, a rising gust with a breathy flute note (X spiral, F spiral)."
+  },
+  {
+   "id": "feathered_serpent/return_charge",
+   "group": "state",
+   "desc": "Signature: one soft bone-flute note per second gone, a step higher each time (the HUD ring filling)."
+  },
+  {
+   "id": "feathered_serpent/full_return",
+   "group": "state",
+   "desc": "Signature: a full Return, a bright conch-horn of wind as the plumes flare (FullReturn; the Awakening change)."
+  },
+  {
+   "id": "feathered_serpent/return_gust",
+   "group": "impact",
+   "desc": "X recast Return: the horn-like rush of wind and a burst of feathers launching enemies."
+  },
+  {
+   "id": "feathered_serpent/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a gold chime over a gust, when a powered move or a set-up lands."
+  },
+  {
+   "id": "feathered_serpent/sweep",
+   "group": "telegraph",
+   "desc": "Z warning: both arms sweeping the ground, a dust-and-leaves whoosh left then right."
+  },
+  {
+   "id": "feathered_serpent/serpent_hiss",
+   "group": "swing",
+   "desc": "Z release: a long windy hiss as the serpent of wind slithers away."
+  },
+  {
+   "id": "feathered_serpent/road_turns",
+   "group": "impact",
+   "desc": "Z recast The Road Turns Back: the wind serpent whipping round and rushing home."
+  },
+  {
+   "id": "feathered_serpent/wind_loop",
+   "group": "loop",
+   "desc": "X Departed: the raft of serpents riding a soft roaring wind (loop)."
+  },
+  {
+   "id": "feathered_serpent/glide",
+   "group": "loop",
+   "desc": "Passive Glide: a feathered flutter and gentle air under the wings (loop)."
+  },
+  {
+   "id": "feathered_serpent/conch",
+   "group": "telegraph",
+   "desc": "C warning: the jade conch's deep, humming note, 0.5 s before the ring."
+  },
+  {
+   "id": "feathered_serpent/bones_erupt",
+   "group": "impact",
+   "desc": "C: palms on the floor and a ring of old bones bursting up with a hollow clatter."
+  },
+  {
+   "id": "feathered_serpent/shatter",
+   "group": "impact",
+   "desc": "C recast Shatter: the whole ring cracking into glittering shards like glass chimes."
+  },
+  {
+   "id": "feathered_serpent/raise_ally",
+   "group": "state",
+   "desc": "C hold: the bones warming and a fallen ally rising in jade light (a low rising hum); also the Awakening's gathered bones."
+  },
+  {
+   "id": "feathered_serpent/pyre",
+   "group": "telegraph",
+   "desc": "V warning: the pyre flaring under him, a turquoise roar."
+  },
+  {
+   "id": "feathered_serpent/ash_birds",
+   "group": "impact",
+   "desc": "V: a flurry of bird calls and wingbeats as the ash-birds peck."
+  },
+  {
+   "id": "feathered_serpent/star_call",
+   "group": "telegraph",
+   "desc": "V recast: a rising star chime as the gold marker lights, 1 s before the comet."
+  },
+  {
+   "id": "feathered_serpent/comet",
+   "group": "impact",
+   "desc": "V recast landing: a streaking whistle into a booming star-impact."
+  },
+  {
+   "id": "feathered_serpent/dawn",
+   "group": "telegraph",
+   "desc": "F windup and the Awakening: dawn flooding the sky, a warm swelling choir-like wind."
+  },
+  {
+   "id": "feathered_serpent/arrival_toll",
+   "group": "telegraph",
+   "desc": "F: the arrival marker's deep, slow toll, 1.2 s before the crash."
+  },
+  {
+   "id": "feathered_serpent/serpent_roar",
+   "group": "impact",
+   "desc": "F arrival: the colossal plumed serpent crashing down with a wind-roar (Ultimate)."
+  },
+  {
+   "id": "feathered_serpent/wind_breath",
+   "group": "impact",
+   "desc": "F: the serpent's 40-stud wind-breath, a roaring gale."
+  },
+  {
+   "id": "feathered_serpent/hero_Z",
+   "group": "voice",
+   "desc": "The wind serpent's form: a feathered rattle and a sibilant whisper along its S."
+  },
+  {
+   "id": "feathered_serpent/hero_F",
+   "group": "loop",
+   "desc": "The colossal plumed serpent in the sky: a vast rush of feathers and a low wind-song (loop for its stay)."
+  },
+  {
+   "id": "feathered_serpent/hero_Awaken",
+   "group": "state",
+   "desc": "The morning star on his brow: a clear rising bell of light."
+  }
  ]
 }

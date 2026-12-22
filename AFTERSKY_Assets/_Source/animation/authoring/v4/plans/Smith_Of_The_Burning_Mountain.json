@@ -1,111 +1,327 @@
 {
-  "kit": "Smith_Of_The_Burning_Mountain",
-  "identity": "A lame, laughing forge-master who fights with a hammer and an anvil: every hit heats his forge, and the heat becomes real gear on his friends, gifts too beautiful to refuse for his enemies, and finally a bronze giant.",
-  "signature": {
-    "name": "Masterwork",
-    "rule": "Hits heat the forge: +1 Heat per hit, +2 per move hit (X's crater: +5), max 10. Moves spend Heat to forge real gear onto him or the ally he aims at, each piece lasting 12 s (up to 3 worn per player): Greaves (Z hold), Shield (C), Helm (C hold), Throne (V) and Net (V hold). A piece forged at 10 Heat is a Masterwork: +50% effect.",
-    "hud": "A 10-notch anvil gauge beside his health bar that glows dull red, then orange, then white as Heat climbs; at 10 a gold hammer star lights over it. Every forged piece shows as a small icon on its wearer's frame with a 12 s ring, gold-edged when it is a Masterwork.",
-    "body_tell": "An anvil rides on his back and glows with his Heat (dull red at 1-3, orange at 4-7, white-hot at 8-10), readable from any angle; his hammer head glows to match. At 10 Heat sparks pour off him and he lifts the white-hot hammer upright before his face (Masterwork overlay). Forged pieces are visible on the wearer: bronze greaves, the world-shield on the forearm, a crested helm.",
-    "marks": "Gear on allies: the forged piece itself plus a thin bronze ring at their feet for its 12 s. On enemies: a burning ember icon (Z sparks, 2 s), a gold shackle icon while the throne's bonds hold them (1.5 s), a bronze mesh icon and a reveal outline while netted (5 s).",
-    "sound": "Each Heat gained rings the anvil one step higher in pitch (smith_of_the_burning_mountain/heat_tick); at 10 a clear forge bell (masterwork); spending Heat on a piece is a bellows whoosh into a quench hiss."
-  },
-  "passive": "Handmaidens of Gold: two small golden handmaidens follow him. They pass him his tools (ToolPass overlay: he reaches back without looking, takes the tongs and clicks them, a small bell), rush to a forged piece about to break once every 20 s and restore it (a rising chime on the wearer), and ring their bell when a hidden enemy comes within 20 studs (handmaiden_bell, heard by his team).",
-  "m1": "The four-hit hammer-and-tongs string is kept (momentum swing through a full turn, backhand chop, tongs hook pulling 5 studs, hopping anvil-ringer overhead). Every hit adds Heat; the anvil-ringer now rings the anvil (anvil_clang). No hold M1 in the design, so none added.",
-  "moves": {
-    "Z": {
-      "stage1": "Down on one knee he slaps the anvil into being (the clang: the warning), one tap (tink), rises and swings the hammer from behind his heels into the anvil's horn: a 30-stud arc of molten sparks forward (tier 3, burns 2 s, +2 Heat per enemy): lock 1.15 s.",
-      "recasts": [
-        {"name": "The Mountain Smokes", "desc": "0.6 s window: the hammer raised in both hands comes straight down on the anvil: a 12-stud ring of sparks around it catches the enemies standing beside or behind him that the forward arc missed; burning targets inside are quenched for +1 Heat each (Payoff). The raised hammer is a readable tell; skip it for the 20% refund and a faster next Z.", "new": true}
-      ],
-      "tail": "The hammer comes up onto his shoulder as the sparks rain down, fist on the hip.",
-      "hitstop": "Arc Medium; The Mountain Smokes Medium + Payoff",
-      "warning": "The anvil appearing with a clang (smith_of_the_burning_mountain/anvil_clang) and a tink, 0.5 s before the arc."
-    },
-    "X": {
-      "stage1": "Long by design (long_lock, 3.32 s, untargetable from launch to crater): a deep crouch (the warning), hurled 100 studs into the sky in a flash, a tumble at the top, the hammer pointed down at his chosen spot within 120 studs, the falling star for the rest of the 2.5 s fall while its 25-stud marker glows for everyone, and the crater: knockdown within 25 studs (tier 4, Payoff on netted targets), molten for 5 s, +5 Heat.",
-      "recasts": [],
-      "tail": "He rises lamed, weight on the left leg, the right foot dragging, leaning on the hammer (then X_LamedWalk: 20% slower for 3 s).",
-      "hitstop": "Crater Heavy + Payoff",
-      "warning": "A whoosh-boom on launch, then a meteor whistle heard across the arena for the whole fall (falling_star) over the 25-stud marker."
-    },
-    "C": {
-      "stage1": "The plate on his forearm, four quick blows as he turns it (the last one throws a short 8-stud spray of sparks, Light), and the finished world-shield raised high: it is now on him (absorbs 20% of max health, blocks projectiles from the front; half strength under 5 Heat; when it breaks, its rim-ocean bursts outward, tier 3, knockback 15): lock 1.23 s.",
-      "recasts": [
-        {"name": "To Its Bearer", "desc": "0.8 s window: he sends the shield spinning like a discus to the ally he aims at within 50 studs, knocking aside enemies in its path (Light), and it settles onto their forearm. Skip it and he keeps it: a real choice between guarding himself for his X dive and guarding the ally on the front line.", "new": true}
-      ],
-      "tail": "Hammer on the shoulder, fist on the hip: good work.",
-      "hitstop": "Forging sparks Light; discus Light",
-      "warning": "Four bright tinks on the plate and the finished shield ringing like a bell (shield_done)."
-    },
-    "V": {
-      "stage1": "A limping step with the hammer behind his back, a showman's sweeping bow as the golden throne rises 20 studs ahead (the throne's chimes: the warning), and a snap of the fingers that shows the bonds: the first enemy within 10 studs in the next 20 s is seized (root 1.5 s, tier 5): lock 1.38 s.",
-      "recasts": [],
-      "tail": "The big laugh: hammer swung onto his shoulder, leaning back, belly shaking.",
-      "hitstop": "Bonds Heavy",
-      "warning": "The throne rising with soft chimes (throne_rise); the bonds snap shut with a thin bronze 'tzing' (bonds)."
-    },
-    "F": {
-      "stage1": "Under super armour: kneeling at the giant's heel he hammers the nail home (forge cracks ring his aim; the 1.5 s windup ends as the giant stands), rises with the hammer lifted, turns a slow circle for its laps (the lap stomp), hurls a boulder at his mark, then the red-hot embrace (its glow sounds 1.2 s before it closes): Ultimate, super armour ending 0.3 s after; lock 4.78 s.",
-      "recasts": [],
-      "tail": "He lets go, swings the hammer onto his shoulder and wipes his brow with his forearm.",
-      "hitstop": "Lap stomp Light; boulder Heavy; embrace Ultimate",
-      "warning": "The nail struck three times with forge cracks across 120 studs, the giant's strides, and a rising furnace roar 1.2 s before the embrace (red_glow)."
-    },
-    "Awaken": {
-      "stage1": "Kneeling lame, he looks up and reaches; gold braces climb his legs and he stands straight; one overhead blow into the floor lights the forge in his chest: the change at the model swap.",
-      "recasts": [],
-      "tail": "Hammer on the shoulder while the full-size handmaidens rise beside him with their bell.",
-      "hitstop": "none (the blow is a pose accent)",
-      "warning": "The anvil clang and the Masterwork bell together at the change."
+ "kit": "Smith_Of_The_Burning_Mountain",
+ "identity": "A lame, laughing forge-master who fights with a hammer and an anvil: every hit heats his forge, and the heat becomes real gear on his friends, gifts too beautiful to refuse for his enemies, and finally a bronze giant.",
+ "signature": {
+  "name": "Masterwork",
+  "rule": "Hits heat the forge: +1 Heat per hit, +2 per move hit (X's crater: +5), max 10. Moves spend Heat to forge real gear onto him or the ally he aims at, each piece lasting 12 s (up to 3 worn per player): Greaves (Z hold), Shield (C), Helm (C hold), Throne (V) and Net (V hold). A piece forged at 10 Heat is a Masterwork: +50% effect.",
+  "hud": "A 10-notch anvil gauge beside his health bar that glows dull red, then orange, then white as Heat climbs; at 10 a gold hammer star lights over it. Every forged piece shows as a small icon on its wearer's frame with a 12 s ring, gold-edged when it is a Masterwork.",
+  "body_tell": "An anvil rides on his back and glows with his Heat (dull red at 1-3, orange at 4-7, white-hot at 8-10), readable from any angle; his hammer head glows to match. At 10 Heat sparks pour off him and he lifts the white-hot hammer upright before his face (Masterwork overlay). Forged pieces are visible on the wearer: bronze greaves, the world-shield on the forearm, a crested helm.",
+  "marks": "Gear on allies: the forged piece itself plus a thin bronze ring at their feet for its 12 s. On enemies: a burning ember icon (Z sparks, 2 s), a gold shackle icon while the throne's bonds hold them (1.5 s), a bronze mesh icon and a reveal outline while netted (5 s).",
+  "sound": "Each Heat gained rings the anvil one step higher in pitch (smith_of_the_burning_mountain/heat_tick); at 10 a clear forge bell (masterwork); spending Heat on a piece is a bellows whoosh into a quench hiss."
+ },
+ "passive": "Handmaidens of Gold: two small golden handmaidens follow him. They pass him his tools (ToolPass overlay: he reaches back without looking, takes the tongs and clicks them, a small bell), rush to a forged piece about to break once every 20 s and restore it (a rising chime on the wearer), and ring their bell when a hidden enemy comes within 20 studs (handmaiden_bell, heard by his team).",
+ "m1": "The four-hit hammer-and-tongs string is kept (momentum swing through a full turn, backhand chop, tongs hook pulling 5 studs, hopping anvil-ringer overhead). Every hit adds Heat; the anvil-ringer now rings the anvil (anvil_clang). No hold M1 in the design, so none added.",
+ "moves": {
+  "Z": {
+   "stage1": "Down on one knee he slaps the anvil into being (the clang: the warning), one tap (tink), rises and swings the hammer from behind his heels into the anvil's horn: a 30-stud arc of molten sparks forward (tier 3, burns 2 s, +2 Heat per enemy): lock 1.15 s. Hold version (release_strike, damage=False): FORGE, the greaves hammered onto himself or an ally, no sparks thrown.",
+   "recasts": [
+    {
+     "name": "The Mountain Smokes",
+     "desc": "0.6 s window: the hammer raised in both hands comes straight down on the anvil: a 12-stud ring of sparks around it catches the enemies standing beside or behind him that the forward arc missed; burning targets inside are quenched for +1 Heat each (Payoff). The raised hammer is a readable tell; skip it for the 20% refund and a faster next Z.",
+     "new": true
     }
+   ],
+   "tail": "The hammer comes up onto his shoulder as the sparks rain down, fist on the hip.",
+   "hitstop": "Arc Medium; The Mountain Smokes Medium + Payoff",
+   "warning": "The anvil appearing with a clang (smith_of_the_burning_mountain/anvil_clang) and a tink, 0.5 s before the arc."
   },
-  "pairs": [
-    {"setup": "M1 x4 and Z hits build Heat to 10 (the anvil on his back goes white-hot)", "payoff": "C (or Z hold, C hold, V)", "result": "The piece is a Masterwork: +50% effect (a 30% max-health shield), with the Masterwork bell and a gold edge on its icon."},
-    {"setup": "V hold: the net hoists everyone in 25 studs for 1.2 s and reveals them", "payoff": "X onto the netted enemies", "result": "They cannot step off the 25-stud marker: the crater lands on all of them (knockdown, Payoff hitstop) and fills +5 Heat."},
-    {"setup": "Z arc: the sparks burn for 2 s", "payoff": "Z recast: The Mountain Smokes", "result": "Burning enemies inside the 12-stud ring are quenched for +1 Heat each with the Payoff sting."},
-    {"setup": "C: the world-shield passed to a front-line ally (To Its Bearer)", "payoff": "The enemies who break it", "result": "Its rim-ocean bursts outward (tier 3, knockback 15) and the handmaidens can restore it once before it breaks."},
-    {"setup": "V: the throne's bonds root an enemy for 1.5 s", "payoff": "Z arc or F's boulder at the bound target", "result": "A rooted target cannot strafe the 30-stud spark arc or the boulder's 0.8 s shadow: a guaranteed hit and +2 Heat."},
-    {"setup": "X lands him lamed (20% slower, 3 s)", "payoff": "C kept on himself", "result": "The world-shield covers his limping window, so the counterplay of punishing the limp has to go through it first."}
-  ],
-  "status": [
-    {"id": "Smith_Heat", "on": "self", "icon": "A 10-notch anvil gauge (red, orange, white)", "duration_s": null, "sound": "smith_of_the_burning_mountain/heat_tick", "desc": "Heat 0-10 from hits; moves spend it on forged pieces; 10 makes a Masterwork."},
-    {"id": "Smith_Masterwork", "on": "self", "icon": "A gold hammer star", "duration_s": null, "sound": "smith_of_the_burning_mountain/masterwork", "desc": "At 10 Heat: the next piece forged is +50%."},
-    {"id": "Greaves", "on": "target", "icon": "Bronze greaves", "duration_s": 12, "sound": "smith_of_the_burning_mountain/tink", "desc": "Z hold: +25% speed and one free 20-stud dash (on him or an ally)."},
-    {"id": "WorldShield", "on": "target", "icon": "A round shield with a blue rim", "duration_s": 12, "sound": "smith_of_the_burning_mountain/shield_done", "desc": "C: absorbs 20% of max health, blocks projectiles from the front, bursts on breaking."},
-    {"id": "CrestedHelm", "on": "target", "icon": "A crested helm", "duration_s": 12, "sound": "smith_of_the_burning_mountain/shield_done", "desc": "C hold: the next stun on the wearer is ignored."},
-    {"id": "Burning", "on": "target", "icon": "An ember", "duration_s": 2, "sound": "smith_of_the_burning_mountain/forge_blow", "desc": "Z sparks: burn damage over 2 s."},
-    {"id": "Bound", "on": "target", "icon": "A gold shackle", "duration_s": 1.5, "sound": "smith_of_the_burning_mountain/bonds", "desc": "V throne: rooted by invisible bonds."},
-    {"id": "Netted", "on": "target", "icon": "A bronze mesh", "duration_s": 5, "sound": "smith_of_the_burning_mountain/bonds", "desc": "V hold: hoisted 1.2 s, then revealed to everyone for 5 s."},
-    {"id": "Throne", "on": "zone", "icon": "A golden throne", "duration_s": 20, "sound": "smith_of_the_burning_mountain/throne_rise", "desc": "Seizes the first enemy within 10 studs; an ally may sit 2 s for -40% damage and repairs."},
-    {"id": "MoltenCrater", "on": "zone", "icon": "A molten ring", "duration_s": 5, "sound": "smith_of_the_burning_mountain/crater", "desc": "X: tier 1 damage per second inside 25 studs."},
-    {"id": "Lamed", "on": "self", "icon": "A dragging foot", "duration_s": 3, "sound": "smith_of_the_burning_mountain/limp", "desc": "After the crater: 20% slower (X_LamedWalk)."},
-    {"id": "BronzeGiant", "on": "zone", "icon": "A bronze giant", "duration_s": 14, "sound": "smith_of_the_burning_mountain/giant_step", "desc": "F: three laps of a 120-stud ring, boulders every 2 s at his mark, then the red-hot embrace."}
-  ],
-  "sounds": [
-    {"id": "smith_of_the_burning_mountain/heat_tick", "group": "state", "desc": "Signature: the anvil rings one step higher in pitch for each Heat gained."},
-    {"id": "smith_of_the_burning_mountain/masterwork", "group": "state", "desc": "Signature: a clear forge bell at 10 Heat (and on the Awakening change)."},
-    {"id": "smith_of_the_burning_mountain/anvil_clang", "group": "telegraph", "desc": "Z warning: the white-hot anvil appearing with a heavy clang, heard at 40 studs; also the anvil-ringer M1 and the recast slam."},
-    {"id": "smith_of_the_burning_mountain/tink", "group": "swing", "desc": "A light one-handed tap on metal: anvil taps, plate blows, the nail."},
-    {"id": "smith_of_the_burning_mountain/forge_blow", "group": "impact", "desc": "The big blow into the anvil's horn: a ringing strike and a roaring fan of sparks."},
-    {"id": "smith_of_the_burning_mountain/launch", "group": "telegraph", "desc": "X: hurled into the sky with a whoosh and a deep boom."},
-    {"id": "smith_of_the_burning_mountain/falling_star", "group": "loop", "desc": "X: a long rising meteor whistle heard across the arena for the 2.5 s fall."},
-    {"id": "smith_of_the_burning_mountain/crater", "group": "impact", "desc": "X: the crater: a ground-shaking thud, cracking rock and molten bubbling."},
-    {"id": "smith_of_the_burning_mountain/nymph_splash", "group": "impact", "desc": "X hold: a sea-green splash and a soft wave instead of the crater."},
-    {"id": "smith_of_the_burning_mountain/limp", "group": "state", "desc": "Lamed: a foot dragging on stone and the hammer's head tapping like a cane."},
-    {"id": "smith_of_the_burning_mountain/shield_done", "group": "state", "desc": "C: the finished world-shield ringing like a bell, a wash of ocean under it."},
-    {"id": "smith_of_the_burning_mountain/discus", "group": "swing", "desc": "C recast: the shield spinning away with a rising hum."},
-    {"id": "smith_of_the_burning_mountain/throne_rise", "group": "telegraph", "desc": "V warning: the golden throne rising with soft chimes, heard at 40 studs."},
-    {"id": "smith_of_the_burning_mountain/bonds", "group": "impact", "desc": "V: hair-thin bronze threads snapping shut with a thin 'tzing'."},
-    {"id": "smith_of_the_burning_mountain/laugh", "group": "voice", "desc": "His big belly laugh (V tail)."},
-    {"id": "smith_of_the_burning_mountain/nail", "group": "telegraph", "desc": "F warning: the nail struck home at the giant's ankle, forge cracks ringing out 120 studs."},
-    {"id": "smith_of_the_burning_mountain/giant_step", "group": "loop", "desc": "F: the bronze giant's thundering strides round the ring."},
-    {"id": "smith_of_the_burning_mountain/red_glow", "group": "telegraph", "desc": "F: a rising furnace roar 1.2 s before the red-hot embrace closes."},
-    {"id": "smith_of_the_burning_mountain/embrace", "group": "impact", "desc": "F: the embrace closing: a crushing metal groan and a hiss of heat."},
-    {"id": "smith_of_the_burning_mountain/handmaiden_bell", "group": "state", "desc": "Passive: the handmaidens' small gold bell (a tool passed, a hidden enemy within 20 studs)."},
-    {"id": "smith_of_the_burning_mountain/payoff", "group": "payoff", "desc": "Payoff sting: a quench hiss into a bright anvil ring."},
-    {"id": "smith_of_the_burning_mountain/hero_C", "group": "state", "desc": "The world-shield's face forming: tiny scenes chiming into place."},
-    {"id": "smith_of_the_burning_mountain/hero_V", "group": "state", "desc": "The golden throne and its chains: a regal fanfare note and a chain rattle."},
-    {"id": "smith_of_the_burning_mountain/hero_F", "group": "loop", "desc": "The bronze giant rising: a creaking colossus and a forge roar inside it."},
-    {"id": "smith_of_the_burning_mountain/hero_Awaken", "group": "state", "desc": "The gold gear turning behind him: a deep clockwork chime."}
-  ]
+  "X": {
+   "stage1": "Long by design (long_lock, 3.32 s, untargetable from launch to crater): a deep crouch (the warning), hurled 100 studs into the sky in a flash, a tumble at the top, the hammer pointed down at his chosen spot within 120 studs, the falling star for the rest of the 2.5 s fall while its 25-stud marker glows for everyone, and the crater: knockdown within 25 studs (tier 4, Payoff on netted targets), molten for 5 s, +5 Heat. Hold version (release_strike, release_motion): caught by the sea-nymphs, he falls only 60 studs away into a 15-stud sea-green splash (tier 3, knockback 12, X_CaughtByNymphs).",
+   "recasts": [],
+   "tail": "He rises lamed, weight on the left leg, the right foot dragging, leaning on the hammer (then X_LamedWalk: 20% slower for 3 s).",
+   "hitstop": "Crater Heavy + Payoff",
+   "warning": "A whoosh-boom on launch, then a meteor whistle heard across the arena for the whole fall (falling_star) over the 25-stud marker."
+  },
+  "C": {
+   "stage1": "The plate on his forearm, four quick blows as he turns it (the last one throws a short 8-stud spray of sparks that only flashes: damage=False, the forging deals no damage), and the finished world-shield raised high: it is now on him (absorbs 20% of max health, blocks projectiles from the front; half strength under 5 Heat; when it breaks, its rim-ocean bursts outward, tier 3, knockback 15): lock 1.23 s.",
+   "recasts": [
+    {
+     "name": "To Its Bearer",
+     "desc": "0.8 s window: he sends the shield spinning like a discus to the ally he aims at within 50 studs, nudging aside enemies in its path (no damage), and it settles onto their forearm. Skip it and he keeps it: a real choice between guarding himself for his X dive and guarding the ally on the front line.",
+     "new": true
+    }
+   ],
+   "tail": "Hammer on the shoulder, fist on the hip: good work.",
+   "hitstop": "None: the forging sparks and the discus deal no damage (damage=False)",
+   "warning": "Four bright tinks on the plate and the finished shield ringing like a bell (shield_done)."
+  },
+  "V": {
+   "stage1": "A limping step with the hammer behind his back, a showman's sweeping bow as the golden throne rises 20 studs ahead (the throne's chimes: the warning), and a snap of the fingers that shows the bonds and arms the throne (the snap itself deals no damage, damage=False): the first enemy within 10 studs in the next 20 s is seized (root 1.5 s, tier 5): lock 1.38 s. Hold version (release_strike): the bronze net drops over 25 studs after its 0.8 s shimmer and hoists everyone inside (tier 4).",
+   "recasts": [],
+   "tail": "The big laugh: hammer swung onto his shoulder, leaning back, belly shaking.",
+   "hitstop": "None at the snap (damage=False); the bonds' seizing Heavy when the trap springs; the hold's net Heavy",
+   "warning": "The throne rising with soft chimes (throne_rise); the bonds snap shut with a thin bronze 'tzing' (bonds)."
+  },
+  "F": {
+   "stage1": "Under super armour: kneeling at the giant's heel he hammers the nail home (forge cracks ring his aim; the 1.5 s windup ends as the giant stands), rises with the hammer lifted, turns a slow circle for its laps (the lap stomp), hurls a boulder at his mark, then the red-hot embrace (its glow sounds 1.2 s before it closes): Ultimate, super armour ending 0.3 s after; lock 4.78 s. Hold version (release_strike): the giant guards him, running its laps at 40 studs, and its embrace closes round him instead of the mark.",
+   "recasts": [],
+   "tail": "He lets go, swings the hammer onto his shoulder and wipes his brow with his forearm.",
+   "hitstop": "Lap stomp Light; boulder Heavy; embrace Ultimate",
+   "warning": "The nail struck three times with forge cracks across 120 studs, the giant's strides, and a rising furnace roar 1.2 s before the embrace (red_glow)."
+  },
+  "Awaken": {
+   "stage1": "Kneeling lame, he looks up and reaches; gold braces climb his legs and he stands straight; one overhead blow into the floor lights the forge in his chest: the change at the model swap.",
+   "recasts": [],
+   "tail": "Hammer on the shoulder while the full-size handmaidens rise beside him with their bell.",
+   "hitstop": "none (the blow is a pose accent)",
+   "warning": "The anvil clang and the Masterwork bell together at the change."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "M1 x4 and Z hits build Heat to 10 (the anvil on his back goes white-hot)",
+   "payoff": "C (or Z hold, C hold, V)",
+   "result": "The piece is a Masterwork: +50% effect (a 30% max-health shield), with the Masterwork bell and a gold edge on its icon."
+  },
+  {
+   "setup": "V hold: the net hoists everyone in 25 studs for 1.2 s and reveals them",
+   "payoff": "X onto the netted enemies",
+   "result": "They cannot step off the 25-stud marker: the crater lands on all of them (knockdown, Payoff hitstop) and fills +5 Heat."
+  },
+  {
+   "setup": "Z arc: the sparks burn for 2 s",
+   "payoff": "Z recast: The Mountain Smokes",
+   "result": "Burning enemies inside the 12-stud ring are quenched for +1 Heat each with the Payoff sting."
+  },
+  {
+   "setup": "C: the world-shield passed to a front-line ally (To Its Bearer)",
+   "payoff": "The enemies who break it",
+   "result": "Its rim-ocean bursts outward (tier 3, knockback 15) and the handmaidens can restore it once before it breaks."
+  },
+  {
+   "setup": "V: the throne's bonds root an enemy for 1.5 s",
+   "payoff": "Z arc or F's boulder at the bound target",
+   "result": "A rooted target cannot strafe the 30-stud spark arc or the boulder's 0.8 s shadow: a guaranteed hit and +2 Heat."
+  },
+  {
+   "setup": "X lands him lamed (20% slower, 3 s)",
+   "payoff": "C kept on himself",
+   "result": "The world-shield covers his limping window, so the counterplay of punishing the limp has to go through it first."
+  }
+ ],
+ "status": [
+  {
+   "id": "Smith_Heat",
+   "on": "self",
+   "icon": "A 10-notch anvil gauge (red, orange, white)",
+   "duration_s": null,
+   "sound": "smith_of_the_burning_mountain/heat_tick",
+   "desc": "Heat 0-10 from hits; moves spend it on forged pieces; 10 makes a Masterwork."
+  },
+  {
+   "id": "Smith_Masterwork",
+   "on": "self",
+   "icon": "A gold hammer star",
+   "duration_s": null,
+   "sound": "smith_of_the_burning_mountain/masterwork",
+   "desc": "At 10 Heat: the next piece forged is +50%."
+  },
+  {
+   "id": "Greaves",
+   "on": "target",
+   "icon": "Bronze greaves",
+   "duration_s": 12,
+   "sound": "smith_of_the_burning_mountain/tink",
+   "desc": "Z hold: +25% speed and one free 20-stud dash (on him or an ally)."
+  },
+  {
+   "id": "WorldShield",
+   "on": "target",
+   "icon": "A round shield with a blue rim",
+   "duration_s": 12,
+   "sound": "smith_of_the_burning_mountain/shield_done",
+   "desc": "C: absorbs 20% of max health, blocks projectiles from the front, bursts on breaking."
+  },
+  {
+   "id": "CrestedHelm",
+   "on": "target",
+   "icon": "A crested helm",
+   "duration_s": 12,
+   "sound": "smith_of_the_burning_mountain/shield_done",
+   "desc": "C hold: the next stun on the wearer is ignored."
+  },
+  {
+   "id": "Burning",
+   "on": "target",
+   "icon": "An ember",
+   "duration_s": 2,
+   "sound": "smith_of_the_burning_mountain/forge_blow",
+   "desc": "Z sparks: burn damage over 2 s."
+  },
+  {
+   "id": "Bound",
+   "on": "target",
+   "icon": "A gold shackle",
+   "duration_s": 1.5,
+   "sound": "smith_of_the_burning_mountain/bonds",
+   "desc": "V throne: rooted by invisible bonds."
+  },
+  {
+   "id": "Netted",
+   "on": "target",
+   "icon": "A bronze mesh",
+   "duration_s": 5,
+   "sound": "smith_of_the_burning_mountain/bonds",
+   "desc": "V hold: hoisted 1.2 s, then revealed to everyone for 5 s."
+  },
+  {
+   "id": "Throne",
+   "on": "zone",
+   "icon": "A golden throne",
+   "duration_s": 20,
+   "sound": "smith_of_the_burning_mountain/throne_rise",
+   "desc": "Seizes the first enemy within 10 studs; an ally may sit 2 s for -40% damage and repairs."
+  },
+  {
+   "id": "MoltenCrater",
+   "on": "zone",
+   "icon": "A molten ring",
+   "duration_s": 5,
+   "sound": "smith_of_the_burning_mountain/crater",
+   "desc": "X: tier 1 damage per second inside 25 studs."
+  },
+  {
+   "id": "Lamed",
+   "on": "self",
+   "icon": "A dragging foot",
+   "duration_s": 3,
+   "sound": "smith_of_the_burning_mountain/limp",
+   "desc": "After the crater: 20% slower (X_LamedWalk)."
+  },
+  {
+   "id": "BronzeGiant",
+   "on": "zone",
+   "icon": "A bronze giant",
+   "duration_s": 14,
+   "sound": "smith_of_the_burning_mountain/giant_step",
+   "desc": "F: three laps of a 120-stud ring, boulders every 2 s at his mark, then the red-hot embrace."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "smith_of_the_burning_mountain/heat_tick",
+   "group": "state",
+   "desc": "Signature: the anvil rings one step higher in pitch for each Heat gained."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/masterwork",
+   "group": "state",
+   "desc": "Signature: a clear forge bell at 10 Heat (and on the Awakening change)."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/anvil_clang",
+   "group": "telegraph",
+   "desc": "Z warning: the white-hot anvil appearing with a heavy clang, heard at 40 studs; also the anvil-ringer M1 and the recast slam."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/tink",
+   "group": "swing",
+   "desc": "A light one-handed tap on metal: anvil taps, plate blows, the nail."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/forge_blow",
+   "group": "impact",
+   "desc": "The big blow into the anvil's horn: a ringing strike and a roaring fan of sparks."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/launch",
+   "group": "telegraph",
+   "desc": "X: hurled into the sky with a whoosh and a deep boom."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/falling_star",
+   "group": "loop",
+   "desc": "X: a long rising meteor whistle heard across the arena for the 2.5 s fall."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/crater",
+   "group": "impact",
+   "desc": "X: the crater: a ground-shaking thud, cracking rock and molten bubbling."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/nymph_splash",
+   "group": "impact",
+   "desc": "X hold: a sea-green splash and a soft wave instead of the crater."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/limp",
+   "group": "state",
+   "desc": "Lamed: a foot dragging on stone and the hammer's head tapping like a cane."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/shield_done",
+   "group": "state",
+   "desc": "C: the finished world-shield ringing like a bell, a wash of ocean under it."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/discus",
+   "group": "swing",
+   "desc": "C recast: the shield spinning away with a rising hum."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/throne_rise",
+   "group": "telegraph",
+   "desc": "V warning: the golden throne rising with soft chimes, heard at 40 studs."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/bonds",
+   "group": "impact",
+   "desc": "V: hair-thin bronze threads snapping shut with a thin 'tzing'."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/laugh",
+   "group": "voice",
+   "desc": "His big belly laugh (V tail)."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/nail",
+   "group": "telegraph",
+   "desc": "F warning: the nail struck home at the giant's ankle, forge cracks ringing out 120 studs."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/giant_step",
+   "group": "loop",
+   "desc": "F: the bronze giant's thundering strides round the ring."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/red_glow",
+   "group": "telegraph",
+   "desc": "F: a rising furnace roar 1.2 s before the red-hot embrace closes."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/embrace",
+   "group": "impact",
+   "desc": "F: the embrace closing: a crushing metal groan and a hiss of heat."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/handmaiden_bell",
+   "group": "state",
+   "desc": "Passive: the handmaidens' small gold bell (a tool passed, a hidden enemy within 20 studs)."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a quench hiss into a bright anvil ring."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/hero_C",
+   "group": "state",
+   "desc": "The world-shield's face forming: tiny scenes chiming into place."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/hero_V",
+   "group": "state",
+   "desc": "The golden throne and its chains: a regal fanfare note and a chain rattle."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/hero_F",
+   "group": "loop",
+   "desc": "The bronze giant rising: a creaking colossus and a forge roar inside it."
+  },
+  {
+   "id": "smith_of_the_burning_mountain/hero_Awaken",
+   "group": "state",
+   "desc": "The gold gear turning behind him: a deep clockwork chime."
+  }
+ ]
 }

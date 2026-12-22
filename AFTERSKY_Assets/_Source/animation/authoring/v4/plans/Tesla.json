@@ -24,7 +24,7 @@
     },
     "X": {
       "stage1": "Hoists the brass oscillator overhead (a brass clank), slams it into the floor: pulse 1 at 0.67 s, then up into a crouch with a hand on the crank. Lock 0.85 s: he's free after. The machine fires pulses 2 and 3 by itself at +0.4 s and +0.8 s (strike times from Impact; game code replays the pulse ring with each), its thrum rising in pitch to the third, which launches 10 studs.",
-      "hold": "X_Release (auto) carries its own release_strike, Tune it: the oscillator quakes a 28-stud circle up to 30 studs away, knocking every enemy down (double damage on the charged). The release clip still plays the drum ride from the tap.",
+      "hold": "X_Release, Tune it (its own clip, 3.2 s): from the hoist he arches back and heaves the oscillator up to 30 studs away (Release at 0.4 s, tesla/resonance), listens to its 1.5 s whine with a hand cupped to his ear while turning an unseen dial, raises one finger as it finds the resonance, and the quake at 1.9 s, 1.5 s after the toss (Impact, Heavy) knocks every enemy in a 28-stud circle round it down (release_strike at Impact only; double damage on the charged); he braces, then tugs his lapels.",
       "recasts": [
         {"name": "Ride the Pulse", "desc": "Before the 3rd pulse (0.6 s window): he hops onto the drum, crouches on it, and the 3rd pulse fires under him (at S2's hit) launching him 10 studs with everyone it throws, for air M1s. The cost: he gives up the refund and ends in the air.", "new": true}
       ],
@@ -98,6 +98,7 @@
     {"id": "tesla/passthrough", "group": "state", "desc": "A 'bzzt': an enemy M1 passing through him as sparks."},
     {"id": "tesla/clank", "group": "impact", "desc": "The brass oscillator: a hammered drum clank when hoisted and slammed."},
     {"id": "tesla/thrum", "group": "telegraph", "desc": "The oscillator's thrum, rising in pitch over 0.8 s to its 3rd pulse."},
+    {"id": "tesla/resonance", "group": "telegraph", "desc": "The tossed oscillator's whine searching for the resonance, rising for 1.5 s before the X hold's quake (heard at 50 studs)."},
     {"id": "tesla/draw", "group": "telegraph", "desc": "A squeal of current tracing the circle at his fingertip (C warning)."},
     {"id": "tesla/field_whum", "group": "loop", "desc": "The magnetic field's 'whum-whum' while it spins."},
     {"id": "tesla/plate_hum", "group": "telegraph", "desc": "The ground glowing under his palm: a rising electrical hum (V warning)."},

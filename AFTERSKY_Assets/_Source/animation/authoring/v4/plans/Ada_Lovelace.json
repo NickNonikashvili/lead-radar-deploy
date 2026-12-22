@@ -1,144 +1,293 @@
 {
-  "kit": "Ada_Lovelace",
-  "identity": "The Enchantress of Number: she fights once and writes it down on punch cards, then a ghostly brass Engine fights the same fight again from wherever she left it, while she does something else.",
-  "signature": {
-    "name": "Write the Program",
-    "rule": "Tapping Z with no program casts Record: the card fan, and Record opens for 5 s; the next 3 moves she casts (X, C, V, or an M1 combo as one card) are punched onto cards as they fire normally. Tapping Z with cards loaded casts the Run variant: a brass Engine appears where she stands and executes the cards in order, 0.6 s apart, at 85% power, aimed at the nearest enemy, while she does something else. A program runs once (twice with the Z hold, Backing the Cards), then the cards are blank.",
-    "hud": "Three ivory card slots beside the cooldowns (four Awakened). Blank slots: no program. While Record is open a gold 5 s ring drains round the slots and each recorded move punches its icon into the next slot with a clack. Loaded: the punched cards glow and the Z icon shows a little brass Engine (Z will Run). Running: the Engine icon clacks, the card being read glows, and the slots blank out one by one.",
-    "body_tell": "Record open: she holds a blank card at her chest in her left hand and ticks holes in it with a forefinger (the Recording upper-body overlay, over walking and idling). Each move recorded: she flicks the punched card back over her shoulder (CardPunched overlay). Program loaded: the punched cards fan from her belt. Running: the ghost Engine of brass columns and gear wheels stands where she Ran it, the next card glowing on its face, and the Z tap itself is different (Run: deck slotted over her shoulder, lever hauled down) from Record (riffle, fan, blank card held up).",
-    "marks": "On the field: the Engine (one heavy hit breaks it and cancels the rest of the program) showing its next card. On targets: Ordered (C; a spinning ivory card over the head showing their one allowed move, 2.5 s, 1.5 s from the hold ring), Knocked Down (X dive kick, 0.6 s), Launched (steam horse, 8 studs up), Stitched (V portrait root 1.2 s, tapestry root 1 s, gold silk threads round the legs). Card stagger (0.3 s per card) shows as a small card pinned to the chest.",
-    "sound": "Record opens: record_open (a punch clack and a ticking clock). Each move recorded: card_punched. Run: program_run (the Engine clattering into gear) and card_fan. Backing the Cards: engine_rewind (gears ratcheting backward). Program spent or Engine broken: engine_rewind falling apart into a spill of cards (played by game code at a lower pitch)."
+ "kit": "Ada_Lovelace",
+ "identity": "The Enchantress of Number: she fights once and writes it down on punch cards, then a ghostly brass Engine fights the same fight again from wherever she left it, while she does something else.",
+ "signature": {
+  "name": "Write the Program",
+  "rule": "Tapping Z with no program casts Record: the card fan, and Record opens for 5 s; the next 3 moves she casts (X, C, V, or an M1 combo as one card) are punched onto cards as they fire normally. Tapping Z with cards loaded casts the Run variant: a brass Engine appears where she stands and executes the cards in order, 0.6 s apart, at 85% power, aimed at the nearest enemy, while she does something else. A program runs once (twice with the Z hold, Backing the Cards), then the cards are blank.",
+  "hud": "Three ivory card slots beside the cooldowns (four Awakened). Blank slots: no program. While Record is open a gold 5 s ring drains round the slots and each recorded move punches its icon into the next slot with a clack. Loaded: the punched cards glow and the Z icon shows a little brass Engine (Z will Run). Running: the Engine icon clacks, the card being read glows, and the slots blank out one by one.",
+  "body_tell": "Record open: she holds a blank card at her chest in her left hand and ticks holes in it with a forefinger (the Recording upper-body overlay, over walking and idling). Each move recorded: she flicks the punched card back over her shoulder (CardPunched overlay). Program loaded: the punched cards fan from her belt. Running: the ghost Engine of brass columns and gear wheels stands where she Ran it, the next card glowing on its face, and the Z tap itself is different (Run: deck slotted over her shoulder, lever hauled down) from Record (riffle, fan, blank card held up).",
+  "marks": "On the field: the Engine (one heavy hit breaks it and cancels the rest of the program) showing its next card. On targets: Ordered (C; a spinning ivory card over the head showing their one allowed move, 2.5 s, 1.5 s from the hold ring), Knocked Down (X dive kick, 0.6 s), Launched (steam horse, 8 studs up), Stitched (V portrait root 1.2 s, tapestry root 1 s, gold silk threads round the legs). Card stagger (0.3 s per card) shows as a small card pinned to the chest.",
+  "sound": "Record opens: record_open (a punch clack and a ticking clock). Each move recorded: card_punched. Run: program_run (the Engine clattering into gear) and card_fan. Backing the Cards: engine_rewind (gears ratcheting backward). Program spent or Engine broken: engine_rewind falling apart into a spill of cards (played by game code at a lower pitch)."
+ },
+ "passive": "Poetical Science: each card in her loaded program gives her +4% damage and 4% faster cooldowns (the HUD slots glow brighter per card); cards the Engine runs while she is more than 25 studs away deal +15% (the Engine's card glows gold). No clip of its own: the Recording and CardPunched overlays carry the state.",
+ "m1": "Kept as v4: an underhand rising lash from a crouch onto her toes, a backhand sidearm lash with the left, a turning lash that circles her on tiptoe, and the reel: hand over hand, leaning back, the target tugged 4 studs in.",
+ "moves": {
+  "Z": {
+   "stage1": "Jacquard Cards, Record (no program): one riffle shuffle (card_riffle), the deck cocked at her left shoulder, a backhand fan of five cards at 0.74 s (card_fan, Light, 0.3 s stagger each, 40 studs, Release), then one blank card plucked back out of the air and held up between two fingers: Record opens (record_open). Lock 1.16 s.",
+   "variants": "Run (program loaded): she reaches back over her shoulder without looking and slots the deck into the ghost Engine clacking up behind her (program_run, hero Engine), both hands on its lever, hauled down with a stamp: the cards fan out past her at 0.61 s (card_fan, Light) and she steps aside presenting it. Lock 0.95 s; the Engine then runs the cards 0.6 s apart.",
+   "recasts": [],
+   "hold": "Backing the Cards: the deck riffled backward (engine_rewind) and run at 0.56 s, then one finger winds a circle: the Engine turns the cards back and runs the program once more 2 s later from the same spot at 60% power.",
+   "tail": "Record: the blank card held at her face a moment longer, then tucked away. Run: she dusts her palms together while the Engine clacks.",
+   "hitstop": "Fan Light (both taps and the hold)",
+   "warning": "The crisp riffle, then the deck cocked at her shoulder; for Run, the Engine clacking up behind her and the lever raised."
   },
-  "passive": "Poetical Science: each card in her loaded program gives her +4% damage and 4% faster cooldowns (the HUD slots glow brighter per card); cards the Engine runs while she is more than 25 studs away deal +15% (the Engine's card glows gold). No clip of its own: the Recording and CardPunched overlays carry the state.",
-  "m1": "Kept as v4: an underhand rising lash from a crouch onto her toes, a backhand sidearm lash with the left, a turning lash that circles her on tiptoe, and the reel: hand over hand, leaning back, the target tugged 4 studs in.",
-  "moves": {
-    "Z": {
-      "stage1": "Jacquard Cards, Record (no program): one riffle shuffle (card_riffle), the deck cocked at her left shoulder, a backhand fan of five cards at 0.74 s (card_fan, Light, 0.3 s stagger each, 40 studs, Release), then one blank card plucked back out of the air and held up between two fingers: Record opens (record_open). Lock 1.16 s.",
-      "variants": "Run (program loaded): she reaches back over her shoulder without looking and slots the deck into the ghost Engine clacking up behind her (program_run, hero Engine), both hands on its lever, hauled down with a stamp: the cards fan out past her at 0.61 s (card_fan, Light) and she steps aside presenting it. Lock 0.95 s; the Engine then runs the cards 0.6 s apart.",
-      "recasts": [],
-      "hold": "Backing the Cards: the deck riffled backward (engine_rewind) and run at 0.56 s, then one finger winds a circle: the Engine turns the cards back and runs the program once more 2 s later from the same spot at 60% power.",
-      "tail": "Record: the blank card held at her face a moment longer, then tucked away. Run: she dusts her palms together while the Engine clacks.",
-      "hitstop": "Fan Light (both taps and the hold)",
-      "warning": "The crisp riffle, then the deck cocked at her shoulder; for Run, the Engine clacking up behind her and the lever raised."
-    },
-    "X": {
-      "stage1": "Flyology: paper wings snap on (wing_snap, hero wings), two flaps up (wing_flap) 30 studs along a slow arc, the right knee cocked at the top, then a straight-legged diving kick at 0.94 s (dive_kick, Heavy, Impact): everyone within 8 studs is knocked down 0.6 s; she lands low. Lock 1.22 s.",
-      "recasts": [
-        {
-          "name": "Take Wing",
-          "desc": "Within 1.0 s of a hit: one great downbeat off the ground (a Light buffet on the fallen), up and over them and a 15-stud glide on to land on her toes. Take wing to get clear (and past 25 studs from a running Engine for Poetical Science's +15%), or stay in for the knockdown follow-up with C or M1.",
-          "new": true
-        }
-      ],
-      "hold": "The steam horse: two fingers to her lips whistling it in (steam_whistle loop), she vaults onto a winged brass horse and charges 40 studs in a straight line, three trampling bounds that launch everyone in the path 8 studs up (Medium each), then hops off as it puffs into steam.",
-      "tail": "She folds the paper wings away behind her and brushes the loose diagrams off her sleeves.",
-      "hitstop": "Dive kick Heavy; Take Wing buffet Light; steam horse bounds Medium",
-      "warning": "The wings snapping on with a flutter of diagrams; the slow arc shows the landing circle."
-    },
-    "C": {
-      "stage1": "No Pretensions to Originate: one finger raised (the order), en garde, a full lunge that shoots the gold thread 30 studs at 0.63 s (thread_lash, Medium, Release); three punches of holes along it (hole_punch) and the first enemy hit is Ordered for 2.5 s (ordered: they can only repeat the last move they used, at 70%). Lock 1.28 s.",
-      "recasts": [
-        {
-          "name": "Pull Taut",
-          "desc": "Within 1.0 s of a hit: the thread pulled taut between both hands, leaning back (thread_yank, Medium, Payoff): the Ordered target is yanked 8 studs to her and staggered 0.6 s, but the Order is spent. Pull now for an M1 combo, or leave them Ordered for 2.5 s at range.",
-          "new": true
-        }
-      ],
-      "hold": "The thread whirled once round her at arm's length and snapped down into a 15-stud ring (ordered, Medium): every enemy inside is Ordered for 1.5 s.",
-      "tail": "A wagging finger: that is all it can do.",
-      "hitstop": "Thread Medium; Pull Taut Medium (Payoff); ring Medium",
-      "warning": "The raised finger and the fencer's en garde; the thread is a thin visible line."
-    },
-    "V": {
-      "stage1": "Twenty-Four Thousand Cards: palms smooth the gold grid flat over the 40-by-20-stud area (grid_glow, it glows 0.8 s), she sits at a phantom loom (hero woven portrait) and the card blizzard begins: four shuttle-and-beater passes, the first at 0.81 s (loom_clack, Light each). Lock 1.42 s.",
-      "recasts": [
-        {
-          "name": "Stitch",
-          "desc": "Any time in the next 1.5 s: three fast passes, then she rises and stamps both palms down: the portrait is stitched now, rooting everyone inside 1.2 s (silk_stitch, Heavy, Payoff). Left alone, the blizzard finishes its 8 passes by itself and stitches at its end, when they may have walked out, but she is free to act.",
-          "new": true
-        }
-      ],
-      "hold": "An upright loom: she rises, throws the shuttle right and left and sweeps both hands up overhead: a 30-stud silk tapestry hangs for 5 s, blocking projectiles and stitching (root 1 s) anyone who walks through it.",
-      "tail": "She straightens and admires it, hands clasped at her chest, cards snowing down.",
-      "hitstop": "Passes Light; Stitch Heavy (Payoff); tapestry Medium",
-      "warning": "The glowing grid for 0.8 s and the loom clack; she is seated and still during the first passes."
-    },
-    "F": {
-      "stage1": "Note G: she sweeps the Engine up behind her (engine_assemble, hero tower, 1.2 s windup), turns its crank twice (program_run), conducts six card volleys into a 60-stud cone hand by hand, each bigger (card_fan; Light, then Medium from the fourth), rises as the three ghost Engines lock in round the target, and drives both palms down into the piston beam at 4.26 s (piston_beam, Ultimate, Payoff): her loaded program runs from three points at once (with none, the 60-stud beam alone). Lock 4.71 s.",
-      "recasts": [],
-      "tail": "She straightens and reads her notes, a little book open in both hands, while the Engine winds down.",
-      "hitstop": "Volleys Light then Medium; piston Ultimate (Payoff)",
-      "warning": "The tower assembling behind her for 1.2 s; the three run points glow before the piston."
-    },
-    "Awaken": {
-      "stage1": "The Engine That Was Built: kneeling, writing Note G on her knee (record_open), the page torn off and flung up (card_fan), she rises turning in card-silk and flings her arms open as the brass Engine stands behind her on its gear legs (engine_assemble, ModelSwap).",
-      "recasts": [],
-      "tail": "She lands and points the Engine at the world, the other hand behind her back.",
-      "hitstop": "None (non-contact)",
-      "warning": "The page flung up and the cards whirling round her."
+  "X": {
+   "stage1": "Flyology: paper wings snap on (wing_snap, hero wings), two flaps up (wing_flap) 30 studs along a slow arc, the right knee cocked at the top, then a straight-legged diving kick at 0.94 s (dive_kick, Heavy, Impact): everyone within 8 studs is knocked down 0.6 s; she lands low. Lock 1.22 s.",
+   "recasts": [
+    {
+     "name": "Take Wing",
+     "desc": "Within 1.0 s of a hit: one great downbeat off the ground (a harmless buffet on the fallen: damage=False), up and over them and a 15-stud glide on to land on her toes. Take wing to get clear (and past 25 studs from a running Engine for Poetical Science's +15%), or stay in for the knockdown follow-up with C or M1.",
+     "new": true
     }
+   ],
+   "hold": "The steam horse: two fingers to her lips whistling it in (steam_whistle loop), she vaults onto a winged brass horse and charges 40 studs in a straight line (release_motion: a 40-stud dash from VFX_Leap to Land), three trampling bounds that launch everyone in the path 8 studs up (Medium each; release_strike: an 8-stud circle at each bound), then hops off as it puffs into steam.",
+   "tail": "She folds the paper wings away behind her and brushes the loose diagrams off her sleeves.",
+   "hitstop": "Dive kick Heavy; Take Wing buffet harmless (damage=False); steam horse bounds Medium",
+   "warning": "The wings snapping on with a flutter of diagrams; the slow arc shows the landing circle."
   },
-  "pairs": [
+  "C": {
+   "stage1": "No Pretensions to Originate: one finger raised (the order), en garde, a full lunge that shoots the gold thread 30 studs at 0.63 s (thread_lash, Medium, Release); three punches of holes along it (hole_punch) and the first enemy hit is Ordered for 2.5 s (ordered: they can only repeat the last move they used, at 70%). Lock 1.28 s.",
+   "recasts": [
     {
-      "setup": "Z Record, then X dive kick, C Order and V portrait recorded onto three cards",
-      "payoff": "Walk 25 studs away and tap Z: the Run variant",
-      "result": "The design combo's ending: the Engine kicks, Orders and weaves them again at 85% power, +15% from Poetical Science because she is far away, while she is free to fight elsewhere."
-    },
-    {
-      "setup": "C No Pretensions: the target is Ordered (2.5 s, only their last move allowed)",
-      "payoff": "Pull Taut within 1.0 s",
-      "result": "They are yanked 8 studs into her M1 range with the Payoff hitstop and a 0.6 s stagger, straight into M1 x3."
-    },
-    {
-      "setup": "X Flyology dive kick: knocked down 0.6 s",
-      "payoff": "C No Pretensions at the fallen target",
-      "result": "A grounded target cannot sidestep the thread; the Order lands and their get-up options shrink to their one move."
-    },
-    {
-      "setup": "C hold: the 15-stud ring Orders a whole group for 1.5 s",
-      "payoff": "V Twenty-Four Thousand Cards, then Stitch at once",
-      "result": "The Ordered group cannot use their escape moves to leave the grid; the Stitch roots them all 1.2 s with the Payoff hitstop."
-    },
-    {
-      "setup": "Record X, C and V (a three-card program)",
-      "payoff": "F Note G",
-      "result": "The piston runs the whole program from three points round the nearest enemy at full power: three kicks, three Orders and three portraits crossing on one target (Ultimate, Payoff)."
+     "name": "Pull Taut",
+     "desc": "Within 1.0 s of a hit: the thread pulled taut between both hands, leaning back (thread_yank, Medium, Payoff): the Ordered target is yanked 8 studs to her and staggered 0.6 s, but the Order is spent. Pull now for an M1 combo, or leave them Ordered for 2.5 s at range.",
+     "new": true
     }
-  ],
-  "status": [
-    {"id": "Ada_Lovelace_Recording", "on": "self", "icon": "Blank card with a gold 5 s ring", "duration_s": 5, "sound": "ada_lovelace/record_open", "desc": "Record is open: her next 3 moves are punched onto cards (Recording overlay; CardPunched on each)."},
-    {"id": "Ada_Lovelace_Program", "on": "self", "icon": "Punched cards with a brass Engine", "duration_s": null, "sound": "ada_lovelace/card_punched", "desc": "A program is loaded (1-3 cards, 4 Awakened): +4% damage and 4% faster cooldowns per card; Z will Run."},
-    {"id": "Ada_Lovelace_Engine", "on": "zone", "icon": "Brass gear Engine with its next card glowing", "duration_s": 2, "sound": "ada_lovelace/program_run", "desc": "The Engine stands where she Ran it and runs the cards 0.6 s apart; one heavy hit breaks it and cancels the rest."},
-    {"id": "Ada_Lovelace_Ordered", "on": "target", "icon": "Spinning ivory card showing one move", "duration_s": 2.5, "sound": "ada_lovelace/ordered", "desc": "Only the last move used is allowed (at 70%); M1, blocking and movement still work. 1.5 s from the hold ring, 3.5 s Awakened."},
-    {"id": "Ada_Lovelace_KnockedDown", "on": "target", "icon": "Paper wing", "duration_s": 0.6, "sound": "ada_lovelace/dive_kick", "desc": "X dive kick knockdown."},
-    {"id": "Ada_Lovelace_Stitched", "on": "target", "icon": "Gold silk threads round the legs", "duration_s": 1.2, "sound": "ada_lovelace/silk_stitch", "desc": "Rooted in the woven portrait (1 s from walking through the tapestry)."},
-    {"id": "Ada_Lovelace_CardStagger", "on": "target", "icon": "Small card pinned to the chest", "duration_s": 0.3, "sound": "ada_lovelace/card_fan", "desc": "0.3 s stagger per card from Z and F volleys."}
-  ],
-  "sounds": [
-    {"id": "ada_lovelace/card_riffle", "group": "telegraph", "desc": "A crisp riffle shuffle of stiff ivory cards."},
-    {"id": "ada_lovelace/wing_snap", "group": "telegraph", "desc": "Paper and silk wings snapping open with a flutter of loose pages."},
-    {"id": "ada_lovelace/steam_whistle", "group": "telegraph", "desc": "A two-finger whistle answered by a brass steam whistle and hooves on cobbles."},
-    {"id": "ada_lovelace/grid_glow", "group": "telegraph", "desc": "A rising glassy hum as the gold grid lays itself flat."},
-    {"id": "ada_lovelace/engine_assemble", "group": "telegraph", "desc": "Gears, columns and number wheels assembling out of light: a deep mechanical swell."},
-    {"id": "ada_lovelace/card_fan", "group": "swing", "desc": "A fan of cards flung: a sharp paper whoosh with a flick."},
-    {"id": "ada_lovelace/wing_flap", "group": "swing", "desc": "A big papery wingbeat."},
-    {"id": "ada_lovelace/thread_lash", "group": "swing", "desc": "A taut golden thread whipping out with a high singing twang."},
-    {"id": "ada_lovelace/loom_clack", "group": "swing", "desc": "A loom's shuttle and beater: a wooden clack-clack."},
-    {"id": "ada_lovelace/dive_kick", "group": "impact", "desc": "A heavy stomp into the ground with a burst of paper."},
-    {"id": "ada_lovelace/hole_punch", "group": "impact", "desc": "A crisp card-punch chunk."},
-    {"id": "ada_lovelace/thread_yank", "group": "impact", "desc": "The thread pulled taut: a low twang and a jerk."},
-    {"id": "ada_lovelace/silk_stitch", "group": "impact", "desc": "A fast silk zip ending in a soft woven thump."},
-    {"id": "ada_lovelace/piston_beam", "group": "impact", "desc": "A huge steam piston slam with a bright humming beam."},
-    {"id": "ada_lovelace/payoff", "group": "payoff", "desc": "Payoff sting: a quick run of number wheels clicking into place and a brass bell."},
-    {"id": "ada_lovelace/hero_Z", "group": "payoff", "desc": "The ghost Engine clacking into place behind her."},
-    {"id": "ada_lovelace/hero_X", "group": "payoff", "desc": "Paper wings unfolding with a rustle of diagrams."},
-    {"id": "ada_lovelace/hero_V", "group": "payoff", "desc": "The woven portrait appearing: a loom chord and silk shimmer."},
-    {"id": "ada_lovelace/hero_F", "group": "payoff", "desc": "The 35-stud Analytical Engine tower: a cathedral of clockwork."},
-    {"id": "ada_lovelace/hero_Awaken", "group": "payoff", "desc": "The brass Engine standing up on its gear legs."},
-    {"id": "ada_lovelace/record_open", "group": "state", "desc": "Record opens: a punch clack and a ticking clock."},
-    {"id": "ada_lovelace/card_punched", "group": "state", "desc": "One card punched and slotted: a clack and a little chime."},
-    {"id": "ada_lovelace/program_run", "group": "state", "desc": "Run: the Engine clattering into gear and reading the first card."},
-    {"id": "ada_lovelace/engine_rewind", "group": "state", "desc": "Backing the Cards: gears ratcheting backward."},
-    {"id": "ada_lovelace/ordered", "group": "state", "desc": "Ordered: a card flipping over with a stern tick."}
-  ]
+   ],
+   "hold": "The thread whirled once round her at arm's length and snapped down into a 15-stud ring (ordered, Medium): every enemy inside is Ordered for 1.5 s (release_strike: a 15-stud circle round her).",
+   "tail": "A wagging finger: that is all it can do.",
+   "hitstop": "Thread Medium; Pull Taut Medium (Payoff); ring Medium",
+   "warning": "The raised finger and the fencer's en garde; the thread is a thin visible line."
+  },
+  "V": {
+   "stage1": "Twenty-Four Thousand Cards: palms smooth the gold grid flat over the 40-by-20-stud area (grid_glow, it glows 0.8 s), she sits at a phantom loom (hero woven portrait) and the card blizzard begins: four shuttle-and-beater passes, the first at 0.81 s (loom_clack, Light each). Lock 1.42 s.",
+   "recasts": [
+    {
+     "name": "Stitch",
+     "desc": "Any time in the next 1.5 s: three fast passes, then she rises and stamps both palms down: the portrait is stitched now, rooting everyone inside 1.2 s (silk_stitch, Heavy, Payoff). Left alone, the blizzard finishes its 8 passes by itself and stitches at its end, when they may have walked out, but she is free to act.",
+     "new": true
+    }
+   ],
+   "hold": "An upright loom: she rises, throws the shuttle right and left and sweeps both hands up overhead: a 30-stud silk tapestry hangs for 5 s (release_strike: a line 30 studs wide, 25 studs out), blocking projectiles and stitching (root 1 s) anyone who walks through it.",
+   "tail": "She straightens and admires it, hands clasped at her chest, cards snowing down.",
+   "hitstop": "Passes Light; Stitch Heavy (Payoff); tapestry Medium",
+   "warning": "The glowing grid for 0.8 s and the loom clack; she is seated and still during the first passes."
+  },
+  "F": {
+   "stage1": "Note G: she sweeps the Engine up behind her (engine_assemble, hero tower, 1.2 s windup), turns its crank twice (program_run), conducts six card volleys into a 60-stud cone hand by hand, each bigger (card_fan; Light, then Medium from the fourth), rises as the three ghost Engines lock in round the target, and drives both palms down into the piston beam at 4.26 s (piston_beam, Ultimate, Payoff): her loaded program runs from three points at once (with none, the 60-stud beam alone). Lock 4.71 s.",
+   "recasts": [],
+   "tail": "She straightens and reads her notes, a little book open in both hands, while the Engine winds down.",
+   "hitstop": "Volleys Light then Medium; piston Ultimate (Payoff)",
+   "warning": "The tower assembling behind her for 1.2 s; the three run points glow before the piston."
+  },
+  "Awaken": {
+   "stage1": "The Engine That Was Built: kneeling, writing Note G on her knee (record_open), the page torn off and flung up (card_fan), she rises turning in card-silk and flings her arms open as the brass Engine stands behind her on its gear legs (engine_assemble, ModelSwap).",
+   "recasts": [],
+   "tail": "She lands and points the Engine at the world, the other hand behind her back.",
+   "hitstop": "None (non-contact)",
+   "warning": "The page flung up and the cards whirling round her."
+  }
+ },
+ "pairs": [
+  {
+   "setup": "Z Record, then X dive kick, C Order and V portrait recorded onto three cards",
+   "payoff": "Walk 25 studs away and tap Z: the Run variant",
+   "result": "The design combo's ending: the Engine kicks, Orders and weaves them again at 85% power, +15% from Poetical Science because she is far away, while she is free to fight elsewhere."
+  },
+  {
+   "setup": "C No Pretensions: the target is Ordered (2.5 s, only their last move allowed)",
+   "payoff": "Pull Taut within 1.0 s",
+   "result": "They are yanked 8 studs into her M1 range with the Payoff hitstop and a 0.6 s stagger, straight into M1 x3."
+  },
+  {
+   "setup": "X Flyology dive kick: knocked down 0.6 s",
+   "payoff": "C No Pretensions at the fallen target",
+   "result": "A grounded target cannot sidestep the thread; the Order lands and their get-up options shrink to their one move."
+  },
+  {
+   "setup": "C hold: the 15-stud ring Orders a whole group for 1.5 s",
+   "payoff": "V Twenty-Four Thousand Cards, then Stitch at once",
+   "result": "The Ordered group cannot use their escape moves to leave the grid; the Stitch roots them all 1.2 s with the Payoff hitstop."
+  },
+  {
+   "setup": "Record X, C and V (a three-card program)",
+   "payoff": "F Note G",
+   "result": "The piston runs the whole program from three points round the nearest enemy at full power: three kicks, three Orders and three portraits crossing on one target (Ultimate, Payoff)."
+  }
+ ],
+ "status": [
+  {
+   "id": "Ada_Lovelace_Recording",
+   "on": "self",
+   "icon": "Blank card with a gold 5 s ring",
+   "duration_s": 5,
+   "sound": "ada_lovelace/record_open",
+   "desc": "Record is open: her next 3 moves are punched onto cards (Recording overlay; CardPunched on each)."
+  },
+  {
+   "id": "Ada_Lovelace_Program",
+   "on": "self",
+   "icon": "Punched cards with a brass Engine",
+   "duration_s": null,
+   "sound": "ada_lovelace/card_punched",
+   "desc": "A program is loaded (1-3 cards, 4 Awakened): +4% damage and 4% faster cooldowns per card; Z will Run."
+  },
+  {
+   "id": "Ada_Lovelace_Engine",
+   "on": "zone",
+   "icon": "Brass gear Engine with its next card glowing",
+   "duration_s": 2,
+   "sound": "ada_lovelace/program_run",
+   "desc": "The Engine stands where she Ran it and runs the cards 0.6 s apart; one heavy hit breaks it and cancels the rest."
+  },
+  {
+   "id": "Ada_Lovelace_Ordered",
+   "on": "target",
+   "icon": "Spinning ivory card showing one move",
+   "duration_s": 2.5,
+   "sound": "ada_lovelace/ordered",
+   "desc": "Only the last move used is allowed (at 70%); M1, blocking and movement still work. 1.5 s from the hold ring, 3.5 s Awakened."
+  },
+  {
+   "id": "Ada_Lovelace_KnockedDown",
+   "on": "target",
+   "icon": "Paper wing",
+   "duration_s": 0.6,
+   "sound": "ada_lovelace/dive_kick",
+   "desc": "X dive kick knockdown."
+  },
+  {
+   "id": "Ada_Lovelace_Stitched",
+   "on": "target",
+   "icon": "Gold silk threads round the legs",
+   "duration_s": 1.2,
+   "sound": "ada_lovelace/silk_stitch",
+   "desc": "Rooted in the woven portrait (1 s from walking through the tapestry)."
+  },
+  {
+   "id": "Ada_Lovelace_CardStagger",
+   "on": "target",
+   "icon": "Small card pinned to the chest",
+   "duration_s": 0.3,
+   "sound": "ada_lovelace/card_fan",
+   "desc": "0.3 s stagger per card from Z and F volleys."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "ada_lovelace/card_riffle",
+   "group": "telegraph",
+   "desc": "A crisp riffle shuffle of stiff ivory cards."
+  },
+  {
+   "id": "ada_lovelace/wing_snap",
+   "group": "telegraph",
+   "desc": "Paper and silk wings snapping open with a flutter of loose pages."
+  },
+  {
+   "id": "ada_lovelace/steam_whistle",
+   "group": "telegraph",
+   "desc": "A two-finger whistle answered by a brass steam whistle and hooves on cobbles."
+  },
+  {
+   "id": "ada_lovelace/grid_glow",
+   "group": "telegraph",
+   "desc": "A rising glassy hum as the gold grid lays itself flat."
+  },
+  {
+   "id": "ada_lovelace/engine_assemble",
+   "group": "telegraph",
+   "desc": "Gears, columns and number wheels assembling out of light: a deep mechanical swell."
+  },
+  {
+   "id": "ada_lovelace/card_fan",
+   "group": "swing",
+   "desc": "A fan of cards flung: a sharp paper whoosh with a flick."
+  },
+  {
+   "id": "ada_lovelace/wing_flap",
+   "group": "swing",
+   "desc": "A big papery wingbeat."
+  },
+  {
+   "id": "ada_lovelace/thread_lash",
+   "group": "swing",
+   "desc": "A taut golden thread whipping out with a high singing twang."
+  },
+  {
+   "id": "ada_lovelace/loom_clack",
+   "group": "swing",
+   "desc": "A loom's shuttle and beater: a wooden clack-clack."
+  },
+  {
+   "id": "ada_lovelace/dive_kick",
+   "group": "impact",
+   "desc": "A heavy stomp into the ground with a burst of paper."
+  },
+  {
+   "id": "ada_lovelace/hole_punch",
+   "group": "impact",
+   "desc": "A crisp card-punch chunk."
+  },
+  {
+   "id": "ada_lovelace/thread_yank",
+   "group": "impact",
+   "desc": "The thread pulled taut: a low twang and a jerk."
+  },
+  {
+   "id": "ada_lovelace/silk_stitch",
+   "group": "impact",
+   "desc": "A fast silk zip ending in a soft woven thump."
+  },
+  {
+   "id": "ada_lovelace/piston_beam",
+   "group": "impact",
+   "desc": "A huge steam piston slam with a bright humming beam."
+  },
+  {
+   "id": "ada_lovelace/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a quick run of number wheels clicking into place and a brass bell."
+  },
+  {
+   "id": "ada_lovelace/hero_Z",
+   "group": "payoff",
+   "desc": "The ghost Engine clacking into place behind her."
+  },
+  {
+   "id": "ada_lovelace/hero_X",
+   "group": "payoff",
+   "desc": "Paper wings unfolding with a rustle of diagrams."
+  },
+  {
+   "id": "ada_lovelace/hero_V",
+   "group": "payoff",
+   "desc": "The woven portrait appearing: a loom chord and silk shimmer."
+  },
+  {
+   "id": "ada_lovelace/hero_F",
+   "group": "payoff",
+   "desc": "The 35-stud Analytical Engine tower: a cathedral of clockwork."
+  },
+  {
+   "id": "ada_lovelace/hero_Awaken",
+   "group": "payoff",
+   "desc": "The brass Engine standing up on its gear legs."
+  },
+  {
+   "id": "ada_lovelace/record_open",
+   "group": "state",
+   "desc": "Record opens: a punch clack and a ticking clock."
+  },
+  {
+   "id": "ada_lovelace/card_punched",
+   "group": "state",
+   "desc": "One card punched and slotted: a clack and a little chime."
+  },
+  {
+   "id": "ada_lovelace/program_run",
+   "group": "state",
+   "desc": "Run: the Engine clattering into gear and reading the first card."
+  },
+  {
+   "id": "ada_lovelace/engine_rewind",
+   "group": "state",
+   "desc": "Backing the Cards: gears ratcheting backward."
+  },
+  {
+   "id": "ada_lovelace/ordered",
+   "group": "state",
+   "desc": "Ordered: a card flipping over with a stern tick."
+  }
+ ]
 }

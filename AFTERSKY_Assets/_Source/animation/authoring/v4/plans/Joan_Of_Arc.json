@@ -31,7 +31,7 @@
   },
   "C": {
    "stage1": "Castable while stunned or rooted. Struck and hunched, she grips the bolt and strains (0.35 s, the tell), then wrenches it free at 0.67 s in a burst of light and lily petals: every stun, root, slow and damage-over-time is cleansed and she heals 10% max health (+2% per Faith; Heard: allies within 15 studs too). The petal burst shoves anyone at arm's length off her (6 studs): a harmless window (damage=False), no damage. She ends with the bolt cocked behind her head. Lock 0.97 s.",
-   "hold": "C_Charge, leave it in (up to 2 s): hunched and gripping the bolt, 30% less damage taken; release (C_Release) wrenches and throws at once, +1 tier if she was hit during the hold (the move's release_strike: the 50-stud hurl).",
+   "hold": "C_Charge, leave it in (up to 2 s): hunched and gripping the bolt, 30% less damage taken; release (C_Release) wrenches and throws at once, +1 tier if she was hit during the hold (the move's release_strike: the 50-stud hurl only, at its Release marker with times [0.0]; the petal burst before it stays harmless).",
    "recasts": [
     {
      "name": "Hurl",

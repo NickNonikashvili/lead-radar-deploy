@@ -301,8 +301,9 @@ C = Move(
              "and cocks it (stage 1, 0.95 s); recast: Hurl, 50 studs; tail: hand on the wound."),
     # stage 1: the petal burst only shoves her free - a harmless window (the heal and cleanse are its effect)
     strike=strike("circle", knock="back", power=0, radius=6, damage=False, note="the petal burst"),
-    # the hold's release wrenches and throws at once (+1 tier if she was hit during the hold)
-    release_strike=strike("line", knock="none", power=10, reach=50, width=5, at="Release", stagger=0.4,
+    # the hold's release wrenches and throws at once (+1 tier if she was hit during the hold): only the hurl, at its
+    # Release marker, deals damage - the petal burst's window before it is left out of the times
+    release_strike=strike("line", knock="none", power=10, at="Release", times=[0.0], reach=50, width=5, stagger=0.4,
                           plus_tier_if_hit=True),
     hold_fx=[FX("shield", anchor="root", radius=6, dur=0.4, loop=True, color="main"),
              FX("charge", anchor="hand_l", size=1.8, dur=0.4, loop=True, color="second")],

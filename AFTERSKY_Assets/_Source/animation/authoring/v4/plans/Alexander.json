@@ -17,7 +17,8 @@
    "recasts": [],
    "tail": "Blade held high while the severed gold cords hang in the air and fade.",
    "hitstop": "The cleave Medium; the hold chop Heavy",
-   "warning": "The blade coiled at his hip with the blade_coil cord-creak and the dark 120-degree arc on the ground."
+   "warning": "The blade coiled at his hip with the blade_coil cord-creak and the dark 120-degree arc on the ground.",
+   "hold": "After the 0.8 s coil, the vertical chop splits a 50-stud seam through walls and up to 2 constructs, throwing enemies on either side 10 studs apart (tier 3). Its own release strike: the 50-stud line at VFX_Seam instead of the 22-stud cone."
   },
   "X": {
    "stage1": "Sword up into the sun-flash (Bucephalus bursts out), a crouch and a vault into the saddle, three galloping strides down the 45-stud lane, blade levelled; unstoppable, enemies in the path flung 10 studs aside (Light, each Conquered): lock 1.03 s.",
@@ -37,7 +38,8 @@
    "recasts": [],
    "tail": "Head bowed while the birds devour the streets and the city fills with light.",
    "hitstop": "Bird strikes Light (six ticks)",
-   "warning": "The pale gold street grid on the ground for 0.8 s, with the hiss of barley being sown."
+   "warning": "The pale gold street grid on the ground for 0.8 s, with the hiss of barley being sown.",
+   "hold": "All Conquest spent to cast the barley up to 40 studs away and found the city there; each stack adds a bird wave (5+ makes it tier 4). Its own release strike: the birds over the far city."
   },
   "V": {
    "stage1": "The sword levelled at the King while the gold line locks on (0.6 s), the wedge charge with the Companions behind (super armour), the left arm flinging riders 15 studs aside twice (Light), the flying thrust into the King (Heavy, knockdown 0.6 s), landing past him: lock 1.42 s.",
@@ -49,8 +51,9 @@
     }
    ],
    "tail": "He straightens over the King, blade lowered, the ghost banners snapping past.",
-   "hitstop": "Riders flung Light; the thrust Heavy; Over the King Heavy + Payoff; Caught Heavy + Payoff",
-   "warning": "The 0.6 s gold line from his blade to the King, with the gold_line hum and a crown outline over the King."
+   "hitstop": "Riders flung Light; the thrust Heavy; Over the King Heavy + Payoff; Open the Ranks (hold): the closing of the ranks is a harmless window (damage=False: the effect lands, no damage, no hitstop); Caught Heavy + Payoff",
+   "warning": "The 0.6 s gold line from his blade to the King, with the gold_line hum and a crown outline over the King.",
+   "hold": "Open the Ranks (up to 1.5 s): he stands aside with the gate of pikes open; the first charge, dash or projectile at him passes harmlessly through and the attacker is caught on the sarissas (V_Caught, 0.8 s stun). The release itself stays put (release_motion=False, no 70-stud charge) and its closing is harmless (damage=False); the catch is the V_Caught extra."
   },
   "F": {
    "stage1": "One tear brushed away and the blade raised to the Vergina sun (1.2 s windup, interruptible by a knockdown), a full circle with the blade that sends gold roads to every enemy within 70 studs (super armour from here), a gallop on Bucephalus while, 1 s after the roads, a spectral general rides each one down (Heavy, knockdown), a spring from the saddle into a front flip and the sun-burst thrust on the healthiest enemy (Ultimate + Payoff, 1.2 s stun): lock 3.32 s.",

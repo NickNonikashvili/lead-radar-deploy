@@ -13,11 +13,11 @@
  "m1": "The four hours of the day are kept: a rising palm thrust up from the hip, a setting palm chopped down from above, a low turn with the sun disc flung out flat, and the crook and the flail torn open from the crossed arms in one big X. Day: the finisher burns; Night: it pulls the target 5 studs to him. No hold M1 in the design text, so none was added.",
  "moves": {
   "Z": {
-   "stage1": "Night (the plain tap): the left hand sights, the right draws a lapis harpoon low from behind his hip (the rope of stars creaks: the warning, sun_who_sails/star_rope) and hurls it flat: 70 studs, tethering the first enemy hit for 2 s (tier 3). Lock 0.97 s. Day (Z_Day): he sights, takes a spear of light from the sky (sky_spear), cocks it and hurls a 90-stud sunbeam that pierces the whole line and burns (tier 3, sunspear); tail: one knee, the left palm raised to the sun.",
+   "stage1": "Night (the plain tap): the left hand sights, the right draws a lapis harpoon low from behind his hip (the rope of stars creaks: the warning, sun_who_sails/star_rope) and hurls it flat: 70 studs, tethering the first enemy hit for 2 s (tier 3). Lock 0.97 s. Day (Z_Day): he sights, takes a spear of light from the sky (sky_spear), cocks it and hurls a 90-stud sunbeam that pierces the whole line and burns (tier 3, sunspear); tail: one knee, the left palm raised to the sun. Hold version, Night (release_motion): he hauls himself 60 studs along the rope of stars to the target instead.",
    "recasts": [
     {
      "name": "Haul Them In",
-     "desc": "Night, on hit, 1.5 s window (the tether lasts 2 s): both hands seize the rope of stars and he heaves back with his whole body: the target is hauled 20 studs to him (tier 3; Payoff on a pinned or knocked-down target). Choice: drag them into his M1 or V ring now, or leave them on the rope, free to run it out or break line of sight, with the 20% refund.",
+     "desc": "Night, on hit, 1.5 s window, re-offered for the tether's full 2 s (reoffer): both hands seize the rope of stars and he heaves back with his whole body: the target is hauled 20 studs to him (tier 3; Payoff on a pinned or knocked-down target). Choice: drag them into his M1 or V ring now, or leave them on the rope, free to run it out or break line of sight, with the 20% refund.",
      "new": false
     }
    ],
@@ -39,7 +39,7 @@
    "warning": "The boat forming with a timber creak and a bell; the route is a straight line."
   },
   "C": {
-   "stage1": "Day (the plain tap): two fingers to his brow (the Eye wakes with a growl: the warning, eye_wake), the Eye flung out as a lioness of fire (lioness) onto the enemy under his cursor within 60 studs, and three commands: a clawing swipe left, one right, and the two-handed pounce (tier 4; the last knocks down 0.8 s). Lock 1.31 s. Night (C_Night): the Eye becomes a burning cobra that coils round him or an ally within 40 studs for 4 s (a 15% max health shield), spitting fire at their attackers (tier 2 each, cobra); the hand spirals round his waist and the forearm rises as the hood.",
+   "stage1": "Day (the plain tap): two fingers to his brow (the Eye wakes with a growl: the warning, eye_wake), the Eye flung out as a lioness of fire (lioness) onto the enemy under his cursor within 60 studs, and three commands: a clawing swipe left, one right, and the two-handed pounce (tier 4; the last knocks down 0.8 s). Lock 1.31 s. Night (C_Night): the Eye becomes a burning cobra that coils round him or an ally within 40 studs for 4 s (a 15% max health shield), spitting fire at their attackers (tier 2 each, cobra); the hand spirals round his waist and the forearm rises as the hood. Hold version (release_strike, damage=False): the red beer poured as a 25-stud lake for 5 s.",
    "recasts": [
     {
      "name": "Let Her Rage",
@@ -52,7 +52,7 @@
    "warning": "Two fingers to his brow with a rising growl, then a roar as the lioness leaps (Night: a hiss)."
   },
   "V": {
-   "stage1": "Night (the plain tap): one palm flat on the ground wakes the chaos serpent's coils in a 35-stud ring within 70 studs (coils), he rises lifting both hands as the knives glint over it (0.8 s ahead: the warning, knives) and hammers both fists down: the knives pin every enemy inside (tier 5, root 1.5 s). Lock 1.2 s. Day (V_Day): both palms raised to the noon sky as the blades glint (noon_blades), thrown down and wide as a burning ring falls, the fists hauled in as it collapses inward, pulling enemies 12 studs to the centre (tier 5).",
+   "stage1": "Night (the plain tap): one palm flat on the ground wakes the chaos serpent's coils in a 35-stud ring within 70 studs (coils), he rises lifting both hands as the knives glint over it (0.8 s ahead: the warning, knives) and hammers both fists down: the knives pin every enemy inside (tier 5, root 1.5 s). Lock 1.2 s. Day (V_Day): both palms raised to the noon sky as the blades glint (noon_blades), thrown down and wide as a burning ring falls, the fists hauled in as it collapses inward, pulling enemies 12 studs to the centre (tier 5). Hold version (release_strike): the dial jumped to the next Sunset or Sunrise and both versions fired at once, pin and pull (80% damage each).",
    "recasts": [
     {
      "name": "The Ring Drawn Tight",
@@ -112,44 +112,231 @@
   }
  ],
  "status": [
-  {"id": "Sun_Hour", "on": "self", "icon": "The 12-hour dial with the gold boat on the current hour", "duration_s": null, "sound": "sun_who_sails/hour_tick", "desc": "The hour: Day (1-6) burns, Night (7-12) coils and pins with 15% less damage taken."},
-  {"id": "Sun_Day", "on": "self", "icon": "A gold sun disc", "duration_s": null, "sound": "sun_who_sails/sunrise", "desc": "Day hours: +15% damage, burns 3 s; the Day face of each move."},
-  {"id": "Sun_Night", "on": "self", "icon": "A lapis ring of stars", "duration_s": null, "sound": "sun_who_sails/sunset", "desc": "Night hours: moves coil and pin, 15% less damage taken; the Night face of each move."},
-  {"id": "Sun_Age", "on": "self", "icon": "The age bar under the dial", "duration_s": null, "sound": "sun_who_sails/hour_tick", "desc": "Passive: +2% damage reduction per hour since Sunrise (max +22%); he idles old, leaning on an unseen staff, late in the dial."},
-  {"id": "Sun_Sunrise", "on": "self", "icon": "A rising sun with rays", "duration_s": 3, "sound": "sun_who_sails/sunrise", "desc": "Passing hour 12: 30-stud flare (tier 2), cleanse, heal 8%, 20% faster for 3 s."},
-  {"id": "Sun_Burn", "on": "target", "icon": "A gold heat shimmer", "duration_s": 3, "sound": "sun_who_sails/sunspear", "desc": "Day hits burn for 3 s."},
-  {"id": "Sun_Tether", "on": "target", "icon": "A rope of stars to his hand", "duration_s": 2, "sound": "sun_who_sails/harpoon", "desc": "Z Night: tethered; Haul Them In pulls them 20 studs. Broken by 70 studs or line of sight."},
-  {"id": "Sun_Pinned", "on": "target", "icon": "A white-gold knife at their feet", "duration_s": 1.5, "sound": "sun_who_sails/knives", "desc": "V Night: rooted 1.5 s (ended early by The Ring Drawn Tight's pull)."},
-  {"id": "Sun_Glint", "on": "zone", "icon": "A 35-stud ring of glinting knives", "duration_s": 0.8, "sound": "sun_who_sails/knives", "desc": "V: where the knives (or noon blades) fall in 0.8 s: leave it."},
-  {"id": "Sun_Knockdown", "on": "target", "icon": "A lioness paw", "duration_s": 0.8, "sound": "sun_who_sails/lioness", "desc": "C Day: the last pounce (and Let Her Rage) knocks down."},
-  {"id": "Sun_Cobra", "on": "target", "icon": "A rearing blue cobra", "duration_s": 4, "sound": "sun_who_sails/cobra", "desc": "C Night on him or an ally: a 15% max health shield; the cobra spits fire at attackers (tier 2)."},
-  {"id": "Sun_RedBeer", "on": "zone", "icon": "A shining red lake", "duration_s": 5, "sound": "sun_who_sails/eye_wake", "desc": "C hold: enemies inside are drowsy: 35% slower, moves 0.3 s slower to come out."},
-  {"id": "Sun_Gates", "on": "zone", "icon": "Twelve glowing gates in a 120-stud ring", "duration_s": 12, "sound": "sun_who_sails/night_fall", "desc": "F: serpent strikes (0.8 s markers), sunfire rings (0.6 s), the dawn glow (1.2 s)."}
+  {
+   "id": "Sun_Hour",
+   "on": "self",
+   "icon": "The 12-hour dial with the gold boat on the current hour",
+   "duration_s": null,
+   "sound": "sun_who_sails/hour_tick",
+   "desc": "The hour: Day (1-6) burns, Night (7-12) coils and pins with 15% less damage taken."
+  },
+  {
+   "id": "Sun_Day",
+   "on": "self",
+   "icon": "A gold sun disc",
+   "duration_s": null,
+   "sound": "sun_who_sails/sunrise",
+   "desc": "Day hours: +15% damage, burns 3 s; the Day face of each move."
+  },
+  {
+   "id": "Sun_Night",
+   "on": "self",
+   "icon": "A lapis ring of stars",
+   "duration_s": null,
+   "sound": "sun_who_sails/sunset",
+   "desc": "Night hours: moves coil and pin, 15% less damage taken; the Night face of each move."
+  },
+  {
+   "id": "Sun_Age",
+   "on": "self",
+   "icon": "The age bar under the dial",
+   "duration_s": null,
+   "sound": "sun_who_sails/hour_tick",
+   "desc": "Passive: +2% damage reduction per hour since Sunrise (max +22%); he idles old, leaning on an unseen staff, late in the dial."
+  },
+  {
+   "id": "Sun_Sunrise",
+   "on": "self",
+   "icon": "A rising sun with rays",
+   "duration_s": 3,
+   "sound": "sun_who_sails/sunrise",
+   "desc": "Passing hour 12: 30-stud flare (tier 2), cleanse, heal 8%, 20% faster for 3 s."
+  },
+  {
+   "id": "Sun_Burn",
+   "on": "target",
+   "icon": "A gold heat shimmer",
+   "duration_s": 3,
+   "sound": "sun_who_sails/sunspear",
+   "desc": "Day hits burn for 3 s."
+  },
+  {
+   "id": "Sun_Tether",
+   "on": "target",
+   "icon": "A rope of stars to his hand",
+   "duration_s": 2,
+   "sound": "sun_who_sails/harpoon",
+   "desc": "Z Night: tethered; Haul Them In pulls them 20 studs. Broken by 70 studs or line of sight."
+  },
+  {
+   "id": "Sun_Pinned",
+   "on": "target",
+   "icon": "A white-gold knife at their feet",
+   "duration_s": 1.5,
+   "sound": "sun_who_sails/knives",
+   "desc": "V Night: rooted 1.5 s (ended early by The Ring Drawn Tight's pull)."
+  },
+  {
+   "id": "Sun_Glint",
+   "on": "zone",
+   "icon": "A 35-stud ring of glinting knives",
+   "duration_s": 0.8,
+   "sound": "sun_who_sails/knives",
+   "desc": "V: where the knives (or noon blades) fall in 0.8 s: leave it."
+  },
+  {
+   "id": "Sun_Knockdown",
+   "on": "target",
+   "icon": "A lioness paw",
+   "duration_s": 0.8,
+   "sound": "sun_who_sails/lioness",
+   "desc": "C Day: the last pounce (and Let Her Rage) knocks down."
+  },
+  {
+   "id": "Sun_Cobra",
+   "on": "target",
+   "icon": "A rearing blue cobra",
+   "duration_s": 4,
+   "sound": "sun_who_sails/cobra",
+   "desc": "C Night on him or an ally: a 15% max health shield; the cobra spits fire at attackers (tier 2)."
+  },
+  {
+   "id": "Sun_RedBeer",
+   "on": "zone",
+   "icon": "A shining red lake",
+   "duration_s": 5,
+   "sound": "sun_who_sails/eye_wake",
+   "desc": "C hold: enemies inside are drowsy: 35% slower, moves 0.3 s slower to come out."
+  },
+  {
+   "id": "Sun_Gates",
+   "on": "zone",
+   "icon": "Twelve glowing gates in a 120-stud ring",
+   "duration_s": 12,
+   "sound": "sun_who_sails/night_fall",
+   "desc": "F: serpent strikes (0.8 s markers), sunfire rings (0.6 s), the dawn glow (1.2 s)."
+  }
  ],
  "sounds": [
-  {"id": "sun_who_sails/hour_tick", "group": "state", "desc": "Signature: a soft gong each hour, one step along the scale round the dial."},
-  {"id": "sun_who_sails/sunset", "group": "state", "desc": "Signature: hour 7, a low boat horn under a falling note (Sunset overlay; the old man at the Awakening)."},
-  {"id": "sun_who_sails/sunrise", "group": "state", "desc": "Signature: passing hour 12, a rising chime and a bright choir swell (Sunrise overlay; F's change; the Awakening)."},
-  {"id": "sun_who_sails/shimmer", "group": "state", "desc": "Passive: an M1 passing through him as heat shimmer, a wavering whoosh."},
-  {"id": "sun_who_sails/payoff", "group": "payoff", "desc": "Payoff sting: a bright sistrum shake over a deep gong."},
-  {"id": "sun_who_sails/star_rope", "group": "telegraph", "desc": "Z Night warning: the harpoon drawn, a rope of stars creaking and twinkling."},
-  {"id": "sun_who_sails/harpoon", "group": "swing", "desc": "Z Night: the harpoon hurled flat and biting, the rope snapping taut."},
-  {"id": "sun_who_sails/haul", "group": "impact", "desc": "Z Night recast: a full-body heave and the rope of stars singing as the target comes in."},
-  {"id": "sun_who_sails/sky_spear", "group": "telegraph", "desc": "Z Day warning: a rising hum as the spear of light is taken from the sky."},
-  {"id": "sun_who_sails/sunspear", "group": "swing", "desc": "Z Day release and the F serpent spear: a sizzling beam of noon light."},
-  {"id": "sun_who_sails/barque", "group": "telegraph", "desc": "X warning: the boat forming under him, a timber creak and a ship's bell."},
-  {"id": "sun_who_sails/oar", "group": "swing", "desc": "X and F: a long oar stroke through light (or dark water)."},
-  {"id": "sun_who_sails/ram", "group": "impact", "desc": "X: the prow ramming, a hollow boom of a hull with a gold crash."},
-  {"id": "sun_who_sails/eye_wake", "group": "telegraph", "desc": "C warning: a growl rising at his brow as the Eye wakes (also the red beer lake's slosh)."},
-  {"id": "sun_who_sails/lioness", "group": "voice", "desc": "C Day: the lioness of fire roaring as she leaps (and again for Let Her Rage)."},
-  {"id": "sun_who_sails/cobra", "group": "voice", "desc": "C Night: a burning cobra's hiss and a spit of fire."},
-  {"id": "sun_who_sails/coils", "group": "telegraph", "desc": "V Night and F: the chaos serpent's coils bursting up, a hiss of sand."},
-  {"id": "sun_who_sails/knives", "group": "impact", "desc": "V Night: a glinting chime, then a rain of knives of light striking down (and the recast volleys)."},
-  {"id": "sun_who_sails/noon_blades", "group": "telegraph", "desc": "V Day and F sunfire: a sizzle of noon blades gathering and falling."},
-  {"id": "sun_who_sails/night_fall", "group": "telegraph", "desc": "F windup and the Awakening: night falling over the field, a deep hush and a low drone."},
-  {"id": "sun_who_sails/dawn_blast", "group": "impact", "desc": "F's twelfth gate and the Awakening change: dawn exploding in a roar of light."},
-  {"id": "sun_who_sails/hero_C", "group": "voice", "desc": "The Eye's set-piece: the lioness's crackling fire (Day) or the cobra's blue flame (Night)."},
-  {"id": "sun_who_sails/hero_F", "group": "loop", "desc": "The sun over the field: a vast warm hum with crackling corona (loop while it shines)."},
-  {"id": "sun_who_sails/hero_Awaken", "group": "state", "desc": "The sun-and-cobra crown forming: a ringing gold chord."}
+  {
+   "id": "sun_who_sails/hour_tick",
+   "group": "state",
+   "desc": "Signature: a soft gong each hour, one step along the scale round the dial."
+  },
+  {
+   "id": "sun_who_sails/sunset",
+   "group": "state",
+   "desc": "Signature: hour 7, a low boat horn under a falling note (Sunset overlay; the old man at the Awakening)."
+  },
+  {
+   "id": "sun_who_sails/sunrise",
+   "group": "state",
+   "desc": "Signature: passing hour 12, a rising chime and a bright choir swell (Sunrise overlay; F's change; the Awakening)."
+  },
+  {
+   "id": "sun_who_sails/shimmer",
+   "group": "state",
+   "desc": "Passive: an M1 passing through him as heat shimmer, a wavering whoosh."
+  },
+  {
+   "id": "sun_who_sails/payoff",
+   "group": "payoff",
+   "desc": "Payoff sting: a bright sistrum shake over a deep gong."
+  },
+  {
+   "id": "sun_who_sails/star_rope",
+   "group": "telegraph",
+   "desc": "Z Night warning: the harpoon drawn, a rope of stars creaking and twinkling."
+  },
+  {
+   "id": "sun_who_sails/harpoon",
+   "group": "swing",
+   "desc": "Z Night: the harpoon hurled flat and biting, the rope snapping taut."
+  },
+  {
+   "id": "sun_who_sails/haul",
+   "group": "impact",
+   "desc": "Z Night recast: a full-body heave and the rope of stars singing as the target comes in."
+  },
+  {
+   "id": "sun_who_sails/sky_spear",
+   "group": "telegraph",
+   "desc": "Z Day warning: a rising hum as the spear of light is taken from the sky."
+  },
+  {
+   "id": "sun_who_sails/sunspear",
+   "group": "swing",
+   "desc": "Z Day release and the F serpent spear: a sizzling beam of noon light."
+  },
+  {
+   "id": "sun_who_sails/barque",
+   "group": "telegraph",
+   "desc": "X warning: the boat forming under him, a timber creak and a ship's bell."
+  },
+  {
+   "id": "sun_who_sails/oar",
+   "group": "swing",
+   "desc": "X and F: a long oar stroke through light (or dark water)."
+  },
+  {
+   "id": "sun_who_sails/ram",
+   "group": "impact",
+   "desc": "X: the prow ramming, a hollow boom of a hull with a gold crash."
+  },
+  {
+   "id": "sun_who_sails/eye_wake",
+   "group": "telegraph",
+   "desc": "C warning: a growl rising at his brow as the Eye wakes (also the red beer lake's slosh)."
+  },
+  {
+   "id": "sun_who_sails/lioness",
+   "group": "voice",
+   "desc": "C Day: the lioness of fire roaring as she leaps (and again for Let Her Rage)."
+  },
+  {
+   "id": "sun_who_sails/cobra",
+   "group": "voice",
+   "desc": "C Night: a burning cobra's hiss and a spit of fire."
+  },
+  {
+   "id": "sun_who_sails/coils",
+   "group": "telegraph",
+   "desc": "V Night and F: the chaos serpent's coils bursting up, a hiss of sand."
+  },
+  {
+   "id": "sun_who_sails/knives",
+   "group": "impact",
+   "desc": "V Night: a glinting chime, then a rain of knives of light striking down (and the recast volleys)."
+  },
+  {
+   "id": "sun_who_sails/noon_blades",
+   "group": "telegraph",
+   "desc": "V Day and F sunfire: a sizzle of noon blades gathering and falling."
+  },
+  {
+   "id": "sun_who_sails/night_fall",
+   "group": "telegraph",
+   "desc": "F windup and the Awakening: night falling over the field, a deep hush and a low drone."
+  },
+  {
+   "id": "sun_who_sails/dawn_blast",
+   "group": "impact",
+   "desc": "F's twelfth gate and the Awakening change: dawn exploding in a roar of light."
+  },
+  {
+   "id": "sun_who_sails/hero_C",
+   "group": "voice",
+   "desc": "The Eye's set-piece: the lioness's crackling fire (Day) or the cobra's blue flame (Night)."
+  },
+  {
+   "id": "sun_who_sails/hero_F",
+   "group": "loop",
+   "desc": "The sun over the field: a vast warm hum with crackling corona (loop while it shines)."
+  },
+  {
+   "id": "sun_who_sails/hero_Awaken",
+   "group": "state",
+   "desc": "The sun-and-cobra crown forming: a ringing gold chord."
+  }
  ]
 }

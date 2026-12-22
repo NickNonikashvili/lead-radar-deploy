@@ -38,7 +38,7 @@
       "tail": "A saber salute, the hilt raised to the empty collar, then the blade lowered.",
       "hitstop": "Catch Heavy (knockdown); Wheel About Heavy + Payoff",
       "warning": "The hollow toll and the green lantern over the quarry, then hoofbeats that quicken (heard 50 studs away).",
-      "hold": "Auto release (the gallop replayed) with its own data: the vault, a 30-stud leap over walls, gaps and enemies (release_motion from VFX_Gallop to HitStart) that lands light with no impact (a harmless hit window, damage=False); a head lying within 30 studs of the landing flies back to him. The animation is still the tap's gallop and cut; a hand-authored vault would match it better."
+      "hold": "Hand-authored release, the vault: folded low over the neck in the saddle, the charger springs (VFX_Vault, 0.45 s) and clears walls, gaps and enemies in a 30-stud leap (release_motion from VFX_Vault to Land) with him clamped in a jumping seat, saber swept back high; it lands light with no impact at 1.09 s, where a harmless 30-stud window (damage=False) brings back a head lying within 30 studs of the landing; then he rides on, saber on his shoulder."
     },
     "C": {
       "stage1": "From the Head. Hunched over the horse's neck, he unfolds tall in the stirrups while the head's eyes flash white exactly 0.4 s before it erupts, then flings his arms wide: the 20-stud ring of green fire around the head and the Terror (enemies bolt 8 studs away from it). Lock 1.27 s. No head out: the ring is around himself.",
@@ -54,7 +54,7 @@
       "tail": "A cut up through the falling shards (no hit), both hands at the empty collar as a new head kindles, back to the reins.",
       "hitstop": "Blast Heavy; Payoff when it catches feared (C) targets",
       "warning": "A rising kettle-whistle hiss for the whole 1 s swell, heard 60 studs away; the head glowing white.",
-      "hold": "Auto release: he grabs the head, gallops 40 studs and hurls it point-blank: a 25-stud blast (its own strike: tier 4, 1.0 s stun on the direct hit). The 40-stud gallop is game-driven: the replayed clip has no travel markers."
+      "hold": "Auto release: he grabs the head, gallops 40 studs and hurls it point-blank: a 25-stud blast (its own strike: tier 4, 1.0 s stun on the direct hit). The 40-stud gallop is still game-driven: the replayed clip starts at the smash, 0.17 s before the hit, so it has no gallop to carry travel markers; it needs a hand-authored release."
     },
     "F": {
       "stage1": "Saber raised (super armour from here to the landing), the cannon booms at 0.57 s, and 1.2 s later the charger leaps and horse and rider fuse into the 24-stud Galloping Hessian (model swap 1.77 s); a bounding gallop, two huge 18-stud arcs, rearing at the sky, the trampling landing at 3.66 s. Lock 4.08 s.",
