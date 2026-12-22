@@ -27,9 +27,9 @@
       "warning": "The wet knead and a bright flick as the ball leaves his thumb; the glowing drop arcs slowly, so sidestep late."
     },
     "C": {
-      "stage1": "He hugs himself, shaking with heat (the kettle starts to shriek), squeezes, then bursts open in a star jump at 0.65 s that blows a ring of steam 20 studs out: tier 3 (tier 4 and the Payoff sting if he vented 50+ Heat), knockback 15, 25% less damage for 3 s, Heat down by what he vented (up to 60); he lands at 1.11 s: lock 1.11 s.",
+      "stage1": "He hugs himself, shaking with heat (the kettle starts to shriek), squeezes, then bursts open in a star jump at 0.65 s that blows a ring of steam 20 studs out: tier 3 (tier 4 and the Payoff sting if he vented 50+ Heat), knockback 15, 25% less damage for 3 s, Heat down by what he vented (up to 60); he lands at 1.11 s: lock 1.11 s. Hold, Skim the sea (its own C_Release): a dive out of the hug, flat over the ground for 50 studs with the wingtips cutting spray left and right (tier 3 to everyone he passes, 30% slow for 2 s, burns doused, 80 Heat cooled; Medium), pulled up to touch down running.",
       "recasts": [],
-      "tail": "He shakes the loose feathers off and catches his breath, hands on his knees, steam curling off him.",
+      "tail": "He shakes the loose feathers off and catches his breath, hands on his knees, steam curling off him. Hold version: steam rolls off him as he straightens and shakes the sea water from his wings.",
       "hitstop": "The vent Medium (the 50+ vent gets the Payoff sting from game code).",
       "warning": "The kettle shriek and his glowing wings shaking for 0.4 s: get 20 studs away when he hugs himself."
     },

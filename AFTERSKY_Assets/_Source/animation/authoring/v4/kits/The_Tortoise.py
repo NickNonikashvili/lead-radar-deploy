@@ -178,8 +178,12 @@ X_TRACK = Clip([
              L=(-0.25, -0.5, 0.7, 0.8), feet=lunge("L", 1.2)), ease="inout", mark="VFX_Go",
       sfx=["the_tortoise/drumbeat"],
       fx=[FX("burst", anchor="feet", size=2.0, count=14, dur=0.7, color="accent", motif="dust")]),
-    # marching: the right knee up, arms swinging...
-    K(0.2, _MARCH_A, ease="out"),
+    # marching: the right foot tucked up as it passes under him...
+    K(0.08, S(lt=(-10, 0, 0), lt_p=(0, -0.2, 0), ut=(0, 0, 0), head=(8, 0, 0), R=(0.25, -0.1, 0.2, 0.8),
+              L=(-0.25, 0.0, -0.4, 0.8), feet=one_leg("L", 0.6),
+              legs={"RightUpperLeg": (25, 0, 0), "RightLowerLeg": (-100, 0, 0)}), ease="linear"),
+    # ...the right knee up, arms swinging...
+    K(0.14, _MARCH_A, ease="out"),
     K(0.14, S(lt=(-12, 0, 0), lt_p=(0, -0.45, 0), ut=(-2, 0, 0), head=(6, 0, 0), R=(0.25, -0.2, 0.35, 0.75),
               L=(-0.25, 0.1, -0.6, 0.75), feet=lunge("R", 1.25)), ease="in", sfx=["the_tortoise/drumbeat"],
       fx=_sand(2, 0.7)),
@@ -265,7 +269,7 @@ X = Move(
 # the 0.6 s windup, the sit-down slam at 0.7 s, then up into a squat. Tail: up, arms folded, unbothered.
 # the hold, Keep the pace: he rises unhurried out of the shell and drums his chest, right then left; on the second beat
 # the jade settles round him (harmless: for 5 s his Steady can't be reset and he takes 20% less damage), a firm nod,
-# and he clasps his hands behind his back like an old gentleman out for a stroll.
+# and he clasps his hands on his belly and rocks on his heels like a contented old gentleman.
 _FISTS = dict(R=(-0.15, 0.05, -0.5, 0.45), L=(0.15, 0.05, -0.5, 0.45))
 C_PACE = Clip([
     # up out of the shell, slowly, fists coming to his chest
@@ -293,11 +297,15 @@ C_PACE = Clip([
              L=(-0.6, -0.6, 0.1, 0.55), feet=wide(0.9)), ease="inout", hold=0.12),
     K(0.14, S(lt=(2, 0, 0), lt_p=(0, -0.4, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(0.6, -0.6, 0.1, 0.55),
               L=(-0.6, -0.6, 0.1, 0.55), feet=wide(0.9)), ease="out"),
-    Tail("Hands clasped behind his back, he sets off again at his own unhurried pace."),
-    K(0.35, S(lt=(4, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(0.15, -0.7, 0.7, 0.72),
-              L=(-0.15, -0.7, 0.7, 0.72), feet=stand(0.65)), ease="inout", hold=0.5),
+    Tail("Hands clasped on his belly, he rocks back on his heels, content to go at his own unhurried pace."),
+    K(0.3, S(lt=(4, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(-0.1, -0.45, -0.55, 0.5),
+             L=(0.1, -0.45, -0.55, 0.5), feet=stand(0.65)), ease="inout", hold=0.15),
+    K(0.3, S(lt=(8, 0, 0), lt_p=(0, -0.15, 0), ut=(8, 0, 0), head=(4, 0, 0), R=(-0.1, -0.45, -0.55, 0.5),
+             L=(0.1, -0.45, -0.55, 0.5), feet=tiptoe(0.65)), ease="inout"),
+    K(0.3, S(lt=(4, 0, 0), lt_p=(0, -0.2, 0), ut=(6, 0, 0), head=(6, 0, 0), R=(-0.1, -0.45, -0.55, 0.5),
+             L=(0.1, -0.45, -0.55, 0.5), feet=stand(0.65)), ease="inout", hold=0.3),
 ], notes="Hold, Keep the pace: up out of the shell, his chest drummed right and left (the jade settles), fists on "
-         "hips and a nod; tail: hands clasped behind his back.")
+         "hips and a nod; tail: hands clasped on his belly, rocking on his heels.")
 
 C = Move(
     tap=Clip([

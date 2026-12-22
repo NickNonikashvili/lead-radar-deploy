@@ -13,7 +13,7 @@
   "m1": "The four v4 crook strikes are kept: the high backhand (crook_swish), the overhead bonk from a hop (crook_thwack), the golf-swing scoop onto the toes (crook_swish) and the two-handed hook that yanks the target 5 studs in (crook_thwack, 0.4 s stagger), each shedding tufts of fleece-light. No hold M1 in the design.",
   "moves": {
     "Z": {
-      "stage1": "A hop onto a rock, a look under his hand, a deep breath with his hands cupped (the shepherd's-horn call is the warning), then 'WOLF!' (a text cue over his head) thrown forward on one leg at 0.81 s: the cycle's wolf bursts out of the grass up to 70 studs away and lunges at the nearest enemy within 15 studs (Real: tier 3 bite, 0.6 s stun; Fake: no damage, 1.5 s taunt, lingers 8 s; Medium hitstop): lock 0.98 s.",
+      "stage1": "A hop onto a rock, a look under his hand, a deep breath with his hands cupped (the shepherd's-horn call is the warning), then 'WOLF!' (a text cue over his head) thrown forward on one leg at 0.81 s: the cycle's wolf bursts out of the grass up to 70 studs away and lunges at the nearest enemy within 15 studs (Real: tier 3 bite, 0.6 s stun; Fake: no damage, 1.5 s taunt, lingers 8 s; Medium hitstop): lock 0.98 s. Hold, Run down to the village (its own Z_Release): he bolts crying 'WOLF!', 40 studs in 0.8 s with the crook waving and a glance back at the wolf at his heels; it lunges at the first enemy within 10 studs of his path (Medium); he skids to a stop.",
       "recasts": [
         {
           "name": "Sic 'Em!",
@@ -21,7 +21,7 @@
           "new": true
         }
       ],
-      "tail": "He doubles over laughing, slapping his knee.",
+      "tail": "He doubles over laughing, slapping his knee. Hold version: hands on his knees with the crook across them, then a grin back over his shoulder.",
       "hitstop": "The cry's bite Medium; Sic 'Em! Medium + Payoff.",
       "warning": "The shepherd's-horn call while he leans back with his hands cupped, then the red howl-burst marker at the spot. Count his notches: the third is Real unless he lied (watch his free hand)."
     },
@@ -40,7 +40,7 @@
       "warning": "The 'shh' and his glances at each fake: kill the lingering fakes (one hit each) before he cashes them in."
     },
     "V": {
-      "stage1": "Crouched with the crook across his knees while a red ring marks a 30-stud zone up to 60 studs away for 1 s, three cries in one breath on three hops (left, right, forward): the next three wolves in the cycle, lies included, charge the zone from three sides; a leaping crook swing at 1.2 s as the Real one launches its target 12 studs and stuns 0.8 s (tier 4, Heavy) while a flock of ghost sheep bolts out of the zone, shoving enemies 10 studs outward; the Fakes taunt and linger: lock 1.2 s. Hold (1+ Doubt): spend all Doubt, every wolf in the pack is Real (tier 5 total).",
+      "stage1": "Crouched with the crook across his knees while a red ring marks a 30-stud zone up to 60 studs away for 1 s, three cries in one breath on three hops (left, right, forward): the next three wolves in the cycle, lies included, charge the zone from three sides; a leaping crook swing at 1.2 s as the Real one launches its target 12 studs and stuns 0.8 s (tier 4, Heavy) while a flock of ghost sheep bolts out of the zone, shoving enemies 10 studs outward; the Fakes taunt and linger: lock 1.2 s. Hold (1+ Doubt): spend all Doubt, every wolf in the pack is Real (tier 5 total); only the Real launch deals damage, Herd Them!'s shove stays harmless.",
       "recasts": [
         {
           "name": "Herd Them!",

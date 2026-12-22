@@ -20,7 +20,7 @@
       "warning": "A low war-drum roll as his right knee comes up, and jade footprints glowing ahead of him (step aside: it only goes straight)."
     },
     "X": {
-      "stage1": "The fox judge appears by the target with its chequered flag up (its whistle is the warning), he draws the starting line as he sets on one knee, the flag drops at 0.4 s: arms thrown out, two hauls, and the target lands on the line at his feet, stunned 0.8 s (1.0 s at 6+ Steady): lock 1.1 s.",
+      "stage1": "The fox judge appears by the target with its chequered flag up (its whistle is the warning), he draws the starting line as he sets on one knee, the flag drops at 0.4 s: arms thrown out, two hauls, and the target lands on the line at his feet, stunned 0.8 s (1.0 s at 6+ Steady): lock 1.1 s. Hold, the racetrack (its own X_Release): from the starter's set the fox raises its flag and paints a 60-stud track ahead for 6 s (no damage: enemies on it are slowed 20%), the flag drops and he marches off down it, knees up and arms swinging (40% faster on it, +2 Steady a second).",
       "recasts": [
         {
           "name": "False Start",
@@ -28,14 +28,14 @@
           "new": true
         }
       ],
-      "tail": "He straightens and bows politely to the fox.",
+      "tail": "He straightens and bows politely to the fox. Hold version: chin up, he plods on down his racetrack.",
       "hitstop": "The flag hook Medium; landing on the line Heavy; False Start Heavy + Payoff.",
       "warning": "The fox's sharp whistle and the flag's flap beside the target 0.4 s before it drops (break line of sight to dodge)."
     },
     "C": {
-      "stage1": "Spends all Steady. Into his shell, arms crossed over his head, as the jade ring grows to its final size (12 studs + 2 per Steady, max 32; one ring of laurel leaves per stack); the starfish jump ends the 0.6 s windup and the sit-down shell slam lands at 0.7 s (knockdown, tier 3, tier 4 at 8+ Steady, shield 2% max HP per Steady for 5 s), then up into a squat: lock 1.35 s.",
+      "stage1": "Spends all Steady. Into his shell, arms crossed over his head, as the jade ring grows to its final size (12 studs + 2 per Steady, max 32; one ring of laurel leaves per stack); the starfish jump ends the 0.6 s windup and the sit-down shell slam lands at 0.7 s (knockdown, tier 3, tier 4 at 8+ Steady, shield 2% max HP per Steady for 5 s), then up into a squat: lock 1.35 s. Hold, Keep the pace (its own C_Release): up out of the shell he drums his chest right then left and the jade settles round him (no damage: for 5 s his Steady can't be reset and he takes 20% less damage, but he can't spend it), fists on hips and a firm nod.",
       "recasts": [],
-      "tail": "Up again, his arms folded across his chest, unbothered, inside the jade shield.",
+      "tail": "Up again, his arms folded across his chest, unbothered, inside the jade shield. Hold version: hands clasped on his belly, rocking on his heels.",
       "hitstop": "The slam Heavy; at 8+ Steady game code adds the Payoff tier and sting.",
       "warning": "A rising jade hum while the ring grows: its size during the 0.6 s windup is exactly the slam's reach."
     },
