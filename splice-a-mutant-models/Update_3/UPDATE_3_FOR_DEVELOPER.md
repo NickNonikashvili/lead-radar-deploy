@@ -27,9 +27,9 @@ clip before you call it done. No grey boxes, no T-poses, no feet sliding.
 | `7_UI/` | 20 screen mockups at phone size (844 x 390) + their HTML | all |
 | `8_Balance/` | `BALANCE.md` (all tables and checks), `balance_u3.py`, charts | 9 |
 | `tools/` | The scripts that made the numbers and the mockups (`data_u3.py` is the single source of numbers) | - |
-| `8_Earlier_Packs/` | The packs this update builds on (see below) | - |
+| `9_Earlier_Packs/` | The packs this update builds on (see below) | - |
 
-**What this pack expects from earlier packs** (all in `8_Earlier_Packs/`, install those first if the game does not
+**What this pack expects from earlier packs** (all in `9_Earlier_Packs/`, install those first if the game does not
 have them yet):
 
 | Needed | From | Why |
