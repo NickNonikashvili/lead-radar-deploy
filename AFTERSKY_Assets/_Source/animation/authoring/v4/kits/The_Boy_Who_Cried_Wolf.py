@@ -140,6 +140,9 @@ Z = Move(
     ], notes="Hops onto a rock, shades his eyes, cups his hands, 'WOLF!' on one leg | Sic 'Em!: points the crook | "
              "tail: doubles over laughing."),
     strike=strike("circle", knock="none", power=6, radius=15, centre=70),
+    # the hold, Run down to the village: the wolf at his heels lunges at the first enemy within 10 studs of his
+    # 40-stud path (the release clip is the standing cry, so it keeps the tap's footing: no travel is added)
+    release_strike=strike("line", knock="none", power=6, reach=40, width=20, first_only=True),
     hold_fx=[FX("trail", anchor="root", dur=0.4, width=2.0, afterimages=2, loop=True, color="main"),
              FX("ring", anchor="head", radius=6, dur=0.4, width=0.6, air=True, loop=True, color="main")],
 )

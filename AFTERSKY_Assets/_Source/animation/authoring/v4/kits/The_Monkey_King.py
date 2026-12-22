@@ -446,7 +446,7 @@ F = Move(
     strike=strike("circle", knock="none", power=2, radius=8, centre=0, damage=False),
     motion=rise("VFX_Cloud", "VFX_Write", 18, hold=1.5),
     # the hold writes on a single enemy: all five slams fall on them in one 35-stud column (still capped)
-    release_strike=strike("circle", knock="down", power=8, at="Impact", radius=35, centre=40, single_target=True),
+    release_strike=strike("circle", knock="down", power=8, at="VFX_Grow", radius=35, centre=40, single_target=True),
     hold_fx=[FX("field", anchor="feet", radius=40, dur=0.4, loop=True, color="main"),
              FX("aura", anchor="root", size=1.6, dur=0.4, loop=True, color="second")],
 )
