@@ -48,6 +48,8 @@ clip before you call it done. No grey boxes, no T-poses, no feet sliding.
 | 13 Free Quick Skips | 11.3 | `Spins.FreeSkips` | `7_UI/17` |
 | 14 Splicer reel | 11.4 | `Spins.Splicer` | `7_UI/18` |
 
+`7_UI/NN` means screen `NN_*.png` in `7_UI/`.
+
 **What this pack expects from earlier packs** (all in `9_Earlier_Packs/`, install those first if the game does not
 have them yet):
 
