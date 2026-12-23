@@ -1,0 +1,1054 @@
+name,category,kind,action,factor,real_reference,measured,now_studs,real_metres,times_player_height,size_now_studs,size_after_studs,min_hitbox_studs,group_size,note
+Amulet_of_the_First_Star,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.23,0.41,0.23,1.13 x 1.12 x 1.23,1.13 x 1.12 x 1.23,,,Never scale from this table
+Compass_of_Hoarfrost,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.16,0.39,0.22,1.16 x 1.47 x 1.16,1.16 x 1.47 x 1.16,,,Never scale from this table
+Crater_Heartstone,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.18,0.39,0.22,1.11 x 1.21 x 1.18,1.11 x 1.21 x 1.18,,,Never scale from this table
+Dog_Tag,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.18,0.39,0.22,1.11 x 1.09 x 1.18,1.11 x 1.09 x 1.18,,,Never scale from this table
+Feather_Pendant,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.47,0.49,0.28,1.11 x 1.1 x 1.47,1.11 x 1.1 x 1.47,,,Never scale from this table
+Key_on_a_String,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.31,0.44,0.25,1.11 x 1.07 x 1.31,1.11 x 1.07 x 1.31,,,Never scale from this table
+Lantern_Pendant,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.14,0.38,0.22,1.13 x 1.19 x 1.14,1.13 x 1.19 x 1.14,,,Never scale from this table
+Locket_with_No_Photo,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.07,0.36,0.21,1.13 x 1.09 x 1.07,1.13 x 1.09 x 1.07,,,Never scale from this table
+Moth_Locket,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.07,0.36,0.21,1.12 x 1.16 x 1.07,1.12 x 1.16 x 1.07,,,Never scale from this table
+Stationmasters_Watch,Accessories/Amulets,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.12,0.37,0.21,1.13 x 1.16 x 1.12,1.13 x 1.16 x 1.12,,,Never scale from this table
+Broken_Watch_3_12,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.75,0.25,0.14,0.96 x 0.68 x 0.75,0.96 x 0.68 x 0.75,,,Never scale from this table
+Fallen_Star_Setting,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.94,0.31,0.18,0.48 x 0.47 x 0.94,0.48 x 0.47 x 0.94,,,Never scale from this table
+Glass_Heart,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.77,0.26,0.15,0.85 x 0.4 x 0.77,0.85 x 0.4 x 0.77,,,Never scale from this table
+Hares_Foot,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.22,0.41,0.23,0.25 x 0.39 x 1.22,0.25 x 0.39 x 1.22,,,Never scale from this table
+Ink_Vial,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.92,0.31,0.18,0.55 x 0.51 x 0.92,0.55 x 0.51 x 0.92,,,Never scale from this table
+Lead_Lungs,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.89,0.3,0.17,0.77 x 0.28 x 0.89,0.77 x 0.28 x 0.89,,,Never scale from this table
+Night_Shift_Thermos,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.1,0.37,0.21,0.52 x 0.38 x 1.1,0.52 x 0.38 x 1.1,,,Never scale from this table
+Paper_Star,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.82,0.27,0.15,0.74 x 0.33 x 0.82,0.74 x 0.33 x 0.82,,,Never scale from this table
+Tortoise_Shell_Charm,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.73,0.24,0.14,0.84 x 0.89 x 0.73,0.84 x 0.89 x 0.73,,,Never scale from this table
+Wishbone,Accessories/Relics,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.9,0.3,0.17,0.64 x 0.18 x 0.9,0.64 x 0.18 x 0.9,,,Never scale from this table
+Bottle_Cap_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.29,0.1,0.06,0.31 x 0.31 x 0.29,0.31 x 0.31 x 0.29,,,Never scale from this table
+Brine_Pearl_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.33,0.11,0.06,0.23 x 0.09 x 0.33,0.23 x 0.09 x 0.33,,,Never scale from this table
+Copper_Wire_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.25,0.08,0.05,0.22 x 0.1 x 0.25,0.22 x 0.1 x 0.25,,,Never scale from this table
+Golden_Goose_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.32,0.11,0.06,0.27 x 0.09 x 0.32,0.27 x 0.09 x 0.32,,,Never scale from this table
+Halo_Ring_of_the_Firmament,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.31,0.1,0.06,0.24 x 0.12 x 0.31,0.24 x 0.12 x 0.31,,,Never scale from this table
+Ring_of_Gyges,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.33,0.11,0.06,0.23 x 0.1 x 0.33,0.23 x 0.1 x 0.33,,,Never scale from this table
+Ring_of_the_Depths,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.29,0.1,0.06,0.24 x 0.16 x 0.29,0.24 x 0.16 x 0.29,,,Never scale from this table
+Signet_of_the_Iceni,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.3,0.1,0.06,0.27 x 0.13 x 0.3,0.27 x 0.13 x 0.3,,,Never scale from this table
+Spindle_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.32,0.11,0.06,0.25 x 0.08 x 0.32,0.25 x 0.08 x 0.32,,,Never scale from this table
+Thorn_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.29,0.1,0.06,0.27 x 0.05 x 0.29,0.27 x 0.05 x 0.29,,,Never scale from this table
+Ticket_Stub_Band,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.24,0.08,0.05,0.24 x 0.07 x 0.24,0.24 x 0.07 x 0.24,,,Never scale from this table
+Washer_Ring,Accessories/Rings,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.39,0.13,0.07,0.39 x 0.04 x 0.39,0.39 x 0.04 x 0.39,,,Never scale from this table
+Ada_Lovelace,Constellations/Living_Sky,sky,keep,1.0,Star map,height,32.42,10.81,6.18,54 x 5.23 x 32.42,54 x 5.23 x 32.42,,,Never scale from this table
+Alexander,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,46.07 x 4.91 x 56,46.07 x 4.91 x 56,,,Never scale from this table
+Anansi,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.66,19.55,11.17,62 x 4.72 x 58.66,62 x 4.72 x 58.66,,,Never scale from this table
+Archimedes,Constellations/Living_Sky,sky,keep,1.0,Star map,height,45.69,15.23,8.7,58 x 4.97 x 45.69,58 x 4.97 x 45.69,,,Never scale from this table
+Baba_Yaga,Constellations/Living_Sky,sky,keep,1.0,Star map,height,62.0,20.67,11.81,39.14 x 4.64 x 62,39.14 x 4.64 x 62,,,Never scale from this table
+Boudica,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,46.68 x 3.42 x 56,46.68 x 3.42 x 56,,,Never scale from this table
+Ching_Shih,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.0,19.33,11.05,56.63 x 4.49 x 58,56.63 x 4.49 x 58,,,Never scale from this table
+Cinderella,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.52,19.51,11.15,60 x 4.73 x 58.52,60 x 4.73 x 58.52,,,Never scale from this table
+Cleopatra,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,37.08 x 5.61 x 56,37.08 x 5.61 x 56,,,Never scale from this table
+Galileo,Constellations/Living_Sky,sky,keep,1.0,Star map,height,57.97,19.32,11.04,58 x 5.38 x 57.97,58 x 5.38 x 57.97,,,Never scale from this table
+Hannibal,Constellations/Living_Sky,sky,keep,1.0,Star map,height,49.97,16.66,9.52,60 x 4.82 x 49.97,60 x 4.82 x 49.97,,,Never scale from this table
+Hansel_and_Gretel,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,53.69 x 4.85 x 60,53.69 x 4.85 x 60,,,Never scale from this table
+Houdini,Constellations/Living_Sky,sky,keep,1.0,Star map,height,52.0,17.33,9.9,31.76 x 4.87 x 52,31.76 x 4.87 x 52,,,Never scale from this table
+Icarus,Constellations/Living_Sky,sky,keep,1.0,Star map,height,62.0,20.67,11.81,56.17 x 3.92 x 62,56.17 x 3.92 x 62,,,Never scale from this table
+Jack_and_the_Beanstalk,Constellations/Living_Sky,sky,keep,1.0,Star map,height,64.0,21.33,12.19,40.91 x 4.04 x 64,40.91 x 4.04 x 64,,,Never scale from this table
+Joan_of_Arc,Constellations/Living_Sky,sky,keep,1.0,Star map,height,54.0,18.0,10.29,37.2 x 4.44 x 54,37.2 x 4.44 x 54,,,Never scale from this table
+John_Henry,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,56.98 x 4.04 x 60,56.98 x 4.04 x 60,,,Never scale from this table
+King_Arthur,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,50.27 x 3.89 x 60,50.27 x 3.89 x 60,,,Never scale from this table
+Leonardo,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,50.92 x 3.86 x 56,50.92 x 3.86 x 56,,,Never scale from this table
+Leonidas,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.0,19.33,11.05,57.94 x 4.65 x 58,57.94 x 4.65 x 58,,,Never scale from this table
+Mansa_Musa,Constellations/Living_Sky,sky,keep,1.0,Star map,height,54.0,18.0,10.29,49.37 x 3.72 x 54,49.37 x 3.72 x 54,,,Never scale from this table
+Medusa,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.45,19.48,11.13,62 x 5.58 x 58.45,62 x 5.58 x 58.45,,,Never scale from this table
+Momotaro,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,59.98 x 5.68 x 60,59.98 x 5.68 x 60,,,Never scale from this table
+Musashi,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,53.45 x 5 x 56,53.45 x 5 x 56,,,Never scale from this table
+Nzinga,Constellations/Living_Sky,sky,keep,1.0,Star map,height,48.44,16.15,9.23,54 x 4.52 x 48.44,54 x 4.52 x 48.44,,,Never scale from this table
+Rasputin,Constellations/Living_Sky,sky,keep,1.0,Star map,height,54.0,18.0,10.29,30.52 x 4.83 x 54,30.52 x 4.83 x 54,,,Never scale from this table
+Rip_Van_Winkle,Constellations/Living_Sky,sky,keep,1.0,Star map,height,37.51,12.5,7.14,60 x 4.96 x 37.51,60 x 4.96 x 37.51,,,Never scale from this table
+Rumpelstiltskin,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,55.98 x 4.4 x 60,55.98 x 4.4 x 60,,,Never scale from this table
+Scheherazade,Constellations/Living_Sky,sky,keep,1.0,Star map,height,36.87,12.29,7.02,60 x 5.08 x 36.87,60 x 5.08 x 36.87,,,Never scale from this table
+Spartacus,Constellations/Living_Sky,sky,keep,1.0,Star map,height,49.5,16.5,9.43,56 x 4.66 x 49.5,56 x 4.66 x 49.5,,,Never scale from this table
+Sun_Tzu,Constellations/Living_Sky,sky,keep,1.0,Star map,height,43.61,14.54,8.31,56 x 5.61 x 43.61,56 x 5.61 x 43.61,,,Never scale from this table
+Tesla,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.0,18.67,10.67,40.5 x 4.25 x 56,40.5 x 4.25 x 56,,,Never scale from this table
+The_Big_Bad_Wolf,Constellations/Living_Sky,sky,keep,1.0,Star map,height,56.77,18.92,10.81,60 x 5.75 x 56.77,60 x 5.75 x 56.77,,,Never scale from this table
+The_Boy_Who_Cried_Wolf,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,52.16 x 5.23 x 60,52.16 x 5.23 x 60,,,Never scale from this table
+The_Broken_Moon,Constellations/Living_Sky,sky,keep,1.0,Star map,height,77.95,25.98,14.85,78 x 6.26 x 77.95,78 x 6.26 x 77.95,,,Never scale from this table
+The_Feathered_Serpent,Constellations/Living_Sky,sky,keep,1.0,Star map,height,78.0,26.0,14.86,77.27 x 4.97 x 78,77.27 x 4.97 x 78,,,Never scale from this table
+The_Fire_Thief,Constellations/Living_Sky,sky,keep,1.0,Star map,height,72.0,24.0,13.71,47.13 x 5.16 x 72,47.13 x 5.16 x 72,,,Never scale from this table
+The_Firebird,Constellations/Living_Sky,sky,keep,1.0,Star map,height,64.0,21.33,12.19,59.45 x 3.74 x 64,59.45 x 3.74 x 64,,,Never scale from this table
+The_Frog_Prince,Constellations/Living_Sky,sky,keep,1.0,Star map,height,62.0,20.67,11.81,59.7 x 4.36 x 62,59.7 x 4.36 x 62,,,Never scale from this table
+The_Grey_Eyed_Strategist,Constellations/Living_Sky,sky,keep,1.0,Star map,height,74.0,24.67,14.1,71.34 x 4.91 x 74,71.34 x 4.91 x 74,,,Never scale from this table
+The_Headless_Horseman,Constellations/Living_Sky,sky,keep,1.0,Star map,height,62.0,20.67,11.81,56.52 x 4.76 x 62,56.52 x 4.76 x 62,,,Never scale from this table
+The_Kitsune,Constellations/Living_Sky,sky,keep,1.0,Star map,height,62.0,20.67,11.81,61.47 x 4.99 x 62,61.47 x 4.99 x 62,,,Never scale from this table
+The_Little_Match_Girl,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.0,19.33,11.05,36.54 x 4.4 x 58,36.54 x 4.4 x 58,,,Never scale from this table
+The_Lord_Below,Constellations/Living_Sky,sky,keep,1.0,Star map,height,72.0,24.0,13.71,53.19 x 4.93 x 72,53.19 x 4.93 x 72,,,Never scale from this table
+The_Monkey_King,Constellations/Living_Sky,sky,keep,1.0,Star map,height,58.04,19.35,11.06,60 x 5.68 x 58.04,60 x 5.68 x 58.04,,,Never scale from this table
+The_One_Eyed_Wanderer,Constellations/Living_Sky,sky,keep,1.0,Star map,height,74.0,24.67,14.1,71.4 x 5.23 x 74,71.4 x 5.23 x 74,,,Never scale from this table
+The_Pied_Piper,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,57.44 x 3.99 x 60,57.44 x 3.99 x 60,,,Never scale from this table
+The_Shapeshifting_Trickster,Constellations/Living_Sky,sky,keep,1.0,Star map,height,74.0,24.67,14.1,71.19 x 4.67 x 74,71.19 x 4.67 x 74,,,Never scale from this table
+The_Smith_of_the_Burning_Mountain,Constellations/Living_Sky,sky,keep,1.0,Star map,height,76.0,25.33,14.47,73.43 x 4.14 x 76,73.43 x 4.14 x 76,,,Never scale from this table
+The_Snow_Queen,Constellations/Living_Sky,sky,keep,1.0,Star map,height,60.0,20.0,11.43,52.53 x 5.5 x 60,52.53 x 5.5 x 60,,,Never scale from this table
+The_Sun_Who_Sails,Constellations/Living_Sky,sky,keep,1.0,Star map,height,51.99,17.33,9.9,80 x 4.89 x 51.99,80 x 4.89 x 51.99,,,Never scale from this table
+The_Thunder_Sovereign,Constellations/Living_Sky,sky,keep,1.0,Star map,height,74.0,24.67,14.1,45.72 x 4.8 x 74,45.72 x 4.8 x 74,,,Never scale from this table
+The_Tortoise,Constellations/Living_Sky,sky,keep,1.0,Star map,height,40.36,13.45,7.69,60 x 4.31 x 40.36,60 x 4.31 x 40.36,,,Never scale from this table
+The_Weigher_of_Hearts,Constellations/Living_Sky,sky,keep,1.0,Star map,height,69.54,23.18,13.25,76 x 4.46 x 69.54,76 x 4.46 x 69.54,,,Never scale from this table
+The_World_Serpent,Constellations/Living_Sky,sky,keep,1.0,Star map,height,76.0,25.33,14.47,69.59 x 4.46 x 76,69.59 x 4.46 x 76,,,Never scale from this table
+Tomoe_Gozen,Constellations/Living_Sky,sky,keep,1.0,Star map,height,49.38,16.46,9.41,54 x 3.85 x 49.38,54 x 3.85 x 49.38,,,Never scale from this table
+Unknown,Constellations/Living_Sky,sky,keep,1.0,Star map,height,42.0,14.0,8.0,37.34 x 4.84 x 42,37.34 x 4.84 x 42,,,Never scale from this table
+Drowned_Coast_Beached_Rowboat,Environment/Drowned_Coast,prop,keep,1.0,"Rowing boat, 4 m",height,3.15,1.05,0.6,8.4 x 17.33 x 3.15,8.4 x 17.33 x 3.15,,,
+Drowned_Coast_Broadcast_Tower_Base,Environment/Drowned_Coast,structure,keep,1.0,"Broadcast mast, stackable to real height",height,32.25,10.75,6.14,16.4 x 16.4 x 32.25,16.4 x 16.4 x 32.25,,,
+Drowned_Coast_Broadcast_Tower_Segment,Environment/Drowned_Coast,structure,keep,1.0,"Broadcast mast, stackable to real height",height,36.5,12.17,6.95,10.18 x 11.62 x 36.5,10.18 x 11.62 x 36.5,,,
+Drowned_Coast_Broadcast_Tower_Top,Environment/Drowned_Coast,structure,keep,1.0,"Broadcast mast, stackable to real height",height,37.71,12.57,7.18,10.4 x 10.4 x 37.71,10.4 x 10.4 x 37.71,,,
+Drowned_Coast_Channel_Buoy,Environment/Drowned_Coast,prop,keep,1.0,"Channel buoy, 3.8 m",height,11.28,3.76,2.15,5.44 x 5.44 x 11.28,5.44 x 5.44 x 11.28,,,
+Drowned_Coast_Flooded_House_A,Environment/Drowned_Coast,building,keep,1.0,"Timber house, storey 3 m, two storeys and roof about 10 m",height,31.06,10.35,5.91,22.2 x 18.4 x 31.06,22.2 x 18.4 x 31.06,,,
+Drowned_Coast_Flooded_House_B_Tilted,Environment/Drowned_Coast,building,keep,1.0,"Timber house, storey 3 m, two storeys and roof about 10 m",height,21.68,7.23,4.13,20.4 x 16.46 x 21.68,20.4 x 16.46 x 21.68,,,
+Drowned_Coast_Flooded_House_Roof,Environment/Drowned_Coast,building,keep,1.0,"Timber house, storey 3 m, two storeys and roof about 10 m",height,14.85,4.95,2.83,20.2 x 17.15 x 14.85,20.2 x 17.15 x 14.85,,,
+Drowned_Coast_Flooded_Porch,Environment/Drowned_Coast,building,keep,1.0,"Timber house, storey 3 m, two storeys and roof about 10 m",height,12.17,4.06,2.32,17 x 10.26 x 12.17,17 x 10.26 x 12.17,,,
+Drowned_Coast_Half_Sunk_Car,Environment/Drowned_Coast,vehicle,keep,1.0,"Saloon car, 4.7-5.3 m",height,5.88,1.96,1.12,12.75 x 20.54 x 5.88,12.75 x 20.54 x 5.88,,,
+Drowned_Coast_Lighthouse_Lantern_Room,Environment/Drowned_Coast,building,keep,1.0,"Lighthouse, 26 m when stacked",height,17.8,5.93,3.39,18 x 18 x 17.8,18 x 18 x 17.8,,,
+Drowned_Coast_Lighthouse_Lens,Environment/Drowned_Coast,building,keep,1.0,"Lighthouse, 26 m when stacked",height,8.7,2.9,1.66,4.64 x 4.41 x 8.7,4.64 x 4.41 x 8.7,,,
+Drowned_Coast_Lighthouse_Tower_Base,Environment/Drowned_Coast,building,keep,1.0,"Lighthouse, 26 m when stacked",height,32.0,10.67,6.1,21.06 x 22.03 x 32,21.06 x 22.03 x 32,,,
+Drowned_Coast_Lighthouse_Tower_Upper,Environment/Drowned_Coast,building,keep,1.0,"Lighthouse, 26 m when stacked",height,28.0,9.33,5.33,16.8 x 16.8 x 28,16.8 x 16.8 x 28,,,
+Drowned_Coast_Picket_Fence_Broken,Environment/Drowned_Coast,prop,scale,0.719,"Garden picket fence, 1.15 m tall",height,4.8,1.15,0.66,12.81 x 7.14 x 5.11,9.21 x 5.13 x 3.67,,,
+Drowned_Coast_Picket_Fence_Section,Environment/Drowned_Coast,prop,scale,0.719,"Garden picket fence, 1.15 m tall",height,4.8,1.15,0.66,12.21 x 1.67 x 4.98,8.78 x 1.2 x 3.58,,,
+Drowned_Coast_Pier_End,Environment/Drowned_Coast,structure,keep,1.0,"Wooden pier, 4 m wide",height,17.97,5.99,3.42,13.06 x 16.22 x 17.97,13.06 x 16.22 x 17.97,,,
+Drowned_Coast_Pier_Section,Environment/Drowned_Coast,structure,keep,1.0,"Wooden pier, 4 m wide",height,10.3,3.43,1.96,13.06 x 20 x 10.3,13.06 x 20 x 10.3,,,
+Drowned_Coast_Rowboat_Oar,Environment/Drowned_Coast,prop,keep,1.0,"Oar, 2.4-2.9 m",height,0.9,0.3,0.17,8.67 x 1.39 x 0.9,8.67 x 1.39 x 0.9,,,
+Descent_Depth_Lord_Arena_Centrepiece,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,15.37,5.12,2.93,36 x 36.6 x 15.37,36 x 36.6 x 15.37,,,
+Descent_Floor_Slab,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,2.27,0.76,0.43,32 x 32 x 2.27,32 x 32 x 2.27,,,
+Descent_Stairwell,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,20.95,6.98,3.99,16 x 16 x 20.95,16 x 16 x 20.95,,,
+Descent_Wall_Doorway,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,18.0,6.0,3.43,32.6 x 3.4 x 18,32.6 x 3.4 x 18,,,
+Descent_Wall_Segment,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,18.0,6.0,3.43,32.6 x 4.39 x 18,32.6 x 4.39 x 18,,,
+Descent_Warden_Gate,Environment/Endless_Descent,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,24.7,8.23,4.7,30.8 x 6 x 24.7,30.8 x 6 x 24.7,,,
+Frostbound_Frozen_Helmet_Cluster,Environment/Frostbound_Reach,nature,keep,1.0,"Ice and rock, life-size helmets",height,6.12,2.04,1.17,13.75 x 13.13 x 6.12,13.75 x 13.13 x 6.12,,,
+Frostbound_Frozen_Helmet_Wall,Environment/Frostbound_Reach,nature,keep,1.0,"Ice and rock, life-size helmets",height,9.8,3.27,1.87,22.55 x 7.87 x 9.8,22.55 x 7.87 x 9.8,,,
+Frostbound_Frozen_Ice_Fall,Environment/Frostbound_Reach,nature,keep,1.0,"Ice and rock, life-size helmets",height,19.37,6.46,3.69,18.32 x 12.56 x 19.37,18.32 x 12.56 x 19.37,,,
+Frostbound_Frozen_Rock_Outcrop,Environment/Frostbound_Reach,nature,keep,1.0,"Ice and rock, life-size helmets",height,10.29,3.43,1.96,18.77 x 13.84 x 10.29,18.77 x 13.84 x 10.29,,,
+Frostbound_Ice_Spike_Cluster,Environment/Frostbound_Reach,nature,keep,1.0,"Ice and rock, life-size helmets",height,17.66,5.89,3.37,14.32 x 13.03 x 17.66,14.32 x 13.03 x 17.66,,,
+Frostbound_Observatory_Base,Environment/Frostbound_Reach,building,keep,1.0,Observatory with an 8 m dome and life-size furniture,height,12.3,4.1,2.34,28.51 x 30.05 x 12.3,28.51 x 30.05 x 12.3,,,
+Frostbound_Observatory_Dome,Environment/Frostbound_Reach,building,keep,1.0,Observatory with an 8 m dome and life-size furniture,height,13.59,4.53,2.59,25.44 x 25.43 x 13.59,25.44 x 25.43 x 13.59,,,
+Frostbound_Observatory_Dusty_Chair,Environment/Frostbound_Reach,building,keep,1.0,Observatory with an 8 m dome and life-size furniture,height,3.96,1.32,0.75,2.1 x 2.16 x 3.96,2.1 x 2.16 x 3.96,,,
+Frostbound_Observatory_Telescope,Environment/Frostbound_Reach,building,keep,1.0,Observatory with an 8 m dome and life-size furniture,height,12.95,4.32,2.47,3.2 x 11.28 x 12.95,3.2 x 11.28 x 12.95,,,
+Frostbound_Observatory_Thermos,Environment/Frostbound_Reach,building,keep,1.0,Observatory with an 8 m dome and life-size furniture,height,1.13,0.38,0.22,0.5 x 0.48 x 1.13,0.5 x 0.48 x 1.13,,,
+Frostbound_Sky_Ship_Broken_Mast,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,19.06,6.35,3.63,17.02 x 4.4 x 19.06,17.02 x 4.4 x 19.06,,,
+Frostbound_Sky_Ship_Deck_Section,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,4.1,1.37,0.78,16 x 16 x 4.1,16 x 16 x 4.1,,,
+Frostbound_Sky_Ship_Hull_Bow,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,20.75,6.92,3.95,23.13 x 43.37 x 20.75,23.13 x 43.37 x 20.75,,,
+Frostbound_Sky_Ship_Hull_Midship,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,14.75,4.92,2.81,24.32 x 34.96 x 14.75,24.32 x 34.96 x 14.75,,,
+Frostbound_Sky_Ship_Hull_Stern,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,17.75,5.92,3.38,23.43 x 40.31 x 17.75,23.43 x 40.31 x 17.75,,,
+Frostbound_Sky_Ship_Rigging,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,19.02,6.34,3.62,8.6 x 0.83 x 19.02,8.6 x 0.83 x 19.02,,,
+Frostbound_Sky_Ship_Wheel_Helm,Environment/Frostbound_Reach,ship,keep,1.0,"Sailing ship, 34 m when joined",height,5.72,1.91,1.09,5.94 x 2.77 x 5.72,5.94 x 2.77 x 5.72,,,
+Frostbound_Snowy_Pine_Small,Environment/Frostbound_Reach,plant,keep,1.0,"Pine, 5 m young and 11 m grown",height,16.08,5.36,3.06,7.49 x 8.02 x 16.08,7.49 x 8.02 x 16.08,,,
+Frostbound_Snowy_Pine_Tall,Environment/Frostbound_Reach,plant,keep,1.0,"Pine, 5 m young and 11 m grown",height,34.02,11.34,6.48,13.46 x 14 x 34.02,13.46 x 14 x 34.02,,,
+Glasslands_Buried_Car_Roof,Environment/Glasslands,vehicle,keep,1.0,Saloon car under the glass,height,4.31,1.44,0.82,21.75 x 20.77 x 4.31,21.75 x 20.77 x 4.31,,,
+Glasslands_Buried_Columns,Environment/Glasslands,building,keep,1.0,Monumental building module,height,11.54,3.85,2.2,25.47 x 21.52 x 11.54,25.47 x 21.52 x 11.54,,,
+Glasslands_Buried_Road_Sign,Environment/Glasslands,prop,keep,1.0,"Road sign panel, 3.7 m",height,7.99,2.66,1.52,16.58 x 14.79 x 7.99,16.58 x 14.79 x 7.99,,,
+Glasslands_Glass_Shard_Field,Environment/Glasslands,nature,keep,1.0,"Glass formation, no real counterpart",height,4.43,1.48,0.85,22.17 x 18.21 x 4.43,22.17 x 18.21 x 4.43,,,
+Glasslands_Glass_Spire_Cluster,Environment/Glasslands,nature,keep,1.0,"Glass formation, no real counterpart",height,16.0,5.33,3.05,14.43 x 15.19 x 16,14.43 x 15.19 x 16,,,
+Glasslands_Glass_Spire_Tall,Environment/Glasslands,nature,keep,1.0,"Glass formation, no real counterpart",height,28.0,9.33,5.33,10.81 x 10.71 x 28,10.81 x 10.71 x 28,,,
+Glasslands_Mirror_Dune_A,Environment/Glasslands,nature,keep,1.0,"Small dune, 2-3 m; real dunes run to 10 m, so it may be scaled up to 2.5",height,8.07,2.69,1.54,37 x 34 x 8.07,37 x 34 x 8.07,,,
+Glasslands_Mirror_Dune_B,Environment/Glasslands,nature,keep,1.0,"Small dune, 2-3 m; real dunes run to 10 m, so it may be scaled up to 2.5",height,6.05,2.02,1.15,17 x 38 x 6.05,17 x 38 x 6.05,,,
+Glasslands_Star_Impact_Fulgurite,Environment/Glasslands,nature,keep,1.0,"Impact glass, no real counterpart",height,9.01,3.0,1.71,12.72 x 10.22 x 9.01,12.72 x 10.22 x 9.01,,,
+Glasslands_Star_Impact_Splash,Environment/Glasslands,nature,keep,1.0,"Impact glass, no real counterpart",height,5.31,1.77,1.01,14.73 x 13.78 x 5.31,14.73 x 13.78 x 5.31,,,
+Bus_City,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"City bus, 12-13 m",height,11.77,3.92,2.24,9.5 x 40.95 x 11.77,9.5 x 40.95 x 11.77,,,
+Bus_On_Side,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"City bus, 12-13 m",height,8.74,2.91,1.66,11.77 x 40.05 x 8.74,11.77 x 40.05 x 8.74,,,
+Crushed_Car_Block,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Crushed car, 5 m",height,4.86,1.62,0.93,16.13 x 8.67 x 4.86,16.13 x 8.67 x 4.86,,,
+Domino_Cabovers,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Containers, trailers and tractors at real size",height,15.07,5.02,2.87,38.12 x 19.85 x 15.07,38.12 x 19.85 x 15.07,,,
+Domino_Container_Stack,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Containers, trailers and tractors at real size",height,17.2,5.73,3.27,27.7 x 22.72 x 17.2,27.7 x 22.72 x 17.2,,,
+Domino_Trailers,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Containers, trailers and tractors at real size",height,16.11,5.37,3.07,36.83 x 30.93 x 16.11,36.83 x 30.93 x 16.11,,,
+Shipping_Container_20ft,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"20 ft container, 6.1 m",height,8.7,2.9,1.66,8.06 x 20.47 x 8.7,8.06 x 20.47 x 8.7,,,
+Shipping_Container_40ft_Open,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"40 ft container, 12.2 m",height,8.7,2.9,1.66,11.67 x 43.49 x 8.7,11.67 x 43.49 x 8.7,,,
+Trailer_Box,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry trailer, 13-14 m",height,14.16,4.72,2.7,9.99 x 43.93 x 14.16,9.99 x 43.93 x 14.16,,,
+Trailer_Box_Tilted,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry trailer, 13-14 m",height,21.39,7.13,4.07,9.63 x 44.63 x 21.39,9.63 x 44.63 x 21.39,,,
+Trailer_Flatbed,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry trailer, 13-14 m",height,10.95,3.65,2.09,9 x 40.12 x 10.95,9 x 40.12 x 10.95,,,
+Train_Boxcar,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Railway stock, 3 m wide (length shortened for play)",height,15.53,5.18,2.96,10.32 x 42.1 x 15.53,10.32 x 42.1 x 15.53,,,
+Train_Boxcar_Derailed,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Railway stock, 3 m wide (length shortened for play)",height,17.07,5.69,3.25,19.31 x 42 x 17.07,19.31 x 42 x 17.07,,,
+Train_Passenger_Car,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Railway stock, 3 m wide (length shortened for play)",height,13.32,4.44,2.54,9.49 x 42.1 x 13.32,9.49 x 42.1 x 13.32,,,
+Truck_Cab_Cabover_Tilted,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry tractor, 7-9 m long, 4-5 m tall",height,14.79,4.93,2.82,11.25 x 27.47 x 14.79,11.25 x 27.47 x 14.79,,,
+Truck_Cab_On_Side,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry tractor, 7-9 m long, 4-5 m tall",height,11.25,3.75,2.14,14.93 x 22.9 x 11.25,14.93 x 22.9 x 11.25,,,
+Truck_Cab_Sleeper,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry tractor, 7-9 m long, 4-5 m tall",height,14.93,4.98,2.85,11.25 x 27.3 x 14.93,11.25 x 27.3 x 14.93,,,
+Truck_Cab_Waking,Environment/Graveyard_of_Trucks,vehicle,keep,1.0,"Lorry tractor, 7-9 m long, 4-5 m tall",height,14.87,4.96,2.83,14.45 x 22.9 x 14.87,14.45 x 22.9 x 14.87,,,
+Tyre_Heap,Environment/Graveyard_of_Trucks,prop,keep,1.0,"Lorry tyres, 1.0-1.1 m across",height,4.61,1.54,0.88,7.12 x 8.71 x 4.61,7.12 x 8.71 x 4.61,,,
+Tyre_Stack,Environment/Graveyard_of_Trucks,prop,keep,1.0,"Lorry tyres, 1.0-1.1 m across",height,5.98,1.99,1.14,7.9 x 5.9 x 5.98,7.9 x 5.9 x 5.98,,,
+Wheel_Axle_Pile,Environment/Graveyard_of_Trucks,prop,keep,1.0,"Lorry axle, 2.5 m plus loose wheels",height,5.89,1.96,1.12,13.75 x 9.86 x 5.89,13.75 x 9.86 x 5.89,,,
+Barrel_Burn,Environment/Kindle,prop,keep,1.0,"Steel drum, 0.9 m tall",height,4.49,1.5,0.86,2.86 x 2.06 x 4.49,2.86 x 2.06 x 4.49,,,
+Barrel_Cluster,Environment/Kindle,prop,keep,1.0,"Steel drum, 0.9 m tall",height,5.95,1.98,1.13,4.86 x 8.02 x 5.95,4.86 x 8.02 x 5.95,,,
+Barrel_Drum,Environment/Kindle,prop,keep,1.0,"Steel drum, 0.9 m tall",height,2.95,0.98,0.56,2.04 x 2.01 x 2.95,2.04 x 2.01 x 2.95,,,
+Bounty_Board,Environment/Kindle,prop,keep,1.0,"Roofed notice board, 3.3 m",height,9.97,3.32,1.9,10.82 x 3.29 x 9.97,10.82 x 3.29 x 9.97,,,
+Colosseum_Brazier,Environment/Kindle,structure,keep,1.0,"Arena module, containers and terraces at real size",height,6.87,2.29,1.31,2.94 x 2.99 x 6.87,2.94 x 2.99 x 6.87,,,
+Colosseum_Gate,Environment/Kindle,structure,keep,1.0,"Arena module, containers and terraces at real size",height,23.11,7.7,4.4,26.56 x 12.5 x 23.11,26.56 x 12.5 x 23.11,,,
+Colosseum_Stands,Environment/Kindle,structure,keep,1.0,"Arena module, containers and terraces at real size",height,11.6,3.87,2.21,24 x 13.92 x 11.6,24 x 13.92 x 11.6,,,
+Colosseum_Wall_Curve,Environment/Kindle,structure,keep,1.0,"Arena module, containers and terraces at real size",height,16.9,5.63,3.22,26.06 x 8.25 x 16.9,26.06 x 8.25 x 16.9,,,
+Colosseum_Wall_Straight,Environment/Kindle,structure,keep,1.0,"Arena module, containers and terraces at real size",height,16.9,5.63,3.22,25.09 x 7.3 x 16.9,25.09 x 7.3 x 16.9,,,
+Crate_Stack,Environment/Kindle,prop,keep,1.0,"Shipping crate, 1 m",height,8.0,2.67,1.53,9.17 x 3.95 x 8,9.17 x 3.95 x 8,,,
+Crate_Wooden,Environment/Kindle,prop,keep,1.0,"Shipping crate, 1 m",height,3.0,1.0,0.57,3.04 x 3.08 x 3,3.04 x 3.08 x 3,,,
+Fence_Pallet,Environment/Kindle,prop,keep,1.0,"Scrap fence, 1.9-2.7 m tall",height,5.61,1.87,1.07,12.6 x 0.91 x 5.61,12.6 x 0.91 x 5.61,,,
+Fence_Scrap,Environment/Kindle,prop,keep,1.0,"Scrap fence, 1.9-2.7 m tall",height,8.25,2.75,1.57,12.2 x 1.07 x 8.25,12.2 x 1.07 x 8.25,,,
+Forge_Anvil,Environment/Kindle,prop,keep,1.0,"Workshop furniture, bench 1.05 m high",height,4.38,1.46,0.83,4.12 x 2.5 x 4.38,4.12 x 2.5 x 4.38,,,
+Forge_Quench_Trough,Environment/Kindle,prop,keep,1.0,"Workshop furniture, bench 1.05 m high",height,2.75,0.92,0.53,5.88 x 2.42 x 2.75,5.88 x 2.42 x 2.75,,,
+Forge_Workbench,Environment/Kindle,prop,keep,1.0,"Workshop furniture, bench 1.05 m high",height,7.52,2.51,1.43,8.2 x 4.52 x 7.52,8.2 x 4.52 x 7.52,,,
+Hall_of_Classes,Environment/Kindle,building,keep,1.0,"Small civic hall, 7.6 m",height,22.77,7.59,4.34,32.6 x 26.9 x 22.77,32.6 x 26.9 x 22.77,,,
+Lamp_Post_Pipe,Environment/Kindle,prop,keep,1.0,"Street lamp, 4-5 m",height,12.5,4.17,2.38,4.77 x 3.45 x 12.5,4.77 x 3.45 x 12.5,,,
+Lamp_Post_Traffic,Environment/Kindle,prop,keep,1.0,"Street lamp, 4-5 m",height,14.2,4.73,2.7,5.95 x 2.32 x 14.2,5.95 x 2.32 x 14.2,,,
+Lamplighters_Hall,Environment/Kindle,building,keep,1.0,"Old fire station with a tower, 13 m",height,39.34,13.11,7.49,27 x 22.7 x 39.34,27 x 22.7 x 39.34,,,
+Ledger_Lectern,Environment/Kindle,prop,keep,1.0,"Church lectern, 1.9 m",height,5.82,1.94,1.11,5.01 x 2.67 x 5.82,5.01 x 2.67 x 5.82,,,
+Market_Stall_Hood,Environment/Kindle,structure,keep,1.0,"Market stall, 2.5 m tall",height,7.6,2.53,1.45,8.55 x 8.01 x 7.6,8.55 x 8.01 x 7.6,,,
+Market_Stall_Tarp,Environment/Kindle,structure,keep,1.0,"Market stall, 2.5 m tall",height,7.72,2.57,1.47,8.4 x 11.94 x 7.72,8.4 x 11.94 x 7.72,,,
+Noodle_Stall,Environment/Kindle,structure,keep,1.0,"Food cart with a roof, 3.2 m tall, counter 1.1 m",height,9.7,3.23,1.85,9 x 6.84 x 9.7,9 x 6.84 x 9.7,,,
+Ozzie_Forge,Environment/Kindle,building,keep,1.0,"Steel workshop shed, 7.5 m",height,22.62,7.54,4.31,28.3 x 20.85 x 22.62,28.3 x 20.85 x 22.62,,,
+Shanty_Deck,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,4.0,1.07,0.61,12 x 12.02 x 4,9.6 x 9.62 x 3.2,,,"Whole kit: scale the finished building once, never single pieces"
+Shanty_Roof,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,4.92,1.31,0.75,15.89 x 14.12 x 4.92,12.71 x 11.3 x 3.94,,,"Whole kit: scale the finished building once, never single pieces"
+Shanty_Stairs,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,16.98,4.53,2.59,4.73 x 17.1 x 16.98,3.78 x 13.68 x 13.58,,,"Whole kit: scale the finished building once, never single pieces"
+Shanty_Wall_Door,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,13.02,3.47,1.98,12.23 x 3.15 x 13.02,9.78 x 2.52 x 10.42,,,"Whole kit: scale the finished building once, never single pieces"
+Shanty_Wall_Plain,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,13.04,3.48,1.99,12.28 x 0.96 x 13.04,9.82 x 0.77 x 10.43,,,"Whole kit: scale the finished building once, never single pieces"
+Shanty_Wall_Window,Environment/Kindle,building,scale,0.8,"Scrap shack storey 2.6-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs, door 8 -> 6.4",height,13.03,3.47,1.98,12.23 x 3.45 x 13.03,9.78 x 2.76 x 10.42,,,"Whole kit: scale the finished building once, never single pieces"
+Star_Shop,Environment/Kindle,building,keep,1.0,Shop in a 20 ft container,height,15.58,5.19,2.97,22.74 x 13.65 x 15.58,22.74 x 13.65 x 15.58,,,
+The_Lantern,Environment/Kindle,structure,keep,1.0,"Monument, 9.7 m",height,29.01,9.67,5.53,9.49 x 9.51 x 29.01,9.49 x 9.51 x 29.01,,,
+Babel_Cathedral_Plaza_Corner_Tower,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,25.8,8.6,4.91,16.2 x 16.2 x 25.8,16.2 x 16.2 x 25.8,,,
+Babel_Cathedral_Plaza_Paving,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,4.9,1.63,0.93,32 x 32 x 4.9,32 x 32 x 4.9,,,
+Babel_Cathedral_Plaza_Rampart_Wall,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,18.65,6.22,3.55,32 x 11.78 x 18.65,32 x 11.78 x 18.65,,,
+Babel_Drowned_Stadium_Floodlight_Mast,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,37.98,12.66,7.23,7.2 x 4.4 x 37.98,7.2 x 4.4 x 37.98,,,
+Babel_Drowned_Stadium_Roof,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,14.29,4.76,2.72,32 x 24 x 14.29,32 x 24 x 14.29,,,
+Babel_Drowned_Stadium_Stand,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,24.0,8.0,4.57,32.14 x 32.17 x 24,32.14 x 32.17 x 24,,,
+Babel_Drowned_Stadium_Stand_Corner,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,24.0,8.0,4.57,31.99 x 31.99 x 24,31.99 x 31.99 x 24,,,
+Babel_Flooded_Cathedral_Apse,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,43.59,14.53,8.3,27.4 x 15.54 x 43.59,27.4 x 15.54 x 43.59,,,
+Babel_Flooded_Cathedral_Bell_Tower_Base,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,36.15,12.05,6.89,16 x 16.16 x 36.15,16 x 16.16 x 36.15,,,
+Babel_Flooded_Cathedral_Bell_Tower_Belfry,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,17.07,5.69,3.25,16.3 x 16.3 x 17.07,16.3 x 16.3 x 17.07,,,
+Babel_Flooded_Cathedral_Bell_Tower_Spire,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,28.72,9.57,5.47,14.4 x 14.4 x 28.72,14.4 x 14.4 x 28.72,,,
+Babel_Flooded_Cathedral_Nave_Bay,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,22.13,7.38,4.22,31.2 x 16.26 x 22.13,31.2 x 16.26 x 22.13,,,
+Babel_Flooded_Cathedral_Nave_Vault,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,22.1,7.37,4.21,27.5 x 16.6 x 22.1,27.5 x 16.6 x 22.1,,,
+Babel_Flooded_Cathedral_Nave_Vault_Collapsed,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,22.1,7.37,4.21,27.5 x 16.6 x 22.1,27.5 x 16.6 x 22.1,,,
+Babel_Flooded_Cathedral_West_Front,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,44.93,14.98,8.56,32.02 x 8.3 x 44.93,32.02 x 8.3 x 44.93,,,
+Babel_Grand_Hotel_Ballroom,Environment/Landmarks,building,keep,1.0,"Grand hotel, storey about 4 m, double-height public rooms",height,26.0,8.67,4.95,32 x 24 x 26,32 x 24 x 26,,,
+Babel_Grand_Hotel_Entrance,Environment/Landmarks,building,keep,1.0,"Grand hotel, storey about 4 m, double-height public rooms",height,26.0,8.67,4.95,32.56 x 16.02 x 26,32.56 x 16.02 x 26,,,
+Babel_Grand_Hotel_Floor_Bay,Environment/Landmarks,building,keep,1.0,"Grand hotel, storey about 4 m, double-height public rooms",height,13.0,4.33,2.47,24.18 x 16.01 x 13,24.18 x 16.01 x 13,,,
+Babel_Grand_Hotel_Kitchen,Environment/Landmarks,building,keep,1.0,"Grand hotel, storey about 4 m, double-height public rooms",height,13.0,4.33,2.47,24 x 16 x 13,24 x 16 x 13,,,
+Babel_Grand_Hotel_Stairwell,Environment/Landmarks,building,keep,1.0,"Grand hotel, storey about 4 m, double-height public rooms",height,16.07,5.36,3.06,16 x 16 x 16.07,16 x 16 x 16.07,,,
+Babel_Hall_of_Mirrors_Bay,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,15.23,5.08,2.9,16.2 x 16.3 x 15.23,16.2 x 16.3 x 15.23,,,
+Babel_Rooftop_Fox_Shrine,Environment/Landmarks,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,6.49,2.16,1.23,16.2 x 16.2 x 6.49,16.2 x 16.2 x 6.49,,,
+Babel_Ruined_Library_Rooftop,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,8.9,2.97,1.7,32.56 x 32 x 8.9,32.56 x 32 x 8.9,,,
+Babel_Ruined_Mall_Atrium_Escalator,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,16.45,5.48,3.13,7.8 x 28 x 16.45,7.8 x 28 x 16.45,,,
+Babel_Ruined_Mall_Atrium_Gallery,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,26.0,8.67,4.95,24.12 x 16.11 x 26,24.12 x 16.11 x 26,,,
+Babel_Ruined_Mall_Atrium_Skylight,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,7.51,2.5,1.43,24 x 32 x 7.51,24 x 32 x 7.51,,,
+Babel_Sunken_Museum_East_Hall,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,21.0,7.0,4.0,24 x 24 x 21,24 x 24 x 21,,,
+Babel_Sunken_Museum_Gallery_End,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,22.03,7.34,4.19,24 x 16.4 x 22.03,24 x 16.4 x 22.03,,,
+Babel_Sunken_Museum_Portico,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,30.41,10.14,5.79,32.18 x 16.1 x 30.41,32.18 x 16.1 x 30.41,,,
+Babel_Sunken_Museum_Statue_Gallery,Environment/Landmarks,building,keep,1.0,"Monumental public building, compact version",height,22.03,7.34,4.19,24 x 16.4 x 22.03,24 x 16.4 x 22.03,,,
+Coast_Flooded_Mansion_Meeting_Hall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,18.74,6.25,3.57,32 x 24 x 18.74,32 x 24 x 18.74,,,
+Coast_Flooded_Palace_Colonnade,Environment/Landmarks,building,keep,1.0,Monumental building module,height,20.95,6.98,3.99,32 x 17.05 x 20.95,32 x 17.05 x 20.95,,,
+Coast_Flooded_Palace_Gate,Environment/Landmarks,building,keep,1.0,Monumental building module,height,26.29,8.76,5.01,32.2 x 8.26 x 26.29,32.2 x 8.26 x 26.29,,,
+Coast_Flooded_Palace_Throne_Hall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,21.32,7.11,4.06,32 x 24.12 x 21.32,32 x 24.12 x 21.32,,,
+Coast_Flooded_Power_Station_Turbine_Hall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,24.6,8.2,4.69,32 x 24 x 24.6,32 x 24 x 24.6,,,
+Coast_Ogre_Island_Fortress_Gate,Environment/Landmarks,building,keep,1.0,Monumental building module,height,24.0,8.0,4.57,32.24 x 16.7 x 24,32.24 x 16.7 x 24,,,
+Coast_Ruined_Plaza_Arcade,Environment/Landmarks,building,keep,1.0,Monumental building module,height,15.0,5.0,2.86,32.42 x 8.34 x 15,32.42 x 8.34 x 15,,,
+Coast_Ruined_Plaza_Paving,Environment/Landmarks,building,keep,1.0,Monumental building module,height,5.36,1.79,1.02,32 x 32 x 5.36,32 x 32 x 5.36,,,
+Coast_Ruined_Plaza_Plinth,Environment/Landmarks,building,keep,1.0,Monumental building module,height,4.93,1.64,0.94,16.02 x 16.21 x 4.93,16.02 x 16.21 x 4.93,,,
+Descent_Underworld_Palace_Hall,Environment/Landmarks,structure,keep,1.0,"Monumental tower interior, 6 m per floor",height,23.0,7.67,4.38,32 x 24 x 23,32 x 24 x 23,,,
+Firmament_Observatory_Dome_Lower_Sector,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,30.15,10.05,5.74,30.06 x 17.14 x 30.15,30.06 x 17.14 x 30.15,,,
+Firmament_Observatory_Dome_Upper_Sector,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,10.6,3.53,2.02,19.33 x 24.83 x 10.6,19.33 x 24.83 x 10.6,,,
+Firmament_Observatory_Engine_Dais,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,2.43,0.81,0.46,24.3 x 24.3 x 2.43,24.3 x 24.3 x 2.43,,,
+Firmament_Observatory_Floor_Sector,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,1.51,0.5,0.29,29.33 x 27.29 x 1.51,29.33 x 27.29 x 1.51,,,
+Firmament_Observatory_Great_Doors,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,24.0,8.0,4.57,31.98 x 7.05 x 24,31.98 x 7.05 x 24,,,
+Firmament_Observatory_Wall_Sector,Environment/Landmarks,building,keep,1.0,Observatory hall module,height,24.0,8.0,4.57,31.98 x 7.05 x 24,31.98 x 7.05 x 24,,,
+Glasslands_Buried_Palace_Dome,Environment/Landmarks,building,keep,1.0,Monumental building module,height,24.32,8.11,4.63,31.2 x 31.2 x 24.32,31.2 x 31.2 x 24.32,,,
+Glasslands_Buried_Palace_Iwan,Environment/Landmarks,building,keep,1.0,Monumental building module,height,22.0,7.33,4.19,27.38 x 14.28 x 22,27.38 x 14.28 x 22,,,
+Glasslands_Buried_Palace_Throne_Room,Environment/Landmarks,building,keep,1.0,Monumental building module,height,19.2,6.4,3.66,32 x 24.8 x 19.2,32 x 24.8 x 19.2,,,
+Glasslands_Buried_Pyramid_Tier,Environment/Landmarks,building,keep,1.0,Monumental building module,height,11.02,3.67,2.1,42.14 x 20.52 x 11.02,42.14 x 20.52 x 11.02,,,
+Glasslands_Buried_Temple_Pylon,Environment/Landmarks,building,keep,1.0,Monumental building module,height,22.0,7.33,4.19,32 x 10 x 22,32 x 10 x 22,,,
+Glasslands_Golden_City_Gate,Environment/Landmarks,building,keep,1.0,Monumental building module,height,22.13,7.38,4.22,27.52 x 11.2 x 22.13,27.52 x 11.2 x 22.13,,,
+Glasslands_Hall_of_Two_Truths_Bay,Environment/Landmarks,building,keep,1.0,Monumental building module,height,19.6,6.53,3.73,24 x 24 x 19.6,24 x 24 x 19.6,,,
+Glasslands_Mudbrick_Library_Facade,Environment/Landmarks,building,keep,1.0,Monumental building module,height,24.0,8.0,4.57,32.28 x 8.11 x 24,32.28 x 8.11 x 24,,,
+Glasslands_Mudbrick_Library_Reading_Hall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,11.7,3.9,2.23,24 x 24 x 11.7,24 x 24 x 11.7,,,
+Glasslands_Mudbrick_Library_Tower,Environment/Landmarks,building,keep,1.0,Monumental building module,height,36.35,12.12,6.93,12.63 x 12.74 x 36.35,12.63 x 12.74 x 36.35,,,
+Reach_Old_Mill,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,23.15,7.72,4.41,20.57 x 15.49 x 23.15,20.57 x 15.49 x 23.15,,,
+Reach_Snow_Queen_Palace_Great_Hall_Floor,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,4.56,1.52,0.87,32 x 32 x 4.56,32 x 32 x 4.56,,,
+Reach_Snow_Queen_Palace_Hall_Wall,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,34.61,11.54,6.59,33.51 x 5.29 x 34.61,33.51 x 5.29 x 34.61,,,
+Reach_Snow_Queen_Palace_Spire,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,39.21,13.07,7.47,12.75 x 13.95 x 39.21,12.75 x 13.95 x 39.21,,,
+Reach_Snow_Queen_Palace_Throne,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,17.29,5.76,3.29,15.34 x 13.34 x 17.29,15.34 x 13.34 x 17.29,,,
+Reach_Snowbound_Palace_Cellar,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,13.0,4.33,2.47,24 x 16.74 x 13,24 x 16.74 x 13,,,
+Reach_Snowbound_Palace_Cellar_Entrance,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,9.64,3.21,1.83,17.8 x 16.49 x 9.64,17.8 x 16.49 x 9.64,,,
+Reach_Snowbound_Palace_Ruin_Facade,Environment/Landmarks,building,keep,1.0,"Building module, cellar and mill at real size",height,25.01,8.34,4.77,32.28 x 6.01 x 25.01,32.28 x 6.01 x 25.01,,,
+Rootwild_Covered_Bridge_Abutment,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,7.02,2.34,1.34,16.7 x 11.81 x 7.02,16.7 x 11.81 x 7.02,,,
+Rootwild_Grandmothers_Cottage,Environment/Landmarks,building,keep,1.0,"Cottage, 6 m to the roof",height,18.54,6.18,3.53,20.65 x 16.82 x 18.54,20.65 x 16.82 x 18.54,,,
+Rootwild_Narrow_Bridge_End,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,11.48,3.83,2.19,11.7 x 11.6 x 11.48,11.7 x 11.6 x 11.48,,,
+Rootwild_Narrow_Bridge_Span,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,10.15,3.38,1.93,5.39 x 32.46 x 10.15,5.39 x 32.46 x 10.15,,,
+Rootwild_Old_Churchyard_Chapel,Environment/Landmarks,building,keep,1.0,"Small chapel, 12 m with its spire",height,36.68,12.23,6.99,15.13 x 25.47 x 36.68,15.13 x 25.47 x 36.68,,,
+Rootwild_Old_Churchyard_Wall,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,5.4,1.8,1.03,16.08 x 2.58 x 5.4,16.08 x 2.58 x 5.4,,,
+Rootwild_Old_Churchyard_Wall_Gate,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,8.06,2.69,1.54,16.36 x 7.47 x 8.06,16.36 x 7.47 x 8.06,,,
+Rootwild_Ruined_City_Gate,Environment/Landmarks,nature,keep,1.0,"Forest growth, sized to the giant trees",height,28.75,9.58,5.47,32.9 x 12.97 x 28.75,32.9 x 12.97 x 28.75,,,
+Skyfall_Cloud_Castle_Gate,Environment/Landmarks,building,keep,1.0,Monumental building module,height,40.6,13.53,7.73,42.12 x 19.09 x 40.6,42.12 x 19.09 x 40.6,,,
+Skyfall_Jade_Palace_Gate,Environment/Landmarks,building,keep,1.0,Monumental building module,height,17.98,5.99,3.42,24 x 12 x 17.98,24 x 12 x 17.98,,,
+Skyfall_Jade_Palace_Hall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,25.38,8.46,4.83,32.1 x 20.03 x 25.38,32.1 x 20.03 x 25.38,,,
+Skyfall_Jade_Palace_Pagoda,Environment/Landmarks,building,keep,1.0,Monumental building module,height,39.1,13.03,7.45,13.05 x 13.05 x 39.1,13.05 x 13.05 x 39.1,,,
+Skyfall_Jade_Palace_Terrace,Environment/Landmarks,building,keep,1.0,Monumental building module,height,18.15,6.05,3.46,34.74 x 31.12 x 18.15,34.74 x 31.12 x 18.15,,,
+Skyfall_Labyrinth_Debris_Wall,Environment/Landmarks,building,keep,1.0,Monumental building module,height,13.9,4.63,2.65,31.75 x 6.07 x 13.9,31.75 x 6.07 x 13.9,,,
+Skyfall_Throne_Room_of_the_Twelve,Environment/Landmarks,building,keep,1.0,Monumental building module,height,15.8,5.27,3.01,39.8 x 39.8 x 15.8,39.8 x 39.8 x 15.8,,,
+Underway_Computing_Hall_Bay,Environment/Landmarks,structure,keep,1.0,Station module at real size,height,17.0,5.67,3.24,24.31 x 24 x 17,24.31 x 24 x 17,,,
+Underway_Flooded_Theater_Balcony,Environment/Landmarks,structure,keep,1.0,Station module at real size,height,18.0,6.0,3.43,32 x 13.08 x 18,32 x 13.08 x 18,,,
+Underway_Flooded_Theater_Proscenium,Environment/Landmarks,structure,keep,1.0,Station module at real size,height,32.0,10.67,6.1,32 x 5.69 x 32,32 x 5.69 x 32,,,
+Underway_Flooded_Theater_Stage,Environment/Landmarks,structure,keep,1.0,Station module at real size,height,4.9,1.63,0.93,32 x 20.58 x 4.9,32 x 20.58 x 4.9,,,
+Underway_Flooded_Theater_Stalls,Environment/Landmarks,structure,keep,1.0,Station module at real size,height,7.21,2.4,1.37,32 x 24 x 7.21,32 x 24 x 7.21,,,
+Wound_Volcanic_Forge_Hall,Environment/Landmarks,building,keep,1.0,Forge hall module,height,23.2,7.73,4.42,32 x 32 x 23.2,32 x 32 x 23.2,,,
+Babel_Cable_Line,Environment/Old_Babel,structure,keep,1.0,"Rooftop cable line, 3 m poles",height,9.39,3.13,1.79,39.2 x 5 x 9.39,39.2 x 5 x 9.39,,,
+Babel_Crane_Jib_Bridge,Environment/Old_Babel,structure,keep,1.0,"Tower crane, 2.2 m mast",height,12.51,4.17,2.38,40.75 x 4.86 x 12.51,40.75 x 4.86 x 12.51,,,
+Babel_Crane_Mast_Segment,Environment/Old_Babel,structure,keep,1.0,"Tower crane, 2.2 m mast",height,20.17,6.72,3.84,6.8 x 6.8 x 20.17,6.8 x 6.8 x 20.17,,,
+Babel_Crane_Slewing_Cab,Environment/Old_Babel,structure,keep,1.0,"Tower crane, 2.2 m mast",height,18.36,6.12,3.5,21.12 x 7.97 x 18.36,21.12 x 7.97 x 18.36,,,
+Babel_Highway_Deck_Broken,Environment/Old_Babel,structure,keep,1.0,"Two-lane elevated road, 9 m wide",height,22.65,7.55,4.31,29.27 x 39.88 x 22.65,29.27 x 39.88 x 22.65,,,
+Babel_Highway_Deck_Straight,Environment/Old_Babel,structure,keep,1.0,"Two-lane elevated road, 9 m wide",height,20.24,6.75,3.86,28 x 40 x 20.24,28 x 40 x 20.24,,,
+Babel_Highway_Pier,Environment/Old_Babel,structure,keep,1.0,"Two-lane elevated road, 9 m wide",height,33.4,11.13,6.36,27.25 x 6.18 x 33.4,27.25 x 6.18 x 33.4,,,
+Babel_Rooftop_AC_Unit,Environment/Old_Babel,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,5.05,1.68,0.96,12.07 x 4.84 x 5.05,12.07 x 4.84 x 5.05,,,
+Babel_Rooftop_Antenna,Environment/Old_Babel,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,25.29,8.43,4.82,16.19 x 14.1 x 25.29,16.19 x 14.1 x 25.29,,,
+Babel_Rooftop_Billboard,Environment/Old_Babel,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,20.5,6.83,3.9,24.07 x 4.35 x 20.5,24.07 x 4.35 x 20.5,,,
+Babel_Rooftop_Stair_Hut,Environment/Old_Babel,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,13.05,4.35,2.49,8.8 x 13.26 x 13.05,8.8 x 13.26 x 13.05,,,
+Babel_Rooftop_Water_Tank,Environment/Old_Babel,structure,keep,1.0,"Rooftop equipment, 1.6-8 m",height,17.3,5.77,3.3,8.46 x 8.02 x 17.3,8.46 x 8.02 x 17.3,,,
+Babel_Tower_Floor_Bay,Environment/Old_Babel,building,keep,1.0,"Office storey, 3.9-4.3 m (13 studs)",height,13.06,4.35,2.49,24 x 16.73 x 13.06,24 x 16.73 x 13.06,,,
+Babel_Tower_Floor_Concrete,Environment/Old_Babel,building,keep,1.0,"Office storey, 3.9-4.3 m (13 studs)",height,13.24,4.41,2.52,24 x 16.65 x 13.24,24 x 16.65 x 13.24,,,
+Babel_Tower_Floor_Corner,Environment/Old_Babel,building,keep,1.0,"Office storey, 3.9-4.3 m (13 studs)",height,13.06,4.35,2.49,16.73 x 16.73 x 13.06,16.73 x 16.73 x 13.06,,,
+Babel_Tower_Floor_Flooded,Environment/Old_Babel,building,keep,1.0,"Office storey, 3.9-4.3 m (13 studs)",height,13.06,4.35,2.49,24.05 x 16.79 x 13.06,24.05 x 16.79 x 13.06,,,
+Babel_Tower_Top_Broken,Environment/Old_Babel,building,keep,1.0,"Office storey, 3.9-4.3 m (13 studs)",height,13.46,4.49,2.57,24.48 x 19.06 x 13.46,24.48 x 19.06 x 13.46,,,
+Rootwild_Branch_Platform,Environment/Rootwild,plant,keep,1.0,Branch of a giant sequoia,height,16.63,5.54,3.17,24.75 x 45.13 x 16.63,24.75 x 45.13 x 16.63,,,
+Rootwild_Canopy_Highway_Deck,Environment/Rootwild,structure,keep,1.0,"Two-lane road, 9 m wide",height,26.17,8.72,4.98,32.07 x 40.52 x 26.17,32.07 x 40.52 x 26.17,,,
+Rootwild_Canopy_Highway_Deck_Broken,Environment/Rootwild,structure,keep,1.0,"Two-lane road, 9 m wide",height,17.01,5.67,3.24,29.32 x 36.09 x 17.01,29.32 x 36.09 x 17.01,,,
+Rootwild_Fallen_Log_Fungus,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,4.47,1.49,0.85,14.64 x 6.95 x 4.47,14.64 x 6.95 x 4.47,,,
+Rootwild_Fern_Cluster,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,2.25,0.75,0.43,6.15 x 4.73 x 2.25,6.15 x 4.73 x 2.25,,,
+Rootwild_Fungus_Shelf_Cluster,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,9.45,3.15,1.8,8.54 x 3.31 x 9.45,8.54 x 3.31 x 9.45,,,
+Rootwild_Giant_Trunk_Crown_Fork,Environment/Rootwild,plant,keep,1.0,"Giant sequoia, 6.7 m trunk",height,42.32,14.11,8.06,35.62 x 39.46 x 42.32,35.62 x 39.46 x 42.32,,,
+Rootwild_Giant_Trunk_Root_Flare,Environment/Rootwild,plant,keep,1.0,"Giant sequoia, 6.7 m trunk",height,30.01,10.0,5.71,40.43 x 39.4 x 30.01,40.43 x 39.4 x 30.01,,,
+Rootwild_Giant_Trunk_Section_A,Environment/Rootwild,plant,keep,1.0,"Giant sequoia, 6.7 m trunk",height,36.0,12.0,6.86,23.68 x 24.12 x 36,23.68 x 24.12 x 36,,,
+Rootwild_Giant_Trunk_Section_B_Branch,Environment/Rootwild,plant,keep,1.0,"Giant sequoia, 6.7 m trunk",height,36.0,12.0,6.86,28.12 x 21.79 x 36,28.12 x 21.79 x 36,,,
+Rootwild_Hanging_Roots,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,25.77,8.59,4.91,9.37 x 4.66 x 25.77,9.37 x 4.66 x 25.77,,,
+Rootwild_Hanging_Vines,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,16.34,5.45,3.11,9.05 x 3.5 x 16.34,9.05 x 3.5 x 16.34,,,
+Rootwild_Highway_Support_Branch,Environment/Rootwild,plant,keep,1.0,Branch of a giant sequoia,height,33.41,11.14,6.37,41.21 x 18.35 x 33.41,41.21 x 18.35 x 33.41,,,
+Rootwild_Overgrown_Building_Shell,Environment/Rootwild,building,keep,1.0,"Office storey, 4.3 m",height,13.27,4.42,2.53,27.25 x 25.67 x 13.27,27.25 x 25.67 x 13.27,,,
+Rootwild_Overgrown_Building_Shell_Top,Environment/Rootwild,building,keep,1.0,"Office storey, 4.3 m",height,21.21,7.07,4.04,25.41 x 26.76 x 21.21,25.41 x 26.76 x 21.21,,,
+Rootwild_Root_Wrapped_Building,Environment/Rootwild,building,keep,1.0,"Two-storey ruin, 5 m, with a tree on it",height,40.77,13.59,7.77,27.77 x 23.82 x 40.77,27.77 x 23.82 x 40.77,,,
+Rootwild_Undergrowth_Cluster,Environment/Rootwild,nature,keep,1.0,"Forest growth, sized to the giant trees",height,7.03,2.34,1.34,11.36 x 9.33 x 7.03,11.36 x 9.33 x 7.03,,,
+World_Tree_Canopy_Cluster,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,20.87,6.96,3.98,32.28 x 25.37 x 20.87,32.28 x 25.37 x 20.87,,,
+World_Tree_Crown_Bough,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,24.6,8.2,4.69,25.13 x 44.5 x 24.6,25.13 x 44.5 x 24.6,,,
+World_Tree_Great_Root,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,15.65,5.22,2.98,24.19 x 44.59 x 15.65,24.19 x 44.59 x 15.65,,,
+World_Tree_Lowest_Branch,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,20.01,6.67,3.81,18.73 x 44.66 x 20.01,18.73 x 44.66 x 20.01,,,
+World_Tree_Root_Base,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,26.0,8.67,4.95,40.84 x 40.28 x 26,40.84 x 40.28 x 26,,,
+World_Tree_Root_Well,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,6.98,2.33,1.33,30.77 x 29.99 x 6.98,30.77 x 29.99 x 6.98,,,
+World_Tree_Trunk_Section,Environment/Rootwild,plant,keep,1.0,Tree of myth; a third wider than the widest sequoia,height,36.0,12.0,6.86,36.3 x 37.09 x 36,36.3 x 37.09 x 36,,,
+Sky_Broken_Moon_Fragment_A,Environment/Sky,sky,keep,1.0,"Sky object, placed by apparent size",height,42.58,14.19,8.11,32.14 x 21.8 x 42.58,32.14 x 21.8 x 42.58,,,
+Sky_Broken_Moon_Fragment_B,Environment/Sky,sky,keep,1.0,"Sky object, placed by apparent size",height,42.86,14.29,8.17,23.25 x 33.06 x 42.86,23.25 x 33.06 x 42.86,,,
+Sky_Broken_Moon_Fragment_C,Environment/Sky,sky,keep,1.0,"Sky object, placed by apparent size",height,40.69,13.56,7.75,29.6 x 25.79 x 40.69,29.6 x 25.79 x 40.69,,,
+Sky_Shooting_Star_Streak,Environment/Sky,sky,keep,1.0,"Sky object, placed by apparent size",height,1.8,0.6,0.34,1.8 x 38.9 x 1.8,1.8 x 38.9 x 1.8,,,
+Skyfall_Chain_Mooring_Bracket,Environment/Skyfall_Isles,structure,keep,1.0,"Mooring chain for an island, by design",height,5.05,1.68,0.96,6.73 x 16.33 x 5.05,6.73 x 16.33 x 5.05,,,
+Skyfall_Chain_Span_Segment,Environment/Skyfall_Isles,structure,keep,1.0,"Mooring chain for an island, by design",height,5.13,1.71,0.98,3.26 x 25.15 x 5.13,3.26 x 25.15 x 5.13,,,
+Skyfall_Floating_Isle_Large,Environment/Skyfall_Isles,nature,keep,1.0,"Floating island, no real counterpart",height,36.23,12.08,6.9,37.17 x 39.19 x 36.23,37.17 x 39.19 x 36.23,,,
+Skyfall_Floating_Isle_Medium,Environment/Skyfall_Isles,nature,keep,1.0,"Floating island, no real counterpart",height,25.25,8.42,4.81,23.66 x 24.87 x 25.25,23.66 x 24.87 x 25.25,,,
+Skyfall_Floating_Isle_Small,Environment/Skyfall_Isles,nature,keep,1.0,"Floating island, no real counterpart",height,19.78,6.59,3.77,11.39 x 11.1 x 19.78,11.39 x 11.1 x 19.78,,,
+Skyfall_Floating_Road_Chunk,Environment/Skyfall_Isles,nature,keep,1.0,"Floating island, no real counterpart",height,18.55,6.18,3.53,18.87 x 34.43 x 18.55,18.87 x 34.43 x 18.55,,,
+Skyfall_Grapple_Anchor_Point,Environment/Skyfall_Isles,prop,keep,1.0,"Grapple anchor, sized to be aimed at",height,4.85,1.62,0.93,5.18 x 4.75 x 4.85,5.18 x 4.75 x 4.85,,,
+Skyfall_Updraft_Column_Emitter,Environment/Skyfall_Isles,structure,keep,1.0,"Vent, 6 m",height,12.73,4.24,2.42,17.83 x 16.6 x 12.73,17.83 x 16.6 x 12.73,,,
+Leaning_Tower_Base,Environment/Skyscrapers,building,keep,1.0,"Leaning bell tower, 10 m across, compact version",height,37.81,12.6,7.2,54.71 x 48.82 x 37.81,54.71 x 48.82 x 37.81,,,
+Leaning_Tower_Mid_Breach,Environment/Skyscrapers,building,keep,1.0,"Leaning bell tower, 10 m across, compact version",height,32.18,10.73,6.13,29.8 x 36.25 x 32.18,29.8 x 36.25 x 32.18,,,
+Leaning_Tower_Mid_Climb,Environment/Skyscrapers,building,keep,1.0,"Leaning bell tower, 10 m across, compact version",height,33.31,11.1,6.34,30.93 x 36.75 x 33.31,30.93 x 36.75 x 33.31,,,
+Leaning_Tower_Mid_Gallery,Environment/Skyscrapers,building,keep,1.0,"Leaning bell tower, 10 m across, compact version",height,33.01,11.0,6.29,29.8 x 36.25 x 33.01,29.8 x 36.25 x 33.01,,,
+Leaning_Tower_Top_Platform,Environment/Skyscrapers,building,keep,1.0,"Leaning bell tower, 10 m across, compact version",height,27.13,9.04,5.17,29.8 x 35.38 x 27.13,29.8 x 35.38 x 27.13,,,
+Sky_Brut_Base,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,26.0,8.67,4.95,48.4 x 47.5 x 26,48.4 x 47.5 x 26,,,
+Sky_Brut_Mid_Collapsed,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,25.12,8.37,4.78,48.4 x 35.46 x 25.12,48.4 x 35.46 x 25.12,,,
+Sky_Brut_Mid_Damaged,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,26.69,8.9,5.09,48.4 x 35.55 x 26.69,48.4 x 35.55 x 26.69,,,
+Sky_Brut_Mid_Intact,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,26.0,8.67,4.95,48.4 x 37.09 x 26,48.4 x 37.09 x 26,,,
+Sky_Brut_Top_Broken,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,27.9,9.3,5.31,48.4 x 35.46 x 27.9,48.4 x 35.46 x 27.9,,,
+Sky_Brut_Top_Crown,Environment/Skyscrapers,building,keep,1.0,"Civic concrete block, storey 4.3 m",height,35.9,11.97,6.84,48.4 x 35.46 x 35.9,48.4 x 35.46 x 35.9,,,
+Sky_Deco_Base,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,43 x 46.7 x 26,43 x 46.7 x 26,,,
+Sky_Deco_Mid_Damaged,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.77,8.92,5.1,34.91 x 34.8 x 26.77,34.91 x 34.8 x 26.77,,,
+Sky_Deco_Mid_Intact,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,34.8 x 34.8 x 26,34.8 x 34.8 x 26,,,
+Sky_Deco_Mid_Setback,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,43.9 x 43.9 x 26,43.9 x 43.9 x 26,,,
+Sky_Deco_Mid_Sheared,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.32,8.77,5.01,34.8 x 35.06 x 26.32,34.8 x 35.06 x 26.32,,,
+Sky_Deco_Top_Broken,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,33.94,11.31,6.46,41.39 x 40.32 x 33.94,41.39 x 40.32 x 33.94,,,
+Sky_Deco_Top_Crown,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,58.5,19.5,11.14,35.9 x 35.9 x 58.5,35.9 x 35.9 x 58.5,,,
+Sky_Glass_Base,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.02,8.67,4.95,35.6 x 38.4 x 26.02,35.6 x 38.4 x 26.02,,,
+Sky_Glass_Mid_Damaged,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,35.4 x 37.47 x 26,35.4 x 37.47 x 26,,,
+Sky_Glass_Mid_Intact,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,35.4 x 36 x 26,35.4 x 36 x 26,,,
+Sky_Glass_Mid_Sheared,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,27.25,9.08,5.19,35.4 x 36 x 27.25,35.4 x 36 x 27.25,,,
+Sky_Glass_Top_Broken,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,22.25,7.42,4.24,39.66 x 36 x 22.25,39.66 x 36 x 22.25,,,
+Sky_Glass_Top_Crown,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,47.5,15.83,9.05,35.4 x 36.59 x 47.5,35.4 x 36.59 x 47.5,,,
+Sky_Interior_Office_Floor,Environment/Skyscrapers,building,keep,1.0,"Office floor, 4.3 m storey",height,14.05,4.68,2.67,35.4 x 35.4 x 14.05,35.4 x 35.4 x 14.05,,,
+Sky_Interior_Office_Floor_Wrecked,Environment/Skyscrapers,building,keep,1.0,"Office floor, 4.3 m storey",height,16.27,5.42,3.1,35.4 x 35.4 x 16.27,35.4 x 35.4 x 16.27,,,
+Sky_Resi_Base,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,26.94,7.18,4.1,38.89 x 31.76 x 26.94,31.11 x 25.41 x 21.55,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Resi_Mid_Collapsed,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,29.1,7.76,4.43,37.03 x 39.65 x 29.1,29.62 x 31.72 x 23.28,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Resi_Mid_Damaged,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,29.23,7.79,4.45,34.85 x 41.04 x 29.23,27.88 x 32.83 x 23.38,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Resi_Mid_Intact,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,26.0,6.93,3.96,34.85 x 31.76 x 26,27.88 x 25.41 x 20.8,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Resi_Top_Broken,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,23.16,6.18,3.53,34.85 x 44.26 x 23.16,27.88 x 35.41 x 18.53,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Resi_Top_Crown,Environment/Skyscrapers,building,scale,0.8,"Flat storey 3.0-3.5 m, door 2.1 m. Kit storey 13 -> 10.4 studs (snap height 26 -> 20.8)",height,20.85,5.56,3.18,34.85 x 31.76 x 20.85,27.88 x 25.41 x 16.68,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Skel_Base,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,28.25,9.42,5.38,34 x 34.35 x 28.25,34 x 34.35 x 28.25,,,
+Sky_Skel_Mid_Collapsed,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,30.44,10.15,5.8,34.85 x 34 x 30.44,34.85 x 34 x 30.44,,,
+Sky_Skel_Mid_Damaged,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.02,8.67,4.95,33.82 x 33.18 x 26.02,33.82 x 33.18 x 26.02,,,
+Sky_Skel_Mid_Intact,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.02,8.67,4.95,33.95 x 34.57 x 26.02,33.95 x 34.57 x 26.02,,,
+Sky_Skel_Top_Broken,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,24.87,8.29,4.74,33 x 38.12 x 24.87,33 x 38.12 x 24.87,,,
+Sky_Skel_Top_Crown,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,42.17,14.06,8.03,34.34 x 33 x 42.17,34.34 x 33 x 42.17,,,
+Sky_Skyline_Brutalist,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,176.0,58.67,33.53,64 x 41.2 x 176,64 x 41.2 x 176,,,
+Sky_Skyline_Deco,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,316.0,105.33,60.19,46.8 x 46.8 x 316,46.8 x 46.8 x 316,,,
+Sky_Skyline_Flooded,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,219.36,73.12,41.78,56.21 x 59.37 x 219.36,56.21 x 59.37 x 219.36,,,
+Sky_Skyline_Frozen,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,184.0,61.33,35.05,70.07 x 54.3 x 184,70.07 x 54.3 x 184,,,
+Sky_Skyline_Glass,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,294.6,98.2,56.11,46 x 46 x 294.6,46 x 46 x 294.6,,,
+Sky_Skyline_Glass_Fused,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,207.28,69.09,39.48,122.92 x 115.84 x 207.28,122.92 x 115.84 x 207.28,,,
+Sky_Skyline_Leaning,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,254.68,84.89,48.51,61.74 x 118.07 x 254.68,61.74 x 118.07 x 254.68,,,
+Sky_Skyline_Overgrown,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,218.08,72.69,41.54,64.28 x 60.61 x 218.08,64.28 x 60.61 x 218.08,,,
+Sky_Skyline_Residential,Environment/Skyscrapers,building,scale,0.8,"Same factor as the residential kit, 14 storeys of 3.5 m",height,190.6,50.83,29.05,41.8 x 30.45 x 190.6,33.44 x 24.36 x 152.48,,,"Whole kit: scale the finished building once, never single pieces"
+Sky_Skyline_Skeleton,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,218.09,72.7,41.54,39.26 x 33.89 x 218.09,39.26 x 33.89 x 218.09,,,
+Sky_Skyline_Snapped,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,185.6,61.87,35.35,113.11 x 39.96 x 185.6,113.11 x 39.96 x 185.6,,,
+Sky_Skyline_Spire,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,398.0,132.67,75.81,44.81 x 45.02 x 398,44.81 x 45.02 x 398,,,
+Sky_Skyline_Tired_Giants,Environment/Skyscrapers,building,keep,1.0,"City tower, 60-130 m, office storeys of 4.3 m",height,267.39,89.13,50.93,128.83 x 36 x 267.39,128.83 x 36 x 267.39,,,
+Sky_Spire_Base,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.0,8.67,4.95,42.35 x 44.42 x 26,42.35 x 44.42 x 26,,,
+Sky_Spire_Mid_Damaged,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.01,8.67,4.95,39.26 x 39.26 x 26.01,39.26 x 39.26 x 26.01,,,
+Sky_Spire_Mid_Intact,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.01,8.67,4.95,39.26 x 39.26 x 26.01,39.26 x 39.26 x 26.01,,,
+Sky_Spire_Mid_Sheared,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,26.01,8.67,4.95,39.26 x 39.26 x 26.01,39.26 x 39.26 x 26.01,,,
+Sky_Spire_Top_Broken,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,44.44,14.81,8.46,38.32 x 38.32 x 44.44,38.32 x 38.32 x 44.44,,,
+Sky_Spire_Top_Crown,Environment/Skyscrapers,building,keep,1.0,"Office tower, storey 3.9-4.3 m (13 studs, snap height 26)",height,71.55,23.85,13.63,38.32 x 38.32 x 71.55,38.32 x 38.32 x 71.55,,,
+Starfall_Rift_Debris_Cluster,Environment/Starfall_Rifts,nature,keep,1.0,"Rift, no real counterpart",height,10.77,3.59,2.05,14.68 x 13.42 x 10.77,14.68 x 13.42 x 10.77,,,
+Starfall_Rift_Tear,Environment/Starfall_Rifts,nature,keep,1.0,"Rift, no real counterpart",height,18.89,6.3,3.6,13.54 x 3.54 x 18.89,13.54 x 3.54 x 18.89,,,
+Starfall_Rift_Tear_Small,Environment/Starfall_Rifts,nature,keep,1.0,"Rift, no real counterpart",height,10.61,3.54,2.02,7.5 x 3.02 x 10.61,7.5 x 3.02 x 10.61,,,
+Wound_Crater_Debris,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,3.68,1.23,0.7,15.58 x 19.93 x 3.68,15.58 x 19.93 x 3.68,,,
+Wound_Crater_Rim_Segment_A,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,13.23,4.41,2.52,21.18 x 37.32 x 13.23,21.18 x 37.32 x 13.23,,,
+Wound_Crater_Rim_Segment_B,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,16.5,5.5,3.14,21.14 x 34.94 x 16.5,21.14 x 34.94 x 16.5,,,
+Wound_Glowing_Fissure_Branch,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,1.31,0.44,0.25,14.95 x 23.27 x 1.31,14.95 x 23.27 x 1.31,,,
+Wound_Glowing_Fissure_Straight,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,1.23,0.41,0.23,7.66 x 25.46 x 1.23,7.66 x 25.46 x 1.23,,,
+Wound_Star_Fused_Rubble,Environment/The_Wound,nature,keep,1.0,Crater ground and rubble,height,5.1,1.7,0.97,14.71 x 14.87 x 5.1,14.71 x 14.87 x 5.1,,,
+Underway_Bench,Environment/Underway,prop,keep,1.0,"Station bench, 2.7 m, seat 0.5 m high",height,3.6,1.2,0.69,8 x 1.86 x 3.6,8 x 1.86 x 3.6,,,
+Underway_Floor_Grate,Environment/Underway,structure,keep,1.0,Station module at real size,height,0.75,0.25,0.14,6 x 6 x 0.75,6 x 6 x 0.75,,,
+Underway_Maintenance_Ladder,Environment/Underway,structure,keep,1.0,Station module at real size,height,19.35,6.45,3.69,1.99 x 2.38 x 19.35,1.99 x 2.38 x 19.35,,,
+Underway_Maintenance_Locomotive,Environment/Underway,vehicle,keep,1.0,"Works shunter, 8-9 m",height,10.21,3.4,1.94,9.76 x 27.5 x 10.21,9.76 x 27.5 x 10.21,,,
+Underway_Metro_Cab_Car,Environment/Underway,vehicle,keep,1.0,"Metro car, 3 m wide, 4 m tall (length shortened for play)",height,13.07,4.36,2.49,10.54 x 41.7 x 13.07,10.54 x 41.7 x 13.07,,,
+Underway_Metro_Carriage,Environment/Underway,vehicle,keep,1.0,"Metro car, 3 m wide, 4 m tall (length shortened for play)",height,13.07,4.36,2.49,10.54 x 42.1 x 13.07,10.54 x 42.1 x 13.07,,,
+Underway_Platform_Stairs,Environment/Underway,structure,keep,1.0,Station module at real size,height,15.27,5.09,2.91,8.6 x 21.54 x 15.27,8.6 x 21.54 x 15.27,,,
+Underway_Platform_Straight,Environment/Underway,structure,keep,1.0,Station module at real size,height,17.6,5.87,3.35,12 x 24 x 17.6,12 x 24 x 17.6,,,
+Underway_Sign_Hanging,Environment/Underway,prop,keep,1.0,"Station sign, 2.7-3.3 m wide",height,6.35,2.12,1.21,10.07 x 0.78 x 6.35,10.07 x 0.78 x 6.35,,,
+Underway_Sign_Line_Map,Environment/Underway,prop,keep,1.0,"Station sign, 2.7-3.3 m wide",height,8.0,2.67,1.53,8 x 0.6 x 8,8 x 0.6 x 8,,,
+Underway_Station_Wall_Tiled,Environment/Underway,structure,keep,1.0,Station module at real size,height,16.0,5.33,3.05,1.76 x 24 x 16,1.76 x 24 x 16,,,
+Underway_Ticket_Machine,Environment/Underway,prop,keep,1.0,"Ticket machine, 2 m tall",height,6.2,2.07,1.18,3.1 x 2.14 x 6.2,3.1 x 2.14 x 6.2,,,
+Underway_Track_Buffer_Stop,Environment/Underway,structure,keep,1.0,"Railway track with ballast, 3.3 m wide",height,6.0,2.0,1.14,9.94 x 23.6 x 6,9.94 x 23.6 x 6,,,
+Underway_Track_Straight,Environment/Underway,structure,keep,1.0,"Railway track with ballast, 3.3 m wide",height,1.9,0.63,0.36,9.94 x 24 x 1.9,9.94 x 24 x 1.9,,,
+Underway_Tunnel_Curve,Environment/Underway,structure,keep,1.0,"Metro tunnel, 5.7 m inside",height,18.78,6.26,3.58,25.63 x 34.79 x 18.78,25.63 x 34.79 x 18.78,,,
+Underway_Tunnel_Junction,Environment/Underway,structure,keep,1.0,"Metro tunnel, 5.7 m inside",height,19.6,6.53,3.73,38.4 x 25.51 x 19.6,38.4 x 25.51 x 19.6,,,
+Underway_Tunnel_Straight,Environment/Underway,structure,keep,1.0,"Metro tunnel, 5.7 m inside",height,18.78,6.26,3.58,18.8 x 24.54 x 18.78,18.8 x 24.54 x 18.78,,,
+Underway_Turnstile,Environment/Underway,prop,keep,1.0,"Ticket gate, 1.1 m tall",height,3.35,1.12,0.64,2.68 x 4.2 x 3.35,2.68 x 4.2 x 3.35,,,
+Depth_Lord_Crown,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.19,0.4,0.23,1.06 x 1.09 x 1.19,1.06 x 1.09 x 1.19,,,
+Heart_of_the_Crater,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.68,0.56,0.32,1.28 x 1.38 x 1.68,1.28 x 1.38 x 1.68,,,
+Hoarfrost_Compass,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.75,0.58,0.33,1.11 x 0.94 x 1.75,1.11 x 0.94 x 1.75,,,
+Last_Train_Bell,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.48,0.49,0.28,1.23 x 1.15 x 1.48,1.23 x 1.15 x 1.48,,,
+Queens_Carapace,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,2.29,0.76,0.43,2.29 x 1.63 x 1.14,2.29 x 1.63 x 1.14,,,
+Sphinx_Riddle_Stone,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.99,0.66,0.38,1.1 x 0.48 x 1.99,1.1 x 0.48 x 1.99,,,
+Star_Eater_Fang,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,2.47,0.82,0.47,1.25 x 0.96 x 2.47,1.25 x 0.96 x 2.47,,,
+Tow_Kings_Hook,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,2.86,0.95,0.54,0.99 x 0.37 x 2.86,0.99 x 0.37 x 2.86,,,
+Unwritten_Antler,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,2.57,0.86,0.49,1.33 x 1.22 x 2.57,1.33 x 1.22 x 2.57,,,
+Warden_Sigil,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.44,0.48,0.27,1.32 x 0.74 x 1.44,1.32 x 0.74 x 1.44,,,
+Wardens_Keystone,Items/Boss_Trophies,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.38,0.46,0.26,1.27 x 0.75 x 1.38,1.27 x 0.75 x 1.38,,,
+Antidote,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.56,0.19,0.11,0.24 x 0.25 x 0.56,0.24 x 0.25 x 0.56,,,
+Ash_Bomb,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.55,0.18,0.1,0.34 x 0.32 x 0.55,0.34 x 0.32 x 0.55,,,
+Comet_Candy,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.77,0.26,0.15,0.77 x 0.57 x 0.21,0.77 x 0.57 x 0.21,,,
+Descent_Ward,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.29,0.43,0.25,0.51 x 0.44 x 1.29,0.51 x 0.44 x 1.29,,,
+Ember_Flask_Refill,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.65,0.22,0.13,0.65 x 0.23 x 0.51,0.65 x 0.23 x 0.51,,,
+Fortune_Tea,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.63,0.21,0.12,0.6 x 0.63 x 0.47,0.6 x 0.63 x 0.47,,,
+Glass_Bomb,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.69,0.23,0.13,0.5 x 0.52 x 0.69,0.5 x 0.52 x 0.69,,,
+Greater_Ember_Flask,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.77,0.26,0.15,0.69 x 0.69 x 0.77,0.69 x 0.69 x 0.77,,,
+Matches_x10,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.53,0.18,0.1,0.53 x 0.39 x 0.1,0.53 x 0.39 x 0.1,,,
+Revival_Feather,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.17,0.39,0.22,0.57 x 0.94 x 1.17,0.57 x 0.94 x 1.17,,,
+Skill_Reset_Scroll,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.93,0.31,0.18,0.93 x 0.4 x 0.32,0.93 x 0.4 x 0.32,,,
+Smelling_Salts,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.48,0.16,0.09,0.38 x 0.31 x 0.48,0.38 x 0.31 x 0.48,,,
+Starlit_Tonic,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.95,0.32,0.18,0.25 x 0.25 x 0.95,0.25 x 0.25 x 0.95,,,
+Stat_Reset_Scroll,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.93,0.31,0.18,0.93 x 0.32 x 0.32,0.93 x 0.32 x 0.32,,,
+Thunder_Jar,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.85,0.28,0.16,0.46 x 0.46 x 0.85,0.46 x 0.46 x 0.85,,,
+Torches_x5,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.21,0.4,0.23,1.21 x 0.64 x 0.3,1.21 x 0.64 x 0.3,,,
+Warmth_Draught,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.72,0.24,0.14,0.41 x 0.41 x 0.72,0.41 x 0.41 x 0.72,,,
+Wayfire_Kit,Items/Consumables,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.1,0.37,0.21,1.1 x 0.4 x 0.57,1.1 x 0.4 x 0.57,,,
+Chest_of_Star_Dust,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.31,0.44,0.25,1.23 x 1.17 x 1.31,1.23 x 1.17 x 1.31,,,
+Comet,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,2.13,0.71,0.41,1.76 x 1.41 x 2.13,1.76 x 1.41 x 2.13,,,
+Fallen_Star_Fragment,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.0,0.33,0.19,0.84 x 0.85 x 1,0.84 x 0.85 x 1,,,
+Jar_of_Star_Dust,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.02,0.34,0.19,0.5 x 0.51 x 1.02,0.5 x 0.51 x 1.02,,,
+Nebula,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.73,0.58,0.33,1.13 x 1.1 x 1.73,1.13 x 1.1 x 1.73,,,
+Pinch_of_Star_Dust,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.56,0.19,0.11,0.56 x 0.33 x 0.25,0.56 x 0.33 x 0.25,,,
+Pouch_of_Star_Dust,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.94,0.31,0.18,0.65 x 0.68 x 0.94,0.65 x 0.68 x 0.94,,,
+Star_Dust,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.72,0.24,0.14,0.72 x 0.64 x 0.49,0.72 x 0.64 x 0.49,,,
+Stardust_Ingot,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.98,0.33,0.19,0.98 x 0.45 x 0.28,0.98 x 0.45 x 0.28,,,
+Starshard,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.89,0.3,0.17,0.2 x 0.22 x 0.89,0.2 x 0.22 x 0.89,,,
+Starshard_Bundle,Items/Currency_Special,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.89,0.3,0.17,0.71 x 0.35 x 0.89,0.71 x 0.35 x 0.89,,,
+Ash_Shell,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.0,0.33,0.19,1 x 0.79 x 0.23,1 x 0.79 x 0.23,,,
+Aurora_Pelt,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.02,0.34,0.19,1.02 x 0.76 x 0.33,1.02 x 0.76 x 0.33,,,
+Avalanche_Core,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.62,0.21,0.12,0.62 x 0.61 x 0.6,0.62 x 0.61 x 0.6,,,
+Barkhide,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.89,0.3,0.17,0.89 x 0.53 x 0.5,0.89 x 0.53 x 0.5,,,
+Brine_Pearl,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.86,0.29,0.17,0.85 x 0.86 x 0.27,0.85 x 0.86 x 0.27,,,
+Copper_Cable,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.12,0.37,0.21,1.12 x 1.03 x 0.32,1.12 x 1.03 x 0.32,,,
+Crater_Heartstone,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.49,0.16,0.09,0.32 x 0.31 x 0.49,0.32 x 0.31 x 0.49,,,
+Crow_Glass,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.12,0.37,0.21,1.12 x 0.82 x 0.23,1.12 x 0.82 x 0.23,,,
+Deep_Ink,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.75,0.25,0.14,0.45 x 0.45 x 0.75,0.45 x 0.45 x 0.75,,,
+Driftstone,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.87,0.29,0.17,0.87 x 0.84 x 0.84,0.87 x 0.84 x 0.84,,,
+Dryad_Paper,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.75,0.25,0.14,0.75 x 0.68 x 0.4,0.75 x 0.68 x 0.4,,,
+Faceless_Mask,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.87,0.29,0.17,0.65 x 0.67 x 0.87,0.65 x 0.67 x 0.87,,,
+Frozen_Feather,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.06,0.35,0.2,0.61 x 1.06 x 0.31,0.61 x 1.06 x 0.31,,,
+Gargoyle_Ash,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.01,0.34,0.19,1.01 x 0.87 x 0.47,1.01 x 0.87 x 0.47,,,
+Glass_Fang,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.04,0.35,0.2,0.29 x 0.43 x 1.04,0.29 x 0.43 x 1.04,,,
+Hollowed_Tag,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.07,0.36,0.21,0.69 x 1.07 x 0.11,0.69 x 1.07 x 0.11,,,
+Kelp_Rope,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.21,0.4,0.23,0.98 x 1.21 x 0.24,0.98 x 1.21 x 0.24,,,
+Lantern_Dust,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.88,0.29,0.17,0.88 x 0.7 x 0.07,0.88 x 0.7 x 0.07,,,
+Lighthouse_Lens,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.04,0.35,0.2,1.03 x 0.41 x 1.04,1.03 x 0.41 x 1.04,,,
+Mirage_Silk,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.65,0.22,0.13,0.61 x 0.65 x 0.54,0.61 x 0.65 x 0.54,,,
+Myth_Gear,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.99,0.33,0.19,0.99 x 0.57 x 0.97,0.99 x 0.57 x 0.97,,,
+Office_Ink,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.49,0.16,0.09,0.46 x 0.49 x 0.47,0.46 x 0.49 x 0.47,,,
+Paper_Scrap,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.02,0.34,0.19,1.02 x 0.79 x 0.23,1.02 x 0.79 x 0.23,,,
+Rime_Horn,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.97,0.32,0.18,0.97 x 0.48 x 0.77,0.97 x 0.48 x 0.77,,,
+Rusted_Bolt,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.84,0.28,0.16,0.84 x 0.76 x 0.36,0.84 x 0.76 x 0.36,,,
+Sentinel_Plate,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.2,0.4,0.23,1.2 x 0.69 x 0.54,1.2 x 0.69 x 0.54,,,
+Shard_Core,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.79,0.26,0.15,0.75 x 0.79 x 0.67,0.75 x 0.79 x 0.67,,,
+Signal_Coil,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.81,0.27,0.15,0.81 x 0.44 x 0.5,0.81 x 0.44 x 0.5,,,
+Sky_Ray_Membrane,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.27,0.42,0.24,1.27 x 0.77 x 0.17,1.27 x 0.77 x 0.17,,,
+Starburnt_Ash,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.0,0.33,0.19,0.96 x 1 x 0.27,0.96 x 1 x 0.27,,,
+Stationmasters_Watch,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.87,0.29,0.17,0.87 x 0.77 x 0.58,0.87 x 0.77 x 0.58,,,
+Sunglass_Eye,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.55,0.18,0.1,0.54 x 0.55 x 0.52,0.54 x 0.55 x 0.52,,,
+Thorn_Fang,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.01,0.34,0.19,0.28 x 0.34 x 1.01,0.28 x 0.34 x 1.01,,,
+Ticket_Stub,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.68,0.23,0.13,0.68 x 0.54 x 0.08,0.68 x 0.54 x 0.08,,,
+Tunnel_Fur,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.09,0.36,0.21,1.09 x 0.51 x 0.44,1.09 x 0.51 x 0.44,,,
+Unwritten_Ink,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.53,0.18,0.1,0.41 x 0.41 x 0.53,0.41 x 0.41 x 0.53,,,
+Wisp_Essence,Items/Materials,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.81,0.27,0.15,0.56 x 0.5 x 0.81,0.56 x 0.5 x 0.81,,,
+Amethyst_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.63,0.21,0.12,0.38 x 0.39 x 0.63,0.38 x 0.39 x 0.63,,,
+Amethyst_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.81,0.27,0.15,0.32 x 0.36 x 0.81,0.32 x 0.36 x 0.81,,,
+Amethyst_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.77,0.26,0.15,0.4 x 0.42 x 0.77,0.4 x 0.42 x 0.77,,,
+Amethyst_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.08,0.36,0.21,0.35 x 0.41 x 1.08,0.35 x 0.41 x 1.08,,,
+Amethyst_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.28,0.43,0.25,0.41 x 0.47 x 1.28,0.41 x 0.47 x 1.28,,,
+Amethyst_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.53,0.51,0.29,0.46 x 0.53 x 1.53,0.46 x 0.53 x 1.53,,,
+Diamond_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.39,0.13,0.07,0.39 x 0.39 x 0.22,0.39 x 0.39 x 0.22,,,
+Diamond_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.59,0.2,0.11,0.58 x 0.59 x 0.34,0.58 x 0.59 x 0.34,,,
+Diamond_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.51,0.17,0.1,0.51 x 0.49 x 0.3,0.51 x 0.49 x 0.3,,,
+Diamond_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.63,0.21,0.12,0.63 x 0.63 x 0.39,0.63 x 0.63 x 0.39,,,
+Diamond_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.75,0.25,0.14,0.75 x 0.75 x 0.45,0.75 x 0.75 x 0.45,,,
+Diamond_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.85,0.28,0.16,0.85 x 0.85 x 0.53,0.85 x 0.85 x 0.53,,,
+Emerald_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.56,0.19,0.11,0.39 x 0.56 x 0.29,0.39 x 0.56 x 0.29,,,
+Emerald_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.76,0.25,0.14,0.55 x 0.76 x 0.39,0.55 x 0.76 x 0.39,,,
+Emerald_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.66,0.22,0.13,0.48 x 0.66 x 0.34,0.48 x 0.66 x 0.34,,,
+Emerald_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.86,0.29,0.17,0.63 x 0.86 x 0.44,0.63 x 0.86 x 0.44,,,
+Emerald_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.99,0.33,0.19,0.72 x 0.99 x 0.5,0.72 x 0.99 x 0.5,,,
+Emerald_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.12,0.37,0.21,0.82 x 1.12 x 0.59,0.82 x 1.12 x 0.59,,,
+Onyx_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.41,0.14,0.08,0.41 x 0.39 x 0.21,0.41 x 0.39 x 0.21,,,
+Onyx_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.53,0.18,0.1,0.53 x 0.53 x 0.26,0.53 x 0.53 x 0.26,,,
+Onyx_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.47,0.16,0.09,0.47 x 0.45 x 0.23,0.47 x 0.45 x 0.23,,,
+Onyx_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.59,0.2,0.11,0.59 x 0.59 x 0.29,0.59 x 0.59 x 0.29,,,
+Onyx_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.68,0.23,0.13,0.68 x 0.68 x 0.33,0.68 x 0.68 x 0.33,,,
+Onyx_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.77,0.26,0.15,0.77 x 0.77 x 0.4,0.77 x 0.77 x 0.4,,,
+Opal_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.44,0.15,0.09,0.33 x 0.44 x 0.17,0.33 x 0.44 x 0.17,,,
+Opal_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.62,0.21,0.12,0.47 x 0.62 x 0.26,0.47 x 0.62 x 0.26,,,
+Opal_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.54,0.18,0.1,0.4 x 0.54 x 0.17,0.4 x 0.54 x 0.17,,,
+Opal_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.7,0.23,0.13,0.53 x 0.7 x 0.28,0.53 x 0.7 x 0.28,,,
+Opal_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.8,0.27,0.15,0.62 x 0.8 x 0.34,0.62 x 0.8 x 0.34,,,
+Opal_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.9,0.3,0.17,0.69 x 0.9 x 0.43,0.69 x 0.9 x 0.43,,,
+Ruby_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.65,0.22,0.13,0.32 x 0.65 x 0.17,0.32 x 0.65 x 0.17,,,
+Ruby_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.88,0.29,0.17,0.46 x 0.88 x 0.25,0.46 x 0.88 x 0.25,,,
+Ruby_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.73,0.24,0.14,0.39 x 0.73 x 0.22,0.39 x 0.73 x 0.22,,,
+Ruby_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.97,0.32,0.18,0.49 x 0.97 x 0.28,0.49 x 0.97 x 0.28,,,
+Ruby_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.12,0.37,0.21,0.58 x 1.12 x 0.33,0.58 x 1.12 x 0.33,,,
+Ruby_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.27,0.42,0.24,0.66 x 1.27 x 0.39,0.66 x 1.27 x 0.39,,,
+Sapphire_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.39,0.13,0.07,0.36 x 0.39 x 0.18,0.36 x 0.39 x 0.18,,,
+Sapphire_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.56,0.19,0.11,0.56 x 0.53 x 0.29,0.56 x 0.53 x 0.29,,,
+Sapphire_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.48,0.16,0.09,0.48 x 0.45 x 0.25,0.48 x 0.45 x 0.25,,,
+Sapphire_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.6,0.2,0.11,0.6 x 0.56 x 0.32,0.6 x 0.56 x 0.32,,,
+Sapphire_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.7,0.23,0.13,0.7 x 0.66 x 0.37,0.7 x 0.66 x 0.37,,,
+Sapphire_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.79,0.26,0.15,0.79 x 0.75 x 0.45,0.79 x 0.75 x 0.45,,,
+Topaz_Chipped,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.56,0.19,0.11,0.34 x 0.56 x 0.17,0.34 x 0.56 x 0.17,,,
+Topaz_Clean,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.76,0.25,0.14,0.47 x 0.76 x 0.27,0.47 x 0.76 x 0.27,,,
+Topaz_Flawed,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.63,0.21,0.12,0.4 x 0.63 x 0.23,0.4 x 0.63 x 0.23,,,
+Topaz_Flawless,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.84,0.28,0.16,0.52 x 0.84 x 0.3,0.52 x 0.84 x 0.3,,,
+Topaz_Perfect,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,0.97,0.32,0.18,0.6 x 0.97 x 0.35,0.6 x 0.97 x 0.35,,,
+Topaz_Stellar,Items/Starstones,pickup,keep,1.0,"Small object, shown 1-2 times real size on the ground so it can be seen",length,1.11,0.37,0.21,0.68 x 1.11 x 0.42,0.68 x 1.11 x 0.42,,,
+Anansi_Echo,Missions/Fable/Anansi,person,keep,1.0,"Adult with spider legs raised, 2.2 m",height,6.53,2.18,1.25,4.68 x 5.35 x 6.53,4.68 x 5.35 x 6.53,,,
+Giant_Hornet_Nest,Missions/Fable/Anansi,prop,keep,1.0,"Largest recorded wasp nests, about 2 m",height,6.24,2.08,1.19,7.12 x 5.49 x 6.24,7.12 x 5.49 x 6.24,,,
+Golden_Web_Story_Box,Missions/Fable/Anansi,prop,keep,1.0,"A web across a small room, 4.4 m",width,13.07,4.36,2.49,13.07 x 1.39 x 10.98,13.07 x 1.39 x 10.98,,,
+Gum_Doll,Missions/Fable/Anansi,prop,keep,1.0,"A small child, 0.85 m",height,2.55,0.85,0.49,1.44 x 1.5 x 2.55,1.44 x 1.5 x 2.55,,,
+Baba_Yaga,Missions/Fable/Baba_Yaga,person,keep,1.0,"Hunched old adult, 1.75 m",height,5.26,1.75,1.0,2.26 x 2.94 x 5.26,2.26 x 2.94 x 5.26,,,
+Flying_Mortar,Missions/Fable/Baba_Yaga,prop,keep,1.0,"A tub one person fits in, 1.1 m across",width,3.3,1.1,0.63,3.3 x 3.24 x 4.22,3.3 x 3.24 x 4.22,,,
+Hut_on_Chicken_Legs,Missions/Fable/Baba_Yaga,building,keep,1.0,A log hut on 4 m legs,height,25.43,8.48,4.85,12.3 x 10.61 x 25.43,12.3 x 10.61 x 25.43,,,
+Skull_Lantern,Missions/Fable/Baba_Yaga,prop,keep,1.0,Lantern on a 1.9 m pole,height,5.65,1.88,1.07,0.88 x 0.83 x 5.65,0.88 x 0.83 x 5.65,,,
+Ballroom_Clock,Missions/Fable/Cinderella,prop,scale,0.761,"Tall longcase clock, 2.6 m",height,10.25,2.6,1.49,2.68 x 1.66 x 10.25,2.04 x 1.26 x 7.8,,,
+Pumpkin_Coach,Missions/Fable/Cinderella,prop,keep,1.0,"Horse-drawn coach, 2.9 m tall",height,8.73,2.91,1.66,6.9 x 9.76 x 8.73,6.9 x 9.76 x 8.73,,,
+Stepmother_Echo,Missions/Fable/Cinderella,person,keep,1.0,"Adult with piled hair, 2.3 m",height,6.9,2.3,1.31,2.74 x 2.99 x 6.9,2.74 x 2.99 x 6.9,,,
+Stepsister_Echo,Missions/Fable/Cinderella,person,keep,1.0,"Adult with piled hair, 2.0 m",height,6.12,2.04,1.17,3.18 x 3.22 x 6.12,3.18 x 3.22 x 6.12,,,
+Candy_House,Missions/Fable/Hansel_and_Gretel,building,keep,1.0,"Small cottage, 4.6 m to the roof",height,13.98,4.66,2.66,13.59 x 13.27 x 13.98,13.59 x 13.27 x 13.98,,,
+Sibling_Echo,Missions/Fable/Hansel_and_Gretel,person,keep,1.0,"Child, 1.45 m",height,4.39,1.46,0.83,1.78 x 1.53 x 4.39,1.78 x 1.53 x 4.39,,,
+Witch_Echo,Missions/Fable/Hansel_and_Gretel,person,scale,0.867,"Adult in a tall hat, 2.15 m",height,7.44,2.15,1.23,2.76 x 3.15 x 7.44,2.39 x 2.73 x 6.45,,,
+Witchs_Cage,Missions/Fable/Hansel_and_Gretel,prop,keep,1.0,"Hanging cage with its frame, 2.6 m",height,7.89,2.63,1.5,4.6 x 4.9 x 7.89,4.6 x 4.9 x 7.89,,,
+Witchs_Oven,Missions/Fable/Hansel_and_Gretel,prop,keep,1.0,"Brick bread oven with chimney, 3 m",height,9.19,3.06,1.75,7.2 x 6.8 x 9.19,7.2 x 6.8 x 9.19,,,
+Bull_Headed_Forgotten,Missions/Fable/Icarus,myth,scale,0.791,"Bull-headed man, 3.0 m to the horns",height,11.38,3.0,1.71,6 x 5.15 x 11.38,4.75 x 4.07 x 9,,,Larger than life on purpose
+Labyrinth_Platform,Missions/Fable/Icarus,structure,keep,1.0,"Walkable platform, 5 m",width,15.83,5.28,3.02,15.83 x 15.21 x 17.46,15.83 x 15.21 x 17.46,,,
+Wax_Feather,Missions/Fable/Icarus,pickup,keep,1.0,"Eagle flight feather, 0.65 m",length,1.95,0.65,0.37,1.95 x 0.26 x 0.48,1.95 x 0.26 x 0.48,,,
+Wax_Wings,Missions/Fable/Icarus,prop,keep,1.0,"Worn glider wings, 5.6 m",width,16.8,5.6,3.2,16.8 x 5 x 2.9,16.8 x 5 x 2.9,,,
+Bag_of_Gold,Missions/Fable/Jack_and_the_Beanstalk,prop,keep,1.0,"The giant's purse, 0.85 m",length,2.74,0.91,0.52,2.58 x 2.74 x 2.17,2.58 x 2.74 x 2.17,,,
+Beanstalk_Segment,Missions/Fable/Jack_and_the_Beanstalk,structure,keep,1.0,"Stackable story plant, no real counterpart",height,41.53,13.84,7.91,10.95 x 10.39 x 41.53,10.95 x 10.39 x 41.53,,,
+Golden_Goose,Missions/Fable/Jack_and_the_Beanstalk,animal,scale,0.525,"Goose, 0.9 m tall",height,5.14,0.9,0.51,2.16 x 4.61 x 5.14,1.13 x 2.42 x 2.7,,,
+Magic_Beans,Missions/Fable/Jack_and_the_Beanstalk,pickup,keep,1.0,"A handful of beans on a cloth, 0.33 m",width,1.01,0.34,0.19,1.01 x 1.01 x 0.59,1.01 x 1.01 x 0.59,,,
+The_Giant,Missions/Fable/Jack_and_the_Beanstalk,boss,keep,1.0,"Giant of the story, 14 m",height,41.32,13.77,7.87,19.2 x 22.64 x 41.32,19.2 x 22.64 x 41.32,,,Larger than life on purpose
+Drill_Myth_Engine,Missions/Fable/John_Henry,boss,keep,1.0,"Tunnel drill rig, 5.2 m",height,15.73,5.24,2.99,9.34 x 8.03 x 15.73,9.34 x 8.03 x 15.73,,,Larger than life on purpose
+Rusted_Steam_Drill,Missions/Fable/John_Henry,prop,keep,1.0,"Rail-mounted steam drill, 6.4 m",length,19.24,6.41,3.66,4.7 x 19.24 x 8.99,4.7 x 19.24 x 8.99,,,
+Broken_Round_Table,Missions/Fable/King_Arthur,prop,keep,1.0,"The Winchester Round Table, 5.5 m across",width,17.63,5.88,3.36,17.63 x 16.78 x 5.84,17.63 x 16.78 x 5.84,,,
+Lake_Hand_with_Blade,Missions/Fable/King_Arthur,prop,scale,0.551,Forearm holding a sword with a 0.9 m blade,height,4.9,0.9,0.51,8.4 x 8.4 x 9.8,4.63 x 4.63 x 5.4,,,
+Sword_in_the_Anvil,Missions/Fable/King_Arthur,prop,keep,1.0,"Sword in an anvil on a stone, 2.3 m",height,6.92,2.31,1.32,7.19 x 7.16 x 6.92,7.19 x 7.16 x 6.92,,,
+Traitor_Knight,Missions/Fable/King_Arthur,person,keep,1.0,"Knight in plate with crest, 2.2 m",height,6.74,2.25,1.29,3.35 x 4.87 x 6.74,3.35 x 4.87 x 6.74,,,
+Medusa_Echo,Missions/Fable/Medusa,person,keep,1.0,"Adult with raised snakes, 2.65 m",height,7.98,2.66,1.52,2.85 x 3.89 x 7.98,2.85 x 3.89 x 7.98,,,
+Petrified_Statue_Kneeling,Missions/Fable/Medusa,prop,keep,1.0,"Kneeling person on a base, 2 m",height,6.0,2.0,1.14,3.3 x 3.3 x 6,3.3 x 3.3 x 6,,,
+Petrified_Statue_Shielding,Missions/Fable/Medusa,prop,keep,1.0,"Standing person on a base, 2.4 m",height,7.29,2.43,1.39,3.3 x 3.71 x 7.29,3.3 x 3.71 x 7.29,,,
+Giant_Peach,Missions/Fable/Momotaro,prop,keep,1.0,"Peach a child fits inside, as the story says, 1.5 m",height,4.67,1.56,0.89,4.6 x 4.5 x 4.67,4.6 x 4.5 x 4.67,,,
+Momotaro_Dog,Missions/Fable/Momotaro,animal,keep,1.0,"Medium dog, 1.15 m nose to tail tip",length,3.53,1.18,0.67,0.68 x 3.53 x 2.68,0.68 x 3.53 x 2.68,,,
+Momotaro_Monkey,Missions/Fable/Momotaro,animal,keep,1.0,"Macaque, 0.65 m",height,2.04,0.68,0.39,1.29 x 2.06 x 2.04,1.29 x 2.06 x 2.04,,,
+Momotaro_Pheasant,Missions/Fable/Momotaro,animal,scale,0.721,"Long-tailed pheasant, 1.2 m",length,4.99,1.2,0.69,1.21 x 4.99 x 2.75,0.87 x 3.6 x 1.98,,,
+Momotaro_Raft,Missions/Fable/Momotaro,prop,keep,1.0,"Raft for four, 4.2 m",length,12.82,4.27,2.44,7.86 x 12.82 x 9.15,7.86 x 12.82 x 9.15,,,
+Ogre_King,Missions/Fable/Momotaro,myth,keep,1.0,"Ogre of the story, 4.9 m",height,14.8,4.93,2.82,7.59 x 7.35 x 14.8,7.59 x 7.35 x 14.8,,,Larger than life on purpose
+Margin_Note,Missions/Fable/Pages_and_Margin_Notes,pickup,keep,1.0,"Paper note, enlarged so it can be seen",width,1.0,0.33,0.19,1 x 0.78 x 0.14,1 x 0.78 x 0.14,,,
+W_Journal_Page,Missions/Fable/Pages_and_Margin_Notes,pickup,keep,1.0,"Journal page, enlarged so it can be seen",length,1.7,0.57,0.33,1.31 x 1.7 x 0.16,1.31 x 1.7 x 0.16,,,
+W_Journal_Page_XII,Missions/Fable/Pages_and_Margin_Notes,pickup,keep,1.0,"Journal page, enlarged so it can be seen",length,1.9,0.63,0.36,1.37 x 1.9 x 0.16,1.37 x 1.9 x 0.16,,,
+Ghostly_Flagon,Missions/Fable/Rip_Van_Winkle,prop,scale,0.547,"Large ale flagon, 0.35 m",height,1.92,0.35,0.2,0.89 x 1.5 x 1.92,0.49 x 0.82 x 1.05,,,
+Ninepin,Missions/Fable/Rip_Van_Winkle,prop,scale,0.553,"Bowling ninepin, 0.42 m",height,2.28,0.42,0.24,0.89 x 0.88 x 2.28,0.49 x 0.49 x 1.26,,,
+Ninepin_Ball,Missions/Fable/Rip_Van_Winkle,prop,scale,0.523,"Bowling ball, 0.3 m (rounded up so it can be aimed)",width,1.72,0.3,0.17,1.72 x 1.67 x 1.72,0.9 x 0.87 x 0.9,,,
+Ninepin_Crew_Ghost,Missions/Fable/Rip_Van_Winkle,person,keep,1.0,"Adult in a hat, 2.05 m",height,6.24,2.08,1.19,2.8 x 3.13 x 6.24,2.8 x 3.13 x 6.24,,,
+Gold_Thread_Trap,Missions/Fable/Rumpelstiltskin,prop,keep,1.0,"Trap one person fits in, 1.4 m",width,4.36,1.45,0.83,3.96 x 4.36 x 2.16,3.96 x 4.36 x 2.16,,,
+Rumpelstiltskin,Missions/Fable/Rumpelstiltskin,person,keep,1.0,"Very short adult, 1.35 m",height,4.06,1.35,0.77,2.71 x 1.72 x 4.06,2.71 x 1.72 x 4.06,,,
+Spinning_Wheel,Missions/Fable/Rumpelstiltskin,prop,keep,1.0,"Great wheel, 1.5 m",height,4.47,1.49,0.85,4.64 x 1.35 x 4.47,4.64 x 1.35 x 4.47,,,
+Straw_into_Gold_Heap,Missions/Fable/Rumpelstiltskin,prop,keep,1.0,"Heap, 1.8 m across",width,5.47,1.82,1.04,5.47 x 4.37 x 1.99,5.47 x 4.37 x 1.99,,,
+Forgotten_Kings_Throne,Missions/Fable/Scheherazade,prop,keep,1.0,"State throne with a high back, 2.9 m",height,8.73,2.91,1.66,7.82 x 5.92 x 8.73,7.82 x 5.92 x 8.73,,,
+Kings_Executioner,Missions/Fable/Scheherazade,person,scale,0.849,"Very large man, 2.35 m to the top of the head",height,8.3,2.35,1.34,5.56 x 6.5 x 10.25,4.72 x 5.52 x 8.7,,,
+Sleeping_Forgotten_King,Missions/Fable/Scheherazade,person,keep,1.0,"Seated adult, 1.75 m",height,5.25,1.75,1.0,2.91 x 2.74 x 5.25,2.91 x 2.74 x 5.25,,,
+Story_Door,Missions/Fable/Scheherazade,structure,keep,1.0,"Monumental double door, 3.7 m",height,11.13,3.71,2.12,9.17 x 3.3 x 11.13,9.17 x 3.3 x 11.13,,,
+Brick_House,Missions/Fable/The_Big_Bad_Wolf,building,keep,1.0,"Small house, 5.2 m to the roof",height,15.65,5.22,2.98,16 x 16.24 x 15.65,16 x 16.24 x 15.65,,,
+Grandmothers_Bed,Missions/Fable/The_Big_Bad_Wolf,prop,scale,0.827,"Double bed, 2.15 m long",length,7.8,2.15,1.23,6.68 x 7.8 x 5.31,5.52 x 6.45 x 4.39,,,
+Stick_House,Missions/Fable/The_Big_Bad_Wolf,building,keep,1.0,"Small hut, 4.1 m",height,12.23,4.08,2.33,14.47 x 12.81 x 12.23,14.47 x 12.81 x 12.23,,,
+Straw_House,Missions/Fable/The_Big_Bad_Wolf,building,keep,1.0,"Small hut, 4.4 m",height,13.37,4.46,2.55,14.49 x 13.04 x 13.37,14.49 x 13.04 x 13.37,,,
+The_Big_Bad_Wolf,Missions/Fable/The_Big_Bad_Wolf,animal,scale,0.705,"A wolf the size of a brown bear, 3.0 m nose to tail tip",length,12.76,3.0,1.71,5.56 x 12.76 x 6.48,3.92 x 9 x 4.57,,,
+Ashborn_Alpha,Missions/Fable/The_Boy_Who_Cried_Wolf,animal,scale,0.575,"The largest land predators ever found, 4.0 m",length,20.87,4.0,2.29,5.16 x 20.87 x 11.34,2.97 x 12 x 6.52,,,
+Emergency_Siren_Tower,Missions/Fable/The_Boy_Who_Cried_Wolf,structure,keep,1.0,"Siren mast, 14 m",height,41.92,13.97,7.98,6.34 x 7 x 41.92,6.34 x 7 x 41.92,,,
+Ghost_Sheep,Missions/Fable/The_Boy_Who_Cried_Wolf,animal,keep,1.0,"Sheep, 1.2 m",length,3.65,1.22,0.7,1.64 x 3.65 x 2.17,1.64 x 3.65 x 2.17,,,
+Deathless_Chest,Missions/Fable/The_Firebird,prop,keep,1.0,"Sea chest, 1.1 m, in the roots of an oak",length,7.17,2.39,1.37,7.17 x 6.56 x 2.89,7.17 x 6.56 x 2.89,,,
+Firebird_Feather,Missions/Fable/The_Firebird,pickup,keep,1.0,"Peacock feather, 0.8 m",height,2.33,0.78,0.45,0.63 x 0.65 x 2.33,0.63 x 0.65 x 2.33,,,
+Golden_Apple_Tree,Missions/Fable/The_Firebird,plant,keep,1.0,"Apple tree, 3.7 m",height,11.06,3.69,2.11,10.52 x 10.08 x 11.06,10.52 x 10.08 x 11.06,,,
+Great_Grey_Wolf,Missions/Fable/The_Firebird,animal,scale,0.685,"A wolf the size of a horse, because it is ridden, 3.3 m",length,14.46,3.3,1.89,2.64 x 14.46 x 8.22,1.81 x 9.91 x 5.63,,,
+Kashchei_the_Deathless,Missions/Fable/The_Firebird,person,scale,0.817,"The tallest person ever recorded, 2.7 m with crown",height,9.92,2.7,1.54,3.97 x 5.49 x 9.92,3.24 x 4.49 x 8.1,,,
+Needle_Egg,Missions/Fable/The_Firebird,pickup,scale,0.492,"Ostrich-sized egg, 0.2 m, so it can be hit",height,1.22,0.2,0.11,1.5 x 1.1 x 1.22,0.74 x 0.54 x 0.6,,,
+The_Firebird,Missions/Fable/The_Firebird,myth,keep,1.0,"Largest flying birds ever found, 4-6 m wingspan",width,12.95,4.32,2.47,12.95 x 10.86 x 6.4,12.95 x 10.86 x 6.4,,,Larger than life on purpose
+Courtyard_Well,Missions/Fable/The_Frog_Prince,structure,keep,1.0,"Roofed village well, 2.5 m",height,7.51,2.5,1.43,5.14 x 5.89 x 7.51,5.14 x 5.89 x 7.51,,,
+Frog_Prince_Echo,Missions/Fable/The_Frog_Prince,person,keep,1.0,"Adult with a crown, 2.05 m",height,6.22,2.07,1.18,2.78 x 2.76 x 6.22,2.78 x 2.76 x 6.22,,,
+The_Frog,Missions/Fable/The_Frog_Prince,animal,scale,0.627,"Goliath frog, the largest frog, 0.32 m",length,1.53,0.32,0.18,1.53 x 1.32 x 0.82,0.96 x 0.83 x 0.51,,,
+Well_Witch,Missions/Fable/The_Frog_Prince,person,keep,1.0,"Adult with wild hair, 2.2 m",height,6.74,2.25,1.29,2.63 x 3.36 x 6.74,2.63 x 3.36 x 6.74,,,
+Churchyard_Grave,Missions/Fable/The_Headless_Horseman,prop,keep,1.0,"Headstone and grave plot, 2 m long",length,5.95,1.98,1.13,2.47 x 5.95 x 2.91,2.47 x 5.95 x 2.91,,,
+Covered_Bridge,Missions/Fable/The_Headless_Horseman,structure,keep,1.0,"One-lane covered bridge, 11 m long, 3.2 m clear",length,34.0,11.33,6.47,14.1 x 37.13 x 15.7,14.1 x 37.13 x 15.7,,,
+Horsemans_Skull,Missions/Fable/The_Headless_Horseman,prop,scale,0.627,"Human skull, 0.23 m tall",height,1.1,0.23,0.13,0.87 x 1.03 x 1.1,0.55 x 0.65 x 0.69,,,
+The_Headless_Horseman,Missions/Fable/The_Headless_Horseman,person,scale,0.842,"Rider without a head on a large horse, 2.5 m",height,8.91,2.5,1.43,4.91 x 11.73 x 8.91,4.13 x 9.88 x 7.5,,,
+The_Unwritten_Rider,Missions/Fable/The_Headless_Horseman,person,keep,1.0,"Tall adult in a cloak, 2.4 m",height,7.26,2.42,1.38,4.85 x 5.33 x 7.26,4.85 x 5.33 x 7.26,,,
+Fox_Lantern_Bearer,Missions/Fable/The_Kitsune,person,keep,1.0,"Adult holding a lantern pole, 2.5 m",height,7.52,2.51,1.43,2.19 x 5.37 x 7.52,2.19 x 5.37 x 7.52,,,
+Fox_Shrine,Missions/Fable/The_Kitsune,prop,keep,1.0,"Small roadside shrine, 1.15 m",height,3.43,1.14,0.65,3.08 x 2.88 x 3.43,3.08 x 2.88 x 3.43,,,
+Hall_Mirror,Missions/Fable/The_Kitsune,prop,keep,1.0,"Palace mirror, 3.3 m",height,9.96,3.32,1.9,4.08 x 1.8 x 9.96,4.08 x 1.8 x 9.96,,,
+The_Kitsune,Missions/Fable/The_Kitsune,animal,scale,0.682,"A fox the size of a large wolf, 2.4 m with its tails",length,10.55,2.4,1.37,4.7 x 10.55 x 6.5,3.21 x 7.2 x 4.43,,,
+Candle_Tree,Missions/Fable/The_Little_Match_Girl,structure,keep,1.0,"Festival tree in a city square, 13.6 m",height,40.81,13.6,7.77,21.46 x 23.04 x 40.81,21.46 x 23.04 x 40.81,,,
+Grandmother_of_Light,Missions/Fable/The_Little_Match_Girl,person,keep,1.0,"Adult, 1.85 m",height,5.66,1.89,1.08,2.31 x 3.18 x 5.66,2.31 x 3.18 x 5.66,,,
+The_Cold,Missions/Fable/The_Little_Match_Girl,myth,keep,1.0,"Spirit, 3.4 m",height,10.07,3.36,1.92,6.74 x 7.44 x 10.07,6.74 x 7.44 x 10.07,,,Larger than life on purpose
+Vision_Stove,Missions/Fable/The_Little_Match_Girl,prop,keep,1.0,"Tall stove with its pipe, 2.5 m",height,7.42,2.47,1.41,2.6 x 4.06 x 7.42,2.6 x 4.06 x 7.42,,,
+Colossal_Hand,Missions/Fable/The_Monkey_King,boss,keep,1.0,"Story hand, larger than a house by design",length,47.83,15.94,9.11,28.14 x 47.83 x 25.62,28.14 x 47.83 x 25.62,,,Larger than life on purpose
+Heavenly_Peach_Tree,Missions/Fable/The_Monkey_King,plant,keep,1.0,"Peach tree, 4.4 m",height,13.18,4.39,2.51,12.61 x 11.69 x 13.18,12.61 x 11.69 x 13.18,,,
+Stone_Egg_on_Boulder,Missions/Fable/The_Monkey_King,prop,keep,1.0,"Boulder, 2 m across",width,6.02,2.01,1.15,6.02 x 5.26 x 4.2,6.02 x 5.26 x 4.2,,,
+The_Monkey_King,Missions/Fable/The_Monkey_King,person,keep,1.0,"Adult, 1.9 m; the head plumes reach 2.6 m",height,7.77,2.59,1.48,3.43 x 4.57 x 7.77,3.43 x 4.57 x 7.77,,,
+Broken_Ticket_Machine,Missions/Fable/The_Pied_Piper,prop,keep,1.0,"Ticket machine, 1.95 m",height,5.85,1.95,1.11,2.65 x 2.75 x 5.85,2.65 x 2.75 x 5.85,,,
+Piper_Echo,Missions/Fable/The_Pied_Piper,person,scale,0.908,"Adult in a tall hat, 2.2 m",height,7.27,2.2,1.26,1.86 x 2.77 x 7.27,1.69 x 2.52 x 6.6,,,
+Pipers_Pipe,Missions/Fable/The_Pied_Piper,prop,scale,0.65,"Wooden pipe, 0.6 m",height,2.77,0.6,0.34,0.59 x 0.71 x 2.77,0.38 x 0.46 x 1.8,,,
+Sealed_Rock_Door,Missions/Fable/The_Pied_Piper,structure,keep,1.0,"Cave door, 3.6 m tall",height,10.82,3.61,2.06,14.65 x 6.5 x 10.82,14.65 x 6.5 x 10.82,,,
+The_Debt,Missions/Fable/The_Pied_Piper,myth,keep,1.0,"No real counterpart, 3 m",height,8.95,2.98,1.7,6.82 x 3.55 x 8.95,6.82 x 3.55 x 8.95,,,Larger than life on purpose
+The_Taken,Missions/Fable/The_Pied_Piper,person,keep,1.0,"Child, 1.5 m",height,4.48,1.49,0.85,1.67 x 1.63 x 4.48,1.67 x 1.63 x 4.48,,,
+Frozen_Boy_in_Ice,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"A boy in a block of ice, 2.7 m long",length,8.08,2.69,1.54,8.08 x 5.23 x 2.54,8.08 x 5.23 x 2.54,,,
+Ice_Letter_E,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,1.8 x 0.74 x 2.61,1.8 x 0.74 x 2.61,,,
+Ice_Letter_I,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,1.3 x 0.74 x 2.5,1.3 x 0.74 x 2.5,,,
+Ice_Letter_N,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,1.85 x 0.74 x 2.5,1.85 x 0.74 x 2.5,,,
+Ice_Letter_R,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,1.68 x 1.66 x 2.69,1.68 x 1.66 x 2.69,,,
+Ice_Letter_T,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,1.9 x 0.74 x 2.5,1.9 x 0.74 x 2.5,,,
+Ice_Letter_Y,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Puzzle letter, 0.85 m, sized to be pushed",height,2.5,0.83,0.47,2 x 0.74 x 2.63,2 x 0.74 x 2.63,,,
+Rootwild_Rose,Missions/Fable/The_Snow_Queen,prop,keep,1.0,"Cut rose, 0.4 m",length,1.22,0.41,0.23,0.36 x 1.22 x 0.28,0.36 x 1.22 x 0.28,,,
+The_Snow_Queen,Missions/Fable/The_Snow_Queen,person,keep,1.0,"Very tall person with a crown, 2.6 m",height,7.76,2.59,1.48,4.5 x 5.85 x 7.76,4.5 x 5.85 x 7.76,,,
+Broken_Highway_Sign,Missions/Fable/The_Tortoise,prop,keep,1.0,"Motorway sign, 5 m",height,15.67,5.22,2.98,15.3 x 5.5 x 15.67,15.3 x 5.5 x 15.67,,,
+Finish_Line,Missions/Fable/The_Tortoise,prop,keep,1.0,"Race arch, 5 m wide",width,15.67,5.22,2.98,15.67 x 2.14 x 9.7,15.67 x 2.14 x 9.7,,,
+The_Hare,Missions/Fable/The_Tortoise,animal,scale,0.377,"Large hare, 0.75 m long",length,5.97,0.75,0.43,3.25 x 5.97 x 5.6,1.23 x 2.25 x 2.11,,,
+Moon_Echo,Missions/God_Tier/The_Broken_Moon,god,keep,1.0,"Echo of a legend. Heroic statue, 3 m",height,9.22,3.07,1.75,6.78 x 3.27 x 9.22,6.78 x 3.27 x 9.22,,,Larger than life on purpose
+Moon_Fragment_Platform,Missions/God_Tier/The_Broken_Moon,structure,keep,1.0,"Walkable rock, 7 m",width,21.16,7.05,4.03,21.16 x 16.72 x 5.53,21.16 x 16.72 x 5.53,,,
+Moonbreaker_Engine,Missions/God_Tier/The_Broken_Moon,structure,keep,1.0,"Weapon the size of a house, 11 m; its own notes allow scaling it up",height,33.51,11.17,6.38,21.95 x 21.69 x 33.51,21.95 x 21.69 x 33.51,,,
+Ballcourt_Ring,Missions/God_Tier/The_Feathered_Serpent,structure,keep,1.0,"Ballcourt wall and ring, 3.2 m",height,9.6,3.2,1.83,12.4 x 6.2 x 9.6,12.4 x 6.2 x 9.6,,,
+Ballgame_Ball,Missions/God_Tier/The_Feathered_Serpent,prop,scale,0.439,"Rubber game ball, 0.3 m",width,2.05,0.3,0.17,2 x 2.05 x 2.06,0.88 x 0.9 x 0.9,,,
+Black_Jaguar_God,Missions/God_Tier/The_Feathered_Serpent,god,keep,1.0,"Jaguar god standing upright, 2.5 m",height,7.65,2.55,1.46,3.88 x 6.68 x 7.65,3.88 x 6.68 x 7.65,,,Larger than life on purpose
+Bundle_of_Old_World_Bones,Missions/God_Tier/The_Feathered_Serpent,prop,keep,1.0,"Wrapped bundle, 1.1 m",length,3.24,1.08,0.62,3.24 x 1.19 x 1.24,3.24 x 1.19 x 1.24,,,
+Maize_Sprout,Missions/God_Tier/The_Feathered_Serpent,pickup,keep,1.0,"Young maize plant, 0.3 m",height,0.8,0.27,0.15,0.99 x 0.96 x 0.8,0.99 x 0.96 x 0.8,,,
+Pyramid_Summit_Shrine,Missions/God_Tier/The_Feathered_Serpent,building,keep,1.0,"Temple top, 3.8 m above ground",height,11.29,3.76,2.15,20.33 x 16.4 x 11.29,20.33 x 16.4 x 11.29,,,
+Chained_Titan_on_Rock,Missions/God_Tier/The_Fire_Thief,god,keep,1.0,"Titan of myth, 6 m",length,18.32,6.11,3.49,18.32 x 9.98 x 7.17,18.32 x 9.98 x 7.17,,,Larger than life on purpose
+Fire_Thief_Echo,Missions/God_Tier/The_Fire_Thief,god,keep,1.0,"Echo of a legend, torch raised, 3.3 m",height,9.94,3.31,1.89,4.08 x 3.57 x 9.94,4.08 x 3.57 x 9.94,,,Larger than life on purpose
+Forgotten_Eagle,Missions/God_Tier/The_Fire_Thief,animal,keep,1.0,"Largest flying birds ever found, 5 m wingspan",width,14.47,4.82,2.75,14.47 x 6.74 x 5.51,14.47 x 6.74 x 5.51,,,
+Giant_Loom,Missions/God_Tier/The_Grey_Eyed_Strategist,prop,keep,1.0,"Upright loom, giant in the story, 3.3 m",height,10.0,3.33,1.9,9.6 x 3.2 x 10,9.6 x 3.2 x 10,,,
+Riddle_Owl,Missions/God_Tier/The_Grey_Eyed_Strategist,animal,scale,0.846,"Large eagle owl, 0.75 m tall",height,2.66,0.75,0.43,1.21 x 2.83 x 2.66,1.02 x 2.39 x 2.25,,,
+Rooftop_Olive_Tree,Missions/God_Tier/The_Grey_Eyed_Strategist,plant,keep,1.0,"Olive tree, 3 m",height,9.14,3.05,1.74,10.16 x 9.88 x 9.14,10.16 x 9.88 x 9.14,,,
+Strategist_Echo,Missions/God_Tier/The_Grey_Eyed_Strategist,god,keep,1.0,"Echo of a legend; the spear is the tallest point, 4.6 m",height,13.7,4.57,2.61,3.95 x 4.14 x 13.7,3.95 x 4.14 x 13.7,,,Larger than life on purpose
+Wooden_Horse,Missions/God_Tier/The_Grey_Eyed_Strategist,structure,keep,1.0,"The wooden horse, 4.7 m",height,14.09,4.7,2.69,6.35 x 17.82 x 14.09,6.35 x 17.82 x 14.09,,,
+Lord_Below,Missions/God_Tier/The_Lord_Below,god,keep,1.0,"Echo of a legend, 4.8 m",height,14.27,4.76,2.72,4.31 x 4.24 x 14.27,4.31 x 4.24 x 14.27,,,Larger than life on purpose
+Pomegranate_Feast,Missions/God_Tier/The_Lord_Below,prop,keep,1.0,"Dining table, 2.7 m",length,8.0,2.67,1.53,8 x 3.22 x 4.24,8 x 3.22 x 4.24,,,
+The_Ferryman,Missions/God_Tier/The_Lord_Below,god,keep,1.0,"Echo of a legend; the pole is the tallest point, 4 m",height,11.99,4.0,2.29,3.33 x 4.53 x 11.99,3.33 x 4.53 x 11.99,,,Larger than life on purpose
+Three_Headed_Hound,Missions/God_Tier/The_Lord_Below,myth,keep,1.0,"Three-headed guard hound, 5.1 m",length,15.23,5.08,2.9,4.02 x 15.23 x 8.28,4.02 x 15.23 x 8.28,,,Larger than life on purpose
+Underworld_Ferry,Missions/God_Tier/The_Lord_Below,prop,keep,1.0,"River ferry, 6.4 m",length,19.0,6.33,3.62,9 x 22 x 8.59,9 x 22 x 8.59,,,
+Hidden_Rune_Stone,Missions/God_Tier/The_One_Eyed_Wanderer,prop,keep,1.0,"Rune stone, 1.7 m",height,5.07,1.69,0.97,3.59 x 3.56 x 5.07,3.59 x 3.56 x 5.07,,,
+Root_Well,Missions/God_Tier/The_One_Eyed_Wanderer,structure,keep,1.0,"Pool among roots, 4 m",width,12.12,4.04,2.31,12.12 x 12.02 x 3.45,12.12 x 12.02 x 3.45,,,
+Sun_Swallowing_Wolf,Missions/God_Tier/The_One_Eyed_Wanderer,boss,keep,1.0,"The wolf that swallows the sun, 8.9 m",length,26.81,8.94,5.11,5.29 x 26.81 x 14.81,5.29 x 26.81 x 14.81,,,Larger than life on purpose
+Wanderer_Echo,Missions/God_Tier/The_One_Eyed_Wanderer,god,keep,1.0,"Echo of a legend; the spear is the tallest point, 5.2 m",height,15.52,5.17,2.95,3.76 x 3.9 x 15.52,3.76 x 3.9 x 15.52,,,Larger than life on purpose
+Binding_Rock,Missions/God_Tier/The_Shapeshifting_Trickster,structure,keep,1.0,"Boulder, 4.4 m",width,13.28,4.43,2.53,13.28 x 10.31 x 8.87,13.28 x 10.31 x 8.87,,,
+Giants_Stallion,Missions/God_Tier/The_Shapeshifting_Trickster,myth,keep,1.0,"A giant's horse, 5.2 m",length,15.74,5.25,3.0,3.08 x 15.74 x 11.64,3.08 x 15.74 x 11.64,,,Larger than life on purpose
+Trickster_Echo,Missions/God_Tier/The_Shapeshifting_Trickster,god,keep,1.0,"Echo of a legend, 2.5 m",height,7.55,2.52,1.44,3.47 x 4.12 x 7.55,3.47 x 4.12 x 7.55,,,Larger than life on purpose
+Venom_Bowl,Missions/God_Tier/The_Shapeshifting_Trickster,prop,keep,1.0,"Wide bowl, 0.6 m",width,1.94,0.65,0.37,1.94 x 1.55 x 0.64,1.94 x 1.55 x 0.64,,,
+Bronze_Giant,Missions/God_Tier/The_Smith_of_the_Burning_Mountain,boss,keep,1.0,"Bronze giant, 6 m",height,18.37,6.12,3.5,9.65 x 7.05 x 18.37,9.65 x 7.05 x 18.37,,,Larger than life on purpose
+Trap_Throne,Missions/God_Tier/The_Smith_of_the_Burning_Mountain,prop,keep,1.0,"High-backed throne, 2.3 m",height,6.89,2.3,1.31,4 x 3.6 x 6.89,4 x 3.6 x 6.89,,,
+Volcanic_Anvil,Missions/God_Tier/The_Smith_of_the_Burning_Mountain,prop,keep,1.0,"The smith-god's anvil on its block, 1 m tall",height,3.02,1.01,0.58,6.45 x 4.72 x 3.02,6.45 x 4.72 x 3.02,,,
+Golden_Barque,Missions/God_Tier/The_Sun_Who_Sails,prop,keep,1.0,"River barque, 11.8 m",length,35.3,11.77,6.73,15.81 x 35.3 x 18.43,15.81 x 35.3 x 18.43,,,
+Serpent_of_Chaos,Missions/God_Tier/The_Sun_Who_Sails,boss,keep,1.0,"Serpent of myth, no real counterpart",length,39.79,13.26,7.58,24.19 x 39.79 x 17.26,24.19 x 39.79 x 17.26,,,Larger than life on purpose
+Chained_Titan,Missions/God_Tier/The_Thunder_Sovereign,boss,keep,1.0,"Titan of myth, 15 m",length,44.54,14.85,8.49,19.53 x 44.54 x 42.09,19.53 x 44.54 x 42.09,,,Larger than life on purpose
+Empty_Throne_of_the_Twelve,Missions/God_Tier/The_Thunder_Sovereign,prop,keep,1.0,"High-backed throne, 2.7 m",height,8.19,2.73,1.56,5.4 x 4.72 x 8.19,5.4 x 4.72 x 8.19,,,
+Storm_Cloud_Step,Missions/God_Tier/The_Thunder_Sovereign,structure,keep,1.0,"Walkable cloud, 3.7 m",width,11.12,3.71,2.12,11.12 x 8.09 x 4.2,11.12 x 8.09 x 4.2,,,
+Thunder_Sovereign_Echo,Missions/God_Tier/The_Thunder_Sovereign,god,keep,1.0,"Echo of a legend, 3.6 m",height,10.66,3.55,2.03,4.61 x 4.57 x 10.66,4.61 x 4.57 x 10.66,,,Larger than life on purpose
+Titan_Shackle,Missions/God_Tier/The_Thunder_Sovereign,prop,keep,1.0,"Shackle for a titan, by design",length,7.57,2.52,1.44,4.3 x 7.57 x 4.3,4.3 x 7.57 x 4.3,,,
+Great_Scales,Missions/God_Tier/The_Weigher_of_Hearts,structure,keep,1.0,"Temple-sized scales, 12 m wide",width,36.0,12.0,6.86,43.56 x 9.56 x 25.76,43.56 x 9.56 x 25.76,,,
+Hour_Gate,Missions/God_Tier/The_Weigher_of_Hearts,structure,keep,1.0,"Temple gate, 4.8 m clear",height,17.0,5.67,3.24,15 x 4 x 17,15 x 4 x 17,,,
+Judge_Statue,Missions/God_Tier/The_Weigher_of_Hearts,prop,keep,1.0,"Seated statue, 2 m",height,6.16,2.05,1.17,3 x 3.8 x 6.16,3 x 3.8 x 6.16,,,
+The_Devourer,Missions/God_Tier/The_Weigher_of_Hearts,myth,keep,1.0,"Crocodile, lion and hippo in one, 5.4 m",length,16.18,5.39,3.08,4.43 x 16.18 x 7.1,4.43 x 16.18 x 7.1,,,Larger than life on purpose
+Flotsam_Raft,Missions/God_Tier/The_World_Serpent,prop,keep,1.0,"Small raft, 3 m",length,9.0,3.0,1.71,5.2 x 9 x 7.53,5.2 x 9 x 7.53,,,
+Serpent_Maw,Missions/God_Tier/The_World_Serpent,boss,keep,1.0,"Sea serpent of myth, no real counterpart",length,30.89,10.3,5.89,21.29 x 30.89 x 15.57,21.29 x 30.89 x 15.57,,,Larger than life on purpose
+Serpent_Ring_Segment,Missions/God_Tier/The_World_Serpent,boss,keep,1.0,"Sea serpent of myth, no real counterpart",length,23.96,7.99,4.57,11.66 x 23.96 x 7.9,11.66 x 23.96 x 7.9,,,Larger than life on purpose
+World_Serpent_Echo,Missions/God_Tier/The_World_Serpent,boss,keep,1.0,"Sea serpent of myth, no real counterpart",length,19.28,6.43,3.67,17.75 x 19.28 x 11.41,17.75 x 19.28 x 11.41,,,Larger than life on purpose
+Firmament_Engine,Missions/Grade_Unknown,structure,keep,1.0,"Room-sized machine, 5.4 m",width,16.16,5.39,3.08,16.16 x 16.16 x 11.99,16.16 x 16.16 x 11.99,,,
+The_Unwritten,Missions/Grade_Unknown,boss,keep,1.0,"Final boss, 4.2 m",height,12.55,4.18,2.39,6.51 x 5 x 12.55,6.51 x 5 x 12.55,,,Larger than life on purpose
+Witness_Note,Missions/Grade_Unknown,pickup,keep,1.0,"Folded note, enlarged so it can be seen",width,0.96,0.32,0.18,0.96 x 0.7 x 0.2,0.96 x 0.7 x 0.2,,,
+Analytical_Engine,Missions/Historical/Ada_Lovelace,prop,keep,1.0,"Room-sized brass engine, 4.8 m",width,14.4,4.8,2.74,14.4 x 6.28 x 14.44,14.4 x 6.28 x 14.44,,,
+Brass_Automaton,Missions/Historical/Ada_Lovelace,person,keep,1.0,"Life-size automaton, 2.1 m",height,6.29,2.1,1.2,2.62 x 0.91 x 6.29,2.62 x 0.91 x 6.29,,,
+Gear_Wall_Puzzle,Missions/Historical/Ada_Lovelace,structure,keep,1.0,"Wall machine, 5.3 x 4 m",width,16.0,5.33,3.05,16 x 2.9 x 12,16 x 2.9 x 12,,,
+Forgotten_Emperor,Missions/Historical/Alexander,person,keep,1.0,"Very tall person with a crown, 2.6 m",height,7.8,2.6,1.49,3.02 x 1.47 x 7.8,3.02 x 1.47 x 7.8,,,
+Gordian_Cable_Knot,Missions/Historical/Alexander,structure,keep,1.0,"Knot around a pillar, 5.3 m",height,16.0,5.33,3.05,4.22 x 9.06 x 16,4.22 x 9.06 x 16,,,
+Ox_Cart,Missions/Historical/Alexander,prop,keep,1.0,"Ox-cart with its pole, 3.9 m",length,11.67,3.89,2.22,5 x 11.67 x 3.92,5 x 11.67 x 3.92,,,
+Scythed_Chariot,Missions/Historical/Alexander,prop,keep,1.0,"Two-horse chariot with its pole, 3.8 m",length,11.47,3.82,2.18,10.75 x 11.47 x 4.07,10.75 x 11.47 x 4.07,,,
+Burning_Mirror,Missions/Historical/Archimedes,prop,keep,1.0,"Bronze mirror on a stand, 2.4 m",height,7.18,2.39,1.37,6.11 x 3.05 x 7.18,6.11 x 3.05 x 7.18,,,
+Glass_Ring_Puzzle,Missions/Historical/Archimedes,prop,keep,1.0,"Seated puzzle, 1.85 m",height,5.57,1.86,1.06,4.93 x 3.08 x 5.57,4.93 x 3.08 x 5.57,,,
+Harbor_Claw,Missions/Historical/Archimedes,structure,keep,1.0,"Harbour crane, 8.7 m",length,25.98,8.66,4.95,4.5 x 25.98 x 22.26,4.5 x 25.98 x 22.26,,,
+Paper_Sail_Ship,Missions/Historical/Archimedes,ship,keep,1.0,"Small galley, 9.7 m (shortened for play)",length,29.09,9.7,5.54,16.16 x 29.09 x 18.46,16.16 x 29.09 x 18.46,,,
+Chariot_Wheel,Missions/Historical/Boudica,prop,scale,0.633,"Chariot wheel, 1.0 m",height,4.74,1.0,0.57,1.21 x 4.83 x 4.74,0.77 x 3.06 x 3,,,
+Forgotten_Legionary,Missions/Historical/Boudica,person,keep,1.0,"Soldier with a crest, 2.05 m",height,6.15,2.05,1.17,2.23 x 3.04 x 6.15,2.23 x 3.04 x 6.15,,,
+Iceni_War_Chariot,Missions/Historical/Boudica,prop,keep,1.0,"Two-horse chariot, 3 m",length,9.15,3.05,1.74,9.1 x 9.15 x 4.1,9.1 x 9.15 x 4.1,,,
+Forgotten_Pirate_Captain,Missions/Historical/Ching_Shih,person,keep,1.0,"Adult in a hat, 2.15 m",height,6.41,2.14,1.22,2.55 x 3.38 x 6.41,2.55 x 3.38 x 6.41,,,
+Forgotten_Pirate_Junk,Missions/Historical/Ching_Shih,ship,keep,1.0,"Small junk, 12 m",length,35.8,11.93,6.82,11.4 x 35.8 x 24.1,11.4 x 35.8 x 24.1,,,
+Red_Flag_Broken_Mast,Missions/Historical/Ching_Shih,prop,keep,1.0,"Broken mast, 3.7 m",height,11.06,3.69,2.11,6.8 x 4.15 x 11.06,6.8 x 4.15 x 11.06,,,
+Ship_Cannon,Missions/Historical/Ching_Shih,prop,keep,1.0,"Deck cannon, 1.8 m",length,5.42,1.81,1.03,2.82 x 5.42 x 1.94,2.82 x 5.42 x 1.94,,,
+Giant_Asp,Missions/Historical/Cleopatra,animal,scale,0.75,"The largest snakes ever found, 15 m of body",length,60.0,15.0,8.57,18.44 x 17.8 x 15.16,13.83 x 13.35 x 11.37,,,
+Queens_Echo,Missions/Historical/Cleopatra,person,keep,1.0,"Adult, 1.85 m",height,5.57,1.86,1.06,1.97 x 0.92 x 5.57,1.97 x 0.92 x 5.57,,,
+Rolled_Carpet,Missions/Historical/Cleopatra,prop,keep,1.0,"Rolled carpet a person fits in, 2.3 m",width,7.02,2.34,1.34,7.02 x 1.66 x 1.34,7.02 x 1.66 x 1.34,,,
+Royal_Barge,Missions/Historical/Cleopatra,ship,keep,1.0,"River barge, 11.6 m",length,34.85,11.62,6.64,15.09 x 34.85 x 11.43,15.09 x 34.85 x 11.43,,,
+Clockwork_Orrery,Missions/Historical/Galileo,structure,keep,1.0,"Arena machine, 12 m across",width,35.6,11.87,6.78,35.6 x 35.6 x 13.4,35.6 x 35.6 x 13.4,,,
+Forgotten_Judge,Missions/Historical/Galileo,person,keep,1.0,"Adult in a tall cap, 2.25 m",height,6.74,2.25,1.29,2.72 x 1.84 x 6.74,2.72 x 1.84 x 6.74,,,
+Rooftop_Telescope,Missions/Historical/Galileo,prop,keep,1.0,"Telescope on a tripod, 2.25 m",height,6.78,2.26,1.29,3.16 x 4.08 x 6.78,3.16 x 4.08 x 6.78,,,
+Frozen_Elephant_Skeleton,Missions/Historical/Hannibal,animal,keep,1.0,"Large elephant skeleton, 4 m at the back",height,12.22,4.07,2.33,12.56 x 24.66 x 12.22,12.56 x 24.66 x 12.22,,,
+War_Elephant_Echo,Missions/Historical/Hannibal,animal,keep,1.0,"War elephant with its tower, 3.6 m",height,10.85,3.62,2.07,7.06 x 15.89 x 10.85,7.06 x 15.89 x 10.85,,,
+Forgotten_Spirit_Medium,Missions/Historical/Houdini,person,keep,1.0,"Adult, 1.85 m",height,5.65,1.88,1.07,1.91 x 1.82 x 5.65,1.91 x 1.82 x 5.65,,,
+Stage_Handcuffs,Missions/Historical/Houdini,pickup,keep,1.0,"Handcuffs, enlarged so they can be seen",width,1.41,0.47,0.27,1.41 x 0.57 x 0.12,1.41 x 0.57 x 0.12,,,
+Stage_Spotlight,Missions/Historical/Houdini,prop,keep,1.0,"Theatre followspot on a stand, 2.1 m",height,6.24,2.08,1.19,3.12 x 3.2 x 6.24,3.12 x 3.2 x 6.24,,,
+Water_Torture_Cell,Missions/Historical/Houdini,prop,keep,1.0,"Escape tank with its frame, 2.7 m",height,8.12,2.71,1.55,4 x 4.31 x 8.12,4 x 4.31 x 8.12,,,
+Banner_of_Orleans,Missions/Historical/Joan_of_Arc,prop,keep,1.0,Banner on a 3.9 m pole,height,11.61,3.87,2.21,3.15 x 0.48 x 11.61,3.15 x 0.48 x 11.61,,,
+Forgotten_Siege_Engine,Missions/Historical/Joan_of_Arc,prop,keep,1.0,"Trebuchet, 5.6 m long",length,16.81,5.6,3.2,5.54 x 16.81 x 11.62,5.54 x 16.81 x 11.62,,,
+Sunken_Siege_Bell,Missions/Historical/Joan_of_Arc,prop,keep,1.0,"Great cathedral bell, 2.7-2.9 m across",width,8.7,2.9,1.66,8.7 x 8.07 x 5.14,8.7 x 8.07 x 5.14,,,
+Mechanical_Lion,Missions/Historical/Leonardo,object,keep,1.0,"Ten times a real lion, as the story says (about 10-14 m)",length,42.99,14.33,8.19,13.72 x 42.99 x 28.92,13.72 x 42.99 x 28.92,,,
+Notebook_and_Stand,Missions/Historical/Leonardo,prop,keep,1.0,"Workbench, 1.65 m wide",width,5.0,1.67,0.95,5 x 2.6 x 4.61,5 x 2.6 x 4.61,,,
+Scrap_Armored_Cart,Missions/Historical/Leonardo,prop,keep,1.0,"Round armoured cart, 3.4 m",width,10.31,3.44,1.97,10.31 x 10.31 x 6.25,10.31 x 10.31 x 6.25,,,
+Scrap_Giant_Crossbow,Missions/Historical/Leonardo,prop,keep,1.0,"Giant crossbow on wheels, 4.4 m",length,13.13,4.38,2.5,13 x 13.13 x 4.2,13 x 13.13 x 4.2,,,
+Scrap_Ornithopter,Missions/Historical/Leonardo,prop,keep,1.0,"One-person flying machine, 5.4 m span",width,16.28,5.43,3.1,16.28 x 6.9 x 3.55,16.28 x 6.9 x 3.55,,,
+Broken_Helmet,Missions/Historical/Leonidas,prop,keep,1.0,"Bronze helmet, 0.3 m",height,0.88,0.29,0.17,0.64 x 0.7 x 0.88,0.64 x 0.7 x 0.88,,,
+Forgotten_King,Missions/Historical/Leonidas,person,scale,0.935,"The tallest person ever recorded, 2.7 m with crest",height,8.66,2.7,1.54,3.09 x 1.78 x 8.66,2.89 x 1.66 x 8.1,,,
+Forgotten_Whip_Guard,Missions/Historical/Leonidas,person,keep,1.0,"Adult guard, 2.05 m",height,6.2,2.07,1.18,2.61 x 3.91 x 6.2,2.61 x 3.91 x 6.2,,,
+Frozen_Broken_Helmets,Missions/Historical/Leonidas,prop,keep,1.0,Ice field with life-size helmets,width,20.38,6.79,3.88,20.38 x 14.56 x 3.34,20.38 x 14.56 x 3.34,,,
+Caravan_Post,Missions/Historical/Mansa_Musa,prop,keep,1.0,"Marker post, 3 m",height,9.0,3.0,1.71,3.18 x 2.38 x 9,3.18 x 2.38 x 9,,,
+Forgotten_Beggar,Missions/Historical/Mansa_Musa,person,keep,1.0,"Stooped adult, 1.8 m",height,5.34,1.78,1.02,1.91 x 1.75 x 5.34,1.91 x 1.75 x 5.34,,,
+Library_Manuscripts,Missions/Historical/Mansa_Musa,prop,keep,1.0,"Stack of large manuscripts, 1.1 m",width,3.27,1.09,0.62,3.27 x 2.05 x 1.53,3.27 x 2.05 x 1.53,,,
+The_Price,Missions/Historical/Mansa_Musa,myth,keep,1.0,"Creature of coins, 3.3 m",height,9.77,3.26,1.86,6.87 x 3.41 x 9.77,6.87 x 3.41 x 9.77,,,Larger than life on purpose
+Beached_Rowboat,Missions/Historical/Musashi,prop,keep,1.0,"Rowing boat, 4.3 m",length,13.04,4.35,2.49,7.45 x 13.04 x 3.56,7.45 x 13.04 x 3.56,,,
+Carved_Oar_Sword,Missions/Historical/Musashi,prop,scale,0.738,"Sword carved from an oar, 1.5 m",height,6.1,1.5,0.86,0.95 x 0.52 x 6.1,0.7 x 0.38 x 4.5,,,
+Forgotten_Long_Blade,Missions/Historical/Musashi,prop,keep,1.0,"Impossibly long on purpose, 4 m",height,12.24,4.08,2.33,0.95 x 0.96 x 12.24,0.95 x 0.96 x 12.24,,,
+Forgotten_Swordsman,Missions/Historical/Musashi,person,keep,1.0,"Adult, 2.0 m",height,6.82,2.27,1.3,2.61 x 11.68 x 6.82,2.61 x 11.68 x 6.82,,,
+Faceless_Governor,Missions/Historical/Nzinga,person,keep,1.0,"Adult in a hat, 2.1 m",height,6.31,2.1,1.2,2.56 x 1.2 x 6.31,2.56 x 1.2 x 6.31,,,
+Long_Meeting_Table,Missions/Historical/Nzinga,prop,keep,1.0,"Meeting table, 6 m",length,18.0,6.0,3.43,4.29 x 18 x 5.04,4.29 x 18 x 5.04,,,
+Mansion_Chair,Missions/Historical/Nzinga,prop,keep,1.0,"High-backed dining chair, 1.3 m",height,3.92,1.31,0.75,2 x 2.01 x 3.92,2 x 2.01 x 3.92,,,
+Forgotten_Mystic,Missions/Historical/Rasputin,person,keep,1.0,"Tall adult, 2.1 m",height,6.42,2.14,1.22,2.78 x 1.93 x 6.42,2.78 x 1.93 x 6.42,,,
+Poisoned_Cake_Table,Missions/Historical/Rasputin,prop,keep,1.0,"Small round table with cakes, 1.4 m",width,4.1,1.37,0.78,4.1 x 4.1 x 4.22,4.1 x 4.1 x 4.22,,,
+Forgotten_Champion,Missions/Historical/Spartacus,person,keep,1.0,"Large man with a crest, 2.35 m",height,7.08,2.36,1.35,2.7 x 3.16 x 7.08,2.7 x 3.16 x 7.08,,,
+Rusted_Shackles,Missions/Historical/Spartacus,prop,keep,1.0,"Shackles and chain, 0.9 m",width,2.81,0.94,0.54,2.81 x 0.9 x 0.41,2.81 x 0.9 x 0.41,,,
+Chamber_Door,Missions/Historical/Sun_Tzu,structure,scale,0.82,"Steel door in its frame, 2.35 m",height,8.6,2.35,1.34,5.6 x 1.25 x 8.6,4.59 x 1.02 x 7.05,,,
+Forgotten_General,Missions/Historical/Sun_Tzu,person,keep,1.0,"Armoured general with a crest, 2.4 m",height,7.21,2.4,1.37,2.61 x 2 x 7.21,2.61 x 2 x 7.21,,,
+Strategy_Board_Floor,Missions/Historical/Sun_Tzu,structure,keep,1.0,"Floor module, 5.3 m",width,16.0,5.33,3.05,16 x 16 x 0.87,16 x 16 x 0.87,,,
+Cable_Forgotten,Missions/Historical/Tesla,person,keep,1.0,"Very tall person of cable, 2.5 m",height,7.46,2.49,1.42,4.22 x 1.33 x 7.46,4.22 x 1.33 x 7.46,,,
+Loose_Cable,Missions/Historical/Tesla,prop,keep,1.0,"Hanging cable, 3 m",height,9.27,3.09,1.77,2.3 x 2.02 x 9.27,2.3 x 2.02 x 9.27,,,
+Torn_Lamp_Machinery,Missions/Historical/Tesla,prop,keep,1.0,"Lighthouse lens wreck, 2 m",height,6.15,2.05,1.17,5.06 x 4.86 x 6.15,5.06 x 4.86 x 6.15,,,
+White_Pigeon,Missions/Historical/Tesla,animal,scale,0.733,"Pigeon, 0.33 m beak to tail",length,1.35,0.33,0.19,0.41 x 1.35 x 0.97,0.3 x 0.99 x 0.71,,,
+Forgotten_Demon_General,Missions/Historical/Tomoe_Gozen,person,scale,0.896,"The tallest person ever recorded, 2.75 m with helmet horns",height,9.21,2.75,1.57,3.56 x 2.92 x 9.21,3.19 x 2.62 x 8.25,,,
+Forgotten_Giant_Champion,Missions/Historical/Tomoe_Gozen,myth,keep,1.0,"Twice the player's size, as the story says",height,11.77,3.92,2.24,4.66 x 5.04 x 11.77,4.66 x 5.04 x 11.77,,,Larger than life on purpose
+Grove_Shrine,Missions/Historical/Tomoe_Gozen,prop,keep,1.0,"Small wooden shrine, 1.45 m",height,4.38,1.46,0.83,4.04 x 3.74 x 4.38,4.04 x 3.74 x 4.38,,,
+Ash_Crab,Monsters/Drowned_Coast,object,keep,1.0,"A hatchback car, 4.0 m; its shell is the car (about 12 of the 14.7 studs)",length,12.0,4.0,2.29,9.77 x 14.66 x 5.03,9.77 x 14.66 x 5.03,,,
+Diver_Hollowed,Monsters/Drowned_Coast,person,keep,1.0,"Adult in a diving suit, 2.0 m with helmet",height,5.98,1.99,1.14,2.78 x 4.29 x 5.98,2.78 x 4.29 x 5.98,,,
+Kelp_Horror,Monsters/Drowned_Coast,myth,keep,1.0,"No real animal. As tall as a standing polar bear plus kelp, 3.4 m",height,10.35,3.45,1.97,6.72 x 4.41 x 10.35,6.72 x 4.41 x 10.35,,,Larger than life on purpose
+Lighthouse_Echo,Monsters/Drowned_Coast,person,scale,0.804,"Very tall person in a sou'wester, 2.3 m",height,8.58,2.3,1.31,3.49 x 2.98 x 8.58,2.81 x 2.4 x 6.9,,,
+The_Deep_Crab_Queen,Monsters/Drowned_Coast,object,keep,1.0,"She carries a stretch of real street, 10-12 m",length,37.5,12.5,7.14,31.45 x 37.5 x 21.37,31.45 x 37.5 x 21.37,,,
+Tide_Wraith,Monsters/Drowned_Coast,person,scale,0.871,"Very tall person, 2.2 m",height,7.58,2.2,1.26,5.06 x 5.3 x 7.58,4.41 x 4.62 x 6.6,,,
+Descent_Warden,Monsters/Endless_Descent,myth,keep,1.0,"Heroic statue, 4.6 m",height,13.7,4.57,2.61,6.61 x 5.63 x 13.7,6.61 x 5.63 x 13.7,,,Larger than life on purpose
+The_Clockless,Monsters/Endless_Descent,boss,keep,1.0,No real counterpart. 11 m,height,33.58,11.19,6.39,28.58 x 17.32 x 33.58,28.58 x 17.32 x 33.58,,,Larger than life on purpose
+The_Hollow_Choir,Monsters/Endless_Descent,boss,keep,1.0,No real counterpart. 11 m,height,32.8,10.93,6.25,18.64 x 13.89 x 32.8,18.64 x 13.89 x 32.8,,,Larger than life on purpose
+The_Ink_Leviathan,Monsters/Endless_Descent,boss,keep,1.0,"A large whale, 20 m",length,61.93,20.64,11.79,20.68 x 61.93 x 27.27,20.68 x 61.93 x 27.27,,,Larger than life on purpose
+The_Mirror_Legion,Monsters/Endless_Descent,boss,keep,1.0,No real counterpart. 9 m,height,27.67,9.22,5.27,18.88 x 18.26 x 27.67,18.88 x 18.26 x 27.67,,,Larger than life on purpose
+The_Nameless,Monsters/Endless_Descent,boss,keep,1.0,No real counterpart. 11 m,height,33.62,11.21,6.41,20.74 x 12.57 x 33.62,20.74 x 12.57 x 33.62,,,Larger than life on purpose
+Hollowed_Husk_A,Monsters/Factions,person,keep,1.0,"Adult, 1.8 m",height,5.61,1.87,1.07,3.62 x 2.45 x 5.61,3.62 x 2.45 x 5.61,,,
+Hollowed_Husk_B,Monsters/Factions,person,keep,1.0,"Adult, 1.8 m",height,5.76,1.92,1.1,3.7 x 2.06 x 5.76,3.7 x 2.06 x 5.76,,,
+Rust_Choir_Acolyte,Monsters/Factions,person,keep,1.0,"Adult, 1.8 m",height,5.53,1.84,1.05,3.16 x 1.72 x 5.53,3.16 x 1.72 x 5.53,,,
+Rust_Choir_Singer,Monsters/Factions,person,keep,1.0,"Tall adult, 1.95 m",height,5.92,1.97,1.13,3.56 x 1.72 x 5.92,3.56 x 1.72 x 5.92,,,
+Aurora_Fox,Monsters/Frostbound_Reach,animal,scale,0.645,"Large fox, 1.2 m nose to tail tip",length,5.58,1.2,0.69,1.29 x 5.58 x 2.93,0.83 x 3.6 x 1.89,2.5,2-3,
+Avalanche_Golem,Monsters/Frostbound_Reach,myth,keep,1.0,"No real animal. Boulders, 3.5 m",height,10.42,3.47,1.98,9.57 x 5.81 x 10.42,9.57 x 5.81 x 10.42,,,Larger than life on purpose
+Captain_Hoarfrost,Monsters/Frostbound_Reach,boss,keep,1.0,"Giant. Three storeys, 9 m",height,27.32,9.11,5.21,25.87 x 21.12 x 27.32,25.87 x 21.12 x 27.32,,,Larger than life on purpose
+Frozen_Legionary,Monsters/Frostbound_Reach,person,keep,1.0,"Adult soldier, 2.0 m with crest",height,6.04,2.01,1.15,3.63 x 4.68 x 6.04,3.63 x 4.68 x 6.04,,,
+Ice_Wraith,Monsters/Frostbound_Reach,myth,keep,1.0,Spirit. Body 2.7 m,height,8.01,2.67,1.53,14.45 x 10.18 x 8.01,14.45 x 10.18 x 8.01,,,Larger than life on purpose
+Rimehorn_Ram,Monsters/Frostbound_Reach,animal,keep,1.0,"Bighorn ram, 1.6-1.8 m long",length,4.82,1.61,0.92,2.23 x 4.82 x 4.1,2.23 x 4.82 x 4.1,,,
+Glass_backed_Wolf,Monsters/Glasslands,animal,scale,0.791,"Large grey wolf, 2.0 m nose to tail tip",length,7.59,2.0,1.14,2.39 x 7.59 x 4.43,1.89 x 6 x 3.5,,,
+Mirage_Stalker,Monsters/Glasslands,myth,keep,1.0,"No real animal. A standing polar bear, 3.1 m",height,9.33,3.11,1.78,4.44 x 3.88 x 9.33,4.44 x 3.88 x 9.33,,,Larger than life on purpose
+Sand_Leviathan_Hatchling,Monsters/Glasslands,animal,keep,1.0,"Large crocodile, 4-5 m long",length,12.32,4.11,2.35,3.94 x 12.32 x 7.11,3.94 x 12.32 x 7.11,,,
+Shard_Golem,Monsters/Glasslands,myth,keep,1.0,No real animal. 3.3 m,height,9.87,3.29,1.88,8.03 x 4.95 x 9.87,8.03 x 4.95 x 9.87,,,Larger than life on purpose
+Sunscorched_Hollowed,Monsters/Glasslands,person,keep,1.0,"Adult, 1.8 m",height,5.71,1.9,1.09,3.17 x 2.64 x 5.71,3.17 x 2.64 x 5.71,,,
+The_Mirror_Sphinx,Monsters/Glasslands,boss,keep,1.0,"Monument. 12 m long, a sixth of the Great Sphinx",length,36.9,12.3,7.03,32.45 x 36.9 x 31.46,32.45 x 36.9 x 31.46,,,Larger than life on purpose
+Glass_Crow,Monsters/Graveyard_of_Trucks,animal,scale,0.477,"Large raven, 1.5 m wingspan",width,9.44,1.5,0.86,9.44 x 5.16 x 5.87,4.5 x 2.46 x 2.8,,3-5,
+Hollowed_Scavenger,Monsters/Graveyard_of_Trucks,person,keep,1.0,"Adult, 1.8 m",height,5.87,1.96,1.12,3.23 x 4.72 x 5.87,3.23 x 4.72 x 5.87,,,
+Paper_Shade,Monsters/Graveyard_of_Trucks,person,keep,1.0,"Very tall person, 2.2 m",height,6.55,2.18,1.25,3.73 x 1.71 x 6.55,3.73 x 1.71 x 6.55,,,
+Rust_Rat,Monsters/Graveyard_of_Trucks,animal,scale,0.587,"Largest rats ever found (giant rats, about 1.2 m nose to tail tip)",length,6.13,1.2,0.69,2.44 x 6.13 x 1.97,1.43 x 3.6 x 1.16,2.5,3-5,
+The_Tow_King,Monsters/Graveyard_of_Trucks,object,keep,1.0,"Heavy recovery truck, 10-11 m long",length,32.12,10.71,6.12,21.34 x 32.12 x 20.2,21.34 x 32.12 x 20.2,,,
+Cable_Serpent,Monsters/Old_Babel,animal,keep,1.0,"Large anaconda, coiled, 3.5 m across the pose",length,10.28,3.43,1.96,5.61 x 10.28 x 5.66,5.61 x 10.28 x 5.66,,,
+Crane_Stalker,Monsters/Old_Babel,animal,scale,0.527,"Sarus crane, the tallest flying bird, 1.8 m tall",height,10.25,1.8,1.03,2.17 x 7.6 x 10.25,1.14 x 4.01 x 5.4,,,
+Drowned_Commuter,Monsters/Old_Babel,person,keep,1.0,"Adult, 1.8 m",height,5.64,1.88,1.07,2.58 x 1.9 x 5.64,2.58 x 1.9 x 5.64,,,
+Faceless_Clerk,Monsters/Old_Babel,person,keep,1.0,"Very tall person, 2.3 m",height,6.9,2.3,1.31,3.22 x 1.86 x 6.9,3.22 x 1.86 x 6.9,,,
+Spire_Gargoyle,Monsters/Old_Babel,object,keep,1.0,"Cathedral gargoyle statue, about 2 m tall",height,6.23,2.08,1.19,8.98 x 6.13 x 6.23,8.98 x 6.13 x 6.23,,,
+The_Spire_Warden,Monsters/Old_Babel,object,keep,1.0,"Built from tower floors, three storeys tall (12 m)",height,36.23,12.08,6.9,21.36 x 19.73 x 36.23,21.36 x 19.73 x 36.23,,,
+Barkback_Boar,Monsters/Rootwild,animal,scale,0.894,"Largest wild boars, 2.1 m long",length,7.05,2.1,1.2,2.92 x 7.05 x 5.15,2.61 x 6.3 x 4.6,,,
+Lantern_Moth,Monsters/Rootwild,animal,scale,0.214,"Largest flying insect ever found, 0.7 m wingspan",width,9.8,0.7,0.4,9.8 x 4.82 x 4.01,2.1 x 1.03 x 0.86,2.5,4-6,
+Paper_Dryad,Monsters/Rootwild,person,scale,0.855,"Very tall person, 2.3 m",height,8.07,2.3,1.31,4.46 x 3.01 x 8.07,3.81 x 2.57 x 6.9,,,
+Root_Hollowed,Monsters/Rootwild,person,keep,1.0,"Adult with branches, 2.0 m",height,6.07,2.02,1.15,3.68 x 4.93 x 6.07,3.68 x 4.93 x 6.07,,,
+The_Antlered_Unwritten,Monsters/Rootwild,boss,keep,1.0,"Giant stag of myth. Three storeys, 10 m",height,30.89,10.3,5.89,10.56 x 18.12 x 30.89,10.56 x 18.12 x 30.89,,,Larger than life on purpose
+Thorn_Wolf,Monsters/Rootwild,animal,scale,0.787,"Large grey wolf, 2.0 m nose to tail tip, 0.85 m at the shoulder",length,7.62,2.0,1.14,1.94 x 7.62 x 4.42,1.53 x 6 x 3.48,,,
+Driftstone_Colossus,Monsters/Skyfall_Isles,myth,keep,1.0,"No real animal. An elephant and a half, 4.7 m",height,14.24,4.75,2.71,12.6 x 5.32 x 14.24,12.6 x 5.32 x 14.24,,,Larger than life on purpose
+Gravity_Wisp,Monsters/Skyfall_Isles,myth,keep,1.0,Spirit. 1.5 m,height,4.57,1.52,0.87,4.54 x 3.17 x 4.57,4.54 x 3.17 x 4.57,,,Larger than life on purpose
+Sky_Ray,Monsters/Skyfall_Isles,animal,keep,1.0,"Manta ray, 4-5 m wingspan",width,12.73,4.24,2.42,12.73 x 11.4 x 1.86,12.73 x 11.4 x 1.86,,,
+Skyfall_Sentinel,Monsters/Skyfall_Isles,myth,keep,1.0,"Heroic statue, 4.3 m",height,13.0,4.33,2.47,9.05 x 5.52 x 13,9.05 x 5.52 x 13,,,Larger than life on purpose
+Storm_Harpy,Monsters/Skyfall_Isles,person,scale,0.783,"Human body with a feather crest, 2.1 m; wings follow",height,8.05,2.1,1.2,11.09 x 3.81 x 8.05,8.68 x 2.98 x 6.3,,,
+The_Star_Eater,Monsters/Skyfall_Isles,boss,keep,1.0,"Larger than a blue whale by design, 28 m",length,84.55,28.18,16.1,77.82 x 84.55 x 36.52,77.82 x 84.55 x 36.52,,,Larger than life on purpose
+Crater_Wyrm,Monsters/The_Wound,animal,keep,1.0,"Large crocodile, 4-5 m long",length,13.11,4.37,2.5,3.6 x 13.11 x 5.19,3.6 x 13.11 x 5.19,,,
+Ink_Behemoth,Monsters/The_Wound,myth,keep,1.0,"No real animal. An elephant, 3.5 m",height,10.64,3.55,2.03,11.1 x 6.01 x 10.64,11.1 x 6.01 x 10.64,,,Larger than life on purpose
+Myth_Engine_Drone,Monsters/The_Wound,object,keep,1.0,"Light machine, 1.7 m across",width,5.18,1.73,0.99,5.18 x 3.1 x 4.04,5.18 x 3.1 x 4.04,,,
+Starburnt_Hollowed,Monsters/The_Wound,person,keep,1.0,"Adult, 1.8 m",height,5.76,1.92,1.1,3.75 x 4.05 x 5.76,3.75 x 4.05 x 5.76,,,
+The_Crater_Heart,Monsters/The_Wound,boss,keep,1.0,No real counterpart. 9 m,height,26.33,8.78,5.02,27.64 x 26.63 x 26.33,27.64 x 26.63 x 26.33,,,Larger than life on purpose
+Unwritten_Knight,Monsters/The_Wound,person,scale,0.824,"Knight in full plate with a crest, 2.2 m",height,8.01,2.2,1.26,4.64 x 4.53 x 8.01,3.82 x 3.73 x 6.6,,,
+Echo_Bat,Monsters/Underway,animal,scale,0.51,"Giant flying fox, 1.7 m wingspan",width,10.0,1.7,0.97,10 x 3.18 x 3.33,5.1 x 1.62 x 1.7,2.5,3-4,
+Signal_Wraith,Monsters/Underway,person,scale,0.831,"Very tall person with a railway signal for a head, 2.4 m",height,8.66,2.4,1.37,4.5 x 7.01 x 8.66,3.74 x 5.83 x 7.2,,,
+Stationmaster,Monsters/Underway,person,scale,0.864,"Very tall person in a peaked cap, 2.3 m",height,7.99,2.3,1.31,3.34 x 2.24 x 7.99,2.89 x 1.94 x 6.9,,,
+The_Last_Train_Carriage,Monsters/Underway,object,keep,1.0,"Railway carriage, 3 m wide, 4 m tall (length shortened for play)",height,14.84,4.95,2.83,9.8 x 39.2 x 14.84,9.8 x 39.2 x 14.84,,,
+The_Last_Train_Locomotive,Monsters/Underway,object,keep,1.0,"Steam locomotive, 12 m long, 4 m tall plus smoke",length,35.55,11.85,6.77,9.44 x 35.55 x 22.21,9.44 x 35.55 x 22.21,,,
+Train_Ghoul,Monsters/Underway,person,keep,1.0,"Hunched adult, 1.7 m",height,5.22,1.74,0.99,3.02 x 3.46 x 5.22,3.02 x 3.46 x 5.22,,,
+Tunnel_Rat_Swarm,Monsters/Underway,animal,scale,0.3,"Brown rats, 0.45 m each nose to tail tip (the model is a pack of six)",length,4.5,0.45,0.26,8.92 x 7.55 x 1.42,2.68 x 2.26 x 0.43,2.5,2-3,
+Myth_Engine_Atlas,Monsters/World_Bosses,boss,keep,1.0,"Machine as tall as a seven-storey building, 23 m",height,70.49,23.5,13.43,35.65 x 41.75 x 70.49,35.65 x 41.75 x 70.49,,,Larger than life on purpose
+Myth_Engine_Colossus_of_Babel,Monsters/World_Bosses,boss,keep,1.0,"Machine as tall as a seven-storey building, 24 m",height,71.0,23.67,13.53,32.2 x 39.12 x 71,32.2 x 39.12 x 71,,,Larger than life on purpose
+Myth_Engine_Iron_Shepherd,Monsters/World_Bosses,boss,keep,1.0,"Machine as tall as a six-storey building, 19 m",height,57.48,19.16,10.95,31.27 x 29.13 x 57.48,31.27 x 29.13 x 57.48,,,Larger than life on purpose
+Starfall_Behemoth,Monsters/World_Bosses,boss,keep,1.0,"A large whale on legs, 20 m",length,58.76,19.59,11.19,21.99 x 58.76 x 36.77,21.99 x 58.76 x 36.77,,,Larger than life on purpose
+The_Cantor,Monsters/World_Bosses,boss,keep,1.0,"Two storeys, 7 m",height,21.3,7.1,4.06,13.12 x 8.09 x 21.3,13.12 x 8.09 x 21.3,,,Larger than life on purpose
+Lamplighter_Female,NPCs,person,keep,1.0,"Adult, 1.85 m; the pole is the tallest point",height,7.21,2.4,1.37,2.09 x 0.93 x 7.21,2.09 x 0.93 x 7.21,,,
+Lamplighter_Male,NPCs,person,keep,1.0,"Adult, 1.9 m; the pole is the tallest point",height,7.74,2.58,1.47,2.4 x 1.03 x 7.74,2.4 x 1.03 x 7.74,,,
+Noodle_Stall_Cook,NPCs,person,keep,1.0,"Adult, 1.85 m",height,5.56,1.85,1.06,2.45 x 1.2 x 5.56,2.45 x 1.2 x 5.56,,,
+The_Collector,NPCs,person,keep,1.0,"Adult, 1.9 m",height,5.76,1.92,1.1,2.32 x 1.35 x 5.76,2.32 x 1.35 x 5.76,,,
+Two_Hands_Ozzie,NPCs,person,keep,1.0,"Adult, 1.85 m",height,5.52,1.84,1.05,2.17 x 0.99 x 5.52,2.17 x 0.99 x 5.52,,,
+Wren,NPCs,person,keep,1.0,"Adult, 1.85 m with hair",height,5.66,1.89,1.08,1.94 x 1.23 x 5.66,1.94 x 1.23 x 5.66,,,
+Aurora_Longbow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.97,1.66,0.95,0.49 x 0.85 x 4.97,0.49 x 0.85 x 4.97,,,Optional real length: factor 0.966 (off by default)
+Constellation_Bow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.76,1.59,0.91,0.28 x 0.79 x 4.76,0.28 x 0.79 x 4.76,,,Optional real length: factor 0.966 (off by default)
+Crow_Feather_Longbow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.97,1.66,0.95,0.33 x 0.78 x 4.97,0.33 x 0.78 x 4.97,,,Optional real length: factor 0.966 (off by default)
+Gale_Crossbow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,2.81,0.94,0.54,2.31 x 2.81 x 0.93,2.31 x 2.81 x 0.93,,,Optional real length: factor 0.966 (off by default)
+Harp_Bow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.65,1.55,0.89,0.28 x 1.29 x 4.65,0.28 x 1.29 x 4.65,,,Optional real length: factor 0.966 (off by default)
+Mirage_Bow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.66,1.55,0.89,0.25 x 0.85 x 4.66,0.25 x 0.85 x 4.66,,,Optional real length: factor 0.966 (off by default)
+PVC_Bow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.58,1.53,0.87,0.27 x 0.81 x 4.58,0.27 x 0.81 x 4.58,,,Optional real length: factor 0.966 (off by default)
+Storm_Harpy_Recurve,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.78,1.59,0.91,0.25 x 0.82 x 4.78,0.25 x 0.82 x 4.78,,,Optional real length: factor 0.966 (off by default)
+The_Last_Arrow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.66,1.55,0.89,0.31 x 2.47 x 4.66,0.31 x 2.47 x 4.66,,,Optional real length: factor 0.966 (off by default)
+Thornstring,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.55,1.52,0.87,0.29 x 0.73 x 4.55,0.29 x 0.73 x 4.55,,,Optional real length: factor 0.966 (off by default)
+Wheel_Rim_Bow,Weapons/Bows_Crossbows,weapon,keep,1.0,"Longbow 1.5-1.8 m, crossbow 0.9 m",length,4.63,1.54,0.88,0.49 x 1.45 x 4.63,0.49 x 1.45 x 4.63,,,Optional real length: factor 0.966 (off by default)
+Aurora_Staff,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,6.75,2.25,1.29,1.21 x 0.33 x 6.75,1.21 x 0.33 x 6.75,,,Keep
+Broom_Handle_Staff,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,6.49,2.16,1.23,1.24 x 0.29 x 6.49,1.24 x 0.29 x 6.49,,,Keep
+Driftwood_Staff,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,6.25,2.08,1.19,0.55 x 0.57 x 6.25,0.55 x 0.57 x 6.25,,,Keep
+Hales_Field_Notes,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,1.62,0.54,0.31,1.23 x 0.53 x 1.62,1.23 x 0.53 x 1.62,,,Keep
+Lantern_of_Kindle_replica,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,2.04,0.68,0.39,0.88 x 0.88 x 2.04,0.88 x 0.88 x 2.04,,,Keep
+Moth_Light_Lantern,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,1.49,0.5,0.29,0.69 x 0.66 x 1.49,0.69 x 0.66 x 1.49,,,Keep
+Office_Ledger,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,1.9,0.63,0.36,1.26 x 0.47 x 1.9,1.26 x 0.47 x 1.9,,,Keep
+Paper_Lantern,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,2.09,0.7,0.4,0.93 x 0.93 x 2.09,0.93 x 0.93 x 2.09,,,Keep
+Signal_Tome,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,2.74,0.91,0.52,1.67 x 0.57 x 2.74,1.67 x 0.57 x 2.74,,,Keep
+Sphinx_Riddle_Tome,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,1.64,0.55,0.31,1.34 x 0.63 x 1.64,1.34 x 0.63 x 1.64,,,Keep
+The_Firmament_Codex,Weapons/Catalysts,weapon,keep,1.0,"Staff 1.8-2.2 m, lantern and book enlarged to be seen",length,1.8,0.6,0.34,1.45 x 0.79 x 1.8,1.45 x 0.79 x 1.8,,,Keep
+Bottle_Glass_Knife,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.01,0.67,0.38,0.16 x 0.27 x 2.01,0.16 x 0.27 x 2.01,,,Optional real length: factor 0.540 (off by default)
+Mirage_Kris,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.0,0.67,0.38,0.21 x 0.5 x 2,0.21 x 0.5 x 2,,,Optional real length: factor 0.540 (off by default)
+Moth_Wing_Dirks,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.12,0.71,0.41,0.14 x 0.63 x 2.12,0.14 x 0.63 x 2.12,,,Optional real length: factor 0.540 (off by default)
+Nightglass_Pair,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.11,0.7,0.4,0.27 x 0.39 x 2.11,0.27 x 0.39 x 2.11,,,Optional real length: factor 0.540 (off by default)
+Rat_Kings_Tooth,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.3,0.77,0.44,0.22 x 0.29 x 2.3,0.22 x 0.29 x 2.3,,,Optional real length: factor 0.540 (off by default)
+Shiv,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,1.89,0.63,0.36,0.17 x 0.26 x 1.89,0.17 x 0.26 x 1.89,,,Optional real length: factor 0.540 (off by default)
+Stationmasters_Pocketknife,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.3,0.77,0.44,0.18 x 0.2 x 2.3,0.18 x 0.2 x 2.3,,,Optional real length: factor 0.540 (off by default)
+Twin_Can_Openers,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.11,0.7,0.4,0.17 x 0.3 x 2.11,0.17 x 0.3 x 2.11,,,Optional real length: factor 0.540 (off by default)
+Whisper,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.12,0.71,0.41,0.24 x 0.24 x 2.12,0.24 x 0.24 x 2.12,,,Optional real length: factor 0.540 (off by default)
+Wolfs_Smile,Weapons/Daggers,weapon,keep,1.0,Dagger 0.3-0.45 m,length,2.03,0.68,0.39,0.22 x 0.49 x 2.03,0.22 x 0.49 x 2.03,,,Optional real length: factor 0.540 (off by default)
+Brass_Knuckles_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.33,0.44,0.25,1.33 x 1.3 x 1.28,1.33 x 1.3 x 1.28,,,Keep
+Brass_Knuckles_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.33,0.44,0.25,1.33 x 1.3 x 1.28,1.33 x 1.3 x 1.28,,,Keep
+Crab_Claw_Gauntlets_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,2.34,0.78,0.45,1.29 x 1.36 x 2.34,1.29 x 1.36 x 2.34,,,Keep
+Crab_Claw_Gauntlets_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,2.34,0.78,0.45,1.29 x 1.36 x 2.34,1.29 x 1.36 x 2.34,,,Keep
+Fists_of_the_Unwritten_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.59,0.53,0.3,1.43 x 1.48 x 1.59,1.43 x 1.48 x 1.59,,,Keep
+Fists_of_the_Unwritten_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.59,0.53,0.3,1.43 x 1.48 x 1.59,1.43 x 1.48 x 1.59,,,Keep
+Hundred_Hand_Wraps_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.72,0.57,0.33,1.37 x 1.72 x 1.39,1.37 x 1.72 x 1.39,,,Keep
+Hundred_Hand_Wraps_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.72,0.57,0.33,1.37 x 1.72 x 1.39,1.37 x 1.72 x 1.39,,,Keep
+Ogre_Breaker_Gauntlets_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.37,0.46,0.26,1.32 x 1.37 x 1.27,1.32 x 1.37 x 1.27,,,Keep
+Ogre_Breaker_Gauntlets_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.37,0.46,0.26,1.32 x 1.37 x 1.27,1.32 x 1.37 x 1.27,,,Keep
+Rimehorn_Knuckles_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.45,0.48,0.27,1.45 x 1.44 x 1.33,1.45 x 1.44 x 1.33,,,Keep
+Rimehorn_Knuckles_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.45,0.48,0.27,1.45 x 1.44 x 1.33,1.45 x 1.44 x 1.33,,,Keep
+Shard_Golem_Fists_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.7,0.57,0.33,1.51 x 1.59 x 1.7,1.51 x 1.59 x 1.7,,,Keep
+Shard_Golem_Fists_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.7,0.57,0.33,1.51 x 1.59 x 1.7,1.51 x 1.59 x 1.7,,,Keep
+Taped_Fists_L,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.35,0.45,0.26,1.35 x 1.19 x 1.33,1.35 x 1.19 x 1.33,,,Keep
+Taped_Fists_R,Weapons/Gauntlets,weapon,keep,1.0,Fitted to the avatar's hands,length,1.35,0.45,0.26,1.35 x 1.19 x 1.33,1.35 x 1.19 x 1.33,,,Keep
+Antler_Cleaver,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.18,1.73,0.99,0.27 x 1.2 x 5.18,0.27 x 1.2 x 5.18,,,Optional real length: factor 0.877 (off by default)
+Avalanche_Maul,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.5,1.83,1.05,1.06 x 1.27 x 5.5,1.06 x 1.27 x 5.5,,,Optional real length: factor 0.877 (off by default)
+Craterheart,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.46,1.82,1.04,0.94 x 1.13 x 5.46,0.94 x 1.13 x 5.46,,,Optional real length: factor 0.877 (off by default)
+Elephant_Tusk_Glaive,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,9.0,3.0,1.71,0.3 x 0.83 x 9,0.3 x 0.83 x 9,,,Optional real length: factor 0.877 (off by default)
+Girder_Greatsword,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,6.86,2.29,1.31,0.42 x 0.68 x 6.86,0.42 x 0.68 x 6.86,,,Optional real length: factor 0.877 (off by default)
+Lumberjack_Axe,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,4.74,1.58,0.9,0.26 x 0.97 x 4.74,0.26 x 0.97 x 4.74,,,Optional real length: factor 0.877 (off by default)
+Myth_Engine_Piston,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.58,1.86,1.06,0.6 x 1.64 x 5.58,0.6 x 1.64 x 5.58,,,Optional real length: factor 0.877 (off by default)
+Rail_Spike_Hammer,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.49,1.83,1.05,0.47 x 1.12 x 5.49,0.47 x 1.12 x 5.49,,,Optional real length: factor 0.877 (off by default)
+Steel_Driving_Hammer,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.16,1.72,0.98,0.28 x 1.44 x 5.16,0.28 x 1.44 x 5.16,,,Optional real length: factor 0.877 (off by default)
+Titanfall,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.45,1.82,1.04,0.73 x 1.43 x 5.45,0.73 x 1.43 x 5.45,,,Optional real length: factor 0.877 (off by default)
+Tow_Kings_Hook,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,5.98,1.99,1.14,0.28 x 1.02 x 5.98,0.28 x 1.02 x 5.98,,,Optional real length: factor 0.877 (off by default)
+Wrecking_Ball_Flail,Weapons/Greatswords_Axes_Hammers,weapon,keep,1.0,Two-handed sword or hammer 1.4-1.8 m,length,4.9,1.63,0.93,1.16 x 1.51 x 4.9,1.16 x 1.51 x 4.9,,,Optional real length: factor 0.877 (off by default)
+Blunderbuss,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,2.03,0.68,0.39,0.44 x 2.03 x 1.16,0.44 x 2.03 x 1.16,,,Keep
+Lighthouse_Hand_Cannon,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,2.03,0.68,0.39,0.65 x 2.03 x 1.39,0.65 x 2.03 x 1.39,,,Keep
+Myth_Rifle,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,4.93,1.64,0.94,0.28 x 4.93 x 1.1,0.28 x 4.93 x 1.1,,,Keep
+Nail_Revolver,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,1.54,0.51,0.29,0.28 x 1.54 x 0.99,0.28 x 1.54 x 0.99,,,Keep
+Pipe_Pistol,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,1.59,0.53,0.3,0.31 x 1.59 x 1.16,0.31 x 1.59 x 1.16,,,Keep
+Pirate_Queens_Pistols,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,1.76,0.59,0.34,0.23 x 1.76 x 1.47,0.23 x 1.76 x 1.47,,,Keep
+Scrap_Musket,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,4.44,1.48,0.85,0.29 x 4.44 x 0.78,0.29 x 4.44 x 0.78,,,Keep
+Signal_Flare_Gun,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,1.29,0.43,0.25,0.27 x 1.29 x 1.12,0.27 x 1.29 x 1.12,,,Keep
+Starshot,Weapons/Guns,weapon,keep,1.0,"Rifle 1.2-1.5 m, pistol 0.3-0.5 m",length,4.53,1.51,0.86,0.24 x 4.53 x 1.09,0.24 x 4.53 x 1.09,,,Keep
+Drying_Pole,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,7.11,2.37,1.35,0.72 x 0.76 x 7.11,0.72 x 0.76 x 7.11,,,Optional real length: factor 0.620 (off by default)
+Fox_Fire_Katana,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,5.14,1.71,0.98,0.69 x 0.75 x 5.14,0.69 x 0.75 x 5.14,,,Optional real length: factor 0.620 (off by default)
+Moonwater_Katana,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,4.83,1.61,0.92,0.67 x 0.73 x 4.83,0.67 x 0.73 x 4.83,,,Optional real length: factor 0.620 (off by default)
+Naginata_of_the_Thousand,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,8.67,2.89,1.65,0.31 x 0.65 x 8.67,0.31 x 0.65 x 8.67,,,Optional real length: factor 0.620 (off by default)
+Oar_of_Ganryu,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,6.21,2.07,1.18,0.26 x 0.45 x 6.21,0.26 x 0.45 x 6.21,,,Optional real length: factor 0.620 (off by default)
+Paper_Crane_Blade,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,5.08,1.69,0.97,0.58 x 0.85 x 5.08,0.58 x 0.85 x 5.08,,,Optional real length: factor 0.620 (off by default)
+Scrap_Katana,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,4.76,1.59,0.91,0.48 x 0.48 x 4.76,0.48 x 0.48 x 4.76,,,Optional real length: factor 0.620 (off by default)
+Severance,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,4.86,1.62,0.93,0.63 x 0.66 x 4.86,0.63 x 0.66 x 4.86,,,Optional real length: factor 0.620 (off by default)
+Tape_Wrapped_Blade,Weapons/Katanas,weapon,keep,1.0,"Katana 1.0 m, long sword 1.4 m",length,4.81,1.6,0.91,0.5 x 0.54 x 4.81,0.5 x 0.54 x 4.81,,,Optional real length: factor 0.620 (off by default)
+Crater_Reaper,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,6.49,2.16,1.23,0.33 x 3.12 x 6.49,0.33 x 3.12 x 6.49,,,Optional real length: factor 0.786 (off by default)
+Eclipse_Crescent,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,6.88,2.29,1.31,0.31 x 3.32 x 6.88,0.31 x 3.32 x 6.88,,,Optional real length: factor 0.786 (off by default)
+Ferrymans_Scythe,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,7.0,2.33,1.33,0.64 x 3.71 x 7,0.64 x 3.71 x 7,,,Optional real length: factor 0.786 (off by default)
+Field_Scythe,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,6.14,2.05,1.17,0.74 x 2.93 x 6.14,0.74 x 2.93 x 6.14,,,Optional real length: factor 0.786 (off by default)
+Harvest_of_Stars,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,6.69,2.23,1.27,0.5 x 3.17 x 6.69,0.5 x 3.17 x 6.69,,,Optional real length: factor 0.786 (off by default)
+Moth_Grave_Scythe,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,6.49,2.16,1.23,1.06 x 3.43 x 6.49,1.06 x 3.43 x 6.49,,,Optional real length: factor 0.786 (off by default)
+Rusted_Sickle_Chain,Weapons/Scythes,weapon,keep,1.0,Scythe 1.5-1.8 m,length,3.93,1.31,0.75,0.53 x 1.44 x 3.93,0.53 x 1.44 x 3.93,,,Optional real length: factor 0.786 (off by default)
+Aegis_of_the_Last_Night,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,3.15,1.05,0.6,3.15 x 0.72 x 3.15,3.15 x 0.72 x 3.15,,,Keep
+Bulwark_of_the_Wound,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,4.55,1.52,0.87,3.18 x 0.85 x 4.55,3.18 x 0.85 x 4.55,,,Keep
+Car_Door_Shield,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,3.81,1.27,0.73,3.81 x 1.26 x 3.69,3.81 x 1.26 x 3.69,,,Keep
+Crab_Queens_Buckler,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,2.44,0.81,0.46,2.44 x 2.14 x 1.76,2.44 x 2.14 x 1.76,,,Keep
+Hoplites_Aspis,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,3.25,1.08,0.62,3.25 x 0.53 x 3.25,3.25 x 0.53 x 3.25,,,Keep
+Manhole_Cover,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,2.3,0.77,0.44,2.3 x 0.52 x 2.3,2.3 x 0.52 x 2.3,,,Keep
+Mirror_Shield,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,2.84,0.95,0.54,2.84 x 0.61 x 2.83,2.84 x 0.61 x 2.83,,,Keep
+Riot_Shield,Weapons/Shields,weapon,keep,1.0,"Round shield 0.9-1.05 m, body shield 1.2-1.5 m",length,4.01,1.34,0.77,2.41 x 0.45 x 4.01,2.41 x 0.45 x 4.01,,,Keep
+Conquerors_Sarissa,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.96,2.99,1.71,0.3 x 0.32 x 8.96,0.3 x 0.32 x 8.96,,,Optional real length: factor 0.879 (off by default)
+Harpoon,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.83,2.94,1.68,0.36 x 0.5 x 8.83,0.36 x 0.5 x 8.83,,,Optional real length: factor 0.879 (off by default)
+Lightning_Rod_Lance,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.86,2.95,1.69,1.16 x 1.17 x 8.86,1.16 x 1.17 x 8.86,,,Optional real length: factor 0.879 (off by default)
+Phalanx_Dory,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.94,2.98,1.7,0.32 x 0.46 x 8.94,0.32 x 0.46 x 8.94,,,Optional real length: factor 0.879 (off by default)
+Pipe_Spear,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.22,2.74,1.57,0.56 x 0.39 x 8.22,0.56 x 0.39 x 8.22,,,Optional real length: factor 0.879 (off by default)
+Signpost_Pike,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.96,2.99,1.71,0.77 x 0.76 x 8.96,0.77 x 0.76 x 8.96,,,Optional real length: factor 0.879 (off by default)
+Skyfall_Halberd,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.89,2.96,1.69,1.6 x 1.82 x 8.89,1.6 x 1.82 x 8.89,,,Optional real length: factor 0.879 (off by default)
+Worldroot_Pike,Weapons/Spears_Polearms,weapon,keep,1.0,Spear 2.0-3.0 m,length,8.69,2.9,1.66,0.66 x 0.67 x 8.69,0.66 x 0.67 x 8.69,,,Optional real length: factor 0.879 (off by default)
+Caliburn_Shard,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,3.86,1.29,0.74,0.2 x 0.98 x 3.86,0.2 x 0.98 x 3.86,,,Optional real length: factor 0.700 (off by default)
+Clerks_Letter_Opener,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.19 x 0.83 x 4.5,0.19 x 0.83 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Ember_of_Kindle,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.22 x 0.59 x 4.5,0.22 x 0.59 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Gargoyles_Fang,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.53 x 0.66 x 4.5,0.53 x 0.66 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Glassedge,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.18 x 0.73 x 4.5,0.18 x 0.73 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Hoarfrost_Sabre,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.68 x 0.68 x 4.5,0.68 x 0.68 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Inkstained_Longsword,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.17 x 0.85 x 4.5,0.17 x 0.85 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Lamplighters_Sabre,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.16 x 0.56 x 4.5,0.16 x 0.56 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Last_Oath,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.23 x 0.57 x 4.5,0.23 x 0.57 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Rebar_Blade,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.29 x 0.75 x 4.5,0.29 x 0.75 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Rust_Machete,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.27 x 0.45 x 4.5,0.27 x 0.45 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Spire_Wardens_Blade,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.22 x 0.66 x 4.5,0.22 x 0.66 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Starfall_Edge,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.22 x 0.78 x 4.5,0.22 x 0.78 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Stop_Sign_Cleaver,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.22,1.41,0.81,0.29 x 1.84 x 4.22,0.29 x 1.84 x 4.22,,,Optional real length: factor 0.700 (off by default)
+The_First_Light,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.24 x 0.88 x 4.5,0.24 x 0.88 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Tidecaller,Weapons/Swords,weapon,keep,1.0,One-handed sword 0.9-1.1 m,length,4.5,1.5,0.86,0.21 x 0.73 x 4.5,0.21 x 0.73 x 4.5,,,Optional real length: factor 0.700 (off by default)
+Ash_Shell_Cuirass,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.18,0.73,0.42,2.56 x 1.74 x 2.18,2.56 x 1.74 x 2.18,,,Never scale from this table
+Barkhide_Vest,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.0,0.67,0.38,2.52 x 1.6 x 2,2.52 x 1.6 x 2,,,Never scale from this table
+Coat_of_the_Long_Night,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.64,0.88,0.5,2.71 x 1.78 x 2.64,2.71 x 1.78 x 2.64,,,Never scale from this table
+Frozen_Legion_Mail,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.31,0.77,0.44,2.75 x 1.63 x 2.31,2.75 x 1.63 x 2.31,,,Never scale from this table
+Hi_Vis_Vest,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.87,0.62,0.35,2.44 x 1.43 x 1.87,2.44 x 1.43 x 1.87,,,Never scale from this table
+Lamplighters_Coat,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.42,0.81,0.46,2.72 x 1.78 x 2.42,2.72 x 1.78 x 2.42,,,Never scale from this table
+Leather_Jacket,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.16,0.72,0.41,2.5 x 1.96 x 2.16,2.5 x 1.96 x 2.16,,,Never scale from this table
+Mantle_of_Ten_Thousand_Nights,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.31,0.77,0.44,2.79 x 1.82 x 2.31,2.79 x 1.82 x 2.31,,,Never scale from this table
+Mirage_Silk_Robe,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.4,0.8,0.46,2.82 x 1.77 x 2.4,2.82 x 1.77 x 2.4,,,Never scale from this table
+Myth_Engine_Frame,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.24,0.75,0.43,2.51 x 1.68 x 2.24,2.51 x 1.68 x 2.24,,,Never scale from this table
+Queens_Carapace_Plate,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.26,0.75,0.43,2.73 x 1.93 x 2.26,2.73 x 1.93 x 2.26,,,Never scale from this table
+Scrap_Plate,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.01,0.67,0.38,2.56 x 1.67 x 2.01,2.56 x 1.67 x 2.01,,,Never scale from this table
+Sentinel_Plate,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.51,0.84,0.48,3.43 x 1.85 x 2.51,3.43 x 1.85 x 2.51,,,Never scale from this table
+Wetsuit,Wearables/Chest,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.59,0.86,0.49,2.33 x 1.4 x 2.59,2.33 x 1.4 x 2.59,,,Never scale from this table
+Ash_Shroud,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,4.14,1.38,0.79,4.18 x 2.43 x 4.14,4.18 x 2.43 x 4.14,,,Never scale from this table
+Aurora_Pelt_Cloak,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.27,1.09,0.62,3.37 x 2.32 x 3.27,3.37 x 2.32 x 3.27,,,Never scale from this table
+Burlap_Poncho,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.91,0.64,0.37,3.31 x 1.84 x 1.91,3.31 x 1.84 x 1.91,,,Never scale from this table
+Choir_Robes,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,4.05,1.35,0.77,3.32 x 1.93 x 4.05,3.32 x 1.93 x 4.05,,,Never scale from this table
+Cloak_of_Falling_Stars,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.38,1.13,0.65,3.41 x 1.85 x 3.38,3.41 x 1.85 x 3.38,,,Never scale from this table
+Headless_Riders_Cape,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,6.13,2.04,1.17,3.61 x 4.72 x 6.13,3.61 x 4.72 x 6.13,,,Never scale from this table
+Kelp_Cape,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.34,1.11,0.63,3.12 x 1.86 x 3.34,3.12 x 1.86 x 3.34,,,Never scale from this table
+Lamplighters_Long_Coat,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.23,1.08,0.62,3.17 x 1.75 x 3.23,3.17 x 1.75 x 3.23,,,Never scale from this table
+Mirage_Veil,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.58,1.19,0.68,3.8 x 2 x 3.58,3.8 x 2 x 3.58,,,Never scale from this table
+Moth_Wing_Cape,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.71,0.9,0.51,3.23 x 1.62 x 2.71,3.23 x 1.62 x 2.71,,,Never scale from this table
+Oilskin_of_the_Keeper,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.33,1.11,0.63,3.23 x 1.89 x 3.33,3.23 x 1.89 x 3.33,,,Never scale from this table
+Patchwork_of_Strays,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.19,1.06,0.61,3.32 x 1.82 x 3.19,3.32 x 1.82 x 3.19,,,Never scale from this table
+Red_Hooded_Cloak,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,5.1,1.7,0.97,3.46 x 2 x 5.1,3.46 x 2 x 5.1,,,Never scale from this table
+Sky_Ray_Membrane,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,4.65,1.55,0.89,5.11 x 2.57 x 4.65,5.11 x 2.57 x 4.65,,,Never scale from this table
+Snow_Queens_Train,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,4.3,1.43,0.82,4.06 x 1.82 x 4.3,4.06 x 1.82 x 4.3,,,Never scale from this table
+Starless_Cloak,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,5.32,1.77,1.01,3.42 x 1.83 x 5.32,3.42 x 1.83 x 5.32,,,Never scale from this table
+Tarp_Cloak,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.88,0.96,0.55,3.23 x 1.88 x 2.88,3.23 x 1.88 x 2.88,,,Never scale from this table
+The_Night_Sky,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.86,1.29,0.74,3.56 x 1.89 x 3.86,3.56 x 1.89 x 3.86,,,Never scale from this table
+Thorn_Mantle,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.02,0.67,0.38,3.16 x 2.33 x 2.02,3.16 x 2.33 x 2.02,,,Never scale from this table
+Wax_Feather_Cloak,Wearables/Cloaks,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,3.49,1.16,0.66,4.81 x 2.1 x 3.49,4.81 x 2.1 x 3.49,,,Never scale from this table
+Boots_of_the_Long_Walk_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.66,0.55,0.31,1.44 x 1.8 x 1.66,1.44 x 1.8 x 1.66,,,Never scale from this table
+Boots_of_the_Long_Walk_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.66,0.55,0.31,1.44 x 1.8 x 1.66,1.44 x 1.8 x 1.66,,,Never scale from this table
+Crampons_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.35,0.45,0.26,1.43 x 1.86 x 1.35,1.43 x 1.86 x 1.35,,,Never scale from this table
+Crampons_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.35,0.45,0.26,1.43 x 1.86 x 1.35,1.43 x 1.86 x 1.35,,,Never scale from this table
+Gargoyle_Talons_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.21,0.4,0.23,1.43 x 2.34 x 1.21,1.43 x 2.34 x 1.21,,,Never scale from this table
+Gargoyle_Talons_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.21,0.4,0.23,1.43 x 2.34 x 1.21,1.43 x 2.34 x 1.21,,,Never scale from this table
+Glass_Slippers_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.83,0.28,0.16,1.31 x 1.82 x 0.83,1.31 x 1.82 x 0.83,,,Never scale from this table
+Glass_Slippers_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.83,0.28,0.16,1.31 x 1.82 x 0.83,1.31 x 1.82 x 0.83,,,Never scale from this table
+Gravity_Boots_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.35,0.45,0.26,1.43 x 2.08 x 1.35,1.43 x 2.08 x 1.35,,,Never scale from this table
+Gravity_Boots_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.35,0.45,0.26,1.43 x 2.08 x 1.35,1.43 x 2.08 x 1.35,,,Never scale from this table
+Rubber_Boots_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.45,0.48,0.27,1.51 x 1.76 x 1.45,1.51 x 1.76 x 1.45,,,Never scale from this table
+Rubber_Boots_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.45,0.48,0.27,1.51 x 1.76 x 1.45,1.51 x 1.76 x 1.45,,,Never scale from this table
+Seven_League_Boots_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.85,0.62,0.35,1.88 x 1.92 x 1.85,1.88 x 1.92 x 1.85,,,Never scale from this table
+Seven_League_Boots_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.85,0.62,0.35,1.88 x 1.92 x 1.85,1.88 x 1.92 x 1.85,,,Never scale from this table
+Sneakers_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.82,0.27,0.15,1.41 x 1.76 x 0.82,1.41 x 1.76 x 0.82,,,Never scale from this table
+Sneakers_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.82,0.27,0.15,1.41 x 1.76 x 0.82,1.41 x 1.76 x 0.82,,,Never scale from this table
+Steel_Toe_Boots_L,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.44 x 1.81 x 1.29,1.44 x 1.81 x 1.29,,,Never scale from this table
+Steel_Toe_Boots_R,Wearables/Feet,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.44 x 1.81 x 1.29,1.44 x 1.81 x 1.29,,,Never scale from this table
+Cable_Wrapped_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.72 x 1.61 x 1.29,1.72 x 1.61 x 1.29,,,Never scale from this table
+Cable_Wrapped_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.72 x 1.61 x 1.29,1.72 x 1.61 x 1.29,,,Never scale from this table
+Ember_Grip_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.46 x 1.57 x 1.29,1.46 x 1.57 x 1.29,,,Never scale from this table
+Ember_Grip_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.46 x 1.57 x 1.29,1.46 x 1.57 x 1.29,,,Never scale from this table
+Fingerless_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.05,0.35,0.2,1.41 x 1.53 x 1.05,1.41 x 1.53 x 1.05,,,Never scale from this table
+Fingerless_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.05,0.35,0.2,1.41 x 1.53 x 1.05,1.41 x 1.53 x 1.05,,,Never scale from this table
+Giants_Grip_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.79,0.6,0.34,1.93 x 2.07 x 1.79,1.93 x 2.07 x 1.79,,,Never scale from this table
+Giants_Grip_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.79,0.6,0.34,1.93 x 2.07 x 1.79,1.93 x 2.07 x 1.79,,,Never scale from this table
+Glasscutter_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.46 x 1.55 x 1.29,1.46 x 1.55 x 1.29,,,Never scale from this table
+Glasscutter_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.29,0.43,0.25,1.46 x 1.55 x 1.29,1.46 x 1.55 x 1.29,,,Never scale from this table
+Signal_Coil_Bracers_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.94,0.65,0.37,1.69 x 1.45 x 1.94,1.69 x 1.45 x 1.94,,,Never scale from this table
+Signal_Coil_Bracers_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.94,0.65,0.37,1.69 x 1.45 x 1.94,1.69 x 1.45 x 1.94,,,Never scale from this table
+Smiths_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.96,0.65,0.37,1.79 x 1.79 x 1.96,1.79 x 1.79 x 1.96,,,Never scale from this table
+Smiths_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.96,0.65,0.37,1.79 x 1.79 x 1.96,1.79 x 1.79 x 1.96,,,Never scale from this table
+Work_Gloves_L,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.41,0.47,0.27,1.41 x 1.55 x 1.41,1.41 x 1.55 x 1.41,,,Never scale from this table
+Work_Gloves_R,Wearables/Hands,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.41,0.47,0.27,1.41 x 1.55 x 1.41,1.41 x 1.55 x 1.41,,,Never scale from this table
+Antler_Crown,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.28,0.76,0.43,2.7 x 1.62 x 2.28,2.7 x 1.62 x 2.28,,,Never scale from this table
+Ashen_Halo,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.43,0.14,0.08,1.61 x 1.52 x 0.43,1.61 x 1.52 x 0.43,,,Never scale from this table
+Bucket_Helm,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.51,0.5,0.29,1.76 x 1.81 x 1.51,1.76 x 1.81 x 1.51,,,Never scale from this table
+Captains_Tricorn,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.03,0.34,0.19,2.23 x 2.29 x 1.03,2.23 x 2.29 x 1.03,,,Never scale from this table
+Clerks_Visor,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.64,0.21,0.12,1.92 x 1.95 x 0.64,1.92 x 1.95 x 0.64,,,Never scale from this table
+Crown_of_the_Depths,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.19,0.4,0.23,1.71 x 1.76 x 1.19,1.71 x 1.76 x 1.19,,,Never scale from this table
+Diving_Helmet,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.99,0.66,0.38,2.43 x 2.46 x 1.99,2.43 x 2.46 x 1.99,,,Never scale from this table
+Faceless_Mask,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.09,0.36,0.21,1.36 x 1.54 x 1.09,1.36 x 1.54 x 1.09,,,Never scale from this table
+Fox_Mask,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.27,0.42,0.24,1.44 x 1.36 x 1.27,1.44 x 1.36 x 1.27,,,Never scale from this table
+Gargoyle_Hood,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.03,0.68,0.39,2.26 x 2.24 x 2.03,2.26 x 2.24 x 2.03,,,Never scale from this table
+Hard_Hat,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.01,0.34,0.19,2.07 x 2.64 x 1.01,2.07 x 2.64 x 1.01,,,Never scale from this table
+Lamplighters_Cap,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.83,0.28,0.16,1.67 x 2.09 x 0.83,1.67 x 2.09 x 0.83,,,Never scale from this table
+Myth_Pilot_Helm,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.8,0.6,0.34,2.29 x 2.15 x 1.8,2.29 x 2.15 x 1.8,,,Never scale from this table
+Paper_Crown,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.58,0.19,0.11,1.39 x 1.5 x 0.58,1.39 x 1.5 x 0.58,,,Never scale from this table
+Pumpkin_Head,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.89,0.63,0.36,2.11 x 2.13 x 1.89,2.11 x 2.13 x 1.89,,,Never scale from this table
+Starlit_Circlet,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.25,0.42,0.24,1.32 x 1.45 x 1.25,1.32 x 1.45 x 1.25,,,Never scale from this table
+Stationmasters_Cap,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.8,0.27,0.15,1.83 x 2.18 x 0.8,1.83 x 2.18 x 0.8,,,Never scale from this table
+Sunglass_Eye_Visor,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,0.62,0.21,0.12,1.64 x 1.54 x 0.62,1.64 x 1.54 x 0.62,,,Never scale from this table
+Traffic_Cone,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,2.52,0.84,0.48,2.03 x 2.03 x 2.52,2.03 x 2.03 x 2.52,,,Never scale from this table
+Witchs_Hat,Wearables/Head,worn,keep,1.0,"Fitted to the avatar, scales with the avatar only",height,1.79,0.6,0.34,2.81 x 2.92 x 1.79,2.81 x 2.92 x 1.79,,,Never scale from this table
