@@ -78,7 +78,7 @@ with open(OUT + "/01_RULES/REAL_SCALE_TABLE.csv", "w", newline="") as fh:
 
 ambiguous = []
 lua = ["-- AFTERSKY RealScale (ModuleScript, ReplicatedStorage.Shared.RealScale)",
-       "-- Made together with 01_RULES/REAL_SCALE_TABLE.csv. If you change a size, change it in both.
+    "-- Made together with 01_RULES/REAL_SCALE_TABLE.csv. If you change a size, change it in both.",
        "-- Size = the shipped model's box in Roblox axes (X width, Y height, Z length). Factor = what it is multiplied by.",
        "local R = {}", "", "R.StudsPerMetre = %g" % S, "R.PlayerHeight = %g" % (PLAYER * S), "R.MinHitbox = %g" % MIN_HITBOX,
        "-- Weapons keep Factor 1: the attack animations and trails were built around their length.", "",

@@ -19,6 +19,7 @@ local function make(class, names)
 	end
 end
 make("RemoteEvent", { "Action", "SettingsSave", "PlayerWoke", "Respawn", "Died", "Revived", "Notice", "Unstuck" })
+make("UnreliableRemoteEvent", { "DamageShown" })             -- losing one number is fine; lag is not
 make("RemoteFunction", { "SettingsLoad", "TitleData", "ReturnToTitle", "RedeemCode" })
 
 -- INJECT: replace this stand-in with the game's real profile service (the one RaceService and the others use).

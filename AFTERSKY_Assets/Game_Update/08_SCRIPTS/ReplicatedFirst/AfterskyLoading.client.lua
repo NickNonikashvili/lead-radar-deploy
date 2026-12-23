@@ -60,7 +60,9 @@ local root = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.I
 local scale = new("UIScale", {}, root)
 local function rescale()
 	local v = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
-	scale.Scale = math.clamp(math.min(v.X / 1920, v.Y / 1080), 0.55, 1.6)
+	local s = math.clamp(math.min(v.X / 1920, v.Y / 1080), 0.5, 2.5)
+	scale.Scale = s
+	root.Size = UDim2.fromScale(1 / s, 1 / s)      -- the scale shrinks the frame too, so it must start bigger to fill the screen
 end
 rescale()
 if workspace.CurrentCamera then

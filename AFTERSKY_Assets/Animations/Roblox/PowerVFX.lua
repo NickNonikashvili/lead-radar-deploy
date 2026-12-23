@@ -82,6 +82,9 @@ PowerVFX.MaxPartsPerLayer = 40
 PowerVFX.MaxPartsPerHero = 64 -- part budget of one hero set-piece (fx = "hero")
 PowerVFX.ScreenEffects = true
 PowerVFX.Highlights = true
+PowerVFX.ShakeScale = 1 -- 0..1: camera shake strength (the player's setting)
+PowerVFX.FlashScale = 1 -- 0..1: strength of full-screen flashes (the "Reduce flashes" setting)
+PowerVFX.OthersQuality = 1 -- 0..1: extra multiplier on Quality for other characters' effects
 
 local P = "rbxasset://textures/particles/"
 local TEX = {
@@ -249,8 +252,17 @@ local function scaled(v)
 	return (tonumber(v) or 0) * (tonumber(PowerVFX.Scale) or 1)
 end
 
+local layerQuality = 1 -- set while an effect of one character is being built or stepped
 local function quality()
-	return clamp(tonumber(PowerVFX.Quality) or 1, 0, 1)
+	return clamp((tonumber(PowerVFX.Quality) or 1) * layerQuality, 0, 1)
+end
+
+local function qualityFor(character)
+	local me = Players.LocalPlayer
+	if me and character and character == me.Character then
+		return 1
+	end
+	return clamp(tonumber(PowerVFX.OthersQuality) or 1, 0, 1)
 end
 
 local function qcount(n, minimum)
@@ -300,7 +312,8 @@ local function newHandle(character, name)
 	local folder = Instance.new("Folder")
 	folder.Name = name or "Effect"
 	folder.Parent = effectsRoot()
-	local h = { Character = character, Folder = folder, Dead = false, Releasing = false, OnRelease = {}, Threads = {} }
+	local h = { Character = character, Folder = folder, Dead = false, Releasing = false, OnRelease = {}, Threads = {},
+		Quality = qualityFor(character) }
 	local key = character or false
 	owned[key] = owned[key] or {}
 	owned[key][h] = true
@@ -356,7 +369,9 @@ local function runJobs(dt)
 		local keep = false
 		if job and not job.handle.Dead then
 			job.t = job.t + dt
+			layerQuality = job.handle.Quality or 1
 			local ok, res = pcall(job.fn, job.t, dt)
+			layerQuality = 1
 			if ok then
 				keep = res ~= false
 			else
@@ -832,7 +847,12 @@ function Ctx:later(t, fn)
 	local h = self.handle
 	local th = task.delay(math.max(t, 0), function()
 		if not h.Dead then
-			fn()
+			layerQuality = h.Quality or 1
+			local ok, err = pcall(fn)
+			layerQuality = 1
+			if not ok then
+				warnOnce("later", "delayed step failed: " .. tostring(err))
+			end
 		end
 	end)
 	table.insert(h.Threads, th)
@@ -2498,7 +2518,10 @@ SCREEN.flash = function(layer, recipe, pos)
 		return
 	end
 	local st = makeStyle(recipe, layer.color or "core")
-	local i = clamp((tonumber(layer.intensity) or 0.5) * f, 0, 1)
+	local i = clamp((tonumber(layer.intensity) or 0.5) * f * (tonumber(PowerVFX.FlashScale) or 1), 0, 1)
+	if i <= 0.01 then
+		return
+	end
 	local dur = math.max(tonumber(layer.dur) or 0.25, 0.05)
 	local gui = screenGui()
 	if gui then
@@ -2629,6 +2652,10 @@ local function shakeApply(dt)
 end
 
 local function addShake(amp, dur)
+	amp = amp * clamp(tonumber(PowerVFX.ShakeScale) or 1, 0, 1)
+	if amp <= 0.005 then
+		return
+	end
 	shakeCounter = shakeCounter + 1
 	table.insert(shakes, { t = 0, dur = dur, amp = amp, seed = (shakeCounter * 7.31) % 97 + 0.37 })
 	if not shakeBound then
@@ -5353,7 +5380,9 @@ local function spawnNow(character, layer, recipe, opts, index, hold)
 		return nil
 	end
 	ctx.endless = layer.persist == true or (layer.loop == true and hold == true)
+	layerQuality = handle.Quality or 1
 	local ok, life = pcall(builder, ctx)
+	layerQuality = 1
 	if not ok then
 		warnOnce("build:" .. tostring(fx), tostring(fx) .. " failed: " .. tostring(life))
 		killHandle(handle)
@@ -5954,6 +5983,11 @@ function PowerVFX.StopAura(character, fade)
 end
 
 -- Destroy every effect at once, for one character or (no argument) everywhere, screen effects included.
+-- One camera shake for the whole game: weapons, monsters and world events use this too, so the setting covers them all.
+function PowerVFX.Shake(amp, dur)
+	addShake(clamp(tonumber(amp) or 0.3, 0, 1.5), math.max(tonumber(dur) or 0.25, 0.05))
+end
+
 function PowerVFX.Clear(character)
 	local keys = {}
 	if character then

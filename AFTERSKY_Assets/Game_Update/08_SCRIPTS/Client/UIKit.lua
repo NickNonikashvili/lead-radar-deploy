@@ -114,7 +114,7 @@ function K.Screen(name, layer, opts)
 		local s = v.Y / h
 		scale.Scale = s
 		root.Size = UDim2.fromScale(1 / s, 1 / s)
-		screen.Phone = phone
+		screen.Phone, screen.Width, screen.Height = phone, v.X / s, h
 	end
 	fit()
 	local conn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
@@ -125,6 +125,11 @@ function K.Screen(name, layer, opts)
 	end
 	gui.Parent = player:WaitForChild("PlayerGui")
 	return screen
+end
+
+-- anything a thumb must hit is at least this tall (44 px on a small phone)
+function K.TouchHeight(normal)
+	return UIS.TouchEnabled and math.max(normal, 52) or normal
 end
 
 -- darkens the world behind a menu, right to the edges of the display
@@ -208,6 +213,9 @@ local STYLE = { H1 = { "Heading", 34 }, H2 = { "Heading", 24 }, H3 = { "Heading"
 	Small = { "Body", 14 }, Label = { "BodyBold", 13 }, Number = { "Number", 17 } }
 function K.Text(parent, str, style, props)
 	local st = STYLE[style or "Body"]
+	if style == "H1" or style == "H2" then
+		str = string.upper(str)                      -- headings are always capitals
+	end
 	local t = new("TextLabel", { Name = "Text", BackgroundTransparency = 1, Text = str, FontFace = Theme.Fonts[st[1]], TextSize = math.floor(st[2] * K.TextScale() + 0.5),
 		TextColor3 = C.Text, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Center, Size = UDim2.new(1, 0, 0, st[2] + 8) }, parent)
 	for k, v in pairs(props or {}) do
@@ -304,20 +312,80 @@ function K.Button(parent, text, kind, props, onClick)
 	return b, api
 end
 
+-- A line in the title and pause menus: quiet text that turns gold and slides a little when chosen.
+function K.MenuItem(parent, text, props, onClick)
+	local b = new("TextButton", { Name = "Item", Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = C.GoldSoft, BackgroundTransparency = 1, Size = UDim2.fromOffset(380, 52) }, parent)
+	for k, v in pairs(props or {}) do
+		b[k] = v
+	end
+	K.Corner(Theme.Radius.M, b)
+	new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }) }, b)
+	local gem = new("Frame", { Name = "Gem", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 14, 0.5, 0), Size = UDim2.fromOffset(9, 9), Rotation = 45, BackgroundColor3 = C.GoldSoft,
+		BackgroundTransparency = 1, BorderSizePixel = 0 }, b)
+	local label = K.Text(b, string.upper(text), "H3", { TextSize = math.floor(19 * math.min(K.TextScale(), 1.15) + 0.5), Position = UDim2.fromOffset(4, 0), Size = UDim2.new(1, -8, 1, 0), TextTransparency = 0.12 })
+	local function look(on)
+		K.Tween(b, 0.14, { BackgroundTransparency = on and 0.86 or 1 })
+		K.Tween(gem, 0.14, { BackgroundTransparency = on and 0 or 1 })
+		K.Tween(label, 0.14, { Position = UDim2.fromOffset(on and 32 or 4, 0), TextColor3 = on and C.GoldSoft or C.Text, TextTransparency = on and 0 or 0.12 })
+	end
+	local none = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) })
+	b.SelectionImageObject = none                         -- the gold line is the selection mark here
+	local api = { Button = b, Enabled = true }
+	local last = -1
+	b.MouseEnter:Connect(function()
+		look(true)
+		K.Play("Hover")
+	end)
+	b.MouseLeave:Connect(function()
+		look(false)
+	end)
+	b.SelectionGained:Connect(function()
+		look(true)
+	end)
+	b.SelectionLost:Connect(function()
+		look(false)
+	end)
+	b.Activated:Connect(function()
+		if api.Enabled and os.clock() - last >= 0.25 then
+			last = os.clock()
+			K.Play("Click")
+			onClick()
+		end
+	end)
+	function api:SetEnabled(on)
+		self.Enabled = on
+	end
+	return b, api
+end
+
 function K.Toggle(parent, value, onChange)
-	local b = new("TextButton", { Name = "Toggle", Text = "", AutoButtonColor = false, BorderSizePixel = 0, Size = UDim2.fromOffset(60, 32),
-		BackgroundColor3 = value and C.Gold or rgb(255, 255, 255), BackgroundTransparency = value and 0 or 0.86 }, parent)
-	K.Corner(Theme.Radius.Pill, b)
-	K.Stroke(C.Stroke, 0.8, b)
+	local b = new("TextButton", { Name = "Toggle", Text = "", AutoButtonColor = false, BorderSizePixel = 0, Size = UDim2.fromOffset(72, K.TouchHeight(44)), BackgroundTransparency = 1 }, parent)
 	ring(b)
-	local knob = new("Frame", { Size = UDim2.fromOffset(24, 24), Position = UDim2.fromOffset(value and 32 or 4, 4), BorderSizePixel = 0,
-		BackgroundColor3 = value and rgb(42, 28, 6) or C.Text }, b)
+	local pill = new("Frame", { Name = "Switch", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(60, 32), BorderSizePixel = 0 }, b)
+	K.Corner(Theme.Radius.Pill, pill)
+	K.Stroke(C.Stroke, 0.8, pill)
+	local knob = new("Frame", { Size = UDim2.fromOffset(24, 24), BorderSizePixel = 0 }, pill)
 	K.Corner(Theme.Radius.Pill, knob)
+	local function look(t)
+		local k = { Position = UDim2.fromOffset(value and 32 or 4, 4), BackgroundColor3 = value and rgb(42, 28, 6) or C.Text }
+		local p = { BackgroundColor3 = value and C.Gold or rgb(255, 255, 255), BackgroundTransparency = value and 0 or 0.86 }
+		if t then
+			K.Tween(knob, t, k)
+			K.Tween(pill, t, p)
+		else
+			for n, v in pairs(k) do
+				knob[n] = v
+			end
+			for n, v in pairs(p) do
+				pill[n] = v
+			end
+		end
+	end
+	look()
 	b.Activated:Connect(function()
 		value = not value
 		K.Play("Toggle")
-		K.Tween(knob, 0.15, { Position = UDim2.fromOffset(value and 32 or 4, 4), BackgroundColor3 = value and rgb(42, 28, 6) or C.Text })
-		K.Tween(b, 0.15, { BackgroundColor3 = value and C.Gold or rgb(255, 255, 255), BackgroundTransparency = value and 0 or 0.86 })
+		look(0.15)
 		onChange(value)
 	end)
 	return b
@@ -325,10 +393,10 @@ end
 
 function K.Choice(parent, options, value, onChange)
 	local f = new("Frame", { Name = "Choice", BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 0.65, BorderSizePixel = 0,
-		Size = UDim2.fromOffset(0, 44), AutomaticSize = Enum.AutomaticSize.X }, parent)
+		Size = UDim2.fromOffset(0, UIS.TouchEnabled and 58 or 44), AutomaticSize = Enum.AutomaticSize.X }, parent)
 	K.Corner(Theme.Radius.Pill, f)
 	K.Stroke(C.Stroke, 0.88, f)
-	K.Pad(4, 4, 4, 4, f)
+	K.Pad(3, 3, 3, 3, f)
 	K.List(f, 2, true)
 	local list = {}
 	local function paint()
@@ -342,7 +410,7 @@ function K.Choice(parent, options, value, onChange)
 		local b = new("TextButton", { Name = tostring(opt[1]), Text = opt[2], FontFace = Theme.Fonts.BodyBold, TextSize = 15, AutoButtonColor = false, BorderSizePixel = 0,
 			BackgroundColor3 = C.Gold, Size = UDim2.new(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = i }, f)
 		K.Corner(Theme.Radius.Pill, b)
-		K.Pad(16, 0, 16, 0, b)
+		K.Pad(14, 0, 14, 0, b)
 		ring(b)
 		table.insert(list, { Value = opt[1], Button = b })
 		b.Activated:Connect(function()
@@ -360,10 +428,11 @@ end
 
 -- drag the track, or use the small buttons (they make it work with a gamepad)
 function K.Slider(parent, item, value, onChange)
-	local f = new("Frame", { Name = "Slider", BackgroundTransparency = 1, Size = UDim2.fromOffset(420, 44) }, parent)
-	local label = K.Text(f, "", "Number", { TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(92, 30) })
+	local h, side = K.TouchHeight(44), UIS.TouchEnabled and 52 or 34
+	local f = new("Frame", { Name = "Slider", BackgroundTransparency = 1, Size = UDim2.fromOffset(420, h) }, parent)
+	local label = K.Text(f, "", "Number", { TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(84, 30) })
 	local track = new("TextButton", { Name = "Track", Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundTransparency = 1, Selectable = false,
-		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 46, 0.5, 0), Size = UDim2.new(1, -188, 0, 44) }, f)
+		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, side + 14, 0.5, 0), Size = UDim2.new(1, -side * 2 - 28 - 88, 0, h) }, f)
 	local line = new("Frame", { BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.85, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.fromScale(0, 0.5), Size = UDim2.new(1, 0, 0, 8) }, track)
 	K.Corner(Theme.Radius.Pill, line)
@@ -386,14 +455,14 @@ function K.Slider(parent, item, value, onChange)
 		end
 	end
 	local function step(text, pos, dir, anchor)
-		local b = K.Button(f, text, "glass", { Name = dir > 0 and "More" or "Less", Size = UDim2.fromOffset(34, 34), Position = pos, AnchorPoint = anchor, TextSize = 20 }, nil)
+		local b = K.Button(f, text, "glass", { Name = dir > 0 and "More" or "Less", Size = UDim2.fromOffset(side, side), Position = pos, AnchorPoint = anchor, TextSize = 20 }, nil)
 		b.Activated:Connect(function()
 			set(value + dir * item.Step)
 		end)
 		return b
 	end
 	local first = step("-", UDim2.fromScale(0, 0.5), -1, Vector2.new(0, 0.5))
-	step("+", UDim2.new(1, -98, 0.5, 0), 1, Vector2.new(1, 0.5))
+	step("+", UDim2.new(1, -88, 0.5, 0), 1, Vector2.new(1, 0.5))
 	local dragging = false
 	local function at(x)
 		local w = math.max(track.AbsoluteSize.X, 1)

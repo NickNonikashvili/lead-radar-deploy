@@ -14,6 +14,8 @@ os.clock = function() return _clock end
 os.time = os.time
 
 ERRORS = {}
+STATES = {}
+function api_state(ev, s) ev("StateChanged"):Fire(nil, s) end
 local ready = {}                       -- { at, co, args }
 local function resume(co, ...)
 	local ok, err = coroutine.resume(co, ...)
@@ -198,7 +200,7 @@ local ISA = {
 	BasePart = { Part = 1, MeshPart = 1 }, BloomEffect = { BloomEffect = 1 },
 	LuaSourceContainer = { Script = 1, LocalScript = 1, ModuleScript = 1 },
 }
-local EVENTS = { CharacterAdded = 1, Activated = 1, MouseEnter = 1, MouseLeave = 1, SelectionGained = 1, SelectionLost = 1, Destroying = 1, ChildAdded = 1, PlayerAdded = 1, PlayerRemoving = 1, Died = 1, OnServerEvent = 1, OnClientEvent = 1, WindowFocused = 1, WindowFocusReleased = 1, InputChanged = 1, InputBegan = 1, InputEnded = 1, FocusLost = 1, MouseButton1Click = 1, MouseButton2Click = 1, MouseButton1Down = 1, MouseButton1Up = 1, Event = 1, Changed = 1 }
+local EVENTS = { CharacterAdded = 1, Activated = 1, MouseEnter = 1, MouseLeave = 1, SelectionGained = 1, SelectionLost = 1, Destroying = 1, ChildAdded = 1, PlayerAdded = 1, PlayerRemoving = 1, Died = 1, OnServerEvent = 1, OnClientEvent = 1, WindowFocused = 1, StateChanged = 1, JumpRequest = 1, WindowFocusReleased = 1, InputChanged = 1, InputBegan = 1, InputEnded = 1, FocusLost = 1, MouseButton1Click = 1, MouseButton2Click = 1, MouseButton1Down = 1, MouseButton1Up = 1, Event = 1, Changed = 1 }
 -- properties that exist on GuiObjects etc. (used to flag typos on set)
 local KNOWN = {}
 for p in string.gmatch([[Name Parent Size Position AnchorPoint Rotation Visible ZIndex LayoutOrder BackgroundColor3 BackgroundTransparency BorderSizePixel ClipsDescendants
@@ -268,7 +270,8 @@ local function newInstance(className)
 	function api:Clone() local c = newInstance(className) for k, v in pairs(props) do if k ~= "Parent" then c[k] = v end end return c end
 	function api:Fire(...) getEvent("Event"):Fire(...) end
 	function api:GetBoundingBox() return CFrame.new(0, 3, 0), Vector3.new(4, 6, 2) end
-	function api:ChangeState() end
+	function api:ChangeState(s) props.__state = s table.insert(STATES, s.Name) api_state(getEvent, s) end
+	function api:GetState() return props.__state or Enum.HumanoidStateType.Running end
 	local attrs = {}
 	function api:SetAttribute(k, v) assert(type(k) == "string", "attribute name") if attrs[k] ~= v then attrs[k] = v getEvent("attr_" .. k):Fire() end end
 	function api:GetAttribute(k) return attrs[k] end
@@ -417,6 +420,8 @@ svc("SoundService").__props.PlayLocalSound = function() end
 svc("ContentProvider").__props.PreloadAsync = function() end
 svc("ServerScriptService")
 svc("ServerStorage")
+svc("HapticService").__props.IsVibrationSupported = function() return true end
+services.HapticService.__props.SetMotor = function(_, _, _, v) VIBRATED = math.max(VIBRATED or 0, v) end
 svc("SocialService").__props.CanSendGameInviteAsync = function() return true end
 services.SocialService.__props.PromptGameInvite = function() INVITED = true end
 local tags = {}

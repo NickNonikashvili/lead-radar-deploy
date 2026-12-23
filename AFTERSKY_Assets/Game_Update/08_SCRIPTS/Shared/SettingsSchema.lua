@@ -52,7 +52,7 @@ S.Items = {
 	-- Graphics (Roblox's own quality slider stays in the Roblox menu; games cannot change it)
 	{ Id = "GraphicsPreset", Tab = "Graphics", Kind = "Choice", Default = "Auto",
 		Options = { { "Auto", "Auto" }, { "Low", "Low" }, { "Medium", "Medium" }, { "High", "High" }, { "Custom", "Custom" } },
-		Label = "Quality", Help = "Auto picks a level for your device. Overall quality is in the Roblox menu, under Settings." },
+		Label = "Quality", Help = "Auto picks a level for your device. The Roblox menu has one more slider for overall quality." },
 	{ Id = "Shadows", Tab = "Graphics", Kind = "Toggle", Default = true, Preset = true,
 		Label = "Shadows", Help = "Turning this off helps older devices the most." },
 	{ Id = "EffectsDetail", Tab = "Graphics", Kind = "Choice", Default = "Full", Preset = true, Options = { { "Full", "Full" }, { "Reduced", "Reduced" }, { "Minimal", "Minimal" } },

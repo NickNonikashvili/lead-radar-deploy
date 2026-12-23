@@ -36,14 +36,14 @@ function M.Open(layer, onClose, tabId)
 	local phone = screen.Phone
 	K.Backdrop(screen, 0.35)
 	local panel = K.Panel(screen.Root, { Name = "Settings", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		Size = phone and UDim2.new(1, -24, 1, -16) or UDim2.fromOffset(1240, 780), BackgroundTransparency = C.GlassStrongAlpha }, true)
-	local side = phone and 170 or 270
-	local head = phone and 50 or 96
+		Size = phone and UDim2.new(1, -24, 1, -12) or UDim2.fromOffset(math.min(1240, screen.Width - 48), math.min(780, screen.Height - 40)), BackgroundTransparency = C.GlassStrongAlpha }, true)
+	local side = phone and 168 or (screen.Width < 1200 and 210 or 270)
+	local head = phone and 58 or 96
 	local foot = phone and 0 or 88
-	K.Text(panel, "Settings", phone and "H2" or "H1", { Position = UDim2.fromOffset(phone and 24 or 44, phone and 8 or 28), Size = UDim2.fromOffset(300, 40) })
-	local tabs = K.new("ScrollingFrame", { Name = "Tabs", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(phone and 14 or 28, head), Size = UDim2.new(0, side - 28, 1, -head - 12),
+	K.Text(panel, "Settings", phone and "H2" or "H1", { Position = UDim2.fromOffset(phone and 24 or 44, phone and 10 or 28), Size = UDim2.fromOffset(300, 40) })
+	local tabs = K.new("ScrollingFrame", { Name = "Tabs", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(phone and 14 or 28, head), Size = UDim2.new(0, side - 24, 1, -head - 8),
 		CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 0 }, panel)
-	K.List(tabs, 4)
+	K.List(tabs, phone and 2 or 4)
 	local list = K.new("ScrollingFrame", { Name = "List", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(side + 12, head), Size = UDim2.new(1, -side - 36, 1, -head - foot - 12),
 		CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = C.GoldDeep }, panel)
 	K.List(list, 0)
@@ -64,11 +64,12 @@ function M.Open(layer, onClose, tabId)
 		K.FadeOut(screen, 0.18, onClose)
 	end
 
-	local function row(order, label, help)
-		local r = K.new("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -14, 0, help and 76 or 60), LayoutOrder = order }, list)
-		K.Text(r, label, "Bold", { Position = UDim2.fromOffset(0, help and 13 or 17), Size = UDim2.new(0.5, 0, 0, 24) })
+	local function row(order, label, help, room)
+		room = room or 0
+		local r = K.new("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -14, 0, help and 84 or 64), LayoutOrder = order }, list)
+		K.Text(r, label, "Bold", { Position = UDim2.fromOffset(0, help and 14 or 20), Size = UDim2.new(0.5, 0, 0, 24) })
 		if help then
-			K.Text(r, help, "Small", { Position = UDim2.fromOffset(0, 37), Size = UDim2.new(1, phone and -300 or -440, 0, 34), TextColor3 = C.Muted, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top })
+			K.Text(r, help, "Small", { Position = UDim2.fromOffset(0, 39), Size = UDim2.new(1, -room, 0, 36), TextColor3 = C.Muted, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top })
 		end
 		K.new("Frame", { BackgroundColor3 = C.Stroke, BackgroundTransparency = 0.93, BorderSizePixel = 0, Position = UDim2.new(0, 0, 1, -1), Size = UDim2.new(1, 0, 0, 1) }, r)
 		return r
@@ -142,7 +143,7 @@ function M.Open(layer, onClose, tabId)
 				local label = Bindings.Label(a[1], device)
 				local b
 				b = K.Button(r, label == "" and "-" or label, "glass", { Name = device .. a[1], AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, i == 1 and -160 or 0, 0.5, 0),
-					Size = UDim2.fromOffset(140, 44), TextSize = 15 }, function()
+					Size = UDim2.fromOffset(140, K.TouchHeight(44)), TextSize = 15 }, function()
 					task.spawn(listen, b, a[1], device)
 				end)
 			end
@@ -165,7 +166,14 @@ function M.Open(layer, onClose, tabId)
 		end
 		for _, item in ipairs(Schema.Items) do
 			if item.Tab == id and relevant(item) then
-				local r = row(item.Order, item.Label, item.Help)
+				local room = item.Kind == "Toggle" and 100 or (phone and 330 or 440)
+				if item.Kind == "Choice" then            -- the help text stops where the buttons begin
+					room = 40
+					for _, opt in ipairs(item.Options) do
+						room = room + #opt[2] * 9 + 30
+					end
+				end
+				local r = row(item.Order, item.Label, item.Help, room)
 				local value = Settings.Get(item.Id)
 				local function set(v)
 					Settings.Set(item.Id, v)
@@ -178,7 +186,7 @@ function M.Open(layer, onClose, tabId)
 				else
 					control = K.Slider(r, item, value, set)
 					if phone then
-						control.Size = UDim2.fromOffset(290, 44)
+						control.Size = UDim2.fromOffset(310, 52)
 					end
 				end
 				place(control)
@@ -192,7 +200,7 @@ function M.Open(layer, onClose, tabId)
 
 	for i, t in ipairs(Schema.Tabs) do
 		local b = K.new("TextButton", { Name = t.Id, Text = t.Label, FontFace = Theme.Fonts.BodyBold, TextSize = phone and 15 or 18, TextXAlignment = Enum.TextXAlignment.Left, AutoButtonColor = false,
-			BackgroundColor3 = Color3.fromRGB(255, 255, 255), BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, phone and 44 or 52), LayoutOrder = i }, tabs)
+			BackgroundColor3 = Color3.fromRGB(255, 255, 255), BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 52), LayoutOrder = i }, tabs)
 		K.Corner(Theme.Radius.M, b)
 		K.Pad(16, 0, 8, 0, b)
 		tabButtons[t.Id] = b
@@ -219,8 +227,8 @@ function M.Open(layer, onClose, tabId)
 		end
 	end
 	if phone then
-		K.Button(panel, "Reset page", "quiet", { Name = "Reset", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -150, 0, 4), Size = UDim2.fromOffset(120, 44), TextSize = 15 }, reset)
-		K.Button(panel, "Done", "gold", { Name = "Done", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 0, 4), Size = UDim2.fromOffset(120, 44) }, close)
+		K.Button(panel, "Reset page", "quiet", { Name = "Reset", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -150, 0, 3), Size = UDim2.fromOffset(120, 52), TextSize = 15 }, reset)
+		K.Button(panel, "Done", "gold", { Name = "Done", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 0, 3), Size = UDim2.fromOffset(120, 52) }, close)
 	else
 		K.Text(panel, "Changes save by themselves.", "Small", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, side + 12, 1, -32), Size = UDim2.fromOffset(300, 24), TextColor3 = C.Dim })
 		K.Button(panel, "Reset this page", "glass", { Name = "Reset", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -240, 1, -22), Size = UDim2.fromOffset(190, 52) }, reset)

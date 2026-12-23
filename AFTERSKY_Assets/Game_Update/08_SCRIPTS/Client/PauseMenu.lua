@@ -56,22 +56,24 @@ function M.Open()
 	screen = K.Screen("AfterskyPause", K.Layer.Pause, { Modal = true })
 	local s, phone = screen, screen.Phone
 	K.Backdrop(s, 0.4)
-	local w = phone and 520 or 460
-	local p = K.Panel(s.Root, { Name = "Pause", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, phone and 390 or 700),
+	local w = phone and 520 or 440
+	local p = K.Panel(s.Root, { Name = "Pause", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, phone and 360 or 604),
 		BackgroundTransparency = C.GlassStrongAlpha }, true)
 	K.Text(p, "Resting", "H1", { Position = UDim2.fromOffset(0, phone and 12 or 30), TextXAlignment = Enum.TextXAlignment.Center })
 	K.Text(p, "The world keeps moving while this is open.", "Small", { Position = UDim2.fromOffset(0, phone and 48 or 74), TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = C.Muted })
 	local list = K.new("Frame", { Name = "List", BackgroundTransparency = 1, Position = UDim2.fromOffset(40, phone and 84 or 118), Size = UDim2.new(1, -80, 1, -140) }, p)
 	if phone then
-		K.new("UIGridLayout", { CellSize = UDim2.fromOffset(214, 50), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, FillDirectionMaxCells = 2 }, list)
+		K.new("UIGridLayout", { CellSize = UDim2.fromOffset(214, 52), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, FillDirectionMaxCells = 2 }, list)
 	else
-		K.List(list, 10)
+		K.List(list, 4)
 	end
 	local n = 0
 	local function add(name, text, kind, fn)
 		n = n + 1
-		local b = K.Button(list, text, kind, { Name = name, Size = UDim2.new(1, 0, 0, 54), LayoutOrder = n }, fn)
-		return b
+		if phone or kind == "gold" then
+			return (K.Button(list, text, kind, { Name = name, Size = UDim2.new(1, 0, 0, 56), LayoutOrder = n }, fn))
+		end
+		return (K.MenuItem(list, text, { Name = name, Size = UDim2.new(1, 0, 0, 52), LayoutOrder = n }, fn))
 	end
 	local first = add("Resume", "Resume", "gold", function()
 		M.Close()
@@ -80,7 +82,9 @@ function M.Open()
 	add("Map", "Map", "glass", openEvent("OpenMap"))
 	local settings
 	settings = add("Settings", "Settings", "glass", function()
+		p.Visible = false
 		Settings.Open(K.Layer.Settings, function()
+			p.Visible = true
 			K.Focus(settings)
 		end)
 	end)
@@ -93,7 +97,9 @@ function M.Open()
 	end)
 	local news
 	news = add("News", "What's new", "glass", function()
+		p.Visible = false
 		Pages.News(K.Layer.Settings, function()
+			p.Visible = true
 			K.Focus(news)
 		end)
 	end)

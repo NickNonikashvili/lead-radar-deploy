@@ -9,7 +9,7 @@ local P = {}
 local function page(name, title, layer, onClose)
 	local screen = K.Screen(name, layer, { Modal = true })
 	K.Backdrop(screen, 0.4)
-	local size = screen.Phone and UDim2.new(1, -32, 1, -24) or UDim2.fromOffset(860, 700)
+	local size = screen.Phone and UDim2.new(1, -32, 1, -24) or UDim2.fromOffset(math.min(860, screen.Width - 48), math.min(700, screen.Height - 40))
 	local p = K.Panel(screen.Root, { Name = "Page", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = size,
 		BackgroundTransparency = Theme.Colors.GlassStrongAlpha }, true)
 	K.Text(p, title, "H1", { Position = UDim2.fromOffset(40, 24), Size = UDim2.new(1, -80, 0, 44) })

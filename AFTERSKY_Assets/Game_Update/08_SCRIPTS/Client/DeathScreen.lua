@@ -29,9 +29,9 @@ function M.Show(report)
 	end
 	local p = K.Panel(box, { Name = "Cost", Size = UDim2.fromOffset(520, 104), LayoutOrder = 3 }, true)
 	local dropped = report.Dropped or 0
-	K.Text(p, dropped > 0 and ("You dropped " .. K.Number(dropped) .. " Star Dust") or "You lost nothing", "Bold", { Position = UDim2.fromOffset(0, 18), TextXAlignment = center,
+	K.Text(p, dropped > 0 and ("You dropped " .. K.Number(dropped) .. " Star Dust") or "You lost nothing", "Bold", { Position = UDim2.fromOffset(0, 23), TextXAlignment = center,
 		TextColor3 = dropped > 0 and Theme.Pvp.On or Theme.Pvp.Safe })
-	K.Text(p, report.Banked and (K.Number(report.Banked) .. " in the bank is safe") or "Your gear and star are safe", "Small", { Position = UDim2.fromOffset(0, 52), TextXAlignment = center, TextColor3 = C.Muted })
+	K.Text(p, report.Banked and (K.Number(report.Banked) .. " in the bank is safe") or "Your gear and star are safe", "Small", { Position = UDim2.fromOffset(0, 55), TextXAlignment = center, TextColor3 = C.Muted })
 	K.Text(box, "You will wake at " .. (report.Campfire or "your last campfire"), "Body", { TextXAlignment = center, LayoutOrder = 4 })
 	local asked = false
 	local b, api = K.Button(box, "Rise", "gold", { Name = "Rise", Size = UDim2.fromOffset(260, 58), LayoutOrder = 5 }, function()

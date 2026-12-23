@@ -13,9 +13,11 @@ local MainMenu = require(UI.MainMenu)
 local Toasts = require(UI.Toasts)
 local Transitions = require(UI.Transitions)
 local K = require(UI.UIKit)
+local Feel = require(UI.Feel)
 local Remotes = RS:WaitForChild("Remotes")
 
 Settings.Start()
+task.spawn(Feel.Start)
 
 -- the loader finishes -> the game is live. Without the title screen this is the only step.
 local function live()
@@ -90,6 +92,7 @@ if K.new and game:GetService("UserInputService").TouchEnabled then
 	local screen = K.Screen("AfterskyMenuButton", K.Layer.Hud)
 	local b = K.Button(screen.Root, "≡", "glass", { Name = "Menu", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 14), Size = UDim2.fromOffset(52, 52), TextSize = 26 }, Pause.Toggle)
 	b.BackgroundTransparency = 0.7
+	screen.Gui.Enabled = Flow.Is("Play")
 	game:GetService("CollectionService"):AddTag(screen.Gui, "AfterskyHud")
 end
 

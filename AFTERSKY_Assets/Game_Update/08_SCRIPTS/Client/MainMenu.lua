@@ -43,7 +43,7 @@ end
 -- level, star and resting place: a returning player sees where they left off
 local function card(screen, data)
 	local phone = screen.Phone
-	local p = K.Panel(screen.Root, { Name = "Traveler", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, phone and -20 or -72, 1, phone and -16 or -72),
+	local p = K.Panel(screen.Front, { Name = "Traveler", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, phone and -20 or -72, 1, phone and -16 or -72),
 		Size = UDim2.fromOffset(phone and 300 or 400, phone and 150 or 188) }, true)
 	local x = phone and 20 or 30
 	K.Text(p, player.DisplayName, "H2", { Position = UDim2.fromOffset(x, phone and 14 or 22), Size = UDim2.new(1, -x * 2, 0, 32), TextTruncate = Enum.TextTruncate.AtEnd })
@@ -79,21 +79,22 @@ function M.Open(opts)
 	local shade = K.new("Frame", { Name = "Shade", BackgroundColor3 = rgb(6, 7, 11), BorderSizePixel = 0, Position = UDim2.fromOffset(-200, -200), Size = UDim2.new(0.62, 200, 1, 400), ZIndex = 0 }, root)
 	K.new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.12), NumberSequenceKeypoint.new(0.45, 0.35), NumberSequenceKeypoint.new(1, 1) }) }, shade)
 
+	local front = K.new("Frame", { Name = "Front", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, root)
+	screen.Front = front                                  -- hidden while a page is open, so nothing shines through
 	local x = phone and 40 or 120
 	if has(cfg.Images.Logo) then
-		K.new("ImageLabel", { Name = "Logo", Image = cfg.Images.Logo, BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromOffset(x - 10, phone and 10 or 110),
-			Size = phone and UDim2.fromOffset(330, 90) or UDim2.fromOffset(660, 180) }, root)
+		K.new("ImageLabel", { Name = "Logo", Image = cfg.Images.Logo, BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromOffset(x - (phone and 38 or 76), phone and 10 or 118),
+			Size = phone and UDim2.fromOffset(330, 90) or UDim2.fromOffset(660, 180) }, front)
 	else
-		K.Text(root, "AFTERSKY", "H1", { Name = "Logo", Position = UDim2.fromOffset(x, phone and 18 or 130), TextSize = phone and 48 or 96, Size = UDim2.fromOffset(700, phone and 60 or 120) })
+		K.Text(front, "AFTERSKY", "H1", { Name = "Logo", Position = UDim2.fromOffset(x, phone and 18 or 130), TextSize = phone and 48 or 96, Size = UDim2.fromOffset(700, phone and 60 or 120) })
 	end
 
-	local menu = K.new("Frame", { Name = "Menu", BackgroundTransparency = 1, Position = UDim2.fromOffset(x, phone and 116 or 372), Size = UDim2.fromOffset(phone and 420 or 380, 500) }, root)
+	local menu = K.new("Frame", { Name = "Menu", BackgroundTransparency = 1, Position = UDim2.fromOffset(x, phone and 112 or 366), Size = UDim2.fromOffset(phone and 420 or 380, 500) }, front)
 	if phone then
-		K.new("UIGridLayout", { CellSize = UDim2.fromOffset(200, 50), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, FillDirectionMaxCells = 2 }, menu)
+		K.new("UIGridLayout", { CellSize = UDim2.fromOffset(200, 52), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, FillDirectionMaxCells = 2 }, menu)
 	else
-		K.List(menu, 12)
+		K.List(menu, 6)
 	end
-	local size = UDim2.fromOffset(380, 58)
 	local finished = Instance.new("BindableEvent")
 	local music
 	if has(M.MusicId) then
@@ -104,14 +105,21 @@ function M.Open(opts)
 
 	local buttons = {}
 	local function add(name, text, kind, fn)
-		local b, api = K.Button(menu, text, kind, { Name = name, Size = size, LayoutOrder = #buttons + 1 }, fn)
+		local b, api
+		if phone or kind == "gold" then
+			b, api = K.Button(menu, text, kind, { Name = name, Size = UDim2.fromOffset(300, 62), LayoutOrder = #buttons + 1, TextSize = 19 }, fn)
+		else
+			b, api = K.MenuItem(menu, text, { Name = name, LayoutOrder = #buttons + 1 }, fn)
+		end
 		table.insert(buttons, api)
 		return b, api
 	end
-	local function back(b)
-		return function()
+	local function page(open, b)
+		front.Visible = false
+		open(K.Layer.SettingsOverTitle, function()
+			front.Visible = true
 			K.Focus(b)
-		end
+		end)
 	end
 	local started = false
 	local play = add("Play", opts.FirstJoin and "Begin" or "Continue", "gold", function()
@@ -122,10 +130,10 @@ function M.Open(opts)
 	end)
 	local b2, b3, b4, b5, b6
 	b2 = add("Settings", "Settings", "glass", function()
-		Settings.Open(K.Layer.SettingsOverTitle, back(b2))
+		page(Settings.Open, b2)
 	end)
 	b3 = add("News", "What's new", "glass", function()
-		Pages.News(K.Layer.SettingsOverTitle, back(b3))
+		page(Pages.News, b3)
 	end)
 	b4 = add("Codes", "Enter a code", "glass", function()
 		Dialog.Input({ Title = "Enter a code", Body = "Codes give small gifts. They work once each.", Placeholder = "CODE", Yes = "Redeem", No = "Close" }, function(text)
@@ -147,9 +155,13 @@ function M.Open(opts)
 		end)
 	end)
 	b6 = add("Credits", "Credits", "glass", function()
-		Pages.Credits(K.Layer.SettingsOverTitle, back(b6))
+		page(Pages.Credits, b6)
 	end)
-	if b5 then
+	if not phone then
+		-- a little air between the big button and the quiet lines
+		K.new("Frame", { Name = "Space", BackgroundTransparency = 1, Size = UDim2.fromOffset(10, 10), LayoutOrder = 1 }, menu)
+	end
+	do
 		K.Text(root, "Version " .. Info.Version, "Small", { Name = "Version", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, x, 1, phone and -10 or -40), Size = UDim2.fromOffset(300, 22), TextColor3 = C.Dim })
 	end
 

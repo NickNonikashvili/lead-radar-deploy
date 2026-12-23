@@ -17,7 +17,7 @@ CONTROLS = { on = true, Enable = function(s) s.on = true end, Disable = function
 pm.__props.__fake = { GetControls = function() return CONTROLS end }
 pm.Parent = ps
 local ui = folder("AfterskyUI", ps)
-for _, n in ipairs({ "UIKit", "SettingsClient", "GameFlow", "Dialog", "Toasts", "Transitions", "Pages", "SettingsMenu", "MainMenu", "PauseMenu", "DeathScreen" }) do
+for _, n in ipairs({ "UIKit", "SettingsClient", "GameFlow", "Dialog", "Toasts", "Transitions", "Pages", "SettingsMenu", "MainMenu", "PauseMenu", "DeathScreen", "Feel" }) do
 	MockScript("ModuleScript", n, ui, "Client/" .. n .. ".lua")
 end
 local loader = MockScript("LocalScript", "AfterskyLoading", RF, "ReplicatedFirst/AfterskyLoading.client.lua")
@@ -45,6 +45,11 @@ local function key(code, uit)
 end
 local function state() return MockPlayer:GetAttribute("GameState") end
 local function sent(name) for i = #SENT, 1, -1 do if SENT[i][1] == name then return SENT[i] end end end
+
+-- stand-ins for the animation pack's modules
+local pack = folder("AFTERSKY_Animations", RS)
+VFX, STOP, SFX = { Quality = 1, Shake = function(a) SHOOK = a end }, { OnLanded = function(fn) LANDED = fn end }, {}
+for n, t in pairs({ PowerVFX = VFX, PowerHitstop = STOP, PowerSFX = SFX }) do local m = MockNewInstance("ModuleScript") m.__props.Name = n m.__props.__fake = t m.Parent = pack end
 
 -- join
 MockRun(MockScript("Script", "AfterskyServer", SSS, "Server/AfterskyServer.server.lua"))
@@ -161,6 +166,31 @@ S.UserInputService.WindowFocused:Fire()
 Settings.Set("BlockMode", "Toggle")
 act("Block", "Begin") act("Block", "End") check("toggle keeps the guard", sent("Action")[2] == "Block" and sent("Action")[3] == true)
 
+-- feel: settings reach the effects, numbers merge and obey the setting, vibration only for you
+Settings.Set("ReduceMotion", "Off") Settings.Set("CameraShake", 40) Settings.Set("EffectsDetail", "Full") Settings.Set("OthersEffects", "Minimal") Settings.Set("ReduceFlashes", true)
+check("effects follow the settings", math.abs(VFX.ShakeScale - 0.4) < 1e-9 and VFX.OthersQuality == 0.25 and VFX.Quality == 1 and VFX.FlashScale == 0.25)
+check("impact sounds use the Effects group", SFX.SoundGroup and SFX.SoundGroup.Name == "Effects")
+Settings.Set("ReduceMotion", "On") check("reduced motion stops all shake", VFX.ShakeScale == 0) Settings.Set("ReduceMotion", "Off")
+Settings.Set("DamageNumbers", "Mine")
+local foe = MockNewInstance("Model") local fp = MockNewInstance("Part") fp.__props.Name = "HumanoidRootPart" fp.__props.Size = Vector3.new(2, 2, 1) fp.Parent = foe
+local function numbers() local l = {} for _, d in ipairs(MockPlayerGui:GetChildren()) do if d.Name == "AfterskyDamage" and d.Enabled then table.insert(l, find("Text", "TextLabel", d).Text) end end return l end
+RS.Remotes.DamageShown:FireClient(MockPlayer, foe, 100, "Normal", true) RS.Remotes.DamageShown:FireClient(MockPlayer, foe, 150, "Normal", true)
+RS.Remotes.DamageShown:FireClient(MockPlayer, foe, 999, "Normal", false)
+check("fast hits add up, others' are hidden", #numbers() == 1 and numbers()[1] == "250", table.concat(numbers(), "|"))
+for _ = 1, 60 do RS.Remotes.DamageShown:FireClient(MockPlayer, foe, 5, "Crit", true) MockAdvance(0.3) end
+check("never too many numbers", #numbers() <= 24, #numbers()) MockAdvance(2) check("numbers clear", #numbers() == 0, #numbers())
+LANDED(foe, { foe }, "Ultimate") check("no vibration for other people's hits", VIBRATED == nil) LANDED(foe, { MockPlayer.Character }, "Heavy") check("vibration when you are hit", VIBRATED == 0.75, VIBRATED)
+-- jump forgiveness
+MockRun(MockScript("LocalScript", "JumpFeel", ps, "Client/JumpFeel.client.lua"))
+local hum, FF, J = MockPlayer.Character.Humanoid, Enum.HumanoidStateType.Freefall, S.UserInputService.JumpRequest
+local function jumps() local n = 0 for _, x in ipairs(STATES) do if x == "Jumping" then n = n + 1 end end return n end
+hum:ChangeState(FF) MockAdvance(0.08) J:Fire() check("late jump works", jumps() == 1, jumps())
+hum:ChangeState(FF) J:Fire() check("no free double jump", jumps() == 1, jumps())
+hum:ChangeState(Enum.HumanoidStateType.Landed) check("early jump works", jumps() == 2, jumps())
+hum:ChangeState(FF) J:Fire() MockAdvance(0.5) hum:ChangeState(Enum.HumanoidStateType.Landed) check("old presses are forgotten", jumps() == 2, jumps())
+hum:ChangeState(Enum.HumanoidStateType.Running) hum:ChangeState(FF) MockAdvance(0.3) J:Fire() check("too late is too late", jumps() == 2, jumps())
+MockAdvance(1)
+
 -- pause: guard drops, no combat, server untouched
 act("Pause", "Begin") MockAdvance(0.5)
 check("paused", state() == "Menu" and MockPlayerGui:FindFirstChild("AfterskyPause") ~= nil, state())
@@ -221,7 +251,7 @@ act("Pause", "Begin") MockAdvance(0.5) click("Stuck", "AfterskyPause") click("Ye
 check("unstuck protects", MockPlayer:GetAttribute("Protected") == true)
 -- leftovers
 for _, g in ipairs(MockPlayerGui:GetChildren()) do
-	check("no screen left behind: " .. g.Name, g == hudGui or g.Name == "AfterskyToasts" or g.Name == "AfterskyMenuButton")
+	check("no screen left behind: " .. g.Name, g == hudGui or g.Name == "AfterskyToasts" or g.Name == "AfterskyDamage" or g.Name == "AfterskyMenuButton")
 end
 local K = require(ui.UIKit)
 MockPlayer:SetAttribute("S_NumberStyle", "Short")

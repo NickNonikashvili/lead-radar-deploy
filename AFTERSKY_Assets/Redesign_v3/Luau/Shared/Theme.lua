@@ -81,7 +81,7 @@ function T.Button(parent, text, kind, props)
 	local b = new("TextButton", {
 		Text = text, FontFace = T.Fonts.BodyBold, TextSize = 16, AutoButtonColor = true, BorderSizePixel = 0,
 		Size = UDim2.fromOffset(200, 52), TextColor3 = kind == "gold" and rgb(42, 28, 6) or T.Colors.Text,
-		BackgroundColor3 = kind == "gold" and rgb(240, 183, 85) or (kind == "danger" and rgb(224, 74, 90) or rgb(255, 255, 255)),
+		BackgroundColor3 = kind == "gold" and rgb(255, 255, 255) or (kind == "danger" and rgb(224, 74, 90) or rgb(255, 255, 255)),
 		BackgroundTransparency = (kind == "gold" or kind == "danger") and 0 or 0.92,
 	}, parent)
 	for k, v in pairs(props or {}) do
@@ -90,7 +90,7 @@ function T.Button(parent, text, kind, props)
 	new("UICorner", { CornerRadius = T.Radius.Pill }, b)
 	new("UIStroke", { Color = kind == "gold" and rgb(255, 231, 166) or T.Colors.Stroke, Transparency = kind == "gold" and 0 or 0.8,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-	if kind == "gold" then
+	if kind == "gold" then       -- the gradient multiplies with the background, so that stays white
 		new("UIGradient", { Rotation = 90, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, rgb(255, 231, 166)),
 			ColorSequenceKeypoint.new(0.55, rgb(240, 183, 85)), ColorSequenceKeypoint.new(1, rgb(200, 137, 46)) }) }, b)
 	end

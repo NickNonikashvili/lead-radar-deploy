@@ -79,7 +79,7 @@ C.CountAttribute = "StarsRemembered"
 -- The server can set this player attribute (true / false) from the saved profile. If it's unset, the player is treated as new.
 C.FirstJoinAttribute = "FirstJoin"
 -- Optional RemoteEvent the screen fires when the player wakes (server can start the waking-cab sequence).
-C.WokeRemotePath = { "AFTERSKY", "Remotes", "PlayerWoke" }
+C.WokeRemotePath = { "Remotes", "PlayerWoke" }
 -- First join only: after the heartbeat and horn, play the entrance scene (Story/EntranceScene) if its
 -- ModuleScript is in ReplicatedFirst. The world fades in on the cab when it ends.
 C.PlayEntranceScene = true

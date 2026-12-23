@@ -20,7 +20,7 @@ local function nextOne()
 	K.Backdrop(screen, 0.35)
 	local width = screen.Phone and 460 or 560
 	local p = K.Panel(screen.Root, { Name = "Box", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(width, 0),
-		AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = Theme.Colors.GlassStrongAlpha }, true)
+		AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 0.02 }, true)
 	local body = K.new("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y }, p)
 	K.Pad(36, 32, 36, 30, body)
 	K.List(body, 14, false, Enum.HorizontalAlignment.Center)
