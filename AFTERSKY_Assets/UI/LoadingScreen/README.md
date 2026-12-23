@@ -1,3 +1,6 @@
+> **Newer version:** the loading screen that also opens the main menu is in `Game_Update/3_SCRIPTS/ReplicatedFirst/` (in the
+> hand-off folder: `3_SCRIPTS/`). Use that one. This page describes the first version, but the pictures are current.
+
 # AFTERSKY loading screen
 
 The screen a player sees from the moment they join, until they "wake" in the world.
@@ -41,7 +44,9 @@ It stays up for at least 4 s, and the wake prompt appears after 25 s even if som
 |---|---|
 | `AFTERSKY_LoadingScreen.rbxmx` | Drag-in package (LocalScript + LoadingConfig) |
 | `AfterskyLoading.client.lua` / `LoadingConfig.lua` | The same scripts as plain files |
-| `Loading_KeyArt.png` | 2560×1440 key art (rendered in Blender from the asset pack) |
+| `Loading_KeyArt.png` | 2559×1440 key art, painted for the loading and title screen (`_Source/redesign/make_title_art.py`) |
+| `KeyArt_Tiles/` | the same picture in six pieces that stay sharp in Roblox (three on top, three below) |
+| `alternates/` | a second painted background (Kindle by night) and the first Blender render |
 | `Loading_Logo.png` | Transparent AFTERSKY wordmark (Cinzel), with a soft white-gold glow and a star on the rule |
 | `Loading_Star.png`, `Loading_Vignette.png` | The progress star; an optional vignette |
 | `Mockups/` | PC loading, PC ready, PC returning, mobile ready, and the 4-step join-sequence storyboard |

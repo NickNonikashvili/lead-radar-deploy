@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const M = '/workspace/lead-radar-deploy/AFTERSKY_Assets/';
 const IMG = { 'file:keyart': M + 'UI/LoadingScreen/Loading_KeyArt.png', 'file:logo': M + 'UI/LoadingScreen/Loading_Logo.png', 'file:star': M + 'UI/LoadingScreen/Loading_Star.png' };
+for (let i = 1; i < 7; i++) IMG['file:keyart' + i] = M + `UI/LoadingScreen/KeyArt_Tiles/KeyArt_${i}.png`;
 const WORLD = { '09': 'The_Rootwild', '10': 'The_Rootwild', '11': 'The_Drowned_Coast', '12': 'The_Skyfall_Isles' };
 const out = path.resolve(process.argv[2] || 'shots'); fs.mkdirSync(out, { recursive: true });
 const setup = fs.readFileSync('scenario.lua', 'utf8').split('-- join\n')[0];
@@ -53,7 +54,7 @@ function draw(n, flow, grow) {
     s.push(`display:flex;justify-content:${X};align-items:${Y}`); if (pd) s.push('padding:' + pd.join(' '));
     text = `<span class="t" style="${st}">${esc(str2)}</span>`;
   }
-  if (/^Image/.test(n.ClassName) && IMG[n.Image]) text = `<img src="file://${IMG[n.Image]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${n.ScaleType === 'Crop' ? 'cover' : 'contain'};opacity:${1 - (n.ImageTransparency || 0)}">`;
+  if (/^Image/.test(n.ClassName) && IMG[n.Image]) text = `<img src="file://${IMG[n.Image]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${n.ScaleType === 'Crop' ? 'cover' : n.ScaleType === 'Fit' ? 'contain' : 'fill'};opacity:${1 - (n.ImageTransparency || 0)}">`;
   let kids = '';
   const vis = n.kids.filter(x => GUI.has(x.ClassName));
   if (list) {

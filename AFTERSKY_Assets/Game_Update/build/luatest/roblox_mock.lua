@@ -210,7 +210,7 @@ ScaleType SliceCenter SliceScale ImageRectOffset ImageRectSize CornerRadius Colo
 PaddingRight PaddingBottom FillDirection Padding HorizontalAlignment VerticalAlignment SortOrder CellSize CellPadding Scale MinSize MaxSize ResetOnSpawn IgnoreGuiInset
 ZIndexBehavior DisplayOrder ScreenInsets Adornee AlwaysOnTop LightInfluence MaxDistance StudsOffsetWorldSpace PlaceholderText PlaceholderColor3 ClearTextOnFocus
 CanvasSize AutomaticCanvasSize ScrollBarThickness ScrollBarImageColor3 Ambient LightColor LightDirection CurrentCamera FieldOfView CFrame Anchored CanCollide Material
-Range Archivable Jump Modal ClipToDeviceSafeArea GroupTransparency CanvasPosition Volume Looped SoundId SoundGroup FillDirectionMaxCells CharacterAutoLoads GlobalShadows MouseDeltaSensitivity OnServerInvoke CanTouch CanQuery Massless Part0 Part1 PrimaryPart TextStrokeColor3 TextStrokeTransparency Health SelectedObject AutoSelectGuiEnabled PreferredInput]], "%S+") do KNOWN[p] = true end
+Range Archivable Jump Modal ClipToDeviceSafeArea GroupTransparency CanvasPosition Volume Looped SoundId SoundGroup FillDirectionMaxCells CharacterAutoLoads CameraMinZoomDistance CameraMaxZoomDistance GlobalShadows MouseDeltaSensitivity OnServerInvoke CanTouch CanQuery Massless Part0 Part1 PrimaryPart TextStrokeColor3 TextStrokeTransparency Health SelectedObject AutoSelectGuiEnabled PreferredInput]], "%S+") do KNOWN[p] = true end
 
 local function newInstance(className)
 	local props = { ClassName = className, Name = className, Archivable = true }
@@ -307,7 +307,7 @@ local function newInstance(className)
 			if className == "Folder" then for _, c in ipairs(children) do if c.Name == k then return c end end end
 			if EVENTS[k] then return getEvent(k) end
 			if props[k] ~= nil then return props[k] end
-			if k == "AbsoluteSize" then return Vector2.new(1920, 1080) end
+			if k == "AbsoluteSize" then return MockCamera and MockCamera.ViewportSize or Vector2.new(1920, 1080) end
 			if k == "AbsolutePosition" then return Vector2.new(0, 0) end
 			if k == "ViewportSize" then return Vector2.new(1920, 1080) end
 			for _, c in ipairs(children) do if c.Name == k then return c end end

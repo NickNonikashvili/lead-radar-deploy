@@ -1,8 +1,8 @@
-"""python3 lineup_sheet.py <renders dir> -> ../01_RULES/scale_charts/*.png : before/after sheets with labels."""
+"""python3 lineup_sheet.py <renders dir> -> ../1_UPDATE_RULES/scale_charts/*.png : before/after sheets with labels."""
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; OUT = HERE + "/../01_RULES/scale_charts"; os.makedirs(OUT, exist_ok=True)
-T = {r["name"]: r for r in json.load(open(HERE + "/../01_RULES/REAL_SCALE_TABLE.json"))["rows"] if r["kind"] not in ("worn", "sky")}
+HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; OUT = HERE + "/../1_UPDATE_RULES/scale_charts"; os.makedirs(OUT, exist_ok=True)
+T = {r["name"]: r for r in json.load(open(HERE + "/../1_UPDATE_RULES/REAL_SCALE_TABLE.json"))["rows"] if r["kind"] not in ("worn", "sky")}
 FB = next(p for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if os.path.exists(p)); FR = FB.replace("-Bold", "")
 f1, f2, f3 = ImageFont.truetype(FB, 40), ImageFont.truetype(FB, 19), ImageFont.truetype(FR, 18)
 TITLES = {"beasts": "Beasts", "missions": "Mission beasts", "people": "Human-shaped enemies", "items": "Map items"}

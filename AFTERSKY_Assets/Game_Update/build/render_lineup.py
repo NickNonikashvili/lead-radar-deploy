@@ -11,7 +11,7 @@ SETS = {
  "items": ["Hollowed_Husk_A", "Barrel_Drum", "Crate_Wooden", "Underway_Turnstile", "Underway_Ticket_Machine", "Drowned_Coast_Picket_Fence_Section", "Shanty_Wall_Door", "Ballroom_Clock", "Grandmothers_Bed", "Shipping_Container_20ft", "Truck_Cab_Waking"],
 }
 FRONT = {"Glass_Crow", "Echo_Bat", "Lantern_Moth", "Storm_Harpy"} | set(SETS["people"]) | set(SETS["items"]) - {"Truck_Cab_Waking", "Shipping_Container_20ft", "Grandmothers_Bed"}
-T = {r["name"]: r for r in json.load(open(HERE + "/../01_RULES/REAL_SCALE_TABLE.json"))["rows"] if r["kind"] not in ("worn", "sky")}
+T = {r["name"]: r for r in json.load(open(HERE + "/../1_UPDATE_RULES/REAL_SCALE_TABLE.json"))["rows"] if r["kind"] not in ("worn", "sky")}
 M = {a["name"]: a for a in json.load(open(A + "/manifest.json"))["assets"] if not a["category"].startswith("Constell")}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 x, marks, top = 0.0, [], 0

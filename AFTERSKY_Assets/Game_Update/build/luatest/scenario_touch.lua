@@ -168,6 +168,7 @@ act("Block", "Begin") act("Block", "End") check("toggle keeps the guard", sent("
 
 -- feel: settings reach the effects, numbers merge and obey the setting, vibration only for you
 Settings.Set("ReduceMotion", "Off") Settings.Set("CameraShake", 40) Settings.Set("EffectsDetail", "Full") Settings.Set("OthersEffects", "Minimal") Settings.Set("ReduceFlashes", true)
+Settings.Set("CameraDistance", 20) check("camera distance moves the camera", MockPlayer.CameraMinZoomDistance == 20) MockAdvance(0.2) check("zoom is free again", MockPlayer.CameraMinZoomDistance == 0.5 and MockPlayer.CameraMaxZoomDistance == 40)
 check("effects follow the settings", math.abs(VFX.ShakeScale - 0.4) < 1e-9 and VFX.OthersQuality == 0.25 and VFX.Quality == 1 and VFX.FlashScale == 0.25)
 check("impact sounds use the Effects group", SFX.SoundGroup and SFX.SoundGroup.Name == "Effects")
 Settings.Set("ReduceMotion", "On") check("reduced motion stops all shake", VFX.ShakeScale == 0) Settings.Set("ReduceMotion", "Off")

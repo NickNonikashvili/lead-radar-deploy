@@ -1,4 +1,4 @@
-"""python3 build_scale.py -> ../01_RULES/REAL_SCALE_TABLE.csv/.json and ../08_SCRIPTS/Shared/RealScale.lua"""
+"""python3 build_scale.py -> ../1_UPDATE_RULES/REAL_SCALE_TABLE.csv/.json and ../3_SCRIPTS/Shared/RealScale.lua"""
 import csv, json, os, statistics
 import scale_data as D
 
@@ -67,9 +67,9 @@ for a in assets:
                  "now_studs": cur, "real_metres": real, "times_player_height": round(real / PLAYER, 2),
                  "size_now_studs": size, "size_after_studs": box, "min_hitbox_studs": pad, "group_size": group, "note": note})
 
-os.makedirs(OUT + "/01_RULES", exist_ok=True); os.makedirs(OUT + "/08_SCRIPTS/Shared", exist_ok=True)
-json.dump({"studs_per_metre": S, "player_height_studs": PLAYER * S, "rows": rows}, open(OUT + "/01_RULES/REAL_SCALE_TABLE.json", "w"), indent=1)
-with open(OUT + "/01_RULES/REAL_SCALE_TABLE.csv", "w", newline="") as fh:
+os.makedirs(OUT + "/1_UPDATE_RULES", exist_ok=True); os.makedirs(OUT + "/3_SCRIPTS/Shared", exist_ok=True)
+json.dump({"studs_per_metre": S, "player_height_studs": PLAYER * S, "rows": rows}, open(OUT + "/1_UPDATE_RULES/REAL_SCALE_TABLE.json", "w"), indent=1)
+with open(OUT + "/1_UPDATE_RULES/REAL_SCALE_TABLE.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     keys = [k for k in rows[0]]
     w.writerow(keys)
@@ -78,7 +78,7 @@ with open(OUT + "/01_RULES/REAL_SCALE_TABLE.csv", "w", newline="") as fh:
 
 ambiguous = []
 lua = ["-- AFTERSKY RealScale (ModuleScript, ReplicatedStorage.Shared.RealScale)",
-    "-- Made together with 01_RULES/REAL_SCALE_TABLE.csv. If you change a size, change it in both.",
+    "-- Made together with 1_UPDATE_RULES/REAL_SCALE_TABLE.csv. If you change a size, change it in both.",
        "-- Size = the shipped model's box in Roblox axes (X width, Y height, Z length). Factor = what it is multiplied by.",
        "local R = {}", "", "R.StudsPerMetre = %g" % S, "R.PlayerHeight = %g" % (PLAYER * S), "R.MinHitbox = %g" % MIN_HITBOX,
        "-- Weapons keep Factor 1: the attack animations and trails were built around their length.", "",
@@ -98,7 +98,7 @@ lua += ["}", "", "-- two different models share these names, so the tool never r
         "", "function R.Get(name)", "\tlocal m = R.Models[name]", "\tif not m then", "\t\treturn nil", "\tend",
         "\treturn { Kind = m[1], Factor = m[2], Size = Vector3.new(m[3], m[4], m[5]), Target = Vector3.new(m[3], m[4], m[5]) * m[2],",
         "\t\tGroupMin = m[6] or 1, GroupMax = m[7] or 1 }", "end", "", "return R", ""]
-open(OUT + "/08_SCRIPTS/Shared/RealScale.lua", "w").write("\n".join(lua))
+open(OUT + "/3_SCRIPTS/Shared/RealScale.lua", "w").write("\n".join(lua))
 from collections import Counter
 print(Counter((r["category"].split("/")[0], r["action"]) for r in rows))
 for r in rows:

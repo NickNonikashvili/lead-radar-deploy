@@ -1,7 +1,7 @@
 --INCLUDE-SETUP
 local cfg = require(loader.LoadingConfig)
-cfg.Images = { KeyArt = "file:keyart", Logo = "file:logo", Star = "file:star", Vignette = "rbxassetid://0" }
-local P = { EntranceSeen = true, Level = 214, RaceName = "Emberborn", StarName = "Joan of Arc", StarGrade = "Historical", CampfireName = "Lantern Square", PlayTime = 151200 }
+cfg.Images = { KeyArt = "rbxassetid://0", KeyArt1 = "file:keyart1", KeyArt2 = "file:keyart2", KeyArt3 = "file:keyart3", KeyArt4 = "file:keyart4", KeyArt5 = "file:keyart5", KeyArt6 = "file:keyart6", Logo = "file:logo", Star = "file:star", Vignette = "rbxassetid://0" }
+local P = { EntranceSeen = true, Level = 214, RaceName = "Starborn", StarName = "Joan of Arc", StarGrade = "Historical", CampfireName = "Lantern Square", PlayTime = 151200 }
 MockRun(MockScript("Script", "AfterskyServer", SSS, "Server/AfterskyServer.server.lua"))
 require(services.SessionService).GetProfile = function() return P end
 MockPlayer:SetAttribute("FirstJoin", FIRST)
@@ -9,8 +9,8 @@ MockRun(loader)
 MockRun(MockScript("LocalScript", "AfterskyBoot", ui, "Client/AfterskyBoot.client.lua"))
 MockRun(MockScript("LocalScript", "InputController", ps, "Client/InputController.client.lua"))
 local function act(name) MockActions[name].fn(name, Enum.UserInputState.Begin, { UserInputType = Enum.UserInputType.Keyboard }) MockAdvance(1) end
-MockAdvance(2.6) MockDump(PRE .. "00_loading")
-MockAdvance(8) MockDump(PRE .. "01_press_any_key")
+MockAdvance(3.2) MockDump(PRE .. "00_loading")
+MockAdvance(7.4) MockDump(PRE .. "01_press_any_key")
 key("Space") MockAdvance(3) MockDump(PRE .. "02_title")
 if not FIRST then
 	click("Settings", "AfterskyTitle") click("Graphics", "AfterskySettings") MockAdvance(1) MockDump(PRE .. "03_settings_graphics")

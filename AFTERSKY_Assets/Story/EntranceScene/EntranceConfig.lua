@@ -4,7 +4,7 @@
 local C = {}
 
 C.Images = {
-	fall = "rbxassetid://0", -- Entrance_00_fall.jpg  -- same image as LoadingConfig.Images.KeyArt
+	fall = "rbxassetid://0", -- Entrance_00_fall.jpg 
 	woke = "rbxassetid://0", -- Entrance_01_woke.jpg
 	hidden = "rbxassetid://0", -- Entrance_02_hidden.jpg
 	kindle = "rbxassetid://0", -- Entrance_04_kindle.jpg
