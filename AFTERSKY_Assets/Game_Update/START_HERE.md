@@ -29,32 +29,29 @@ Don't read everything first. The folder is large, and the steps tell you when ea
 | `6_ANIMATIONS/` | 2,059 player and power clips in one Studio file, 988 creature clips (FBX), the effects and sound cue data, one showcase video per rarity |
 | `7_GAME_CONTENT/` | The v3 design, bug list, build order, all 57 constellations with abilities and missions, races, prices, story and entrance scene, world map and terrain, location designs, UI kit and mockups, icons, store pictures |
 
-**It comes as 18 zip files.** Unzip all of them in the same place; they join into this one folder. If something is missing, a part is missing:
+**It comes as 12 zip files.** Unzip all of them in the same place; they join into this one folder. If something is missing, a part is missing:
 
 | Part | Contains |
 |---|---|
 | 01 | `1_UPDATE_RULES`, `2_HOW_TO_BUILD`, `3_SCRIPTS`, `4_SCREENS`, `7_GAME_CONTENT/Location_Designs`, `7_GAME_CONTENT/Redesign_v3` |
-| 02 | `7_GAME_CONTENT/Redesign_v3`, `7_GAME_CONTENT/Reference` |
-| 03 | `7_GAME_CONTENT/Story`, `7_GAME_CONTENT/UI`, `7_GAME_CONTENT/World_Build` |
-| 04 | `6_ANIMATIONS` |
-| 05 | `6_ANIMATIONS` |
-| 06 | `6_ANIMATIONS` |
-| 07 | `6_ANIMATIONS` |
-| 08 | `5_MODELS/ASSET_LIST.csv`, `5_MODELS/Accessories`, `5_MODELS/Constellations`, `5_MODELS/Environment` |
-| 09 | `5_MODELS/Environment` |
-| 10 | `5_MODELS/Environment` |
-| 11 | `5_MODELS/Environment` |
-| 12 | `5_MODELS/Environment` |
-| 13 | `5_MODELS/Items`, `5_MODELS/Missions` |
-| 14 | `5_MODELS/Missions` |
-| 15 | `5_MODELS/Missions` |
-| 16 | `5_MODELS/Monsters` |
-| 17 | `5_MODELS/Monsters`, `5_MODELS/NPCs`, `5_MODELS/README.md`, `5_MODELS/Weapons` |
-| 18 | `5_MODELS/Wearables`, `5_MODELS/_ContactSheets`, `5_MODELS/_Previews`, `5_MODELS/manifest.json` |
+| 02 | `7_GAME_CONTENT/Redesign_v3`, `7_GAME_CONTENT/Reference`, `7_GAME_CONTENT/Story`, `7_GAME_CONTENT/UI`, `7_GAME_CONTENT/World_Build`, `6_ANIMATIONS` |
+| 03 | `6_ANIMATIONS` |
+| 04 | `6_ANIMATIONS`, `5_MODELS/ASSET_LIST.csv`, `5_MODELS/Accessories`, `5_MODELS/Constellations`, `5_MODELS/Environment` |
+| 05 | `5_MODELS/Environment` |
+| 06 | `5_MODELS/Environment` |
+| 07 | `5_MODELS/Environment` |
+| 08 | `5_MODELS/Environment`, `5_MODELS/Items`, `5_MODELS/Missions` |
+| 09 | `5_MODELS/Missions` |
+| 10 | `5_MODELS/Missions`, `5_MODELS/Monsters` |
+| 11 | `5_MODELS/Monsters`, `5_MODELS/NPCs`, `5_MODELS/README.md`, `5_MODELS/Weapons`, `5_MODELS/Wearables` |
+| 12 | `5_MODELS/Wearables`, `5_MODELS/_ContactSheets`, `5_MODELS/_Previews`, `5_MODELS/manifest.json` |
 
 **Old names.** Older documents were updated to this folder's paths, but PDFs and pictures still use the old ones: `Animations/` is now
 `6_ANIMATIONS/`; `Weapons/`, `Monsters/`, `Environment/` and the other model folders are in `5_MODELS/`; `Redesign_v3/`, `UI/`, `Story/`,
 `World_Build/` and `Location_Designs/` are in `7_GAME_CONTENT/`. Paths that begin with `_Source/` are the tools that made the files. They aren't included, and you don't need them.
+
+**Left out on purpose:** files this update replaces (the first loading screen, the v3 `InputController`, the v2 `SettingsMenu`): use the ones in `3_SCRIPTS/`.
+Showcase videos of the other 53 kits: every kit has an animated picture in `6_ANIMATIONS/Previews/Constellations/` instead.
 
 ## How to work
 

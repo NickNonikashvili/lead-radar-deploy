@@ -33,21 +33,15 @@ def skip_anim(rel):
 tree("Animations", "6_ANIMATIONS", skip_anim)
 for t in CONTENT: tree(t, "7_GAME_CONTENT/" + t, lambda r: r in REPLACED or (r.startswith("Redesign_v3/") and os.path.basename(r) in GUIDES))
 for g in GUIDES: moved["Redesign_v3/" + g] = "2_HOW_TO_BUILD/" + g; link(os.path.join(A, "Redesign_v3", g), "2_HOW_TO_BUILD/" + g)
-# previews: 512 px is enough to recognise a model; animation filmstrips go down to 256 colours
+# previews: 512 px is enough to recognise a model
 from PIL import Image
 def small(job):
-    src, dst, mode = job; os.makedirs(os.path.dirname(dst), exist_ok=True); im = Image.open(src)
-    if mode == "jpg":
-        im = im.convert("RGBA"); im.thumbnail((512, 512)); bg = Image.new("RGB", im.size, (27, 28, 32)); bg.paste(im, mask=im.split()[3]); bg.save(dst, quality=84)
-    else:
-        if os.path.exists(dst): os.remove(dst)      # never write through a hard link
-        im.convert("RGB").quantize(256, dither=Image.Dither.NONE).save(dst, optimize=False)
+    src, dst = job; os.makedirs(os.path.dirname(dst), exist_ok=True); im = Image.open(src)
+    im = im.convert("RGBA"); im.thumbnail((512, 512)); bg = Image.new("RGB", im.size, (27, 28, 32)); bg.paste(im, mask=im.split()[3]); bg.save(dst, quality=84)
 jobs = []
 for d, _, fs in os.walk(A + "/_Previews"):
     for f in fs:
-        if f.endswith(".png"): src = os.path.join(d, f); jobs.append((src, os.path.join(OUT, "5_MODELS", os.path.relpath(src, A))[:-4] + ".jpg", "jpg"))
-for o, n in moved.items():
-    if o.startswith("Animations/Previews/") and o.endswith(".png"): jobs.append((os.path.join(A, o), os.path.join(OUT, n), "png"))
+        if f.endswith(".png"): src = os.path.join(d, f); jobs.append((src, os.path.join(OUT, "5_MODELS", os.path.relpath(src, A))[:-4] + ".jpg"))
 from multiprocessing import Pool
 with Pool(4) as pool: pool.map(small, jobs, chunksize=16)
 
@@ -87,14 +81,16 @@ print("old paths updated:", fixed, "| pointing at files that are not in this fol
 if "-v" in sys.argv: print(json.dumps({k: sorted(v) for k, v in deadlist.items()}, indent=1))
 
 # ---- parts and START_HERE
-def size(rel): return sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(os.path.join(OUT, rel)) for f in fs)
+RATIO = {".fbx": 0.79, ".json": 0.12, ".lua": 0.25, ".rbxmx": 0.12, ".wav": 0.9, ".csv": 0.25}      # how far each kind shrinks in a zip
+def packed(p): return os.path.getsize(p) * RATIO.get(os.path.splitext(p)[1], 1)
+def size(rel): return sum(packed(os.path.join(d, f)) for d, _, fs in os.walk(os.path.join(OUT, rel)) for f in fs)
 limit = int(sys.argv[sys.argv.index("--zip") + 1]) * 1e6 if "--zip" in sys.argv else 190e6
 units = []
 def split(rel):
     p = os.path.join(OUT, rel)
-    if os.path.isfile(p): return [(rel, os.path.getsize(p))]
+    if os.path.isfile(p): return [(rel, packed(p))]
     n = size(rel)
-    if n <= limit * 0.6: return [(rel, n)]
+    if n <= limit * 0.12: return [(rel, n)]
     return [u for c in sorted(os.listdir(p)) for u in split(rel + "/" + c)]
 parts = []
 def pack(rels):
@@ -103,7 +99,7 @@ def pack(rels):
         if cur and tot + n > limit: parts.append(cur); cur, tot = [], 0
         cur.append(u); tot += n
     parts.append(cur)
-pack(["1_UPDATE_RULES", "2_HOW_TO_BUILD", "3_SCRIPTS", "4_SCREENS", "7_GAME_CONTENT"]); pack(["6_ANIMATIONS"]); pack(["5_MODELS"])
+pack(["1_UPDATE_RULES", "2_HOW_TO_BUILD", "3_SCRIPTS", "4_SCREENS", "7_GAME_CONTENT", "6_ANIMATIONS", "5_MODELS"])
 def names(p):
     seen = []
     for u in p:
@@ -114,11 +110,13 @@ note = ["**It comes as " + str(len(parts)) + " zip files.** Unzip all of them in
         "| Part | Contains |", "|---|---|"] + [f"| {i + 1:02d} | {', '.join('`' + x + '`' for x in names(p))} |" for i, p in enumerate(parts)]
 note += ["", "**Old names.** Older documents were updated to this folder's paths, but PDFs and pictures still use the old ones: `Animations/` is now",
          "`6_ANIMATIONS/`; `Weapons/`, `Monsters/`, `Environment/` and the other model folders are in `5_MODELS/`; `Redesign_v3/`, `UI/`, `Story/`,",
-         "`World_Build/` and `Location_Designs/` are in `7_GAME_CONTENT/`. Paths that begin with `_Source/` are the tools that made the files. They aren't included, and you don't need them."]
+         "`World_Build/` and `Location_Designs/` are in `7_GAME_CONTENT/`. Paths that begin with `_Source/` are the tools that made the files. They aren't included, and you don't need them.",
+         "", "**Left out on purpose:** files this update replaces (the first loading screen, the v3 `InputController`, the v2 `SettingsMenu`): use the ones in `3_SCRIPTS/`.",
+         "Showcase videos of the other 53 kits: every kit has an animated picture in `6_ANIMATIONS/Previews/Constellations/` instead."]
 open(OUT + "/START_HERE.md", "w", encoding="utf8").write(open(H + "/START_HERE.src.md", encoding="utf8").read().replace("{NOTE}", "\n".join(note)))
 shutil.copy(OUT + "/START_HERE.md", G + "/START_HERE.md")
 json.dump(parts, open(os.path.join(os.path.dirname(OUT), "parts.json"), "w"), indent=1)
-print(sum(len(f) for _, _, f in os.walk(OUT)), "files,", round(size(".") / 1e6), "MB,", len(parts), "parts")
+print(sum(len(f) for _, _, f in os.walk(OUT)), "files,", round(size(".") / 1e6), "MB zipped,", len(parts), "parts")
 if "--zip" in sys.argv:
     def z(i):
         f = os.path.join(os.path.dirname(OUT), f"AFTERSKY_Game_Update_{i + 1:02d}_of_{len(parts):02d}.zip")
